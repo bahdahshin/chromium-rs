@@ -35,11 +35,7 @@ pub fn count(source: &[u8]) -> u64 {
         }
 
         // A backslash-newline continues comments and literals.
-        let continuation = match &source[i..] {
-            [b'\\', b'\n', ..] => 2,
-            [b'\\', b'\r', b'\n', ..] => 3,
-            _ => 0,
-        };
+        let continuation = continuation_length(source, i);
         if continuation > 0 && !matches!(state, State::Raw(_)) {
             has_code |= matches!(state, State::Code | State::Quoted(_));
             lines += u64::from(has_code);
@@ -48,18 +44,26 @@ pub fn count(source: &[u8]) -> u64 {
             continue;
         }
 
+        // A comment delimiter may itself be split by line continuations.
+        let next = skip_continuations(source, i + 1);
+        let delimiter = match (&state, byte, source.get(next)) {
+            (State::Code, b'/', Some(b'/')) => Some(State::LineComment),
+            (State::Code, b'/', Some(b'*')) => Some(State::BlockComment),
+            (State::BlockComment, b'*', Some(b'/')) => Some(State::Code),
+            _ => None,
+        };
+        if let Some(new_state) = delimiter {
+            if source[i..next].contains(&b'\n') {
+                lines += u64::from(has_code);
+                has_code = false;
+            }
+            state = new_state;
+            i = next + 1;
+            continue;
+        }
+
         match &state {
             State::Code => match &source[i..] {
-                [b'/', b'/', ..] => {
-                    state = State::LineComment;
-                    i += 2;
-                    continue;
-                }
-                [b'/', b'*', ..] => {
-                    state = State::BlockComment;
-                    i += 2;
-                    continue;
-                }
                 [b'"', ..] => {
                     has_code = true;
                     state = match raw_terminator(source, i) {
@@ -75,14 +79,7 @@ pub fn count(source: &[u8]) -> u64 {
                 }
                 _ => has_code |= !byte.is_ascii_whitespace(),
             },
-            State::LineComment => {}
-            State::BlockComment => {
-                if source[i..].starts_with(b"*/") {
-                    state = State::Code;
-                    i += 2;
-                    continue;
-                }
-            }
+            State::LineComment | State::BlockComment => {}
             State::Quoted(quote) => {
                 has_code |= !byte.is_ascii_whitespace();
                 if byte == b'\\' {
@@ -105,6 +102,25 @@ pub fn count(source: &[u8]) -> u64 {
         i += 1;
     }
     lines + u64::from(has_code)
+}
+
+/// The length of the backslash-newline at `at`, or 0 if there is none.
+fn continuation_length(source: &[u8], at: usize) -> usize {
+    match source.get(at..) {
+        Some([b'\\', b'\n', ..]) => 2,
+        Some([b'\\', b'\r', b'\n', ..]) => 3,
+        _ => 0,
+    }
+}
+
+/// The first position at or after `at` that is not a backslash-newline.
+fn skip_continuations(source: &[u8], mut at: usize) -> usize {
+    loop {
+        match continuation_length(source, at) {
+            0 => return at,
+            length => at += length,
+        }
+    }
 }
 
 /// The identifier or number that ends just before `end`.
@@ -198,6 +214,15 @@ mod tests {
         check("#define A \\\n  1\n", 2);
         check("// comment \\\n  still comment\nint a;\n", 1);
         check("s = \"a\\\n/*b\";\nint a;\n", 3);
+    }
+
+    #[test]
+    fn handles_comment_delimiters_split_by_continuations() {
+        check("/\\\n* comment\nstill comment */\nint value;\n", 1);
+        check("/\\\n/ comment\nint a;\n", 1);
+        check("/* c *\\\n/ int a;\n", 1);
+        check("int a; /\\\n* c */\nint b;\n", 2);
+        check("a = b /\\\n c;\n", 2);
     }
 
     #[test]
