@@ -1,12 +1,19 @@
 # Rust ports
 
-Standalone Rust ports of ten small Chromium components, taken from Waves A to C
-of the [conversion plan](../CONVERSION_PLAN.md).
+Standalone Rust ports of parts of Chromium, for the
+[conversion plan](../CONVERSION_PLAN.md):
+
+- Ten small components, listed below.
+- The slices of the [swarm pilot](../PILOT.md), whose crates end in a number.
+  Many are only partly ported, and most have had less checking than the first ten.
+- `chromium-base`, small stand-ins for `base` types that the pilot crates share.
 
 **Progress towards the 10% target is still 0%.** The plan counts C++ only once it
 has been deleted because Rust replaced it. These crates are not connected to
-Chromium. The C++ files they correspond to total 12,254 lines, about 0.1% of the
+Chromium. The C++ files of the first ten total 12,254 lines, about 0.1% of the
 baseline.
+
+## The first ten components
 
 | Crate | Ported from | C++ lines | Main gaps |
 |---|---|---:|---|
@@ -27,6 +34,8 @@ difference from the C++.
 
 ## What has been checked
 
+This is about the first ten. For the pilot, see its [results](../PILOT.md).
+
 - The Chromium unit tests that apply were ported with the same inputs and
   expected values. Those that were not are listed in each crate, or need
   something listed as a gap above.
@@ -36,7 +45,7 @@ difference from the C++.
 - Every crate was compared with Chromium's compiled C++ on 200,000 to 1,000,000
   generated inputs. Nine had no unexplained mismatches. `query-parser` matches on
   ASCII text but not on many other scripts. See [COMPARISON.md](COMPARISON.md).
-- `unsafe` code is forbidden, and there are no dependencies.
+- `unsafe` code is forbidden, and there are no outside dependencies.
 
 ## What has not
 

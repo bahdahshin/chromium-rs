@@ -7,7 +7,9 @@
 
 #include <stdlib.h>
 
+#include "base/check_op.h"
 #include "base/feature_list.h"
+#include "base/location.h"
 #include "base/logging.h"
 #include "base/process/memory.h"
 #include "base/synchronization/lock_impl.h"
@@ -25,6 +27,25 @@ std::string SystemErrorCodeToString(SystemErrorCode) {
   return {};
 }
 
+// Only called once a CHECK has failed, which stops the program.
+char* CheckOpValueStr(int) {
+  __builtin_trap();
+}
+char* CreateCheckOpLogMessageString(const char*, char*, char*) {
+  __builtin_trap();
+}
+LogMessage* CheckError::CheckOp(char*,
+                                base::NotFatalUntil,
+                                const base::Location&) {
+  __builtin_trap();
+}
+CheckError::CheckError(LogMessage*) {
+  __builtin_trap();
+}
+CheckError::~CheckError() {
+  __builtin_trap();
+}
+
 }  // namespace logging
 
 namespace base::internal {
@@ -39,6 +60,11 @@ void LockImpl::LockInternal(LockMetricTagPtr) {
 }  // namespace base::internal
 
 namespace base {
+
+// Only used by a failed CHECK.
+Location Location::CurrentWithoutFunctionName(const char*, int) {
+  __builtin_trap();
+}
 
 bool UncheckedMalloc(size_t size, void** result) {
   *result = malloc(size);

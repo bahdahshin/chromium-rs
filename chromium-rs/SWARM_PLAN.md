@@ -1,6 +1,8 @@
 # Plan: port 10% of Chromium with a swarm of 1,000 Haiku agents
 
-Status: planned, not started. This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
+**Status: the pilot (stage 1) is finished, and stage 2 has not started.** It shows that this plan does not reach 10% as written: most slices were accepted, but only just over a third of their lines could be fully ported. See the [results](PILOT.md). The rest of this document is the plan as it was before the pilot.
+
+This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
 ## 1. What this can and cannot deliver
 

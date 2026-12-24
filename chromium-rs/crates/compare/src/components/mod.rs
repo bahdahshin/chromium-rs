@@ -9,8 +9,10 @@ use crate::input::{In, Rng};
 use crate::output::Out;
 
 mod h264_parser;
+mod http_chunked_decoder;
 mod http_util;
 mod mp2t_parser;
+mod mp4_audio;
 mod parsed_cookie;
 mod query_parser;
 mod substring_set_matcher;
@@ -59,6 +61,8 @@ pub const COMPONENTS: &[Component] = &[
     component!("websocket-frames", websocket_frames),
     component!("http-util", http_util),
     component!("parsed-cookie", parsed_cookie),
+    component!("mp4-audio", mp4_audio),
+    component!("http-chunked-decoder", http_chunked_decoder),
     component!(
         "query-parser-ascii",
         "query-parser",

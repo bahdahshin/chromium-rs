@@ -88,6 +88,18 @@ declare -A sources=(
     net/cookies/cookie_util.cc
     net/cookies/parsed_cookie.cc
     net/http/http_util.cc"
+  [mp4-audio]="
+    media/base/bit_reader.cc
+    media/base/channel_layout.cc
+    media/formats/mp4/aac.cc
+    media/formats/mp4/ac3.cc
+    media/formats/mp4/ac3_constants.cc
+    media/formats/mp4/ac4.cc
+    media/formats/mp4/dts.cc
+    media/formats/mp4/dtsx.cc
+    media/formats/mp4/eac3.cc"
+  [http-chunked-decoder]="
+    net/http/http_chunked_decoder.cc"
   [query-parser]="
     base/i18n/break_iterator.cc
     base/i18n/case_conversion.cc
