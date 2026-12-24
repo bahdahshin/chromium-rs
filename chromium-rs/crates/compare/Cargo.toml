@@ -1,0 +1,22 @@
+[package]
+name = "compare"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Compares the ports with Chromium's compiled C++ on the same inputs"
+
+[dependencies]
+h264-parser = { path = "../h264-parser" }
+http-util = { path = "../http-util" }
+mp2t-parser = { path = "../mp2t-parser" }
+parsed-cookie = { path = "../parsed-cookie" }
+query-parser = { path = "../query-parser" }
+substring-set-matcher = { path = "../substring-set-matcher" }
+vp8-parser = { path = "../vp8-parser" }
+vp9-parser = { path = "../vp9-parser" }
+webm-parser = { path = "../webm-parser" }
+websocket-frames = { path = "../websocket-frames" }
+
+[lints]
+workspace = true

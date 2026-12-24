@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "substring-set-matcher",
+    "query-parser",
+    "vp8-parser",
+    "h264-parser",
+    "vp9-parser",
+    "websocket-frames",
+    "http-util",
+    "parsed-cookie",
+    "webm-parser",
+    "mp2t-parser",
+    "compare",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "BSD-3-Clause"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

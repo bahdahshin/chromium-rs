@@ -1,0 +1,54 @@
+# Rust ports
+
+Standalone Rust ports of ten small Chromium components, taken from Waves A to C
+of the [conversion plan](../CONVERSION_PLAN.md).
+
+**Progress towards the 10% target is still 0%.** The plan counts C++ only once it
+has been deleted because Rust replaced it. These crates are not connected to
+Chromium. The C++ files they correspond to total 12,254 lines, about 0.1% of the
+baseline.
+
+| Crate | Ported from | C++ lines | Main gaps |
+|---|---|---:|---|
+| `h264-parser` | `media/parsers/h264_*` | 2,196 | Encrypted streams, colour space |
+| `vp9-parser` | `media/parsers/vp9_*` | 2,093 | Encrypted streams, colour space |
+| `webm-parser` | `media/formats/webm` (core, info, colour, projection) | 1,702 | Colour metadata assembly |
+| `http-util` | `net/http/{http_util,http_byte_range,http_security_headers}` | 1,330 | Functions that need dates, URLs or MIME parsing |
+| `vp8-parser` | `media/parsers/{vp8_*,ivf_parser,webp_parser}` | 1,219 | None known |
+| `websocket-frames` | `net/websockets` (frames, extensions, deflate parameters) | 1,065 | Masking key generation |
+| `mp2t-parser` | `media/formats/mp2t` (packets, PSI, PAT, PMT, CAT) | 878 | PES and elementary streams; little C++ test coverage to port |
+| `query-parser` | `components/query_parser` | 630 | **Approximates ICU word breaking**, so it cannot replace the C++ yet |
+| `parsed-cookie` | `net/cookies/parsed_cookie`, cookie dates | 600 | `Max-Age` parsing |
+| `substring-set-matcher` | `base/substring_set_matcher` | 541 | Uses more memory per node |
+
+Line counts cover the whole C++ files, including parts not ported; the cookie
+date code is not included. Each crate's documentation lists every known
+difference from the C++.
+
+## What has been checked
+
+- The Chromium unit tests that apply were ported with the same inputs and
+  expected values. Those that were not are listed in each crate, or need
+  something listed as a gap above.
+- The H.264, VP8 and VP9 parsers read Chromium's own test videos with the
+  expected unit and frame counts.
+- Each crate is fed random and truncated input to check that it does not panic.
+- Every crate was compared with Chromium's compiled C++ on 200,000 to 1,000,000
+  generated inputs. Nine had no unexplained mismatches. `query-parser` matches on
+  ASCII text but not on many other scripts. See [COMPARISON.md](COMPARISON.md).
+- `unsafe` code is forbidden, and there are no dependencies.
+
+## What has not
+
+- There has been no coverage-guided fuzzing or performance measurement.
+- Nothing has been built with GN or run in Chromium. That needs `cxx` bindings
+  and a full Chromium build.
+
+## Tests
+
+```bash
+cargo test --workspace
+```
+
+Test videos and images in `tests/data` come from Chromium's `media/test/data`.
+The code and test data are covered by Chromium's [licence](LICENSE).
