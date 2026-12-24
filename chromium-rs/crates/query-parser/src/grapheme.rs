@@ -7,27 +7,31 @@
 //! This stands in for the ICU character break iterator that
 //! `Snippet::ComputeSnippet` uses. A boundary is placed before every scalar
 //! value, except before the characters listed in `is_extend` and between CR and
-//! LF. The functions work on byte offsets and never panic. An invalid byte is
-//! treated as a one-byte character that does not extend the previous one.
+//! LF. The functions work on byte offsets and never panic. As in ICU, each
+//! maximal ill-formed sequence counts as one character, which does not extend
+//! the previous one.
 //! Offsets that fall inside a character move forward to the next boundary.
 
 /// Returns the character that starts at byte `i`, and its width in bytes.
-/// Invalid sequences and offsets at or past the end return `(None, 1)`.
+/// An ill-formed sequence gives `None` and the width of its longest prefix that
+/// could start a character. Offsets at or past the end give `(None, 1)`.
 pub(crate) fn decode_at(doc: &[u8], i: usize) -> (Option<char>, usize) {
-    let Some(rest) = doc.get(i..) else {
-        return (None, 1);
-    };
+    let rest = doc.get(i..).unwrap_or(&[]);
     let window = rest.get(..rest.len().min(4)).unwrap_or(&[]);
-    let valid = match std::str::from_utf8(window) {
-        Ok(s) => s,
-        Err(e) => window
-            .get(..e.valid_up_to())
-            .and_then(|b| std::str::from_utf8(b).ok())
-            .unwrap_or(""),
+    let (valid, ill_formed) = match std::str::from_utf8(window) {
+        Ok(s) => (s, 1),
+        Err(e) => {
+            let valid = window.get(..e.valid_up_to()).unwrap_or(&[]);
+            (
+                std::str::from_utf8(valid).unwrap_or(""),
+                // `None` means that the document ends inside a character.
+                e.error_len().unwrap_or(window.len()),
+            )
+        }
     };
     match valid.chars().next() {
         Some(c) => (Some(c), c.len_utf8()),
-        None => (None, 1),
+        None => (None, ill_formed),
     }
 }
 
@@ -38,7 +42,7 @@ fn is_continuation(b: u8) -> bool {
 /// Returns true for scalar values that attach to the character before them.
 /// This covers combining marks, some Thai and Lao marks, ZWJ and variation
 /// selectors. The ranges are a hand-picked subset, not the full Unicode tables.
-fn is_extend(c: char) -> bool {
+pub(crate) fn is_extend(c: char) -> bool {
     matches!(
         u32::from(c),
         0x0300..=0x036F
@@ -70,22 +74,17 @@ fn is_extend(c: char) -> bool {
     )
 }
 
-/// Returns the start of the character that ends just before byte `p`.
-/// Returns `p - 1` when no valid character ends at `p`. Returns 0 for `p == 0`.
-fn prev_char_start(doc: &[u8], p: usize) -> usize {
-    for k in 1..=p.min(4) {
-        let j = p.saturating_sub(k);
-        if let Some(&b) = doc.get(j) {
-            if !is_continuation(b) {
-                return if decode_at(doc, j).1 == k {
-                    j
-                } else {
-                    p.saturating_sub(1)
-                };
-            }
+/// Returns the start of the character or ill-formed sequence that contains byte
+/// `i`.
+fn char_start(doc: &[u8], i: usize) -> usize {
+    for k in 0..=i.min(3) {
+        let j = i.saturating_sub(k);
+        if doc.get(j).is_some_and(|&b| !is_continuation(b)) {
+            return if decode_at(doc, j).1 > k { j } else { i };
         }
     }
-    p.saturating_sub(1)
+    // A stray continuation byte.
+    i
 }
 
 /// Returns true if byte offset `i` is a grapheme boundary. Offsets 0 and past
@@ -94,13 +93,11 @@ fn is_boundary(doc: &[u8], i: usize) -> bool {
     if i == 0 || i >= doc.len() {
         return true;
     }
-    match doc.get(i) {
-        Some(&b) if is_continuation(b) => return false,
-        None => return true,
-        _ => {}
+    if char_start(doc, i) != i {
+        return false;
     }
     let (c, _) = decode_at(doc, i);
-    let (prev, _) = decode_at(doc, prev_char_start(doc, i));
+    let (prev, _) = decode_at(doc, char_start(doc, i.saturating_sub(1)));
     if prev == Some('\r') && c == Some('\n') {
         return false;
     }
@@ -114,7 +111,10 @@ fn advance_char(doc: &[u8], i: usize) -> usize {
 /// Returns the first boundary at or after `pos`, clamped to the document length.
 fn first_boundary_at_or_after(doc: &[u8], pos: usize) -> usize {
     let len = doc.len();
-    let mut p = pos;
+    let mut p = pos.min(len);
+    if p < len && char_start(doc, p) != p {
+        p = advance_char(doc, char_start(doc, p));
+    }
     while p < len && !is_boundary(doc, p) {
         p = advance_char(doc, p);
     }
@@ -133,9 +133,9 @@ fn next_boundary(doc: &[u8], p: usize) -> usize {
 
 /// Returns the last boundary before `p`. `p` must be greater than 0.
 fn prev_boundary(doc: &[u8], p: usize) -> usize {
-    let mut q = prev_char_start(doc, p);
+    let mut q = char_start(doc, p.saturating_sub(1));
     while q > 0 && !is_boundary(doc, q) {
-        q = prev_char_start(doc, q);
+        q = char_start(doc, q.saturating_sub(1));
     }
     q
 }

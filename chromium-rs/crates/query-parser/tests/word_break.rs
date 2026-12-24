@@ -30,12 +30,25 @@ fn underscore_joins_letters_and_numbers() {
     assert_eq!(vec!["foo_"], words("foo_"));
 }
 
-// Runs of underscores with no letter or number are not words.
+// ICU gives a lone underscore no word status, but a longer run is a word.
+// Found by comparing with the C++.
 #[test]
-fn underscore_alone_is_not_a_word() {
-    assert!(words("__").is_empty());
+fn only_runs_of_underscores_are_words() {
     assert!(words("_").is_empty());
-    assert_eq!(vec!["foo", "bar"], words("foo __ bar"));
+    assert_eq!(vec!["__"], words("__"));
+    assert_eq!(vec!["foo", "__", "bar"], words("foo __ bar"));
+    assert_eq!(vec!["foo", "bar"], words("foo _ bar"));
+}
+
+// WB4: combining marks and format characters stay with the letter before them.
+// Found by comparing with the C++.
+#[test]
+fn marks_and_format_characters_attach() {
+    assert_eq!(vec!["e\u{301}t"], words("e\u{301}t"));
+    assert_eq!(vec!["co\u{AD}op"], words("co\u{AD}op"));
+    // Not after a line break or at the start of the text.
+    assert_eq!(vec!["a"], words("\u{301}a"));
+    assert_eq!(vec!["b", "a"], words("b\n\u{301}a"));
 }
 
 #[test]

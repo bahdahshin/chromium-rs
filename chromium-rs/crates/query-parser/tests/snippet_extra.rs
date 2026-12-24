@@ -26,3 +26,19 @@ fn extract_match_positions_skips_other_columns_and_reversed_groups() {
     let got = Snippet::extract_match_positions("1 0 0 4 0 0 2 -1 0 0 6 2", "0");
     assert_eq!(vec![(6, 8)], got);
 }
+
+// ICU counts each maximal ill-formed sequence as one character. The context
+// before a match is 50 characters. Found by comparing with the C++.
+#[test]
+fn ill_formed_sequence_is_one_character_of_context() {
+    let mut document = b"xy".to_vec();
+    document.extend_from_slice(b"\xE2\x82"); // Cut-off three-byte character.
+    document.extend_from_slice(b"\xFF"); // Never valid.
+    document.extend(vec![b'a'; 47]);
+    let start = document.len();
+    document.extend_from_slice(b"match");
+    let snippet = Snippet::compute(&[(start, start + 5)], &document).expect("valid match");
+    let text = String::from_utf16_lossy(snippet.text());
+    // 47 letters, two ill-formed sequences and the "y".
+    assert!(text.starts_with(" ... y\u{FFFD}"), "{text}");
+}

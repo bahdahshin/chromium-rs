@@ -33,11 +33,13 @@ difference from the C++.
 - The H.264, VP8 and VP9 parsers read Chromium's own test videos with the
   expected unit and frame counts.
 - Each crate is fed random and truncated input to check that it does not panic.
+- Every crate was compared with Chromium's compiled C++ on 200,000 to 1,000,000
+  generated inputs. Nine had no unexplained mismatches. `query-parser` matches on
+  ASCII text but not on many other scripts. See [COMPARISON.md](COMPARISON.md).
 - `unsafe` code is forbidden, and there are no dependencies.
 
 ## What has not
 
-- No crate has been compared with the compiled C++ on the same inputs.
 - There has been no coverage-guided fuzzing or performance measurement.
 - Nothing has been built with GN or run in Chromium. That needs `cxx` bindings
   and a full Chromium build.

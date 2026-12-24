@@ -11,7 +11,10 @@
 //!   Katakana join with each other as WB5, WB9, WB10 and WB13 allow. Katakana
 //!   does not join letters or numbers.
 //! - ExtendNumLet (for example `_`) joins letters, numbers and Katakana on
-//!   either side (WB13a and WB13b). A run of only ExtendNumLet is not a word.
+//!   either side (WB13a and WB13b). As in ICU, a run of only ExtendNumLet is a
+//!   word if it has at least two characters.
+//! - Combining marks and format characters attach to the character before them,
+//!   unless that is a line break (WB4). `attaches` lists the ones covered.
 //! - A MidLetter (for example `:`) joins two letters. A MidNum (for example `,`)
 //!   joins two numbers. A MidNumLet (`.`, `'`, U+2018, U+2019) joins two letters
 //!   or two numbers. The `classify` function lists the code points used.
@@ -20,6 +23,8 @@
 //!   whitespace, but that does not change the query parser's output.
 //!
 //! This is not ICU. See the crate documentation for the full list of differences.
+
+use crate::grapheme::is_extend;
 
 /// A half-open range of UTF-16 code units that is either a word or not.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -167,25 +172,13 @@ pub(crate) fn word_segments(text: &[u16]) -> Vec<Segment> {
                     last += step;
                 }
                 let run = items.get(i..=last).unwrap_or(&[]);
-                let has_word_char = run
-                    .iter()
-                    .any(|it| matches!(it.class, Class::Letter | Class::Numeric | Class::Katakana));
-                if has_word_char {
-                    if let (Some(first), Some(end)) = (run.first(), run.last()) {
-                        segments.push(Segment {
-                            start: first.start,
-                            end: end.end,
-                            is_word: true,
-                        });
-                    }
-                } else {
-                    for it in run {
-                        segments.push(Segment {
-                            start: it.start,
-                            end: it.end,
-                            is_word: false,
-                        });
-                    }
+                if let (Some(first), Some(end)) = (run.first(), run.last()) {
+                    segments.push(Segment {
+                        start: first.start,
+                        end: end.end,
+                        // ICU gives a lone ExtendNumLet no word status.
+                        is_word: run.len() > 1 || first.class != Class::ExtendNumLet,
+                    });
                 }
                 i = last + 1;
             }
@@ -202,21 +195,54 @@ pub(crate) fn word_segments(text: &[u16]) -> Vec<Segment> {
     segments
 }
 
-/// Decodes `text` into one item per scalar value or unpaired surrogate.
+/// Returns true for the Extend, Format and ZWJ characters of WB4.
+fn attaches(c: char) -> bool {
+    is_extend(c)
+        || matches!(
+            u32::from(c),
+            0x00AD
+                | 0x061C
+                | 0x200E..=0x200F
+                | 0x202A..=0x202E
+                | 0x2060..=0x2064
+                | 0x2066..=0x206F
+                | 0xFEFF
+        )
+}
+
+/// Decodes `text` into one item per scalar value or unpaired surrogate, with
+/// the combining marks and format characters that follow it.
 fn classify_items(text: &[u16]) -> Vec<Item> {
     let mut items = Vec::with_capacity(text.len());
     let mut pos = 0usize;
+    // Whether the next combining mark attaches to the last item.
+    let mut can_attach = false;
     for decoded in char::decode_utf16(text.iter().copied()) {
         let (ch, width) = match decoded {
             Ok(c) => (Some(c), c.len_utf16()),
             Err(_) => (None, 1),
         };
         let end = pos.saturating_add(width);
-        items.push(Item {
-            start: pos,
-            end,
-            class: classify(ch),
-        });
+        match items.last_mut() {
+            Some(Item { end: last_end, .. }) if can_attach && ch.is_some_and(attaches) => {
+                *last_end = end;
+            }
+            _ => {
+                items.push(Item {
+                    start: pos,
+                    end,
+                    class: if ch.is_some_and(attaches) {
+                        Class::Other
+                    } else {
+                        classify(ch)
+                    },
+                });
+                can_attach = !matches!(
+                    ch,
+                    Some('\n' | '\u{B}' | '\u{C}' | '\r' | '\u{85}' | '\u{2028}' | '\u{2029}')
+                );
+            }
+        }
         pos = end;
     }
     items

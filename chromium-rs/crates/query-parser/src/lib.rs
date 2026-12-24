@@ -22,6 +22,9 @@
 //!
 //! ## Differences from the C++
 //!
+//! `COMPARISON.md` in the parent directory gives the measured rate of
+//! differences. There were none for ASCII text.
+//!
 //! Word breaking (ICU `BREAK_WORD` in `word_break.rs`):
 //! - ICU is not used. A subset of the UAX #29 word rules is implemented:
 //!   letters, numbers and katakana join as WB5, WB9, WB10 and WB13 allow. The
@@ -37,12 +40,9 @@
 //!   so superscript digits and other No characters are numbers here and not in
 //!   ICU. Nl characters are letters, as in ICU. `char::is_alphabetic` replaces
 //!   the ICU ALetter tables, so Unicode versions may differ.
-//! - Format and extend characters other than Mn and Mc (for example soft hyphen
-//!   U+00AD and ZWJ U+200D) are not attached to the preceding character. They
-//!   split words, where ICU keeps them in the word (WB4).
-//! - Combining marks in general categories Mn and Mc split words, except those
-//!   that `char::is_alphabetic` reports (Other_Alphabetic). ICU attaches all of
-//!   them to the preceding letter.
+//! - Combining marks and format characters attach to the character before them,
+//!   as in ICU (WB4), but only the ones that `attaches` in `word_break.rs`
+//!   lists. Marks of other scripts may split words.
 //! - CJK ideographs and hiragana are one word per character. This matches the
 //!   comment in `query_parser.h`, but ICU's dictionary segmentation for these
 //!   scripts is not reproduced.
