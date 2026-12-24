@@ -1,6 +1,6 @@
 # Results of the 40-agent pilot
 
-This is stage 1 of the [swarm plan](SWARM_PLAN.md). Each slice went to one Haiku agent, which ported it, and then to another, which reviewed it.
+This tested the first version of the [swarm plan](SWARM_PLAN.md), which had 1,000 agents. The plan has since been reworked from these results. Each slice went to one Haiku agent, which ported it, and then to another, which reviewed it.
 
 | | Result | Condition to continue |
 |---|---:|---|
