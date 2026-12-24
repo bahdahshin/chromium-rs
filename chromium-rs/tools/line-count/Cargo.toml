@@ -1,0 +1,11 @@
+[package]
+name = "line-count"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Counts Chromium's first-party C, C++ and Objective-C lines for the Rust conversion baseline"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
