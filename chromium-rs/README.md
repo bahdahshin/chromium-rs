@@ -19,3 +19,4 @@ It provides the source for reference only. Building Chromium also requires
 
 See [`CONVERSION_PLAN.md`](CONVERSION_PLAN.md) for the plan to convert 10% of
 Chromium to Rust, and [`BASELINE.md`](BASELINE.md) for the current line counts.
+The first ported components, and their status, are in [`crates`](crates/README.md).
