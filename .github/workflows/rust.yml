@@ -1,0 +1,46 @@
+name: Rust
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Pinned so that new Clippy lints do not fail unrelated changes.
+  RUSTUP_TOOLCHAIN: 1.97.0
+
+jobs:
+  check:
+    name: ${{ matrix.path }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [crates, tools/line-count]
+    defaults:
+      run:
+        working-directory: chromium-rs/${{ matrix.path }}
+    steps:
+      # The Chromium submodule is very large and is not needed here.
+      - uses: actions/checkout@v5
+        with:
+          submodules: false
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Clippy
+        if: ${{ !cancelled() }}
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: cargo test --workspace --locked
