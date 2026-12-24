@@ -1,7 +1,8 @@
 # Comparison with the compiled C++
 
-Each port was run against Chromium's own C++ on the same generated inputs. The
-C++ is built from unmodified source at commit
+The first ten ports, and seven classes from the [swarm pilot](../PILOT.md), were
+run against Chromium's own C++ on the same generated inputs. The C++ is built from
+unmodified source at commit
 `82fdee4bb47d792243af8d5b45839a53d47817dc`.
 
 ## Results
@@ -17,6 +18,8 @@ C++ is built from unmodified source at commit
 | `websocket-frames` | 1,000,000 | 783,718 | 0 | 0 |
 | `parsed-cookie` | 1,000,000 | 568,336 | 0 | 0 |
 | `substring-set-matcher` | 1,000,000 | 884,665 | 0 | 0 |
+| `media-formats-mp4-1` and `-3` (`mp4-audio`) | 1,000,000 | 648,795 | 0 | 0 |
+| `net-http-9` (`http-chunked-decoder`) | 200,000 | 149,259 | 0 | 0 |
 
 - **Accepted** inputs got a successful result from at least one call. It shows
   that the inputs get past the first checks.
@@ -49,7 +52,7 @@ The port cannot replace the C++ until it uses ICU's data.
 
 ## What was fixed
 
-The comparison found three errors, all in `query-parser`. Each has a unit test.
+The comparison of the first ten ports found three errors, all in `query-parser`. Each has a unit test.
 
 - A run of two or more underscores is a word. The port ignored it.
 - Combining marks and format characters stay with the letter before them. The
@@ -65,8 +68,8 @@ field. The Rust side and a small C++ program per crate
 (`tools/cpp-compare/drivers`) decode the same input, call the parser, and print
 every result as text. Any difference in the text is a mismatch.
 
-To check that errors are caught, one value was changed in each port. The
-comparison reported mismatches for all ten.
+To check that errors are caught, one value was changed in each port, and in each
+of the seven pilot classes. The comparison reported a mismatch for every one.
 
 ```bash
 tools/cpp-compare/build.sh CHROMIUM_SRC OUT_DIR
@@ -80,6 +83,8 @@ be replayed with `--seed N --cases 1 --verbose`.
 ## Limits
 
 - Only the functions that the ports have are compared. `README.md` lists the gaps.
+- From the pilot, only the AAC, AC-3, E-AC-3, AC-4, DTS and DTS:X configuration
+  parsers and the HTTP chunked decoder are compared. The other pilot code is not.
 - Calls that break the C++ code's own rules are not made. Examples are reading the
   fields of an invalid cookie, or duplicate patterns in `substring-set-matcher`,
   where the C++ result depends on an unstable sort.

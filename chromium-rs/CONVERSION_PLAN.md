@@ -1,6 +1,6 @@
 # Plan: convert 10% of Chromium to Rust
 
-Status: the baseline is counted, and ten components have standalone Rust ports in [`crates`](crates/README.md). None is integrated into Chromium, so **0% is retired**. Based on Chromium 162.0.8237.0 (`82fdee4bb47d`), the commit pinned in [`../chromium`](../chromium).
+Status: the baseline is counted, and ten components have standalone Rust ports in [`crates`](crates/README.md). None is integrated into Chromium, so **0% is retired**. [`SWARM_PLAN.md`](SWARM_PLAN.md) proposes how to write the rest with a swarm of agents. Based on Chromium 162.0.8237.0 (`82fdee4bb47d`), the commit pinned in [`../chromium`](../chromium).
 
 ## 1. Summary
 

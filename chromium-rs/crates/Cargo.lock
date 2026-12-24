@@ -3,12 +3,89 @@
 version = 4
 
 [[package]]
+name = "ash-dbus-cicerone-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "ash-drivefs-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "ash-geolocation-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "ash-local-search-service-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "ash-mojo-proxy-mojo-core-core-4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "autofill-core-browser-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "autofill-core-browser-data-model-addresses-3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "autofill-core-browser-webdata-personal-context-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "blink-css-parser-9"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "chrome-updater-6"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "chromium-base"
+version = "0.1.0"
+
+[[package]]
 name = "compare"
 version = "0.1.0"
 dependencies = [
  "h264-parser",
  "http-util",
+ "media-formats-mp4-1",
+ "media-formats-mp4-3",
  "mp2t-parser",
+ "net-http-9",
  "parsed-cookie",
  "query-parser",
  "substring-set-matcher",
@@ -16,6 +93,48 @@ dependencies = [
  "vp9-parser",
  "webm-parser",
  "websocket-frames",
+]
+
+[[package]]
+name = "content-settings-core-browser-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "device-bluetooth-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "device-bluetooth-floss-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "device-bluetooth-floss-3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "device-fido-cable-3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "gpu-command-buffer-client-6"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
 ]
 
 [[package]]
@@ -27,8 +146,55 @@ name = "http-util"
 version = "0.1.0"
 
 [[package]]
+name = "media-formats-mp4-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "h264-parser",
+]
+
+[[package]]
+name = "media-formats-mp4-3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "h264-parser",
+ "media-formats-mp4-1",
+]
+
+[[package]]
+name = "media-muxers-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "media-muxers-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
 name = "mp2t-parser"
 version = "0.1.0"
+
+[[package]]
+name = "net-dns-14"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "net-http-9"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "http-util",
+ "parsed-cookie",
+]
 
 [[package]]
 name = "parsed-cookie"
@@ -39,8 +205,57 @@ name = "query-parser"
 version = "0.1.0"
 
 [[package]]
+name = "remoting-signaling-4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "safe-browsing-content-renderer-phishing-classifier-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "services-device-geolocation-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "services-network-17"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "services-resource-coordinator-memory-instrumentation-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
 name = "substring-set-matcher"
 version = "0.1.0"
+
+[[package]]
+name = "sync-engine-loopback-server-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "url-4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
 
 [[package]]
 name = "vp8-parser"
