@@ -1,0 +1,15 @@
+[package]
+name = "content-public-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

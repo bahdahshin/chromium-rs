@@ -17,6 +17,7 @@
 
 pub mod crypto;
 pub mod icu;
+pub mod quiche;
 pub mod skia;
 pub mod sql;
 

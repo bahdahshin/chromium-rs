@@ -177,6 +177,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-url-formatter-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-viz-s1"
 version = "0.1.0"
 dependencies = [
@@ -184,6 +195,15 @@ dependencies = [
  "chromium-mojom",
  "third-party-api",
  "ui-gfx-s1",
+]
+
+[[package]]
+name = "content-public-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "url-parse-s1",
+ "url-s2",
 ]
 
 [[package]]
@@ -269,6 +289,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "gpu-command-buffer-client-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "third-party-api",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gfx-s5",
+]
+
+[[package]]
 name = "gpu-vulkan-s1"
 version = "0.1.0"
 dependencies = [
@@ -286,6 +320,14 @@ version = "0.1.0"
 [[package]]
 name = "http-util"
 version = "0.1.0"
+
+[[package]]
+name = "media-base-s9"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "ui-gfx-s3",
+]
 
 [[package]]
 name = "media-formats-mp4-1"
@@ -398,6 +440,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "net-cert-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-log-s1",
+ "net-ssl-s1",
+ "third-party-api",
+ "url-parse-s1",
+ "url-s3",
+]
+
+[[package]]
 name = "net-cookies-s1"
 version = "0.1.0"
 dependencies = [
@@ -440,6 +497,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "net-dns-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-extras-s1",
+ "net-log-s1",
+ "net-ssl-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+ "url-s3",
+]
+
+[[package]]
 name = "net-extras-s1"
 version = "0.1.0"
 dependencies = [
@@ -465,6 +541,142 @@ dependencies = [
  "chromium-base",
  "http-util",
  "parsed-cookie",
+]
+
+[[package]]
+name = "net-http-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "http-util",
+ "net-base-s1",
+ "net-base-s3",
+ "net-extras-s1",
+ "net-log-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "net-http-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "http-util",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-extras-s1",
+ "net-ssl-s1",
+ "third-party-api",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+]
+
+[[package]]
+name = "net-http-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-log-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "third-party-api",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+ "url-s3",
+]
+
+[[package]]
+name = "net-http-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "http-util",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cert-s1",
+ "net-dns-s1",
+ "net-http-9",
+ "net-http-s1",
+ "net-log-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "third-party-api",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-http-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "http-util",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-extras-s1",
+ "net-http-9",
+ "net-http-s1",
+ "net-http-s4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-http-s6"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s2",
+ "net-base-s3",
+ "net-cert-s1",
+ "net-dns-s1",
+ "net-http-s2",
+ "net-http-s3",
+ "net-http-s4",
+ "net-http-s7",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "third-party-api",
+ "url-parse-s1",
+ "url-s3",
+]
+
+[[package]]
+name = "net-http-s7"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "http-util",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-log-s1",
+ "net-proxy-resolution-s1",
+ "net-ssl-s1",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -526,6 +738,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "net-url-request-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-prefs-s1",
+ "http-util",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cookies-s1",
+ "net-cookies-s2",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-http-s4",
+ "net-log-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "parsed-cookie"
 version = "0.1.0"
 
@@ -549,6 +786,13 @@ dependencies = [
 
 [[package]]
 name = "services-device-geolocation-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "services-metrics-s1"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
@@ -610,6 +854,15 @@ dependencies = [
  "chromium-base",
  "third-party-api",
  "ui-gfx-s2",
+]
+
+[[package]]
+name = "ui-gfx-codec-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "third-party-api",
+ "ui-gfx-s1",
 ]
 
 [[package]]
@@ -680,6 +933,15 @@ dependencies = [
  "ui-gfx-s1",
  "ui-gfx-s2",
  "ui-gfx-s4",
+]
+
+[[package]]
+name = "ui-gl-s4"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "chromium-base",
+ "ui-gl-s1",
 ]
 
 [[package]]
