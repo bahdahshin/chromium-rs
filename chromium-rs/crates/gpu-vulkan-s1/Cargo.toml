@@ -1,0 +1,17 @@
+[package]
+name = "gpu-vulkan-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's gpu/vulkan"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gl-s1 = { path = "../ui-gl-s1" }
+chromium-mojom = { path = "../chromium-mojom" }

@@ -1,0 +1,227 @@
+# C++ file	lines	function	in Rust
+net/base/network_anonymization_key.h	157	(file)	NetworkAnonymizationKey Data
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::CreateSameSite	NetworkAnonymizationKey::create_same_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::CreateCrossSite	NetworkAnonymizationKey::create_cross_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::CreateFromParts	NetworkAnonymizationKey::create_from_parts
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::GetTopFrameSite	NetworkAnonymizationKey::get_top_frame_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::IsCrossSite	NetworkAnonymizationKey::is_cross_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::IsSameSite	NetworkAnonymizationKey::is_same_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::GetNonce	NetworkAnonymizationKey::get_nonce
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::network_isolation_partition	NetworkAnonymizationKey::network_isolation_partition
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::top_frame_site	field top_frame_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::is_cross_site	field is_cross_site
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::nonce	field nonce
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::network_isolation_partition	field network_isolation_partition
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::is_empty	Data::is_empty
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::operator==	builtin derive PartialEq on Data
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::operator<=>	builtin derive Ord on Data
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::Data::AbslHashValue	builtin derive Hash on Data
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::operator==	builtin derive PartialEq
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::operator<=>	builtin derive Ord
+net/base/network_anonymization_key.h	157	NetworkAnonymizationKey::AbslHashValue	builtin derive Hash
+net/base/network_anonymization_key.cc	235	(file)	builtin defaults; NetworkAnonymizationKey and Data are in network_anonymization_key.rs
+net/base/network_anonymization_key.cc	235	ValueToNetworkIsolationPartition	value_to_network_isolation_partition
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::NetworkAnonymizationKey	NetworkAnonymizationKey::new
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::CreateEmptyWithPartition	NetworkAnonymizationKey::create_empty_with_partition
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::NetworkAnonymizationKey	NetworkAnonymizationKey::from_data
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::CreateFromFrameSite	NetworkAnonymizationKey::create_from_frame_site
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::CreateFromNetworkIsolationKey	NetworkAnonymizationKey::create_from_network_isolation_key
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::CreateTransient	NetworkAnonymizationKey::create_transient
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::ToDebugString	NetworkAnonymizationKey::to_debug_string
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::IsEmpty	NetworkAnonymizationKey::is_empty
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::IsTransient	NetworkAnonymizationKey::is_transient
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::ToValue	NetworkAnonymizationKey::to_value
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::FromValue	NetworkAnonymizationKey::from_value
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::GetSiteDebugString	NetworkAnonymizationKey::get_site_debug_string
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::IsPartitioningEnabled	NetworkAnonymizationKey::is_partitioning_enabled
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::PartitionByDefault	NetworkAnonymizationKey::partition_by_default
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::ClearGlobalsForTesting	NetworkAnonymizationKey::clear_globals_for_testing
+net/base/network_anonymization_key.cc	235	operator<<	builtin impl Display for NetworkAnonymizationKey
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::Data::GetEmptyData	NetworkAnonymizationKey::new
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::Data::Data	builtin Default for Data
+net/base/network_anonymization_key.cc	235	NetworkAnonymizationKey::Data::Data	NetworkAnonymizationKey::from_data
+net/base/isolation_info.h	168	(file)	IsolationInfo RequestType FrameAncestorRelation
+net/base/isolation_info.h	168	IsolationInfo::request_type	IsolationInfo::request_type
+net/base/isolation_info.h	168	IsolationInfo::frame_ancestor_relation	IsolationInfo::frame_ancestor_relation
+net/base/isolation_info.h	168	IsolationInfo::IsMainFrameRequest	IsolationInfo::is_main_frame_request
+net/base/isolation_info.h	168	IsolationInfo::IsOutermostMainFrameRequest	IsolationInfo::is_outermost_main_frame_request
+net/base/isolation_info.h	168	IsolationInfo::IsEmpty	IsolationInfo::is_empty
+net/base/isolation_info.h	168	IsolationInfo::top_frame_origin	IsolationInfo::top_frame_origin
+net/base/isolation_info.h	168	IsolationInfo::frame_origin	IsolationInfo::frame_origin
+net/base/isolation_info.h	168	IsolationInfo::network_isolation_key	IsolationInfo::network_isolation_key
+net/base/isolation_info.h	168	IsolationInfo::network_anonymization_key	IsolationInfo::network_anonymization_key
+net/base/isolation_info.h	168	IsolationInfo::nonce	IsolationInfo::nonce
+net/base/isolation_info.h	168	IsolationInfo::site_for_cookies	IsolationInfo::site_for_cookies
+net/base/isolation_info.h	168	IsolationInfo::Data::request_type	IsolationInfo::request_type
+net/base/isolation_info.h	168	IsolationInfo::Data::top_frame_origin	IsolationInfo::top_frame_origin
+net/base/isolation_info.h	168	IsolationInfo::Data::frame_origin	IsolationInfo::frame_origin
+net/base/isolation_info.h	168	IsolationInfo::Data::frame_ancestor_relation	IsolationInfo::frame_ancestor_relation
+net/base/isolation_info.h	168	IsolationInfo::Data::site_for_cookies	IsolationInfo::site_for_cookies
+net/base/isolation_info.h	168	IsolationInfo::Data::network_isolation_key	IsolationInfo::network_isolation_key
+net/base/isolation_info.h	168	IsolationInfo::Data::network_anonymization_key	IsolationInfo::network_anonymization_key
+net/base/isolation_info.cc	413	(file)	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	ValidateSameSite	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	IsConsistent	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	SerializeFrameAncestorRelation	missing needs net/base/isolation_info.proto messages, which chromium-proto does not have
+net/base/isolation_info.cc	413	DeserializeFrameAncestorRelation	missing needs net/base/isolation_info.proto messages, which chromium-proto does not have
+net/base/isolation_info.cc	413	IsolationInfo::IsolationInfo	IsolationInfo::new_empty
+net/base/isolation_info.cc	413	IsolationInfo::CreateForInternalRequest	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	IsolationInfo::CreateTransient	IsolationInfo::create_transient
+net/base/isolation_info.cc	413	IsolationInfo::CreateEmptyWithPartition	IsolationInfo::create_empty_with_partition
+net/base/isolation_info.cc	413	IsolationInfo::Deserialize	missing needs net/base/isolation_info.proto messages, which chromium-proto does not have; also SiteForCookies::from_url
+net/base/isolation_info.cc	413	IsolationInfo::Create	IsolationInfo::create
+net/base/isolation_info.cc	413	IsolationInfo::DoNotUseCreatePartialFromNak	IsolationInfo::do_not_use_create_partial_from_nak
+net/base/isolation_info.cc	413	IsolationInfo::CreateIfConsistent	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	IsolationInfo::CreateForRedirect	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	IsolationInfo::GetNetworkIsolationPartition	IsolationInfo::get_network_isolation_partition
+net/base/isolation_info.cc	413	IsolationInfo::IsEqualForTesting	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports
+net/base/isolation_info.cc	413	IsolationInfo::Serialize	missing needs net/base/isolation_info.proto messages, which chromium-proto does not have
+net/base/isolation_info.cc	413	IsolationInfo::DebugString	missing needs SiteForCookies methods from net/cookies/site_for_cookies.cc, which no slice ports; Origin debug string
+net/base/isolation_info.cc	413	IsolationInfo::OriginRelationToFrameAncestorRelation	IsolationInfo::origin_relation_to_frame_ancestor_relation
+net/base/isolation_info.cc	413	IsolationInfo::ComputeNewFrameAncestorRelation	IsolationInfo::compute_new_frame_ancestor_relation
+net/base/isolation_info.cc	413	IsolationInfo::FrameAncestorRelationString	IsolationInfo::frame_ancestor_relation_string
+net/base/isolation_info.cc	413	IsolationInfo::IsolationInfo	IsolationInfo::new
+net/base/isolation_info.cc	413	IsolationInfo::Data::Data	IsolationInfo::new
+net/base/auth.h	42	(file)	AuthChallengeInfo AuthCredentials AuthState
+net/base/auth.h	42	AuthCredentials::username	AuthCredentials::username
+net/base/auth.h	42	AuthCredentials::password	AuthCredentials::password
+net/base/auth.cc	28	(file)	builtin defaults and copies
+net/base/auth.cc	28	AuthChallengeInfo::MatchesExceptPath	AuthChallengeInfo::matches_except_path
+net/base/auth.cc	28	AuthCredentials::AuthCredentials	AuthCredentials::new
+net/base/auth.cc	28	AuthCredentials::Set	AuthCredentials::set
+net/base/auth.cc	28	AuthCredentials::Equals	AuthCredentials::equals
+net/base/auth.cc	28	AuthCredentials::Empty	AuthCredentials::is_empty
+net/base/io_buffer.h	116	(file)	IOBuffer IOBufferWithSize VectorIOBuffer StringIOBuffer DrainableIOBuffer GrowableIOBuffer PickledIOBuffer WrappedIOBuffer
+net/base/io_buffer.h	116	IOBuffer::size	IOBuffer::size
+net/base/io_buffer.h	116	IOBuffer::data	IOBuffer::span
+net/base/io_buffer.h	116	IOBuffer::data	IOBuffer::span
+net/base/io_buffer.h	116	IOBuffer::bytes	IOBuffer::span
+net/base/io_buffer.h	116	IOBuffer::bytes	IOBuffer::span
+net/base/io_buffer.h	116	IOBuffer::span	IOBuffer::span
+net/base/io_buffer.h	116	IOBuffer::span	IOBufferWithSize::span_mut
+net/base/io_buffer.h	116	IOBuffer::first	IOBuffer::first
+net/base/io_buffer.h	116	IOBuffer::first	IOBuffer::first
+net/base/io_buffer.h	116	GrowableIOBuffer::capacity	GrowableIOBuffer::capacity
+net/base/io_buffer.h	116	GrowableIOBuffer::offset	GrowableIOBuffer::offset
+net/base/io_buffer.cc	132	(file)	builtin defaults and destructors; the owned buffers are in io_buffer.rs
+net/base/io_buffer.cc	132	IOBuffer::AssertValidBufferSize	assert_valid_buffer_size
+net/base/io_buffer.cc	132	IOBuffer::IOBuffer	builtin the trait has no constructor; each buffer is built directly
+net/base/io_buffer.cc	132	IOBuffer::IOBuffer	builtin the trait has no constructor; each buffer is built directly
+net/base/io_buffer.cc	132	IOBuffer::SetSpan	missing no raw span pointer exists here, since the span is the owned storage
+net/base/io_buffer.cc	132	IOBuffer::ClearSpan	missing no raw span pointer exists here, so there is nothing to clear
+net/base/io_buffer.cc	132	IOBufferWithSize::IOBufferWithSize	IOBufferWithSize::new
+net/base/io_buffer.cc	132	IOBufferWithSize::~IOBufferWithSize	builtin Drop
+net/base/io_buffer.cc	132	VectorIOBuffer::VectorIOBuffer	VectorIOBuffer::new
+net/base/io_buffer.cc	132	VectorIOBuffer::VectorIOBuffer	VectorIOBuffer::from_span
+net/base/io_buffer.cc	132	VectorIOBuffer::~VectorIOBuffer	builtin Drop
+net/base/io_buffer.cc	132	StringIOBuffer::StringIOBuffer	StringIOBuffer::new
+net/base/io_buffer.cc	132	StringIOBuffer::~StringIOBuffer	builtin Drop
+net/base/io_buffer.cc	132	DrainableIOBuffer::DrainableIOBuffer	DrainableIOBuffer::new
+net/base/io_buffer.cc	132	DrainableIOBuffer::DidConsume	DrainableIOBuffer::did_consume
+net/base/io_buffer.cc	132	DrainableIOBuffer::BytesRemaining	DrainableIOBuffer::bytes_remaining
+net/base/io_buffer.cc	132	DrainableIOBuffer::BytesConsumed	DrainableIOBuffer::bytes_consumed
+net/base/io_buffer.cc	132	DrainableIOBuffer::SetOffset	DrainableIOBuffer::set_offset
+net/base/io_buffer.cc	132	DrainableIOBuffer::~DrainableIOBuffer	builtin Drop
+net/base/io_buffer.cc	132	GrowableIOBuffer::SetCapacity	GrowableIOBuffer::set_capacity
+net/base/io_buffer.cc	132	GrowableIOBuffer::set_offset	GrowableIOBuffer::set_offset
+net/base/io_buffer.cc	132	GrowableIOBuffer::DidConsume	GrowableIOBuffer::did_consume
+net/base/io_buffer.cc	132	GrowableIOBuffer::RemainingCapacity	GrowableIOBuffer::remaining_capacity
+net/base/io_buffer.cc	132	GrowableIOBuffer::everything	GrowableIOBuffer::everything
+net/base/io_buffer.cc	132	GrowableIOBuffer::everything	GrowableIOBuffer::everything_mut
+net/base/io_buffer.cc	132	GrowableIOBuffer::span_before_offset	GrowableIOBuffer::span_before_offset
+net/base/io_buffer.cc	132	GrowableIOBuffer::span_before_offset	GrowableIOBuffer::span_before_offset
+net/base/io_buffer.cc	132	GrowableIOBuffer::~GrowableIOBuffer	builtin Drop
+net/base/io_buffer.cc	132	PickledIOBuffer::PickledIOBuffer	PickledIOBuffer::new
+net/base/io_buffer.cc	132	PickledIOBuffer::~PickledIOBuffer	builtin Drop
+net/base/io_buffer.cc	132	WrappedIOBuffer::WrappedIOBuffer	WrappedIOBuffer::new
+net/base/io_buffer.cc	132	WrappedIOBuffer::WrappedIOBuffer	WrappedIOBuffer::new
+net/base/load_timing_internal_info.h	67	(file)	re-exported from chromium-mojom: LoadTimingInternalInfo QuicConnectionReuseDetails and the enums
+net/base/load_timing_internal_info.cc	15	(file)	builtin defaults and PartialEq, derived in chromium-mojom
+net/base/trace_constants.h	9	(file)	net_tracing_category
+net/base/trace_constants.h	9	NetTracingCategory	net_tracing_category
+net/base/scheme_host_port_matcher_result.h	10	(file)	SchemeHostPortMatcherResult
+net/base/scheme_host_port_matcher_rule.h	92	(file)	missing the four rule classes and FromUntrimmedRawString are in scheme_host_port_matcher_rule.cc, which no slice ports
+net/base/scheme_host_port_matcher_rule.h	92	SchemeHostPortMatcherRule::Evaluate	SchemeHostPortMatcherRule::evaluate
+net/base/scheme_host_port_matcher_rule.h	92	SchemeHostPortMatcherRule::ToString	SchemeHostPortMatcherRule::to_string
+net/base/scheme_host_port_matcher.h	34	(file)	SchemeHostPortMatcher PRINT_RULE_LIST_DELIMITER PARSE_RULE_LIST_DELIMITER_LIST
+net/base/scheme_host_port_matcher.h	34	SchemeHostPortMatcher::rules	SchemeHostPortMatcher::rules
+net/base/scheme_host_port_matcher.cc	73	(file)	builtin defaults and moves
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::FromRawString	SchemeHostPortMatcher::from_raw_string
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::AddAsFirstRule	SchemeHostPortMatcher::add_as_first_rule
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::AddAsLastRule	SchemeHostPortMatcher::add_as_last_rule
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::ReplaceRule	SchemeHostPortMatcher::replace_rule
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::Includes	SchemeHostPortMatcher::includes
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::Evaluate	SchemeHostPortMatcher::evaluate
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::ToString	SchemeHostPortMatcher::fmt
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::Clear	SchemeHostPortMatcher::clear
+net/base/scheme_host_port_matcher.cc	73	SchemeHostPortMatcher::EstimateMemoryUsage	missing tracing only, left out
+net/base/upload_progress.h	17	(file)	UploadProgress
+net/base/upload_progress.h	17	UploadProgress::UploadProgress	UploadProgress::new
+net/base/upload_progress.h	17	UploadProgress::UploadProgress	UploadProgress::from_position_and_size
+net/base/upload_progress.h	17	UploadProgress::size	UploadProgress::size
+net/base/upload_progress.h	17	UploadProgress::position	UploadProgress::position
+net/base/upload_data_stream.h	54	(file)	UploadDataStreamState UploadDataStreamInternal UploadDataStream
+net/base/upload_data_stream.h	54	UploadDataStream::size	UploadDataStreamState::size
+net/base/upload_data_stream.h	54	UploadDataStream::position	UploadDataStreamState::position
+net/base/upload_data_stream.h	54	UploadDataStream::identifier	UploadDataStreamState::identifier
+net/base/upload_data_stream.h	54	UploadDataStream::is_chunked	UploadDataStreamState::is_chunked
+net/base/upload_data_stream.h	54	UploadDataStream::has_null_source	UploadDataStreamState::has_null_source
+net/base/upload_data_stream.h	54	UploadDataStream::InitInternal	UploadDataStreamInternal::init_internal
+net/base/upload_data_stream.h	54	UploadDataStream::ReadInternal	UploadDataStreamInternal::read_internal
+net/base/upload_data_stream.h	54	UploadDataStream::ResetInternal	UploadDataStreamInternal::reset_internal
+net/base/upload_data_stream.cc	155	(file)	UploadDataStreamState UploadDataStream
+net/base/upload_data_stream.cc	155	NetLogInitEndInfoParams	net_log_init_end_info_params
+net/base/upload_data_stream.cc	155	CreateReadInfoParams	net_log_read_info_params
+net/base/upload_data_stream.cc	155	UploadDataStream::UploadDataStream	UploadDataStreamState::new
+net/base/upload_data_stream.cc	155	UploadDataStream::UploadDataStream	UploadDataStreamState::with_null_source
+net/base/upload_data_stream.cc	155	UploadDataStream::Init	UploadDataStream::init
+net/base/upload_data_stream.cc	155	UploadDataStream::Read	UploadDataStream::read
+net/base/upload_data_stream.cc	155	UploadDataStream::IsEOF	UploadDataStream::is_eof
+net/base/upload_data_stream.cc	155	UploadDataStream::Reset	UploadDataStream::reset
+net/base/upload_data_stream.cc	155	UploadDataStream::SetSize	UploadDataStreamState::set_size
+net/base/upload_data_stream.cc	155	UploadDataStream::SetIsFinalChunk	UploadDataStreamState::set_is_final_chunk
+net/base/upload_data_stream.cc	155	UploadDataStream::IsInMemory	UploadDataStreamInternal::is_in_memory
+net/base/upload_data_stream.cc	155	UploadDataStream::GetElementReaders	missing returns UploadElementReader, which is in no slice
+net/base/upload_data_stream.cc	155	UploadDataStream::OnInitCompleted	UploadDataStreamState::on_init_completed
+net/base/upload_data_stream.cc	155	UploadDataStream::OnReadCompleted	UploadDataStreamState::on_read_completed
+net/base/upload_data_stream.cc	155	UploadDataStream::GetUploadProgress	UploadDataStream::get_upload_progress
+net/base/upload_data_stream.cc	155	UploadDataStream::AllowHTTP1	UploadDataStreamInternal::allow_http1
+net/base/http_user_agent_settings.h	16	(file)	HttpUserAgentSettings
+net/base/http_user_agent_settings.h	16	HttpUserAgentSettings::GetAcceptLanguage	HttpUserAgentSettings::get_accept_language
+net/base/http_user_agent_settings.h	16	HttpUserAgentSettings::GetUserAgent	HttpUserAgentSettings::get_user_agent
+net/base/address_list.h	68	(file)	AddressList AddrInfo
+net/base/address_list.h	68	AddressList::dns_aliases	AddressList::dns_aliases
+net/base/address_list.h	68	AddressList::size	AddressList::size
+net/base/address_list.h	68	AddressList::empty	AddressList::is_empty
+net/base/address_list.h	68	AddressList::clear	AddressList::clear
+net/base/address_list.h	68	AddressList::reserve	AddressList::reserve
+net/base/address_list.h	68	AddressList::capacity	AddressList::capacity
+net/base/address_list.h	68	AddressList::operator[]	AddressList::get
+net/base/address_list.h	68	AddressList::operator[]	AddressList::get
+net/base/address_list.h	68	AddressList::front	AddressList::front
+net/base/address_list.h	68	AddressList::front	AddressList::front
+net/base/address_list.h	68	AddressList::back	AddressList::back
+net/base/address_list.h	68	AddressList::back	AddressList::back
+net/base/address_list.h	68	AddressList::push_back	AddressList::push_back
+net/base/address_list.h	68	AddressList::insert	AddressList::insert
+net/base/address_list.h	68	AddressList::begin	builtin IntoIterator for &AddressList
+net/base/address_list.h	68	AddressList::begin	builtin IntoIterator for &AddressList
+net/base/address_list.h	68	AddressList::end	builtin IntoIterator for &AddressList
+net/base/address_list.h	68	AddressList::end	builtin IntoIterator for &AddressList
+net/base/address_list.h	68	AddressList::endpoints	AddressList::endpoints
+net/base/address_list.h	68	AddressList::endpoints	AddressList::endpoints_mut
+net/base/address_list.cc	113	(file)	builtin defaults and copies; AddrInfo is the addrinfo input
+net/base/address_list.cc	113	AddressList::AddressList	AddressList::new
+net/base/address_list.cc	113	AddressList::AddressList	AddressList::from_endpoint
+net/base/address_list.cc	113	AddressList::AddressList	AddressList::from_endpoints
+net/base/address_list.cc	113	AddressList::CreateFromIPAddress	AddressList::create_from_ip_address
+net/base/address_list.cc	113	AddressList::CreateFromIPAddressList	AddressList::create_from_ip_address_list
+net/base/address_list.cc	113	AddressList::CreateFromAddrinfo	AddressList::create_from_addrinfo
+net/base/address_list.cc	113	AddressList::CopyWithPort	AddressList::copy_with_port
+net/base/address_list.cc	113	AddressList::SetDefaultCanonicalName	AddressList::set_default_canonical_name
+net/base/address_list.cc	113	AddressList::SetDnsAliases	AddressList::set_dns_aliases
+net/base/address_list.cc	113	AddressList::AppendDnsAliases	AddressList::append_dns_aliases
+net/base/address_list.cc	113	AddressList::NetLogParams	AddressList::net_log_params
+net/base/address_list.cc	113	AddressList::Deduplicate	AddressList::deduplicate
+net/base/cache_type.h	24	(file)	CacheType BackendType
+net/base/ech_mode.h	10	(file)	EchMode

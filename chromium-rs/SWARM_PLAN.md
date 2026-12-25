@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished and stage 1 is next.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done, and [its result is too low](#stage-1-batch-1).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -113,6 +113,71 @@ All five exist. The interfaces in item 3 cover only what stage 1 needs. A trial 
 | `ui-gfx-s1` | Shared code | 89% after a repair (63% before) | Accepted before the repair; second review in stage 1 |
 | `chromeos-ash-components-string-matching-1` | Uses another ported crate | 100% | Rejected, then accepted by a second reviewer |
 
+### Stage 1, batch 1
+
+The first 30 of 60 slices are done. They used 30 porters, 16 reviewers and 11.6 million tokens (252,000 per agent). **The result is too low: stage 1 can no longer meet its condition without repairs.**
+
+| | Lines | Share |
+|---|---:|---:|
+| Handled in batch 1 | 57,628 | 100% |
+| Fully ported | 36,923 | 64.1% |
+| Fully ported and accepted, which is what counts | 33,121 | 57.5% |
+| Not counted, only lack code for other systems | 3,838 | 6.7% |
+
+Stage 1 is judged on the 96,723 lines of the 300 most-used headers:
+
+| Those lines | Lines | Share |
+|---|---:|---:|
+| Count already | 26,582 | 27.5% |
+| Ported, but in a slice that was not accepted | 2,768 | 2.9% |
+| Only lack code for other systems | 3,342 | 3.5% |
+| Have missing functions | 14,096 | 14.6% |
+| In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% |
+| In batch 2, not started | 44,892 | 46.4% |
+
+If all of batch 2 counted and the unaccepted slices were repaired, the result would be 76.8%. The condition is 80%.
+
+The main causes:
+
+- **Needed files are in no slice.** The slices hold the most-used headers with their own `.cc` files, but not everything those need. For example, the URL parser (`url/third_party/mozilla/url_parse.cc`) is missing, so tests that need a parsed URL cannot run in the `net` slices.
+- **Library interfaces are missing**, such as the Vulkan driver, SQL, Skia's rounded rectangles and `base::Pickle`.
+- **One small function excludes a large file.** `color_space.cc` (1,116 lines) has 6 of 58 functions missing.
+
+Some accepted slices have few or no tests: the C++ tests of `dbus-s3` need a running D-Bus service, and its port has none.
+
+| Slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `ash-constants-s1` | 2,970 | 100% | Accepted |
+| `ash-constants-s2` | 1,518 | 100% | Accepted |
+| `components-lens-s1` | 2,035 | 90% | Accepted |
+| `components-viz-s1` | 1,601 | 100% | Accepted |
+| `chromeos-components-s1` | 1,606 | 46% | Accepted, **blocked** |
+| `dbus-s1` | 1,982 | 66% | Accepted |
+| `dbus-s2` | 1,836 | 100% | Accepted |
+| `chromeos-dbus-s1` | 1,676 | 2% | Accepted, **blocked** |
+| `dbus-s3` | 1,408 | 100% | Accepted |
+| `url-s2` | 2,040 | 67% | Accepted |
+| `url-s3` | 2,039 | 87% | Accepted |
+| `net-base-s1` | 2,043 | 57% | Rejected |
+| `net-log-s1` | 1,660 | 100% | Accepted |
+| `net-base-s2` | 2,048 | 87% | Accepted |
+| `google-apis-gaia-s1` | 1,988 | 16% | Accepted, **blocked** |
+| `net-base-s3` | 2,046 | 100% | Accepted |
+| `net-extras-s1` | 1,878 | 33% | Accepted, **blocked** |
+| `net-base-s4` | 2,048 | 58% | Accepted |
+| `ui-gfx-s2` | 2,050 | 55% | Accepted |
+| `ui-gfx-s3` | 2,046 | 39% | Rejected, **blocked** |
+| `ui-color-s1` | 1,268 | 100% | Accepted |
+| `ui-base-s1` | 1,932 | 69% | Accepted |
+| `ui-gfx-s5` | 1,864 | 29% | Accepted, **blocked** |
+| `ui-gfx-s4` | 2,022 | 82% | Review not finished |
+| `ui-gl-s1` | 2,020 | 59% | Accepted |
+| `gpu-vulkan-s1` | 2,001 | 9% | Rejected, **blocked** |
+| `net-proxy-resolution-s1` | 1,973 | 58% | Accepted |
+| `net-base-s5` | 2,018 | 53% | Accepted |
+| `net-socket-s1` | 2,036 | 26% | Accepted, **blocked** |
+| `components-prefs-s1` | 1,976 | 47% | Accepted, **blocked** |
+
 ## 5. Rules for each slice
 
 1. A slice starts only when everything it needs is ported, generated or has an agreed interface. Files that include each other go in the same slice, or share an interface.
@@ -159,5 +224,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
-2. Before stage 3: is there a route to retiring the C++, upstream or in a fork?
+1. Now: repair batch 1 before batch 2, or stop?
+2. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
+3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

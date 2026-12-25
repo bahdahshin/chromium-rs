@@ -1,0 +1,213 @@
+# C++ file	lines	function	in Rust
+url/url_canon_stdstring.h	22	(file)	struct StdStringCanonOutput in url_canon_stdstring.rs
+url/url_canon_stdstring.cc	19	(file)	struct StdStringCanonOutput in url_canon_stdstring.rs
+url/url_canon_stdstring.cc	19	StdStringCanonOutput::StdStringCanonOutput	StdStringCanonOutput::new
+url/url_canon_stdstring.cc	19	StdStringCanonOutput::~StdStringCanonOutput	builtin Drop
+url/url_canon_stdstring.cc	19	StdStringCanonOutput::Complete	StdStringCanonOutput::complete
+url/url_canon_stdstring.cc	19	StdStringCanonOutput::Resize	StdStringCanonOutput::resize
+url/url_canon_internal.h	313	(file)	SharedCharTypes as CHAR_* constants, kSharedCharTypeTable as SHARED_CHAR_TYPE_TABLE, kCharToHexLookup, kMinimumLengthForSIMD, kUnicodeReplacementCharacter and the traits in url_canon_internal.rs
+url/url_canon_internal.h	313	IsCharOfType	is_char_of_type
+url/url_canon_internal.h	313	IsQueryChar	is_query_char
+url/url_canon_internal.h	313	IsIPv4Char	is_ipv4_char
+url/url_canon_internal.h	313	IsHexChar	is_hex_char
+url/url_canon_internal.h	313	IsComponentChar	is_component_char
+url/url_canon_internal.h	313	HexCharToValue	hex_char_to_value
+url/url_canon_internal.h	313	IsDot	is_dot
+url/url_canon_internal.h	313	AppendEscapedChar	append_escaped_char
+url/url_canon_internal.h	313	DoAppendUtf8	do_append_utf8
+url/url_canon_internal.h	313	AppendCharToOutput	append_char_to_output
+url/url_canon_internal.h	313	AppendUtf8Value	append_utf8_value
+url/url_canon_internal.h	313	AppendUtf8EscapedValue	append_utf8_escaped_value
+url/url_canon_internal.h	313	AppendUtf16Value	append_utf16_value
+url/url_canon_internal.h	313	AppendUtf8EscapedChar	append_utf8_escaped_char
+url/url_canon_internal.h	313	AppendUtf8EscapedChar	append_utf8_escaped_char
+url/url_canon_internal.h	313	IsInC0ControlPercentEncodeSet	is_in_c0_control_percent_encode_set
+url/url_canon_internal.h	313	Is8BitChar	is_8bit_char
+url/url_canon_internal.h	313	Is8BitChar	is_8bit_char
+url/url_canon_internal.h	313	DecodeEscaped	decode_escaped
+url/url_canon_internal.h	313	StringToUint64WithBase	string_to_uint64_with_base
+url/url_canon_internal.cc	250	(file)	helpers in url_canon_internal.rs; the SIMD scan is FindInitialQuerySafeString, scalar here; kCharToHexLookup in CHAR_TO_HEX_LOOKUP
+url/url_canon_internal.cc	250	FindInitialQuerySafeString	find_initial_query_safe_string
+url/url_canon_internal.cc	250	DoAppendStringOfType	do_append_string_of_type
+url/url_canon_internal.cc	250	DoAppendInvalidNarrowString	do_append_invalid_narrow_string
+url/url_canon_internal.cc	250	DoOverrideComponent	do_override_component
+url/url_canon_internal.cc	250	PrepareUtf16OverrideComponent	prepare_utf16_override_component
+url/url_canon_internal.cc	250	AppendStringOfType	append_string_of_type_narrow
+url/url_canon_internal.cc	250	AppendStringOfType	append_string_of_type_wide
+url/url_canon_internal.cc	250	ReadUtfCharLossy	read_utf_char_lossy
+url/url_canon_internal.cc	250	ReadUtfCharLossy	read_utf_char_lossy
+url/url_canon_internal.cc	250	AppendInvalidNarrowString	append_invalid_narrow_string
+url/url_canon_internal.cc	250	AppendInvalidNarrowString	append_invalid_narrow_string_wide
+url/url_canon_internal.cc	250	ConvertUtf16ToUtf8	convert_utf16_to_utf8
+url/url_canon_internal.cc	250	ConvertUtf8ToUtf16	convert_utf8_to_utf16
+url/url_canon_internal.cc	250	SetupOverrideComponents	setup_override_components
+url/url_canon_internal.cc	250	SetupUtf16OverrideComponents	setup_utf16_override_components
+url/url_util.h	155	(file)	ScopedSchemeRegistryForTests re-exported from url-4; OPAQUE constants in url_util.rs; the Android hack and encoder helpers are in url_util.rs
+url/url_util.h	155	UrlEscapeDecoder::UrlEscapeDecoder	UrlEscapeDecoder::new
+url/url_util.h	155	UrlEscapeDecoder::view	UrlEscapeDecoder::view
+url/url_util.h	155	UriComponentEncoder::UriComponentEncoder	UriComponentEncoder::new
+url/url_util.h	155	UriComponentEncoder::view	UriComponentEncoder::view
+url/url_util.cc	673	(file)	scheme registry lives in url-4 scheme_registry.rs; opaque schemes in OPAQUE_NON_SPECIAL_SCHEMES; parser calls go through UrlFunctions
+url/url_util.cc	673	GetSchemeRegistryWithoutLocking	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	GetSchemeRegistry	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	DoCompareSchemeComponent	do_compare_scheme_component
+url/url_util.cc	673	DoIsInSchemes	do_is_standard
+url/url_util.cc	673	DoIsStandard	do_is_standard
+url/url_util.cc	673	DoIsOpaqueNonSpecial	do_is_opaque_non_special
+url/url_util.cc	673	DoFindAndCompareScheme	find_and_compare_scheme
+url/url_util.cc	673	DoCanonicalize	do_canonicalize
+url/url_util.cc	673	DoResolveRelative	do_resolve_relative
+url/url_util.cc	673	DoReplaceComponents	do_replace_components
+url/url_util.cc	673	DoSchemeModificationPreamble	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	DoAddSchemeWithHandler	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	DoAddScheme	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	DoAddSchemeWithType	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	ClearSchemesForTests	clear_schemes_for_tests
+url/url_util.cc	673	ScopedSchemeRegistryInternal::ScopedSchemeRegistryInternal	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	ScopedSchemeRegistryInternal::~ScopedSchemeRegistryInternal	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	ScopedSchemeRegistryForTests::ScopedSchemeRegistryForTests	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	EnableNonStandardSchemesForAndroidWebView	enable_non_standard_schemes_for_android_web_view
+url/url_util.cc	673	AllowNonStandardSchemesForAndroidWebView	allow_non_standard_schemes_for_android_web_view
+url/url_util.cc	673	AddStandardScheme	add_standard_scheme
+url/url_util.cc	673	GetStandardSchemes	get_standard_schemes
+url/url_util.cc	673	AddReferrerScheme	add_referrer_scheme
+url/url_util.cc	673	AddSecureScheme	add_secure_scheme
+url/url_util.cc	673	GetSecureSchemes	get_secure_schemes
+url/url_util.cc	673	AddLocalScheme	add_local_scheme
+url/url_util.cc	673	GetLocalSchemes	get_local_schemes
+url/url_util.cc	673	AddNoAccessScheme	add_no_access_scheme
+url/url_util.cc	673	GetNoAccessSchemes	get_no_access_schemes
+url/url_util.cc	673	AddCorsEnabledScheme	add_cors_enabled_scheme
+url/url_util.cc	673	GetCorsEnabledSchemes	get_cors_enabled_schemes
+url/url_util.cc	673	AddWebStorageScheme	add_web_storage_scheme
+url/url_util.cc	673	GetWebStorageSchemes	get_web_storage_schemes
+url/url_util.cc	673	AddCSPBypassingScheme	add_csp_bypassing_scheme
+url/url_util.cc	673	GetCSPBypassingSchemes	get_csp_bypassing_schemes
+url/url_util.cc	673	AddEmptyDocumentScheme	add_empty_document_scheme
+url/url_util.cc	673	GetEmptyDocumentSchemes	get_empty_document_schemes
+url/url_util.cc	673	AddPredefinedHandlerScheme	add_predefined_handler_scheme
+url/url_util.cc	673	GetPredefinedHandlerSchemes	get_predefined_handler_schemes
+url/url_util.cc	673	LockSchemeRegistries	lock_scheme_registries
+url/url_util.cc	673	IsStandard	is_standard
+url/url_util.cc	673	IsStandardScheme	is_standard_scheme
+url/url_util.cc	673	GetStandardSchemeType	get_standard_scheme_type
+url/url_util.cc	673	GetStandardSchemeType	get_standard_scheme_type
+url/url_util.cc	673	IsStandard	is_standard
+url/url_util.cc	673	IsReferrerScheme	is_referrer_scheme
+url/url_util.cc	673	FindAndCompareScheme	find_and_compare_scheme
+url/url_util.cc	673	FindAndCompareScheme	find_and_compare_scheme
+url/url_util.cc	673	DomainIs	domain_is
+url/url_util.cc	673	HostIsIPAddress	host_is_ip_address
+url/url_util.cc	673	Canonicalize	canonicalize
+url/url_util.cc	673	Canonicalize	canonicalize
+url/url_util.cc	673	ResolveRelative	resolve_relative
+url/url_util.cc	673	ResolveRelative	resolve_relative
+url/url_util.cc	673	ReplaceComponents	replace_components
+url/url_util.cc	673	ReplaceComponents	replace_components
+url/url_util.cc	673	DecodeUrlEscapeSequences	decode_url_escape_sequences
+url/url_util.cc	673	DecodeUrlEscapeSequences	decode_url_escape_sequences_to_string
+url/url_util.cc	673	EncodeUriComponent	encode_uri_component
+url/url_util.cc	673	EncodeUriComponent	encode_uri_component_to_string
+url/url_util.cc	673	IsUriComponentChar	is_uri_component_char_byte
+url/url_util.cc	673	CompareSchemeComponent	compare_scheme_component
+url/url_util.cc	673	CompareSchemeComponent	compare_scheme_component
+url/url_util.cc	673	HasInvalidUrlEscapeSequences	has_invalid_url_escape_sequences
+url/url_util.cc	673	IsAndroidWebViewHackEnabledScheme	is_android_web_view_hack_enabled_scheme
+url/gurl.h	171	(file)	GURL struct in gurl.rs; ComponentString and ComponentStringView are crate-private helpers
+url/gurl.h	171	GURL::is_valid	is_valid
+url/gurl.h	171	GURL::is_empty	is_empty
+url/gurl.h	171	GURL::possibly_invalid_spec	possibly_invalid_spec
+url/gurl.h	171	GURL::parsed_for_possibly_invalid_spec	parsed_for_possibly_invalid_spec
+url/gurl.h	171	GURL::operator<=>	builtin Ord
+url/gurl.h	171	GURL::SchemeIsFile	scheme_is_file
+url/gurl.h	171	GURL::SchemeIsFileSystem	scheme_is_file_system
+url/gurl.h	171	GURL::SchemeIsBlob	scheme_is_blob
+url/gurl.h	171	GURL::has_scheme	has_scheme
+url/gurl.h	171	GURL::GetScheme	get_scheme
+url/gurl.h	171	GURL::scheme	scheme
+url/gurl.h	171	GURL::has_username	has_username
+url/gurl.h	171	GURL::GetUsername	get_username
+url/gurl.h	171	GURL::username	username
+url/gurl.h	171	GURL::has_password	has_password
+url/gurl.h	171	GURL::GetPassword	get_password
+url/gurl.h	171	GURL::password	password
+url/gurl.h	171	GURL::has_host	has_host
+url/gurl.h	171	GURL::GetHost	get_host
+url/gurl.h	171	GURL::host	host
+url/gurl.h	171	GURL::has_port	has_port
+url/gurl.h	171	GURL::GetPort	get_port
+url/gurl.h	171	GURL::port	port
+url/gurl.h	171	GURL::has_path	has_path
+url/gurl.h	171	GURL::GetPath	get_path
+url/gurl.h	171	GURL::path	path
+url/gurl.h	171	GURL::has_query	has_query
+url/gurl.h	171	GURL::GetQuery	get_query
+url/gurl.h	171	GURL::query	query
+url/gurl.h	171	GURL::has_ref	has_ref
+url/gurl.h	171	GURL::GetRef	get_ref
+url/gurl.h	171	GURL::ref	r#ref
+url/gurl.h	171	GURL::inner_url	inner_url
+url/gurl.h	171	GURL::AbslHashValue	builtin Hash
+url/gurl.h	171	GURL::ComponentString	component_string
+url/gurl.h	171	GURL::ComponentStringView	component_string_view
+url/gurl.cc	401	(file)	GURL methods in gurl.rs; the DCHECK-only consistency check in InitializeFromCanonicalSpec is left out
+url/gurl.cc	401	GURL::GURL	builtin Default
+url/gurl.cc	401	GURL::GURL	builtin Clone
+url/gurl.cc	401	GURL::GURL	builtin Clone
+url/gurl.cc	401	GURL::GURL	from_bytes
+url/gurl.cc	401	GURL::GURL	from_utf16
+url/gurl.cc	401	GURL::GURL	from_bytes_retain_trailing_path_whitespace
+url/gurl.cc	401	GURL::GURL	from_canonical
+url/gurl.cc	401	GURL::GURL	from_canonical
+url/gurl.cc	401	GURL::InitCanonical	init_canonical
+url/gurl.cc	401	GURL::InitializeFromCanonicalSpec	initialize_from_canonical_spec
+url/gurl.cc	401	GURL::operator=	builtin Clone
+url/gurl.cc	401	GURL::operator=	builtin Clone
+url/gurl.cc	401	GURL::spec	spec
+url/gurl.cc	401	GURL::Resolve	resolve
+url/gurl.cc	401	GURL::Resolve	resolve
+url/gurl.cc	401	GURL::ReplaceComponents	replace_components
+url/gurl.cc	401	GURL::ReplaceComponents	replace_components
+url/gurl.cc	401	GURL::ProcessFileSystemURLAfterReplaceComponents	process_file_system_url_after_replace_components
+url/gurl.cc	401	GURL::DeprecatedGetOriginAsURL	deprecated_get_origin_as_url
+url/gurl.cc	401	GURL::GetAsReferrer	get_as_referrer
+url/gurl.cc	401	GURL::GetWithEmptyPath	get_with_empty_path
+url/gurl.cc	401	GURL::GetWithoutFilename	get_without_filename
+url/gurl.cc	401	GURL::GetWithoutRef	get_without_ref
+url/gurl.cc	401	GURL::IsStandard	is_standard
+url/gurl.cc	401	GURL::IsAboutBlank	is_about_blank
+url/gurl.cc	401	GURL::IsAboutSrcdoc	is_about_srcdoc
+url/gurl.cc	401	GURL::SchemeIs	scheme_is
+url/gurl.cc	401	GURL::SchemeIsHTTPOrHTTPS	scheme_is_http_or_https
+url/gurl.cc	401	GURL::SchemeIsHTTPOrHTTPSInternal	scheme_is_http_or_https_internal
+url/gurl.cc	401	GURL::SchemeIsWSOrWSS	scheme_is_ws_or_wss
+url/gurl.cc	401	GURL::SchemeIsCryptographic	scheme_is_cryptographic
+url/gurl.cc	401	GURL::SchemeIsCryptographic	scheme_is_cryptographic_str
+url/gurl.cc	401	GURL::SchemeIsLocal	scheme_is_local
+url/gurl.cc	401	GURL::IntPort	int_port
+url/gurl.cc	401	GURL::EffectiveIntPort	effective_int_port
+url/gurl.cc	401	GURL::ExtractFileName	extract_file_name
+url/gurl.cc	401	GURL::PathForRequestPiece	path_for_request_piece
+url/gurl.cc	401	GURL::PathForRequest	path_for_request
+url/gurl.cc	401	GURL::HostNoBrackets	host_no_brackets
+url/gurl.cc	401	GURL::HostNoBracketsPiece	host_no_brackets_piece
+url/gurl.cc	401	GURL::GetContent	get_content
+url/gurl.cc	401	GURL::GetContentPiece	get_content_piece
+url/gurl.cc	401	GURL::HostIsIPAddress	host_is_ip_address
+url/gurl.cc	401	GURL::EmptyGURL	empty_gurl
+url/gurl.cc	401	GURL::DomainIs	domain_is
+url/gurl.cc	401	GURL::EqualsIgnoringRef	equals_ignoring_ref
+url/gurl.cc	401	GURL::Swap	swap
+url/gurl.cc	401	GURL::EstimateMemoryUsage	estimate_memory_usage
+url/gurl.cc	401	GURL::IsAboutUrl	is_about_url
+url/gurl.cc	401	GURL::IsAboutPath	is_about_path
+url/gurl.cc	401	GURL::ParsedSpecView	parsed_spec_view
+url/gurl.cc	401	GURL::WriteIntoTrace	write_into_trace
+url/gurl.cc	401	operator<<	builtin Display
+url/gurl.cc	401	operator==	builtin PartialEq
+url/gurl.cc	401	operator==	builtin PartialEq
+url/gurl_debug.h	20	(file)	DEBUG_ALIAS_FOR_GURL is not ported: it only keeps a value in a crash dump
+url/gurl_debug.cc	10	(file)	ScopedUrlCrashKey in gurl_debug.rs
+url/gurl_debug.cc	10	ScopedUrlCrashKey::ScopedUrlCrashKey	ScopedUrlCrashKey::new
+ipc/ipc_listener.cc	6	(file)	ListenerDebugString trait in ipc_listener.rs
+ipc/ipc_listener.cc	6	Listener::ToDebugString	to_debug_string

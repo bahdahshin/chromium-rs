@@ -1,0 +1,198 @@
+# C++ file	lines	function	in Rust
+net/proxy_resolution/proxy_host_matching_rules.h	41	(file)	module: types and constants
+net/proxy_resolution/proxy_host_matching_rules.h	41	ProxyHostMatchingRules::rules	ProxyHostMatchingRules::rules
+net/proxy_resolution/proxy_retry_info.h	14	(file)	module: ProxyRetryInfo and ProxyRetryInfoMap
+net/proxy_resolution/proxy_list.h	50	(file)	module: ProxyListNetLog trait and ProxyList
+net/proxy_resolution/proxy_config.h	164	(file)	module: ProxyRules, ProxyOverrideRule, DynamicRoutingRule and ProxyConfig
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::ProxyRules::empty	ProxyRules::empty
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::ProxyRules::CreateForTesting	ProxyRules::create_for_testing
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::proxy_override_rules	ProxyConfig::proxy_override_rules
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_proxy_override_rules	ProxyConfig::set_proxy_override_rules
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::dynamic_routing_config	ProxyConfig::dynamic_routing_config
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_dynamic_routing_config	ProxyConfig::set_dynamic_routing_config
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::proxy_rules	ProxyConfig::proxy_rules
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::proxy_rules	ProxyConfig::proxy_rules_mut
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_pac_url	ProxyConfig::set_pac_url
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::pac_url	ProxyConfig::pac_url
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_pac_mandatory	ProxyConfig::set_pac_mandatory
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::pac_mandatory	ProxyConfig::pac_mandatory
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::has_pac_url	ProxyConfig::has_pac_url
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_auto_detect	ProxyConfig::set_auto_detect
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::auto_detect	ProxyConfig::auto_detect
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::set_from_system	ProxyConfig::set_from_system
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::from_system	ProxyConfig::from_system
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::CreateDirect	ProxyConfig::create_direct
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::CreateAutoDetect	ProxyConfig::create_auto_detect
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::CreateFromCustomPacURL	ProxyConfig::create_from_custom_pac_url
+net/proxy_resolution/proxy_config.h	164	ProxyConfig::CreateForTesting	ProxyConfig::create_for_testing
+net/proxy_resolution/proxy_config.cc	353	(file)	module: ProxyConfig value and its helpers
+net/proxy_resolution/proxy_config.cc	353	AddProxyListToValue	add_proxy_list_to_value
+net/proxy_resolution/proxy_config.cc	353	AddProxyURIListToProxyList	add_proxy_uri_list_to_proxy_list
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::Apply	ProxyRules::apply
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::ParseFromString	ProxyRules::parse_from_string
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::MapUrlSchemeToProxyList	ProxyRules::map_url_scheme_to_proxy_list
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::Equals	ProxyRules::equals
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::MapUrlSchemeToProxyListNoFallback	ProxyRules::map_url_scheme_to_proxy_list_no_fallback
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyRules::GetProxyListForWebSocketScheme	ProxyRules::get_proxy_list_for_websocket_scheme
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyOverrideRule::operator==	builtin PartialEq
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyOverrideRule::ToDict	ProxyOverrideRule::to_dict
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyOverrideRule::MatchesDestination	ProxyOverrideRule::matches_destination
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ProxyOverrideRule::DnsProbeCondition::ToDict	DnsProbeCondition::to_dict
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::Equals	ProxyConfig::equals
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::EqualsIgnoringDynamicRouting	ProxyConfig::equals_ignoring_dynamic_routing
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::HasAutomaticSettings	ProxyConfig::has_automatic_settings
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ClearAutomaticSettings	ProxyConfig::clear_automatic_settings
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::ToValue	ProxyConfig::to_value
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::DynamicRoutingRule::operator==	builtin PartialEq
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::DynamicRoutingRule::ToDict	DynamicRoutingRule::to_dict
+net/proxy_resolution/proxy_config.cc	353	ProxyConfig::DynamicRoutingRule::MatchesDestination	DynamicRoutingRule::matches_destination
+net/proxy_resolution/proxy_info.h	94	(file)	module: ProxyInfo
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::is_direct	ProxyInfo::is_direct
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::is_direct_only	ProxyInfo::is_direct_only
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::AnyProxyInChain	ProxyInfo::any_proxy_in_chain
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::is_empty	ProxyInfo::is_empty
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::did_bypass_proxy	ProxyInfo::did_bypass_proxy
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::proxy_chain	ProxyInfo::proxy_chain
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::proxy_list	ProxyInfo::proxy_list
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::set_proxy_resolve_start_time	ProxyInfo::set_proxy_resolve_start_time
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::proxy_resolve_start_time	ProxyInfo::proxy_resolve_start_time
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::set_proxy_resolve_end_time	ProxyInfo::set_proxy_resolve_end_time
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::proxy_resolve_end_time	ProxyInfo::proxy_resolve_end_time
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::set_traffic_annotation	ProxyInfo::set_traffic_annotation
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::traffic_annotation	ProxyInfo::traffic_annotation
+net/proxy_resolution/proxy_info.h	94	ProxyInfo::proxy_retry_info	ProxyInfo::proxy_retry_info
+net/proxy_resolution/proxy_info.cc	84	(file)	module: ProxyInfo
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::Direct	ProxyInfo::direct
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::Use	ProxyInfo::use_info
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UseDirect	ProxyInfo::use_direct
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UseDirectWithBypassedProxy	ProxyInfo::use_direct_with_bypassed_proxy
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UseNamedProxy	ProxyInfo::use_named_proxy
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UseProxyChain	ProxyInfo::use_proxy_chain
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UsePacString	ProxyInfo::use_pac_string
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::UseProxyList	ProxyInfo::use_proxy_list
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::OverrideProxyList	ProxyInfo::override_proxy_list
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::ContainsMultiProxyChain	ProxyInfo::contains_multi_proxy_chain
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::ToPacString	ProxyInfo::to_pac_string
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::ToDebugString	ProxyInfo::to_debug_string
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::Fallback	ProxyInfo::fallback
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::DeprioritizeBadProxyChains	ProxyInfo::deprioritize_bad_proxy_chains
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::RemoveProxiesWithoutScheme	ProxyInfo::remove_proxies_without_scheme
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::Reset	ProxyInfo::reset
+net/proxy_resolution/proxy_info.cc	84	ProxyInfo::AllChainProxiesAreHttps	ProxyInfo::all_chain_proxies_are_https
+net/proxy_resolution/pac_retry_throttler.h	32	(file)	module: PacRetryThrottler and OneShotTimer trait
+net/proxy_resolution/pac_retry_throttler.h	32	PacRetryThrottler::has_failed_during_current_load	PacRetryThrottler::has_failed_during_current_load
+net/proxy_resolution/pac_retry_throttler.cc	59	(file)	module: PacRetryThrottler
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::IsScheduled	PacRetryThrottler::is_scheduled
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::IsInBackoffWindow	PacRetryThrottler::is_in_backoff_window
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::ResetRetryState	PacRetryThrottler::reset_retry_state
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::OnRuntimeFailure	PacRetryThrottler::on_runtime_failure
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::CalculateRetryDelay	PacRetryThrottler::calculate_retry_delay
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::IncrementRetryCount	PacRetryThrottler::increment_retry_count
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::ScheduleReloadWithDelay	PacRetryThrottler::schedule_reload_with_delay
+net/proxy_resolution/pac_retry_throttler.cc	59	PacRetryThrottler::OnRetryScheduleTimerFired	PacRetryThrottler::on_retry_schedule_timer_fired
+net/proxy_resolution/proxy_config_with_annotation.h	25	(file)	module: ProxyConfigWithAnnotation and DIRECT_PROXY_TRAFFIC_ANNOTATION
+net/proxy_resolution/proxy_config_with_annotation.h	25	ProxyConfigWithAnnotation::CreateDirect	ProxyConfigWithAnnotation::create_direct
+net/proxy_resolution/proxy_config_with_annotation.h	25	ProxyConfigWithAnnotation::traffic_annotation	ProxyConfigWithAnnotation::traffic_annotation
+net/proxy_resolution/proxy_config_with_annotation.h	25	ProxyConfigWithAnnotation::value	ProxyConfigWithAnnotation::value
+net/proxy_resolution/proxy_config_with_annotation.cc	39	(file)	module: ProxyConfigWithAnnotation
+net/proxy_resolution/proxy_config_with_annotation.cc	39	ProxyConfigWithAnnotation::ProxyConfigWithAnnotation	builtin Default
+net/proxy_resolution/proxy_config_with_annotation.cc	39	ProxyConfigWithAnnotation::ProxyConfigWithAnnotation	ProxyConfigWithAnnotation::new
+net/proxy_resolution/proxy_config_service.h	35	(file)	module: ProxyConfigService, ConfigAvailability and the observer trait
+net/proxy_resolution/proxy_config_service.h	35	ProxyConfigService::Observer::OnProxyConfigChanged	ProxyConfigServiceObserver::on_proxy_config_changed
+net/proxy_resolution/proxy_config_service.h	35	ProxyConfigService::AddObserver	ProxyConfigService::add_observer
+net/proxy_resolution/proxy_config_service.h	35	ProxyConfigService::RemoveObserver	ProxyConfigService::remove_observer
+net/proxy_resolution/proxy_config_service.h	35	ProxyConfigService::GetLatestProxyConfig	ProxyConfigService::get_latest_proxy_config
+net/proxy_resolution/proxy_config_service.h	35	ProxyConfigService::OnLazyPoll	ProxyConfigService::on_lazy_poll
+net/proxy_resolution/proxy_config_service.cc	117	(file)	module: UnsetProxyConfigService and ProxyConfigServiceDirect
+net/proxy_resolution/proxy_config_service.cc	117	UnsetProxyConfigService::AddObserver	UnsetProxyConfigService::add_observer
+net/proxy_resolution/proxy_config_service.cc	117	UnsetProxyConfigService::RemoveObserver	UnsetProxyConfigService::remove_observer
+net/proxy_resolution/proxy_config_service.cc	117	UnsetProxyConfigService::GetLatestProxyConfig	UnsetProxyConfigService::get_latest_proxy_config
+net/proxy_resolution/proxy_config_service.cc	117	ProxyConfigServiceDirect::AddObserver	ProxyConfigServiceDirect::add_observer
+net/proxy_resolution/proxy_config_service.cc	117	ProxyConfigServiceDirect::RemoveObserver	ProxyConfigServiceDirect::remove_observer
+net/proxy_resolution/proxy_config_service.cc	117	ProxyConfigServiceDirect::GetLatestProxyConfig	ProxyConfigServiceDirect::get_latest_proxy_config
+net/proxy_resolution/proxy_config_service.cc	117	ProxyConfigService::CreateSystemProxyConfigService	missing needs ProxyConfigServiceLinux and the other platform services, which are in no slice
+net/proxy_resolution/proxy_config_service.cc	117	ProxyConfigService::UsesPolling	ProxyConfigService::uses_polling
+net/proxy_resolution/proxy_resolution_request.h	16	(file)	module: ProxyResolutionRequest trait
+net/proxy_resolution/proxy_resolution_request.h	16	ProxyResolutionRequest::GetLoadState	ProxyResolutionRequest::get_load_state
+net/proxy_resolution/pac_file_data.h	33	(file)	module: PacFileData and PacFileDataType
+net/proxy_resolution/pac_file_data.h	33	PacFileData::type	PacFileData::ty
+net/proxy_resolution/pac_file_data.cc	47	(file)	module: PacFileData
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::FromUTF8	PacFileData::from_utf8
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::FromUTF16	PacFileData::from_utf16
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::FromURL	PacFileData::from_url
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::ForAutoDetect	PacFileData::for_auto_detect
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::utf16	PacFileData::utf16
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::url	PacFileData::url
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::Equals	PacFileData::equals
+net/proxy_resolution/pac_file_data.cc	47	PacFileData::PacFileData	builtin struct literal in each constructor
+net/proxy_resolution/proxy_resolver.h	33	(file)	module: ProxyResolver and ProxyResolverRequest traits
+net/proxy_resolution/proxy_resolver.h	33	ProxyResolver::Request::GetLoadState	ProxyResolverRequest::get_load_state
+net/proxy_resolution/proxy_resolver.h	33	ProxyResolver::GetProxyForURL	ProxyResolver::get_proxy_for_url
+net/proxy_resolution/resolve_host_request.h	14	(file)	module: ResolveHostResult
+net/proxy_resolution/resolve_host_request.cc	12	(file)	module: ResolveHostResult
+net/proxy_resolution/resolve_host_request.cc	12	ResolveHostResult::ResolveHostResult	ResolveHostResult::new
+net/proxy_resolution/resolve_host_request.cc	12	ResolveHostResult::AddToDict	ResolveHostResult::add_to_dict
+gpu/vulkan/vulkan_image.h	196	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryFd	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryZirconHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_queue	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::create_info	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::size	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::format	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::flags	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::usage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_size	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::memory_type_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::image_tiling	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::queue_family_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::set_queue_family_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::ycbcr_info	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::image	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_memory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::handle_types	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::set_native_pixmap	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::native_pixmap	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::modifier	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::plane_count	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	VulkanImage::layouts	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	to_plane_aspect	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateWithExternalMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateFromGpuMemoryBufferHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::VulkanImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::~VulkanImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Destroy	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateVkImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::GetMemoryRequirements	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::BindMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::AllocateAndBindMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeSingleOrJointPlanes	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeWithExternalMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::InitializeVulkanInstance	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetVulkanInstance	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateViewSurface	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetPhysicalDevicePresentationSupport	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetRequiredDeviceExtensions	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetOptionalDeviceExtensions	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateVkFenceForGpuFence	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::ExportVkFenceToGpuFence	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetExternalSemaphoreHandleType	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CanImportGpuMemoryBuffer	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateImageFromGpuMemoryHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetSamplerYcbcrConversionInfo	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::RegisterSysmemBufferCollection	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::use_swiftshader	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::allow_protected_memory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::force_native	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::VulkanImplementation	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::~VulkanImplementation	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	CreateVulkanDeviceQueue	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::CreateExternalSemaphore	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::ImportSemaphoreHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::GetSemaphoreHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::IsExternalSemaphoreSupported	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet

@@ -1,0 +1,208 @@
+# C++ file	lines	function	in Rust
+ui/gfx/hdr_metadata.h	73	(file)	hdr_metadata.rs: HdrMetadata, DEFAULT_HDR_HEADROOM and HdrMetadataType; the Skia types are the chromium-mojom ones
+ui/gfx/hdr_metadata.h	73	HDRMetadata::SetAgtm	HdrMetadata::set_agtm
+ui/gfx/hdr_metadata.h	73	HDRMetadata::HasAgtm	HdrMetadata::has_agtm
+ui/gfx/hdr_metadata.h	73	HDRMetadata::GetAgtm	HdrMetadata::get_agtm
+ui/gfx/hdr_metadata.h	73	HDRMetadata::SetMDCV	HdrMetadata::set_mdcv
+ui/gfx/hdr_metadata.h	73	HDRMetadata::HasMDCV	HdrMetadata::has_mdcv
+ui/gfx/hdr_metadata.h	73	HDRMetadata::GetMDCV	HdrMetadata::get_mdcv
+ui/gfx/hdr_metadata.h	73	HDRMetadata::SetCLLI	HdrMetadata::set_clli
+ui/gfx/hdr_metadata.h	73	HDRMetadata::HasCLLI	HdrMetadata::has_clli
+ui/gfx/hdr_metadata.h	73	HDRMetadata::GetCLLI	HdrMetadata::get_clli
+ui/gfx/hdr_metadata.h	73	HDRMetadata::IsEmpty	HdrMetadata::is_empty
+ui/gfx/hdr_metadata.cc	245	(file)	hdr_metadata.rs: comparison helpers (weak_order_f32, compare_optional, compare_vec, compare_*) and the Ord impl
+ui/gfx/hdr_metadata.cc	245	Compare	weak_order_f32
+ui/gfx/hdr_metadata.cc	245	Compare	compare_optional
+ui/gfx/hdr_metadata.cc	245	Compare	compare_vec
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	builtin Default
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	missing (the constructor from a skhdr::Metadata needs the Skia class, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	HdrMetadata::from_mdcv_and_clli
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	HdrMetadata::from_mdcv
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetSerializedAgtm	missing (SetSerializedAgtm needs the Skia AdaptiveGlobalToneMap parser, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetHdrReferenceWhite	HdrMetadata::set_hdr_reference_white
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetExtendedRangeWithHeadroom	missing (SetExtendedRangeWithHeadroom needs the default HDR reference white of Skia, for an AGTM item that is not there yet; that constant is not in any crate)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::Reset	HdrMetadata::reset
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::MergeMetadataFrom	HdrMetadata::merge_metadata_from
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::GetContentMaxLuminance	HdrMetadata::get_content_max_luminance
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::GetWaylandReferenceLuminance	missing (GetWaylandReferenceLuminance needs the Skia color space transfer function, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::PopulateUnspecifiedWithDefaults	HdrMetadata::populate_unspecified_with_defaults
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::ToString	missing (ToString needs the toString of the Skia types, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::operator==	HdrMetadata::eq
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::operator<=>	HdrMetadata::cmp
+ui/gfx/generic_shared_memory_id.h	45	(file)	generic_shared_memory_id.rs: GenericSharedMemoryId
+ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::GenericSharedMemoryId	builtin Default
+ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::GenericSharedMemoryId	GenericSharedMemoryId::new
+ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::is_valid	GenericSharedMemoryId::is_valid
+ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::operator<	builtin PartialOrd
+ui/gfx/generic_shared_memory_id.h	45	hash<gfx::GenericSharedMemoryId>::operator()	builtin Hash
+ui/gfx/generic_shared_memory_id.h	45	hash<std::pair<gfx::GenericSharedMemoryId, Second>>::operator()	missing (base::HashInts is not in chromium-base)
+ui/gfx/generic_shared_memory_id.cc	13	(file)	no types or constants outside functions
+ui/gfx/generic_shared_memory_id.cc	13	GetGenericSharedGpuMemoryGUIDForTracing	missing (base::trace_event::MemoryAllocatorDumpGuid from a string is not ported)
+ui/gfx/gpu_memory_buffer_handle.h	174	(file)	gpu_memory_buffer_handle.rs: GpuMemoryBufferType and GpuMemoryBufferHandle for the Linux kinds
+ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::buffer_handle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::token	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::region	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::TakeRegion	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::is_null	GpuMemoryBufferHandle::is_null
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	missing (base::UnsafeSharedMemoryRegion is not ported)
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	missing (base::UnsafeSharedMemoryRegion is not ported)
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::native_pixmap_handle	GpuMemoryBufferHandle::native_pixmap_handle
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::native_pixmap_handle	GpuMemoryBufferHandle::into_native_pixmap_handle
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::dxgi_handle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::dxgi_handle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::io_surface	other-system Apple
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::io_surface	other-system Apple
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::io_surface_shared_memory_region	other-system Apple
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::io_surface_plane_stride	other-system Apple
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::io_surface_plane_offset	other-system Apple
+ui/gfx/gpu_memory_buffer_handle.cc	137	(file)	gpu_memory_buffer_handle.rs: the Linux parts; the Windows, Apple and Android parts are not ported
+ui/gfx/gpu_memory_buffer_handle.cc	137	CloneDXGIHandle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::CreateFakeForTest	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::DXGIHandle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::DXGIHandle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::IsValid	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::Clone	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::CloneWithRegion	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::TakeBufferHandle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	builtin Default
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	missing (base::UnsafeSharedMemoryRegion is not ported)
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	other-system Windows
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	GpuMemoryBufferHandle::from_native_pixmap
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	other-system Android
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::Clone	missing (the region duplicate and NativePixmapHandle::CloneHandleForIPC are not ported)
+ui/platform_window/platform_window_delegate.h	112	(file)	platform_window_delegate.rs: PlatformWindowDelegate trait, BoundsChange and RotateDirection
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::BoundsChange::BoundsChange	BoundsChange::new
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnBoundsChanged	on_bounds_changed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnDamageRect	on_damage_rect
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::DispatchEvent	dispatch_event
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnCloseRequest	on_close_request
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnClosed	on_closed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnWindowStateChanged	on_window_state_changed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnLostCapture	on_lost_capture
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnAcceleratedWidgetAvailable	on_accelerated_widget_available
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnWillDestroyAcceleratedWidget	on_will_destroy_accelerated_widget
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnAcceleratedWidgetDestroyed	on_accelerated_widget_destroyed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnActivationChanged	on_activation_changed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnPaintAsActiveChanged	on_paint_as_active_changed
+ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnCursorUpdate	on_cursor_update
+ui/platform_window/platform_window_delegate.cc	113	(file)	platform_window_delegate.rs: State, PlatformWindowState, PlatformWindowOcclusionState and the defaults of the trait
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::State::WillProduceFrameOnUpdateFrom	State::will_produce_frame_on_update_from
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::State::ToString	State::to_string_for_debug
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::CalculateInsetsInDIP	calculate_insets_in_dip
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnWindowTiledStateChanged	on_window_tiled_state_changed
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnCompositorEnforcedNativeFrameChanged	on_compositor_enforced_native_frame_changed
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnWindowManagerCapabilitiesChanged	on_window_manager_capabilities_changed
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetMinimumSizeForWindow	get_minimum_size_for_window
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetMaximumSizeForWindow	get_maximum_size_for_window
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::CanMaximize	can_maximize
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::CanFullscreen	can_fullscreen
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetWindowMaskForWindowShapeInPixels	missing (GetWindowMaskForWindowShapeInPixels needs SkPath, which is not ported)
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnOcclusionStateChanged	on_occlusion_state_changed
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnStateUpdate	on_state_update
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetOwnedWindowAnchorAndRectInDIP	missing (GetOwnedWindowAnchorAndRectInDIP needs OwnedWindowAnchor, which is not ported)
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnRotateFocus	on_rotate_focus
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertRectToPixels	convert_rect_to_pixels
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertRectToDIP	convert_rect_to_dip
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertPointToPixels	convert_point_to_pixels
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertScreenPointToLocalDIP	convert_screen_point_to_local_dip
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertInsetsToPixels	convert_insets_to_pixels
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnDisplayColorSpacesChanged	on_display_color_spaces_changed
+ui/platform_window/platform_window.h	91	(file)	platform_window.rs: PlatformWindow trait
+ui/platform_window/platform_window.h	91	PlatformWindow::Show	show
+ui/platform_window/platform_window.h	91	PlatformWindow::Hide	hide
+ui/platform_window/platform_window.h	91	PlatformWindow::Close	close
+ui/platform_window/platform_window.h	91	PlatformWindow::IsVisible	is_visible
+ui/platform_window/platform_window.h	91	PlatformWindow::PrepareForShutdown	prepare_for_shutdown
+ui/platform_window/platform_window.h	91	PlatformWindow::SetBoundsInPixels	set_bounds_in_pixels
+ui/platform_window/platform_window.h	91	PlatformWindow::GetBoundsInPixels	get_bounds_in_pixels
+ui/platform_window/platform_window.h	91	PlatformWindow::SetBoundsInDIP	set_bounds_in_dip
+ui/platform_window/platform_window.h	91	PlatformWindow::GetBoundsInDIP	get_bounds_in_dip
+ui/platform_window/platform_window.h	91	PlatformWindow::SetTitle	set_title
+ui/platform_window/platform_window.h	91	PlatformWindow::SetCapture	set_capture
+ui/platform_window/platform_window.h	91	PlatformWindow::ReleaseCapture	release_capture
+ui/platform_window/platform_window.h	91	PlatformWindow::HasCapture	has_capture
+ui/platform_window/platform_window.h	91	PlatformWindow::SetFullscreen	set_fullscreen
+ui/platform_window/platform_window.h	91	PlatformWindow::Maximize	maximize
+ui/platform_window/platform_window.h	91	PlatformWindow::Minimize	minimize
+ui/platform_window/platform_window.h	91	PlatformWindow::Restore	restore
+ui/platform_window/platform_window.h	91	PlatformWindow::GetPlatformWindowState	get_platform_window_state
+ui/platform_window/platform_window.h	91	PlatformWindow::Activate	activate
+ui/platform_window/platform_window.h	91	PlatformWindow::Deactivate	deactivate
+ui/platform_window/platform_window.h	91	PlatformWindow::SetUseNativeFrame	set_use_native_frame
+ui/platform_window/platform_window.h	91	PlatformWindow::ShouldUseNativeFrame	should_use_native_frame
+ui/platform_window/platform_window.h	91	PlatformWindow::SetCursor	missing (SetCursor needs ui::PlatformCursor, which is not ported)
+ui/platform_window/platform_window.h	91	PlatformWindow::MoveCursorTo	move_cursor_to
+ui/platform_window/platform_window.h	91	PlatformWindow::ConfineCursorToBounds	confine_cursor_to_bounds
+ui/platform_window/platform_window.h	91	PlatformWindow::SetRestoredBoundsInDIP	set_restored_bounds_in_dip
+ui/platform_window/platform_window.h	91	PlatformWindow::GetRestoredBoundsInDIP	get_restored_bounds_in_dip
+ui/platform_window/platform_window.h	91	PlatformWindow::SetWindowIcons	set_window_icons
+ui/platform_window/platform_window.h	91	PlatformWindow::SizeConstraintsChanged	size_constraints_changed
+ui/platform_window/platform_window.cc	58	(file)	platform_window.rs: the defaults of the PlatformWindow trait
+ui/platform_window/platform_window.cc	58	PlatformWindow::ShouldWindowContentsBeTransparent	should_window_contents_be_transparent
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetZOrderLevel	set_z_order_level
+ui/platform_window/platform_window.cc	58	PlatformWindow::GetZOrderLevel	get_z_order_level
+ui/platform_window/platform_window.cc	58	PlatformWindow::StackAbove	stack_above
+ui/platform_window/platform_window.cc	58	PlatformWindow::StackAtTop	stack_at_top
+ui/platform_window/platform_window.cc	58	PlatformWindow::FlashFrame	flash_frame
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetShape	missing (SetShape needs gfx::Transform, which is not ported)
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetAspectRatio	set_aspect_ratio
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetWindowIcons	set_window_icons
+ui/platform_window/platform_window.cc	58	PlatformWindow::IsAnimatingClosed	is_animating_closed
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetOpacity	set_opacity
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetVisibilityChangedAnimationsEnabled	set_visibility_changed_animations_enabled
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetWindowClass	set_window_class
+ui/platform_window/platform_window.cc	58	PlatformWindow::GetWindowUniqueId	get_window_unique_id
+ui/platform_window/platform_window.cc	58	PlatformWindow::ShouldUpdateWindowShape	should_update_window_shape
+ui/platform_window/platform_window.cc	58	PlatformWindow::CanSetDecorationInsets	can_set_decoration_insets
+ui/platform_window/platform_window.cc	58	PlatformWindow::OnDecorationInsetsChanged	on_decoration_insets_changed
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetVideoCapture	set_video_capture
+ui/platform_window/platform_window.cc	58	PlatformWindow::ReleaseVideoCapture	release_video_capture
+ui/platform_window/platform_window.cc	58	PlatformWindow::ShowWindowControlsMenu	show_window_controls_menu
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetOpaqueRegion	set_opaque_region
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetInputRegion	set_input_region
+ui/platform_window/platform_window.cc	58	PlatformWindow::IsClientControlledWindowMovementSupported	is_client_controlled_window_movement_supported
+ui/platform_window/platform_window.cc	58	PlatformWindow::GetCompositorEnforcedNativeFrame	get_compositor_enforced_native_frame
+ui/platform_window/platform_window.cc	58	PlatformWindow::NotifyStartupComplete	notify_startup_complete
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetGtkApplicationDBusProperties	set_gtk_application_dbus_properties
+url/url_canon_path.cc	256	(file)	url_canon_path.rs: the path canonicalizers, for narrow and UTF-16 text
+url/url_canon_path.cc	256	ClassifyAfterDot	classify_after_dot
+url/url_canon_path.cc	256	BackUpToPreviousSlash	back_up_to_previous_slash
+url/url_canon_path.cc	256	DoPartialPathInternal	do_partial_path_internal
+url/url_canon_path.cc	256	DoPartialPath	do_partial_path
+url/url_canon_path.cc	256	DoPath	do_path
+url/url_canon_path.cc	256	CanonicalizePath	canonicalize_path
+url/url_canon_path.cc	256	CanonicalizePath	canonicalize_path
+url/url_canon_path.cc	256	CanonicalizePath	canonicalize_path_from_spec
+url/url_canon_path.cc	256	CanonicalizePath	canonicalize_path_special
+url/url_canon_path.cc	256	CanonicalizePath	canonicalize_path_special
+url/url_canon_path.cc	256	CanonicalizePartialPath	canonicalize_partial_path
+url/url_canon_path.cc	256	CanonicalizePartialPath	canonicalize_partial_path
+url/url_canon_path.cc	256	CanonicalizePartialPathInternal	canonicalize_partial_path_internal
+url/url_canon_path.cc	256	CanonicalizePartialPathInternal	canonicalize_partial_path_internal
+url/url_canon_relative.cc	387	(file)	url_canon_relative.rs: relative URL resolution; the parsers and the other canonicalizers are a trait
+url/url_canon_relative.cc	387	AreSchemesEqual	are_schemes_equal
+url/url_canon_relative.cc	387	DoesBeginSlashWindowsDriveSpec	other-system Windows
+url/url_canon_relative.cc	387	IsValidScheme	is_valid_scheme
+url/url_canon_relative.cc	387	DoIsRelativeUrl	is_relative_url
+url/url_canon_relative.cc	387	CopyToLastSlash	copy_to_last_slash
+url/url_canon_relative.cc	387	CopyOneComponent	copy_one_component
+url/url_canon_relative.cc	387	CopyBaseDriveSpecIfNecessary	other-system Windows
+url/url_canon_relative.cc	387	DoResolveRelativePath	do_resolve_relative_path
+url/url_canon_relative.cc	387	DoResolveRelativeHost	do_resolve_relative_host
+url/url_canon_relative.cc	387	DoResolveAbsoluteFile	do_resolve_absolute_file
+url/url_canon_relative.cc	387	DoResolveRelativeUrl	do_resolve_relative_url
+url/url_canon_relative.cc	387	IsRelativeUrl	is_relative_url
+url/url_canon_relative.cc	387	IsRelativeUrl	is_relative_url
+url/url_canon_relative.cc	387	ResolveRelativeUrl	resolve_relative_url
+url/url_canon_relative.cc	387	ResolveRelativeUrl	resolve_relative_url
+url/url_idna_icu.cc	65	(file)	url_idna_icu.rs: idn_to_ascii, without the ICU error filter; the ICU handle is in the Idna implementation
+url/url_idna_icu.cc	65	CreateIDNA	missing (CreateIDNA opens the ICU UTS 46 handle, which is in the caller-supplied Idna implementation)
+url/url_idna_icu.cc	65	GetUIDNA	missing (GetUIDNA holds the ICU UTS 46 handle, which is in the caller-supplied Idna implementation)
+url/url_idna_icu.cc	65	IDNToASCII	missing (the ICU error filter of IDNToASCII needs the error bits of uidna_nameToASCII, which the Idna trait does not return; the empty-output check is ported in idn_to_ascii)
+url/url_parse_file.cc	95	(file)	url_parse_file.rs: file URL parsing; ExtractScheme and ParsePathInternal are a trait
+url/url_parse_file.cc	95	FindNextSlash	find_next_slash
+url/url_parse_file.cc	95	DoParseUnc	do_parse_unc
+url/url_parse_file.cc	95	DoParseLocalFile	do_parse_local_file
+url/url_parse_file.cc	95	DoParseFileUrl	do_parse_file_url
+url/url_parse_file.cc	95	ParseFileUrl	parse_file_url
+url/url_parse_file.cc	95	ParseFileUrl	parse_file_url

@@ -1,0 +1,20 @@
+[package]
+name = "google-apis-gaia-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's google_apis/gaia"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+url-4 = { path = "../url-4" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

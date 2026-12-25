@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+net/extras/sqlite/cookie_crypto_delegate.h	20	(file)	CookieCryptoDelegate
+net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::Init	CookieCryptoDelegate::init
+net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::EncryptString	CookieCryptoDelegate::encrypt_string
+net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::DecryptString	CookieCryptoDelegate::decrypt_string
+net/extras/sqlite/sqlite_persistent_cookie_store.h	64	(file)	missing the store class needs CookieMonster::PersistentCookieStore, CanonicalCookie and sql::Database, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	(file)	missing the store needs CookieMonster::PersistentCookieStore, CanonicalCookie, the cookie enums and sql::Database, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieKeyedLoadNetLogParams	cookie_keyed_load_net_log_params
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	RecordCookieLoadProblem	record_cookie_load_problem
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	RecordCookieCommitProblem	record_cookie_commit_problem
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	HistogramCookieAge	missing needs CanonicalCookie (net/cookies/canonical_cookie.h) and the cookie enums, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	GetCookieStoreBackgroundSequencePriority	missing base::TaskPriority is not in chromium-base
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Backend	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::~Backend	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::PendingOperation	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::op	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::cc	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordOpenDBProblem	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordDBMigrationProblem	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GUARDED_BY	missing thread-safety annotation (GUARDED_BY), which is a macro with no code of its own
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookiePriorityToDBCookiePriority	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookiePriorityToCookiePriority	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSameSiteToDBCookieSameSite	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSameSiteToCookieSameSite	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSourceTypeToDBCookieSourceType	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSourceTypeToCookieSourceType	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBToCookieSourceScheme	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CreateV24Schema	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MaybeInitializeDatabaseEarly	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::InitializeDatabaseEarly	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Load	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForKey	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CryptoHasInitFromLoad	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadAndNotifyInBackground	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend:: RecordLoadAndNotifyInBackgroundMetrics	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::NotifyLoadCompleteInForeground	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CreateDatabaseSchema	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoInitializeDatabase	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::ChainLoadCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForDomains	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteTopFrameSiteKeys	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteNonCanonicalCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MakeCookiesFromSQLStatement	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoMigrateDatabaseSchema	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::AddCookie	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::UpdateCookieAccessTime	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteCookie	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BatchOperation	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoCommit	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GetQueueLengthForTesting	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteAllInList	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteSessionCookiesOnStartup	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BackgroundDeleteAllInList	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::FinishedLoadingCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SQLitePersistentCookieStore	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteAllInList	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Load	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::LoadCookiesForKey	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::AddCookie	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::UpdateCookieAccessTime	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteCookie	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetForceKeepSessionState	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetBeforeCommitCallback	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Flush	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::GetQueueLengthForTesting	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::~SQLitePersistentCookieStore	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteLoad	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteKeyedLoad	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::IsBackendInitializedForTesting	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/url_request/referrer_policy.h	21	(file)	ReferrerPolicy
+net/url_request/referrer_policy.cc	38	(file)	referrer_policy_from_header
+net/url_request/referrer_policy.cc	38	ReferrerPolicyFromHeader	referrer_policy_from_header
+net/url_request/redirect_info.h	47	(file)	RedirectInfo
+net/url_request/redirect_info.cc	78	(file)	RedirectInfoDeps
+net/url_request/redirect_info.cc	78	ComputeMethodForRedirect	compute_method_for_redirect
+net/url_request/redirect_info.cc	78	ProcessReferrerPolicyHeaderOnRedirect	process_referrer_policy_header_on_redirect
+net/url_request/redirect_info.cc	78	RedirectInfo::ComputeRedirectInfo	compute_redirect_info
+net/url_request/device_bound_session_mode.h	10	(file)	DeviceBoundSessionMode
+net/url_request/storage_access_status_cache.h	38	(file)	StorageAccessStatusCache
+net/url_request/storage_access_status_cache.h	38	StorageAccessStatusCache::StorageAccessStatusCache	StorageAccessStatusCache::new
+net/url_request/storage_access_status_cache.h	38	StorageAccessStatusCache::operator==	StorageAccessStatusCache::eq
+net/url_request/storage_access_status_cache.h	38	StorageAccessStatusCache::GetStatusForThirdPartyContext	StorageAccessStatusCache::get_status_for_third_party_context
+net/url_request/storage_access_status_cache.h	38	StorageAccessStatusCache::IsSet	StorageAccessStatusCache::is_set
+net/url_request/storage_access_status_cache.h	38	StorageAccessStatusCache::Reset	StorageAccessStatusCache::reset
+net/url_request/url_request_job_factory.h	41	(file)	ProtocolHandler
+net/url_request/url_request_job_factory.h	41	URLRequestJobFactory::ProtocolHandler::CreateJob	ProtocolHandler::create_job
+net/url_request/url_request_job_factory.cc	100	(file)	URLRequestJobFactory
+net/url_request/url_request_job_factory.cc	100	HttpProtocolHandler::HttpProtocolHandler	HttpProtocolHandler::new
+net/url_request/url_request_job_factory.cc	100	HttpProtocolHandler::CreateJob	HttpProtocolHandler::create_job
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::ProtocolHandler::IsSafeRedirectTarget	ProtocolHandler::is_safe_redirect_target
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::URLRequestJobFactory	URLRequestJobFactory::new
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::~URLRequestJobFactory	builtin Drop
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::SetProtocolHandler	URLRequestJobFactory::set_protocol_handler
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::CreateJob	URLRequestJobFactory::create_job
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::IsSafeRedirectTarget	URLRequestJobFactory::is_safe_redirect_target
+net/url_request/url_request_job_factory.cc	100	URLRequestJobFactory::SetInterceptorForTesting	URLRequestJobFactory::set_interceptor_for_testing
+net/log/net_log_with_source.h	88	(file)	NetLogWithSource
+net/log/net_log_with_source.h	88	NetLogWithSource::AddEntry	NetLogWithSource::add_entry
+net/log/net_log_with_source.h	88	NetLogWithSource::BeginEvent	NetLogWithSource::begin_event
+net/log/net_log_with_source.h	88	NetLogWithSource::EndEvent	NetLogWithSource::end_event
+net/log/net_log_with_source.h	88	NetLogWithSource::AddEvent	NetLogWithSource::add_event
+net/log/net_log_with_source.h	88	NetLogWithSource::IsCapturing	NetLogWithSource::is_capturing
+net/log/net_log_with_source.h	88	NetLogWithSource::source	NetLogWithSource::source
+net/log/net_log_with_source.h	88	NetLogWithSource::NetLogWithSource	builtin Default
+net/log/net_log_with_source.cc	148	(file)	NetLogWithSource
+net/log/net_log_with_source.cc	148	BytesTransferredParams	bytes_transferred_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::NetLogWithSource	builtin Default
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEntry	NetLogWithSource::add_entry
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEvent	NetLogWithSource::add_event
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEventWithStringParams	NetLogWithSource::add_event_with_string_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEventWithIntParams	NetLogWithSource::add_event_with_int_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::BeginEventWithIntParams	NetLogWithSource::begin_event_with_int_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::EndEventWithIntParams	NetLogWithSource::end_event_with_int_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEventWithInt64Params	NetLogWithSource::add_event_with_int64_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::BeginEventWithStringParams	NetLogWithSource::begin_event_with_string_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEventReferencingSource	NetLogWithSource::add_event_referencing_source
+net/log/net_log_with_source.cc	148	NetLogWithSource::BeginEventReferencingSource	NetLogWithSource::begin_event_referencing_source
+net/log/net_log_with_source.cc	148	NetLogWithSource::BeginEvent	NetLogWithSource::begin_event
+net/log/net_log_with_source.cc	148	NetLogWithSource::EndEvent	NetLogWithSource::end_event
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEventWithNetErrorCode	NetLogWithSource::add_event_with_net_error_code
+net/log/net_log_with_source.cc	148	NetLogWithSource::EndEventWithNetErrorCode	NetLogWithSource::end_event_with_net_error_code
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddEntryWithBoolParams	NetLogWithSource::add_entry_with_bool_params
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddByteTransferEvent	NetLogWithSource::add_byte_transfer_event
+net/log/net_log_with_source.cc	148	NetLogWithSource::AddByteTransferEvent	NetLogWithSource::add_byte_transfer_event_with_count
+net/log/net_log_with_source.cc	148	NetLogWithSource::Make	NetLogWithSource::make
+net/log/net_log_with_source.cc	148	NetLogWithSource::Make	NetLogWithSource::make_for_global
+net/log/net_log_with_source.cc	148	NetLogWithSource::Make	NetLogWithSource::make_from_source
+net/log/net_log_with_source.cc	148	NetLogWithSource::Make	NetLogWithSource::make_from_global_source
+net/log/net_log_with_source.cc	148	NetLogWithSource::net_log	NetLogWithSource::net_log

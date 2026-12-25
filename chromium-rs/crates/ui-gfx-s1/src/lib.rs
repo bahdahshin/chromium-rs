@@ -34,7 +34,8 @@
 //!   `has_paint_image`. `cc` is not ported.
 //! - Skia's resampler, `skia::ImageOperations::Resize` with Lanczos3, and the PNG
 //!   codec, `gfx::PNGCodec`. They are the traits `ImageResizer` and `ImageCodec`
-//!   (in `third_party-api`). The caller installs them with `services`. Without
+//!   (`ImageCodec` is in `third-party-api`, and `ImageResizer` is in `services`).
+//!   The caller installs them with `services`. Without
 //!   them, scaling an image gives a null rep, and PNG data does not decode.
 //! - `Image::Image(UIImage*)`, `Image::Image(NSImage*)` and the conversions to
 //!   them: they are only declared on Apple.
@@ -44,12 +45,13 @@
 //! - Windows, macOS, iOS and Android functions of the files above, such as
 //!   `Size::ToSIZE` and `Point::ToCGPoint`. They are marked other-system in
 //!   PORTED.tsv.
-//! - The Apple-only fields of `FrameData`.
+//! - The Apple-only fields of `FrameData` and `PresentationFeedback`.
 //! - `ToString` of `SizeF`, `PointF`, `Vector2dF` and the insets. Their `%g`
 //!   formatting is in .cc files that are not in this slice.
 //! - Declared functions whose bodies are in .cc files outside this slice:
 //!   `InsetsF::ToOutsets`, the `ScaleToCeiledInsets` family, `ToCeiledInsets`,
-//!   `MakeExtensionSet`, `MakeExtensionString`, the methods of `GpuFenceHandle`,
+//!   `MakeExtensionSet`, `MakeExtensionString`, `GpuFenceHandle::Clone`,
+//!   `GpuFenceHandle::Release` and `GetAndClearNumberOfClones`,
 //!   and `PrintTo` and `WriteIntoTrace`, which are test and tracing support.
 //! - `range/range_f.h`, so `RangeF` does not exist here.
 //! - Tracing (`TRACE_EVENT0`) and the `DCHECK`s, which are not built in release
@@ -144,6 +146,12 @@
 //!   the resample gives a null rep and decoding gives an error image.
 //! - `Image` holds `ImagePngRep` data as `Rc<[u8]>`, not `RefCountedMemory`.
 //!   `Image::create_from_1x_png_bytes` copies the bytes.
+//! - `ImageSkiaStorage` takes its source out while the source runs, so a source
+//!   that looks up its own image sees no source and does not fetch. The C++ calls
+//!   the source again. A source that deletes itself while it runs stays deleted.
+//! - `SetToMin`, `SetToMax`, `std::min` and `std::max` on floats: `f32::min` and
+//!   `f32::max` ignore a NaN operand, where `std::min` and `std::max` keep the
+//!   first one. Only a NaN coordinate can show this.
 
 pub mod buffer_types;
 pub mod ca_layer_result;

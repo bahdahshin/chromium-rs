@@ -1,0 +1,15 @@
+[package]
+name = "url-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's url"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+url-4 = { path = "../url-4" }
+url-s1 = { path = "../url-s1" }

@@ -2,8 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Resource IDs of the Chrome DLL. Values around 1600 are used by the
-//! installer.
+//! Resource IDs of the Chrome DLL, from `chrome/app/chrome_dll_resource.h`.
 
 pub const IDR_MAINFRAME: u32 = 101;
 pub const IDR_SXS: u32 = 126;

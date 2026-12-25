@@ -279,7 +279,7 @@ ui/gfx/extension_set.h	21	(file)	ExtensionSet alias, in extension_set.rs
 ui/gfx/extension_set.h	21	HasExtension	has_extension
 ui/gfx/ca_layer_result.h	30	(file)	CALayerResult enum in ca_layer_result.rs
 ui/gfx/frame_data.h	24	(file)	other-system Apple
-ui/gfx/gpu_fence_handle.h	54	(file)	GpuFenceHandle type with is_null; the other methods are in gpu_fence_handle.cc, not in this slice
+ui/gfx/gpu_fence_handle.h	54	(file)	GpuFenceHandle type in gpu_fence_handle.rs with is_null, adopt, reset and peek. Clone, Release and GetAndClearNumberOfClones are in gpu_fence_handle.cc, not in this slice
 ui/gfx/vsync_provider.h	35	(file)	VSyncProvider trait and FixedVSyncProvider in vsync_provider.rs
 ui/gfx/vsync_provider.h	35	VSyncProvider::~VSyncProvider	builtin Drop
 ui/gfx/vsync_provider.h	35	VSyncProvider::GetVSyncParameters	get_vsync_parameters

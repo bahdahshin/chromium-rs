@@ -75,10 +75,10 @@ impl Vector2dF {
         self.x_ / self.y_
     }
 
-    /// The slope angle in radians, in (-pi, pi]. Computed in double precision
-    /// and rounded to float, as the C++ does.
+    /// The slope angle in radians, in (-pi, pi]. Uses single precision `atan2f`,
+    /// as the C++ does outside Apple.
     pub fn slope_angle_radians(&self) -> f32 {
-        f64::from(self.y_).atan2(f64::from(self.x_)) as f32
+        self.y_.atan2(self.x_)
     }
 
     /// Scales both components by `scale`.

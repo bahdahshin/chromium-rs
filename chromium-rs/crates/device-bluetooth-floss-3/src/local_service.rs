@@ -640,15 +640,10 @@ impl<D> LocalService<D> {
 mod tests {
     use std::cell::{Cell, RefCell};
     use std::rc::Rc;
-    use std::sync::Mutex;
 
     use super::*;
     use crate::host::test_support::{FakeDelegate, FakeHost};
     use crate::types::{peek_next_instance_id, GattCharacteristic, GattDescriptor};
-
-    /// The instance id counter is process-wide, so tests that read it run one
-    /// at a time.
-    static COUNTER_LOCK: Mutex<()> = Mutex::new(());
 
     const SERVICE_UUID: &str = "00001801-0000-1000-8000-00805f9b34fb";
     const CHARACTERISTIC_UUID: &str = "00001801-0001-1000-8000-00805f9b34fb";
@@ -660,7 +655,6 @@ mod tests {
 
     #[test]
     fn instance_ids_resolved() {
-        let _guard = COUNTER_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut host = FakeHost::default();
         let expected_client = peek_next_instance_id();
 

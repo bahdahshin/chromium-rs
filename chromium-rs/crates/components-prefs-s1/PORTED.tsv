@@ -1,0 +1,207 @@
+# C++ file	lines	function	in Rust
+components/prefs/pref_store.h	30	(file)	PrefStore PrefStoreObserver
+components/prefs/pref_store.h	30	PrefStore::Observer::OnPrefValueChanged	on_pref_value_changed
+components/prefs/pref_store.h	30	PrefStore::Observer::OnInitializationCompleted	on_initialization_completed
+components/prefs/pref_store.h	30	PrefStore::AddObserver	add_observer
+components/prefs/pref_store.h	30	PrefStore::RemoveObserver	remove_observer
+components/prefs/pref_store.h	30	PrefStore::GetValue	get_value
+components/prefs/pref_store.h	30	PrefStore::GetValues	get_values
+components/prefs/pref_store.cc	7	(file)	PrefStore
+components/prefs/pref_store.cc	7	PrefStore::HasObservers	has_observers
+components/prefs/pref_store.cc	7	PrefStore::IsInitializationComplete	is_initialization_complete
+components/prefs/pref_value_map.h	44	(file)	PrefValueMap
+components/prefs/pref_value_map.cc	150	(file)	PrefValueMap
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetValue	get_value
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetValue	get_value_mut
+components/prefs/pref_value_map.cc	150	PrefValueMap::SetValue	set_value
+components/prefs/pref_value_map.cc	150	PrefValueMap::RemoveValue	remove_value
+components/prefs/pref_value_map.cc	150	PrefValueMap::Clear	clear
+components/prefs/pref_value_map.cc	150	PrefValueMap::ClearWithPrefix	clear_with_prefix
+components/prefs/pref_value_map.cc	150	PrefValueMap::Swap	swap
+components/prefs/pref_value_map.cc	150	PrefValueMap::begin	iter
+components/prefs/pref_value_map.cc	150	PrefValueMap::end	iter
+components/prefs/pref_value_map.cc	150	PrefValueMap::begin	iter
+components/prefs/pref_value_map.cc	150	PrefValueMap::end	iter
+components/prefs/pref_value_map.cc	150	PrefValueMap::empty	is_empty
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetBoolean	get_boolean
+components/prefs/pref_value_map.cc	150	PrefValueMap::SetBoolean	set_boolean
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetString	get_string
+components/prefs/pref_value_map.cc	150	PrefValueMap::SetString	set_string
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetInteger	get_integer
+components/prefs/pref_value_map.cc	150	PrefValueMap::SetInteger	set_integer
+components/prefs/pref_value_map.cc	150	PrefValueMap::SetDouble	set_double
+components/prefs/pref_value_map.cc	150	PrefValueMap::GetDifferingKeys	get_differing_keys
+components/prefs/pref_value_map.cc	150	PrefValueMap::AsDict	as_dict
+components/prefs/pref_registry.h	55	(file)	PrefRegistry RegistrationHook
+components/prefs/pref_registry.cc	73	(file)	NO_REGISTRATION_FLAGS LOSSY_PREF PUBLIC RegisteredPrefType
+components/prefs/pref_registry.cc	73	PrefRegistry::PrefRegistry	new
+components/prefs/pref_registry.cc	73	PrefRegistry::~PrefRegistry	builtin Drop
+components/prefs/pref_registry.cc	73	PrefRegistry::GetRegistrationFlags	get_registration_flags
+components/prefs/pref_registry.cc	73	PrefRegistry::GetRegisteredPrefType	get_registered_pref_type
+components/prefs/pref_registry.cc	73	PrefRegistry::defaults	defaults
+components/prefs/pref_registry.cc	73	PrefRegistry::default_store	default_store
+components/prefs/pref_registry.cc	73	PrefRegistry::begin	default_values
+components/prefs/pref_registry.cc	73	PrefRegistry::end	default_values
+components/prefs/pref_registry.cc	73	PrefRegistry::SetDefaultPrefValue	set_default_pref_value
+components/prefs/pref_registry.cc	73	PrefRegistry::RegisterPreference	register_preference
+components/prefs/pref_registry.cc	73	PrefRegistry::OnPrefRegistered	on_pref_registered
+components/prefs/pref_registry_simple.h	64	(file)	PrefRegistrySimple
+components/prefs/pref_registry_simple.cc	89	(file)	PrefRegistrySimple
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterBooleanPref	register_boolean_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterIntegerPref	register_integer_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterDoublePref	register_double_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterStringPref	register_string_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterFilePathPref	register_file_path_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterLanguageTagPref	missing base::i18n::LanguageTag (base/i18n) is not in the crates, so the tag cannot be converted to a value
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterListPref	register_list_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterListPref	register_list_pref_with_default
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterDictionaryPref	register_dictionary_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterDictionaryPref	register_dictionary_pref_with_default
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterInt64Pref	register_int64_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterUint64Pref	register_uint64_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterTimePref	register_time_pref
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterTimeDeltaPref	register_time_delta_pref
+components/prefs/pref_filter.h	25	(file)	PrefFilter PostFilterOnLoadCallback OnWriteCallbackPair
+components/prefs/pref_filter.h	25	PrefFilter::FilterOnLoad	filter_on_load
+components/prefs/pref_filter.h	25	PrefFilter::FilterUpdate	filter_update
+components/prefs/pref_filter.h	25	PrefFilter::FilterSerializeData	filter_serialize_data
+components/prefs/pref_filter.h	25	PrefFilter::OnStoreDeletionFromDisk	on_store_deletion_from_disk
+components/prefs/pref_filter.h	25	PrefFilter::SetPrefService	set_pref_service
+components/prefs/writeable_pref_store.h	39	(file)	WriteablePrefStore DEFAULT_PREF_WRITE_FLAGS LOSSY_PREF_WRITE_FLAG
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::SetValue	set_value
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::RemoveValue	remove_value
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::GetMutableValue	get_mutable_value
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::ReportValueChanged	report_value_changed
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::SetValueSilently	set_value_silently
+components/prefs/writeable_pref_store.h	39	WriteablePrefStore::RemoveValuesByPrefixSilently	remove_values_by_prefix_silently
+components/prefs/writeable_pref_store.cc	7	(file)	WriteablePrefStore
+components/prefs/writeable_pref_store.cc	7	WriteablePrefStore::ReportSubValuesChanged	report_sub_values_changed
+components/prefs/persistent_pref_store.h	45	(file)	PersistentPrefStore PrefReadError ReadErrorDelegate
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::ReadErrorDelegate::OnError	on_error
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::ReadOnly	read_only
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::GetReadError	get_read_error
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::ReadPrefs	read_prefs
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::ReadPrefsAsync	read_prefs_async
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::SchedulePendingLossyWrites	schedule_pending_lossy_writes
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::OnStoreDeletionFromDisk	on_store_deletion_from_disk
+components/prefs/persistent_pref_store.h	45	PersistentPrefStore::HasReadErrorDelegate	has_read_error_delegate
+components/prefs/persistent_pref_store.cc	25	(file)	PersistentPrefStore
+components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::CommitPendingWrite	commit_pending_write
+components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::IsInMemoryPrefStore	is_in_memory_pref_store
+components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::GetFilter	get_filter
+components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::GetDefaultStoreFilter	get_default_store_filter
+components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::GetSelectedStoreFilter	get_selected_store_filter
+components/prefs/json_pref_store.h	129	(file)	JsonPrefStore
+components/prefs/json_pref_store.h	129	JsonPrefStore::AsWeakPtr	as_weak_ptr
+components/prefs/json_pref_store.h	129	JsonPrefStore::get_writer	missing it returns the ImportantFileWriter from base/files, which is not ported; the store uses a stand-in writer
+components/prefs/json_pref_store.cc	588	(file)	SKIP_RESTORE_MISSING_PREF_FILE ReadResult missing the preload cache (thread pool), see PreloadPrefs
+components/prefs/json_pref_store.cc	588	BackupPrefsFile	backup_prefs_file
+components/prefs/json_pref_store.cc	588	HandleReadErrors	handle_read_errors
+components/prefs/json_pref_store.cc	588	GetHistogramSuffix	missing it only chooses histogram names; histograms are not in this crate
+components/prefs/json_pref_store.cc	588	ShouldRestoreMissingFile	should_restore_missing_file
+components/prefs/json_pref_store.cc	588	ReadPrefsFromDisk	read_prefs_from_disk
+components/prefs/json_pref_store.cc	588	DoSerialize	do_serialize
+components/prefs/json_pref_store.cc	588	TryPreloadPrefsFromDisk	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadedEntry::TryPreload	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadedEntry::TryCancel	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadedEntry::WaitIfRunning	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::PreloadWorkItem	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::~PreloadWorkItem	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::Run	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	GetPreloadCache	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	TakePreloadedReadResult	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	JsonPrefStore::PreloadPrefs	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ClearPreloadedPrefs	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	JsonPrefStore::JsonPrefStore	new
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetValue	get_value
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetValues	get_values
+components/prefs/json_pref_store.cc	588	JsonPrefStore::AddObserver	add_observer
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RemoveObserver	remove_observer
+components/prefs/json_pref_store.cc	588	JsonPrefStore::HasObservers	has_observers
+components/prefs/json_pref_store.cc	588	JsonPrefStore::IsInitializationComplete	is_initialization_complete
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetMutableValue	get_mutable_value
+components/prefs/json_pref_store.cc	588	JsonPrefStore::SetValue	set_value
+components/prefs/json_pref_store.cc	588	JsonPrefStore::SetValueSilently	set_value_silently
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RemoveValue	remove_value
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RemoveValueSilently	remove_value_silently
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RemoveValuesByPrefixSilently	remove_values_by_prefix_silently
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ReadOnly	read_only
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetReadError	get_read_error
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ReadPrefs	read_prefs
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ReadPrefsAsync	read_prefs_async
+components/prefs/json_pref_store.cc	588	JsonPrefStore::CommitPendingWrite	commit_pending_write
+components/prefs/json_pref_store.cc	588	JsonPrefStore::SchedulePendingLossyWrites	schedule_pending_lossy_writes
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ReportValueChanged	report_value_changed
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RunOrScheduleNextSuccessfulWriteCallback	run_or_schedule_next_successful_write_callback
+components/prefs/json_pref_store.cc	588	JsonPrefStore::PostWriteCallback	post_write_callback
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RegisterOnNextSuccessfulWriteReply	register_on_next_successful_write_reply
+components/prefs/json_pref_store.cc	588	JsonPrefStore::RegisterOnNextWriteSynchronousCallbacks	register_on_next_write_synchronous_callbacks
+components/prefs/json_pref_store.cc	588	JsonPrefStore::OnStoreDeletionFromDisk	on_store_deletion_from_disk
+components/prefs/json_pref_store.cc	588	JsonPrefStore::OnFileRead	on_file_read
+components/prefs/json_pref_store.cc	588	JsonPrefStore::~JsonPrefStore	drop
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetSerializedDataProducerForBackgroundSequence	get_serialized_data_producer_for_background_sequence
+components/prefs/json_pref_store.cc	588	JsonPrefStore::FinalizeFileRead	finalize_file_read
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ScheduleWrite	schedule_write
+components/prefs/json_pref_store.cc	588	JsonPrefStore::HasReadErrorDelegate	has_read_error_delegate
+components/prefs/json_pref_store.cc	588	JsonPrefStore::GetFilter	get_filter
+components/prefs/pref_observer.h	12	(file)	PrefObserver
+components/prefs/pref_observer.h	12	PrefObserver::OnServiceDestroyed	on_service_destroyed
+components/prefs/pref_observer.h	12	PrefObserver::OnPreferenceChanged	on_preference_changed
+components/prefs/pref_value_store.h	136	(file)	PrefValueStore PrefStoreType PrefNotifier
+components/prefs/pref_value_store.h	136	PrefValueStore::PrefStoreKeeper::store	store
+components/prefs/pref_value_store.h	136	PrefValueStore::PrefStoreKeeper::store	store
+components/prefs/pref_value_store.h	136	PrefValueStore::PrefStoreKeeper::store_ref	store
+components/prefs/pref_value_store.h	136	PrefValueStore::GetPrefStore	store_of
+components/prefs/pref_value_store.h	136	PrefValueStore::GetPrefStore	store_of
+components/prefs/pref_value_store.h	136	PrefValueStore::GetPrefStoreRef	store_of
+components/prefs/pref_value_store.h	136	PrefValueStore::InitPrefStore	init_pref_store
+components/prefs/pref_value_store.h	136	hash<PrefValueStore::PrefStoreType>::operator()	builtin derive(Hash) on PrefStoreType
+components/performance_manager/scenario_api/performance_scenario_memory_forward.h	12	(file)	missing RefCountedScenarioMapping and ScenarioState: they are in performance_scenario_memory.h, which is not in this crate; SharedAtomicRef keeps any owner alive instead
+components/performance_manager/scenario_api/performance_scenarios.h	82	(file)	LoadingScenario InputScenario ScenarioScope ScenarioPattern default_idle_scenarios SharedAtomicRef
+components/performance_manager/scenario_api/performance_scenarios.h	82	ScenarioPattern::AbslHashValue	builtin derive(Hash) on ScenarioPattern
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::SharedAtomicRef	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::get	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator*	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator->	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.cc	44	(file)	scenarios_match, and missing the shared-memory lookups
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetScenarioStateFromMapping	missing the scenario state is in performance_scenario_memory.h, which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetLoadingScenario	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetInputScenario	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.cc	44	CurrentScenariosMatch	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.cc	44	ScenariosMatch	scenarios_match
+components/country_codes/country_codes.h	46	(file)	CountryId
+components/country_codes/country_codes.h	46	CountryId::CountryId	builtin Default
+components/country_codes/country_codes.h	46	CountryId::CountryId	new
+components/country_codes/country_codes.h	46	CountryId::Deserialize	deserialize
+components/country_codes/country_codes.h	46	CountryId::Serialize	serialize
+components/country_codes/country_codes.h	46	CountryId::IsValid	is_valid
+components/country_codes/country_codes.h	46	CountryId::CountryCode	country_code
+components/country_codes/country_codes.cc	103	(file)	get_current_country_id country_id_from_locale current_messages_locale
+components/country_codes/country_codes.cc	103	GeoIDToCountryID	other-system Windows
+components/country_codes/country_codes.cc	103	GetCurrentCountryID	other-system Windows
+components/country_codes/country_codes.cc	103	GetCurrentCountryID	other-system Apple
+components/country_codes/country_codes.cc	103	GetCurrentCountryID	other-system Android
+components/country_codes/country_codes.cc	103	GetCurrentCountryID	get_current_country_id
+components/unexportable_keys/background_task_priority.h	20	(file)	BackgroundTaskPriority NUM_TASK_PRIORITIES
+components/unexportable_keys/background_task_priority.cc	19	(file)	BackgroundTaskPriority
+components/unexportable_keys/background_task_priority.cc	19	GetBackgroundTaskPrioritySuffixForHistograms	get_background_task_priority_suffix_for_histograms
+components/unexportable_keys/service_error.h	24	(file)	ServiceError ServiceErrorOr NO_SERVICE_ERROR_FOR_METRICS
+components/unexportable_keys/service_error.cc	18	(file)	ServiceError
+components/unexportable_keys/service_error.cc	18	IsPersistentError	is_persistent_error
+components/unexportable_keys/unexportable_key_id.h	14	(file)	UnexportableSigningKeyId UnexportableAttestationKeyId
+components/unexportable_keys/unexportable_key_id.h	14	UnexportableAttestationKeyId::UnexportableAttestationKeyId	attestation_key_id_from
+components/unexportable_keys/unexportable_key_service.h	76	(file)	UnexportableKeyService
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GenerateSigningKeySlowlyAsync	generate_signing_key_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::FromWrappedSigningKeySlowlyAsync	from_wrapped_signing_key_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GenerateAttestationKeySlowlyAsync	generate_attestation_key_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::FromWrappedAttestationKeySlowlyAsync	from_wrapped_attestation_key_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetAllKeysForGarbageCollectionSlowlyAsync	get_all_keys_for_garbage_collection_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::SignSlowlyAsync	sign_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::CertifySlowlyAsync	certify_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::DeleteKeysSlowlyAsync	delete_keys_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::DeleteAllKeysSlowlyAsync	delete_all_keys_slowly_async
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetSubjectPublicKeyInfo	get_subject_public_key_info
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetWrappedKey	get_wrapped_key
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetAlgorithm	get_algorithm
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetKeyTag	get_key_tag
+components/unexportable_keys/unexportable_key_service.h	76	UnexportableKeyService::GetCreationTime	get_creation_time

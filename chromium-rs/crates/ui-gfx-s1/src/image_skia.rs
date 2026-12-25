@@ -43,6 +43,9 @@ struct ImageSkiaStorage {
     /// Size in DIP.
     size: Cell<Size>,
     read_only: Cell<bool>,
+    /// Counts the calls to `delete_source`. A source that is deleted while it runs
+    /// is not put back.
+    source_deletions: Cell<u32>,
 }
 
 impl ImageSkiaStorage {
@@ -52,6 +55,7 @@ impl ImageSkiaStorage {
             source: RefCell::new(source),
             size: Cell::new(size),
             read_only: Cell::new(false),
+            source_deletions: Cell::new(0),
         }
     }
 
@@ -61,6 +65,8 @@ impl ImageSkiaStorage {
 
     fn delete_source(&self) {
         *self.source.borrow_mut() = None;
+        self.source_deletions
+            .set(self.source_deletions.get().wrapping_add(1));
     }
 
     fn can_modify(&self) -> bool {
@@ -80,10 +86,10 @@ impl ImageSkiaStorage {
     /// the deletion stands. Otherwise it is put back.
     fn fetch_from_source(&self, scale: f32) -> Option<ImageSkiaRep> {
         let mut source = self.source.borrow_mut().take()?;
+        let deletions_before = self.source_deletions.get();
         let rep = source.get_image_for_scale(scale);
-        let mut slot = self.source.borrow_mut();
-        if slot.is_none() {
-            *slot = Some(source);
+        if self.source_deletions.get() == deletions_before {
+            *self.source.borrow_mut() = Some(source);
         }
         Some(rep)
     }
@@ -1056,5 +1062,35 @@ mod tests {
         // The supported scales 1x and 2x were made from the source.
         assert_eq!(2, image.image_reps().len());
         assert!(!image.add_representation(placeholder(1, 1, 3.0)));
+    }
+
+    #[test]
+    fn source_deleted_while_it_runs_is_not_put_back() {
+        /// A source that deletes itself from its storage when asked for an image.
+        struct SelfDeleting {
+            storage: Rc<RefCell<std::rc::Weak<ImageSkiaStorage>>>,
+        }
+
+        impl ImageSkiaSource for SelfDeleting {
+            fn get_image_for_scale(&mut self, scale: f32) -> ImageSkiaRep {
+                if let Some(storage) = self.storage.borrow().upgrade() {
+                    storage.delete_source();
+                }
+                placeholder(10, 10, scale)
+            }
+        }
+
+        let slot = Rc::new(RefCell::new(std::rc::Weak::new()));
+        let storage = Rc::new(ImageSkiaStorage::new(
+            Some(Box::new(SelfDeleting {
+                storage: Rc::clone(&slot),
+            })),
+            Size::new(10, 10),
+        ));
+        *slot.borrow_mut() = Rc::downgrade(&storage);
+
+        let rep = storage.fetch_from_source(1.0);
+        assert_eq!(Some(1.0), rep.map(|rep| rep.scale()));
+        assert!(!storage.has_source());
     }
 }

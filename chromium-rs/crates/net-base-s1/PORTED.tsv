@@ -1,0 +1,187 @@
+# C++ file	lines	function	in Rust
+net/base/ip_address.h	226	(file)	items IPAddressBytes, IPAddress, IPAddressList, Dns64PrefixLength, internal::parse_ip_literal_to_bytes
+net/base/ip_address.h	226	IPAddressBytes::IPAddressBytes	new
+net/base/ip_address.h	226	IPAddressBytes::IPAddressBytes	from_span
+net/base/ip_address.h	226	IPAddressBytes::Assign	assign
+net/base/ip_address.h	226	IPAddressBytes::size	size
+net/base/ip_address.h	226	IPAddressBytes::Resize	resize
+net/base/ip_address.h	226	IPAddressBytes::empty	empty
+net/base/ip_address.h	226	IPAddressBytes::data	data
+net/base/ip_address.h	226	IPAddressBytes::data	data_mut
+net/base/ip_address.h	226	IPAddressBytes::begin	iter
+net/base/ip_address.h	226	IPAddressBytes::begin	iter
+net/base/ip_address.h	226	IPAddressBytes::end	iter
+net/base/ip_address.h	226	IPAddressBytes::end	iter
+net/base/ip_address.h	226	IPAddressBytes::span	span
+net/base/ip_address.h	226	IPAddressBytes::span	span_mut
+net/base/ip_address.h	226	IPAddressBytes::back	back
+net/base/ip_address.h	226	IPAddressBytes::back	back
+net/base/ip_address.h	226	IPAddressBytes::push_back	push_back
+net/base/ip_address.h	226	IPAddressBytes::operator[]	get
+net/base/ip_address.h	226	IPAddressBytes::operator[]	get_mut
+net/base/ip_address.h	226	IPAddressBytes::AbslHashValue	hash
+net/base/ip_address.h	226	ParseIPLiteralToBytes	internal::parse_ip_literal_to_bytes
+net/base/ip_address.h	226	IPAddress::IPAddress	builtin derive(Default)
+net/base/ip_address.h	226	IPAddress::IPAddress	builtin derive(Clone, Copy)
+net/base/ip_address.h	226	IPAddress::IPAddress	from_ip_address_bytes
+net/base/ip_address.h	226	IPAddress::IPAddress	new
+net/base/ip_address.h	226	IPAddress::IsIPv4	is_ipv4
+net/base/ip_address.h	226	IPAddress::IsIPv6	is_ipv6
+net/base/ip_address.h	226	IPAddress::IsValid	is_valid
+net/base/ip_address.h	226	IPAddress::size	size
+net/base/ip_address.h	226	IPAddress::empty	empty
+net/base/ip_address.h	226	IPAddress::AssignFromIPLiteral	assign_from_ip_literal
+net/base/ip_address.h	226	IPAddress::bytes	bytes
+net/base/ip_address.h	226	IPAddress::AbslHashValue	hash
+net/base/ip_address.h	226	IPAddressStartsWith	ip_address_starts_with
+net/base/ip_address.cc	465	(file)	items ip_address_prefix_check, create_ip_mask, reserved range tables, parse_cidr_block_check_prefix, Dns64PrefixLength
+net/base/ip_address.cc	465	IPAddressPrefixCheck	ip_address_prefix_check
+net/base/ip_address.cc	465	CreateIPMask	create_ip_mask
+net/base/ip_address.cc	465	IsPubliclyRoutableIPv4	is_publicly_routable_ipv4
+net/base/ip_address.cc	465	IsPubliclyRoutableIPv6	is_publicly_routable_ipv6
+net/base/ip_address.cc	465	ParseCIDRBlockCheckPrefix	parse_cidr_block_check_prefix
+net/base/ip_address.cc	465	IPAddressBytes::operator<	builtin impl Ord
+net/base/ip_address.cc	465	IPAddressBytes::operator==	builtin impl PartialEq
+net/base/ip_address.cc	465	IPAddressBytes::Append	append
+net/base/ip_address.cc	465	IPAddressBytes::EstimateMemoryUsage	estimate_memory_usage
+net/base/ip_address.cc	465	IPAddress::FromValue	from_value
+net/base/ip_address.cc	465	IPAddress::FromIPLiteral	from_ip_literal
+net/base/ip_address.cc	465	IPAddress::IsPubliclyRoutable	is_publicly_routable
+net/base/ip_address.cc	465	IPAddress::IsMulticast	is_multicast
+net/base/ip_address.cc	465	IPAddress::IsZero	is_zero
+net/base/ip_address.cc	465	IPAddress::IsIPv4MappedIPv6	is_ipv4_mapped_ipv6
+net/base/ip_address.cc	465	IPAddress::IsLoopback	is_loopback
+net/base/ip_address.cc	465	IPAddress::IsLinkLocal	is_link_local
+net/base/ip_address.cc	465	IPAddress::IsUniqueLocalIPv6	is_unique_local_ipv6
+net/base/ip_address.cc	465	IPAddress::CopyBytesToVector	copy_bytes_to_vector
+net/base/ip_address.cc	465	IPAddress::IPv4Localhost	ipv4_localhost
+net/base/ip_address.cc	465	IPAddress::IPv6Localhost	ipv6_localhost
+net/base/ip_address.cc	465	IPAddress::AllZeros	all_zeros
+net/base/ip_address.cc	465	IPAddress::IPv4AllZeros	ipv4_all_zeros
+net/base/ip_address.cc	465	IPAddress::IPv6AllZeros	ipv6_all_zeros
+net/base/ip_address.cc	465	IPAddress::CreateIPv4Mask	create_ipv4_mask
+net/base/ip_address.cc	465	IPAddress::CreateIPv6Mask	create_ipv6_mask
+net/base/ip_address.cc	465	IPAddress::operator<	builtin impl Ord
+net/base/ip_address.cc	465	IPAddress::ToString	fmt
+net/base/ip_address.cc	465	IPAddress::ToValue	to_value
+net/base/ip_address.cc	465	IPAddress::EstimateMemoryUsage	estimate_memory_usage
+net/base/ip_address.cc	465	IPAddressToStringWithPort	ip_address_to_string_with_port
+net/base/ip_address.cc	465	ConvertIPv4ToIPv4MappedIPv6	convert_ipv4_to_ipv4_mapped_ipv6
+net/base/ip_address.cc	465	ConvertIPv4MappedIPv6ToIPv4	convert_ipv4_mapped_ipv6_to_ipv4
+net/base/ip_address.cc	465	IPAddressMatchesPrefix	ip_address_matches_prefix
+net/base/ip_address.cc	465	ParseCIDRBlock	parse_cidr_block
+net/base/ip_address.cc	465	ParseCIDRBlockNonStandardURLFormat	parse_cidr_block_non_standard_url_format
+net/base/ip_address.cc	465	ParseURLHostnameToAddress	parse_url_hostname_to_address
+net/base/ip_address.cc	465	CommonPrefixLength	common_prefix_length
+net/base/ip_address.cc	465	MaskPrefixLength	mask_prefix_length
+net/base/ip_address.cc	465	ExtractPref64FromIpv4onlyArpaAAAA	extract_pref64_from_ipv4only_arpa_aaaa
+net/base/ip_address.cc	465	ConvertIPv4ToIPv4EmbeddedIPv6	convert_ipv4_to_ipv4_embedded_ipv6
+net/base/registry_controlled_domains/registry_controlled_domain.h	80	(file)	items SuffixSet, SuffixMatch, PrivateRegistryFilter, UnknownRegistryFilter
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	(file)	items get_registry_in_trimmed_host, get_registry_impl, get_domain_and_registry_impl, do_permissive_get_host_registry, PermissiveUnit, MappedHostComponent
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Get	missing the lookup cache is not kept; the answers are the same without it
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Set	missing the lookup cache is not kept; the answers are the same without it
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::SetGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::CachedRegistryLookup::CachedRegistryLookup	missing the lookup cache is not kept; the answers are the same without it
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetLookupCache	missing the lookup cache is not kept; the answers are the same without it
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetRegistryInTrimmedHost	get_registry_in_trimmed_host
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetRegistryImpl	get_registry_impl
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistryImpl	get_domain_and_registry_impl
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistryAsStringPiece	get_domain_and_registry_as_string_piece
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	AppendInvalidString	append_invalid
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	AppendInvalidString	append_invalid
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	DoPermissiveGetHostRegistry	do_permissive_get_host_registry
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	SameDomainOrHost	same_domain_or_host_impl
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistry	get_domain_and_registry_for_url
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistry	get_domain_and_registry_for_origin
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistry	get_domain_and_registry_for_host
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistryAsStringPiece	get_domain_and_registry_as_string_piece_for_origin
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	SameDomainOrHost	same_domain_or_host_for_urls
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	SameDomainOrHost	same_domain_or_host_for_origins
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	SameDomainOrHost	same_domain_or_host_for_url_and_origin
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetRegistry	get_registry
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	HostHasRegistryControlledDomain	host_has_registry_controlled_domain
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	HostIsRegistryIdentifier	host_is_registry_identifier
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetCanonicalHostRegistry	get_canonical_host_registry
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	PermissiveGetHostRegistry	permissive_get_host_registry
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	PermissiveGetHostRegistry	permissive_get_host_registry_utf16
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::ScopedFindDomainGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::~ScopedFindDomainGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
+net/base/schemeful_site.h	101	(file)	items SchemefulSite
+net/base/schemeful_site.h	101	SchemefulSite::opaque	opaque
+net/base/schemeful_site.h	101	SchemefulSite::has_registrable_domain_or_host	has_registrable_domain_or_host
+net/base/schemeful_site.h	101	SchemefulSite::registrable_domain_or_host_for_testing	registrable_domain_or_host_for_testing
+net/base/schemeful_site.h	101	SchemefulSite::AbslHashValue	builtin derive(Hash)
+net/base/schemeful_site.h	101	SchemefulSite::registrable_domain_or_host	registrable_domain_or_host
+net/base/schemeful_site.h	101	SchemefulSite::internal_value	internal_value
+net/base/schemeful_site.cc	186	(file)	items is_same_site_internal, obtain_a_site, Display impl
+net/base/schemeful_site.cc	186	IsSameSiteInternal	is_same_site_internal
+net/base/schemeful_site.cc	186	SchemefulSite::ObtainASite	obtain_a_site
+net/base/schemeful_site.cc	186	SchemefulSite::SchemefulSite	obtain_a_site
+net/base/schemeful_site.cc	186	SchemefulSite::SchemefulSite	from_origin
+net/base/schemeful_site.cc	186	SchemefulSite::SchemefulSite	from_url
+net/base/schemeful_site.cc	186	SchemefulSite::IsSameSite	is_same_site_origins
+net/base/schemeful_site.cc	186	SchemefulSite::IsSameSiteWith	is_same_site_with
+net/base/schemeful_site.cc	186	SchemefulSite::IsSameSite	is_same_site_urls
+net/base/schemeful_site.cc	186	SchemefulSite::IsSameSiteWith	is_same_site_with_url
+net/base/schemeful_site.cc	186	SchemefulSite::FromWire	from_wire
+net/base/schemeful_site.cc	186	SchemefulSite::CreateIfHasRegisterableDomain	create_if_has_registerable_domain
+net/base/schemeful_site.cc	186	SchemefulSite::ConvertWebSocketToHttp	convert_web_socket_to_http
+net/base/schemeful_site.cc	186	SchemefulSite::Deserialize	deserialize
+net/base/schemeful_site.cc	186	SchemefulSite::Serialize	serialize
+net/base/schemeful_site.cc	186	SchemefulSite::SerializeFileSiteWithHost	serialize_file_site_with_host
+net/base/schemeful_site.cc	186	SchemefulSite::GetDebugString	get_debug_string
+net/base/schemeful_site.cc	186	SchemefulSite::GetURL	get_url
+net/base/schemeful_site.cc	186	SchemefulSite::GetInternalOriginForTesting	get_internal_origin_for_testing
+net/base/schemeful_site.cc	186	SchemefulSite::EstimateMemoryUsage	estimate_memory_usage
+net/base/schemeful_site.cc	186	SchemefulSite::DeserializeWithNonce	deserialize_with_nonce
+net/base/schemeful_site.cc	186	SchemefulSite::DeserializeWithNonce	deserialize_with_nonce
+net/base/schemeful_site.cc	186	SchemefulSite::SerializeWithNonce	serialize_with_nonce
+net/base/schemeful_site.cc	186	SchemefulSite::SerializeWithNonce	serialize_with_nonce
+net/base/schemeful_site.cc	186	SchemefulSite::SchemelesslyEqual	schemelessly_equal
+net/base/schemeful_site.cc	186	operator<<	fmt
+net/base/url_util.h	93	(file)	items OriginRelation, and the functions below; QueryIterator is missing
+net/base/url_util.cc	456	(file)	items is_host_char_alphanumeric, is_normalized_localhost_tld, get_host_and_port, canonicalize_host_impl, and the functions below
+net/base/url_util.cc	456	IsHostCharAlphanumeric	is_host_char_alphanumeric
+net/base/url_util.cc	456	IsNormalizedLocalhostTLD	is_normalized_localhost_tld
+net/base/url_util.cc	456	UnescapeIdentityString	missing base::UnescapeBinaryURLComponentSafe and base::UTF8ToUTF16 are not ported
+net/base/url_util.cc	456	AppendQueryParameter	missing base::EscapeQueryParamValue is not ported
+net/base/url_util.cc	456	AppendOrReplaceQueryParameter	missing base::EscapeQueryParamValue and url::ExtractQueryKeyValue are not ported
+net/base/url_util.cc	456	AppendOrReplaceRef	append_or_replace_ref
+net/base/url_util.cc	456	QueryIterator::QueryIterator	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
+net/base/url_util.cc	456	QueryIterator::GetKey	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
+net/base/url_util.cc	456	QueryIterator::GetValue	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
+net/base/url_util.cc	456	QueryIterator::GetUnescapedValue	missing QueryIterator needs base::UnescapeURLComponent, which is not ported
+net/base/url_util.cc	456	QueryIterator::IsAtEnd	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
+net/base/url_util.cc	456	QueryIterator::Advance	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
+net/base/url_util.cc	456	GetValueForKeyInQuery	missing needs QueryIterator, which is not ported
+net/base/url_util.cc	456	ParseHostAndPort	missing url::ParseAuthority is not ported
+net/base/url_util.cc	456	GetHostAndPort	get_host_and_port
+net/base/url_util.cc	456	GetHostAndOptionalPort	get_host_and_optional_port
+net/base/url_util.cc	456	GetHostAndOptionalPort	get_host_and_optional_port_for_tuple
+net/base/url_util.cc	456	TrimEndingDot	trim_ending_dot
+net/base/url_util.cc	456	GetHostOrSpecFromURL	get_host_or_spec_from_url
+net/base/url_util.cc	456	GetSuperdomain	get_superdomain
+net/base/url_util.cc	456	IsSubdomainOf	is_subdomain_of
+net/base/url_util.cc	456	CanonicalizeHost	canonicalize_host_impl
+net/base/url_util.cc	456	CanonicalizeHostSupportsBareIPV6	canonicalize_host_supports_bare_ipv6
+net/base/url_util.cc	456	CanonicalizeHost	canonicalize_host
+net/base/url_util.cc	456	CanonicalizeFileHost	canonicalize_file_host
+net/base/url_util.cc	456	IsCanonicalizedHostCompliant	is_canonicalized_host_compliant
+net/base/url_util.cc	456	IsHostnameNonUnique	is_hostname_non_unique
+net/base/url_util.cc	456	IsLocalhost	is_localhost
+net/base/url_util.cc	456	HostStringIsLocalhost	host_string_is_localhost
+net/base/url_util.cc	456	SimplifyUrlForRequest	simplify_url_for_request
+net/base/url_util.cc	456	RemoveCredentialsFromUrl	remove_credentials_from_url
+net/base/url_util.cc	456	ChangeWebSocketSchemeToHttpScheme	change_web_socket_scheme_to_http_scheme
+net/base/url_util.cc	456	IsStandardSchemeWithNetworkHost	is_standard_scheme_with_network_host
+net/base/url_util.cc	456	GetOriginRelation	get_origin_relation
+net/base/url_util.cc	456	GetOriginRelation	get_origin_relation_for_url
+net/base/url_util.cc	456	GetIdentityFromURL	missing base::UnescapeBinaryURLComponentSafe is not ported
+net/base/url_util.cc	456	HasGoogleHost	has_google_host
+net/base/url_util.cc	456	IsGoogleHost	is_google_host
+net/base/url_util.cc	456	IsGoogleHostWithAlpnH3	is_google_host_with_alpn_h3
+net/base/url_util.cc	456	IsLocalHostname	is_local_hostname
+net/base/url_util.cc	456	UnescapePercentEncodedUrl	unescape_percent_encoded_url
+net/base/net_error_details.h	23	(file)	items NetErrorDetails, QuicErrorCode and ConnectionCloseSource stand-ins
+net/base/net_error_details.h	23	NetErrorDetails::NetErrorDetails	builtin impl Default
+net/base/net_error_details.h	23	NetErrorDetails::NetErrorDetails	new
