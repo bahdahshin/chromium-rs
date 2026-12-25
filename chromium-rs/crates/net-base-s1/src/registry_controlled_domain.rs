@@ -67,6 +67,51 @@ pub trait SuffixSet {
     ) -> Option<SuffixMatch<'h>>;
 }
 
+/// A [`SuffixSet`] from a list of rules in the format of
+/// `effective_tld_names.dat`: `com`, `*.ck` or `!www.ck`. C++ uses a graph that
+/// is made when Chromium is built; this finds the same with a plain search.
+#[derive(Clone, Debug, Default)]
+pub struct RuleList {
+    /// The suffix without its mark, whether the rule is a wildcard, an exception,
+    /// and private.
+    rules: Vec<(String, bool, bool, bool)>,
+}
+
+impl RuleList {
+    pub fn new(rules: &[&str], private_rules: &[&str]) -> Self {
+        let entry = |rule: &str, private| {
+            let wildcard = rule.strip_prefix("*.");
+            let exception = rule.strip_prefix('!');
+            let suffix = wildcard.or(exception).unwrap_or(rule).to_owned();
+            (suffix, wildcard.is_some(), exception.is_some(), private)
+        };
+        let public = rules.iter().map(|rule| entry(rule, false));
+        let private = private_rules.iter().map(|rule| entry(rule, true));
+        Self {
+            rules: public.chain(private).collect(),
+        }
+    }
+}
+
+impl SuffixSet for RuleList {
+    fn lookup_suffix_in_reversed_set<'h>(
+        &self,
+        include_private: bool,
+        host: &'h str,
+    ) -> Option<SuffixMatch<'h>> {
+        let rules = self.rules.iter().filter(|rule| include_private || !rule.3);
+        let matches = rules.filter_map(|(rule, is_wildcard, is_exception, _)| {
+            let rest = host.strip_suffix(rule.as_str())?;
+            (rest.is_empty() || rest.ends_with('.')).then(|| SuffixMatch {
+                suffix: host.get(rest.len()..).unwrap_or(""),
+                is_wildcard: *is_wildcard,
+                is_exception: *is_exception,
+            })
+        });
+        matches.max_by_key(|found| found.suffix.len())
+    }
+}
+
 /// The registry found for a host.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct RegistryResult<'h> {

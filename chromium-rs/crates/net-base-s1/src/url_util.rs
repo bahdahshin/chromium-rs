@@ -21,7 +21,6 @@ use url_4::component::Component;
 use url_4::scheme_registry::{get_standard_scheme_type, SchemeType};
 use url_4::url_constants::{FILE_SCHEME, HTTPS_SCHEME, HTTP_SCHEME, WSS_SCHEME};
 use url_4::url_util::{decode_url_escape_sequences, DecodeUrlMode};
-use url_s1::parsed::Parsed;
 use url_s1::url_canon::{CanonHostInfo, CanonOutput, Family, Replacements};
 use url_s2::gurl::GURL;
 use url_s2::url_util::UrlFunctions;
@@ -456,5 +455,5 @@ pub fn unescape_percent_encoded_url(input: &str) -> String {
 
 /// A `Replacements` with nothing set, as `GURL::Replacements` starts out.
 fn new_replacements() -> Replacements<'static, u8> {
-    Replacements::new(&[], &Parsed::default())
+    Replacements::default()
 }

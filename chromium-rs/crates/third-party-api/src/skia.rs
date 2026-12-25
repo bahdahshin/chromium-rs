@@ -69,6 +69,7 @@ pub enum ColorType {
     RGBA_F32,
     R8G8_unorm,
     A16_float,
+    R16_float,
     R16G16_float,
     A16_unorm,
     R16_unorm,
@@ -85,7 +86,7 @@ impl ColorType {
         match self {
             Unknown => 0,
             Alpha_8 | Gray_8 | R8_unorm => 1,
-            RGB_565 | ARGB_4444 | R8G8_unorm | A16_float | A16_unorm | R16_unorm => 2,
+            RGB_565 | ARGB_4444 | R8G8_unorm | A16_float | R16_float | A16_unorm | R16_unorm => 2,
             RGBA_8888 | RGB_888x | BGRA_8888 | RGBA_1010102 | BGRA_1010102 | RGB_101010x
             | BGR_101010x | BGR_101010x_XR | R16G16_float | R16G16_unorm | SRGBA_8888 => 4,
             RGBA_10x6 | RGBA_F16Norm | RGBA_F16 | RGB_F16F16F16x | R16G16B16A16_unorm => 8,
@@ -158,6 +159,214 @@ pub struct IRect {
 pub struct RRect {
     pub rect: Rect,
     pub radii: [[f32; 2]; 4],
+}
+
+/// `SkRRect::Type`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum RRectType {
+    Empty,
+    Rect,
+    Oval,
+    Simple,
+    NinePatch,
+    Complex,
+}
+
+/// Written from what is known of Skia's rules, whose source is not in the
+/// Chromium repository. Results were not compared with Skia.
+impl RRect {
+    /// `MakeRectXY`: the same radii at each corner, made smaller if they do not
+    /// fit. If one of them is zero, both are.
+    pub fn with_radii_xy(rect: Rect, x: f32, y: f32) -> Self {
+        Self::with_radii(rect, [[x, y]; 4])
+    }
+
+    /// `setRectRadii`: sorts the edges of `rect`. An empty or infinite one gives
+    /// an empty result. Radii that do not fit are all made smaller together.
+    pub fn with_radii(rect: Rect, mut radii: [[f32; 2]; 4]) -> Self {
+        let rect = Rect {
+            left: rect.left.min(rect.right),
+            top: rect.top.min(rect.bottom),
+            right: rect.left.max(rect.right),
+            bottom: rect.top.max(rect.bottom),
+        };
+        let edges = [rect.left, rect.top, rect.right, rect.bottom];
+        if !edges.iter().all(|edge| edge.is_finite()) || is_empty(&rect) {
+            return Self::default();
+        }
+        if !radii.iter().flatten().all(|radius| radius.is_finite()) {
+            radii = [[0.0; 2]; 4];
+        }
+        let mut out = Self { rect, radii };
+        out.square_off();
+        out.scale_to_fit();
+        out
+    }
+
+    fn width(&self) -> f32 {
+        self.rect.right - self.rect.left
+    }
+    fn height(&self) -> f32 {
+        self.rect.bottom - self.rect.top
+    }
+
+    /// A corner with a radius that is not positive is square.
+    fn square_off(&mut self) {
+        for corner in &mut self.radii {
+            if corner.iter().any(|radius| *radius <= 0.0) {
+                *corner = [0.0; 2];
+            }
+        }
+    }
+
+    fn scale_to_fit(&mut self) {
+        let (width, height) = (self.width(), self.height());
+        let [[ax, ay], [bx, by], [cx, cy], [dx, dy]] = &mut self.radii;
+        let mut sides = [
+            (ax, bx, width),
+            (by, cy, height),
+            (cx, dx, width),
+            (dy, ay, height),
+        ];
+        let scale = sides.iter().fold(1.0f64, |scale, (a, b, limit)| {
+            let sum = f64::from(**a) + f64::from(**b);
+            if sum > f64::from(*limit) {
+                scale.min(f64::from(*limit) / sum)
+            } else {
+                scale
+            }
+        });
+        for (a, b, limit) in &mut sides {
+            // A radius too small to change the other one counts as zero.
+            if **a + **b == **a {
+                **b = 0.0;
+            } else if **a + **b == **b {
+                **a = 0.0;
+            }
+            if scale < 1.0 {
+                **a = (f64::from(**a) * scale) as f32;
+                **b = (f64::from(**b) * scale) as f32;
+                let (small, large) = if **a > **b { (b, a) } else { (a, b) };
+                // Rounding can leave the sum too large by a little.
+                if **small + **large > *limit {
+                    **large = *limit - **small;
+                    while **small + **large > *limit {
+                        **large = large.next_down();
+                    }
+                }
+            }
+        }
+        self.square_off();
+    }
+
+    /// `getType`.
+    pub fn kind(&self) -> RRectType {
+        let [a, b, c, d] = self.radii;
+        if is_empty(&self.rect) {
+            RRectType::Empty
+        } else if a == b && b == c && c == d {
+            if a == [0.0; 2] {
+                RRectType::Rect
+            } else if a[0] >= self.width() / 2.0 && a[1] >= self.height() / 2.0 {
+                RRectType::Oval
+            } else {
+                RRectType::Simple
+            }
+        } else if a[0] == d[0] && a[1] == b[1] && b[0] == c[0] && c[1] == d[1] {
+            RRectType::NinePatch
+        } else {
+            RRectType::Complex
+        }
+    }
+
+    /// `offset`.
+    pub fn offset(&mut self, x: f32, y: f32) {
+        self.rect.left += x;
+        self.rect.right += x;
+        self.rect.top += y;
+        self.rect.bottom += y;
+    }
+
+    /// `transform` with `SkMatrix::Scale(x, y)`. `None` if the result is empty or
+    /// not finite. A negative scale swaps the corners.
+    pub fn scaled(&self, x: f32, y: f32) -> Option<Self> {
+        let [mut a, mut b, mut c, mut d] = self.radii.map(|[rx, ry]| [rx * x.abs(), ry * y.abs()]);
+        if x < 0.0 {
+            (a, b, c, d) = (b, a, d, c);
+        }
+        if y < 0.0 {
+            (a, b, c, d) = (d, c, b, a);
+        }
+        let rect = Rect {
+            left: self.rect.left * x,
+            top: self.rect.top * y,
+            right: self.rect.right * x,
+            bottom: self.rect.bottom * y,
+        };
+        let radii = [a, b, c, d];
+        let finite = radii.iter().flatten().all(|radius| radius.is_finite());
+        let out = Self::with_radii(rect, radii);
+        (finite && !is_empty(&out.rect)).then_some(out)
+    }
+
+    /// `inset`: moves every edge in by `dx` and `dy`, and makes the radii smaller
+    /// by as much. Negative numbers do the opposite. Square corners stay square.
+    pub fn inset(&self, dx: f32, dy: f32) -> Self {
+        let mut rect = Rect {
+            left: self.rect.left + dx,
+            top: self.rect.top + dy,
+            right: self.rect.right - dx,
+            bottom: self.rect.bottom - dy,
+        };
+        let mut degenerate = false;
+        if rect.right <= rect.left {
+            degenerate = true;
+            rect.left = rect.left.midpoint(rect.right);
+            rect.right = rect.left;
+        }
+        if rect.bottom <= rect.top {
+            degenerate = true;
+            rect.top = rect.top.midpoint(rect.bottom);
+            rect.bottom = rect.top;
+        }
+        if degenerate {
+            return Self {
+                rect,
+                radii: [[0.0; 2]; 4],
+            };
+        }
+        let smaller = |radius: f32, by: f32| if radius == 0.0 { 0.0 } else { radius - by };
+        let radii = self.radii.map(|[x, y]| [smaller(x, dx), smaller(y, dy)]);
+        Self::with_radii(rect, radii)
+    }
+
+    /// `contains`: whether the whole of `rect` is inside. An empty one never is.
+    pub fn contains(&self, rect: &Rect) -> bool {
+        let outer = &self.rect;
+        let inside = !is_empty(rect)
+            && !is_empty(outer)
+            && outer.left <= rect.left
+            && outer.top <= rect.top
+            && outer.right >= rect.right
+            && outer.bottom >= rect.bottom;
+        // The distance of each corner of `rect` from that of the outer one.
+        let (left, top) = (rect.left - outer.left, rect.top - outer.top);
+        let (right, bottom) = (outer.right - rect.right, outer.bottom - rect.bottom);
+        let corners = [(left, top), (right, top), (right, bottom), (left, bottom)];
+        inside
+            && self.radii.iter().zip(corners).all(|([rx, ry], (x, y))| {
+                if x >= *rx || y >= *ry {
+                    return true;
+                }
+                let (x, y) = (rx - x, ry - y);
+                x * x * ry * ry + y * y * rx * rx <= rx * ry * (rx * ry)
+            })
+    }
+}
+
+fn is_empty(rect: &Rect) -> bool {
+    // Also true for NaN.
+    !(rect.left < rect.right && rect.top < rect.bottom)
 }
 
 /// `SkImageInfo`.
@@ -291,6 +500,62 @@ pub trait ImageCodec {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    const RECT: Rect = Rect {
+        left: 10.0,
+        top: 20.0,
+        right: 50.0,
+        bottom: 40.0,
+    };
+
+    #[test]
+    fn rounded_rectangle_types() {
+        let kind = |x, y| RRect::with_radii_xy(RECT, x, y).kind();
+        assert_eq!(RRectType::Empty, RRect::default().kind());
+        assert_eq!(RRectType::Rect, kind(0.0, 5.0));
+        assert_eq!(RRectType::Simple, kind(5.0, 5.0));
+        assert_eq!(RRectType::Oval, kind(20.0, 10.0));
+        let [a, b] = [[1.0, 2.0], [3.0, 2.0]];
+        let patch = RRect::with_radii(RECT, [a, b, [3.0, 4.0], [1.0, 4.0]]);
+        assert_eq!(RRectType::NinePatch, patch.kind());
+        let complex = RRect::with_radii(RECT, [a, b, a, b]);
+        assert_eq!(RRectType::Complex, complex.kind());
+    }
+
+    #[test]
+    fn rounded_rectangle_radii_fit() {
+        // Twice as large as the height allows: both radii are halved.
+        let rounded = RRect::with_radii_xy(RECT, 20.0, 20.0);
+        assert_eq!([[10.0; 2]; 4], rounded.radii);
+        let swapped = Rect {
+            left: RECT.right,
+            right: RECT.left,
+            ..RECT
+        };
+        assert_eq!(rounded, RRect::with_radii_xy(swapped, 20.0, 20.0));
+        assert!(!rounded.contains(&RECT));
+        assert!(RRect::with_radii_xy(RECT, 0.0, 0.0).contains(&RECT));
+        assert!(rounded.contains(&Rect {
+            left: 20.0,
+            right: 40.0,
+            ..RECT
+        }));
+    }
+
+    #[test]
+    fn rounded_rectangle_changes() {
+        let radii = [[1.0, 1.0], [2.0, 2.0], [3.0, 3.0], [0.0, 0.0]];
+        let start = RRect::with_radii(RECT, radii);
+        let flipped = start.scaled(-2.0, 1.0).unwrap_or_default();
+        let expected = [[4.0, 2.0], [2.0, 1.0], [0.0, 0.0], [6.0, 3.0]];
+        assert_eq!(expected, flipped.radii);
+        assert_eq!((-100.0, -20.0), (flipped.rect.left, flipped.rect.right));
+        assert_eq!(None, start.scaled(0.0, 1.0));
+        let inset = start.inset(1.0, 1.0);
+        let expected = [[0.0; 2], [1.0; 2], [2.0; 2], [0.0; 2]];
+        assert_eq!(expected, inset.radii);
+        assert_eq!(RRectType::Empty, start.inset(30.0, 0.0).kind());
+    }
 
     #[test]
     fn colors() {

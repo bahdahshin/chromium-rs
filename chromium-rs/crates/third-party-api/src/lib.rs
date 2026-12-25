@@ -12,11 +12,13 @@
 //! | ICU | [`icu`] |
 //! | Skia | [`skia`] |
 //! | BoringSSL | [`crypto`] |
+//! | SQLite, through `sql/` | [`sql`] |
 //! | zlib, Brotli, zstd | [`Decompressor`] |
 
 pub mod crypto;
 pub mod icu;
 pub mod skia;
+pub mod sql;
 
 /// One compression format.
 pub trait Decompressor {

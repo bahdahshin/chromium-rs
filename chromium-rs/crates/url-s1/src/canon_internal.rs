@@ -12,6 +12,7 @@ use url_4::url_parse_internal::UrlUnit;
 
 use crate::url_canon::CanonOutput;
 use crate::url_canon::CanonOutputT;
+use crate::url_canon::Replacements;
 
 /// U+FFFD, the character that stands in for bad input.
 pub(crate) const REPLACEMENT_CHARACTER: u32 = 0xfffd;
@@ -55,11 +56,33 @@ pub(crate) fn is_query_char(c: u8) -> bool {
     is_char_of_type(c, CHAR_QUERY)
 }
 
+/// Text of either type, see [`CanonChar::units`].
+#[derive(Clone, Copy, Debug)]
+pub enum Units<'a> {
+    Utf8(&'a [u8]),
+    Utf16(&'a [u16]),
+}
+
+/// Replacements of either type, see [`CanonChar::replacement_units`].
+pub enum ReplacementUnits<'r, 'a> {
+    Utf8(&'r Replacements<'a, u8>),
+    Utf16(&'r Replacements<'a, u16>),
+}
+
 /// The UTF-16 or UTF-8 unit type that the canonicalizers take as input.
 ///
 /// The C++ code is a template over `char` and `char16_t`. Here both are
 /// handled through this trait.
 pub trait CanonChar: UrlUnit + Default {
+    /// Which of the two types this is, for code that needs more of the type than
+    /// this trait says.
+    fn units(spec: &[Self]) -> Units<'_>;
+
+    /// The same for a set of replacements.
+    fn replacement_units<'r, 'a>(
+        replacements: &'r Replacements<'a, Self>,
+    ) -> ReplacementUnits<'r, 'a>;
+
     /// Reads one code point, as `ReadUtfCharLossy` does. `begin` is moved to
     /// the last unit used. Returns the code point, and false when the input was
     /// not valid, in which case the code point is U+FFFD.
@@ -77,6 +100,15 @@ pub trait CanonChar: UrlUnit + Default {
 }
 
 impl CanonChar for u8 {
+    fn units(spec: &[u8]) -> Units<'_> {
+        Units::Utf8(spec)
+    }
+    fn replacement_units<'r, 'a>(
+        replacements: &'r Replacements<'a, u8>,
+    ) -> ReplacementUnits<'r, 'a> {
+        ReplacementUnits::Utf8(replacements)
+    }
+
     fn read_utf_char_lossy(spec: &[u8], begin: &mut usize) -> (u32, bool) {
         read_utf8_lossy(spec, begin)
     }
@@ -89,6 +121,15 @@ impl CanonChar for u8 {
 }
 
 impl CanonChar for u16 {
+    fn units(spec: &[u16]) -> Units<'_> {
+        Units::Utf16(spec)
+    }
+    fn replacement_units<'r, 'a>(
+        replacements: &'r Replacements<'a, u16>,
+    ) -> ReplacementUnits<'r, 'a> {
+        ReplacementUnits::Utf16(replacements)
+    }
+
     fn read_utf_char_lossy(spec: &[u16], begin: &mut usize) -> (u32, bool) {
         read_utf16_lossy(spec, begin)
     }

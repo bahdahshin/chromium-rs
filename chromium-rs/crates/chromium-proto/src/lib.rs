@@ -645,6 +645,15 @@ pub mod google {
 }
 #[rustfmt::skip]
 #[allow(clippy::all, deprecated, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_variables)]
+pub mod google_apis {
+    pub mod gaia {
+        pub mod bound_oauth_token;
+        pub mod list_accounts_response;
+        pub mod oauth2_mint_token_consent_result;
+    }
+}
+#[rustfmt::skip]
+#[allow(clippy::all, deprecated, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_variables)]
 pub mod gpu {
     pub mod command_buffer {
         pub mod service {
@@ -655,6 +664,9 @@ pub mod gpu {
 #[rustfmt::skip]
 #[allow(clippy::all, deprecated, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_variables)]
 pub mod net {
+    pub mod base {
+        pub mod isolation_info;
+    }
     pub mod cookies {
         pub mod canonical_cookie;
     }

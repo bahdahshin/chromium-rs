@@ -394,6 +394,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "net-cookies-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-cookies-s2",
+ "parsed-cookie",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-cookies-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "net-dns-14"
 version = "0.1.0"
 dependencies = [
@@ -468,6 +498,15 @@ dependencies = [
  "url-4",
  "url-s2",
  "url-s3",
+]
+
+[[package]]
+name = "net-ssl-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s2",
+ "net-base-s3",
 ]
 
 [[package]]
@@ -631,6 +670,18 @@ name = "url-4"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+]
+
+[[package]]
+name = "url-parse-s1"
+version = "0.1.0"
+dependencies = [
+ "third-party-api",
+ "ui-gfx-s5",
+ "url-4",
+ "url-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]

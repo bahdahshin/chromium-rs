@@ -38,6 +38,29 @@ from!(bool => Bool, i32 => Int, f64 => Double, &str => String, String => String,
 /// `JSONReader` allows 200 nested lists and dictionaries.
 const MAX_DEPTH: usize = 200;
 
+/// `base::JSONParserOptions`. The default is `JSON_PARSE_RFC`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct JsonOptions {
+    /// `JSON_ALLOW_TRAILING_COMMAS`.
+    pub trailing_commas: bool,
+    /// `JSON_ALLOW_COMMENTS`.
+    pub comments: bool,
+    /// `JSON_ALLOW_NEWLINES_IN_STRINGS`.
+    pub newlines_in_strings: bool,
+    /// `JSON_ALLOW_X_ESCAPES`.
+    pub x_escapes: bool,
+}
+
+impl JsonOptions {
+    /// `JSON_PARSE_CHROMIUM_EXTENSIONS`.
+    pub const CHROMIUM_EXTENSIONS: Self = Self {
+        trailing_commas: false,
+        comments: true,
+        newlines_in_strings: true,
+        x_escapes: true,
+    };
+}
+
 impl Value {
     pub fn as_bool(&self) -> Option<bool> {
         match self {
@@ -92,7 +115,15 @@ impl Value {
     /// Strict JSON, as `JSONReader::Read` with `JSON_PARSE_RFC`. Integers that
     /// do not fit in `i32` become doubles. The last of repeated keys wins.
     pub fn from_json(text: &str) -> Option<Value> {
-        let mut parser = Parser { rest: text };
+        Self::from_json_with(text, JsonOptions::default())
+    }
+
+    /// `JSONReader::Read` with the extensions in `options`.
+    pub fn from_json_with(text: &str, options: JsonOptions) -> Option<Value> {
+        let mut parser = Parser {
+            rest: text,
+            options,
+        };
         let value = parser.value(0)?;
         parser.space();
         parser.rest.is_empty().then_some(value)
@@ -168,11 +199,28 @@ fn write_string(text: &str, out: &mut String) {
 
 struct Parser<'a> {
     rest: &'a str,
+    options: JsonOptions,
 }
 
 impl Parser<'_> {
     fn space(&mut self) {
         self.rest = self.rest.trim_start_matches([' ', '\t', '\n', '\r']);
+        if self.options.comments {
+            // A comment without an end stays, and is an error.
+            let after = if let Some(text) = self.rest.strip_prefix("//") {
+                Some(
+                    text.find(['\n', '\r'])
+                        .map_or("", |i| text.get(i..).unwrap_or("")),
+                )
+            } else {
+                let text = self.rest.strip_prefix("/*");
+                text.and_then(|text| Some(text.split_once("*/")?.1))
+            };
+            if let Some(after) = after {
+                self.rest = after;
+                self.space();
+            }
+        }
     }
 
     fn eat(&mut self, token: &str) -> bool {
@@ -229,6 +277,10 @@ impl Parser<'_> {
             if !self.eat(",") {
                 return None;
             }
+            self.space();
+            if self.options.trailing_commas && self.eat("]") {
+                return Some(list);
+            }
         }
     }
 
@@ -259,6 +311,10 @@ impl Parser<'_> {
             if !self.eat(",") {
                 return None;
             }
+            self.space();
+            if self.options.trailing_commas && self.eat("}") {
+                return Some(dict);
+            }
         }
     }
 
@@ -267,6 +323,7 @@ impl Parser<'_> {
         loop {
             match self.next()? {
                 '"' => return Some(out),
+                c @ ('\n' | '\r') if self.options.newlines_in_strings => out.push(c),
                 '\0'..='\x1F' => return None,
                 '\\' => out.push(match self.next()? {
                     c @ ('"' | '\\' | '/') => c,
@@ -276,6 +333,7 @@ impl Parser<'_> {
                     'r' => '\r',
                     't' => '\t',
                     'u' => self.escaped()?,
+                    'x' if self.options.x_escapes => char::from_u32(self.hex(2)?)?,
                     _ => return None,
                 }),
                 c => out.push(c),
@@ -284,19 +342,19 @@ impl Parser<'_> {
     }
 
     fn escaped(&mut self) -> Option<char> {
-        let first = self.hex4()?;
+        let first = self.hex(4)?;
         if !(0xD800..0xDC00).contains(&first) {
             return char::from_u32(first);
         }
         if !self.eat("\\u") {
             return None;
         }
-        let second = self.hex4()?.checked_sub(0xDC00).filter(|n| *n < 0x400)?;
+        let second = self.hex(4)?.checked_sub(0xDC00).filter(|n| *n < 0x400)?;
         char::from_u32(0x10000 + ((first - 0xD800) << 10) + second)
     }
 
-    fn hex4(&mut self) -> Option<u32> {
-        (0..4).try_fold(0, |n, _| Some(n << 4 | self.next()?.to_digit(16)?))
+    fn hex(&mut self, digits: u32) -> Option<u32> {
+        (0..digits).try_fold(0, |n, _| Some(n << 4 | self.next()?.to_digit(16)?))
     }
 
     fn digits(&mut self) -> Option<()> {
@@ -360,6 +418,29 @@ mod tests {
         );
         assert_eq!(Some(Value::Int(-7)), Value::from_json(" -7 "));
         assert_eq!(Some("😀".into()), Value::from_json(r#""\uD83D\uDE00""#));
+    }
+
+    #[test]
+    fn extensions() {
+        let extended = |text| Value::from_json_with(text, JsonOptions::CHROMIUM_EXTENSIONS);
+        let expected = Value::from_json(r#"{"a":[1,"\n\u0041"]}"#);
+        let text = "// x\n{/* y */\"a\"/**/://\r[1,\"\n\\x41\"]}//";
+        assert!(expected.is_some());
+        assert_eq!(expected, extended(text));
+        for bad in ["[1,]", "/* 1", "/*/ 1", "1 /", "\"\t\"", "\"\\x4\""] {
+            assert_eq!(None, extended(bad), "{bad}");
+        }
+        let commas = JsonOptions {
+            trailing_commas: true,
+            ..Default::default()
+        };
+        assert_eq!(
+            Value::from_json(r#"[{"a":1}]"#),
+            Value::from_json_with(r#"[{"a":1 , } ,]"#, commas)
+        );
+        for bad in ["[,]", "[1,,]", "{,}", "[1,],", "//\n1"] {
+            assert_eq!(None, Value::from_json_with(bad, commas), "{bad}");
+        }
     }
 
     #[test]

@@ -18,8 +18,14 @@
 //! | `base::CommandLine` | [`command_line`] |
 //! | `base::Feature`, `ScopedFeatureList` | [`feature`] |
 //! | `UmaHistogram*`, `HistogramTester` | [`metrics::Histograms`] |
+//! | `base::FeatureParam` | [`feature::FeatureParam`], [`feature::EnumFeatureParam`] |
+//! | `base::TimeDeltaFromString` | [`time::time_delta_from_string`] |
+//! | `base::Pickle`, `base::PickleIterator` | [`pickle`] |
+//! | `base::EscapePath`, `base::UnescapeURLComponent` and similar | [`escape`] |
+//! | `base::HashInts` | [`hash`] |
+//! | `base::UnsafeSharedMemoryRegion`, without mapping | [`shared_memory`] |
 //! | `base::Value`, `JSONReader`, `JSONWriter` | [`value::Value`] |
-//! | `StringToInt`, `HexEncode`, `Base64Encode`, trimming | [`strings`] |
+//! | `StringToInt`, `HexEncode`, `Base64Encode`, `Base64UrlEncode`, trimming | [`strings`] |
 //! | `SpanReader`, `SpanWriter` | [`bytes`] |
 //!
 //! Use the standard library for the rest:
@@ -39,9 +45,13 @@
 
 pub mod bytes;
 pub mod command_line;
+pub mod escape;
 pub mod feature;
+pub mod hash;
 pub mod metrics;
 pub mod observers;
+pub mod pickle;
+pub mod shared_memory;
 pub mod strings;
 pub mod task;
 pub mod time;

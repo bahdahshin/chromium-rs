@@ -184,3 +184,104 @@ ui/gfx/geometry/point_conversions.cc	13	(file)	file: its items are listed below 
 ui/gfx/geometry/point_conversions.cc	13	ToFlooredPoint	to_floored_point
 ui/gfx/geometry/point_conversions.cc	13	ToCeiledPoint	to_ceiled_point
 ui/gfx/geometry/point_conversions.cc	13	ToRoundedPoint	to_rounded_point
+ui/gfx/geometry/vector3d_f.h	90	(file)	Vector3dF in vector3d_f.rs
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::x	x
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_x	set_x
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::y	y
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_y	set_y
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::z	z
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_z	set_z
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator+=	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator-=	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMin	set_to_min
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMax	set_to_max
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Scale	scale
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::InvScale	inv_scale
+ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	operator+	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	CrossProduct	cross_product
+ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_by
+ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_uniform
+ui/gfx/geometry/vector3d_f.cc	90	(file)	Vector3dF in vector3d_f.rs
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::ToString	to_string_cc
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::IsZero	is_zero
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Add	add_vector
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Subtract	subtract_vector
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::LengthSquared	length_squared
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Length	length
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Scale	scale
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::InvScale	inv_scale
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Cross	cross
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::GetNormalized	get_normalized
+ui/gfx/geometry/vector3d_f.cc	90	DotProduct	dot_product
+ui/gfx/geometry/vector3d_f.cc	90	ScaleVector3d	scale_vector3d
+ui/gfx/geometry/vector3d_f.cc	90	AngleBetweenVectorsInDegrees	angle_between_vectors_in_degrees
+ui/gfx/geometry/vector3d_f.cc	90	ClockwiseAngleBetweenVectorsInDegrees	clockwise_angle_between_vectors_in_degrees
+ui/gfx/geometry/matrix44.cc	512	(file)	
+ui/gfx/geometry/matrix44.cc	512	SwapHighLow	
+ui/gfx/geometry/matrix44.cc	512	SwapInPairs	
+ui/gfx/geometry/matrix44.cc	512	InverseWithDouble4Cols	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajor	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajorF	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate3d	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate3d	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale3d	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale3d	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateUnitSinCos	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutXAxisSinCos	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutYAxisSinCos	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutZAxisSinCos	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Skew	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyDecomposedSkews	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyPerspectiveDepth	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::SetConcat	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetInverse	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::IsInvertible	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Determinant	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Transpose	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Zoom	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector2	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector4	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Flatten	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose2d	
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose	
+ui/gfx/geometry/decomposed_transform.h	18	(file)	
+ui/gfx/geometry/decomposed_transform.cc	17	(file)	
+ui/gfx/geometry/decomposed_transform.cc	17	DecomposedTransform::ToString	
+ui/gfx/geometry/quaternion.h	59	(file)	
+ui/gfx/geometry/quaternion.h	59	Quaternion::Quaternion	
+ui/gfx/geometry/quaternion.h	59	Quaternion::x	
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_x	
+ui/gfx/geometry/quaternion.h	59	Quaternion::y	
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_y	
+ui/gfx/geometry/quaternion.h	59	Quaternion::z	
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_z	
+ui/gfx/geometry/quaternion.h	59	Quaternion::w	
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_w	
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator+	
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator*	
+ui/gfx/geometry/quaternion.h	59	Quaternion::inverse	
+ui/gfx/geometry/quaternion.h	59	Quaternion::flip	
+ui/gfx/geometry/quaternion.h	59	operator*	
+ui/gfx/geometry/quaternion.h	59	operator*	
+ui/gfx/geometry/quaternion.h	59	operator/	
+ui/gfx/geometry/quaternion.cc	93	(file)	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::FromAxisAngle	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Slerp	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Lerp	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Length	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Normalized	
+ui/gfx/geometry/quaternion.cc	93	Quaternion::ToString	
+ui/gfx/geometry/sin_cos_degrees.h	59	(file)	
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCos::IsZeroAngle	
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCosDegrees	

@@ -1,41 +1,4 @@
 # C++ file	lines	function	in Rust
-ui/gfx/geometry/vector3d_f.h	90	(file)	Vector3dF in vector3d_f.rs
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::x	x
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_x	set_x
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::y	y
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_y	set_y
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::z	z
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_z	set_z
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator+=	builtin operator
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator-=	builtin operator
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMin	set_to_min
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMax	set_to_max
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Scale	scale
-ui/gfx/geometry/vector3d_f.h	90	Vector3dF::InvScale	inv_scale
-ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
-ui/gfx/geometry/vector3d_f.h	90	operator+	builtin operator
-ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
-ui/gfx/geometry/vector3d_f.h	90	CrossProduct	cross_product
-ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_by
-ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_uniform
-ui/gfx/geometry/vector3d_f.cc	90	(file)	Vector3dF in vector3d_f.rs
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::ToString	to_string_cc
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::IsZero	is_zero
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Add	add_vector
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Subtract	subtract_vector
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::LengthSquared	length_squared
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Length	length
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Scale	scale
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::InvScale	inv_scale
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Cross	cross
-ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::GetNormalized	get_normalized
-ui/gfx/geometry/vector3d_f.cc	90	DotProduct	dot_product
-ui/gfx/geometry/vector3d_f.cc	90	ScaleVector3d	scale_vector3d
-ui/gfx/geometry/vector3d_f.cc	90	AngleBetweenVectorsInDegrees	angle_between_vectors_in_degrees
-ui/gfx/geometry/vector3d_f.cc	90	ClockwiseAngleBetweenVectorsInDegrees	clockwise_angle_between_vectors_in_degrees
 ui/gfx/geometry/point3_f.h	81	(file)	Point3F in point3_f.rs
 ui/gfx/geometry/point3_f.h	81	Point3F::Point3F	builtin constructor
 ui/gfx/geometry/point3_f.h	81	Point3F::Point3F	builtin constructor
@@ -253,3 +216,131 @@ ui/gfx/overlay_plane_data.cc	40	(file)	not ported, see crate docs
 ui/gfx/overlay_plane_data.cc	40	OverlayPlaneData::OverlayPlaneData	missing needs RRectF and SkColor4f, which are not ported
 ui/gfx/geometry/insets_outsets_f_base.cc	13	(file)	InsetsF OutsetsF to_string_cc
 ui/gfx/geometry/insets_outsets_f_base.cc	13	InsetsOutsetsFBase::ToString	to_string_cc
+ui/gfx/geometry/rrect_f.cc	213	(file)	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::RRectF	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::RRectF	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetSimpleRadii	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetSimpleRadius	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetType	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetCornerRadii	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetAllRadii	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::SetCornerRadii	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::CornerBoundingRect	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::Scale	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::Offset	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::operator+=	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::operator-=	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::ToString	
+ui/gfx/geometry/rrect_f.cc	213	AboveTol	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::ApproximatelyEqual	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::ToEnclosingRRectF	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::ToEnclosingRRectFIgnoringError	
+ui/gfx/geometry/rrect_f.cc	213	RRectF::GetRoundedCorners	
+ui/gfx/geometry/rrect_f_builder.h	101	(file)	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_origin	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_origin	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_size	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_size	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_rect	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_radius	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_radius	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_upper_left	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_upper_right	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_lower_right	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_lower_left	
+ui/gfx/geometry/rrect_f_builder.h	101	RRectFBuilder::set_corners	
+ui/gfx/geometry/rrect_f_builder.cc	10	(file)	
+ui/gfx/geometry/rrect_f_builder.cc	10	RRectFBuilder::Build	
+ui/gfx/geometry/quad_f.h	90	(file)	
+ui/gfx/geometry/quad_f.h	90	QuadF::QuadF	
+ui/gfx/geometry/quad_f.h	90	QuadF::QuadF	
+ui/gfx/geometry/quad_f.h	90	QuadF::set_p1	
+ui/gfx/geometry/quad_f.h	90	QuadF::set_p2	
+ui/gfx/geometry/quad_f.h	90	QuadF::set_p3	
+ui/gfx/geometry/quad_f.h	90	QuadF::set_p4	
+ui/gfx/geometry/quad_f.h	90	QuadF::p1	
+ui/gfx/geometry/quad_f.h	90	QuadF::p2	
+ui/gfx/geometry/quad_f.h	90	QuadF::p3	
+ui/gfx/geometry/quad_f.h	90	QuadF::p4	
+ui/gfx/geometry/quad_f.h	90	QuadF::Extents	
+ui/gfx/geometry/quad_f.h	90	QuadF::BoundingBox	
+ui/gfx/geometry/quad_f.h	90	QuadF::Realign	
+ui/gfx/geometry/quad_f.h	90	QuadF::Scale	
+ui/gfx/geometry/quad_f.h	90	QuadF::CenterPoint	
+ui/gfx/geometry/quad_f.cc	207	(file)	
+ui/gfx/geometry/quad_f.cc	207	RightMostCornerToVector	
+ui/gfx/geometry/quad_f.cc	207	LineIntersectsCircle	
+ui/gfx/geometry/quad_f.cc	207	QuadF::operator=	
+ui/gfx/geometry/quad_f.cc	207	QuadF::ToString	
+ui/gfx/geometry/quad_f.cc	207	WithinEpsilon	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IsRectilinear	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IsCounterClockwise	
+ui/gfx/geometry/quad_f.cc	207	QuadF::Contains	
+ui/gfx/geometry/quad_f.cc	207	QuadF::ContainsQuad	
+ui/gfx/geometry/quad_f.cc	207	QuadF::Scale	
+ui/gfx/geometry/quad_f.cc	207	QuadF::operator+=	
+ui/gfx/geometry/quad_f.cc	207	QuadF::operator-=	
+ui/gfx/geometry/quad_f.cc	207	operator+	
+ui/gfx/geometry/quad_f.cc	207	operator-	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IntersectsRect	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IntersectsRectPartial	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IsToTheLeftOfOrTouchingLine	
+ui/gfx/geometry/quad_f.cc	207	QuadF::FullyOutsideOneEdge	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IntersectsQuad	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IntersectsCircle	
+ui/gfx/geometry/quad_f.cc	207	QuadF::IntersectsEllipse	
+ui/gfx/geometry/box_f.h	96	(file)	
+ui/gfx/geometry/box_f.h	96	BoxF::BoxF	
+ui/gfx/geometry/box_f.h	96	BoxF::BoxF	
+ui/gfx/geometry/box_f.h	96	BoxF::BoxF	
+ui/gfx/geometry/box_f.h	96	BoxF::BoxF	
+ui/gfx/geometry/box_f.h	96	BoxF::Scale	
+ui/gfx/geometry/box_f.h	96	BoxF::Scale	
+ui/gfx/geometry/box_f.h	96	BoxF::operator+=	
+ui/gfx/geometry/box_f.h	96	BoxF::x	
+ui/gfx/geometry/box_f.h	96	BoxF::set_x	
+ui/gfx/geometry/box_f.h	96	BoxF::y	
+ui/gfx/geometry/box_f.h	96	BoxF::set_y	
+ui/gfx/geometry/box_f.h	96	BoxF::z	
+ui/gfx/geometry/box_f.h	96	BoxF::set_z	
+ui/gfx/geometry/box_f.h	96	BoxF::width	
+ui/gfx/geometry/box_f.h	96	BoxF::set_width	
+ui/gfx/geometry/box_f.h	96	BoxF::height	
+ui/gfx/geometry/box_f.h	96	BoxF::set_height	
+ui/gfx/geometry/box_f.h	96	BoxF::depth	
+ui/gfx/geometry/box_f.h	96	BoxF::set_depth	
+ui/gfx/geometry/box_f.h	96	BoxF::right	
+ui/gfx/geometry/box_f.h	96	BoxF::bottom	
+ui/gfx/geometry/box_f.h	96	BoxF::front	
+ui/gfx/geometry/box_f.h	96	BoxF::set_size	
+ui/gfx/geometry/box_f.h	96	BoxF::origin	
+ui/gfx/geometry/box_f.h	96	BoxF::set_origin	
+ui/gfx/geometry/box_f.h	96	ScaleBox	
+ui/gfx/geometry/box_f.h	96	ScaleBox	
+ui/gfx/geometry/box_f.h	96	operator+	
+ui/gfx/geometry/box_f.cc	53	(file)	
+ui/gfx/geometry/box_f.cc	53	BoxF::ToString	
+ui/gfx/geometry/box_f.cc	53	BoxF::IsEmpty	
+ui/gfx/geometry/box_f.cc	53	BoxF::ExpandTo	
+ui/gfx/geometry/box_f.cc	53	BoxF::Union	
+ui/gfx/geometry/box_f.cc	53	BoxF::ExpandTo	
+ui/gfx/geometry/box_f.cc	53	BoxF::ExpandTo	
+ui/gfx/geometry/box_f.cc	53	UnionBoxes	
+ui/gfx/geometry/triangle_f.h	12	(file)	
+ui/gfx/geometry/triangle_f.cc	21	(file)	
+ui/gfx/geometry/triangle_f.cc	21	PointIsInTriangle	
+ui/gfx/geometry/transform_util.h	41	(file)	
+ui/gfx/geometry/transform_util.cc	131	(file)	
+ui/gfx/geometry/transform_util.cc	131	Combine	
+ui/gfx/geometry/transform_util.cc	131	GetScaleTransform	
+ui/gfx/geometry/transform_util.cc	131	BlendDecomposedTransforms	
+ui/gfx/geometry/transform_util.cc	131	AccumulateDecomposedTransforms	
+ui/gfx/geometry/transform_util.cc	131	TransformAboutPivot	
+ui/gfx/geometry/transform_util.cc	131	TransformBetweenRects	
+ui/gfx/geometry/transform_util.cc	131	OrthoProjectionTransform	
+ui/gfx/geometry/transform_util.cc	131	WindowTransform	
+ui/gfx/geometry/transform_util.cc	131	NearlyZero	
+ui/gfx/geometry/transform_util.cc	131	ScaleOnAxis	
+ui/gfx/geometry/transform_util.cc	131	TryComputeTransform2dScaleComponents	
+ui/gfx/geometry/transform_util.cc	131	ComputeTransform2dScaleComponents	
+ui/gfx/geometry/transform_util.cc	131	ComputeApproximateMaxScale	

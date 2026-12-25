@@ -38,6 +38,32 @@ pub trait Idna {
     /// `url::IDNToASCII`: UTS 46 mapping and Punycode. `None` if the name is not
     /// valid. The result can still hold characters that hosts do not allow.
     fn to_ascii(&self, host: &[u16]) -> Option<Vec<u16>>;
+
+    /// `uidna_nameToASCII`: the name and the `errors` of `UIDNAInfo`, see
+    /// [`idna_error`]. `None` if ICU itself fails. Without a version of its own,
+    /// this reports no errors.
+    fn name_to_ascii(&self, host: &[u16]) -> Option<(Vec<u16>, u32)> {
+        Some((self.to_ascii(host)?, 0))
+    }
+}
+
+/// `UIDNA_ERROR_*` of `uidna.h`.
+pub mod idna_error {
+    pub const EMPTY_LABEL: u32 = 1;
+    pub const LABEL_TOO_LONG: u32 = 2;
+    pub const DOMAIN_NAME_TOO_LONG: u32 = 4;
+    pub const LEADING_HYPHEN: u32 = 8;
+    pub const TRAILING_HYPHEN: u32 = 0x10;
+    pub const HYPHEN_3_4: u32 = 0x20;
+    pub const LEADING_COMBINING_MARK: u32 = 0x40;
+    pub const DISALLOWED: u32 = 0x80;
+    pub const PUNYCODE: u32 = 0x100;
+    pub const LABEL_HAS_DOT: u32 = 0x200;
+    pub const INVALID_ACE_LABEL: u32 = 0x400;
+    pub const BIDI: u32 = 0x800;
+    pub const CONTEXTJ: u32 = 0x1000;
+    pub const CONTEXTO_PUNCTUATION: u32 = 0x2000;
+    pub const CONTEXTO_DIGITS: u32 = 0x4000;
 }
 
 /// Text in another character set (`ucnv.h`).

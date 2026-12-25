@@ -16,7 +16,7 @@ use crate::geometry::vector3d_f::{cross_product, dot_product, Vector3dF};
 const K_EPSILON: f64 = 1e-5;
 
 /// `%f` of a double, as the C library prints it with six decimals.
-pub(crate) fn format_f(value: f64) -> String {
+pub fn format_f(value: f64) -> String {
     if value.is_nan() {
         return if value.is_sign_negative() {
             "-nan".to_string()

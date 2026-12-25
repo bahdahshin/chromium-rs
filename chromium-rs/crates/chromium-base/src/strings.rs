@@ -75,6 +75,66 @@ pub fn base64_decode(text: &str) -> Option<Vec<u8>> {
     (word == 0).then_some(out)
 }
 
+/// `base::Base64Decode` with `Base64DecodePolicy::kForgiving`, as the web
+/// platform does it: whitespace is removed, padding may be left out, and spare
+/// bits are ignored.
+pub fn base64_decode_forgiving(text: &str) -> Option<Vec<u8>> {
+    let mut text = text.replace([' ', '\t', '\n', '\r', '\x0C'], "");
+    if text.len().is_multiple_of(4) {
+        for _ in 0..2 {
+            text.truncate(text.strip_suffix('=').unwrap_or(&text).len());
+        }
+    }
+    // Without its spare bits, the last digit is one that strict decoding takes.
+    let spare = match text.len() % 4 {
+        0 => 1,
+        2 => 16,
+        3 => 4,
+        _ => return None,
+    };
+    if spare > 1 {
+        let digit = BASE64
+            .iter()
+            .position(|c| text.as_bytes().last() == Some(c))?;
+        text.pop();
+        text.push(char::from(*BASE64.get(digit - digit % spare)?));
+        text.push_str(if spare == 16 { "==" } else { "=" });
+    }
+    base64_decode(&text)
+}
+
+/// `base::Base64UrlEncode` with `INCLUDE_PADDING` or `OMIT_PADDING`.
+pub fn base64url_encode(bytes: &[u8], include_padding: bool) -> String {
+    let mut out = base64_encode(bytes).replace('+', "-").replace('/', "_");
+    if !include_padding {
+        out.truncate(out.trim_end_matches('=').len());
+    }
+    out
+}
+
+/// `base::Base64UrlDecodePolicy`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Base64UrlDecodePolicy {
+    RequirePadding,
+    IgnorePadding,
+    DisallowPadding,
+}
+
+/// `base::Base64UrlDecode`.
+pub fn base64url_decode(text: &str, policy: Base64UrlDecodePolicy) -> Option<Vec<u8>> {
+    let missing = (4 - text.len() % 4) % 4;
+    let refused = match policy {
+        Base64UrlDecodePolicy::RequirePadding => missing > 0,
+        Base64UrlDecodePolicy::IgnorePadding => false,
+        Base64UrlDecodePolicy::DisallowPadding => text.contains('='),
+    };
+    if refused || text.contains(['+', '/']) {
+        return None;
+    }
+    let text = text.replace('-', "+").replace('_', "/") + &"=".repeat(missing);
+    base64_decode(&text)
+}
+
 /// `base::TrimWhitespaceASCII(..., TRIM_ALL)`. Includes vertical tab, which
 /// `str::trim_ascii` keeps.
 pub fn trim_ascii_whitespace(text: &str) -> &str {
@@ -84,6 +144,54 @@ pub fn trim_ascii_whitespace(text: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn base64_forgiving() {
+        for (text, expected) in [
+            ("", Some(&b""[..])),
+            ("YQ==", Some(b"a")),
+            ("YQ", Some(b"a")),
+            ("Y Q\n=\x0C=", Some(b"a")),
+            ("YR==", Some(b"a")),
+            ("YWI", Some(b"ab")),
+            ("YWJ=", Some(b"ab")),
+            ("YWJj", Some(b"abc")),
+            ("YQ=", None),
+            ("Y", None),
+            ("YWJjY", None),
+            ("YWJj====", None),
+            ("Y===", None),
+            ("====", None),
+            ("YQ\x0B", None),
+            ("Y-==", None),
+        ] {
+            let expected = expected.map(<[u8]>::to_vec);
+            assert_eq!(expected, base64_decode_forgiving(text), "{text}");
+        }
+    }
+
+    /// The cases of `base64url_unittest.cc`.
+    #[test]
+    fn base64url() {
+        use Base64UrlDecodePolicy::*;
+        assert_eq!("", base64url_encode(b"", true));
+        assert_eq!("aGVsbG8_d29ybGQ=", base64url_encode(b"hello?world", true));
+        assert_eq!("aGVsbG8_d29ybGQ", base64url_encode(b"hello?world", false));
+        assert_eq!("fn5-", base64url_encode(b"~~~", true));
+        let world = Some(b"hello?world".to_vec());
+        for (text, policy, expected) in [
+            ("aGVsbG8_d29ybGQ=", RequirePadding, &world),
+            ("aGVsbG8_d29ybGQ", RequirePadding, &None),
+            ("aGVsbG8_d29ybGQ=", IgnorePadding, &world),
+            ("aGVsbG8_d29ybGQ", IgnorePadding, &world),
+            ("aGVsbG8_d29ybGQ=", DisallowPadding, &None),
+            ("aGVsbG8_d29ybGQ", DisallowPadding, &world),
+            ("aGVsbG8/d29ybGQ=", IgnorePadding, &None),
+            ("//==", IgnorePadding, &None),
+        ] {
+            assert_eq!(expected, &base64url_decode(text, policy), "{text}");
+        }
+    }
 
     #[test]
     fn integers() {

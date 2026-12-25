@@ -13,8 +13,8 @@
 //! Inside the functions a matrix is an array of four columns, `cols[col][row]`,
 //! as `matrix_[col][row]` in C++.
 
-use ui_gfx_s3::geometry::double4::{sum, Double4};
-use ui_gfx_s3::geometry::matrix44::Matrix44;
+use crate::geometry::double4::{sum, Double4};
+use crate::geometry::matrix44::Matrix44;
 
 use crate::geometry::decomposed_transform::DecomposedTransform;
 use crate::geometry::quaternion::Quaternion;

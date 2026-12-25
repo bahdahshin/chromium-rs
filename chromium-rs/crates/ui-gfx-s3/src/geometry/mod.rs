@@ -7,7 +7,12 @@
 
 pub mod axis_transform2d;
 pub mod clamp_float_geometry;
+pub mod decomposed_transform;
 pub mod double4;
 pub mod matrix44;
+pub mod matrix44_ext;
 pub mod point_conversions;
+pub mod quaternion;
 pub mod rounded_corners_f;
+pub mod sin_cos_degrees;
+pub mod vector3d_f;

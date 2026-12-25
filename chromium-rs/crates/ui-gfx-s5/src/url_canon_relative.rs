@@ -539,7 +539,7 @@ fn do_resolve_relative_host<
     }
 
     // Replace the parts of the old URL with the new ones.
-    let mut replacements = Replacements::new(relative_url, &Parsed::default());
+    let mut replacements = Replacements::default();
     replacements.set_username(relative_url, relative_parsed.username);
     replacements.set_password(relative_url, relative_parsed.password);
     replacements.set_host(relative_url, relative_parsed.host);

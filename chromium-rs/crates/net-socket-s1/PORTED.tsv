@@ -145,38 +145,8 @@ net/socket/connect_job.h	214	ConnectJob::http_server_properties	missing needs Co
 net/socket/connect_job.h	214	ConnectJob::common_connect_job_params	missing needs CommonConnectJobParams, which has no crate yet
 net/socket/connect_job.h	214	ConnectJob::ConnectInternal	connect_internal
 net/socket/connect_job.h	214	ConnectJob::ChangePriorityInternal	change_priority_internal
-net/socket/connect_job.h	214	ConnectJob::Connect	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::PassSocket	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::SetSocket	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::ChangePriority	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::DetachDelegate	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::GetConnectionAttempts	missing virtual with a default body in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::GetResolutionDetails	missing needs ResolutionDetails from net/dns/public, which has no crate yet
-net/socket/connect_job.h	214	ConnectJob::IsSSLError	missing virtual with a default body in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::GetCertRequestInfo	missing needs SSLCertRequestInfo from net/ssl, which has no crate yet
-net/socket/connect_job.h	214	ConnectJob::GetHostResolverEndpointResult	missing needs HostResolverEndpointResult from net/dns/public, which has no crate yet
-net/socket/connect_job.h	214	ConnectJob::IsConnectedViaStaleDns	missing virtual with a default body in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::set_done_closure	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::NotifyDelegateOfCompletion	missing needs the ConnectJob delegate, which has no crate yet
-net/socket/connect_job.h	214	ConnectJob::NotifyDelegateOfProxyAuth	missing needs HttpResponseInfo and HttpAuthController, which have no crates yet
-net/socket/connect_job.h	214	ConnectJob::ResetTimer	missing needs the job timer, which is not ported
-net/socket/connect_job.h	214	ConnectJob::TimerIsRunning	missing needs the job timer, which is not ported
-net/socket/connect_job.h	214	ConnectJob::LogConnectStart	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::StopTimerAndLogConnectCompletion	missing its body is in connect_job.cc, which is not in any slice
-net/socket/connect_job.h	214	ConnectJob::OnTimeout	missing needs the job timer, which is not ported
-net/socket/connect_job.h	214	ConnectJob::OnTimedOutInternal	missing virtual with a default body in connect_job.cc, which is not in any slice
 net/socket/socket_pool_additional_capacity.h	66	(file)	SocketPoolAdditionalCapacity
 net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::capacity	capacity
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::Create	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::CreateEmpty	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::CreateForTest	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocation	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::NextExpandabilityAfterRelease	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::LogExpandabilityTransition	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocationImpl	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::NextExpandabilityAfterReleaseImpl	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::NextExpandabilityCommonImpl	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
-net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::ShouldTransitionExpandability	missing its body is in socket_pool_additional_capacity.cc, which is not in any slice
 net/socket/client_socket_pool.h	215	(file)	missing needs SecureDnsPolicy from net/dns/public, ClientSocketHandle, ConnectJobFactory and SSLConfig, which have no crates yet
 net/socket/client_socket_pool.h	215	HigherLayeredPool::CloseOneIdleConnection	close_one_idle_connection
 net/socket/client_socket_pool.h	215	LowerLayeredPool::IsStalled	is_stalled
@@ -277,3 +247,39 @@ net/proxy_resolution/proxy_resolution_service.cc	53	(file)	process_proxy_retry_i
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::ProcessProxyRetryInfo	process_proxy_retry_info
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::BuildBadProxiesList	build_bad_proxies_list
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::DeprioritizeBadProxyChains	deprioritize_bad_proxy_chains
+net/socket/connect_job.cc	205	(file)	
+net/socket/connect_job.cc	205	CommonConnectJobParams::CommonConnectJobParams	
+net/socket/connect_job.cc	205	ConnectJob::ConnectJob	
+net/socket/connect_job.cc	205	ConnectJob::~ConnectJob	
+net/socket/connect_job.cc	205	ConnectJob::PassSocket	
+net/socket/connect_job.cc	205	ConnectJob::ChangePriority	
+net/socket/connect_job.cc	205	ConnectJob::DetachDelegate	
+net/socket/connect_job.cc	205	ConnectJob::Connect	
+net/socket/connect_job.cc	205	ConnectJob::GetConnectionAttempts	
+net/socket/connect_job.cc	205	ConnectJob::GetResolutionDetails	
+net/socket/connect_job.cc	205	ConnectJob::IsSSLError	
+net/socket/connect_job.cc	205	ConnectJob::GetCertRequestInfo	
+net/socket/connect_job.cc	205	ConnectJob::set_done_closure	
+net/socket/connect_job.cc	205	ConnectJob::GetHostResolverEndpointResult	
+net/socket/connect_job.cc	205	ConnectJob::IsConnectedViaStaleDns	
+net/socket/connect_job.cc	205	ConnectJob::SetSocket	
+net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfCompletion	
+net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfProxyAuth	
+net/socket/connect_job.cc	205	ConnectJob::ResetTimer	
+net/socket/connect_job.cc	205	ConnectJob::TimerIsRunning	
+net/socket/connect_job.cc	205	ConnectJob::LogConnectStart	
+net/socket/connect_job.cc	205	ConnectJob::StopTimerAndLogConnectCompletion	
+net/socket/connect_job.cc	205	ConnectJob::OnTimeout	
+net/socket/connect_job.cc	205	ConnectJob::OnTimedOutInternal	
+net/socket/socket_pool_additional_capacity.cc	210	(file)	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::Create	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateEmpty	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateForTest	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocation	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterRelease	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::LogExpandabilityTransition	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::SocketPoolAdditionalCapacity	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocationImpl	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterReleaseImpl	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityCommonImpl	
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::ShouldTransitionExpandability	
