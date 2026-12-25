@@ -1,0 +1,37 @@
+[package]
+name = "content-public-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/public/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s4 = { path = "../content-public-s4" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-9 = { path = "../net-http-9" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-color-s1 = { path = "../ui-color-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

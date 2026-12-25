@@ -1,0 +1,66 @@
+# C++ file	lines	function	in Rust
+components/feature_engagement/public/feature_constants.h	510	(file)	the constants of the Linux and ChromeOS builds, as feature_constants::* consts; the enums IPHExtensionsZeroStatePromoVariant and IPHVerticalTabstripTutorialVariant and their FeatureParams; the Android, iOS, Windows and branded-Chrome features are not here
+components/feature_engagement/public/feature_constants.cc	1160	(file)	the features and FeatureParams of the Linux and ChromeOS builds, with their names and defaults; the Android, iOS, Windows and branded-Chrome definitions are not here
+components/feature_engagement/public/feature_constants.cc	1160	IsOnDeviceStorageEnabled	is_on_device_storage_enabled
+components/feature_engagement/public/feature_constants.cc	1160	GetSearchPromotionEscapeHatchTime	other-system Windows
+components/keyed_service/core/keyed_service.h	14	(file)	the trait KeyedService; the destructor is Drop
+components/keyed_service/core/keyed_service.h	14	KeyedService::Shutdown	KeyedService::shutdown
+components/version_info/channel.h	4	(file)	nothing: the header only includes base/version_info/channel.h, which is not ported
+components/version_info/version_info_with_user_agent.h	8	(file)	the functions get_product_name_and_version_for_user_agent and get_product_name_and_version_for_reduced_user_agent
+components/version_info/version_info_with_user_agent.cc	11	(file)	the trait BaseVersionInfo that supplies the versions
+components/version_info/version_info_with_user_agent.cc	11	GetProductNameAndVersionForReducedUserAgent	get_product_name_and_version_for_reduced_user_agent
+components/version_info/version_info_with_user_agent.cc	11	GetProductNameAndVersionForUserAgent	get_product_name_and_version_for_user_agent
+components/version_info/version_info.h	5	(file)	nothing: the header only includes base/version_info/version_info.h and version_info_with_user_agent.h
+components/sessions/core/session_id.h	28	(file)	the struct SessionID with its IdType, the trait SessionIdGenerator and SessionIdHasher
+components/sessions/core/session_id.h	28	SessionID::InvalidValue	SessionID::invalid_value
+components/sessions/core/session_id.h	28	SessionID::FromSerializedValue	SessionID::from_serialized_value
+components/sessions/core/session_id.h	28	SessionID::IsValidValue	SessionID::is_valid_value
+components/sessions/core/session_id.h	28	SessionID::is_valid	SessionID::is_valid
+components/sessions/core/session_id.h	28	SessionID::id	SessionID::id
+components/sessions/core/session_id.h	28	SessionID::Hasher::operator()	SessionIdHasher::hash
+components/sessions/core/session_id.h	28	SessionID::SessionID	SessionID::new
+components/sessions/core/session_id.cc	10	(file)	the trait SessionIdGenerator, which NewUnique takes as an argument
+components/sessions/core/session_id.cc	10	SessionID::NewUnique	SessionID::new_unique
+components/sessions/core/session_id.cc	10	operator<<	SessionID::fmt
+components/search/search.h	13	(file)	the traits TemplateUrl and TemplateUrlService
+components/search/search.cc	30	(file)	the functions below and the traits they call
+components/search/search.cc	30	IsInstantExtendedAPIEnabled	is_instant_extended_api_enabled
+components/search/search.cc	30	DefaultSearchProviderIsGoogle	default_search_provider_is_google
+components/search/search.cc	30	TemplateURLIsGoogle	template_url_is_google
+components/desktop_to_mobile_promos/promos_types.h	17	(file)	the enums PromoType and BubbleType
+components/desktop_to_mobile_promos/features.h	56	(file)	the enums MobilePromoOnDesktopPromoType, IOSPromoBubbleForceType and MobileNTPPromoOnDesktopVariation, the set type, and the feature and parameter names, which are in features.rs; the functions are in features.cc
+components/desktop_to_mobile_promos/features.cc	184	(file)	the feature constants MOBILE_* and the parameter names in features.rs, and ENABLE_CROSS_DEVICE_PREF_TRACKER from sync_preferences/features.cc
+components/desktop_to_mobile_promos/features.cc	184	MobilePromoOnDesktopEnabled	mobile_promo_on_desktop_enabled
+components/desktop_to_mobile_promos/features.cc	184	IsMobilePromoOnDesktopRecordActiveDaysEnabled	is_mobile_promo_on_desktop_record_active_days_enabled
+components/desktop_to_mobile_promos/features.cc	184	MobilePromoOnDesktopTypeEnabled	mobile_promo_on_desktop_type_enabled
+components/desktop_to_mobile_promos/features.cc	184	MobilePromoOnDesktopTypeEnabled(type, bubble_type)	mobile_promo_on_desktop_type_enabled_for_bubble
+components/desktop_to_mobile_promos/features.cc	184	IsMobilePromoOnDesktopNotificationsEnabled	is_mobile_promo_on_desktop_notifications_enabled
+components/desktop_to_mobile_promos/features.cc	184	GetMobilePromoOnDesktopForcePromoType	get_mobile_promo_on_desktop_force_promo_type
+components/desktop_to_mobile_promos/features.cc	184	IsMobileNTPPromoOnDesktopEnabled	is_mobile_ntp_promo_on_desktop_enabled
+components/desktop_to_mobile_promos/features.cc	184	IsMobileNTPPromoOnDesktopVariationEnabled	is_mobile_ntp_promo_on_desktop_variation_enabled
+components/one_time_tokens/core/browser/one_time_token_type.h	6	(file)	the enum OneTimeTokenType
+components/one_time_tokens/core/browser/one_time_token.h	45	(file)	the struct OneTimeToken with its constants and accessors
+components/one_time_tokens/core/browser/one_time_token.h	45	OneTimeToken::type	OneTimeToken::type_
+components/one_time_tokens/core/browser/one_time_token.h	45	OneTimeToken::value	OneTimeToken::value
+components/one_time_tokens/core/browser/one_time_token.h	45	OneTimeToken::on_device_arrival_time	OneTimeToken::on_device_arrival_time
+components/one_time_tokens/core/browser/one_time_token.h	45	OneTimeToken::sender_address	OneTimeToken::sender_address
+components/one_time_tokens/core/browser/one_time_token.h	45	OneTimeToken::email_received_timestamp	OneTimeToken::email_received_timestamp
+components/one_time_tokens/core/browser/one_time_token.cc	31	(file)	the constructor and IsPotentialOtp, with the defaulted copy and move operations as derives
+components/one_time_tokens/core/browser/one_time_token.cc	31	OneTimeToken::IsPotentialOtp	OneTimeToken::is_potential_otp
+components/one_time_tokens/core/browser/one_time_token.cc	31	OneTimeToken::OneTimeToken	OneTimeToken::new
+components/device_reauth/device_auth_availability_checker.h	26	(file)	the trait DeviceAuthAvailabilityChecker; BiometricStatus is Android only
+components/device_reauth/device_auth_availability_checker.h	26	DeviceAuthAvailabilityChecker::CanAuthenticateWithBiometrics	can_authenticate_with_biometrics
+components/device_reauth/device_auth_availability_checker.h	26	DeviceAuthAvailabilityChecker::CanAuthenticateWithBiometricOrScreenLock	can_authenticate_with_biometric_or_screen_lock
+components/device_reauth/device_auth_availability_checker.h	26	DeviceAuthAvailabilityChecker::GetBiometricAvailabilityStatus	other-system Android
+components/device_reauth/device_reauth_metrics_util.h	21	(file)	the enums DeviceAuthSource and ReauthResult
+components/device_reauth/device_authenticator.h	48	(file)	the struct DeviceAuthParams, the type AuthenticateCallback and the trait DeviceAuthenticator
+components/device_reauth/device_authenticator.h	48	DeviceAuthParams::DeviceAuthParams	DeviceAuthParams::new
+components/device_reauth/device_authenticator.h	48	DeviceAuthParams::GetAuthenticationValidityPeriod	field auth_validity_period
+components/device_reauth/device_authenticator.h	48	DeviceAuthParams::GetDeviceAuthSource	field source
+components/device_reauth/device_authenticator.h	48	DeviceAuthParams::GetAuthResultHistogram	field auth_result_histogram
+components/device_reauth/device_authenticator.h	48	DeviceAuthenticator::CanAuthenticateWithBiometrics	can_authenticate_with_biometrics
+components/device_reauth/device_authenticator.h	48	DeviceAuthenticator::CanAuthenticateWithBiometricOrScreenLock	can_authenticate_with_biometric_or_screen_lock
+components/device_reauth/device_authenticator.h	48	DeviceAuthenticator::AuthenticateWithMessage	authenticate_with_message
+components/device_reauth/device_authenticator.h	48	DeviceAuthenticator::GetBiometricAvailabilityStatus	other-system Android
+components/device_reauth/device_authenticator.h	48	DeviceAuthenticator::Cancel	cancel
+components/device_reauth/device_authenticator.cc	4	(file)	the trait DeviceAuthenticator, which has no state of its own

@@ -48,7 +48,7 @@
 //!   Of the protocol buffer cases, only the list of accounts in order and
 //!   with incomplete accounts left out, the bad input of the list, the bound
 //!   OAuth token, the approved consent result and the multi-login header are
-//!   ported. The other protocol buffer cases are not ported yet.
+//!   ported. The other protocol buffer cases are not ported.
 //! - `google_apis/gaia/google_service_auth_error_unittest.cc` is ported in
 //!   full, except its Android test.
 //!

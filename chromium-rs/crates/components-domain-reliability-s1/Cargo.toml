@@ -1,0 +1,28 @@
+[package]
+name = "components-domain-reliability-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/domain_reliability"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-http-9 = { path = "../net-http-9" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s5 = { path = "../net-http-s5" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-url-request-s1 = { path = "../net-url-request-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }

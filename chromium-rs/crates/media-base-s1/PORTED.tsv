@@ -1,0 +1,162 @@
+# C++ file	lines	function	in Rust
+media/base/limits.h	48	(file)	constants in limits.rs
+media/base/audio_glitch_info.h	42	(file)	types in audio_glitch_info.rs
+media/base/audio_glitch_info.cc	60	(file)	constants in audio_glitch_info.rs
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::ToString	to_string_cc
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::MaybeAddTraceEvent	missing trace events are not ported
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::SingleBoundedSystemGlitch	single_bounded_system_glitch
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::operator+=	builtin AddAssign
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::Accumulator::Add	Accumulator::add
+media/base/audio_glitch_info.cc	60	AudioGlitchInfo::Accumulator::GetAndReset	Accumulator::get_and_reset
+media/base/audio_latency.h	35	(file)	types in audio_latency.rs
+media/base/audio_point.h	11	(file)	type Point in audio_point.rs
+media/base/audio_point.cc	15	(file)	points_to_string
+media/base/audio_point.cc	15	PointsToString	points_to_string
+media/base/channel_layout.h	126	(file)	enums and constants in channel_layout.rs
+media/base/channel_layout.h	126	ChannelLayoutConfig::ChannelLayoutConfig	ChannelLayoutConfig::new
+media/base/channel_layout.h	126	ChannelLayoutConfig::ChannelLayoutConfig	builtin Default
+media/base/channel_layout.h	126	ChannelLayoutConfig::FromLayout	ChannelLayoutConfig::from_layout
+media/base/channel_layout.h	126	ChannelLayoutConfig::FromLayout	ChannelLayoutConfig::from_layout
+media/base/channel_layout.h	126	ChannelLayoutConfig::Mono	ChannelLayoutConfig::mono
+media/base/channel_layout.h	126	ChannelLayoutConfig::Stereo	ChannelLayoutConfig::stereo
+media/base/channel_layout.h	126	ChannelLayoutConfig::channel_layout	ChannelLayoutConfig::channel_layout
+media/base/channel_layout.h	126	ChannelLayoutConfig::channels	ChannelLayoutConfig::channels
+media/base/channel_layout.cc	264	(file)	constants and tables in channel_layout.rs
+media/base/channel_layout.cc	264	ComputeChannelMask	compute_channel_mask
+media/base/channel_layout.cc	264	ComputeChannelCount	compute_channel_count
+media/base/channel_layout.cc	264	ChannelLayoutToChannelCount	channel_layout_to_channel_count
+media/base/channel_layout.cc	264	GuessChannelLayout	guess_channel_layout
+media/base/channel_layout.cc	264	ChannelMaskToLayout	channel_mask_to_layout
+media/base/channel_layout.cc	264	ChannelLayoutToMask	channel_layout_to_mask
+media/base/channel_layout.cc	264	ChannelOrder	channel_order
+media/base/channel_layout.cc	264	ChannelLayoutToString	channel_layout_to_string
+media/base/channel_layout.cc	264	ChannelLayoutConfig::ChannelLayoutConfig	ChannelLayoutConfig::new
+media/base/channel_layout.cc	264	ChannelLayoutConfig::Guess	ChannelLayoutConfig::guess
+media/base/channel_layout.cc	264	ChannelLayoutConfig::FromChannelMask	ChannelLayoutConfig::from_channel_mask
+media/base/sample_format.h	60	(file)	enum SampleFormat in sample_format.rs
+media/base/sample_format.h	60	SampleFormatToBytesPerChannel	sample_format_to_bytes_per_channel
+media/base/sample_format.h	60	SampleFormatToBitsPerChannel	sample_format_to_bits_per_channel
+media/base/sample_format.cc	115	(file)	constants in sample_format.rs
+media/base/sample_format.cc	115	SampleFormatToString	sample_format_to_string
+media/base/sample_format.cc	115	IsPlanar	is_planar
+media/base/sample_format.cc	115	IsInterleaved	is_interleaved
+media/base/sample_format.cc	115	IsBitstream	is_bitstream
+media/base/audio_bus.h	254	(file)	struct AudioBus and trait SampleTypeTraits in audio_bus.rs
+media/base/audio_bus.h	254	AudioBus::is_bitstream_format	is_bitstream_format
+media/base/audio_bus.h	254	AudioBus::bitstream_data	bitstream_data
+media/base/audio_bus.h	254	AudioBus::channel	channel
+media/base/audio_bus.h	254	AudioBus::channel	channel_mut
+media/base/audio_bus.h	254	AudioBus::channels	channels
+media/base/audio_bus.h	254	AudioBus::frames	frames
+media/base/audio_bus.h	254	AudioBus::get_frame_count	get_frame_count
+media/base/audio_bus.h	254	AudioBus::FromInterleaved	from_interleaved
+media/base/audio_bus.h	254	AudioBus::FromInterleavedPartial	from_interleaved_partial
+media/base/audio_bus.h	254	AudioBus::ToInterleaved	to_interleaved
+media/base/audio_bus.h	254	AudioBus::ToInterleavedPartial	to_interleaved_partial
+media/base/audio_bus.h	254	AudioBus::CopyConvertFromInterleavedSourceToAudioBus	copy_convert_from_interleaved
+media/base/audio_bus.h	254	AudioBus::CopyConvertFromAudioBusToInterleavedTarget	copy_convert_to_interleaved
+media/base/audio_bus.h	254	AudioBus::FromInterleavedBytes	from_interleaved_bytes
+media/base/audio_bus.h	254	AudioBus::FromInterleavedBytesPartial	from_interleaved_bytes_partial
+media/base/audio_bus.h	254	AudioBus::ToInterleavedBytes	to_interleaved_bytes
+media/base/audio_bus.h	254	AudioBus::ToInterleavedBytesPartial	to_interleaved_bytes_partial
+media/base/audio_bus.cc	323	(file)	constants and helpers in audio_bus.rs
+media/base/audio_bus.cc	323	AlignFramesUp	align_frames_up
+media/base/audio_bus.cc	323	CalculateMemorySizeInternal	calculate_memory_size_internal
+media/base/audio_bus.cc	323	IsValidChannelCount	is_valid_channel_count
+media/base/audio_bus.cc	323	AudioBus::AudioBus	AudioBus::new_owned
+media/base/audio_bus.cc	323	AudioBus::AudioBus	AudioBus::wrap_memory
+media/base/audio_bus.cc	323	AudioBus::AudioBus	AudioBus::create_wrapper
+media/base/audio_bus.cc	323	AudioBus::~AudioBus	builtin Drop
+media/base/audio_bus.cc	323	AudioBus::Create	create
+media/base/audio_bus.cc	323	AudioBus::CreateBitstream	create_bitstream
+media/base/audio_bus.cc	323	AudioBus::Create	create_for_params
+media/base/audio_bus.cc	323	AudioBus::TryCreate	try_create
+media/base/audio_bus.cc	323	AudioBus::TryCreate	try_create_for_params
+media/base/audio_bus.cc	323	AudioBus::CreateWrapper	create_wrapper
+media/base/audio_bus.cc	323	AudioBus::WrapMemory	wrap_memory
+media/base/audio_bus.cc	323	AudioBus::WrapMemory	wrap_memory_for_params
+media/base/audio_bus.cc	323	AudioBus::WrapMemory	missing a uint8 span is viewed as float memory, which needs unsafe
+media/base/audio_bus.cc	323	AudioBus::SetChannelData	set_channel_data
+media/base/audio_bus.cc	323	AudioBus::SetAllChannels	set_all_channels
+media/base/audio_bus.cc	323	AudioBus::set_frames	set_frames
+media/base/audio_bus.cc	323	AudioBus::SetWrappedDataDeleter	set_wrapped_data_deleter
+media/base/audio_bus.cc	323	AudioBus::SetBitstreamSize	set_bitstream_size
+media/base/audio_bus.cc	323	AudioBus::GetBitstreamFrames	get_bitstream_frames
+media/base/audio_bus.cc	323	AudioBus::SetBitstreamFrames	set_bitstream_frames
+media/base/audio_bus.cc	323	AudioBus::ZeroFramesPartial	zero_frames_partial
+media/base/audio_bus.cc	323	AudioBus::ZeroFrames	zero_frames
+media/base/audio_bus.cc	323	AudioBus::Zero	zero
+media/base/audio_bus.cc	323	AudioBus::ZeroBitstream	zero_bitstream
+media/base/audio_bus.cc	323	AudioBus::AreFramesZero	are_frames_zero
+media/base/audio_bus.cc	323	AudioBus::CalculateMemorySize	calculate_memory_size_for_params
+media/base/audio_bus.cc	323	AudioBus::CalculateMemorySize	calculate_memory_size
+media/base/audio_bus.cc	323	AudioBus::IsAligned	is_aligned_ptr
+media/base/audio_bus.cc	323	AudioBus::IsAligned	is_aligned
+media/base/audio_bus.cc	323	AudioBus::BuildChannelData	owned_range
+media/base/audio_bus.cc	323	AudioBus::CopyTo	copy_to
+media/base/audio_bus.cc	323	AudioBus::CopyAndClipTo	copy_and_clip_to
+media/base/audio_bus.cc	323	AudioBus::CopyPartialFramesTo	copy_partial_frames_to
+media/base/audio_bus.cc	323	AudioBus::Scale	scale
+media/base/audio_bus.cc	323	AudioBus::SwapChannels	swap_channels
+media/base/audio_bus.cc	323	AudioBus::AllChannels	all_channels
+media/base/audio_parameters.h	249	(file)	types and constants in audio_parameters.rs
+media/base/audio_parameters.h	249	AudioParameters::HardwareCapabilities::HardwareCapabilities	HardwareCapabilities::new
+media/base/audio_parameters.h	249	AudioParameters::HardwareCapabilities::HardwareCapabilities	HardwareCapabilities::from_range
+media/base/audio_parameters.h	249	AudioParameters::HardwareCapabilities::HardwareCapabilities	HardwareCapabilities::from_bitstream
+media/base/audio_parameters.h	249	AudioParameters::set_format	set_format
+media/base/audio_parameters.h	249	AudioParameters::format	format
+media/base/audio_parameters.h	249	AudioParameters::set_channel_layout_config	set_channel_layout_config
+media/base/audio_parameters.h	249	AudioParameters::channel_layout_config	channel_layout_config
+media/base/audio_parameters.h	249	AudioParameters::channel_layout	channel_layout
+media/base/audio_parameters.h	249	AudioParameters::channels	channels
+media/base/audio_parameters.h	249	AudioParameters::set_sample_rate	set_sample_rate
+media/base/audio_parameters.h	249	AudioParameters::sample_rate	sample_rate
+media/base/audio_parameters.h	249	AudioParameters::set_frames_per_buffer	set_frames_per_buffer
+media/base/audio_parameters.h	249	AudioParameters::frames_per_buffer	frames_per_buffer
+media/base/audio_parameters.h	249	AudioParameters::hardware_capabilities	hardware_capabilities
+media/base/audio_parameters.h	249	AudioParameters::set_hardware_capabilities	set_hardware_capabilities
+media/base/audio_parameters.h	249	AudioParameters::set_effects	set_effects
+media/base/audio_parameters.h	249	AudioParameters::effects	effects
+media/base/audio_parameters.h	249	AudioParameters::set_mic_positions	set_mic_positions
+media/base/audio_parameters.h	249	AudioParameters::mic_positions	mic_positions
+media/base/audio_parameters.h	249	AudioParameters::set_latency_tag	set_latency_tag
+media/base/audio_parameters.h	249	AudioParameters::latency_tag	latency_tag
+media/base/audio_parameters.h	249	operator<	audio_parameters_less
+media/base/audio_parameters.cc	332	(file)	constants in audio_parameters.rs
+media/base/audio_parameters.cc	332	AudioOutputBufferParametersHelper::GetGlitchIncrementSinceLastCall	AudioOutputBufferParametersHelper::get_glitch_increment_since_last_call
+media/base/audio_parameters.cc	332	AudioOutputBufferParametersHelper::AddGlitchIncrementToBuffer	AudioOutputBufferParametersHelper::add_glitch_increment_to_buffer
+media/base/audio_parameters.cc	332	FormatToString	format_to_string
+media/base/audio_parameters.cc	332	ComputeAudioInputBufferSizeChecked	compute_audio_input_buffer_size_checked
+media/base/audio_parameters.cc	332	ComputeAudioInputBufferSize	compute_audio_input_buffer_size
+media/base/audio_parameters.cc	332	ComputeAudioInputBufferSize	compute_audio_input_buffer_size_for
+media/base/audio_parameters.cc	332	ComputeAudioOutputBufferSizeChecked	compute_audio_output_buffer_size_checked
+media/base/audio_parameters.cc	332	ComputeAudioOutputBufferSize	compute_audio_output_buffer_size
+media/base/audio_parameters.cc	332	ComputeAudioOutputBufferSize	compute_audio_output_buffer_size_for
+media/base/audio_parameters.cc	332	FuchsiaRenderUsageToString	fuchsia_render_usage_to_string
+media/base/audio_parameters.cc	332	AudioParameters::EffectsMaskToString	effects_mask_to_string
+media/base/audio_parameters.cc	332	AudioParameters::AudioParameters	builtin Default
+media/base/audio_parameters.cc	332	AudioParameters::AudioParameters	AudioParameters::new
+media/base/audio_parameters.cc	332	AudioParameters::AudioParameters	AudioParameters::new_with_hardware_capabilities
+media/base/audio_parameters.cc	332	AudioParameters::Reset	reset
+media/base/audio_parameters.cc	332	AudioParameters::IsValid	is_valid
+media/base/audio_parameters.cc	332	AudioParameters::AsHumanReadableString	as_human_readable_string
+media/base/audio_parameters.cc	332	AudioParameters::GetBytesPerBuffer	get_bytes_per_buffer
+media/base/audio_parameters.cc	332	AudioParameters::GetBytesPerFrame	get_bytes_per_frame
+media/base/audio_parameters.cc	332	AudioParameters::GetBufferDuration	get_buffer_duration
+media/base/audio_parameters.cc	332	AudioParameters::Equals	equals
+media/base/audio_parameters.cc	332	AudioParameters::IsBitstreamFormat	is_bitstream_format
+media/base/audio_parameters.cc	332	AudioParameters::IsFormatSupportedByHardware	is_format_supported_by_hardware
+media/base/audio_parameters.cc	332	AudioParameters::RequireEncapsulation	require_encapsulation
+media/base/audio_parameters.cc	332	AudioParameters::RequireOffload	require_offload
+media/base/audio_parameters.cc	332	AudioParameters::UnavailableDeviceParams	unavailable_device_params
+media/base/agtm.h	16	(file)	constants in agtm.rs
+media/base/agtm.cc	57	(file)	constants in agtm.rs
+media/base/agtm.cc	57	MatchesAgtmT35	matches_agtm_t35
+media/base/agtm.cc	57	GetAgtmFromT35WithCountryCode	get_agtm_from_t35_with_country_code
+media/base/agtm.cc	57	GetAgtmFromT35	get_agtm_from_t35
+media/base/agtm.cc	57	SetAgtmFromT35WithCountryCode	set_agtm_from_t35_with_country_code
+media/base/agtm.cc	57	SetAgtmFromT35	set_agtm_from_t35
+media/base/timestamp_constants.h	8	(file)	constants in timestamp_constants.rs
+media/base/cdm_config.h	16	(file)	struct CdmConfig in cdm_config.rs
+media/base/cdm_config.cc	12	(file)	Display impl in cdm_config.rs
+media/base/cdm_config.cc	12	operator<<	fmt

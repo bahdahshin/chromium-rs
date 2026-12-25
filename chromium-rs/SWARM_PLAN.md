@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1). Of the shared headers for the other half, [76% of the lines count](#shared-headers-for-batch-2).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 58% of its lines count, not 80%. Stage 2, the proof run, is next.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -76,7 +76,7 @@ At the pilot's rates this takes about **420 million tokens** and 36 hours with 8
 
 ## 4. Stages
 
-Each stage needs a separate go-ahead. Stages 3 and 4 are separate because one run allows at most 1,000 agents.
+The stages now follow each other without a separate go-ahead. The work stops for a decision if stage 2 misses its condition or the forecast of stage 3 no longer reaches 10%. Stages 3 and 4 are separate because one run allows at most 1,000 agents.
 
 | Stage | Agents | Work | Continue only if |
 |---|---:|---|---|
@@ -222,6 +222,75 @@ New tests with damaged cache entries found an error in earlier work: a damaged p
 
 A manual comparison of the six repaired and new crates with the C++ again found errors that the agents and reviewers had missed. In the HTTP cache, waiting requests were served in the wrong order. In the server properties, a very large `max-age` and duplicate alternative services were handled wrongly. In the lock manager, dropping a callback that owned a lock could crash. All are fixed and tested.
 
+### Stage 1, batch 2
+
+30 porters and 16 reviewers worked on the second 30 slices, with 11.5 million tokens (250,000 per agent). Two slices were not accepted.
+
+| | Lines | Share |
+|---|---:|---:|
+| Lines handled | 54,803 | 100% |
+| Fully ported | 29,315 | 53.5% |
+| Fully ported and accepted, which is what counts | 25,354 | 46.3% |
+| Not counted, only lack code for other systems | 4,118 | 7.5% |
+| Not counted, functions missing | 21,370 | 39.0% |
+
+**The main cause is large central classes.** `URLRequest`, the network quality estimator, the proxy service, `RenderFrameHost`, `UserManager` and `VideoFrame` are missing or only begun. Each needs many others, and most of those are in no slice. Smaller causes are headers whose `.cc` file was left out of the slice, and generated files.
+
+A manual comparison of the code that reads network or stored data found errors that the agents had missed or left:
+
+- `net-reporting-s1` accepted JSON one level deeper than C++ does, and its own test expected the wrong value. It also ran waiting work too late after the store had loaded.
+- `components-prefs-s2` read a damaged stored number such as `12x` as 0. C++ keeps the 12.
+- `media-base-s6` wrote the number of a system error where C++ writes its text.
+
+All are fixed and tested.
+
+| Slice | Lines | Fully ported | Only lacks other systems | Review |
+|---|---:|---:|---:|---|
+| `net-device-bound-sessions-s1` | 1,753 | 74% | 0% | Accepted |
+| `net-reporting-s1` | 1,011 | 57% | 0% | Accepted after a repair by hand |
+| `net-network-error-logging-s1` | 1,231 | 100% | 0% | Accepted |
+| `net-url-request-s1` | 2,049 | 0% | 0% | Accepted, **blocked**: `URLRequest` is only started |
+| `components-domain-reliability-s1` | 1,101 | 49% | 0% | Accepted, **blocked** |
+| `net-nqe-s1` | 1,429 | 67% | 0% | Accepted |
+| `net-nqe-s2` | 2,011 | 20% | 0% | Accepted, **blocked**: the estimator class is not written |
+| `components-feature-engagement-s1` | 2,231 | 45% | 55% | Accepted |
+| `components-prefs-s2` | 1,967 | 43% | 0% | Accepted, **blocked** |
+| `components-regional-capabilities-s1` | 1,726 | 33% | 7% | Accepted, **blocked** |
+| `components-services-s1` | 1,366 | 96% | 0% | Accepted |
+| `ui-base-s2` | 1,925 | 100% | 0% | Rejected: 54 C++ tests of `l10n_util` and `resource_bundle` are not ported |
+| `components-user-manager-s1` | 2,012 | 25% | 0% | Accepted, **blocked**: `User` and `UserManager` are not written |
+| `components-sync-device-info-s1` | 1,832 | 75% | 0% | Accepted |
+| `ui-gl-s2` | 1,438 | 100% | 0% | Accepted |
+| `ui-gl-s3` | 2,047 | 33% | 0% | Accepted, **blocked** |
+| `gpu-config-s1` | 1,985 | 18% | 0% | Accepted, **blocked**: needs a generated list of driver bugs |
+| `media-base-s1` | 2,043 | 81% | 0% | Accepted |
+| `media-base-s2` | 2,049 | 52% | 48% | Accepted |
+| `content-public-s1` | 2,047 | 66% | 34% | Accepted |
+| `content-public-s2` | 2,050 | 27% | 0% | Accepted, **blocked**: `render_frame_host.h` is not started |
+| `content-public-s3` | 1,939 | 47% | 53% | Accepted |
+| `media-base-s4` | 2,040 | 82% | 0% | Accepted |
+| `media-base-s3` | 2,036 | 100% | 0% | Rejected: about 20 C++ tests of audio buffers and all of the frame layout are not ported |
+| `media-base-s5` | 2,050 | 97% | 3% | Accepted |
+| `media-base-s6` | 2,045 | 59% | 0% | Accepted |
+| `media-base-s7` | 2,044 | 0% | 0% | Accepted, **blocked**: video frames lack shared images and shared memory |
+| `media-base-s8` | 2,018 | 58% | 0% | Accepted |
+| `net-proxy-resolution-s2` | 1,406 | 0% | 0% | Accepted, **blocked**: the proxy service class is not written |
+| `net-url-request-s2` | 1,922 | 36% | 0% | Accepted, **blocked** |
+
+### Stage 1, result
+
+| The 96,723 lines of the 300 most-used headers | Lines | Share |
+|---|---:|---:|
+| Count | 56,249 | 58.2% |
+| Ported, but in a slice that was not accepted | 4,150 | 4.3% |
+| Only lack code for other systems | 8,061 | 8.3% |
+| Have missing functions | 23,220 | 24.0% |
+| In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% |
+
+**Stage 1 missed its condition of 80%.** It would also miss it if files that lack only code for other systems counted. It used 143 agents, not the 100 planned.
+
+Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is just under the 64.5% that 10% needs, but it includes two repair rounds. Batch 2 alone, without a repair, had 46%. At that rate the total would be about 7.3%. Stage 2 has to show which of the two is closer.
+
 ## 5. Rules for each slice
 
 1. A slice starts only when everything it needs is ported, generated or has an agreed interface. Files that include each other go in the same slice, or share an interface.
@@ -268,6 +337,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Now: start **batch 2** (46 agents, about 11.6 million tokens)? Stage 1 will then have used 143 agents, not the 100 planned. Its condition of 80% will probably not be met.
-2. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
+1. If stage 2 misses its condition: stop, or lower the target?
+2. Do files count that lack only code for other systems? The answer so far is no.
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

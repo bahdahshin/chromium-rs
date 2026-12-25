@@ -152,6 +152,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-domain-reliability-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-http-9",
+ "net-http-s1",
+ "net-http-s4",
+ "net-http-s5",
+ "net-socket-s1",
+ "net-url-request-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-feature-engagement-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
 name = "components-lens-s1"
 version = "0.1.0"
 dependencies = [
@@ -169,11 +198,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-prefs-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-prefs-s1",
+ "ui-gfx-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "components-regional-capabilities-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-feature-engagement-s1",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-url-formatter-s1",
+ "net-base-s1",
+ "third-party-api",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-services-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+]
+
+[[package]]
 name = "components-sync-base-2"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
  "chromium-proto",
+]
+
+[[package]]
+name = "components-sync-device-info-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-feature-engagement-s1",
+ "components-services-s1",
+ "components-sync-base-2",
+ "third-party-api",
+ "url-4",
+ "url-s2",
 ]
 
 [[package]]
@@ -188,6 +268,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-user-manager-s1"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s2",
+ "chromium-base",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-url-formatter-s1",
+ "google-apis-gaia-s1",
+ "net-base-s2",
+ "net-http-s2",
+ "net-ssl-s1",
+ "ui-base-s2",
+ "ui-gfx-codec-s1",
+ "ui-gfx-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-viz-s1"
 version = "0.1.0"
 dependencies = [
@@ -195,6 +294,70 @@ dependencies = [
  "chromium-mojom",
  "third-party-api",
  "ui-gfx-s1",
+]
+
+[[package]]
+name = "content-public-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s4",
+ "media-base-s2",
+ "services-metrics-s1",
+]
+
+[[package]]
+name = "content-public-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s1",
+ "content-public-s4",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-9",
+ "net-http-s1",
+ "net-http-s4",
+ "net-log-s1",
+ "net-ssl-s1",
+ "net-url-request-s3",
+ "services-metrics-s1",
+ "ui-base-s1",
+ "ui-color-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "content-public-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "content-public-s1",
+ "content-public-s2",
+ "content-public-s4",
+ "net-base-s3",
+ "services-service-manager-public-cpp-1",
+ "ui-base-s1",
+ "ui-color-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-4",
+ "url-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -304,6 +467,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "gpu-config-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "gpu-vulkan-s1",
+ "net-proxy-resolution-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s4",
+ "ui-gfx-s5",
+ "ui-gl-s1",
+ "ui-gl-s2",
+ "ui-gl-s3",
+ "ui-gl-s4",
+]
+
+[[package]]
 name = "gpu-vulkan-s1"
 version = "0.1.0"
 dependencies = [
@@ -321,6 +503,130 @@ version = "0.1.0"
 [[package]]
 name = "http-util"
 version = "0.1.0"
+
+[[package]]
+name = "media-base-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "ui-gfx-s4",
+ "ui-gfx-s5",
+]
+
+[[package]]
+name = "media-base-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "gpu-config-s1",
+ "media-base-s1",
+ "media-base-s9",
+ "ui-gl-s1",
+ "ui-gl-s4",
+]
+
+[[package]]
+name = "media-base-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "gpu-vulkan-s1",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s4",
+ "media-base-s9",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+]
+
+[[package]]
+name = "media-base-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s9",
+ "ui-gfx-s3",
+]
+
+[[package]]
+name = "media-base-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s9",
+ "net-cookies-s2",
+ "net-log-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gfx-s5",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "media-base-s6"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s9",
+ "ui-gfx-s1",
+ "ui-gfx-s5",
+ "url-s2",
+]
+
+[[package]]
+name = "media-base-s7"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-viz-s1",
+ "dbus-s1",
+ "gpu-command-buffer-client-s1",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gfx-s5",
+]
+
+[[package]]
+name = "media-base-s8"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-viz-s1",
+ "dbus-s1",
+ "gpu-command-buffer-client-s1",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s6",
+ "media-base-s7",
+ "media-base-s9",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gfx-s5",
+]
 
 [[package]]
 name = "media-base-s9"
@@ -486,6 +792,30 @@ dependencies = [
  "net-base-s2",
  "net-base-s3",
  "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-device-bound-sessions-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-prefs-s1",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cookies-s1",
+ "net-cookies-s2",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-ssl-s1",
+ "net-url-request-s3",
+ "third-party-api",
  "url-parse-s1",
  "url-s2",
  "url-s3",
@@ -732,6 +1062,74 @@ dependencies = [
 ]
 
 [[package]]
+name = "net-network-error-logging-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-http-s1",
+ "net-http-s8",
+ "net-log-s1",
+ "net-reporting-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-nqe-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-log-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "url-s3",
+]
+
+[[package]]
+name = "net-nqe-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cert-s1",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-http-s3",
+ "net-http-s4",
+ "net-http-s5",
+ "net-http-s6",
+ "net-log-s1",
+ "net-network-error-logging-s1",
+ "net-nqe-s1",
+ "net-proxy-resolution-s1",
+ "net-reporting-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "net-url-request-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "net-proxy-resolution-s1"
 version = "0.1.0"
 dependencies = [
@@ -746,6 +1144,42 @@ dependencies = [
  "ui-gfx-s2",
  "ui-gfx-s3",
  "ui-gfx-s5",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-proxy-resolution-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-log-s1",
+ "net-nqe-s2",
+ "net-proxy-resolution-s1",
+ "net-socket-s1",
+ "net-url-request-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "net-reporting-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s3",
+ "net-base-s4",
+ "net-http-s1",
+ "net-url-request-s3",
+ "url-parse-s1",
  "url-s2",
  "url-s3",
 ]
@@ -778,6 +1212,87 @@ dependencies = [
  "net-base-s3",
  "net-base-s4",
  "net-base-s5",
+]
+
+[[package]]
+name = "net-url-request-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-prefs-s1",
+ "http-util",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cert-s1",
+ "net-cookies-s1",
+ "net-cookies-s2",
+ "net-device-bound-sessions-s1",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-http-s2",
+ "net-http-s3",
+ "net-http-s4",
+ "net-http-s5",
+ "net-http-s6",
+ "net-http-s7",
+ "net-http-s8",
+ "net-log-s1",
+ "net-network-error-logging-s1",
+ "net-reporting-s1",
+ "net-socket-s1",
+ "net-ssl-s1",
+ "net-url-request-s3",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-url-request-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-prefs-s1",
+ "gpu-command-buffer-client-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s6",
+ "media-base-s7",
+ "media-base-s8",
+ "media-base-s9",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
+ "net-cert-s1",
+ "net-device-bound-sessions-s1",
+ "net-dns-s1",
+ "net-extras-s1",
+ "net-http-s1",
+ "net-http-s2",
+ "net-http-s3",
+ "net-http-s4",
+ "net-http-s5",
+ "net-http-s6",
+ "net-http-s7",
+ "net-log-s1",
+ "net-network-error-logging-s1",
+ "net-nqe-s2",
+ "net-proxy-resolution-s1",
+ "net-proxy-resolution-s2",
+ "net-reporting-s1",
+ "net-socket-s1",
+ "net-url-request-s1",
+ "net-url-request-s3",
+ "ui-gfx-s1",
+ "ui-gfx-s3",
+ "url-4",
+ "url-s3",
 ]
 
 [[package]]
@@ -894,6 +1409,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "ui-base-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "third-party-api",
+ "ui-base-s1",
+ "ui-gfx-codec-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gl-s1",
+ "ui-gl-s4",
+ "url-s2",
+]
+
+[[package]]
 name = "ui-color-s1"
 version = "0.1.0"
 dependencies = [
@@ -979,6 +1509,31 @@ dependencies = [
  "ui-gfx-s1",
  "ui-gfx-s2",
  "ui-gfx-s4",
+]
+
+[[package]]
+name = "ui-gl-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "gpu-command-buffer-client-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gl-s1",
+ "ui-gl-s4",
+]
+
+[[package]]
+name = "ui-gl-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gl-s1",
+ "ui-gl-s2",
 ]
 
 [[package]]

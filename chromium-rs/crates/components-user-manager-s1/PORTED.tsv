@@ -1,0 +1,310 @@
+# C++ file	lines	function	in Rust
+components/user_manager/user_image/user_image.h	61	(file)	UserImage struct, ImageFormat, Type constants; the bytes are Rc<Vec<u8>>
+components/user_manager/user_image/user_image.h	61	UserImage::image	UserImage::image
+components/user_manager/user_image/user_image.h	61	UserImage::has_image_bytes	UserImage::has_image_bytes
+components/user_manager/user_image/user_image.h	61	UserImage::image_bytes	UserImage::image_bytes
+components/user_manager/user_image/user_image.h	61	UserImage::image_format	UserImage::image_format
+components/user_manager/user_image/user_image.h	61	UserImage::set_url	UserImage::set_url
+components/user_manager/user_image/user_image.h	61	UserImage::url	UserImage::url
+components/user_manager/user_image/user_image.h	61	UserImage::is_safe_format	UserImage::is_safe_format
+components/user_manager/user_image/user_image.h	61	UserImage::file_path	UserImage::file_path
+components/user_manager/user_image/user_image.h	61	UserImage::set_file_path	UserImage::set_file_path
+components/user_manager/user_image/user_image.cc	83	(file)	not all: kDefaultEncodingQuality is used only by Encode, which is missing
+components/user_manager/user_image/user_image.cc	83	UserImage::Encode	missing needs a SkiaCodecs backend and a bitmap type that ui-gfx-codec-s1 shares with third-party-api; they differ, with no conversion
+components/user_manager/user_image/user_image.cc	83	UserImage::CreateAndEncode	missing needs Encode, which is missing
+components/user_manager/user_image/user_image.cc	83	UserImage::CreateStub	missing needs the ResourceBundle singleton and IDR_LOGIN_DEFAULT_USER
+components/user_manager/user_image/user_image.cc	83	UserImage::ChooseImageFormat	missing needs SkBitmap::ComputeIsOpaque on the bitmap type of ui-gfx-codec-s1
+components/user_manager/user_image/user_image.cc	83	UserImage::UserImage	builtin Default
+components/user_manager/user_image/user_image.cc	83	UserImage::UserImage	UserImage::from_image
+components/user_manager/user_image/user_image.cc	83	UserImage::UserImage	UserImage::from_image_and_bytes
+components/user_manager/user_image/user_image.cc	83	UserImage::MarkAsSafe	UserImage::mark_as_safe
+components/user_manager/include_exclude_account_id_filter.h	25	(file)	IncludeExcludeAccountIdFilter struct and its fields
+components/user_manager/include_exclude_account_id_filter.cc	43	(file)	AccountIdSet helper and the constructors of IncludeExcludeAccountIdFilter
+components/user_manager/include_exclude_account_id_filter.cc	43	AreSetsMutuallyExclusive	AccountIdSet::is_mutually_exclusive_with
+components/user_manager/include_exclude_account_id_filter.cc	43	IncludeExcludeAccountIdFilter::IncludeExcludeAccountIdFilter	IncludeExcludeAccountIdFilter::with_lists
+components/user_manager/include_exclude_account_id_filter.cc	43	IncludeExcludeAccountIdFilter::IsAccountIdIncluded	IncludeExcludeAccountIdFilter::is_account_id_included
+components/user_manager/user_type.h	24	(file)	UserType enum and its discriminants
+components/user_manager/user_type.h	24	operator<<	builtin Display
+components/user_manager/user_type.cc	23	(file)	the strings are in user_type_to_string
+components/user_manager/user_type.cc	23	UserTypeToString	user_type_to_string
+components/user_manager/user.h	182	(file)	not ported: User class; see the crate documentation
+components/user_manager/user.h	182	User::GetType	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::GetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::GetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::display_name	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::using_saml	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::GetAccountLocale	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_index	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::has_image_bytes	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_bytes	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_format	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_is_safe_format	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_url	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_is_stub	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::image_is_loading	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::oauth_token_status	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::force_online_signin	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::is_profile_created	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::CreatePublicAccountUserForTesting	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::CreatePublicAccountUserForTestingWithSAML	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::CreateRegularUserForTesting	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_display_name	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_given_name	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_display_email	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_using_saml	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::user_image	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_oauth_token_status	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_force_online_signin	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_username_hash	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_is_logged_in	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::set_is_active	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	User::SetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	(file)	not ported: User class; see the crate documentation
+components/user_manager/user.cc	303	UMAUserTypeChanged	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	GetUserName	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::TypeHasGaiaAccount	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::TypeIsKiosk	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::User	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetDisplayEmail	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetDisplayName	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetGivenName	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetImage	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetAccountId	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::HasGaiaAccount	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::IsChild	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetAccountName	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CanLock	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::display_email	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::username_hash	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetPath	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::GetDirName	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::is_logged_in	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::is_active	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::has_gaia_account	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::AddProfileCreatedObserver	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetProfileIsCreated	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::is_managed	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::is_affiliated	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::IsAffiliated	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::IsAffiliatedAsync	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::IsDeviceLocalAccount	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::IsKioskType	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateRegularUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateGuestUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateKioskChromeAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateKioskWebAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateKioskIwaUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreatePublicAccountUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::CreateKioskArcvmAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetAccountLocale	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetImage	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetImageURL	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetType	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetStubImage	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.cc	303	User::SetUserPolicyStatus	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user_manager.h	250	(file)	not ported: UserManager interface; see the crate documentation
+components/user_manager/user_manager.h	250	UserManager::Observer::LocalStateChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserListLoaded	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnDeviceLocalUserListUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserLoggedIn	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserImageChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserImageIsEnterpriseManagedChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserProfileCreated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserProfileWillBeDestroyed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserProfileImageUpdateFailed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserProfileImageUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserAffiliationUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserToBeRemoved	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserRemoved	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Observer::OnUserNotAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserSessionStateObserver::ActiveUserChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserSessionStateObserver::OnLoginStateUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserAccountData::display_name	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserAccountData::given_name	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserAccountData::locale	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::Shutdown	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetPersistedUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetUsersAllowedForMultiUserSignIn	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::FindLoginAllowedUsersFrom	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetLoggedInUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetLRULoggedInUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetUnlockUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetOwnerAccountId	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetOwnerId	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetOwnerAccountIdAsync	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetLastSessionActiveAccountId	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UserLoggedIn	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::EnsureUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::OnUserProfileCreated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::OnUserProfileWillBeDestroyed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SwitchActiveUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SwitchToLastActiveUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::OnSessionStarted	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UpdateDeviceLocalAccountUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveUserFromList	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveUserFromListForRecreation	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveStaleEphemeralUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetMaxUserProfiles	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetMaxUserProfiles	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::TrimExcessUsers	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::CleanStaleUserInformationFor	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsKnownUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::FindUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::FindUserAndModify	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetActiveUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetActiveUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetPrimaryUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SaveUserOAuthStatus	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SaveForceOnlineSignin	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SaveUserDisplayName	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UpdateUserAccountData	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::UpdateUserAccountLocale	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SaveUserDisplayEmail	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetUserType	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SaveUserType	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetUserUsingSaml	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetOwnerEmail	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RecordOwner	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsOwnerUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsPrimaryUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsEphemeralUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsCurrentUserOwner	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsCurrentUserNew	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetIsCurrentUserNew	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsCurrentUserNonCryptohomeDataEphemeral	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsCurrentUserCryptohomeDataEphemeral	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsUserLoggedIn	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsUserWithGaiaAccount	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsChildUser	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsManagedGuestSession	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsGuest	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsKioskChromeApp	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsKioskWebApp	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsKioskIWA	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsKioskArcvmApp	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsAnyKioskApp	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsLoggedInAsStub	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsUserNonCryptohomeDataEphemeral	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsUserCryptohomeDataEphemeral	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::AddObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::AddSessionStateObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::RemoveSessionStateObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyLocalStateChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserImageChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserImageIsEnterpriseManagedChanged	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserProfileImageUpdateFailed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserProfileImageUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserAffiliationUpdated	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserToBeRemoved	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserRemoved	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::NotifyUserNotAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsGuestSessionAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetGuestSessionAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsGaiaUserAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsUserAllowed	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsEphemeralAccountId	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetEphemeralModeConfig	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetShowUsersOnSignIn	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::GetLocalState	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsFirstExecAfterBoot	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsDeprecatedSupervisedAccountId	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::IsDeviceLocalAccountMarkedForRemoval	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::SetUserPolicyStatus	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	UserManager::HasBrowserRestarted	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	ScopedObservationTraits< user_manager::UserManager, user_manager::UserManager::UserSessionStateObserver>::AddObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.h	250	ScopedObservationTraits< user_manager::UserManager, user_manager::UserManager::UserSessionStateObserver>::RemoveObserver	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	(file)	not ported: UserManager interface; see the crate documentation
+components/user_manager/user_manager.cc	127	UserManager::UserAccountData::UserAccountData	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::DeviceLocalAccountInfo::DeviceLocalAccountInfo	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::RegisterPrefs	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::RegisterProfilePrefs	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::Initialize	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::IsInitialized	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::Destroy	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	user_manager::UserManager::Get	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::SetInstance	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	user_manager::UserManager::GetForTesting	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::SetForTesting	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::CalculateUserType	missing needs the UserManager interface, which is not ported here
+components/user_manager/user_manager.cc	127	UserManager::IsUserAllowed	missing needs the UserManager interface, which is not ported here
+components/account_id/account_id.h	64	(file)	AccountType and the AccountId struct; AccountIdLiteral is not in this slice
+components/account_id/account_id.cc	227	(file)	serialization keys, account type strings and the key prefix; the check on the email is in from_parts
+components/account_id/account_id.cc	227	AccountId::AccountId	AccountId::from_parts
+components/account_id/account_id.cc	227	AccountId::operator==	AccountId::equals
+components/account_id/account_id.cc	227	AccountId::operator<	AccountId::partial_cmp
+components/account_id/account_id.cc	227	AccountId::empty	AccountId::empty
+components/account_id/account_id.cc	227	AccountId::is_valid	AccountId::is_valid
+components/account_id/account_id.cc	227	AccountId::clear	AccountId::clear
+components/account_id/account_id.cc	227	AccountId::GetAccountType	AccountId::get_account_type
+components/account_id/account_id.cc	227	AccountId::GetGaiaId	AccountId::get_gaia_id
+components/account_id/account_id.cc	227	AccountId::GetUserEmail	AccountId::get_user_email
+components/account_id/account_id.cc	227	AccountId::HasAccountIdKey	AccountId::has_account_id_key
+components/account_id/account_id.cc	227	AccountId::GetAccountIdKey	AccountId::get_account_id_key
+components/account_id/account_id.cc	227	AccountId::SetUserEmail	AccountId::set_user_email
+components/account_id/account_id.cc	227	AccountId::FromNonCanonicalEmail	AccountId::from_non_canonical_email
+components/account_id/account_id.cc	227	AccountId::FromUserEmail	AccountId::from_user_email
+components/account_id/account_id.cc	227	AccountId::FromUserEmailGaiaId	AccountId::from_user_email_gaia_id
+components/account_id/account_id.cc	227	AccountId::StringToAccountType	string_to_account_type
+components/account_id/account_id.cc	227	AccountId::AccountTypeToString	account_type_to_string
+components/account_id/account_id.cc	227	AccountId::Serialize	AccountId::serialize
+components/account_id/account_id.cc	227	AccountId::Deserialize	AccountId::deserialize
+components/account_id/account_id.cc	227	operator<<	builtin Display
+components/account_id/account_id.cc	227	EmptyAccountId	empty_account_id
+components/account_id/account_id.cc	227	hash::operator()	builtin Hash
+components/certificate_transparency/chrome_require_ct_delegate.h	48	(file)	missing the certificate transparency delegate; see the crate documentation
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	(file)	missing the certificate transparency delegate; see the crate documentation
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	OrgAttributeFilter::OrgAttributeFilter	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	OrgAttributeFilter::IsValid	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	OrgAttributeFilter::GetAttribute	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	OrgAttributeFilter::Advance	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	OrgAttributeFilter::AdvanceIfNecessary	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ParseOrganizationBoundName	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	AreCertsSameOrganization	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::ChromeRequireCTDelegate	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::IsCTRequiredForHost	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::UpdateCTPolicies	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::MatchHostname	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::MatchSPKI	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::AddFilters	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/certificate_transparency/chrome_require_ct_delegate.cc	248	ChromeRequireCTDelegate::ParseSpkiHashes	missing needs the policy preferences and the net certificate transparency types, which are not ported here
+components/session_manager/core/session_manager_delegate.h	12	(file)	SessionManagerDelegate trait
+components/session_manager/core/session_manager_delegate.h	12	SessionManagerDelegate::RequestSignOut	SessionManagerDelegate::request_sign_out
+components/session_manager/core/session_manager_delegate.h	12	SessionManagerDelegate::RequestRestart	SessionManagerDelegate::request_restart
+components/session_manager/session_manager_types.h	26	(file)	SessionState, SessionId, MAXIMUM_NUMBER_OF_USER_SESSIONS (kMaximumNumberOfUserSessions) and UnlockType
+components/session_manager/core/session_manager.h	88	(file)	not ported: SessionManager; see the crate documentation
+components/session_manager/core/session_manager.h	88	SessionManager::session_state	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.h	88	SessionManager::sessions	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.h	88	SessionManager::login_or_lock_screen_shown_for_test	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.h	88	SessionManager::user_manager	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	(file)	not ported: SessionManager; see the crate documentation
+components/session_manager/core/session_manager.cc	178	SessionManager::SessionManager	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::~SessionManager	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::Get	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::SetSessionState	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::CreateSession	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::SwitchActiveSession	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::RequestSignOut	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::RequestRestart	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::OnUserManagerCreated	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::IsSessionStarted	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionStartUpTaskCompleted	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::SessionStarted	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::HasSessionForAccountId	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::FindSession	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::GetActiveSession	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::GetPrimarySession	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::IsInSecondaryLoginScreen	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::IsScreenLocked	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionBlocked	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::AddObserver	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::RemoveObserver	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUserProfileLoaded	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyLoginOrLockScreenVisible	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUnlockAttempt	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::HandleUserSessionStartUpTaskCompleted	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::OnUserProfileCreated	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::ActiveUserChanged	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::SetInstance	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.cc	178	SessionManager::CreateSessionInternal	missing needs UserManager, Session and the session manager observers; not ported here
