@@ -1,220 +1,220 @@
 # C++ file	lines	function	in Rust
-gpu/command_buffer/common/mailbox.h	44	(file)	
-gpu/command_buffer/common/mailbox.h	44	Mailbox::FromVolatile	
-gpu/command_buffer/common/mailbox.h	44	Mailbox::AbslHashValue	
-gpu/command_buffer/common/mailbox.h	44	std::hash<gpu::Mailbox>::operator()	
-gpu/command_buffer/common/mailbox.cc	80	(file)	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::Mailbox	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::IsZero	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetZero	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetName	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::Generate	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::Verify	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToU32	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToDebugString	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator==	
-gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator<=>	
-gpu/command_buffer/common/sync_token.h	77	(file)	
-gpu/command_buffer/common/sync_token.h	77	SyncPointClientId::operator<	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::Set	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::Clear	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::SetVerifyFlush	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::HasData	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::GetData	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::GetConstData	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::verified_flush	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::namespace_id	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::command_buffer_id	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::release_count	
-gpu/command_buffer/common/sync_token.h	77	SyncToken::GetClientId	
-gpu/command_buffer/common/sync_token.cc	46	(file)	
-gpu/command_buffer/common/sync_token.cc	46	SyncPointClientId::SyncPointClientId	
-gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	
-gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	
-gpu/command_buffer/common/sync_token.cc	46	SyncToken::ToDebugString	
-gpu/command_buffer/common/sync_token.cc	46	ReduceSyncTokens	
-gpu/command_buffer/common/shared_image_usage.h	128	(file)	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::PutAll	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::RemoveAll	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::empty	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::Has	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAll	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAny	
-gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::operator|=	
-gpu/command_buffer/common/shared_image_usage.h	128	Intersection	
-gpu/command_buffer/common/shared_image_usage.h	128	operator|	
-gpu/command_buffer/common/shared_image_usage.h	128	operator|	
-gpu/command_buffer/common/shared_image_usage.h	128	operator|	
-gpu/command_buffer/common/shared_image_usage.h	128	operator|	
-gpu/command_buffer/common/shared_image_usage.cc	67	(file)	
-gpu/command_buffer/common/shared_image_usage.cc	67	IsValidClientUsage	
-gpu/command_buffer/common/shared_image_usage.cc	67	HasGLES2ReadOrWriteUsage	
-gpu/command_buffer/common/shared_image_usage.cc	67	CreateLabelForSharedImageUsage	
-gpu/command_buffer/common/shared_image_usage.cc	67	SharedImageUsageSet::ToString	
-gpu/command_buffer/common/shared_image_info.h	68	(file)	
-gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	
-gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	
-gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	
-gpu/command_buffer/common/shared_image_capabilities.h	30	(file)	
-gpu/command_buffer/common/shared_image_capabilities.cc	7	(file)	
-gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	(file)	
-gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	
-gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	
-gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::operator=	
-ui/gfx/buffer_usage_util.h	8	(file)	
-ui/gfx/buffer_usage_util.cc	32	(file)	
-ui/gfx/buffer_usage_util.cc	32	BufferUsageToString	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	(file)	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Map	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::MapAsync	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::AsyncMappingIsNonBlocking	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::memory	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Unmap	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::stride	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::GetType	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::CloneHandle	
-gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::SetUsePreMappedMemory	
-gpu/command_buffer/client/client_shared_image.h	614	(file)	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateEmptyResult	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::mailbox	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::format	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::EstimatedSizeInBytes	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::size	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::array_layers	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::color_space	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::surface_origin	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::alpha_type	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::usage	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::buffer_usage	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::debug_label	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::is_software	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::HasHolder	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GetGUIDForTracing	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::UpdateDestructionSyncToken	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::creation_sync_token	
-gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GUARDED_BY	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::ScopedAccess::texture_id	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::id	
-gpu/command_buffer/client/client_shared_image.h	614	SharedImageFenceHelper::gl	
-gpu/command_buffer/client/client_shared_image.cc	1507	(file)	
-gpu/command_buffer/client/client_shared_image.cc	1507	GMBIsNative	
-gpu/command_buffer/client/client_shared_image.cc	1507	ComputeTextureTargetForSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::SharedImageExportResult	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::HasData	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::ToDebugString	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::ScopedMapping	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::~ScopedMapping	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetMemoryForPlane	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Stride	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Size	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::IsSharedMemory	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Init	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateMappableBufferFromHandle	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Create	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::StartCreateAsync	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::FinishCreateAsync	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetSkPixmapForPlane	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::~ClientSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetStrideForVideoFrame	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSharedMemoryForVideoFrame	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::AsyncMappingIsNonBlocking	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSyncTokenSignaled	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForDisplayCompositor	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForVideoFrame	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndDisplayCompositorAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Map	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::FinishMapAsyncForTests	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MapAsync	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetGpuMemoryBufferType	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CloneGpuMemoryBufferHandle	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetTextureTarget	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MakeUnowned	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Export	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ImportUnowned	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGpuFenceForSyncTokens	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBuffer	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBufferAsync	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::OnMemoryDump	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSharedImageInterface	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGLTexture	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginRasterAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginGLAccessForCopySharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SetUsePreMappedMemory	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateSoftwareForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyNativeGmbToSharedMemoryAsync	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::RunOnTaskRunner	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndSignal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokensInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenLocked	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::PackExportResultInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GenSyncTokenInternal	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUTextureAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokensLocked	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokens	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifySyncTokensLocked	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifyAndCollectSyncTokens	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExport	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportAsVector	
-gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::ExportedSharedImage	
-gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::Clone	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::ScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::~ScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::DidEndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::EndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::SharedImageTexture	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::~SharedImageTexture	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::BeginAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::DidEndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::SharedImageFenceHelper	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::GetTexture	
-gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::DeleteUnusedTextures	
-gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::RasterScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::EndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::WebGPUTextureScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::EndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::texture	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::ClearContext	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::SetNeedsPresent	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUBufferAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::WebGPUBufferScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::EndAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::buffer	
-gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebNNAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::WebNNScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::~WebNNScopedAccess	
-gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::EndAccess	
+gpu/command_buffer/common/mailbox.h	44	(file)	TracingImportance, Name, GL_MAILBOX_SIZE_CHROMIUM
+gpu/command_buffer/common/mailbox.h	44	Mailbox::FromVolatile	Mailbox::from_volatile
+gpu/command_buffer/common/mailbox.h	44	Mailbox::AbslHashValue	builtin Hash
+gpu/command_buffer/common/mailbox.h	44	std::hash<gpu::Mailbox>::operator()	builtin Hash
+gpu/command_buffer/common/mailbox.cc	80	(file)	constants and Generate helpers in mailbox.rs
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Mailbox	builtin Default
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::IsZero	Mailbox::is_zero
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetZero	Mailbox::set_zero
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetName	Mailbox::set_name
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Generate	Mailbox::generate
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Verify	Mailbox::verify
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToU32	Mailbox::to_u32
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToDebugString	Mailbox::to_debug_string
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator==	builtin PartialEq
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator<=>	builtin Ord
+gpu/command_buffer/common/sync_token.h	77	(file)	CommandBufferId, SyncToken fields, GL_SYNC_TOKEN_SIZE_CHROMIUM
+gpu/command_buffer/common/sync_token.h	77	SyncPointClientId::operator<	builtin PartialOrd
+gpu/command_buffer/common/sync_token.h	77	SyncToken::Set	SyncToken::set
+gpu/command_buffer/common/sync_token.h	77	SyncToken::Clear	SyncToken::clear
+gpu/command_buffer/common/sync_token.h	77	SyncToken::SetVerifyFlush	SyncToken::set_verify_flush
+gpu/command_buffer/common/sync_token.h	77	SyncToken::HasData	SyncToken::has_data
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetData	missing SyncToken::GetData returns a pointer into the struct memory; safe Rust has no such view and the C++ layout is not kept
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetConstData	missing SyncToken::GetConstData returns a pointer into the struct memory; safe Rust has no such view and the C++ layout is not kept
+gpu/command_buffer/common/sync_token.h	77	SyncToken::verified_flush	SyncToken::verified_flush
+gpu/command_buffer/common/sync_token.h	77	SyncToken::namespace_id	SyncToken::namespace_id
+gpu/command_buffer/common/sync_token.h	77	SyncToken::command_buffer_id	SyncToken::command_buffer_id
+gpu/command_buffer/common/sync_token.h	77	SyncToken::release_count	SyncToken::release_count
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetClientId	SyncToken::get_client_id
+gpu/command_buffer/common/sync_token.cc	46	(file)	no constants or types
+gpu/command_buffer/common/sync_token.cc	46	SyncPointClientId::SyncPointClientId	SyncPointClientId::new
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	builtin Default
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	SyncToken::new
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::ToDebugString	SyncToken::to_debug_string
+gpu/command_buffer/common/sync_token.cc	46	ReduceSyncTokens	reduce_sync_tokens
+gpu/command_buffer/common/shared_image_usage.h	128	(file)	SharedImageUsage, LAST_CLIENT_USAGE, LAST_SHARED_IMAGE_USAGE, label constants
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	builtin From
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	SharedImageUsageSet::from_mask
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	SharedImageUsageSet::from_usages
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::PutAll	SharedImageUsageSet::put_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::RemoveAll	SharedImageUsageSet::remove_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::empty	SharedImageUsageSet::empty
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::Has	SharedImageUsageSet::has
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAll	SharedImageUsageSet::has_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAny	SharedImageUsageSet::has_any
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::operator|=	builtin BitOrAssign
+gpu/command_buffer/common/shared_image_usage.h	128	Intersection	intersection
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.cc	67	(file)	kExoTextureLabelPrefix, kCanvasResourceRasterDebugLabel
+gpu/command_buffer/common/shared_image_usage.cc	67	IsValidClientUsage	is_valid_client_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	HasGLES2ReadOrWriteUsage	has_gles2_read_or_write_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	CreateLabelForSharedImageUsage	create_label_for_shared_image_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	SharedImageUsageSet::ToString	SharedImageUsageSet::to_debug_string
+gpu/command_buffer/common/shared_image_info.h	68	(file)	SharedImageMetadata struct
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::new
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::new_with_default_origin
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::from_metadata
+gpu/command_buffer/common/shared_image_capabilities.h	30	(file)	SharedImageCapabilities struct; Windows fields not ported
+gpu/command_buffer/common/shared_image_capabilities.cc	7	(file)	builtin Default, Clone and Drop
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	(file)	GpuMemoryBufferHandleInfo struct
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	GpuMemoryBufferHandleInfo::new
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	builtin Clone
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::operator=	builtin Clone
+ui/gfx/buffer_usage_util.h	8	(file)	declaration only, see buffer_usage_util.rs
+ui/gfx/buffer_usage_util.cc	32	(file)	no constants
+ui/gfx/buffer_usage_util.cc	32	BufferUsageToString	buffer_usage_to_string
+gpu/command_buffer/client/internal/mappable_buffer.h	37	(file)	CopyNativeBufferToShMemCallback alias; SetUsePreMappedMemory is Windows only
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Map	MappableBuffer::map
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::MapAsync	MappableBuffer::map_async
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::AsyncMappingIsNonBlocking	MappableBuffer::async_mapping_is_non_blocking
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::memory	MappableBuffer::memory
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Unmap	MappableBuffer::unmap
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::stride	MappableBuffer::stride
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::GetType	MappableBuffer::get_type
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::CloneHandle	MappableBuffer::clone_handle
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::SetUsePreMappedMemory	other-system Windows
+gpu/command_buffer/client/client_shared_image.h	614	(file)	missing SharedImageExportResult is ported; the rest is not
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateEmptyResult	SharedImageExportResult::create_empty_result
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	SharedImageExportResult::create_for_testing_read
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	SharedImageExportResult::create_for_testing
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	SharedImageExportResult::is_equal_for_testing_token
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	SharedImageExportResult::is_equal_for_testing
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::mailbox	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::format	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::EstimatedSizeInBytes	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::size	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::array_layers	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::color_space	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::surface_origin	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::alpha_type	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::usage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::buffer_usage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::debug_label	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::is_software	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::HasHolder	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GetGUIDForTracing	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::UpdateDestructionSyncToken	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::creation_sync_token	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GUARDED_BY	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::ScopedAccess::texture_id	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::id	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageFenceHelper::gl	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	(file)	missing SharedImageExportResult is ported; the rest is not
+gpu/command_buffer/client/client_shared_image.cc	1507	GMBIsNative	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ComputeTextureTargetForSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::SharedImageExportResult	builtin Default
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::HasData	SharedImageExportResult::has_data
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::ToDebugString	SharedImageExportResult::to_debug_string
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::ScopedMapping	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::~ScopedMapping	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetMemoryForPlane	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Stride	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Size	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::IsSharedMemory	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Init	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateMappableBufferFromHandle	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Create	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::StartCreateAsync	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::FinishCreateAsync	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetSkPixmapForPlane	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::~ClientSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetStrideForVideoFrame	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSharedMemoryForVideoFrame	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::AsyncMappingIsNonBlocking	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSyncTokenSignaled	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForDisplayCompositor	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForVideoFrame	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndDisplayCompositorAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Map	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::FinishMapAsyncForTests	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MapAsync	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetGpuMemoryBufferType	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CloneGpuMemoryBufferHandle	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetTextureTarget	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MakeUnowned	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Export	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ImportUnowned	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGpuFenceForSyncTokens	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBuffer	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBufferAsync	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::OnMemoryDump	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSharedImageInterface	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGLTexture	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginRasterAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginGLAccessForCopySharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SetUsePreMappedMemory	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateSoftwareForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyNativeGmbToSharedMemoryAsync	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::RunOnTaskRunner	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndSignal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokensInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenLocked	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::PackExportResultInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GenSyncTokenInternal	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUTextureAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokensLocked	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokens	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifySyncTokensLocked	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifyAndCollectSyncTokens	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExport	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportAsVector	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::ExportedSharedImage	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::Clone	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::ScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::~ScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::DidEndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::SharedImageTexture	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::~SharedImageTexture	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::BeginAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::DidEndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::SharedImageFenceHelper	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::GetTexture	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::DeleteUnusedTextures	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::RasterScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::WebGPUTextureScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::texture	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::ClearContext	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::SetNeedsPresent	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUBufferAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::WebGPUBufferScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::buffer	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebNNAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::WebNNScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::~WebNNScopedAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::EndAccess	missing missing ClientSharedImage is not ported yet; it needs its state and the SharedImageInterface, GLES2, raster and WebGPU traits, which are still to be written

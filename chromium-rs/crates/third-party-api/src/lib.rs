@@ -14,6 +14,7 @@
 //! | BoringSSL | [`crypto`] |
 //! | SQLite, through `sql/` | [`sql`] |
 //! | zlib, Brotli, zstd | [`Decompressor`] |
+//! | QUICHE | [`quiche`] |
 
 pub mod crypto;
 pub mod icu;

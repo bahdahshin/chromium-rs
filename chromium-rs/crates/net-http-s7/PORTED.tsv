@@ -1,119 +1,119 @@
 # C++ file	lines	function	in Rust
-net/http/http_auth_scheme.h	11	(file)	
-net/http/http_auth.h	95	(file)	
-net/http/http_auth.cc	165	(file)	
-net/http/http_auth.cc	165	HttpAuth::ChooseBestChallenge	
-net/http/http_auth.cc	165	HttpAuth::HandleChallengeResponse	
-net/http/http_auth.cc	165	HttpAuth::GetChallengeHeaderName	
-net/http/http_auth.cc	165	HttpAuth::GetAuthorizationHeaderName	
-net/http/http_auth.cc	165	HttpAuth::GetAuthTargetString	
-net/http/http_auth.cc	165	HttpAuth::SchemeToString	
-net/http/http_auth.cc	165	HttpAuth::StringToScheme	
-net/http/http_auth.cc	165	HttpAuth::AuthorizationResultToString	
-net/http/http_auth.cc	165	HttpAuth::NetLogAuthorizationResultParams	
-net/http/http_auth_challenge_tokenizer.h	24	(file)	
-net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::challenge_text	
-net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::auth_scheme	
-net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::params	
-net/http/http_auth_challenge_tokenizer.cc	33	(file)	
-net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::HttpAuthChallengeTokenizer	
-net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::param_pairs	
-net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::base64_param	
-net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::Init	
-net/http/http_auth_filter.h	32	(file)	
-net/http/http_auth_filter.h	32	HttpAuthFilter::IsValid	
-net/http/http_auth_filter.h	32	HttpAuthFilterAllowlist::rules	
-net/http/http_auth_filter.cc	36	(file)	
-net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::HttpAuthFilterAllowlist	
-net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::AddFilter	
-net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::IsValid	
-net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::SetAllowlist	
-net/http/http_auth_mechanism.h	44	(file)	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::Init	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::NeedsIdentity	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::AllowsExplicitCredentials	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::ParseChallenge	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::GenerateAuthToken	
-net/http/http_auth_mechanism.h	44	HttpAuthMechanism::SetDelegation	
-net/http/http_auth_mechanism.cc	12	(file)	
-net/http/http_auth_mechanism.cc	12	HttpAuthMechanism::GetTargetPrincipalHost	
-net/http/http_auth_mechanism.cc	12	HttpAuthMechanism::ResetSecurityContext	
-net/http/http_auth_preferences.h	108	(file)	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_delegate_by_kdc_policy	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::delegate_by_kdc_policy	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_negotiate_disable_cname_lookup	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_negotiate_enable_port	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::basic_over_http_enabled	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_basic_over_http_enabled	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_ntlm_v2_enabled	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_allow_gssapi_library_load	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::allowed_schemes	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_http_auth_scheme_filter	
-net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_auth_android_negotiate_account_type	
-net/http/http_auth_preferences.cc	85	(file)	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::HttpAuthPreferences	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NegotiateDisableCnameLookup	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NegotiateEnablePort	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NtlmV2Enabled	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::AuthAndroidNegotiateAccountType	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::AllowGssapiLibraryLoad	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::CanUseDefaultCredentials	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::HasDefaultAllowlist	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::GetDelegationType	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetAllowDefaultCredentials	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetAllowedSchemes	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::IsAllowedToUseAllHttpAuthSchemes	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetServerAllowlist	
-net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetDelegateAllowlist	
-net/http/url_security_manager.h	48	(file)	
-net/http/url_security_manager.h	48	URLSecurityManager::CanUseDefaultCredentials	
-net/http/url_security_manager.h	48	URLSecurityManager::CanDelegate	
-net/http/url_security_manager.h	48	URLSecurityManager::SetDefaultAllowlist	
-net/http/url_security_manager.h	48	URLSecurityManager::SetDelegateAllowlist	
-net/http/url_security_manager.h	48	URLSecurityManager::HasDefaultAllowlist	
-net/http/url_security_manager.cc	32	(file)	
-net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::CanUseDefaultCredentials	
-net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::CanDelegate	
-net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::SetDefaultAllowlist	
-net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::SetDelegateAllowlist	
-net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::HasDefaultAllowlist	
-net/http/http_auth_handler.h	88	(file)	
-net/http/http_auth_handler.h	88	HttpAuthHandler::auth_scheme	
-net/http/http_auth_handler.h	88	HttpAuthHandler::realm	
-net/http/http_auth_handler.h	88	HttpAuthHandler::challenge	
-net/http/http_auth_handler.h	88	HttpAuthHandler::score	
-net/http/http_auth_handler.h	88	HttpAuthHandler::target	
-net/http/http_auth_handler.h	88	HttpAuthHandler::scheme_host_port	
-net/http/http_auth_handler.h	88	HttpAuthHandler::encrypts_identity	
-net/http/http_auth_handler.h	88	HttpAuthHandler::is_connection_based	
-net/http/http_auth_handler.h	88	HttpAuthHandler::net_log	
-net/http/http_auth_handler.h	88	HttpAuthHandler::Init	
-net/http/http_auth_handler.h	88	HttpAuthHandler::GenerateAuthTokenImpl	
-net/http/http_auth_handler.h	88	HttpAuthHandler::HandleAnotherChallengeImpl	
-net/http/http_auth_handler.cc	88	(file)	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::InitFromChallenge	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::GenerateAuthToken	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::NeedsIdentity	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::AllowsDefaultCredentials	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::AllowsExplicitCredentials	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::OnGenerateAuthTokenComplete	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::FinishGenerateAuthToken	
-net/http/http_auth_handler.cc	88	HttpAuthHandler::HandleAnotherChallenge	
-net/http/http_auth_handler_factory.h	139	(file)	
-net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::set_http_auth_preferences	
-net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::http_auth_preferences	
-net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::CreateAuthHandler	
-net/http/http_auth_handler_factory.cc	258	(file)	
-net/http/http_auth_handler_factory.cc	258	NetLogParamsForCreateAuth	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreateAuthHandlerFromString	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreatePreemptiveAuthHandlerFromString	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::HttpAuthHandlerRegistryFactory	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::SetHttpAuthPreferences	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::RegisterSchemeFactory	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreateDefault	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::Create	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::CreateAuthHandler	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::IsSchemeAllowedForTesting	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::IsSchemeAllowed	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::GetNegotiateLibraryNameForTesting	
-net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::GetSchemeFactory	
+net/http/http_auth_scheme.h	11	(file)	http_auth_scheme::BASIC_AUTH_SCHEME, DIGEST_AUTH_SCHEME, NTLM_AUTH_SCHEME, NEGOTIATE_AUTH_SCHEME, SPDY_PROXY_AUTH_SCHEME, MOCK_AUTH_SCHEME
+net/http/http_auth.h	95	(file)	http_auth::auth::{Target, AUTH_NUM_TARGETS, AuthorizationResult, IdentitySource, Scheme, AUTH_SCHEME_MAX, DelegationType, Identity}; AUTHORIZATION, PROXY_AUTHORIZATION
+net/http/http_auth.cc	165	(file)	http_auth::auth (the static helpers are free functions; the Identity default is in Default)
+net/http/http_auth.cc	165	HttpAuth::ChooseBestChallenge	choose_best_challenge
+net/http/http_auth.cc	165	HttpAuth::HandleChallengeResponse	handle_challenge_response
+net/http/http_auth.cc	165	HttpAuth::GetChallengeHeaderName	get_challenge_header_name
+net/http/http_auth.cc	165	HttpAuth::GetAuthorizationHeaderName	get_authorization_header_name
+net/http/http_auth.cc	165	HttpAuth::GetAuthTargetString	get_auth_target_string
+net/http/http_auth.cc	165	HttpAuth::SchemeToString	scheme_to_string
+net/http/http_auth.cc	165	HttpAuth::StringToScheme	string_to_scheme
+net/http/http_auth.cc	165	HttpAuth::AuthorizationResultToString	authorization_result_to_string
+net/http/http_auth.cc	165	HttpAuth::NetLogAuthorizationResultParams	net_log_authorization_result_params
+net/http/http_auth_challenge_tokenizer.h	24	(file)	http_auth_challenge_tokenizer::HttpAuthChallengeTokenizer
+net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::challenge_text	challenge_text
+net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::auth_scheme	auth_scheme
+net/http/http_auth_challenge_tokenizer.h	24	HttpAuthChallengeTokenizer::params	params
+net/http/http_auth_challenge_tokenizer.cc	33	(file)	http_auth_challenge_tokenizer::HTTP_LWS (private const)
+net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::HttpAuthChallengeTokenizer	new
+net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::param_pairs	param_pairs
+net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::base64_param	base64_param
+net/http/http_auth_challenge_tokenizer.cc	33	HttpAuthChallengeTokenizer::Init	init (private)
+net/http/http_auth_filter.h	32	(file)	http_auth_filter::HttpAuthFilter, HttpAuthFilterAllowlist
+net/http/http_auth_filter.h	32	HttpAuthFilter::IsValid	is_valid
+net/http/http_auth_filter.h	32	HttpAuthFilterAllowlist::rules	rules
+net/http/http_auth_filter.cc	36	(file)	http_auth_filter::parse_allowlist_rule (the UrlAuthority adapter is SpecialUrlAuthority)
+net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::HttpAuthFilterAllowlist	new
+net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::AddFilter	add_filter
+net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::IsValid	is_valid
+net/http/http_auth_filter.cc	36	HttpAuthFilterAllowlist::SetAllowlist	set_allowlist (private)
+net/http/http_auth_mechanism.h	44	(file)	http_auth_mechanism::HttpAuthMechanism, TargetPrincipalError, HttpAuthMechanismFactory
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::Init	init
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::NeedsIdentity	needs_identity
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::AllowsExplicitCredentials	allows_explicit_credentials
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::ParseChallenge	parse_challenge
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::GenerateAuthToken	generate_auth_token
+net/http/http_auth_mechanism.h	44	HttpAuthMechanism::SetDelegation	set_delegation
+net/http/http_auth_mechanism.cc	12	(file)	http_auth_mechanism::TargetPrincipalError
+net/http/http_auth_mechanism.cc	12	HttpAuthMechanism::GetTargetPrincipalHost	get_target_principal_host
+net/http/http_auth_mechanism.cc	12	HttpAuthMechanism::ResetSecurityContext	reset_security_context
+net/http/http_auth_preferences.h	108	(file)	http_auth_preferences::DefaultCredentials, HttpAuthSchemeFilter, HttpAuthPreferences
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_delegate_by_kdc_policy	set_delegate_by_kdc_policy
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::delegate_by_kdc_policy	delegate_by_kdc_policy
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_negotiate_disable_cname_lookup	set_negotiate_disable_cname_lookup
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_negotiate_enable_port	set_negotiate_enable_port
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::basic_over_http_enabled	basic_over_http_enabled
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_basic_over_http_enabled	set_basic_over_http_enabled
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_ntlm_v2_enabled	set_ntlm_v2_enabled
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_allow_gssapi_library_load	set_allow_gssapi_library_load
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::allowed_schemes	allowed_schemes
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_http_auth_scheme_filter	set_http_auth_scheme_filter
+net/http/http_auth_preferences.h	108	HttpAuthPreferences::set_auth_android_negotiate_account_type	other-system Android
+net/http/http_auth_preferences.cc	85	(file)	http_auth_preferences::HttpAuthPreferences fields (the Linux and ChromeOS defaults are in Default)
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::HttpAuthPreferences	new
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NegotiateDisableCnameLookup	negotiate_disable_cname_lookup
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NegotiateEnablePort	negotiate_enable_port
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::NtlmV2Enabled	ntlm_v2_enabled
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::AuthAndroidNegotiateAccountType	other-system Android
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::AllowGssapiLibraryLoad	allow_gssapi_library_load
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::CanUseDefaultCredentials	can_use_default_credentials
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::HasDefaultAllowlist	has_default_allowlist
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::GetDelegationType	get_delegation_type
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetAllowDefaultCredentials	set_allow_default_credentials
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetAllowedSchemes	set_allowed_schemes
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::IsAllowedToUseAllHttpAuthSchemes	is_allowed_to_use_all_http_auth_schemes
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetServerAllowlist	set_server_allowlist
+net/http/http_auth_preferences.cc	85	HttpAuthPreferences::SetDelegateAllowlist	set_delegate_allowlist
+net/http/url_security_manager.h	48	(file)	url_security_manager::URLSecurityManager
+net/http/url_security_manager.h	48	URLSecurityManager::CanUseDefaultCredentials	can_use_default_credentials
+net/http/url_security_manager.h	48	URLSecurityManager::CanDelegate	can_delegate
+net/http/url_security_manager.h	48	URLSecurityManager::SetDefaultAllowlist	set_default_allowlist
+net/http/url_security_manager.h	48	URLSecurityManager::SetDelegateAllowlist	set_delegate_allowlist
+net/http/url_security_manager.h	48	URLSecurityManager::HasDefaultAllowlist	has_default_allowlist
+net/http/url_security_manager.cc	32	(file)	url_security_manager::URLSecurityManagerAllowlist
+net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::CanUseDefaultCredentials	can_use_default_credentials
+net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::CanDelegate	can_delegate
+net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::SetDefaultAllowlist	set_default_allowlist
+net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::SetDelegateAllowlist	set_delegate_allowlist
+net/http/url_security_manager.cc	32	URLSecurityManagerAllowlist::HasDefaultAllowlist	has_default_allowlist
+net/http/http_auth_handler.h	88	(file)	http_auth_handler::HttpAuthHandler, HttpAuthHandlerState, ENCRYPTS_IDENTITY, IS_CONNECTION_BASED, HttpRequestInfo
+net/http/http_auth_handler.h	88	HttpAuthHandler::auth_scheme	auth_scheme
+net/http/http_auth_handler.h	88	HttpAuthHandler::realm	field realm
+net/http/http_auth_handler.h	88	HttpAuthHandler::challenge	field auth_challenge
+net/http/http_auth_handler.h	88	HttpAuthHandler::score	score
+net/http/http_auth_handler.h	88	HttpAuthHandler::target	target
+net/http/http_auth_handler.h	88	HttpAuthHandler::scheme_host_port	field scheme_host_port
+net/http/http_auth_handler.h	88	HttpAuthHandler::encrypts_identity	encrypts_identity
+net/http/http_auth_handler.h	88	HttpAuthHandler::is_connection_based	is_connection_based
+net/http/http_auth_handler.h	88	HttpAuthHandler::net_log	net_log
+net/http/http_auth_handler.h	88	HttpAuthHandler::Init	init
+net/http/http_auth_handler.h	88	HttpAuthHandler::GenerateAuthTokenImpl	generate_auth_token_impl
+net/http/http_auth_handler.h	88	HttpAuthHandler::HandleAnotherChallengeImpl	handle_another_challenge_impl
+net/http/http_auth_handler.cc	88	(file)	http_auth_handler::HttpAuthHandlerState (the protected members and the default values)
+net/http/http_auth_handler.cc	88	HttpAuthHandler::InitFromChallenge	init_from_challenge
+net/http/http_auth_handler.cc	88	HttpAuthHandler::GenerateAuthToken	generate_auth_token
+net/http/http_auth_handler.cc	88	HttpAuthHandler::NeedsIdentity	needs_identity
+net/http/http_auth_handler.cc	88	HttpAuthHandler::AllowsDefaultCredentials	allows_default_credentials
+net/http/http_auth_handler.cc	88	HttpAuthHandler::AllowsExplicitCredentials	allows_explicit_credentials
+net/http/http_auth_handler.cc	88	HttpAuthHandler::OnGenerateAuthTokenComplete	on_generate_auth_token_complete
+net/http/http_auth_handler.cc	88	HttpAuthHandler::FinishGenerateAuthToken	finish_generate_auth_token
+net/http/http_auth_handler.cc	88	HttpAuthHandler::HandleAnotherChallenge	handle_another_challenge
+net/http/http_auth_handler_factory.h	139	(file)	http_auth_handler_factory::HttpAuthHandlerFactory, CreateReason, CreateResult, HostResolver, AuthSchemeFactories
+net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::set_http_auth_preferences	set_http_auth_preferences
+net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::http_auth_preferences	http_auth_preferences
+net/http/http_auth_handler_factory.h	139	HttpAuthHandlerFactory::CreateAuthHandler	create_auth_handler
+net/http/http_auth_handler_factory.cc	258	(file)	http_auth_handler_factory::DEFAULT_AUTH_SCHEMES
+net/http/http_auth_handler_factory.cc	258	NetLogParamsForCreateAuth	net_log_params_for_create_auth
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreateAuthHandlerFromString	create_auth_handler_from_string
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreatePreemptiveAuthHandlerFromString	create_preemptive_auth_handler_from_string
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::HttpAuthHandlerRegistryFactory	new
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::SetHttpAuthPreferences	set_http_auth_preferences_for_scheme
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::RegisterSchemeFactory	register_scheme_factory
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerFactory::CreateDefault	create_default
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::Create	create
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::CreateAuthHandler	create_auth_handler
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::IsSchemeAllowedForTesting	is_scheme_allowed_for_testing
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::IsSchemeAllowed	is_scheme_allowed
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::GetNegotiateLibraryNameForTesting	get_negotiate_library_name_for_testing
+net/http/http_auth_handler_factory.cc	258	HttpAuthHandlerRegistryFactory::GetSchemeFactory	get_scheme_factory

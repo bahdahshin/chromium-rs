@@ -124,7 +124,13 @@ impl ProxyChain {
         let chain_length = pickle_iter.read_length()?;
         let mut proxy_server_list = Vec::new();
         for _ in 0..chain_length {
-            proxy_server_list.push(ProxyServer::create_from_pickle(deps, pickle_iter));
+            let proxy_server = ProxyServer::create_from_pickle(deps, pickle_iter);
+            // An invalid proxy makes the whole chain invalid. C++ reads on, and
+            // a damaged length then costs memory for up to 2^31 proxies.
+            if !proxy_server.is_valid() {
+                return None;
+            }
+            proxy_server_list.push(proxy_server);
         }
         let chain = ProxyChain::from_list(proxy_server_list);
         if !chain.is_valid() {
@@ -764,6 +770,16 @@ mod tests {
             ProxyChain::init_from_pickle(&TestDeps, &mut pickle),
             Some(proxy_chain)
         );
+    }
+
+    /// A length that is larger than the data. Not in the C++ tests.
+    #[test]
+    fn unpickle_with_a_damaged_length() {
+        let mut pickle = TestPickle::default();
+        pickle.write_int(-1);
+        pickle.write_int(i32::MAX);
+        server(Scheme::Https, "foo", 443).persist(&mut pickle);
+        assert_eq!(ProxyChain::init_from_pickle(&TestDeps, &mut pickle), None);
     }
 
     #[test]

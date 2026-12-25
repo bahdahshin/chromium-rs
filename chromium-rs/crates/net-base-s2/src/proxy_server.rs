@@ -200,6 +200,11 @@ impl ProxyServer {
         if let Some(host_port_pair_string) = pickle_iter.read_string() {
             host_port_pair = HostPortPair::from_string(&host_port_pair_string, deps);
         }
+        // Damaged data can have a host with an invalid scheme. The constructor
+        // asserts that there is none in debug builds, as C++ does.
+        if scheme == Scheme::Invalid {
+            return ProxyServer::default();
+        }
         ProxyServer::new(scheme, host_port_pair)
     }
 

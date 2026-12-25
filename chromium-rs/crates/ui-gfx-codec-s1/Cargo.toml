@@ -6,6 +6,9 @@ license.workspace = true
 publish.workspace = true
 description = "Rust port of files from Chromium's ui/gfx/codec"
 
+[features]
+fuzzing_build_mode_unsafe_for_production = []
+
 [lints]
 workspace = true
 

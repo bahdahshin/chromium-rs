@@ -6,10 +6,15 @@ license.workspace = true
 publish.workspace = true
 description = "Rust port of files from Chromium's ui/gl"
 
+[features]
+# The build flags of the C++ code, on by default for desktop builds.
+default = ["enable_validating_command_decoder", "enable_swiftshader"]
+enable_validating_command_decoder = []
+enable_swiftshader = []
+
 [lints]
 workspace = true
 
 [dependencies]
-ash-constants-s1 = { path = "../ash-constants-s1" }
 chromium-base = { path = "../chromium-base" }
 ui-gl-s1 = { path = "../ui-gl-s1" }

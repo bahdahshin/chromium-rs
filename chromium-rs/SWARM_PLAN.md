@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1). Of the shared headers for the other half, [about half the lines count](#shared-headers-for-batch-2).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -144,7 +144,7 @@ What the repair showed:
 - **The new URL parser has not been accepted.** `url-parse-s1` passes the C++ tests of `url_parse_unittest.cc`, but the tests of `gurl`, `url_util`, `url_canon`, `scheme_host_port` and `origin` are not ported. Its lines are not in the numbers above. Many tests of other crates use it.
 - **`chromeos-dbus-s1` cannot be repaired.** It needs protocol files that are not in the Chromium repository.
 
-**Batch 2 has the same problem that batch 1 had.** Its 30 slices use 226 headers that are in no slice (22,383 lines, and 77,218 in their `.cc` files). 37 of them are used by more than one slice, among them `net/dns/host_resolver.h`, `net/http/http_response_headers.h` and `net/http/http_cache.h`. Without `web_contents_impl.h`, which is too large, those are 4,231 lines of headers and 10,893 lines in `.cc` files. Port them before batch 2, or at least agree on their interfaces.
+**Batch 2 has the same problem that batch 1 had.** Its 30 slices use 226 headers that are in no slice (22,383 lines, and 77,218 in their `.cc` files). 37 of them are used by more than one slice. All but `web_contents_impl.h`, which is too large, were [ported next](#shared-headers-for-batch-2).
 
 | Slice | Lines | Fully ported before | After | Review |
 |---|---:|---:|---:|---|
@@ -181,6 +181,43 @@ What the repair showed:
 | `net-cookies-s1` | 3,033 | new | 69% | Rejected: most C++ tests are not ported, and bytes that are not UTF-8 are replaced |
 | `net-cookies-s2` | 1,794 | new | 87% | Accepted |
 | `net-ssl-s1` | 487 | new | 65% | Accepted, without a reviewing agent |
+
+### Shared headers for batch 2
+
+10 porters and 5 reviewers worked on the 36 shared headers and the code they need, in 17 crates. They used 3.0 million tokens. Stage 1 has now used 89 agents.
+
+| | Lines | Share |
+|---|---:|---:|
+| Lines handled | 20,836 | 100% |
+| Fully ported | 13,820 | 66.3% |
+| Fully ported and accepted, which is what counts | 10,753 | 51.6% |
+| Not counted, only lack code for other systems | 959 | 4.6% |
+
+These files are not among the 300 most-used headers, so **stage 1 stays at 39.0%**. They only prepare batch 2.
+
+**Batch 2 is not fully prepared.** Five of the 17 crates are not accepted, so its slices that use the HTTP cache, the network session, the server properties, `URLRequestJob` or `ClientSharedImage` can still fail for lack of them.
+
+| Crate | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `net-http-s1` (response headers) | 2,267 | 100% | Accepted |
+| `net-dns-s1` | 1,469 | 100% | Accepted, only by the reviewing agent |
+| `net-cert-s1` | 674 | 81% | Accepted |
+| `net-http-s2` | 2,349 | 100% | Accepted |
+| `net-http-s4` (response info, disk cache interface) | 2,228 | 70% | Accepted |
+| `net-http-s7` (authentication) | 1,298 | 85% | Accepted |
+| `ui-gfx-codec-s1` | 487 | 100% | Accepted |
+| `ui-gl-s4` | 344 | 19% | Accepted, only by the reviewing agent. The rest is code for other systems |
+| `components-url-formatter-s1` | 531 | 100% | Accepted |
+| `services-metrics-s1` | 147 | 100% | Accepted, only by the reviewing agent |
+| `media-base-s9` | 112 | 100% | Accepted, only by the reviewing agent |
+| `content-public-s4` | 105 | 100% | Accepted |
+| `net-http-s3` (server properties) | 2,337 | 83% | Rejected: about 80 C++ tests are not ported |
+| `net-http-s5` (HTTP cache) | 2,097 | 4% | Not reviewed. Three functions are missing, and nearly all C++ tests |
+| `net-http-s6` (network session) | 598 | 0% | Not reviewed, **blocked** |
+| `net-url-request-s3` | 1,020 | 47% | Not reviewed, **blocked** |
+| `gpu-command-buffer-client-s1` | 2,773 | 19% | Not reviewed, **blocked**: `ClientSharedImage` is missing |
+
+New tests with damaged cache entries found an error in earlier work: a damaged proxy chain in `net-base-s2` made the code use memory without limit. It is fixed. The agents' own tests had not covered damaged entries.
 
 ## 5. Rules for each slice
 
@@ -228,6 +265,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Now: port the shared headers that batch 2 needs and then start batch 2, or stop?
+1. Now: finish the five crates of shared headers that are not accepted, start batch 2 without them, or stop?
 2. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

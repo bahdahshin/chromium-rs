@@ -1,24 +1,24 @@
 # C++ file	lines	function	in Rust
-content/public/browser/site_instance.h	70	(file)	
-content/public/browser/site_instance.h	70	SiteInstance::GetId	
-content/public/browser/site_instance.h	70	SiteInstance::GetBrowsingInstanceId	
-content/public/browser/site_instance.h	70	SiteInstance::HasProcess	
-content/public/browser/site_instance.h	70	SiteInstance::GetProcess	
-content/public/browser/site_instance.h	70	SiteInstance::GetOrCreateProcess	
-content/public/browser/site_instance.h	70	SiteInstance::GetOrCreateProcessForTesting	
-content/public/browser/site_instance.h	70	SiteInstance::GetSiteInstanceGroupId	
-content/public/browser/site_instance.h	70	SiteInstance::GetBrowserContext	
-content/public/browser/site_instance.h	70	SiteInstance::GetSecurityPrincipal	
-content/public/browser/site_instance.h	70	SiteInstance::GetRelatedSiteInstance	
-content/public/browser/site_instance.h	70	SiteInstance::IsRelatedSiteInstance	
-content/public/browser/site_instance.h	70	SiteInstance::GetRelatedActiveContentsCount	
-content/public/browser/site_instance.h	70	SiteInstance::RequiresDedicatedProcess	
-content/public/browser/site_instance.h	70	SiteInstance::IsSameSiteWithURL	
-content/public/browser/site_instance.h	70	SiteInstance::GetLastProcessAssignmentOutcome	
-content/public/browser/site_instance.h	70	SiteInstance::WriteIntoTrace	
-content/public/browser/site_instance.h	70	SiteInstance::EstimateOriginAgentClusterOverheadForMetrics	
-content/public/browser/site_instance.h	70	SiteInstance::SiteInstance	
-content/public/browser/site_instance.h	70	SiteInstance::~SiteInstance	
-content/public/browser/browsing_instance_id.h	7	(file)	
-content/public/browser/site_instance_process_assignment.h	12	(file)	
-content/common/content_export.h	16	(file)	
+content/public/browser/site_instance.h	70	(file)	trait SiteInstance, types SiteInstanceId and SiteInstanceGroupId
+content/public/browser/site_instance.h	70	SiteInstance::GetId	SiteInstance::get_id
+content/public/browser/site_instance.h	70	SiteInstance::GetBrowsingInstanceId	SiteInstance::get_browsing_instance_id
+content/public/browser/site_instance.h	70	SiteInstance::HasProcess	SiteInstance::has_process
+content/public/browser/site_instance.h	70	SiteInstance::GetProcess	SiteInstance::get_process
+content/public/browser/site_instance.h	70	SiteInstance::GetOrCreateProcess	SiteInstance::get_or_create_process
+content/public/browser/site_instance.h	70	SiteInstance::GetOrCreateProcessForTesting	SiteInstance::get_or_create_process_for_testing
+content/public/browser/site_instance.h	70	SiteInstance::GetSiteInstanceGroupId	SiteInstance::get_site_instance_group_id
+content/public/browser/site_instance.h	70	SiteInstance::GetBrowserContext	SiteInstance::get_browser_context
+content/public/browser/site_instance.h	70	SiteInstance::GetSecurityPrincipal	SiteInstance::get_security_principal
+content/public/browser/site_instance.h	70	SiteInstance::GetRelatedSiteInstance	SiteInstance::get_related_site_instance
+content/public/browser/site_instance.h	70	SiteInstance::IsRelatedSiteInstance	SiteInstance::is_related_site_instance
+content/public/browser/site_instance.h	70	SiteInstance::GetRelatedActiveContentsCount	SiteInstance::get_related_active_contents_count
+content/public/browser/site_instance.h	70	SiteInstance::RequiresDedicatedProcess	SiteInstance::requires_dedicated_process
+content/public/browser/site_instance.h	70	SiteInstance::IsSameSiteWithURL	SiteInstance::is_same_site_with_url
+content/public/browser/site_instance.h	70	SiteInstance::GetLastProcessAssignmentOutcome	SiteInstance::get_last_process_assignment_outcome
+content/public/browser/site_instance.h	70	SiteInstance::WriteIntoTrace	SiteInstance::write_into_trace
+content/public/browser/site_instance.h	70	SiteInstance::EstimateOriginAgentClusterOverheadForMetrics	SiteInstance::estimate_origin_agent_cluster_overhead_for_metrics
+content/public/browser/site_instance.h	70	SiteInstance::SiteInstance	builtin no constructor: the trait has no state
+content/public/browser/site_instance.h	70	SiteInstance::~SiteInstance	builtin Drop
+content/public/browser/browsing_instance_id.h	7	(file)	type BrowsingInstanceId
+content/public/browser/site_instance_process_assignment.h	12	(file)	enum SiteInstanceProcessAssignment
+content/common/content_export.h	16	(file)	no code: only export macros, which set symbol visibility

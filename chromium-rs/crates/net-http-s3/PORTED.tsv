@@ -1,151 +1,151 @@
 # C++ file	lines	function	in Rust
-net/http/alternative_service.h	109	(file)	
-net/http/alternative_service.h	109	AlternativeServiceInfo::set_alternative_service	
-net/http/alternative_service.h	109	AlternativeServiceInfo::set_protocol	
-net/http/alternative_service.h	109	AlternativeServiceInfo::set_host	
-net/http/alternative_service.h	109	AlternativeServiceInfo::set_port	
-net/http/alternative_service.h	109	AlternativeServiceInfo::set_expiration	
-net/http/alternative_service.h	109	AlternativeServiceInfo::alternative_service	
-net/http/alternative_service.h	109	AlternativeServiceInfo::protocol	
-net/http/alternative_service.h	109	AlternativeServiceInfo::GetHostPortPair	
-net/http/alternative_service.h	109	AlternativeServiceInfo::expiration	
-net/http/alternative_service.h	109	AlternativeServiceInfo::advertised_versions	
-net/http/alternative_service.cc	224	(file)	
-net/http/alternative_service.cc	224	IsValidAlternativeServiceHost	
-net/http/alternative_service.cc	224	HistogramAlternateProtocolUsage	
-net/http/alternative_service.cc	224	IsAlternateProtocolValid	
-net/http/alternative_service.cc	224	IsProtocolEnabled	
-net/http/alternative_service.cc	224	AlternativeService::AlternativeService	
-net/http/alternative_service.cc	224	AlternativeService::AlternativeService	
-net/http/alternative_service.cc	224	AlternativeService::GetHostPortPair	
-net/http/alternative_service.cc	224	AlternativeService::ToString	
-net/http/alternative_service.cc	224	operator<<	
-net/http/alternative_service.cc	224	AlternativeServiceInfo::CreateHttp2AlternativeServiceInfo	
-net/http/alternative_service.cc	224	AlternativeServiceInfo::CreateQuicAlternativeServiceInfo	
-net/http/alternative_service.cc	224	AlternativeServiceInfo::ToString	
-net/http/alternative_service.cc	224	AlternativeServiceInfo::SetAdvertisedVersions	
-net/http/alternative_service.cc	224	ProcessAlternativeServices	
-net/http/alternative_service.cc	224	AlternativeServiceInfo::AlternativeServiceInfo	
-net/http/alternative_service.cc	224	IsValidAlternativeServiceOrigin	
-net/http/alternative_service.cc	224	IsValidAlternativeServiceDestination	
-net/http/broken_alternative_services.h	108	(file)	
-net/http/broken_alternative_services.h	108	RecentlyBrokenAlternativeServices::RecentlyBrokenAlternativeServices	
-net/http/broken_alternative_services.h	108	BrokenAlternativeServices::Delegate::OnExpireBrokenAlternativeService	
-net/http/broken_alternative_services.h	108	BrokenAlternativeServices::AlternativeServiceHash::operator()	
-net/http/broken_alternative_services.cc	323	(file)	
-net/http/broken_alternative_services.cc	323	ComputeBrokenAlternativeServiceExpirationDelay	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeService::BrokenAlternativeService	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeService::operator<	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::BrokenAlternativeServices	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::Clear	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBrokenUntilDefaultNetworkChanges	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBroken	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBrokenImpl	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkRecentlyBroken	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::IsBroken	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::IsBroken	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::WasRecentlyBroken	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::Confirm	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::OnDefaultNetworkChanged	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::SetBrokenAndRecentlyBrokenAlternativeServices	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::SetDelayParams	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::broken_alternative_service_list	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::recently_broken_alternative_services	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::AddToBrokenListAndMap	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::ExpireBrokenAlternateProtocolMappings	
-net/http/broken_alternative_services.cc	323	BrokenAlternativeServices :: ScheduleBrokenAlternateProtocolMappingsExpiration	
-net/http/http_server_properties.h	385	(file)	
-net/http/http_server_properties.h	385	SupportsQuic::SupportsQuic	
-net/http/http_server_properties.h	385	SupportsQuic::SupportsQuic	
-net/http/http_server_properties.h	385	SupportsQuic::Equals	
-net/http/http_server_properties.h	385	ServerNetworkStats::ServerNetworkStats	
-net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::GetServerProperties	
-net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::SetServerProperties	
-net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::WaitForPrefLoad	
-net/http/http_server_properties.h	385	HttpServerProperties::OnServerInfoLoadedForTesting	
-net/http/http_server_properties.h	385	HttpServerProperties::OnLastLocalAddressWhenQuicWorkedForTesting	
-net/http/http_server_properties.h	385	HttpServerProperties::OnQuicServerInfoMapLoadedForTesting	
-net/http/http_server_properties.h	385	HttpServerProperties::OnBrokenAndRecentlyBrokenAlternativeServicesLoadedForTesting	
-net/http/http_server_properties.h	385	HttpServerProperties::GetCanonicalSuffixForTesting	
-net/http/http_server_properties.h	385	HttpServerProperties::server_info_map_for_testing	
-net/http/http_server_properties.h	385	HttpServerProperties::broken_alternative_services_for_testing	
-net/http/http_server_properties.h	385	HttpServerProperties::quic_server_info_map_for_testing	
-net/http/http_server_properties.h	385	HttpServerProperties::properties_manager_for_testing	
-net/http/http_server_properties.h	385	HttpServerProperties::try_quic_by_default_for_testing	
-net/http/http_server_properties.h	385	HttpServerProperties::WildcardAlternativeServiceKey::AsRef	
-net/http/http_server_properties.h	385	HttpServerProperties::WildcardAlternativeServiceKey::operator<=>	
-net/http/http_server_properties.cc	1188	(file)	
-net/http/http_server_properties.cc	1188	NormalizeSchemeHostPort	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfo::empty	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMapKey::ServerInfoMapKey	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMapKey::operator<	
-net/http/http_server_properties.cc	1188	HttpServerProperties::QuicServerInfoMapKey::QuicServerInfoMapKey	
-net/http/http_server_properties.cc	1188	HttpServerProperties::QuicServerInfoMapKey::operator<	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::ServerInfoMap	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::GetOrPut	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::EraseIfEmpty	
-net/http/http_server_properties.cc	1188	HttpServerProperties::HttpServerProperties	
-net/http/http_server_properties.cc	1188	HttpServerProperties::~HttpServerProperties	
-net/http/http_server_properties.cc	1188	HttpServerProperties::Clear	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SupportsRequestPriority	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetSupportsSpdy	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetSupportsSpdy	
-net/http/http_server_properties.cc	1188	HttpServerProperties::RequiresHTTP11	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetHTTP11Required	
-net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeForceHTTP11	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfos	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetHttp2AlternativeService	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetQuicAlternativeService	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetAlternativeServices	
-net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeProcessQuicHints	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ValidateAndMaybeAddQuicHint	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetKnownQuicAlternativeService	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetTryQuicByDefault	
-net/http/http_server_properties.cc	1188	HttpServerProperties::MarkAlternativeServiceBroken	
-net/http/http_server_properties.cc	1188	HttpServerProperties:: MarkAlternativeServiceBrokenUntilDefaultNetworkChanges	
-net/http/http_server_properties.cc	1188	HttpServerProperties::MarkAlternativeServiceRecentlyBroken	
-net/http/http_server_properties.cc	1188	HttpServerProperties::IsAlternativeServiceBroken	
-net/http/http_server_properties.cc	1188	HttpServerProperties::WasAlternativeServiceRecentlyBroken	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ConfirmAlternativeService	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnDefaultNetworkChanged	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfoAsValue	
-net/http/http_server_properties.cc	1188	HttpServerProperties::WasLastLocalAddressWhenQuicWorked	
-net/http/http_server_properties.cc	1188	HttpServerProperties::HasLastLocalAddressWhenQuicWorked	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetLastLocalAddressWhenQuicWorked	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ClearLastLocalAddressWhenQuicWorked	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetServerNetworkStats	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ClearServerNetworkStats	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetServerNetworkStats	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetQuicServerInfo	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetQuicServerInfo	
-net/http/http_server_properties.cc	1188	HttpServerProperties::quic_server_info_map	
-net/http/http_server_properties.cc	1188	HttpServerProperties::max_server_configs_stored_in_properties	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetMaxServerConfigsStoredInProperties	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetBrokenAlternativeServicesDelayParams	
-net/http/http_server_properties.cc	1188	HttpServerProperties::IsInitialized	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnExpireBrokenAlternativeService	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetUpdatePrefsDelayForTesting	
-net/http/http_server_properties.cc	1188	HttpServerProperties::RequiresHTTP11Internal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetHTTP11RequiredInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfosInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetAlternativeServicesInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::SetServerNetworkStatsInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::ClearServerNetworkStatsInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetServerNetworkStatsInternal	
-net/http/http_server_properties.cc	1188	HttpServerProperties::CreateQuicServerInfoKey	
-net/http/http_server_properties.cc	1188	HttpServerProperties::CreateServerInfoKey	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetIteratorWithAlternativeServiceInfo	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetKnownAltSvcHost	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalAltSvcHost	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalServerInfoHost	
-net/http/http_server_properties.cc	1188	HttpServerProperties::RemoveAltSvcCanonicalHost	
-net/http/http_server_properties.cc	1188	HttpServerProperties::UpdateCanonicalServerInfoMap	
-net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalSuffix	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnPrefsLoaded	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnServerInfoLoaded	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnLastLocalAddressWhenQuicWorkedLoaded	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnQuicServerInfoMapLoaded	
-net/http/http_server_properties.cc	1188	HttpServerProperties::OnBrokenAndRecentlyBrokenAlternativeServicesLoaded	
-net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeQueueWriteProperties	
-net/http/http_server_properties.cc	1188	HttpServerProperties::FlushWritePropertiesForTesting	
-net/http/http_server_properties.cc	1188	HttpServerProperties::WriteProperties	
+net/http/alternative_service.h	109	(file)	types AlternativeService, AlternativeServiceInfo, AlternativeServiceInfoVector
+net/http/alternative_service.h	109	AlternativeServiceInfo::set_alternative_service	AlternativeServiceInfo::set_alternative_service
+net/http/alternative_service.h	109	AlternativeServiceInfo::set_protocol	AlternativeServiceInfo::set_protocol
+net/http/alternative_service.h	109	AlternativeServiceInfo::set_host	AlternativeServiceInfo::set_host
+net/http/alternative_service.h	109	AlternativeServiceInfo::set_port	AlternativeServiceInfo::set_port
+net/http/alternative_service.h	109	AlternativeServiceInfo::set_expiration	AlternativeServiceInfo::set_expiration
+net/http/alternative_service.h	109	AlternativeServiceInfo::alternative_service	AlternativeServiceInfo::alternative_service
+net/http/alternative_service.h	109	AlternativeServiceInfo::protocol	AlternativeServiceInfo::protocol
+net/http/alternative_service.h	109	AlternativeServiceInfo::GetHostPortPair	AlternativeServiceInfo::get_host_port_pair
+net/http/alternative_service.h	109	AlternativeServiceInfo::expiration	AlternativeServiceInfo::expiration
+net/http/alternative_service.h	109	AlternativeServiceInfo::advertised_versions	AlternativeServiceInfo::advertised_versions
+net/http/alternative_service.cc	224	(file)	alternative_service module (constants and the types above)
+net/http/alternative_service.cc	224	IsValidAlternativeServiceHost	is_valid_alternative_service_host
+net/http/alternative_service.cc	224	HistogramAlternateProtocolUsage	histogram_alternate_protocol_usage
+net/http/alternative_service.cc	224	IsAlternateProtocolValid	is_alternate_protocol_valid
+net/http/alternative_service.cc	224	IsProtocolEnabled	is_protocol_enabled
+net/http/alternative_service.cc	224	AlternativeService::AlternativeService	AlternativeService::new
+net/http/alternative_service.cc	224	AlternativeService::AlternativeService	AlternativeService::from_host_port_pair
+net/http/alternative_service.cc	224	AlternativeService::GetHostPortPair	AlternativeService::get_host_port_pair
+net/http/alternative_service.cc	224	AlternativeService::ToString	AlternativeService::to_string_form
+net/http/alternative_service.cc	224	operator<<	builtin Display
+net/http/alternative_service.cc	224	AlternativeServiceInfo::CreateHttp2AlternativeServiceInfo	AlternativeServiceInfo::create_http2_alternative_service_info
+net/http/alternative_service.cc	224	AlternativeServiceInfo::CreateQuicAlternativeServiceInfo	AlternativeServiceInfo::create_quic_alternative_service_info
+net/http/alternative_service.cc	224	AlternativeServiceInfo::ToString	AlternativeServiceInfo::to_string_with_local_time
+net/http/alternative_service.cc	224	AlternativeServiceInfo::SetAdvertisedVersions	AlternativeServiceInfo::set_advertised_versions
+net/http/alternative_service.cc	224	ProcessAlternativeServices	process_alternative_services
+net/http/alternative_service.cc	224	AlternativeServiceInfo::AlternativeServiceInfo	AlternativeServiceInfo::new_private
+net/http/alternative_service.cc	224	IsValidAlternativeServiceOrigin	is_valid_alternative_service_origin
+net/http/alternative_service.cc	224	IsValidAlternativeServiceDestination	is_valid_alternative_service_destination
+net/http/broken_alternative_services.h	108	(file)	types BrokenAlternativeService, BrokenAlternativeServiceList, RecentlyBrokenAlternativeServices, BrokenAlternativeServices, Delegate
+net/http/broken_alternative_services.h	108	RecentlyBrokenAlternativeServices::RecentlyBrokenAlternativeServices	RecentlyBrokenAlternativeServices::new
+net/http/broken_alternative_services.h	108	BrokenAlternativeServices::Delegate::OnExpireBrokenAlternativeService	Delegate::on_expire_broken_alternative_service
+net/http/broken_alternative_services.h	108	BrokenAlternativeServices::AlternativeServiceHash::operator()	AlternativeServiceHash::hash
+net/http/broken_alternative_services.cc	323	(file)	constants and private helpers of broken_alternative_services
+net/http/broken_alternative_services.cc	323	ComputeBrokenAlternativeServiceExpirationDelay	compute_broken_alternative_service_expiration_delay
+net/http/broken_alternative_services.cc	323	BrokenAlternativeService::BrokenAlternativeService	BrokenAlternativeService::new
+net/http/broken_alternative_services.cc	323	BrokenAlternativeService::operator<	builtin PartialOrd
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::BrokenAlternativeServices	BrokenAlternativeServices::new
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::Clear	BrokenAlternativeServices::clear
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBrokenUntilDefaultNetworkChanges	BrokenAlternativeServices::mark_broken_until_default_network_changes
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBroken	BrokenAlternativeServices::mark_broken
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkBrokenImpl	BrokenAlternativeServices::mark_broken_impl
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::MarkRecentlyBroken	BrokenAlternativeServices::mark_recently_broken
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::IsBroken	BrokenAlternativeServices::is_broken
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::IsBroken	BrokenAlternativeServices::brokenness_expiration
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::WasRecentlyBroken	BrokenAlternativeServices::was_recently_broken
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::Confirm	BrokenAlternativeServices::confirm
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::OnDefaultNetworkChanged	BrokenAlternativeServices::on_default_network_changed
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::SetBrokenAndRecentlyBrokenAlternativeServices	BrokenAlternativeServices::set_broken_and_recently_broken_alternative_services
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::SetDelayParams	BrokenAlternativeServices::set_delay_params
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::broken_alternative_service_list	BrokenAlternativeServices::broken_alternative_service_list
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::recently_broken_alternative_services	BrokenAlternativeServices::recently_broken_alternative_services
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::AddToBrokenListAndMap	BrokenAlternativeServices::add_to_broken_list_and_map
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices::ExpireBrokenAlternateProtocolMappings	BrokenAlternativeServices::on_expiration_timer_fired
+net/http/broken_alternative_services.cc	323	BrokenAlternativeServices :: ScheduleBrokenAlternateProtocolMappingsExpiration	BrokenAlternativeServices::schedule_broken_alternate_protocol_mappings_expiration
+net/http/http_server_properties.h	385	(file)	types SupportsQuic, ServerNetworkStats, HttpServerProperties, PrefDelegate, HttpServerPropertiesManager, ServerInfo, ServerInfoMapKey, QuicServerInfoMapKey, ServerInfoMap, QuicServerInfoMap, WildcardAlternativeServiceKey
+net/http/http_server_properties.h	385	SupportsQuic::SupportsQuic	SupportsQuic::new
+net/http/http_server_properties.h	385	SupportsQuic::SupportsQuic	SupportsQuic::new
+net/http/http_server_properties.h	385	SupportsQuic::Equals	SupportsQuic::equals
+net/http/http_server_properties.h	385	ServerNetworkStats::ServerNetworkStats	ServerNetworkStats::new
+net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::GetServerProperties	PrefDelegate::get_server_properties
+net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::SetServerProperties	PrefDelegate::set_server_properties
+net/http/http_server_properties.h	385	HttpServerProperties::PrefDelegate::WaitForPrefLoad	PrefDelegate::wait_for_pref_load
+net/http/http_server_properties.h	385	HttpServerProperties::OnServerInfoLoadedForTesting	HttpServerProperties::on_server_info_loaded_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::OnLastLocalAddressWhenQuicWorkedForTesting	HttpServerProperties::on_last_local_address_when_quic_worked_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::OnQuicServerInfoMapLoadedForTesting	HttpServerProperties::on_quic_server_info_map_loaded_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::OnBrokenAndRecentlyBrokenAlternativeServicesLoadedForTesting	HttpServerProperties::on_broken_and_recently_broken_alternative_services_loaded_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::GetCanonicalSuffixForTesting	HttpServerProperties::get_canonical_suffix_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::server_info_map_for_testing	HttpServerProperties::server_info_map_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::broken_alternative_services_for_testing	HttpServerProperties::broken_alternative_services_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::quic_server_info_map_for_testing	HttpServerProperties::quic_server_info_map_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::properties_manager_for_testing	HttpServerProperties::properties_manager_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::try_quic_by_default_for_testing	HttpServerProperties::try_quic_by_default_for_testing
+net/http/http_server_properties.h	385	HttpServerProperties::WildcardAlternativeServiceKey::AsRef	missing the wildcard key is a (String, u16) tuple, so no AsRef conversion is needed
+net/http/http_server_properties.h	385	HttpServerProperties::WildcardAlternativeServiceKey::operator<=>	builtin PartialOrd
+net/http/http_server_properties.cc	1188	(file)	constants, the key and map types, and the private helpers of http_server_properties
+net/http/http_server_properties.cc	1188	NormalizeSchemeHostPort	normalize_scheme_host_port
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfo::empty	ServerInfo::empty
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMapKey::ServerInfoMapKey	ServerInfoMapKey::new
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMapKey::operator<	builtin PartialOrd
+net/http/http_server_properties.cc	1188	HttpServerProperties::QuicServerInfoMapKey::QuicServerInfoMapKey	QuicServerInfoMapKey::new
+net/http/http_server_properties.cc	1188	HttpServerProperties::QuicServerInfoMapKey::operator<	builtin PartialOrd
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::ServerInfoMap	ServerInfoMap::new
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::GetOrPut	ServerInfoMap::get_or_put
+net/http/http_server_properties.cc	1188	HttpServerProperties::ServerInfoMap::EraseIfEmpty	ServerInfoMap::erase_if_empty
+net/http/http_server_properties.cc	1188	HttpServerProperties::HttpServerProperties	HttpServerProperties::new
+net/http/http_server_properties.cc	1188	HttpServerProperties::~HttpServerProperties	HttpServerProperties::drop
+net/http/http_server_properties.cc	1188	HttpServerProperties::Clear	HttpServerProperties::clear
+net/http/http_server_properties.cc	1188	HttpServerProperties::SupportsRequestPriority	HttpServerProperties::supports_request_priority
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetSupportsSpdy	HttpServerProperties::get_supports_spdy
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetSupportsSpdy	HttpServerProperties::set_supports_spdy
+net/http/http_server_properties.cc	1188	HttpServerProperties::RequiresHTTP11	HttpServerProperties::requires_http11
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetHTTP11Required	HttpServerProperties::set_http11_required
+net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeForceHTTP11	HttpServerProperties::maybe_force_http11
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfos	HttpServerProperties::get_alternative_service_infos
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetHttp2AlternativeService	HttpServerProperties::set_http2_alternative_service
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetQuicAlternativeService	HttpServerProperties::set_quic_alternative_service
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetAlternativeServices	HttpServerProperties::set_alternative_services
+net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeProcessQuicHints	HttpServerProperties::maybe_process_quic_hints
+net/http/http_server_properties.cc	1188	HttpServerProperties::ValidateAndMaybeAddQuicHint	HttpServerProperties::validate_and_maybe_add_quic_hint
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetKnownQuicAlternativeService	HttpServerProperties::set_known_quic_alternative_service
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetTryQuicByDefault	HttpServerProperties::set_try_quic_by_default
+net/http/http_server_properties.cc	1188	HttpServerProperties::MarkAlternativeServiceBroken	HttpServerProperties::mark_alternative_service_broken
+net/http/http_server_properties.cc	1188	HttpServerProperties:: MarkAlternativeServiceBrokenUntilDefaultNetworkChanges	HttpServerProperties::mark_alternative_service_broken_until_default_network_changes
+net/http/http_server_properties.cc	1188	HttpServerProperties::MarkAlternativeServiceRecentlyBroken	HttpServerProperties::mark_alternative_service_recently_broken
+net/http/http_server_properties.cc	1188	HttpServerProperties::IsAlternativeServiceBroken	HttpServerProperties::is_alternative_service_broken
+net/http/http_server_properties.cc	1188	HttpServerProperties::WasAlternativeServiceRecentlyBroken	HttpServerProperties::was_alternative_service_recently_broken
+net/http/http_server_properties.cc	1188	HttpServerProperties::ConfirmAlternativeService	HttpServerProperties::confirm_alternative_service
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnDefaultNetworkChanged	HttpServerProperties::on_default_network_changed
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfoAsValue	HttpServerProperties::get_alternative_service_info_as_value
+net/http/http_server_properties.cc	1188	HttpServerProperties::WasLastLocalAddressWhenQuicWorked	HttpServerProperties::was_last_local_address_when_quic_worked
+net/http/http_server_properties.cc	1188	HttpServerProperties::HasLastLocalAddressWhenQuicWorked	HttpServerProperties::has_last_local_address_when_quic_worked
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetLastLocalAddressWhenQuicWorked	HttpServerProperties::set_last_local_address_when_quic_worked
+net/http/http_server_properties.cc	1188	HttpServerProperties::ClearLastLocalAddressWhenQuicWorked	HttpServerProperties::clear_last_local_address_when_quic_worked
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetServerNetworkStats	HttpServerProperties::set_server_network_stats
+net/http/http_server_properties.cc	1188	HttpServerProperties::ClearServerNetworkStats	HttpServerProperties::clear_server_network_stats
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetServerNetworkStats	HttpServerProperties::get_server_network_stats
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetQuicServerInfo	HttpServerProperties::set_quic_server_info
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetQuicServerInfo	HttpServerProperties::get_quic_server_info
+net/http/http_server_properties.cc	1188	HttpServerProperties::quic_server_info_map	HttpServerProperties::quic_server_info_map
+net/http/http_server_properties.cc	1188	HttpServerProperties::max_server_configs_stored_in_properties	HttpServerProperties::max_server_configs_stored_in_properties
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetMaxServerConfigsStoredInProperties	HttpServerProperties::set_max_server_configs_stored_in_properties
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetBrokenAlternativeServicesDelayParams	HttpServerProperties::set_broken_alternative_services_delay_params
+net/http/http_server_properties.cc	1188	HttpServerProperties::IsInitialized	HttpServerProperties::is_initialized
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnExpireBrokenAlternativeService	HttpServerProperties::on_expire_broken_alternative_service
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetUpdatePrefsDelayForTesting	HttpServerProperties::get_update_prefs_delay_for_testing
+net/http/http_server_properties.cc	1188	HttpServerProperties::RequiresHTTP11Internal	HttpServerProperties::requires_http11_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetHTTP11RequiredInternal	HttpServerProperties::set_http11_required_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetAlternativeServiceInfosInternal	HttpServerProperties::get_alternative_service_infos_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetAlternativeServicesInternal	HttpServerProperties::set_alternative_services_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::SetServerNetworkStatsInternal	HttpServerProperties::set_server_network_stats_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::ClearServerNetworkStatsInternal	HttpServerProperties::clear_server_network_stats_internal
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetServerNetworkStatsInternal	HttpServerProperties::get_server_network_stats
+net/http/http_server_properties.cc	1188	HttpServerProperties::CreateQuicServerInfoKey	HttpServerProperties::create_quic_server_info_key
+net/http/http_server_properties.cc	1188	HttpServerProperties::CreateServerInfoKey	HttpServerProperties::create_server_info_key
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetIteratorWithAlternativeServiceInfo	HttpServerProperties::get_iterator_with_alternative_service_info
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetKnownAltSvcHost	HttpServerProperties::get_known_alt_svc_host
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalAltSvcHost	HttpServerProperties::get_canonical_alt_svc_host
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalServerInfoHost	HttpServerProperties::get_canonical_server_info_host
+net/http/http_server_properties.cc	1188	HttpServerProperties::RemoveAltSvcCanonicalHost	HttpServerProperties::remove_alt_svc_canonical_host
+net/http/http_server_properties.cc	1188	HttpServerProperties::UpdateCanonicalServerInfoMap	HttpServerProperties::update_canonical_server_info_map
+net/http/http_server_properties.cc	1188	HttpServerProperties::GetCanonicalSuffix	HttpServerProperties::get_canonical_suffix
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnPrefsLoaded	HttpServerProperties::on_prefs_loaded
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnServerInfoLoaded	HttpServerProperties::on_server_info_loaded
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnLastLocalAddressWhenQuicWorkedLoaded	HttpServerProperties::on_last_local_address_when_quic_worked_loaded
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnQuicServerInfoMapLoaded	HttpServerProperties::on_quic_server_info_map_loaded
+net/http/http_server_properties.cc	1188	HttpServerProperties::OnBrokenAndRecentlyBrokenAlternativeServicesLoaded	HttpServerProperties::on_broken_and_recently_broken_alternative_services_loaded
+net/http/http_server_properties.cc	1188	HttpServerProperties::MaybeQueueWriteProperties	HttpServerProperties::maybe_queue_write_properties
+net/http/http_server_properties.cc	1188	HttpServerProperties::FlushWritePropertiesForTesting	HttpServerProperties::flush_write_properties_for_testing
+net/http/http_server_properties.cc	1188	HttpServerProperties::WriteProperties	HttpServerProperties::write_properties
