@@ -1,0 +1,63 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/string_matching/acronym_matcher.cc	36	(file)	constants IS_PREFIX_CHAR_SCORE, IS_FRONT_OF_TOKEN_CHAR_SCORE, NO_MATCH_SCORE in acronym_matcher_constants
+chromeos/ash/components/string_matching/acronym_matcher.cc	36	AcronymMatcher::AcronymMatcher	AcronymMatcher::new
+chromeos/ash/components/string_matching/acronym_matcher.cc	36	AcronymMatcher::CalculateRelevance	AcronymMatcher::calculate_relevance
+chromeos/ash/components/string_matching/acronym_matcher.h	28	(file)	acronym_matcher_constants module and the AcronymMatcher struct
+chromeos/ash/components/string_matching/acronym_matcher.h	28	AcronymMatcher::hits	AcronymMatcher::hits
+chromeos/ash/components/string_matching/diacritic_utils.cc	30	(file)	CONVERSION_MAP table of the diacritics
+chromeos/ash/components/string_matching/diacritic_utils.cc	30	RemoveDiacritics	remove_diacritics
+chromeos/ash/components/string_matching/diacritic_utils.h	7	(file)	declaration of remove_diacritics, in diacritic_utils.rs
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	(file)	constants and the anonymous namespace helpers, in fuzzy_tokenized_string_match.rs
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	ProcessAndSort	process_and_sort
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	ScaledRelevance	scaled_relevance
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::TokenSetRatio	FuzzyTokenizedStringMatch::token_set_ratio
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::TokenSortRatio	FuzzyTokenizedStringMatch::token_sort_ratio
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::PartialRatio	FuzzyTokenizedStringMatch::partial_ratio
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::WeightedRatio	FuzzyTokenizedStringMatch::weighted_ratio
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::PrefixMatcher	FuzzyTokenizedStringMatch::prefix_match_score
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::AcronymMatcher	FuzzyTokenizedStringMatch::acronym_match_score
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::PrefixMatcher	FuzzyTokenizedStringMatch::prefix_match_with_hits
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::AcronymMatcher	FuzzyTokenizedStringMatch::acronym_match_with_hits
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.cc	247	FuzzyTokenizedStringMatch::Relevance	FuzzyTokenizedStringMatch::relevance
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.h	46	(file)	FuzzyTokenizedStringMatch struct and the Hits type, in fuzzy_tokenized_string_match.rs
+chromeos/ash/components/string_matching/fuzzy_tokenized_string_match.h	46	FuzzyTokenizedStringMatch::hits	FuzzyTokenizedStringMatch::hits
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	(file)	prefix_matcher_constants module and the MatchInfo struct
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	PrefixMatcher::PrefixMatcher	PrefixMatcher::new
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	PrefixMatcher::Match	PrefixMatcher::matches
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	PrefixMatcher::SentencePrefixMatch	PrefixMatcher::sentence_prefix_match
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	PrefixMatcher::TokenPrefixMatch	PrefixMatcher::token_prefix_match
+chromeos/ash/components/string_matching/prefix_matcher.cc	147	PrefixMatcher::UpdateInfoForTokenPrefixMatch	PrefixMatcher::update_info_for_token_prefix_match
+chromeos/ash/components/string_matching/prefix_matcher.h	51	(file)	prefix_matcher_constants module and the MatchInfo struct
+chromeos/ash/components/string_matching/prefix_matcher.h	51	PrefixMatcher::relevance	PrefixMatcher::relevance
+chromeos/ash/components/string_matching/prefix_matcher.h	51	PrefixMatcher::hits	PrefixMatcher::hits
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	(file)	constants kNumMatchingBlocksPenalty and kUseTextLengthAgnosticism, as NUM_MATCHING_BLOCKS_PENALTY and USE_TEXT_LENGTH_AGNOSTICISM
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	CompareMatches	compare_matches
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	SequenceMatcher::Match::Match	Match::new
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	SequenceMatcher::SequenceMatcher	SequenceMatcher::new
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	SequenceMatcher::FindLongestMatch	SequenceMatcher::find_longest_match
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	SequenceMatcher::GetMatchingBlocks	SequenceMatcher::get_matching_blocks
+chromeos/ash/components/string_matching/sequence_matcher.cc	133	SequenceMatcher::Ratio	SequenceMatcher::ratio
+chromeos/ash/components/string_matching/sequence_matcher.h	44	(file)	constants and the Match and SequenceMatcher structs
+chromeos/ash/components/string_matching/term_break_iterator.cc	57	(file)	State enum and BOUNDARY table
+chromeos/ash/components/string_matching/term_break_iterator.cc	57	TermBreakIterator::TermBreakIterator	TermBreakIterator::new
+chromeos/ash/components/string_matching/term_break_iterator.cc	57	TermBreakIterator::Advance	TermBreakIterator::advance
+chromeos/ash/components/string_matching/term_break_iterator.cc	57	TermBreakIterator::GetCurrentTerm	TermBreakIterator::current_term
+chromeos/ash/components/string_matching/term_break_iterator.cc	57	TermBreakIterator::GetNewState	get_new_state
+chromeos/ash/components/string_matching/term_break_iterator.h	39	(file)	NPOS as crate::util::NPOS, and the Utf16CharIterator stand-in
+chromeos/ash/components/string_matching/term_break_iterator.h	39	TermBreakIterator::prev	TermBreakIterator::prev
+chromeos/ash/components/string_matching/term_break_iterator.h	39	TermBreakIterator::pos	TermBreakIterator::pos
+chromeos/ash/components/string_matching/tokenized_string.cc	79	(file)	Mode enum is in tokenized_string.rs
+chromeos/ash/components/string_matching/tokenized_string.cc	79	TokenizedString::TokenizedString	TokenizedString::new
+chromeos/ash/components/string_matching/tokenized_string.cc	79	TokenizedString::Tokenize	TokenizedString::tokenize
+chromeos/ash/components/string_matching/tokenized_string.cc	79	TokenizedString::TokenizeWords	TokenizedString::tokenize_words
+chromeos/ash/components/string_matching/tokenized_string.h	30	(file)	Mode enum and the TokenizedString struct
+chromeos/ash/components/string_matching/tokenized_string.h	30	TokenizedString::text	TokenizedString::text
+chromeos/ash/components/string_matching/tokenized_string.h	30	TokenizedString::tokens	TokenizedString::tokens
+chromeos/ash/components/string_matching/tokenized_string.h	30	TokenizedString::mappings	TokenizedString::mappings
+chromeos/ash/components/string_matching/tokenized_string_match.cc	53	(file)	constants and the anonymous namespace of the .cc
+chromeos/ash/components/string_matching/tokenized_string_match.cc	53	TokenizedStringMatch::TokenizedStringMatch	builtin Default
+chromeos/ash/components/string_matching/tokenized_string_match.cc	53	TokenizedStringMatch::Calculate	TokenizedStringMatch::calculate
+chromeos/ash/components/string_matching/tokenized_string_match.cc	53	TokenizedStringMatch::Calculate	TokenizedStringMatch::calculate_from_strings
+chromeos/ash/components/string_matching/tokenized_string_match.h	24	(file)	TokenizedStringMatch struct
+chromeos/ash/components/string_matching/tokenized_string_match.h	24	TokenizedStringMatch::relevance	TokenizedStringMatch::relevance
+chromeos/ash/components/string_matching/tokenized_string_match.h	24	TokenizedStringMatch::hits	TokenizedStringMatch::hits

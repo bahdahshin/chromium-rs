@@ -1,0 +1,238 @@
+# C++ file	lines	function	in Rust
+services/service_manager/public/cpp/bind_source_info.cc	9	(file)	no code outside functions
+services/service_manager/public/cpp/bind_source_info.cc	9	BindSourceInfo::BindSourceInfo	new
+services/service_manager/public/cpp/bind_source_info.cc	9	BindSourceInfo::~BindSourceInfo	builtin Drop
+services/service_manager/public/cpp/bind_source_info.h	19	(file)	types BindSourceInfo and ConnectSourceInfo
+services/service_manager/public/cpp/bind_source_info_mojom_traits.h	27	(file)	to_mojom and from_mojom of BindSourceInfo
+services/service_manager/public/cpp/bind_source_info_mojom_traits.h	27	StructTraits<service_manager::mojom::BindSourceInfoDataView, service_manager::BindSourceInfo>::identity	field identity
+services/service_manager/public/cpp/bind_source_info_mojom_traits.h	27	StructTraits<service_manager::mojom::BindSourceInfoDataView, service_manager::BindSourceInfo>::required_capabilities	field required_capabilities
+services/service_manager/public/cpp/bind_source_info_mojom_traits.h	27	StructTraits<service_manager::mojom::BindSourceInfoDataView, service_manager::BindSourceInfo>::Read	BindSourceInfo::from_mojom
+services/service_manager/public/cpp/binder_registry.h	115	(file)	type BinderRegistry = BinderRegistryWithArgs<()>
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::BinderRegistryWithArgs	builtin Default
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::AddInterface	add_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::AddInterface	add_handle_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::AddInterface	add_generic_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::RemoveInterface	remove_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::RemoveInterface	remove_interface_by_name
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::clear	clear
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::CanBindInterface	can_bind_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::BindInterface	bind_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::TryBindInterface	try_bind_interface
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::GetWeakPtr	get_weak_ptr
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::GetInterfacesForTesting	get_interfaces_for_testing
+services/service_manager/public/cpp/binder_registry.h	115	BinderRegistryWithArgs::SetInterfaceBinder	set_interface_binder
+services/service_manager/public/cpp/connect.h	11	(file)	no code outside functions
+services/service_manager/public/cpp/connect.h	11	GetInterface	get_interface
+services/service_manager/public/cpp/connector.cc	125	(file)	types ConnectorState, which holds the connection and the overrides
+services/service_manager/public/cpp/connector.cc	125	Connector::Connector	new
+services/service_manager/public/cpp/connector.cc	125	Connector::Connector	from_bound
+services/service_manager/public/cpp/connector.cc	125	Connector::Create	create
+services/service_manager/public/cpp/connector.cc	125	Connector::WarmService	warm_service
+services/service_manager/public/cpp/connector.cc	125	Connector::RegisterServiceInstance	register_service_instance
+services/service_manager/public/cpp/connector.cc	125	Connector::QueryService	query_service
+services/service_manager/public/cpp/connector.cc	125	Connector::BindInterface	bind_interface
+services/service_manager/public/cpp/connector.cc	125	Connector::Clone	clone_connector
+services/service_manager/public/cpp/connector.cc	125	Connector::IsBound	is_bound
+services/service_manager/public/cpp/connector.cc	125	Connector::BindConnectorReceiver	bind_connector_receiver
+services/service_manager/public/cpp/connector.cc	125	Connector::GetWeakPtr	get_weak_ptr
+services/service_manager/public/cpp/connector.cc	125	Connector::OverrideBinderForTesting	override_binder_for_testing
+services/service_manager/public/cpp/connector.cc	125	Connector::HasBinderOverrideForTesting	has_binder_override_for_testing
+services/service_manager/public/cpp/connector.cc	125	Connector::ClearBinderOverrideForTesting	clear_binder_override_for_testing
+services/service_manager/public/cpp/connector.cc	125	Connector::ClearBinderOverridesForTesting	clear_binder_overrides_for_testing
+services/service_manager/public/cpp/connector.cc	125	Connector::OnConnectionError	on_connection_error
+services/service_manager/public/cpp/connector.cc	125	Connector::BindConnectorIfNecessary	bind_connector_if_necessary
+services/service_manager/public/cpp/connector.h	146	(file)	types Connector, TestApi and Binder
+services/service_manager/public/cpp/connector.h	146	Connector::TestApi::TestApi	TestApi::new
+services/service_manager/public/cpp/connector.h	146	Connector::TestApi::OverrideBinderForTesting	override_binder_for_testing
+services/service_manager/public/cpp/connector.h	146	Connector::TestApi::HasBinderOverride	has_binder_override
+services/service_manager/public/cpp/connector.h	146	Connector::TestApi::ClearBinderOverride	clear_binder_override
+services/service_manager/public/cpp/connector.h	146	Connector::TestApi::ClearBinderOverrides	clear_binder_overrides
+services/service_manager/public/cpp/connector.h	146	Connector::Connect	connect_with_priority
+services/service_manager/public/cpp/connector.h	146	Connector::Connect	connect_by_name
+services/service_manager/public/cpp/connector.h	146	Connector::Connect	connect_with_callback
+services/service_manager/public/cpp/connector.h	146	Connector::BindInterface	bind_interface_typed
+services/service_manager/public/cpp/connector.h	146	Connector::BindInterface	bind_interface_by_service_name
+services/service_manager/public/cpp/connector.h	146	Connector::BindInterface	bind_interface_with_priority
+services/service_manager/public/cpp/connector.h	146	Connector::BindInterface	bind_interface_untyped
+services/service_manager/public/cpp/constants.cc	6	(file)	no code outside functions
+services/service_manager/public/cpp/constants.h	9	(file)	const SYSTEM_INSTANCE_GROUP
+services/service_manager/public/cpp/export.h	16	(file)	no code: only export macros, which set symbol visibility
+services/service_manager/public/cpp/identity.cc	30	(file)	no code outside functions
+services/service_manager/public/cpp/identity.cc	30	Identity::Identity	new
+services/service_manager/public/cpp/identity.cc	30	Identity::IsValid	is_valid
+services/service_manager/public/cpp/identity.cc	30	Identity::ToString	to_display_string
+services/service_manager/public/cpp/identity.h	32	(file)	struct Identity with derived equality and ordering
+services/service_manager/public/cpp/identity.h	32	Identity::name	name
+services/service_manager/public/cpp/identity.h	32	Identity::instance_group	instance_group
+services/service_manager/public/cpp/identity.h	32	Identity::instance_id	instance_id
+services/service_manager/public/cpp/identity.h	32	Identity::globally_unique_id	globally_unique_id
+services/service_manager/public/cpp/identity_mojom_traits.cc	27	(file)	no code outside functions
+services/service_manager/public/cpp/identity_mojom_traits.cc	27	StructTraits:: Read	Identity::from_mojom
+services/service_manager/public/cpp/identity_mojom_traits.h	31	(file)	to_mojom of Identity
+services/service_manager/public/cpp/identity_mojom_traits.h	31	StructTraits<service_manager::mojom::IdentityDataView, service_manager::Identity>::name	Identity::name
+services/service_manager/public/cpp/identity_mojom_traits.h	31	StructTraits<service_manager::mojom::IdentityDataView, service_manager::Identity>::instance_group	Identity::instance_group
+services/service_manager/public/cpp/identity_mojom_traits.h	31	StructTraits<service_manager::mojom::IdentityDataView, service_manager::Identity>::instance_id	Identity::instance_id
+services/service_manager/public/cpp/identity_mojom_traits.h	31	StructTraits<service_manager::mojom::IdentityDataView, service_manager::Identity>::globally_unique_id	Identity::globally_unique_id
+services/service_manager/public/cpp/interface_binder.h	109	(file)	types BinderCallback, NamedBinderCallback and TypedBinderCallback
+services/service_manager/public/cpp/interface_binder.h	109	BindCallbackAdapter	bind_callback_adapter
+services/service_manager/public/cpp/interface_binder.h	109	InterfaceBinder::~InterfaceBinder	builtin Drop
+services/service_manager/public/cpp/interface_binder.h	109	InterfaceBinder::BindInterface	bind_interface
+services/service_manager/public/cpp/interface_binder.h	109	CallbackBinder::CallbackBinder	new
+services/service_manager/public/cpp/interface_binder.h	109	CallbackBinder::BindInterface	bind_interface
+services/service_manager/public/cpp/interface_binder.h	109	CallbackBinder::RunCallback	run_callback
+services/service_manager/public/cpp/interface_binder.h	109	CallbackBinder::RunBindReceiverCallback	run_bind_receiver_callback
+services/service_manager/public/cpp/interface_binder.h	109	GenericCallbackBinder::GenericCallbackBinder	new
+services/service_manager/public/cpp/interface_binder.h	109	GenericCallbackBinder::GenericCallbackBinder	from_handle_callback
+services/service_manager/public/cpp/interface_binder.h	109	GenericCallbackBinder::~GenericCallbackBinder	builtin Drop
+services/service_manager/public/cpp/interface_binder.h	109	GenericCallbackBinder::BindInterface	bind_interface
+services/service_manager/public/cpp/interface_binder.h	109	GenericCallbackBinder::RunCallback	run_callback
+services/service_manager/public/cpp/interface_provider.cc	62	(file)	no code outside functions
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::InterfaceProvider	new
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::InterfaceProvider	from_remote
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::Close	close
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::Bind	bind
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::SetConnectionLostClosure	set_connection_lost_closure
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::GetWeakPtr	get_weak_ptr
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::GetInterfaceByName	get_interface_by_name
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::HasBinderForName	has_binder_for_name
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::ClearBinderForName	clear_binder_for_name
+services/service_manager/public/cpp/interface_provider.cc	62	InterfaceProvider::ClearBinders	clear_binders
+services/service_manager/public/cpp/interface_provider.h	74	(file)	type Binder
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::TestApi	TestApi::new
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::~TestApi	builtin Drop
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::SetBinderForName	set_binder_for_name
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::HasBinderForName	has_binder_for_name
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::ClearBinderForName	clear_binder_for_name
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::TestApi::ClearBinders	clear_binders
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::GetInterface	get_interface
+services/service_manager/public/cpp/interface_provider.h	74	InterfaceProvider::SetBinderForName	set_binder_for_name
+services/service_manager/public/cpp/interface_provider_spec.cc	32	(file)	no code outside functions
+services/service_manager/public/cpp/interface_provider_spec.cc	32	InterfaceProviderSpec::InterfaceProviderSpec	builtin Default
+services/service_manager/public/cpp/interface_provider_spec.cc	32	InterfaceProviderSpec::~InterfaceProviderSpec	builtin Drop
+services/service_manager/public/cpp/interface_provider_spec.cc	32	InterfaceProviderSpec::operator<	builtin PartialOrd
+services/service_manager/public/cpp/interface_provider_spec.cc	32	GetInterfaceProviderSpec	get_interface_provider_spec
+services/service_manager/public/cpp/interface_provider_spec.h	33	(file)	types Capability, CapabilitySet, Interface, InterfaceSet, Name and InterfaceProviderSpecMap
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	(file)	to_mojom and from_mojom of the spec and the sets
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::InterfaceProviderSpecDataView, service_manager::InterfaceProviderSpec>::provides	field provides
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::InterfaceProviderSpecDataView, service_manager::InterfaceProviderSpec>::needs	field needs
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::InterfaceProviderSpecDataView, service_manager::InterfaceProviderSpec>::Read	InterfaceProviderSpec::from_mojom
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::InterfaceSetDataView, service_manager::InterfaceSet>::interfaces	interface_set_to_mojom
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::InterfaceSetDataView, service_manager::InterfaceSet>::Read	interface_set_from_mojom
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::CapabilitySetDataView, service_manager::CapabilitySet>::capabilities	capability_set_to_mojom
+services/service_manager/public/cpp/interface_provider_spec_mojom_traits.h	73	StructTraits<service_manager::mojom::CapabilitySetDataView, service_manager::CapabilitySet>::Read	capability_set_from_mojom
+services/service_manager/public/cpp/local_interface_provider.h	18	(file)	trait LocalInterfaceProvider
+services/service_manager/public/cpp/local_interface_provider.h	18	LocalInterfaceProvider::GetInterface	get_interface
+services/service_manager/public/cpp/local_interface_provider.h	18	LocalInterfaceProvider::GetInterface	get_interface_by_name
+services/service_manager/public/cpp/manifest.cc	62	(file)	no code outside functions
+services/service_manager/public/cpp/manifest.cc	62	Manifest::Amend	amend
+services/service_manager/public/cpp/manifest.h	85	(file)	types Manifest, ManifestOptions, DisplayName, InterfaceList and the enums
+services/service_manager/public/cpp/manifest.h	85	Manifest::DisplayName::DisplayName	builtin Default
+services/service_manager/public/cpp/manifest.h	85	Manifest::DisplayName::DisplayName	builtin From
+services/service_manager/public/cpp/manifest.h	85	Manifest::DisplayName::DisplayName	builtin From
+services/service_manager/public/cpp/manifest_builder.cc	7	(file)	no code outside functions
+services/service_manager/public/cpp/manifest_builder.h	144	(file)	functions get_interface_name and get_interface_names, macro interface_list
+services/service_manager/public/cpp/manifest_builder.h	144	GetInterfaceName	get_interface_name
+services/service_manager/public/cpp/manifest_builder.h	144	GetInterfaceNames	get_interface_names
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::WithServiceName	with_service_name
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::WithDisplayName	with_display_name
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::WithDisplayName	with_display_name
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::WithOptions	with_options
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::ExposeCapability	expose_capability_list
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::ExposeCapability	expose_capability
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::RequireCapability	require_capability
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::ExposeInterfaceFilterCapability_Deprecated	expose_interface_filter_capability_deprecated_list
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::ExposeInterfaceFilterCapability_Deprecated	expose_interface_filter_capability_deprecated
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::RequireInterfaceFilterCapability_Deprecated	require_interface_filter_capability_deprecated
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::PackageService	package_service
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::PreloadFile	preload_file
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::WithInterfacesBindableOnAnyService	with_interfaces_bindable_on_any_service
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestBuilder::Build	build
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::WithInstanceSharingPolicy	with_instance_sharing_policy
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::CanConnectToInstancesInAnyGroup	can_connect_to_instances_in_any_group
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::CanConnectToInstancesWithAnyId	can_connect_to_instances_with_any_id
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::CanRegisterOtherServiceInstances	can_register_other_service_instances
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::WithExecutionMode	with_execution_mode
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::WithSandboxType	with_sandbox_type
+services/service_manager/public/cpp/manifest_builder.h	144	ManifestOptionsBuilder::Build	build
+services/service_manager/public/cpp/service.cc	48	(file)	no code outside functions
+services/service_manager/public/cpp/service.cc	48	Service::RunAsyncUntilTermination	run_async_until_termination
+services/service_manager/public/cpp/service.cc	48	Service::OnStart	on_start
+services/service_manager/public/cpp/service.cc	48	Service::OnConnect	on_connect
+services/service_manager/public/cpp/service.cc	48	Service::OnBindInterface	on_bind_interface
+services/service_manager/public/cpp/service.cc	48	Service::CreatePackagedServiceInstance	create_packaged_service_instance
+services/service_manager/public/cpp/service.cc	48	Service::OnDisconnected	on_disconnected
+services/service_manager/public/cpp/service.cc	48	Service::OnServiceManagerConnectionLost	on_service_manager_connection_lost
+services/service_manager/public/cpp/service.cc	48	Service::RunUntilTermination	missing the blocking RunLoop of RunUntilTermination: chromium-base TaskQueue only runs until idle
+services/service_manager/public/cpp/service.cc	48	Service::Terminate	terminate
+services/service_manager/public/cpp/service.h	44	(file)	trait Service, ServiceCore and CreatePackagedServiceInstanceCallback
+services/service_manager/public/cpp/service.h	44	Service::set_termination_closure	set_termination_closure
+services/service_manager/public/cpp/service_context_ref.h	7	(file)	type alias ServiceContextRef, re-exported from service_keepalive
+services/service_manager/public/cpp/service_filter.cc	57	(file)	no code outside functions
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ServiceFilter	builtin From
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ByName	by_name
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ByNameWithId	by_name_with_id
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ByNameInGroup	by_name_in_group
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ByNameWithIdInGroup	by_name_with_id_in_group
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ForExactIdentity	for_exact_identity
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::operator<	builtin PartialOrd
+services/service_manager/public/cpp/service_filter.cc	57	ServiceFilter::ServiceFilter	new
+services/service_manager/public/cpp/service_filter.h	59	(file)	struct ServiceFilter with public fields
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::service_name	field service_name
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::set_service_name	field service_name
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::instance_group	field instance_group
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::set_instance_group	field instance_group
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::instance_id	field instance_id
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::set_instance_id	field instance_id
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::globally_unique_id	field globally_unique_id
+services/service_manager/public/cpp/service_filter.h	59	ServiceFilter::set_globally_unique_id	field globally_unique_id
+services/service_manager/public/cpp/service_filter_mojom_traits.cc	26	(file)	no code outside functions
+services/service_manager/public/cpp/service_filter_mojom_traits.cc	26	StructTraits:: Read	ServiceFilter::from_mojom
+services/service_manager/public/cpp/service_filter_mojom_traits.h	33	(file)	to_mojom of ServiceFilter
+services/service_manager/public/cpp/service_filter_mojom_traits.h	33	StructTraits<service_manager::mojom::ServiceFilterDataView, service_manager::ServiceFilter>::service_name	field service_name
+services/service_manager/public/cpp/service_filter_mojom_traits.h	33	StructTraits<service_manager::mojom::ServiceFilterDataView, service_manager::ServiceFilter>::instance_group	field instance_group
+services/service_manager/public/cpp/service_filter_mojom_traits.h	33	StructTraits<service_manager::mojom::ServiceFilterDataView, service_manager::ServiceFilter>::instance_id	field instance_id
+services/service_manager/public/cpp/service_filter_mojom_traits.h	33	StructTraits<service_manager::mojom::ServiceFilterDataView, service_manager::ServiceFilter>::globally_unique_id	field globally_unique_id
+services/service_manager/public/cpp/service_keepalive.cc	84	(file)	no code outside functions
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepaliveRefImpl::ServiceKeepaliveRefImpl	new
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepaliveRefImpl::~ServiceKeepaliveRefImpl	builtin Drop
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepaliveRefImpl::Clone	clone_ref
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::ServiceKeepalive	new
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::CreateRef	create_ref
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::HasNoRefs	has_no_refs
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::AddObserver	add_observer
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::RemoveObserver	remove_observer
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::AddRef	add_ref
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::ReleaseRef	release_ref
+services/service_manager/public/cpp/service_keepalive.cc	84	ServiceKeepalive::OnTimerExpired	on_timer_expired
+services/service_manager/public/cpp/service_keepalive.h	49	(file)	types ServiceKeepaliveObserver, ServiceKeepalive and ServiceKeepaliveRef
+services/service_manager/public/cpp/service_keepalive.h	49	ServiceKeepalive::Observer::~Observer	builtin Drop
+services/service_manager/public/cpp/service_keepalive.h	49	ServiceKeepalive::Observer::OnIdleTimeout	on_idle_timeout
+services/service_manager/public/cpp/service_keepalive.h	49	ServiceKeepalive::Observer::OnIdleTimeoutCancelled	on_idle_timeout_cancelled
+services/service_manager/public/cpp/service_keepalive.h	49	ServiceKeepaliveRef::~ServiceKeepaliveRef	builtin Drop
+services/service_manager/public/cpp/service_keepalive.h	49	ServiceKeepaliveRef::Clone	clone_ref
+services/service_manager/public/cpp/service_receiver.cc	84	(file)	no code outside functions
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::ServiceReceiver	new
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::ServiceReceiver	new_bound
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::GetConnector	get_connector
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::Bind	bind
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::RequestClose	request_close
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::Close	close
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::OnConnectionError	on_connection_error
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::OnStart	on_start
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::OnBindInterface	on_bind_interface
+services/service_manager/public/cpp/service_receiver.cc	84	ServiceReceiver::CreatePackagedServiceInstance	create_packaged_service_instance
+services/service_manager/public/cpp/service_receiver.h	53	(file)	struct ServiceReceiver, which implements the mojom Service
+services/service_manager/public/cpp/service_receiver.h	53	ServiceReceiver::is_bound	is_bound
+services/service_manager/public/cpp/service_receiver.h	53	ServiceReceiver::identity	identity
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	(file)	no code outside functions
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::StandaloneConnectorImpl	new
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::MakeRemote	make_remote
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::BindInterface	bind_interface
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::QueryService	query_service
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::WarmService	warm_service
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::RegisterServiceInstance	register_service_instance
+services/service_manager/public/cpp/standalone_connector_impl.cc	51	StandaloneConnectorImpl::Clone	clone
+services/service_manager/public/cpp/standalone_connector_impl.h	45	(file)	trait Delegate and struct StandaloneConnectorImpl
+services/service_manager/public/cpp/standalone_connector_impl.h	45	StandaloneConnectorImpl::Delegate::~Delegate	builtin Drop
+services/service_manager/public/cpp/standalone_connector_impl.h	45	StandaloneConnectorImpl::Delegate::OnConnect	on_connect
+services/service_manager/public/cpp/types_export.h	21	(file)	no code: only export macros, which set symbol visibility

@@ -1,0 +1,296 @@
+# C++ file	lines	function	in Rust
+ui/gfx/geometry/size.h	83	(file)	Size struct in size.rs; PrintTo is test support only
+ui/gfx/geometry/size.h	83	Size::Size	builtin Default
+ui/gfx/geometry/size.h	83	Size::Size	new
+ui/gfx/geometry/size.h	83	Size::width	width
+ui/gfx/geometry/size.h	83	Size::height	height
+ui/gfx/geometry/size.h	83	Size::set_width	set_width
+ui/gfx/geometry/size.h	83	Size::set_height	set_height
+ui/gfx/geometry/size.h	83	Size::Area64	area64
+ui/gfx/geometry/size.h	83	Size::SetSize	set_size
+ui/gfx/geometry/size.h	83	Size::IsEmpty	is_empty
+ui/gfx/geometry/size.h	83	Size::IsZero	is_zero
+ui/gfx/geometry/size.h	83	Size::Transpose	transpose
+ui/gfx/geometry/size.h	83	operator+	builtin Add
+ui/gfx/geometry/size.h	83	operator-	builtin Sub
+ui/gfx/geometry/size.h	83	TransposeSize	transpose_size
+ui/gfx/geometry/size.cc	89	(file)	Size methods and scale helpers in size.rs
+ui/gfx/geometry/size.cc	89	Size::Size	other-system Apple
+ui/gfx/geometry/size.cc	89	Size::operator+=	builtin AddAssign
+ui/gfx/geometry/size.cc	89	Size::operator-=	builtin SubAssign
+ui/gfx/geometry/size.cc	89	Size::ToSIZE	other-system Windows
+ui/gfx/geometry/size.cc	89	Size::ToCGSize	other-system Apple
+ui/gfx/geometry/size.cc	89	Size::GetArea	get_area
+ui/gfx/geometry/size.cc	89	Size::GetCheckedArea	get_checked_area
+ui/gfx/geometry/size.cc	89	Size::Enlarge	enlarge
+ui/gfx/geometry/size.cc	89	Size::SetToMin	set_to_min
+ui/gfx/geometry/size.cc	89	Size::SetToMax	set_to_max
+ui/gfx/geometry/size.cc	89	Size::ToString	Display::fmt
+ui/gfx/geometry/size.cc	89	ScaleToCeiledSize	scale_to_ceiled_size
+ui/gfx/geometry/size.cc	89	ScaleToCeiledSize	scale_to_ceiled_size_uniform
+ui/gfx/geometry/size.cc	89	ScaleToFlooredSize	scale_to_floored_size
+ui/gfx/geometry/size.cc	89	ScaleToFlooredSize	scale_to_floored_size_uniform
+ui/gfx/geometry/size.cc	89	ScaleToRoundedSize	scale_to_rounded_size
+ui/gfx/geometry/size.cc	89	ScaleToRoundedSize	scale_to_rounded_size_uniform
+ui/gfx/image/image_skia.h	65	(file)	ImageSkia in image_skia.rs. ImageSkiaRep and ImageSkiaSource are in image_skia_rep.rs and image_skia_source.rs
+ui/gfx/image/image_skia.h	65	ImageSkia::isNull	is_null
+ui/gfx/image/image_skia.h	65	ImageSkia::bitmap	bitmap
+ui/gfx/native_ui_types.h	151	(file)	native_ui_types.rs: NativeHandle for the pointers, and aliases for the rest
+ui/gfx/image/image.h	88	(file)	Image and RepresentationType in image.rs
+ui/gfx/image/image.h	88	Image::storage	storage
+ui/gfx/image/image.h	88	Image::storage	storage
+ui/gfx/image/image.cc	196	(file)	Image in image.rs, with its internal storage and PNG helpers
+ui/gfx/image/image.cc	196	Image::Image	from_png_reps
+ui/gfx/image/image.cc	196	Image::Image	from_image_skia
+ui/gfx/image/image.cc	196	Image::CreateFrom1xBitmap	create_from_1x_bitmap
+ui/gfx/image/image.cc	196	Image::CreateFrom1xPNGBytes	create_from_1x_png_bytes
+ui/gfx/image/image.cc	196	Image::CreateFrom1xPNGBytes	create_from_1x_png_memory
+ui/gfx/image/image.cc	196	Image::ToSkBitmap	to_sk_bitmap
+ui/gfx/image/image.cc	196	Image::ToImageSkia	to_image_skia
+ui/gfx/image/image.cc	196	Image::As1xPNGBytes	as_1x_png_bytes
+ui/gfx/image/image.cc	196	Image::AsBitmap	as_bitmap
+ui/gfx/image/image.cc	196	Image::AsImageSkia	as_image_skia
+ui/gfx/image/image.cc	196	Image::HasRepresentation	has_representation
+ui/gfx/image/image.cc	196	Image::RepresentationCount	representation_count
+ui/gfx/image/image.cc	196	Image::IsEmpty	is_empty
+ui/gfx/image/image.cc	196	Image::Width	width
+ui/gfx/image/image.cc	196	Image::Height	height
+ui/gfx/image/image.cc	196	Image::Size	size
+ui/gfx/image/image.cc	196	Image::DefaultRepresentationType	default_representation_type
+ui/gfx/image/image.cc	196	Image::GetRepresentation	get_representation
+ui/gfx/image/image.cc	196	Image::AddRepresentation	add_representation
+ui/gfx/buffer_types.h	21	(file)	BufferUsage enum in buffer_types.rs
+ui/gfx/geometry/insets_outsets_f_base.h	89	(file)	InsetsOutsetsFBase, as the insets_outsets_f_base macro
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::InsetsOutsetsFBase	new
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::top	top
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::left	left
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::bottom	bottom
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::right	right
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::width	width
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::height	height
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::IsEmpty	is_empty
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::Transpose	transpose
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::set_top	set_top
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::set_left	set_left
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::set_bottom	set_bottom
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::set_right	set_right
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::TLBR	tlbr
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::VH	vh
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::SetToMax	set_to_max
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::Scale	scale_xy
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::Scale	scale
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::operator+=	builtin AddAssign
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::operator-=	builtin SubAssign
+ui/gfx/geometry/insets_outsets_f_base.h	89	InsetsOutsetsFBase::operator-	builtin Neg
+ui/gfx/geometry/insets_f.h	29	(file)	InsetsF, in insets_f.rs
+ui/gfx/geometry/insets_f.h	29	ScaleInsets	scale_insets
+ui/gfx/geometry/insets_f.h	29	ScaleInsets	scale_insets_uniform
+ui/gfx/geometry/insets_f.h	29	operator+	builtin Add
+ui/gfx/geometry/insets_f.h	29	operator-	builtin Sub
+ui/gfx/geometry/insets_outsets_base.h	104	(file)	InsetsOutsetsBase, as the insets_outsets_base macro
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::InsetsOutsetsBase	new
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::top	top
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::left	left
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::bottom	bottom
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::right	right
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::width	width
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::height	height
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::size	size
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::IsEmpty	is_empty
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::Transpose	transpose
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_top	set_top
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_left	set_left
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_bottom	set_bottom
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_right	set_right
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_left_right	set_left_right
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::set_top_bottom	set_top_bottom
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::TLBR	tlbr
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::VH	vh
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::SetToMax	set_to_max
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::operator+=	builtin AddAssign
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::operator-=	builtin SubAssign
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::operator-	builtin Neg
+ui/gfx/geometry/insets_outsets_base.h	104	InsetsOutsetsBase::ClampBottomOrRight	clamp_bottom_or_right
+ui/gfx/geometry/insets.h	49	(file)	Insets, in insets.rs
+ui/gfx/geometry/insets.h	49	operator+	builtin Add
+ui/gfx/geometry/insets.h	49	operator-	builtin Sub
+ui/gfx/geometry/insets.h	49	operator+	builtin Add
+ui/gfx/geometry/outsets.h	27	(file)	Outsets, in outsets.rs
+ui/gfx/geometry/outsets.h	27	Outsets::ToInsets	to_insets
+ui/gfx/geometry/outsets.h	27	operator+	builtin Add
+ui/gfx/geometry/outsets.h	27	operator-	builtin Sub
+ui/gfx/geometry/vector2d_f.h	84	(file)	Vector2dF, in vector2d_f.rs
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::Vector2dF	builtin Default
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::Vector2dF	new
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::x	x
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::set_x	set_x
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::y	y
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::set_y	set_y
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::operator+=	builtin AddAssign
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::operator-=	builtin SubAssign
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::SetToMin	set_to_min
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::SetToMax	set_to_max
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::AspectRatio	aspect_ratio
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::Scale	scale
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::InvScale	inv_scale
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::Normalize	normalize
+ui/gfx/geometry/vector2d_f.h	84	Vector2dF::Transpose	transpose
+ui/gfx/geometry/vector2d_f.h	84	operator-	builtin Neg
+ui/gfx/geometry/vector2d_f.h	84	operator+	builtin Add
+ui/gfx/geometry/vector2d_f.h	84	operator-	builtin Sub
+ui/gfx/geometry/vector2d_f.h	84	ScaleVector2d	scale_vector2d_uniform
+ui/gfx/geometry/vector2d_f.h	84	TransposeVector2d	transpose_vector2d
+ui/gfx/geometry/vector2d_f.h	84	NormalizeVector2d	normalize_vector2d
+ui/gfx/geometry/vector2d.h	61	(file)	Vector2d, in vector2d.rs
+ui/gfx/geometry/vector2d.h	61	Vector2d::Vector2d	builtin Default
+ui/gfx/geometry/vector2d.h	61	Vector2d::Vector2d	new
+ui/gfx/geometry/vector2d.h	61	Vector2d::x	x
+ui/gfx/geometry/vector2d.h	61	Vector2d::set_x	set_x
+ui/gfx/geometry/vector2d.h	61	Vector2d::y	y
+ui/gfx/geometry/vector2d.h	61	Vector2d::set_y	set_y
+ui/gfx/geometry/vector2d.h	61	Vector2d::operator+=	builtin AddAssign
+ui/gfx/geometry/vector2d.h	61	Vector2d::operator-=	builtin SubAssign
+ui/gfx/geometry/vector2d.h	61	Vector2d::SetToMin	set_to_min
+ui/gfx/geometry/vector2d.h	61	Vector2d::SetToMax	set_to_max
+ui/gfx/geometry/vector2d.h	61	Vector2d::Transpose	transpose
+ui/gfx/geometry/vector2d.h	61	operator+	builtin Add
+ui/gfx/geometry/vector2d.h	61	operator-	builtin Sub
+ui/gfx/geometry/vector2d.h	61	TransposeVector2d	transpose_vector2d
+ui/gfx/geometry/point.h	104	(file)	Point, in point.rs
+ui/gfx/geometry/point.h	104	Point::Point	builtin Default
+ui/gfx/geometry/point.h	104	Point::Point	new
+ui/gfx/geometry/point.h	104	Point::x	x
+ui/gfx/geometry/point.h	104	Point::y	y
+ui/gfx/geometry/point.h	104	Point::set_x	set_x
+ui/gfx/geometry/point.h	104	Point::set_y	set_y
+ui/gfx/geometry/point.h	104	Point::SetPoint	set_point
+ui/gfx/geometry/point.h	104	Point::Offset	offset
+ui/gfx/geometry/point.h	104	Point::operator+=	builtin AddAssign
+ui/gfx/geometry/point.h	104	Point::operator-=	builtin SubAssign
+ui/gfx/geometry/point.h	104	Point::IsOrigin	is_origin
+ui/gfx/geometry/point.h	104	Point::OffsetFromOrigin	offset_from_origin
+ui/gfx/geometry/point.h	104	Point::Transpose	transpose
+ui/gfx/geometry/point.h	104	Point::operator<	builtin PartialOrd
+ui/gfx/geometry/point.h	104	operator+	builtin Add
+ui/gfx/geometry/point.h	104	operator-	builtin Sub
+ui/gfx/geometry/point.h	104	operator-	builtin Sub
+ui/gfx/geometry/point.h	104	PointAtOffsetFromOrigin	point_at_offset_from_origin
+ui/gfx/geometry/point.h	104	TransposePoint	transpose_point
+ui/gfx/geometry/point.cc	84	(file)	Point methods and scale helpers in point.rs
+ui/gfx/geometry/point.cc	84	Point::Point	other-system Windows
+ui/gfx/geometry/point.cc	84	Point::Point	other-system Windows
+ui/gfx/geometry/point.cc	84	Point::operator=	other-system Windows
+ui/gfx/geometry/point.cc	84	Point::Point	other-system Apple
+ui/gfx/geometry/point.cc	84	Point::ToPOINT	other-system Windows
+ui/gfx/geometry/point.cc	84	Point::ToCGPoint	other-system Apple
+ui/gfx/geometry/point.cc	84	Point::SetToMin	set_to_min
+ui/gfx/geometry/point.cc	84	Point::SetToMax	set_to_max
+ui/gfx/geometry/point.cc	84	Point::ToString	Display::fmt
+ui/gfx/geometry/point.cc	84	ScaleToCeiledPoint	scale_to_ceiled_point
+ui/gfx/geometry/point.cc	84	ScaleToCeiledPoint	scale_to_ceiled_point_uniform
+ui/gfx/geometry/point.cc	84	ScaleToFlooredPoint	scale_to_floored_point
+ui/gfx/geometry/point.cc	84	ScaleToFlooredPoint	scale_to_floored_point_uniform
+ui/gfx/geometry/point.cc	84	ScaleToRoundedPoint	scale_to_rounded_point
+ui/gfx/geometry/point.cc	84	ScaleToRoundedPoint	scale_to_rounded_point_uniform
+ui/gfx/geometry/point_conversions.h	11	(file)	to_floored_point, to_ceiled_point, to_rounded_point in point_conversions.rs
+ui/gfx/geometry/point_f.h	103	(file)	PointF, in point_f.rs
+ui/gfx/geometry/point_f.h	103	PointF::PointF	builtin Default
+ui/gfx/geometry/point_f.h	103	PointF::PointF	new
+ui/gfx/geometry/point_f.h	103	PointF::PointF	builtin From
+ui/gfx/geometry/point_f.h	103	PointF::x	x
+ui/gfx/geometry/point_f.h	103	PointF::y	y
+ui/gfx/geometry/point_f.h	103	PointF::set_x	set_x
+ui/gfx/geometry/point_f.h	103	PointF::set_y	set_y
+ui/gfx/geometry/point_f.h	103	PointF::SetPoint	set_point
+ui/gfx/geometry/point_f.h	103	PointF::Offset	offset
+ui/gfx/geometry/point_f.h	103	PointF::operator+=	builtin AddAssign
+ui/gfx/geometry/point_f.h	103	PointF::operator-=	builtin SubAssign
+ui/gfx/geometry/point_f.h	103	PointF::IsOrigin	is_origin
+ui/gfx/geometry/point_f.h	103	PointF::OffsetFromOrigin	offset_from_origin
+ui/gfx/geometry/point_f.h	103	PointF::operator<	builtin PartialOrd
+ui/gfx/geometry/point_f.h	103	PointF::Scale	scale
+ui/gfx/geometry/point_f.h	103	PointF::Scale	scale_xy
+ui/gfx/geometry/point_f.h	103	PointF::InvScale	inv_scale
+ui/gfx/geometry/point_f.h	103	PointF::InvScale	inv_scale_xy
+ui/gfx/geometry/point_f.h	103	PointF::Transpose	transpose
+ui/gfx/geometry/point_f.h	103	operator+	builtin Add
+ui/gfx/geometry/point_f.h	103	operator-	builtin Sub
+ui/gfx/geometry/point_f.h	103	operator-	builtin Sub
+ui/gfx/geometry/point_f.h	103	PointAtOffsetFromOrigin	point_at_offset_from_origin
+ui/gfx/geometry/point_f.h	103	ScalePoint	scale_point_uniform
+ui/gfx/geometry/point_f.h	103	TransposePoint	transpose_point
+ui/gfx/geometry/outsets_f.h	29	(file)	OutsetsF, in outsets_f.rs
+ui/gfx/geometry/outsets_f.h	29	OutsetsF::ToInsets	to_insets
+ui/gfx/geometry/outsets_f.h	29	operator+	builtin Add
+ui/gfx/geometry/outsets_f.h	29	operator-	builtin Sub
+ui/gfx/geometry/size_f.h	97	(file)	SizeF, in size_f.rs
+ui/gfx/geometry/size_f.h	97	SizeF::SizeF	builtin Default
+ui/gfx/geometry/size_f.h	97	SizeF::SizeF	new
+ui/gfx/geometry/size_f.h	97	SizeF::SizeF	builtin From
+ui/gfx/geometry/size_f.h	97	SizeF::width	width
+ui/gfx/geometry/size_f.h	97	SizeF::height	height
+ui/gfx/geometry/size_f.h	97	SizeF::set_width	set_width
+ui/gfx/geometry/size_f.h	97	SizeF::set_height	set_height
+ui/gfx/geometry/size_f.h	97	SizeF::operator+=	builtin AddAssign
+ui/gfx/geometry/size_f.h	97	SizeF::operator-=	builtin SubAssign
+ui/gfx/geometry/size_f.h	97	SizeF::AspectRatio	aspect_ratio
+ui/gfx/geometry/size_f.h	97	SizeF::SetSize	set_size
+ui/gfx/geometry/size_f.h	97	SizeF::SetToNextWidth	set_to_next_width
+ui/gfx/geometry/size_f.h	97	SizeF::SetToNextHeight	set_to_next_height
+ui/gfx/geometry/size_f.h	97	SizeF::IsEmpty	is_empty
+ui/gfx/geometry/size_f.h	97	SizeF::IsZero	is_zero
+ui/gfx/geometry/size_f.h	97	SizeF::Scale	scale
+ui/gfx/geometry/size_f.h	97	SizeF::Scale	scale_xy
+ui/gfx/geometry/size_f.h	97	SizeF::InvScale	inv_scale
+ui/gfx/geometry/size_f.h	97	SizeF::InvScale	inv_scale_xy
+ui/gfx/geometry/size_f.h	97	SizeF::Transpose	transpose
+ui/gfx/geometry/size_f.h	97	SizeF::clamp	clamp
+ui/gfx/geometry/size_f.h	97	SizeF::next	next
+ui/gfx/geometry/size_f.h	97	operator+	builtin Add
+ui/gfx/geometry/size_f.h	97	operator-	builtin Sub
+ui/gfx/geometry/size_f.h	97	ScaleSize	scale_size_uniform
+ui/gfx/geometry/size_f.h	97	TransposeSize	transpose_size
+ui/gfx/range/range.h	90	(file)	Range, in range.rs
+ui/gfx/range/range.h	90	Range::Range	builtin Default
+ui/gfx/range/range.h	90	Range::Range	try_new
+ui/gfx/range/range.h	90	Range::Range	at_position
+ui/gfx/range/range.h	90	Range::InvalidRange	invalid_range
+ui/gfx/range/range.h	90	Range::IsValid	is_valid
+ui/gfx/range/range.h	90	Range::MatchDirection	match_direction
+ui/gfx/range/range.h	90	Range::start	start
+ui/gfx/range/range.h	90	Range::set_start	set_start
+ui/gfx/range/range.h	90	Range::end	end
+ui/gfx/range/range.h	90	Range::set_end	set_end
+ui/gfx/range/range.h	90	Range::length	length
+ui/gfx/range/range.h	90	Range::is_reversed	is_reversed
+ui/gfx/range/range.h	90	Range::is_empty	is_empty
+ui/gfx/range/range.h	90	Range::GetMin	get_min
+ui/gfx/range/range.h	90	Range::GetMax	get_max
+ui/gfx/range/range.h	90	Range::EqualsIgnoringDirection	equals_ignoring_direction
+ui/gfx/range/range.h	90	Range::Intersects	intersects
+ui/gfx/range/range.h	90	Range::Contains	contains
+ui/gfx/range/range.h	90	Range::IsBoundedBy	is_bounded_by
+ui/gfx/range/range.h	90	Range::Intersect	intersect
+ui/gfx/range/range.cc	22	(file)	Range, in range.rs
+ui/gfx/range/range.cc	22	Range::ToString	Display::fmt
+ui/gfx/range/range.cc	22	Range::ToIntVector	to_int_vector
+ui/gfx/range/range.cc	22	operator<<	builtin Display
+ui/gfx/extension_set.h	21	(file)	ExtensionSet alias, in extension_set.rs
+ui/gfx/extension_set.h	21	HasExtension	has_extension
+ui/gfx/ca_layer_result.h	30	(file)	CALayerResult enum in ca_layer_result.rs
+ui/gfx/frame_data.h	24	(file)	other-system Apple
+ui/gfx/gpu_fence_handle.h	54	(file)	GpuFenceHandle type with is_null; the other methods are in gpu_fence_handle.cc, not in this slice
+ui/gfx/vsync_provider.h	35	(file)	VSyncProvider trait and FixedVSyncProvider in vsync_provider.rs
+ui/gfx/vsync_provider.h	35	VSyncProvider::~VSyncProvider	builtin Drop
+ui/gfx/vsync_provider.h	35	VSyncProvider::GetVSyncParameters	get_vsync_parameters
+ui/gfx/vsync_provider.h	35	VSyncProvider::GetVSyncParametersIfAvailable	get_vsync_parameters_if_available
+ui/gfx/vsync_provider.h	35	VSyncProvider::SupportGetVSyncParametersIfAvailable	support_get_vsync_parameters_if_available
+ui/gfx/vsync_provider.h	35	VSyncProvider::IsHWClock	is_hw_clock
+ui/gfx/vsync_provider.h	35	FixedVSyncProvider::FixedVSyncProvider	new
+ui/gfx/vsync_provider.h	35	FixedVSyncProvider::~FixedVSyncProvider	builtin Drop
+ui/gfx/presentation_feedback.h	41	(file)	PresentationFeedback and its flags, in presentation_feedback.rs
+ui/gfx/presentation_feedback.h	41	PresentationFeedback::PresentationFeedback	new
+ui/gfx/presentation_feedback.h	41	PresentationFeedback::Failure	failure
+ui/gfx/presentation_feedback.h	41	PresentationFeedback::failed	failed
+ui/gfx/surface_origin.h	9	(file)	SurfaceOrigin enum in surface_origin.rs
+chrome/app/chrome_dll_resource.h	7	(file)	resource IDs in chrome_dll_resource.rs

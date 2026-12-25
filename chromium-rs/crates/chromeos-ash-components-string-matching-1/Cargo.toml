@@ -1,0 +1,15 @@
+[package]
+name = "chromeos-ash-components-string-matching-1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/string_matching"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

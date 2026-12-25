@@ -4,7 +4,7 @@
 
 //! A single-threaded task queue with its own time.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
@@ -88,6 +88,34 @@ impl TaskQueue {
     }
 }
 
+/// `base::RunLoop`: runs tasks until it is told to quit. Moves time forward when
+/// only delayed tasks are left, like `TaskEnvironment` with `MOCK_TIME`.
+#[derive(Clone, Default)]
+pub struct RunLoop(Rc<Cell<bool>>);
+
+impl RunLoop {
+    /// `QuitClosure()`. May also be called before [`RunLoop::run`].
+    pub fn quit_closure(&self) -> impl Fn() + 'static {
+        let quit = self.0.clone();
+        move || quit.set(true)
+    }
+
+    /// Returns false if no tasks are left and nothing asked to quit. In C++ this
+    /// would wait forever.
+    pub fn run(&self, queue: &TaskQueue) -> bool {
+        while !self.0.get() {
+            let Some((id, task)) = queue.pop_due(TimeTicks::MAX) else {
+                return false;
+            };
+            if id.0 > queue.now_ticks() {
+                queue.clock.advance(id.0 - queue.now_ticks());
+            }
+            task();
+        }
+        true
+    }
+}
+
 impl Clock for TaskQueue {
     fn now(&self) -> Time {
         self.clock.now()
@@ -136,5 +164,16 @@ mod tests {
         });
         queue.fast_forward_by(TimeDelta::from_secs(5));
         assert_eq!(Some(start + TimeDelta::from_secs(2)), *seen.borrow());
+    }
+
+    #[test]
+    fn run_loop_stops_when_told() {
+        let queue = TaskQueue::default();
+        let run_loop = RunLoop::default();
+        assert!(!run_loop.run(&queue));
+        queue.post_delayed(TimeDelta::from_secs(9), run_loop.quit_closure());
+        queue.post_delayed(TimeDelta::from_secs(10), || unreachable!());
+        assert!(run_loop.run(&queue));
+        assert_eq!(1, queue.pending_count());
     }
 }

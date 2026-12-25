@@ -73,7 +73,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "chromeos-ash-components-string-matching-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "third-party-api",
+ "ui-gfx-s1",
+]
+
+[[package]]
 name = "chromium-base"
+version = "0.1.0"
+
+[[package]]
+name = "chromium-mojom"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+]
+
+[[package]]
+name = "chromium-proto"
 version = "0.1.0"
 
 [[package]]
@@ -93,6 +113,14 @@ dependencies = [
  "vp9-parser",
  "webm-parser",
  "websocket-frames",
+]
+
+[[package]]
+name = "components-sync-base-2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
 ]
 
 [[package]]
@@ -240,6 +268,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "services-service-manager-public-cpp-1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+]
+
+[[package]]
 name = "substring-set-matcher"
 version = "0.1.0"
 
@@ -251,10 +287,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "third-party-api"
+version = "0.1.0"
+
+[[package]]
+name = "ui-gfx-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "third-party-api",
+]
+
+[[package]]
 name = "url-4"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+]
+
+[[package]]
+name = "url-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "url-4",
 ]
 
 [[package]]

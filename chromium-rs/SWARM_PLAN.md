@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Nothing in this new plan has started.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished and stage 1 is next.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -103,6 +103,16 @@ Each stage needs a separate go-ahead. Stages 3 and 4 are separate because one ru
 4. A script that checks the files each agent claims as ported (section 5).
 5. A GitHub workflow that tests only the changed crates and what depends on them.
 
+All five exist. The interfaces in item 3 cover only what stage 1 needs. A trial with five slices used 5 porters, 3 reviewers and 2 repair agents, which count towards the 160 agents of stages 1 and 2:
+
+| Trial slice | Kind | Lines fully ported | Review |
+|---|---|---:|---|
+| `components-sync-base-2` | Protocol buffers | 100% | Accepted |
+| `url-s1` | Shared code | 98% | Accepted |
+| `services-service-manager-public-cpp-1` | Mojo | 97% | Accepted |
+| `ui-gfx-s1` | Shared code | 89% after a repair (63% before) | Accepted before the repair; second review in stage 1 |
+| `chromeos-ash-components-string-matching-1` | Uses another ported crate | 100% | Rejected, then accepted by a second reviewer |
+
 ## 5. Rules for each slice
 
 1. A slice starts only when everything it needs is ported, generated or has an agreed interface. Files that include each other go in the same slice, or share an interface.
@@ -114,6 +124,7 @@ Each stage needs a separate go-ahead. Stages 3 and 4 are separate because one ru
 **What counts**
 
 - A file counts only when all its functions are ported, the checks pass and a reviewer accepts it. One missing function means the file does not count.
+- Functions that exist only for Windows, Apple, Android or Fuchsia are not ported. Their files do not count either, but the check reports their lines separately.
 - An interface without its implementation does not count.
 - A slice with under 50% of its lines fully ported goes back as **blocked**, even if its code is correct.
 
@@ -148,5 +159,5 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Start **stage 0**, then stage 1 (100 agents, about 22 million tokens)?
+1. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
 2. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

@@ -6,7 +6,20 @@ Standalone Rust ports of parts of Chromium, for the
 - Ten small components, listed below.
 - The slices of the [swarm pilot](../PILOT.md), whose crates end in a number.
   Many are only partly ported, and most have had less checking than the first ten.
-- `chromium-base`, small stand-ins for `base` types that the pilot crates share.
+- Slices of the [swarm plan](../SWARM_PLAN.md) after the pilot. Their names end in
+  `-s` and a number, and each has a `PORTED.tsv` that lists every C++ function and
+  what it became.
+- Shared crates:
+
+  | Crate | What it has |
+  |---|---|
+  | `chromium-base` | Small stand-ins for `base` types |
+  | `chromium-proto` | Types for 454 protocol buffer files, [generated](../tools/idl/README.md) |
+  | `chromium-mojom` | Types and interfaces for 740 Mojo files, [generated](../tools/idl/README.md). Calls work only within one thread |
+  | `third-party-api` | Traits for libraries such as Skia and ICU, which are not ported |
+
+[INDEX.tsv](INDEX.tsv) says which crate has each C++ file, and whether the file is
+ported, partly ported or planned.
 
 **Progress towards the 10% target is still 0%.** The plan counts C++ only once it
 has been deleted because Rust replaced it. These crates are not connected to
