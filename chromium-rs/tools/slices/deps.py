@@ -104,7 +104,8 @@ def main():
                    {stem(include) + end for include in ready for end in (".h", ".cc")})
         print(f"{count}\t{code:,}\t{met:,}\t{met / BASELINE:.1%}")
 
-    # What the outside code needs in turn, with and without its .cc files.
+    # What the outside code needs in turn, with and without its .cc files. Candidate
+    # files are followed too, but only the outside code is counted.
     print("\nheaders\tfollowed\tfile pairs needed\tlines")
     for count in (300, 1200):
         for ends in ((".h",), (".h", ".cc")):
@@ -116,9 +117,9 @@ def main():
                     if path in lines:
                         text = open(os.path.join(src, path), errors="replace").read()
                         needed |= {stem(i) for i in INCLUDE.findall(text) if kind(i) == "code"}
-                front = needed - seen - units.keys()
-            code = sum(lines.get(unit + end, 0) for unit in seen for end in ends)
-            print(count, " and ".join(ends), f"{len(seen):,}", f"{code:,}", sep="\t")
+                front = needed - seen
+            code = sum(lines.get(unit + end, 0) for unit in seen - units.keys() for end in ends)
+            print(count, " and ".join(ends), f"{len(seen - units.keys()):,}", f"{code:,}", sep="\t")
 
 
 if __name__ == "__main__":

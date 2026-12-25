@@ -42,8 +42,8 @@ The 82% comes from only 3,050 lines, so it is weak evidence for what is possible
 | For the first 1,200 headers | Lines |
 |---|---:|
 | These headers and their `.cc` files | 267,761 |
-| Every header they need in turn, without `.cc` files | 112,502 |
-| Everything they need in turn, with `.cc` files | 1,557,987 |
+| Every header they need in turn, without `.cc` files | 112,641 |
+| Everything they need in turn, with `.cc` files | 1,592,495 |
 
 So the swarm writes the **interfaces** of all the shared code, and the implementations only where their needs are met.
 
@@ -81,7 +81,7 @@ Each stage needs a separate go-ahead. Stages 3 and 4 are separate because one ru
 | Stage | Agents | Work | Continue only if |
 |---|---:|---|---|
 | **0. Prepare** | 0 | See below | One slice of each kind in section 2 passes from start to finish |
-| **1. Shared code** | 100 | The 300 most-used outside headers with their code, and interfaces for the 330 others they need | At least 80% of the 96,723 lines of the 300 are fully ported |
+| **1. Shared code** | 100 | The 300 most-used outside headers with their code, and interfaces for the 367 others they need (330 were planned at first, because the script missed those reached through candidate files) | At least 80% of the 96,723 lines of the 300 are fully ported |
 | **2. Proof** | 60 | 36 slices from all waves: the 10 weakest of the pilot and 26 new ones | At least **65%** of lines fully ported; under 300,000 tokens per agent; under one error per 1,000 lines in the C++ comparison |
 | **3. First run** | 700 | Shared code up to 1,200 headers, then slices whose needs are met | At least 65% again, and a new forecast that still reaches 10% |
 | **4. Second run** | 1,000 | The rest, in dependency order | Final count |
