@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1). Of the shared headers for the other half, [about half the lines count](#shared-headers-for-batch-2).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1). Of the shared headers for the other half, [76% of the lines count](#shared-headers-for-batch-2).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -128,14 +128,14 @@ Stage 1 is judged on the 96,723 lines of the 300 most-used headers:
 
 | Those lines | Before | Share | After | Share |
 |---|---:|---:|---:|---:|
-| Count already | 26,582 | 27.5% | 37,692 | 39.0% |
+| Count already | 26,582 | 27.5% | 38,108 | 39.4% |
 | Ported, but in a slice that was not accepted | 2,768 | 2.9% | 1,040 | 1.1% |
 | Only lack code for other systems | 3,342 | 3.5% | 4,034 | 4.2% |
 | Have missing functions | 14,096 | 14.6% | 4,592 | 4.7% |
 | In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% | 5,043 | 5.2% |
-| In batch 2, not started | 44,892 | 46.4% | 44,322 | 45.8% |
+| In batch 2, not started | 44,892 | 46.4% | 43,906 | 45.4% |
 
-**The condition of 80% is possible but unlikely.** It needs 39,686 more lines, which is 90% of batch 2. Batch 1 reached 75% after its repair. If files that lack only code for other systems counted, 80% of batch 2 would be enough.
+**The condition of 80% is possible but unlikely.** It needs 39,271 more lines, which is 89% of batch 2. Batch 1 reached 75% after its repair. If files that lack only code for other systems counted, 80% of batch 2 would be enough.
 
 What the repair showed:
 
@@ -184,18 +184,18 @@ What the repair showed:
 
 ### Shared headers for batch 2
 
-10 porters and 5 reviewers worked on the 36 shared headers and the code they need, in 17 crates. They used 3.0 million tokens. Stage 1 has now used 89 agents.
+10 porters and 5 reviewers worked on the 36 shared headers and the code they need, in 17 crates. Five of those crates were not accepted, so 5 more porters and 3 reviewers finished them, with one more crate, `net-http-s8`, for small classes they need. Together they used 4.6 million tokens. Stage 1 has now used 97 agents.
 
 | | Lines | Share |
 |---|---:|---:|
-| Lines handled | 20,836 | 100% |
-| Fully ported | 13,820 | 66.3% |
-| Fully ported and accepted, which is what counts | 10,753 | 51.6% |
-| Not counted, only lack code for other systems | 959 | 4.6% |
+| Lines handled | 22,507 | 100% |
+| Fully ported and accepted, which is what counts | 17,106 | 76.0% |
+| Not counted, only lack code for other systems | 4,014 | 17.8% |
+| Not counted, functions missing | 1,387 | 6.2% |
 
-These files are not among the 300 most-used headers, so **stage 1 stays at 39.0%**. They only prepare batch 2.
+Only 416 of these lines belong to the 300 most-used headers, so **stage 1 is at 39.4%**. The rest only prepares batch 2.
 
-**Batch 2 is not fully prepared.** Five of the 17 crates are not accepted, so its slices that use the HTTP cache, the network session, the server properties, `URLRequestJob` or `ClientSharedImage` can still fail for lack of them.
+**One of the 18 crates is still not accepted:** the network session, `net-http-s6`. It needs socket pools, a stream factory and reporting services that nobody has ported, and gets some of them through traits. Batch 2 slices that use the session directly can still fail.
 
 | Crate | Lines | Fully ported | Review |
 |---|---:|---:|---|
@@ -211,13 +211,16 @@ These files are not among the 300 most-used headers, so **stage 1 stays at 39.0%
 | `services-metrics-s1` | 147 | 100% | Accepted, only by the reviewing agent |
 | `media-base-s9` | 112 | 100% | Accepted, only by the reviewing agent |
 | `content-public-s4` | 105 | 100% | Accepted |
-| `net-http-s3` (server properties) | 2,337 | 83% | Rejected: about 80 C++ tests are not ported |
-| `net-http-s5` (HTTP cache) | 2,097 | 4% | Not reviewed. Three functions are missing, and nearly all C++ tests |
-| `net-http-s6` (network session) | 598 | 0% | Not reviewed, **blocked** |
-| `net-url-request-s3` | 1,020 | 47% | Not reviewed, **blocked** |
-| `gpu-command-buffer-client-s1` | 2,773 | 19% | Not reviewed, **blocked**: `ClientSharedImage` is missing |
+| `net-http-s3` (server properties) | 2,337 | 100% | Accepted after a repair |
+| `net-http-s5` (HTTP cache) | 2,097 | 4% | Accepted after a repair. The rest only lacks code for Android. 425 of the 458 C++ tests are not ported, mostly because they need the cache transaction |
+| `net-http-s6` (network session) | 598 | 0% | Not accepted, **blocked** |
+| `net-http-s8` (small classes for the session) | 1,630 | 100% | Accepted |
+| `net-url-request-s3` (URL request job) | 1,020 | 100% | Accepted after a repair. Twelve C++ tests of the job need `URLRequest`, so it is tested with a fake one |
+| `gpu-command-buffer-client-s1` | 2,814 | 45% | Accepted after a repair. The rest only lacks code for other systems |
 
 New tests with damaged cache entries found an error in earlier work: a damaged proxy chain in `net-base-s2` made the code use memory without limit. It is fixed. The agents' own tests had not covered damaged entries.
+
+A manual comparison of the six repaired and new crates with the C++ again found errors that the agents and reviewers had missed. In the HTTP cache, waiting requests were served in the wrong order. In the server properties, a very large `max-age` and duplicate alternative services were handled wrongly. In the lock manager, dropping a callback that owned a lock could crash. All are fixed and tested.
 
 ## 5. Rules for each slice
 
@@ -265,6 +268,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Now: finish the five crates of shared headers that are not accepted, start batch 2 without them, or stop?
+1. Now: start **batch 2** (46 agents, about 11.6 million tokens)? Stage 1 will then have used 143 agents, not the 100 planned. Its condition of 80% will probably not be met.
 2. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

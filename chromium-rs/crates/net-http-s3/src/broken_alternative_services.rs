@@ -430,9 +430,12 @@ impl BrokenAlternativeServices {
         combined.append(&mut self.broken_alternative_service_list);
         self.broken_alternative_service_list = combined;
 
-        // Each new entry gets a map entry. A duplicate is removed from the list,
-        // and the map points at the new entry. `cur` follows the new entry.
+        // Each new entry gets a map entry. If the service is already in the
+        // map, its old list entry is removed, and the map points to the new
+        // entry. `cur` is the position of the next new entry in the list.
+        // `new_end` is the end of the new entries.
         let mut cur = 0usize;
+        let mut new_end = num_broken_alt_svcs_added;
         for _ in 0..num_broken_alt_svcs_added {
             let Some((service, expiration)) =
                 self.broken_alternative_service_list.get(cur).cloned()
@@ -440,23 +443,24 @@ impl BrokenAlternativeServices {
                 break;
             };
             if self.broken_alternative_service_map.contains_key(&service) {
+                // The map entry points to a new entry that was handled already,
+                // or to an old one. The new entries from `cur` on are not in
+                // the map yet, so a duplicate among them does not count.
                 if let Some(existing) = self
                     .broken_alternative_service_list
                     .iter()
-                    .position(|(s, _)| *s == service)
+                    .enumerate()
+                    .position(|(j, (s, _))| (j < cur || j >= new_end) && *s == service)
                 {
                     self.broken_alternative_service_list.remove(existing);
                     if existing < cur {
                         cur -= 1;
+                        new_end -= 1;
                     }
                 }
-                // The new entry is the one the map points at now.
-                self.broken_alternative_service_map
-                    .insert(service.clone(), expiration);
-            } else {
-                self.broken_alternative_service_map
-                    .insert(service.clone(), expiration);
             }
+            self.broken_alternative_service_map
+                .insert(service.clone(), expiration);
             if self
                 .recently_broken_alternative_services
                 .peek(&service)
@@ -536,6 +540,27 @@ impl BrokenAlternativeServices {
         }
         if !self.broken_alternative_service_list.is_empty() {
             self.schedule_broken_alternate_protocol_mappings_expiration(now);
+        }
+    }
+
+    /// Test hook of `HttpServerPropertiesPeer::AddBrokenAlternativeServiceWithExpirationTime`:
+    /// adds the service to the broken list and map with `expiration`, and marks it
+    /// recently broken (or counts one more break).
+    pub(crate) fn add_broken_alternative_service_with_expiration_time_for_testing(
+        &mut self,
+        broken_alternative_service: &BrokenAlternativeService,
+        expiration: TimeTicks,
+    ) {
+        let _ = self.add_to_broken_list_and_map(broken_alternative_service, expiration);
+        match self
+            .recently_broken_alternative_services
+            .get(broken_alternative_service)
+        {
+            Some(count) => *count = count.wrapping_add(1),
+            None => {
+                self.recently_broken_alternative_services
+                    .put(broken_alternative_service.clone(), 1);
+            }
         }
     }
 

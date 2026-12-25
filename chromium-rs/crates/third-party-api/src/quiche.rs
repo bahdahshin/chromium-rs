@@ -166,6 +166,24 @@ pub const fn make_quic_tag(tag: [u8; 4]) -> QuicTag {
     u32::from_le_bytes(tag)
 }
 
+/// `quic::QuicTagToString()`: the four characters, or eight hexadecimal digits if
+/// one of them cannot be printed. A last byte of 0 or 0xff becomes a space.
+pub fn quic_tag_to_string(tag: QuicTag) -> String {
+    if tag == 0 {
+        return "0".to_string();
+    }
+    let bytes = tag.to_le_bytes();
+    let mut chars = bytes;
+    if matches!(chars[3], 0 | 0xff) {
+        chars[3] = b' ';
+    }
+    if chars.iter().all(|c| (0x20..0x7f).contains(c)) {
+        chars.iter().map(|c| char::from(*c)).collect()
+    } else {
+        bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+    }
+}
+
 /// The host and port of a QUIC server (`quic::QuicServerId`).
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct QuicServerId {
@@ -241,5 +259,18 @@ mod tests {
     #[test]
     fn the_first_character_of_a_tag_is_the_lowest_byte() {
         assert_eq!(0x4F4C_4843, make_quic_tag(*b"CHLO"));
+    }
+
+    #[test]
+    fn tag_text() {
+        assert_eq!(quic_tag_to_string(make_quic_tag(*b"SCFG")), "SCFG");
+        assert_eq!(quic_tag_to_string(make_quic_tag(*b"SNO ")), "SNO ");
+        assert_eq!(quic_tag_to_string(make_quic_tag(*b"CRT\0")), "CRT ");
+        assert_eq!(quic_tag_to_string(make_quic_tag(*b"CRT\xff")), "CRT ");
+        assert_eq!(
+            quic_tag_to_string(make_quic_tag([b'C', 0, b'L', 0x1f])),
+            "43004c1f"
+        );
+        assert_eq!(quic_tag_to_string(0), "0");
     }
 }

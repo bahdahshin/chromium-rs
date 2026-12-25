@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 chromium-base = { path = "../chromium-base" }
+net-http-s8 = { path = "../net-http-s8" }
+net-log-s1 = { path = "../net-log-s1" }
 net-base-s2 = { path = "../net-base-s2" }
 net-base-s3 = { path = "../net-base-s3" }
 net-base-s4 = { path = "../net-base-s4" }
@@ -27,3 +29,8 @@ net-ssl-s1 = { path = "../net-ssl-s1" }
 third-party-api = { path = "../third-party-api" }
 url-parse-s1 = { path = "../url-parse-s1" }
 url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+net-base-s1 = { path = "../net-base-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+url-s2 = { path = "../url-s2" }

@@ -46,9 +46,9 @@ net/http/http_cache.cc	1548	HttpCache::DefaultBackend::HasExistingFileToLoad	Def
 net/http/http_cache.cc	1548	HttpCache::DefaultBackend::SetMaxBytes	DefaultBackend::set_max_bytes
 net/http/http_cache.cc	1548	HttpCache::ActiveEntry::ActiveEntry	ActiveEntry::new
 net/http/http_cache.cc	1548	HttpCache::ActiveEntry::~ActiveEntry	builtin Drop
-net/http/http_cache.cc	1548	HttpCache::ActiveEntry::FinalizeDoomed	missing FinalizeDoomed: a doomed entry leaves the doomed list when its last Rc is dropped, and dead Weak pointers are pruned lazily in remove_pending_transaction
-net/http/http_cache.cc	1548	HttpCache::ActiveEntry::Deactivate	missing Deactivate: dropping the last Rc removes the entry, and the active map drops dead Weak pointers lazily
-net/http/http_cache.cc	1548	HttpCache::ActiveEntry::SlowDeactivate	missing SlowDeactivate: not needed, because the drop runs synchronously and closes the disk entry
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::FinalizeDoomed	ActiveEntry::finalize_doomed
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::Deactivate	ActiveEntry::deactivate
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::SlowDeactivate	ActiveEntry::slow_deactivate
 net/http/http_cache.cc	1548	HttpCache::ActiveEntry::TransactionInReaders	ActiveEntry::transaction_in_readers
 net/http/http_cache.cc	1548	HttpCache::ActiveEntry::ReleaseWriters	ActiveEntry::release_writers
 net/http/http_cache.cc	1548	HttpCache::ActiveEntry::AddTransactionToWriters	CacheState::add_transaction_to_writers

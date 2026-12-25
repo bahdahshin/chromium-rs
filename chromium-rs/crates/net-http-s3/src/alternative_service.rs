@@ -4,22 +4,23 @@
 
 //! Port of `net/http/alternative_service.h` and `net/http/alternative_service.cc`.
 //!
-//! The C++ checks port numbers with `net/base/port_util`, which is not ported
-//! yet. The checks it does here are passed in as a [`PortRestrictions`]
-//! trait. The host checks use the canonicalizer of `net/base/url_util` and an
-//! [`Idna`] that the caller supplies, as the other net crates do.
+//! The port checks are `net_http_s8::port_util`, which take the features and
+//! the histograms. The host checks use the canonicalizer of `net/base/url_util`
+//! and an [`Idna`] that the caller supplies, as the other net crates do.
 //!
 //! The C++ logs `Net.AlternateProtocolUsage` with `UMA_HISTOGRAM_ENUMERATION`.
 //! Here the sample is recorded in a [`Histograms`] that the caller passes.
 
 use std::fmt;
 
+use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
 use chromium_base::time::{Time, TimeDelta};
 use net_base_s1::url_util::{
     canonicalize_host, canonicalize_host_supports_bare_ipv6, is_canonicalized_host_compliant,
 };
 use net_base_s2::host_port_pair::HostPortPair;
+use net_http_s8::port_util::is_port_allowed_for_scheme;
 use net_ssl_s1::next_proto::{next_proto_from_string, next_proto_to_string, NextProto};
 use third_party_api::icu::Idna;
 use third_party_api::quiche::{
@@ -31,18 +32,7 @@ use url_s3::scheme_host_port::SchemeHostPort;
 /// The scheme of the origins that alternative services are used for.
 const HTTPS_SCHEME: &str = "https";
 
-/// The port checks of `net/base/port_util.h`, which are not ported yet. The
-/// caller supplies them.
-pub trait PortRestrictions {
-    /// `IsPortAllowedForScheme(port, url_scheme)`. The implementation also
-    /// returns false for a port that is not valid (`IsPortValid`).
-    fn is_port_allowed_for_scheme(&self, port: i32, url_scheme: &str) -> bool;
-}
-
-/// `net::IsPortValid`.
-pub fn is_port_valid(port: i32) -> bool {
-    (0..=i32::from(u16::MAX)).contains(&port)
-}
+pub use net_http_s8::port_util::is_port_valid;
 
 /// The local time of a time, as `base::Time::LocalExplode` gives it. Time
 /// zones are not in this tree, so the caller supplies this.
@@ -379,9 +369,9 @@ pub fn process_alternative_services(
         }
 
         let alternative_service = AlternativeService::new(protocol, entry.host.clone(), entry.port);
-        // `base::Seconds(uint64)` converts to int64 as the C++ does, and
-        // `base::Seconds` saturates.
-        let expiration = now + TimeDelta::from_secs(entry.max_age_seconds as i64);
+        // `base::Seconds` saturates, so a very large age is the longest time.
+        let max_age = i64::try_from(entry.max_age_seconds).unwrap_or(i64::MAX);
+        let expiration = now + TimeDelta::from_secs(max_age);
         let info = if protocol == NextProto::ProtoQUIC {
             AlternativeServiceInfo::create_quic_alternative_service_info(
                 alternative_service,
@@ -402,7 +392,8 @@ pub fn process_alternative_services(
 /// `net::IsValidAlternativeServiceOrigin`.
 pub fn is_valid_alternative_service_origin(
     idna: &dyn Idna,
-    ports: &dyn PortRestrictions,
+    features: &FeatureList,
+    histograms: &Histograms,
     origin: &SchemeHostPort,
 ) -> bool {
     if !origin.is_valid() {
@@ -415,13 +406,14 @@ pub fn is_valid_alternative_service_origin(
         return false;
     };
     is_valid_alternative_service_host(idna, host)
-        && ports.is_port_allowed_for_scheme(i32::from(origin.port()), scheme)
+        && is_port_allowed_for_scheme(features, histograms, i32::from(origin.port()), scheme)
 }
 
 /// `net::IsValidAlternativeServiceDestination`.
 pub fn is_valid_alternative_service_destination(
     idna: &dyn Idna,
-    ports: &dyn PortRestrictions,
+    features: &FeatureList,
+    histograms: &Histograms,
     alternative_service: &AlternativeService,
 ) -> bool {
     // An empty host means the origin's host, which
@@ -432,13 +424,17 @@ pub fn is_valid_alternative_service_destination(
         return false;
     }
     // Alternative services are only used for HTTPS origins.
-    ports.is_port_allowed_for_scheme(i32::from(alternative_service.port), HTTPS_SCHEME)
+    is_port_allowed_for_scheme(
+        features,
+        histograms,
+        i32::from(alternative_service.port),
+        HTTPS_SCHEME,
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::RefCell;
 
     /// The ICU stand-in of the tests: ASCII lowercase, no punycode.
     struct AsciiIdna;
@@ -446,14 +442,6 @@ mod tests {
     impl Idna for AsciiIdna {
         fn to_ascii(&self, host: &[u16]) -> Option<Vec<u16>> {
             Some(host.to_vec())
-        }
-    }
-
-    struct AllowAll;
-
-    impl PortRestrictions for AllowAll {
-        fn is_port_allowed_for_scheme(&self, port: i32, _scheme: &str) -> bool {
-            is_port_valid(port)
         }
     }
 
@@ -606,47 +594,52 @@ mod tests {
         assert!(out[0].advertised_versions().is_empty());
     }
 
+    /// The age comes from the server, so it may have any value.
+    #[test]
+    fn process_with_very_large_ages() {
+        for max_age_seconds in [i64::MAX as u64, i64::MAX as u64 + 1, u64::MAX] {
+            let entries = [SpdyAltSvcEntry {
+                protocol_id: "h2".into(),
+                host: "b".into(),
+                port: 443,
+                max_age_seconds,
+            }];
+            let now = Time::from_time_t(1_000_000);
+            let out = process_alternative_services(now, &entries, true, false, &Vec::new());
+            assert_eq!(Time::MAX, out[0].expiration(), "{max_age_seconds}");
+        }
+    }
+
     #[test]
     fn valid_destination_hosts() {
         let ok = AlternativeService::new(NextProto::ProtoHTTP2, "www.example.com", 443);
         assert!(is_valid_alternative_service_destination(
-            &AsciiIdna, &AllowAll, &ok
+            &AsciiIdna,
+            &FeatureList::default(),
+            &Histograms::default(),
+            &ok
         ));
         let empty_host = AlternativeService::new(NextProto::ProtoHTTP2, "", 443);
         assert!(is_valid_alternative_service_destination(
             &AsciiIdna,
-            &AllowAll,
+            &FeatureList::default(),
+            &Histograms::default(),
             &empty_host
         ));
         let upper = AlternativeService::new(NextProto::ProtoHTTP2, "WWW.example.com", 443);
         assert!(is_valid_alternative_service_destination(
-            &AsciiIdna, &AllowAll, &upper
+            &AsciiIdna,
+            &FeatureList::default(),
+            &Histograms::default(),
+            &upper
         ));
         let bad = AlternativeService::new(NextProto::ProtoHTTP2, "a!b.test", 443);
         assert!(!is_valid_alternative_service_destination(
-            &AsciiIdna, &AllowAll, &bad
+            &AsciiIdna,
+            &FeatureList::default(),
+            &Histograms::default(),
+            &bad
         ));
-    }
-
-    #[test]
-    fn port_checks_come_from_the_caller() {
-        struct DenyAll {
-            seen: RefCell<Vec<(i32, String)>>,
-        }
-        impl PortRestrictions for DenyAll {
-            fn is_port_allowed_for_scheme(&self, port: i32, scheme: &str) -> bool {
-                self.seen.borrow_mut().push((port, scheme.to_string()));
-                false
-            }
-        }
-        let deny = DenyAll {
-            seen: RefCell::new(Vec::new()),
-        };
-        let service = AlternativeService::new(NextProto::ProtoHTTP2, "", 99);
-        assert!(!is_valid_alternative_service_destination(
-            &AsciiIdna, &deny, &service
-        ));
-        assert_eq!(vec![(99, "https".to_string())], *deny.seen.borrow());
     }
 
     #[test]

@@ -133,10 +133,35 @@ impl SyncToken {
         self.namespace_id != CommandBufferNamespace::INVALID
     }
 
-    // `SyncToken::GetData` and `SyncToken::GetConstData` return pointers into
-    // the token's own memory, which the caller then writes through. Safe Rust
-    // has no such view of the fields, so they are not ported. Use `set` and the
-    // getters instead.
+    /// `SyncToken::GetConstData`: a copy of the bytes that the C++ struct has on
+    /// a 64-bit little-endian machine. The padding is zero.
+    pub fn get_const_data(&self) -> [u8; GL_SYNC_TOKEN_SIZE_CHROMIUM] {
+        let mut data = [0; GL_SYNC_TOKEN_SIZE_CHROMIUM];
+        data[0] = self.verified_flush.into();
+        // The C++ enum has the type `int8_t`.
+        data[1] = self.namespace_id as i32 as u8;
+        data[8..16].copy_from_slice(&self.command_buffer_id.0.to_le_bytes());
+        data[16..].copy_from_slice(&self.release_count.to_le_bytes());
+        data
+    }
+
+    /// Writes the bytes of a token, as C++ callers do through the pointer of
+    /// `SyncToken::GetData`. Returns false, and changes nothing, if the flag or
+    /// the namespace has a value that C++ does not define.
+    pub fn set_data(&mut self, data: &[u8; GL_SYNC_TOKEN_SIZE_CHROMIUM]) -> bool {
+        let namespace_id = CommandBufferNamespace::from_i32(i32::from(data[1] as i8));
+        let (Some(namespace_id), 0 | 1) = (namespace_id, data[0]) else {
+            return false;
+        };
+        let number = |at: usize| u64::from_le_bytes(std::array::from_fn(|i| data[at + i]));
+        *self = Self {
+            verified_flush: data[0] == 1,
+            namespace_id,
+            command_buffer_id: CommandBufferId(number(8)),
+            release_count: number(16),
+        };
+        true
+    }
 
     /// `SyncToken::verified_flush`.
     pub fn verified_flush(&self) -> bool {
@@ -297,5 +322,24 @@ mod tests {
     #[test]
     fn reduce_of_nothing_is_empty() {
         assert!(reduce_sync_tokens(&[]).is_empty());
+    }
+
+    #[test]
+    fn data_round_trip() {
+        for namespace_id in CommandBufferNamespace::ALL {
+            let id = CommandBufferId::from_unsafe_value(0x0102_0304_0506_0708);
+            let mut token = SyncToken::new(*namespace_id, id, 9);
+            token.set_verify_flush();
+            let mut data = token.get_const_data();
+            let mut copy = SyncToken::default();
+            assert!(copy.set_data(&data));
+            assert_eq!(copy, token);
+            data[0] = 2;
+            assert!(!copy.set_data(&data));
+            data[0] = 0;
+            data[1] = 100;
+            assert!(!copy.set_data(&data));
+            assert_eq!(copy, token);
+        }
     }
 }

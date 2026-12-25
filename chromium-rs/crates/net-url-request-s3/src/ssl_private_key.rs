@@ -11,7 +11,7 @@
 //!
 //! The BoringSSL constants (`EVP_PKEY_*` and `SSL_SIGN_*`) are defined here
 //! with the values from BoringSSL. The BoringSSL headers are not in this
-//! source tree. The ML-DSA values are not verified and must be checked.
+//! source tree. The ML-DSA values could not be confirmed from this source tree; see the notes on each constant.
 
 use net_base_s2::net_error_list::Error;
 
@@ -21,11 +21,11 @@ pub const EVP_PKEY_RSA: i32 = 6;
 pub const EVP_PKEY_EC: i32 = 408;
 /// `EVP_PKEY_ED25519`: `NID_ED25519`.
 pub const EVP_PKEY_ED25519: i32 = 1087;
-/// `EVP_PKEY_ML_DSA_44`. The value is not verified: check it against BoringSSL.
+/// `EVP_PKEY_ML_DSA_44`. Not confirmed: the source tree does not define the NID.
 pub const EVP_PKEY_ML_DSA_44: i32 = 1455;
-/// `EVP_PKEY_ML_DSA_65`. The value is not verified: check it against BoringSSL.
+/// `EVP_PKEY_ML_DSA_65`. Not confirmed: the source tree does not define the NID.
 pub const EVP_PKEY_ML_DSA_65: i32 = 1456;
-/// `EVP_PKEY_ML_DSA_87`. The value is not verified: check it against BoringSSL.
+/// `EVP_PKEY_ML_DSA_87`. Not confirmed: the source tree does not define the NID.
 pub const EVP_PKEY_ML_DSA_87: i32 = 1457;
 
 /// `SSL_SIGN_RSA_PKCS1_SHA1`.
@@ -52,11 +52,17 @@ pub const SSL_SIGN_RSA_PSS_SHA384: u16 = 0x0805;
 pub const SSL_SIGN_RSA_PSS_SHA512: u16 = 0x0806;
 /// `SSL_SIGN_ED25519`.
 pub const SSL_SIGN_ED25519: u16 = 0x0807;
-/// `SSL_SIGN_ML_DSA_44`. The value is not verified: check it against BoringSSL.
+/// `SSL_SIGN_ML_DSA_44`. The source tree uses the name only (net/cert, net/socket) and does
+/// not define the code point. The value is the one in the IANA TLS SignatureScheme registry
+/// for draft-ietf-tls-mldsa. It is not confirmed in this tree.
 pub const SSL_SIGN_ML_DSA_44: u16 = 0x0904;
-/// `SSL_SIGN_ML_DSA_65`. The value is not verified: check it against BoringSSL.
+/// `SSL_SIGN_ML_DSA_65`. The source tree uses the name only (net/cert, net/socket) and does
+/// not define the code point. The value is the one in the IANA TLS SignatureScheme registry
+/// for draft-ietf-tls-mldsa. It is not confirmed in this tree.
 pub const SSL_SIGN_ML_DSA_65: u16 = 0x0905;
-/// `SSL_SIGN_ML_DSA_87`. The value is not verified: check it against BoringSSL.
+/// `SSL_SIGN_ML_DSA_87`. The source tree uses the name only (net/cert, net/socket) and does
+/// not define the code point. The value is the one in the IANA TLS SignatureScheme registry
+/// for draft-ietf-tls-mldsa. It is not confirmed in this tree.
 pub const SSL_SIGN_ML_DSA_87: u16 = 0x0906;
 
 /// The callback of `SSLPrivateKey::Sign`. It gets an error, and the signature.

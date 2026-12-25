@@ -32,6 +32,11 @@ impl FeatureList {
             .copied()
             .unwrap_or(feature.enabled_by_default)
     }
+    /// `FeatureList::IsFeatureOverridden`: whether the state was set, even to
+    /// the default state.
+    pub fn is_overridden(&self, feature: &Feature) -> bool {
+        self.overrides.contains_key(feature.name)
+    }
     pub fn set_param(&mut self, feature: &Feature, name: &str, value: &str) {
         self.params
             .insert((feature.name.to_owned(), name.to_owned()), value.to_owned());

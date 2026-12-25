@@ -11,29 +11,27 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted. Nobody has compared it with the C++, and
-//! many functions of `HttpNetworkSession` are missing.
+//! The functions here were compared with the C++, but this crate has not been
+//! accepted, because it is not complete. The functions still missing are listed
+//! in `PORTED.tsv`: the `ssl_client_context`, `http_stream_factory`, reporting
+//! and network error logging members, `GetSocketPool` and
+//! `CreateCommonConnectJobParams`. They need classes that no crate has yet.
 //!
 //! ## Not ported
 //!
 //! - `HttpNetworkSession::GetSocketPool` and `CreateCommonConnectJobParams`:
-//!   they return `ClientSocketPool` and `CommonConnectJobParams`, which are not
-//!   ported.
-//! - `StartResponseDrainer` and `RemoveResponseDrainer`: they own an
-//!   `HttpResponseBodyDrainer`, which is not ported.
-//! - `QuicInfoToValue`. `ParsedQuicVersionToString`, which it needs, is in
-//!   `third-party-api`, but `QuicTagToString` is not ported.
-//! - `IsQuicEnabled` through `ShouldForceQuic` are ported, but
-//!   `HttpNetworkSession` does not own the `NetworkQualityEstimator`,
-//!   `ReportingService`, `NetworkErrorLoggingService`,
-//!   `QuicCryptoClientStreamFactory`, `NetLog` or `HttpAuthHandlerFactory`
-//!   dependencies. Those are not in [`HttpNetworkSessionContext`].
+//!   they return `ClientSocketPool` and `CommonConnectJobParams`. The common
+//!   parameters point into the session's SPDY and QUIC pools and its
+//!   `SSLClientContext`, which the session reaches only through traits, so a
+//!   shared borrow of them is not available from `&self`.
+//! - `SSLClientContext`, `HttpStreamFactory`, `ReportingService` and
+//!   `NetworkErrorLoggingService` are owned by the not-ported parts. They are
+//!   not in [`HttpNetworkSessionContext`] or in the session.
+//! - `NetworkQualityEstimator`, `SocketPerformanceWatcherFactory` and
+//!   `QuicCryptoClientStreamFactory` are not held by this port.
 //! - The pools (`SpdySessionPool`, `QuicSessionPool`, `HttpStreamPool`,
 //!   `ClientSocketPoolManager`) are traits here, see
-//!   [`http_network_session::SpdySessionPoolOps`] and related traits. The
-//!   `HttpAuthCache`, `SSLClientContext`, `SSLClientSessionCache` and
-//!   `WebSocketEndpointLockManager` members are owned by the not-ported
-//!   pools, not by this crate.
+//!   [`http_network_session::SpdySessionPoolOps`] and related traits.
 //!
 //! ## Differences from the C++
 //!
@@ -47,8 +45,19 @@
 //! - `TimeFunc` is `fn() -> std::time::Instant`, because `base::TimeTicks` is
 //!   not ported.
 //! - The C++ constructor sets QUIC limits on `HttpServerProperties` through a
-//!   mutable pointer. The Rust constructor does not, because the context holds a
-//!   shared reference. The caller must set them.
+//!   mutable pointer. The session holds the properties by shared reference, so
+//!   the caller must call
+//!   [`http_network_session::apply_quic_limits_to_http_server_properties`]
+//!   before it creates the session.
+//! - The C++ `WebSocketEndpointLockManager` reads the feature that partitions
+//!   its locks. Here `HttpNetworkSession::new` gets the feature list and passes
+//!   the state of the feature on.
+//! - `HttpAuthCache`, `SSLClientSessionCache`, `WebSocketEndpointLockManager`
+//!   and the response drainers come from `net-http-s8`. The response drainers
+//!   are kept in a [`http_network_session::ResponseDrainers`] registry that the
+//!   drainers remove themselves from.
+//! - The C++ constructor takes a `TaskRunner` for the delayed unlocks of the
+//!   WebSocket locks; here it is a parameter of `HttpNetworkSession::new`.
 //! - The `GreasedHttp2Frame` type is defined here, because
 //!   `SpdySessionPool::GreasedHttp2Frame` is not ported.
 //! - Null dependencies are `Option` values; the required ones are plain
@@ -59,8 +68,7 @@
 //! This tree has no `http_network_session_unittest.cc`, so there are no
 //! unit tests to port. `http_network_session_peer.cc` is test support for
 //! HttpNetworkSession and is not ported. The tests in this crate are the
-//! port's own checks of the defaults, the HTTP/2 settings and the scheme
-//! check.
+//! port's own. They run the session with fake pools.
 //!
 //! ## Known C++ issues
 //!

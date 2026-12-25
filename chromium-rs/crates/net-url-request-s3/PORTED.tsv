@@ -15,7 +15,7 @@ net/url_request/url_request_job.h	166	URLRequestJob::SetSharedDictionaryGetter	U
 net/url_request/url_request_job.h	166	URLRequestJob::postfilter_bytes_read	URLRequestJob::postfilter_bytes_read
 net/url_request/url_request_job.cc	529	(file)	URL_REQUEST_FILTERS_SET
 net/url_request/url_request_job.cc	529	SourceStreamSetParams	URLRequestJob::notify_final_headers_received
-net/url_request/url_request_job.cc	529	TaskRunner	missing the task runner is not ported. NotifyDone is kept as a flag, run by run_posted_notify_done
+net/url_request/url_request_job.cc	529	TaskRunner	TaskRunnerForPriority
 net/url_request/url_request_job.cc	529	URLRequestJob::URLRequestJobSourceStream::URLRequestJobSourceStream	builtin struct RawReadSourceStream
 net/url_request/url_request_job.cc	529	URLRequestJob::URLRequestJobSourceStream::Read	RawReadSourceStream::read
 net/url_request/url_request_job.cc	529	URLRequestJob::URLRequestJobSourceStream::Description	RawReadSourceStream::description
@@ -57,7 +57,7 @@ net/url_request/url_request_job.cc	529	URLRequestJob::CloseConnectionOnDestructi
 net/url_request/url_request_job.cc	529	URLRequestJob::NeedsRetryWithStorageAccess	URLRequestJobHooks::needs_retry_with_storage_access
 net/url_request/url_request_job.cc	529	MaybeStripToOrigin	maybe_strip_to_origin
 net/url_request/url_request_job.cc	529	URLRequestJob::ComputeReferrerForPolicy	URLRequestJob::compute_referrer_for_policy
-net/url_request/url_request_job.cc	529	URLRequestJob::NotifyConnected	missing its argument is TransportInfo (net/base/transport_info.h), which is not ported
+net/url_request/url_request_job.cc	529	URLRequestJob::NotifyConnected	URLRequestJob::notify_connected
 net/url_request/url_request_job.cc	529	URLRequestJob::NotifyCertificateRequested	URLRequestJob::notify_certificate_requested
 net/url_request/url_request_job.cc	529	URLRequestJob::NotifyPlatformLocalNetworkAccessPermissionRequired	URLRequestJob::notify_platform_local_network_access_permission_required
 net/url_request/url_request_job.cc	529	URLRequestJob::NotifySSLCertificateError	URLRequestJob::notify_ssl_certificate_error
@@ -68,7 +68,7 @@ net/url_request/url_request_job.cc	529	URLRequestJob::ConvertResultToError	conve
 net/url_request/url_request_job.cc	529	URLRequestJob::ReadRawDataComplete	URLRequestJob::read_raw_data_complete
 net/url_request/url_request_job.cc	529	URLRequestJob::NotifyStartError	URLRequestJob::notify_start_error
 net/url_request/url_request_job.cc	529	URLRequestJob::OnDone	URLRequestJob::on_done
-net/url_request/url_request_job.cc	529	URLRequestJob::NotifyDone	URLRequestJob::notify_done
+net/url_request/url_request_job.cc	529	URLRequestJob::NotifyDone	notify_done_on_request
 net/url_request/url_request_job.cc	529	URLRequestJob::NotifyCanceled	URLRequestJob::notify_canceled
 net/url_request/url_request_job.cc	529	URLRequestJob::OnCallToDelegate	URLRequestJob::on_call_to_delegate
 net/url_request/url_request_job.cc	529	URLRequestJob::OnCallToDelegateComplete	URLRequestJob::on_call_to_delegate_complete
@@ -93,7 +93,7 @@ net/device_bound_sessions/session_store.h	56	SessionStore::RestoreSessionBinding
 net/device_bound_sessions/session_store.h	56	SessionStore::RestoreSessionAttestationKey	SessionStore::restore_session_attestation_key
 net/device_bound_sessions/session_store.cc	23	(file)	create_session_store
 net/device_bound_sessions/session_store.cc	23	SessionStore::Create	create_session_store
-net/network_error_logging/persistent_reporting_and_nel_store.h	10	(file)	missing the class has only the base classes ReportingCache::PersistentReportingStore and NetworkErrorLoggingService::PersistentNelStore, which are not ported
+net/network_error_logging/persistent_reporting_and_nel_store.h	10	(file)	PersistentReportingAndNelStore
 net/url_request/redirect_util.h	37	(file)	ResponseCode
 net/url_request/redirect_util.cc	76	(file)	c_str
 net/url_request/redirect_util.cc	76	RedirectUtil::UpdateHttpRequest	update_http_request

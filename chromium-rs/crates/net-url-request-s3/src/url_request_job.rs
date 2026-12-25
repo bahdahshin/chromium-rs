@@ -12,12 +12,18 @@
 //! The request is not ported here. `URLRequest` is the trait `URLRequest`
 //! below, with the calls that the job makes. The job holds a `Weak` to it, as
 //! the C++ job holds a `raw_ptr`. A caller must not hold a borrow of the request
-//! while it calls into the job.
+//! while it calls into the job. The job borrows the request mutably while it
+//! notifies it, so an implementation of the trait must not call back into the
+//! job, or into its own `RefCell`, from inside a notification. It has to do that
+//! after the notification returns, for example in a posted task.
 //!
 //! The bytes of a raw read reach the source stream chain through a shared
-//! `RawReadCore`, so the chain does not need the job itself.
+//! `RawReadCore`, so the chain does not need the job itself. A pending read of
+//! the chain must complete inside `read_raw_data_complete`, which is where the
+//! job looks for the result. A stream that completes at another time, without a
+//! raw read, would not notify the request.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
@@ -49,9 +55,11 @@ use net_extras_s1::referrer_policy::ReferrerPolicy;
 use net_http_s1::http_request_headers::HttpRequestHeaders;
 use net_http_s1::http_response_headers::{HttpResponseHeaders, ResponseHeadersCallback};
 use net_http_s1::source_stream_type::SourceStreamType;
+use net_http_s4::external::SequencedTaskRunner;
 use net_http_s4::http_raw_request_headers::RequestHeadersCallback;
 use net_http_s4::http_request_info::SharedDictionaryGetter;
 use net_http_s4::http_response_info::HttpResponseInfo;
+use net_http_s8::transport_info::TransportInfo;
 use net_log_s1::net_log_event_type::NetLogEventType;
 use net_socket_s1::connection_attempts::ConnectionAttempts;
 use net_ssl_s1::ssl_cert_request_info::SSLCertRequestInfo;
@@ -131,6 +139,10 @@ pub trait URLRequest {
     fn notify_platform_local_network_access_permission_required(&mut self);
     /// `NotifySSLCertificateError`.
     fn notify_ssl_certificate_error(&mut self, net_error: Error, ssl_info: &SSLInfo, fatal: bool);
+
+    /// `URLRequest::NotifyConnected(info, callback)`. The request passes the
+    /// callback to its network delegate, and returns the result.
+    fn notify_connected(&mut self, info: &TransportInfo, callback: CompletionOnceCallback) -> i32;
     /// `CanSetCookie`.
     fn can_set_cookie(
         &self,
@@ -620,6 +632,37 @@ fn maybe_strip_to_origin<U: UrlFunctions>(
     url.deprecated_get_origin_as_url(deps)
 }
 
+/// `TaskRunner(request_->priority())` of the C++ class: the task runner for a
+/// request of the given priority. The caller decides which runner, including
+/// the `kNetTaskSchedulerURLRequestJob` feature check.
+pub type TaskRunnerForPriority = Rc<dyn Fn(RequestPriority) -> Rc<dyn SequencedTaskRunner>>;
+
+/// `URLRequestJob::NotifyDone` body. It reports an error to the request, if
+/// the request failed: a read completed with -1 after the response started, or
+/// the response started with the error. The posted task of `OnDone` calls it
+/// (`URLRequestJob::NotifyDone`).
+fn notify_done_on_request(
+    request: &Weak<RefCell<dyn URLRequest>>,
+    has_handled_response: &Cell<bool>,
+) {
+    let Some(request) = request.upgrade() else {
+        return;
+    };
+    if request.borrow().failed() {
+        // The error is reported differently, depending on whether
+        // OnResponseStarted was called.
+        if has_handled_response.get() {
+            // An error is a read that completed with -1.
+            request.borrow_mut().notify_read_completed(-1);
+        } else {
+            has_handled_response.set(true);
+            // The status already has the error, so its value is not used.
+            let status = request.borrow().status();
+            request.borrow_mut().notify_response_started(status);
+        }
+    }
+}
+
 /// `net::URLRequestJob`: the state of a job, with the logic that does not
 /// change between subclasses.
 pub struct URLRequestJob {
@@ -637,8 +680,8 @@ pub struct URLRequestJob {
     source_stream: Option<Box<dyn SourceStream>>,
     /// `pending_read_buffer_`: the buffer of the `Read` in progress.
     pending_read_buffer: Option<Rc<dyn IOBuffer>>,
-    /// `has_handled_response_`.
-    has_handled_response: bool,
+    /// `has_handled_response_`. Shared with the posted `NotifyDone` task.
+    has_handled_response: Rc<Cell<bool>>,
     /// `expected_content_size_`. -1 when unknown.
     expected_content_size: i64,
     /// The result of the callback given to the chain by `Read`. The callback
@@ -647,10 +690,18 @@ pub struct URLRequestJob {
     read_result: Rc<RefCell<Option<(u64, i32)>>>,
     /// Counts the times that the weak pointers were invalidated, as the C++
     /// `weak_factory_` does. Callbacks from an older generation do nothing.
-    weak_generation: u64,
-    /// The `NotifyDone` that C++ posts to the task runner. It holds the
-    /// generation it was posted in.
-    posted_notify_done: Option<u64>,
+    weak_generation: Rc<Cell<u64>>,
+    /// `TaskRunner(request_->priority())`: the task runner for a request of a
+    /// given priority. The caller chooses it, including the feature check.
+    task_runner_for_priority: TaskRunnerForPriority,
+}
+
+impl Drop for URLRequestJob {
+    /// The weak pointer factory of the C++ class is destroyed with the job, so
+    /// a posted `NotifyDone` that is still queued does nothing.
+    fn drop(&mut self) {
+        self.invalidate_weak_ptrs();
+    }
 }
 
 impl URLRequestJob {
@@ -659,6 +710,7 @@ impl URLRequestJob {
     pub fn new(
         request: Weak<RefCell<dyn URLRequest>>,
         hooks: Rc<RefCell<dyn URLRequestJobHooks>>,
+        task_runner_for_priority: TaskRunnerForPriority,
     ) -> Self {
         let core = Rc::new(RefCell::new(RawReadCore {
             request: request.clone(),
@@ -676,11 +728,11 @@ impl URLRequestJob {
             postfilter_bytes_read: 0,
             source_stream: None,
             pending_read_buffer: None,
-            has_handled_response: false,
+            has_handled_response: Rc::new(Cell::new(false)),
             expected_content_size: -1,
             read_result: Rc::new(RefCell::new(None)),
-            weak_generation: 0,
-            posted_notify_done: None,
+            weak_generation: Rc::new(Cell::new(0)),
+            task_runner_for_priority,
         }
     }
 
@@ -709,7 +761,7 @@ impl URLRequestJob {
             return ERR_ABORTED;
         };
         self.pending_read_buffer = Some(Rc::clone(&buf));
-        let generation = self.weak_generation;
+        let generation = self.weak_generation.get();
         let slot = Rc::clone(&self.read_result);
         let callback: CompletionOnceCallback = Box::new(move |result| {
             *slot.borrow_mut() = Some((generation, result));
@@ -745,7 +797,7 @@ impl URLRequestJob {
 
     /// `has_response_started()`: the response was processed.
     pub fn has_response_started(&self) -> bool {
-        self.has_handled_response
+        self.has_handled_response.get()
     }
 
     /// `prefilter_bytes_read()`: the raw bytes read, before the filters.
@@ -756,16 +808,6 @@ impl URLRequestJob {
     /// `postfilter_bytes_read()`: the bytes read after the filters.
     pub fn postfilter_bytes_read(&self) -> i64 {
         self.postfilter_bytes_read
-    }
-
-    /// Runs the `NotifyDone` that was posted to the task runner, if it is still
-    /// valid. The owner of the job calls this later, on the same thread. A
-    /// `Kill` in between cancels it, as the weak pointer does in C++.
-    pub fn run_posted_notify_done(&mut self) {
-        if self.posted_notify_done == Some(self.weak_generation) {
-            self.posted_notify_done = None;
-            self.notify_done();
-        }
     }
 
     /// `ComputeReferrerForPolicy`. See the free function of the same name.
@@ -853,11 +895,16 @@ impl URLRequestJob {
     /// access retry, a redirect, or finishes with the final headers.
     ///
     /// `deps` supplies the URL functions and the referrer of a redirect.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the response is a redirect and also needs auth, as the C++
+    /// `CHECK` does.
     pub fn notify_headers_complete<D: RedirectInfoDeps>(&mut self, deps: &D) {
         let Some(request) = self.request.upgrade() else {
             return;
         };
-        if self.has_handled_response {
+        if self.has_handled_response.get() {
             return;
         }
         let hooks = Rc::clone(&self.hooks);
@@ -877,12 +924,8 @@ impl URLRequestJob {
         request.borrow_mut().on_headers_complete();
 
         if hooks.borrow().needs_auth() {
-            // The C++ code CHECKs that this is not a redirect. This port
-            // stops here instead of crashing.
             let redirect = hooks.borrow().is_redirect_response(&*request.borrow());
-            if redirect.is_some() {
-                return;
-            }
+            assert!(redirect.is_none(), "a redirect does not need auth");
             let auth_info = hooks.borrow_mut().get_auth_challenge_info();
             // The server may send a 401 without a challenge. Then there is none.
             if let Some(auth_info) = auth_info {
@@ -901,8 +944,8 @@ impl URLRequestJob {
 
         let redirect = hooks.borrow().is_redirect_response(&*request.borrow());
         if let Some((new_location, http_status_code, insecure_scheme_was_upgraded)) = redirect {
-            // The C++ code CHECKs that there is no auth challenge. Auth is not
-            // pending here, because the branch above returned.
+            // The C++ code CHECKs here that auth is not needed. The assertion
+            // above already covers it.
 
             // The body of a redirect is not read. The transaction must not
             // treat that as an error.
@@ -954,7 +997,7 @@ impl URLRequestJob {
         let Some(request) = self.request.upgrade() else {
             return;
         };
-        if self.has_handled_response {
+        if self.has_handled_response.get() {
             return;
         }
 
@@ -963,7 +1006,7 @@ impl URLRequestJob {
         if request.borrow().status() == ERR_IO_PENDING {
             request.borrow_mut().set_status(OK);
         }
-        self.has_handled_response = true;
+        self.has_handled_response.set(true);
 
         if request.borrow().status() == OK {
             // The C++ code DCHECKs that there is no stream yet.
@@ -1031,7 +1074,7 @@ impl URLRequestJob {
         // The job acts on that now, after the chain has returned.
         let completed = self.read_result.borrow_mut().take();
         if let Some((generation, value)) = completed {
-            if generation == self.weak_generation {
+            if generation == self.weak_generation.get() {
                 self.source_stream_read_complete(&request, false, value);
             }
         }
@@ -1045,7 +1088,7 @@ impl URLRequestJob {
             return;
         };
         // The C++ code DCHECKs that the response was not handled yet.
-        self.has_handled_response = true;
+        self.has_handled_response.set(true);
         // The response info may hold information even on an error.
         let hooks = Rc::clone(&self.hooks);
         {
@@ -1065,7 +1108,7 @@ impl URLRequestJob {
     }
 
     /// `OnDone`: marks the job as done, with `net_error`. If `notify_done`, the
-    /// `NotifyDone` is posted, and runs with `run_posted_notify_done`.
+    /// `NotifyDone` is posted to the task runner.
     fn on_done(&mut self, net_error: Error, notify_done: bool) {
         // The C++ code DCHECKs that the job is done once.
         if self.done {
@@ -1091,28 +1134,29 @@ impl URLRequestJob {
 
         if notify_done {
             // The notification is posted, so that it does not re-enter the
-            // request's delegate when the job finishes synchronously.
-            self.posted_notify_done = Some(self.weak_generation);
+            // request's delegate when the job finishes synchronously. The
+            // posted task holds the generation of the weak pointers, so a
+            // `Kill` before it runs cancels it, as the C++ weak pointer does.
+            let priority = request.borrow().priority();
+            let runner = (self.task_runner_for_priority)(priority);
+            let generation = self.weak_generation.get();
+            let live = Rc::clone(&self.weak_generation);
+            let weak_request = self.request.clone();
+            let has_handled = Rc::clone(&self.has_handled_response);
+            runner.post_task(Box::new(move || {
+                if live.get() == generation {
+                    notify_done_on_request(&weak_request, &has_handled);
+                }
+            }));
         }
     }
 
-    /// `NotifyDone`: reports an error to the request, if the request failed.
-    fn notify_done(&mut self) {
-        let Some(request) = self.request.upgrade() else {
-            return;
-        };
-        if request.borrow().failed() {
-            // The error is reported differently, depending on whether
-            // OnResponseStarted was called.
-            if self.has_handled_response {
-                // An error is a read that completed with -1.
-                request.borrow_mut().notify_read_completed(-1);
-            } else {
-                self.has_handled_response = true;
-                // The status already has the error, so its value is not used.
-                let status = request.borrow().status();
-                request.borrow_mut().notify_response_started(status);
-            }
+    /// `NotifyConnected(info, callback)`: passes the transport information to
+    /// the request, which returns the result of the delegate.
+    pub fn notify_connected(&self, info: &TransportInfo, callback: CompletionOnceCallback) -> i32 {
+        match self.request.upgrade() {
+            Some(request) => request.borrow_mut().notify_connected(info, callback),
+            None => ERR_ABORTED,
         }
     }
 
@@ -1177,6 +1221,155 @@ impl URLRequestJob {
     /// `InvalidateWeakPtrs`: the callbacks that were made before this call do
     /// nothing.
     fn invalidate_weak_ptrs(&mut self) {
-        self.weak_generation += 1;
+        self.weak_generation.set(self.weak_generation.get() + 1);
+    }
+}
+
+#[cfg(test)]
+#[path = "url_request_job_tests.rs"]
+mod job_tests;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use url_parse_s1::gurl;
+
+    /// `URLRequestJob::ComputeReferrerForPolicy` with the default URL functions.
+    fn referrer(policy: ReferrerPolicy, original: &GURL, destination: &GURL) -> GURL {
+        compute_referrer_for_policy(&Url::default(), policy, original, destination, None)
+    }
+
+    #[test]
+    fn compute_referrer_sets_same_origin_for_metrics_on_same_origin() {
+        let mut same_origin = false;
+        compute_referrer_for_policy(
+            &Url::default(),
+            ReferrerPolicy::ClearOnTransitionFromSecureToInsecure,
+            &gurl("http://google.com"),
+            &gurl("http://google.com"),
+            Some(&mut same_origin),
+        );
+        assert!(same_origin);
+    }
+
+    #[test]
+    fn compute_referrer_sets_same_origin_for_metrics_on_cross_origin() {
+        let mut same_origin = true;
+        compute_referrer_for_policy(
+            &Url::default(),
+            ReferrerPolicy::ClearOnTransitionFromSecureToInsecure,
+            &gurl("http://google.com"),
+            &gurl("http://boggle.com"),
+            Some(&mut same_origin),
+        );
+        assert!(!same_origin);
+    }
+
+    #[test]
+    fn compute_referrer_accepts_null_output_for_metrics() {
+        // Shouldn't segfault: the C++ test passes nullptr.
+        compute_referrer_for_policy(
+            &Url::default(),
+            ReferrerPolicy::ClearOnTransitionFromSecureToInsecure,
+            &GURL::default(),
+            &GURL::default(),
+            None,
+        );
+    }
+
+    #[test]
+    fn compute_referrer_filesystem_destination() {
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &gurl("https://referrer.example"),
+                &gurl("filesystem:https://destination.example"),
+            ),
+            gurl("https://referrer.example")
+        );
+    }
+
+    #[test]
+    fn compute_referrer_truncates_long_referrer() {
+        let mut original_spec = String::from("https://referrer.example/");
+        original_spec.extend(std::iter::repeat_n('a', 4097 - original_spec.len()));
+        let original = gurl(&original_spec);
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &original,
+                &gurl("https://google.com")
+            ),
+            gurl("https://referrer.example/")
+        );
+    }
+
+    #[test]
+    fn compute_referrer_does_not_truncate_short_referrer() {
+        let mut original_spec = String::from("https://referrer.example/");
+        original_spec.extend(std::iter::repeat_n('a', 4096 - original_spec.len()));
+        let original = gurl(&original_spec);
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &original,
+                &gurl("https://google.com")
+            ),
+            original
+        );
+    }
+
+    #[test]
+    fn compute_referrer_does_not_truncate_even_shorter_referrer() {
+        let mut original_spec = String::from("https://referrer.example/");
+        original_spec.extend(std::iter::repeat_n('a', 4095 - original_spec.len()));
+        let original = gurl(&original_spec);
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &original,
+                &gurl("https://google.com")
+            ),
+            original
+        );
+    }
+
+    #[test]
+    fn compute_referrer_does_not_truncate_referrer_with_long_ref() {
+        // The length check comes after the ref is stripped, so a short URL with
+        // a very long ref is not stripped to an origin.
+        let long_ref = format!("https://referrer.example/path#{}", "a".repeat(5000));
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &gurl(&long_ref),
+                &gurl("https://google.com")
+            ),
+            gurl("https://referrer.example/path")
+        );
+    }
+
+    #[test]
+    fn compute_referrer_invalid_scheme_referrer() {
+        let original = gurl("about:blank");
+        assert!(!url_s2::url_util::is_referrer_scheme(Some(
+            original.scheme()
+        )));
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::NeverClear,
+                &original,
+                &gurl("https://google.com")
+            ),
+            GURL::default()
+        );
+        assert_eq!(
+            referrer(
+                ReferrerPolicy::Origin,
+                &original,
+                &gurl("https://google.com")
+            ),
+            GURL::default()
+        );
     }
 }

@@ -280,10 +280,13 @@ pub trait BackendFactory {
         callback(false);
     }
 
-    /// `SetMaxBytes(max_bytes)`. The C++ `CHECK_GE(max_bytes, 0)` is not
-    /// enforced here: the cache never passes a negative value.
+    /// `SetMaxBytes(max_bytes)`. The base class does nothing but its `CHECK`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `max_bytes` is negative (`CHECK_GE(max_bytes, 0)`).
     fn set_max_bytes(&mut self, max_bytes: i32) {
-        let _ = max_bytes;
+        assert!(max_bytes >= 0, "BackendFactory::SetMaxBytes: negative size");
     }
 }
 
@@ -371,11 +374,11 @@ pub trait NoVarySearchCache {
 /// implementation.
 pub trait NoVarySearchCacheStorageFileOperations {}
 
-/// `net::NoVarySearchCacheStorage`. It is not ported.
 /// The callback of `NoVarySearchCacheStorage::load`. It gets the loaded cache,
 /// or `None` when the load failed.
 pub type NoVarySearchLoadCallback = Box<dyn FnOnce(Option<Box<dyn NoVarySearchCache>>)>;
 
+/// `net::NoVarySearchCacheStorage`. It is not ported.
 pub trait NoVarySearchCacheStorage {
     /// `Load(file_operations, max_size, callback)`. The callback gets `None`
     /// where the C++ result has no value.
@@ -543,7 +546,12 @@ impl BackendFactory for DefaultBackend {
     }
 
     /// `DefaultBackend::SetMaxBytes`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `max_bytes` is negative (`CHECK_GE(max_bytes, 0)`).
     fn set_max_bytes(&mut self, max_bytes: i32) {
+        assert!(max_bytes >= 0, "DefaultBackend::SetMaxBytes: negative size");
         self.max_bytes = max_bytes;
     }
 }
@@ -657,17 +665,19 @@ pub fn is_split_cache_enabled(features: &FeatureList) -> bool {
         || G_ENABLE_SPLIT_CACHE.with(Cell::get)
 }
 
-/// `HttpCache::SplitCacheFeatureEnableByDefault`. The C++ `CHECK`s that the
-/// cache is not yet made are not enforced: the call does nothing if the cache
-/// is already made. `FeatureList` has no "is overridden" query, so a feature
-/// counts as overridden when its state differs from its default.
+/// `HttpCache::SplitCacheFeatureEnableByDefault`. It has no effect if the
+/// feature is overridden, to either state.
+///
+/// # Panics
+///
+/// Panics if a cache has already been made or initialized on this thread
+/// (`CHECK(!g_enable_split_cache && !g_init_cache)`).
 pub fn split_cache_feature_enable_by_default(features: &FeatureList) {
-    if G_ENABLE_SPLIT_CACHE.with(Cell::get) || G_INIT_CACHE.with(Cell::get) {
-        return;
-    }
-    let feature = &SPLIT_CACHE_BY_NETWORK_ISOLATION_KEY;
-    let overridden = features.is_enabled(feature) != feature.enabled_by_default;
-    if !overridden {
+    assert!(
+        !G_ENABLE_SPLIT_CACHE.with(Cell::get) && !G_INIT_CACHE.with(Cell::get),
+        "SplitCacheFeatureEnableByDefault: a cache was already made"
+    );
+    if !features.is_overridden(&SPLIT_CACHE_BY_NETWORK_ISOLATION_KEY) {
         G_ENABLE_SPLIT_CACHE.with(|g| g.set(true));
     }
 }
@@ -906,7 +916,7 @@ enum LogicalInvalidationMatchResult {
 }
 
 /// Work for the cache state, run under its borrow.
-pub(crate) type Event = Box<dyn FnOnce(&mut CacheState)>;
+type Event = Box<dyn FnOnce(&mut CacheState)>;
 
 /// Work that runs after the state is released: transaction callbacks and
 /// posted tasks.
@@ -917,6 +927,9 @@ pub type Notifications = VecDeque<Box<dyn FnOnce()>>;
 pub(crate) struct Shared {
     state: RefCell<CacheState>,
     inbox: RefCell<VecDeque<Event>>,
+    /// Whether the [`HttpCache`] still exists. It is false from the start of
+    /// the destructor, as after `weak_factory_.InvalidateWeakPtrs()`.
+    alive: Cell<bool>,
 }
 
 /// `base::WeakPtr<HttpCache>`: the way the disk cache, the writers and the
@@ -931,8 +944,8 @@ impl CacheHandle {
     /// Runs `event` on the cache state. The event runs now, or after the
     /// current operation if the state is busy. Nothing happens if the cache is
     /// gone.
-    pub(crate) fn run(&self, event: impl FnOnce(&mut CacheState) + 'static) {
-        let Some(shared) = self.shared.upgrade() else {
+    pub fn run(&self, event: impl FnOnce(&mut CacheState) + 'static) {
+        let Some(shared) = self.live() else {
             return;
         };
         shared.inbox.borrow_mut().push_back(Box::new(event));
@@ -941,34 +954,63 @@ impl CacheHandle {
 
     /// Whether the cache still exists (`WeakPtr::get() != nullptr`).
     pub fn is_alive(&self) -> bool {
-        self.shared.strong_count() > 0
+        self.live().is_some()
+    }
+
+    /// Calls `f` on the cache state now, then runs the callbacks that it
+    /// queued. This is how a transaction calls `cache_->OpenEntry(...)` and the
+    /// like. The result is `None` if the cache is gone, or if it is busy: a
+    /// disk cache or a transaction must not call back into the cache while the
+    /// cache calls it.
+    pub fn with<R>(&self, f: impl FnOnce(&mut CacheState) -> R) -> Option<R> {
+        let shared = self.live()?;
+        let result = {
+            let mut state = shared.state.try_borrow_mut().ok()?;
+            f(&mut state)
+        };
+        pump(&shared);
+        Some(result)
+    }
+
+    /// The shared part, while the cache exists.
+    fn live(&self) -> Option<Rc<Shared>> {
+        self.shared.upgrade().filter(|shared| shared.alive.get())
     }
 }
 
 /// Runs the queued events and the notifications. Each event runs under the
 /// state borrow. Each notification runs with no borrow held.
+///
+/// The notifications of an event run before the next event. What a
+/// notification does to the cache, with the notifications that this makes,
+/// ends before the next notification starts. So the callbacks come in the
+/// order of C++, where each one is a plain call.
 fn pump(shared: &Rc<Shared>) {
     loop {
-        let event = shared.inbox.borrow_mut().pop_front();
-        if let Some(event) = event {
+        let batch = {
             let Ok(mut state) = shared.state.try_borrow_mut() else {
-                // The outer operation runs the queue when it ends.
-                shared.inbox.borrow_mut().push_front(event);
+                // The outer operation runs the queues when it ends.
                 return;
             };
-            event(&mut state);
+            if !shared.alive.get() {
+                state.teardown();
+            }
+            std::mem::take(&mut state.notifications)
+        };
+        for notification in batch {
+            notification();
+        }
+        // The borrow of the inbox must end before the event runs.
+        let event = shared.inbox.borrow_mut().pop_front();
+        let Some(event) = event else {
+            return;
+        };
+        if !shared.alive.get() {
             continue;
         }
-        let notification = {
-            let Ok(mut state) = shared.state.try_borrow_mut() else {
-                return;
-            };
-            state.notifications.pop_front()
-        };
-        match notification {
-            Some(notification) => notification(),
-            None => return,
-        }
+        // The state was free at the start of this round, and no notification
+        // keeps it.
+        event(&mut shared.state.borrow_mut());
     }
 }
 
@@ -978,8 +1020,34 @@ fn pump(shared: &Rc<Shared>) {
 /// goes, as the C++ destructor does.
 pub struct ActiveEntry {
     cache: CacheHandle,
+    registry: Rc<RefCell<EntryRegistry>>,
     disk_entry: RefCell<Box<dyn Entry>>,
     inner: RefCell<ActiveEntryInner>,
+}
+
+/// The two maps of `HttpCache` that hold entries: `active_entries_` (key to
+/// entry) and `doomed_entries_`. The maps keep weak references. The cache and
+/// each `ActiveEntry` share the registry, so an entry removes itself from the
+/// maps when its last `Rc` is dropped, as the C++ destructor does.
+#[derive(Default)]
+pub(crate) struct EntryRegistry {
+    active: HashMap<Vec<u8>, Weak<ActiveEntry>>,
+    doomed: Vec<Weak<ActiveEntry>>,
+}
+
+impl EntryRegistry {
+    /// Removes every entry. Used when the cache is torn down.
+    fn clear(&mut self) {
+        self.active.clear();
+        self.doomed.clear();
+    }
+}
+
+/// Whether `weak` refers to the entry at `entry`. The weak pointer keeps the
+/// allocation alive, so the address is still valid after the last strong
+/// reference has gone.
+fn weak_refers_to(weak: &Weak<ActiveEntry>, entry: *const ActiveEntry) -> bool {
+    std::ptr::eq(weak.as_ptr(), entry)
 }
 
 struct ActiveEntryInner {
@@ -994,20 +1062,48 @@ struct ActiveEntryInner {
 }
 
 impl Drop for ActiveEntry {
-    /// `~ScopedEntryPtr`: the disk entry is closed. The cache's map is not
-    /// touched here, because the cache may be busy. Its weak references are
-    /// pruned when they are next read.
+    /// `~ActiveEntry`. If the cache is alive, the entry leaves the doomed set
+    /// (when doomed) or the active map (otherwise) at once. Then the disk entry
+    /// is closed.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the entry is not where the cache's invariants say it is (the
+    /// `CHECK`s of `Deactivate` and `FinalizeDoomed`), unless the thread is
+    /// already unwinding. If the registry is busy, the weak reference is left
+    /// in place, and the lookups skip it.
     fn drop(&mut self) {
+        if self.cache.is_alive() {
+            let registry = Rc::clone(&self.registry);
+            let borrowed = registry.try_borrow_mut();
+            if let Ok(mut registry) = borrowed {
+                let consistent = if self.is_doomed() {
+                    self.finalize_doomed(&mut registry)
+                } else {
+                    self.deactivate(&mut registry)
+                };
+                if !consistent && !std::thread::panicking() {
+                    panic!("HttpCache::ActiveEntry: the entry is missing from the cache's maps");
+                }
+            }
+        }
         self.disk_entry.get_mut().close();
     }
 }
 
 impl ActiveEntry {
-    /// `ActiveEntry::ActiveEntry`. The caller registers the entry with the
-    /// cache.
-    pub fn new(cache: CacheHandle, disk_entry: Box<dyn Entry>, opened_in: bool) -> Rc<Self> {
-        Rc::new(Self {
+    /// `ActiveEntry::ActiveEntry`. The entry is added to the active map under
+    /// its key, as `emplace` does: an entry that is already there is kept.
+    /// The caller passes the cache's registry.
+    pub(crate) fn new(
+        cache: CacheHandle,
+        registry: Rc<RefCell<EntryRegistry>>,
+        disk_entry: Box<dyn Entry>,
+        opened_in: bool,
+    ) -> Rc<Self> {
+        let entry = Rc::new(Self {
             cache,
+            registry,
             disk_entry: RefCell::new(disk_entry),
             inner: RefCell::new(ActiveEntryInner {
                 opened: opened_in,
@@ -1019,7 +1115,62 @@ impl ActiveEntry {
                 will_process_queued_transactions: false,
                 doomed: false,
             }),
-        })
+        });
+        let key = entry.key();
+        let mut registry = entry.registry.borrow_mut();
+        let already_live = registry
+            .active
+            .get(&key)
+            .is_some_and(|weak| weak.strong_count() > 0);
+        if !already_live {
+            registry.active.insert(key, Rc::downgrade(&entry));
+        }
+        drop(registry);
+        entry
+    }
+
+    /// `FinalizeDoomed()`: removes this doomed entry from the doomed set.
+    /// Returns false if the entry is not in the set (`CHECK_GT(removed, 0u)`
+    /// fails).
+    fn finalize_doomed(&self, registry: &mut EntryRegistry) -> bool {
+        let me: *const ActiveEntry = self;
+        let before = registry.doomed.len();
+        registry.doomed.retain(|weak| !weak_refers_to(weak, me));
+        registry.doomed.len() != before
+    }
+
+    /// `Deactivate()`: removes this entry from the active map, found by its
+    /// key. Returns false if the map does not hold this entry under the key
+    /// (the `CHECK`s fail). An entry with an empty key goes through
+    /// [`Self::slow_deactivate`].
+    fn deactivate(&self, registry: &mut EntryRegistry) -> bool {
+        let key = self.key();
+        if key.is_empty() {
+            self.slow_deactivate(registry);
+            return true;
+        }
+        let me: *const ActiveEntry = self;
+        match registry.active.get(&key) {
+            Some(weak) if weak_refers_to(weak, me) => {
+                registry.active.remove(&key);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// `SlowDeactivate()`: the key is not known, so the entry is looked for by
+    /// its address. Nothing happens if it is not in the map, as in C++.
+    fn slow_deactivate(&self, registry: &mut EntryRegistry) {
+        let me: *const ActiveEntry = self;
+        let found = registry
+            .active
+            .iter()
+            .find(|(_, weak)| weak_refers_to(weak, me))
+            .map(|(key, _)| key.clone());
+        if let Some(key) = found {
+            registry.active.remove(&key);
+        }
     }
 
     /// The cache this entry belongs to.
@@ -1264,17 +1415,24 @@ impl ActiveEntry {
         list
     }
 
-    /// `CanTransactionWriteResponseHeaders(transaction, is_partial)`. The C++
-    /// `CHECK(is_partial)` is not enforced.
+    /// `CanTransactionWriteResponseHeaders(transaction, is_partial)`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `transaction` is the current writer and it is not partial
+    /// (`CHECK(is_partial)`).
     pub fn can_transaction_write_response_headers(
         &self,
         transaction: &TransactionRef,
         is_partial: bool,
     ) -> bool {
-        let _ = is_partial;
         let inner = self.inner.borrow();
         if let Some(writers) = &inner.writers {
             if writers.has_transaction(transaction) {
+                assert!(
+                    is_partial,
+                    "CanTransactionWriteResponseHeaders: not partial"
+                );
                 return true;
             }
         }
@@ -1347,7 +1505,19 @@ enum WorkItemOperation {
 
 /// The slot that a work item fills with the active entry. It is the
 /// `scoped_refptr<ActiveEntry>*` of C++.
-type EntrySlot = Rc<RefCell<Option<Rc<ActiveEntry>>>>;
+pub type EntrySlot = Rc<RefCell<Option<Rc<ActiveEntry>>>>;
+
+/// The items that still wait after `OnIOComplete` has handled the first one,
+/// with the local variables of its loop.
+struct WaitingItems {
+    items: VecDeque<WorkItem>,
+    /// The operation that ended, `op`.
+    operation: WorkItemOperation,
+    result: Error,
+    key: Vec<u8>,
+    entry: Option<Rc<ActiveEntry>>,
+    try_restart_requests: bool,
+}
 
 /// `HttpCache::WorkItem`.
 struct WorkItem {
@@ -1490,9 +1660,8 @@ pub struct CacheState {
     mode: Mode,
     network_layer: Box<dyn NetworkLayer>,
     disk_cache: Option<BackendHandle>,
-    active_entries: HashMap<Vec<u8>, Weak<ActiveEntry>>,
+    entries: Rc<RefCell<EntryRegistry>>,
     invalidation_filters: Vec<InvalidationFilter>,
-    doomed_entries: Vec<Weak<ActiveEntry>>,
     pending_ops: HashMap<Vec<u8>, Rc<RefCell<PendingOp>>>,
     clock: Rc<dyn Clock>,
     compression_max_size_for_testing: Option<i64>,
@@ -1511,13 +1680,11 @@ pub struct CacheState {
     notifications: Notifications,
 }
 
-/// Converts a cache key or URL to a `GURL`. A key that is not UTF-8 is not a
-/// URL, so it gives an invalid `GURL`.
+/// Converts a part of a cache key to a `GURL`. A key from a damaged disk entry
+/// may not be UTF-8. Such bytes become U+FFFD, as in the C++ URL parser, so a
+/// damaged entry can still match an invalidation filter.
 fn gurl_from_bytes(bytes: &[u8]) -> GURL {
-    match std::str::from_utf8(bytes) {
-        Ok(text) => url_parse_s1::gurl(text),
-        Err(_) => url_parse_s1::gurl(""),
-    }
+    url_parse_s1::gurl(&String::from_utf8_lossy(bytes))
 }
 
 /// The entry operations that `OpenOrCreateEntry`, `OpenEntry` and `CreateEntry`
@@ -1567,13 +1734,13 @@ impl CacheState {
             mode: Mode::Normal,
             network_layer,
             disk_cache: None,
-            active_entries: HashMap::new(),
+            entries: Rc::new(RefCell::new(EntryRegistry::default())),
             invalidation_filters: Vec::new(),
-            doomed_entries: Vec::new(),
             pending_ops: HashMap::new(),
             clock,
             compression_max_size_for_testing: None,
-            keys_marked_no_store: LruSet::new(Some(usize::try_from(max_no_store).unwrap_or(0))),
+            // C++ converts a negative size to a very large `size_t`: no limit.
+            keys_marked_no_store: LruSet::new(usize::try_from(max_no_store).ok()),
             no_vary_search_cache,
             no_vary_search_cache_storage: no_vary_search_factory.create_storage(),
             file_operations,
@@ -1611,7 +1778,12 @@ impl CacheState {
             self.histograms.record("HttpCache.CreateBackendEarly", 1);
         } else {
             let handle = self.self_handle.clone();
+            let histograms = self.histograms.clone();
             factory.has_existing_file_to_load(Box::new(move |has_file| {
+                if !handle.is_alive() {
+                    histograms.record("HttpCache.CreateBackendEarly", 0);
+                    return;
+                }
                 handle.run(move |st| {
                     let mut create_backend = false;
                     if has_file {
@@ -1630,8 +1802,7 @@ impl CacheState {
     /// The `HttpCache` destructor: drops the entries, the backend and the
     /// pending operations. Callbacks that come later find the cache gone.
     fn teardown(&mut self) {
-        self.active_entries.clear();
-        self.doomed_entries.clear();
+        self.entries.borrow_mut().clear();
         self.disk_cache = None;
         for op in self.pending_ops.values() {
             let mut op = op.borrow_mut();
@@ -1661,10 +1832,11 @@ impl CacheState {
     /// `HttpCache::GetActiveEntry`'s lookup, without the invalidation check. It
     /// removes a dead weak entry, which the C++ destructor would have removed.
     pub fn live_active_entry(&mut self, key: &[u8]) -> Option<Rc<ActiveEntry>> {
-        match self.active_entries.get(key).and_then(Weak::upgrade) {
+        let mut registry = self.entries.borrow_mut();
+        match registry.active.get(key).and_then(Weak::upgrade) {
             Some(entry) => Some(entry),
             None => {
-                self.active_entries.remove(key);
+                registry.active.remove(key);
                 None
             }
         }
@@ -1696,14 +1868,13 @@ impl CacheState {
             disk_entry.doom();
             return Err(disk_entry);
         }
-        let entry = ActiveEntry::new(self.self_handle.clone(), disk_entry, opened);
-        // `ActiveEntry`'s constructor adds it to `active_entries_`, unless the
-        // key is already there with a live entry.
-        let key = entry.key();
-        if self.live_active_entry(&key).is_none() {
-            self.active_entries.insert(key, Rc::downgrade(&entry));
-        }
-        Ok(entry)
+        // The constructor adds the entry to the active map.
+        Ok(ActiveEntry::new(
+            self.self_handle.clone(),
+            Rc::clone(&self.entries),
+            disk_entry,
+            opened,
+        ))
     }
 
     /// `GetPendingOp(key)`.
@@ -1725,10 +1896,18 @@ impl CacheState {
     }
 
     /// `DeletePendingOp(pending_op)`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the key is not empty and the pending op is not in the map
+    /// (`CHECK_GT(removed, 0u)`).
     fn delete_pending_op(&mut self, pending_op: &Rc<RefCell<PendingOp>>) {
         let key = pending_op.borrow().key.clone();
         if !key.is_empty() {
-            self.pending_ops.remove(&key);
+            assert!(
+                self.pending_ops.remove(&key).is_some(),
+                "DeletePendingOp: the pending op is not in the map"
+            );
         } else {
             let found = self
                 .pending_ops
@@ -1826,6 +2005,9 @@ impl CacheState {
 
     /// `CreateBackend(callback)`. The callback may be `None`.
     pub fn create_backend(&mut self, callback: Option<CompletionOnceCallback>) -> Error {
+        if self.backend_factory.is_none() {
+            return ERR_FAILED;
+        }
         let callback_is_null = callback.is_none();
         let item = WorkItem::for_callback(WorkItemOperation::CreateBackend, None, callback);
         let pending_op = self.get_pending_op(&[]);
@@ -1911,8 +2093,11 @@ impl CacheState {
     /// the doomed set. Otherwise the doom waits for the disk cache.
     pub fn doom_entry(&mut self, key: &[u8], transaction: Option<TransactionRef>) -> Error {
         if let Some(entry) = self.live_active_entry(key) {
-            self.active_entries.remove(key);
-            self.doomed_entries.push(Rc::downgrade(&entry));
+            {
+                let mut registry = self.entries.borrow_mut();
+                registry.active.remove(key);
+                registry.doomed.push(Rc::downgrade(&entry));
+            }
             entry.doom();
             return OK;
         }
@@ -2144,8 +2329,12 @@ impl CacheState {
                 return;
             }
         }
-        // `CHECK_GT(removed, 0u)` is not enforced.
-        entry.remove_reader(transaction);
+        // `CHECK_GT(removed, 0u)`: the transaction must be a reader.
+        let removed = entry.remove_reader(transaction);
+        assert!(
+            removed > 0,
+            "DoneWithEntry: the transaction is not a reader"
+        );
         self.process_queued_transactions(entry);
     }
 
@@ -2233,7 +2422,16 @@ impl CacheState {
     }
 
     /// `ProcessAddToEntryQueue(entry)`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the add-to-entry queue is empty (`CHECK(!add_to_entry_queue()
+    /// .empty())`).
     fn process_add_to_entry_queue_for(&mut self, entry: Rc<ActiveEntry>) {
+        assert!(
+            !entry.add_to_entry_queue_is_empty(),
+            "ProcessAddToEntryQueue: the queue is empty"
+        );
         if self.delay_add_transaction_to_entry_for_test {
             let priority = entry.highest_priority();
             let handle = self.self_handle.clone();
@@ -2380,12 +2578,12 @@ impl CacheState {
         if found {
             return;
         }
-        let doomed: Vec<Rc<ActiveEntry>> = self
-            .doomed_entries
-            .iter()
-            .filter_map(Weak::upgrade)
-            .collect();
-        self.doomed_entries.retain(|entry| entry.strong_count() > 0);
+        let doomed: Vec<Rc<ActiveEntry>> = {
+            let mut registry = self.entries.borrow_mut();
+            let doomed = registry.doomed.iter().filter_map(Weak::upgrade).collect();
+            registry.doomed.retain(|entry| entry.strong_count() > 0);
+            doomed
+        };
         for entry in doomed {
             if entry.remove_pending_transaction(transaction) {
                 break;
@@ -2523,54 +2721,93 @@ impl CacheState {
         let pending_items = std::mem::take(&mut pending_op.borrow_mut().pending_queue);
         self.delete_pending_op(pending_op);
         item.notify_transaction(result, entry.clone(), &mut self.notifications);
-        for item in pending_items {
-            if item.operation == WorkItemOperation::DoomEntry {
-                try_restart_requests = true;
-            } else if result == OK {
-                entry = self.get_active_entry(&key);
-                if entry.is_none() {
-                    try_restart_requests = true;
+        if pending_items.is_empty() {
+            return;
+        }
+        let mut waiting = WaitingItems {
+            items: pending_items,
+            operation,
+            result,
+            key,
+            entry,
+            try_restart_requests,
+        };
+        // Each callback runs before the next item is looked at, because it may
+        // doom the entry.
+        let handle = self.self_handle.clone();
+        self.notifications.push_back(Box::new(move || {
+            while let Some(item) = waiting.items.pop_front() {
+                let waiting = &mut waiting;
+                if handle
+                    .with(|st| st.notify_waiting_item(item, waiting))
+                    .is_none()
+                {
+                    return;
                 }
             }
-            if try_restart_requests {
-                item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
-                continue;
+        }));
+    }
+
+    /// One round of the loop at the end of `OnIOComplete`.
+    fn notify_waiting_item(&mut self, item: WorkItem, waiting: &mut WaitingItems) {
+        if item.operation == WorkItemOperation::DoomEntry {
+            waiting.try_restart_requests = true;
+        } else if waiting.result == OK {
+            waiting.entry = self.get_active_entry(&waiting.key);
+            if waiting.entry.is_none() {
+                waiting.try_restart_requests = true;
             }
-            match item.operation {
-                WorkItemOperation::CreateEntry => {
-                    if result == OK {
-                        item.notify_transaction(
-                            ERR_CACHE_CREATE_FAILURE,
-                            None,
-                            &mut self.notifications,
-                        );
-                    } else if operation != WorkItemOperation::CreateEntry
-                        && operation != WorkItemOperation::OpenOrCreateEntry
-                    {
-                        item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
-                        try_restart_requests = true;
-                    } else {
-                        item.notify_transaction(result, entry.clone(), &mut self.notifications);
-                    }
+        }
+        if waiting.try_restart_requests {
+            item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
+            return;
+        }
+        match item.operation {
+            WorkItemOperation::CreateEntry => {
+                if waiting.result == OK {
+                    item.notify_transaction(
+                        ERR_CACHE_CREATE_FAILURE,
+                        None,
+                        &mut self.notifications,
+                    );
+                } else if waiting.operation != WorkItemOperation::CreateEntry
+                    && waiting.operation != WorkItemOperation::OpenOrCreateEntry
+                {
+                    item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
+                    waiting.try_restart_requests = true;
+                } else {
+                    item.notify_transaction(
+                        waiting.result,
+                        waiting.entry.clone(),
+                        &mut self.notifications,
+                    );
                 }
-                WorkItemOperation::OpenOrCreateEntry => {
-                    if (operation == WorkItemOperation::OpenEntry
-                        || operation == WorkItemOperation::CreateEntry)
-                        && result != OK
-                    {
-                        item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
-                        try_restart_requests = true;
-                    } else {
-                        item.notify_transaction(result, entry.clone(), &mut self.notifications);
-                    }
+            }
+            WorkItemOperation::OpenOrCreateEntry => {
+                if (waiting.operation == WorkItemOperation::OpenEntry
+                    || waiting.operation == WorkItemOperation::CreateEntry)
+                    && waiting.result != OK
+                {
+                    item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
+                    waiting.try_restart_requests = true;
+                } else {
+                    item.notify_transaction(
+                        waiting.result,
+                        waiting.entry.clone(),
+                        &mut self.notifications,
+                    );
                 }
-                _ => {
-                    if operation == WorkItemOperation::CreateEntry && result != OK {
-                        item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
-                        try_restart_requests = true;
-                    } else {
-                        item.notify_transaction(result, entry.clone(), &mut self.notifications);
-                    }
+            }
+            _ => {
+                if waiting.operation == WorkItemOperation::CreateEntry && waiting.result != OK {
+                    item.notify_transaction(ERR_CACHE_RACE, None, &mut self.notifications);
+                    waiting.try_restart_requests = true;
+                } else {
+                    item.notify_transaction(
+                        waiting.result,
+                        waiting.entry.clone(),
+                        &mut self.notifications,
+                    );
                 }
             }
         }
@@ -2723,10 +2960,16 @@ impl CacheState {
     }
 
     /// `AddInvalidationFilter(filter)`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the filter's begin time is after its end time
+    /// (`CHECK_LE(filter.begin_time, filter.end_time)`).
     pub fn add_invalidation_filter(&mut self, filter: InvalidationFilter) {
-        if filter.begin_time > filter.end_time {
-            return;
-        }
+        assert!(
+            filter.begin_time <= filter.end_time,
+            "AddInvalidationFilter: begin after end"
+        );
         self.histograms.record(
             "Net.HttpCache.LogicalInvalidation.ActiveFilterCountOnAddition",
             self.invalidation_filters.len() as i64,
@@ -2757,17 +3000,20 @@ impl CacheState {
             return;
         };
         let mut keys_to_doom: Vec<Vec<u8>> = Vec::new();
-        for (key, weak) in self.active_entries.iter() {
-            let Some(entry) = weak.upgrade() else {
-                continue;
-            };
-            let last_used = entry.with_disk_entry(|disk| disk.get_last_used());
-            if last_used < added.begin_time || last_used >= added.end_time {
-                continue;
-            }
-            let url = gurl_from_bytes(get_resource_url_from_http_cache_key(key));
-            if url.is_valid() && added.matches(&url, last_used, &*self.registry) {
-                keys_to_doom.push(key.clone());
+        {
+            let registry = self.entries.borrow();
+            for (key, weak) in registry.active.iter() {
+                let Some(entry) = weak.upgrade() else {
+                    continue;
+                };
+                let last_used = entry.with_disk_entry(|disk| disk.get_last_used());
+                if last_used < added.begin_time || last_used >= added.end_time {
+                    continue;
+                }
+                let url = gurl_from_bytes(get_resource_url_from_http_cache_key(key));
+                if url.is_valid() && added.matches(&url, last_used, &*self.registry) {
+                    keys_to_doom.push(key.clone());
+                }
             }
         }
         for key in keys_to_doom {
@@ -2941,6 +3187,7 @@ impl HttpCache {
             Shared {
                 state: RefCell::new(CacheState::new(handle, deps, net_log)),
                 inbox: RefCell::new(VecDeque::new()),
+                alive: Cell::new(true),
             }
         });
         let cache = Self { shared };
@@ -3190,11 +3437,18 @@ impl HttpCache {
 impl Drop for HttpCache {
     /// `~HttpCache`.
     fn drop(&mut self) {
+        self.shared.alive.set(false);
+        // If the cache is busy, the outer `pump` tears it down when the
+        // operation ends.
         if let Ok(mut state) = self.shared.state.try_borrow_mut() {
             state.teardown();
         }
     }
 }
+
+#[cfg(test)]
+#[path = "http_cache_unittest.rs"]
+mod http_cache_unittest;
 
 #[cfg(test)]
 mod tests {
@@ -3203,10 +3457,12 @@ mod tests {
     use net_base_s1::registry_controlled_domain::SuffixMatch;
     use net_base_s2::net_error_list::ERR_FAILED as TEST_ERR_FAILED;
     use net_base_s4::cache_type::CacheType as TestCacheType;
+    use net_base_s4::io_buffer::IOBuffer;
     use net_http_s4::disk_cache::BackendResult as TestBackendResult;
+    use net_http_s4::disk_cache::{RangeResult, RangeResultCallback};
 
     /// A suffix list with no rules, so every domain is its own host.
-    struct NoSuffixes;
+    pub(super) struct NoSuffixes;
 
     impl SuffixSet for NoSuffixes {
         fn lookup_suffix_in_reversed_set<'h>(
@@ -3442,7 +3698,7 @@ mod tests {
         }
     }
 
-    fn test_deps(factory: Box<dyn BackendFactory>) -> HttpCacheDeps {
+    pub(super) fn test_deps(factory: Box<dyn BackendFactory>) -> HttpCacheDeps {
         HttpCacheDeps {
             network_layer: Box::new(FakeNetworkLayer),
             backend_factory: Some(factory),
@@ -3655,6 +3911,315 @@ mod tests {
         assert_eq!(cache.get_invalidation_filter_count_for_testing(), 1);
         cache.remove_invalidation_filter(&filter);
         assert_eq!(cache.get_invalidation_filter_count_for_testing(), 0);
+    }
+
+    /// A disk entry that records its doom and close, for the drop tests.
+    struct FakeDiskEntry {
+        key: Vec<u8>,
+        doomed: Rc<Cell<bool>>,
+        closed: Rc<Cell<bool>>,
+    }
+
+    impl Entry for FakeDiskEntry {
+        fn doom(&mut self) {
+            self.doomed.set(true);
+        }
+
+        fn close(&mut self) {
+            self.closed.set(true);
+        }
+
+        fn get_key(&self) -> Vec<u8> {
+            self.key.clone()
+        }
+
+        fn get_last_used(&self) -> Time {
+            Time::default()
+        }
+
+        fn get_data_size(&self, _index: i32) -> i64 {
+            0
+        }
+
+        fn read_data(
+            &mut self,
+            _index: i32,
+            _offset: i64,
+            _buf: Rc<dyn IOBuffer>,
+            _buf_len: i32,
+            _callback: CompletionOnceCallback,
+        ) -> i32 {
+            ERR_FAILED
+        }
+
+        fn write_data(
+            &mut self,
+            _index: i32,
+            _offset: i64,
+            _buf: Rc<dyn IOBuffer>,
+            _buf_len: i32,
+            _callback: CompletionOnceCallback,
+            _truncate: bool,
+        ) -> i32 {
+            ERR_FAILED
+        }
+
+        fn read_sparse_data(
+            &mut self,
+            _offset: i64,
+            _buf: Rc<dyn IOBuffer>,
+            _buf_len: i32,
+            _callback: CompletionOnceCallback,
+        ) -> i32 {
+            ERR_FAILED
+        }
+
+        fn write_sparse_data(
+            &mut self,
+            _offset: i64,
+            _buf: Rc<dyn IOBuffer>,
+            _buf_len: i32,
+            _callback: CompletionOnceCallback,
+        ) -> i32 {
+            ERR_FAILED
+        }
+
+        fn get_available_range(
+            &mut self,
+            _offset: i64,
+            _len: i32,
+            _callback: RangeResultCallback,
+        ) -> RangeResult {
+            RangeResult::default()
+        }
+
+        fn could_be_sparse(&self) -> bool {
+            false
+        }
+
+        fn cancel_sparse_io(&mut self) {}
+
+        fn ready_for_sparse_io(&mut self, _callback: CompletionOnceCallback) -> Error {
+            ERR_FAILED
+        }
+
+        fn set_last_used_time_for_test(&mut self, _time: Time) {}
+    }
+
+    struct DiskFlags {
+        doomed: Rc<Cell<bool>>,
+        closed: Rc<Cell<bool>>,
+    }
+
+    /// Activates a fake entry under `key`, as `ActivateEntry` does.
+    fn activate_fake(cache: &HttpCache, key: &[u8]) -> (Rc<ActiveEntry>, DiskFlags) {
+        let flags = DiskFlags {
+            doomed: Rc::new(Cell::new(false)),
+            closed: Rc::new(Cell::new(false)),
+        };
+        let disk = FakeDiskEntry {
+            key: key.to_vec(),
+            doomed: flags.doomed.clone(),
+            closed: flags.closed.clone(),
+        };
+        let entry = cache
+            .with(|state| state.activate_entry(Box::new(disk), false))
+            .ok()
+            .expect("the fake entry is not invalidated");
+        (entry, flags)
+    }
+
+    fn active_count(cache: &HttpCache) -> usize {
+        cache.with(|state| state.entries.borrow().active.len())
+    }
+
+    fn doomed_count(cache: &HttpCache) -> usize {
+        cache.with(|state| state.entries.borrow().doomed.len())
+    }
+
+    #[test]
+    fn dropping_last_reference_removes_active_entry_at_once() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, flags) = activate_fake(&cache, b"key-a");
+        assert!(cache.with(|state| state.has_active_entry(b"key-a")));
+        assert_eq!(active_count(&cache), 1);
+
+        drop(entry);
+
+        assert!(!cache.with(|state| state.has_active_entry(b"key-a")));
+        assert_eq!(active_count(&cache), 0);
+        assert!(flags.closed.get());
+        assert!(!flags.doomed.get());
+    }
+
+    #[test]
+    fn entry_stays_active_while_another_reference_is_held() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, flags) = activate_fake(&cache, b"key-b");
+        let second = entry.clone();
+
+        drop(entry);
+        assert_eq!(active_count(&cache), 1);
+        assert!(!flags.closed.get());
+
+        drop(second);
+        assert_eq!(active_count(&cache), 0);
+        assert!(flags.closed.get());
+    }
+
+    #[test]
+    fn doomed_entry_leaves_the_doomed_set_when_dropped() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, flags) = activate_fake(&cache, b"key-c");
+
+        let rv = cache.with(|state| state.doom_entry(b"key-c", None));
+        assert_eq!(rv, OK);
+        assert!(flags.doomed.get());
+        assert_eq!(active_count(&cache), 0);
+        assert_eq!(doomed_count(&cache), 1);
+
+        drop(entry);
+
+        assert_eq!(doomed_count(&cache), 0);
+        assert_eq!(active_count(&cache), 0);
+        assert!(flags.closed.get());
+    }
+
+    #[test]
+    fn entry_with_empty_key_is_found_by_address() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, flags) = activate_fake(&cache, b"");
+        assert_eq!(active_count(&cache), 1);
+
+        drop(entry);
+
+        assert_eq!(active_count(&cache), 0);
+        assert!(flags.closed.get());
+    }
+
+    #[test]
+    fn drop_while_registry_is_busy_leaves_a_dead_weak_that_lookups_skip() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, flags) = activate_fake(&cache, b"key-d");
+        let registry = cache.with(|state| state.entries.clone());
+
+        let busy = registry.borrow_mut();
+        drop(entry);
+        // The drop could not reach the maps, so the dead weak pointer stays.
+        assert!(flags.closed.get());
+        assert_eq!(busy.active.len(), 1);
+        drop(busy);
+
+        assert!(!cache.with(|state| state.has_active_entry(b"key-d")));
+        assert_eq!(active_count(&cache), 0);
+    }
+
+    #[test]
+    fn dead_weak_entries_are_pruned_by_the_lookup() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (entry, _flags) = activate_fake(&cache, b"key-e");
+        let weak = Rc::downgrade(&entry);
+        drop(entry);
+        cache.with(|state| {
+            state
+                .entries
+                .borrow_mut()
+                .active
+                .insert(b"key-e".to_vec(), weak);
+        });
+        assert_eq!(active_count(&cache), 1);
+
+        assert!(!cache.with(|state| state.has_active_entry(b"key-e")));
+        assert_eq!(active_count(&cache), 0);
+    }
+
+    #[test]
+    fn teardown_clears_both_maps() {
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let (live, _live_flags) = activate_fake(&cache, b"key-f");
+        let (doomed, _doomed_flags) = activate_fake(&cache, b"key-g");
+        cache.with(|state| state.doom_entry(b"key-g", None));
+        assert_eq!(active_count(&cache), 1);
+        assert_eq!(doomed_count(&cache), 1);
+
+        cache.with(|state| state.teardown());
+
+        assert_eq!(active_count(&cache), 0);
+        assert_eq!(doomed_count(&cache), 0);
+        // The entries outlive the cache only after it is gone, so their drop
+        // does not look for themselves in the cleared maps.
+        drop(cache);
+        drop(live);
+        drop(doomed);
+    }
+
+    #[test]
+    fn create_then_destroy() {
+        // HttpCacheTest::CreateThenDestroy
+        let cache = HttpCache::new(test_deps(Box::new(TestBackendFactory {
+            pending: false,
+            stored: Rc::new(RefCell::new(None)),
+        })));
+        let transaction = cache.create_transaction(RequestPriority::Medium);
+        assert_eq!(transaction.id(), 1);
+        drop(transaction);
+        drop(cache);
+    }
+
+    #[test]
+    fn split_cache_enabled_by_default() {
+        // HttpCacheTest::SplitCacheEnabledByDefault. The feature is disabled by
+        // default and nothing overrides it, so the default turns it on.
+        clear_globals_for_testing();
+        let features = FeatureList::default();
+        split_cache_feature_enable_by_default(&features);
+        assert!(is_split_cache_enabled(&features));
+        clear_globals_for_testing();
+    }
+
+    #[test]
+    fn split_cache_enabled_by_default_but_overridden() {
+        // HttpCacheTest::SplitCacheEnabledByDefaultButOverridden
+        clear_globals_for_testing();
+        let mut features = FeatureList::default();
+        features.set_enabled(&SPLIT_CACHE_BY_NETWORK_ISOLATION_KEY, false);
+        // Enabling it here should have no effect as it is already overridden.
+        split_cache_feature_enable_by_default(&features);
+        assert!(!is_split_cache_enabled(&features));
+        clear_globals_for_testing();
+    }
+
+    #[test]
+    fn split_cache_default_enable_panics_when_a_cache_is_made() {
+        // `CHECK(!g_enable_split_cache && !g_init_cache)`.
+        clear_globals_for_testing();
+        G_INIT_CACHE.with(|g| g.set(true));
+        let result = std::panic::catch_unwind(|| {
+            split_cache_feature_enable_by_default(&FeatureList::default());
+        });
+        clear_globals_for_testing();
+        assert!(result.is_err());
     }
 
     #[test]

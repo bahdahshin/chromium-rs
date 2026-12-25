@@ -26,8 +26,8 @@
 //!   is passed to [`HttpServerProperties::new`].
 //! - `quic::QuicBandwidth` is not ported. [`QuicBandwidth`] is a small stand-in.
 //! - The `DLOG` messages are not written.
-//! - `ALTERNATE_PROTOCOL_USAGE_MAPPING_MISSING` is the value 3 of the
-//!   `AlternateProtocolUsage` enum, which is in `net-http-s4`.
+//! - `Net.AlternateProtocolUsage` is recorded with
+//!   [`AlternateProtocolUsage::MappingMissing`] from `net-http-s4`.
 
 use std::collections::BTreeMap;
 
@@ -42,6 +42,7 @@ use net_base_s3::features::{
 };
 use net_base_s4::network_anonymization_key::NetworkAnonymizationKey;
 use net_base_s5::privacy_mode::PrivacyMode;
+use net_http_s4::alternate_protocol_usage::AlternateProtocolUsage;
 use net_ssl_s1::next_proto::NextProto;
 use net_ssl_s1::ssl_config::SSLConfig;
 use third_party_api::icu::Idna;
@@ -52,7 +53,7 @@ use url_s3::scheme_host_port::SchemeHostPort;
 use crate::alternative_service::{
     histogram_alternate_protocol_usage, is_valid_alternative_service_destination,
     is_valid_alternative_service_origin, AlternativeService, AlternativeServiceInfo,
-    AlternativeServiceInfoVector, LocalExplode, PortRestrictions,
+    AlternativeServiceInfoVector, LocalExplode,
 };
 use crate::broken_alternative_services::{
     BrokenAlternativeService, BrokenAlternativeServiceList, BrokenAlternativeServices, Delegate,
@@ -70,8 +71,6 @@ pub const MAX_SERVER_INFO_ENTRIES: usize = 500;
 pub const MAX_SERVERS_REQUIRING_HTTP11_ENTRIES: usize = 100;
 /// `kUpdatePrefsDelay`.
 const UPDATE_PREFS_DELAY: TimeDelta = TimeDelta::from_secs(60);
-/// `ALTERNATE_PROTOCOL_USAGE_MAPPING_MISSING` of `AlternateProtocolUsage`.
-const ALTERNATE_PROTOCOL_USAGE_MAPPING_MISSING: i64 = 3;
 
 /// The canonical suffixes of the `ServerInfo` canonical maps, in order.
 const CANONICAL_SUFFIXES: [&str; 5] = [
@@ -231,6 +230,20 @@ impl Default for ServerInfoMap {
     }
 }
 
+impl std::ops::Deref for ServerInfoMap {
+    type Target = LruCache<ServerInfoMapKey, ServerInfo>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+impl std::ops::DerefMut for ServerInfoMap {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.0
+    }
+}
+
 impl ServerInfoMap {
     /// `ServerInfoMap()`.
     pub fn new() -> Self {
@@ -291,9 +304,31 @@ impl QuicServerInfoMapKey {
 /// `HttpServerProperties::QuicServerInfoMap`.
 pub type QuicServerInfoMap = LruCache<QuicServerInfoMapKey, String>;
 
-/// `HttpServerProperties::WildcardAlternativeServiceKey`: a host suffix and a
-/// port. Ordered by the suffix, then the port.
-pub type WildcardAlternativeServiceKey = (String, u16);
+/// `HttpServerProperties::WildcardAlternativeServiceKeyRef`: a borrowed host
+/// suffix and a port. Ordered by the suffix, then the port.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub struct WildcardAlternativeServiceKeyRef<'a> {
+    pub host_suffix: &'a str,
+    pub port: u16,
+}
+
+/// `HttpServerProperties::WildcardAlternativeServiceKey`: an owned host suffix
+/// and a port. Ordered by the suffix, then the port.
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub struct WildcardAlternativeServiceKey {
+    pub host_suffix: String,
+    pub port: u16,
+}
+
+impl WildcardAlternativeServiceKey {
+    /// `AsRef()`: the borrowed form of this key.
+    pub fn as_ref(&self) -> WildcardAlternativeServiceKeyRef<'_> {
+        WildcardAlternativeServiceKeyRef {
+            host_suffix: &self.host_suffix,
+            port: self.port,
+        }
+    }
+}
 
 /// `NormalizeSchemeHostPort`: `wss` becomes `https` and `ws` becomes `http`.
 fn normalize_scheme_host_port(
@@ -340,7 +375,8 @@ fn split_comma_separated(text: &str) -> Vec<&str> {
 /// `net::HttpServerProperties`.
 pub struct HttpServerProperties {
     idna: Box<dyn Idna>,
-    ports: Box<dyn PortRestrictions>,
+    /// The features, read by the port checks and the broken services.
+    features: FeatureList,
     histograms: Histograms,
     use_network_anonymization_key: bool,
     is_initialized: bool,
@@ -369,12 +405,11 @@ impl HttpServerProperties {
     ///
     /// The manager loads and writes the prefs; the C++ builds it from the pref
     /// delegate. Without a manager, the properties are initialized at once.
-    /// `ports` are the checks of `net/base/port_util`, `histograms` receives
-    /// `Net.AlternateProtocolUsage`, and `default_supported_quic_versions` is
+    /// The port checks of `net/base/port_util` read `features`, and `histograms`
+    /// receives `Net.RestrictedPorts` and `Net.AlternateProtocolUsage`, and `default_supported_quic_versions` is
     /// the value of `DefaultSupportedQuicVersions()`.
     pub fn new(
         idna: Box<dyn Idna>,
-        ports: Box<dyn PortRestrictions>,
         histograms: Histograms,
         features: &FeatureList,
         properties_manager: Option<Box<dyn HttpServerPropertiesManager>>,
@@ -385,7 +420,7 @@ impl HttpServerProperties {
         let is_initialized = properties_manager.is_none();
         let mut this = Self {
             idna,
-            ports,
+            features: features.clone(),
             histograms,
             use_network_anonymization_key,
             is_initialized,
@@ -450,9 +485,7 @@ impl HttpServerProperties {
         if server.host().is_empty() {
             return false;
         }
-        if (server.scheme() == b"http" || server.scheme() == b"https")
-            && self.get_supports_spdy(server, network_anonymization_key)
-        {
+        if is_http_or_https(server) && self.get_supports_spdy(server, network_anonymization_key) {
             return true;
         }
         self.get_alternative_service_infos(now, server, network_anonymization_key)
@@ -460,12 +493,18 @@ impl HttpServerProperties {
             .any(|info| info.protocol() == NextProto::ProtoQUIC)
     }
 
-    /// `GetSupportsSpdy`. The C++ CHECKs that the scheme is http or https.
+    /// `GetSupportsSpdy`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the scheme is not http or https, as the C++ `CHECK` does.
+    /// This includes an invalid `server`, whose scheme is empty.
     pub fn get_supports_spdy(
         &mut self,
         server: &SchemeHostPort,
         network_anonymization_key: &NetworkAnonymizationKey,
     ) -> bool {
+        assert!(is_http_or_https(server), "GetSupportsSpdy: wrong scheme");
         if server.host().is_empty() {
             return false;
         }
@@ -477,6 +516,10 @@ impl HttpServerProperties {
     }
 
     /// `SetSupportsSpdy`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the scheme is not http or https, as the C++ `CHECK` does.
     pub fn set_supports_spdy(
         &mut self,
         now_ticks: TimeTicks,
@@ -484,6 +527,7 @@ impl HttpServerProperties {
         network_anonymization_key: &NetworkAnonymizationKey,
         supports_spdy: bool,
     ) {
+        assert!(is_http_or_https(server), "SetSupportsSpdy: wrong scheme");
         if server.host().is_empty() {
             return;
         }
@@ -687,7 +731,10 @@ impl HttpServerProperties {
                 .insert(quic_server, alternative_service);
             return;
         }
-        let key = (canon_host.to_string(), port as u16);
+        let key = WildcardAlternativeServiceKey {
+            host_suffix: canon_host.to_string(),
+            port: port as u16,
+        };
         self.wildcard_known_alternative_service_map
             .insert(key, alternative_service);
     }
@@ -1035,6 +1082,45 @@ impl HttpServerProperties {
         UPDATE_PREFS_DELAY
     }
 
+    /// The time at which the expiration timer of the broken alternative
+    /// services fires, if it is running. The owner must call
+    /// [`Self::fire_broken_alternative_services_timer`] at that time.
+    pub fn broken_alternative_services_expiration_timer_due(&self) -> Option<TimeTicks> {
+        self.broken_alternative_services.expiration_timer_due()
+    }
+
+    /// Test hook of `HttpServerPropertiesPeer::AddBrokenAlternativeServiceWithExpirationTime`.
+    pub fn add_broken_alternative_service_with_expiration_time_for_testing(
+        &mut self,
+        alternative_service: &AlternativeService,
+        when: TimeTicks,
+        network_anonymization_key: &NetworkAnonymizationKey,
+    ) {
+        let broken = BrokenAlternativeService::new(
+            alternative_service.clone(),
+            network_anonymization_key.clone(),
+            true,
+        );
+        self.broken_alternative_services
+            .add_broken_alternative_service_with_expiration_time_for_testing(&broken, when);
+    }
+
+    /// Fires the expiration timer of the broken alternative services at
+    /// `now_ticks`, as the timer task does in C++. The owner calls it at the
+    /// time that [`Self::broken_alternative_services_expiration_timer_due`]
+    /// gives, because this crate has no timers.
+    pub fn fire_broken_alternative_services_timer(&mut self, now_ticks: TimeTicks) {
+        let mut expired = ExpiredCollector::default();
+        self.broken_alternative_services
+            .on_expiration_timer_fired(now_ticks, &mut expired);
+        for (alternative_service, network_anonymization_key) in expired.0 {
+            self.on_expire_broken_alternative_service(
+                &alternative_service,
+                &network_anonymization_key,
+            );
+        }
+    }
+
     /// The time when the prefs write timer fires, if it is running.
     pub fn prefs_update_due(&self) -> Option<TimeTicks> {
         self.prefs_update_due
@@ -1292,7 +1378,12 @@ impl HttpServerProperties {
         network_anonymization_key: &NetworkAnonymizationKey,
         alternative_service_info_vector: &AlternativeServiceInfoVector,
     ) {
-        if !is_valid_alternative_service_origin(&*self.idna, &*self.ports, origin) {
+        if !is_valid_alternative_service_origin(
+            &*self.idna,
+            &self.features,
+            &self.histograms,
+            origin,
+        ) {
             return;
         }
         let valid: AlternativeServiceInfoVector = alternative_service_info_vector
@@ -1300,7 +1391,8 @@ impl HttpServerProperties {
             .filter(|info| {
                 is_valid_alternative_service_destination(
                     &*self.idna,
-                    &*self.ports,
+                    &self.features,
+                    &self.histograms,
                     info.alternative_service(),
                 )
             })
@@ -1361,7 +1453,7 @@ impl HttpServerProperties {
         {
             histogram_alternate_protocol_usage(
                 &self.histograms,
-                ALTERNATE_PROTOCOL_USAGE_MAPPING_MISSING,
+                AlternateProtocolUsage::MappingMissing as i64,
                 is_google_host(&host_str(origin)),
             );
         }
@@ -1526,7 +1618,10 @@ impl HttpServerProperties {
         let host = host_str(server);
         let mut dot_pos = host.find('.');
         while let Some(pos) = dot_pos {
-            let key = (host[pos..].to_string(), server.port());
+            let key = WildcardAlternativeServiceKey {
+                host_suffix: host[pos..].to_string(),
+                port: server.port(),
+            };
             if let Some(service) = self.wildcard_known_alternative_service_map.get(&key) {
                 return Some(service.clone());
             }
@@ -1847,6 +1942,24 @@ impl Drop for HttpServerProperties {
     }
 }
 
+/// Collects the services that expire, so that the owner can handle them after
+/// the timer has run.
+#[derive(Default)]
+struct ExpiredCollector(Vec<(AlternativeService, NetworkAnonymizationKey)>);
+
+impl Delegate for ExpiredCollector {
+    fn on_expire_broken_alternative_service(
+        &mut self,
+        expired_alternative_service: &AlternativeService,
+        network_anonymization_key: &NetworkAnonymizationKey,
+    ) {
+        self.0.push((
+            expired_alternative_service.clone(),
+            network_anonymization_key.clone(),
+        ));
+    }
+}
+
 impl Delegate for HttpServerProperties {
     /// `OnExpireBrokenAlternativeService`.
     fn on_expire_broken_alternative_service(
@@ -1907,10 +2020,14 @@ fn serialize_str(server: &SchemeHostPort) -> String {
     String::from_utf8_lossy(&server.serialize()).into_owned()
 }
 
+/// Whether the scheme is `url::kHttpScheme` or `url::kHttpsScheme`.
+fn is_http_or_https(server: &SchemeHostPort) -> bool {
+    server.scheme() == b"http" || server.scheme() == b"https"
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::alternative_service::is_port_valid;
 
     /// ASCII hosts only: the ICU stand-in of the tests.
     struct AsciiIdna;
@@ -1921,18 +2038,9 @@ mod tests {
         }
     }
 
-    struct AllowAll;
-
-    impl PortRestrictions for AllowAll {
-        fn is_port_allowed_for_scheme(&self, port: i32, _scheme: &str) -> bool {
-            is_port_valid(port)
-        }
-    }
-
     fn new_properties(features: &FeatureList) -> HttpServerProperties {
         HttpServerProperties::new(
             Box::new(AsciiIdna),
-            Box::new(AllowAll),
             Histograms::default(),
             features,
             None,
@@ -1966,16 +2074,22 @@ mod tests {
         assert!(!props.get_supports_spdy(&origin, &nak));
     }
 
+    /// An empty host makes the whole server invalid, with an empty scheme. The
+    /// C++ `CHECK` fails for it. `SupportsRequestPriority` allows it.
     #[test]
-    fn empty_host_is_never_stored() {
-        let features = FeatureList::default();
-        let mut props = new_properties(&features);
+    fn supports_spdy_panics_for_other_schemes() {
         let nak = NetworkAnonymizationKey::default();
-        let empty = server(b"https", "", 443);
-
-        props.set_supports_spdy(ticks(), &empty, &nak, true);
-        assert!(!props.get_supports_spdy(&empty, &nak));
-        assert!(props.server_info_map_for_testing().0.is_empty());
+        for bad in [server(b"https", "", 443), server(b"wss", "a.test", 443)] {
+            let set = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                let mut props = new_properties(&FeatureList::default());
+                props.set_supports_spdy(ticks(), &bad, &nak, true);
+            }));
+            assert!(set.is_err());
+            let get = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                new_properties(&FeatureList::default()).get_supports_spdy(&bad, &nak)
+            }));
+            assert!(get.is_err());
+        }
     }
 
     #[test]
