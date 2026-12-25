@@ -11,9 +11,12 @@
 //! The pure virtual methods have no default. The C++ methods with a default
 //! body have a default here, with the same body.
 //!
-//! Not in the trait, because their types are not ported yet: `SetCursor`
-//! (`ui::PlatformCursor`) and `SetShape` (`gfx::Transform`). See the crate
-//! documentation.
+//! The types that are not ported yet are associated types, and the owner
+//! chooses them: `ui::PlatformCursor` is `PlatformCursor`, and `gfx::Transform`
+//! is `Transform`. `gfx::Transform` is in `ui-gfx-s4`, which depends on this
+//! crate, so it cannot be used here.
+
+use std::sync::Arc;
 
 use ui_base_s1::ui_base_types::ZOrderLevel;
 use ui_gfx_s1::geometry::{Point, SizeF};
@@ -25,6 +28,20 @@ use crate::platform_window_delegate::PlatformWindowState;
 
 /// `ui::PlatformWindow`: a window of the host platform.
 pub trait PlatformWindow {
+    /// `ui::PlatformCursor`, which is not ported yet. The owner chooses the type.
+    type PlatformCursor: ?Sized;
+
+    /// `gfx::Transform`, which is not ported yet. The owner chooses the type.
+    type Transform: ?Sized;
+
+    /// `SetCursor`: sets the cursor of the window. `None` is a null cursor.
+    fn set_cursor(&mut self, cursor: Option<Arc<Self::PlatformCursor>>);
+
+    /// `SetShape`: sets the shape of the window. `native_shape` holds the
+    /// rectangles of the shape, and `None` when there is no shape. It does
+    /// nothing by default.
+    fn set_shape(&mut self, _native_shape: Option<Vec<Rect>>, _transform: &Self::Transform) {}
+
     /// `Show`. With `inactive`, the window manager must not activate the window.
     /// Most platforms may ignore it.
     fn show(&mut self, inactive: bool);

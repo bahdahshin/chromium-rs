@@ -35,8 +35,8 @@ net/base/ip_endpoint.h	70	IPEndPoint::address	IPEndPoint::address
 net/base/ip_endpoint.h	70	IPEndPoint::scope_id	IPEndPoint::scope_id
 net/base/ip_endpoint.h	70	IPEndPoint::AbslHashValue	builtin derive Hash
 net/base/ip_endpoint.cc	264	(file)	IPEndPoint
-net/base/ip_endpoint.cc	264	IPEndPoint::SetNameToIndexFuncForTesting	missing global testing hook; the InterfaceNames argument of the callers replaces it
-net/base/ip_endpoint.cc	264	IPEndPoint::SetIndexToNameFuncForTesting	missing global testing hook; the InterfaceNames argument of the callers replaces it
+net/base/ip_endpoint.cc	264	IPEndPoint::SetNameToIndexFuncForTesting	set_name_to_index_func_for_testing
+net/base/ip_endpoint.cc	264	IPEndPoint::SetIndexToNameFuncForTesting	set_index_to_name_func_for_testing
 net/base/ip_endpoint.cc	264	IPEndPoint::ScopeIdFromInterfaceName	scope_id_from_interface_name
 net/base/ip_endpoint.cc	264	IPEndPoint::ScopeIdToInterfaceNameValue	scope_id_to_interface_name_value
 net/base/ip_endpoint.cc	264	IPEndPoint::FromValue	IPEndPoint::from_value
@@ -49,7 +49,7 @@ net/base/ip_endpoint.cc	264	IPEndPoint::ToSockAddr	IPEndPoint::to_sock_addr
 net/base/ip_endpoint.cc	264	IPEndPoint::FromSockAddr	IPEndPoint::from_sock_addr
 net/base/ip_endpoint.cc	264	IPEndPoint::ToString	IPEndPoint::fmt
 net/base/ip_endpoint.cc	264	IPEndPoint::ToStringWithoutPort	IPEndPoint::to_string_without_port
-net/base/ip_endpoint.cc	264	IPEndPoint::operator<	builtin derive PartialOrd
+net/base/ip_endpoint.cc	264	IPEndPoint::operator<	builtin impl PartialOrd and Ord (manual: size, then address, port, scope ID)
 net/base/ip_endpoint.cc	264	IPEndPoint::ToValue	IPEndPoint::to_value
 net/base/ip_endpoint.cc	264	IPEndPoint::IsIPv6LinkLocal	IPEndPoint::is_ipv6_link_local
 net/base/ip_endpoint.cc	264	operator<<	IPEndPoint::fmt

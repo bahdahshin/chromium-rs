@@ -6,8 +6,8 @@
 //! `net/socket/ssl_client_socket.cc`.
 //!
 //! Only `SSLClientSocket::SerializeNextProtos` is here. The rest needs
-//! `SSLConfig`, `CertVerifier`, `TransportSecurityState`, the session cache,
-//! the SCT auditing delegate, `X509Certificate` and the TLS library. None of
+//! `CertVerifier`, `TransportSecurityState`, the session cache, the SCT
+//! auditing delegate and the TLS library. None of
 //! those has a crate yet, and the rows of `PORTED.tsv` say so.
 
 use crate::next_proto::{next_proto_to_string, NextProtoVector};

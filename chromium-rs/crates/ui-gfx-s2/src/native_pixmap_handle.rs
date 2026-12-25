@@ -6,9 +6,9 @@
 //! here. The Fuchsia fields (`zx::eventpair`, `zx::vmo`, the sysmem
 //! buffer collection) are left out.
 //!
-//! `CloneHandleForIPC` and `CanFitImageForSizeAndFormat` are declared in the
-//! header and defined in `native_pixmap_handle.cc`, which is not in this
-//! slice.
+//! `CloneHandleForIPC` is here as [`clone_handle_for_ipc`], for the Linux
+//! fields. `CanFitImageForSizeAndFormat` is declared in the header and defined
+//! in `native_pixmap_handle.cc`, which is not in this slice.
 
 use std::os::fd::OwnedFd;
 
@@ -63,5 +63,68 @@ impl Default for NativePixmapHandle {
             modifier: Self::NO_MODIFIER,
             supports_zero_copy_webgpu_import: false,
         }
+    }
+}
+
+/// `CloneHandleForIPC`: a copy of `handle` whose file descriptors are
+/// duplicated. The clone is empty if a descriptor cannot be duplicated. A plane
+/// without a descriptor also gives an empty clone, as `dup` of an invalid
+/// descriptor fails in C++.
+///
+/// The copies are made with `F_DUPFD_CLOEXEC`, which `std` uses, where the C++
+/// code uses `dup`.
+pub fn clone_handle_for_ipc(handle: &NativePixmapHandle) -> NativePixmapHandle {
+    let mut clone = NativePixmapHandle::default();
+    for plane in &handle.planes {
+        let Some(fd) = plane.fd.as_ref().and_then(|fd| fd.try_clone().ok()) else {
+            return NativePixmapHandle::default();
+        };
+        clone.planes.push(NativePixmapPlane {
+            stride: plane.stride,
+            offset: plane.offset,
+            size: plane.size,
+            fd: Some(fd),
+        });
+    }
+    clone.modifier = handle.modifier;
+    clone.supports_zero_copy_webgpu_import = handle.supports_zero_copy_webgpu_import;
+    clone
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs::File;
+    use std::os::fd::AsRawFd;
+
+    #[test]
+    fn clone_duplicates_the_planes() {
+        let fd: OwnedFd = File::open("/dev/null").expect("/dev/null opens").into();
+        let raw = fd.as_raw_fd();
+        let handle = NativePixmapHandle {
+            planes: vec![NativePixmapPlane::new(16, 4, 64, Some(fd))],
+            modifier: NativePixmapHandle::LINEAR_MODIFIER,
+            supports_zero_copy_webgpu_import: true,
+        };
+        let clone = clone_handle_for_ipc(&handle);
+        assert_eq!(1, clone.planes.len());
+        let plane = &clone.planes[0];
+        assert_eq!((16, 4, 64), (plane.stride, plane.offset, plane.size));
+        assert!(plane.fd.as_ref().is_some_and(|fd| fd.as_raw_fd() != raw));
+        assert_eq!(NativePixmapHandle::LINEAR_MODIFIER, clone.modifier);
+        assert!(clone.supports_zero_copy_webgpu_import);
+    }
+
+    #[test]
+    fn plane_without_descriptor_gives_an_empty_clone() {
+        let handle = NativePixmapHandle {
+            planes: vec![NativePixmapPlane::new(1, 0, 1, None)],
+            modifier: NativePixmapHandle::LINEAR_MODIFIER,
+            supports_zero_copy_webgpu_import: true,
+        };
+        let clone = clone_handle_for_ipc(&handle);
+        assert!(clone.planes.is_empty());
+        assert_eq!(NativePixmapHandle::NO_MODIFIER, clone.modifier);
+        assert!(!clone.supports_zero_copy_webgpu_import);
     }
 }

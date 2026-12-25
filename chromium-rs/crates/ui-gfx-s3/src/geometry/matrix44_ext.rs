@@ -5,10 +5,11 @@
 //! The out-of-line members of `ui/gfx/geometry/matrix44.h`, from
 //! `matrix44.cc`, as the trait [`Matrix44Ext`].
 //!
-//! `ui-gfx-s3` ports the inline members of `Matrix44` but not `matrix44.cc`,
-//! and no slice has it. `Transform` needs these members, so they are written
-//! here as an extension trait. The arithmetic follows the C++ code in the same
-//! order, lane by lane, so the results are the same bit for bit.
+//! The inline members of `Matrix44` are in `matrix44.rs`. The members of
+//! `matrix44.cc` are written here as a trait, because `ui-gfx-s4` uses them
+//! through `Transform`, and the trait keeps that working. The arithmetic
+//! follows the C++ code in the same order, lane by lane, so the results are
+//! the same bit for bit.
 //!
 //! Inside the functions a matrix is an array of four columns, `cols[col][row]`,
 //! as `matrix_[col][row]` in C++.
@@ -161,8 +162,9 @@ fn epsilon_to_zero(d: f64) -> f64 {
 /// `Matrix44::Decompose2d`.
 fn decompose_2d(m: &Matrix44) -> Option<DecomposedTransform> {
     let mut m11 = m.rc(0, 0)?;
-    let mut m21 = m.rc(1, 0)?;
-    let mut m12 = m.rc(0, 1)?;
+    // C++ `matrix_[col][row]`: m21 is `matrix_[1][0]`, which is row 0, column 1.
+    let mut m21 = m.rc(0, 1)?;
+    let mut m12 = m.rc(1, 0)?;
     let mut m22 = m.rc(1, 1)?;
     let determinant = m11 * m22 - m12 * m21;
     if determinant == 0.0 {
@@ -770,6 +772,32 @@ mod tests {
         let mut w = v;
         inverse.map_vector4(&mut w);
         assert_eq!(w, [0.0, 0.0, 0.0, 1.0]);
+    }
+
+    #[test]
+    fn decompose_2d_recovers_translation_rotation_skew_and_scale() {
+        // M = T * R * K * S with R = rotate(theta), K = skew(k), S = scale(sx, sy).
+        // The linear part has columns (sx cos, sx sin) and
+        // (k*sy*cos - sy*sin, k*sy*sin + sy*cos).
+        let (theta, sx, sy, k, tx, ty) = (0.3_f64, 2.0, 3.0, 0.5, 7.0, -4.0);
+        let (s, c) = theta.sin_cos();
+        let m11 = sx * c;
+        let m12 = sx * s;
+        let m21 = k * sy * c - sy * s;
+        let m22 = k * sy * s + sy * c;
+        let m = Matrix44::new(
+            m11, m12, 0.0, 0.0, //
+            m21, m22, 0.0, 0.0, //
+            0.0, 0.0, 1.0, 0.0, //
+            tx, ty, 0.0, 1.0,
+        );
+        let d = m.decompose().unwrap_or_default();
+        let near = |a: f64, b: f64| (a - b).abs() < 1e-9;
+        assert!(near(d.translate[0], tx) && near(d.translate[1], ty));
+        assert!(near(d.scale[0], sx) && near(d.scale[1], sy));
+        assert!(near(d.skew[0], k));
+        assert!(near(d.quaternion.x(), 0.0) && near(d.quaternion.w(), (0.5 * theta).cos()));
+        assert!(near(d.quaternion.z(), (0.5 * theta).sin()));
     }
 
     #[test]

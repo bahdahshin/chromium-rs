@@ -9,7 +9,6 @@
 //! ## C++ files covered
 //!
 //! - `net/socket/connection_attempts.h`
-//! - `net/socket/next_proto.h`, `net/socket/next_proto.cc`
 //! - `net/socket/socket_descriptor.h`, `net/socket/socket_descriptor.cc`
 //! - `net/socket/socket_tag.h`, `net/socket/socket_tag.cc`
 //! - `net/socket/socket_performance_watcher.h`
@@ -31,42 +30,35 @@
 //! - `net/proxy_resolution/proxy_resolution_service.cc`
 //!
 //! The files that are fully ported are those with no `missing` row in
-//! `PORTED.tsv`: `connection_attempts.h`, `next_proto.*`, `socket_descriptor.*`,
-//! `socket_tag.h`, `socket_performance_watcher*.h`, `diff_serv_code_point.h`,
+//! `PORTED.tsv`: `connection_attempts.h`, `socket_descriptor.*`,
+//! `socket_tag.*`, `stream_socket.*`, `stream_socket_handle.*`, `socket_performance_watcher*.h`, `diff_serv_code_point.h`,
 //! `datagram_socket.h`, `datagram_client_socket.h`, `socket.*`, `ssl_socket.h`,
 //! `transport_client_socket.*` and `proxy_resolution_service.cc`.
-//! `socket_pool_additional_capacity.h` has its type and getter, but not the
-//! methods listed below, so it is only partly ported.
+//! `socket_pool_additional_capacity.h` and `socket_pool_additional_capacity.cc`
+//! are ported. The feature flags, the random numbers and the UMA histograms are
+//! supplied by the caller, see that module.
 //!
 //! ## Not ported
 //!
 //! - Most of `ssl_client_socket.{h,cc}`, `SSLClientContext`, and
-//!   `AreCertificatesEqual`. They need `SSLConfig`, `CertVerifier`,
-//!   `TransportSecurityState`, the session cache, `X509Certificate` and the TLS
-//!   library, and none has a crate yet. `SerializeNextProtos` is ported.
-//! - `GetSSLInfo` and `GetSSLCertRequestInfo` of `StreamSocket`, which need
-//!   `net/ssl` types.
+//!   `AreCertificatesEqual`. They need `CertVerifier`,
+//!   `TransportSecurityState`, the session cache and the TLS library, and none
+//!   has a crate yet. `SerializeNextProtos` is ported.
 //! - `ConnectJob`'s `CommonConnectJobParams`, its delegate, and
 //!   `GetResolveErrorInfo`. Their types have no crates yet.
-//! - Most of `ClientSocketPool`: `GroupId` needs `SecureDnsPolicy`, and the
-//!   pool needs `ClientSocketHandle` and `ConnectJobFactory`.
+//! - Most of `ClientSocketPool`: the pool needs `ClientSocketHandle` and
+//!   `ConnectJobFactory`. `GroupId` and `SocketParams` have what they need in
+//!   `net-ssl-s1`, but are not ported.
 //! - `ClientSocketFactory::CreateTransportClientSocket` and
 //!   `CreateSSLClientSocket`, `DefaultClientSocketFactory`, and
 //!   `GetDefaultFactory`. They need the TCP and UDP socket classes, the
 //!   network quality estimator and the SSL client context.
-//! - `StreamSocketHandle::resolution_details`, which needs `ResolutionDetails`.
 //! - `ProxyResolutionService::CastToConfiguredProxyResolutionService`, which
 //!   needs `ConfiguredProxyResolutionService`.
-//! - `SocketPoolAdditionalCapacity::Create`, `CreateEmpty`, `CreateForTest`,
-//!   the expandability methods and the logging. The header declares them, but
-//!   their bodies are in `net/socket/socket_pool_additional_capacity.cc`, which
-//!   is not in any slice. They have `missing` rows in `PORTED.tsv`.
 //! - `ConnectJob`'s non-pure virtual methods, `Connect`, `PassSocket`,
 //!   `SetSocket`, the delegate notifications and the timer. Their bodies are in
-//!   `net/socket/connect_job.cc`, which is not in any slice, and some need types
-//!   with no crate. They have `missing` rows in `PORTED.tsv`.
-//! - `SocketTag::Apply`, which the C++ reaches `NOTREACHED()` for on Linux and
-//!   ChromeOS. So `socket_tag.cc` is only partly ported.
+//!   `net/socket/connect_job.cc`, of which nothing is ported, and some need
+//!   types with no crate. They have `missing` rows in `PORTED.tsv`.
 //! - Operating system calls. The socket call goes through [`socket_descriptor::PlatformSocketApi`]
 //!   and the caller supplies it.
 //!
@@ -91,8 +83,8 @@
 //!   `BTreeSet`. `DiffServCodePoint` and `EcnCodePoint` are `i32` constants,
 //!   because the C++ enums have aliases.
 //! - `DscpAndEcnToTos` returns `None` where the C++ `CHECK`s fail.
-//! - `SocketTag::Apply` is not ported. The C++ reaches `NOTREACHED()` for it on
-//!   Linux and ChromeOS.
+//! - `SocketTag::Apply` returns an error on Linux and ChromeOS. The C++ reaches
+//!   `NOTREACHED()` there.
 //! - `StreamSocket::set_before_connect_callback` is a required method. The C++
 //!   base class reaches `NOTREACHED()` for it, so it has no default here.
 //! - `SocketPerformanceWatcherFactory` takes the address type as a parameter,
@@ -118,7 +110,7 @@ pub mod connection_attempts;
 pub mod datagram_client_socket;
 pub mod datagram_socket;
 pub mod diff_serv_code_point;
-pub mod next_proto;
+pub use net_ssl_s1::next_proto;
 pub mod proxy_resolution_service;
 pub mod socket;
 pub mod socket_descriptor;

@@ -1,12 +1,6 @@
 # C++ file	lines	function	in Rust
 net/socket/connection_attempts.h	14	(file)	ConnectionAttempt
 net/socket/connection_attempts.h	14	ConnectionAttempt::ConnectionAttempt	ConnectionAttempt::new
-net/socket/next_proto.h	26	(file)	NextProto
-net/socket/next_proto.cc	54	(file)	NextProtoSet
-net/socket/next_proto.cc	54	NextProtoFromString	next_proto_from_string
-net/socket/next_proto.cc	54	NextProtoToString	next_proto_to_string
-net/socket/next_proto.cc	54	NegotiatedProtocolToHistogramSuffix	negotiated_protocol_to_histogram_suffix
-net/socket/next_proto.cc	54	NegotiatedProtocolToHistogramSuffixCoalesced	negotiated_protocol_to_histogram_suffix_coalesced
 net/socket/socket_descriptor.h	20	(file)	SocketDescriptor
 net/socket/socket_descriptor.cc	33	(file)	PlatformSocketApi
 net/socket/socket_descriptor.cc	33	CreatePlatformSocket	create_platform_socket
@@ -18,7 +12,7 @@ net/socket/socket_tag.h	37	SocketTag::traffic_stats_tag	other-system Android
 net/socket/socket_tag.cc	53	(file)	SocketTag
 net/socket/socket_tag.cc	53	SocketTag::operator<	builtin PartialOrd
 net/socket/socket_tag.cc	53	SocketTag::operator==	builtin PartialEq
-net/socket/socket_tag.cc	53	SocketTag::Apply	missing the C++ reaches NOTREACHED() for it on Linux and ChromeOS, so there is nothing to port
+net/socket/socket_tag.cc	53	SocketTag::Apply	apply
 net/socket/socket_tag.cc	53	operator<<	builtin Display
 net/socket/socket_performance_watcher.h	16	(file)	SocketPerformanceWatcher
 net/socket/socket_performance_watcher.h	16	SocketPerformanceWatcher::ShouldNotifyUpdatedRTT	should_notify_updated_rtt
@@ -60,54 +54,54 @@ net/socket/stream_socket.h	43	StreamSocket::GetLocalAddress	get_local_address
 net/socket/stream_socket.h	43	StreamSocket::NetLog	net_log
 net/socket/stream_socket.h	43	StreamSocket::WasEverUsed	was_ever_used
 net/socket/stream_socket.h	43	StreamSocket::GetNegotiatedProtocol	get_negotiated_protocol
-net/socket/stream_socket.h	43	StreamSocket::GetSSLInfo	missing needs SSLInfo from net/ssl/ssl_info.h, which has no crate yet
+net/socket/stream_socket.h	43	StreamSocket::GetSSLInfo	get_ssl_info
 net/socket/stream_socket.h	43	StreamSocket::GetTotalReceivedBytes	get_total_received_bytes
 net/socket/stream_socket.h	43	StreamSocket::ApplySocketTag	apply_socket_tag
 net/socket/stream_socket.cc	20	(file)	BeforeConnectCallback
 net/socket/stream_socket.cc	20	StreamSocket::SetBeforeConnectCallback	set_before_connect_callback
 net/socket/stream_socket.cc	20	StreamSocket::GetPeerApplicationSettings	get_peer_application_settings
-net/socket/stream_socket.cc	20	StreamSocket::GetSSLCertRequestInfo	missing needs SSLCertRequestInfo from net/ssl, which has no crate yet
+net/socket/stream_socket.cc	20	StreamSocket::GetSSLCertRequestInfo	get_ssl_cert_request_info
 net/socket/stream_socket.cc	20	StreamSocket::ConfirmHandshake	confirm_handshake
 net/socket/ssl_socket.h	17	(file)	SSLSocket
 net/socket/ssl_socket.h	17	SSLSocket::ExportKeyingMaterial	export_keying_material
-net/socket/ssl_client_socket.h	123	(file)	missing needs SSLConfig, CertVerifier, TransportSecurityState, the session cache, SCT auditing and X509Certificate, which have no crates yet
+net/socket/ssl_client_socket.h	123	(file)	missing needs CertVerifier, TransportSecurityState, the session cache, and SCT auditing, which have no crates yet
 net/socket/ssl_client_socket.h	123	SSLClientSocket::GetECHRetryConfigs	missing needs the ECH config types from net/base, which have no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientSocket::GetServerTrustAnchorIDs	missing needs the trust anchor ID types from net/ssl, which have no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigChanged	missing needs SSLConfig, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigForServersChanged	missing needs SSLConfig, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::config	missing needs SSLConfig, which has no crate yet
+net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigChanged	missing needs SSLClientContext, which is not ported
+net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigForServersChanged	missing needs SSLClientContext, which is not ported
+net/socket/ssl_client_socket.h	123	SSLClientContext::config	missing needs SSLClientContext, which is not ported
 net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_config_service	missing needs SSLConfigService, which has no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientContext::cert_verifier	missing needs CertVerifier, which has no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientContext::transport_security_state	missing needs TransportSecurityState, which has no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_client_session_cache	missing needs SSLClientSessionCache, which has no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientContext::sct_auditing_delegate	missing needs the SCT auditing delegate, which has no crate yet
 net/socket/ssl_client_socket.h	123	SSLClientContext::GetClientCertificateCachedServersForTesting	missing needs the client certificate cache, which has no crate yet
-net/socket/ssl_client_socket.cc	329	(file)	missing needs X509Certificate, SSLConfig and the client certificate cache, which have no crates yet
-net/socket/ssl_client_socket.cc	329	AreCertificatesEqual	missing needs X509Certificate from net/cert, which has no crate yet
+net/socket/ssl_client_socket.cc	329	(file)	missing needs CertVerifier and the client certificate cache, which have no crates yet
+net/socket/ssl_client_socket.cc	329	AreCertificatesEqual	missing not ported; the X509Certificate trait is in net-ssl-s1 now
 net/socket/ssl_client_socket.cc	329	NetLogClearCachedClientCertParams	missing needs the client certificate cache and its NetLog parameters, which have no crates yet
 net/socket/ssl_client_socket.cc	329	NetLogClearMatchingCachedClientCertParams	missing needs the client certificate cache and its NetLog parameters, which have no crates yet
 net/socket/ssl_client_socket.cc	329	SSLClientSocket::RecordSSLConnectResult	missing needs SSL connect results and the ECH metrics, which are not ported yet
 net/socket/ssl_client_socket.cc	329	SSLClientSocket::SetSSLKeyLogger	missing needs SSLKeyLogger from net/ssl, which has no crate yet
 net/socket/ssl_client_socket.cc	329	SSLClientSocket::SerializeNextProtos	serialize_next_protos
-net/socket/ssl_client_socket.cc	329	SSLClientContext::SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::~SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::GetEchMode	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::IsEchEnabled	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::CreateSSLClientSocket	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::GetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::SetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::AddObserver	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::RemoveObserver	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnSSLContextConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnCertVerifierChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnTrustStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnClientCertStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificateIfNeeded	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearMatchingClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificates	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigForServersChanged	missing needs SSLClientContext dependencies, which have no crates yet (SSLConfig, CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::~SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::GetEchMode	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::IsEchEnabled	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::CreateSSLClientSocket	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::GetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::SetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::AddObserver	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::RemoveObserver	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnSSLContextConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnCertVerifierChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnTrustStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnClientCertStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificateIfNeeded	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearMatchingClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificates	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigForServersChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
 net/socket/transport_client_socket.h	19	(file)	TransportClientSocket
 net/socket/transport_client_socket.h	19	TransportClientSocket::Bind	bind
 net/socket/transport_client_socket.cc	14	(file)	TransportClientSocket
@@ -116,11 +110,11 @@ net/socket/transport_client_socket.cc	14	TransportClientSocket::SetKeepAlive	set
 net/socket/client_socket_factory.h	45	(file)	ClientSocketFactory
 net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateDatagramClientSocket	create_datagram_client_socket
 net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateTransportClientSocket	missing needs NetworkQualityEstimator from net/nqe, which has no crate yet
-net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext and SSLConfig from net/ssl, which have no crate yet
+net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext, which is not ported
 net/socket/client_socket_factory.cc	48	(file)	missing needs the TCP and UDP client sockets, and the SSL factory, from files with no crate yet
 net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateDatagramClientSocket	missing needs UDPClientSocket from net/socket/udp_client_socket.h, which has no crate yet
 net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateTransportClientSocket	missing needs TCPClientSocket from net/socket/tcp_client_socket.h and NetworkQualityEstimator, which have no crate yet
-net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext and SSLConfig from net/ssl, which have no crate yet
+net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext, which is not ported
 net/socket/client_socket_factory.cc	48	ClientSocketFactory::GetDefaultFactory	missing needs DefaultClientSocketFactory, which needs the TCP and UDP client sockets
 net/socket/connect_job.h	214	(file)	missing needs CommonConnectJobParams and the delegate, whose parameters are types from crates that do not exist yet
 net/socket/connect_job.h	214	ConnectJob::Delegate::OnConnectJobComplete	missing the delegate gets the ConnectJob, and how a job is passed to its delegate is not decided yet
@@ -147,18 +141,18 @@ net/socket/connect_job.h	214	ConnectJob::ConnectInternal	connect_internal
 net/socket/connect_job.h	214	ConnectJob::ChangePriorityInternal	change_priority_internal
 net/socket/socket_pool_additional_capacity.h	66	(file)	SocketPoolAdditionalCapacity
 net/socket/socket_pool_additional_capacity.h	66	SocketPoolAdditionalCapacity::capacity	capacity
-net/socket/client_socket_pool.h	215	(file)	missing needs SecureDnsPolicy from net/dns/public, ClientSocketHandle, ConnectJobFactory and SSLConfig, which have no crates yet
+net/socket/client_socket_pool.h	215	(file)	missing needs ClientSocketHandle and ConnectJobFactory, which have no crates yet
 net/socket/client_socket_pool.h	215	HigherLayeredPool::CloseOneIdleConnection	close_one_idle_connection
 net/socket/client_socket_pool.h	215	LowerLayeredPool::IsStalled	is_stalled
 net/socket/client_socket_pool.h	215	LowerLayeredPool::AddHigherLayeredPool	add_higher_layered_pool
 net/socket/client_socket_pool.h	215	LowerLayeredPool::RemoveHigherLayeredPool	remove_higher_layered_pool
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::destination	missing GroupId needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::privacy_mode	missing GroupId needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::network_anonymization_key	missing GroupId needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::secure_dns_policy	missing needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::disable_cert_network_fetches	missing GroupId needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::target_network	missing GroupId needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.h	215	ClientSocketPool::SocketParams::allowed_bad_certs	missing needs SSLConfig::CertAndStatus from net/ssl, which has no crate yet
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::destination	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::privacy_mode	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::network_anonymization_key	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::secure_dns_policy	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::disable_cert_network_fetches	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::GroupId::target_network	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.h	215	ClientSocketPool::SocketParams::allowed_bad_certs	missing not ported; CertAndStatus is in net-ssl-s1 now
 net/socket/client_socket_pool.h	215	ClientSocketPool::RequestSocket	missing needs ClientSocketHandle and ConnectJobFactory, which have no crates yet
 net/socket/client_socket_pool.h	215	ClientSocketPool::RequestSockets	missing needs ClientSocketHandle and GroupId, which are not ported yet
 net/socket/client_socket_pool.h	215	ClientSocketPool::SetPriority	missing needs ClientSocketHandle and GroupId, which are not ported yet
@@ -182,15 +176,15 @@ net/socket/client_socket_pool.h	215	ClientSocketPool::AdditionalCapacity	missing
 net/socket/client_socket_pool.h	215	ClientSocketPool::Expandability	missing needs the ClientSocketPool struct, which is not ported yet
 net/socket/client_socket_pool.h	215	ClientSocketPool::ResetExpandability	missing needs the ClientSocketPool struct, which is not ported yet
 net/socket/client_socket_pool.h	215	ClientSocketPool::GetProxyChain	missing needs the ClientSocketPool struct, which is not ported yet
-net/socket/client_socket_pool.cc	205	(file)	missing needs SpdySessionPool, SecureDnsPolicy, ConnectJobFactory and ClientSocketHandle, which have no crates yet
+net/socket/client_socket_pool.cc	205	(file)	missing needs SpdySessionPool, ConnectJobFactory and ClientSocketHandle, which have no crates yet
 net/socket/client_socket_pool.cc	205	OnHostResolution	missing needs SpdySessionPool and SpdySessionKey, which have no crates yet
-net/socket/client_socket_pool.cc	205	ClientSocketPool::SocketParams::SocketParams	missing needs SSLConfig::CertAndStatus from net/ssl, which has no crate yet
-net/socket/client_socket_pool.cc	205	ClientSocketPool::SocketParams::CreateForHttpForTesting	missing needs SSLConfig::CertAndStatus from net/ssl, which has no crate yet
+net/socket/client_socket_pool.cc	205	ClientSocketPool::SocketParams::SocketParams	missing not ported; CertAndStatus is in net-ssl-s1 now
+net/socket/client_socket_pool.cc	205	ClientSocketPool::SocketParams::CreateForHttpForTesting	missing not ported; CertAndStatus is in net-ssl-s1 now
 net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GetPrivacyModeGroupIdPrefix	get_privacy_mode_group_id_prefix
-net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GetSecureDnsPolicyGroupIdPrefix	missing needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GroupId	missing needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GroupId	missing needs SecureDnsPolicy from net/dns/public, which has no crate yet
-net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::ToString	missing needs SecureDnsPolicy from net/dns/public, which has no crate yet
+net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GetSecureDnsPolicyGroupIdPrefix	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GroupId	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::GroupId	missing GroupId is not ported; its types all have crates now
+net/socket/client_socket_pool.cc	205	ClientSocketPool::GroupId::ToString	missing GroupId is not ported; its types all have crates now
 net/socket/client_socket_pool.cc	205	ClientSocketPool::used_idle_socket_timeout	used_idle_socket_timeout
 net/socket/client_socket_pool.cc	205	ClientSocketPool::set_used_idle_socket_timeout	set_used_idle_socket_timeout
 net/socket/client_socket_pool.cc	205	ClientSocketPool::ClientSocketPool	missing needs ConnectJobFactory and CommonConnectJobParams, which have no crates yet
@@ -207,8 +201,8 @@ net/socket/stream_socket_handle.h	60	StreamSocketHandle::reuse_type	reuse_type
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::set_reuse_type	set_reuse_type
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::connect_timing	connect_timing
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::set_connect_timing	set_connect_timing
-net/socket/stream_socket_handle.h	60	StreamSocketHandle::resolution_details	missing needs ResolutionDetails from net/dns/public/resolution_details.h, which has no crate yet
-net/socket/stream_socket_handle.h	60	StreamSocketHandle::set_resolution_details	missing needs ResolutionDetails from net/dns/public/resolution_details.h, which has no crate yet
+net/socket/stream_socket_handle.h	60	StreamSocketHandle::resolution_details	resolution_details
+net/socket/stream_socket_handle.h	60	StreamSocketHandle::set_resolution_details	set_resolution_details
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::Reset	PooledSocketHandle::reset
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::IsPoolStalled	PooledSocketHandle::is_pool_stalled
 net/socket/stream_socket_handle.h	60	StreamSocketHandle::set_is_initialized	set_is_initialized
@@ -247,39 +241,39 @@ net/proxy_resolution/proxy_resolution_service.cc	53	(file)	process_proxy_retry_i
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::ProcessProxyRetryInfo	process_proxy_retry_info
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::BuildBadProxiesList	build_bad_proxies_list
 net/proxy_resolution/proxy_resolution_service.cc	53	ProxyResolutionService::DeprioritizeBadProxyChains	deprioritize_bad_proxy_chains
-net/socket/connect_job.cc	205	(file)	
-net/socket/connect_job.cc	205	CommonConnectJobParams::CommonConnectJobParams	
-net/socket/connect_job.cc	205	ConnectJob::ConnectJob	
-net/socket/connect_job.cc	205	ConnectJob::~ConnectJob	
-net/socket/connect_job.cc	205	ConnectJob::PassSocket	
-net/socket/connect_job.cc	205	ConnectJob::ChangePriority	
-net/socket/connect_job.cc	205	ConnectJob::DetachDelegate	
-net/socket/connect_job.cc	205	ConnectJob::Connect	
-net/socket/connect_job.cc	205	ConnectJob::GetConnectionAttempts	
-net/socket/connect_job.cc	205	ConnectJob::GetResolutionDetails	
-net/socket/connect_job.cc	205	ConnectJob::IsSSLError	
-net/socket/connect_job.cc	205	ConnectJob::GetCertRequestInfo	
-net/socket/connect_job.cc	205	ConnectJob::set_done_closure	
-net/socket/connect_job.cc	205	ConnectJob::GetHostResolverEndpointResult	
-net/socket/connect_job.cc	205	ConnectJob::IsConnectedViaStaleDns	
-net/socket/connect_job.cc	205	ConnectJob::SetSocket	
-net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfCompletion	
-net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfProxyAuth	
-net/socket/connect_job.cc	205	ConnectJob::ResetTimer	
-net/socket/connect_job.cc	205	ConnectJob::TimerIsRunning	
-net/socket/connect_job.cc	205	ConnectJob::LogConnectStart	
-net/socket/connect_job.cc	205	ConnectJob::StopTimerAndLogConnectCompletion	
-net/socket/connect_job.cc	205	ConnectJob::OnTimeout	
-net/socket/connect_job.cc	205	ConnectJob::OnTimedOutInternal	
-net/socket/socket_pool_additional_capacity.cc	210	(file)	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::Create	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateEmpty	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateForTest	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocation	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterRelease	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::LogExpandabilityTransition	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::SocketPoolAdditionalCapacity	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocationImpl	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterReleaseImpl	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityCommonImpl	
-net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::ShouldTransitionExpandability	
+net/socket/connect_job.cc	205	(file)	missing needs CommonConnectJobParams, the delegate and the timer
+net/socket/connect_job.cc	205	CommonConnectJobParams::CommonConnectJobParams	missing uses CommonConnectJobParams, which needs HostResolver, the HTTP and QUIC session classes and others with no crate yet
+net/socket/connect_job.cc	205	ConnectJob::ConnectJob	missing uses CommonConnectJobParams, which needs HostResolver, the HTTP and QUIC session classes and others with no crate yet
+net/socket/connect_job.cc	205	ConnectJob::~ConnectJob	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::PassSocket	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::ChangePriority	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::DetachDelegate	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::Connect	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::GetConnectionAttempts	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::GetResolutionDetails	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::IsSSLError	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::GetCertRequestInfo	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::set_done_closure	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::GetHostResolverEndpointResult	missing needs HostResolverEndpointResult from net/dns/public, which has no crate yet
+net/socket/connect_job.cc	205	ConnectJob::IsConnectedViaStaleDns	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::SetSocket	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfCompletion	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::NotifyDelegateOfProxyAuth	missing needs HttpResponseInfo and HttpAuthController, which have no crates yet
+net/socket/connect_job.cc	205	ConnectJob::ResetTimer	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::TimerIsRunning	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::LogConnectStart	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::StopTimerAndLogConnectCompletion	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::OnTimeout	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/connect_job.cc	205	ConnectJob::OnTimedOutInternal	missing the body can be ported, but the port has only the state of the job (ConnectJobBase), not its delegate and timer
+net/socket/socket_pool_additional_capacity.cc	210	(file)	SocketPoolAdditionalCapacity
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::Create	SocketPoolAdditionalCapacity::create
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateEmpty	SocketPoolAdditionalCapacity::create_empty
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::CreateForTest	test only
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocation	SocketPoolAdditionalCapacity::next_expandability_before_allocation
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterRelease	SocketPoolAdditionalCapacity::next_expandability_after_release
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::LogExpandabilityTransition	SocketPoolAdditionalCapacity::log_expandability_transition
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::SocketPoolAdditionalCapacity	SocketPoolAdditionalCapacity::new
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityBeforeAllocationImpl	SocketPoolAdditionalCapacity::next_expandability_before_allocation_impl
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityAfterReleaseImpl	SocketPoolAdditionalCapacity::next_expandability_after_release_impl
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::NextExpandabilityCommonImpl	SocketPoolAdditionalCapacity::next_expandability_common_impl
+net/socket/socket_pool_additional_capacity.cc	210	SocketPoolAdditionalCapacity::ShouldTransitionExpandability	SocketPoolAdditionalCapacity::should_transition_expandability

@@ -14,7 +14,6 @@
 //! - `components/prefs/pref_value_map.h`, `pref_value_map.cc`
 //! - `components/prefs/pref_registry.h`, `pref_registry.cc`
 //! - `components/prefs/pref_registry_simple.h`, `pref_registry_simple.cc`
-//!   (except `RegisterLanguageTagPref`, see below, so this file is not counted)
 //! - `components/prefs/pref_filter.h`
 //! - `components/prefs/pref_observer.h`
 //! - `components/prefs/writeable_pref_store.h`, `writeable_pref_store.cc`
@@ -37,22 +36,27 @@
 //!
 //! ## Not ported
 //!
-//! - `components/prefs/json_pref_store.cc`: `PreloadPrefs`, `ClearPreloadedPrefs`,
-//!   `TryPreloadPrefsFromDisk`, `TakePreloadedReadResult`, `GetPreloadCache`,
-//!   `PreloadedEntry` and `PreloadWorkItem`. They read files on the thread pool
-//!   and wait with a `WaitableEvent`. This port has one sequence, and `ReadPrefs`
-//!   always reads the file itself. `GetHistogramSuffix` only chooses histogram
-//!   names, and histograms are not in this crate.
-//! - `components/prefs/json_pref_store.h`: `get_writer`, a test accessor for
-//!   `base::ImportantFileWriter`, which is not ported. The store uses a stand-in.
+//! - `components/prefs/json_pref_store.cc`: preloading reads the files in
+//!   `preload_prefs`, on the calling thread, not on a thread pool. So the
+//!   `WaitableEvent` and the cancellation of a read that is running are not
+//!   needed, and not ported. The preload states, the cache and the work item
+//!   are ported as `PreloadedEntry`, `PreloadWorkItem` and `PreloadCache`. The
+//!   cache is per thread, not process-wide.
+//! - `components/prefs/json_pref_store.h`: `get_writer` returns this crate's
+//!   [`important_file_writer`] stand-in, not `base::ImportantFileWriter`.
 //! - `components/performance_manager/scenario_api/performance_scenarios.cc`:
-//!   `GetScenarioStateFromMapping`, `GetLoadingScenario`, `GetInputScenario` and
-//!   `CurrentScenariosMatch` read the scenario state from shared memory, which is
-//!   in `performance_scenario_memory.h`, not in this crate.
+//!   the shared memory is in `performance_scenario_memory.h`, which is not in
+//!   this crate. The [`performance_scenarios::ScenarioMemory`] trait stands for
+//!   it, and the caller supplies it. `get_loading_scenario` and
+//!   `get_input_scenario` read the value once. C++ returns an atomic that
+//!   stays live.
 //! - `components/performance_manager/scenario_api/performance_scenario_memory_forward.h`:
-//!   forward declarations of the shared-memory types.
-//! - `components/prefs/pref_registry_simple.cc`: `RegisterLanguageTagPref`, since
-//!   `base::i18n::LanguageTag` is not in the crates.
+//!   the forward declarations are the [`performance_scenarios::ScenarioMemory`]
+//!   trait.
+//! - `components/prefs/pref_registry_simple.cc`: `RegisterLanguageTagPref` takes
+//!   a [`pref_registry_simple::LanguageTag`] value from the caller, which gives
+//!   the tag string. The C++ class validates and canonicalizes the tag, and that
+//!   is not ported.
 //! - `components/country_codes/country_codes.cc`: the Windows, Apple and Android
 //!   versions of `GetCurrentCountryID` and `GeoIDToCountryID`, marked
 //!   `other-system`.
@@ -64,14 +68,15 @@
 //! ## Tests not ported
 //!
 //! - `components/performance_manager/scenario_api/performance_scenarios_unittest.cc`:
-//!   it tests the shared-memory lookups, which are not ported.
-//! - `components/prefs/json_pref_store_unittest.cc`: 36 tests, of which only
-//!   one has a Rust counterpart, `missing_file_is_a_no_file_error` in
-//!   `json_pref_store.rs`. The other 35 are not ported yet. They run on a
-//!   task environment in three commit modes, read and check files in a temp
-//!   directory, and use `get_writer()` (not ported), preloading (not ported),
-//!   the lossy-write and callback paths, `PrefService` filters and the feature
-//!   list. The `json_pref_store.rs` module has no harness for them yet.
+//!   it tests the lookups in the real shared memory, which is not ported. The
+//!   lookups are tested here with a fake [`performance_scenarios::ScenarioMemory`].
+//! - `components/prefs/json_pref_store_unittest.cc`: six of the preload tests
+//!   have Rust counterparts in `json_pref_store.rs`, and so does
+//!   `missing_file_is_a_no_file_error`. The other tests are not ported yet.
+//!   They run on a task environment in three commit modes, read and check
+//!   files in a temp directory, and use the lossy-write and callback paths,
+//!   `PrefService` filters and the feature list. The `json_pref_store.rs`
+//!   module has no harness for them yet.
 //! - `components/prefs/pref_value_store_unittest.cc`: its 13 tests have Rust
 //!   counterparts in `pref_value_store.rs`, which has 15 tests.
 //! - `components/prefs/pref_registry_unittest.cc`: `GetRegisteredPrefType` is

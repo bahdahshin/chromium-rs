@@ -30,15 +30,12 @@
 //! ## Not ported
 //!
 //! - `net/proxy_resolution/proxy_config_service.cc`:
-//!   `ProxyConfigService::CreateSystemProxyConfigService`. Its Linux branch
-//!   needs `ProxyConfigServiceLinux`, which is in no slice here. The direct
-//!   service and the ChromeOS unset service are ported.
-//! - `gpu/vulkan/vulkan_image.h`, `vulkan_image.cc`, `vulkan_implementation.h`
-//!   and `vulkan_implementation.cc` are in this slice, but they are not
-//!   ported. They need the Vulkan C API, the memory allocator and the GPU
-//!   memory handles, which are not usable from this crate yet. Their
-//!   functions are marked `missing` in `PORTED.tsv`. Their unit test,
-//!   `gpu/vulkan/vulkan_image_unittest.cc`, is not ported either.
+//!   `ProxyConfigService::CreateSystemProxyConfigService`. Its Linux and ChromeOS
+//!   branches are [`proxy_config_service::create_system_proxy_config_service`].
+//!   The platform parts, `ProxyConfigServiceLinux` and the task runners, are the
+//!   caller's [`proxy_config_service::SystemProxyConfigPlatform`]. The other
+//!   platforms are other systems. The direct service and the ChromeOS unset
+//!   service are ported. The `LOG(ERROR)` of the ChromeOS branch is not.
 //! - `net/proxy_resolution/proxy_host_matching_rules.cc`: the general rule
 //!   parser, `SchemeHostPortMatcherRule::FromUntrimmedRawString`, is in no
 //!   slice. The caller passes it in as a [`proxy_host_matching_rules::RuleParser`].
@@ -57,9 +54,8 @@
 //! parser. These C++ tests are not ported, because they need a `GURL` or the
 //! URI and PAC parsers, which need the `url` parser deps: `proxy_config_unittest.cc`,
 //! `proxy_host_matching_rules_unittest.cc`, `proxy_info_unittest.cc` (the
-//! parsing cases), `proxy_list_unittest.cc` (the `SetFromPacString`,
-//! `RemoveProxiesWithoutScheme` and `Fallback` cases that parse PAC strings) and
-//! `gpu/vulkan/vulkan_image_unittest.cc`.
+//! parsing cases), and `proxy_list_unittest.cc` (the `SetFromPacString`,
+//! `RemoveProxiesWithoutScheme` and `Fallback` cases that parse PAC strings).
 //!
 //! ## Differences from the C++
 //!

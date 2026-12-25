@@ -38,9 +38,12 @@
 //!   are only defined in `gl_switches.cc`.
 //! - `GLDisplayEGL` methods, whose bodies are in `gl_display.cc`, and the
 //!   `GetAs` template. `GLDisplayEGL` is a trait with no bodies.
-//! - `GLContext::CreateGPUTimingClient` and `GLContextReal::CreateGPUTimingClient`,
-//!   because `GPUTiming` is in `gpu_timing.h`, which is not in this slice.
-//! - `GLContext::AsGLContextEGL`, because `GLContextEGL` is not in this slice.
+//! - `gpu_timing.h` and `gpu_timing.cc`, as `gpu_timing`. The GL calls of the
+//!   timers are the trait `GpuTimingGl`, and the CPU clock is a `Clock`.
+//!   `GLContext::CreateGPUTimingClient` is `create_gpu_timing_client`.
+//! - `GLContext::AsGLContextEGL` is `as_gl_context_egl`, which returns null in
+//!   the base class. `GLContextEGL` is in `gl_context_egl.h`, which is not in
+//!   this slice, so the trait `GlContextEgl` has no methods.
 //! - The GL binding functions that are declared in `gl_bindings.h` and defined in
 //!   the generated `gl_bindings_autogen_*.cc` files.
 //!
@@ -84,5 +87,6 @@ pub mod gl_switches;
 pub mod gl_utils;
 pub mod gl_version_info;
 pub mod gpu_preference;
+pub mod gpu_timing;
 pub mod progress_reporter;
 pub mod scoped_make_current;

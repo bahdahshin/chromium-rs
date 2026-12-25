@@ -10,11 +10,14 @@
 //! (`effective_tld_names-reversed-inc.cc`, generated from
 //! `effective_tld_names.dat`). That graph and its lookup
 //! (`LookupSuffixInReversedSet`) are not in a crate. The caller passes an
-//! implementation of [`SuffixSet`] instead. The C++ global graph and the
-//! `ScopedFindDomainGraphForTesting` swap are not ported.
+//! implementation of [`SuffixSet`] instead.
 //!
-//! The C++ keeps a small cache of the last lookups. It is not kept here. The
-//! answers are the same without it.
+//! The C++ graph is a global, and a process-wide cache keeps the last lookups.
+//! Here [`CachedSuffixSet`] holds a graph with its cache. The functions use the
+//! cache of the graph that they get, if it has one.
+
+use std::cell::RefCell;
+use std::rc::Rc;
 
 use third_party_api::icu::Idna;
 use url_s1::url_canon::{CanonHostInfo, CanonOutput, Family};
@@ -65,6 +68,136 @@ pub trait SuffixSet {
         include_private: bool,
         host: &'h str,
     ) -> Option<SuffixMatch<'h>>;
+
+    /// `GetLookupCache`: the cache of the last lookups in this graph, if it has
+    /// one.
+    fn get_lookup_cache(&self) -> Option<&RegistryLookupCache> {
+        None
+    }
+}
+
+/// `RegistryLookupCache::CachedRegistryLookup`: the input of a lookup, and the
+/// offset of its result in the host.
+#[derive(Clone, Debug)]
+struct CachedRegistryLookup {
+    host: String,
+    private_filter: PrivateRegistryFilter,
+    offset: usize,
+}
+
+impl CachedRegistryLookup {
+    fn new(host: &str, private_filter: PrivateRegistryFilter, offset: usize) -> Self {
+        Self {
+            host: host.to_owned(),
+            private_filter,
+            offset,
+        }
+    }
+}
+
+const MAX_CACHE_SIZE: usize = 5;
+
+/// `RegistryLookupCache`: the results of the last five lookups. C++ also counts
+/// one in 100,000 hits and misses in the histogram
+/// `Net.RegistryControlledDomains.GetDomainAndRegistry.CacheHit.Sampled`. The
+/// random choice and the histogram are for the caller, in `on_lookup`.
+#[derive(Default)]
+pub struct RegistryLookupCache {
+    entries: RefCell<([Option<CachedRegistryLookup>; MAX_CACHE_SIZE], usize)>,
+    on_lookup: Option<Box<dyn Fn(bool)>>,
+}
+
+impl RegistryLookupCache {
+    /// `Get`: the part of `host` that was stored for it.
+    fn get<'h>(&self, host: &'h str, private_filter: PrivateRegistryFilter) -> Option<&'h str> {
+        let result = self
+            .entries
+            .borrow()
+            .0
+            .iter()
+            .flatten()
+            .find(|c| c.host == host && c.private_filter == private_filter)
+            .and_then(|c| host.get(c.offset..));
+        if let Some(on_lookup) = &self.on_lookup {
+            on_lookup(result.is_some());
+        }
+        result
+    }
+
+    /// `Set`: stores a result in place of the oldest one.
+    fn set(&self, host: &str, private_filter: PrivateRegistryFilter, offset: usize) {
+        let (cache, write_index) = &mut *self.entries.borrow_mut();
+        if let Some(entry) = cache.get_mut(*write_index) {
+            *entry = Some(CachedRegistryLookup::new(host, private_filter, offset));
+        }
+        *write_index = (*write_index + 1) % MAX_CACHE_SIZE;
+    }
+}
+
+/// A graph with a cache of the last lookups: `g_graph` and the
+/// `RegistryLookupCache` of C++.
+pub struct CachedSuffixSet {
+    graph: RefCell<Rc<dyn SuffixSet>>,
+    cache: RegistryLookupCache,
+}
+
+impl CachedSuffixSet {
+    /// `on_lookup` is called after each lookup in the cache, with true for a hit.
+    pub fn new(graph: Rc<dyn SuffixSet>, on_lookup: Option<Box<dyn Fn(bool)>>) -> Self {
+        Self {
+            graph: RefCell::new(graph),
+            cache: RegistryLookupCache {
+                entries: RefCell::default(),
+                on_lookup,
+            },
+        }
+    }
+
+    /// `RegistryLookupCache::SetGraphForTesting`: replaces the graph and clears
+    /// the cache.
+    pub fn set_graph_for_testing(&self, graph: Rc<dyn SuffixSet>) {
+        self.graph.replace(graph);
+        self.cache.entries.take();
+    }
+}
+
+impl SuffixSet for CachedSuffixSet {
+    fn lookup_suffix_in_reversed_set<'h>(
+        &self,
+        include_private: bool,
+        host: &'h str,
+    ) -> Option<SuffixMatch<'h>> {
+        let graph = Rc::clone(&self.graph.borrow());
+        graph.lookup_suffix_in_reversed_set(include_private, host)
+    }
+
+    fn get_lookup_cache(&self) -> Option<&RegistryLookupCache> {
+        Some(&self.cache)
+    }
+}
+
+/// `ScopedFindDomainGraphForTesting`: uses another graph until it is dropped.
+pub struct ScopedFindDomainGraphForTesting<'a> {
+    set: &'a CachedSuffixSet,
+    previous_graph: Rc<dyn SuffixSet>,
+}
+
+impl<'a> ScopedFindDomainGraphForTesting<'a> {
+    pub fn new(set: &'a CachedSuffixSet, graph: Rc<dyn SuffixSet>) -> Self {
+        let previous_graph = Rc::clone(&set.graph.borrow());
+        set.set_graph_for_testing(graph);
+        Self {
+            set,
+            previous_graph,
+        }
+    }
+}
+
+impl Drop for ScopedFindDomainGraphForTesting<'_> {
+    fn drop(&mut self) {
+        self.set
+            .set_graph_for_testing(Rc::clone(&self.previous_graph));
+    }
 }
 
 /// A [`SuffixSet`] from a list of rules in the format of
@@ -247,6 +380,10 @@ fn get_domain_and_registry_impl<'h>(
     host: &'h str,
     private_filter: PrivateRegistryFilter,
 ) -> &'h str {
+    let cache = graph.get_lookup_cache();
+    if let Some(cached_result) = cache.and_then(|c| c.get(host, private_filter)) {
+        return cached_result;
+    }
     let registry_length = get_registry_impl(
         graph,
         host,
@@ -263,10 +400,15 @@ fn get_domain_and_registry_impl<'h>(
         return "";
     }
     let search_end = host.len() - registry_length - 2;
-    match host.get(..=search_end).and_then(|h| h.rfind('.')) {
-        None => host,
-        Some(dot) => host.get(dot + 1..).unwrap_or(""),
+    // Move past the dot before the domain, if there is one.
+    let offset = host
+        .get(..=search_end)
+        .and_then(|h| h.rfind('.'))
+        .map_or(0, |dot| dot + 1);
+    if let Some(cache) = cache {
+        cache.set(host, private_filter, offset);
     }
+    host.get(offset..).unwrap_or("")
 }
 
 /// `GetDomainAndRegistryAsStringPiece` for a host. Returns the empty string
@@ -620,4 +762,579 @@ pub fn permissive_get_host_registry_utf16<'h>(
     private_filter: PrivateRegistryFilter,
 ) -> Option<&'h [u16]> {
     do_permissive_get_host_registry(idna, graph, host, unknown_filter, private_filter)
+}
+
+#[cfg(test)]
+mod tests {
+    use third_party_api::icu::Idna;
+    use url_parse_s1::Url;
+
+    use super::*;
+    use crate::lookup_string_in_fixed_set::test_dafsa::{
+        build_graph, TEST1_WORDS, TEST5_WORDS, TEST6_WORDS,
+    };
+    use crate::lookup_string_in_fixed_set::DafsaSuffixSet;
+
+    /// An IDNA mapping that accepts nothing. The ASCII tests do not need it.
+    struct NoIdna;
+
+    impl Idna for NoIdna {
+        fn to_ascii(&self, _host: &[u16]) -> Option<Vec<u16>> {
+            None
+        }
+    }
+
+    const EXCLUDE_UNKNOWN: UnknownRegistryFilter = UnknownRegistryFilter::ExcludeUnknownRegistries;
+    const INCLUDE_UNKNOWN: UnknownRegistryFilter = UnknownRegistryFilter::IncludeUnknownRegistries;
+    const EXCLUDE_PRIVATE: PrivateRegistryFilter = PrivateRegistryFilter::ExcludePrivateRegistries;
+    const INCLUDE_PRIVATE: PrivateRegistryFilter = PrivateRegistryFilter::IncludePrivateRegistries;
+
+    /// The graph of the reversed words, as `make_dafsa.py` makes them from the
+    /// public suffix list. `words` are the forward strings of the C++ test
+    /// lists, so each is stored reversed.
+    fn graph_bytes(words: &[(&str, i32)]) -> Vec<u8> {
+        let reversed: Vec<(String, i32)> = words
+            .iter()
+            .map(|(word, value)| (word.chars().rev().collect(), *value))
+            .collect();
+        let refs: Vec<(&str, i32)> = reversed
+            .iter()
+            .map(|(word, value)| (word.as_str(), *value))
+            .collect();
+        build_graph(&refs)
+    }
+
+    fn gurl(spec: &str) -> GURL {
+        url_parse_s1::gurl(spec)
+    }
+
+    fn deps() -> Url<'static> {
+        Url::default()
+    }
+
+    /// `GetDomainAndRegistry(host, EXCLUDE_PRIVATE_REGISTRIES)`.
+    fn domain_of_host(graph: &dyn SuffixSet, host: &str) -> String {
+        get_domain_and_registry_for_host(&NoIdna, graph, host, EXCLUDE_PRIVATE)
+    }
+
+    /// `GetRegistry(GURL(url), unknown_filter, EXCLUDE_PRIVATE_REGISTRIES)`.
+    fn registry_of_url(
+        graph: &dyn SuffixSet,
+        url: &str,
+        unknown: UnknownRegistryFilter,
+    ) -> Option<String> {
+        let url = gurl(url);
+        get_registry(graph, &url, unknown, EXCLUDE_PRIVATE).map(str::to_string)
+    }
+
+    fn registry_of_url_including_private(
+        graph: &dyn SuffixSet,
+        url: &str,
+        unknown: UnknownRegistryFilter,
+    ) -> Option<String> {
+        let url = gurl(url);
+        get_registry(graph, &url, unknown, INCLUDE_PRIVATE).map(str::to_string)
+    }
+
+    fn canonical_registry(
+        graph: &dyn SuffixSet,
+        host: &str,
+        unknown: UnknownRegistryFilter,
+    ) -> Option<String> {
+        get_canonical_host_registry(&NoIdna, graph, host, unknown, EXCLUDE_PRIVATE)
+            .map(str::to_string)
+    }
+
+    fn canonical_registry_including_private(graph: &dyn SuffixSet, host: &str) -> Option<String> {
+        get_canonical_host_registry(&NoIdna, graph, host, EXCLUDE_UNKNOWN, INCLUDE_PRIVATE)
+            .map(str::to_string)
+    }
+
+    #[test]
+    fn host_is_registry_identifier_cases() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let is_identifier =
+            |host: &str, private| host_is_registry_identifier(&NoIdna, &graph, host, private);
+        // A label above the eTLD.
+        assert!(!is_identifier("blah.jp", EXCLUDE_PRIVATE));
+        assert!(!is_identifier(".blah.jp", INCLUDE_PRIVATE));
+        assert!(!is_identifier(".blah.jp.", INCLUDE_PRIVATE));
+        // A private TLD.
+        assert!(!is_identifier("priv.no", EXCLUDE_PRIVATE));
+        assert!(is_identifier("priv.no", INCLUDE_PRIVATE));
+        assert!(is_identifier(".priv.no.", INCLUDE_PRIVATE));
+        // A hostname that is a TLD.
+        assert!(is_identifier("jp", EXCLUDE_PRIVATE));
+        assert!(is_identifier("jp", INCLUDE_PRIVATE));
+        assert!(is_identifier(".jp", EXCLUDE_PRIVATE));
+        assert!(is_identifier(".jp", INCLUDE_PRIVATE));
+        assert!(is_identifier(".jp.", EXCLUDE_PRIVATE));
+        assert!(is_identifier(".jp.", INCLUDE_PRIVATE));
+        // A hostname that is a TLD specified by a wildcard rule.
+        assert!(is_identifier("blah.bar.jp", INCLUDE_PRIVATE));
+        assert!(!is_identifier("blah.blah.bar.jp", EXCLUDE_PRIVATE));
+    }
+
+    #[test]
+    fn get_domain_and_registry_cases() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let cases = [
+            ("http://a.baz.jp/file.html", "baz.jp"),
+            ("http://a.baz.jp./file.html", "baz.jp."),
+            ("http://ac.jp", ""),
+            ("http://a.bar.jp", ""),
+            ("http://bar.jp", ""),
+            ("http://baz.bar.jp", ""),
+            ("http://a.b.baz.bar.jp", "a.b.baz.bar.jp"),
+            ("http://baz.pref.bar.jp", "pref.bar.jp"),
+            ("http://a.b.bar.baz.com.", "b.bar.baz.com."),
+            ("http://a.d.c", "a.d.c"),
+            ("http://.a.d.c", "a.d.c"),
+            ("http://..a.d.c", "a.d.c"),
+            ("http://a.b.c", "b.c"),
+            ("http://baz.com", "baz.com"),
+            ("http://baz.com.", "baz.com."),
+            ("", ""),
+            ("http://", ""),
+            ("file:///C:/file.html", ""),
+            ("http://foo.com..", ""),
+            ("http://...", ""),
+            ("http://192.168.0.1", ""),
+            ("http://[2001:0db8:85a3:0000:0000:8a2e:0370:7334]/", ""),
+            ("http://localhost", ""),
+            ("http://localhost.", ""),
+            ("http:////Comment", ""),
+        ];
+        for (url, expected) in cases {
+            let parsed = gurl(url);
+            assert_eq!(
+                expected,
+                get_domain_and_registry_for_url(&deps(), &graph, &parsed, EXCLUDE_PRIVATE),
+                "url {url:?}"
+            );
+            let origin = Origin::create(&deps(), &parsed);
+            assert_eq!(
+                expected,
+                get_domain_and_registry_for_origin(&deps(), &graph, &origin, EXCLUDE_PRIVATE),
+                "origin of {url:?}"
+            );
+        }
+        let host_cases = [
+            ("a.baz.jp", "baz.jp"),
+            ("a.baz.jp.", "baz.jp."),
+            ("ac.jp", ""),
+            ("a.bar.jp", ""),
+            ("bar.jp", ""),
+            ("baz.bar.jp", ""),
+            ("a.b.baz.bar.jp", "a.b.baz.bar.jp"),
+            ("baz.pref.bar.jp", "pref.bar.jp"),
+            ("a.b.bar.baz.com.", "b.bar.baz.com."),
+            ("a.d.c", "a.d.c"),
+            (".a.d.c", "a.d.c"),
+            ("..a.d.c", "a.d.c"),
+            ("a.b.c", "b.c"),
+            ("baz.com", "baz.com"),
+            ("baz.com.", "baz.com."),
+            ("", ""),
+            ("foo.com..", ""),
+            ("...", ""),
+            ("192.168.0.1", ""),
+            ("[2001:0db8:85a3:0000:0000:8a2e:0370:7334]", ""),
+            ("localhost.", ""),
+            (".localhost.", ""),
+        ];
+        for (host, expected) in host_cases {
+            assert_eq!(expected, domain_of_host(&graph, host), "host {host:?}");
+        }
+    }
+
+    #[test]
+    fn get_domain_and_registry_caching() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        // The same question twice gives the same answer.
+        assert_eq!("baz.jp", domain_of_host(&graph, "a.baz.jp"));
+        assert_eq!("baz.jp", domain_of_host(&graph, "a.baz.jp"));
+        for i in 0..100 {
+            assert_eq!("baz.jp", domain_of_host(&graph, &format!("{i}.baz.jp")));
+        }
+        for _ in 0..3 {
+            assert_eq!("baz.jp", domain_of_host(&graph, "a.baz.jp"));
+            assert_eq!("baz.jp.", domain_of_host(&graph, "a.baz.jp."));
+            assert_eq!("", domain_of_host(&graph, "ac.jp"));
+            assert_eq!("a.b.baz.bar.jp", domain_of_host(&graph, "a.b.baz.bar.jp"));
+            assert_eq!("pref.bar.jp", domain_of_host(&graph, "baz.pref.bar.jp"));
+            assert_eq!("b.bar.baz.com.", domain_of_host(&graph, "a.b.bar.baz.com."));
+        }
+    }
+
+    #[test]
+    fn lookup_cache() {
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        let hits = Rc::new(RefCell::new(Vec::new()));
+        let log = Rc::clone(&hits);
+        let set = CachedSuffixSet::new(
+            Rc::new(RuleList::new(&["com"], &["b.com"])),
+            Some(Box::new(move |hit| log.borrow_mut().push(hit))),
+        );
+        assert_eq!("b.com", domain_of_host(&set, "a.b.com"));
+        assert_eq!("b.com", domain_of_host(&set, "a.b.com"));
+        // The filter is part of the key.
+        let private = |host| {
+            get_domain_and_registry_impl(
+                &set,
+                host,
+                PrivateRegistryFilter::IncludePrivateRegistries,
+            )
+        };
+        assert_eq!("a.b.com", private("a.b.com"));
+        assert_eq!("a.b.com", private("a.b.com"));
+        // A host without a registry is not kept.
+        assert_eq!("", domain_of_host(&set, "com"));
+        assert_eq!("", domain_of_host(&set, "com"));
+        assert_eq!(vec![false, true, false, true, false, false], hits.take());
+        // The sixth result replaces the first.
+        for host in ["1.com", "2.com", "3.com", "4.com"] {
+            assert_eq!(host, domain_of_host(&set, host));
+        }
+        hits.take();
+        domain_of_host(&set, "4.com");
+        domain_of_host(&set, "a.b.com");
+        assert_eq!(vec![true, false], hits.take());
+        {
+            let _scoped =
+                ScopedFindDomainGraphForTesting::new(&set, Rc::new(RuleList::new(&["b.com"], &[])));
+            assert_eq!("a.b.com", domain_of_host(&set, "a.b.com"));
+        }
+        assert_eq!("b.com", domain_of_host(&set, "a.b.com"));
+    }
+
+    #[test]
+    fn get_registry_cases() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let exclude = EXCLUDE_UNKNOWN;
+        let s = |text: &str| Some(text.to_string());
+        let cases: Vec<(&str, Option<String>)> = vec![
+            ("http://a.baz.jp/file.html", s("jp")),
+            ("http://a.baz.jp./file.html", s("jp.")),
+            ("http://ac.jp", s("")),
+            ("http://a.bar.jp", s("")),
+            ("http://bar.jp", s("")),
+            ("http://xbar.jp", s("jp")),
+            ("http://baz.bar.jp", s("")),
+            ("http://.baz.bar.jp", s("")),
+            ("http://..baz.bar.jp", s("")),
+            ("http://foo..baz.bar.jp", s(".baz.bar.jp")),
+            ("http://xbaz.bar.jp", s("")),
+            ("http://x.xbaz.bar.jp", s("xbaz.bar.jp")),
+            ("http://a.b.baz.bar.jp", s("b.baz.bar.jp")),
+            ("http://baz.pref.bar.jp", s("bar.jp")),
+            ("http://z.baz.pref.bar.jp", s("bar.jp")),
+            ("http://p.ref.bar.jp", s("ref.bar.jp")),
+            ("http://xpref.bar.jp", s("")),
+            ("http://baz.xpref.bar.jp", s("xpref.bar.jp")),
+            ("http://baz..pref.bar.jp", s("bar.jp")),
+            ("http://a.b.bar.baz.com", s("bar.baz.com")),
+            ("http://a.d.c", s("d.c")),
+            ("http://.a.d.c", s("d.c")),
+            ("http://..a.d.c", s("d.c")),
+            ("http://a.b.c", s("c")),
+            ("http://baz.com", s("")),
+            ("http://baz.com.", s("")),
+            ("", None),
+            ("http://", None),
+            ("file:///C:/file.html", None),
+            ("http://foo.com..", s("")),
+            ("http://...", s("")),
+            ("http://192.168.0.1", s("")),
+            ("http://localhost", s("")),
+            ("http://localhost.", s("")),
+            ("http:////Comment", s("")),
+        ];
+        for (url, expected) in cases {
+            assert_eq!(
+                expected,
+                registry_of_url(&graph, url, exclude),
+                "url {url:?}"
+            );
+        }
+        assert_eq!(
+            s("com"),
+            registry_of_url(&graph, "http://baz.com", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("com."),
+            registry_of_url(&graph, "http://baz.com.", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url(&graph, "http://localhost", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url(&graph, "http://localhost.", INCLUDE_UNKNOWN)
+        );
+
+        let host_cases: Vec<(&str, Option<&str>)> = vec![
+            ("a.baz.jp", Some("jp")),
+            ("a.baz.jp.", Some("jp.")),
+            ("ac.jp", Some("")),
+            ("a.bar.jp", Some("")),
+            ("bar.jp", Some("")),
+            ("baz.bar.jp", Some("")),
+            ("a.b.baz.bar.jp", Some("b.baz.bar.jp")),
+            ("baz.pref.bar.jp", Some("bar.jp")),
+            ("a.b.bar.baz.com", Some("bar.baz.com")),
+            ("a.d.c", Some("d.c")),
+            (".a.d.c", Some("d.c")),
+            ("..a.d.c", Some("d.c")),
+            ("a.b.c", Some("c")),
+            ("baz.com", Some("")),
+            ("baz.com.", Some("")),
+            ("", None),
+            ("foo.com..", Some("")),
+            ("..", Some("")),
+            ("192.168.0.1", Some("")),
+            ("localhost", Some("")),
+            ("localhost.", Some("")),
+            ("foo.xn--fiqs8s", Some("xn--fiqs8s")),
+        ];
+        for (host, expected) in host_cases {
+            assert_eq!(
+                expected.map(str::to_string),
+                canonical_registry(&graph, host, exclude),
+                "host {host:?}"
+            );
+        }
+        assert_eq!(
+            s("com"),
+            canonical_registry(&graph, "baz.com", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("com."),
+            canonical_registry(&graph, "baz.com.", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry(&graph, "localhost", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry(&graph, "localhost.", INCLUDE_UNKNOWN)
+        );
+    }
+
+    #[test]
+    fn host_has_registry_controlled_domain_cases() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let has = |host: &str| {
+            host_has_registry_controlled_domain(
+                &NoIdna,
+                &graph,
+                host,
+                EXCLUDE_UNKNOWN,
+                EXCLUDE_PRIVATE,
+            )
+        };
+        assert!(!has(""));
+        assert!(!has("%00asdf"));
+        assert!(has("%00foo.jp"));
+        assert!(has("%00foo.Google%2EjP"));
+        assert!(!has("bar.notatld"));
+        assert!(has("www.Google.Jp"));
+    }
+
+    #[test]
+    fn private_registry_handling() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let s = |text: &str| Some(text.to_string());
+        assert_eq!(
+            s("no"),
+            registry_of_url(&graph, "http://priv.no", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("no"),
+            registry_of_url(&graph, "http://foo.priv.no", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("jp"),
+            registry_of_url(&graph, "http://foo.jp", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("jp"),
+            registry_of_url(&graph, "http://www.foo.jp", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url(&graph, "http://private", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url(&graph, "http://foo.private", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url(&graph, "http://private", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("private"),
+            registry_of_url(&graph, "http://foo.private", INCLUDE_UNKNOWN)
+        );
+
+        let inc = EXCLUDE_UNKNOWN;
+        assert_eq!(
+            s(""),
+            registry_of_url_including_private(&graph, "http://priv.no", inc)
+        );
+        assert_eq!(
+            s("priv.no"),
+            registry_of_url_including_private(&graph, "http://foo.priv.no", inc)
+        );
+        assert_eq!(
+            s("jp"),
+            registry_of_url_including_private(&graph, "http://foo.jp", inc)
+        );
+        assert_eq!(
+            s("jp"),
+            registry_of_url_including_private(&graph, "http://www.foo.jp", inc)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url_including_private(&graph, "http://private", inc)
+        );
+        assert_eq!(
+            s("private"),
+            registry_of_url_including_private(&graph, "http://foo.private", inc)
+        );
+        assert_eq!(
+            s(""),
+            registry_of_url_including_private(&graph, "http://private", INCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("private"),
+            registry_of_url_including_private(&graph, "http://foo.private", INCLUDE_UNKNOWN)
+        );
+    }
+
+    fn permissive<'h>(graph: &dyn SuffixSet, host: &'h str) -> Option<&'h str> {
+        permissive_get_host_registry(&NoIdna, graph, host, EXCLUDE_UNKNOWN, EXCLUDE_PRIVATE)
+    }
+
+    #[test]
+    fn permissive_ascii_cases() {
+        let bytes = graph_bytes(&TEST1_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let graph_ref: &dyn SuffixSet = &graph;
+        assert_eq!(None, permissive(graph_ref, ""));
+        assert_eq!(Some("Jp"), permissive(graph_ref, "Www.Google.Jp"));
+        assert_eq!(Some("Jp."), permissive(graph_ref, "Www.Google.Jp."));
+        assert_eq!(Some(""), permissive(graph_ref, "Www.Google.Jp "));
+        assert_eq!(Some("Jp"), permissive(graph_ref, "*%00#?.Jp"));
+        assert_eq!(Some("%4Ap"), permissive(graph_ref, "Www.Googl%45%2e%4Ap"));
+        assert_eq!(Some(""), permissive(graph_ref, "Www.Googl%45%2e%25p"));
+        assert_eq!(Some(""), permissive(graph_ref, "Www.Google.%25p"));
+        assert_eq!(
+            Some("Googl%45%2eEr"),
+            permissive(graph_ref, "Www.Googl%45%2eEr")
+        );
+        assert_eq!(Some(""), permissive(graph_ref, "%EF%2E%FF%FE.er"));
+        assert_eq!(
+            Some("test.er"),
+            permissive(graph_ref, "%EF%2E%FF%FE.test.er")
+        );
+    }
+
+    #[test]
+    fn dafsa_joined_prefixes() {
+        let bytes = graph_bytes(&TEST5_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let s = |text: &str| Some(text.to_string());
+        assert_eq!(
+            s("ai"),
+            canonical_registry(&graph, "a.b.ai", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(s(""), canonical_registry(&graph, "a.b.bj", EXCLUDE_UNKNOWN));
+        assert_eq!(
+            s("bj"),
+            canonical_registry_including_private(&graph, "a.b.bj")
+        );
+        assert_eq!(
+            s("aak"),
+            canonical_registry(&graph, "a.b.aak", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry(&graph, "a.b.bbl", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("bbl"),
+            canonical_registry_including_private(&graph, "a.b.bbl")
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry_including_private(&graph, "a.b.aaa")
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry_including_private(&graph, "a.b.bbb")
+        );
+        assert_eq!(
+            s("aaaam"),
+            canonical_registry(&graph, "a.b.aaaam", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("bbbbn"),
+            canonical_registry(&graph, "a.b.bbbbn", EXCLUDE_UNKNOWN)
+        );
+    }
+
+    #[test]
+    fn dafsa_joined_suffixes() {
+        let bytes = graph_bytes(&TEST6_WORDS);
+        let graph = DafsaSuffixSet::new(&bytes);
+        let s = |text: &str| Some(text.to_string());
+        assert_eq!(
+            s("ia"),
+            canonical_registry(&graph, "a.b.ia", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(s(""), canonical_registry(&graph, "a.b.jb", EXCLUDE_UNKNOWN));
+        assert_eq!(
+            s("jb"),
+            canonical_registry_including_private(&graph, "a.b.jb")
+        );
+        assert_eq!(
+            s("kaa"),
+            canonical_registry(&graph, "a.b.kaa", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry(&graph, "a.b.lbb", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("lbb"),
+            canonical_registry_including_private(&graph, "a.b.lbb")
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry_including_private(&graph, "a.b.aaa")
+        );
+        assert_eq!(
+            s(""),
+            canonical_registry_including_private(&graph, "a.b.bbb")
+        );
+        assert_eq!(
+            s("maaaa"),
+            canonical_registry(&graph, "a.b.maaaa", EXCLUDE_UNKNOWN)
+        );
+        assert_eq!(
+            s("nbbbb"),
+            canonical_registry(&graph, "a.b.nbbbb", EXCLUDE_UNKNOWN)
+        );
+    }
 }

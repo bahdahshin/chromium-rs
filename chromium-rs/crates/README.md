@@ -8,7 +8,7 @@ Standalone Rust ports of parts of Chromium, for the
   Many are only partly ported, and most have had less checking than the first ten.
 - Slices of the [swarm plan](../SWARM_PLAN.md) after the pilot. Their names end in
   `-s` and a number, and each has a `PORTED.tsv` that lists every C++ function and
-  what it became. Four of them have not been accepted, and
+  what it became. Three of them have not been accepted, and
   [the plan lists them](../SWARM_PLAN.md#stage-1-batch-1).
 - Shared crates:
 
@@ -17,6 +17,7 @@ Standalone Rust ports of parts of Chromium, for the
   | `chromium-base` | Small stand-ins for `base` types |
   | `chromium-proto` | Types for 454 protocol buffer files, [generated](../tools/idl/README.md) |
   | `chromium-mojom` | Types and interfaces for 740 Mojo files, [generated](../tools/idl/README.md). Calls work only within one thread |
+  | `url-parse-s1` | The URL parser. It has not been accepted, because most tests of the URL code are not ported |
   | `third-party-api` | Traits for libraries such as Skia and ICU, which are not ported |
 
 [INDEX.tsv](INDEX.tsv) says which crate has each C++ file, and whether the file is

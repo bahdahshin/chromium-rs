@@ -7,10 +7,9 @@
 //! `.cc`.
 //!
 //! The scenario state lives in shared memory, from
-//! `performance_scenario_memory.h`, which is not in this crate. So
-//! `get_loading_scenario`, `get_input_scenario`, `current_scenarios_match`
-//! and the state lookup are missing. The sets are `BTreeSet`s, in place of
-//! `base::EnumSet`.
+//! `performance_scenario_memory.h`, which is not in this crate. The
+//! [`ScenarioMemory`] trait stands for it, and the caller supplies it. The sets
+//! are `BTreeSet`s, in place of `base::EnumSet`.
 
 use std::any::Any;
 use std::collections::BTreeSet;
@@ -110,9 +109,98 @@ pub fn scenarios_match(
     loading_matches && input_matches
 }
 
+/// The shared scenario memory, `RefCountedScenarioMapping` and
+/// `ScenarioState` in `performance_scenario_memory.h`. That header is not in
+/// the crates, so the caller supplies the memory as this trait.
+pub trait ScenarioMemory {
+    /// `GetScenarioMappingForScope()` and the state that it holds: the loading
+    /// and input scenarios of `scope`. Returns `None` when there is no mapping
+    /// for `scope`, which the C++ shows as a null pointer. The C++ atomics are
+    /// read where they live in shared memory. Here each call reads them once.
+    fn current_scenarios(&self, scope: ScenarioScope) -> Option<(LoadingScenario, InputScenario)>;
+}
+
+/// `GetScenarioStateFromMapping()`: the state of a mapping, or the dummy state
+/// when there is none. The dummy is all zeros, as the C++ `constinit` value is.
+pub fn get_scenario_state_from_mapping(
+    state: Option<(LoadingScenario, InputScenario)>,
+) -> (LoadingScenario, InputScenario) {
+    state.unwrap_or((LoadingScenario::NoPageLoading, InputScenario::NoInput))
+}
+
+/// `GetLoadingScenario()`. The C++ returns a reference to the atomic that
+/// stays live. Here the value is read once, as with `load()` in C++.
+pub fn get_loading_scenario(memory: &dyn ScenarioMemory, scope: ScenarioScope) -> LoadingScenario {
+    get_scenario_state_from_mapping(memory.current_scenarios(scope)).0
+}
+
+/// `GetInputScenario()`. Like [`get_loading_scenario`], the value is read once.
+pub fn get_input_scenario(memory: &dyn ScenarioMemory, scope: ScenarioScope) -> InputScenario {
+    get_scenario_state_from_mapping(memory.current_scenarios(scope)).1
+}
+
+/// `CurrentScenariosMatch()`: whether the current scenarios of `scope` match
+/// `pattern`.
+pub fn current_scenarios_match(
+    memory: &dyn ScenarioMemory,
+    scope: ScenarioScope,
+    pattern: ScenarioPattern,
+) -> bool {
+    let (loading, input) = get_scenario_state_from_mapping(memory.current_scenarios(scope));
+    scenarios_match(loading, input, &pattern)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A memory where the global scope is focused and typing, and the current
+    /// process has no mapping.
+    struct GlobalOnly;
+
+    impl ScenarioMemory for GlobalOnly {
+        fn current_scenarios(
+            &self,
+            scope: ScenarioScope,
+        ) -> Option<(LoadingScenario, InputScenario)> {
+            match scope {
+                ScenarioScope::Global => {
+                    Some((LoadingScenario::FocusedPageLoading, InputScenario::Typing))
+                }
+                ScenarioScope::CurrentProcess => None,
+            }
+        }
+    }
+
+    #[test]
+    fn scenarios_are_read_from_the_memory_of_the_scope() {
+        assert_eq!(
+            get_loading_scenario(&GlobalOnly, ScenarioScope::Global),
+            LoadingScenario::FocusedPageLoading
+        );
+        assert_eq!(
+            get_input_scenario(&GlobalOnly, ScenarioScope::Global),
+            InputScenario::Typing
+        );
+    }
+
+    #[test]
+    fn a_scope_without_a_mapping_has_the_dummy_state() {
+        assert_eq!(
+            get_loading_scenario(&GlobalOnly, ScenarioScope::CurrentProcess),
+            LoadingScenario::NoPageLoading
+        );
+        assert!(current_scenarios_match(
+            &GlobalOnly,
+            ScenarioScope::CurrentProcess,
+            default_idle_scenarios()
+        ));
+        assert!(!current_scenarios_match(
+            &GlobalOnly,
+            ScenarioScope::Global,
+            default_idle_scenarios()
+        ));
+    }
 
     #[test]
     fn empty_sets_match_anything() {

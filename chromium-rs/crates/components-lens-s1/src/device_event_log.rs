@@ -246,8 +246,8 @@ pub fn clear(begin: Time, end: Time) {
     }
 }
 
-/// `GetCountByLevelForTesting()`. The C++ code dereferences a null pointer
-/// when the log is not initialized. This port returns 0 then.
+/// `GetCountByLevelForTesting()`. Returns 0 when the log is
+/// not initialized.
 pub fn get_count_by_level_for_testing(level: LogLevel) -> i32 {
     current_backend().map_or(0, |backend| backend.count_by_level_for_testing(level))
 }

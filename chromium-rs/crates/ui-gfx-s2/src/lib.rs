@@ -9,24 +9,23 @@
 //! `extension_set`, `font`, `font_list`, `frame_data`, `gpu_fence`,
 //! `native_pixmap`, `native_pixmap_handle`, `video_types` and `vsync_provider`.
 //! Lines that only exist for Windows, Apple or Fuchsia are left out and
-//! marked `other-system` in `PORTED.tsv`. 19 of the 25 files are fully
-//! ported, and the remaining 739 lines are the other-system code.
+//! marked `other-system` in `PORTED.tsv`.
 //!
 //! ## Not ported
 //!
-//! - `GpuFence::AsClientGpuFence` and `GpuFence::FromClientGpuFence`: they cast
-//!   between the GLES `ClientGpuFence` and `GpuFence` pointers, which needs
-//!   unsafe code.
-//! - `Font::GetFontRenderParams`: `FontRenderParams` is in
-//!   `font_render_params.h`, which no slice ports yet.
+//! - `GetFontRenderParams`, the query `FontRenderParamsQuery` and the global
+//!   functions of `font_render_params.h`: they are in `font_render_params.cc`
+//!   and the Linux code, which are not in this slice. The struct
+//!   `FontRenderParams` is ported in `font_render_params.rs`, and its Skia gamma
+//!   defaults are not checked against Skia's build configuration.
 //! - Apple: `Font::Font(CTFontRef)`, `Font::GetCTFont`, the `CGPoint`,
 //!   `CGSize` and `CGRect` conversions for `PointF`, `SizeF`, `Rect` and
 //!   `RectF`.
 //! - Windows: `Rect::Rect(RECT)` and `Rect::ToRECT`.
 //! - Fuchsia fields of `NativePixmapHandle`.
-//! - `NativePixmapHandle::CloneHandleForIPC` and
-//!   `NativePixmapHandle::CanFitImageForSizeAndFormat`: these are defined in
-//!   `native_pixmap_handle.cc`, which is not in this slice.
+//! - `NativePixmapHandle::CanFitImageForSizeAndFormat`: it is defined in
+//!   `native_pixmap_handle.cc`, which is not in this slice. `CloneHandleForIPC`
+//!   is ported as `native_pixmap_handle::clone_handle_for_ipc`.
 //! - `PlatformFont` (`platform_font.h`) and `OverlayPlaneData` (`ui-gfx-s4`):
 //!   the font and overlay types are caller-supplied traits or associated types.
 //! - `FontList`: `font_list.h` is ported as an interface only, because
@@ -78,6 +77,7 @@ pub mod color_palette;
 pub mod extension_set;
 pub mod font;
 pub mod font_list;
+pub mod font_render_params;
 pub mod frame_data;
 pub mod geometry;
 pub mod gpu_fence;

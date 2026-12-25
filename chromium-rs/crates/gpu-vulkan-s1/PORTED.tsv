@@ -5,174 +5,174 @@ gpu/vulkan/semaphore_handle.h	49	SemaphoreHandle::is_valid	is_valid
 gpu/vulkan/semaphore_handle.h	49	SemaphoreHandle::TakeHandle	take_handle
 gpu/vulkan/semaphore_handle.cc	85	(file)	SemaphoreHandle
 gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::SemaphoreHandle	new
-gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::SemaphoreHandle	missing GpuFenceHandle::Release is in gpu_fence_handle.cc, which is not ported
+gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::SemaphoreHandle	from_gpu_fence_handle
 gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::Init	init
 gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::ToGpuFenceHandle	to_gpu_fence_handle
 gpu/vulkan/semaphore_handle.cc	85	SemaphoreHandle::Duplicate	duplicate
-gpu/vulkan/vma_wrapper.h	84	(file)	missing VMA is a third-party allocator and is not ported
-gpu/vulkan/skia_vk_memory_allocator_impl.h	44	(file)	missing Skia's VulkanMemoryAllocator interface and VMA are not ported
-gpu/vulkan/skia_vk_memory_allocator_impl.h	44	SkiaVulkanMemoryAllocator::totalLazyAllocatedMemory	missing Skia's VulkanMemoryAllocator interface and VMA are not ported
-gpu/vulkan/vulkan_allocation_callbacks.h	48	(file)	missing raw C allocation callbacks need unsafe code, which this crate does not use
+gpu/vulkan/vma_wrapper.h	84	(file)	missing the wrappers for mapping, flushing, budgets and allocation info need driver calls that the driver trait does not have; the create, destroy, allocate and buffer wrappers are ported
+gpu/vulkan/skia_vk_memory_allocator_impl.h	44	(file)	missing the overrides of Skia's VulkanMemoryAllocator interface, which is not ported
+gpu/vulkan/skia_vk_memory_allocator_impl.h	44	SkiaVulkanMemoryAllocator::totalLazyAllocatedMemory	total_lazy_allocated_memory
+gpu/vulkan/vulkan_allocation_callbacks.h	48	(file)	missing raw C allocation callbacks need unsafe code, which this crate does not use; the settings are kept
 gpu/vulkan/vulkan_allocation_callbacks.h	48	VulkanAllocationCallbacks::callbacks	missing raw C allocation callbacks need unsafe code, which this crate does not use
 gpu/vulkan/vulkan_info.h	42	(file)	VulkanPhysicalDeviceInfo
 gpu/vulkan/vulkan_info.cc	49	(file)	VulkanInfo
 gpu/vulkan/vulkan_info.cc	49	VulkanInfo::VulkanInfo	clone
 gpu/vulkan/vulkan_info.cc	49	VulkanInfo::operator=	clone_from
 gpu/vulkan/vulkan_info.cc	49	VulkanInfo::SetEnabledInstanceExtensions	set_enabled_instance_extensions
-gpu/vulkan/vulkan_instance.h	56	(file)	missing the instance is created through the Vulkan loader, not ported yet
-gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vulkan_info	missing the instance is created through the Vulkan loader, not ported yet
-gpu/vulkan/vulkan_instance.h	56	VulkanInstance::skia_features	missing the instance is created through the Vulkan loader, not ported yet
-gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vk_instance	missing the instance is created through the Vulkan loader, not ported yet
-gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vk_allocation_callbacks	missing the instance is created through the Vulkan loader, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	(file)	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_extensions	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanPhysicalDevice	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vk_physical_device_properties	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vk_physical_device_driver_properties	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::drm_device_id	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanDevice	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueue	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueueLockContext	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanInstance	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueueIndex	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vma_allocator	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetFenceHelper	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetSkiaVkMemoryAllocator	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_device_features_2	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_device_features	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::allow_protected_memory	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	(file)	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	GetPreferredVMALargeHeapBlockSize	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::VulkanMetric	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::~VulkanMetric	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::Measure	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::VulkanDeviceQueue	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::VulkanDeviceQueue	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::~VulkanDeviceQueue	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::Initialize	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitCommon	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeFromANGLE	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeForWebView	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeForCompositorGpuThread	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::Destroy	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::CreateCommandPool	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::OnMemoryDump	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_fence_helper.h	87	(file)	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::FenceHandle::is_valid	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::TasksForFence::UsingCallback	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::EnqueueVulkanObjectCleanupForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	(file)	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::FenceHandle::FenceHandle	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::VulkanFenceHelper	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::~VulkanFenceHelper	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::Destroy	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::GetFence	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueFence	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::Wait	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::HasPassed	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueCleanupTaskForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::ProcessCleanupTasks	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::GenerateCleanupFence	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::CreateExternalCallback	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueSemaphoreCleanupForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueSemaphoresCleanupForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueImageCleanupForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueBufferCleanupForSubmittedWork	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::PerformImmediateCleanup	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::TasksForFence::TasksForFence	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::TasksForFence::TasksForFence	missing needs the Vulkan fence calls and VulkanDeviceQueue, not ported yet
-gpu/vulkan/vulkan_util.h	104	(file)	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	(file)	missing the driver calls and CheckVulkanCompatibilities, which need GPUInfo; the pure functions are ported
+gpu/vulkan/vulkan_instance.h	56	(file)	VulkanInstance
+gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vulkan_info	vulkan_info
+gpu/vulkan/vulkan_instance.h	56	VulkanInstance::skia_features	skia_features
+gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vk_instance	vk_instance
+gpu/vulkan/vulkan_instance.h	56	VulkanInstance::vk_allocation_callbacks	vk_allocation_callbacks
+gpu/vulkan/vulkan_device_queue.h	155	(file)	VulkanDeviceQueue
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_extensions	enabled_extensions
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanPhysicalDevice	get_vulkan_physical_device
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vk_physical_device_properties	vk_physical_device_properties
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vk_physical_device_driver_properties	vk_physical_device_driver_properties
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::drm_device_id	drm_device_id
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanDevice	get_vulkan_device
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueue	get_vulkan_queue
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueueLockContext	get_vulkan_queue_lock_context
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanInstance	get_vulkan_instance
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetVulkanQueueIndex	get_vulkan_queue_index
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::vma_allocator	vma_allocator
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetFenceHelper	fence_helper
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::GetSkiaVkMemoryAllocator	get_skia_vk_memory_allocator
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_device_features_2	enabled_device_features_2
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::enabled_device_features	enabled_device_features
+gpu/vulkan/vulkan_device_queue.h	155	VulkanDeviceQueue::allow_protected_memory	allow_protected_memory
+gpu/vulkan/vulkan_device_queue.cc	521	(file)	missing InitializeFromANGLE, InitializeForCompositorGpuThread, CreateCommandPool, OnMemoryDump and the Android metric; see the rows
+gpu/vulkan/vulkan_device_queue.cc	521	GetPreferredVMALargeHeapBlockSize	get_preferred_vma_large_heap_block_size
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::VulkanMetric	other-system Android
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::~VulkanMetric	other-system Android
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanMetric::Measure	other-system Android
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::VulkanDeviceQueue	new
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::VulkanDeviceQueue	from_instance
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::~VulkanDeviceQueue	builtin Drop
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::Initialize	initialize
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitCommon	init_common
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeFromANGLE	missing needs the ANGLE query functions of ui/gl, which are not ported
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeForWebView	initialize_for_webview
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::InitializeForCompositorGpuThread	missing needs the per-queue lock map and VulkanQueueLock, which are not in this slice
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::Destroy	destroy
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::CreateCommandPool	missing needs VulkanCommandPool, which is not in this slice
+gpu/vulkan/vulkan_device_queue.cc	521	VulkanDeviceQueue::OnMemoryDump	missing memory dump provider is tracing, which is not ported
+gpu/vulkan/vulkan_fence_helper.h	87	(file)	VulkanFenceHelper
+gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::FenceHandle::is_valid	is_valid
+gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::TasksForFence::UsingCallback	using_callback
+gpu/vulkan/vulkan_fence_helper.h	87	VulkanFenceHelper::EnqueueVulkanObjectCleanupForSubmittedWork	enqueue_vulkan_object_cleanup_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	(file)	VulkanFenceHelper
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::FenceHandle::FenceHandle	new
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::VulkanFenceHelper	new
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::~VulkanFenceHelper	builtin Drop
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::Destroy	destroy
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::GetFence	get_fence
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueFence	enqueue_fence
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::Wait	wait
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::HasPassed	has_passed
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueCleanupTaskForSubmittedWork	enqueue_cleanup_task_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::ProcessCleanupTasks	process_cleanup_tasks
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::GenerateCleanupFence	generate_cleanup_fence
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::CreateExternalCallback	create_external_callback
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueSemaphoreCleanupForSubmittedWork	enqueue_semaphore_cleanup_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueSemaphoresCleanupForSubmittedWork	enqueue_semaphores_cleanup_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueImageCleanupForSubmittedWork	enqueue_image_cleanup_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::EnqueueBufferCleanupForSubmittedWork	enqueue_buffer_cleanup_for_submitted_work
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::PerformImmediateCleanup	perform_immediate_cleanup
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::TasksForFence::TasksForFence	builtin struct literal
+gpu/vulkan/vulkan_fence_helper.cc	215	VulkanFenceHelper::TasksForFence::TasksForFence	builtin struct literal
+gpu/vulkan/vulkan_util.h	104	(file)	the driver calls of this header are the VulkanDriver trait, and the functions are in vulkan_util.rs
+gpu/vulkan/vulkan_util.cc	324	(file)	missing CheckVulkanCompatibilities needs GPUInfo, the VulkanFromANGLE feature and the compatibility table; the UMA hooks are missing
 gpu/vulkan/vulkan_util.cc	324	MakeVulkanPhysicalDeviceProperties	make_vulkan_physical_device_properties
-gpu/vulkan/vulkan_util.cc	324	SubmitSignalVkSemaphores	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	SubmitSignalVkSemaphore	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	SubmitWaitVkSemaphores	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	SubmitWaitVkSemaphore	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	CreateExternalVkSemaphore	missing needs the Vulkan driver calls, not ported yet
+gpu/vulkan/vulkan_util.cc	324	SubmitSignalVkSemaphores	submit_signal_vk_semaphores
+gpu/vulkan/vulkan_util.cc	324	SubmitSignalVkSemaphore	submit_signal_vk_semaphore
+gpu/vulkan/vulkan_util.cc	324	SubmitWaitVkSemaphores	submit_wait_vk_semaphores
+gpu/vulkan/vulkan_util.cc	324	SubmitWaitVkSemaphore	submit_wait_vk_semaphore
+gpu/vulkan/vulkan_util.cc	324	CreateExternalVkSemaphore	create_external_vk_semaphore
 gpu/vulkan/vulkan_util.cc	324	VkVersionToString	vk_version_to_string
-gpu/vulkan/vulkan_util.cc	324	CreateGraphicsPipelinesHook	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	VulkanQueueSubmitHook	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	VulkanQueueWaitIdleHook	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	VulkanQueuePresentKHRHook	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	CheckVulkanCompatibilities	missing needs GPUInfo from gpu/config, which is not in this slice
+gpu/vulkan/vulkan_util.cc	324	CreateGraphicsPipelinesHook	missing records a UMA sample, which is not ported, and takes pipeline structs the driver trait does not have
+gpu/vulkan/vulkan_util.cc	324	VulkanQueueSubmitHook	missing records a UMA sample, which is not ported
+gpu/vulkan/vulkan_util.cc	324	VulkanQueueWaitIdleHook	vulkan_queue_wait_idle_hook
+gpu/vulkan/vulkan_util.cc	324	VulkanQueuePresentKHRHook	vulkan_queue_present_khr_hook
+gpu/vulkan/vulkan_util.cc	324	CheckVulkanCompatibilities	missing needs GPUInfo from gpu/config, the VulkanFromANGLE feature and the compatibility table, which are not in this slice
 gpu/vulkan/vulkan_util.cc	324	GLImageLayoutToVkImageLayout	gl_image_layout_to_vk_image_layout
 gpu/vulkan/vulkan_util.cc	324	VkImageLayoutToGLImageLayout	vk_image_layout_to_gl_image_layout
-gpu/vulkan/vulkan_util.cc	324	IsVkExternalSemaphoreHandleTypeSupported	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	QueryVkExternalMemoryProperties	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	QueryVkDrmFormatModifierPropertiesEXT	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	EmitVkCreateGraphicsPipelinesUMA	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_util.cc	324	EmitVkQueueSubmitUMA	missing needs the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_memory.h	56	(file)	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_memory.h	56	VulkanMemory::device_queue	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_memory.h	56	VulkanMemory::size	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_memory.h	56	VulkanMemory::type_index	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
-gpu/vulkan/vulkan_memory.h	56	VulkanMemory::device_memory	missing needs VulkanDeviceQueue and the Vulkan driver calls, not ported yet
+gpu/vulkan/vulkan_util.cc	324	IsVkExternalSemaphoreHandleTypeSupported	is_vk_external_semaphore_handle_type_supported
+gpu/vulkan/vulkan_util.cc	324	QueryVkExternalMemoryProperties	query_vk_external_memory_properties
+gpu/vulkan/vulkan_util.cc	324	QueryVkDrmFormatModifierPropertiesEXT	query_vk_drm_format_modifier_properties_ext
+gpu/vulkan/vulkan_util.cc	324	EmitVkCreateGraphicsPipelinesUMA	missing records a UMA histogram, which is not ported
+gpu/vulkan/vulkan_util.cc	324	EmitVkQueueSubmitUMA	missing records a UMA histogram, which is not ported
+gpu/vulkan/vulkan_memory.h	56	(file)	VulkanMemory
+gpu/vulkan/vulkan_memory.h	56	VulkanMemory::device_queue	missing a memory holds no reference to its device queue; destroy takes the device queue as a parameter
+gpu/vulkan/vulkan_memory.h	56	VulkanMemory::size	size
+gpu/vulkan/vulkan_memory.h	56	VulkanMemory::type_index	type_index
+gpu/vulkan/vulkan_memory.h	56	VulkanMemory::device_memory	device_memory
 gpu/vulkan/vulkan_ycbcr_info.h	28	(file)	new_vulkan_ycbcr_info
 gpu/vulkan/vulkan_ycbcr_info.cc	34	(file)	new_vulkan_ycbcr_info
 gpu/vulkan/vulkan_ycbcr_info.cc	34	VulkanYCbCrInfo::VulkanYCbCrInfo	new_vulkan_ycbcr_info
 gpu/vulkan/vulkan_ycbcr_info.cc	34	VulkanYCbCrInfo::AsValueInto	missing tracing (TracedValue) is not ported
 gpu/ipc/common/surface_handle.h	20	(file)	SurfaceHandle
-gpu/vulkan/vulkan_image.h	196	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryFd	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryZirconHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::device_queue	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::create_info	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::size	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::format	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::flags	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::usage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::device_size	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::memory_type_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::image_tiling	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::queue_family_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::set_queue_family_index	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::ycbcr_info	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::image	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::device_memory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::handle_types	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::set_native_pixmap	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::native_pixmap	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::modifier	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::plane_count	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.h	196	VulkanImage::layouts	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	to_plane_aspect	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateWithExternalMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateFromGpuMemoryBufferHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::VulkanImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::~VulkanImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::Destroy	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateVkImage	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::GetMemoryRequirements	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::BindMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::AllocateAndBindMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeSingleOrJointPlanes	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeWithExternalMemory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::InitializeVulkanInstance	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetVulkanInstance	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateViewSurface	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetPhysicalDevicePresentationSupport	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetRequiredDeviceExtensions	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetOptionalDeviceExtensions	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateVkFenceForGpuFence	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::ExportVkFenceToGpuFence	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetExternalSemaphoreHandleType	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CanImportGpuMemoryBuffer	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateImageFromGpuMemoryHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetSamplerYcbcrConversionInfo	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::RegisterSysmemBufferCollection	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::use_swiftshader	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::allow_protected_memory	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::force_native	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	(file)	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::VulkanImplementation	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::~VulkanImplementation	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	CreateVulkanDeviceQueue	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::CreateExternalSemaphore	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::ImportSemaphoreHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::GetSemaphoreHandle	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::IsExternalSemaphoreSupported	missing the Vulkan API, VMA and GPU memory handles are not in any crate this slice can use yet
+gpu/vulkan/vulkan_image.h	196	(file)	VulkanImage
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryFd	get_memory_fd
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryHandle	other-system Windows
+gpu/vulkan/vulkan_image.h	196	VulkanImage::GetMemoryZirconHandle	other-system Fuchsia
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_queue	missing a image holds no reference to its device queue; the methods take the device queue as a parameter
+gpu/vulkan/vulkan_image.h	196	VulkanImage::create_info	create_info
+gpu/vulkan/vulkan_image.h	196	VulkanImage::size	size
+gpu/vulkan/vulkan_image.h	196	VulkanImage::format	format
+gpu/vulkan/vulkan_image.h	196	VulkanImage::flags	flags
+gpu/vulkan/vulkan_image.h	196	VulkanImage::usage	usage
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_size	device_size
+gpu/vulkan/vulkan_image.h	196	VulkanImage::memory_type_index	memory_type_index
+gpu/vulkan/vulkan_image.h	196	VulkanImage::image_tiling	image_tiling
+gpu/vulkan/vulkan_image.h	196	VulkanImage::queue_family_index	queue_family_index
+gpu/vulkan/vulkan_image.h	196	VulkanImage::set_queue_family_index	set_queue_family_index
+gpu/vulkan/vulkan_image.h	196	VulkanImage::ycbcr_info	ycbcr_info
+gpu/vulkan/vulkan_image.h	196	VulkanImage::image	image
+gpu/vulkan/vulkan_image.h	196	VulkanImage::device_memory	device_memory
+gpu/vulkan/vulkan_image.h	196	VulkanImage::handle_types	handle_types
+gpu/vulkan/vulkan_image.h	196	VulkanImage::set_native_pixmap	missing the NativePixmap trait leaves its overlay type to the implementer, which is not named in this slice
+gpu/vulkan/vulkan_image.h	196	VulkanImage::native_pixmap	missing the NativePixmap trait leaves its overlay type to the implementer, which is not named in this slice
+gpu/vulkan/vulkan_image.h	196	VulkanImage::modifier	modifier
+gpu/vulkan/vulkan_image.h	196	VulkanImage::plane_count	plane_count
+gpu/vulkan/vulkan_image.h	196	VulkanImage::layouts	layouts
+gpu/vulkan/vulkan_image.cc	349	(file)	missing CreateFromGpuMemoryBufferHandle needs InitializeFromGpuMemoryBufferHandle, which is in the platform files that are not in this slice
+gpu/vulkan/vulkan_image.cc	349	to_plane_aspect	to_plane_aspect
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	create
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateWithExternalMemory	create_with_external_memory
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateFromGpuMemoryBufferHandle	missing needs InitializeFromGpuMemoryBufferHandle, which is in the platform files that are not in this slice
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Create	create_from_existing
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::VulkanImage	builtin Default
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::~VulkanImage	builtin Drop
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::Destroy	destroy
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::CreateVkImage	create_vk_image
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::GetMemoryRequirements	get_memory_requirements
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::BindMemory	bind_memory
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::AllocateAndBindMemory	allocate_and_bind_memory
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeSingleOrJointPlanes	initialize_single_or_joint_planes
+gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeWithExternalMemory	initialize_with_external_memory
+gpu/vulkan/vulkan_implementation.h	100	(file)	VulkanImplementation
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::InitializeVulkanInstance	initialize_vulkan_instance
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetVulkanInstance	get_vulkan_instance
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateViewSurface	missing needs VulkanSurface, which is not in this slice
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetPhysicalDevicePresentationSupport	get_physical_device_presentation_support
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetRequiredDeviceExtensions	get_required_device_extensions
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetOptionalDeviceExtensions	get_optional_device_extensions
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateVkFenceForGpuFence	create_vk_fence_for_gpu_fence
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::ExportVkFenceToGpuFence	export_vk_fence_to_gpu_fence
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetExternalSemaphoreHandleType	get_external_semaphore_handle_type
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CanImportGpuMemoryBuffer	missing needs gfx::GpuMemoryBufferType from ui/gfx/geometry, which this crate does not depend on
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateImageFromGpuMemoryHandle	missing needs gfx::GpuMemoryBufferHandle, which this crate does not depend on
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetSamplerYcbcrConversionInfo	other-system Android
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::RegisterSysmemBufferCollection	other-system Fuchsia
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::use_swiftshader	use_swiftshader
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::allow_protected_memory	allow_protected_memory
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::force_native	force_native
+gpu/vulkan/vulkan_implementation.cc	66	(file)	missing CreateVulkanDeviceQueue needs the ANGLE branch, and ImportSemaphoreHandle and GetSemaphoreHandle need the POSIX utility file, which are not in this slice
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::VulkanImplementation	new
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::~VulkanImplementation	builtin Drop
+gpu/vulkan/vulkan_implementation.cc	66	CreateVulkanDeviceQueue	missing its ANGLE branch needs InitializeFromANGLE, which needs the ANGLE query functions of ui/gl
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::CreateExternalSemaphore	create_external_semaphore
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::ImportSemaphoreHandle	missing needs ImportVkSemaphoreHandle from the POSIX utility file, which is not in this slice
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::GetSemaphoreHandle	missing needs GetVkSemaphoreHandle from the POSIX utility file, which is not in this slice
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::IsExternalSemaphoreSupported	is_external_semaphore_supported

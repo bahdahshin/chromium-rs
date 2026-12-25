@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 //! Port of `ui/gfx/geometry/sin_cos_degrees.h`. The header has no `.cc`, and
-//! no slice ports it, so it is ported here for `Transform`.
+//! `ui-gfx-s4` uses it for `Transform`.
 
 use std::f64::consts::SQRT_2;
 
@@ -110,5 +110,55 @@ mod tests {
             }
         );
         assert!(sin_cos_degrees(0.0).is_zero_angle());
+    }
+
+    #[test]
+    fn exact_values() {
+        for turn in (-5 * 360..=5 * 360).step_by(360) {
+            let turn = f64::from(turn);
+            assert_eq!(0.0, sin_cos_degrees(turn + 0.0).sin);
+            assert_eq!(1.0, sin_cos_degrees(turn + 0.0).cos);
+
+            assert_eq!(1.0, sin_cos_degrees(turn + 90.0).sin);
+            assert_eq!(0.0, sin_cos_degrees(turn + 90.0).cos);
+
+            assert_eq!(0.0, sin_cos_degrees(turn + 180.0).sin);
+            assert_eq!(-1.0, sin_cos_degrees(turn + 180.0).cos);
+
+            assert_eq!(-1.0, sin_cos_degrees(turn + 270.0).sin);
+            assert_eq!(0.0, sin_cos_degrees(turn + 270.0).cos);
+        }
+    }
+
+    #[test]
+    fn close_to_libc() {
+        for d in -3600..=3600 {
+            let degrees = f64::from(d) * 0.1;
+            let rad = degrees * std::f64::consts::PI / 180.0;
+            assert!((rad.sin() - sin_cos_degrees(degrees).sin).abs() <= 1e-6);
+            assert!((rad.cos() - sin_cos_degrees(degrees).cos).abs() <= 1e-6);
+        }
+    }
+
+    #[test]
+    fn accurate_range_reduction() {
+        assert_eq!(
+            sin_cos_degrees(90000123.0).sin,
+            sin_cos_degrees(90000123.0).sin
+        );
+        assert_eq!(
+            sin_cos_degrees(90000123.0).cos,
+            sin_cos_degrees(90000123.0).cos
+        );
+
+        assert_eq!(sin_cos_degrees(90e5).sin, 0.0);
+        assert_eq!(sin_cos_degrees(90e5).cos, 1.0);
+    }
+
+    #[test]
+    fn huge_values() {
+        let rad = 20.0 * (std::f64::consts::PI / 180.0);
+        assert!((sin_cos_degrees(360e10 + 20.0).sin - rad.sin()).abs() <= 1e-6);
+        assert!((sin_cos_degrees(360e10 + 20.0).cos - rad.cos()).abs() <= 1e-6);
     }
 }

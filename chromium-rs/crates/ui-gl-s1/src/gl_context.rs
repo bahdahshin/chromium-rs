@@ -23,8 +23,13 @@
 //!   alive.
 //! - `GetExtensions` returns an owned set of strings. The C++ set borrows
 //!   strings that the context owns, which Rust cannot express.
-//! - The `CreateGPUTimingClient` methods are not ported. `GPUTiming` is in
-//!   `gpu_timing.h`, which is not in this slice.
+//! - `CreateGPUTimingClient` is [`GlContext::create_gpu_timing_client`]. The
+//!   GL calls of the timers are the caller's [`GpuTimingGl`], and the CPU clock
+//!   is a `Clock`. The C++ override in `GLContextReal` is the only override,
+//!   so the base class method is the context's own.
+//! - `AsGLContextEGL` is [`GlContext::as_gl_context_egl`]. The class
+//!   `GLContextEGL` is in `gl_context_egl.h`, which is not in this slice, so the
+//!   trait [`GlContextEgl`] has no methods here.
 //! - `MakeCurrent` records `GPU.ANGLECanEmulateGLES3` through
 //!   [`GlPlatform::record_boolean_histogram`]. The C++ records it through
 //!   `base::UmaHistogramBoolean`, which the platform supplies here.
@@ -38,6 +43,9 @@ use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicUsize, Ordering};
 
 use chromium_base::command_line::CommandLine;
+use chromium_base::time::Clock;
+
+use crate::gpu_timing::{create_gpu_timing, GpuTimingClient, GpuTimingGl, GpuTimingImpl};
 use chromium_base::observers::ObserverList;
 use ui_gfx_s1::extension_set::ExtensionSet;
 
@@ -209,6 +217,10 @@ pub trait GlPlatform {
     fn record_boolean_histogram(&self, name: &str, sample: bool);
 }
 
+/// `GLContextEGL`: a context that EGL makes. Its class is in `gl_context_egl.h`,
+/// which is not in this slice, so the trait has no methods here.
+pub trait GlContextEgl {}
+
 /// The platform-specific part of a context. C++ subclasses implement it. The
 /// methods that have a body in C++ have a default here, which does what the
 /// base class does.
@@ -260,6 +272,12 @@ pub trait GlContextImpl {
 
     /// The display of an EGL context, or `None` for other contexts.
     fn get_gl_display_egl(&self, _context: &GlContext) -> Option<Rc<dyn GlDisplayEgl>> {
+        None
+    }
+
+    /// `AsGLContextEGL`: the context as an EGL context, or `None` for other
+    /// contexts. The base class returns null.
+    fn as_gl_context_egl(&self, _context: &GlContext) -> Option<Rc<dyn GlContextEgl>> {
         None
     }
 
@@ -355,6 +373,7 @@ pub struct GlContext {
     state_dirtied_externally: Cell<bool>,
     state_restorer: RefCell<Option<Rc<dyn GlStateRestorer>>>,
     version_info: RefCell<Option<Rc<GlVersionInfo>>>,
+    gpu_timing: RefCell<Option<Rc<GpuTimingImpl>>>,
     context_lost: Cell<bool>,
     default_surface: RefCell<Option<Rc<dyn GlSurface>>>,
     has_called_on_destroy: Cell<bool>,
@@ -387,6 +406,7 @@ impl GlContext {
             state_dirtied_externally: Cell::new(false),
             state_restorer: RefCell::new(None),
             version_info: RefCell::new(None),
+            gpu_timing: RefCell::new(None),
             context_lost: Cell::new(false),
             default_surface: RefCell::new(None),
             has_called_on_destroy: Cell::new(false),
@@ -570,6 +590,30 @@ impl GlContext {
     /// The EGL display of this context, or `None` when it is not an EGL context.
     pub fn get_gl_display_egl(&self) -> Option<Rc<dyn GlDisplayEgl>> {
         self.imp.get_gl_display_egl(self)
+    }
+
+    /// `AsGLContextEGL`: the context as an EGL context, or `None` when it is not one.
+    pub fn as_gl_context_egl(&self) -> Option<Rc<dyn GlContextEgl>> {
+        self.imp.as_gl_context_egl(self)
+    }
+
+    /// `CreateGPUTimingClient`: a client of the GPU timers of this context. The
+    /// timing state is made on the first call, with the GL calls `gl` and the
+    /// CPU clock `clock`. `None` when the version of the context is unknown.
+    /// The context must be current, since it reads the extensions.
+    pub fn create_gpu_timing_client(
+        &self,
+        gl: Rc<dyn GpuTimingGl>,
+        clock: Rc<dyn Clock>,
+    ) -> Option<Rc<GpuTimingClient>> {
+        if self.gpu_timing.borrow().is_none() {
+            let version = self.get_version_info()?;
+            let has_disjoint = self.has_extension("GL_EXT_disjoint_timer_query");
+            let timing = create_gpu_timing(gl, clock, has_disjoint, version.is_at_least_gles(3, 0));
+            *self.gpu_timing.borrow_mut() = Some(timing);
+        }
+        let timing = self.gpu_timing.borrow().clone()?;
+        Some(timing.create_gpu_timing_client())
     }
 
     /// Records whether the state was changed outside of the context. Used by

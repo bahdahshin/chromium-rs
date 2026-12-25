@@ -78,11 +78,11 @@ net/base/ip_address.cc	465	ExtractPref64FromIpv4onlyArpaAAAA	extract_pref64_from
 net/base/ip_address.cc	465	ConvertIPv4ToIPv4EmbeddedIPv6	convert_ipv4_to_ipv4_embedded_ipv6
 net/base/registry_controlled_domains/registry_controlled_domain.h	80	(file)	items SuffixSet, SuffixMatch, PrivateRegistryFilter, UnknownRegistryFilter
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	(file)	items get_registry_in_trimmed_host, get_registry_impl, get_domain_and_registry_impl, do_permissive_get_host_registry, PermissiveUnit, MappedHostComponent
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Get	missing the lookup cache is not kept; the answers are the same without it
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Set	missing the lookup cache is not kept; the answers are the same without it
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::SetGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::CachedRegistryLookup::CachedRegistryLookup	missing the lookup cache is not kept; the answers are the same without it
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetLookupCache	missing the lookup cache is not kept; the answers are the same without it
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Get	get
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::Set	set
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::SetGraphForTesting	set_graph_for_testing
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	RegistryLookupCache::CachedRegistryLookup::CachedRegistryLookup	CachedRegistryLookup
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetLookupCache	get_lookup_cache
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetRegistryInTrimmedHost	get_registry_in_trimmed_host
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetRegistryImpl	get_registry_impl
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetDomainAndRegistryImpl	get_domain_and_registry_impl
@@ -104,8 +104,8 @@ net/base/registry_controlled_domains/registry_controlled_domain.cc	413	HostIsReg
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	GetCanonicalHostRegistry	get_canonical_host_registry
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	PermissiveGetHostRegistry	permissive_get_host_registry
 net/base/registry_controlled_domains/registry_controlled_domain.cc	413	PermissiveGetHostRegistry	permissive_get_host_registry_utf16
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::ScopedFindDomainGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
-net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::~ScopedFindDomainGraphForTesting	missing the global graph for tests (ScopedFindDomainGraphForTesting) is not ported
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::ScopedFindDomainGraphForTesting	ScopedFindDomainGraphForTesting
+net/base/registry_controlled_domains/registry_controlled_domain.cc	413	ScopedFindDomainGraphForTesting::~ScopedFindDomainGraphForTesting	drop
 net/base/schemeful_site.h	101	(file)	items SchemefulSite
 net/base/schemeful_site.h	101	SchemefulSite::opaque	opaque
 net/base/schemeful_site.h	101	SchemefulSite::has_registrable_domain_or_host	has_registrable_domain_or_host
@@ -139,22 +139,22 @@ net/base/schemeful_site.cc	186	SchemefulSite::SerializeWithNonce	serialize_with_
 net/base/schemeful_site.cc	186	SchemefulSite::SerializeWithNonce	serialize_with_nonce
 net/base/schemeful_site.cc	186	SchemefulSite::SchemelesslyEqual	schemelessly_equal
 net/base/schemeful_site.cc	186	operator<<	fmt
-net/base/url_util.h	93	(file)	items OriginRelation, and the functions below; QueryIterator is missing
+net/base/url_util.h	93	(file)	items OriginRelation, QueryIterator, and the functions below
 net/base/url_util.cc	456	(file)	items is_host_char_alphanumeric, is_normalized_localhost_tld, get_host_and_port, canonicalize_host_impl, and the functions below
 net/base/url_util.cc	456	IsHostCharAlphanumeric	is_host_char_alphanumeric
 net/base/url_util.cc	456	IsNormalizedLocalhostTLD	is_normalized_localhost_tld
-net/base/url_util.cc	456	UnescapeIdentityString	missing base::UnescapeBinaryURLComponentSafe and base::UTF8ToUTF16 are not ported
-net/base/url_util.cc	456	AppendQueryParameter	missing base::EscapeQueryParamValue is not ported
-net/base/url_util.cc	456	AppendOrReplaceQueryParameter	missing base::EscapeQueryParamValue and url::ExtractQueryKeyValue are not ported
+net/base/url_util.cc	456	UnescapeIdentityString	unescape_identity_string
+net/base/url_util.cc	456	AppendQueryParameter	append_query_parameter
+net/base/url_util.cc	456	AppendOrReplaceQueryParameter	append_or_replace_query_parameter
 net/base/url_util.cc	456	AppendOrReplaceRef	append_or_replace_ref
-net/base/url_util.cc	456	QueryIterator::QueryIterator	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
-net/base/url_util.cc	456	QueryIterator::GetKey	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
-net/base/url_util.cc	456	QueryIterator::GetValue	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
-net/base/url_util.cc	456	QueryIterator::GetUnescapedValue	missing QueryIterator needs base::UnescapeURLComponent, which is not ported
-net/base/url_util.cc	456	QueryIterator::IsAtEnd	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
-net/base/url_util.cc	456	QueryIterator::Advance	missing QueryIterator needs url::ExtractQueryKeyValue, which is not ported
-net/base/url_util.cc	456	GetValueForKeyInQuery	missing needs QueryIterator, which is not ported
-net/base/url_util.cc	456	ParseHostAndPort	missing url::ParseAuthority is not ported
+net/base/url_util.cc	456	QueryIterator::QueryIterator	QueryIterator::new
+net/base/url_util.cc	456	QueryIterator::GetKey	QueryIterator::get_key
+net/base/url_util.cc	456	QueryIterator::GetValue	QueryIterator::get_value
+net/base/url_util.cc	456	QueryIterator::GetUnescapedValue	QueryIterator::get_unescaped_value
+net/base/url_util.cc	456	QueryIterator::IsAtEnd	QueryIterator::is_at_end
+net/base/url_util.cc	456	QueryIterator::Advance	QueryIterator::advance
+net/base/url_util.cc	456	GetValueForKeyInQuery	get_value_for_key_in_query
+net/base/url_util.cc	456	ParseHostAndPort	parse_host_and_port
 net/base/url_util.cc	456	GetHostAndPort	get_host_and_port
 net/base/url_util.cc	456	GetHostAndOptionalPort	get_host_and_optional_port
 net/base/url_util.cc	456	GetHostAndOptionalPort	get_host_and_optional_port_for_tuple
@@ -176,7 +176,7 @@ net/base/url_util.cc	456	ChangeWebSocketSchemeToHttpScheme	change_web_socket_sch
 net/base/url_util.cc	456	IsStandardSchemeWithNetworkHost	is_standard_scheme_with_network_host
 net/base/url_util.cc	456	GetOriginRelation	get_origin_relation
 net/base/url_util.cc	456	GetOriginRelation	get_origin_relation_for_url
-net/base/url_util.cc	456	GetIdentityFromURL	missing base::UnescapeBinaryURLComponentSafe is not ported
+net/base/url_util.cc	456	GetIdentityFromURL	get_identity_from_url
 net/base/url_util.cc	456	HasGoogleHost	has_google_host
 net/base/url_util.cc	456	IsGoogleHost	is_google_host
 net/base/url_util.cc	456	IsGoogleHostWithAlpnH3	is_google_host_with_alpn_h3
@@ -185,17 +185,17 @@ net/base/url_util.cc	456	UnescapePercentEncodedUrl	unescape_percent_encoded_url
 net/base/net_error_details.h	23	(file)	items NetErrorDetails, QuicErrorCode and ConnectionCloseSource stand-ins
 net/base/net_error_details.h	23	NetErrorDetails::NetErrorDetails	builtin impl Default
 net/base/net_error_details.h	23	NetErrorDetails::NetErrorDetails	new
-net/base/lookup_string_in_fixed_set.h	26	(file)	
-net/base/lookup_string_in_fixed_set.cc	197	(file)	
-net/base/lookup_string_in_fixed_set.cc	197	IsEOL	
-net/base/lookup_string_in_fixed_set.cc	197	GetNextOffset	
-net/base/lookup_string_in_fixed_set.cc	197	IsMatch	
-net/base/lookup_string_in_fixed_set.cc	197	GetReturnValue	
-net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::FixedSetIncrementalLookup	
-net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::Advance	
-net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::GetResultForCurrentSequence	
-net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::TryConsumeLabelChar	
-net/base/lookup_string_in_fixed_set.cc	197	RecursivelyEnumerateDafsaLanguage	
-net/base/lookup_string_in_fixed_set.cc	197	LookupStringInFixedSet	
-net/base/lookup_string_in_fixed_set.cc	197	LookupSuffixInReversedSet	
-net/base/lookup_string_in_fixed_set.cc	197	EnumerateDafsaLanguageForTesting	
+net/base/lookup_string_in_fixed_set.h	26	(file)	LookupStringInFixedSet, SuffixMatch, DomainRuleTags, LookupSuffixInReversedSet, EnumerateDafsaLanguageForTesting
+net/base/lookup_string_in_fixed_set.cc	197	(file)	DomainRuleTag, DomainRuleTags, SuffixMatch, DafsaSuffixSet (the SuffixSet of a graph)
+net/base/lookup_string_in_fixed_set.cc	197	IsEOL	is_eol
+net/base/lookup_string_in_fixed_set.cc	197	GetNextOffset	get_next_offset
+net/base/lookup_string_in_fixed_set.cc	197	IsMatch	is_match
+net/base/lookup_string_in_fixed_set.cc	197	GetReturnValue	get_return_value
+net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::FixedSetIncrementalLookup	FixedSetIncrementalLookup::new
+net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::Advance	FixedSetIncrementalLookup::advance
+net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::GetResultForCurrentSequence	FixedSetIncrementalLookup::get_result_for_current_sequence
+net/base/lookup_string_in_fixed_set.cc	197	FixedSetIncrementalLookup::TryConsumeLabelChar	FixedSetIncrementalLookup::try_consume_label_char
+net/base/lookup_string_in_fixed_set.cc	197	RecursivelyEnumerateDafsaLanguage	recursively_enumerate_dafsa_language
+net/base/lookup_string_in_fixed_set.cc	197	LookupStringInFixedSet	lookup_string_in_fixed_set
+net/base/lookup_string_in_fixed_set.cc	197	LookupSuffixInReversedSet	lookup_suffix_in_reversed_set
+net/base/lookup_string_in_fixed_set.cc	197	EnumerateDafsaLanguageForTesting	enumerate_dafsa_language_for_testing

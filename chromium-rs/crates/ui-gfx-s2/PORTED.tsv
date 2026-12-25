@@ -21,7 +21,7 @@ ui/gfx/font.cc	93	Font::GetActualFontName	get_actual_font_name
 ui/gfx/font.cc	93	Font::GetActualFontNames	get_actual_font_names
 ui/gfx/font.cc	93	Font::GetFontSize	get_font_size
 ui/gfx/font.cc	93	Font::GetWeight	get_weight
-ui/gfx/font.cc	93	Font::GetFontRenderParams	missing FontRenderParams is in ui/gfx/font_render_params.h, which no slice ports yet
+ui/gfx/font.cc	93	Font::GetFontRenderParams	get_font_render_params
 ui/gfx/font.cc	93	Font::GetCTFont	other-system Apple
 ui/gfx/font.cc	93	operator<<	fmt
 ui/gfx/font.cc	93	FontWeightFromInt	font_weight_from_int
@@ -281,8 +281,8 @@ ui/gfx/gpu_fence.h	31	(file)	GpuFence in gpu_fence.rs
 ui/gfx/gpu_fence.cc	98	(file)	GpuFence and FenceStatus in gpu_fence.rs; the sync file calls are the SyncFile trait
 ui/gfx/gpu_fence.cc	98	GpuFence::GpuFence	new
 ui/gfx/gpu_fence.cc	98	GpuFence::GetGpuFenceHandle	get_gpu_fence_handle
-ui/gfx/gpu_fence.cc	98	GpuFence::AsClientGpuFence	missing ClientGpuFence is the GLES interface's pointer to this object; the cast needs unsafe code
-ui/gfx/gpu_fence.cc	98	GpuFence::FromClientGpuFence	missing ClientGpuFence is the GLES interface's pointer to this object; the cast needs unsafe code
+ui/gfx/gpu_fence.cc	98	GpuFence::AsClientGpuFence	as_client_gpu_fence
+ui/gfx/gpu_fence.cc	98	GpuFence::FromClientGpuFence	from_client_gpu_fence
 ui/gfx/gpu_fence.cc	98	GpuFence::Wait	wait
 ui/gfx/gpu_fence.cc	98	GpuFence::GetStatusChangeTime	get_status_change_time
 ui/gfx/gpu_fence.cc	98	GpuFence::GetMaxTimestamp	get_max_timestamp

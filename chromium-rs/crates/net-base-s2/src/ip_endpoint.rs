@@ -8,8 +8,12 @@
 //! (16 bytes) and `sockaddr_in6` (28 bytes), so that no `unsafe` is needed.
 //! The interface index functions of the C++ (`if_nametoindex` and
 //! `if_indextoname`) are the caller's: they are given as an [`InterfaceNames`]
-//! argument, and the C++ testing hooks that replace them are not kept.
+//! argument. The C++ testing hooks that replace them are kept as
+//! [`set_name_to_index_func_for_testing`] and [`set_index_to_name_func_for_testing`]:
+//! when a hook is set on the current thread, it is used instead of the caller's
+//! [`InterfaceNames`].
 
+use std::cell::Cell;
 use std::fmt;
 
 use chromium_base::value::{Dict, Value};
@@ -44,6 +48,32 @@ pub struct IPEndPoint {
     scope_id: Option<u32>,
 }
 
+/// `IPEndPoint::NameToIndexFunc`: a replacement for `if_nametoindex()`.
+pub type NameToIndexFunc = fn(&str) -> u32;
+
+/// `IPEndPoint::IndexToNameFunc`: a replacement for `if_indextoname()`. It
+/// returns the name, or `None` where the C++ returns null.
+pub type IndexToNameFunc = fn(u32) -> Option<String>;
+
+thread_local! {
+    static NAME_TO_INDEX_FUNC_FOR_TESTING: Cell<Option<NameToIndexFunc>> =
+        const { Cell::new(None) };
+    static INDEX_TO_NAME_FUNC_FOR_TESTING: Cell<Option<IndexToNameFunc>> =
+        const { Cell::new(None) };
+}
+
+/// `IPEndPoint::SetNameToIndexFuncForTesting`: replaces `if_nametoindex()` on
+/// the current thread, or restores the caller's `InterfaceNames` with `None`.
+pub fn set_name_to_index_func_for_testing(func: Option<NameToIndexFunc>) {
+    NAME_TO_INDEX_FUNC_FOR_TESTING.with(|hook| hook.set(func));
+}
+
+/// `IPEndPoint::SetIndexToNameFuncForTesting`: replaces `if_indextoname()` on
+/// the current thread, or restores the caller's `InterfaceNames` with `None`.
+pub fn set_index_to_name_func_for_testing(func: Option<IndexToNameFunc>) {
+    INDEX_TO_NAME_FUNC_FOR_TESTING.with(|hook| hook.set(func));
+}
+
 /// `ScopeIdFromInterfaceName`: the index of the interface named by `value`,
 /// when `value` is a string. The index is 0 for a name that is not an
 /// interface, as `if_nametoindex` returns.
@@ -52,7 +82,13 @@ pub fn scope_id_from_interface_name(
     names: &dyn InterfaceNames,
 ) -> Option<u32> {
     match value {
-        Some(Value::String(name)) => Some(names.name_to_index(name)),
+        Some(Value::String(name)) => {
+            let hook = NAME_TO_INDEX_FUNC_FOR_TESTING.with(Cell::get);
+            Some(match hook {
+                Some(func) => func(name),
+                None => names.name_to_index(name),
+            })
+        }
         _ => None,
     }
 }
@@ -66,7 +102,12 @@ pub fn scope_id_to_interface_name_value(
     let Some(scope_id) = scope_id else {
         return Value::Null;
     };
-    match names.index_to_name(scope_id) {
+    let hook = INDEX_TO_NAME_FUNC_FOR_TESTING.with(Cell::get);
+    let name = match hook {
+        Some(func) => func(scope_id),
+        None => names.index_to_name(scope_id),
+    };
+    match name {
         Some(name) => Value::String(name),
         None => Value::Null,
     }
@@ -523,5 +564,81 @@ mod tests {
         let copied = ipv6_endpoint.copy_with_port(8443);
         assert_eq!(8443, copied.port());
         assert_eq!(Some(5), copied.scope_id());
+    }
+
+    #[test]
+    fn assignment_and_copy_keep_fields() {
+        let mut port = 0u16;
+        for (host, _, _, scope) in cases() {
+            port += 1;
+            let src = IPEndPoint::new(address_of(host), port, scope);
+            let copied = src.clone();
+            assert_eq!(src.port(), copied.port());
+            assert_eq!(src.address(), copied.address());
+            assert_eq!(src.scope_id(), copied.scope_id());
+        }
+    }
+
+    #[test]
+    fn hash_agrees_with_equality() {
+        use std::collections::HashSet;
+        let endpoints = [
+            IPEndPoint::default(),
+            IPEndPoint::new(address_of("192.168.0.1"), 80, None),
+            IPEndPoint::new(address_of("192.168.0.1"), 8080, None),
+            IPEndPoint::new(address_of("2001:db8::42"), 80, None),
+            IPEndPoint::new(address_of("fe80::1"), 80, Some(1)),
+            IPEndPoint::new(address_of("fe80::1"), 80, Some(2)),
+        ];
+        let set: HashSet<IPEndPoint> = endpoints.iter().cloned().collect();
+        assert_eq!(set.len(), endpoints.len());
+    }
+
+    #[test]
+    fn interface_name_hooks_replace_the_caller_names() {
+        struct NoNames;
+        impl InterfaceNames for NoNames {
+            fn name_to_index(&self, _name: &str) -> u32 {
+                99
+            }
+            fn index_to_name(&self, _index: u32) -> Option<String> {
+                None
+            }
+        }
+        fn fake_name_to_index(name: &str) -> u32 {
+            name.parse::<u32>().ok().filter(|i| *i <= 10).unwrap_or(0)
+        }
+        fn fake_index_to_name(index: u32) -> Option<String> {
+            (index <= 10).then(|| index.to_string())
+        }
+        let name = Value::String("3".to_string());
+        assert_eq!(
+            scope_id_from_interface_name(Some(&name), &NoNames),
+            Some(99)
+        );
+        set_name_to_index_func_for_testing(Some(fake_name_to_index));
+        set_index_to_name_func_for_testing(Some(fake_index_to_name));
+        assert_eq!(scope_id_from_interface_name(Some(&name), &NoNames), Some(3));
+        let big = Value::String("11".to_string());
+        assert_eq!(scope_id_from_interface_name(Some(&big), &NoNames), Some(0));
+        assert_eq!(
+            scope_id_to_interface_name_value(Some(7), &NoNames),
+            Value::String("7".to_string())
+        );
+        assert_eq!(
+            scope_id_to_interface_name_value(Some(11), &NoNames),
+            Value::Null
+        );
+        set_name_to_index_func_for_testing(None);
+        set_index_to_name_func_for_testing(None);
+        assert_eq!(
+            scope_id_from_interface_name(Some(&name), &NoNames),
+            Some(99)
+        );
+        assert_eq!(
+            scope_id_to_interface_name_value(Some(7), &NoNames),
+            Value::Null
+        );
+        assert_eq!(scope_id_from_interface_name(None, &NoNames), None);
     }
 }

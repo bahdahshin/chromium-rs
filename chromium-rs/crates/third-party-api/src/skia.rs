@@ -55,6 +55,7 @@ pub enum ColorType {
     ARGB_4444,
     RGBA_8888,
     RGB_888x,
+    BGR_888x,
     BGRA_8888,
     RGBA_1010102,
     BGRA_1010102,
@@ -87,8 +88,9 @@ impl ColorType {
             Unknown => 0,
             Alpha_8 | Gray_8 | R8_unorm => 1,
             RGB_565 | ARGB_4444 | R8G8_unorm | A16_float | R16_float | A16_unorm | R16_unorm => 2,
-            RGBA_8888 | RGB_888x | BGRA_8888 | RGBA_1010102 | BGRA_1010102 | RGB_101010x
-            | BGR_101010x | BGR_101010x_XR | R16G16_float | R16G16_unorm | SRGBA_8888 => 4,
+            RGBA_8888 | RGB_888x | BGR_888x | BGRA_8888 | RGBA_1010102 | BGRA_1010102
+            | RGB_101010x | BGR_101010x | BGR_101010x_XR | R16G16_float | R16G16_unorm
+            | SRGBA_8888 => 4,
             RGBA_10x6 | RGBA_F16Norm | RGBA_F16 | RGB_F16F16F16x | R16G16B16A16_unorm => 8,
             RGBA_F32 => 16,
         }

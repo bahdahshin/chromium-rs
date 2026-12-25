@@ -15,18 +15,18 @@ ui/gfx/hdr_metadata.cc	245	Compare	weak_order_f32
 ui/gfx/hdr_metadata.cc	245	Compare	compare_optional
 ui/gfx/hdr_metadata.cc	245	Compare	compare_vec
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	builtin Default
-ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	missing (the constructor from a skhdr::Metadata needs the Skia class, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	from_sk_hdr_metadata
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	HdrMetadata::from_mdcv_and_clli
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::HDRMetadata	HdrMetadata::from_mdcv
-ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetSerializedAgtm	missing (SetSerializedAgtm needs the Skia AdaptiveGlobalToneMap parser, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetSerializedAgtm	set_serialized_agtm
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetHdrReferenceWhite	HdrMetadata::set_hdr_reference_white
-ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetExtendedRangeWithHeadroom	missing (SetExtendedRangeWithHeadroom needs the default HDR reference white of Skia, for an AGTM item that is not there yet; that constant is not in any crate)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::SetExtendedRangeWithHeadroom	set_extended_range_with_headroom
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::Reset	HdrMetadata::reset
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::MergeMetadataFrom	HdrMetadata::merge_metadata_from
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::GetContentMaxLuminance	HdrMetadata::get_content_max_luminance
-ui/gfx/hdr_metadata.cc	245	HDRMetadata::GetWaylandReferenceLuminance	missing (GetWaylandReferenceLuminance needs the Skia color space transfer function, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::GetWaylandReferenceLuminance	missing (needs ColorSpace::ToSkColorSpace and the skcms transfer function of the color space, which are Skia)
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::PopulateUnspecifiedWithDefaults	HdrMetadata::populate_unspecified_with_defaults
-ui/gfx/hdr_metadata.cc	245	HDRMetadata::ToString	missing (ToString needs the toString of the Skia types, which is not ported)
+ui/gfx/hdr_metadata.cc	245	HDRMetadata::ToString	missing (needs the toString of the Skia types, whose text form is not in any crate)
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::operator==	HdrMetadata::eq
 ui/gfx/hdr_metadata.cc	245	HDRMetadata::operator<=>	HdrMetadata::cmp
 ui/gfx/generic_shared_memory_id.h	45	(file)	generic_shared_memory_id.rs: GenericSharedMemoryId
@@ -35,17 +35,17 @@ ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::GenericSharedMemoryI
 ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::is_valid	GenericSharedMemoryId::is_valid
 ui/gfx/generic_shared_memory_id.h	45	GenericSharedMemoryId::operator<	builtin PartialOrd
 ui/gfx/generic_shared_memory_id.h	45	hash<gfx::GenericSharedMemoryId>::operator()	builtin Hash
-ui/gfx/generic_shared_memory_id.h	45	hash<std::pair<gfx::GenericSharedMemoryId, Second>>::operator()	missing (base::HashInts is not in chromium-base)
+ui/gfx/generic_shared_memory_id.h	45	hash<std::pair<gfx::GenericSharedMemoryId, Second>>::operator()	hash_pair
 ui/gfx/generic_shared_memory_id.cc	13	(file)	no types or constants outside functions
-ui/gfx/generic_shared_memory_id.cc	13	GetGenericSharedGpuMemoryGUIDForTracing	missing (base::trace_event::MemoryAllocatorDumpGuid from a string is not ported)
+ui/gfx/generic_shared_memory_id.cc	13	GetGenericSharedGpuMemoryGUIDForTracing	get_generic_shared_gpu_memory_guid_for_tracing
 ui/gfx/gpu_memory_buffer_handle.h	174	(file)	gpu_memory_buffer_handle.rs: GpuMemoryBufferType and GpuMemoryBufferHandle for the Linux kinds
 ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::buffer_handle	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::token	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::region	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.h	174	DXGIHandle::TakeRegion	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::is_null	GpuMemoryBufferHandle::is_null
-ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	missing (base::UnsafeSharedMemoryRegion is not ported)
-ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	missing (base::UnsafeSharedMemoryRegion is not ported)
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	region
+ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::region	into_region
 ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::native_pixmap_handle	GpuMemoryBufferHandle::native_pixmap_handle
 ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::native_pixmap_handle	GpuMemoryBufferHandle::into_native_pixmap_handle
 ui/gfx/gpu_memory_buffer_handle.h	174	GpuMemoryBufferHandle::dxgi_handle	other-system Windows
@@ -65,11 +65,11 @@ ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::Clone	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::CloneWithRegion	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.cc	137	DXGIHandle::TakeBufferHandle	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	builtin Default
-ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	missing (base::UnsafeSharedMemoryRegion is not ported)
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	from_shared_memory_region
 ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	other-system Windows
 ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	GpuMemoryBufferHandle::from_native_pixmap
 ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::GpuMemoryBufferHandle	other-system Android
-ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::Clone	missing (the region duplicate and NativePixmapHandle::CloneHandleForIPC are not ported)
+ui/gfx/gpu_memory_buffer_handle.cc	137	GpuMemoryBufferHandle::Clone	clone_handle
 ui/platform_window/platform_window_delegate.h	112	(file)	platform_window_delegate.rs: PlatformWindowDelegate trait, BoundsChange and RotateDirection
 ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::BoundsChange::BoundsChange	BoundsChange::new
 ui/platform_window/platform_window_delegate.h	112	PlatformWindowDelegate::OnBoundsChanged	on_bounds_changed
@@ -96,10 +96,10 @@ ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetMi
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetMaximumSizeForWindow	get_maximum_size_for_window
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::CanMaximize	can_maximize
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::CanFullscreen	can_fullscreen
-ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetWindowMaskForWindowShapeInPixels	missing (GetWindowMaskForWindowShapeInPixels needs SkPath, which is not ported)
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetWindowMaskForWindowShapeInPixels	get_window_mask_for_window_shape_in_pixels
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnOcclusionStateChanged	on_occlusion_state_changed
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnStateUpdate	on_state_update
-ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetOwnedWindowAnchorAndRectInDIP	missing (GetOwnedWindowAnchorAndRectInDIP needs OwnedWindowAnchor, which is not ported)
+ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::GetOwnedWindowAnchorAndRectInDIP	get_owned_window_anchor_and_rect_in_dip
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::OnRotateFocus	on_rotate_focus
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertRectToPixels	convert_rect_to_pixels
 ui/platform_window/platform_window_delegate.cc	113	PlatformWindowDelegate::ConvertRectToDIP	convert_rect_to_dip
@@ -130,7 +130,7 @@ ui/platform_window/platform_window.h	91	PlatformWindow::Activate	activate
 ui/platform_window/platform_window.h	91	PlatformWindow::Deactivate	deactivate
 ui/platform_window/platform_window.h	91	PlatformWindow::SetUseNativeFrame	set_use_native_frame
 ui/platform_window/platform_window.h	91	PlatformWindow::ShouldUseNativeFrame	should_use_native_frame
-ui/platform_window/platform_window.h	91	PlatformWindow::SetCursor	missing (SetCursor needs ui::PlatformCursor, which is not ported)
+ui/platform_window/platform_window.h	91	PlatformWindow::SetCursor	set_cursor
 ui/platform_window/platform_window.h	91	PlatformWindow::MoveCursorTo	move_cursor_to
 ui/platform_window/platform_window.h	91	PlatformWindow::ConfineCursorToBounds	confine_cursor_to_bounds
 ui/platform_window/platform_window.h	91	PlatformWindow::SetRestoredBoundsInDIP	set_restored_bounds_in_dip
@@ -144,7 +144,7 @@ ui/platform_window/platform_window.cc	58	PlatformWindow::GetZOrderLevel	get_z_or
 ui/platform_window/platform_window.cc	58	PlatformWindow::StackAbove	stack_above
 ui/platform_window/platform_window.cc	58	PlatformWindow::StackAtTop	stack_at_top
 ui/platform_window/platform_window.cc	58	PlatformWindow::FlashFrame	flash_frame
-ui/platform_window/platform_window.cc	58	PlatformWindow::SetShape	missing (SetShape needs gfx::Transform, which is not ported)
+ui/platform_window/platform_window.cc	58	PlatformWindow::SetShape	set_shape
 ui/platform_window/platform_window.cc	58	PlatformWindow::SetAspectRatio	set_aspect_ratio
 ui/platform_window/platform_window.cc	58	PlatformWindow::SetWindowIcons	set_window_icons
 ui/platform_window/platform_window.cc	58	PlatformWindow::IsAnimatingClosed	is_animating_closed
@@ -195,10 +195,10 @@ url/url_canon_relative.cc	387	IsRelativeUrl	is_relative_url
 url/url_canon_relative.cc	387	IsRelativeUrl	is_relative_url
 url/url_canon_relative.cc	387	ResolveRelativeUrl	resolve_relative_url
 url/url_canon_relative.cc	387	ResolveRelativeUrl	resolve_relative_url
-url/url_idna_icu.cc	65	(file)	url_idna_icu.rs: idn_to_ascii, without the ICU error filter; the ICU handle is in the Idna implementation
-url/url_idna_icu.cc	65	CreateIDNA	missing (CreateIDNA opens the ICU UTS 46 handle, which is in the caller-supplied Idna implementation)
-url/url_idna_icu.cc	65	GetUIDNA	missing (GetUIDNA holds the ICU UTS 46 handle, which is in the caller-supplied Idna implementation)
-url/url_idna_icu.cc	65	IDNToASCII	missing (the ICU error filter of IDNToASCII needs the error bits of uidna_nameToASCII, which the Idna trait does not return; the empty-output check is ported in idn_to_ascii)
+url/url_idna_icu.cc	65	(file)	url_idna_icu.rs: idn_to_ascii with the ICU error filter; the ICU handle is in the Idna implementation
+url/url_idna_icu.cc	65	CreateIDNA	missing (CreateIDNA opens the ICU UTS 46 handle with the WHATWG options; the caller's Idna implementation holds that handle)
+url/url_idna_icu.cc	65	GetUIDNA	missing (GetUIDNA keeps the ICU UTS 46 handle in a static; the caller's Idna implementation holds it)
+url/url_idna_icu.cc	65	IDNToASCII	idn_to_ascii
 url/url_parse_file.cc	95	(file)	url_parse_file.rs: file URL parsing; ExtractScheme and ParsePathInternal are a trait
 url/url_parse_file.cc	95	FindNextSlash	find_next_slash
 url/url_parse_file.cc	95	DoParseUnc	do_parse_unc
@@ -206,3 +206,4 @@ url/url_parse_file.cc	95	DoParseLocalFile	do_parse_local_file
 url/url_parse_file.cc	95	DoParseFileUrl	do_parse_file_url
 url/url_parse_file.cc	95	ParseFileUrl	parse_file_url
 url/url_parse_file.cc	95	ParseFileUrl	parse_file_url
+ui/base/owned_window_anchor.h	47	(file)	owned_window_anchor.rs: OwnedWindowAnchor and the constraint adjustment operators as functions

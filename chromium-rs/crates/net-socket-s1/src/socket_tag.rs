@@ -7,11 +7,25 @@
 //!
 //! Only Android has a UID and a TrafficStats tag. On the other systems every
 //! tag is the same, so all tags compare equal, and none is less than another.
-//! `SocketTag::Apply` is not ported: the C++ reaches `NOTREACHED()` for it on
-//! these systems.
+//! `SocketTag::Apply` is ported as [`SocketTag::apply`]. The C++ reaches
+//! `NOTREACHED()` for it on these systems, so the port returns an error and
+//! leaves the socket alone.
 
 use std::cmp::Ordering;
 use std::fmt;
+
+use crate::socket_descriptor::SocketDescriptor;
+
+/// The error of [`SocketTag::apply`] on Linux and ChromeOS, where the C++ code
+/// has no tagging and reaches `NOTREACHED()`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SocketTagApplyUnsupported;
+
+impl fmt::Display for SocketTagApplyUnsupported {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("socket tags can only be applied on Android")
+    }
+}
 
 /// A tag for traffic accounting on a socket. Linux and ChromeOS have no
 /// fields.
@@ -41,6 +55,14 @@ impl Ord for SocketTag {
     }
 }
 
+impl SocketTag {
+    /// Tags `socket` for traffic accounting. Only Android does this. On Linux
+    /// and ChromeOS, the result is an error, and the socket is not changed.
+    pub fn apply(&self, _socket: SocketDescriptor) -> Result<(), SocketTagApplyUnsupported> {
+        Err(SocketTagApplyUnsupported)
+    }
+}
+
 impl fmt::Display for SocketTag {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("SocketTag()")
@@ -50,6 +72,11 @@ impl fmt::Display for SocketTag {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn apply_is_an_error_on_linux() {
+        assert_eq!(SocketTag.apply(3), Err(SocketTagApplyUnsupported));
+    }
 
     #[test]
     fn all_tags_are_equal() {

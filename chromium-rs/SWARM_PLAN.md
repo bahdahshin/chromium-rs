@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done, and [its result is too low](#stage-1-batch-1).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Half of stage 1 is done and was repaired once, and [its result is still low](#stage-1-batch-1).** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -115,68 +115,72 @@ All five exist. The interfaces in item 3 cover only what stage 1 needs. A trial 
 
 ### Stage 1, batch 1
 
-The first 30 of 60 slices are done. They used 30 porters, 16 reviewers and 11.6 million tokens (252,000 per agent). **The result is too low: stage 1 can no longer meet its condition without repairs.**
+The first 30 of 60 slices are done. They used 30 porters, 16 reviewers and 11.6 million tokens (252,000 per agent). The result was too low, so they got one repair round with 12 porters, 6 reviewers and 3.9 million tokens. The repair also added four crates for code that the slices needed: cookies (two), TLS types and a URL parser.
 
-| | Lines | Share |
-|---|---:|---:|
-| Handled in batch 1 | 57,628 | 100% |
-| Fully ported | 36,923 | 64.1% |
-| Fully ported and accepted, which is what counts | 33,121 | 57.5% |
-| Not counted, only lack code for other systems | 3,838 | 6.7% |
+| | Before | Share | After | Share |
+|---|---:|---:|---:|---:|
+| Lines handled | 57,628 | 100% | 66,494 | 100% |
+| Fully ported | 36,923 | 64.1% | 53,897 | 81.1% |
+| Fully ported and accepted, which is what counts | 33,121 | 57.5% | 49,635 | 74.6% |
+| Not counted, only lack code for other systems | 3,838 | 6.7% | 4,853 | 7.3% |
 
 Stage 1 is judged on the 96,723 lines of the 300 most-used headers:
 
-| Those lines | Lines | Share |
-|---|---:|---:|
-| Count already | 26,582 | 27.5% |
-| Ported, but in a slice that was not accepted | 2,768 | 2.9% |
-| Only lack code for other systems | 3,342 | 3.5% |
-| Have missing functions | 14,096 | 14.6% |
-| In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% |
-| In batch 2, not started | 44,892 | 46.4% |
+| Those lines | Before | Share | After | Share |
+|---|---:|---:|---:|---:|
+| Count already | 26,582 | 27.5% | 37,692 | 39.0% |
+| Ported, but in a slice that was not accepted | 2,768 | 2.9% | 1,040 | 1.1% |
+| Only lack code for other systems | 3,342 | 3.5% | 4,034 | 4.2% |
+| Have missing functions | 14,096 | 14.6% | 4,592 | 4.7% |
+| In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% | 5,043 | 5.2% |
+| In batch 2, not started | 44,892 | 46.4% | 44,322 | 45.8% |
 
-If all of batch 2 counted and the unaccepted slices were repaired, the result would be 76.8%. The condition is 80%.
+**The condition of 80% is possible but unlikely.** It needs 39,686 more lines, which is 90% of batch 2. Batch 1 reached 75% after its repair. If files that lack only code for other systems counted, 80% of batch 2 would be enough.
 
-The main causes:
+What the repair showed:
 
-- **Needed files are in no slice.** The slices hold the most-used headers with their own `.cc` files, but not everything those need. For example, the URL parser (`url/third_party/mozilla/url_parse.cc`) is missing, so tests that need a parsed URL cannot run in the `net` slices.
-- **Library interfaces are missing**, such as the Vulkan driver, SQL, Skia's rounded rectangles and `base::Pickle`.
-- **One small function excludes a large file.** `color_space.cc` (1,116 lines) has 6 of 58 functions missing.
+- **Reviews by agents are not enough.** After them, a manual comparison of the cookie code with the C++ still found five wrong histogram names and a wrong result for some `Max-Age` values. Those are fixed.
+- **Some tests failed at random.** Tests that add a URL scheme shared one registry with all other tests of their crate. It is now separate for each thread.
+- **The new URL parser has not been accepted.** `url-parse-s1` passes the C++ tests of `url_parse_unittest.cc`, but the tests of `gurl`, `url_util`, `url_canon`, `scheme_host_port` and `origin` are not ported. Its lines are not in the numbers above. Many tests of other crates use it.
+- **`chromeos-dbus-s1` cannot be repaired.** It needs protocol files that are not in the Chromium repository.
 
-Some accepted slices have few or no tests: the C++ tests of `dbus-s3` need a running D-Bus service, and its port has none.
+**Batch 2 has the same problem that batch 1 had.** Its 30 slices use 226 headers that are in no slice (22,383 lines, and 77,218 in their `.cc` files). 37 of them are used by more than one slice, among them `net/dns/host_resolver.h`, `net/http/http_response_headers.h` and `net/http/http_cache.h`. Without `web_contents_impl.h`, which is too large, those are 4,231 lines of headers and 10,893 lines in `.cc` files. Port them before batch 2, or at least agree on their interfaces.
 
-| Slice | Lines | Fully ported | Review |
-|---|---:|---:|---|
-| `ash-constants-s1` | 2,970 | 100% | Accepted |
-| `ash-constants-s2` | 1,518 | 100% | Accepted |
-| `components-lens-s1` | 2,035 | 90% | Accepted |
-| `components-viz-s1` | 1,601 | 100% | Accepted |
-| `chromeos-components-s1` | 1,606 | 46% | Accepted, **blocked** |
-| `dbus-s1` | 1,982 | 66% | Accepted |
-| `dbus-s2` | 1,836 | 100% | Accepted |
-| `chromeos-dbus-s1` | 1,676 | 2% | Accepted, **blocked** |
-| `dbus-s3` | 1,408 | 100% | Accepted |
-| `url-s2` | 2,040 | 67% | Accepted |
-| `url-s3` | 2,039 | 87% | Accepted |
-| `net-base-s1` | 2,043 | 57% | Rejected |
-| `net-log-s1` | 1,660 | 100% | Accepted |
-| `net-base-s2` | 2,048 | 87% | Accepted |
-| `google-apis-gaia-s1` | 1,988 | 16% | Accepted, **blocked** |
-| `net-base-s3` | 2,046 | 100% | Accepted |
-| `net-extras-s1` | 1,878 | 33% | Accepted, **blocked** |
-| `net-base-s4` | 2,048 | 58% | Accepted |
-| `ui-gfx-s2` | 2,050 | 55% | Accepted |
-| `ui-gfx-s3` | 2,046 | 39% | Rejected, **blocked** |
-| `ui-color-s1` | 1,268 | 100% | Accepted |
-| `ui-base-s1` | 1,932 | 69% | Accepted |
-| `ui-gfx-s5` | 1,864 | 29% | Accepted, **blocked** |
-| `ui-gfx-s4` | 2,022 | 82% | Review not finished |
-| `ui-gl-s1` | 2,020 | 59% | Accepted |
-| `gpu-vulkan-s1` | 2,001 | 9% | Rejected, **blocked** |
-| `net-proxy-resolution-s1` | 1,973 | 58% | Accepted |
-| `net-base-s5` | 2,018 | 53% | Accepted |
-| `net-socket-s1` | 2,036 | 26% | Accepted, **blocked** |
-| `components-prefs-s1` | 1,976 | 47% | Accepted, **blocked** |
+| Slice | Lines | Fully ported before | After | Review |
+|---|---:|---:|---:|---|
+| `ash-constants-s1` | 2,970 | 100% | 100% | Accepted |
+| `ash-constants-s2` | 1,518 | 100% | 100% | Accepted |
+| `components-lens-s1` | 2,035 | 90% | 100% | Accepted |
+| `components-viz-s1` | 1,601 | 100% | 100% | Accepted |
+| `chromeos-components-s1` | 1,764 | 46% | 100% | Accepted |
+| `dbus-s1` | 1,982 | 66% | 98% | Accepted |
+| `dbus-s2` | 1,836 | 100% | 100% | Accepted |
+| `chromeos-dbus-s1` | 1,676 | 2% | 2% | Accepted, **blocked** |
+| `dbus-s3` | 1,408 | 100% | 100% | Accepted |
+| `url-s2` | 2,040 | 67% | 67% | Accepted |
+| `url-s3` | 2,039 | 86% | 86% | Accepted |
+| `net-base-s1` | 2,266 | 57% | 100% | Accepted |
+| `net-log-s1` | 1,660 | 100% | 100% | Accepted |
+| `net-base-s2` | 2,048 | 87% | 99% | Accepted |
+| `google-apis-gaia-s1` | 1,988 | 16% | 58% | Accepted |
+| `net-base-s3` | 2,046 | 100% | 100% | Accepted |
+| `net-extras-s1` | 1,878 | 33% | 100% | Accepted, without a reviewing agent |
+| `net-base-s4` | 2,277 | 58% | 81% | Accepted |
+| `ui-gfx-s2` | 2,050 | 55% | 59% | Accepted |
+| `ui-gfx-s3` | 2,984 | 39% | 100% | Accepted |
+| `ui-color-s1` | 1,268 | 100% | 100% | Accepted |
+| `ui-base-s1` | 1,932 | 68% | 68% | Accepted |
+| `ui-gfx-s5` | 1,911 | 29% | 47% | Accepted, **blocked** |
+| `ui-gfx-s4` | 2,817 | 82% | 100% | Accepted |
+| `ui-gl-s1` | 2,847 | 59% | 78% | Accepted |
+| `gpu-vulkan-s1` | 2,712 | 9% | 32% | Accepted, **blocked** |
+| `net-proxy-resolution-s1` | 1,262 | 58% | 100% | Rejected: about 70 C++ tests are not ported |
+| `net-base-s5` | 2,018 | 53% | 53% | Accepted |
+| `net-socket-s1` | 2,371 | 26% | 37% | Rejected, **blocked**: 24 functions of `connect_job.cc` and the socket pool are missing |
+| `components-prefs-s1` | 1,976 | 47% | 94% | Accepted |
+| `net-cookies-s1` | 3,033 | new | 69% | Rejected: most C++ tests are not ported, and bytes that are not UTF-8 are replaced |
+| `net-cookies-s2` | 1,794 | new | 87% | Accepted |
+| `net-ssl-s1` | 487 | new | 65% | Accepted, without a reviewing agent |
 
 ## 5. Rules for each slice
 
@@ -224,6 +228,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Now: repair batch 1 before batch 2, or stop?
+1. Now: port the shared headers that batch 2 needs and then start batch 2, or stop?
 2. After stage 1: start **stage 2** (60 agents, about 13 million tokens)? And do files count that lack only code for other systems?
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

@@ -173,11 +173,11 @@ components/webrtc/thread_wrapper.cc	207	ThreadWrapper::PrepareRunTask	ThreadWrap
 components/webrtc/thread_wrapper.cc	207	ThreadWrapper::RunTaskQueueTask	ThreadWrapper::run_task_queue_task
 components/webrtc/thread_wrapper.cc	207	ThreadWrapper::RunCoalescedTaskQueueTasks	ThreadWrapper::run_coalesced_task_queue_tasks
 components/webrtc/thread_wrapper.cc	207	ThreadWrapper::FinalizeRunTask	ThreadWrapper::finalize_run_task
-components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Quit	missing C++ NOTREACHED in a webrtc::Thread method; the Rust type does not have it
-components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Restart	missing C++ NOTREACHED in a webrtc::Thread method; the Rust type does not have it
-components/webrtc/thread_wrapper.cc	207	ThreadWrapper::GetDelay	missing C++ NOTREACHED in a webrtc::Thread method; the Rust type does not have it
-components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Stop	missing C++ NOTREACHED in a webrtc::Thread method; the Rust type does not have it
-components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Run	missing C++ NOTREACHED in a webrtc::Thread method; the Rust type does not have it
+components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Quit	ThreadWrapper::quit
+components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Restart	ThreadWrapper::restart
+components/webrtc/thread_wrapper.cc	207	ThreadWrapper::GetDelay	ThreadWrapper::get_delay
+components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Stop	ThreadWrapper::stop
+components/webrtc/thread_wrapper.cc	207	ThreadWrapper::Run	ThreadWrapper::run
 components/device_event_log/device_event_log.h	182	(file)	types, macros and internal instances in device_event_log.rs
 components/device_event_log/device_event_log.h	182	DeviceEventLogInstance::stream	DeviceEventLogInstance::stream
 components/device_event_log/device_event_log.h	182	DeviceEventSystemErrorLogInstance::stream	DeviceEventSystemErrorLogInstance::stream

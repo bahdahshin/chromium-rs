@@ -3,70 +3,70 @@ net/extras/sqlite/cookie_crypto_delegate.h	20	(file)	CookieCryptoDelegate
 net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::Init	CookieCryptoDelegate::init
 net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::EncryptString	CookieCryptoDelegate::encrypt_string
 net/extras/sqlite/cookie_crypto_delegate.h	20	CookieCryptoDelegate::DecryptString	CookieCryptoDelegate::decrypt_string
-net/extras/sqlite/sqlite_persistent_cookie_store.h	64	(file)	missing the store class needs CookieMonster::PersistentCookieStore, CanonicalCookie and sql::Database, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	(file)	missing the store needs CookieMonster::PersistentCookieStore, CanonicalCookie, the cookie enums and sql::Database, which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.h	64	(file)	SQLitePersistentCookieStore
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	(file)	CookieLoadProblem, CookieCommitProblem, Backend, PendingOperation
 net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieKeyedLoadNetLogParams	cookie_keyed_load_net_log_params
 net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	RecordCookieLoadProblem	record_cookie_load_problem
 net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	RecordCookieCommitProblem	record_cookie_commit_problem
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	HistogramCookieAge	missing needs CanonicalCookie (net/cookies/canonical_cookie.h) and the cookie enums, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	GetCookieStoreBackgroundSequencePriority	missing base::TaskPriority is not in chromium-base
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Backend	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::~Backend	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::PendingOperation	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::op	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::cc	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordOpenDBProblem	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordDBMigrationProblem	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GUARDED_BY	missing thread-safety annotation (GUARDED_BY), which is a macro with no code of its own
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookiePriorityToDBCookiePriority	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookiePriorityToCookiePriority	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSameSiteToDBCookieSameSite	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSameSiteToCookieSameSite	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSourceTypeToDBCookieSourceType	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSourceTypeToCookieSourceType	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBToCookieSourceScheme	missing needs the cookie enums of net/cookies/cookie_constants.h, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CreateV24Schema	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MaybeInitializeDatabaseEarly	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::InitializeDatabaseEarly	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Load	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForKey	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CryptoHasInitFromLoad	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadAndNotifyInBackground	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend:: RecordLoadAndNotifyInBackgroundMetrics	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::NotifyLoadCompleteInForeground	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CreateDatabaseSchema	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoInitializeDatabase	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::ChainLoadCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForDomains	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteTopFrameSiteKeys	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteNonCanonicalCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MakeCookiesFromSQLStatement	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoMigrateDatabaseSchema	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::AddCookie	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::UpdateCookieAccessTime	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteCookie	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BatchOperation	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoCommit	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GetQueueLengthForTesting	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteAllInList	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteSessionCookiesOnStartup	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BackgroundDeleteAllInList	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::FinishedLoadingCookies	missing needs sql::Database and sql::Statement (sql/), which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SQLitePersistentCookieStore	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteAllInList	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Load	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::LoadCookiesForKey	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::AddCookie	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::UpdateCookieAccessTime	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteCookie	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetForceKeepSessionState	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetBeforeCommitCallback	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Flush	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::GetQueueLengthForTesting	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::~SQLitePersistentCookieStore	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteLoad	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteKeyedLoad	missing needs CookieMonster::PersistentCookieStore (net/cookies/cookie_monster.h) and the background sequence of the store, which are not ported
-net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::IsBackendInitializedForTesting	missing needs sql::Database and sql::Statement (sql/), which are not ported
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	HistogramCookieAge	histogram_cookie_age
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	GetCookieStoreBackgroundSequencePriority	get_cookie_store_background_sequence_priority
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Backend	Backend::new
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::~Backend	Backend::drop
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::PendingOperation	PendingOperation::new
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::op	PendingOperation::op
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::PendingOperation::cc	PendingOperation::cc
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordOpenDBProblem	Backend::record_open_db_problem
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::RecordDBMigrationProblem	Backend::record_db_migration_problem
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GUARDED_BY	Backend
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookiePriorityToDBCookiePriority	cookie_priority_to_db_cookie_priority
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookiePriorityToCookiePriority	db_cookie_priority_to_cookie_priority
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSameSiteToDBCookieSameSite	cookie_same_site_to_db_cookie_same_site
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSameSiteToCookieSameSite	db_cookie_same_site_to_cookie_same_site
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CookieSourceTypeToDBCookieSourceType	cookie_source_type_to_db_cookie_source_type
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBCookieSourceTypeToCookieSourceType	db_cookie_source_type_to_cookie_source_type
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	DBToCookieSourceScheme	db_to_cookie_source_scheme
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	CreateV24Schema	create_v24_schema
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MaybeInitializeDatabaseEarly	Backend::maybe_initialize_database_early
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::InitializeDatabaseEarly	Backend::initialize_database_early
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::Load	Backend::load
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForKey	Backend::load_cookies_for_key
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CryptoHasInitFromLoad	Backend::crypto_has_init_from_load
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadAndNotifyInBackground	Backend::load_and_notify_in_background
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend:: RecordLoadAndNotifyInBackgroundMetrics	Backend::record_load_and_notify_in_background_metrics
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::NotifyLoadCompleteInForeground	Backend::notify_load_complete_in_foreground
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::CreateDatabaseSchema	Backend::create_database_schema
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoInitializeDatabase	Backend::do_initialize_database
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::ChainLoadCookies	Backend::chain_load_cookies
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::LoadCookiesForDomains	Backend::load_cookies_for_domains
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteTopFrameSiteKeys	Backend::delete_top_frame_site_keys
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteNonCanonicalCookies	Backend::delete_non_canonical_cookies
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::MakeCookiesFromSQLStatement	make_cookies_from_sql_statement
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoMigrateDatabaseSchema	Backend::do_migrate_database_schema
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::AddCookie	Backend::add_cookie
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::UpdateCookieAccessTime	Backend::update_cookie_access_time
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteCookie	Backend::delete_cookie
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BatchOperation	Backend::batch_operation
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DoCommit	Backend::do_commit
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::GetQueueLengthForTesting	Backend::get_queue_length_for_testing
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteAllInList	Backend::delete_all_in_list
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::DeleteSessionCookiesOnStartup	Backend::delete_session_cookies_on_startup
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::BackgroundDeleteAllInList	Backend::background_delete_all_in_list
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Backend::FinishedLoadingCookies	Backend::finished_loading_cookies
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SQLitePersistentCookieStore	SQLitePersistentCookieStore::new
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteAllInList	SQLitePersistentCookieStore::delete_all_in_list
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Load	SQLitePersistentCookieStore::load
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::LoadCookiesForKey	SQLitePersistentCookieStore::load_cookies_for_key
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::AddCookie	SQLitePersistentCookieStore::add_cookie
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::UpdateCookieAccessTime	SQLitePersistentCookieStore::update_cookie_access_time
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::DeleteCookie	SQLitePersistentCookieStore::delete_cookie
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetForceKeepSessionState	SQLitePersistentCookieStore::set_force_keep_session_state
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::SetBeforeCommitCallback	SQLitePersistentCookieStore::set_before_commit_callback
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::Flush	SQLitePersistentCookieStore::flush
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::GetQueueLengthForTesting	SQLitePersistentCookieStore::get_queue_length_for_testing
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::~SQLitePersistentCookieStore	SQLitePersistentCookieStore::drop
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteLoad	SQLitePersistentCookieStore::complete_load
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::CompleteKeyedLoad	SQLitePersistentCookieStore::complete_keyed_load
+net/extras/sqlite/sqlite_persistent_cookie_store.cc	1185	SQLitePersistentCookieStore::IsBackendInitializedForTesting	SQLitePersistentCookieStore::is_backend_initialized_for_testing
 net/url_request/referrer_policy.h	21	(file)	ReferrerPolicy
 net/url_request/referrer_policy.cc	38	(file)	referrer_policy_from_header
 net/url_request/referrer_policy.cc	38	ReferrerPolicyFromHeader	referrer_policy_from_header

@@ -6,11 +6,10 @@
 //! `net/socket/stream_socket_handle.cc`.
 //!
 //! The C++ class has pure virtual methods, which subclasses implement. Those
-//! are the [`PooledSocketHandle`] trait. The `resolution_details` field is not
-//! here: its type, `ResolutionDetails`, is in `net/dns/public`, which has no
-//! crate yet.
+//! are the [`PooledSocketHandle`] trait.
 
 use net_base_s2::load_timing_info::{ConnectTiming, LoadTimingInfo};
+use net_ssl_s1::resolution_details::ResolutionDetails;
 
 use crate::client_socket_pool::HigherLayeredPool;
 use crate::stream_socket::StreamSocket;
@@ -46,6 +45,7 @@ pub struct StreamSocketHandle {
     socket: Option<Box<dyn StreamSocket>>,
     reuse_type: SocketReuseType,
     connect_timing: ConnectTiming,
+    resolution_details: Option<ResolutionDetails>,
 }
 
 impl StreamSocketHandle {
@@ -62,6 +62,16 @@ impl StreamSocketHandle {
     /// Sets whether the handle has been initialized. Used by subclasses.
     pub fn set_is_initialized(&mut self, is_initialized: bool) {
         self.is_initialized = is_initialized;
+    }
+
+    /// Returns how the host was resolved, if known.
+    pub fn resolution_details(&self) -> Option<&ResolutionDetails> {
+        self.resolution_details.as_ref()
+    }
+
+    /// Sets how the host was resolved.
+    pub fn set_resolution_details(&mut self, details: Option<ResolutionDetails>) {
+        self.resolution_details = details;
     }
 
     /// Returns the socket, if any.

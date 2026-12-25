@@ -170,12 +170,66 @@ pub fn allow_non_standard_schemes_for_android_web_view() -> bool {
     url_4::scheme_registry::allow_non_standard_schemes_for_android_web_view()
 }
 
+/// The lists of schemes that take a name only, as `DoAddScheme` gets them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum SchemeList {
+    Secure,
+    Local,
+    NoAccess,
+    CorsEnabled,
+    WebStorage,
+    CspBypassing,
+    EmptyDocument,
+}
+
+/// The lists of schemes that also have a layout type, as `DoAddSchemeWithType` gets them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum TypedSchemeList {
+    Standard,
+    Referrer,
+}
+
+/// `DoAddScheme`: adds `new_scheme` to one of the name-only lists. The registry
+/// (in url-4) checks that the lists can still change, that the name is not empty
+/// or upper case, and that it is not already there.
+fn do_add_scheme(list: SchemeList, new_scheme: &str) -> Result<(), SchemeRegistryError> {
+    use url_4::scheme_registry as registry;
+    match list {
+        SchemeList::Secure => registry::add_secure_scheme(new_scheme),
+        SchemeList::Local => registry::add_local_scheme(new_scheme),
+        SchemeList::NoAccess => registry::add_no_access_scheme(new_scheme),
+        SchemeList::CorsEnabled => registry::add_cors_enabled_scheme(new_scheme),
+        SchemeList::WebStorage => registry::add_web_storage_scheme(new_scheme),
+        SchemeList::CspBypassing => registry::add_csp_bypassing_scheme(new_scheme),
+        SchemeList::EmptyDocument => registry::add_empty_document_scheme(new_scheme),
+    }
+}
+
+/// `DoAddSchemeWithType`: adds `new_scheme` with its layout type to the
+/// standard or the referrer list. The checks are the same as `do_add_scheme`.
+fn do_add_scheme_with_type(
+    list: TypedSchemeList,
+    new_scheme: &str,
+    scheme_type: SchemeType,
+) -> Result<(), SchemeRegistryError> {
+    use url_4::scheme_registry as registry;
+    match list {
+        TypedSchemeList::Standard => registry::add_standard_scheme(new_scheme, scheme_type),
+        TypedSchemeList::Referrer => registry::add_referrer_scheme(new_scheme, scheme_type),
+    }
+}
+
+/// `DoAddSchemeWithHandler`: adds a scheme with the handler that is predefined for it.
+fn do_add_scheme_with_handler(new_scheme: &str, handler: &str) -> Result<(), SchemeRegistryError> {
+    url_4::scheme_registry::add_predefined_handler_scheme(new_scheme, handler)
+}
+
 /// `AddStandardScheme`.
 pub fn add_standard_scheme(
     new_scheme: &str,
     scheme_type: SchemeType,
 ) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_standard_scheme(new_scheme, scheme_type)
+    do_add_scheme_with_type(TypedSchemeList::Standard, new_scheme, scheme_type)
 }
 
 /// `GetStandardSchemes`.
@@ -188,12 +242,12 @@ pub fn add_referrer_scheme(
     new_scheme: &str,
     scheme_type: SchemeType,
 ) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_referrer_scheme(new_scheme, scheme_type)
+    do_add_scheme_with_type(TypedSchemeList::Referrer, new_scheme, scheme_type)
 }
 
 /// `AddSecureScheme`.
 pub fn add_secure_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_secure_scheme(new_scheme)
+    do_add_scheme(SchemeList::Secure, new_scheme)
 }
 
 /// `GetSecureSchemes`.
@@ -203,7 +257,7 @@ pub fn get_secure_schemes() -> Vec<String> {
 
 /// `AddLocalScheme`.
 pub fn add_local_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_local_scheme(new_scheme)
+    do_add_scheme(SchemeList::Local, new_scheme)
 }
 
 /// `GetLocalSchemes`.
@@ -213,7 +267,7 @@ pub fn get_local_schemes() -> Vec<String> {
 
 /// `AddNoAccessScheme`.
 pub fn add_no_access_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_no_access_scheme(new_scheme)
+    do_add_scheme(SchemeList::NoAccess, new_scheme)
 }
 
 /// `GetNoAccessSchemes`.
@@ -223,7 +277,7 @@ pub fn get_no_access_schemes() -> Vec<String> {
 
 /// `AddCorsEnabledScheme`.
 pub fn add_cors_enabled_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_cors_enabled_scheme(new_scheme)
+    do_add_scheme(SchemeList::CorsEnabled, new_scheme)
 }
 
 /// `GetCorsEnabledSchemes`.
@@ -233,7 +287,7 @@ pub fn get_cors_enabled_schemes() -> Vec<String> {
 
 /// `AddWebStorageScheme`.
 pub fn add_web_storage_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_web_storage_scheme(new_scheme)
+    do_add_scheme(SchemeList::WebStorage, new_scheme)
 }
 
 /// `GetWebStorageSchemes`.
@@ -243,7 +297,7 @@ pub fn get_web_storage_schemes() -> Vec<String> {
 
 /// `AddCSPBypassingScheme`.
 pub fn add_csp_bypassing_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_csp_bypassing_scheme(new_scheme)
+    do_add_scheme(SchemeList::CspBypassing, new_scheme)
 }
 
 /// `GetCSPBypassingSchemes`.
@@ -253,7 +307,7 @@ pub fn get_csp_bypassing_schemes() -> Vec<String> {
 
 /// `AddEmptyDocumentScheme`.
 pub fn add_empty_document_scheme(new_scheme: &str) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_empty_document_scheme(new_scheme)
+    do_add_scheme(SchemeList::EmptyDocument, new_scheme)
 }
 
 /// `GetEmptyDocumentSchemes`.
@@ -266,7 +320,7 @@ pub fn add_predefined_handler_scheme(
     new_scheme: &str,
     handler: &str,
 ) -> Result<(), SchemeRegistryError> {
-    url_4::scheme_registry::add_predefined_handler_scheme(new_scheme, handler)
+    do_add_scheme_with_handler(new_scheme, handler)
 }
 
 /// `GetPredefinedHandlerSchemes`.

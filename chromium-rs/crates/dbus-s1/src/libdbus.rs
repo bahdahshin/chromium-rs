@@ -146,7 +146,7 @@ pub enum FixedVec {
 /// `NULL`.
 pub trait LibDbus {
     /// A `DBusMessage`.
-    type Message;
+    type Message: 'static;
     /// A `DBusMessageIter`.
     type Iter;
 

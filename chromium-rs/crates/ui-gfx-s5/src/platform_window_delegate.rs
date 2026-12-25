@@ -9,12 +9,13 @@
 //! methods here. Methods that are pure virtual in C++ have no default.
 //!
 //! The types that this interface uses but that are not ported yet are
-//! parameters of the trait: `ui::Event` is the associated type `Event`. The
-//! `OwnedWindowAnchor` and `SkPath` methods are not in the trait; see
-//! `## Not ported` in the crate documentation.
+//! parameters of the trait: `ui::Event` is the associated type `Event`, and
+//! `SkPath` is the associated type `Path`. `OwnedWindowAnchor` is ported in
+//! `owned_window_anchor`.
 
 use std::sync::Arc;
 
+use crate::owned_window_anchor::OwnedWindowAnchor;
 use ui_base_s1::ui_base_types::{WindowManagerCapabilities, WindowTiledEdges};
 use ui_gfx_s1::geometry::{Insets, Point, PointF, Size};
 use ui_gfx_s1::native_ui_types::AcceleratedWidget;
@@ -166,6 +167,22 @@ impl State {
 pub trait PlatformWindowDelegate {
     /// `ui::Event`, which is not ported yet. The owner chooses the type.
     type Event: ?Sized;
+
+    /// `SkPath`, which is not ported yet. The owner chooses the type. The
+    /// default is the empty path.
+    type Path: Default;
+
+    /// `GetWindowMaskForWindowShapeInPixels`: the mask of the window shape, in
+    /// pixels. The empty path by default.
+    fn get_window_mask_for_window_shape_in_pixels(&mut self) -> Self::Path {
+        Self::Path::default()
+    }
+
+    /// `GetOwnedWindowAnchorAndRectInDIP`: the anchor of an owned window. `None`
+    /// by default.
+    fn get_owned_window_anchor_and_rect_in_dip(&mut self) -> Option<OwnedWindowAnchor> {
+        None
+    }
 
     /// `CalculateInsetsInDIP`: the client-side decoration insets for the state.
     fn calculate_insets_in_dip(&self, _window_state: PlatformWindowState) -> Insets {

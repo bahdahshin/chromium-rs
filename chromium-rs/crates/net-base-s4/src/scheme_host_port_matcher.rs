@@ -48,8 +48,9 @@ impl SchemeHostPortMatcher {
     /// [`PARSE_RULE_LIST_DELIMITER_LIST`] characters.
     ///
     /// The rules are parsed by `parse`, which returns `None` for text that is
-    /// not a rule. The rule parser is in another slice, so the caller supplies
-    /// it. Each piece between delimiters is passed to `parse` as it is, with
+    /// not a rule. The caller supplies it, usually with
+    /// [`scheme_host_port_matcher_rule::from_untrimmed_raw_string`], which needs
+    /// the feature list and the URL authority parser. Each piece between delimiters is passed to `parse` as it is, with
     /// its whitespace. Empty pieces are skipped, as `base::StringTokenizer`
     /// skips them by default. Rejected pieces are dropped.
     pub fn from_raw_string(
@@ -171,5 +172,72 @@ mod tests {
         matcher.add_as_last_rule(named("a"));
         matcher.add_as_first_rule(named("b"));
         assert_eq!(matcher.to_string(), "b;a;");
+    }
+}
+
+#[cfg(test)]
+mod unittest_port {
+    use url_parse_s1::gurl;
+
+    use crate::scheme_host_port_matcher_result::SchemeHostPortMatcherResult;
+    use crate::scheme_host_port_matcher_rule::from_untrimmed_raw_string;
+    use crate::scheme_host_port_matcher_rule::test_support::TestAuthority;
+
+    use super::*;
+
+    use chromium_base::feature::FeatureList;
+
+    /// The matcher of `raw`, parsed with the default features.
+    fn matcher(raw: &str) -> SchemeHostPortMatcher {
+        let features = FeatureList::default();
+        SchemeHostPortMatcher::from_raw_string(raw, |piece| {
+            from_untrimmed_raw_string(&features, &TestAuthority, piece)
+        })
+    }
+
+    #[test]
+    fn parse_multiple_rules() {
+        let matcher = matcher(".google.com , .foobar.com:30");
+        assert_eq!(matcher.rules().len(), 2);
+        assert!(matcher.includes(&gurl("http://baz.google.com:40")));
+        assert!(!matcher.includes(&gurl("http://google.com:40")));
+        assert!(matcher.includes(&gurl("http://bar.foobar.com:30")));
+        assert!(!matcher.includes(&gurl("http://bar.foobar.com")));
+        assert!(!matcher.includes(&gurl("http://bar.foobar.com:33")));
+    }
+
+    #[test]
+    fn with_bad_inputs() {
+        let matcher = matcher(":// , , .google.com , , http://baz");
+        assert_eq!(matcher.rules().len(), 2);
+        assert_eq!(matcher.rules()[0].to_string(), "*.google.com");
+        assert_eq!(matcher.rules()[1].to_string(), "http://baz");
+        assert!(matcher.includes(&gurl("http://baz.google.com:40")));
+        assert!(matcher.includes(&gurl("http://baz")));
+        assert!(!matcher.includes(&gurl("http://google.com")));
+    }
+
+    /// The matcher does not include the logic of the proxy host matching rules:
+    /// `<-loopback>` and `<local>` are hostname rules, and nothing matches
+    /// localhost or link-local addresses implicitly.
+    #[test]
+    fn does_not_mimic_proxy_host_matching_rules() {
+        let matcher_loopback = matcher("<-loopback>");
+        assert_eq!(matcher_loopback.rules().len(), 1);
+        assert_eq!(matcher_loopback.rules()[0].to_string(), "<-loopback>");
+
+        let matcher_local = matcher("<local>");
+        assert_eq!(matcher_local.rules().len(), 1);
+        assert_eq!(matcher_local.rules()[0].to_string(), "<local>");
+
+        let matcher_example = matcher("www.example.com");
+        assert_eq!(
+            matcher_example.evaluate(&gurl("http://localhost")),
+            SchemeHostPortMatcherResult::NoMatch
+        );
+        assert_eq!(
+            matcher_example.evaluate(&gurl("http://169.254.1.1")),
+            SchemeHostPortMatcherResult::NoMatch
+        );
     }
 }

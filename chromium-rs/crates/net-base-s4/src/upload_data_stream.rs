@@ -12,8 +12,10 @@
 //! them. The subclass gets the base state as an argument, where C++ would call
 //! the protected methods of the base.
 //!
-//! Not ported: `GetElementReaders`, which returns the `UploadElementReader`s of
-//! the subclass. Those readers are in no slice.
+//! `GetElementReaders` is a virtual method that returns the
+//! `UploadElementReader`s of the subclass. It is
+//! [`UploadDataStreamInternal::get_element_readers`], with the base method
+//! giving `None`, and [`UploadDataStream::get_element_readers`] calls it.
 //!
 //! A null callback is `None`. The C++ `DCHECK`s are `debug_assert!`s. A
 //! `CHECK` that would abort is kept as a `debug_assert!` too, since no caller
@@ -25,6 +27,7 @@ use net_base_s3::completion_once_callback::CompletionOnceCallback;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
 use net_log_s1::net_log_event_type::NetLogEventType;
 
+use crate::upload_element_reader::UploadElementReader;
 use crate::upload_progress::UploadProgress;
 
 /// The state that every upload stream has. The subclass reads it and changes it
@@ -187,6 +190,12 @@ pub trait UploadDataStreamInternal {
     fn get_upload_progress(&self, state: &UploadDataStreamState<'_>) -> UploadProgress {
         state.upload_progress()
     }
+
+    /// The element readers that the subclass owns, if it has any. The C++
+    /// default is `nullptr`, which is `None` here.
+    fn get_element_readers(&self) -> Option<&[Box<dyn UploadElementReader>]> {
+        None
+    }
 }
 
 /// An upload stream: the base state with the subclass that reads the data.
@@ -212,6 +221,12 @@ impl<'a, I: UploadDataStreamInternal> UploadDataStream<'a, I> {
     /// The subclass.
     pub fn internal(&self) -> &I {
         &self.internal
+    }
+
+    /// The element readers of the subclass, if it has any. See
+    /// [`UploadDataStreamInternal::get_element_readers`].
+    pub fn get_element_readers(&self) -> Option<&[Box<dyn UploadElementReader>]> {
+        self.internal.get_element_readers()
     }
 
     /// Starts initialization. `callback` is kept when the result is pending.

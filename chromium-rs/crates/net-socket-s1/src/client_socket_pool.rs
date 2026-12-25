@@ -4,10 +4,10 @@
 
 //! Port of `net/socket/client_socket_pool.h` and `net/socket/client_socket_pool.cc`.
 //!
-//! Only part of this file is here. `ClientSocketPool` and `GroupId` need
-//! `SecureDnsPolicy` (`net/dns/public`), `ClientSocketHandle`,
-//! `ConnectJobFactory` and `SSLConfig::CertAndStatus`, and none of those has a
-//! crate yet. Their rows in `PORTED.tsv` say so.
+//! Only part of this file is here. `ClientSocketPool` needs
+//! `ClientSocketHandle` and `ConnectJobFactory`, which have no crate yet.
+//! `GroupId` and `SocketParams` are not ported either. The rows in `PORTED.tsv`
+//! say so.
 
 use std::sync::atomic::{AtomicI64, Ordering};
 

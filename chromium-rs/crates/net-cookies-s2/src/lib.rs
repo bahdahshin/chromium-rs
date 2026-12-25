@@ -2,7 +2,34 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Port of files from Chromium's `net/cookies`. In work.
+//! Port of files from Chromium's `net/cookies`: `cookie_constants`,
+//! `site_for_cookies`, `cookie_partition_key`, `cookie_inclusion_status`,
+//! `cookie_options`, `cookie_access_result` and `cookie_access_params`, with
+//! their `.h` and `.cc` files.
+//!
+//! ## Not ported
+//! - `CookiePartitionKey::DisablePartitioningInWebView`,
+//!   `IsPartitioningDisabledInWebView` and `DisablePartitioningInScopeForTesting`,
+//!   and the checks that read them: Android only.
+//!
+//! ## Tests not ported
+//! - `cookie_partition_key_unittest.cc`: the Android tests that use
+//!   `DisablePartitioningInScopeForTesting`.
+//! - `cookie_inclusion_status_unittest.cc`: `InvalidExclusionReason` and
+//!   `InvalidWarningReason`. Rust enums cannot hold out-of-range values.
+//!
+//! ## Differences from the C++
+//! - `DLOG` messages are not logged. Where C++ returns them as errors, they are
+//!   returned here too.
+//! - The `CHECK`s in `CookiePartitionKey::FromNetworkIsolationKey` return no key
+//!   instead of stopping the program. `CookieInclusionStatus::MakeFromReasonsForTesting`
+//!   panics, as its `CHECK`s do, and is for tests only.
+//! - The `DCHECK` that the schemeful context does not exceed the context is not
+//!   ported, since it is only on in debug builds of the C++.
+//! - The `SiteForCookies`, `CookiePartitionKey` and `CookieOptions` accessors
+//!   that are plain getters or setters are public fields.
+//! - The URL functions and the list of public suffixes are parameters, as in
+//!   `net-base-s1`.
 
 pub mod cookie_access_params;
 pub mod cookie_access_result;

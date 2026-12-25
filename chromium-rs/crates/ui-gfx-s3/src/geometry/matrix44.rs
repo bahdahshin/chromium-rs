@@ -4,9 +4,9 @@
 
 //! Port of the inline members of `ui/gfx/geometry/matrix44.h`.
 //!
-//! The header has no `.cc` in this slice. Its out-of-line methods are defined
-//! in `matrix44.cc`, which is not ported, so they are not here. See the crate
-//! documentation.
+//! The header has no `.cc` file of its own. Its out-of-line methods are defined
+//! in `matrix44.cc`, which is ported as the
+//! [`crate::geometry::matrix44_ext::Matrix44Ext`] trait.
 //!
 //! The matrix is stored by columns, as in the C++ code: `matrix[col][row]`.
 
@@ -130,6 +130,15 @@ impl Matrix44 {
     /// Column `i`. Only the code of this crate calls it, with `i` from 0 to 3.
     fn col(&self, i: usize) -> Double4 {
         self.matrix[i]
+    }
+
+    /// `SetCol`, which is private in C++. It is public here, because the
+    /// members of `matrix44.cc` are written outside this file. The C++ code does
+    /// not check the index. This port changes nothing when `i` is out of range.
+    pub fn set_col(&mut self, i: usize, v: Double4) {
+        if let Some(column) = self.matrix.get_mut(i) {
+            *column = v;
+        }
     }
 }
 

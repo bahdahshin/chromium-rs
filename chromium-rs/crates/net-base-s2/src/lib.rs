@@ -37,10 +37,11 @@
 //! - `net/base/address_map_linux.cc`: `AddressMapOwnerLinux::GetAddressTrackerLinux`
 //!   and `GetAddressMapCacheLinux`. They return the classes `AddressTrackerLinux`
 //!   and `AddressMapCacheLinux`, which are not ported yet.
-//! - `net/base/ip_endpoint.cc`: `IPEndPoint::SetNameToIndexFuncForTesting` and
-//!   `SetIndexToNameFuncForTesting` are global hooks for tests. The callers pass
-//!   an [`ip_endpoint::InterfaceNames`] instead. The default, which calls the
-//!   operating system's `if_nametoindex` and `if_indextoname`, is the caller's.
+//! - `net/base/ip_endpoint.cc`: the test hooks are kept per thread, as
+//!   [`ip_endpoint::set_name_to_index_func_for_testing`] and
+//!   [`ip_endpoint::set_index_to_name_func_for_testing`]. The default, which
+//!   calls the operating system's `if_nametoindex` and `if_indextoname`, is the
+//!   caller's [`ip_endpoint::InterfaceNames`].
 //! - `net/base/net_errors.h`: `MapSystemError`, which is defined in
 //!   `net/base/net_errors_posix.cc` and not in this slice.
 //! - `net/base/hash_value.cc`, `net/base/ip_endpoint.cc` and the other `CHECK`

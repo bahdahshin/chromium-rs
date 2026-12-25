@@ -4,11 +4,12 @@
 
 //! Port of `ui/gfx/geometry/skia_conversions.h` and `skia_conversions.cc`.
 //!
-//! The Skia types are not available as a dependency of this crate, so small
-//! plain types with the same layout and field names stand in for them:
-//! [`SkPoint`], [`SkIPoint`], [`SkSize`], [`SkISize`], [`SkRect`], [`SkIRect`],
-//! [`SkMatrix`] (row-major 3x3) and [`SkM44`] (row-major 4x4). The `SkRRect`
-//! conversions are not ported. See the crate documentation.
+//! The point, rect, size and matrix types of Skia are not a dependency of this
+//! crate, so small plain types with the same layout and field names stand in
+//! for them: [`SkPoint`], [`SkIPoint`], [`SkSize`], [`SkISize`], [`SkRect`],
+//! [`SkIRect`], [`SkMatrix`] (row-major 3x3) and [`SkM44`] (row-major 4x4). The
+//! `SkRRect` conversions use `third_party_api::skia::RRect`. See the crate
+//! documentation.
 
 use ui_gfx_s1::geometry::point::Point;
 use ui_gfx_s1::geometry::point_f::PointF;
@@ -18,8 +19,10 @@ use ui_gfx_s1::geometry::vector2d_f::Vector2dF;
 use ui_gfx_s2::geometry::rect::Rect;
 use ui_gfx_s2::geometry::rect_f::{bounding_rect, RectF};
 use ui_gfx_s3::geometry::axis_transform2d::AxisTransform2d;
+use ui_gfx_s3::geometry::rounded_corners_f::RoundedCornersF;
 
 use crate::geometry::quad_f::QuadF;
+use crate::geometry::rrect_f::RRectF;
 use crate::geometry::transform::Transform;
 
 /// `SkPoint`.
@@ -229,6 +232,29 @@ pub fn sk_rect_to_rect_f(rect: &SkRect) -> RectF {
         &PointF::new(rect.left, rect.top),
         &PointF::new(rect.right, rect.bottom),
     )
+}
+
+/// `SkRRect`, from the `third_party_api` crate.
+pub type SkRRect = third_party_api::skia::RRect;
+
+/// `RoundedRectToSkRRect`.
+pub fn rounded_rect_to_sk_rrect(rect: &Rect, corners: &RoundedCornersF) -> SkRRect {
+    rounded_rect_f_to_sk_rrect(&RectF::from(*rect), corners)
+}
+
+/// `RoundedRectFToSkRRect`.
+pub fn rounded_rect_f_to_sk_rrect(rect: &RectF, corners: &RoundedCornersF) -> SkRRect {
+    RRectF::from_rect_f_rounded_corners(rect, corners).to_sk_rrect()
+}
+
+/// `RRectFToSkRRect`.
+pub fn rrect_f_to_sk_rrect(rrect: &RRectF) -> SkRRect {
+    rrect.to_sk_rrect()
+}
+
+/// `SkRRectToRRectF`.
+pub fn sk_rrect_to_rrect_f(rrect: &SkRRect) -> RRectF {
+    RRectF::from_sk_rrect(*rrect)
 }
 
 /// `SizeFToSkSize`.
@@ -496,5 +522,63 @@ mod tests {
         let m44 = sk_m44_from_sk_matrix(&m);
         assert_eq!(sk_m44_col_major(&m44), v);
         assert_eq!(t, sk_matrix_to_transform(&m));
+    }
+
+    /// The `SkRect` with the same edges, as the `third_party_api` type.
+    fn sk_rect_of(rect: &SkRect) -> third_party_api::skia::Rect {
+        third_party_api::skia::Rect {
+            left: rect.left,
+            top: rect.top,
+            right: rect.right,
+            bottom: rect.bottom,
+        }
+    }
+
+    /// The radii of the four corners, clockwise from the upper left.
+    fn radii_of(rrect: &SkRRect) -> [[f32; 2]; 4] {
+        rrect.radii
+    }
+
+    #[test]
+    fn rounded_rect_to_sk_rrect_test() {
+        let rect = Rect::from_xywh(10, 20, 100, 200);
+        let corners = RoundedCornersF::from_corners(1.33, 2.66, 3.99, 5.32);
+
+        let rrect = rounded_rect_to_sk_rrect(&rect, &corners);
+        assert_eq!(rrect.rect, sk_rect_of(&rect_to_sk_rect(&rect)));
+        assert_eq!(
+            radii_of(&rrect),
+            [[1.33, 1.33], [2.66, 2.66], [3.99, 3.99], [5.32, 5.32]]
+        );
+    }
+
+    #[test]
+    fn rounded_rect_f_to_sk_rrect_test() {
+        let rect = RectF::from_xywh(10.5, 20.5, 100.5, 200.5);
+        let corners = RoundedCornersF::from_corners(1.33, 2.66, 3.99, 5.32);
+
+        let rrect = rounded_rect_f_to_sk_rrect(&rect, &corners);
+        assert_eq!(rrect.rect, sk_rect_of(&rect_f_to_sk_rect(&rect)));
+        assert_eq!(
+            radii_of(&rrect),
+            [[1.33, 1.33], [2.66, 2.66], [3.99, 3.99], [5.32, 5.32]]
+        );
+    }
+
+    #[test]
+    fn rrect_f_and_sk_rrect_conversions() {
+        let rect = RectF::from_xywh(10.5, 20.5, 100.5, 200.5);
+        let corners = RoundedCornersF::from_corners(1.33, 2.66, 3.99, 5.32);
+        let rrect_f = RRectF::from_rect_f_rounded_corners(&rect, &corners);
+
+        let skrrect = rrect_f_to_sk_rrect(&rrect_f);
+        assert_eq!(skrrect.rect, sk_rect_of(&rect_f_to_sk_rect(&rect)));
+        assert_eq!(
+            radii_of(&skrrect),
+            [[1.33, 1.33], [2.66, 2.66], [3.99, 3.99], [5.32, 5.32]]
+        );
+
+        let round_trip = sk_rrect_to_rrect_f(&skrrect);
+        assert_eq!(rrect_f, round_trip);
     }
 }

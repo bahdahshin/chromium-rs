@@ -715,6 +715,12 @@ impl<L: LibDbus> ErrorResponse<L> {
         }
     }
 
+    /// Returns the error reply as a plain response, as the C++ code passes an
+    /// `ErrorResponse` where a `Response` is expected.
+    pub fn into_response(self) -> Box<Response<L>> {
+        Box::new(self.response)
+    }
+
     /// Returns an error response for a raw message of the type
     /// `DBUS_MESSAGE_TYPE_ERROR`. Takes ownership of `raw_message`.
     pub fn from_raw_message(raw_message: L::Message) -> Box<Self> {

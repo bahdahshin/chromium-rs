@@ -6,7 +6,7 @@
 //!
 //! Two methods are not here yet. `CreateTransportClientSocket` needs
 //! `NetworkQualityEstimator`, and `CreateSSLClientSocket` needs
-//! `SSLClientContext` and `SSLConfig`. Neither is in a crate yet.
+//! `SSLClientContext`. Neither is in a crate yet.
 
 use net_base_s3::network_handle::NetworkHandle;
 use net_log_s1::net_log::NetLog;

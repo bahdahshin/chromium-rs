@@ -370,7 +370,36 @@ impl ThreadWrapper {
             }
         }
     }
+
+    /// `ThreadWrapper::Quit()`. The C++ override only says `NOTREACHED()`:
+    /// the wrapper runs on a message loop that it does not own, so nothing
+    /// calls this. The port does nothing.
+    pub fn quit(&self) {}
+
+    /// `ThreadWrapper::Restart()`. The C++ override only says `NOTREACHED()`.
+    /// The port does nothing.
+    pub fn restart(&self) {}
+
+    /// `ThreadWrapper::GetDelay()`. The C++ override only says `NOTREACHED()`
+    /// and has no return value. The port returns [`NotReached`] instead of a
+    /// made-up delay.
+    pub fn get_delay(&self) -> Result<i32, NotReached> {
+        Err(NotReached)
+    }
+
+    /// `ThreadWrapper::Stop()`. The C++ override only says `NOTREACHED()`.
+    /// The port does nothing.
+    pub fn stop(&self) {}
+
+    /// `ThreadWrapper::Run()`. The C++ override only says `NOTREACHED()`.
+    /// The port does nothing.
+    pub fn run(&self) {}
 }
+
+/// Returned by [`ThreadWrapper::get_delay`], the one C++ override with a
+/// return value, whose C++ body is only `NOTREACHED()`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NotReached;
 
 impl Drop for ThreadWrapper {
     fn drop(&mut self) {
@@ -579,6 +608,20 @@ mod tests {
             .borrow()
             .iter()
             .all(|latency| *latency == TimeDelta::ZERO));
+        drop(wrapper);
+        ThreadWrapper::will_destroy_current_message_loop();
+    }
+
+    #[test]
+    fn overrides_that_are_not_reached_do_nothing() {
+        let queue = TaskQueue::default();
+        ThreadWrapper::ensure_for_current_message_loop(deps(&queue));
+        let wrapper = ThreadWrapper::current().expect("wrapper exists");
+        wrapper.quit();
+        wrapper.restart();
+        wrapper.stop();
+        wrapper.run();
+        assert_eq!(wrapper.get_delay(), Err(NotReached));
         drop(wrapper);
         ThreadWrapper::will_destroy_current_message_loop();
     }

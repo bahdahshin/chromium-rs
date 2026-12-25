@@ -21,9 +21,9 @@ google_apis/gaia/gaia_urls.cc	488	GetOriginSwitchValueWithDefault	get_origin_swi
 google_apis/gaia/gaia_urls.cc	488	SetDefaultURLIfInvalid	set_default_url_if_invalid
 google_apis/gaia/gaia_urls.cc	488	SetDefaultOriginIfOpaqueOrInvalidScheme	set_default_origin_if_opaque_or_invalid_scheme
 google_apis/gaia/gaia_urls.cc	488	ResolveURLIfInvalid	resolve_url_if_invalid
-google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GetInstance	missing a process singleton: Origin holds a Cell, so GaiaUrls is not Sync and cannot be a static
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GetInstance	get_gaia_urls_instance
 google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GaiaUrls	GaiaUrls::new
-google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SetInstanceForTesting	missing it replaces the process singleton, which is not ported (see GetInstance)
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SetInstanceForTesting	set_gaia_urls_instance_for_testing
 google_apis/gaia/gaia_urls.cc	488	GaiaUrls::google_url	getter
 google_apis/gaia/gaia_urls.cc	488	GaiaUrls::secure_google_url	getter
 google_apis/gaia/gaia_urls.cc	488	GaiaUrls::gaia_origin	getter
@@ -148,16 +148,16 @@ google_apis/gaia/gaia_auth_util.cc	216	IsGoogleInternalAccountEmail	is_google_in
 google_apis/gaia/gaia_auth_util.cc	216	IsGoogleRobotAccountEmail	is_google_robot_account_email
 google_apis/gaia/gaia_auth_util.cc	216	HasGaiaSchemeHostPort	has_gaia_scheme_host_port
 google_apis/gaia/gaia_auth_util.cc	216	HasGaiaHost	has_gaia_host
-google_apis/gaia/gaia_auth_util.cc	216	ParseBinaryListAccountsData	missing needs the ListAccountsResponse protobuf and the forgiving base64 decoder, neither is in a crate
-google_apis/gaia/gaia_auth_util.cc	216	ParseOAuth2MintTokenConsentResult	missing needs the OAuth2MintTokenConsentResult protobuf and base64url decoding, neither is in a crate
-google_apis/gaia/gaia_auth_util.cc	216	CreateBoundOAuthToken	missing needs the BoundOAuthToken protobuf and base64url encoding, neither is in a crate
-google_apis/gaia/gaia_auth_util.cc	216	CreateMultiOAuthHeader	missing needs the MultiOAuthHeader protobuf and base64url encoding, neither is in a crate
+google_apis/gaia/gaia_auth_util.cc	216	ParseBinaryListAccountsData	parse_binary_list_accounts_data
+google_apis/gaia/gaia_auth_util.cc	216	ParseOAuth2MintTokenConsentResult	parse_oauth2_mint_token_consent_result
+google_apis/gaia/gaia_auth_util.cc	216	CreateBoundOAuthToken	create_bound_oauth_token
+google_apis/gaia/gaia_auth_util.cc	216	CreateMultiOAuthHeader	create_multi_oauth_header
 google_apis/gaia/gaia_auth_util.cc	216	ClassifyTokenBindingAssertionFailure	classify_token_binding_assertion_failure
 google_apis/google_api_keys.h	58	(file)	OAuth2Client enum and the key functions
 google_apis/google_api_keys.cc	135	(file)	API_KEYS_DEVELOPERS_HOW_TO_URL and the key functions
-google_apis/google_api_keys.cc	135	CreateLeakyApiKeyCacheInstance	missing the process-wide ApiKeyCache is in api_key_cache.h and default_api_keys.h, which are not in a crate
-google_apis/google_api_keys.cc	135	GetApiKeyCacheInstance	missing the process-wide ApiKeyCache is in api_key_cache.h and default_api_keys.h, which are not in a crate
-google_apis/google_api_keys.cc	135	InitializeApiKeyCacheInstance	missing the process-wide ApiKeyCache is in api_key_cache.h and default_api_keys.h, which are not in a crate
+google_apis/google_api_keys.cc	135	CreateLeakyApiKeyCacheInstance	get_api_key_cache_instance
+google_apis/google_api_keys.cc	135	GetApiKeyCacheInstance	get_api_key_cache_instance
+google_apis/google_api_keys.cc	135	InitializeApiKeyCacheInstance	initialize_api_key_cache_instance
 google_apis/google_api_keys.cc	135	HasAPIKeyConfigured	has_api_key_configured
 google_apis/google_api_keys.cc	135	GetAPIKey	get_api_key_for_channel
 google_apis/google_api_keys.cc	135	GetAPIKey	get_api_key
@@ -178,4 +178,4 @@ google_apis/google_api_keys.cc	135	GetOAuth2ClientSecret	get_oauth2_client_secre
 google_apis/google_api_keys.cc	135	IsGoogleChromeAPIKeyUsed	is_google_chrome_api_key_used
 google_apis/google_api_keys.cc	135	InitializeAndOverrideAPIKey	initialize_and_override_api_key
 google_apis/google_api_keys.cc	135	InitializeAndOverrideAPIKeyAndOAuthClient	initialize_and_override_api_key_and_oauth_client
-google_apis/google_api_keys.cc	135	SetScopedApiKeyCacheForTesting	missing it replaces the process-wide cache, which is not ported
+google_apis/google_api_keys.cc	135	SetScopedApiKeyCacheForTesting	set_scoped_api_key_cache_for_testing

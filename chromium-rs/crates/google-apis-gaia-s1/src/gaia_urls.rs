@@ -1044,3 +1044,37 @@ impl GaiaUrls {
         env.oauth2_chrome_client_secret()
     }
 }
+
+thread_local! {
+    /// The process singleton of `GaiaUrls::GetInstance()`, made on first use.
+    /// It is per thread, because [`GaiaUrls`] is not `Sync`.
+    static GAIA_URLS_INSTANCE: std::cell::RefCell<Option<std::rc::Rc<GaiaUrls>>> =
+        const { std::cell::RefCell::new(None) };
+    /// `g_instance_for_testing`: replaces the singleton while it is set.
+    static GAIA_URLS_INSTANCE_FOR_TESTING: std::cell::RefCell<Option<std::rc::Rc<GaiaUrls>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// `GaiaUrls::GetInstance()`. Returns the instance set with
+/// [`set_gaia_urls_instance_for_testing`] if there is one. Otherwise it returns
+/// the singleton of this thread, which is created from `env` the first time
+/// and then kept, as the C++ `base::Singleton` does. Later calls ignore `env`.
+///
+/// The C++ returns a raw pointer that stays valid. Here the caller gets a
+/// shared handle to the same value.
+pub fn get_gaia_urls_instance<E: GaiaUrlEnvironment>(env: &E) -> std::rc::Rc<GaiaUrls> {
+    if let Some(urls) = GAIA_URLS_INSTANCE_FOR_TESTING.with(|slot| slot.borrow().clone()) {
+        return urls;
+    }
+    GAIA_URLS_INSTANCE.with(|slot| {
+        slot.borrow_mut()
+            .get_or_insert_with(|| std::rc::Rc::new(GaiaUrls::new(env)))
+            .clone()
+    })
+}
+
+/// `GaiaUrls::SetInstanceForTesting()`. Replaces the instance that
+/// [`get_gaia_urls_instance`] returns on this thread. Pass `None` to reset it.
+pub fn set_gaia_urls_instance_for_testing(gaia_urls: Option<std::rc::Rc<GaiaUrls>>) {
+    GAIA_URLS_INSTANCE_FOR_TESTING.with(|slot| *slot.borrow_mut() = gaia_urls);
+}

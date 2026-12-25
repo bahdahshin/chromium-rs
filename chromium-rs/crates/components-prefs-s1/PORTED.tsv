@@ -52,7 +52,7 @@ components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterIntegerP
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterDoublePref	register_double_pref
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterStringPref	register_string_pref
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterFilePathPref	register_file_path_pref
-components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterLanguageTagPref	missing base::i18n::LanguageTag (base/i18n) is not in the crates, so the tag cannot be converted to a value
+components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterLanguageTagPref	PrefRegistrySimple::register_language_tag_pref
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterListPref	register_list_pref
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterListPref	register_list_pref_with_default
 components/prefs/pref_registry_simple.cc	89	PrefRegistrySimple::RegisterDictionaryPref	register_dictionary_pref
@@ -93,25 +93,25 @@ components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::GetDefaultStor
 components/prefs/persistent_pref_store.cc	25	PersistentPrefStore::GetSelectedStoreFilter	get_selected_store_filter
 components/prefs/json_pref_store.h	129	(file)	JsonPrefStore
 components/prefs/json_pref_store.h	129	JsonPrefStore::AsWeakPtr	as_weak_ptr
-components/prefs/json_pref_store.h	129	JsonPrefStore::get_writer	missing it returns the ImportantFileWriter from base/files, which is not ported; the store uses a stand-in writer
-components/prefs/json_pref_store.cc	588	(file)	SKIP_RESTORE_MISSING_PREF_FILE ReadResult missing the preload cache (thread pool), see PreloadPrefs
+components/prefs/json_pref_store.h	129	JsonPrefStore::get_writer	JsonPrefStore::get_writer
+components/prefs/json_pref_store.cc	588	(file)	SKIP_RESTORE_MISSING_PREF_FILE, ReadResult and the preload cache (preload_prefs)
 components/prefs/json_pref_store.cc	588	BackupPrefsFile	backup_prefs_file
 components/prefs/json_pref_store.cc	588	HandleReadErrors	handle_read_errors
-components/prefs/json_pref_store.cc	588	GetHistogramSuffix	missing it only chooses histogram names; histograms are not in this crate
+components/prefs/json_pref_store.cc	588	GetHistogramSuffix	get_histogram_suffix
 components/prefs/json_pref_store.cc	588	ShouldRestoreMissingFile	should_restore_missing_file
 components/prefs/json_pref_store.cc	588	ReadPrefsFromDisk	read_prefs_from_disk
 components/prefs/json_pref_store.cc	588	DoSerialize	do_serialize
-components/prefs/json_pref_store.cc	588	TryPreloadPrefsFromDisk	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadedEntry::TryPreload	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadedEntry::TryCancel	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadedEntry::WaitIfRunning	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadWorkItem::PreloadWorkItem	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadWorkItem::~PreloadWorkItem	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	PreloadWorkItem::Run	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	GetPreloadCache	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	TakePreloadedReadResult	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	JsonPrefStore::PreloadPrefs	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
-components/prefs/json_pref_store.cc	588	JsonPrefStore::ClearPreloadedPrefs	missing preloading runs on the thread pool and a WaitableEvent, which this single-sequence port does not have
+components/prefs/json_pref_store.cc	588	TryPreloadPrefsFromDisk	try_preload_prefs_from_disk
+components/prefs/json_pref_store.cc	588	PreloadedEntry::TryPreload	PreloadedEntry::try_preload
+components/prefs/json_pref_store.cc	588	PreloadedEntry::TryCancel	PreloadedEntry::try_cancel
+components/prefs/json_pref_store.cc	588	PreloadedEntry::WaitIfRunning	PreloadedEntry::wait_if_running
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::PreloadWorkItem	PreloadWorkItem::new
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::~PreloadWorkItem	builtin Drop for PreloadWorkItem
+components/prefs/json_pref_store.cc	588	PreloadWorkItem::Run	PreloadWorkItem::run
+components/prefs/json_pref_store.cc	588	GetPreloadCache	with_preload_cache
+components/prefs/json_pref_store.cc	588	TakePreloadedReadResult	take_preloaded_read_result
+components/prefs/json_pref_store.cc	588	JsonPrefStore::PreloadPrefs	JsonPrefStore::preload_prefs
+components/prefs/json_pref_store.cc	588	JsonPrefStore::ClearPreloadedPrefs	JsonPrefStore::clear_preloaded_prefs
 components/prefs/json_pref_store.cc	588	JsonPrefStore::JsonPrefStore	new
 components/prefs/json_pref_store.cc	588	JsonPrefStore::GetValue	get_value
 components/prefs/json_pref_store.cc	588	JsonPrefStore::GetValues	get_values
@@ -156,18 +156,18 @@ components/prefs/pref_value_store.h	136	PrefValueStore::GetPrefStore	store_of
 components/prefs/pref_value_store.h	136	PrefValueStore::GetPrefStoreRef	store_of
 components/prefs/pref_value_store.h	136	PrefValueStore::InitPrefStore	init_pref_store
 components/prefs/pref_value_store.h	136	hash<PrefValueStore::PrefStoreType>::operator()	builtin derive(Hash) on PrefStoreType
-components/performance_manager/scenario_api/performance_scenario_memory_forward.h	12	(file)	missing RefCountedScenarioMapping and ScenarioState: they are in performance_scenario_memory.h, which is not in this crate; SharedAtomicRef keeps any owner alive instead
+components/performance_manager/scenario_api/performance_scenario_memory_forward.h	12	(file)	ScenarioMemory trait, in place of RefCountedScenarioMapping and ScenarioState
 components/performance_manager/scenario_api/performance_scenarios.h	82	(file)	LoadingScenario InputScenario ScenarioScope ScenarioPattern default_idle_scenarios SharedAtomicRef
 components/performance_manager/scenario_api/performance_scenarios.h	82	ScenarioPattern::AbslHashValue	builtin derive(Hash) on ScenarioPattern
-components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::SharedAtomicRef	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::get	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator*	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator->	missing the Rust type holds a plain reference, not an std::atomic in shared memory, and that shared memory is in performance_scenario_memory.h, which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.cc	44	(file)	scenarios_match, and missing the shared-memory lookups
-components/performance_manager/scenario_api/performance_scenarios.cc	44	GetScenarioStateFromMapping	missing the scenario state is in performance_scenario_memory.h, which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.cc	44	GetLoadingScenario	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.cc	44	GetInputScenario	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
-components/performance_manager/scenario_api/performance_scenarios.cc	44	CurrentScenariosMatch	missing it reads the shared scenario memory (performance_scenario_memory.h), which is not in this crate
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::SharedAtomicRef	SharedAtomicRef::new
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::get	SharedAtomicRef::get
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator*	SharedAtomicRef::deref
+components/performance_manager/scenario_api/performance_scenarios.h	82	SharedAtomicRef::operator->	SharedAtomicRef::deref
+components/performance_manager/scenario_api/performance_scenarios.cc	44	(file)	scenarios_match, and the shared-memory lookups through the ScenarioMemory trait
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetScenarioStateFromMapping	get_scenario_state_from_mapping
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetLoadingScenario	get_loading_scenario
+components/performance_manager/scenario_api/performance_scenarios.cc	44	GetInputScenario	get_input_scenario
+components/performance_manager/scenario_api/performance_scenarios.cc	44	CurrentScenariosMatch	current_scenarios_match
 components/performance_manager/scenario_api/performance_scenarios.cc	44	ScenariosMatch	scenarios_match
 components/country_codes/country_codes.h	46	(file)	CountryId
 components/country_codes/country_codes.h	46	CountryId::CountryId	builtin Default

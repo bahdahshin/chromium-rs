@@ -8,11 +8,11 @@
 //! (`sync_wait`, `sync_file_info`). Those are operating system calls, so the
 //! caller supplies them with the [`SyncFile`] trait.
 //!
-//! `AsClientGpuFence` and `FromClientGpuFence` cast between the object and the
-//! GLES interface's `ClientGpuFence` pointer. That needs unsafe code, so they
-//! are not ported.
+//! `ClientGpuFence` is an untyped pointer to the fence in the GLES interface.
+//! Here it is an opaque type that shares ownership of the fence.
 
 use std::os::fd::RawFd;
+use std::rc::Rc;
 
 use chromium_base::time::{TimeDelta, TimeTicks};
 use ui_gfx_s1::gpu_fence_handle::GpuFenceHandle;
@@ -52,7 +52,21 @@ pub struct GpuFence {
     fence_handle: GpuFenceHandle,
 }
 
+/// `ClientGpuFence`: a fence as the GLES interface passes it on.
+#[derive(Clone, Debug)]
+pub struct ClientGpuFence(Rc<GpuFence>);
+
 impl GpuFence {
+    /// `AsClientGpuFence`.
+    pub fn as_client_gpu_fence(self: &Rc<Self>) -> ClientGpuFence {
+        ClientGpuFence(Rc::clone(self))
+    }
+
+    /// `FromClientGpuFence`.
+    pub fn from_client_gpu_fence(gpu_fence: &ClientGpuFence) -> &GpuFence {
+        &gpu_fence.0
+    }
+
     /// Takes ownership of the resources of `fence_handle`.
     pub fn new(fence_handle: GpuFenceHandle) -> Self {
         GpuFence { fence_handle }
@@ -113,5 +127,20 @@ impl GpuFence {
             Self::get_status_change_time(sync, fd, &mut timestamp);
         }
         timestamp
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn client_gpu_fence_is_the_same_fence() {
+        let fence = Rc::new(GpuFence::new(GpuFenceHandle::default()));
+        let client = fence.as_client_gpu_fence();
+        assert!(std::ptr::eq(
+            GpuFence::from_client_gpu_fence(&client),
+            Rc::as_ptr(&fence)
+        ));
     }
 }

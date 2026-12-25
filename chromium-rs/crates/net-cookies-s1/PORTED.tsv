@@ -1,168 +1,168 @@
 # C++ file	lines	function	in Rust
-net/cookies/cookie_util.h	138	(file)	
-net/cookies/cookie_util.cc	817	(file)	
-net/cookies/cookie_util.cc	817	MinNonNullTime	
-net/cookies/cookie_util.cc	817	SaturatedTimeFromUTCExploded	
-net/cookies/cookie_util.cc	817	HasValidSecurePrefixAttributes	
-net/cookies/cookie_util.cc	817	HasValidHostPrefixAttributes	
-net/cookies/cookie_util.cc	817	HasValidHttpPrefixAttributes	
-net/cookies/cookie_util.cc	817	MakeSameSiteCookieContext	
-net/cookies/cookie_util.cc	817	ComputeContextRedirectTypeBug1221316	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContext	
-net/cookies/cookie_util.cc	817	NormalizeStrictToLaxForSet	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForSet	
-net/cookies/cookie_util.cc	817	CookieWithAccessResultSorter	
-net/cookies/cookie_util.cc	817	IsCookieUrlHostValid	
-net/cookies/cookie_util.cc	817	DomainIsHostOnly	
-net/cookies/cookie_util.cc	817	CookieDomainAsHost	
-net/cookies/cookie_util.cc	817	GetEffectiveDomain	
-net/cookies/cookie_util.cc	817	GetCookieDomainWithString	
-net/cookies/cookie_util.cc	817	ParseCookieMaxAge	
-net/cookies/cookie_util.cc	817	ParseCookieExpirationTime	
-net/cookies/cookie_util.cc	817	CanonPathWithString	
-net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	
-net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	
-net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	
-net/cookies/cookie_util.cc	817	CookieOriginToURL	
-net/cookies/cookie_util.cc	817	SimulatedCookieSource	
-net/cookies/cookie_util.cc	817	ProvisionalAccessScheme	
-net/cookies/cookie_util.cc	817	IsDomainMatch	
-net/cookies/cookie_util.cc	817	IsOnPath	
-net/cookies/cookie_util.cc	817	GetCookiePrefix	
-net/cookies/cookie_util.cc	817	HasHiddenPrefixName	
-net/cookies/cookie_util.cc	817	IsCookiePrefixValid	
-net/cookies/cookie_util.cc	817	IsCookiePrefixValid	
-net/cookies/cookie_util.cc	817	IsCookiePartitionedValid	
-net/cookies/cookie_util.cc	817	ParseRequestCookieLine	
-net/cookies/cookie_util.cc	817	SerializeRequestCookieLine	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForRequest	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForScriptGet	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForResponse	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForScriptSet	
-net/cookies/cookie_util.cc	817	ComputeSameSiteContextForSubresource	
-net/cookies/cookie_util.cc	817	IsPortBoundCookiesEnabled	
-net/cookies/cookie_util.cc	817	IsSchemeBoundCookiesEnabled	
-net/cookies/cookie_util.cc	817	IsOriginBoundCookiesPartiallyEnabled	
-net/cookies/cookie_util.cc	817	IsTimeLimitedInsecureCookiesEnabled	
-net/cookies/cookie_util.cc	817	HttpMethodStringToEnum	
-net/cookies/cookie_util.cc	817	IsCookieAccessResultInclude	
-net/cookies/cookie_util.cc	817	StripAccessResults	
-net/cookies/cookie_util.cc	817	RecordCookiePortOmniboxHistograms	
-net/cookies/cookie_util.cc	817	DCheckIncludedAndExcludedCookieLists	
-net/cookies/cookie_util.cc	817	IsForceThirdPartyCookieBlockingEnabled	
-net/cookies/cookie_util.cc	817	ShouldAddInitialStorageAccessApiOverride	
-net/cookies/cookie_util.cc	817	NameValueSizeBytes	
-net/cookies/cookie_base.h	103	(file)	
-net/cookies/cookie_base.h	103	CookieBase::Name	
-net/cookies/cookie_base.h	103	CookieBase::Domain	
-net/cookies/cookie_base.h	103	CookieBase::Path	
-net/cookies/cookie_base.h	103	CookieBase::CreationDate	
-net/cookies/cookie_base.h	103	CookieBase::SecureAttribute	
-net/cookies/cookie_base.h	103	CookieBase::IsHttpOnly	
-net/cookies/cookie_base.h	103	CookieBase::SameSite	
-net/cookies/cookie_base.h	103	CookieBase::IsPartitioned	
-net/cookies/cookie_base.h	103	CookieBase::PartitionKey	
-net/cookies/cookie_base.h	103	CookieBase::SourceScheme	
-net/cookies/cookie_base.h	103	CookieBase::SourcePort	
-net/cookies/cookie_base.h	103	CookieBase::IsDomainCookie	
-net/cookies/cookie_base.h	103	CookieBase::IsHostCookie	
-net/cookies/cookie_base.h	103	CookieBase::SetSourceScheme	
-net/cookies/cookie_base.h	103	CookieBase::SetCreationDate	
-net/cookies/cookie_base.h	103	CookieBase::PostIncludeForRequestURL	
-net/cookies/cookie_base.h	103	CookieBase::PostIsSetPermittedInContext	
-net/cookies/cookie_base.cc	471	(file)	
-net/cookies/cookie_base.cc	471	ApplySameSiteCookieWarningToStatus	
-net/cookies/cookie_base.cc	471	CookieBase::IncludeForRequestURL	
-net/cookies/cookie_base.cc	471	CookieBase::IsSetPermittedInContext	
-net/cookies/cookie_base.cc	471	CookieBase::IsOnPath	
-net/cookies/cookie_base.cc	471	CookieBase::IsDomainMatch	
-net/cookies/cookie_base.cc	471	CookieBase::IsSecure	
-net/cookies/cookie_base.cc	471	CookieBase::IsFirstPartyPartitioned	
-net/cookies/cookie_base.cc	471	CookieBase::IsThirdPartyPartitioned	
-net/cookies/cookie_base.cc	471	CookieBase::DomainWithoutDot	
-net/cookies/cookie_base.cc	471	CookieBase::StrictlyUniqueKey	
-net/cookies/cookie_base.cc	471	CookieBase::UniqueKey	
-net/cookies/cookie_base.cc	471	CookieBase::RefUniqueKey	
-net/cookies/cookie_base.cc	471	CookieBase::LegacyUniqueKey	
-net/cookies/cookie_base.cc	471	CookieBase::SetSourcePort	
-net/cookies/cookie_base.cc	471	CookieBase::CookieBase	
-net/cookies/cookie_base.cc	471	CookieBase::GetEffectiveSameSite	
-net/cookies/cookie_base.cc	471	CookieBase::GetLaxAllowUnsafeThresholdAge	
-net/cookies/cookie_base.cc	471	CookieBase::IsRecentlyCreated	
-net/cookies/cookie_base.cc	471	CookieBase::ValidateAndAdjustSourcePort	
-net/cookies/canonical_cookie.h	313	(file)	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::CanonicalizationResult::operator==	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::operator<=>	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::operator==	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::ExpiryDate	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::LastAccessDate	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::LastUpdateDate	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::IsPersistent	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::Priority	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::SourceType	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::IsExpired	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::IsValueEqual	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::IsValueEqual	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::IsEquivalent	
-net/cookies/canonical_cookie.h	313	CanonicalCookie::SetLastAccessDate	
-net/cookies/canonical_cookie.h	313	PrintTo	
-net/cookies/canonical_cookie.h	313	PrintTo	
-net/cookies/canonical_cookie.h	313	PrintTo	
-net/cookies/canonical_cookie.cc	928	(file)	
-net/cookies/canonical_cookie.cc	928	CanonicalCookieFromStorageCallSiteToString	
-net/cookies/canonical_cookie.cc	928	MaybeRecordFromStorageWithValidLengthHistogram	
-net/cookies/canonical_cookie.cc	928	AppendCookieLineEntry	
-net/cookies/canonical_cookie.cc	928	CookieSameSiteToCookieSameSiteForMetrics	
-net/cookies/canonical_cookie.cc	928	ShouldEncryptCookieValue	
-net/cookies/canonical_cookie.cc	928	CookieAccessParams::CookieAccessParams	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::CanonicalizationResult::CanonicalizationResult	
-net/cookies/canonical_cookie.cc	928	operator<<	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::CanonicalCookie	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::ParseExpiration	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::ValidateAndAdjustExpiryDate	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::Create	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateSanitizedCookie	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::FromStorage	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateUnsafeCookieForTesting	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateForTesting	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::Value	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::ValueSize	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsEquivalentForSecureCookieMatching	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsProbablyEquivalentTo	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::HasEquivalentDataMembers	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsWebEquivalentTo	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::PostIncludeForRequestURL	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::PostIsSetPermittedInContext	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetLaxAllowUnsafeThresholdAge	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::DebugString	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonical	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonicalForFromStorage	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonical	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonicalForFromStorage	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsEffectivelySameSiteNone	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetEffectiveSameSiteForTesting	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieLine	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieLine	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieAttributesLine	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetAndAdjustPortForTrustworthyUrls	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::Pass	
-net/cookies/canonical_cookie.cc	928	CanonicalCookie::Fail	
-net/cookies/canonical_cookie.cc	928	CookieAndLineWithAccessResult::CookieAndLineWithAccessResult	
-net/cookies/canonical_cookie.cc	928	operator<<	
-net/cookies/unique_cookie_key.h	79	(file)	
-net/cookies/unique_cookie_key.h	79	UniqueCookieKey::name	
-net/cookies/unique_cookie_key.h	79	UniqueCookieKey::domain	
-net/cookies/unique_cookie_key.h	79	UniqueCookieKey::path	
-net/cookies/unique_cookie_key.h	79	UniqueCookieKey::source_scheme	
-net/cookies/unique_cookie_key.h	79	UniqueCookieKey::port	
-net/cookies/unique_cookie_key.cc	76	(file)	
-net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Strict	
-net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Host	
-net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Domain	
-net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Legacy	
-net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::UniqueCookieKey	
-net/cookies/ref_unique_cookie_key.h	60	(file)	
-net/cookies/ref_unique_cookie_key.cc	48	(file)	
-net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::Host	
-net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::Domain	
-net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::RefUniqueCookieKey	
+net/cookies/cookie_util.h	138	(file)	(file) constants and types in cookie_util.rs
+net/cookies/cookie_util.cc	817	(file)	(file) constants and types in cookie_util.rs
+net/cookies/cookie_util.cc	817	MinNonNullTime	min_non_null_time
+net/cookies/cookie_util.cc	817	SaturatedTimeFromUTCExploded	saturated_time_from_utc_exploded
+net/cookies/cookie_util.cc	817	HasValidSecurePrefixAttributes	has_valid_secure_prefix_attributes
+net/cookies/cookie_util.cc	817	HasValidHostPrefixAttributes	has_valid_host_prefix_attributes
+net/cookies/cookie_util.cc	817	HasValidHttpPrefixAttributes	has_valid_http_prefix_attributes
+net/cookies/cookie_util.cc	817	MakeSameSiteCookieContext	make_same_site_cookie_context
+net/cookies/cookie_util.cc	817	ComputeContextRedirectTypeBug1221316	compute_context_redirect_type_bug_1221316
+net/cookies/cookie_util.cc	817	ComputeSameSiteContext	compute_same_site_context
+net/cookies/cookie_util.cc	817	NormalizeStrictToLaxForSet	normalize_strict_to_lax_for_set
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForSet	compute_same_site_context_for_set
+net/cookies/cookie_util.cc	817	CookieWithAccessResultSorter	cookie_with_access_result_sorter
+net/cookies/cookie_util.cc	817	IsCookieUrlHostValid	is_cookie_url_host_valid
+net/cookies/cookie_util.cc	817	DomainIsHostOnly	domain_is_host_only
+net/cookies/cookie_util.cc	817	CookieDomainAsHost	cookie_domain_as_host
+net/cookies/cookie_util.cc	817	GetEffectiveDomain	get_effective_domain
+net/cookies/cookie_util.cc	817	GetCookieDomainWithString	get_cookie_domain_with_string
+net/cookies/cookie_util.cc	817	ParseCookieMaxAge	parse_cookie_max_age
+net/cookies/cookie_util.cc	817	ParseCookieExpirationTime	parse_cookie_expiration_time
+net/cookies/cookie_util.cc	817	CanonPathWithString	canon_path_with_string
+net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	cookie_domain_and_path_to_url_for_scheme
+net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	cookie_domain_and_path_to_url_for_is_https
+net/cookies/cookie_util.cc	817	CookieDomainAndPathToURL	cookie_domain_and_path_to_url_for_source_scheme
+net/cookies/cookie_util.cc	817	CookieOriginToURL	cookie_origin_to_url
+net/cookies/cookie_util.cc	817	SimulatedCookieSource	simulated_cookie_source
+net/cookies/cookie_util.cc	817	ProvisionalAccessScheme	provisional_access_scheme
+net/cookies/cookie_util.cc	817	IsDomainMatch	is_domain_match
+net/cookies/cookie_util.cc	817	IsOnPath	is_on_path
+net/cookies/cookie_util.cc	817	GetCookiePrefix	get_cookie_prefix
+net/cookies/cookie_util.cc	817	HasHiddenPrefixName	has_hidden_prefix_name
+net/cookies/cookie_util.cc	817	IsCookiePrefixValid	is_cookie_prefix_valid
+net/cookies/cookie_util.cc	817	IsCookiePrefixValid	is_cookie_prefix_valid_for_parsed_cookie
+net/cookies/cookie_util.cc	817	IsCookiePartitionedValid	is_cookie_partitioned_valid
+net/cookies/cookie_util.cc	817	ParseRequestCookieLine	parse_request_cookie_line
+net/cookies/cookie_util.cc	817	SerializeRequestCookieLine	serialize_request_cookie_line
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForRequest	compute_same_site_context_for_request
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForScriptGet	compute_same_site_context_for_script_get
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForResponse	compute_same_site_context_for_response
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForScriptSet	compute_same_site_context_for_script_set
+net/cookies/cookie_util.cc	817	ComputeSameSiteContextForSubresource	compute_same_site_context_for_subresource
+net/cookies/cookie_util.cc	817	IsPortBoundCookiesEnabled	is_port_bound_cookies_enabled
+net/cookies/cookie_util.cc	817	IsSchemeBoundCookiesEnabled	is_scheme_bound_cookies_enabled
+net/cookies/cookie_util.cc	817	IsOriginBoundCookiesPartiallyEnabled	is_origin_bound_cookies_partially_enabled
+net/cookies/cookie_util.cc	817	IsTimeLimitedInsecureCookiesEnabled	is_time_limited_insecure_cookies_enabled
+net/cookies/cookie_util.cc	817	HttpMethodStringToEnum	http_method_string_to_enum
+net/cookies/cookie_util.cc	817	IsCookieAccessResultInclude	is_cookie_access_result_include
+net/cookies/cookie_util.cc	817	StripAccessResults	strip_access_results
+net/cookies/cookie_util.cc	817	RecordCookiePortOmniboxHistograms	record_cookie_port_omnibox_histograms
+net/cookies/cookie_util.cc	817	DCheckIncludedAndExcludedCookieLists	dcheck_included_and_excluded_cookie_lists
+net/cookies/cookie_util.cc	817	IsForceThirdPartyCookieBlockingEnabled	is_force_third_party_cookie_blocking_enabled
+net/cookies/cookie_util.cc	817	ShouldAddInitialStorageAccessApiOverride	should_add_initial_storage_access_api_override
+net/cookies/cookie_util.cc	817	NameValueSizeBytes	name_value_size_bytes
+net/cookies/cookie_base.h	103	(file)	(file) types in cookie_base.rs
+net/cookies/cookie_base.h	103	CookieBase::Name	name
+net/cookies/cookie_base.h	103	CookieBase::Domain	domain
+net/cookies/cookie_base.h	103	CookieBase::Path	path
+net/cookies/cookie_base.h	103	CookieBase::CreationDate	creation_date
+net/cookies/cookie_base.h	103	CookieBase::SecureAttribute	secure_attribute
+net/cookies/cookie_base.h	103	CookieBase::IsHttpOnly	is_http_only
+net/cookies/cookie_base.h	103	CookieBase::SameSite	same_site
+net/cookies/cookie_base.h	103	CookieBase::IsPartitioned	is_partitioned
+net/cookies/cookie_base.h	103	CookieBase::PartitionKey	partition_key
+net/cookies/cookie_base.h	103	CookieBase::SourceScheme	source_scheme
+net/cookies/cookie_base.h	103	CookieBase::SourcePort	source_port
+net/cookies/cookie_base.h	103	CookieBase::IsDomainCookie	is_domain_cookie
+net/cookies/cookie_base.h	103	CookieBase::IsHostCookie	is_host_cookie
+net/cookies/cookie_base.h	103	CookieBase::SetSourceScheme	set_source_scheme
+net/cookies/cookie_base.h	103	CookieBase::SetCreationDate	set_creation_date
+net/cookies/cookie_base.h	103	CookieBase::PostIncludeForRequestURL	post_include_for_request_url
+net/cookies/cookie_base.h	103	CookieBase::PostIsSetPermittedInContext	post_is_set_permitted_in_context
+net/cookies/cookie_base.cc	471	(file)	(file) helper in cookie_base.rs
+net/cookies/cookie_base.cc	471	ApplySameSiteCookieWarningToStatus	apply_same_site_cookie_warning_to_status
+net/cookies/cookie_base.cc	471	CookieBase::IncludeForRequestURL	include_for_request_url
+net/cookies/cookie_base.cc	471	CookieBase::IsSetPermittedInContext	is_set_permitted_in_context
+net/cookies/cookie_base.cc	471	CookieBase::IsOnPath	is_on_path
+net/cookies/cookie_base.cc	471	CookieBase::IsDomainMatch	is_domain_match
+net/cookies/cookie_base.cc	471	CookieBase::IsSecure	is_secure
+net/cookies/cookie_base.cc	471	CookieBase::IsFirstPartyPartitioned	is_first_party_partitioned
+net/cookies/cookie_base.cc	471	CookieBase::IsThirdPartyPartitioned	is_third_party_partitioned
+net/cookies/cookie_base.cc	471	CookieBase::DomainWithoutDot	domain_without_dot
+net/cookies/cookie_base.cc	471	CookieBase::StrictlyUniqueKey	strictly_unique_key
+net/cookies/cookie_base.cc	471	CookieBase::UniqueKey	unique_key
+net/cookies/cookie_base.cc	471	CookieBase::RefUniqueKey	ref_unique_key
+net/cookies/cookie_base.cc	471	CookieBase::LegacyUniqueKey	legacy_unique_key
+net/cookies/cookie_base.cc	471	CookieBase::SetSourcePort	set_source_port
+net/cookies/cookie_base.cc	471	CookieBase::CookieBase	new
+net/cookies/cookie_base.cc	471	CookieBase::GetEffectiveSameSite	get_effective_same_site
+net/cookies/cookie_base.cc	471	CookieBase::GetLaxAllowUnsafeThresholdAge	lax_allow_unsafe_threshold_age
+net/cookies/cookie_base.cc	471	CookieBase::IsRecentlyCreated	is_recently_created
+net/cookies/cookie_base.cc	471	CookieBase::ValidateAndAdjustSourcePort	validate_and_adjust_source_port
+net/cookies/canonical_cookie.h	313	(file)	(file) types in canonical_cookie.rs
+net/cookies/canonical_cookie.h	313	CanonicalCookie::CanonicalizationResult::operator==	builtin PartialEq derive
+net/cookies/canonical_cookie.h	313	CanonicalCookie::operator<=>	unique_cmp
+net/cookies/canonical_cookie.h	313	CanonicalCookie::operator==	unique_eq
+net/cookies/canonical_cookie.h	313	CanonicalCookie::ExpiryDate	expiry_date
+net/cookies/canonical_cookie.h	313	CanonicalCookie::LastAccessDate	last_access_date
+net/cookies/canonical_cookie.h	313	CanonicalCookie::LastUpdateDate	last_update_date
+net/cookies/canonical_cookie.h	313	CanonicalCookie::IsPersistent	is_persistent
+net/cookies/canonical_cookie.h	313	CanonicalCookie::Priority	priority
+net/cookies/canonical_cookie.h	313	CanonicalCookie::SourceType	source_type
+net/cookies/canonical_cookie.h	313	CanonicalCookie::IsExpired	is_expired
+net/cookies/canonical_cookie.h	313	CanonicalCookie::IsValueEqual	is_value_equal_to_cookie
+net/cookies/canonical_cookie.h	313	CanonicalCookie::IsValueEqual	is_value_equal
+net/cookies/canonical_cookie.h	313	CanonicalCookie::IsEquivalent	is_equivalent
+net/cookies/canonical_cookie.h	313	CanonicalCookie::SetLastAccessDate	set_last_access_date
+net/cookies/canonical_cookie.h	313	PrintTo	builtin Debug
+net/cookies/canonical_cookie.h	313	PrintTo	builtin Debug
+net/cookies/canonical_cookie.h	313	PrintTo	builtin Debug
+net/cookies/canonical_cookie.cc	928	(file)	(file) helpers in canonical_cookie.rs
+net/cookies/canonical_cookie.cc	928	CanonicalCookieFromStorageCallSiteToString	call_site_to_string
+net/cookies/canonical_cookie.cc	928	MaybeRecordFromStorageWithValidLengthHistogram	maybe_record_from_storage_with_valid_length_histogram
+net/cookies/canonical_cookie.cc	928	AppendCookieLineEntry	append_cookie_line_entry
+net/cookies/canonical_cookie.cc	928	CookieSameSiteToCookieSameSiteForMetrics	cookie_same_site_to_cookie_same_site_for_metrics
+net/cookies/canonical_cookie.cc	928	ShouldEncryptCookieValue	should_encrypt_cookie_value
+net/cookies/canonical_cookie.cc	928	CookieAccessParams::CookieAccessParams	builtin struct literal of CookieAccessParams (s2)
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::CanonicalizationResult::CanonicalizationResult	CanonicalizationResult::new
+net/cookies/canonical_cookie.cc	928	operator<<	builtin Debug
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::CanonicalCookie	CanonicalCookie::new
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::ParseExpiration	parse_expiration
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::ValidateAndAdjustExpiryDate	validate_and_adjust_expiry_date
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::Create	create
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateSanitizedCookie	create_sanitized_cookie
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::FromStorage	from_storage
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateUnsafeCookieForTesting	create_unsafe_cookie_for_testing
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::CreateForTesting	create_for_testing
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::Value	value
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::ValueSize	value_size
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsEquivalentForSecureCookieMatching	is_equivalent_for_secure_cookie_matching
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsProbablyEquivalentTo	is_probably_equivalent_to
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::HasEquivalentDataMembers	has_equivalent_data_members
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsWebEquivalentTo	is_web_equivalent_to
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::PostIncludeForRequestURL	post_include_for_request_url
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::PostIsSetPermittedInContext	post_is_set_permitted_in_context
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetLaxAllowUnsafeThresholdAge	lax_allow_unsafe_threshold_age
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::DebugString	debug_string
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonical	is_canonical
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonicalForFromStorage	is_canonical_for_from_storage
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonical	is_canonical_static
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsCanonicalForFromStorage	is_canonical_for_from_storage_inner
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::IsEffectivelySameSiteNone	is_effectively_same_site_none
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetEffectiveSameSiteForTesting	get_effective_same_site_for_testing
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieLine	build_cookie_line
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieLine	build_cookie_line_for_access_results
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::BuildCookieAttributesLine	missing HttpUtil::TimeFormatHTTP is not in http-util, so the Expires attribute cannot be formatted
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::GetAndAdjustPortForTrustworthyUrls	get_and_adjust_port_for_trustworthy_urls
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::Pass	pass
+net/cookies/canonical_cookie.cc	928	CanonicalCookie::Fail	fail
+net/cookies/canonical_cookie.cc	928	CookieAndLineWithAccessResult::CookieAndLineWithAccessResult	builtin struct literal of CookieAndLineWithAccessResult
+net/cookies/canonical_cookie.cc	928	operator<<	builtin Debug
+net/cookies/unique_cookie_key.h	79	(file)	(file) type in unique_cookie_key.rs
+net/cookies/unique_cookie_key.h	79	UniqueCookieKey::name	name
+net/cookies/unique_cookie_key.h	79	UniqueCookieKey::domain	domain
+net/cookies/unique_cookie_key.h	79	UniqueCookieKey::path	path
+net/cookies/unique_cookie_key.h	79	UniqueCookieKey::source_scheme	source_scheme
+net/cookies/unique_cookie_key.h	79	UniqueCookieKey::port	port
+net/cookies/unique_cookie_key.cc	76	(file)	(file) constructors in unique_cookie_key.rs
+net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Strict	strict
+net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Host	host
+net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Domain	domain_key
+net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::Legacy	legacy
+net/cookies/unique_cookie_key.cc	76	UniqueCookieKey::UniqueCookieKey	new
+net/cookies/ref_unique_cookie_key.h	60	(file)	(file) type in ref_unique_cookie_key.rs
+net/cookies/ref_unique_cookie_key.cc	48	(file)	(file) constructors in ref_unique_cookie_key.rs
+net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::Host	host
+net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::Domain	domain_key
+net/cookies/ref_unique_cookie_key.cc	48	RefUniqueCookieKey::RefUniqueCookieKey	builtin move (Rust moves by default)

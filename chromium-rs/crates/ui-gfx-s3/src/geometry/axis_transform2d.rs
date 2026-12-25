@@ -8,8 +8,8 @@
 //! translation and a scale on each axis. It is stored as a scale that is
 //! applied first, and then a translation.
 //!
-//! `Decompose()` is not ported. It returns a `DecomposedTransform`, and its
-//! header and `Quaternion` are not in this slice. `ToString()` is
+//! `Decompose()` is [`AxisTransform2d::decompose`], which returns the
+//! [`DecomposedTransform`] of this crate. `ToString()` is
 //! [`AxisTransform2d::to_string_cc`], which uses `Vector2dF::ToString` from
 //! `ui-gfx-s2`.
 
@@ -19,6 +19,7 @@ use ui_gfx_s2::geometry::rect_f::RectF;
 use ui_gfx_s2::geometry::vector2d_f::Vector2dFCc;
 
 use crate::geometry::clamp_float_geometry::clamp_float_geometry;
+use crate::geometry::decomposed_transform::DecomposedTransform;
 
 /// `gfx::AxisTransform2d`.
 ///
@@ -157,6 +158,25 @@ impl AxisTransform2d {
         &self.translation
     }
 
+    /// `AxisTransform2d::Decompose`: the translation and scale. When both scales
+    /// are negative, the scales are made positive, and the rotation is 180
+    /// degrees, which the quaternion holds as z 1 and w 0.
+    pub fn decompose(&self) -> DecomposedTransform {
+        let mut decomp = DecomposedTransform::default();
+        decomp.translate[0] = f64::from(self.translation.x());
+        decomp.translate[1] = f64::from(self.translation.y());
+        if self.scale.x() >= 0.0 || self.scale.y() >= 0.0 {
+            decomp.scale[0] = f64::from(self.scale.x());
+            decomp.scale[1] = f64::from(self.scale.y());
+        } else {
+            decomp.scale[0] = f64::from(-self.scale.x());
+            decomp.scale[1] = f64::from(-self.scale.y());
+            decomp.quaternion.set_z(1.0);
+            decomp.quaternion.set_w(0.0);
+        }
+        decomp
+    }
+
     fn map_x(&self, x: f32) -> f32 {
         clamp_float_geometry(x * self.scale.x() + self.translation.x())
     }
@@ -227,6 +247,7 @@ pub fn invert_axis_transform2d(t: &AxisTransform2d) -> AxisTransform2d {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::geometry::quaternion::Quaternion;
 
     /// The approximate comparisons of the C++ test macros, which are defined in
     /// test support that is not ported. A relative tolerance of 1e-5 is used.
@@ -418,5 +439,57 @@ mod tests {
             Vector2dF::new(4.5, -1.0),
         );
         assert_eq!(t.to_string_cc(), "[[2 3], [4.5 -1]]");
+    }
+
+    /// `AxisTransform2dTest.Decompose`. The C++ test also compares the transform
+    /// with `Transform::Compose(decomp)`. `Transform` is in `ui-gfx-s4`, which
+    /// depends on this crate, so that part is not in this test.
+    #[test]
+    fn decompose() {
+        {
+            let transform = AxisTransform2d::from_scale_and_translation(
+                Vector2dF::new(2.5, -3.75),
+                Vector2dF::new(4.25, -5.5),
+            );
+            let decomp = transform.decompose();
+            let expected = DecomposedTransform {
+                translate: [4.25, -5.5, 0.0],
+                scale: [2.5, -3.75, 1.0],
+                skew: [0.0, 0.0, 0.0],
+                perspective: [0.0, 0.0, 0.0, 1.0],
+                quaternion: Quaternion::new(0.0, 0.0, 0.0, 1.0),
+            };
+            assert_eq!(expected, decomp);
+        }
+        {
+            let transform = AxisTransform2d::from_scale_and_translation(
+                Vector2dF::new(-2.5, -3.75),
+                Vector2dF::new(4.25, -5.5),
+            );
+            let decomp = transform.decompose();
+            let expected = DecomposedTransform {
+                translate: [4.25, -5.5, 0.0],
+                scale: [2.5, 3.75, 1.0],
+                skew: [0.0, 0.0, 0.0],
+                perspective: [0.0, 0.0, 0.0, 1.0],
+                quaternion: Quaternion::new(0.0, 0.0, 1.0, 0.0),
+            };
+            assert_eq!(expected, decomp);
+        }
+        {
+            let transform = AxisTransform2d::from_scale_and_translation(
+                Vector2dF::default(),
+                Vector2dF::default(),
+            );
+            let decomp = transform.decompose();
+            let expected = DecomposedTransform {
+                translate: [0.0, 0.0, 0.0],
+                scale: [0.0, 0.0, 1.0],
+                skew: [0.0, 0.0, 0.0],
+                perspective: [0.0, 0.0, 0.0, 1.0],
+                quaternion: Quaternion::new(0.0, 0.0, 0.0, 1.0),
+            };
+            assert_eq!(expected, decomp);
+        }
     }
 }

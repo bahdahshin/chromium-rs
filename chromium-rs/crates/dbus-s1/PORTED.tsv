@@ -135,33 +135,33 @@ dbus/message.cc	888	MessageReader::PopBasic	pop_basic
 dbus/message.cc	888	MessageReader::PopContainer	pop_container
 dbus/message.cc	888	MessageReader::PopVariantOfBasic	pop_variant_of_basic
 dbus/message.cc	888	MessageReader::PopFileDescriptor	pop_file_descriptor
-dbus/exported_object.h	93	(file)	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	(file)	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ResponseSenderWrapper::ResponseSenderWrapper	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ResponseSenderWrapper::~ResponseSenderWrapper	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ResponseSenderWrapper::Create	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ResponseSenderWrapper::RunSender	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::ExportedObject	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::~ExportedObject	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::ExportMethodAndBlock	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::UnexportMethodAndBlock	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::ExportMethod	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::UnexportMethod	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::SendSignal	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::Unregister	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::ExportMethodInternal	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::UnexportMethodInternal	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::OnExported	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::OnUnexported	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::SendSignalInternal	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::Register	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::HandleMessage	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::RunMethod	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::SendResponse	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::OnMethodCompleted	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::OnUnregistered	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::HandleMessageThunk	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
-dbus/exported_object.cc	288	ExportedObject::OnUnregisteredThunk	missing needs dbus::Bus (dbus-s2) and the task runners, which are not ported
+dbus/exported_object.h	93	(file)	types and the ExportBus trait: see exported_object.rs
+dbus/exported_object.cc	288	(file)	constants and helpers: see exported_object.rs
+dbus/exported_object.cc	288	ResponseSenderWrapper::ResponseSenderWrapper	ResponseSenderWrapper::new
+dbus/exported_object.cc	288	ResponseSenderWrapper::~ResponseSenderWrapper	builtin Drop
+dbus/exported_object.cc	288	ResponseSenderWrapper::Create	ResponseSenderWrapper::create
+dbus/exported_object.cc	288	ResponseSenderWrapper::RunSender	ResponseSenderWrapper::run_sender
+dbus/exported_object.cc	288	ExportedObject::ExportedObject	ExportedObject::new
+dbus/exported_object.cc	288	ExportedObject::~ExportedObject	builtin Drop
+dbus/exported_object.cc	288	ExportedObject::ExportMethodAndBlock	ExportedObject::export_method_and_block
+dbus/exported_object.cc	288	ExportedObject::UnexportMethodAndBlock	ExportedObject::unexport_method_and_block
+dbus/exported_object.cc	288	ExportedObject::ExportMethod	ExportedObject::export_method
+dbus/exported_object.cc	288	ExportedObject::UnexportMethod	ExportedObject::unexport_method
+dbus/exported_object.cc	288	ExportedObject::SendSignal	ExportedObject::send_signal
+dbus/exported_object.cc	288	ExportedObject::Unregister	ExportedObject::unregister
+dbus/exported_object.cc	288	ExportedObject::ExportMethodInternal	ExportedObject::export_method_internal
+dbus/exported_object.cc	288	ExportedObject::UnexportMethodInternal	ExportedObject::unexport_method_internal
+dbus/exported_object.cc	288	ExportedObject::OnExported	ExportedObject::on_exported
+dbus/exported_object.cc	288	ExportedObject::OnUnexported	ExportedObject::on_unexported
+dbus/exported_object.cc	288	ExportedObject::SendSignalInternal	ExportedObject::send_signal_internal
+dbus/exported_object.cc	288	ExportedObject::Register	ExportedObject::register
+dbus/exported_object.cc	288	ExportedObject::HandleMessage	ExportedObject::handle_message
+dbus/exported_object.cc	288	ExportedObject::RunMethod	ExportedObject::run_method
+dbus/exported_object.cc	288	ExportedObject::SendResponse	ExportedObject::send_response
+dbus/exported_object.cc	288	ExportedObject::OnMethodCompleted	ExportedObject::on_method_completed
+dbus/exported_object.cc	288	ExportedObject::OnUnregistered	ExportedObject::on_unregistered
+dbus/exported_object.cc	288	ExportedObject::HandleMessageThunk	handle_message_thunk
+dbus/exported_object.cc	288	ExportedObject::OnUnregisteredThunk	on_unregistered_thunk
 skia/ext/skcolorspace_primaries.h	37	(file)	constants: see skcolorspace_primaries.rs
 skia/ext/skcolorspace_primaries.cc	92	(file)	constants: see skcolorspace_primaries::named
 skia/ext/skcolorspace_primaries.cc	92	operator==	builtin PartialEq
@@ -170,25 +170,25 @@ skia/ext/skcolorspace_primaries.cc	92	SkColorSpacePrimariesToString	sk_color_spa
 skia/ext/skcolorspace_primaries.cc	92	GetD65PrimariesFromToXYZD50Matrix	get_d65_primaries_from_to_xyz_d50_matrix
 skia/ext/skcolorspace_primaries.cc	92	FractionGamutCovered	fraction_gamut_covered
 skia/ext/skcolorspace_primaries.cc	92	FractionGamutCovered	fraction_gamut_covered_from_color_space
-skia/ext/skia_utils_base.h	51	(file)	missing declarations of the pickle, SkData and pixmap functions
-skia/ext/skia_utils_base.cc	204	(file)	missing the pickle, SkData and pixmap parts; see the functions
-skia/ext/skia_utils_base.cc	204	ReadSkString	missing needs base::Pickle, which is not in chromium-base
-skia/ext/skia_utils_base.cc	204	ReadSkFontIdentity	missing needs base::Pickle, which is not in chromium-base
-skia/ext/skia_utils_base.cc	204	ReadSkFontStyle	missing needs base::Pickle, which is not in chromium-base
-skia/ext/skia_utils_base.cc	204	WriteSkString	missing needs base::Pickle, which is not in chromium-base
-skia/ext/skia_utils_base.cc	204	WriteSkFontIdentity	missing needs base::Pickle, which is not in chromium-base
-skia/ext/skia_utils_base.cc	204	WriteSkFontStyle	missing needs base::Pickle, which is not in chromium-base
+skia/ext/skia_utils_base.h	51	(file)	declarations: see skia_utils_base.rs
+skia/ext/skia_utils_base.cc	204	(file)	constants and helpers: see skia_utils_base.rs
+skia/ext/skia_utils_base.cc	204	ReadSkString	read_sk_string
+skia/ext/skia_utils_base.cc	204	ReadSkFontIdentity	read_sk_font_identity
+skia/ext/skia_utils_base.cc	204	ReadSkFontStyle	read_sk_font_style
+skia/ext/skia_utils_base.cc	204	WriteSkString	write_sk_string
+skia/ext/skia_utils_base.cc	204	WriteSkFontIdentity	write_sk_font_identity
+skia/ext/skia_utils_base.cc	204	WriteSkFontStyle	write_sk_font_style
 skia/ext/skia_utils_base.cc	204	SkBitmapToN32OpaqueOrPremul	sk_bitmap_to_n32_opaque_or_premul
 skia/ext/skia_utils_base.cc	204	SkColorToHexString	sk_color_to_hex_string
 skia/ext/skia_utils_base.cc	204	SkColorSpaceToString	sk_color_space_to_string
 skia/ext/skia_utils_base.cc	204	SkcmsTransferFunctionToString	skcms_transfer_function_to_string
 skia/ext/skia_utils_base.cc	204	SkcmsMatrix3x3ToString	skcms_matrix3x3_to_string
-skia/ext/skia_utils_base.cc	204	as_byte_span	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	as_writable_byte_span	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	as_byte_span	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	MakeSkPixmap	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	as_writable_byte_span	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	SkPixmapRow32	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	SkPixmapWritableRow32	missing needs SkData and SkPixmap, which are not in third-party-api
-skia/ext/skia_utils_base.cc	204	SkColorTypeWithAlpha	missing needs SkColorTypeIsAlwaysOpaque, whose source is not in this checkout
+skia/ext/skia_utils_base.cc	204	as_byte_span	as_byte_span_of_data
+skia/ext/skia_utils_base.cc	204	as_writable_byte_span	as_writable_byte_span_of_data
+skia/ext/skia_utils_base.cc	204	as_byte_span	as_byte_span_of_pixmap
+skia/ext/skia_utils_base.cc	204	MakeSkPixmap	make_sk_pixmap
+skia/ext/skia_utils_base.cc	204	as_writable_byte_span	as_writable_byte_span_of_pixmap
+skia/ext/skia_utils_base.cc	204	SkPixmapRow32	sk_pixmap_row32
+skia/ext/skia_utils_base.cc	204	SkPixmapWritableRow32	sk_pixmap_writable_row32
+skia/ext/skia_utils_base.cc	204	SkColorTypeWithAlpha	sk_color_type_with_alpha
 skia/ext/rgba_to_yuva.h	30	(file)	missing needs Skia pixmaps and YUVA planes, which are not in third-party-api

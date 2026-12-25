@@ -19,8 +19,9 @@
 //! ## Not ported
 //!
 //! - `ThreadWrapper::Quit`, `Restart`, `GetDelay`, `Stop` and `Run` are
-//!   `webrtc::Thread` methods. The C++ code only calls `NOTREACHED()` in them,
-//!   so the Rust type does not have them.
+//!   `webrtc::Thread` overrides. The C++ code only calls `NOTREACHED()` in
+//!   them. The port has them as methods that do nothing, except `get_delay`,
+//!   which returns [`thread_wrapper::NotReached`].
 //! - `DeviceEventLogImpl` (`device_event_log_impl.cc`) is not in this crate. The
 //!   global log is any [`device_event_log::DeviceEventLogBackend`] that the
 //!   caller passes to [`device_event_log::initialize`].

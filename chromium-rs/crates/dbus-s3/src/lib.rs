@@ -27,20 +27,27 @@
 //!   `object_manager.rs`.
 //! - Logging, `DCHECK` and `LOG_IF`: a warning that the C++ code logs is
 //!   left out, and the code goes on as it does after the log.
-//! - `dbus/test_service.h`, which the tests use, is not in any slice.
+//! - `dbus/test_service.h`, which the fixture tests use, is not in any slice.
 //! - Destroying a signal on the D-Bus task runner after its handler ran. The
 //!   port drops the signal where the handler ends.
 //!
+//! ## Tests ported
+//!
+//! - `dbus/property_unittest.cc`, the ten `PropertyTestStatic` tests, in
+//!   `property_tests.rs`. They write a message and read it back through a
+//!   [`property::Property`], with the in-memory libdbus in `test_support.rs`.
+//!
 //! ## Tests not ported
 //!
-//! - `dbus/property_unittest.cc`: the `PropertyTest` tests need a D-Bus
-//!   daemon and `dbus::TestService`. The `PropertyTestStatic` tests need a
-//!   libdbus implementation to build messages, and this crate does not ship
-//!   one. They are the round trips of the maps, arrays of pairs and the
-//!   variant-wrapped maps, and can be run once a caller supplies a libdbus
-//!   with a [`dbus_s2::transport::Transport`].
+//! - `dbus/property_unittest.cc`: the six `PropertyTest` tests need a running
+//!   D-Bus daemon and `dbus::TestService`, which are not in this crate. The
+//!   in-memory libdbus here has no daemon, so these need a fake daemon with
+//!   names, match rules and signal delivery.
 //! - `dbus/object_manager_unittest.cc`: all tests need `dbus::TestService`
-//!   and a running D-Bus daemon.
+//!   and a D-Bus daemon, for the same reason.
+//!
+//! The in-memory libdbus (`test_support.rs`) is for the tests only. Its bus
+//! has no connections, so any call that needs one fails.
 //!
 //! ## Differences from the C++
 //!
@@ -70,3 +77,8 @@
 
 pub mod object_manager;
 pub mod property;
+#[cfg(test)]
+#[allow(clippy::expect_used)]
+mod property_tests;
+#[cfg(test)]
+mod test_support;

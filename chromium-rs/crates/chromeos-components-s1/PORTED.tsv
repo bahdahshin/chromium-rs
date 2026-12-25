@@ -8,11 +8,11 @@ chromeos/components/onc/onc_utils.cc	866	(file)	kUnableToDecrypt and kUnableToDe
 chromeos/components/onc/onc_utils.cc	866	GetString	get_string
 chromeos/components/onc/onc_utils.cc	866	GetInt	get_int
 chromeos/components/onc/onc_utils.cc	866	ExpandField	expand_field
-chromeos/components/onc/onc_utils.cc	866	CanContainPasswordPlaceholder	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice; only the masker uses it
-chromeos/components/onc/onc_utils.cc	866	IsUserLoginPasswordPlaceholder	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice; only the masker uses it
-chromeos/components/onc/onc_utils.cc	866	OncMaskValues::Mask	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice
-chromeos/components/onc/onc_utils.cc	866	OncMaskValues::OncMaskValues	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice
-chromeos/components/onc/onc_utils.cc	866	OncMaskValues::MapField	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice
+chromeos/components/onc/onc_utils.cc	866	CanContainPasswordPlaceholder	can_contain_password_placeholder
+chromeos/components/onc/onc_utils.cc	866	IsUserLoginPasswordPlaceholder	is_user_login_password_placeholder
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::Mask	OncMaskValues::mask
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::OncMaskValues	OncMaskValues::new
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::MapField	Mapper::map_field (impl for OncMaskValues)
 chromeos/components/onc/onc_utils.cc	866	GetServerAndCACertsByGUID	get_server_and_ca_certs_by_guid
 chromeos/components/onc/onc_utils.cc	866	SetAPNDictAndRecommendedIfNone	set_apn_dict_and_recommended_if_none
 chromeos/components/onc/onc_utils.cc	866	AddCustomAPNListToRecommended	add_custom_apn_list_to_recommended
@@ -32,11 +32,11 @@ chromeos/components/onc/onc_utils.cc	866	ResolveCertRefList	resolve_cert_ref_lis
 chromeos/components/onc/onc_utils.cc	866	ResolveSingleCertRefToList	resolve_single_cert_ref_to_list
 chromeos/components/onc/onc_utils.cc	866	ResolveCertRefsOrRefToList	resolve_cert_refs_or_ref_to_list
 chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInObject	resolve_server_cert_refs_in_object
-chromeos/components/onc/onc_utils.cc	866	ReadDictionaryFromJson	missing chromium-base JSON reader is strict and has no comments or trailing commas (JSON_PARSE_CHROMIUM_EXTENSIONS, JSON_ALLOW_TRAILING_COMMAS)
+chromeos/components/onc/onc_utils.cc	866	ReadDictionaryFromJson	read_dictionary_from_json
 chromeos/components/onc/onc_utils.cc	866	UnpackMessage	unpack_message
-chromeos/components/onc/onc_utils.cc	866	MakeCryptoPassKey	missing only used by Decrypt, which needs ReadDictionaryFromJson
+chromeos/components/onc/onc_utils.cc	866	MakeCryptoPassKey	make_crypto_pass_key
 chromeos/components/onc/onc_utils.cc	866	VerifyHmacSha1ForEncryptedOnc	verify_hmac_sha1_for_encrypted_onc
-chromeos/components/onc/onc_utils.cc	866	Decrypt	missing needs ReadDictionaryFromJson for the plaintext, and PBKDF2, HMAC-SHA1 and AES-CBC, which no crate provides
+chromeos/components/onc/onc_utils.cc	866	Decrypt	decrypt
 chromeos/components/onc/onc_utils.cc	866	GetSourceAsString	get_source_as_string
 chromeos/components/onc/onc_utils.cc	866	IsPolicyOncSource	is_policy_onc_source
 chromeos/components/onc/onc_utils.cc	866	ExpandStringsInOncObject	expand_strings_in_onc_object
@@ -47,17 +47,17 @@ chromeos/components/onc/onc_utils.cc	866	FillInHexSSIDFieldsInOncObject	fill_in_
 chromeos/components/onc/onc_utils.cc	866	FillInHexSSIDField	fill_in_hex_ssid_field
 chromeos/components/onc/onc_utils.cc	866	SetHiddenSSIDFieldInOncObject	set_hidden_ssid_field_in_onc_object
 chromeos/components/onc/onc_utils.cc	866	SetHiddenSSIDField	set_hidden_ssid_field
-chromeos/components/onc/onc_utils.cc	866	MaskCredentialsInOncObject	missing missing the masker needs Mapper (onc_mapper.h), which is not in any slice
+chromeos/components/onc/onc_utils.cc	866	MaskCredentialsInOncObject	mask_credentials_in_onc_object
 chromeos/components/onc/onc_utils.cc	866	DecodePEM	decode_pem
-chromeos/components/onc/onc_utils.cc	866	ParseAndValidateOncForImport	missing needs the ONC validator (onc_validator.cc), which is not in any slice
+chromeos/components/onc/onc_utils.cc	866	ParseAndValidateOncForImport	parse_and_validate_onc_for_import
 chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInNetworks	resolve_server_cert_refs_in_networks
 chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInNetwork	resolve_server_cert_refs_in_network
-chromeos/components/onc/onc_mapper.h	44	(file)	
-chromeos/components/onc/onc_mapper.cc	114	(file)	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapValue	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapObject	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapPrimitive	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapFields	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapField	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapArray	
-chromeos/components/onc/onc_mapper.cc	114	Mapper::MapEntry	
+chromeos/components/onc/onc_mapper.h	44	(file)	trait Mapper: see onc_mapper.rs
+chromeos/components/onc/onc_mapper.cc	114	(file)	constants and the default bodies: see onc_mapper.rs
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapValue	Mapper::map_value
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapObject	Mapper::map_object
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapPrimitive	Mapper::map_primitive
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapFields	Mapper::map_fields
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapField	Mapper::map_field
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapArray	Mapper::map_array
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapEntry	Mapper::map_entry

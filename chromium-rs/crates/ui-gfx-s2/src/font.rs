@@ -9,6 +9,8 @@
 //! them with the [`PlatformFont`] and [`PlatformFontFactory`] traits.
 
 use std::fmt;
+
+use crate::font_render_params::FontRenderParams;
 use std::rc::Rc;
 
 /// The font style bits, `Font::FontStyle`. They combine with `|`.
@@ -64,6 +66,9 @@ pub trait PlatformFont {
     fn get_actual_font_names(&self) -> Vec<String>;
     fn get_font_size(&self) -> i32;
     fn get_weight(&self) -> Weight;
+    /// `PlatformFont::GetFontRenderParams`: the parameters that this font is
+    /// rendered with.
+    fn get_font_render_params(&self) -> &FontRenderParams;
 }
 
 /// Makes platform fonts. `PlatformFont::CreateDefault` and
@@ -165,6 +170,11 @@ impl Font {
 
     pub fn get_weight(&self) -> Weight {
         self.platform_font.get_weight()
+    }
+
+    /// `Font::GetFontRenderParams`: the parameters that this font is rendered with.
+    pub fn get_font_render_params(&self) -> &FontRenderParams {
+        self.platform_font.get_font_render_params()
     }
 
     /// Raw access to the platform font.

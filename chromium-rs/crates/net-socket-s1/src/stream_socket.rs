@@ -3,9 +3,6 @@
 // found in the LICENSE file.
 
 //! Port of `net/socket/stream_socket.h` and `net/socket/stream_socket.cc`.
-//!
-//! `GetSSLInfo` and `GetSSLCertRequestInfo` are not here. They take `SSLInfo`
-//! and `SSLCertRequestInfo` from `net/ssl`, which has no crate yet.
 
 use std::rc::Rc;
 
@@ -14,7 +11,10 @@ use net_base_s2::net_errors::OK;
 use net_base_s3::completion_once_callback::CompletionOnceCallback;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
 
-use crate::next_proto::NextProto;
+use net_ssl_s1::next_proto::NextProto;
+use net_ssl_s1::ssl_cert_request_info::SSLCertRequestInfo;
+use net_ssl_s1::ssl_info::SSLInfo;
+
 use crate::socket::Socket;
 use crate::socket_tag::SocketTag;
 
@@ -65,6 +65,17 @@ pub trait StreamSocket: Socket {
     /// Returns the application settings the peer sent, if any. The base class
     /// returns `None`.
     fn get_peer_application_settings(&self) -> Option<&str> {
+        None
+    }
+
+    /// Returns the SSL state of this socket, or `None` if the socket has none.
+    fn get_ssl_info(&self) -> Option<SSLInfo>;
+
+    /// Returns what the server asked for when it asked for a client
+    /// certificate. Only for a TLS socket whose `connect` gave
+    /// `ERR_SSL_CLIENT_AUTH_CERT_NEEDED`. The base class reaches `NOTREACHED()`,
+    /// so the default is `None`.
+    fn get_ssl_cert_request_info(&self) -> Option<SSLCertRequestInfo> {
         None
     }
 

@@ -10,6 +10,8 @@ pub mod box_f;
 pub mod insets_outsets_f_base;
 pub mod point3_f;
 pub mod quad_f;
+pub mod rrect_f;
+pub mod rrect_f_builder;
 pub mod skia_conversions;
 pub mod transform;
 pub mod transform_util;

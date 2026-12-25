@@ -279,7 +279,7 @@ ui/gfx/extension_set.h	21	(file)	ExtensionSet alias, in extension_set.rs
 ui/gfx/extension_set.h	21	HasExtension	has_extension
 ui/gfx/ca_layer_result.h	30	(file)	CALayerResult enum in ca_layer_result.rs
 ui/gfx/frame_data.h	24	(file)	other-system Apple
-ui/gfx/gpu_fence_handle.h	54	(file)	GpuFenceHandle type in gpu_fence_handle.rs with is_null, adopt, reset and peek. Clone, Release and GetAndClearNumberOfClones are in gpu_fence_handle.cc, not in this slice
+ui/gfx/gpu_fence_handle.h	54	(file)	GpuFenceHandle type in gpu_fence_handle.rs with is_null, adopt, reset and peek. Clone, Release and GetAndClearNumberOfClones are in the same module, ported from gpu_fence_handle.cc
 ui/gfx/vsync_provider.h	35	(file)	VSyncProvider trait and FixedVSyncProvider in vsync_provider.rs
 ui/gfx/vsync_provider.h	35	VSyncProvider::~VSyncProvider	builtin Drop
 ui/gfx/vsync_provider.h	35	VSyncProvider::GetVSyncParameters	get_vsync_parameters
@@ -294,17 +294,17 @@ ui/gfx/presentation_feedback.h	41	PresentationFeedback::Failure	failure
 ui/gfx/presentation_feedback.h	41	PresentationFeedback::failed	failed
 ui/gfx/surface_origin.h	9	(file)	SurfaceOrigin enum in surface_origin.rs
 chrome/app/chrome_dll_resource.h	7	(file)	resource IDs in chrome_dll_resource.rs
-ui/gfx/gpu_fence_handle.cc	139	(file)	
-ui/gfx/gpu_fence_handle.cc	139	IsEnabledUseSmartRefForGPUFenceHandle	
-ui/gfx/gpu_fence_handle.cc	139	PlatformDuplicate	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::GpuFenceHandle	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::operator=	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Reset	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::is_null	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::RefCountedScopedFence::RefCountedScopedFence	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Peek	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Peek	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Adopt	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Release	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::GetAndClearNumberOfClones	
-ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Clone	
+ui/gfx/gpu_fence_handle.cc	139	(file)	USE_SMART_REF_FOR_GPU_FENCE_HANDLE constant (the feature); NUM_CLONES_COUNTER static; the C++ includes and namespaces are not needed
+ui/gfx/gpu_fence_handle.cc	139	IsEnabledUseSmartRefForGPUFenceHandle	clone_handle
+ui/gfx/gpu_fence_handle.cc	139	PlatformDuplicate	platform_duplicate
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::GpuFenceHandle	builtin Default
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::operator=	builtin move assignment
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Reset	reset
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::is_null	is_null
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::RefCountedScopedFence::RefCountedScopedFence	adopt
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Peek	peek
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Peek	other-system Windows
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Adopt	adopt
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Release	release
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::GetAndClearNumberOfClones	get_and_clear_number_of_clones
+ui/gfx/gpu_fence_handle.cc	139	GpuFenceHandle::Clone	clone_handle

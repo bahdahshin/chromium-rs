@@ -17,6 +17,7 @@
 //!   [`platform_window_delegate`], in part
 //! - `ui/platform_window/platform_window.h` and `.cc` as [`platform_window`],
 //!   in part
+//! - `ui/base/owned_window_anchor.h` as [`owned_window_anchor`]
 //! - `url/url_canon_path.cc` as [`url_canon_path`]
 //! - `url/url_canon_relative.cc` as [`url_canon_relative`]
 //! - `url/url_parse_file.cc` as [`url_parse_file`]
@@ -27,40 +28,50 @@
 //!
 //! ## Not ported
 //!
-//! - `hdr_metadata.cc`: the constructor from a `skhdr::Metadata`, which needs
-//!   the Skia class. `SetSerializedAgtm`, which needs the Skia AGTM parser.
-//!   `SetExtendedRangeWithHeadroom`, which needs the default HDR reference
-//!   white of Skia for an AGTM item that is not there yet.
-//!   `GetWaylandReferenceLuminance`, which needs the Skia color space.
-//!   `ToString`, which needs the `toString` of the Skia types.
-//! - `generic_shared_memory_id.cc`: `GetGenericSharedGpuMemoryGUIDForTracing`,
-//!   which needs a `MemoryAllocatorDumpGuid` made from a string. The hash of a
-//!   pair with `base::HashInts`, which is not in `chromium-base`.
-//! - `gpu_memory_buffer_handle.h` and `.cc`: the shared memory region, which is
-//!   `base::UnsafeSharedMemoryRegion`. Its constructor, `region()`, `Clone` and
-//!   the move out of the region. The `DXGIHandle` class, the Apple `IOSurface`
-//!   parts and the Android hardware buffer, which are other systems.
-//! - `platform_window.h`: `SetCursor`, which needs `ui::PlatformCursor`.
-//!   `SetShape`, which needs `gfx::Transform`.
-//! - `platform_window_delegate.h` and `.cc`:
-//!   `GetWindowMaskForWindowShapeInPixels`, which needs `SkPath`.
-//!   `GetOwnedWindowAnchorAndRectInDIP`, which needs `OwnedWindowAnchor`.
-//!   The Fuchsia field `system_ui_overlap` of `BoundsChange`.
+//! - `hdr_metadata.cc`: `ToString`, which needs the `toString` of the Skia
+//!   types. Their text form is Skia code, and it is not in any crate.
 //! - `url_idna_icu.cc`: `CreateIDNA` and `GetUIDNA`, the ICU UTS 46 handle.
-//!   The caller's [`third_party_api::icu::Idna`] implementation holds it. The
-//!   ICU error filter of `IDNToASCII`, which needs the error bits of ICU.
+//!   The caller's [`third_party_api::icu::Idna`] implementation holds it.
 //! - Windows, Apple, Android and Fuchsia code, marked `other-system` in
-//!   `PORTED.tsv`.
+//!   `PORTED.tsv`. The Fuchsia field `system_ui_overlap` of `BoundsChange`, and
+//!   the Windows `DXGIHandle` class, are in the same group.
 //!
 //! ## Tests not ported
 //!
 //! - The slice has no C++ unit tests for these files. The tests in this crate
 //!   are written from the C++ code, with the expected values derived from it.
 //!   They cover the path canonicalizer, the file URL parser, the IDNA
-//!   wrapper, the HDR metadata and the shared memory id.
+//!   wrapper and its ICU error filter, the HDR metadata, the shared memory id,
+//!   the shared memory handle and the owned window anchor.
 //!
 //! ## Differences from the C++
 //!
+//! - `platform_window.h` and `platform_window_delegate.h` use associated types
+//!   for the types that are not ported: `PlatformWindow::PlatformCursor` for
+//!   `ui::PlatformCursor`, `PlatformWindow::Transform` for `gfx::Transform`,
+//!   `PlatformWindowDelegate::Event` for `ui::Event` and
+//!   `PlatformWindowDelegate::Path` for `SkPath`. `gfx::Transform` is in
+//!   `ui-gfx-s4`, which depends on this crate. `OwnedWindowAnchor` is ported in
+//!   `owned_window_anchor.rs`, with its bit operators as functions.
+//! - `SetShape` takes its rectangles as an `Option<Vec<Rect>>`, where C++ takes
+//!   a `unique_ptr`.
+//! - `GpuMemoryBufferHandle::from_shared_memory_region` returns `None` for an
+//!   invalid region, where the C++ constructor CHECKs. `region()` and
+//!   `into_region()` return `None` for another kind of buffer, where the C++
+//!   accessors CHECK.
+//! - `SetExtendedRangeWithHeadroom` returns false and changes nothing when the
+//!   headroom is outside `0..=6`, where the C++ code CHECKs.
+//! - `SetSerializedAgtm` takes the Skia parser as the trait `SkHdrAgtmParser`,
+//!   with Skia's default HDR reference white, and the state of the
+//!   `kHdrAgtmParseOldSyntax` feature as a parameter. `HDRMetadata(skhdr::Metadata)`
+//!   takes the trait `SkHdrMetadata`.
+//! - `GetGenericSharedGpuMemoryGUIDForTracing` takes the caller's [`Digest`]
+//!   for the SHA-256, and returns the guid as a `u64`, or `None` when the digest
+//!   is too short.
+//! - `hash<std::pair<GenericSharedMemoryId, Second>>` is `hash_pair`, with the
+//!   trait `HashIntsValue` for the second value.
+//! - `url_idna_icu`: the feature list is not an argument, so the ContextJ rule
+//!   uses the default of its feature.
 //! - The URL parsers and canonicalizers that are not in this slice are traits.
 //!   [`url_parse_file::ParseDeps`] has `ExtractScheme` and `ParsePathInternal`.
 //!   [`url_canon_relative::RelativeDeps`] has them, the parsers of the
@@ -71,27 +82,13 @@
 //!   when no feature list is given.
 //! - `BackUpToPreviousSlash` does nothing for arguments that do not fit the
 //!   output, where the C++ CHECKs and aborts.
-//! - `idn_to_ascii` takes the [`third_party_api::icu::Idna`] trait, which
-//!   returns the ASCII name or `None`. The C++ ICU error filter is not here.
-//! - `PlatformWindowDelegate` has an associated type `Event` for `ui::Event`,
-//!   and `PlatformWindow` has no `PropertyHandler` base class. A Rust trait
-//!   cannot derive from a struct, so an implementation holds one.
 //! - `scoped_refptr<DisplayColorSpacesRef>` is `Arc`, and `std::u16string` is
 //!   `&[u16]`.
-//! - `OnStateUpdate` has no default, since the C++ default is `NOTREACHED`.
-//! - `OnDisplayColorSpacesChanged` has an empty default. The C++
-//!   `NOTIMPLEMENTED_LOG_ONCE` is not reproduced.
-//! - `State::to_string_for_debug` prints the floats in Rust's shortest form,
-//!   not in the C++ default of six significant digits.
-//! - The C++ `CHECK`s of `GpuMemoryBufferHandle` return `Option`.
-//! - `HDRMetadata` uses the `chromium-mojom` structs for the Skia types. They
-//!   are the serialized form of those types. The comparisons follow the C++
-//!   member order and `std::weak_order`.
-//! - The `HDRMetadata` getters that CHECK return `Option`.
 
 pub mod generic_shared_memory_id;
 pub mod gpu_memory_buffer_handle;
 pub mod hdr_metadata;
+pub mod owned_window_anchor;
 pub mod platform_window;
 pub mod platform_window_delegate;
 pub mod url_canon_path;

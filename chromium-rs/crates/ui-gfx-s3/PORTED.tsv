@@ -28,11 +28,11 @@ ui/gfx/color_space.h	255	ColorSpace::CreateREC709	create_rec709
 ui/gfx/color_space.h	255	ColorSpace::ToSkYUVColorSpace	to_sk_yuv_color_space_default
 ui/gfx/color_space.cc	1116	(file)	file: its items are listed below and ported
 ui/gfx/color_space.cc	1116	MatricesEqualWithinTolerance	matrices_equal_within_tolerance
-ui/gfx/color_space.cc	1116	CopyMatrixToArray	missing arrays are Copy in Rust; the conversion is written inline
-ui/gfx/color_space.cc	1116	CopyArrayToMatrix	missing arrays are Copy in Rust; the conversion is written inline
+ui/gfx/color_space.cc	1116	CopyMatrixToArray	copy_matrix_to_array
+ui/gfx/color_space.cc	1116	CopyArrayToMatrix	copy_array_to_matrix
 ui/gfx/color_space.cc	1116	TransferFunctionsEqualWithinTolerance	transfer_functions_equal_within_tolerance
 ui/gfx/color_space.cc	1116	PrimaryIdContainsSRGB	primary_id_contains_srgb
-ui/gfx/color_space.cc	1116	GetSDRWhiteLevelFromPQSkTransferFunction	missing only used by the PQ branch of from_sk_color_space, which this port leaves out; it needs kPQ from ColorSpaceSkia::named_transfer_fn
+ui/gfx/color_space.cc	1116	GetSDRWhiteLevelFromPQSkTransferFunction	get_sdr_white_level_from_pq_sk_transfer_function
 ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_ids
 ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_primaries_and_transfer
 ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_sk_color_space
@@ -64,7 +64,7 @@ ui/gfx/color_space.cc	1116	ColorSpace::GetWithTransferFunction	get_with_transfer
 ui/gfx/color_space.cc	1116	ColorSpace::GetWithTransferFunction	get_with_custom_transfer_function
 ui/gfx/color_space.cc	1116	ColorSpace::GetWithSdrWhiteLevel	get_with_sdr_white_level
 ui/gfx/color_space.cc	1116	ColorSpace::ToSkColorSpace	to_sk_color_space
-ui/gfx/color_space.cc	1116	ColorSpace::AsGLColorSpace	missing GL enum values come from the GL headers, which are not in this slice
+ui/gfx/color_space.cc	1116	ColorSpace::AsGLColorSpace	as_gl_color_space
 ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryID	get_primary_id
 ui/gfx/color_space.cc	1116	ColorSpace::GetTransferID	get_transfer_id
 ui/gfx/color_space.cc	1116	ColorSpace::GetMatrixID	get_matrix_id
@@ -76,14 +76,14 @@ ui/gfx/color_space.cc	1116	ColorSpace::GetColorSpacePrimaries	get_color_space_pr
 ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaries	get_primaries
 ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	primary_matrix_of
 ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	get_primary_matrix
-ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	missing returns SkM44 via SkM44FromSkcmsMatrix3x3, which is in skia_color_space_util.cc and not in this slice
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	get_primary_matrix_m44
 ui/gfx/color_space.cc	1116	ColorSpace::GetTransferFunction	static_transfer_function
 ui/gfx/color_space.cc	1116	ColorSpace::GetTransferFunction	get_transfer_function
 ui/gfx/color_space.cc	1116	ColorSpace::GetInverseTransferFunction	get_inverse_transfer_function
 ui/gfx/color_space.cc	1116	ColorSpace::GetTransferMatrix	get_transfer_matrix
 ui/gfx/color_space.cc	1116	ColorSpace::GetRangeAdjustMatrix	get_range_adjust_matrix
 ui/gfx/color_space.cc	1116	ColorSpace::ToSkYUVColorSpace	to_sk_yuv_color_space
-ui/gfx/color_space.cc	1116	operator<<	missing stream output; to_string_with is the equivalent
+ui/gfx/color_space.cc	1116	operator<<	to_string_with
 ui/gfx/display_color_spaces.h	124	(file)	file: its items are listed below and ported
 ui/gfx/display_color_spaces.h	124	ContentColorVolume::GetContentColorUsage	get_content_color_usage
 ui/gfx/display_color_spaces.h	124	ContentColorVolume::UnionWith	union_with
@@ -154,7 +154,7 @@ ui/gfx/geometry/axis_transform2d.h	143	PostTranslateAxisTransform2d	post_transla
 ui/gfx/geometry/axis_transform2d.h	143	ConcatAxisTransform2d	concat_axis_transform2d
 ui/gfx/geometry/axis_transform2d.h	143	InvertAxisTransform2d	invert_axis_transform2d
 ui/gfx/geometry/axis_transform2d.cc	25	(file)	file: its items are listed below and ported
-ui/gfx/geometry/axis_transform2d.cc	25	AxisTransform2d::Decompose	missing needs DecomposedTransform, which is in decomposed_transform.h and is not in any slice
+ui/gfx/geometry/axis_transform2d.cc	25	AxisTransform2d::Decompose	decompose
 ui/gfx/geometry/axis_transform2d.cc	25	AxisTransform2d::ToString	to_string_cc
 ui/gfx/geometry/double4.h	34	(file)	file: its items are listed below and ported
 ui/gfx/geometry/double4.h	34	Sum	sum
@@ -176,10 +176,10 @@ ui/gfx/geometry/matrix44.h	113	Matrix44::HasPerspective	has_perspective
 ui/gfx/geometry/matrix44.h	113	Matrix44::Is2dTransform	is_2d_transform
 ui/gfx/geometry/matrix44.h	113	Matrix44::rc	rc
 ui/gfx/geometry/matrix44.h	113	Matrix44::set_rc	set_rc
-ui/gfx/geometry/matrix44.h	113	Matrix44::PreConcat	missing calls the out-of-line SetConcat in matrix44.cc, which is not in any slice
-ui/gfx/geometry/matrix44.h	113	Matrix44::PostConcat	missing calls the out-of-line SetConcat in matrix44.cc, which is not in any slice
+ui/gfx/geometry/matrix44.h	113	Matrix44::PreConcat	Matrix44Ext::pre_concat
+ui/gfx/geometry/matrix44.h	113	Matrix44::PostConcat	Matrix44Ext::post_concat
 ui/gfx/geometry/matrix44.h	113	Matrix44::Col	col
-ui/gfx/geometry/matrix44.h	113	Matrix44::SetCol	missing only used by the matrix44.cc methods that are not in any slice
+ui/gfx/geometry/matrix44.h	113	Matrix44::SetCol	set_col
 ui/gfx/geometry/point_conversions.cc	13	(file)	file: its items are listed below and ported
 ui/gfx/geometry/point_conversions.cc	13	ToFlooredPoint	to_floored_point
 ui/gfx/geometry/point_conversions.cc	13	ToCeiledPoint	to_ceiled_point
@@ -221,67 +221,67 @@ ui/gfx/geometry/vector3d_f.cc	90	DotProduct	dot_product
 ui/gfx/geometry/vector3d_f.cc	90	ScaleVector3d	scale_vector3d
 ui/gfx/geometry/vector3d_f.cc	90	AngleBetweenVectorsInDegrees	angle_between_vectors_in_degrees
 ui/gfx/geometry/vector3d_f.cc	90	ClockwiseAngleBetweenVectorsInDegrees	clockwise_angle_between_vectors_in_degrees
-ui/gfx/geometry/matrix44.cc	512	(file)	
-ui/gfx/geometry/matrix44.cc	512	SwapHighLow	
-ui/gfx/geometry/matrix44.cc	512	SwapInPairs	
-ui/gfx/geometry/matrix44.cc	512	InverseWithDouble4Cols	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajor	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajorF	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate3d	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate3d	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale3d	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale3d	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateUnitSinCos	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutXAxisSinCos	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutYAxisSinCos	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutZAxisSinCos	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Skew	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyDecomposedSkews	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyPerspectiveDepth	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::SetConcat	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::GetInverse	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::IsInvertible	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Determinant	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Transpose	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Zoom	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector2	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector4	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Flatten	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose2d	
-ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose	
-ui/gfx/geometry/decomposed_transform.h	18	(file)	
-ui/gfx/geometry/decomposed_transform.cc	17	(file)	
-ui/gfx/geometry/decomposed_transform.cc	17	DecomposedTransform::ToString	
-ui/gfx/geometry/quaternion.h	59	(file)	
-ui/gfx/geometry/quaternion.h	59	Quaternion::Quaternion	
-ui/gfx/geometry/quaternion.h	59	Quaternion::x	
-ui/gfx/geometry/quaternion.h	59	Quaternion::set_x	
-ui/gfx/geometry/quaternion.h	59	Quaternion::y	
-ui/gfx/geometry/quaternion.h	59	Quaternion::set_y	
-ui/gfx/geometry/quaternion.h	59	Quaternion::z	
-ui/gfx/geometry/quaternion.h	59	Quaternion::set_z	
-ui/gfx/geometry/quaternion.h	59	Quaternion::w	
-ui/gfx/geometry/quaternion.h	59	Quaternion::set_w	
-ui/gfx/geometry/quaternion.h	59	Quaternion::operator+	
-ui/gfx/geometry/quaternion.h	59	Quaternion::operator*	
-ui/gfx/geometry/quaternion.h	59	Quaternion::inverse	
-ui/gfx/geometry/quaternion.h	59	Quaternion::flip	
-ui/gfx/geometry/quaternion.h	59	operator*	
-ui/gfx/geometry/quaternion.h	59	operator*	
-ui/gfx/geometry/quaternion.h	59	operator/	
-ui/gfx/geometry/quaternion.cc	93	(file)	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::FromAxisAngle	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Slerp	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Lerp	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Length	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::Normalized	
-ui/gfx/geometry/quaternion.cc	93	Quaternion::ToString	
-ui/gfx/geometry/sin_cos_degrees.h	59	(file)	
-ui/gfx/geometry/sin_cos_degrees.h	59	SinCos::IsZeroAngle	
-ui/gfx/geometry/sin_cos_degrees.h	59	SinCosDegrees	
+ui/gfx/geometry/matrix44.cc	512	(file)	file: its items are listed below and ported
+ui/gfx/geometry/matrix44.cc	512	SwapHighLow	swap_high_low
+ui/gfx/geometry/matrix44.cc	512	SwapInPairs	swap_in_pairs
+ui/gfx/geometry/matrix44.cc	512	InverseWithDouble4Cols	inverse_with_double4_cols
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajor	Matrix44Ext::get_col_major
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajorF	Matrix44Ext::get_col_major_f
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate	Matrix44Ext::pre_translate
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate3d	Matrix44Ext::pre_translate3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate	Matrix44Ext::post_translate
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate3d	Matrix44Ext::post_translate3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale	Matrix44Ext::pre_scale
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale3d	Matrix44Ext::pre_scale3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale	Matrix44Ext::post_scale
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale3d	Matrix44Ext::post_scale3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateUnitSinCos	Matrix44Ext::rotate_unit_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutXAxisSinCos	Matrix44Ext::rotate_about_x_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutYAxisSinCos	Matrix44Ext::rotate_about_y_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutZAxisSinCos	Matrix44Ext::rotate_about_z_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Skew	Matrix44Ext::skew
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyDecomposedSkews	Matrix44Ext::apply_decomposed_skews
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyPerspectiveDepth	Matrix44Ext::apply_perspective_depth
+ui/gfx/geometry/matrix44.cc	512	Matrix44::SetConcat	Matrix44Ext::set_concat
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetInverse	Matrix44Ext::get_inverse
+ui/gfx/geometry/matrix44.cc	512	Matrix44::IsInvertible	Matrix44Ext::is_invertible
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Determinant	Matrix44Ext::determinant
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Transpose	Matrix44Ext::transpose
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Zoom	Matrix44Ext::zoom
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector2	Matrix44Ext::map_vector2
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector4	Matrix44Ext::map_vector4
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Flatten	Matrix44Ext::flatten
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose2d	decompose_2d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose	Matrix44Ext::decompose
+ui/gfx/geometry/decomposed_transform.h	18	(file)	DecomposedTransform in decomposed_transform.rs
+ui/gfx/geometry/decomposed_transform.cc	17	(file)	DecomposedTransform in decomposed_transform.rs
+ui/gfx/geometry/decomposed_transform.cc	17	DecomposedTransform::ToString	to_string_cc
+ui/gfx/geometry/quaternion.h	59	(file)	Quaternion in quaternion.rs
+ui/gfx/geometry/quaternion.h	59	Quaternion::Quaternion	new
+ui/gfx/geometry/quaternion.h	59	Quaternion::x	x
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_x	set_x
+ui/gfx/geometry/quaternion.h	59	Quaternion::y	y
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_y	set_y
+ui/gfx/geometry/quaternion.h	59	Quaternion::z	z
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_z	set_z
+ui/gfx/geometry/quaternion.h	59	Quaternion::w	w
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_w	set_w
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator+	builtin operator
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	Quaternion::inverse	inverse
+ui/gfx/geometry/quaternion.h	59	Quaternion::flip	flip
+ui/gfx/geometry/quaternion.h	59	operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	operator/	builtin operator
+ui/gfx/geometry/quaternion.cc	93	(file)	Quaternion in quaternion.rs
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	from_vector_and_angle
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	from_vectors
+ui/gfx/geometry/quaternion.cc	93	Quaternion::FromAxisAngle	from_axis_angle
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Slerp	slerp
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Lerp	lerp
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Length	length
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Normalized	normalized
+ui/gfx/geometry/quaternion.cc	93	Quaternion::ToString	to_string_cc
+ui/gfx/geometry/sin_cos_degrees.h	59	(file)	file: its items are listed below and ported
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCos::IsZeroAngle	is_zero_angle
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCosDegrees	sin_cos_degrees

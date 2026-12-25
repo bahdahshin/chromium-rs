@@ -6,37 +6,37 @@
 //!
 //! ## Files covered
 //!
-//! - `chromeos/components/onc/onc_signature.h` and `.cc`, in
-//!   [`onc_signature`]. Fully ported.
-//! - `chromeos/components/onc/onc_utils.h` and `.cc`, in [`onc_utils`]. Not
-//!   fully ported, see below.
+//! - `chromeos/components/onc/onc_signature.h` and `.cc`, in [`onc_signature`]. Fully ported.
+//! - `chromeos/components/onc/onc_mapper.h` and `.cc`, in [`onc_mapper`]. The
+//!   [`onc_mapper::Mapper`] trait, whose default methods are the C++ ones.
+//! - `chromeos/components/onc/onc_utils.h` and `.cc`, in [`onc_utils`]. Fully
+//!   ported, with the decryption and the validator behind traits, see below.
 //!
 //! ## Not ported
 //!
-//! - `ParseAndValidateOncForImport`: needs the ONC validator
-//!   (`onc_validator.cc`), which is not in any slice.
-//! - `MaskCredentialsInOncObject` and the `OncMaskValues` class: need
-//!   `Mapper` (`onc_mapper.h`), which is not in any slice.
-//! - `ReadDictionaryFromJson`: the JSON reader of `chromium-base` only reads
-//!   strict JSON. The Chromium extensions (comments) and trailing commas are
-//!   not supported.
-//! - `Decrypt` and `MakeCryptoPassKey`: decryption needs PBKDF2 and
-//!   AES-256-CBC, which no crate provides (`third-party-api` has HMAC-SHA1 but
-//!   not these two), and the plaintext needs `ReadDictionaryFromJson`.
-//!   [`onc_utils::unpack_message`] and
-//!   [`onc_utils::verify_hmac_sha1_for_encrypted_onc`] are ported.
-//! - Logging: `NET_LOG`, `LOG` and `DCHECK` are left out, as in
-//!   `chromium-base`.
+//! - The validator (`onc_validator.cc`) and the variable expander are not in
+//!   any slice. [`onc_utils::OncValidator`] and [`onc_utils::VariableExpander`]
+//!   are traits, which the caller implements.
+//! - Decryption needs PBKDF2-HMAC-SHA1 and AES-256-CBC, which no crate in this
+//!   workspace provides. [`onc_utils::OncCipher`] is the trait for them. The
+//!   HMAC-SHA1 check uses `third_party_api::crypto::Digest`.
+//! - Logging: `NET_LOG`, `LOG`, `DVLOG` and `DCHECK` are left out, as in
+//!   `chromium-base`. The message constants `kUnableToDecrypt` and
+//!   `kUnableToDecode` are logging only.
 //!
 //! ## Tests not ported
 //!
-//! All tests of `onc_utils_unittest.cc` are not ported. Most of them read test
-//! data files, which are not in the slice. The others use `Decrypt`,
-//! `ParseAndValidateOncForImport`, `VariableExpander` (only through a trait
-//! here) or the masker. Tests of this crate's own are in the modules, derived
-//! from the C++ code. They cover the signature tables, the credential table,
-//! the certificate reference resolution, the APN defaults, the SSID helpers and
-//! the parsing of encrypted configurations.
+//! - The tests of `onc_utils_unittest.cc` that read files from
+//!   `chromeos/test/data` (the test data is not in the checkout), and the
+//!   decryption tests (`ONCDecrypterTest`), which need real PBKDF2 and AES.
+//! - The `ONCStringExpansion` tests use the real variable expander, which is
+//!   not in any slice.
+//! - The `ParseAndValidateOncForImport` tests use the real validator, which is
+//!   not in any slice. A validator that accepts every object is used instead, in
+//!   `onc_utils_tests.rs`.
+//!
+//! The tests that are ported are in `onc_utils_tests.rs`, with the mask cases
+//! of the C++ table, and in the modules.
 //!
 //! ## Differences from the C++
 //!
@@ -51,32 +51,25 @@
 //!   another type, it CHECK-fails. Here such entries are skipped, or the
 //!   operation counts as failed, as each function's documentation says.
 //! - `FillInCellularCustomAPNListFieldsInOncObject` with no list does nothing.
-//!   The C++ dereferences a null pointer.
-//! - `VariableExpander` is a trait, because its class is not in any slice.
-//!   `CertificateCodec` is a trait for the BoringSSL PEM tokenizer and for
+//! - `CertificateCodec` is a trait for the BoringSSL PEM tokenizer and for
 //!   `net::X509Certificate::GetPEMEncodedFromDER`, which are third-party code.
+//! - The `Mapper` methods take `&self`, and the mask is an `OncMaskValues`
+//!   value. A C++ `Mapper` override calls the base method through the
+//!   matching `*_default` function in [`onc_mapper`].
+//! - `ParseAndValidateOncForImport` takes its outputs as `Option<&mut _>`. The
+//!   validation result is `Invalid` until the validator sets it. Without
+//!   a validated object, the result is false.
+//! - The validated certificates are used for the reference resolution even
+//!   when no certificates output is given.
 //! - Names are in Rust style: `IdToAPNMap` is [`onc_utils::IdToApnMap`],
 //!   `CertPEMsByGUIDMap` is [`onc_utils::CertPemsByGuidMap`], and
 //!   `GetSourceAsString` returns `&'static str`.
-//! - Some helpers are `pub` although they are private in C++. They are used
-//!   only by `ParseAndValidateOncForImport`, which is not ported, so without
-//!   `pub` they would be dead code. They are: `set_apn_dict_and_recommended_if_none`,
-//!   `add_custom_apn_list_to_recommended`, `fill_in_cellular_defaults_in_onc_object`,
-//!   `fill_in_cellular_defaults_in_networks`, `build_id_to_apn_map`,
-//!   `extract_apns_by_ids_and_set_admin_source`,
-//!   `update_cellular_fields_with_admin_apns`,
-//!   `construct_and_set_psim_admin_apns`, `apply_admin_apns_to_onc_object`,
-//!   `configure_admin_apns_in_cellular_networks`,
-//!   `fill_in_hex_ssid_fields_in_networks`, `set_hidden_ssid_fields_in_networks`
-//!   and `get_server_and_ca_certs_by_guid`.
-//! - `components_viz_s1::onc_constants` has `kIssuerCAPEMs` and
-//!   `kServerCAPEMs` as `ISSUER_CAPE_MS` and `SERVER_CAPE_MS`, and has
-//!   `kUseSystemCAs` as `USE_SYSTEM_C_AS`, which is not the C++ name. The
-//!   private module `onc_extra` of this file has the one name that is missing,
-//!   `eap::USE_SYSTEM_CAS`, with the C++ value.
 
+pub mod onc_mapper;
 pub mod onc_signature;
 pub mod onc_utils;
+#[cfg(test)]
+mod onc_utils_tests;
 
 /// ONC names that `components_viz_s1::onc_constants` does not have under the
 /// C++ name. The value is that of `components/onc/onc_constants.h`.

@@ -48,8 +48,8 @@ url/url_util.h	155	UrlEscapeDecoder::view	UrlEscapeDecoder::view
 url/url_util.h	155	UriComponentEncoder::UriComponentEncoder	UriComponentEncoder::new
 url/url_util.h	155	UriComponentEncoder::view	UriComponentEncoder::view
 url/url_util.cc	673	(file)	scheme registry lives in url-4 scheme_registry.rs; opaque schemes in OPAQUE_NON_SPECIAL_SCHEMES; parser calls go through UrlFunctions
-url/url_util.cc	673	GetSchemeRegistryWithoutLocking	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	GetSchemeRegistry	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	GetSchemeRegistryWithoutLocking	missing the registry is private to url-4 scheme_registry.rs (lock_state); url-s2 cannot read it and uses url-4's public getters
+url/url_util.cc	673	GetSchemeRegistry	missing the registry is private to url-4 scheme_registry.rs (lock_state); url-s2 cannot read it and uses url-4's public getters
 url/url_util.cc	673	DoCompareSchemeComponent	do_compare_scheme_component
 url/url_util.cc	673	DoIsInSchemes	do_is_standard
 url/url_util.cc	673	DoIsStandard	do_is_standard
@@ -58,14 +58,14 @@ url/url_util.cc	673	DoFindAndCompareScheme	find_and_compare_scheme
 url/url_util.cc	673	DoCanonicalize	do_canonicalize
 url/url_util.cc	673	DoResolveRelative	do_resolve_relative
 url/url_util.cc	673	DoReplaceComponents	do_replace_components
-url/url_util.cc	673	DoSchemeModificationPreamble	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	DoAddSchemeWithHandler	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	DoAddScheme	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	DoAddSchemeWithType	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	DoSchemeModificationPreamble	missing the used and locked flags are private to url-4 scheme_registry.rs (check_modification); each url-4 add function makes these checks
+url/url_util.cc	673	DoAddSchemeWithHandler	do_add_scheme_with_handler
+url/url_util.cc	673	DoAddScheme	do_add_scheme
+url/url_util.cc	673	DoAddSchemeWithType	do_add_scheme_with_type
 url/url_util.cc	673	ClearSchemesForTests	clear_schemes_for_tests
-url/url_util.cc	673	ScopedSchemeRegistryInternal::ScopedSchemeRegistryInternal	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	ScopedSchemeRegistryInternal::~ScopedSchemeRegistryInternal	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
-url/url_util.cc	673	ScopedSchemeRegistryForTests::ScopedSchemeRegistryForTests	missing the registry state and its locking are in url-4 scheme_registry.rs; this crate calls url-4 instead
+url/url_util.cc	673	ScopedSchemeRegistryInternal::ScopedSchemeRegistryInternal	missing the save and restore are in url-4 ScopedSchemeRegistryForTests (re-exported here); there is no separate internal type
+url/url_util.cc	673	ScopedSchemeRegistryInternal::~ScopedSchemeRegistryInternal	missing the restore is in the Drop of url-4 ScopedSchemeRegistryForTests (re-exported here); there is no separate internal type
+url/url_util.cc	673	ScopedSchemeRegistryForTests::ScopedSchemeRegistryForTests	ScopedSchemeRegistryForTests::new
 url/url_util.cc	673	EnableNonStandardSchemesForAndroidWebView	enable_non_standard_schemes_for_android_web_view
 url/url_util.cc	673	AllowNonStandardSchemesForAndroidWebView	allow_non_standard_schemes_for_android_web_view
 url/url_util.cc	673	AddStandardScheme	add_standard_scheme

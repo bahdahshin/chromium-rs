@@ -5,7 +5,8 @@
 //! Rust port of part of Chromium's `net/extras`, `net/url_request` and
 //! `net/log`: the referrer policy, the redirect info, the URL request job
 //! factory, the storage access status cache, the device-bound session mode,
-//! the cookie crypto delegate, and the `NetLogWithSource` class.
+//! the cookie crypto delegate, the SQLite persistent cookie store, and the
+//! `NetLogWithSource` class.
 //!
 //! C++ files covered:
 //!
@@ -22,22 +23,13 @@
 //! - `net/log/net_log_with_source.h` and `net/log/net_log_with_source.cc` as
 //!   [`net_log_with_source`]
 //! - `net/extras/sqlite/sqlite_persistent_cookie_store.h` and
-//!   `net/extras/sqlite/sqlite_persistent_cookie_store.cc`: only the helpers in
-//!   [`sqlite_persistent_cookie_store`]. The store itself is not ported.
+//!   `net/extras/sqlite/sqlite_persistent_cookie_store.cc` as
+//!   [`sqlite_persistent_cookie_store`]. The base class
+//!   `SQLitePersistentStoreBackendBase` (`sqlite_persistent_store_backend_base.cc`)
+//!   is folded into its backend, because no crate has it.
 //!
 //! ## Not ported
 //!
-//! - `net/extras/sqlite/sqlite_persistent_cookie_store.h` and `.cc`: the class
-//!   `SQLitePersistentCookieStore`, its `Backend`, and the database schema,
-//!   migration, load, batch and commit code. They need `CanonicalCookie`
-//!   (`net/cookies/canonical_cookie.h`), the cookie enums
-//!   (`net/cookies/cookie_constants.h`), `CookieMonster::PersistentCookieStore`
-//!   (`net/cookies/cookie_monster.h`), `sql::Database` and `sql::Statement`
-//!   (`sql/`), and `base::TaskPriority`. None of them is in a crate yet. The
-//!   functions that do not need them are ported: `CookieKeyedLoadNetLogParams`,
-//!   `RecordCookieLoadProblem` and `RecordCookieCommitProblem`, with their enums.
-//!   `GetCookieStoreBackgroundSequencePriority` needs `base::TaskPriority`, and
-//!   `HistogramCookieAge` needs `CanonicalCookie`.
 //! - `net/url_request/redirect_info.cc`: `RedirectInfo::ComputeRedirectInfo`
 //!   calls `URLRequestJob::ComputeReferrerForPolicy` (`url_request_job.cc`) and
 //!   `SiteForCookies::FromUrl` (`net/cookies/site_for_cookies.cc`). The caller
@@ -58,7 +50,9 @@
 //! ## Tests not ported
 //!
 //! - `net/extras/sqlite/sqlite_persistent_cookie_store_unittest.cc` is not
-//!   ported. It tests the store.
+//!   ported. The store has its own tests, in [`sqlite_persistent_cookie_store`],
+//!   with an in-memory database that knows the statements of the store. They
+//!   check the same behaviour, but they are not the C++ cases.
 //! - `net/url_request/redirect_info_unittest.cc`: only `MethodForRedirect` is
 //!   ported, with the same 20 cases. The other tests build URLs with `GURL`, and
 //!   no crate has the URL parser. No `UrlFunctions` implementation exists yet.
@@ -86,8 +80,41 @@
 //! - `StorageAccessStatusCache` returns `None` from
 //!   `get_status_for_third_party_context` when the cache is unset, and asserts
 //!   in a debug build. C++ aborts.
-//! - `SQLitePersistentCookieStore` helpers take a [`chromium_base::metrics::Histograms`]
-//!   for the histograms, which C++ records globally.
+//! - `SQLitePersistentCookieStore` records its histograms in a
+//!   [`chromium_base::metrics::Histograms`] that the caller passes in. C++
+//!   records them globally.
+//! - The store has no task runners. Its background sequence is the calling
+//!   thread, and the batch timer is [`SQLitePersistentCookieStore::commit_if_due`],
+//!   which the caller calls. A load that waits for the crypto delegate runs from
+//!   [`SQLitePersistentCookieStore::crypto_init_completed`]. `Flush` runs its
+//!   callback after the commit, in the same call.
+//! - The store's dependencies that are not ported are traits, supplied by the
+//!   caller in [`sqlite_persistent_cookie_store::CookieStoreEnvironment`]:
+//!   `sql::Database` (`third_party_api::sql::Database`) opens and runs the
+//!   statements, and `CanonicalCookie::FromStorage`, `CookiePartitionKey` from
+//!   storage and serialized, `CookieMonster::GetKey`, the cookie origin URL, the
+//!   SHA-256 digest and the clock come from the same trait.
+//! - `sql::Database::Raze` is `raze_and_poison` in the trait. The database is
+//!   not used after a reset, so the difference does not matter.
+//! - `sql::MetaTable::Init` is not in the trait. A database with no version
+//!   (version 0) gets the current version and compatible version, which is what
+//!   `Init` does when it creates the table. Otherwise the stored versions are
+//!   kept.
+//! - `CHECK` and `DCHECK` in the store: a failed `CHECK` that C++ would crash on,
+//!   such as creating the schema over an existing table, is a `false` return.
+//!   `DCHECK`s are `debug_assert!`s. `LOG` and `DLOG` are not written out. The
+//!   UMA timers record the time from [`sqlite_persistent_cookie_store::CookieStoreEnvironment::now`].
+//! - The SQL statements are the C++ text. The value of a cookie
+//!   is passed to the environment as bytes, because it need not be UTF-8.
+//! - An out-of-range `priority` gives `Medium`. The C++ expects none. An
+//!   out-of-range `source_scheme` gives `Unset`, as C++ does.
+//! - `DatabaseErrorCallback` runs the kill at once. C++ posts it to the
+//!   background sequence.
+//! - The thread-safety annotation `GUARDED_BY` of the backend's lock is not code.
+//!   [`sqlite_persistent_cookie_store::Backend`] owns the state that the lock
+//!   guarded, and its methods take `&mut self`, so no lock is needed.
+//! - `NetLogWithSource` is kept by the store at `Load`, as C++ keeps it, and the
+//!   store's events go to the NetLog that was passed in.
 //! - `net_log_with_source::NetLogWithSource` borrows its NetLog, and the global
 //!   one is `NetLog::get()`.
 

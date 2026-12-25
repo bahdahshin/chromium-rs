@@ -83,7 +83,7 @@ ui/gl/gl_context.h	203	GLContext::GLContextObserver::OnGLContextWillDestroy	on_g
 ui/gl/gl_context.h	203	GLContext::ReleaseCurrent	release_current
 ui/gl/gl_context.h	203	GLContext::IsCurrent	is_current
 ui/gl/gl_context.h	203	GLContext::GetHandle	get_handle
-ui/gl/gl_context.h	203	GLContext::CreateGPUTimingClient	missing GPUTiming is in gpu_timing.h, which is not in this slice
+ui/gl/gl_context.h	203	GLContext::CreateGPUTimingClient	create_gpu_timing_client
 ui/gl/gl_context.h	203	GLContext::GetExtensions	get_extensions
 ui/gl/gl_context.h	203	GLContext::SetVisibility	set_visibility
 ui/gl/gl_context.h	203	GLContext::default_surface	default_surface
@@ -117,7 +117,7 @@ ui/gl/gl_context.cc	381	GLContext::ReinitializeDynamicBindings	reinitialize_dyna
 ui/gl/gl_context.cc	381	GLContext::ForceReleaseVirtuallyCurrent	force_release_virtually_current
 ui/gl/gl_context.cc	381	GLContext::DirtyVirtualContextState	dirty_virtual_context_state
 ui/gl/gl_context.cc	381	GLContext::GetGLDisplayEGL	get_gl_display_egl
-ui/gl/gl_context.cc	381	GLContext::AsGLContextEGL	missing GLContextEGL is in gl_context_egl.h, which is not in this slice
+ui/gl/gl_context.cc	381	GLContext::AsGLContextEGL	as_gl_context_egl
 ui/gl/gl_context.cc	381	GLContext::FlushForDriverCrashWorkaround	other-system Apple
 ui/gl/gl_context.cc	381	GLContext::HasExtension	has_extension
 ui/gl/gl_context.cc	381	GLContext::GetVersionInfo	get_version_info
@@ -139,7 +139,7 @@ ui/gl/gl_context.cc	381	GLContext::MakeVirtuallyCurrent	make_virtually_current
 ui/gl/gl_context.cc	381	GLContext::OnReleaseVirtuallyCurrent	on_release_virtually_current
 ui/gl/gl_context.cc	381	GLContext::BindGLApi	bind_gl_api
 ui/gl/gl_context.cc	381	GLContextReal::GLContextReal	new
-ui/gl/gl_context.cc	381	GLContextReal::CreateGPUTimingClient	missing GPUTiming is in gpu_timing.h, which is not in this slice
+ui/gl/gl_context.cc	381	GLContextReal::CreateGPUTimingClient	create_gpu_timing_client
 ui/gl/gl_context.cc	381	GLContextReal::GetExtensions	get_extensions
 ui/gl/gl_context.cc	381	GLContextReal::~GLContextReal	builtin Drop, with the real-current reset in GlContext drop
 ui/gl/gl_context.cc	381	GLContextReal::SetCurrent	set_current
@@ -193,3 +193,81 @@ ui/gl/progress_reporter.h	26	(file)	ProgressReporter, ScopedProgressReporter
 ui/gl/progress_reporter.h	26	ProgressReporter::ReportProgress	report_progress
 ui/gl/progress_reporter.h	26	ScopedProgressReporter::ScopedProgressReporter	new
 ui/gl/progress_reporter.h	26	ScopedProgressReporter::~ScopedProgressReporter	builtin Drop
+ui/gl/gpu_timing.h	165	(file)	gpu_timing.rs: GPUTiming, GPUTimer and GPUTimingClient, with the GL calls in GpuTimingGl
+ui/gl/gpu_timing.cc	662	(file)	gpu_timing.rs: the classes of the file; the GL calls are the trait GpuTimingGl
+ui/gl/gpu_timing.cc	662	NanoToMicro	nano_to_micro
+ui/gl/gpu_timing.cc	662	QueryTimestampBits	query_timestamp_bits
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GPUTimingImpl	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::~GPUTimingImpl	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::ForceTimeElapsedQuery	force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IsForceTimeElapsedQuery	is_force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetTimerType	get_timer_type
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetDisjointCount	get_disjoint_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::CalculateTimerOffset	calculate_timer_offset
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::BeginElapsedTimeQuery	begin_elapsed_time_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::EndElapsedTimeQuery	end_elapsed_time_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::DoTimeStampQuery	do_time_stamp_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetCurrentCPUTime	get_current_cpu_time
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::SetCpuTimeForTesting	set_cpu_time_for_testing
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetMaxTimeStamp	get_max_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::UpdateMaxTimeStamp	update_max_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetElapsedQueryCount	get_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IncElapsedQueryCount	inc_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::DecElapsedQueryCount	dec_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::SetLastElapsedQuery	set_last_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetLastElapsedQuery	get_last_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::HandleBadQuery	handle_bad_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IsGoodQueryID	is_good_query_id
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::CreateGPUTimingClient	create_gpu_timing_client
+ui/gl/gpu_timing.cc	662	GPUTiming::CreateGPUTiming	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTiming::GPUTiming	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTiming::~GPUTiming	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimer::~GPUTimer	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimer::Destroy	destroy
+ui/gl/gpu_timing.cc	662	GPUTimer::Reset	reset
+ui/gl/gpu_timing.cc	662	GPUTimer::QueryTimeStamp	query_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimer::Start	start
+ui/gl/gpu_timing.cc	662	GPUTimer::End	end
+ui/gl/gpu_timing.cc	662	GPUTimer::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	GPUTimer::GetStartEndTimestamps	get_start_end_timestamps
+ui/gl/gpu_timing.cc	662	GPUTimer::GetDeltaElapsed	get_delta_elapsed
+ui/gl/gpu_timing.cc	662	GPUTimer::GPUTimer	GpuTimer::new
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GPUTimingClient	GpuTimingClient::new
+ui/gl/gpu_timing.cc	662	GPUTimingClient::CreateGPUTimer	create_gpu_timer
+ui/gl/gpu_timing.cc	662	GPUTimingClient::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GetTimerTypeName	get_timer_type_name
+ui/gl/gpu_timing.cc	662	GPUTimingClient::CheckAndResetTimerErrors	check_and_reset_timer_errors
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GetCurrentCPUTime	get_current_cpu_time
+ui/gl/gpu_timing.cc	662	GPUTimingClient::SetCpuTimeForTesting	set_cpu_time_for_testing
+ui/gl/gpu_timing.cc	662	GPUTimingClient::IsForceTimeElapsedQuery	is_force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingClient::ForceTimeElapsedQuery	force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingClient::~GPUTimingClient	builtin Drop
+ui/gl/gpu_timing.cc	662	QueryResult::QueryResult	builtin Default
+ui/gl/gpu_timing.cc	662	QueryResult::~QueryResult	builtin Drop
+ui/gl/gpu_timing.cc	662	QueryResult::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	QueryResult::GetDelta	get_delta
+ui/gl/gpu_timing.cc	662	QueryResult::GetStartValue	get_start_value
+ui/gl/gpu_timing.cc	662	QueryResult::GetEndValue	get_end_value
+ui/gl/gpu_timing.cc	662	QueryResult::SetStartValue	set_start_value
+ui/gl/gpu_timing.cc	662	QueryResult::SetEndValue	set_end_value
+ui/gl/gpu_timing.cc	662	TimerQuery::TimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimerQuery::~TimerQuery	builtin Drop
+ui/gl/gpu_timing.cc	662	TimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimerQuery::PrepareNextUpdate	prepare_next_update
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::TimeElapsedTimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::StartQuery	start_query
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::EndQuery	end_query
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::PrepareNextUpdate	prepare_next_update
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::~TimeElapsedTimerQuery	builtin Drop
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::TimeStampTimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::DoQuery	do_query
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::~TimeStampTimerQuery	builtin Drop

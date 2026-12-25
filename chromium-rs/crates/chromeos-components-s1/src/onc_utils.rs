@@ -15,14 +15,16 @@
 use std::collections::BTreeMap;
 
 use chromium_base::strings::{base64_decode, hex_encode};
-use chromium_base::value::{Dict, List, Value};
+use chromium_base::value::{Dict, JsonOptions, List, Value};
 use components_viz_s1::onc_constants::{self as onc, OncSource};
 use third_party_api::crypto::{Digest, HashKind};
 
+use crate::onc_mapper::{map_field_default, Mapper};
 use crate::onc_signature::{
-    get_field_signature, OncValueSignature, CELLULAR_SIGNATURE, CERTIFICATE_PATTERN_SIGNATURE,
-    EAP_SIGNATURE, IPSEC_SIGNATURE, ISSUER_SUBJECT_PATTERN_SIGNATURE, L2TP_SIGNATURE,
-    NETWORK_CONFIGURATION_SIGNATURE, OPENVPN_SIGNATURE, WIFI_SIGNATURE,
+    field_is_credential, get_field_signature, OncValueSignature, CELLULAR_SIGNATURE,
+    CERTIFICATE_PATTERN_SIGNATURE, EAP_SIGNATURE, IPSEC_SIGNATURE,
+    ISSUER_SUBJECT_PATTERN_SIGNATURE, L2TP_SIGNATURE, NETWORK_CONFIGURATION_SIGNATURE,
+    OPENVPN_SIGNATURE, TOPLEVEL_CONFIGURATION_SIGNATURE, WIFI_SIGNATURE,
 };
 
 /// Replaces the placeholders in a string. Stands in for the C++
@@ -865,6 +867,346 @@ pub fn resolve_server_cert_refs_in_network(
         &NETWORK_CONFIGURATION_SIGNATURE,
         network_config,
     )
+}
+
+/// `ReadDictionaryFromJson()`: reads a dictionary with the Chromium extensions
+/// (comments, `\x` escapes and newlines in strings) and trailing commas.
+/// Returns `None` for an empty string, invalid JSON, or a value that is not a
+/// dictionary.
+pub fn read_dictionary_from_json(json: &str) -> Option<Dict> {
+    if json.is_empty() {
+        return None;
+    }
+    let options = JsonOptions {
+        trailing_commas: true,
+        ..JsonOptions::CHROMIUM_EXTENSIONS
+    };
+    match Value::from_json_with(json, options)? {
+        Value::Dict(dict) => Some(dict),
+        _ => None,
+    }
+}
+
+/// The key derivation and the cipher of `crypto::kdf` and `crypto::aes_cbc`,
+/// which no crate in this workspace provides. The caller supplies them.
+pub trait OncCipher {
+    /// `crypto::kdf::Pbkdf2HmacSha1()`: fills `key` with the PBKDF2 key of
+    /// `password` and `salt`, using HMAC-SHA1 for `iterations` rounds.
+    fn pbkdf2_hmac_sha1(&self, iterations: u32, password: &[u8], salt: &[u8], key: &mut [u8]);
+
+    /// `crypto::aes_cbc::Decrypt()` with a 256-bit key. Returns `None` if the
+    /// data cannot be decrypted, for example if the padding is wrong.
+    fn aes_cbc_decrypt(&self, key: &[u8], iv: &[u8; 16], ciphertext: &[u8]) -> Option<Vec<u8>>;
+}
+
+/// `crypto::SubtlePassKey`, the token that allows the caller to use PBKDF2 in
+/// the C++ code. Safe Rust needs no such gate, so the token is only a value.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct SubtlePassKey;
+
+/// `MakeCryptoPassKey()`.
+pub fn make_crypto_pass_key() -> SubtlePassKey {
+    SubtlePassKey
+}
+
+/// `Decrypt()`: decrypts an `EncryptedConfiguration` dictionary with an empty
+/// passphrase. It checks the HMAC of the ciphertext before decrypting it, and
+/// reads the plaintext as a JSON dictionary. Returns `None` on any failure.
+pub fn decrypt(root: &Dict, digest: &dyn Digest, cipher: &dyn OncCipher) -> Option<Dict> {
+    const KEY_BYTES: usize = 32;
+
+    let message = unpack_message(root)?;
+
+    let mut key = [0u8; KEY_BYTES];
+    cipher.pbkdf2_hmac_sha1(message.iterations, &[], &message.salt, &mut key);
+    let _pass_key = make_crypto_pass_key();
+
+    if !verify_hmac_sha1_for_encrypted_onc(digest, &key, &message.ciphertext, &message.hmac) {
+        return None;
+    }
+
+    let plaintext = cipher.aes_cbc_decrypt(&key, &message.iv, &message.ciphertext)?;
+    // The plaintext must be UTF-8 for the JSON reader.
+    let text = std::str::from_utf8(&plaintext).ok()?;
+    read_dictionary_from_json(text)
+}
+
+/// `chromeos::onc::Validator::Result`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ValidationResult {
+    /// `VALID`.
+    Valid,
+    /// `VALID_WITH_WARNINGS`.
+    ValidWithWarnings,
+    /// `INVALID`.
+    Invalid,
+}
+
+/// The ONC validator, `chromeos::onc::Validator` in `onc_validator.cc`, which
+/// is not in any slice. The caller supplies it.
+pub trait OncValidator {
+    /// `Validator::SetOncSource()`.
+    fn set_onc_source(&mut self, source: OncSource);
+
+    /// `Validator::ValidateAndRepairObject()`. Returns the repaired object, or
+    /// `None` if the object cannot be repaired. Sets `result`.
+    fn validate_and_repair_object(
+        &mut self,
+        signature: &OncValueSignature,
+        object: &Dict,
+        result: &mut ValidationResult,
+    ) -> Option<Dict>;
+}
+
+/// The services that [`parse_and_validate_onc_for_import`] needs. Each is a
+/// trait, because its C++ code is in a library that is not ported.
+pub struct OncImportServices<'a> {
+    /// The HMAC-SHA1 of `Digest`.
+    pub digest: &'a dyn Digest,
+    /// The key derivation and the cipher, for encrypted configurations.
+    pub cipher: &'a dyn OncCipher,
+    /// The certificate conversions.
+    pub codec: &'a dyn CertificateCodec,
+    /// Makes a validator. The flag is true for managed (policy) ONC. The
+    /// validator must not error on unknown fields or on wrong recommended
+    /// values, must error on missing fields, and must log warnings.
+    pub new_validator: &'a dyn Fn(bool) -> Box<dyn OncValidator>,
+}
+
+/// Returns true for the sources whose ONC comes from a policy.
+fn is_policy_source(source: OncSource) -> bool {
+    matches!(source, OncSource::UserPolicy | OncSource::DevicePolicy)
+}
+
+/// `ParseAndValidateOncForImport()`. Clears the outputs, decrypts the blob if it
+/// is encrypted, validates it and resolves its certificate references. Returns
+/// false if the blob is not valid or cannot be repaired. Returns true for an
+/// empty blob. An output that is `None` is not written, though the processing
+/// still runs for the others.
+pub fn parse_and_validate_onc_for_import(
+    onc_blob: &str,
+    onc_source: OncSource,
+    mut network_configs: Option<&mut List>,
+    mut global_network_config: Option<&mut Dict>,
+    mut certificates: Option<&mut List>,
+    services: &OncImportServices<'_>,
+) -> bool {
+    if let Some(network_configs) = network_configs.as_deref_mut() {
+        network_configs.clear();
+    }
+    if let Some(global_network_config) = global_network_config.as_deref_mut() {
+        global_network_config.clear();
+    }
+    if let Some(certificates) = certificates.as_deref_mut() {
+        certificates.clear();
+    }
+    if onc_blob.is_empty() {
+        return true;
+    }
+
+    let Some(mut toplevel_onc) = read_dictionary_from_json(onc_blob) else {
+        return false;
+    };
+
+    // Check whether this is an encrypted ONC file. If so, decrypt it.
+    if get_string(&toplevel_onc, onc::toplevel_config::TYPE).as_deref()
+        == Some(onc::toplevel_config::ENCRYPTED_CONFIGURATION)
+    {
+        match decrypt(&toplevel_onc, services.digest, services.cipher) {
+            Some(decrypted) => toplevel_onc = decrypted,
+            None => return false,
+        }
+    }
+
+    let from_policy = is_policy_source(onc_source);
+
+    // Validate the ONC dictionary.
+    let mut validator = (services.new_validator)(from_policy);
+    validator.set_onc_source(onc_source);
+    let mut validation_result = ValidationResult::Invalid;
+    let validated_toplevel_onc = validator.validate_and_repair_object(
+        &TOPLEVEL_CONFIGURATION_SIGNATURE,
+        &toplevel_onc,
+        &mut validation_result,
+    );
+
+    let mut success = true;
+    if validation_result == ValidationResult::ValidWithWarnings {
+        success = false;
+    } else if validation_result == ValidationResult::Invalid {
+        return false;
+    }
+    // A missing object is an error.
+    let Some(mut validated_toplevel_onc) = validated_toplevel_onc else {
+        return false;
+    };
+
+    // The lists and dictionaries are taken out of the object, so that the APN
+    // map below can borrow the admin APN list from the object.
+    let validated_certs = match validated_toplevel_onc.remove(onc::toplevel_config::CERTIFICATES) {
+        Some(Value::List(list)) => Some(list),
+        _ => None,
+    };
+    if let (Some(certificates), Some(validated_certs)) = (certificates, validated_certs.as_ref()) {
+        *certificates = validated_certs.clone();
+    }
+    let validated_networks =
+        match validated_toplevel_onc.remove(onc::toplevel_config::NETWORK_CONFIGURATIONS) {
+            Some(Value::List(list)) => Some(list),
+            _ => None,
+        };
+    let validated_global_config =
+        match validated_toplevel_onc.remove(onc::toplevel_config::GLOBAL_NETWORK_CONFIGURATION) {
+            Some(Value::Dict(dict)) => Some(dict),
+            _ => None,
+        };
+
+    let id_to_apn_map = build_id_to_apn_map(
+        validated_toplevel_onc
+            .get(onc::toplevel_config::ADMIN_APN_LIST)
+            .and_then(Value::as_list),
+    );
+    let validated_certs = validated_certs.unwrap_or_default();
+
+    // The processing runs even if `network_configs` is `None`, because the
+    // certificate resolution can change the return value.
+    if let Some(mut validated_networks) = validated_networks {
+        fill_in_hex_ssid_fields_in_networks(&mut validated_networks);
+
+        let mut allow_apn_modification = true;
+        if let Some(global) = &validated_global_config {
+            if let Some(allow) = global
+                .get(onc::global_network_config::ALLOW_APN_MODIFICATION)
+                .and_then(Value::as_bool)
+            {
+                allow_apn_modification = allow;
+            }
+        }
+        fill_in_cellular_defaults_in_networks(&mut validated_networks, allow_apn_modification);
+
+        // Sets the CustomAPNList for cellular networks if an AdminAPNList and
+        // AdminAssignedAPNIds have been specified for a cellular network.
+        if !configure_admin_apns_in_cellular_networks(&mut validated_networks, &id_to_apn_map) {
+            success = false;
+        }
+
+        // Set HiddenSSID to its default value, see crbug.com/1171837.
+        set_hidden_ssid_fields_in_networks(&mut validated_networks);
+
+        let server_and_ca_certs = get_server_and_ca_certs_by_guid(services.codec, &validated_certs);
+        if !resolve_server_cert_refs_in_networks(&server_and_ca_certs, &mut validated_networks) {
+            success = false;
+        }
+
+        if let Some(network_configs) = network_configs {
+            *network_configs = validated_networks;
+        }
+    }
+
+    if let Some(global_network_config) = global_network_config {
+        if let Some(mut validated_global_config) = validated_global_config {
+            // Constructs and sets the PSIMAdminAssignedAPNs global network
+            // configuration field if an AdminAPNList and PSIMAdminAssignedAPNIds
+            // have been specified.
+            if !construct_and_set_psim_admin_apns(&mut validated_global_config, &id_to_apn_map) {
+                success = false;
+            }
+            *global_network_config = validated_global_config;
+        }
+    }
+
+    success
+}
+
+/// Returns the copy of `onc_object` in which the values of the credential
+/// fields are replaced by `mask`. Credential fields are found with
+/// [`field_is_credential`]. `MaskCredentialsInOncObject()`.
+pub fn mask_credentials_in_onc_object(
+    signature: &OncValueSignature,
+    onc_object: &Dict,
+    mask: &str,
+) -> Dict {
+    OncMaskValues::mask(signature, onc_object, mask)
+}
+
+/// `CanContainPasswordPlaceholder()`: true for the password fields of EAP and
+/// L2TP, which may hold the user login password placeholder.
+fn can_contain_password_placeholder(
+    field_name: &str,
+    object_signature: &OncValueSignature,
+) -> bool {
+    (std::ptr::eq(object_signature, &EAP_SIGNATURE) && field_name == onc::eap::PASSWORD)
+        || (std::ptr::eq(object_signature, &L2TP_SIGNATURE) && field_name == onc::l2tp::PASSWORD)
+}
+
+/// `IsUserLoginPasswordPlaceholder()`: true if the field may hold the user
+/// login password placeholder, and holds it.
+fn is_user_login_password_placeholder(
+    field_name: &str,
+    object_signature: &OncValueSignature,
+    onc_value: &Value,
+) -> bool {
+    if !can_contain_password_placeholder(field_name, object_signature) {
+        return false;
+    }
+    onc_value.as_str() == Some(onc::substitutes::PASSWORD_PLACEHOLDER_VERBATIM)
+}
+
+/// `OncMaskValues`: a [`Mapper`] that replaces the credentials with a mask.
+struct OncMaskValues {
+    /// Mask to insert in place of the sensitive values.
+    mask: String,
+}
+
+impl OncMaskValues {
+    /// `OncMaskValues::OncMaskValues()`.
+    fn new(mask: &str) -> Self {
+        Self {
+            mask: mask.to_string(),
+        }
+    }
+
+    /// `OncMaskValues::Mask()`.
+    fn mask(signature: &OncValueSignature, onc_object: &Dict, mask: &str) -> Dict {
+        let masker = Self::new(mask);
+        let mut error = false;
+        masker.map_object(signature, onc_object, &mut error)
+    }
+}
+
+impl Mapper for OncMaskValues {
+    fn map_field(
+        &self,
+        field_name: &str,
+        object_signature: &OncValueSignature,
+        onc_value: &Value,
+        found_unknown_field: &mut bool,
+        error: &mut bool,
+    ) -> Value {
+        if field_is_credential(object_signature, field_name) {
+            // If it is the password field and the substitution string is used,
+            // do not mask it.
+            if is_user_login_password_placeholder(field_name, object_signature, onc_value) {
+                return map_field_default(
+                    self,
+                    field_name,
+                    object_signature,
+                    onc_value,
+                    found_unknown_field,
+                    error,
+                );
+            }
+            return Value::String(self.mask.clone());
+        }
+        map_field_default(
+            self,
+            field_name,
+            object_signature,
+            onc_value,
+            found_unknown_field,
+            error,
+        )
+    }
 }
 
 #[cfg(test)]

@@ -230,6 +230,86 @@ pub fn initialize_and_override_api_key_and_oauth_client(
     }
 }
 
+thread_local! {
+    /// `g_api_key_cache_instance`. The cache is per thread, because a trait
+    /// object of the caller's type need not be `Sync`. It is empty until the
+    /// first use, which makes the default cache.
+    static API_KEY_CACHE_INSTANCE: std::cell::RefCell<Option<Box<dyn ApiKeyCache>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Returned when the process-wide cache already exists, where the C++
+/// `InitializeApiKeyCacheInstance()` would fail its `CHECK_IS_TEST()`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ApiKeyCacheAlreadyInitialized;
+
+/// Runs `f` on the process-wide API key cache of this thread, the cache that
+/// `GetApiKeyCacheInstance()` returns. If there is none yet, `defaults` makes
+/// it first, as `CreateLeakyApiKeyCacheInstance()` does with the build-time
+/// keys. The caller supplies `defaults`, because the default keys are in
+/// `default_api_keys.h`, which is not ported.
+///
+/// The C++ returns a reference that lives for the whole process. Here the
+/// cache is used inside `f`. Returns `None` without running `f` if the cache
+/// is already in use, that is, when `f` calls this function again.
+pub fn get_api_key_cache_instance<R>(
+    defaults: impl FnOnce() -> Box<dyn ApiKeyCache>,
+    f: impl FnOnce(&mut dyn ApiKeyCache) -> R,
+) -> Option<R> {
+    API_KEY_CACHE_INSTANCE.with(|slot| {
+        let mut slot = slot.try_borrow_mut().ok()?;
+        let cache = slot.get_or_insert_with(defaults);
+        Some(f(cache.as_mut()))
+    })
+}
+
+/// `InitializeApiKeyCacheInstance()`: makes the process-wide cache, with the
+/// defaults that `defaults` gives, and runs `f` on it. The C++ allows this only
+/// before the cache exists, so this returns [`ApiKeyCacheAlreadyInitialized`]
+/// when it does. The C++ `CHECK_IS_TEST()` is not done here.
+pub fn initialize_api_key_cache_instance<R>(
+    defaults: impl FnOnce() -> Box<dyn ApiKeyCache>,
+    f: impl FnOnce(&mut dyn ApiKeyCache) -> R,
+) -> Result<R, ApiKeyCacheAlreadyInitialized> {
+    let already = API_KEY_CACHE_INSTANCE
+        .with(|slot| slot.try_borrow().map(|slot| slot.is_some()).unwrap_or(true));
+    if already {
+        return Err(ApiKeyCacheAlreadyInitialized);
+    }
+    get_api_key_cache_instance(defaults, f).ok_or(ApiKeyCacheAlreadyInitialized)
+}
+
+/// Replaces the process-wide cache of this thread with `api_key_cache`, for
+/// tests. The C++ `SetScopedApiKeyCacheForTesting()`. The previous cache, or
+/// the lack of one, comes back when the returned guard is dropped.
+pub fn set_scoped_api_key_cache_for_testing(
+    api_key_cache: Box<dyn ApiKeyCache>,
+) -> ScopedApiKeyCache {
+    let previous = API_KEY_CACHE_INSTANCE.with(|slot| match slot.try_borrow_mut() {
+        Ok(mut slot) => slot.replace(api_key_cache),
+        Err(_) => None,
+    });
+    ScopedApiKeyCache { previous }
+}
+
+/// Restores the process-wide API key cache when dropped. The C++
+/// `base::ScopedClosureRunner` from `SetScopedApiKeyCacheForTesting()`.
+#[must_use]
+pub struct ScopedApiKeyCache {
+    previous: Option<Box<dyn ApiKeyCache>>,
+}
+
+impl Drop for ScopedApiKeyCache {
+    fn drop(&mut self) {
+        let previous = self.previous.take();
+        API_KEY_CACHE_INSTANCE.with(|slot| {
+            if let Ok(mut slot) = slot.try_borrow_mut() {
+                *slot = previous;
+            }
+        });
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -362,5 +442,111 @@ mod tests {
             API_KEYS_DEVELOPERS_HOW_TO_URL,
             "https://www.chromium.org/developers/how-tos/api-keys"
         );
+    }
+
+    /// A cache whose API key is the one given, for the singleton tests.
+    struct KeyCache(String);
+
+    impl ApiKeyCache for KeyCache {
+        fn has_api_key_configured(&self) -> bool {
+            !self.0.is_empty()
+        }
+        fn api_key(&self) -> &str {
+            &self.0
+        }
+        fn api_key_non_stable(&self) -> &str {
+            &self.0
+        }
+        fn api_key_remoting(&self) -> &str {
+            ""
+        }
+        fn api_key_soda(&self) -> &str {
+            ""
+        }
+        fn api_key_partial_translate(&self) -> &str {
+            ""
+        }
+        fn api_key_sharing(&self) -> &str {
+            ""
+        }
+        fn api_key_read_aloud(&self) -> &str {
+            ""
+        }
+        fn api_key_fresnel(&self) -> &str {
+            ""
+        }
+        fn api_key_boca(&self) -> &str {
+            ""
+        }
+        fn api_key_cros_system_geo(&self) -> &str {
+            ""
+        }
+        fn api_key_cros_chrome_geo(&self) -> &str {
+            ""
+        }
+        fn cdm_server_certificate(&self) -> &str {
+            ""
+        }
+        fn metrics_key(&self) -> &str {
+            ""
+        }
+        fn has_oauth_client_configured(&self) -> bool {
+            false
+        }
+        fn get_client_id(&self, _client: OAuth2Client) -> &str {
+            ""
+        }
+        fn get_client_secret(&self, _client: OAuth2Client) -> &str {
+            ""
+        }
+        fn is_google_chrome_api_key_used(&self) -> bool {
+            false
+        }
+        fn set_api_key(&mut self, api_key: &str) {
+            self.0 = api_key.to_string();
+        }
+        fn set_client_id(&mut self, _client: OAuth2Client, _client_id: &str) {}
+        fn set_client_secret(&mut self, _client: OAuth2Client, _client_secret: &str) {}
+    }
+
+    #[test]
+    fn singleton_is_made_once_and_then_kept() {
+        let first = get_api_key_cache_instance(
+            || Box::new(KeyCache("default".to_string())),
+            |cache| cache.api_key().to_string(),
+        );
+        assert_eq!(first.as_deref(), Some("default"));
+        let second = get_api_key_cache_instance(
+            || Box::new(KeyCache("other".to_string())),
+            |cache| cache.api_key().to_string(),
+        );
+        assert_eq!(second.as_deref(), Some("default"));
+    }
+
+    #[test]
+    fn initialize_fails_when_the_cache_exists() {
+        let _ = get_api_key_cache_instance(|| Box::new(KeyCache("a".to_string())), |_| ());
+        let result =
+            initialize_api_key_cache_instance(|| Box::new(KeyCache("b".to_string())), |_| ());
+        assert_eq!(result, Err(ApiKeyCacheAlreadyInitialized));
+    }
+
+    #[test]
+    fn scoped_override_is_restored_on_drop() {
+        {
+            let _scope = set_scoped_api_key_cache_for_testing(Box::new(KeyCache("test".into())));
+            let key = get_api_key_cache_instance(
+                || Box::new(KeyCache("default".to_string())),
+                |cache| cache.api_key().to_string(),
+            );
+            assert_eq!(key.as_deref(), Some("test"));
+        }
+        // Dropping the guard puts back the state before it: the cache made
+        // earlier in this thread, or none, which makes the default again.
+        let key = get_api_key_cache_instance(
+            || Box::new(KeyCache("default".to_string())),
+            |cache| cache.api_key().to_string(),
+        );
+        assert!(matches!(key.as_deref(), Some("default") | Some("a")));
     }
 }

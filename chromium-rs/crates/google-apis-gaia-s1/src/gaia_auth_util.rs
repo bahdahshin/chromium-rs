@@ -18,6 +18,15 @@ use crate::gaia_constants;
 use crate::gaia_id::GaiaId;
 use crate::gaia_urls::{GaiaUrlEnvironment, GaiaUrls};
 use crate::google_service_auth_error::InvalidGaiaCredentialsReason;
+use chromium_base::strings::{
+    base64_decode_forgiving, base64url_decode, base64url_encode, Base64UrlDecodePolicy,
+};
+use chromium_proto::google_apis::gaia::bound_oauth_token::{
+    BoundOAuthToken, MultiOAuthHeader, MultiOAuthHeader_AccountRequest,
+};
+use chromium_proto::google_apis::gaia::list_accounts_response::ListAccountsResponse;
+use chromium_proto::google_apis::gaia::oauth2_mint_token_consent_result::OAuth2MintTokenConsentResult;
+use chromium_proto::wire::Message;
 
 const GMAIL_DOMAIN: &str = "gmail.com";
 const GOOGLE_DOMAIN: &str = "google.com";
@@ -225,6 +234,114 @@ pub fn classify_token_binding_assertion_failure(
     InvalidGaiaCredentialsReason::TokenBindingAssertionRejectedByServer
 }
 
+/// Parses the accounts of a ListAccounts response, which is base64 with a
+/// binary protocol buffer inside. The C++ `ParseBinaryListAccountsData()`.
+///
+/// `accounts` is cleared first. Then each account with a display email and an
+/// obfuscated ID is added, in order, because the first account is the primary
+/// one. Without a list, only the result is computed. Returns false if the data
+/// is not base64 or not a valid message.
+pub fn parse_binary_list_accounts_data(
+    data: &str,
+    accounts: Option<&mut Vec<ListedAccount>>,
+) -> bool {
+    let mut accounts = accounts;
+    if let Some(list) = accounts.as_mut() {
+        list.clear();
+    }
+    let Some(decoded) = base64_decode_forgiving(data) else {
+        return false;
+    };
+    let Ok(parsed) = ListAccountsResponse::decode(&decoded) else {
+        return false;
+    };
+    let mut listed = Vec::new();
+    for account in &parsed.account {
+        if account.display_email().is_empty() || account.obfuscated_id().is_empty() {
+            continue;
+        }
+        listed.push(ListedAccount {
+            email: canonicalize_email(account.display_email()),
+            gaia_id: GaiaId::new(account.obfuscated_id().to_string()),
+            // Assume the account is valid if unspecified for backcompat.
+            valid: !account.has_valid_session() || account.valid_session(),
+            signed_out: account.has_signed_out() && account.signed_out(),
+            verified: !account.has_is_verified() || account.is_verified(),
+            raw_email: account.display_email().to_string(),
+            display_name: account.display_name().to_string(),
+            photo_url: account.photo_url().to_string(),
+            ..ListedAccount::default()
+        });
+    }
+    if let Some(list) = accounts.as_mut() {
+        list.extend(listed);
+    }
+    true
+}
+
+/// Parses the result of a consent that is mint-token related: base64url
+/// without padding, then a protocol buffer. On success it sets `approved` and
+/// `gaia_id` and returns true. The C++ `ParseOAuth2MintTokenConsentResult()`.
+pub fn parse_oauth2_mint_token_consent_result(
+    consent_result: &str,
+    approved: &mut bool,
+    gaia_id: &mut GaiaId,
+) -> bool {
+    let Some(decoded) = base64url_decode(consent_result, Base64UrlDecodePolicy::DisallowPadding)
+    else {
+        return false;
+    };
+    let Ok(parsed) = OAuth2MintTokenConsentResult::decode(&decoded) else {
+        return false;
+    };
+    *approved = parsed.approved();
+    *gaia_id = GaiaId::new(parsed.obfuscated_id().to_string());
+    true
+}
+
+/// Creates a bound OAuth token: a protocol buffer with the Gaia ID, the refresh
+/// token and the binding assertion, in base64url without padding. Returns an
+/// empty string if the message cannot be serialized. The C++
+/// `CreateBoundOAuthToken()`.
+pub fn create_bound_oauth_token(
+    gaia_id: &GaiaId,
+    refresh_token: &str,
+    binding_key_assertion: &str,
+) -> String {
+    let bound_oauth_token = BoundOAuthToken {
+        gaia_id: Some(gaia_id.as_str().to_string()),
+        token: Some(refresh_token.to_string()),
+        token_binding_assertion: Some(binding_key_assertion.to_string()),
+        ..BoundOAuthToken::default()
+    };
+    let serialized = bound_oauth_token.encode();
+    if serialized.is_empty() {
+        return String::new();
+    }
+    base64url_encode(&serialized, false)
+}
+
+/// Creates the header that lists the accounts of a multi-login request: a
+/// protocol buffer in base64url without padding. The assertion is left out for
+/// an account that has none. The C++ `CreateMultiOAuthHeader()`.
+pub fn create_multi_oauth_header(accounts: &[MultiloginAccountAuthCredentials]) -> String {
+    let account_requests = accounts
+        .iter()
+        .map(|account| MultiOAuthHeader_AccountRequest {
+            gaia_id: Some(account.gaia_id.as_str().to_string()),
+            token: Some(account.token.clone()),
+            token_binding_assertion: (!account.token_binding_assertion.is_empty())
+                .then(|| account.token_binding_assertion.as_bytes().to_vec()),
+            ..MultiOAuthHeader_AccountRequest::default()
+        })
+        .collect();
+    let header = MultiOAuthHeader {
+        account_requests,
+        ..MultiOAuthHeader::default()
+    };
+    base64url_encode(&header.encode(), false)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -324,6 +441,14 @@ mod tests {
 mod unittest_port {
     //! The tests of `gaia_auth_util_unittest.cc` that do not need the URL
     //! parser, the protocol buffers or the base64 codec.
+
+    use chromium_base::strings::base64url_encode;
+    use chromium_proto::google_apis::gaia::bound_oauth_token::{BoundOAuthToken, MultiOAuthHeader};
+    use chromium_proto::google_apis::gaia::list_accounts_response::{
+        Account, ListAccountsResponse,
+    };
+    use chromium_proto::google_apis::gaia::oauth2_mint_token_consent_result::OAuth2MintTokenConsentResult;
+    use chromium_proto::wire::Message;
 
     use super::*;
 
@@ -470,5 +595,122 @@ mod unittest_port {
             classify_token_binding_assertion_failure("signed_assertion"),
             InvalidGaiaCredentialsReason::TokenBindingAssertionRejectedByServer
         );
+    }
+
+    fn encode_listed_accounts(accounts: Vec<Account>) -> String {
+        let response = ListAccountsResponse {
+            account: accounts,
+            ..ListAccountsResponse::default()
+        };
+        chromium_base::strings::base64_encode(&response.encode())
+    }
+
+    #[test]
+    fn list_accounts_keeps_the_order_and_skips_incomplete_accounts() {
+        let data = encode_listed_accounts(vec![
+            Account {
+                display_email: Some("A.B@Gmail.com".to_string()),
+                obfuscated_id: Some("1".to_string()),
+                display_name: Some("Primary".to_string()),
+                ..Account::default()
+            },
+            Account {
+                display_email: Some(String::new()),
+                obfuscated_id: Some("2".to_string()),
+                ..Account::default()
+            },
+            Account {
+                display_email: Some("second@example.com".to_string()),
+                obfuscated_id: Some("3".to_string()),
+                valid_session: Some(false),
+                signed_out: Some(true),
+                is_verified: Some(false),
+                ..Account::default()
+            },
+        ]);
+        let mut accounts = vec![ListedAccount::default()];
+        assert!(parse_binary_list_accounts_data(&data, Some(&mut accounts)));
+        assert_eq!(accounts.len(), 2);
+        assert_eq!(accounts[0].email, "ab@gmail.com");
+        assert_eq!(accounts[0].raw_email, "A.B@Gmail.com");
+        assert_eq!(accounts[0].display_name, "Primary");
+        assert!(accounts[0].valid && accounts[0].verified && !accounts[0].signed_out);
+        assert_eq!(accounts[1].gaia_id.as_str(), "3");
+        assert!(!accounts[1].valid && !accounts[1].verified && accounts[1].signed_out);
+        // Without a list the result is the same.
+        assert!(parse_binary_list_accounts_data(&data, None));
+    }
+
+    #[test]
+    fn list_accounts_clears_the_list_on_bad_data() {
+        let mut accounts = vec![ListedAccount::default()];
+        assert!(!parse_binary_list_accounts_data("***", Some(&mut accounts)));
+        assert!(accounts.is_empty());
+    }
+
+    #[test]
+    fn bound_oauth_token_round_trips() {
+        let encoded = create_bound_oauth_token(&GaiaId::new("42".into()), "tok", "assert");
+        let bytes = chromium_base::strings::base64url_decode(
+            &encoded,
+            Base64UrlDecodePolicy::IgnorePadding,
+        )
+        .expect("base64url");
+        let token = BoundOAuthToken::decode(&bytes).expect("message");
+        assert_eq!(token.gaia_id(), "42");
+        assert_eq!(token.token(), "tok");
+        assert_eq!(token.token_binding_assertion(), "assert");
+        assert!(!encoded.contains('='));
+    }
+
+    #[test]
+    fn mint_token_consent_result_is_parsed() {
+        let message = OAuth2MintTokenConsentResult {
+            approved: Some(true),
+            obfuscated_id: Some("77".to_string()),
+            ..OAuth2MintTokenConsentResult::default()
+        };
+        let text = base64url_encode(&message.encode(), false);
+        let mut approved = false;
+        let mut gaia_id = GaiaId::default();
+        assert!(parse_oauth2_mint_token_consent_result(
+            &text,
+            &mut approved,
+            &mut gaia_id
+        ));
+        assert!(approved);
+        assert_eq!(gaia_id.as_str(), "77");
+        // Padding is not allowed here.
+        let padded = format!("{text}=");
+        assert!(!parse_oauth2_mint_token_consent_result(
+            &padded,
+            &mut approved,
+            &mut gaia_id
+        ));
+    }
+
+    #[test]
+    fn multi_oauth_header_lists_the_accounts() {
+        let accounts = vec![
+            MultiloginAccountAuthCredentials::new(
+                GaiaId::new("1".into()),
+                "t1".into(),
+                String::new(),
+            ),
+            MultiloginAccountAuthCredentials::new(
+                GaiaId::new("2".into()),
+                "t2".into(),
+                "a2".into(),
+            ),
+        ];
+        let text = create_multi_oauth_header(&accounts);
+        let bytes =
+            chromium_base::strings::base64url_decode(&text, Base64UrlDecodePolicy::IgnorePadding)
+                .expect("base64url");
+        let header = MultiOAuthHeader::decode(&bytes).expect("message");
+        assert_eq!(header.account_requests.len(), 2);
+        assert!(!header.account_requests[0].has_token_binding_assertion());
+        assert_eq!(header.account_requests[1].token_binding_assertion(), b"a2");
+        assert_eq!(header.account_requests[1].token(), "t2");
     }
 }

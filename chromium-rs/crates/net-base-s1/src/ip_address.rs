@@ -1044,6 +1044,7 @@ mod tests {
 
     #[test]
     fn parse_uint32_rules() {
+        let _serial = crate::test_serial();
         assert_eq!(parse_uint32_non_negative("0"), Some(0));
         assert_eq!(parse_uint32_non_negative("0003"), Some(3));
         assert_eq!(parse_uint32_non_negative("4294967295"), Some(u32::MAX));
@@ -1055,12 +1056,14 @@ mod tests {
 
     #[test]
     fn ip_address_bytes_construct_empty() {
+        let _serial = crate::test_serial();
         let bytes = IPAddressBytes::new();
         assert_eq!(0, bytes.size());
     }
 
     #[test]
     fn ip_address_bytes_construct_ipv4() {
+        let _serial = crate::test_serial();
         let data = [192u8, 168, 1, 1];
         let bytes = IPAddressBytes::from_span(&data);
         assert_eq!(data.len(), bytes.size());
@@ -1070,6 +1073,7 @@ mod tests {
 
     #[test]
     fn ip_address_bytes_construct_ipv6() {
+        let _serial = crate::test_serial();
         let data: [u8; 16] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
         let bytes = IPAddressBytes::from_span(&data);
         assert_eq!(data.len(), bytes.size());
@@ -1079,6 +1083,7 @@ mod tests {
 
     #[test]
     fn ip_address_bytes_assign() {
+        let _serial = crate::test_serial();
         let data = [192u8, 168, 1, 1];
         let mut copy = IPAddressBytes::new();
         assert!(copy.assign(&data));
@@ -1087,6 +1092,7 @@ mod tests {
 
     #[test]
     fn ip_address_bytes_assign_too_long_fails() {
+        let _serial = crate::test_serial();
         let mut bytes = IPAddressBytes::new();
         assert!(!bytes.assign(&[0u8; 17]));
         assert_eq!(0, bytes.size());
@@ -1094,6 +1100,7 @@ mod tests {
 
     #[test]
     fn construct_ipv4() {
+        let _serial = crate::test_serial();
         assert_eq!("127.0.0.1", IPAddress::ipv4_localhost().to_string());
         let ipv4_ctor = IPAddress::from_ipv4(192, 168, 1, 1);
         assert_eq!("192.168.1.1", ipv4_ctor.to_string());
@@ -1101,6 +1108,7 @@ mod tests {
 
     #[test]
     fn is_ip_version() {
+        let _serial = crate::test_serial();
         let ip_address1 = IPAddress::new(&[192, 168, 0, 1]);
         assert!(ip_address1.is_ipv4());
         assert!(!ip_address1.is_ipv6());
@@ -1118,6 +1126,7 @@ mod tests {
 
     #[test]
     fn is_valid() {
+        let _serial = crate::test_serial();
         let ip_address1 = IPAddress::new(&[192, 168, 0, 1]);
         assert!(ip_address1.is_valid());
         assert!(!ip_address1.empty());
@@ -1227,6 +1236,7 @@ mod tests {
 
     #[test]
     fn is_publicly_routable_ipv4() {
+        let _serial = crate::test_serial();
         for (address_literal, is_reserved) in IPV4_RESERVED_TABLE {
             let address = ip(address_literal);
             assert!(address.is_valid());
@@ -1309,6 +1319,7 @@ mod tests {
 
     #[test]
     fn is_publicly_routable_ipv6() {
+        let _serial = crate::test_serial();
         for (address_literal, is_reserved) in IPV6_RESERVED_TABLE {
             let address = ip(address_literal);
             assert_eq!(
@@ -1321,6 +1332,7 @@ mod tests {
 
     #[test]
     fn is_multicast() {
+        let _serial = crate::test_serial();
         let cases: &[(&str, bool)] = &[
             ("224.0.0.1", true),
             ("239.255.255.255", true),
@@ -1341,6 +1353,7 @@ mod tests {
 
     #[test]
     fn is_loopback() {
+        let _serial = crate::test_serial();
         assert!(ip("127.0.0.1").is_loopback());
         assert!(!ip("128.0.0.1").is_loopback());
         assert!(ip("::1").is_loopback());
@@ -1351,6 +1364,7 @@ mod tests {
 
     #[test]
     fn is_zero() {
+        let _serial = crate::test_serial();
         assert!(IPAddress::new(&[0u8; 4]).is_zero());
         assert!(!IPAddress::new(&[10, 0, 0, 0]).is_zero());
         assert!(IPAddress::new(&[0u8; 16]).is_zero());
@@ -1362,6 +1376,7 @@ mod tests {
 
     #[test]
     fn is_ipv4_mapped() {
+        let _serial = crate::test_serial();
         assert!(!IPAddress::from_ipv4(192, 168, 0, 1).is_ipv4_mapped_ipv6());
         assert!(!IPAddress::ipv6_localhost().is_ipv4_mapped_ipv6());
         let mapped_address =
@@ -1371,6 +1386,7 @@ mod tests {
 
     #[test]
     fn all_zeros() {
+        let _serial = crate::test_serial();
         assert!(IPAddress::all_zeros(0).empty());
         assert_eq!(3, IPAddress::all_zeros(3).size());
         assert!(IPAddress::all_zeros(3).is_zero());
@@ -1380,6 +1396,7 @@ mod tests {
 
     #[test]
     fn to_string_text() {
+        let _serial = crate::test_serial();
         assert_eq!("0.0.0.0", IPAddress::ipv4_all_zeros().to_string());
         let address = IPAddress::from_ipv4(192, 168, 0, 1);
         assert_eq!("192.168.0.1", address.to_string());
@@ -1395,6 +1412,7 @@ mod tests {
 
     #[test]
     fn ip_address_to_string_with_port_text() {
+        let _serial = crate::test_serial();
         assert_eq!(
             "0.0.0.0:3",
             ip_address_to_string_with_port(&IPAddress::ipv4_all_zeros(), 3)
@@ -1419,6 +1437,7 @@ mod tests {
 
     #[test]
     fn assign_from_ip_literal_fail_parse() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(!address.assign_from_ip_literal("bad value"));
         assert!(!address.assign_from_ip_literal("bad:value"));
@@ -1430,6 +1449,7 @@ mod tests {
 
     #[test]
     fn assign_from_ip_literal_reset_on_failure() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::ipv6_localhost();
         assert!(address.is_valid());
         assert!(!address.empty());
@@ -1440,6 +1460,7 @@ mod tests {
 
     #[test]
     fn assign_from_ip_literal_ipv4() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(address.assign_from_ip_literal("192.168.0.1"));
         assert_eq!("192,168,0,1", dump_ip_address(&address));
@@ -1448,6 +1469,7 @@ mod tests {
 
     #[test]
     fn assign_from_ip_literal_ipv6() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(address.assign_from_ip_literal("1:abcd::3:4:ff"));
         assert_eq!(
@@ -1459,6 +1481,7 @@ mod tests {
 
     #[test]
     fn is_equal() {
+        let _serial = crate::test_serial();
         let ip_address1 = ip("127.0.0.1");
         let ip_address2 = ip("2001:db8:0::42");
         let ip_address3 = ip("127.0.0.1");
@@ -1468,6 +1491,7 @@ mod tests {
 
     #[test]
     fn less_than() {
+        let _serial = crate::test_serial();
         let ip_address1 = ip("127.0.0.1");
         let ip_address2 = ip("2001:db8:0::42");
         assert!(ip_address1 < ip_address2);
@@ -1482,6 +1506,7 @@ mod tests {
 
     #[test]
     fn convert_ipv4_to_ipv4_mapped_ipv6_text() {
+        let _serial = crate::test_serial();
         let ipv4_address = IPAddress::from_ipv4(192, 168, 0, 1);
         let ipv6_address = convert_ipv4_to_ipv4_mapped_ipv6(&ipv4_address).unwrap_or_default();
         assert_eq!(
@@ -1493,6 +1518,7 @@ mod tests {
 
     #[test]
     fn convert_ipv4_mapped_ipv6_to_ipv4_text() {
+        let _serial = crate::test_serial();
         let ipv4mapped_address = ip("::ffff:c0a8:1");
         let expected = IPAddress::from_ipv4(192, 168, 0, 1);
         let result = convert_ipv4_mapped_ipv6_to_ipv4(&ipv4mapped_address).unwrap_or_default();
@@ -1501,6 +1527,7 @@ mod tests {
 
     #[test]
     fn ip_address_matches_prefix_table() {
+        let _serial = crate::test_serial();
         let tests: &[(&str, usize, &str, bool)] = &[
             ("10.10.1.32", 27, "10.10.1.44", true),
             ("10.10.1.32", 27, "10.10.1.90", false),
@@ -1524,6 +1551,7 @@ mod tests {
 
     #[test]
     fn parse_cidr_block_invalid() {
+        let _serial = crate::test_serial();
         let bad_literals = [
             "foobar",
             "",
@@ -1555,6 +1583,7 @@ mod tests {
 
     #[test]
     fn parse_cidr_block_valid() {
+        let _serial = crate::test_serial();
         let mut ip_address = IPAddress::default();
         let mut prefix_length_in_bits = 0usize;
         assert!(parse_cidr_block(
@@ -1598,6 +1627,7 @@ mod tests {
 
     #[test]
     fn parse_cidr_block_non_standard_url_format_invalid() {
+        let _serial = crate::test_serial();
         let bad_literals = [
             "foobar",
             "",
@@ -1622,6 +1652,7 @@ mod tests {
 
     #[test]
     fn parse_cidr_block_non_standard_url_format_valid() {
+        let _serial = crate::test_serial();
         let mut prefix_length_in_bits = 0usize;
         let ip_address =
             parse_cidr_block_non_standard_url_format("192.168.0.1/11", &mut prefix_length_in_bits);
@@ -1647,6 +1678,7 @@ mod tests {
 
     #[test]
     fn parse_url_hostname_to_address_fail_parse() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(!parse_url_hostname_to_address("bad value", &mut address));
         assert!(!parse_url_hostname_to_address("bad:value", &mut address));
@@ -1669,6 +1701,7 @@ mod tests {
 
     #[test]
     fn parse_url_hostname_to_address_ipv4() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(parse_url_hostname_to_address("192.168.0.1", &mut address));
         assert_eq!("192,168,0,1", dump_ip_address(&address));
@@ -1677,6 +1710,7 @@ mod tests {
 
     #[test]
     fn parse_url_hostname_to_address_ipv6() {
+        let _serial = crate::test_serial();
         let mut address = IPAddress::default();
         assert!(parse_url_hostname_to_address(
             "[1:abcd::3:4:ff]",
@@ -1691,6 +1725,7 @@ mod tests {
 
     #[test]
     fn ip_address_starts_with_prefixes() {
+        let _serial = crate::test_serial();
         let ipv4_address = IPAddress::from_ipv4(192, 168, 10, 5);
         assert!(ip_address_starts_with(&ipv4_address, &[192, 168, 10]));
         assert!(ip_address_starts_with(&ipv4_address, &[192, 168, 10, 5]));
@@ -1725,6 +1760,7 @@ mod tests {
 
     #[test]
     fn is_link_local() {
+        let _serial = crate::test_serial();
         for literal in [
             "169.254.0.0",
             "169.254.100.1",
@@ -1749,6 +1785,7 @@ mod tests {
 
     #[test]
     fn is_unique_local_ipv6() {
+        let _serial = crate::test_serial();
         for literal in ["fc00::1", "fc80::1", "fd00::1"] {
             assert!(ip(literal).is_unique_local_ipv6(), "{literal}");
         }
@@ -1759,6 +1796,7 @@ mod tests {
 
     #[test]
     fn extract_pref64_cases() {
+        let _serial = crate::test_serial();
         let cases: &[(&[u8], Dns64PrefixLength)] = &[
             (
                 &[0, 100, 255, 155, 0, 0, 0, 0, 0, 0, 0, 0, 192, 0, 0, 170],
@@ -1821,6 +1859,7 @@ mod tests {
 
     #[test]
     fn convert_ipv4_to_ipv4_embedded_ipv6_cases() {
+        let _serial = crate::test_serial();
         let ipv4_address = IPAddress::from_ipv4(192, 0, 2, 33);
 
         let wkp = IPAddress::new(&[0, 100, 255, 155, 0, 0, 0, 0, 0, 0, 0, 0, 192, 0, 0, 170]);
@@ -1888,6 +1927,7 @@ mod tests {
 
     #[test]
     fn roundtrip_address_through_value() {
+        let _serial = crate::test_serial();
         let address = IPAddress::from_ipv4(1, 2, 3, 4);
         assert!(address.is_valid());
         let value = address.to_value();
@@ -1896,18 +1936,21 @@ mod tests {
 
     #[test]
     fn from_garbage_value() {
+        let _serial = crate::test_serial();
         let value = Value::Int(123);
         assert_eq!(IPAddress::from_value(&value), None);
     }
 
     #[test]
     fn from_invalid_value() {
+        let _serial = crate::test_serial();
         let value = Value::String("1.2.3.4.5".to_string());
         assert_eq!(IPAddress::from_value(&value), None);
     }
 
     #[test]
     fn ipv4_mask() {
+        let _serial = crate::test_serial();
         let mut mask = IPAddress::default();
         assert!(!IPAddress::create_ipv4_mask(
             &mut mask,
@@ -1943,6 +1986,7 @@ mod tests {
 
     #[test]
     fn ipv6_mask() {
+        let _serial = crate::test_serial();
         let mut mask = IPAddress::default();
         assert!(!IPAddress::create_ipv6_mask(
             &mut mask,
@@ -1966,6 +2010,7 @@ mod tests {
 
     #[test]
     fn verify_ip_address_created_at_compile_time() {
+        let _serial = crate::test_serial();
         // The C++ builds these at compile time with `constexpr`.
         let ipv4 = ip("192.168.2.3");
         assert_eq!(ipv4.bytes().span(), [192u8, 168, 2, 3]);
@@ -1978,6 +2023,7 @@ mod tests {
 
     #[test]
     fn common_prefix_length_cases() {
+        let _serial = crate::test_serial();
         let ipv4_1 = IPAddress::from_ipv4(192, 168, 0, 1);
         assert_eq!(32, common_prefix_length(&ipv4_1, &ipv4_1));
         let ipv4_2 = IPAddress::from_ipv4(192, 168, 0, 2);

@@ -286,4 +286,72 @@ mod coverage_tests {
         let covered = fraction_gamut_covered(&named::SRGB, &named::P3);
         assert!(covered > 0.0 && covered < 1.0, "{covered}");
     }
+
+    /// `SkiaUtils.FractionGamutCovered` of `skcolorspace_primaries_unittest.cc`,
+    /// for the named primaries and the degenerate gamuts, with the same inputs
+    /// and expected values. The `SkColorSpace` overloads are not ported.
+    #[test]
+    fn fraction_gamut_covered_matches_cpp_values() {
+        const EPSILON: f32 = 0.0001;
+        const BIG_EPSILON: f32 = 0.001;
+        fn near(got: f32, want: f32, epsilon: f32) {
+            assert!((got - want).abs() <= epsilon, "got {got}, want {want}");
+        }
+
+        let srgb = named::SRGB;
+        let p3 = named::P3;
+        let rec2020 = named::REC2020;
+        let a98 = named::A98_RGB;
+
+        // Identity / self-coverage.
+        near(fraction_gamut_covered(&srgb, &srgb), 1.0, EPSILON);
+        near(fraction_gamut_covered(&p3, &p3), 1.0, EPSILON);
+        near(fraction_gamut_covered(&rec2020, &rec2020), 1.0, EPSILON);
+        near(fraction_gamut_covered(&a98, &a98), 1.0, EPSILON);
+
+        // A larger gamut covering a smaller gamut entirely.
+        near(fraction_gamut_covered(&p3, &srgb), 1.0, EPSILON);
+        near(fraction_gamut_covered(&rec2020, &srgb), 1.0, EPSILON);
+        // Display P3's red primary is slightly outside Rec.2020.
+        near(fraction_gamut_covered(&rec2020, &p3), 0.9998, BIG_EPSILON);
+
+        // A smaller gamut covering a fraction of a larger gamut.
+        near(fraction_gamut_covered(&srgb, &p3), 0.7372, BIG_EPSILON);
+        near(fraction_gamut_covered(&srgb, &rec2020), 0.5289, BIG_EPSILON);
+
+        // Partial overlap.
+        near(fraction_gamut_covered(&p3, &a98), 0.8825, BIG_EPSILON);
+        near(fraction_gamut_covered(&a98, &p3), 0.8776, BIG_EPSILON);
+
+        // Invalid and degenerate gamuts.
+        assert_eq!(fraction_gamut_covered(&named::INVALID, &srgb), 0.0);
+        assert_eq!(fraction_gamut_covered(&srgb, &named::INVALID), 0.0);
+
+        let collinear = ColorSpacePrimaries {
+            r_x: 0.1,
+            r_y: 0.1,
+            g_x: 0.2,
+            g_y: 0.2,
+            b_x: 0.3,
+            b_y: 0.3,
+            w_x: 0.3127,
+            w_y: 0.3290,
+        };
+        assert_eq!(fraction_gamut_covered(&collinear, &srgb), 0.0);
+        assert_eq!(fraction_gamut_covered(&srgb, &collinear), 0.0);
+
+        // Disjoint gamuts.
+        let disjoint = ColorSpacePrimaries {
+            r_x: 0.8,
+            r_y: 0.8,
+            g_x: 0.9,
+            g_y: 0.8,
+            b_x: 0.85,
+            b_y: 0.9,
+            w_x: 0.3127,
+            w_y: 0.3290,
+        };
+        assert_eq!(fraction_gamut_covered(&disjoint, &srgb), 0.0);
+        assert_eq!(fraction_gamut_covered(&srgb, &disjoint), 0.0);
+    }
 }

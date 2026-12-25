@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 
 //! Rust port of part of Chromium's `net/base`: the address list, the auth
-//! types, the I/O buffers, the cache and ECH enums, the upload stream base, the
-//! scheme-host-port matcher, the network anonymization key and the isolation
-//! info.
+//! types, the I/O buffers, the cache and ECH enums, the upload stream and its
+//! element readers, the scheme-host-port matcher, the network anonymization key
+//! and the isolation info.
 //!
 //! ## C++ files covered
 //!
@@ -15,57 +15,58 @@
 //! - `net/base/cache_type.h` as [`cache_type`]
 //! - `net/base/ech_mode.h` as [`ech_mode`]
 //! - `net/base/http_user_agent_settings.h` as [`http_user_agent_settings`]
-//! - `net/base/io_buffer.h` and `net/base/io_buffer.cc` as [`io_buffer`]
-//! - `net/base/isolation_info.h` as [`isolation_info`], and the parts of
-//!   `net/base/isolation_info.cc` listed below
+//! - `net/base/io_buffer.h` and `net/base/io_buffer.cc` as [`io_buffer`], in
+//!   part
+//! - `net/base/isolation_info.h` and `net/base/isolation_info.cc` as
+//!   [`isolation_info`]
 //! - `net/base/load_timing_internal_info.h` and
 //!   `net/base/load_timing_internal_info.cc` as [`load_timing_internal_info`]
 //! - `net/base/network_anonymization_key.h` and
 //!   `net/base/network_anonymization_key.cc` as [`network_anonymization_key`]
 //! - `net/base/scheme_host_port_matcher.h` and
-//!   `net/base/scheme_host_port_matcher.cc` as [`scheme_host_port_matcher`]
+//!   `net/base/scheme_host_port_matcher.cc` as [`scheme_host_port_matcher`], in
+//!   part: `EstimateMemoryUsage` is not ported
 //! - `net/base/scheme_host_port_matcher_result.h` as
 //!   [`scheme_host_port_matcher_result`]
-//! - `net/base/scheme_host_port_matcher_rule.h` as
-//!   [`scheme_host_port_matcher_rule`], which is the rule trait only
+//! - `net/base/scheme_host_port_matcher_rule.h` and
+//!   `net/base/scheme_host_port_matcher_rule.cc` as
+//!   [`scheme_host_port_matcher_rule`], in part: `EstimateMemoryUsage` is not
+//!   ported
 //! - `net/base/trace_constants.h` as [`trace_constants`]
 //! - `net/base/upload_data_stream.h` and `net/base/upload_data_stream.cc` as
-//!   [`upload_data_stream`], in part
+//!   [`upload_data_stream`]
+//! - `net/base/upload_element_reader.h` and
+//!   `net/base/upload_element_reader.cc` as [`upload_element_reader`]
 //! - `net/base/upload_progress.h` as [`upload_progress`]
 //!
 //! ## Not ported
 //!
-//! - `net/base/scheme_host_port_matcher_rule.cc` is in no slice. Its four rule
-//!   classes (`SchemeHostPortMatcherHostnamePatternRule`,
-//!   `SchemeHostPortMatcherIPHostRule`, `SchemeHostPortMatcherIPBlockRule`, and
-//!   the rule parser `FromUntrimmedRawString`) are therefore not ported. The
-//!   matcher takes any [`scheme_host_port_matcher_rule::SchemeHostPortMatcherRule`]
-//!   and a parser function from the caller.
-//! - `net/base/upload_data_stream.cc`, `GetElementReaders`: it returns the
-//!   `UploadElementReader`s of the subclass, and those readers are in no slice.
-//! - `net/base/isolation_info.cc`: `ValidateSameSite`, `IsConsistent`,
-//!   `CreateForInternalRequest`, `CreateIfConsistent`, `CreateForRedirect`,
-//!   `IsEqualForTesting`, `DebugString`, `Serialize`, `Deserialize`,
-//!   `SerializeFrameAncestorRelation` and `DeserializeFrameAncestorRelation`.
-//!   They need `SiteForCookies` methods from `net/cookies/site_for_cookies.cc`,
-//!   which no slice ports, or the messages of `net/base/isolation_info.proto`,
-//!   which `chromium-proto` does not have. The `DCHECK` in the constructor that
-//!   checks consistency is left out for the same reason.
-//! - `EstimateMemoryUsage` of `SchemeHostPortMatcher`. It is only for tracing,
-//!   which is left out.
-//! - The `CHECK`s of the C++ code. Where the C++ would abort, this port does
-//!   not. See the differences below.
+//! - `net/base/io_buffer.cc`, `IOBuffer::SetSpan` and `IOBuffer::ClearSpan`. The
+//!   C++ base class keeps a raw span to storage that the subclass owns. Here the
+//!   view is the [`io_buffer::IOBuffer::span`] method of each buffer type, and
+//!   the storage is owned by the type itself, so there is no pointer to set or
+//!   clear.
+//! - `EstimateMemoryUsage` of `SchemeHostPortMatcher`, of
+//!   `SchemeHostPortMatcherRule` and of its four rule classes. It is only for
+//!   tracing, which is left out.
+//! - The `DCHECK`s of the C++ code, such as the consistency check in the
+//!   `IsolationInfo` constructor, the `DCHECK`s of `CreateForRedirect`, and the
+//!   `DCHECK` that a hostname pattern is not an IP address. Where the C++ would
+//!   abort, this port does not. See the differences below.
 //!
 //! ## Tests not ported
 //!
 //! - `net/base/address_list_unittest.cc` and `net/base/io_buffer_unittest.cc`
 //!   are ported as the tests of [`address_list`] and [`io_buffer`].
-//! - `net/base/network_anonymization_key_unittest.cc` and
-//!   `net/base/isolation_info_unittest.cc` need sites made from origins, and so
-//!   a `UrlFunctions` implementation with the URL parser, which no slice ports.
-//! - `net/base/scheme_host_port_matcher_rule_unittest.cc` and
-//!   `net/base/scheme_host_port_matcher_unittest.cc` test the concrete rule
-//!   classes, which are not ported.
+//! - `net/base/isolation_info_unittest.cc` is ported as the tests of
+//!   [`isolation_info`], all of its cases.
+//! - `net/base/scheme_host_port_matcher_rule_unittest.cc` is ported as the
+//!   tests of [`scheme_host_port_matcher_rule`]. The case with the Unicode host
+//!   `www.谷歌.cn` is checked with the punycode host instead, since no IDNA
+//!   implementation is set up in this crate.
+//! - `net/base/scheme_host_port_matcher_unittest.cc` is ported as the tests of
+//!   [`scheme_host_port_matcher`].
+//! - `net/base/network_anonymization_key_unittest.cc` is not ported here.
 //!
 //! ## Differences from the C++
 //!
@@ -91,6 +92,22 @@
 //!   `chromium-mojom`, which have the defaults and equality of the C++.
 //! - `isolation_info` builds a zero-nonce network isolation key as an empty key,
 //!   where the key refuses a zero nonce.
+//! - The rule parser [`scheme_host_port_matcher_rule::from_untrimmed_raw_string`]
+//!   takes the feature list and the URL authority parser as arguments, since
+//!   the C++ reads a global feature list and the authority is a URL function.
+//!   The IP block rules capture `IPBlockRuleSchemeFixes` when they are made,
+//!   where the C++ `ToString` reads the feature again.
+//! - The rule `Evaluate` takes the URL only. The effective port is computed from
+//!   the canonical URL with the default port of its standard scheme, which is
+//!   what `GURL::EffectiveIntPort` does with the URL functions.
+//! - `isolation_info` takes the site for cookies of `net-cookies-s2`, not the
+//!   mojom struct, since only the former has the methods of the C++ class.
+//!   `IsolationInfo` has no `PartialEq`, as the C++ class has no `operator==`:
+//!   use `is_equal_for_testing`.
+//! - `isolation_info` serializes with the messages of `chromium-proto`. A
+//!   frame ancestor relation whose value is not listed is read as no relation.
+//! - `upload_data_stream` takes `UploadElementReader`s as trait objects, and
+//!   `GetElementReaders` returns them as a slice.
 
 pub mod address_list;
 pub mod auth;
@@ -106,4 +123,5 @@ pub mod scheme_host_port_matcher_result;
 pub mod scheme_host_port_matcher_rule;
 pub mod trace_constants;
 pub mod upload_data_stream;
+pub mod upload_element_reader;
 pub mod upload_progress;

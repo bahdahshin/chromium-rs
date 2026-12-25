@@ -370,20 +370,12 @@ impl QuadF {
         transformed_quad.intersects_circle(origin_point, radii.height() * radii.width())
     }
 
-    /// `CenterPoint()`.
+    /// `CenterPoint()`. The sums are of floats, as in C++, and only the
+    /// division is in double.
     pub fn center_point(&self) -> PointF {
-        PointF::new(
-            ((f64::from(self.p1.x())
-                + f64::from(self.p2.x())
-                + f64::from(self.p3.x())
-                + f64::from(self.p4.x()))
-                / 4.0) as f32,
-            ((f64::from(self.p1.y())
-                + f64::from(self.p2.y())
-                + f64::from(self.p3.y())
-                + f64::from(self.p4.y()))
-                / 4.0) as f32,
-        )
+        let x = self.p1.x() + self.p2.x() + self.p3.x() + self.p4.x();
+        let y = self.p1.y() + self.p2.y() + self.p3.y() + self.p4.y();
+        PointF::new((f64::from(x) / 4.0) as f32, (f64::from(y) / 4.0) as f32)
     }
 
     /// `ToString`: the four points separated by semicolons.

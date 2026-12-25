@@ -14,8 +14,7 @@
 //! the constructor from a `skhdr::Metadata`, and `SetSerializedAgtm` (the
 //! `skhdr` parser). `SetExtendedRangeWithHeadroom` needs the default HDR
 //! reference white of Skia, for an AGTM item that is not there yet.
-//! `GetWaylandReferenceLuminance` needs the Skia color space transfer function,
-//! and `ToString` the `toString` of the Skia types.
+//! `ToString` needs the `toString` of the Skia types.
 
 use std::cmp::Ordering;
 
@@ -27,6 +26,28 @@ use chromium_mojom::skia::public::mojom::hdr_metadata::{
 };
 use chromium_mojom::skia::public::mojom::skcolorspace_primaries::SkColorSpacePrimaries;
 use dbus_s1::skcolorspace_primaries::{named, ColorSpacePrimaries};
+use ui_gfx_s3::color_space::{ColorSpace, ColorSpaceSkia, TransferID};
+
+/// `skhdr::Metadata`, the Skia metadata of a stream: the getters that the C++
+/// constructor uses. Each getter returns `None` for an item that is absent.
+pub trait SkHdrMetadata {
+    /// `getContentLightLevelInformation`.
+    fn get_content_light_level_information(&self) -> Option<SkHdrContentLightLevelInformation>;
+    /// `getMasteringDisplayColorVolume`.
+    fn get_mastering_display_color_volume(&self) -> Option<SkHdrMasteringDisplayColorVolume>;
+    /// `getAdaptiveGlobalToneMap`.
+    fn get_adaptive_global_tone_map(&self) -> Option<SkHdrAdaptiveGlobalToneMap>;
+}
+
+/// The parser of `skhdr::AdaptiveGlobalToneMap`, which is in Skia, and Skia's
+/// default HDR reference white, `kDefaultHdrReferenceWhite`.
+pub trait SkHdrAgtmParser {
+    /// `AdaptiveGlobalToneMap::parse`: the metadata of `data`, or `None` when it
+    /// does not parse.
+    fn parse(&self, data: &[u8]) -> Option<SkHdrAdaptiveGlobalToneMap>;
+    /// `skhdr::AdaptiveGlobalToneMap::kDefaultHdrReferenceWhite`.
+    fn default_hdr_reference_white(&self) -> f32;
+}
 
 /// HDR metadata common for HDR10 and WebM/VP9-based HDR formats.
 #[derive(Clone, Debug, Default)]
@@ -292,6 +313,60 @@ impl HdrMetadata {
         agtm.hdr_reference_white = nits;
     }
 
+    /// `HDRMetadata(const skhdr::Metadata&)`: takes each item that `metadata`
+    /// has.
+    pub fn from_sk_hdr_metadata(metadata: &dyn SkHdrMetadata) -> Self {
+        Self {
+            mdcv: metadata.get_mastering_display_color_volume(),
+            clli: metadata.get_content_light_level_information(),
+            agtm: metadata.get_adaptive_global_tone_map(),
+        }
+    }
+
+    /// `SetSerializedAgtm`: sets the AGTM metadata from its serialized `data`.
+    /// `parse_old_syntax` is the state of the `kHdrAgtmParseOldSyntax` feature.
+    /// When `data` does not parse and the feature is on, the AGTM metadata has
+    /// only the reference white, the default plus the size of `data` in tenths
+    /// of a thousandth.
+    pub fn set_serialized_agtm(
+        &mut self,
+        data: &[u8],
+        parser: &dyn SkHdrAgtmParser,
+        parse_old_syntax: bool,
+    ) {
+        if let Some(agtm) = parser.parse(data) {
+            self.agtm = Some(agtm);
+        } else if parse_old_syntax {
+            // Several tests use out-of-date encodings, but expect the data to
+            // still parse. To keep them passing, the reference white is the
+            // default, with the size after the decimal.
+            self.agtm = Some(SkHdrAdaptiveGlobalToneMap {
+                hdr_reference_white: parser.default_hdr_reference_white()
+                    + data.len() as f32 / 10000.0,
+                ..Default::default()
+            });
+        }
+    }
+
+    /// `SetExtendedRangeWithHeadroom`: sets the headroom adaptive tone map with
+    /// the baseline headroom `hdr_headroom` and the Rec2020 gain space. The C++
+    /// code CHECKs that the headroom is in `0..=6`. Here nothing changes and
+    /// false is returned when it is not.
+    pub fn set_extended_range_with_headroom(&mut self, hdr_headroom: f32) -> bool {
+        if !(0.0..=6.0).contains(&hdr_headroom) {
+            return false;
+        }
+        let agtm = self
+            .agtm
+            .get_or_insert_with(SkHdrAdaptiveGlobalToneMap::default);
+        agtm.headroom_adaptive_tone_map = Some(SkHdrAgtmHeadroomAdaptiveToneMap {
+            baseline_hdr_headroom: hdr_headroom,
+            gain_application_space_primaries: to_mojom_primaries(named::REC2020),
+            alternate_images: Vec::new(),
+        });
+        true
+    }
+
     /// Sets the mastering display color volume (MDCV) metadata.
     pub fn set_mdcv(&mut self, smpte: SkHdrMasteringDisplayColorVolume) {
         self.mdcv = Some(smpte);
@@ -365,6 +440,34 @@ impl HdrMetadata {
         1000.0
     }
 
+    /// `HDRMetadata::GetWaylandReferenceLuminance`: the reference white for
+    /// Wayland color management. The AGTM item's HDR reference white wins. For
+    /// PQ and HLG, it is the SDR white level of the transfer function of the
+    /// full range RGB color space. Otherwise it is the default SDR white level.
+    ///
+    /// When Skia gives no color space, the default SDR white level is returned instead.
+    pub fn get_wayland_reference_luminance(
+        skia: &impl ColorSpaceSkia,
+        color_space: &ColorSpace,
+        hdr_metadata: &HdrMetadata,
+    ) -> f32 {
+        if let Some(agtm) = &hdr_metadata.agtm {
+            return agtm.hdr_reference_white;
+        }
+        if matches!(
+            color_space.get_transfer_id(),
+            TransferID::Pq | TransferID::Hlg
+        ) {
+            // Only the transfer function matters. `to_sk_color_space` returns
+            // none for YUV and limited range spaces, so use full range RGB.
+            let full_range = color_space.get_as_full_range_rgb();
+            if let Some(sk_color_space) = full_range.to_sk_color_space(skia, None) {
+                return sk_color_space.transfer.a;
+            }
+        }
+        ColorSpace::DEFAULT_SDR_WHITE_LEVEL
+    }
+
     /// `PopulateUnspecifiedWithDefaults`: a copy of `hdr_metadata` whose MDCV item
     /// is fully populated. Without any metadata, the result is the default MDCV.
     /// An unspecified gamut becomes Rec2020, and an unspecified maximum luminance
@@ -418,6 +521,103 @@ impl Ord for HdrMetadata {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use third_party_api::skia::{ColorSpace as SkColorSpace, Matrix3x3, TransferFunction};
+    use ui_gfx_s3::color_space::{NamedGamut, NamedPrimaries, NamedTransferFn};
+
+    /// Skia for the tests below. Those paths never reach Skia, so the methods
+    /// are not called.
+    struct NoSkia;
+
+    impl dbus_s1::skcolorspace_primaries::Skcms for NoSkia {
+        fn adapt_to_xyz_d50(&self, _wx: f32, _wy: f32) -> Matrix3x3 {
+            unreachable!("Skia is not called on this path")
+        }
+        fn matrix3x3_invert(&self, _m: &Matrix3x3) -> Matrix3x3 {
+            unreachable!("Skia is not called on this path")
+        }
+        fn matrix3x3_concat(&self, _a: &Matrix3x3, _b: &Matrix3x3) -> Matrix3x3 {
+            unreachable!("Skia is not called on this path")
+        }
+    }
+
+    impl ColorSpaceSkia for NoSkia {
+        fn named_transfer_fn(&self, _id: NamedTransferFn) -> TransferFunction {
+            unreachable!("Skia is not called on this path")
+        }
+        fn named_gamut(&self, _id: NamedGamut) -> Matrix3x3 {
+            unreachable!("Skia is not called on this path")
+        }
+        fn named_primaries(&self, _id: NamedPrimaries) -> ColorSpacePrimaries {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_is_srgbish(&self, _f: &TransferFunction) -> bool {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_is_pqish(&self, _f: &TransferFunction) -> bool {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_is_pq(&self, _f: &TransferFunction) -> bool {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_is_hlgish(&self, _f: &TransferFunction) -> bool {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_is_hlg(&self, _f: &TransferFunction) -> bool {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_make_hlg(
+            &self,
+            _hdr_reference_white: f32,
+            _peak_white: f32,
+            _system_gamma: f32,
+        ) -> TransferFunction {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_make_pq(&self, _hdr_reference_white: f32) -> TransferFunction {
+            unreachable!("Skia is not called on this path")
+        }
+        fn transfer_invert(&self, _f: &TransferFunction) -> TransferFunction {
+            unreachable!("Skia is not called on this path")
+        }
+        fn primaries_to_xyz_d50(&self, _primaries: &ColorSpacePrimaries) -> Option<Matrix3x3> {
+            unreachable!("Skia is not called on this path")
+        }
+        fn make_rgb(
+            &self,
+            _transfer: TransferFunction,
+            _to_xyz_d50: Matrix3x3,
+        ) -> Option<SkColorSpace> {
+            unreachable!("Skia is not called on this path")
+        }
+    }
+
+    #[test]
+    fn wayland_luminance_takes_the_agtm_reference_white() {
+        let mut metadata = HdrMetadata::default();
+        metadata.set_hdr_reference_white(400.0);
+        assert_eq!(
+            400.0,
+            HdrMetadata::get_wayland_reference_luminance(
+                &NoSkia,
+                &ColorSpace::default(),
+                &metadata
+            )
+        );
+    }
+
+    #[test]
+    fn wayland_luminance_is_the_default_sdr_white_when_not_pq_or_hlg() {
+        // The default color space has an invalid transfer, which is neither PQ
+        // nor HLG, so Skia is not asked.
+        assert_eq!(
+            ColorSpace::DEFAULT_SDR_WHITE_LEVEL,
+            HdrMetadata::get_wayland_reference_luminance(
+                &NoSkia,
+                &ColorSpace::default(),
+                &HdrMetadata::default()
+            )
+        );
+    }
 
     #[test]
     fn empty_metadata_has_no_items() {
@@ -538,5 +738,85 @@ mod tests {
         assert_eq!(populated.mdcv, Some(default_mdcv()));
         assert_eq!(populated.get_clli().map(|c| c.max_fall), Some(100.0));
         assert!(!populated.has_agtm());
+    }
+
+    /// Metadata with only the content light level.
+    struct OnlyClli;
+
+    impl SkHdrMetadata for OnlyClli {
+        fn get_content_light_level_information(&self) -> Option<SkHdrContentLightLevelInformation> {
+            Some(SkHdrContentLightLevelInformation {
+                max_cll: 1000.0,
+                max_fall: 400.0,
+            })
+        }
+        fn get_mastering_display_color_volume(&self) -> Option<SkHdrMasteringDisplayColorVolume> {
+            None
+        }
+        fn get_adaptive_global_tone_map(&self) -> Option<SkHdrAdaptiveGlobalToneMap> {
+            None
+        }
+    }
+
+    #[test]
+    fn from_sk_metadata_takes_the_items_that_are_there() {
+        let metadata = HdrMetadata::from_sk_hdr_metadata(&OnlyClli);
+        assert!(metadata.has_clli());
+        assert!(!metadata.has_mdcv());
+        assert!(!metadata.has_agtm());
+    }
+
+    /// A parser that accepts nothing, with the reference white of 100 nits.
+    struct RejectingParser;
+
+    impl SkHdrAgtmParser for RejectingParser {
+        fn parse(&self, _data: &[u8]) -> Option<SkHdrAdaptiveGlobalToneMap> {
+            None
+        }
+        fn default_hdr_reference_white(&self) -> f32 {
+            100.0
+        }
+    }
+
+    #[test]
+    fn unparsable_agtm_is_ignored_without_the_old_syntax() {
+        let mut metadata = HdrMetadata::default();
+        metadata.set_serialized_agtm(&[1, 2, 3, 4, 5], &RejectingParser, false);
+        assert!(!metadata.has_agtm());
+    }
+
+    #[test]
+    fn unparsable_agtm_uses_the_old_syntax_reference_white() {
+        let mut metadata = HdrMetadata::default();
+        metadata.set_serialized_agtm(&[1, 2, 3, 4, 5], &RejectingParser, true);
+        let white = metadata
+            .get_agtm()
+            .map(|agtm| agtm.hdr_reference_white)
+            .unwrap_or(f32::NAN);
+        // 5 bytes give 5 / 10000 nits more than the default.
+        assert!((white - 100.0005).abs() < 1e-3, "{white}");
+    }
+
+    #[test]
+    fn headroom_sets_the_rec2020_gain_space() {
+        let mut metadata = HdrMetadata::default();
+        assert!(metadata.set_extended_range_with_headroom(3.0));
+        let tone_map = metadata
+            .get_agtm()
+            .and_then(|agtm| agtm.headroom_adaptive_tone_map.as_ref());
+        assert_eq!(Some(3.0), tone_map.map(|map| map.baseline_hdr_headroom));
+        assert_eq!(
+            tone_map.map(|map| map.gain_application_space_primaries.clone()),
+            Some(to_mojom_primaries(named::REC2020))
+        );
+    }
+
+    #[test]
+    fn headroom_outside_zero_to_six_changes_nothing() {
+        let mut metadata = HdrMetadata::default();
+        assert!(!metadata.set_extended_range_with_headroom(-0.5));
+        assert!(!metadata.set_extended_range_with_headroom(6.5));
+        assert!(!metadata.set_extended_range_with_headroom(f32::NAN));
+        assert!(!metadata.has_agtm());
     }
 }

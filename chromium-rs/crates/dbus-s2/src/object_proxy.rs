@@ -323,8 +323,7 @@ impl<T: Transport> ObjectProxy<T> {
         let reply = T::pending_steal_reply(pending_call);
         let (response, error_response): (Option<Box<Response<T>>>, Option<Box<ErrorResponse<T>>>) =
             match reply {
-                // The C++ code dereferences a null reply here. The port reports
-                // it as a failed call.
+                // No reply is a failed call.
                 None => (None, None),
                 Some(message) => {
                     if T::message_type(&message) == DBUS_MESSAGE_TYPE_ERROR {

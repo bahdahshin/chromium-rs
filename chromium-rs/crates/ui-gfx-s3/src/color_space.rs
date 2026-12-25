@@ -1062,8 +1062,6 @@ impl ColorSpace {
         skia.make_rgb(transfer_fn, gamut)
     }
 
-    /// `GetAsLinearRGB`-style helper: the GL color space is the address of the
-    /// color space in C++. Rust has no equivalent, so it is not ported.
     /// `ColorSpace::GetPrimaryID`.
     pub fn get_primary_id(&self) -> PrimaryID {
         self.primaries
@@ -1160,6 +1158,20 @@ impl ColorSpace {
         } else {
             primary_matrix_of(skia, self.primaries)
         }
+    }
+
+    /// `GetPrimaryMatrix()` returning `SkM44`: the matrix of
+    /// [`Self::get_primary_matrix`], as a 4x4 matrix. `None` where that one
+    /// gives `None`.
+    pub fn get_primary_matrix_m44(&self, skia: &impl ColorSpaceSkia) -> Option<M44> {
+        self.get_primary_matrix(skia)
+            .map(|matrix| sk_m44_from_skcms_matrix3x3(&matrix))
+    }
+
+    /// `AsGLColorSpace`. The C++ code casts this object to an opaque GL type.
+    /// The GL side is not in any slice, so this returns the same object.
+    pub fn as_gl_color_space(&self) -> &Self {
+        self
     }
 
     /// The parametric transfer function, if there is one. `sdr_white_level` is
@@ -1481,8 +1493,7 @@ impl ColorSpace {
 
     /// The custom primary matrix, by rows.
     fn custom_matrix(&self) -> Matrix3x3 {
-        let v = &self.custom_primary_matrix;
-        Matrix3x3([[v[0], v[1], v[2]], [v[3], v[4], v[5]], [v[6], v[7], v[8]]])
+        copy_array_to_matrix(&self.custom_primary_matrix)
     }
 
     /// The transfer function of the custom transfer parameters.
@@ -1529,9 +1540,7 @@ impl ColorSpace {
                 return;
             }
         }
-        for (i, value) in to_xyz_d50.0.iter().flatten().enumerate() {
-            self.custom_primary_matrix[i] = *value;
-        }
+        self.custom_primary_matrix = copy_matrix_to_array(to_xyz_d50);
         self.primaries = PrimaryID::Custom;
     }
 
@@ -1731,6 +1740,59 @@ fn static_transfer_function(
         | TransferID::Invalid => false,
     };
     (fn_, found)
+}
+
+/// `CopyMatrixToArray`: the nine values of `matrix`, by rows.
+pub fn copy_matrix_to_array(matrix: &Matrix3x3) -> [f32; 9] {
+    let m = &matrix.0;
+    [
+        m[0][0], m[0][1], m[0][2], m[1][0], m[1][1], m[1][2], m[2][0], m[2][1], m[2][2],
+    ]
+}
+
+/// `CopyArrayToMatrix`: the matrix whose rows are the nine values, in order.
+pub fn copy_array_to_matrix(values: &[f32; 9]) -> Matrix3x3 {
+    Matrix3x3([
+        [values[0], values[1], values[2]],
+        [values[3], values[4], values[5]],
+        [values[6], values[7], values[8]],
+    ])
+}
+
+/// `SkM44FromSkcmsMatrix3x3`: the 3x3 matrix in the top left of a 4x4 matrix.
+/// The last column and the last row are 0, except for the last value, which is
+/// 1.
+pub fn sk_m44_from_skcms_matrix3x3(matrix: &Matrix3x3) -> M44 {
+    let v = copy_matrix_to_array(matrix);
+    M44([
+        [v[0], v[1], v[2], 0.0],
+        [v[3], v[4], v[5], 0.0],
+        [v[6], v[7], v[8], 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+    ])
+}
+
+/// `SkcmsMatrix3x3FromSkM44`: the top left 3x3 matrix of `m`.
+pub fn skcms_matrix3x3_from_sk_m44(m: &M44) -> Matrix3x3 {
+    let r = &m.0;
+    Matrix3x3([
+        [r[0][0], r[0][1], r[0][2]],
+        [r[1][0], r[1][1], r[1][2]],
+        [r[2][0], r[2][1], r[2][2]],
+    ])
+}
+
+/// `GetSDRWhiteLevelFromPQSkTransferFunction`: the SDR white level, in nits, of
+/// a PQ transfer function. The C++ `DCHECK_EQ(fn.g, kPQ.g)` is not reproduced.
+pub fn get_sdr_white_level_from_pq_sk_transfer_function(
+    transfer: &TransferFunction,
+    skia: &impl ColorSpaceSkia,
+) -> f32 {
+    let pq = skia.named_transfer_fn(NamedTransferFn::Pq);
+    let ws_a = f64::from(transfer.a) / f64::from(pq.a);
+    let w_a = ws_a.powf(f64::from(transfer.f));
+    let sdr_white_level_a = 10000.0_f64 / w_a;
+    sdr_white_level_a as f32
 }
 
 /// `GetPrimaryMatrix(PrimaryID, to_XYZD50)`, for the named primaries. The
@@ -2156,5 +2218,84 @@ mod unit_tests {
         assert!(!display_color_space.is_suitable_for_blending());
         display_color_space = ColorSpace::create_xyz_d50();
         assert!(display_color_space.is_suitable_for_blending());
+    }
+
+    /// `ColorSpace.MixedInvalid`.
+    #[test]
+    fn mixed_invalid() {
+        let mut color_space = ColorSpace::default();
+        color_space = color_space.get_with_matrix_and_range(MatrixID::Invalid, RangeID::Invalid);
+        assert!(!color_space.is_valid());
+        color_space = color_space.get_with_matrix_and_range(MatrixID::Smpte170M, RangeID::Limited);
+        assert!(!color_space.is_valid());
+    }
+
+    /// `ColorSpace.MixedSRGBWithRec601`.
+    #[test]
+    fn mixed_srgb_with_rec601() {
+        let expected_color_space = ColorSpace::from_ids(
+            PrimaryID::Bt709,
+            TransferID::Srgb,
+            MatrixID::Smpte170M,
+            RangeID::Limited,
+        );
+        let mut color_space = ColorSpace::create_srgb();
+        color_space = color_space.get_with_matrix_and_range(MatrixID::Smpte170M, RangeID::Limited);
+        assert!(expected_color_space.is_valid());
+        assert_eq!(color_space, expected_color_space);
+    }
+
+    /// `ColorSpace.MixedHDR10WithRec709`.
+    #[test]
+    fn mixed_hdr10_with_rec709() {
+        let expected_color_space = ColorSpace::from_ids(
+            PrimaryID::Bt2020,
+            TransferID::Pq,
+            MatrixID::Bt709,
+            RangeID::Limited,
+        );
+        let mut color_space = ColorSpace::create_hdr10();
+        color_space = color_space.get_with_matrix_and_range(MatrixID::Bt709, RangeID::Limited);
+        assert!(expected_color_space.is_valid());
+        assert_eq!(color_space, expected_color_space);
+    }
+
+    /// `ColorSpace.GetsPrimariesTransferMatrixAndRange`.
+    #[test]
+    fn gets_primaries_transfer_matrix_and_range() {
+        let color_space = ColorSpace::from_ids(
+            PrimaryID::Bt709,
+            TransferID::Bt709,
+            MatrixID::Bt709,
+            RangeID::Limited,
+        );
+        assert_eq!(color_space.get_primary_id(), PrimaryID::Bt709);
+        assert_eq!(color_space.get_transfer_id(), TransferID::Bt709);
+        assert_eq!(color_space.get_matrix_id(), MatrixID::Bt709);
+        assert_eq!(color_space.get_range_id(), RangeID::Limited);
+    }
+
+    #[test]
+    fn copy_between_matrix_and_array_keeps_the_row_order() {
+        let matrix = Matrix3x3([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]]);
+        let values = copy_matrix_to_array(&matrix);
+        assert_eq!(values, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]);
+        assert_eq!(copy_array_to_matrix(&values), matrix);
+    }
+
+    #[test]
+    fn skia_m44_conversions_pad_with_an_identity_corner() {
+        let matrix = Matrix3x3([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]]);
+        let m44 = sk_m44_from_skcms_matrix3x3(&matrix);
+        assert_eq!(
+            m44.0,
+            [
+                [1.0, 2.0, 3.0, 0.0],
+                [4.0, 5.0, 6.0, 0.0],
+                [7.0, 8.0, 9.0, 0.0],
+                [0.0, 0.0, 0.0, 1.0],
+            ]
+        );
+        assert_eq!(skcms_matrix3x3_from_sk_m44(&m44), matrix);
     }
 }

@@ -450,3 +450,114 @@ pub fn get_scheme_name_enum(url: &GURL) -> CookieSourceSchemeName {
         _ => Other,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `CookieConstantsTest.TestCookiePriority`.
+    #[test]
+    fn test_cookie_priority() {
+        // Basic cases.
+        assert_eq!("low", cookie_priority_to_string(CookiePriority::Low));
+        assert_eq!("medium", cookie_priority_to_string(CookiePriority::Medium));
+        assert_eq!("high", cookie_priority_to_string(CookiePriority::High));
+        assert_eq!(CookiePriority::Low, string_to_cookie_priority("low"));
+        assert_eq!(CookiePriority::Medium, string_to_cookie_priority("medium"));
+        assert_eq!(CookiePriority::High, string_to_cookie_priority("high"));
+        // Case insensitivity of string_to_cookie_priority().
+        assert_eq!(CookiePriority::Low, string_to_cookie_priority("LOW"));
+        assert_eq!(CookiePriority::Medium, string_to_cookie_priority("Medium"));
+        assert_eq!(CookiePriority::High, string_to_cookie_priority("hiGH"));
+        // Value of the default priority.
+        assert_eq!(CookiePriority::Medium, CookiePriority::Medium);
+        // Numeric values.
+        assert!(CookiePriority::Low < CookiePriority::Medium);
+        assert!(CookiePriority::Medium < CookiePriority::High);
+        // Unrecognized tokens are interpreted as the default priority.
+        for bad_token in ["", "lo", "lowerest", "high ", " high", "0"] {
+            assert_eq!(CookiePriority::Medium, string_to_cookie_priority(bad_token));
+        }
+    }
+
+    /// `CookieConstantsTest.TestCookieSameSite`.
+    #[test]
+    fn test_cookie_same_site() {
+        // Test case insensitivity.
+        for token in ["None", "none", "NONE"] {
+            assert_eq!(
+                (CookieSameSite::NoRestriction, CookieSameSiteString::None),
+                string_to_cookie_same_site(token)
+            );
+        }
+        for token in ["Lax", "LAX", "lAx"] {
+            assert_eq!(
+                (CookieSameSite::LaxMode, CookieSameSiteString::Lax),
+                string_to_cookie_same_site(token)
+            );
+        }
+        for token in ["Strict", "STRICT", "sTrIcT"] {
+            assert_eq!(
+                (CookieSameSite::StrictMode, CookieSameSiteString::Strict),
+                string_to_cookie_same_site(token)
+            );
+        }
+        for token in ["extended", "EXTENDED", "ExtenDED"] {
+            assert_eq!(
+                (CookieSameSite::Unspecified, CookieSameSiteString::Extended),
+                string_to_cookie_same_site(token)
+            );
+        }
+        // Unrecognized tokens are interpreted as unspecified.
+        let bad_tokens = [
+            ("", CookieSameSiteString::EmptyString),
+            ("foo", CookieSameSiteString::Unrecognized),
+            ("none ", CookieSameSiteString::Unrecognized),
+            ("strictest", CookieSameSiteString::Unrecognized),
+            (" none", CookieSameSiteString::Unrecognized),
+            ("0", CookieSameSiteString::Unrecognized),
+        ];
+        for (bad_token, expected_samesite_string) in bad_tokens {
+            assert_eq!(
+                (CookieSameSite::Unspecified, expected_samesite_string),
+                string_to_cookie_same_site(bad_token),
+                "Token: {bad_token:?}"
+            );
+        }
+    }
+
+    /// `CookieConstantsTest.TestReducePortRangeForCookieHistogram`.
+    #[test]
+    fn test_reduce_port_range_for_cookie_histogram() {
+        let test_values = [
+            (-1234, CookiePort::Other),
+            (0, CookiePort::Other),
+            (1, CookiePort::Other),
+            (79, CookiePort::Other),
+            (80, CookiePort::Port80),
+            (445, CookiePort::Port445),
+            (3001, CookiePort::Port3001),
+            (4200, CookiePort::Port4200),
+            (5002, CookiePort::Port5002),
+            (7003, CookiePort::Port7003),
+            (8001, CookiePort::Port8001),
+            (8080, CookiePort::Port8080),
+            (8086, CookiePort::Other),
+            (8095, CookiePort::Port8095),
+            (8100, CookiePort::Port8100),
+            (8201, CookiePort::Port8201),
+            (8445, CookiePort::Port8445),
+            (8888, CookiePort::Port8888),
+            (9004, CookiePort::Port9004),
+            (9091, CookiePort::Port9091),
+            (65535, CookiePort::Other),
+            (655356, CookiePort::Other),
+        ];
+        for (input_port, expected_enum) in test_values {
+            assert_eq!(
+                expected_enum,
+                reduce_port_range_for_cookie_histogram(input_port)
+            );
+        }
+    }
+}

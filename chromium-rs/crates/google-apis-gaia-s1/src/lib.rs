@@ -19,27 +19,12 @@
 //! - `google_apis/google_api_keys.h` and `.cc` as [`google_api_keys`]
 //!
 //! The crate uses no `unsafe` code and only the standard library, plus the URL
-//! crates and the network error crate that it depends on.
+//! crates, the network error crate, `chromium-base` for base64, and
+//! `chromium-proto` for the protocol buffers that `gaia_auth_util` reads and
+//! writes.
 //!
 //! ## Not ported
 //!
-//! - `google_apis/gaia/gaia_auth_util.cc`: `ParseBinaryListAccountsData`,
-//!   `ParseOAuth2MintTokenConsentResult`, `CreateBoundOAuthToken` and
-//!   `CreateMultiOAuthHeader`. They use the protocol buffers
-//!   `list_accounts_response.proto`, `oauth2_mint_token_consent_result.proto`,
-//!   `bound_oauth_token.proto` and `MultiOAuthHeader`, which are not in
-//!   `chromium-proto`. They also use the base64 and base64url codecs of `base`,
-//!   of which only the strict standard one is in `chromium-base`.
-//! - `google_apis/gaia/gaia_urls.cc`: `GaiaUrls::GetInstance()` and
-//!   `GaiaUrls::SetInstanceForTesting()`. The process singleton cannot be a
-//!   static, because `url::Origin` holds a `Cell` and is not `Sync`. The caller
-//!   creates a [`gaia_urls::GaiaUrls`] with `GaiaUrls::new` and passes it on.
-//! - `google_apis/google_api_keys.cc`: the process-wide `ApiKeyCache` and its
-//!   accessors `GetApiKeyCacheInstance`, `CreateLeakyApiKeyCacheInstance` and
-//!   `InitializeApiKeyCacheInstance`, and `SetScopedApiKeyCacheForTesting`. The
-//!   cache class and the build-time default keys are in `api_key_cache.h` and
-//!   `default_api_keys.h`, which are not ported. The caller supplies the cache as
-//!   an [`google_api_keys::ApiKeyCache`].
 //! - The Android JNI conversions (`FromJniTrait`, `ToJniTrait`, `FromJavaObject`,
 //!   `ToJavaObject`, the `Convert*Java*` functions and `DEFINE_JNI`). They are
 //!   only compiled for Android.
@@ -49,20 +34,36 @@
 //!
 //! ## Tests not ported
 //!
-//! - `google_apis/gaia/gaia_urls_unittest.cc` and
-//!   `google_apis/google_api_keys_unittest.cc` are not ported. Their cases parse
-//!   URLs with the URL parser, or set up the process-wide API key cache, and
-//!   neither is available to these tests.
+//! - `google_apis/gaia/gaia_urls_unittest.cc` is not ported. Its cases compare
+//!   the URLs of a `GaiaUrls` built from the command line configuration. The
+//!   cases need the URL parser (`url-parse-s1`), which this crate does not
+//!   depend on yet, and a `GaiaUrlEnvironment` that gives that configuration.
+//! - `google_apis/google_api_keys_unittest.cc` is not ported. It includes the
+//!   official keys of `google_apis/internal/`, which are not in this checkout,
+//!   and the build-time `default_api_keys.h`, which is not ported.
 //! - `google_apis/gaia/gaia_auth_util_unittest.cc`: the cases of email
 //!   canonicalization, domains, robot accounts and token binding classification
 //!   are ported with the same inputs and expected values. The cases of the
-//!   Gaia origin and host need a URL parser. The cases of the protocol buffer
-//!   parsers and encoders wait for the missing protocol buffers.
+//!   Gaia origin and host need a URL parser that this crate does not depend on.
+//!   Of the protocol buffer cases, only the list of accounts in order and
+//!   with incomplete accounts left out, the bad input of the list, the bound
+//!   OAuth token, the approved consent result and the multi-login header are
+//!   ported. The other protocol buffer cases are not ported yet.
 //! - `google_apis/gaia/google_service_auth_error_unittest.cc` is ported in
 //!   full, except its Android test.
 //!
 //! ## Differences from the C++
 //!
+//! - `google_apis/gaia/gaia_urls.cc`: the process singleton is a thread-local
+//!   in this crate, not a process-wide static: see
+//!   [`gaia_urls::get_gaia_urls_instance`] and
+//!   [`gaia_urls::set_gaia_urls_instance_for_testing`]. The C++ is not
+//!   `thread_local`, so a value made on one thread is not seen by another.
+//! - `google_apis/google_api_keys.cc`: the process-wide `ApiKeyCache` is a
+//!   thread-local [`Box`] of the [`google_api_keys::ApiKeyCache`] trait, which
+//!   the caller supplies. The C++ default keys (`default_api_keys.h`) are not
+//!   ported, so the caller gives the defaults as a function. The accessors take
+//!   a closure, because the cache cannot be borrowed past the thread-local.
 //! - `CHECK`s that abort in C++ return `None` where the function returns a
 //!   value that can be absent, such as `GoogleServiceAuthError::get_network_error`.
 //!   Where the C++ `CHECK` cannot fail because the caller already ensures the

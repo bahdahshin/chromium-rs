@@ -51,6 +51,15 @@ impl SemaphoreHandle {
         self.handle.take()
     }
 
+    /// The `SemaphoreHandle(gfx::GpuFenceHandle)` constructor, for Linux: the
+    /// fence's file descriptor becomes a sync file descriptor handle.
+    pub fn from_gpu_fence_handle(mut fence_handle: GpuFenceHandle) -> Self {
+        Self::new(
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT_KHR,
+            fence_handle.release(),
+        )
+    }
+
     /// Converts the handle to a GPU fence. Only a sync file descriptor can be
     /// converted. Other types leave the fence null.
     pub fn to_gpu_fence_handle(mut self) -> GpuFenceHandle {

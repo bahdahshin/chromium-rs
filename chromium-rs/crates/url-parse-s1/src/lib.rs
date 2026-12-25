@@ -10,6 +10,15 @@
 //! shorter with [`gurl`]. Host names outside ASCII also need
 //! [`Url::with_idna`], since ICU is not ported.
 //!
+//! ## Tests ported
+//! - `url/url_parse_unittest.cc` in `tests/url_parse_unittest.rs`, except the
+//!   Windows-only cases in its `#ifdef WIN32` branch.
+//!
+//! ## Tests not ported
+//! - `url/gurl_unittest.cc`, `url/url_util_unittest.cc`,
+//!   `url/url_canon_unittest.cc`, `url/scheme_host_port_unittest.cc` and
+//!   `url/origin_unittest.cc`. These are not in `tests/` yet.
+//!
 //! ## Differences from the C++
 //! - `operator<<` for `Component` and `Parsed` is `Debug`, in another format.
 //! - An index outside the text reads as no character. C++ stops the program.

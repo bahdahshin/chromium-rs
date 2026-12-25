@@ -5,8 +5,9 @@
 //! `JsonPrefStore`, from `components/prefs/json_pref_store.h` and `.cc`.
 //!
 //! This port runs on one task queue. Reads and writes that C++ runs on a
-//! background thread run on that queue instead. Preloading uses the thread
-//! pool, so it is missing, and `ReadPrefs` always reads the file itself.
+//! background thread run on that queue instead. Preloading reads the files
+//! when `preload_prefs` is called, not on a thread pool, and `read_prefs` takes
+//! a preloaded result first, as the C++ `ReadPrefs()` does.
 
 use crate::dotted_path::{
     extract_by_dotted_path, find_by_dotted_path, find_by_dotted_path_mut, set_by_dotted_path,
@@ -25,6 +26,7 @@ use chromium_base::feature::{Feature, FeatureList};
 use chromium_base::observers::ObserverList;
 use chromium_base::task::TaskQueue;
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 
@@ -388,6 +390,212 @@ impl JsonPrefStore {
     }
 }
 
+/// `GetHistogramSuffix()`: the name that histograms use for the pref file, for
+/// a few known files. Other files, and names that are not ASCII, give "". The
+/// histograms are not in this crate, so only the name is computed.
+pub fn get_histogram_suffix(path: &Path) -> &'static str {
+    let basename = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or("");
+    // `MaybeAsASCII()` gives the empty string for a name that is not ASCII.
+    let ascii = if basename.is_ascii() { basename } else { "" };
+    let spaceless = ascii.replace(' ', "_");
+    // Entries here should be reflected in the ImportantFileClients variant in
+    // histograms.xml.
+    const ALLOW_LIST: [&str; 4] = [
+        "Secure_Preferences",
+        "Preferences",
+        "Local_State",
+        "AccountPreferences",
+    ];
+    ALLOW_LIST
+        .into_iter()
+        .find(|name| *name == spaceless)
+        .unwrap_or("")
+}
+
+/// `TryPreloadPrefsFromDisk()`. Reads the file only if it holds a dictionary.
+/// Returns `None` for a missing, unreadable or other file, so that `ReadPrefs()`
+/// reads it itself and reports the error.
+fn try_preload_prefs_from_disk(path: &Path) -> Option<ReadResult> {
+    let (value, _error, num_bytes_read) = deserialize_json_file(path);
+    let value = value.filter(|value| value.as_dict().is_some())?;
+    Some(ReadResult {
+        value: Some(value),
+        error: PrefReadError::None,
+        no_dir: false,
+        num_bytes_read,
+    })
+}
+
+/// The state of a [`PreloadedEntry`], as the C++ `PreloadedEntry::State`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum PreloadState {
+    /// Not read yet.
+    Pending,
+    /// Read, or being read. The result is set.
+    Running,
+    /// Dropped before it was read.
+    Cancelled,
+}
+
+/// One preloaded pref file, `PreloadedEntry`. The C++ reads the file on a
+/// worker of the thread pool, and then signals `done`. Here the read runs in
+/// [`PreloadedEntry::try_preload`] on the calling thread, so nothing waits. The
+/// states and the transitions between them are the same as in C++.
+struct PreloadedEntry {
+    state: Cell<PreloadState>,
+    result: RefCell<Option<ReadResult>>,
+}
+
+impl PreloadedEntry {
+    fn new() -> PreloadedEntry {
+        PreloadedEntry {
+            state: Cell::new(PreloadState::Pending),
+            result: RefCell::new(None),
+        }
+    }
+
+    /// Changes `Pending` to `Running`, reads and parses `path`. Does nothing if
+    /// the entry is not pending.
+    fn try_preload(&self, path: &Path) {
+        if self.state.get() != PreloadState::Pending {
+            return;
+        }
+        self.state.set(PreloadState::Running);
+        *self.result.borrow_mut() = try_preload_prefs_from_disk(path);
+    }
+
+    /// Changes `Pending` to `Cancelled`. Does nothing if the entry has started.
+    fn try_cancel(&self) {
+        if self.state.get() == PreloadState::Pending {
+            self.state.set(PreloadState::Cancelled);
+        }
+    }
+
+    /// Cancels the entry if it has not started, and returns false. Otherwise
+    /// returns true if it ran, so that `result` may be taken. The C++
+    /// `WaitIfRunning()` waits here, but the read has already finished.
+    fn wait_if_running(&self) -> bool {
+        match self.state.get() {
+            PreloadState::Pending => {
+                self.state.set(PreloadState::Cancelled);
+                false
+            }
+            PreloadState::Running => true,
+            PreloadState::Cancelled => false,
+        }
+    }
+}
+
+/// One file that a preload reads, `PreloadWorkItem`. Dropping it before it runs
+/// cancels its entry, so that no consumer waits for it.
+struct PreloadWorkItem {
+    path: PathBuf,
+    entry: Option<Rc<PreloadedEntry>>,
+}
+
+impl PreloadWorkItem {
+    fn new(path: PathBuf, entry: Rc<PreloadedEntry>) -> PreloadWorkItem {
+        PreloadWorkItem {
+            path,
+            entry: Some(entry),
+        }
+    }
+
+    /// `PreloadWorkItem::Run()`. Reads the file, and then forgets the entry, so
+    /// that dropping the item does not cancel it.
+    fn run(&mut self) {
+        if let Some(entry) = self.entry.take() {
+            entry.try_preload(&self.path);
+        }
+    }
+}
+
+impl Drop for PreloadWorkItem {
+    fn drop(&mut self) {
+        if let Some(entry) = &self.entry {
+            entry.try_cancel();
+        }
+    }
+}
+
+/// The preloaded files by path, `PreloadCache`. Each entry is removed when it
+/// is taken, or when the preloads are cleared. The C++ keeps it for the whole
+/// process: here it is per thread.
+#[derive(Default)]
+struct PreloadCache {
+    entries: BTreeMap<PathBuf, Rc<PreloadedEntry>>,
+}
+
+thread_local! {
+    static PRELOAD_CACHE: RefCell<PreloadCache> = RefCell::new(PreloadCache::default());
+}
+
+/// `GetPreloadCache()`, which the C++ guards with a lock. Runs `f` with the
+/// cache of this thread. Returns `None` if the cache is already in use.
+fn with_preload_cache<R>(f: impl FnOnce(&mut PreloadCache) -> R) -> Option<R> {
+    PRELOAD_CACHE.with(|cache| {
+        let mut cache = cache.try_borrow_mut().ok()?;
+        Some(f(&mut cache))
+    })
+}
+
+/// `TakePreloadedReadResult()`. Removes the preloaded entry for `path` and
+/// returns its result. Returns `None` on a cache miss, a cancelled entry, or a
+/// failed read.
+fn take_preloaded_read_result(path: &Path) -> Option<ReadResult> {
+    let entry = with_preload_cache(|cache| cache.entries.remove(path)).flatten()?;
+    if !entry.wait_if_running() {
+        return None;
+    }
+    let result = entry.result.borrow_mut().take();
+    result
+}
+
+impl JsonPrefStore {
+    /// `JsonPrefStore::PreloadPrefs()`. Reads the files in `paths`, so that the
+    /// next `ReadPrefs()` of each one uses the result. A path that is already
+    /// queued is skipped. The C++ reads them on the thread pool, which this
+    /// crate does not have, so they are read here, before this call returns.
+    pub fn preload_prefs(paths: Vec<PathBuf>) {
+        if paths.is_empty() {
+            return;
+        }
+        let mut items = Vec::with_capacity(paths.len());
+        let _ = with_preload_cache(|cache| {
+            for path in paths {
+                if cache.entries.contains_key(&path) {
+                    continue;
+                }
+                let entry = Rc::new(PreloadedEntry::new());
+                cache.entries.insert(path.clone(), entry.clone());
+                items.push(PreloadWorkItem::new(path, entry));
+            }
+        });
+        for item in &mut items {
+            item.run();
+        }
+    }
+
+    /// `JsonPrefStore::ClearPreloadedPrefs()`. Drops the preloaded results that
+    /// have not been taken, and cancels the entries that have not run.
+    pub fn clear_preloaded_prefs() {
+        let _ = with_preload_cache(|cache| {
+            for entry in cache.entries.values() {
+                entry.try_cancel();
+            }
+            cache.entries.clear();
+        });
+    }
+
+    /// `JsonPrefStore::get_writer()`: the writer of the file.
+    pub fn get_writer(&self) -> &ImportantFileWriter {
+        &self.writer
+    }
+}
+
 impl Drop for JsonPrefStore {
     fn drop(&mut self) {
         self.write_pending_on_drop();
@@ -500,7 +708,10 @@ impl PersistentPrefStore for JsonPrefStore {
 
     fn read_prefs(&self) -> PrefReadError {
         let restore = should_restore_missing_file(self.feature_list.borrow().as_ref());
-        let read_result = read_prefs_from_disk(&self.path, restore);
+        let read_result = match take_preloaded_read_result(&self.path) {
+            Some(read_result) => read_result,
+            None => read_prefs_from_disk(&self.path, restore),
+        };
         self.on_file_read(read_result);
         if self.filtering_in_progress.get() {
             PrefReadError::AsynchronousTaskIncomplete
@@ -581,5 +792,119 @@ mod tests {
         assert_eq!(PrefReadError::NoFile, result.error);
         assert!(result.value.is_none());
         assert!(!result.no_dir);
+    }
+
+    /// The JSON that the preload tests write. C++ `kReadJson`.
+    const READ_JSON: &str = "{\"homepage\": \"http://www.cnn.com\"}";
+    const OTHER_JSON: &str = "{\"homepage\": \"http://example.com\"}";
+
+    /// A file that the test owns, in a directory of its own.
+    fn test_file(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "json_pref_store_preload_{}_{name}",
+            std::process::id()
+        ));
+        let _ = std::fs::create_dir_all(&dir);
+        dir.join("Preferences")
+    }
+
+    fn write_test_file(path: &Path, text: &str) {
+        assert!(std::fs::write(path, text).is_ok());
+    }
+
+    fn homepage(store: &JsonPrefStore) -> Option<String> {
+        match store.get_value("homepage") {
+            Some(Value::String(text)) => Some(text),
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn preloaded_result_is_used_by_read_prefs() {
+        let path = test_file("used_by_read_prefs");
+        write_test_file(&path, READ_JSON);
+        JsonPrefStore::preload_prefs(vec![path.clone()]);
+        // Overwrite the file after preloading: ReadPrefs() must use the preload.
+        write_test_file(&path, OTHER_JSON);
+        let store = JsonPrefStore::new(path.clone(), None, TaskQueue::default(), false);
+        assert_eq!(store.read_prefs(), PrefReadError::None);
+        assert!(store.is_initialization_complete());
+        assert_eq!(homepage(&store).as_deref(), Some("http://www.cnn.com"));
+        // The preloaded entry is consumed once, so a second store reads the disk.
+        let second = JsonPrefStore::new(path, None, TaskQueue::default(), false);
+        assert_eq!(second.read_prefs(), PrefReadError::None);
+        assert_eq!(homepage(&second).as_deref(), Some("http://example.com"));
+    }
+
+    #[test]
+    fn preload_of_a_missing_directory_falls_back() {
+        let path = test_file("missing_directory").with_file_name("Preferences");
+        let dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
+        let _ = std::fs::remove_dir_all(&dir);
+        JsonPrefStore::preload_prefs(vec![path.clone()]);
+        // The failure is not kept, so the read still happens, and it is a
+        // missing file once the directory exists.
+        let _ = std::fs::create_dir_all(&dir);
+        let store = JsonPrefStore::new(path, None, TaskQueue::default(), false);
+        assert_eq!(store.read_prefs(), PrefReadError::NoFile);
+        assert!(store.is_initialization_complete());
+    }
+
+    #[test]
+    fn clear_preloaded_prefs_drops_entries() {
+        let path = test_file("clear");
+        write_test_file(&path, READ_JSON);
+        JsonPrefStore::preload_prefs(vec![path.clone()]);
+        JsonPrefStore::clear_preloaded_prefs();
+        write_test_file(&path, OTHER_JSON);
+        let store = JsonPrefStore::new(path, None, TaskQueue::default(), false);
+        assert_eq!(store.read_prefs(), PrefReadError::None);
+        assert_eq!(homepage(&store).as_deref(), Some("http://example.com"));
+    }
+
+    #[test]
+    fn duplicate_preloads_keep_the_first_entry() {
+        let path = test_file("dedup");
+        write_test_file(&path, READ_JSON);
+        JsonPrefStore::preload_prefs(vec![path.clone(), path.clone()]);
+        write_test_file(&path, OTHER_JSON);
+        JsonPrefStore::preload_prefs(vec![path.clone()]);
+        let store = JsonPrefStore::new(path, None, TaskQueue::default(), false);
+        assert_eq!(store.read_prefs(), PrefReadError::None);
+        assert!(store.is_initialization_complete());
+        assert_eq!(homepage(&store).as_deref(), Some("http://www.cnn.com"));
+    }
+
+    #[test]
+    fn preload_that_never_ran_is_cancelled_and_falls_back() {
+        let path = test_file("cancelled");
+        write_test_file(&path, READ_JSON);
+        let entry = Rc::new(PreloadedEntry::new());
+        let item = PreloadWorkItem::new(path.clone(), entry.clone());
+        // Dropping the item before it runs cancels the entry, as in C++.
+        drop(item);
+        assert_eq!(entry.state.get(), PreloadState::Cancelled);
+        assert!(!entry.wait_if_running());
+        write_test_file(&path, OTHER_JSON);
+        let store = JsonPrefStore::new(path, None, TaskQueue::default(), false);
+        assert_eq!(store.read_prefs(), PrefReadError::None);
+        assert_eq!(homepage(&store).as_deref(), Some("http://example.com"));
+    }
+
+    #[test]
+    fn histogram_suffix_is_chosen_from_the_allow_list() {
+        assert_eq!(
+            get_histogram_suffix(Path::new("/p/Secure Preferences")),
+            "Secure_Preferences"
+        );
+        assert_eq!(
+            get_histogram_suffix(Path::new("/p/Preferences")),
+            "Preferences"
+        );
+        assert_eq!(
+            get_histogram_suffix(Path::new("/p/Local State")),
+            "Local_State"
+        );
+        assert_eq!(get_histogram_suffix(Path::new("/p/Other")), "");
     }
 }

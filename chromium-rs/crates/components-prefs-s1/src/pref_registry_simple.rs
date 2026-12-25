@@ -4,8 +4,9 @@
 
 //! `PrefRegistrySimple`, from `components/prefs/pref_registry_simple.h`.
 //!
-//! `RegisterLanguageTagPref` is not ported: `base::i18n::LanguageTag` is not
-//! in the crates yet.
+//! `base::i18n::LanguageTag` is not in the crates. The part of it that this
+//! file uses, the canonical tag string, is the [`LanguageTag`] trait, which the
+//! caller implements.
 
 use crate::pref_registry::{PrefRegistry, RegisteredPrefType, NO_REGISTRATION_FLAGS};
 use crate::{Dict, List, Value};
@@ -16,6 +17,19 @@ use std::path::Path;
 #[derive(Default)]
 pub struct PrefRegistrySimple {
     registry: PrefRegistry,
+}
+
+/// The part of `base::i18n::LanguageTag` that the registration needs: the tag
+/// as a BCP 47 string. The C++ class validates and canonicalizes the tag. It is
+/// not in the crates, so the caller supplies a value of this trait.
+pub trait LanguageTag {
+    /// `LanguageTag::tag_string()`: the canonical tag, such as "en-US".
+    fn tag_string(&self) -> &str;
+}
+
+/// `base::i18n::LanguageTagToValue()`: the tag as a string value.
+pub fn language_tag_to_value(tag: &dyn LanguageTag) -> Value {
+    Value::String(tag.tag_string().to_string())
 }
 
 impl PrefRegistrySimple {
@@ -64,6 +78,21 @@ impl PrefRegistrySimple {
         self.register(
             path,
             Value::String(default_value.to_string()),
+            flags,
+            RegisteredPrefType::Other,
+        );
+    }
+
+    /// `RegisterLanguageTagPref()`: the default is stored as the tag string.
+    pub fn register_language_tag_pref(
+        &self,
+        path: &str,
+        default_value: &dyn LanguageTag,
+        flags: u32,
+    ) {
+        self.register(
+            path,
+            language_tag_to_value(default_value),
             flags,
             RegisteredPrefType::Other,
         );

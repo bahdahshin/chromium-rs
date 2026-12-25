@@ -330,6 +330,7 @@ dependencies = [
  "net-http-9",
  "third-party-api",
  "url-4",
+ "url-parse-s1",
  "url-s1",
  "url-s2",
  "url-s3",
@@ -373,8 +374,11 @@ dependencies = [
  "net-base-s1",
  "net-base-s2",
  "net-base-s3",
+ "net-cookies-s2",
  "net-extras-s1",
  "net-log-s1",
+ "url-4",
+ "url-parse-s1",
  "url-s2",
  "url-s3",
 ]
@@ -398,13 +402,18 @@ name = "net-cookies-s1"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+ "http-util",
  "net-base-s1",
  "net-base-s2",
  "net-base-s3",
  "net-cookies-s2",
+ "net-log-s1",
  "parsed-cookie",
+ "third-party-api",
+ "ui-gfx-s5",
  "url-4",
  "url-parse-s1",
+ "url-s1",
  "url-s2",
  "url-s3",
 ]
@@ -439,7 +448,10 @@ dependencies = [
  "http-util",
  "net-base-s2",
  "net-base-s3",
+ "net-cookies-s1",
+ "net-cookies-s2",
  "net-log-s1",
+ "third-party-api",
  "url-4",
  "url-s1",
  "url-s2",
@@ -495,6 +507,7 @@ dependencies = [
  "net-extras-s1",
  "net-log-s1",
  "net-proxy-resolution-s1",
+ "net-ssl-s1",
  "url-4",
  "url-s2",
  "url-s3",
@@ -505,8 +518,11 @@ name = "net-ssl-s1"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+ "chromium-mojom",
  "net-base-s2",
  "net-base-s3",
+ "net-base-s4",
+ "net-base-s5",
 ]
 
 [[package]]
@@ -631,6 +647,7 @@ name = "ui-gfx-s4"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+ "third-party-api",
  "ui-gfx-s1",
  "ui-gfx-s2",
  "ui-gfx-s3",
