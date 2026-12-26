@@ -7,8 +7,7 @@
 //! The C++ class is a `base::RefCounted` interface. The Rust trait does not
 //! count references: the owner decides how the writer is shared.
 
-/// C++ `SharedDictionaryWriter`, used to write a dictionary. After `Finish`
-/// the dictionary is stored.
+/// C++ `SharedDictionaryWriter`, used to write a dictionary.
 pub trait SharedDictionaryWriter {
     /// C++ `Append`: appends the bytes to the dictionary.
     fn Append(&mut self, data: &[u8]);

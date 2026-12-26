@@ -357,6 +357,10 @@ pub fn data_pipe(capacity: usize) -> (DataPipeProducer, DataPipeConsumer) {
 }
 
 impl DataPipeProducer {
+    /// `HandleSignalsState::peer_closed()`: whether the consumer is gone.
+    pub fn peer_closed(&self) -> bool {
+        !self.0.consumer_open.get()
+    }
     /// Writes as much as fits, and returns how much that is.
     pub fn write(&self, data: &[u8]) -> Result<usize, DataPipeError> {
         if !self.0.consumer_open.get() {
@@ -373,6 +377,11 @@ impl DataPipeProducer {
 }
 
 impl DataPipeConsumer {
+    /// `HandleSignalsState::peer_closed()`: whether the producer is gone. Data
+    /// that it wrote before can still be in the pipe.
+    pub fn peer_closed(&self) -> bool {
+        !self.0.producer_open.get()
+    }
     /// Reads at most `max` bytes.
     pub fn read(&self, max: usize) -> Result<Vec<u8>, DataPipeError> {
         let mut queue = self.0.data.borrow_mut();

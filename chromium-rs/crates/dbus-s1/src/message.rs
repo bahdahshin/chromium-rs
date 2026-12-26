@@ -824,7 +824,12 @@ impl<L: LibDbus> MessageWriter<L> {
     }
 
     /// Appends a string. The text is cut at the first NUL, as libdbus does.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `value` has a Unicode noncharacter, as the C++ `CHECK` does.
     pub fn append_string(&mut self, value: &str) {
+        assert!(chromium_base::strings::is_string_utf8(value));
         self.append_basic(&Basic::String(c_str(value).to_string()));
     }
 

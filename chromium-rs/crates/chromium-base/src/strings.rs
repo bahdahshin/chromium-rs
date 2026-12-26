@@ -141,6 +141,20 @@ pub fn trim_ascii_whitespace(text: &str) -> &str {
     text.trim_matches([' ', '\t', '\n', '\r', '\x0B', '\x0C'])
 }
 
+/// `base::IsStringUTF8`: valid UTF-8 with no noncharacter, which are U+FDD0 to
+/// U+FDEF and the last two code points of each plane.
+///
+/// `base::IsStringUTF8AllowingNoncharacters` is `std::str::from_utf8`.
+#[must_use]
+pub fn is_string_utf8(bytes: impl AsRef<[u8]>) -> bool {
+    std::str::from_utf8(bytes.as_ref()).is_ok_and(|text| {
+        !text.chars().any(|c| {
+            let code = u32::from(c);
+            (0xFDD0..=0xFDEF).contains(&code) || code & 0xFFFE == 0xFFFE
+        })
+    })
+}
+
 /// `base::MatchPattern` (base/strings/pattern.h). `*` matches any run of
 /// characters, and `?` matches zero or one character. A backslash escapes the
 /// character after it. The match is case sensitive.
@@ -340,5 +354,66 @@ mod tests {
         ));
         assert!(match_pattern(b"123456789012345678", b"?????????????????*"));
         assert!(match_pattern(b"aaaaaaaaaaab", b"a*a*a*a*a*a*a*a*a*a*a*b"));
+    }
+
+    // StringUtilTest.IsStringUTF8 and
+    // StringUtilTest.IsStringUTF8AllowingNoncharacters of
+    // base/strings/string_util_unittest.cc.
+    #[test]
+    fn is_string_utf8_test() {
+        let valid: &[&[u8]] = &[
+            b"abc",
+            b"\xC2\x81",
+            b"\xE1\x80\xBF",
+            b"\xF1\x80\xA0\xBF",
+            b"a\xC2\x81\xE1\x80\xBF\xF1\x80\xA0\xBF",
+            b"\xEF\xBB\xBFabc",
+            b"embedded\0null",
+        ];
+        for text in valid {
+            assert!(is_string_utf8(text), "{text:x?}");
+            assert!(std::str::from_utf8(text).is_ok(), "{text:x?}");
+        }
+        let invalid: &[&[u8]] = &[
+            b"\xF0\x8F\xBF\xBE",
+            b"\xED\xA0\x80\xED\xBF\xBF",
+            b"\xED\xA0\x8F",
+            b"\xED\xBF\xBF",
+            b"\xC0\x80",
+            b"\xC1\x80\xC1\x81",
+            b"\xE0\x80\x80",
+            b"\xE0\x82\x80",
+            b"\xE0\x9F\xBF",
+            b"\xF0\x80\x80\x8D",
+            b"\xF0\x80\x82\x91",
+            b"\xF0\x80\xA0\x80",
+            b"\xF0\x8F\xBB\xBF",
+            b"\xF8\x80\x80\x80\xBF",
+            b"\xFC\x80\x80\x80\xA0\xA5",
+            b"\xF4\x90\x80\x80",
+            b"\xF8\xA0\xBF\x80\xBF",
+            b"\xFC\x9C\xBF\x80\xBF\x80",
+            b"\xFE\xFF",
+            b"\xFF\xFE",
+            b"caf\xE9",
+            b"\xB0\xA1\xB0\xA2",
+            b"\xA7\x41\xA6\x6E",
+            b"\x93abc\x94",
+            b"\xD9\xEE\xE4\xEE",
+            b"\xE3\xE5\xE9\xDC",
+            b"\x00\x00\xFE\xFF",
+            b"\xFF\xFE\x00\x00",
+        ];
+        for text in invalid {
+            assert!(!is_string_utf8(text), "{text:x?}");
+            assert!(std::str::from_utf8(text).is_err(), "{text:x?}");
+        }
+        let last_two = (0..=0x10u32).flat_map(|plane| [plane << 16 | 0xFFFE, plane << 16 | 0xFFFF]);
+        for code in [0xFDD0, 0xFDDF, 0xFDEF].into_iter().chain(last_two) {
+            let text = char::from_u32(code).map(String::from).unwrap_or_default();
+            assert!(!text.is_empty(), "U+{code:X}");
+            assert!(!is_string_utf8(&text), "U+{code:X}");
+            assert!(std::str::from_utf8(text.as_bytes()).is_ok());
+        }
     }
 }

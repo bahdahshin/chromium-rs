@@ -250,7 +250,10 @@ impl XmlParserMojom for XmlParser {
             }
 
             if let Some((text_bytes, text_node_type)) = get_text_from_node(reader.as_ref()) {
-                let Ok(text) = String::from_utf8(text_bytes) else {
+                let text = String::from_utf8(text_bytes)
+                    .ok()
+                    .filter(|text| chromium_base::strings::is_string_utf8(text));
+                let Some(text) = text else {
                     report_error(callback, "Invalid XML: invalid UTF8 text.", reader.errors());
                     return;
                 };

@@ -25,9 +25,44 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
+use std::time::Instant;
 
+use chromium_base::metrics::Histograms;
 use chromium_base::task::{TaskId, TaskQueue};
 use chromium_base::time::TimeDelta;
+
+/// `kSeedWriterHistogramSuffix` of `seed_reader_writer.cc`: the suffix of the
+/// histograms that the seed file writes record.
+pub const SEED_WRITER_HISTOGRAM_SUFFIX: &str = "VariationsSeedsV2";
+
+/// `ImportantFile.FileReplaceResult` value for `ReplaceResult::kSuccessWithoutRetry`.
+const REPLACE_RESULT_SUCCESS_WITHOUT_RETRY: i64 = 0;
+/// `ImportantFile.FileReplaceResult` value for `ReplaceResult::kFailure`.
+const REPLACE_RESULT_FAILURE: i64 = 2;
+
+/// `base::JoinString({name, suffix}, ".")`, or `name` when the suffix is empty.
+fn suffixed_name(name: &str, suffix: &str) -> String {
+    if suffix.is_empty() {
+        name.to_owned()
+    } else {
+        format!("{name}.{suffix}")
+    }
+}
+
+/// Records `sample` under `name` with the suffix and under `name.All`, as the
+/// `UmaHistogram*WithSuffix` helpers of `important_file_writer.cc` do. With an
+/// empty suffix only `name` and `name.All` are recorded.
+fn record_with_suffix(histograms: &Histograms, name: &str, suffix: &str, sample: i64) {
+    histograms.record(&suffixed_name(name, suffix), sample);
+    histograms.record(&format!("{name}.All"), sample);
+}
+
+/// `UmaHistogramTimesWithSuffix`: records the time since `start` in
+/// milliseconds.
+fn record_duration(histograms: &Histograms, name: &str, suffix: &str, start: Instant) {
+    let millis = i64::try_from(start.elapsed().as_millis()).unwrap_or(i64::MAX);
+    record_with_suffix(histograms, name, suffix, millis);
+}
 
 /// The data producer of `ImportantFileWriter::BackgroundDataProducerCallback`.
 /// `None` means that the data could not be serialized: nothing is written, and
@@ -102,7 +137,11 @@ struct Inner {
     serializer: RefCell<Option<Weak<dyn SeedDataSerializer>>>,
     before_next_write: RefCell<Option<BeforeWrite>>,
     after_next_write: RefCell<Option<AfterWrite>>,
+    /// Only set by the `DataSerializer` path of C++, which this writer does not
+    /// have, so it stays 0, as in C++ for the background serializer.
     previous_data_size: Cell<usize>,
+    histograms: Histograms,
+    histogram_suffix: String,
 }
 
 /// Writes a file atomically after a delay. Clones share the same writer.
@@ -111,8 +150,22 @@ pub struct SeedFileWriter(Rc<Inner>);
 
 impl SeedFileWriter {
     /// `ImportantFileWriter(path, task_runner, commit_interval)`. The default
-    /// timer posts to `queue`.
+    /// timer posts to `queue`. The histograms go to a sink nobody reads: use
+    /// [`SeedFileWriter::with_histograms`] to record them.
     pub fn new(path: PathBuf, queue: TaskQueue, commit_interval: TimeDelta) -> Self {
+        Self::with_histograms(path, queue, commit_interval, Histograms::default(), "")
+    }
+
+    /// `ImportantFileWriter(path, task_runner, commit_interval, histogram_suffix)`:
+    /// the `ImportantFile.*` histograms are recorded to `histograms`, with
+    /// `histogram_suffix` and the `.All` suffix.
+    pub fn with_histograms(
+        path: PathBuf,
+        queue: TaskQueue,
+        commit_interval: TimeDelta,
+        histograms: Histograms,
+        histogram_suffix: &str,
+    ) -> Self {
         let timer: Rc<dyn OneShotTimer> = Rc::new(QueueTimer::new(queue.clone()));
         Self(Rc::new(Inner {
             path,
@@ -123,6 +176,8 @@ impl SeedFileWriter {
             before_next_write: RefCell::new(None),
             after_next_write: RefCell::new(None),
             previous_data_size: Cell::new(0),
+            histograms,
+            histogram_suffix: histogram_suffix.to_owned(),
         }))
     }
 
@@ -183,20 +238,24 @@ impl SeedFileWriter {
             self.clear_pending_write();
             return;
         };
+        let serialization_start = Instant::now();
         let producer = serializer.get_serialized_data_producer_for_background_sequence(self);
-        // As in C++, the pending write is cleared and the before-write callback
-        // runs here, but the write itself runs on the file queue, and the
-        // after-write callback runs with its result.
+        record_duration(
+            &self.0.histograms,
+            "ImportantFile.SerializationDuration",
+            &self.0.histogram_suffix,
+            serialization_start,
+        );
+        // `WriteNowWithBackgroundDataProducer`: the callbacks of this write are
+        // taken and the pending write is cleared now, and the write runs on the
+        // file queue.
         let before = self.0.before_next_write.borrow_mut().take();
         let after = self.0.after_next_write.borrow_mut().take();
         self.clear_pending_write();
-        if let Some(before) = before {
-            before();
-        }
         let writer = self.clone();
         self.0
             .queue
-            .post(move || writer.write_produced_data(producer, after));
+            .post(move || writer.write_produced_data(producer, before, after));
     }
 
     /// `RegisterOnNextWriteCallbacks()`: `before` runs before the next write,
@@ -224,20 +283,31 @@ impl SeedFileWriter {
         let before = self.0.before_next_write.borrow_mut().take();
         let after = self.0.after_next_write.borrow_mut().take();
         self.clear_pending_write();
-        if let Some(before) = before {
-            before();
-        }
-        self.write_produced_data(producer, after);
+        self.write_produced_data(producer, before, after);
     }
 
-    /// Runs `producer` and writes its data, then runs `after` with whether the
-    /// write succeeded. Does nothing if the producer returns no data.
-    fn write_produced_data(&self, producer: DataProducer, after: Option<AfterWrite>) {
+    /// `ProduceAndWriteStringToFileAtomically()`: runs `producer` and, if it
+    /// gives data, runs `before`, writes the data atomically, and runs `after`
+    /// with whether the write succeeded. Nothing runs after `producer` gives no
+    /// data, so `before` and `after` are dropped.
+    fn write_produced_data(
+        &self,
+        producer: DataProducer,
+        before: Option<BeforeWrite>,
+        after: Option<AfterWrite>,
+    ) {
         let Some(data) = producer() else {
             return;
         };
-        self.0.previous_data_size.set(data.len());
-        let success = write_file_atomically(&self.0.path, &data);
+        if let Some(before) = before {
+            before();
+        }
+        let success = write_atomically(
+            &self.0.path,
+            &data,
+            &self.0.histograms,
+            &self.0.histogram_suffix,
+        );
         if let Some(after) = after {
             after(success);
         }
@@ -255,7 +325,18 @@ impl SeedFileWriter {
 /// `path`. Returns whether that worked. The temporary file is removed on
 /// failure.
 pub fn write_file_atomically(path: &Path, data: &[u8]) -> bool {
+    write_atomically(path, data, &Histograms::default(), "")
+}
+
+/// `ImportantFileWriter::WriteFileAtomicallyImpl()` for Linux. The temporary
+/// file is synced and closed before the rename, as in C++. A failure before the
+/// rename removes it and records nothing. After the rename, the result is
+/// recorded to `ImportantFile.FileReplaceResult` and the time to
+/// `ImportantFile.WriteDuration`. If the rename fails and the target is missing,
+/// the temporary file is kept as a recovery candidate, as in C++.
+fn write_atomically(path: &Path, data: &[u8], histograms: &Histograms, suffix: &str) -> bool {
     static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let write_start = Instant::now();
     let file_name = match path.file_name() {
         Some(name) => name.to_string_lossy().into_owned(),
         None => return false,
@@ -272,14 +353,36 @@ pub fn write_file_atomically(path: &Path, data: &[u8]) -> bool {
         use std::os::unix::fs::OpenOptionsExt;
         options.mode(0o600);
     }
-    let written = options
-        .open(&temporary)
-        .and_then(|mut file| file.write_all(data));
-    if written.is_err() || std::fs::rename(&temporary, path).is_err() {
+    let written = options.open(&temporary).and_then(|mut file| {
+        file.write_all(data)?;
+        file.sync_all()
+    });
+    if written.is_err() {
         let _ = std::fs::remove_file(&temporary);
         return false;
     }
-    true
+    let replaced = std::fs::rename(&temporary, path).is_ok();
+    let result = if replaced {
+        REPLACE_RESULT_SUCCESS_WITHOUT_RETRY
+    } else {
+        REPLACE_RESULT_FAILURE
+    };
+    record_with_suffix(
+        histograms,
+        "ImportantFile.FileReplaceResult",
+        suffix,
+        result,
+    );
+    if !replaced && path.exists() {
+        let _ = std::fs::remove_file(&temporary);
+    }
+    record_duration(
+        histograms,
+        "ImportantFile.WriteDuration",
+        suffix,
+        write_start,
+    );
+    replaced
 }
 
 #[cfg(test)]
@@ -299,7 +402,75 @@ mod tests {
         writer.write_now(b"abc".to_vec());
         assert_eq!(result.get(), Some(true));
         assert_eq!(std::fs::read_to_string(&path).unwrap(), "abc");
-        assert_eq!(writer.previous_data_size(), 3);
+        // The background serializer path of C++ never sets the previous size.
+        assert_eq!(writer.previous_data_size(), 0);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn write_records_replace_result_and_duration_with_suffix() {
+        let dir = std::env::temp_dir().join(format!("seed-writer-hist-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("f");
+        let histograms = Histograms::default();
+        let writer = SeedFileWriter::with_histograms(
+            path.clone(),
+            TaskQueue::default(),
+            TimeDelta::from_secs(1),
+            histograms.clone(),
+            SEED_WRITER_HISTOGRAM_SUFFIX,
+        );
+        writer.write_now(b"abc".to_vec());
+        let suffixed = "ImportantFile.FileReplaceResult.VariationsSeedsV2";
+        assert_eq!(histograms.samples(suffixed), vec![0]);
+        assert_eq!(
+            histograms.samples("ImportantFile.FileReplaceResult.All"),
+            vec![0]
+        );
+        assert_eq!(
+            histograms.total("ImportantFile.WriteDuration.VariationsSeedsV2"),
+            1
+        );
+        assert_eq!(histograms.total("ImportantFile.WriteDuration.All"), 1);
+        // No serialization histogram: the producer path of C++ records only
+        // in DoScheduledWrite.
+        assert_eq!(
+            histograms.total("ImportantFile.SerializationDuration.All"),
+            0
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn failed_replace_records_failure_and_keeps_no_temporary_file_when_target_exists() {
+        let dir = std::env::temp_dir().join(format!("seed-writer-fail-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // A directory at the target makes the rename fail.
+        let path = dir.join("f");
+        std::fs::create_dir_all(&path).unwrap();
+        let histograms = Histograms::default();
+        let writer = SeedFileWriter::with_histograms(
+            path.clone(),
+            TaskQueue::default(),
+            TimeDelta::from_secs(1),
+            histograms.clone(),
+            SEED_WRITER_HISTOGRAM_SUFFIX,
+        );
+        writer.write_now(b"abc".to_vec());
+        assert_eq!(
+            histograms.samples("ImportantFile.FileReplaceResult.VariationsSeedsV2"),
+            vec![2]
+        );
+        assert_eq!(histograms.total("ImportantFile.WriteDuration.All"), 1);
+        let leftovers = std::fs::read_dir(&dir)
+            .unwrap()
+            .filter(|entry| {
+                entry
+                    .as_ref()
+                    .is_ok_and(|e| e.file_name().to_string_lossy().ends_with(".tmp"))
+            })
+            .count();
+        assert_eq!(leftovers, 0);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -85,10 +85,11 @@ const K_FPS2_QP_TRADEOFFS: [(f32, f32); 7] = [
     (f32::MAX, 20.0),
 ];
 
-/// `MilliSeconds` as `base::Milliseconds(float)` makes it: the value in
-/// microseconds is truncated, and the result is used as a `TimeDelta`.
+/// `base::Milliseconds(float)`: the product with the microseconds per
+/// millisecond is computed in single precision, then truncated to an integer
+/// number of microseconds.
 fn milliseconds_from_f32(milliseconds: f32) -> TimeDelta {
-    TimeDelta::from_micros((f64::from(milliseconds) * 1000.0) as i64)
+    TimeDelta::from_micros((milliseconds * 1000.0_f32) as i64)
 }
 
 /// `MovingMinMax<TimeDelta>` from `base/moving_window.h`. chromium-base does
@@ -551,8 +552,9 @@ impl H264RateController {
     ///
     /// Panics when `num_temporal_layers` is zero or greater than three, or when
     /// `layer_settings` does not have one entry per temporal layer. The C++
-    /// code only DCHECKs these, but the controller indexes its layers with
-    /// them.
+    /// code CHECKs the upper bound only; the zero count and the number of
+    /// layer settings are DCHECKs there, and the controller indexes its layers
+    /// with them.
     pub fn new(settings: H264RateControllerSettings) -> Self {
         assert!(settings.num_temporal_layers > 0, "no temporal layers");
         assert!(
@@ -683,10 +685,10 @@ impl H264RateController {
                 // The current frame QP of the base layer is the QP used for the
                 // dropped frame.
                 let base_curr_qp = base_layer.curr_frame_qp();
-                if curr_qp > base_curr_qp + 2 {
-                    curr_qp = (curr_qp + base_curr_qp + 2) / 2;
+                if curr_qp > base_curr_qp.wrapping_add(2) {
+                    curr_qp = curr_qp.wrapping_add(base_curr_qp).wrapping_add(2) / 2;
                 } else {
-                    curr_qp = base_curr_qp + 2;
+                    curr_qp = base_curr_qp.wrapping_add(2);
                 }
             } else if base_layer.last_frame_type() == FrameType::PFrame {
                 // Limit the QP for IDR frames based on the QP estimated for the
@@ -713,7 +715,11 @@ impl H264RateController {
                 ) as u32;
             } else if base_layer.last_frame_type() == FrameType::IFrame {
                 let last_frame_qp = base_layer.last_frame_qp();
-                curr_qp = clamp_cpp(curr_qp, last_frame_qp.wrapping_sub(1), last_frame_qp + 3);
+                curr_qp = clamp_cpp(
+                    curr_qp,
+                    last_frame_qp.wrapping_sub(1),
+                    last_frame_qp.wrapping_add(3),
+                );
             }
         }
 
@@ -1342,14 +1348,14 @@ impl H264RateController {
                 qp_step_down = min_cpp(qp_step_down, base_layer.last_frame_qp());
                 min_qp = base_layer.last_frame_qp() - qp_step_down;
                 max_qp = max_cpp(
-                    base_layer.last_frame_qp() + qp_step_up,
-                    (base_layer.min_qp() + base_layer.max_qp()) / 2,
+                    base_layer.last_frame_qp().wrapping_add(qp_step_up),
+                    base_layer.min_qp().wrapping_add(base_layer.max_qp()) / 2,
                 );
             }
         } else {
             let base_curr_qp = self.layer(K_BASE_LAYER_INDEX).curr_frame_qp();
             min_qp = base_curr_qp;
-            max_qp = base_curr_qp + K_MAX_DELTA_QP as u32;
+            max_qp = base_curr_qp.wrapping_add(K_MAX_DELTA_QP as u32);
         }
 
         // QP coupling between temporal layers. The HRD buffer of an enhancement
@@ -1416,7 +1422,7 @@ impl H264RateController {
         let temporal_layer = self.layer(temporal_id);
         if temporal_layer.is_buffer_full() {
             // The current frame QP is the QP used for the dropped frame.
-            let lower_bound = min_cpp(temporal_layer.curr_frame_qp() + 2, K_QP_MAX);
+            let lower_bound = min_cpp(temporal_layer.curr_frame_qp().wrapping_add(2), K_QP_MAX);
             min_qp = clamp_cpp(min_qp, lower_bound, K_QP_MAX);
         }
 
@@ -1433,9 +1439,11 @@ impl H264RateController {
         {
             let delta_ts_overshooting_frame = frame_timestamp - self.last_ts_overshooting_frame;
             let delta_ms = delta_ts_overshooting_frame.in_millis();
+            // The square wraps instead of panicking when the overshoot lasts
+            // for a very long time.
             let delta_qp = max_cpp(
                 delta_ms / K_QP_STEP_DURATION,
-                delta_ms * delta_ms / (K_QP_STEP_DURATION * K_QP_STEP_DURATION),
+                delta_ms.wrapping_mul(delta_ms) / (K_QP_STEP_DURATION * K_QP_STEP_DURATION),
             ) as u32;
             max_qp = max_qp.wrapping_add(delta_qp);
             min_qp = min_qp.wrapping_add(delta_qp);
@@ -1525,5 +1533,26 @@ fn max_qp_to_fps(max_qp: i32) -> f32 {
         K_FPS2_QP_TRADEOFFS[0].0
     } else {
         K_FPS2_QP_TRADEOFFS[K_FPS2_QP_TRADEOFFS.len() - 1].0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn milliseconds_from_f32_multiplies_in_single_precision() {
+        // 0.7f32 is slightly below 0.7, and 0.7 * 1000 rounds to exactly 700 in
+        // single precision, as base::Milliseconds(float) does in C++. Double
+        // precision would give 699 microseconds.
+        assert_eq!(milliseconds_from_f32(0.7), TimeDelta::from_micros(700));
+        assert_eq!(milliseconds_from_f32(2.5), TimeDelta::from_micros(2_500));
+    }
+
+    #[test]
+    fn max_qp_to_fps_returns_segment_constant() {
+        // The segment (15, 40) to (30, 37) gives the frame rate of its end.
+        assert_eq!(max_qp_to_fps(40), 30.0);
+        assert_eq!(max_qp_to_fps(60), 0.0);
     }
 }

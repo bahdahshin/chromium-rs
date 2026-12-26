@@ -294,5 +294,19 @@ mod tests {
         let c = a.clone();
         assert!(c == b);
         assert!(!(c < b || b < c));
+
+        // Parameters that differ in one field are not equal, so that the cache
+        // does not share a translator between them.
+        let mut other_resources = Resources::init();
+        other_resources.max_draw_buffers = 2;
+        let d = ShaderTranslatorInitParams::new(
+            GL_VERTEX_SHADER,
+            ShShaderSpec::Gles2,
+            other_resources,
+            ShShaderOutput(0),
+            driver_bug_workarounds,
+        );
+        assert_ne!(a, d);
+        assert!(a < d || d < a);
     }
 }

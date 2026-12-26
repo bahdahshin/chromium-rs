@@ -26,8 +26,9 @@ fn in_milliseconds_f(delta: TimeDelta) -> f64 {
 /// encoded frame.
 ///
 /// The encoding loop calls the methods in this order: `shrink` (optional),
-/// then `add_frame_bytes` for each frame.
-#[derive(Clone, Debug)]
+/// then `add_frame_bytes` for each frame. Like the C++ class, it cannot be
+/// copied.
+#[derive(Debug)]
 pub struct HRDBuffer {
     /// Number of bytes in the buffer after the last encoded frame has been
     /// added.

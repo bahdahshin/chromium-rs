@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.h	79	(file)	GattCharacteristic, Permission, Property, LocalCharacteristicReadResult, GattService, GattServiceFactory, DefaultGattServiceFactory, AdapterRemote and GattServiceRemote, uuid_key
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.h	79	BleV2GattServer::GetWeakPtr	missing needs the object owned by an Rc, because a WeakPtr is given only to the Mojo observer, and this port calls the observer directly; not ported in this pass
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	(file)	the types above, the functions of the anonymous namespace, and gatt_error_code_to_string; LOG and VLOG are not ported
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	ConvertPermission	convert_permission
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	ConvertProperty	convert_property
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	GattErrorCodeToString	gatt_error_code_to_string
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::GattService::Factory::Create	DefaultGattServiceFactory::create
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::BleV2GattServer	BleV2GattServer::new
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::CreateCharacteristic	BleV2GattServer::create_characteristic
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::UpdateCharacteristic	BleV2GattServer::update_characteristic
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::NotifyCharacteristicChanged	BleV2GattServer::notify_characteristic_changed
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::Stop	BleV2GattServer::stop
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::RegisterGattServices	BleV2GattServer::register_gatt_services
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::DoRegisterGattService	BleV2GattServer::do_register_gatt_service
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::OnRegisterGattService	BleV2GattServer::on_register_gatt_service
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::OnLocalCharacteristicRead	BleV2GattServer::on_local_characteristic_read
+chrome/services/sharing/nearby/platform/ble_v2_gatt_server.cc	298	BleV2GattServer::OnGattServiceDisconnected	BleV2GattServer::on_gatt_service_disconnected
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.h	24	(file)	BluetoothServerSocket struct, AcceptConnectionResult, ServerSocketRemote trait
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.cc	42	(file)	BluetoothServerSocket struct
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.cc	42	BluetoothServerSocket::BluetoothServerSocket	BluetoothServerSocket::new
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.cc	42	BluetoothServerSocket::~BluetoothServerSocket	builtin Drop
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.cc	42	BluetoothServerSocket::Accept	BluetoothServerSocket::accept
+chrome/services/sharing/nearby/platform/bluetooth_server_socket.cc	42	BluetoothServerSocket::Close	BluetoothServerSocket::close
+chrome/services/sharing/nearby/platform/log_message.h	18	(file)	log_message::Severity and LogSeverity; the message is a LogMessage struct
+chrome/services/sharing/nearby/platform/log_message.cc	42	(file)	thread_local MIN_LOG_SEVERITY in log_message
+chrome/services/sharing/nearby/platform/log_message.cc	42	ConvertSeverity	convert_severity
+chrome/services/sharing/nearby/platform/log_message.cc	42	LogMessage::LogMessage	LogMessage::new
+chrome/services/sharing/nearby/platform/log_message.cc	42	LogMessage::Print	LogMessage::print
+chrome/services/sharing/nearby/platform/log_message.cc	42	LogMessage::Stream	LogMessage::stream
+chrome/services/sharing/nearby/platform/log_message.cc	42	LogMessage::SetMinLogSeverity	set_min_log_severity
+chrome/services/sharing/nearby/platform/log_message.cc	42	LogMessage::ShouldCreateLogMessage	should_create_log_message
+chrome/services/sharing/nearby/platform/output_file.h	21	(file)	OutputFile struct and the FileIo trait
+chrome/services/sharing/nearby/platform/output_file.cc	33	(file)	FileIo trait (base::File calls)
+chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::OutputFile	OutputFile::new
+chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::Write	OutputFile::write
+chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::SetLastModifiedTime	OutputFile::set_last_modified_time
+chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::Flush	OutputFile::flush
+chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::Close	OutputFile::close
+chrome/services/sharing/nearby/platform/recursive_mutex.h	25	(file)	RecursiveMutex struct
+chrome/services/sharing/nearby/platform/recursive_mutex.h	25	RecursiveMutex::GUARDED_BY	Bookkeeping
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	(file)	RecursiveMutex::lock and unlock use debug_assert
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	RecursiveMutex::~RecursiveMutex	builtin Drop
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	EXCLUSIVE_LOCK_FUNCTION	RecursiveMutex::lock
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	UNLOCK_FUNCTION	RecursiveMutex::unlock
+chrome/services/sharing/nearby/platform/submittable_executor.h	29	(file)	SubmittableExecutor struct, Runnable and TaskRunner trait
+chrome/services/sharing/nearby/platform/submittable_executor.h	29	SubmittableExecutor::GUARDED_BY	State
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	(file)	Shared (lock_ and the completion signal)
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::SubmittableExecutor	SubmittableExecutor::new
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::~SubmittableExecutor	builtin Drop
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::Shutdown	SubmittableExecutor::shutdown
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::DoSubmit	SubmittableExecutor::do_submit
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::Execute	SubmittableExecutor::execute
+chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::RunTask	run_task
+chrome/services/sharing/nearby/platform/wifi_direct_socket.h	82	(file)	SocketException, StreamSocket, SocketInputStream, SocketOutputStream and WifiDirectSocket
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	(file)	READ_RESULT_METRIC_NAME and WRITE_RESULT_METRIC_NAME; kSocketTrafficAnnotiation is not passed, since the StreamSocket trait has no annotation argument
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketInputStream::SocketInputStream	SocketInputStream::new
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketInputStream::Read	SocketInputStream::read
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketInputStream::Close	SocketInputStream::close
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketInputStream::ReadFromSocket	SocketInputStream::read_from_socket
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketInputStream::OnRead	on_read
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::SocketOutputStream	SocketOutputStream::new
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::Write	SocketOutputStream::write
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::Flush	SocketOutputStream::flush
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::Close	SocketOutputStream::close
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::WriteToSocket	SocketOutputStream::write_to_socket
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	SocketOutputStream::OnWrite	SocketOutputStream::write_to_socket (the OnWrite part, run in the loop)
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::WifiDirectSocket	WifiDirectSocket::new
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::WifiDirectSocket	WifiDirectSocket::with_handle
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::~WifiDirectSocket	builtin Drop
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::GetInputStream	WifiDirectSocket::get_input_stream
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::GetOutputStream	WifiDirectSocket::get_output_stream
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::Close	WifiDirectSocket::close
+chrome/services/sharing/nearby/platform/wifi_direct_socket.cc	231	WifiDirectSocket::CloseSocket	WifiDirectSocket::close_socket
+chrome/services/sharing/nearby/platform/wifi_lan_socket.h	48	(file)	WifiLanSocket struct, ConnectedSocketParameters, TcpConnectedSocketRemote trait
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	(file)	WifiLanSocket struct
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::ConnectedSocketParameters::ConnectedSocketParameters	builtin struct literal of ConnectedSocketParameters
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::WifiLanSocket	WifiLanSocket::new
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::~WifiLanSocket	builtin Drop
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::GetInputStream	WifiLanSocket::get_input_stream
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::GetOutputStream	WifiLanSocket::get_output_stream
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::Close	WifiLanSocket::close
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::IsClosed	WifiLanSocket::is_closed
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::OnTcpConnectedSocketDisconnected	WifiLanSocket::on_tcp_connected_socket_disconnected
+chrome/services/sharing/nearby/platform/wifi_lan_socket.cc	69	WifiLanSocket::CloseTcpSocketIfNecessary	WifiLanSocket::close_tcp_socket_if_necessary
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.h	70	(file)	WifiLanServerSocket struct, ServerSocketParameters, AcceptResult, TcpServerSocketRemote and FirewallHoleRemote traits
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	(file)	WifiLanServerSocket struct, NET_OK
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::ServerSocketParameters::ServerSocketParameters	builtin struct literal of ServerSocketParameters
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::WifiLanServerSocket	WifiLanServerSocket::new
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::~WifiLanServerSocket	builtin Drop
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::GetIPAddress	WifiLanServerSocket::get_ip_address
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::GetPort	WifiLanServerSocket::get_port
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::Accept	WifiLanServerSocket::accept
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::DoAccept	WifiLanServerSocket::accept (first part, run in line)
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::OnAccepted	WifiLanServerSocket::accept (second part, run in line)
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::Close	WifiLanServerSocket::close
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::DoClose	WifiLanServerSocket::do_close
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::IsClosed	WifiLanServerSocket::is_closed
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::FinishAcceptAttempt	missing no pending Accept() calls exist in this port: Accept() returns before Close() can run, so there is no waitable event to signal
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::OnTcpServerSocketDisconnected	WifiLanServerSocket::on_tcp_server_socket_disconnected
+chrome/services/sharing/nearby/platform/wifi_lan_server_socket.cc	174	WifiLanServerSocket::OnFirewallHoleDisconnected	WifiLanServerSocket::on_firewall_hole_disconnected
+chrome/services/speech/speech_timestamp_estimator.h	52	(file)	SpeechTimestampEstimator struct, its newtypes SpeechTimestamp, MediaTimestamp and PlaybackDuration, and PlaybackChunk
+chrome/services/speech/speech_timestamp_estimator.cc	170	(file)	SpeechTimestampEstimator and PlaybackChunk structs
+chrome/services/speech/speech_timestamp_estimator.cc	170	CalculateDuration	calculate_duration
+chrome/services/speech/speech_timestamp_estimator.cc	170	IncreaseTimestamp	increase_timestamp
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PlaybackChunk::PlaybackChunk	PlaybackChunk::new
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PlaybackChunk::TrimStart	PlaybackChunk::trim_start
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PlaybackChunk::AddDuration	PlaybackChunk::add_duration
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PlaybackChunk::MediaEnd	PlaybackChunk::media_end
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PlaybackChunk::SpeechEnd	PlaybackChunk::speech_end
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::AddPlaybackStart	SpeechTimestampEstimator::add_playback_start
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::AppendDuration	SpeechTimestampEstimator::append_duration
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::OnSilentMediaDropped	SpeechTimestampEstimator::on_silent_media_dropped
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::AdjustLastMediaTimestampForSilence	SpeechTimestampEstimator::adjust_last_media_timestamp_for_silence
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PopFrontUntil	SpeechTimestampEstimator::pop_front_until
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::TakeFrontUntil	SpeechTimestampEstimator::take_front_until
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::TakeTimestampsInRange	SpeechTimestampEstimator::take_timestamps_in_range
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::PeekTimestampsInRange	SpeechTimestampEstimator::peek_timestamps_in_range
+chrome/services/speech/speech_timestamp_estimator.cc	170	SpeechTimestampEstimator::ConvertToMediaRanges	convert_to_media_ranges
+chrome/installer/launcher_support/chrome_launcher_support.h	16	(file)	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	(file)	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetClientStateRegKey	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetClientsRegKey	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetValueFromRegistry	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetSetupExeFromRegistry	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetSetupExeForInstallationLevel	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	FindExeRelativeToSetupExe	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetChromePathForInstallationLevel	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetAnyChromePath	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/installer/launcher_support/chrome_launcher_support.cc	126	GetChromeVersionForInstallationLevel	missing the file includes windows.h without a condition and reads the Windows registry; the Linux and ChromeOS build does not exclude it, and it is not ported in this pass
+chrome/utility/image_writer/error_message_strings.h	19	(file)	INVALID_DEVICE and the other error constants (the header's declarations)
+chrome/utility/image_writer/error_message_strings.cc	17	(file)	INVALID_DEVICE, OPEN_DEVICE, OPEN_IMAGE, OPERATION_ALREADY_IN_PROGRESS, READ_DEVICE, READ_IMAGE, WRITE_IMAGE, VERIFICATION_FAILED; kUnmountVolumes is macOS only and not ported

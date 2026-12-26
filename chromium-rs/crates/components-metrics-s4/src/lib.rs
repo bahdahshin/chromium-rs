@@ -1,0 +1,165 @@
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! Rust port of the files of `components/metrics` and
+//! `components/trusted_vault` in this slice.
+//!
+//! ## State
+//!
+//! This crate has not been accepted, because 15 C++ tests of the recovery key
+//! store certificates are not ported.
+//!
+//! ## C++ files covered
+//!
+//! - `components/metrics/machine_id_provider.h`: [`machine_id_provider`].
+//! - `components/metrics/cloned_install_detector.{h,cc}`:
+//!   [`cloned_install_detector`].
+//! - `components/metrics/content/extensions_helper.h`:
+//!   [`extensions_helper`].
+//! - `components/metrics/early_safe_metrics_provider.h`:
+//!   [`early_safe_metrics_provider`].
+//! - `components/metrics/mapping/metrics_mapping_features.{h,cc}`:
+//!   [`mapping::metrics_mapping_features`].
+//! - `components/metrics/metrics_upload_scheduler.{h,cc}`:
+//!   [`metrics_upload_scheduler`].
+//! - `components/metrics/structured/histogram_util.{h,cc}`:
+//!   [`structured::histogram_util`].
+//! - `components/metrics/structured/lib/resource_info.{h,cc}`:
+//!   [`structured::lib::resource_info`].
+//! - `components/metrics/structured/lib/event_buffer.h`:
+//!   [`structured::lib::event_buffer`].
+//! - `components/metrics/structured/storage_manager.{h,cc}`:
+//!   [`structured::storage_manager`].
+//! - `components/metrics/structured/structured_metrics_scheduler.{h,cc}`:
+//!   [`structured::structured_metrics_scheduler`].
+//! - `components/trusted_vault/local_recovery_factor.h`:
+//!   [`local_recovery_factor`].
+//! - `components/trusted_vault/recovery_key_store_certificate.{h,cc}`:
+//!   [`recovery_key_store_certificate`].
+//! - `components/trusted_vault/recovery_key_store_connection.h`:
+//!   [`recovery_key_store_connection`].
+//!
+//! The C++ `components/signin/public/identity_manager/account_info.h` is
+//! partly ported, in [`core_account_info`], for the `CoreAccountInfo` data
+//! only. `components/trusted_vault/trusted_vault_histograms.h` is partly
+//! ported, in [`trusted_vault_histograms`], for the one enum that
+//! `LocalRecoveryFactor` uses.
+//!
+//! ## Not ported
+//!
+//! - `ParseSerialNumberForTesting` of `MachineIdProvider` is for Windows only.
+//! - `kICloudKeychain` of `LocalRecoveryFactorType` is only on macOS.
+//! - `MetricsUploadScheduler::RestartWithUnsentLogsInterval` is missing. It
+//!   needs `MetricsScheduler::SetInterval`, which is private in
+//!   `components-metrics-s2`.
+//! - `StructuredMetricsScheduler::LogMetricsInitSequence` is missing. The
+//!   override needs a hook in `MetricsRotationScheduler`, whose gate in
+//!   `components-metrics-s2` always records `UMA.InitSequence`.
+//! - `RecoveryKeyStoreConnectionImpl` is in
+//!   `components/trusted_vault/recovery_key_store_connection_impl.cc`, which is
+//!   in no slice. Only the interface [`recovery_key_store_connection`] is here.
+//! - The `EventStorage` base of `metrics::structured::StorageManager` is not
+//!   ported. The base is in `components-metrics-s3`. This slice has only the
+//!   delegate part of `StorageManager`.
+//! - `CHECK_IS_TEST()` is not ported. Rust has no test-build check to make.
+//! - `base::HashMetricName` is not in `chromium-base`. The caller gives it
+//!   as a `MetricNameHasher` from `components-metrics-s3`.
+//!
+//! ## Tests not ported
+//!
+//! The C++ test files are `components/metrics/cloned_install_detector_unittest.cc`,
+//! `components/trusted_vault/recovery_key_store_certificate_unittest.cc` and
+//! `components/trusted_vault/recovery_key_store_connection_unittest.cc`.
+//!
+//! The following tests of `recovery_key_store_connection_unittest.cc` are not
+//! ported: `RecoveryKeyStoreConnectionImplTest` (the two-line names at lines
+//! 158 and 197, `ShouldListVaults`, `ShouldHandleErrorsDuringListVaults`, the
+//! two-line names at lines 301 and 321, and `ShouldFetchAndParseCertificates`).
+//! They run `RecoveryKeyStoreConnectionImpl`, which is in
+//! `components/trusted_vault/recovery_key_store_connection_impl.cc`. That file
+//! is in no slice, and this slice has only the interface.
+//!
+//! The following tests of `recovery_key_store_certificate_unittest.cc` are not
+//! ported. They check real certificate chains and signatures through
+//! BoringSSL's path builder and signature check, which the crate takes as the
+//! [`CertificatePlatform`] trait. No crate in the tree implements that trait,
+//! so the expected results cannot be produced here:
+//! `Internals_VerifySignatureChainSuccess`,
+//! `Internals_VerifySignatureChainSkipsNotB64Intermediates`,
+//! `Internals_VerifySignatureChainExpired`,
+//! `Internals_VerifySignatureChainNotYetValid`,
+//! `Internals_VerifySignature`, `Internals_VerifySignatureNotValid`,
+//! `Internals_VerifySignatureNotBase64`,
+//! `Internals_ExtractEndpointPKs`, `Internals_ExtractEndpointIgnoresBadCerts`,
+//! `Internals_ExtractEndpointIgnoresBadBase64`, `ParseSuccess`,
+//! `Parse_BadCertXml`, `Parse_BadSigXml`, `Parse_BadChain` and
+//! `Parse_BadSignature`.
+//!
+//! `Internals_VerifySignatureChainCertificateNotB64` is ported with a platform
+//! that accepts nothing. Its result is decided by the base64 check before any
+//! certificate is parsed.
+//!
+//! `Internals_VerifySignatureNotBase64` is ported only for its last step: the
+//! base64 check of the signature. The C++ test first asserts that the chain of
+//! the certificate is valid, which needs the platform, so that assertion is not
+//! made here. The test is named in the list of tests not ported above and is
+//! not counted as ported.
+//!
+//! ## Differences from the C++
+//!
+//! - Histograms are recorded into a [`Histograms`] that the caller passes.
+//!   The UMA macros record into global state in C++. The bucket layout of each
+//!   macro is not modeled, only the histogram name and the sample.
+//! - `ClonedInstallDetector::new` takes the task queue, the histograms, a
+//!   clock, a metric name hasher and the default machine id provider. The C++
+//!   code uses the global time, `base::HashMetricName` and a `MachineIdProvider`
+//!   built on each call.
+//! - The machine id lookup runs on the task queue given to the detector, not
+//!   on a thread pool. The reply runs later on the same queue. A reply does
+//!   nothing when the detector has been dropped, as the C++ `WeakPtr` does.
+//! - The test override of the machine id provider is per thread.
+//! - The libxml reader is the trait [`XmlReader`]. The parse functions take
+//!   an [`XmlParser`] that loads the document. The tests use a small reader
+//!   that handles elements, empty elements and text. It is not an XML parser.
+//! - BoringSSL's X.509 parser, trust store, path builder and signature verifier
+//!   are the trait [`CertificatePlatform`]. `ConstructTrustedCertStore` is
+//!   ported on top of it: it adds the root certificate of `root_ca.rs` as the
+//!   only trust anchor, and panics if that root does not parse, as the C++
+//!   `CHECK` does. The time encoding `EncodeTimeAsGeneralizedTime` is done by
+//!   the implementation of `build_path`.
+//! - `ExtractEndpointPublicKeys` skips an endpoint whose public key is
+//!   empty, so there is no first byte to remove.
+//! - `RecoveryKeyStoreCertificate` is generic over the `SecureBoxCrypto`
+//!   of `components-trusted-vault-s2`, as `SecureBoxPublicKey` is.
+//! - `StorageManager` keeps its delegate as a `Weak`. The C++ keeps a raw
+//!   pointer, and the delegate's `on_flushed` takes `&self`.
+//! - `EventBuffer` is a trait. Its C++ base constructor only stores the
+//!   [`ResourceInfo`], so each implementation keeps it.
+//! - `ResourceInfo` adds with wrapping arithmetic, as the C++ unsigned
+//!   arithmetic wraps.
+//! - `BackOffUploadInterval` computes the doubled interval in floating point
+//!   and converts it with a saturating cast, as `static_cast<int64_t>` does for
+//!   values in range.
+//! - Feature names drop the `k` prefix, as in the other ported crates:
+//!   `kWebiumMetricsMapping` is `WebiumMetricsMapping`.
+
+pub mod cloned_install_detector;
+pub mod core_account_info;
+pub mod early_safe_metrics_provider;
+pub mod extensions_helper;
+pub mod local_recovery_factor;
+pub mod machine_id_provider;
+pub mod mapping;
+pub mod metrics_upload_scheduler;
+pub mod recovery_key_store_certificate;
+pub mod recovery_key_store_connection;
+mod root_ca;
+pub mod structured;
+#[cfg(test)]
+mod test_certs;
+pub mod trusted_vault_histograms;
+
+pub use chromium_base::metrics::Histograms;
+pub use recovery_key_store_certificate::{CertificatePlatform, XmlParser, XmlReader};
+pub use structured::lib::resource_info::ResourceInfo;

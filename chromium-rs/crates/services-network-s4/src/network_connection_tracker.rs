@@ -46,6 +46,19 @@ pub trait SequencedTaskRunner: Send + Sync {
 /// `NetworkConnectionTracker::ConnectionTypeCallback`.
 pub type ConnectionTypeCallback = Box<dyn FnOnce(ConnectionType) + Send>;
 
+/// `NetworkConnectionTrackerGetter`: returns the tracker, or `None` if there is
+/// none. The C++ returns a pointer to a tracker that another owner keeps. In
+/// Rust the getter returns the thread-safe part of the tracker, which has the
+/// same calls for the connection type and the observers.
+pub type NetworkConnectionTrackerGetter =
+    Arc<dyn Fn() -> Option<Arc<NetworkConnectionTrackerState>> + Send + Sync>;
+
+/// `NetworkConnectionTrackerAsyncGetter`: gives the tracker to the callback,
+/// once it is available. As with [`NetworkConnectionTrackerGetter`], the
+/// callback gets the thread-safe part of the tracker.
+pub type NetworkConnectionTrackerAsyncGetter =
+    Arc<dyn Fn(Box<dyn FnOnce(Option<Arc<NetworkConnectionTrackerState>>) + Send>) + Send + Sync>;
+
 /// `NetworkConnectionTracker::BindingCallback`: binds the
 /// `NetworkChangeManager` that the tracker should use.
 pub type BindingCallback = Rc<dyn Fn(PendingReceiver<dyn NetworkChangeManager>)>;
@@ -167,8 +180,9 @@ impl ObserverList {
         self.lock().is_empty()
     }
 
-    /// `Notify(&NetworkConnectionObserver::OnConnectionChanged, type)`. The
-    /// observers on the current sequence are called now. Others get a task.
+    /// `Notify(&NetworkConnectionObserver::OnConnectionChanged, type)`. Every
+    /// observer gets a task on its own runner, even one on the current
+    /// sequence: `ObserverListThreadSafe` never notifies synchronously.
     fn notify(self: &Arc<Self>, connection_type: ConnectionType) {
         let snapshot: Vec<(
             Arc<dyn NetworkConnectionObserver>,
@@ -179,10 +193,6 @@ impl ObserverList {
             .map(|entry| (Arc::clone(&entry.observer), Arc::clone(&entry.runner)))
             .collect();
         for (observer, runner) in snapshot {
-            if runner.runs_tasks_in_current_sequence() {
-                observer.on_connection_changed(connection_type);
-                continue;
-            }
             let list = Arc::clone(self);
             runner.post_task(Box::new(move || {
                 if list.is_registered(&observer) {
@@ -826,6 +836,23 @@ mod tests {
         pump(&env.queue, &env.runner);
         assert_eq!(observer.connection_type(), ConnectionType::Cellular3G);
         assert_eq!(observer.count(), 1);
+    }
+
+    #[test]
+    fn observer_is_not_notified_synchronously() {
+        // ObserverListThreadSafe posts every notification, also to the current
+        // sequence, so the observer has not run until the task is pumped.
+        let mut env = Env::new(ConnectionType::Unknown);
+        env.initialize();
+        let observer = ObserverHandle::new(&env);
+
+        env.simulate_change(ConnectionType::Cellular3G);
+        assert_eq!(observer.count(), 0);
+        assert_eq!(observer.connection_type(), ConnectionType::Unknown);
+
+        pump(&env.queue, &env.runner);
+        assert_eq!(observer.count(), 1);
+        assert_eq!(observer.connection_type(), ConnectionType::Cellular3G);
     }
 
     #[test]

@@ -18,14 +18,13 @@
 //! - `components/password_manager/core/browser/leak_detection/encryption_utils`:
 //!   [`encryption_utils`], with the commutative cipher taken as a trait.
 //! - `components/password_manager/services/csv_password/csv_password_parser_impl`:
-//!   [`csv_password_parser_impl`]. The `StructTraits` of the Mojo type are
-//!   [`csv_password_parser_impl::csv_password_to_mojom`].
+//!   [`csv_password_parser_impl`]. The getters of the `StructTraits` of the Mojo
+//!   type are [`csv_password_parser_impl::csv_password_to_mojom`].
 //! - `components/sync/nigori/nigori_storage_impl`: [`nigori_storage_impl`].
 //! - `components/sync/nigori/keystore_keys_cryptographer`: [`keystore_keys_cryptographer`].
 //! - `components/sync/nigori/required_passphrase_verifier_impl`:
 //!   [`required_passphrase_verifier_impl`].
-//! - `components/sync/protocol/collaboration_metadata`: [`collaboration_metadata`],
-//!   without `EstimateMemoryUsage`.
+//! - `components/sync/protocol/collaboration_metadata`: [`collaboration_metadata`].
 //! - `components/sync/service/get_all_nodes_request_barrier`: [`get_all_nodes_request_barrier`].
 //! - `components/sync/service/get_types_with_unsynced_data_request_barrier`:
 //!   [`get_types_with_unsynced_data_request_barrier`].
@@ -40,24 +39,28 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the memory estimate of the
-//! collaboration metadata is missing, and the CSV parser is never freed once
-//! it has a receiver.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
-//! - `CollaborationMetadata::EstimateMemoryUsage`: the C++ value is the capacity
-//!   of the strings inside `GaiaId` and `CollaborationId`. Those types show only
-//!   their text, so the value cannot be computed here. A capacity accessor in
-//!   `google-apis-gaia-s1` and `components-sync-s4` would make it possible.
+//! Every function of the covered files is ported. Not in the covered files,
+//! and not ported: the reading side of the Mojo traits in
+//! `components/password_manager/services/csv_password/public/mojom/csv_password_parser_mojom_traits.{h,cc}`,
+//! that is `StructTraits::Read` and `EnumTraits::FromMojom`.
 //!
 //! ## Tests not ported
 //!
 //! - `encryption_utils_unittest.cc`: `EncryptAndDecrypt`,
 //!   `EncryptAndDecryptWithPredefinedKey`, `CipherIsCommutative` and
-//!   `CreateNewKey`. They check the results of the elliptic-curve library,
-//!   which is taken as the trait `CommutativeCipherLibrary`, and no such
-//!   library is in the tree.
+//!   `CreateNewKey`. Each compares the output of the elliptic-curve library
+//!   (hash to the P-256 curve and scalar multiplication) with a value that
+//!   the library gives, or with a value that the library's own keys produce.
+//!   This crate takes that library as the trait `CommutativeCipherLibrary`,
+//!   and no implementation of P-256 with hash to curve is in the tree. The
+//!   only logic of this crate in these tests is the choice of key and of
+//!   curve in the `cipher_*` wrappers. Porting them needs such a library in
+//!   some crate, and an implementation must not be written here.
 //!
 //! The other tests are ported, in the modules of the files they test. Their
 //! expected values are the C++ ones.
@@ -66,10 +69,10 @@
 //!
 //! - The feature functions read the `FeatureList` of the current thread. See
 //!   [`remote_actor_features`].
-//! - `CsvPasswordParserImpl` holds its receiver, and the receiver holds the
-//!   parser as its target. The parser is therefore not freed while the pipe
-//!   exists, and the pipe is not closed when the parser is dropped. The C++
-//!   object closes its pipe when it is destroyed.
+//! - `CsvPasswordParserImpl` holds its receiver. The receiver's target is a
+//!   small [`csv_password_parser_impl`] `ParserTarget` that holds a `Weak`
+//!   pointer to the parser, so there is no reference cycle. Dropping the
+//!   parser closes the pipe, as the C++ destructor does.
 //! - `PasswordReuseDetectorConsumer` is generic over the type of
 //!   `MatchingReusedCredential`, which no crate has in Rust yet.
 //! - The hashes and the scrypt KDF of `encryption_utils` take the
@@ -81,8 +84,11 @@
 //!   this crate cannot make, since the only constructor of `NigoriPassKey` is
 //!   `for_testing`. The factory is therefore the caller's choice. Methods that
 //!   copy a key bag take the factory, as `Clone()` in C++ copies keys.
-//!   `FromKeystoreKeys` panics where the C++ `CHECK`s, and so does the
-//!   passphrase check of the verifier when a key cannot be derived.
+//!   `FromKeystoreKeys` panics where the C++ `CHECK` fails. That `CHECK`
+//!   passes `base::NotFatalUntil::M162`, which makes a failure non-fatal in
+//!   earlier milestones; the port panics in every build. The passphrase check
+//!   of the verifier panics when a key cannot be derived, as its C++ `CHECK`
+//!   does.
 //! - `NigoriStorageImpl` writes its file through a temporary file with a name
 //!   unique to the process, then renames it. The C++ `ImportantFileWriter`
 //!   also takes a histogram suffix, which is not ported. The C++ logs of
@@ -98,6 +104,11 @@
 //!   pointer that may be null.
 //! - `PrintTo` is `CollaborationMetadata::print_to`, which returns the text.
 //! - `AsWeakPtr` returns a `std::rc::Weak`, in place of `base::WeakPtr`.
+//! - `CollaborationMetadata::estimate_memory_usage` counts the capacity of the
+//!   three strings, as the C++ `EstimateMemoryUsage` of `std::string` does, but
+//!   Rust has no small-string optimisation. A string with no capacity counts 0,
+//!   and any other string counts its capacity plus 1. The C++ counts 0 for a
+//!   string kept inside the object, which Rust cannot tell apart.
 
 pub mod collaboration_metadata;
 pub mod csv_password_parser_impl;

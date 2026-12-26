@@ -1,0 +1,27 @@
+[package]
+name = "chromeos-ash-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/boca/babelorca"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s2 = { path = "../ash-constants-s2" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

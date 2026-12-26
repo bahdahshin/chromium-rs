@@ -95,12 +95,12 @@ gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::Res
 gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::PauseTransformFeedback	pause_transform_feedback
 gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::PauseQueries	pause_queries
 gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::ResumeQueries	resume_queries
-gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::GetContextState	missing needs the previous restorer's context state, which gl::GLStateRestorer cannot give back; see the crate documentation
+gpu/command_buffer/service/gl_state_restorer_impl.cc	70	GLStateRestorerImpl::GetContextState	context_state
 gpu/command_buffer/service/gl_context_virtual.h	50	(file)	GlContextVirtual
 gpu/command_buffer/service/gl_context_virtual.cc	90	(file)	GlContextVirtual
 gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::GLContextVirtual	GlContextVirtual::create
 gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::InitializeImpl	initialize_impl
-gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::Destroy	missing OnReleaseVirtuallyCurrent(this) needs the virtual context, which the platform part cannot reach; the shared context keeps its address; see the crate documentation
+gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::Destroy	on_drop
 gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::MakeCurrentImpl	make_current_impl
 gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::ReleaseCurrent	release_current
 gpu/command_buffer/service/gl_context_virtual.cc	90	GLContextVirtual::IsCurrent	is_current

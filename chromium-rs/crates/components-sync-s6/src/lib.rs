@@ -1,0 +1,106 @@
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! Rust port of files from Chromium's `components/sync/nigori` and
+//! `components/sync/service`, and of some `remoting` Linux and signaling files.
+//!
+//! ## State
+//!
+//! This crate has not been accepted, because nine C++ tests of the Jingle data
+//! structures are not ported, because they need the XML converter of another
+//! slice.
+//!
+//! ## C++ files covered
+//!
+//! - `components/sync/nigori/nigori_state.h` and `.cc`, ported to
+//!   [`nigori::nigori_state`]
+//! - `remoting/signaling/ftl_client_uuid_device_id_provider.h` and `.cc`,
+//!   ported to [`signaling::ftl_client_uuid_device_id_provider`]
+//! - `remoting/signaling/jingle_data_structures.h` and `.cc`, ported to
+//!   [`signaling::jingle_data_structures`]: the data structures, the action
+//!   names and the defaults. The XML and proto conversions are not in this
+//!   crate, see "Not ported".
+//! - `remoting/host/linux/x11_character_injector.h` and `.cc`, ported to
+//!   [`linux::x11_character_injector`]
+//!
+//! ## Not ported
+//!
+//! - `components/sync/nigori/pending_local_nigori_commit.h` and `.cc`: not
+//!   ported in this pass.
+//! - `components/sync/service/sync_service.h` and `.cc`: not ported in this
+//!   pass. The header declares the `SyncService` interface, a central class
+//!   whose methods use types from other headers that have no Rust version yet
+//!   (`SyncUserSettings`, `CoreAccountInfo`, `SyncCycleSnapshot`,
+//!   `TypeStatusMapForDebugging` and others). The Android-only
+//!   `GetJavaObject` is not ported either.
+//! - `components/sync/nigori/nigori_state.cc`: the `DCHECK` and `NOTREACHED`
+//!   of the C++ are not logged.
+//! - The XML and proto conversions of the Jingle messages:
+//!   `JingleMessageFromXml`, `JingleMessageToXml`, `JingleMessageReplyToXml`,
+//!   `AttachmentFromXml`, `AttachmentToXml`, `JingleMessageToProto` and
+//!   `JingleMessageReplyToProto`, from `jingle_message_xml_converter.h`,
+//!   `jingle_message_xml_converter.cc` and `jingle_message_proto_converter.h`.
+//!   No crate has a Rust version of them. The caller supplies them as the
+//!   trait [`signaling::jingle_data_structures::JingleMessageConverter`].
+//! - `remoting/signaling/content_description.h`: no Rust version. Only its
+//!   `Clone()` is used, as the trait
+//!   [`signaling::jingle_data_structures::ContentDescription`].
+//! - `webrtc::Candidate`: no Rust version. `NamedCandidate` takes it as a type
+//!   parameter.
+//!
+//! ## Tests not ported
+//!
+//! - `remoting/signaling/jingle_data_structures_unittest.cc`: 9 of its 13 tests
+//!   are not ported: `SessionInitiateWebrtc`, `SessionAcceptWebrtc`,
+//!   `SessionTerminate`, `SessionInfo`, `MessageId`, `JingleMessageReplyTest.ToXml`,
+//!   `RemotingErrorCode`, `Attachment` and `AttachmentsMessage`. Each one parses
+//!   or writes XML with the XML converter named in "Not ported" (for example
+//!   `JingleMessageFromXml` or `JingleMessageToXml`), and that converter has no
+//!   Rust version. The other four are ported in
+//!   `signaling::jingle_data_structures::tests`: `ActionHelpers`,
+//!   `CopyAndAssign`, `JingleAuthenticationTest.IsEmpty` and
+//!   `IceTransportInfoTest.NamedCandidate_Constructor`.
+//!
+//! The 12 tests of `components/sync/nigori/nigori_state_unittest.cc` are
+//! ported in `nigori::nigori_state::tests`.
+//!
+//! ## Differences from the C++
+//!
+//! - `NigoriState` keeps the key library `Rc<L>`, so that its constructors
+//!   take it. The C++ default constructor needs no argument.
+//! - A `string` field of the protos is a Rust `String`, and the wire decoder
+//!   rejects bytes that are not UTF-8. The keystore keys and the scrypt salt of
+//!   the local proto hold binary data, so `NigoriState::to_local_proto` returns
+//!   an error for them. See the module documentation of [`nigori::nigori_state`].
+//! - A key derivation method that this version does not know is derived with
+//!   PBKDF2. The C++ reaches `NOTREACHED()`.
+//! - `NigoriState::needs_implicit_passphrase_migration` takes the
+//!   `FeatureList` as an argument. The C++ reads the global feature list.
+//! - The C++ `CHECK` in `IsValidKeyPairState` is a panic in this port, as is
+//!   the `CHECK` in `CreateFromLocalProto`.
+//! - `FtlClientUuidDeviceIdProvider` wraps the provider of `remoting-host-s3`,
+//!   which takes its random source as an argument. This port uses the system
+//!   random source, as the C++ `base::Uuid::GenerateRandomV4()` does.
+//! - `X11CharacterInjector` runs its injection timer as a task of a
+//!   [`chromium_base::task::TaskQueue`], which the caller gives. The keyboard
+//!   interface is [`remoting_host_s7::linux::x11_keyboard::X11Keyboard`].
+//!   Key codes that are not mapped are listed in ascending order, while the C++
+//!   fake keyboard of the test uses an unordered map.
+//! - The C++ `ThreadChecker` is replaced by the type system: the injector is
+//!   not `Send`.
+//! - The X11 character injector's tests run on virtual time from the task
+//!   queue, not on the wall clock.
+//! - The Nigori state tests use `TestLib` in `nigori::nigori_state::tests`, a
+//!   copy of the test library of `components-sync-s5`, which is private to that
+//!   crate. Its X25519 keys are not X25519 values, and its HPKE seals the
+//!   plaintext unchanged. The tests therefore check what this crate does with
+//!   the keys and the HPKE calls, not the secrecy of the encryption.
+//! - `JingleMessage` is generic over the type `C` of `webrtc::Candidate`. The
+//!   C++ class has no type parameter.
+//! - `TestClock` gives the time that the Nigori tests use in place of
+//!   `base::Time::Now()`. The tests only compare times with each other.
+
+pub mod linux;
+pub mod nigori;
+pub mod signaling;

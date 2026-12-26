@@ -1,0 +1,22 @@
+[package]
+name = "components-optimization-guide-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/content/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-update-client-s1 = { path = "../components-update-client-s1" }

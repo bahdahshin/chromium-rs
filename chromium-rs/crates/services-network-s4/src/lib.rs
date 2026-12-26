@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 14 of its 35 files, among them
-//! the network connection tracker, were not compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -66,9 +66,12 @@
 //!   (3 tests, each run with the 8 parameter sets). The pipe has no two-phase
 //!   reads, so the test consumer stages the bytes; see the differences below.
 //! - `services/network/public/cpp/network_connection_tracker_unittest.cc`
-//!   (6 tests). The test uses a fake `NetworkChangeManager` in place of the
-//!   network service, and the mock notifier is the connection type that the
-//!   fake sends.
+//!   (6 tests, all ported under the same names in snake case). The test uses a
+//!   fake `NetworkChangeManager` in place of the network service, and the mock
+//!   notifier is the connection type that the fake sends. The Rust module has
+//!   two more tests, which the C++ does not have: one for a call that waits
+//!   until the type arrives, and one that checks that an observer is not
+//!   called synchronously.
 //!
 //! The tests of the ported files are ported: request_destination_unittest.cc,
 //! timing_allow_origin_parser_unittest.cc, trust_tokens/types_unittest.cc,
@@ -111,7 +114,6 @@
 //! - `ml_model_manager` has the interfaces only. `media::MlModelHandle` is a
 //!   trait, and `MlModelManagerImpl` is a trait that its implementation
 //!   supplies.
-
 //! - `FileOpenerForUpload` lives in an `Rc<RefCell<_>>`, since the reply
 //!   callbacks of the client hold a `Weak` to it, as the C++ holds `WeakPtr`s.
 //!   Borrows end before the client or the final callback runs, since a reply
@@ -141,7 +143,12 @@
 //!   the observers are `Send`, and an observer is called on the runner it was
 //!   added with. A notification to an observer that was removed meanwhile is
 //!   dropped, as `ObserverListThreadSafe` does. The tracker's destructor
-//!   checks that the non-leaky observers are gone.
+//!   checks that the non-leaky observers are gone. The calls that the C++
+//!   tracker has for other threads (`GetConnectionType`, `IsOffline`, and the
+//!   add and remove calls of the observers) are methods of the state, which a
+//!   caller gets from `NetworkConnectionTracker::state`. The getter aliases
+//!   `NetworkConnectionTrackerGetter` and `NetworkConnectionTrackerAsyncGetter`
+//!   give that state, since the Rust tracker is not reference counted.
 //! - The tests of the network connection tracker use a fake
 //!   `NetworkChangeManager` instead of the network service, and pump the
 //!   task queue instead of running a `RunLoop`. The thread-crossing test runs

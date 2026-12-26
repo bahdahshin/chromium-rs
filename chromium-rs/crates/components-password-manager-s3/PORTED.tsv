@@ -108,7 +108,7 @@ components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::Fro
 components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::ForLocalChange	for_local_change
 components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::ToRemoteProto	to_remote_proto
 components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::ToLocalProto	to_local_proto
-components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::EstimateMemoryUsage	missing the value is the capacity of the strings inside GaiaId and CollaborationId, and those types show only their text (google-apis-gaia-s1 GaiaId::as_str, components-sync-s4 CollaborationId::value); an accessor for the capacity is needed in those crates
+components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::EstimateMemoryUsage	CollaborationMetadata::estimate_memory_usage
 components/sync/protocol/collaboration_metadata.cc	89	CollaborationMetadata::CollaborationMetadata	builtin struct literal of the three fields, a private constructor
 components/sync/protocol/collaboration_metadata.cc	89	PrintTo	print_to
 components/sync/service/get_all_nodes_request_barrier.h	27	(file)	GetAllNodesRequestBarrier

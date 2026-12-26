@@ -1,0 +1,29 @@
+[package]
+name = "components-sync-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/nigori"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s5 = { path = "../components-sync-s5" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+crypto-s2 = { path = "../crypto-s2" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s7 = { path = "../remoting-host-s7" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+third-party-api = { path = "../third-party-api" }

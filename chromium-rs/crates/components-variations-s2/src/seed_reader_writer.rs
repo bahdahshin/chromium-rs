@@ -33,7 +33,9 @@ use crate::channel::Channel;
 use crate::field_trial::FieldTrialList;
 use crate::seed_codec::SeedCodec;
 use crate::seed_file_info::StoredSeedFileInfo;
-use crate::seed_file_writer::{DataProducer, OneShotTimer, SeedDataSerializer, SeedFileWriter};
+use crate::seed_file_writer::{
+    DataProducer, OneShotTimer, SeedDataSerializer, SeedFileWriter, SEED_WRITER_HISTOGRAM_SUFFIX,
+};
 
 /// Trial and group names for the seed file experiment.
 pub const SEED_FILE_TRIAL: &str = "SeedFileTrial";
@@ -1774,10 +1776,12 @@ impl SeedReaderWriter {
         // Platforms that are not eligible for the seed file trial pass an empty
         // `seed_file_dir`.
         let seed_writer = (!params.seed_file_dir.as_os_str().is_empty()).then(|| {
-            SeedFileWriter::new(
+            SeedFileWriter::with_histograms(
                 get_file_path(params.seed_file_dir, params.seed_filename),
                 file_task_runner.clone(),
                 SEED_FILE_COMMIT_INTERVAL,
+                params.histograms.clone(),
+                SEED_WRITER_HISTOGRAM_SUFFIX,
             )
         });
         let mut startup_read_state = StartupReadState::Complete;

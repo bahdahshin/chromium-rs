@@ -104,15 +104,12 @@ impl<D> Drop for GlContextVirtual<D>
 where
     D: GlContextVirtualDelegate<QueryManager = QueryManager> + 'static,
 {
-    /// `~GLContextVirtual()`, which runs `Destroy()`. Only the shared real
-    /// context is dropped here. The C++ `Destroy()` also calls
-    /// `OnReleaseVirtuallyCurrent(this)` on the shared context, which is not
-    /// done: this platform part cannot reach the virtual context. The shared
-    /// context still holds the address of this context as its current virtual
-    /// context until it is released, so it may treat a context that is made
-    /// later at the same address as current. The `OnContextWillDestroy()`
-    /// observer notification is made by [`GlContext::notify_will_destroy`],
-    /// which the owner calls before the context is dropped.
+    /// `~GLContextVirtual()`, which runs `Destroy()`. The release of the
+    /// virtual context is in [`GlContextImpl::on_drop`], which `GlContext` calls
+    /// before it drops this platform part. Here only the shared real context is
+    /// dropped, if `on_drop` has not already done so. The `OnContextWillDestroy()`
+    /// observer notification is made by [`GlContext::notify_will_destroy`], which
+    /// the owner calls before the context is dropped.
     fn drop(&mut self) {
         let shared = self.shared_context.get_mut().take();
         drop(shared);
@@ -123,6 +120,18 @@ impl<D> GlContextImpl for GlContextVirtual<D>
 where
     D: GlContextVirtualDelegate<QueryManager = QueryManager> + 'static,
 {
+    /// `Destroy()` of the C++ destructor: `OnReleaseVirtuallyCurrent(this)` on
+    /// the shared context, then `shared_context_ = nullptr`. `GlContext` calls
+    /// this before it drops its platform part, so the shared context does not
+    /// keep this context as its current virtual context.
+    fn on_drop(&self, context: &GlContext) {
+        if let Some(shared) = self.shared() {
+            shared.on_release_virtually_current(context);
+        }
+        let released = self.shared_context.borrow_mut().take();
+        drop(released);
+    }
+
     /// `ReleaseCurrent(surface)`.
     fn release_current(&self, context: &GlContext, surface: Option<&Rc<dyn GlSurface>>) {
         if context.is_current(surface) {
@@ -233,3 +242,6 @@ where
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -5,13 +5,12 @@
 //! Port of `components/password_manager/services/csv_password/csv_password_parser_impl.h`
 //! and `.cc`: the Mojo service that parses CSV text into credentials.
 //!
-//! The conversion of one credential to `mojom::CSVPassword` is the
-//! `StructTraits` of `public/mojom/csv_password_parser_mojom_traits.h`. It is
-//! ported here as [`csv_password_to_mojom`], which is the only place the
-//! parser uses it.
+//! The conversion of one credential to `mojom::CSVPassword` is the getters of
+//! the `StructTraits` in `public/mojom/csv_password_parser_mojom_traits.h`. It
+//! is ported here as [`csv_password_to_mojom`], which is the only place the
+//! parser uses it. The reading side of those traits is not ported.
 
-use std::cell::RefCell;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use chromium_mojom::bindings::{PendingReceiver, Receiver};
 use chromium_mojom::components::password_manager::services::csv_password::public::mojom::csv_password_parser::{
@@ -24,21 +23,44 @@ use components_password_manager_s2::browser::import::csv_password_sequence::CsvP
 use url_s2::gurl::GURL;
 
 /// `CSVPasswordParserImpl`: answers `ParseCSV` calls on its receiver.
+///
+/// The receiver does not hold the parser itself, but a [`ParserTarget`] that
+/// holds a `Weak` pointer to it. The parser owns the receiver, so a strong
+/// pointer would form a reference cycle that is never freed. Dropping the
+/// parser drops the receiver, which closes the pipe, as the C++ destructor does.
 pub struct CsvPasswordParserImpl {
     /// `receiver_`: bound to the pending receiver in [`CsvPasswordParserImpl::new`].
-    receiver: RefCell<Option<Receiver<dyn CSVPasswordParser>>>,
+    _receiver: Receiver<dyn CSVPasswordParser>,
 }
 
 impl CsvPasswordParserImpl {
     /// `CSVPasswordParserImpl(receiver)`: binds the parser to `receiver`.
     pub fn new(receiver: PendingReceiver<dyn CSVPasswordParser>) -> Rc<Self> {
-        let this = Rc::new(Self {
-            receiver: RefCell::new(None),
-        });
-        let target: Rc<dyn CSVPasswordParser> = this.clone();
-        let bound = receiver.bind(target);
-        *this.receiver.borrow_mut() = Some(bound);
-        this
+        Rc::new_cyclic(|parser: &Weak<Self>| {
+            let target: Rc<dyn CSVPasswordParser> = Rc::new(ParserTarget {
+                parser: parser.clone(),
+            });
+            Self {
+                _receiver: receiver.bind(target),
+            }
+        })
+    }
+}
+
+/// The target of the receiver: forwards each call to the parser, which it
+/// reaches only through a `Weak` pointer.
+struct ParserTarget {
+    parser: Weak<CsvPasswordParserImpl>,
+}
+
+impl CSVPasswordParser for ParserTarget {
+    /// Forwards the call. If the parser is already gone, the callback is
+    /// dropped without a reply, as Mojo does for a receiver that is closed.
+    fn parse_csv(&self, raw_csv: String, callback: Box<dyn FnOnce(Option<CSVPasswordSequence>)>) {
+        match self.parser.upgrade() {
+            Some(parser) => parser.parse_csv(raw_csv, callback),
+            None => drop(callback),
+        }
     }
 }
 
@@ -101,6 +123,7 @@ mod tests {
     use super::*;
     use chromium_base::task::TaskQueue;
     use chromium_mojom::bindings::pipe;
+    use std::cell::RefCell;
     use url_parse_s1::gurl;
 
     /// Creates a parser whose receiver is never called through a remote, as
@@ -129,6 +152,15 @@ mod tests {
     /// The spec that a GURL made from `url` has, as the Mojo string.
     fn spec_of(url: &str) -> String {
         String::from_utf8_lossy(gurl(url).spec()).into_owned()
+    }
+
+    #[test]
+    fn parser_is_freed_when_its_owner_drops_it() {
+        let parser = make_parser();
+        let weak = Rc::downgrade(&parser);
+        assert!(weak.upgrade().is_some());
+        drop(parser);
+        assert!(weak.upgrade().is_none());
     }
 
     #[test]

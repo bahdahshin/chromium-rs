@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 8 of its 12 files were not
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files
 //!
@@ -47,13 +47,16 @@
 //! ## Differences from the C++
 //!
 //! - [`h264_rate_controller::H264RateController::new`] asserts that
-//!   `layer_settings` has one entry per temporal layer. The C++ does the same
-//!   check with `CHECK`, and the constructor panics on a violation.
+//!   `num_temporal_layers` is between one and three, and that
+//!   `layer_settings` has one entry per temporal layer. The C++ code CHECKs
+//!   only the upper bound of the temporal layers; the other two are DCHECKs.
+//!   The constructor panics on a violation of any of them.
 //! - `Fps2MaxQP` and `MaxQP2Fps` have a `NOTREACHED` in C++ for frame rates
 //!   outside the table. The port returns the QP or frame rate at the nearest
 //!   end of the table.
-//! - The long-term window divides by a length that may be zero. The port
-//!   returns zero there, where the C++ divides by zero.
+//! - The long-term window divides by the average bitrate of the base layer,
+//!   which may be zero. The port returns a zero window there, where the C++
+//!   divides by zero.
 //!   `get_hrd_buffer_fullness` panics on a zero buffer size, as the C++ does.
 //! - The C++ two-layer aliasing (a `base_layer` and a `curr_layer` reference
 //!   into the same layer vector) is restructured into sequential accesses that

@@ -14,9 +14,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the histograms of the file writer
-//! are missing, and the tests of the seed reader and writer were not compared
-//! with the C++ value by value.
+//! This crate has not been accepted, because the tests of the seed reader and
+//! writer were not compared with the C++ value by value.
 //!
 //! ## Files covered
 //!
@@ -95,13 +94,25 @@
 //!   references, and a flag says whether the handle is alive. The C++ uses weak
 //!   pointers.
 //! - Histograms go to the `chromium_base::metrics::Histograms` the caller
-//!   passes. Timings are the ticks of the file queue.
+//!   passes. Timings of the seed reader are the ticks of the file queue. Timings
+//!   of the seed file writer are measured with `std::time::Instant`.
 //! - When zstd output is shorter than the declared size, the rest of the buffer
 //!   is zero, as in C++.
 //! - The C++ seed file writer is created with the histogram suffix
-//!   `VariationsSeedsV2`. [`seed_file_writer`] records no histograms, so that
-//!   suffix is not used. This is a decision for now: the writer's histograms
-//!   (`ImportantFile.*`) are not reported, so they do not appear for the seed file.
+//!   `VariationsSeedsV2`. [`seed_file_writer`] records the same histograms to the
+//!   [`chromium_base::metrics::Histograms`] of the caller:
+//!   `ImportantFile.FileReplaceResult` (after the rename, 0 or 2),
+//!   `ImportantFile.WriteDuration` (after the rename) and
+//!   `ImportantFile.SerializationDuration` (when the scheduled write takes the
+//!   data), each with the suffix and with `.All`. Not recorded for the seed
+//!   file: `ImportantFile.FileReplaceRetryCount` (Windows only),
+//!   `ImportantFile.SerializationSize` (only the data serializer path, which the
+//!   seed file does not use) and `ImportantFile.MissingFileRestoreResult` (only
+//!   `RestoreMissingFileIfNeeded`, which no seed file code calls).
+//! - Like C++, the seed file writer keeps `previous_data_size` at 0, since only
+//!   the data serializer path sets it. The temporary file is kept, as in C++,
+//!   when the rename fails and the target is missing. Its name is not the C++
+//!   name.
 //! - The base64 decoding of the stored seed uses a lookup table, and the test
 //!   helpers encode in whole groups. Both give the same results as
 //!   `chromium_base::strings`, but are faster in the unoptimized test build, since

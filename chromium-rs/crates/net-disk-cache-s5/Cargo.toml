@@ -1,0 +1,30 @@
+[package]
+name = "net-disk-cache-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/disk_cache/simple"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+net-dns-14 = { path = "../net-dns-14" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s2 = { path = "../net-http-s2" }
+net-http-s4 = { path = "../net-http-s4" }
+websocket-frames = { path = "../websocket-frames" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

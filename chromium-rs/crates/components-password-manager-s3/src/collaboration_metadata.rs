@@ -129,6 +129,27 @@ impl CollaborationMetadata {
             self.last_updated_by.as_str(),
         )
     }
+
+    /// `EstimateMemoryUsage()`: the memory that the three strings use on the
+    /// heap. The estimate of a `std::string` is `capacity + 1` bytes, or 0 for
+    /// a string kept inside the object (small-string optimisation). Rust has
+    /// no such optimisation, so a string with no capacity counts 0 and any
+    /// other string counts `capacity + 1`.
+    pub fn estimate_memory_usage(&self) -> usize {
+        string_memory_usage(self.created_by.text_capacity())
+            .saturating_add(string_memory_usage(self.last_updated_by.text_capacity()))
+            .saturating_add(string_memory_usage(self.collaboration_id.text_capacity()))
+    }
+}
+
+/// The estimate of one string from its capacity, as `EstimateMemoryUsage` of
+/// a `std::string` gives it.
+fn string_memory_usage(capacity: usize) -> usize {
+    if capacity == 0 {
+        0
+    } else {
+        capacity.saturating_add(1)
+    }
 }
 
 #[cfg(test)]
@@ -185,6 +206,18 @@ mod tests {
             CollaborationMetadata::from_remote_proto(&remote_proto).to_remote_proto(),
             remote_proto
         );
+    }
+
+    #[test]
+    fn estimate_memory_usage_counts_string_capacities() {
+        assert_eq!(CollaborationMetadata::default().estimate_memory_usage(), 0);
+        // The metadata copies the IDs, and a copy of a `String` allocates only
+        // its length, so each capacity is the length of the text.
+        let metadata =
+            CollaborationMetadata::for_local_change(&gaia(CREATOR_ID), &collab(COLLABORATION_ID));
+        // Created by and last updated by are the same string.
+        let expected = 2 * (CREATOR_ID.len() + 1) + (COLLABORATION_ID.len() + 1);
+        assert_eq!(metadata.estimate_memory_usage(), expected);
     }
 
     #[test]

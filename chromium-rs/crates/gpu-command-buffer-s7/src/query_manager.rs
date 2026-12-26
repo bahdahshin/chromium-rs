@@ -49,6 +49,28 @@ pub trait QueryEnvironment: GlFenceEnvironment {
     }
 }
 
+/// The virtual methods of a `QueryManager::Query` subclass that is not one of
+/// the base kinds. The GLES2 queries of `gles2_query_manager.cc` are of this
+/// kind. Each method is the virtual method of the same name, for the query
+/// `query`. A query that adds itself to the pending queue uses
+/// [`Query::self_rc`].
+pub trait QueryKind {
+    /// `Begin()`.
+    fn begin(&self, query: &Query, manager: &QueryManager);
+    /// `End(submit_count)`.
+    fn end(&self, query: &Query, manager: &QueryManager, submit_count: i32);
+    /// `QueryCounter(submit_count)`.
+    fn query_counter(&self, query: &Query, submit_count: i32);
+    /// `Pause()`.
+    fn pause(&self, query: &Query);
+    /// `Resume()`.
+    fn resume(&self, query: &Query);
+    /// `Process(did_finish)`.
+    fn process(&self, query: &Query, manager: &QueryManager, did_finish: bool);
+    /// `Destroy(have_context)`.
+    fn destroy(&self, query: &Query, have_context: bool);
+}
+
 /// The place of a query's [`QuerySync`] in shared memory. The C++ keeps a
 /// pointer into the buffer; here the buffer and the offset are kept, and the
 /// buffer keeps the memory alive.
@@ -212,6 +234,8 @@ struct CommandsCompletedState {
 enum Kind {
     CommandsIssued(CommandsIssuedState),
     CommandsCompleted(CommandsCompletedState),
+    /// A subclass of the C++ `Query` that is not one of the base kinds.
+    Custom(Rc<dyn QueryKind>),
 }
 
 /// `QueryManager::Query`: one query, with its state and its result place.
@@ -229,6 +253,8 @@ pub struct Query {
     sync: SyncSlot,
     base: RefCell<QueryBase>,
     kind: RefCell<Kind>,
+    /// The query itself, held weakly, for the kinds that add it to a queue.
+    self_ref: Weak<Query>,
 }
 
 impl Query {
@@ -240,6 +266,7 @@ impl Query {
         target: GLenum,
         sync: SyncSlot,
         kind: Kind,
+        self_ref: Weak<Query>,
     ) -> Self {
         start_tracking(&query_count);
         Self {
@@ -254,7 +281,21 @@ impl Query {
                 callbacks: Vec::new(),
             }),
             kind: RefCell::new(kind),
+            self_ref,
         }
+    }
+
+    /// The kind of this query, if it is a [`Kind::Custom`] one.
+    fn custom_kind(&self) -> Option<Rc<dyn QueryKind>> {
+        match &*self.kind.borrow() {
+            Kind::Custom(kind) => Some(Rc::clone(kind)),
+            Kind::CommandsIssued(_) | Kind::CommandsCompleted(_) => None,
+        }
+    }
+
+    /// The `Rc` of this query, if a strong reference to it is alive.
+    pub fn self_rc(&self) -> Option<Rc<Query>> {
+        self.self_ref.upgrade()
     }
 
     /// `manager()`: the manager that made this query, if it still exists.
@@ -324,6 +365,10 @@ impl Query {
 
     /// `Begin()`.
     pub fn begin(&self, manager: &QueryManager) {
+        if let Some(kind) = self.custom_kind() {
+            kind.begin(self, manager);
+            return;
+        }
         let now = manager.now();
         let mut kind = self.kind.borrow_mut();
         match &mut *kind {
@@ -339,16 +384,25 @@ impl Query {
                 self.mark_as_active();
                 completed.begin_time = now;
             }
+            Kind::Custom(_) => {}
         }
     }
 
     /// `Pause()`: pauses an active query, to resume it later.
     pub fn pause(&self) {
+        if let Some(kind) = self.custom_kind() {
+            kind.pause(self);
+            return;
+        }
         self.mark_as_paused();
     }
 
     /// `Resume()`: resumes a paused query.
     pub fn resume(&self) {
+        if let Some(kind) = self.custom_kind() {
+            kind.resume(self);
+            return;
+        }
         self.mark_as_active();
     }
 
@@ -376,8 +430,13 @@ impl Query {
 
     /// `End(submit_count)`. The query waits for its result in the manager.
     pub fn end(self: &Rc<Self>, manager: &QueryManager, submit_count: i32) {
+        if let Some(kind) = self.custom_kind() {
+            kind.end(self, manager, submit_count);
+            return;
+        }
         match &mut *self.kind.borrow_mut() {
             Kind::CommandsIssued(_) => {}
+            Kind::Custom(_) => {}
             Kind::CommandsCompleted(completed) => {
                 let reset_supported = completed
                     .fence
@@ -415,7 +474,7 @@ impl Query {
                     }
                     elapsed
                 }
-                Kind::CommandsCompleted(_) => TimeDelta::ZERO,
+                Kind::CommandsCompleted(_) | Kind::Custom(_) => TimeDelta::ZERO,
             }
         };
         self.mark_as_pending(submit_count);
@@ -427,15 +486,23 @@ impl Query {
 
     /// `QueryCounter(submit_count)`. It is not supported by either kind of
     /// query, which the C++ reports as `NOTREACHED()`. Nothing is done here.
-    pub fn query_counter(&self, _submit_count: i32) {}
+    pub fn query_counter(&self, submit_count: i32) {
+        if let Some(kind) = self.custom_kind() {
+            kind.query_counter(self, submit_count);
+        }
+    }
 
     /// `Process(did_finish)`. A `CommandsIssuedQuery` is not processed, which the
     /// C++ reports as `NOTREACHED()`. Nothing is done here.
     pub fn process(&self, manager: &QueryManager, did_finish: bool) {
+        if let Some(kind) = self.custom_kind() {
+            kind.process(self, manager, did_finish);
+            return;
+        }
         let (fence_not_done, begin_time) = {
             let kind = self.kind.borrow();
             match &*kind {
-                Kind::CommandsIssued(_) => return,
+                Kind::CommandsIssued(_) | Kind::Custom(_) => return,
                 Kind::CommandsCompleted(completed) => (
                     completed
                         .fence
@@ -456,6 +523,10 @@ impl Query {
 
     /// `Destroy(have_context)`.
     pub fn destroy(&self, have_context: bool) {
+        if let Some(kind) = self.custom_kind() {
+            kind.destroy(self, have_context);
+            return;
+        }
         let deleted = self.is_deleted();
         let mut kind = self.kind.borrow_mut();
         match &mut *kind {
@@ -464,6 +535,7 @@ impl Query {
                     self.mark_as_deleted();
                 }
             }
+            Kind::Custom(_) => {}
             Kind::CommandsCompleted(completed) => {
                 if have_context && !deleted {
                     let fence = completed.fence.take();
@@ -659,7 +731,16 @@ impl QueryManager {
             }
             _ => return None,
         };
-        let query = Rc::new(Query::new(Rc::downgrade(self), counter, target, sync, kind));
+        let query = Rc::new_cyclic(|weak| {
+            Query::new(
+                Rc::downgrade(self),
+                counter,
+                target,
+                sync,
+                kind,
+                weak.clone(),
+            )
+        });
         let mut queries = self.queries.borrow_mut();
         match queries.entry(client_id) {
             Entry::Occupied(_) => debug_assert!(false, "the query ID is already used"),
@@ -668,6 +749,39 @@ impl QueryManager {
             }
         }
         Some(query)
+    }
+
+    /// Makes a query of a [`QueryKind`] that is not one of the base kinds, and
+    /// registers it under `client_id`, as `GLES2QueryManager::CreateQuery` does
+    /// for its own targets. The `QuerySync` is at `sync_offset` in `buffer`.
+    pub fn create_query_with_kind(
+        self: &Rc<Self>,
+        target: GLenum,
+        client_id: GLuint,
+        buffer: Rc<Buffer>,
+        sync_offset: u32,
+        kind: Rc<dyn QueryKind>,
+    ) -> Rc<Query> {
+        let sync = SyncSlot::new(buffer, sync_offset);
+        let counter = Rc::clone(&self.query_count);
+        let query = Rc::new_cyclic(|weak| {
+            Query::new(
+                Rc::downgrade(self),
+                counter,
+                target,
+                sync,
+                Kind::Custom(kind),
+                weak.clone(),
+            )
+        });
+        let mut queries = self.queries.borrow_mut();
+        match queries.entry(client_id) {
+            Entry::Occupied(_) => debug_assert!(false, "the query ID is already used"),
+            Entry::Vacant(entry) => {
+                entry.insert(Rc::clone(&query));
+            }
+        }
+        query
     }
 
     /// `GetQuery(client_id)`.
@@ -887,8 +1001,4 @@ impl Drop for QueryManager {
 }
 
 #[cfg(test)]
-mod tests {
-
-    // Tests of the query manager with the C++ fixtures are not ported; they use
-    // the GLES2 query manager, which is not in this crate.
-}
+mod tests;

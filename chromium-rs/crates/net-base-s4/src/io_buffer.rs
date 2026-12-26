@@ -12,6 +12,7 @@
 //! in an `int` is reported as `i32::MAX`, and an offset outside the buffer is
 //! clamped into it.
 
+use std::cell::OnceCell;
 use std::rc::Rc;
 
 /// The part of a buffer that is in use, as a byte span.
@@ -23,6 +24,13 @@ pub trait IOBuffer {
     /// size, the number of bytes to use from the start of the view.
     fn size(&self) -> i32 {
         i32::try_from(self.span().len()).unwrap_or(i32::MAX)
+    }
+
+    /// Stores `data` at the start of a buffer that others already share, as an
+    /// asynchronous read does in C++. Returns false, and stores nothing, if the
+    /// buffer does not support this or is too small.
+    fn fill(&self, _data: &[u8]) -> bool {
+        false
     }
 
     /// The first `count` bytes of the view. A count past the end gives the whole view.
@@ -62,6 +70,42 @@ impl IOBufferWithSize {
 impl IOBuffer for IOBufferWithSize {
     fn span(&self) -> &[u8] {
         &self.storage
+    }
+}
+
+/// A buffer of `size` zero bytes that one read can fill while it is shared.
+///
+/// In C++ the reader writes through the pointer of an `IOBufferWithSize` that
+/// its user also holds. This buffer can be filled once, with [`IOBuffer::fill`].
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct FillOnceIOBuffer {
+    zeros: Vec<u8>,
+    filled: OnceCell<Vec<u8>>,
+}
+
+impl FillOnceIOBuffer {
+    /// Creates a buffer of `size` bytes, all zero.
+    pub fn new(size: usize) -> Self {
+        Self {
+            zeros: vec![0; size],
+            filled: OnceCell::new(),
+        }
+    }
+}
+
+impl IOBuffer for FillOnceIOBuffer {
+    fn span(&self) -> &[u8] {
+        self.filled.get().unwrap_or(&self.zeros)
+    }
+
+    /// False as well if the buffer has been filled before.
+    fn fill(&self, data: &[u8]) -> bool {
+        if data.len() > self.zeros.len() {
+            return false;
+        }
+        let mut bytes = data.to_vec();
+        bytes.resize(self.zeros.len(), 0);
+        self.filled.set(bytes).is_ok()
     }
 }
 
@@ -318,6 +362,20 @@ mod tests {
         vec![
             0, 0xFF, 1, 0xFE, 2, 0xFD, 3, 0xFC, 4, 0xFB, 5, 0xFA, 6, 0xF9, 7, 0x80,
         ]
+    }
+
+    #[test]
+    fn fill_once_buffer_shows_the_data_to_all_holders() {
+        let buffer: Rc<dyn IOBuffer> = Rc::new(FillOnceIOBuffer::new(4));
+        let other = Rc::clone(&buffer);
+        assert_eq!(other.span(), [0, 0, 0, 0]);
+        assert!(!buffer.fill(&[1, 2, 3, 4, 5]));
+        assert_eq!(other.span(), [0, 0, 0, 0]);
+        assert!(buffer.fill(&[1, 2, 3]));
+        assert_eq!(other.span(), [1, 2, 3, 0]);
+        assert!(!buffer.fill(&[9]));
+        assert_eq!(other.span(), [1, 2, 3, 0]);
+        assert!(!IOBufferWithSize::new(4).fill(&[1]));
     }
 
     fn compare<B: IOBuffer + ?Sized>(buffer: &B, span: &[u8]) {
