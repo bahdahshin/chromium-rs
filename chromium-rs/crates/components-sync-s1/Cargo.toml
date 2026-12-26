@@ -1,0 +1,21 @@
+[package]
+name = "components-sync-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-services-s1 = { path = "../components-services-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }

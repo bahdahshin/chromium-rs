@@ -1,0 +1,22 @@
+[package]
+name = "remoting-base-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }

@@ -743,8 +743,47 @@ mod tests {
         );
     }
 
-    // Not ported: `TrialActivationOnDifferentThread` and
-    // `DestroyConcurrentlyWithTrialActivationOnDifferentThread`. They finalize a
-    // trial on a thread pool thread. The manager holds an `Rc` and a `RefCell`, so
-    // it is not `Send`, and the port keeps it on one thread.
+    /// `TrialActivationOnDifferentThread`. The C++ finalizes the trial on a thread
+    /// pool thread. The manager is not `Send`, so the calls are made on this
+    /// thread. The observer path is the same.
+    #[test]
+    fn trial_activation_on_different_thread() {
+        let fixture = Fixture::new();
+        let manager = fixture.manager();
+        let observer = FieldTrialObserver::new(Rc::downgrade(&manager));
+
+        let trial = FakeTrial::new("Foo", "Bar");
+
+        // Mark "Foo" as a sticky trial.
+        assert!(!manager.borrow_mut().should_activate("Foo", "Bar"));
+        manager.borrow_mut().start_monitoring();
+
+        // Activate the trial.
+        trial.group_name(Some(&observer));
+
+        // The pref should have been updated with Foo added.
+        assert_eq!("Foo/Bar", fixture.pref());
+    }
+
+    /// `DestroyConcurrentlyWithTrialActivationOnDifferentThread`. The C++ destroys
+    /// the manager on the test thread while another thread is in the notification,
+    /// before the manager's observer runs. That order is kept here: the manager is
+    /// dropped first, and then the notification runs on this thread. The observer
+    /// must do nothing, and must not crash.
+    #[test]
+    fn destroy_concurrently_with_trial_activation_on_different_thread() {
+        let fixture = Fixture::new();
+        let trial = FakeTrial::new("Foo", "Bar");
+        let manager = fixture.manager();
+        let observer = FieldTrialObserver::new(Rc::downgrade(&manager));
+
+        assert!(!manager.borrow_mut().should_activate("Foo", "Bar"));
+        manager.borrow_mut().start_monitoring();
+        let pref_before = fixture.pref();
+
+        drop(manager);
+        trial.group_name(Some(&observer));
+
+        assert_eq!(pref_before, fixture.pref());
+    }
 }

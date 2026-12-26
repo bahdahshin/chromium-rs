@@ -17,6 +17,9 @@ use std::sync::Mutex;
 use chromium_base::command_line::CommandLine;
 use components_crash_s1::crash_key::CrashKeyString;
 
+/// `base::kWhitespaceASCII`: the characters that `TRIM_WHITESPACE` removes.
+const ASCII_WHITESPACE: [char; 6] = ['\t', '\u{0B}', '\u{0C}', ' ', '\n', '\r'];
+
 /// `base::switches::kEnableFeatures`.
 const ENABLE_FEATURES: &str = "enable-features";
 /// `base::switches::kDisableFeatures`.
@@ -99,8 +102,10 @@ pub fn switches_crash_keys() -> Vec<&'static CrashKeyString<64>> {
 /// Sets the "num-switches" key, and a key per switch named "switch-N", from
 /// `command_line`. A switch for which `skip_filter` returns true is left out.
 ///
-/// The C++ walks `argv`. `CommandLine` keeps no order, so the switches come in
-/// name order, followed by the arguments, as `--name=value` or `--name`.
+/// The C++ walks `argv`. `CommandLine` keeps its switches in name order, so the
+/// switches come first in name order, followed by the arguments, each as
+/// `--name=value` or `--name`. Use [`set_switches_from_argv`] to keep the order
+/// of a command line.
 pub fn set_switches_from_command_line(
     command_line: &CommandLine,
     skip_filter: Option<SwitchFilterFunction>,
@@ -117,7 +122,14 @@ pub fn set_switches_from_command_line(
         })
         .chain(command_line.args().iter().cloned())
         .collect();
+    set_switches_from_argv(&argv, skip_filter);
+}
 
+/// Sets the "num-switches" key, and a key per switch named "switch-N", from
+/// `argv`: the switches and the arguments, in order, without the program. This
+/// is the C++ `SetSwitchesFromCommandLine` loop. A switch for which
+/// `skip_filter` returns true is left out.
+pub fn set_switches_from_argv(argv: &[String], skip_filter: Option<SwitchFilterFunction>) {
     // Set the number of switches in case some switches are left out.
     NUM_SWITCHES_KEY.set(argv.len().to_string().as_bytes());
 
@@ -125,7 +137,7 @@ pub fn set_switches_from_command_line(
     let mut key_i = 0usize;
     // Stop if there are too many switches to hold in crash keys, but still keep
     // going over the list, as the C++ does.
-    for switch_str in &argv {
+    for switch_str in argv {
         // Skip uninteresting switches.
         if skip_filter.is_some_and(|filter| filter(switch_str)) {
             continue;
@@ -170,7 +182,7 @@ fn split_and_populate_feature_crash_keys(
     }
     let features = comma_separated_feature_list
         .split(',')
-        .map(str::trim)
+        .map(|feature| feature.trim_matches(ASCII_WHITESPACE))
         .filter(|feature| !feature.is_empty());
     for (i, feature) in features.enumerate() {
         if keys.len() <= i {
@@ -353,6 +365,81 @@ mod tests {
             reset_command_line_for_testing();
             assert!(value("commandline-enabled-feature-1").is_empty());
             assert!(value("commandline-disabled-feature-1").is_empty());
+        });
+    }
+
+    /// The switches of a command line, as `argv` strings, in order.
+    fn argv(items: &[&str]) -> Vec<String> {
+        items.iter().map(|item| item.to_string()).collect()
+    }
+
+    fn is_boring_flag(flag: &str) -> bool {
+        flag == "--boring"
+    }
+
+    #[test]
+    fn switches() {
+        with_crash_keys(|| {
+            // Set three switches.
+            set_switches_from_argv(&argv(&["--flag-1", "--flag-2", "--flag-3"]), None);
+            assert_eq!("--flag-1", value("switch-1"));
+            assert_eq!("--flag-2", value("switch-2"));
+            assert_eq!("--flag-3", value("switch-3"));
+            assert!(value("switch-4").is_empty());
+
+            // Set more than 15 switches.
+            let many: Vec<String> = (1..=17).map(|i| format!("--many-{i}")).collect();
+            assert!(many.len() > 15);
+            set_switches_from_argv(&many, None);
+            assert_eq!("--many-1", value("switch-1"));
+            assert_eq!("--many-9", value("switch-9"));
+            assert_eq!("--many-15", value("switch-15"));
+            assert!(!value("switch-16").is_empty());
+            assert!(!value("switch-17").is_empty());
+
+            // Set fewer to ensure that old ones are erased.
+            let fewer: Vec<String> = (1..=5).map(|i| format!("--fewer-{i}")).collect();
+            set_switches_from_argv(&fewer, None);
+            assert_eq!("--fewer-1", value("switch-1"));
+            assert_eq!("--fewer-2", value("switch-2"));
+            assert_eq!("--fewer-3", value("switch-3"));
+            assert_eq!("--fewer-4", value("switch-4"));
+            assert_eq!("--fewer-5", value("switch-5"));
+            for i in 6..20 {
+                assert!(value(&format!("switch-{i}")).is_empty());
+            }
+        });
+    }
+
+    #[test]
+    fn switches_from_command_line() {
+        with_crash_keys(|| {
+            // The command line keeps its switches in name order, then the arguments.
+            let command_line = CommandLine::from_argv(["chrome", "--b=2", "--a", "file"]);
+            set_switches_from_command_line(&command_line, None);
+            assert_eq!("3", value("num-switches"));
+            assert_eq!("--a", value("switch-1"));
+            assert_eq!("--b=2", value("switch-2"));
+            assert_eq!("file", value("switch-3"));
+        });
+    }
+
+    #[test]
+    fn filter_flags() {
+        with_crash_keys(|| {
+            let mut switches = argv(&["--not-boring-1", "--boring"]);
+            // Include the max number of non-boring switches, to make sure that only the
+            // switches actually included in the crash keys are counted.
+            for i in 2..=15 {
+                switches.push(format!("--not-boring-{i}"));
+            }
+            set_switches_from_argv(&switches, Some(is_boring_flag));
+
+            // If the boring keys are filtered out, every single key should now be
+            // not-boring.
+            for i in 1..=15 {
+                assert_eq!(format!("--not-boring-{i}"), value(&format!("switch-{i}")));
+            }
         });
     }
 

@@ -1,0 +1,171 @@
+# C++ file	lines	function	in Rust
+components/sync/base/client_tag_hash.h	41	(file)	ClientTagHash
+components/sync/base/client_tag_hash.h	41	ClientTagHash::Hash::operator()	builtin Hash derive
+components/sync/base/client_tag_hash.h	41	ClientTagHash::AbslHashValue	builtin Hash derive
+components/sync/base/client_tag_hash.h	41	ClientTagHash::value	ClientTagHash::value
+components/sync/base/client_tag_hash.cc	36	(file)	SSO_CAPACITY
+components/sync/base/client_tag_hash.cc	36	Sha1AsBase64ForClientTagHash	sha1_as_base64_for_client_tag_hash
+components/sync/base/client_tag_hash.cc	36	ClientTagHash::FromUnhashed	ClientTagHash::from_unhashed
+components/sync/base/client_tag_hash.cc	36	ClientTagHash::FromHashed	ClientTagHash::from_hashed
+components/sync/base/client_tag_hash.cc	36	ClientTagHash::ClientTagHash	builtin Default and Clone derives
+components/sync/base/client_tag_hash.cc	36	ClientTagHash::EstimateMemoryUsage	ClientTagHash::estimate_memory_usage
+components/sync/base/client_tag_hash.cc	36	operator<<	builtin Display impl
+components/sync/base/command_line_switches.h	18	(file)	DISABLE_SYNC
+components/sync/base/command_line_switches.cc	8	(file)	builtin no items outside functions
+components/sync/base/command_line_switches.cc	8	IsSyncAllowedByFlag	is_sync_allowed_by_flag
+components/sync/base/custom_passphrase_bootstrap_token.h	31	(file)	CustomPassphraseBootstrapToken
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	(file)	builtin no items outside functions
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::FromEncryptedPref	CustomPassphraseBootstrapToken::from_encrypted_pref
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::FromProto	CustomPassphraseBootstrapToken::from_proto
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::CreateFakeForTesting	CustomPassphraseBootstrapToken::create_fake_for_testing
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::IsEmpty	CustomPassphraseBootstrapToken::is_empty
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::ToEncryptedPref	CustomPassphraseBootstrapToken::to_encrypted_pref
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::ToProto	CustomPassphraseBootstrapToken::to_proto
+components/sync/base/custom_passphrase_bootstrap_token.cc	74	CustomPassphraseBootstrapToken::CustomPassphraseBootstrapToken	builtin Default and Clone derives
+components/sync/base/data_type_histogram.h	74	(file)	UpdateDropReason
+components/sync/base/data_type_histogram.cc	139	(file)	DATA_TYPE_NUM_UNSYNCED_ENTITIES
+components/sync/base/data_type_histogram.cc	139	GetHistogramSuffixForUpdateDropReason	histogram_suffix_for_update_drop_reason
+components/sync/base/data_type_histogram.cc	139	SyncGetNumUnsyncedEntitiesHistogramSuffix	unsynced_entities_histogram_suffix
+components/sync/base/data_type_histogram.cc	139	SyncRecordDataTypeUpdateDropReason	sync_record_data_type_update_drop_reason
+components/sync/base/data_type_histogram.cc	139	SyncRecordDataTypeMemoryHistogram	sync_record_data_type_memory_histogram
+components/sync/base/data_type_histogram.cc	139	SyncRecordDataTypeCountHistogram	sync_record_data_type_count_histogram
+components/sync/base/data_type_histogram.cc	139	SyncRecordDataTypeEntitySizeHistogram	sync_record_data_type_entity_size_histogram
+components/sync/base/data_type_histogram.cc	139	SyncRecordDataTypeNumUnsyncedEntitiesFromDataCounts	sync_record_data_type_num_unsynced_entities_from_data_counts
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationReadingListStep	record_sync_to_signin_migration_reading_list_step
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationExtensionsStep	record_sync_to_signin_migration_extensions_step
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationExtensionsDeduplicatedCount	record_sync_to_signin_migration_extensions_deduplicated_count
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationThemeStep	record_sync_to_signin_migration_theme_step
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationThemeOutcome	record_sync_to_signin_migration_theme_outcome
+components/sync/base/data_type_histogram.cc	139	RecordSyncToSigninMigrationStatsTableCleanupStep	record_sync_to_signin_migration_stats_table_cleanup_step
+components/sync/base/deletion_origin.h	29	(file)	DeletionOrigin
+components/sync/base/deletion_origin.h	29	DeletionOrigin::GetLocationForTesting	DeletionOrigin::location_for_testing
+components/sync/base/deletion_origin.cc	54	(file)	Location
+components/sync/base/deletion_origin.cc	54	MaybeTruncateFileName	maybe_truncate_file_name
+components/sync/base/deletion_origin.cc	54	DeletionOrigin::Unspecified	DeletionOrigin::unspecified
+components/sync/base/deletion_origin.cc	54	DeletionOrigin::FromLocation	DeletionOrigin::from_location
+components/sync/base/deletion_origin.cc	54	DeletionOrigin::is_specified	DeletionOrigin::is_specified
+components/sync/base/deletion_origin.cc	54	DeletionOrigin::ToProto	DeletionOrigin::to_proto
+components/sync/base/deletion_origin.cc	54	DeletionOrigin::DeletionOrigin	builtin Clone and Copy derives
+components/sync/base/features.h	98	(file)	DEFERRED_SYNC_STARTUP_CUSTOM_DELAY
+components/sync/base/features.cc	109	(file)	SYNC_NOTEBOOK
+components/sync/base/features.cc	109	IsContactInfoDataTypeForCustomPassphraseUsersEnabled	is_contact_info_data_type_for_custom_passphrase_users_enabled
+components/sync/base/passphrase_enums.h	33	(file)	PassphraseType
+components/sync/base/passphrase_enums.cc	87	(file)	builtin no items outside functions
+components/sync/base/passphrase_enums.cc	87	IsExplicitPassphrase	is_explicit_passphrase
+components/sync/base/passphrase_enums.cc	87	ProtoPassphraseInt32ToProtoEnum	proto_passphrase_int32_to_proto_enum
+components/sync/base/passphrase_enums.cc	87	ProtoPassphraseInt32ToEnum	proto_passphrase_int32_to_enum
+components/sync/base/passphrase_enums.cc	87	EnumPassphraseTypeToProto	enum_passphrase_type_to_proto
+components/sync/base/passphrase_enums.cc	87	ProtoKeyDerivationMethodToEnum	proto_key_derivation_method_to_enum
+components/sync/base/passphrase_enums.cc	87	EnumKeyDerivationMethodToProto	enum_key_derivation_method_to_proto
+components/sync/base/report_unrecoverable_error.h	7	(file)	Channel
+components/sync/base/report_unrecoverable_error.cc	20	(file)	ERROR_UPLOAD_RATIO
+components/sync/base/report_unrecoverable_error.cc	20	ReportUnrecoverableError	report_unrecoverable_error
+components/sync/base/stop_source.h	11	(file)	StopSource
+components/sync/base/sync_invalidation.h	19	(file)	SyncInvalidation
+components/sync/base/sync_invalidation.h	19	SyncInvalidation::IsUnknownVersion	SyncInvalidation::is_unknown_version
+components/sync/base/sync_invalidation.h	19	SyncInvalidation::GetPayload	SyncInvalidation::payload
+components/sync/base/sync_invalidation.h	19	SyncInvalidation::GetVersion	SyncInvalidation::version
+components/sync/base/sync_invalidation.h	19	SyncInvalidation::Acknowledge	SyncInvalidation::acknowledge
+components/sync/base/sync_invalidation.h	19	SyncInvalidation::Drop	SyncInvalidation::drop_invalidation
+components/sync/base/sync_invalidation.cc	18	(file)	builtin no items outside functions
+components/sync/base/sync_invalidation.cc	18	SyncInvalidation::LessThanByVersion	less_than_by_version
+components/sync/base/sync_mode.h	6	(file)	SyncMode
+components/sync/base/sync_stop_metadata_fate.h	6	(file)	SyncStopMetadataFate
+components/sync/base/time.h	11	(file)	time_to_proto_time
+components/sync/base/time.cc	36	(file)	builtin no items outside functions
+components/sync/base/time.cc	36	TimeToProtoTime	time_to_proto_time
+components/sync/base/time.cc	36	ProtoTimeToTime	proto_time_to_time
+components/sync/base/time.cc	36	GetTimeDebugString	get_time_debug_string
+components/sync/base/user_selectable_type.h	68	(file)	UserSelectableType
+components/sync/base/user_selectable_type.cc	280	(file)	UserSelectableTypeInfo
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableTypeInfo	get_user_selectable_type_info
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableOsTypeInfo	get_user_selectable_os_type_info
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableTypeName	get_user_selectable_type_name
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableTypeFromString	get_user_selectable_type_from_string
+components/sync/base/user_selectable_type.cc	280	UserSelectableTypeSetToString	user_selectable_type_set_to_string
+components/sync/base/user_selectable_type.cc	280	UserSelectableTypeToAllDataTypes	user_selectable_type_to_all_data_types
+components/sync/base/user_selectable_type.cc	280	UserSelectableTypeSetToValueList	user_selectable_type_set_to_value_list
+components/sync/base/user_selectable_type.cc	280	ValueListToUserSelectableTypeSet	value_list_to_user_selectable_type_set
+components/sync/base/user_selectable_type.cc	280	UserSelectableTypeToCanonicalDataType	user_selectable_type_to_canonical_data_type
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableTypeFromDataType	get_user_selectable_type_from_data_type
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableOsTypeName	get_user_selectable_os_type_name
+components/sync/base/user_selectable_type.cc	280	UserSelectableOsTypeSetToString	user_selectable_os_type_set_to_string
+components/sync/base/user_selectable_type.cc	280	GetUserSelectableOsTypeFromString	get_user_selectable_os_type_from_string
+components/sync/base/user_selectable_type.cc	280	UserSelectableOsTypeToAllDataTypes	user_selectable_os_type_to_all_data_types
+components/sync/base/user_selectable_type.cc	280	UserSelectableOsTypeToCanonicalDataType	user_selectable_os_type_to_canonical_data_type
+components/sync/base/user_selectable_type.cc	280	UserSelectableOsTypeSetToValueList	user_selectable_os_type_set_to_value_list
+components/sync/base/user_selectable_type.cc	280	ValueListToUserSelectableOsTypeSet	value_list_to_user_selectable_os_type_set
+components/sync/base/user_selectable_type.cc	280	operator<<	builtin Display impl
+components/sync/base/user_selectable_type.cc	280	operator<<	user_selectable_type_set_to_string
+components/sync/engine/active_devices_invalidation_info.h	44	(file)	ActiveDevicesInvalidationInfo
+components/sync/engine/active_devices_invalidation_info.h	44	ActiveDevicesInvalidationInfo::all_fcm_registration_tokens	ActiveDevicesInvalidationInfo::all_fcm_registration_tokens
+components/sync/engine/active_devices_invalidation_info.cc	88	(file)	MAX_FCM_REGISTRATION_TOKENS
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::CreateUninitialized	ActiveDevicesInvalidationInfo::create_uninitialized
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::Create	ActiveDevicesInvalidationInfo::create
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::ActiveDevicesInvalidationInfo	ActiveDevicesInvalidationInfo::new
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::IsSingleClientForTypes	ActiveDevicesInvalidationInfo::is_single_client_for_types
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo:: IsSingleClientWithStandaloneInvalidationsForTypes	ActiveDevicesInvalidationInfo::is_single_client_with_standalone_invalidations_for_types
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::IsSingleClientWithOldInvalidationsForTypes	ActiveDevicesInvalidationInfo::is_single_client_with_old_invalidations_for_types
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo::GetFcmRegistrationTokensForInterestedClients	ActiveDevicesInvalidationInfo::get_fcm_registration_tokens_for_interested_clients
+components/sync/engine/active_devices_invalidation_info.cc	88	ActiveDevicesInvalidationInfo:: GetAllInterestedDataTypesForStandaloneInvalidations	ActiveDevicesInvalidationInfo::get_all_interested_data_types_for_standalone_invalidations
+components/sync/engine/cancelation_signal.h	26	(file)	CancelationSignalObserver
+components/sync/engine/cancelation_signal.h	26	CancelationSignal::Observer::OnCancelationSignalReceived	CancelationSignalObserver::on_cancelation_signal_received
+components/sync/engine/cancelation_signal.cc	34	(file)	builtin no items outside functions
+components/sync/engine/cancelation_signal.cc	34	CancelationSignal::~CancelationSignal	builtin Drop impl
+components/sync/engine/cancelation_signal.cc	34	CancelationSignal::TryRegisterHandler	CancelationSignal::try_register_handler
+components/sync/engine/cancelation_signal.cc	34	CancelationSignal::UnregisterHandler	CancelationSignal::unregister_handler
+components/sync/engine/cancelation_signal.cc	34	CancelationSignal::IsSignalled	CancelationSignal::is_signalled
+components/sync/engine/cancelation_signal.cc	34	CancelationSignal::Signal	CancelationSignal::signal
+components/sync/engine/configure_reason.h	15	(file)	ConfigureReason
+components/sync/engine/connection_status.h	11	(file)	ConnectionStatus
+components/sync/engine/data_type_connector.h	17	(file)	DataTypeConnector
+components/sync/engine/data_type_connector.h	17	DataTypeConnector::ConnectDataType	DataTypeConnector::connect_data_type
+components/sync/engine/data_type_connector.h	17	DataTypeConnector::DisconnectDataType	DataTypeConnector::disconnect_data_type
+components/sync/engine/engine_components_factory.h	49	(file)	EngineComponentsFactory
+components/sync/engine/engine_components_factory.h	49	EngineComponentsFactory::BuildScheduler	EngineComponentsFactory::build_scheduler
+components/sync/engine/engine_components_factory.h	49	EngineComponentsFactory::BuildContext	EngineComponentsFactory::build_context
+components/sync/engine/engine_components_factory.h	49	EngineComponentsFactory::BuildConnectionManager	EngineComponentsFactory::build_connection_manager
+components/sync/engine/events/protocol_event.h	22	(file)	ProtocolEvent
+components/sync/engine/events/protocol_event.h	22	ProtocolEvent::Clone	ProtocolEvent::clone_event
+components/sync/engine/events/protocol_event.h	22	ProtocolEvent::GetTimestamp	ProtocolEvent::timestamp
+components/sync/engine/events/protocol_event.h	22	ProtocolEvent::GetType	ProtocolEvent::event_type
+components/sync/engine/events/protocol_event.h	22	ProtocolEvent::GetDetails	ProtocolEvent::details
+components/sync/engine/events/protocol_event.h	22	ProtocolEvent::GetProtoMessage	ProtocolEvent::proto_message
+components/sync/engine/events/protocol_event.cc	15	(file)	builtin no items outside functions
+components/sync/engine/events/protocol_event.cc	15	ProtocolEvent::ToValue	ProtocolEvent::to_value
+components/sync/engine/events/protocol_event.cc	15	ProtocolEvent::GetTimestampForTesting	ProtocolEvent::timestamp_for_testing
+components/sync/engine/events/protocol_event_observer.h	13	(file)	ProtocolEventObserver
+components/sync/engine/events/protocol_event_observer.h	13	ProtocolEventObserver::OnProtocolEvent	ProtocolEventObserver::on_protocol_event
+components/sync/engine/net/http_post_provider_factory.h	23	(file)	HttpPostProviderFactory
+components/sync/engine/net/http_post_provider_factory.h	23	HttpPostProviderFactory::Create	HttpPostProviderFactory::create
+components/sync/engine/shutdown_reason.h	14	(file)	ShutdownReason
+components/sync/engine/shutdown_reason.cc	27	(file)	builtin no items outside functions
+components/sync/engine/shutdown_reason.cc	27	ShutdownReasonToString	shutdown_reason_to_string
+components/sync/engine/shutdown_reason.cc	27	ShutdownReasonToSyncStopMetadataFate	shutdown_reason_to_sync_stop_metadata_fate
+components/sync/engine/sync_credentials.h	10	(file)	SyncCredentials
+components/sync/engine/sync_encryption_handler.h	66	(file)	SyncEncryptionHandler
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnPassphraseRequired	SyncEncryptionHandlerObserver::on_passphrase_required
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnPassphraseAccepted	SyncEncryptionHandlerObserver::on_passphrase_accepted
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnTrustedVaultKeyRequired	SyncEncryptionHandlerObserver::on_trusted_vault_key_required
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnTrustedVaultKeyAccepted	SyncEncryptionHandlerObserver::on_trusted_vault_key_accepted
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnKeystoreKeysRequired	SyncEncryptionHandlerObserver::on_keystore_keys_required
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnKeystoreKeysAccepted	SyncEncryptionHandlerObserver::on_keystore_keys_accepted
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnEncryptedTypesChanged	SyncEncryptionHandlerObserver::on_encrypted_types_changed
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnCryptographerStateChanged	SyncEncryptionHandlerObserver::on_cryptographer_state_changed
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::Observer::OnPassphraseTypeChanged	SyncEncryptionHandlerObserver::on_passphrase_type_changed
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::AddObserver	SyncEncryptionHandler::add_observer
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::RemoveObserver	SyncEncryptionHandler::remove_observer
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::NotifyInitialStateToObservers	SyncEncryptionHandler::notify_initial_state_to_observers
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetEncryptedTypes	SyncEncryptionHandler::get_encrypted_types
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetCryptographer	SyncEncryptionHandler::get_cryptographer
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetPassphraseType	SyncEncryptionHandler::get_passphrase_type
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::SetEncryptionPassphrase	SyncEncryptionHandler::set_encryption_passphrase
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::SetTrustedVaultEncryptionPassphrase	SyncEncryptionHandler::set_trusted_vault_encryption_passphrase
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::SetDecryptionPassphrase	SyncEncryptionHandler::set_decryption_passphrase
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::SetDecryptionBootstrapToken	SyncEncryptionHandler::set_decryption_bootstrap_token
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::AddTrustedVaultDecryptionKeys	SyncEncryptionHandler::add_trusted_vault_decryption_keys
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetKeystoreMigrationTime	SyncEncryptionHandler::get_keystore_migration_time
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetKeystoreKeysHandler	SyncEncryptionHandler::get_keystore_keys_handler
+components/sync/engine/sync_encryption_handler.h	66	SyncEncryptionHandler::GetTrustedVaultDebugInfo	SyncEncryptionHandler::get_trusted_vault_debug_info
+components/sync/model/type_entities_count.h	12	(file)	TypeEntitiesCount
+components/sync/model/type_entities_count.h	12	TypeEntitiesCount::TypeEntitiesCount	TypeEntitiesCount::new

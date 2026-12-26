@@ -13,8 +13,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 40 of its 62 C++ tests are not
-//! ported, and most of its files were not compared with the C++ line by line.
+//! This crate has not been accepted, because 36 of its 62 C++ tests are not
+//! ported, and `keypair` was not compared with the C++ line by line.
 //!
 //! ## Not ported
 //!
@@ -30,13 +30,17 @@
 //!
 //! ## Tests not ported
 //!
-//! 40 of the 62 C++ tests are not ported. The ported ones are in `src/aead/tests.rs`,
-//! `src/encrypt/tests.rs`, `src/kem/tests.rs`, `src/keypair/tests.rs` and
-//! `ecdsa_utils.rs`. The tests of `src/aead`, `src/encrypt`, `src/kem` and
-//! `src/keypair` use `test_support::FakeKeyLibrary`, which is not BoringSSL: its
-//! RSA-OAEP and ML-KEM are stand-ins that check the sizes, key types and call
-//! order of this crate. Their expected values are the C++ sizes, not outputs of
-//! the stand-in.
+//! 36 of the 62 C++ tests are not ported. The ported ones are in `src/aead/tests.rs`,
+//! `src/encrypt/tests.rs`, `src/kem/tests.rs`, `src/keypair/tests.rs`,
+//! `src/hpke/tests.rs` and `ecdsa_utils.rs`. The tests of `src/aead`, `src/encrypt`,
+//! `src/kem`, `src/keypair` and `src/hpke` use `test_support::FakeKeyLibrary`, which
+//! is not BoringSSL. Its RSA-OAEP, ML-KEM, HPKE and raw-key functions are stand-ins
+//! that check the sizes, key types and call order of this crate. Their expected
+//! values are the C++ sizes and failure results, not outputs of the stand-in. The
+//! raw key accessors return constant bytes, so only the export code runs.
+//!
+//! The ported HPKE tests check only the failures that this crate makes before the
+//! library's HPKE is reached, and they count the context setups of the stand-in.
 //!
 //! Not ported, with the reason:
 //!
@@ -46,27 +50,32 @@
 //! - `crypto/kem_unittest.cc`: `KemTest.Mlkem768KnownAnswer`,
 //!   `Mlkem768CorruptedCiphertext` and `Mlkem768WrongPrivateKey`. The first
 //!   checks a Wycheproof vector of ML-KEM. The other two test ML-KEM's implicit
-//!   rejection. Only BoringSSL's ML-KEM arithmetic is tested.
+//!   rejection. The library decides each result, and this crate only passes the
+//!   bytes on.
 //! - `crypto/kex_unittest.cc`: all six tests (`Kex.EcdhP256KnownAnswer`,
 //!   `EcdhP384KnownAnswer`, `EcdhP384Roundtrip`, `X25519Roundtrip`,
-//!   `X25519KnownAnswer`, `X25519LowOrderPoint`). They check ECDH and X25519
-//!   results against RFC vectors, the symmetry of the shared secret, and the
-//!   low-order point rejection. Only BoringSSL's curve arithmetic is tested.
-//! - `crypto/keypair_unittest.cc`, not ported yet: `Keypair.GenerateAndRoundtripPrivateKey`,
+//!   `X25519KnownAnswer`, `X25519LowOrderPoint`). The known answers check ECDH and
+//!   X25519 against RFC vectors, and the low-order test checks the library's
+//!   rejection. The library decides each result. The two roundtrip tests also need
+//!   real key generation and SPKI encoding, which the fake does not have.
+//! - `crypto/hpke_unittest.cc`: eight tests (`HpkeTest.AuthSealOpenRoundTrip`,
+//!   `AuthOpenCorruptedCiphertext`, `AuthOpenWrongInfo`, `AuthOpenKnownAnswer`,
+//!   `OpenKnownAnswerAesGcm`, `SealOpenRoundTripMlkem768`,
+//!   `OpenCorruptedCiphertextMlkem768` and `OpenKnownAnswerMlkem768`). The known
+//!   answers check RFC 9180 and ML-KEM vectors. The corrupted-ciphertext and
+//!   wrong-info tests check that the AEAD and the key schedule reject changed input.
+//!   In each case the library decides the result, and this crate passes the input
+//!   on. The roundtrip tests need real X25519 or ML-KEM keys.
+//! - `crypto/keypair_unittest.cc`: eighteen tests (`Keypair.GenerateAndRoundtripPrivateKey`,
 //!   `RoundtripEd25519Key`, `RoundtripX25519Key`, `RoundtripMlkem768Key`,
 //!   `InvalidMlkem768PublicKey`, `RoundtripMldsa44Key`, `RoundtripMldsa65Key`,
 //!   `RoundtripMldsa87Key`, `ExportPublicKey`, `ImportWithTrailingJunkFails`,
 //!   `X962UncompressedForm`, `ImportUncompressed`, `RsaPublicComponents`,
 //!   `IsRsa2048OrGreater`, `RoundtripRSAPrivateKey`, `RoundtripEcP256PrivateKey`,
-//!   `HardcodedEcP256PrivateKeys` and `HardcodedRSAPrivateKey`. They need the
-//!   key encodings (PKCS#8, SPKI, raw and marshalled forms) in the fake library.
-//! - `crypto/hpke_unittest.cc`, not ported yet: all twelve tests
-//!   (`HpkeTest.AuthSealOpenRoundTrip`, `AuthOpenCorruptedCiphertext`,
-//!   `AuthOpenWrongInfo`, `AuthOpenTooShortEncryptedData`, `AuthOpenKnownAnswer`,
-//!   `OpenKnownAnswerAesGcm`, `SealOpenRoundTripMlkem768`,
-//!   `OpenCorruptedCiphertextMlkem768`, `OpenKnownAnswerMlkem768`,
-//!   `AuthModeUnsupportedMlkem768`, `OpenTooShortEncryptedDataMlkem768`,
-//!   `MismatchedKeyTypes`). They need an [`hpke::HpkeLibrary`] fake.
+//!   `HardcodedEcP256PrivateKeys` and `HardcodedRSAPrivateKey`). They need real key
+//!   generation, real PKCS#8, SPKI, raw and marshalled encodings, and the fixed keys
+//!   of `crypto/test_support`. The fake has none of these. A fake encoding would
+//!   only test itself, so these tests are not ported.
 //!
 //! The tests of `crypto/ecdsa_utils_unittest.cc` are ported in `ecdsa_utils.rs`,
 //! with a fake library that parses and writes the DER signature and knows one

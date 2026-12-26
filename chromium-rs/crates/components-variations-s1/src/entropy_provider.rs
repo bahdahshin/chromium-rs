@@ -373,6 +373,152 @@ mod tests {
         );
         assert!(!providers.has_limited_entropy());
     }
+
+    /// `FieldTrial::GetGroupBoundaryValue`: the entropy value as a group
+    /// boundary in [0, divisor). A small epsilon makes the conversion of
+    /// boundary values consistent.
+    fn group_boundary_value(divisor: u32, entropy_value: f64) -> u32 {
+        const EPSILON: f64 = 1e-8;
+        let result = (f64::from(divisor) * entropy_value + EPSILON) as u32;
+        result.min(divisor - 1)
+    }
+
+    /// The group choice of a `base::FieldTrial` with one-time randomization, as
+    /// `FieldTrialList::FactoryGetFieldTrial` makes it. It has no list and no
+    /// observers, only the rule that picks the group from the entropy of the
+    /// provider (`field_trial.cc`: `AppendGroup`, `SetGroupChoice` and
+    /// `FinalizeGroupChoice`).
+    struct FakeFieldTrial {
+        divisor: u32,
+        random: u32,
+        accumulated_group_probability: u32,
+        next_group_number: u32,
+        group_chosen: bool,
+        group_name: String,
+        default_group_name: String,
+    }
+
+    impl FakeFieldTrial {
+        /// Creates the trial with the entropy of `entropy_provider` for
+        /// `trial_name` and `randomization_seed`.
+        fn new(
+            trial_name: &str,
+            divisor: u32,
+            default_group_name: &str,
+            entropy_provider: &dyn EntropyProvider,
+            randomization_seed: u32,
+        ) -> Self {
+            let entropy_value =
+                entropy_provider.get_entropy_for_trial(trial_name, randomization_seed);
+            FakeFieldTrial {
+                divisor,
+                random: group_boundary_value(divisor, entropy_value),
+                accumulated_group_probability: 0,
+                // The default group has number 0, so the first group has number 1.
+                next_group_number: 1,
+                group_chosen: false,
+                group_name: String::new(),
+                default_group_name: default_group_name.to_owned(),
+            }
+        }
+
+        fn set_group_choice(&mut self, group_name: &str, number: u32) {
+            self.group_chosen = true;
+            if group_name.is_empty() {
+                self.group_name = number.to_string();
+            } else {
+                self.group_name = group_name.to_owned();
+            }
+        }
+
+        /// `AppendGroup`: the group that crosses the random line is chosen.
+        fn append_group(&mut self, name: &str, group_probability: u32) {
+            self.accumulated_group_probability += group_probability;
+            assert!(self.accumulated_group_probability <= self.divisor);
+            if !self.group_chosen && self.accumulated_group_probability > self.random {
+                self.set_group_choice(name, self.next_group_number);
+            }
+            self.next_group_number += 1;
+        }
+
+        /// `group_name()`: finalizes the choice, with the default group if no
+        /// group crossed the random line.
+        fn group_name(&mut self) -> &str {
+            if !self.group_chosen {
+                self.accumulated_group_probability = self.divisor;
+                let default_group_name = self.default_group_name.clone();
+                self.set_group_choice(&default_group_name, 0);
+            }
+            &self.group_name
+        }
+    }
+
+    /// The trials of the C++ tests: two trials with 100 groups of weight 1 each.
+    fn one_time_randomized_group_names(
+        trial_names: [&str; 2],
+        entropy_provider: &dyn EntropyProvider,
+        randomization_seed: u32,
+    ) -> [String; 2] {
+        let mut trials = trial_names.map(|trial_name| {
+            FakeFieldTrial::new(
+                trial_name,
+                100,
+                "default",
+                entropy_provider,
+                randomization_seed,
+            )
+        });
+        for trial in &mut trials {
+            for _ in 0..100 {
+                trial.append_group("", 1);
+            }
+        }
+        let [first, second] = &mut trials;
+        [
+            first.group_name().to_owned(),
+            second.group_name().to_owned(),
+        ]
+    }
+
+    #[test]
+    fn use_one_time_randomization_sha1() {
+        // Two trials using one-time randomization that have different names
+        // normally generate different results.
+        let provider = Sha1EntropyProvider::new(&KnownDigests, "client_id");
+        let [first, second] = one_time_randomized_group_names(["one", "two"], &provider, 0);
+        assert_ne!(first, second);
+    }
+
+    #[test]
+    fn use_one_time_randomization_normalized_murmur_hash() {
+        // The same, with the low entropy source of the C++ test.
+        let provider = NormalizedMurmurHashEntropyProvider::new(ValueInRange {
+            value: 1234,
+            range: MAX_LOW_ENTROPY_SIZE,
+        });
+        let [first, second] = one_time_randomized_group_names(["one", "two"], &provider, 0);
+        assert_ne!(first, second);
+    }
+
+    #[test]
+    fn use_one_time_randomization_with_custom_seed_sha1() {
+        // Two trials with different names and the same custom seed produce the
+        // same group assignments.
+        let provider = Sha1EntropyProvider::new(&KnownDigests, "client_id");
+        let [first, second] = one_time_randomized_group_names(["one", "two"], &provider, 9001);
+        assert_eq!(first, second);
+    }
+
+    #[test]
+    fn use_one_time_randomization_with_custom_seed_normalized_murmur_hash() {
+        // The same, with the normalized MurmurHash provider.
+        let provider = NormalizedMurmurHashEntropyProvider::new(ValueInRange {
+            value: 1234,
+            range: MAX_LOW_ENTROPY_SIZE,
+        });
+        let [first, second] = one_time_randomized_group_names(["one", "two"], &provider, 9001);
+        assert_eq!(first, second);
+    }
 }
 
 #[cfg(test)]

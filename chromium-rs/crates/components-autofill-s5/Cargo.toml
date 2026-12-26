@@ -1,0 +1,23 @@
+[package]
+name = "components-autofill-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/common/autofill_internals"
+
+[lints]
+workspace = true
+
+[features]
+# The Chrome OS side of the platform conditions of autofill_prefs.cc. Without
+# it, the Linux side is built.
+chromeos = []
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }

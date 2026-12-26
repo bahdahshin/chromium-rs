@@ -333,3 +333,6 @@ pub fn open<H: HpkeLibrary>(
     let mut ctx = lib.setup_recipient(&receiver_key, aead, enc, info)?;
     open_internal(lib, &mut ctx, ciphertext, ad)
 }
+
+#[cfg(test)]
+mod tests;

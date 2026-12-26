@@ -9,7 +9,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because the trace exporter's background
-//! sequence is missing, and one test of the image processor is not ported.
+//! sequence is missing, not every file was compared with the C++, and three
+//! C++ tests are not ported.
 //!
 //! ## Files ported
 //!
@@ -118,6 +119,14 @@
 //!   empty raw field here is the same as an unset one there.
 //! - The trace exporter's zero-byte write fails the export. See
 //!   [`trace_json_exporter_service`].
+//! - [`uma`] stores raw samples. The C++ custom-count, custom-time, enumeration
+//!   and percentage macros put a sample outside their range into an overflow
+//!   bucket, so bucket counts can differ. The sample values are the same.
+//! - [`perfetto`] holds plain structs with the fields that the traits read.
+//!   Perfetto's own config classes are not in the source tree, so these
+//!   structs could not be compared with them line by line.
+//! - The trace exporter's export is synchronous. A large export holds the
+//!   calling thread for its whole duration.
 
 pub mod data_source_config_mojom_traits;
 pub mod data_source_descriptor_mojom_traits;

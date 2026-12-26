@@ -122,6 +122,11 @@ impl MappedFile {
     }
 
     /// `Flush()`: writes the mapped region back to the file. Synchronous.
+    ///
+    /// Unlike the C++ `FlushViewOfFile`, which writes only the changed pages,
+    /// this writes the whole region, even when nothing changed. When the region
+    /// is larger than the file (`init` was given a larger size), the write
+    /// extends the file to the size of the region.
     pub fn flush(&mut self) {
         if let Some(buffer) = self.buffer.as_ref() {
             self.file.write(buffer, 0);

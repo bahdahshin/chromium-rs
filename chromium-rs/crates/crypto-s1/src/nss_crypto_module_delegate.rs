@@ -12,8 +12,11 @@ pub trait CryptoModuleBlockingPasswordDelegate {
     /// the password otherwise.
     fn request_password(&self, slot_name: &str, retry: bool, cancelled: &mut bool) -> String;
 
-    /// A pointer for the NSS `wincx` argument. It points at the delegate itself,
-    /// so the delegate's type is not lost.
+    /// A pointer for the NSS `wincx` argument, the address of the delegate, as
+    /// `wincx()` in C++. The pointer is thin: it does not carry the vtable. The
+    /// password callback here takes the delegate as a `&dyn` argument instead
+    /// (see [`crate::nss_util::pkcs11_password_func`]), so `wincx` is only for
+    /// callers that pass the pointer on to NSS themselves.
     fn wincx(&self) -> *const () {
         std::ptr::from_ref(self).cast::<()>()
     }

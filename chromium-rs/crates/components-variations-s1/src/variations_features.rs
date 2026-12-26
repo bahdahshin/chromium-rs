@@ -3,8 +3,9 @@
 // found in the LICENSE file.
 //! Port of `components/variations/variations_features.{h,cc}`.
 //!
-//! `kOptimizeVariationsIpc` is declared in the header, but its definition is
-//! not in `variations_features.cc`, so it is not here.
+//! `kOptimizeVariationsIpc` is declared in the header. Its definition is in
+//! `variations_ids_provider.cc`, which is not in this slice. Its constant is
+//! here, with the same name and default (disabled).
 
 use chromium_base::feature::Feature;
 

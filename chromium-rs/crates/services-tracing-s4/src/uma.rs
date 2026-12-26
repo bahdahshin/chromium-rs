@@ -8,6 +8,13 @@
 //! for a boolean, the numeric value for an enum, milliseconds for a time. The
 //! samples are kept per thread, so that tests of a thread see only their own
 //! samples. [`histograms`] returns them.
+//!
+//! The samples are stored raw. The C++ `UMA_HISTOGRAM_CUSTOM_COUNTS` and
+//! `UMA_HISTOGRAM_CUSTOM_TIMES` macros have a minimum and a maximum. The
+//! enumeration and percentage macros have a boundary. Each puts a sample
+//! outside its range into an underflow or overflow bucket, so bucket counts
+//! here can differ from C++, although the sample values are the same. The
+//! boolean and sparse histograms do not clamp.
 
 use std::cell::RefCell;
 

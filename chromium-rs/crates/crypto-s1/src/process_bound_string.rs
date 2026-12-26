@@ -101,7 +101,12 @@ impl<T: Copy + Default + Eq, O: DeallocateObserver<T>> Eq for SecureBuffer<T, O>
 
 impl<T: Copy + Default, O: DeallocateObserver<T>> Drop for SecureBuffer<T, O> {
     fn drop(&mut self) {
-        self.items.fill(T::default());
+        // The C++ allocator zeroes the whole allocation, not only the items that
+        // are in use: items removed by a truncation are still in memory. Clearing
+        // and then resizing writes a default value to every slot of the capacity.
+        let capacity = self.items.capacity();
+        self.items.clear();
+        self.items.resize(capacity, T::default());
         std::hint::black_box(&self.items);
         O::default().observe(&self.items);
     }

@@ -50,6 +50,20 @@ pub type EnterpriseGroupsFunction = Box<dyn FnOnce() -> BTreeSet<String>>;
 pub trait SysInfo {
     /// `base::SysInfo::OperatingSystemVersionNumbers`: major, minor and build.
     fn operating_system_version_numbers(&self) -> (i32, i32, i32);
+
+    /// `base::SysInfo::HardwareModelName`, which the ChromeOS build reads.
+    fn hardware_model_name(&self) -> String;
+}
+
+/// The operating system that the build targets. The C++ chooses its branches
+/// with preprocessor conditions. Here the caller says which branch to take, so
+/// that both the Linux and the ChromeOS branches can be run.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BuildPlatform {
+    /// The Linux build, with BSD and Solaris, which the C++ treats as Linux.
+    Linux,
+    /// The ChromeOS build.
+    ChromeOs,
 }
 
 /// A container for all of the client state that is used for filtering studies.
@@ -206,10 +220,12 @@ impl ClientFilterableState {
         self.enterprise_groups();
     }
 
-    /// The platform, from `--fake-variations-platform` or else the build. Only
-    /// the Linux build is selected here, since there is no build flag to choose
-    /// another.
-    pub fn get_current_platform(command_line: &CommandLine) -> Study_Platform {
+    /// The platform, from `--fake-variations-platform` or else the build. The
+    /// `build` argument takes the place of the C++ preprocessor branch.
+    pub fn get_current_platform_for_build(
+        command_line: &CommandLine,
+        build: BuildPlatform,
+    ) -> Study_Platform {
         let forced_platform = command_line.switch_value(FAKE_VARIATIONS_PLATFORM);
         match forced_platform {
             "android" => return Study_Platform::PLATFORM_ANDROID,
@@ -225,7 +241,15 @@ impl ClientFilterableState {
             // C++ logs it and falls through to the build platform.
             _ => {}
         }
-        Study_Platform::PLATFORM_LINUX
+        match build {
+            BuildPlatform::Linux => Study_Platform::PLATFORM_LINUX,
+            BuildPlatform::ChromeOs => Study_Platform::PLATFORM_CHROMEOS,
+        }
+    }
+
+    /// `GetCurrentPlatform` for the Linux build.
+    pub fn get_current_platform(command_line: &CommandLine) -> Study_Platform {
+        Self::get_current_platform_for_build(command_line, BuildPlatform::Linux)
     }
 
     /// The OS version, used by the min and max OS version filters. The Linux
@@ -235,10 +259,13 @@ impl ClientFilterableState {
         Version::parse(&format!("{major}.{minor}.{build}"))
     }
 
-    /// The hardware class, used by the `hardware_class` filter. It is empty on
-    /// Linux, which the C++ does not query.
-    pub fn get_hardware_class() -> String {
-        String::new()
+    /// The hardware class, used by the `hardware_class` filter. The ChromeOS build
+    /// reads the model name, and the Linux build gives the empty string, as in C++.
+    pub fn get_hardware_class(build: BuildPlatform, sys_info: &dyn SysInfo) -> String {
+        match build {
+            BuildPlatform::ChromeOs => sys_info.hardware_model_name(),
+            BuildPlatform::Linux => String::new(),
+        }
     }
 
     /// The hardware manufacturer. It is empty on Linux, as in C++.
@@ -336,6 +363,64 @@ mod tests {
         assert_eq!(client.enterprise_groups(), expected);
         assert_eq!(client.enterprise_groups(), expected);
         assert_eq!(calls.get(), 1);
+    }
+
+    /// A system with fixed values for the filters.
+    struct FakeSysInfo;
+
+    impl SysInfo for FakeSysInfo {
+        fn operating_system_version_numbers(&self) -> (i32, i32, i32) {
+            (10, 2, 3)
+        }
+
+        fn hardware_model_name(&self) -> String {
+            "model-x".to_owned()
+        }
+    }
+
+    #[test]
+    fn chromeos_build_falls_back_to_chromeos() {
+        let invalid = command_line_with_platform("not_a_platform");
+        assert_eq!(
+            ClientFilterableState::get_current_platform_for_build(
+                &invalid,
+                BuildPlatform::ChromeOs
+            ),
+            Study_Platform::PLATFORM_CHROMEOS
+        );
+        // A valid switch wins over the build.
+        let linux = command_line_with_platform("linux");
+        assert_eq!(
+            ClientFilterableState::get_current_platform_for_build(&linux, BuildPlatform::ChromeOs),
+            Study_Platform::PLATFORM_LINUX
+        );
+        // Without the switch, the build decides.
+        let none = CommandLine::from_argv(["chrome"]);
+        assert_eq!(
+            ClientFilterableState::get_current_platform_for_build(&none, BuildPlatform::Linux),
+            Study_Platform::PLATFORM_LINUX
+        );
+    }
+
+    #[test]
+    fn get_hardware_class_depends_on_build() {
+        // ChromeOS reads the model name. Linux leaves it empty, as in C++.
+        assert_eq!(
+            "model-x",
+            ClientFilterableState::get_hardware_class(BuildPlatform::ChromeOs, &FakeSysInfo)
+        );
+        assert!(
+            ClientFilterableState::get_hardware_class(BuildPlatform::Linux, &FakeSysInfo)
+                .is_empty()
+        );
+    }
+
+    #[test]
+    fn get_os_version_uses_the_three_numbers() {
+        assert_eq!(
+            Version::parse("10.2.3"),
+            ClientFilterableState::get_os_version(&FakeSysInfo)
+        );
     }
 
     #[test]

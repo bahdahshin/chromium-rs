@@ -1,0 +1,16 @@
+[package]
+name = "services-webnn-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/webnn"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+media-base-s1 = { path = "../media-base-s1" }

@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the byte layout of its structures
-//! on disk is not ported, and not every file was compared with the C++.
+//! This crate has been accepted. The files with missing rows in `PORTED.tsv`
+//! are listed below, with reasons.
 //!
 //! ## C++ files covered
 //!
@@ -54,10 +54,11 @@
 //! - The Windows, Apple, Android and Fuchsia code. The ChromeOS branch of
 //!   `MoveCache` is ported, but not selected, since the Linux build is the one
 //!   ported.
-//! - The byte layout of the on-disk structures in `disk_format_base.h` and
-//!   `disk_format.h`: their packing, the sizes that the C++ `static_assert`s
-//!   check, and the byte order of the file. The Rust structs have the same
-//!   fields, but nothing in this crate reads or writes their bytes.
+//! - The byte layout of the on-disk structures is written by `to_bytes` and
+//!   read by `from_bytes` in the packed, little-endian layout of the C++ structs,
+//!   with the sizes that the C++ `static_assert`s check. The C++ writes the
+//!   native byte order, which is little-endian on the targets Chromium builds
+//!   for. The C++ `volatile` of `BlockFileHeader::updating` is not kept.
 //! - The stress-cache checks, which are off in the normal build. The macros
 //!   [`stress_notreached`] and [`stress_dcheck`] do nothing.
 //! - The `CacheEntryHasher` trait is defined in `net-http-s4`, where the trivial
@@ -68,16 +69,18 @@
 //!
 //! ## Tests not ported
 //!
-//! - `net/disk_cache/blockfile/bitmap_unittest.cc`, `Map`: the part that shares
-//!   a byte array as the storage of a bitmap, and then changes the array. Safe
-//!   Rust cannot share the bytes, so [`blockfile::bitmap::to_uint32_span`] makes a
-//!   copy. The other checks of `Map` are ported.
+//! - `net/disk_cache/blockfile/bitmap_unittest.cc`, `Map`: its last part changes
+//!   the bytes that a bitmap shares, which safe Rust cannot do while the bitmap
+//!   borrows the words. The port changes the word through the bitmap, and checks
+//!   that the caller's words see it. [`blockfile::bitmap::to_uint32_span`] copies
+//!   the bytes into words, in native byte order.
 //! - `net/disk_cache/cache_util_unittest.cc`,
 //!   `CleanupDirectoryFailsWhenParentDirectoryIsInaccessible`: it removes the
 //!   permissions of the parent directory with `chmod`, and expects the rename of
 //!   the cache directory to fail. The test needs a user that is not `root`,
 //!   since `root` ignores the permission bits. The test is not ported, and the
-//!   reason is the environment, not the port.
+//!   reason is the environment, not the port. Run as `root`, the expected failure
+//!   does not happen, so the test cannot pass in a root sandbox.
 //! - `net/disk_cache/cache_util_unittest.cc`, `MoveCacheFailsForSymlinkAndRenameFailure`:
 //!   the part with a read-only parent directory, which expects the rename to
 //!   fail. It is the same case as above and is not ported. The other checks of
@@ -101,6 +104,10 @@
 //!   [`blockfile::mapped_file::MappedFile::flush`] and the drop of the file write
 //!   the copy back. Until then, the file does not show the changes made through
 //!   `as_span`. A region that is larger than the file reads zeros past its end.
+//!   `flush` and the drop write the whole region, including the parts that did
+//!   not change, where C++ writes only the changed pages. When the region is
+//!   larger than the file, that write extends the file to the size of the
+//!   region. A crash before the flush loses the header and bitmap changes.
 //! - `cache_util` deletes entries with `symlink_metadata`, in place of the
 //!   file-descriptor calls `openat`, `fstatat` and `unlinkat`. The result is the
 //!   same unless another process changes the directory during the deletion.
@@ -126,8 +133,10 @@
 //!   false, since uninitialized memory is not used. `to_uint32_span` returns the
 //!   words as a copy, read in native byte order.
 //! - [`blockfile::disk_format`] structs are plain Rust structs with the C++
-//!   fields. The packed `RankingsNode` is 40 bytes in memory and 36 bytes on
-//!   disk, see `RANKINGS_NODE_DISK_SIZE`. A serializer must write 36 bytes.
+//!   fields. `to_bytes` and `from_bytes` write and read the on-disk layout. The
+//!   packed `RankingsNode` is 40 bytes in memory and 36 bytes on disk, see
+//!   `RANKINGS_NODE_DISK_SIZE`. `from_bytes` returns `None` on short input, and
+//!   `Index::from_bytes` does not allocate a table larger than its data.
 //! - A `NOTREACHED()` is a `debug_assert!` or a `None` result, and does not
 //!   stop the program. `simple_cache_histogram_name` returns `None` for the
 //!   memory and removed-media caches.

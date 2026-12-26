@@ -1,0 +1,227 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/sync_protocol_error.h	37	(file)	module engine::sync_protocol_error
+components/sync/engine/sync_protocol_error.cc	37	(file)	module engine::sync_protocol_error
+components/sync/engine/sync_protocol_error.cc	37	GetSyncErrorTypeString	get_sync_error_type_string
+components/sync/engine/sync_protocol_error.cc	37	GetClientActionString	get_client_action_string
+components/sync/engine/sync_status.h	38	(file)	module engine::sync_status
+components/sync/engine/sync_status.cc	6	(file)	module engine::sync_status
+components/sync/engine/sync_manager.h	97	(file)	module engine::sync_manager
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnSyncCycleCompleted	SyncManagerObserver::on_sync_cycle_completed
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnConnectionStatusChange	SyncManagerObserver::on_connection_status_change
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnActionableProtocolError	SyncManagerObserver::on_actionable_protocol_error
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnMigrationRequested	SyncManagerObserver::on_migration_requested
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnProtocolEvent	SyncManagerObserver::on_protocol_event
+components/sync/engine/sync_manager.h	97	SyncManager::Observer::OnSyncStatusChanged	SyncManagerObserver::on_sync_status_changed
+components/sync/engine/sync_manager.h	97	SyncManager::Init	SyncManager::init
+components/sync/engine/sync_manager.h	97	SyncManager::InitialSyncEndedTypes	SyncManager::initial_sync_ended_types
+components/sync/engine/sync_manager.h	97	SyncManager::GetConnectedTypes	SyncManager::get_connected_types
+components/sync/engine/sync_manager.h	97	SyncManager::UpdateCredentials	SyncManager::update_credentials
+components/sync/engine/sync_manager.h	97	SyncManager::InvalidateCredentials	SyncManager::invalidate_credentials
+components/sync/engine/sync_manager.h	97	SyncManager::OnCredentialsChanged	SyncManager::on_credentials_changed
+components/sync/engine/sync_manager.h	97	SyncManager::StartSyncingNormally	SyncManager::start_syncing_normally
+components/sync/engine/sync_manager.h	97	SyncManager::StartConfiguration	SyncManager::start_configuration
+components/sync/engine/sync_manager.h	97	SyncManager::ConfigureSyncer	SyncManager::configure_syncer
+components/sync/engine/sync_manager.h	97	SyncManager::SetInvalidatorEnabled	SyncManager::set_invalidator_enabled
+components/sync/engine/sync_manager.h	97	SyncManager::OnIncomingInvalidation	SyncManager::on_incoming_invalidation
+components/sync/engine/sync_manager.h	97	SyncManager::AddObserver	SyncManager::add_observer
+components/sync/engine/sync_manager.h	97	SyncManager::RemoveObserver	SyncManager::remove_observer
+components/sync/engine/sync_manager.h	97	SyncManager::ShutdownOnSyncThread	SyncManager::shutdown_on_sync_thread
+components/sync/engine/sync_manager.h	97	SyncManager::GetDataTypeConnector	SyncManager::get_data_type_connector
+components/sync/engine/sync_manager.h	97	SyncManager::GetDataTypeConnectorProxy	SyncManager::get_data_type_connector_proxy
+components/sync/engine/sync_manager.h	97	SyncManager::cache_guid	SyncManager::cache_guid
+components/sync/engine/sync_manager.h	97	SyncManager::birthday	SyncManager::birthday
+components/sync/engine/sync_manager.h	97	SyncManager::bag_of_chips	SyncManager::bag_of_chips
+components/sync/engine/sync_manager.h	97	SyncManager::HasUnsyncedItemsForTest	SyncManager::has_unsynced_items_for_test
+components/sync/engine/sync_manager.h	97	SyncManager::GetEncryptionHandler	SyncManager::get_encryption_handler
+components/sync/engine/sync_manager.h	97	SyncManager::RefreshTypes	SyncManager::refresh_types
+components/sync/engine/sync_manager.h	97	SyncManager::GetBufferedProtocolEvents	SyncManager::get_buffered_protocol_events
+components/sync/engine/sync_manager.h	97	SyncManager::OnCookieJarChanged	SyncManager::on_cookie_jar_changed
+components/sync/engine/sync_manager.h	97	SyncManager::UpdateActiveDevicesInvalidationInfo	SyncManager::update_active_devices_invalidation_info
+components/sync/engine/sync_manager.cc	8	(file)	module engine::sync_manager
+components/sync/engine/sync_engine_host.h	28	(file)	module engine::sync_engine_host
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnEngineInitialized	SyncEngineHost::on_engine_initialized
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnSyncCycleCompleted	SyncEngineHost::on_sync_cycle_completed
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnProtocolEvent	SyncEngineHost::on_protocol_event
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnConnectionStatusChange	SyncEngineHost::on_connection_status_change
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnMigrationNeededForTypes	SyncEngineHost::on_migration_needed_for_types
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnActionableProtocolError	SyncEngineHost::on_actionable_protocol_error
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnBackedOffTypesChanged	SyncEngineHost::on_backed_off_types_changed
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnInvalidationStatusChanged	SyncEngineHost::on_invalidation_status_changed
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::OnNewInvalidatedDataTypes	SyncEngineHost::on_new_invalidated_data_types
+components/sync/engine/sync_engine_host.h	28	SyncEngineHost::FetchAccessToken	SyncEngineHost::fetch_access_token
+components/sync/engine/syncer_error.h	43	(file)	module engine::syncer_error
+components/sync/engine/syncer_error.h	43	SyncerError::type	SyncerError::type_
+components/sync/engine/syncer_error.cc	58	(file)	module engine::syncer_error
+components/sync/engine/syncer_error.cc	58	SyncerError::SyncerError	builtin enum variants
+components/sync/engine/syncer_error.cc	58	SyncerError::Success	SyncerError::success
+components/sync/engine/syncer_error.cc	58	SyncerError::NetworkError	SyncerError::network_error
+components/sync/engine/syncer_error.cc	58	SyncerError::HttpError	SyncerError::http_error
+components/sync/engine/syncer_error.cc	58	SyncerError::ProtocolError	SyncerError::protocol_error
+components/sync/engine/syncer_error.cc	58	SyncerError::ProtocolViolationError	SyncerError::protocol_violation_error
+components/sync/engine/syncer_error.cc	58	SyncerError::GetNetworkErrorOrDie	SyncerError::get_network_error_or_die
+components/sync/engine/syncer_error.cc	58	SyncerError::GetHttpErrorOrDie	SyncerError::get_http_error_or_die
+components/sync/engine/syncer_error.cc	58	SyncerError::GetProtocolErrorOrDie	SyncerError::get_protocol_error_or_die
+components/sync/engine/syncer_error.cc	58	SyncerError::ToString	SyncerError::describe
+components/sync/engine/update_handler.h	47	(file)	module engine::update_handler
+components/sync/engine/update_handler.h	47	UpdateHandler::IsInitialSyncEnded	UpdateHandler::is_initial_sync_ended
+components/sync/engine/update_handler.h	47	UpdateHandler::GetDownloadProgress	UpdateHandler::get_download_progress
+components/sync/engine/update_handler.h	47	UpdateHandler::GetDataTypeContext	UpdateHandler::get_data_type_context
+components/sync/engine/update_handler.h	47	UpdateHandler::RecordRemoteInvalidation	UpdateHandler::record_remote_invalidation
+components/sync/engine/update_handler.h	47	UpdateHandler::RecordDownloadFailure	UpdateHandler::record_download_failure
+components/sync/engine/update_handler.h	47	UpdateHandler::CollectPendingInvalidations	UpdateHandler::collect_pending_invalidations
+components/sync/engine/update_handler.h	47	UpdateHandler::HasPendingInvalidations	UpdateHandler::has_pending_invalidations
+components/sync/engine/update_handler.h	47	UpdateHandler::ProcessGetUpdatesResponse	UpdateHandler::process_get_updates_response
+components/sync/engine/update_handler.h	47	UpdateHandler::ApplyUpdates	UpdateHandler::apply_updates
+components/sync/invalidations/sync_invalidations_service.h	34	(file)	module invalidations::sync_invalidations_service
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::StartListening	SyncInvalidationsService::start_listening
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::StopListening	SyncInvalidationsService::stop_listening
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::StopListeningPermanently	SyncInvalidationsService::stop_listening_permanently
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::AddListener	SyncInvalidationsService::add_listener
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::HasListener	SyncInvalidationsService::has_listener
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::RemoveListener	SyncInvalidationsService::remove_listener
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::AddTokenObserver	SyncInvalidationsService::add_token_observer
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::RemoveTokenObserver	SyncInvalidationsService::remove_token_observer
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::GetFCMRegistrationToken	SyncInvalidationsService::get_fcm_registration_token
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::WaitForInitialConnectionReady	SyncInvalidationsService::wait_for_initial_connection_ready
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::SetInterestedDataTypesHandler	SyncInvalidationsService::set_interested_data_types_handler
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::GetInterestedDataTypes	SyncInvalidationsService::get_interested_data_types
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::SetInterestedDataTypes	SyncInvalidationsService::set_interested_data_types
+components/sync/invalidations/sync_invalidations_service.h	34	SyncInvalidationsService::SetCommittedAdditionalInterestedDataTypesCallback	SyncInvalidationsService::set_committed_additional_interested_data_types_callback
+components/sync/model/attachment_uploader.h	35	(file)	module model::attachment_uploader
+components/sync/model/attachment_uploader.h	35	AttachmentUploader::StartUpload	AttachmentUploader::start_upload
+components/sync/model/attachment_uploader.h	35	AttachmentUploader::ResumeUpload	AttachmentUploader::resume_upload
+components/sync/model/conflict_resolution.h	16	(file)	module model::conflict_resolution
+components/sync/model/conflict_resolution.cc	14	(file)	module model::conflict_resolution
+components/sync/model/conflict_resolution.cc	14	RecordDataTypeEntityConflictResolution	record_data_type_entity_conflict_resolution
+components/sync/model/data_batch.h	18	(file)	module model::data_batch
+components/sync/model/data_batch.h	18	DataBatch::HasNext	DataBatch::has_next
+components/sync/model/data_batch.h	18	DataBatch::Next	DataBatch::next
+components/sync/model/model_error.h	189	(file)	module model::model_error
+components/sync/model/model_error.cc	17	(file)	module model::model_error
+components/sync/model/model_error.cc	17	ModelError::ModelError	ModelError::new
+components/sync/model/model_error.cc	17	ModelError::location	ModelError::location
+components/sync/model/model_error.cc	17	ModelError::type	ModelError::type_
+components/sync/model/model_error.cc	17	ModelError::ToString	ModelError::to_string_for_log
+components/sync/model/data_type_activation_request.h	28	(file)	module model::data_type_activation_request
+components/sync/model/data_type_activation_request.cc	17	(file)	module model::data_type_activation_request
+components/sync/model/data_type_activation_request.cc	17	DataTypeActivationRequest::IsValid	DataTypeActivationRequest::is_valid
+components/sync/model/data_type_controller_delegate.h	37	(file)	module model::data_type_controller_delegate
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::OnSyncStarting	DataTypeControllerDelegate::on_sync_starting
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::OnSyncStopping	DataTypeControllerDelegate::on_sync_stopping
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::GetUnsyncedDataCount	DataTypeControllerDelegate::get_unsynced_data_count
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::GetAllNodesForDebugging	DataTypeControllerDelegate::get_all_nodes_for_debugging
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::GetTypeEntitiesCountForDebugging	DataTypeControllerDelegate::get_type_entities_count_for_debugging
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::RecordMemoryUsageAndCountsHistograms	DataTypeControllerDelegate::record_memory_usage_and_counts_histograms
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::ClearMetadataIfStopped	DataTypeControllerDelegate::clear_metadata_if_stopped
+components/sync/model/data_type_controller_delegate.h	37	DataTypeControllerDelegate::ReportBridgeErrorForTest	DataTypeControllerDelegate::report_bridge_error_for_test
+components/sync/model/data_type_controller_delegate.cc	9	(file)	module model::data_type_controller_delegate
+components/sync/model/data_type_controller_delegate.cc	9	DataTypeControllerDelegate::GetWeakPtr	get_weak_ptr
+components/sync/model/data_type_local_change_processor.h	73	(file)	module model::data_type_local_change_processor
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::Put	DataTypeLocalChangeProcessor::put
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::Delete	DataTypeLocalChangeProcessor::delete
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UpdateStorageKey	DataTypeLocalChangeProcessor::update_storage_key
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UntrackEntityForStorageKey	DataTypeLocalChangeProcessor::untrack_entity_for_storage_key
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UntrackEntityForClientTagHash	DataTypeLocalChangeProcessor::untrack_entity_for_client_tag_hash
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetAllTrackedStorageKeys	DataTypeLocalChangeProcessor::get_all_tracked_storage_keys
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::IsEntityUnsynced	DataTypeLocalChangeProcessor::is_entity_unsynced
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetEntityCreationTime	DataTypeLocalChangeProcessor::get_entity_creation_time
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetEntityModificationTime	DataTypeLocalChangeProcessor::get_entity_modification_time
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::OnModelStarting	DataTypeLocalChangeProcessor::on_model_starting
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::ModelReadyToSync	DataTypeLocalChangeProcessor::model_ready_to_sync
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::IsTrackingMetadata	DataTypeLocalChangeProcessor::is_tracking_metadata
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::TrackedGaiaId	DataTypeLocalChangeProcessor::tracked_gaia_id
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::TrackedCacheGuid	DataTypeLocalChangeProcessor::tracked_cache_guid
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::ReportError	DataTypeLocalChangeProcessor::report_error
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetError	DataTypeLocalChangeProcessor::get_error
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetControllerDelegate	DataTypeLocalChangeProcessor::get_controller_delegate
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetPossiblyTrimmedRemoteSpecifics	DataTypeLocalChangeProcessor::get_possibly_trimmed_remote_specifics
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UniquePositionAfter	DataTypeLocalChangeProcessor::unique_position_after
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UniquePositionBefore	DataTypeLocalChangeProcessor::unique_position_before
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UniquePositionBetween	DataTypeLocalChangeProcessor::unique_position_between
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::UniquePositionForInitialEntity	DataTypeLocalChangeProcessor::unique_position_for_initial_entity
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetUniquePositionForStorageKey	DataTypeLocalChangeProcessor::get_unique_position_for_storage_key
+components/sync/model/data_type_local_change_processor.h	73	DataTypeLocalChangeProcessor::GetWeakPtr	DataTypeLocalChangeProcessor::get_weak_ptr
+components/sync/model/metadata_batch.h	30	(file)	module model::metadata_batch
+components/sync/model/metadata_batch.cc	26	(file)	module model::metadata_batch
+components/sync/model/metadata_batch.cc	26	MetadataBatch::GetAllMetadata	MetadataBatch::get_all_metadata
+components/sync/model/metadata_batch.cc	26	MetadataBatch::TakeAllMetadata	MetadataBatch::take_all_metadata
+components/sync/model/metadata_batch.cc	26	MetadataBatch::AddMetadata	MetadataBatch::add_metadata
+components/sync/model/metadata_batch.cc	26	MetadataBatch::GetDataTypeState	MetadataBatch::get_data_type_state
+components/sync/model/metadata_batch.cc	26	MetadataBatch::SetDataTypeState	MetadataBatch::set_data_type_state
+components/sync/model/metadata_change_list.h	23	(file)	module model::metadata_change_list
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::UpdateDataTypeState	MetadataChangeList::update_data_type_state
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::ClearDataTypeState	MetadataChangeList::clear_data_type_state
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::UpdateMetadata	MetadataChangeList::update_metadata
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::ClearMetadata	MetadataChangeList::clear_metadata
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::TransferChangesTo	MetadataChangeList::transfer_changes_to
+components/sync/model/metadata_change_list.h	23	MetadataChangeList::DropAllChanges	MetadataChangeList::drop_all_changes
+components/sync/model/sync_metadata_store.h	26	(file)	module model::sync_metadata_store
+components/sync/model/sync_metadata_store.h	26	SyncMetadataStore::UpdateEntityMetadata	SyncMetadataStore::update_entity_metadata
+components/sync/model/sync_metadata_store.h	26	SyncMetadataStore::ClearEntityMetadata	SyncMetadataStore::clear_entity_metadata
+components/sync/model/sync_metadata_store.h	26	SyncMetadataStore::UpdateDataTypeState	SyncMetadataStore::update_data_type_state
+components/sync/model/sync_metadata_store.h	26	SyncMetadataStore::ClearDataTypeState	SyncMetadataStore::clear_data_type_state
+components/sync/model/sync_metadata_store_change_list.h	41	(file)	module model::sync_metadata_store_change_list
+components/sync/model/sync_metadata_store_change_list.cc	78	(file)	module model::sync_metadata_store_change_list
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::SyncMetadataStoreChangeList	SyncMetadataStoreChangeList::new
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::UpdateDataTypeState	SyncMetadataStoreChangeList::update_data_type_state
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::ClearDataTypeState	SyncMetadataStoreChangeList::clear_data_type_state
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::UpdateMetadata	SyncMetadataStoreChangeList::update_metadata
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::ClearMetadata	SyncMetadataStoreChangeList::clear_metadata
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::TransferChangesTo	SyncMetadataStoreChangeList::transfer_changes_to
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::DropAllChanges	SyncMetadataStoreChangeList::drop_all_changes
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::GetMetadataStoreForTesting	SyncMetadataStoreChangeList::get_metadata_store_for_testing
+components/sync/model/sync_metadata_store_change_list.cc	78	SyncMetadataStoreChangeList::SetError	SyncMetadataStoreChangeList::set_error
+components/sync/model/wipe_model_upon_sync_disabled_behavior.h	9	(file)	module model::wipe_model_upon_sync_disabled_behavior
+components/sync/protocol/data_type_state_helper.h	12	(file)	module protocol::data_type_state_helper
+components/sync/protocol/data_type_state_helper.cc	25	(file)	module protocol::data_type_state_helper
+components/sync/protocol/data_type_state_helper.cc	25	IsInitialSyncDone	is_initial_sync_done
+components/sync/protocol/data_type_state_helper.cc	25	IsInitialSyncAtLeastPartiallyDone	is_initial_sync_at_least_partially_done
+components/sync/service/configure_context.h	23	(file)	module service::configure_context
+components/sync/service/configure_context.cc	6	(file)	module service::configure_context
+components/sync/service/sync_service_observer.h	16	(file)	module service::sync_service_observer
+components/sync/service/sync_service_observer.h	16	SyncServiceObserver::OnStateChanged	SyncServiceObserver::on_state_changed
+components/sync/service/sync_service_observer.h	16	SyncServiceObserver::OnSyncShutdown	SyncServiceObserver::on_sync_shutdown
+components/sync/service/sync_service_observer.cc	6	(file)	module service::sync_service_observer
+components/sync/service/sync_service_observer.cc	6	SyncServiceObserver::OnSyncCycleCompleted	SyncServiceObserver::on_sync_cycle_completed
+components/sync/service/sync_user_settings.h	73	(file)	module service::sync_user_settings
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsInitialSyncFeatureSetupComplete	SyncUserSettings::is_initial_sync_feature_setup_complete
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetInitialSyncFeatureSetupComplete	SyncUserSettings::set_initial_sync_feature_setup_complete
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetSelectedTypes	SyncUserSettings::get_selected_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTypeManagedByPolicy	SyncUserSettings::is_type_managed_by_policy
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTypeManagedByCustodian	SyncUserSettings::is_type_managed_by_custodian
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetTypePrefStateForAccount	SyncUserSettings::get_type_pref_state_for_account
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsSyncEverythingEnabled	SyncUserSettings::is_sync_everything_enabled
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetSelectedTypes	SyncUserSettings::set_selected_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetSelectedType	SyncUserSettings::set_selected_type
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::ResetSelectedType	SyncUserSettings::reset_selected_type
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::KeepAccountSettingsPrefsOnlyForUsers	SyncUserSettings::keep_account_settings_prefs_only_for_users
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetRegisteredSelectableTypes	SyncUserSettings::get_registered_selectable_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsSyncFeatureDisabledViaDashboard	SyncUserSettings::is_sync_feature_disabled_via_dashboard
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::ClearSyncFeatureDisabledViaDashboard	SyncUserSettings::clear_sync_feature_disabled_via_dashboard
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsSyncAllOsTypesEnabled	SyncUserSettings::is_sync_all_os_types_enabled
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetSelectedOsTypes	SyncUserSettings::get_selected_os_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsOsTypeManagedByPolicy	SyncUserSettings::is_os_type_managed_by_policy
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetSelectedOsTypes	SyncUserSettings::set_selected_os_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetRegisteredSelectableOsTypes	SyncUserSettings::get_registered_selectable_os_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsCustomPassphraseAllowed	SyncUserSettings::is_custom_passphrase_allowed
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTrustedVaultPassphraseAllowed	SyncUserSettings::is_trusted_vault_passphrase_allowed
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsUsingExplicitPassphrase	SyncUserSettings::is_using_explicit_passphrase
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetPassphraseType	SyncUserSettings::get_passphrase_type
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsPassphrasePromptMutedForCurrentProductVersion	SyncUserSettings::is_passphrase_prompt_muted_for_current_product_version
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::MarkPassphrasePromptMutedForCurrentProductVersion	SyncUserSettings::mark_passphrase_prompt_muted_for_current_product_version
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTrustedVaultEnrollmentPossible	SyncUserSettings::is_trusted_vault_enrollment_possible
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::EnrollInTrustedVault	SyncUserSettings::enroll_in_trusted_vault
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsEncryptEverythingEnabled	SyncUserSettings::is_encrypt_everything_enabled
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetAllEncryptedDataTypes	SyncUserSettings::get_all_encrypted_data_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsPassphraseRequired	SyncUserSettings::is_passphrase_required
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsPassphraseRequiredForPreferredDataTypes	SyncUserSettings::is_passphrase_required_for_preferred_data_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTrustedVaultKeyRequired	SyncUserSettings::is_trusted_vault_key_required
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsKeystoreKeyRequiredForTesting	SyncUserSettings::is_keystore_key_required_for_testing
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTrustedVaultKeyRequiredForPreferredDataTypes	SyncUserSettings::is_trusted_vault_key_required_for_preferred_data_types
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::IsTrustedVaultRecoverabilityDegraded	SyncUserSettings::is_trusted_vault_recoverability_degraded
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::GetExplicitPassphraseTime	SyncUserSettings::get_explicit_passphrase_time
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetEncryptionPassphrase	SyncUserSettings::set_encryption_passphrase
+components/sync/service/sync_user_settings.h	73	SyncUserSettings::SetDecryptionPassphrase	SyncUserSettings::set_decryption_passphrase
+components/sync/service/trusted_vault_histograms.h	11	(file)	module service::trusted_vault_histograms
+components/sync/service/trusted_vault_histograms.cc	41	(file)	module service::trusted_vault_histograms
+components/sync/service/trusted_vault_histograms.cc	41	RecordTrustedVaultHistogramBooleanWithMigrationSuffix	record_trusted_vault_histogram_boolean_with_migration_suffix

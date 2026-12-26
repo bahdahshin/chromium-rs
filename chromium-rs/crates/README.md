@@ -8,7 +8,7 @@ Standalone Rust ports of parts of Chromium, for the
   Many are only partly ported, and most have had less checking than the first ten.
 - Slices of the [swarm plan](../SWARM_PLAN.md) after the pilot. Their names end in
   `-s` and a number, and each has a `PORTED.tsv` that lists every C++ function and
-  what it became. 24 of them have not been accepted; their `src/lib.rs` says why.
+  what it became. 32 of them have not been accepted; their `src/lib.rs` says why.
   The plan lists them for [batch 1](../SWARM_PLAN.md#stage-1-batch-1), the
   [shared headers](../SWARM_PLAN.md#shared-headers-for-batch-2),
   [batch 2](../SWARM_PLAN.md#stage-1-batch-2) and

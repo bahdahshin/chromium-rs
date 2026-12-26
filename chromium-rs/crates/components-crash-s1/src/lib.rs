@@ -8,8 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++ line by line.
+//! The code of every file that Linux and ChromeOS build was compared with the
+//! C++. The test modules were checked for their C++ test names and expected
+//! values, not line by line.
 //!
 //! ## Files covered
 //!
@@ -98,6 +99,26 @@
 //! - `base::debug::CrashKeyString` and its functions (`AllocateCrashKeyString`,
 //!   `SetCrashKeyString`) are defined in `crash_key_base_support`, because
 //!   chromium-base leaves crash keys out.
+//! - `register_annotation()` skips an annotation that is already in the list. The
+//!   C++ `AnnotationList::Add()` does not check for it. The port keeps each
+//!   annotation in the list once.
+//! - `crash_switches::CRASH_LOOP_BEFORE` is defined on every platform. In C++ it
+//!   exists only on ChromeOS. `CRASHPAD_HANDLER_PID` is defined on every platform,
+//!   where C++ defines it on Linux and ChromeOS.
+//! - While a Breakpad storage operation runs, a crash key that is set, cleared or
+//!   read from inside it does nothing (`get_crash_key_value` gives an empty
+//!   value). C++ would call the storage again. The port does not panic on the
+//!   `RefCell`.
+//! - The C++ `crashpad::AnnotationList::Register()` creates the list. Here the
+//!   embedder installs the list with `crash_key_crashpad::install_annotation_list()`,
+//!   and `initialize_crash_keys()` only registers an installed list. Without an
+//!   installed list, the crash keys have no list to join.
+//! - `CrashReporterClient::get_user_stream_shared_memory_regions()` returns
+//!   `chromium_base::shared_memory::UnsafeSharedMemoryRegion` values, and
+//!   `get_sanitization_information()` has `Option<Vec<Vec<u8>>>` for the allowed
+//!   annotations and `Option<usize>` for `target_module`, where C++ uses
+//!   `const char* const*` and `void*`. `get_crash_reporter_client()` returns
+//!   `None` where C++ DCHECKs that a client is set and returns null.
 
 pub mod chrome_crashpad_handler;
 pub mod crash_key;

@@ -8,9 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++ line by line, and five C++ tests on field trials and threads are
-//! not ported.
+//! Every file of the slice has been compared with the C++. Every C++ test is
+//! ported, except one that is compiled only for Android. The differences are
+//! listed below.
 //!
 //! ## Files covered
 //!
@@ -41,9 +41,10 @@
 //! ## Not ported
 //!
 //! - `components/crash/core/common/objc_zombie.h`: Apple only. Its functions
-//!   `ZombieEnable` and `ZombieDisable` are declared outside any Apple condition,
-//!   and their definitions are in `objc_zombie.mm`, which is not in the source
-//!   tree. The NSObject category is inside `BUILDFLAG(IS_APPLE)`.
+//!   `ZombieEnable`, `ZombieDisable` and `GetZombieLockForTesting` are declared
+//!   outside any Apple condition, and their definitions are in `objc_zombie.mm`,
+//!   which is not in the source tree. The NSObject category is inside
+//!   `BUILDFLAG(IS_APPLE)`.
 //! - `components/variations/feature_list_creator/feature_list_creator_client.h`:
 //!   the methods are ported with associated types for the `FlagsState`,
 //!   `FlagsStorage` and `MetricsServicesManager` types, which the embedder supplies.
@@ -51,23 +52,14 @@
 //!
 //! ## Tests not ported
 //!
-//! - `components/variations/entropy_provider_unittest.cc`: the three
-//!   `UseOneTimeRandomization*` tests. They create trials with
-//!   `base::FieldTrialList::FactoryGetFieldTrial`, append groups and read the
-//!   group names that `base::FieldTrial` picks. The entropy providers they pass in
-//!   are the only part of this crate that they use, and those providers are
-//!   tested by the other entropy tests. No crate has `base::FieldTrial`.
 //! - `components/variations/client_filterable_state_unittest.cc`:
 //!   `GetCurrentPlatformRespectsAndroidDeviceInfo`, which is compiled only for
 //!   Android.
-//! - `components/crash/core/common/crash_keys_unittest.cc`: `Switches` and
-//!   `FilterFlags`. They check that the switches keep their command line order,
-//!   and `CommandLine` here keeps no order (it stores them in a sorted map).
-//! - `components/variations/sticky_activation_manager_unittest.cc`:
-//!   `TrialActivationOnDifferentThread` and
-//!   `DestroyConcurrentlyWithTrialActivationOnDifferentThread`. They finalize a
-//!   trial on a thread pool thread. The manager holds an `Rc` and a `RefCell`, so
-//!   it is not `Send`, and this port keeps it on one thread.
+//!
+//! The `Switches` and `FilterFlags` tests of `crash_keys_unittest.cc` are
+//! ported with `set_switches_from_argv`, which takes the switches in order, as
+//! the C++ does. `CommandLine` keeps its switches in a sorted map, so the
+//! `set_switches_from_command_line` entry point cannot give the C++ order.
 //!
 //! The other tests of the files above are ported with the same inputs and expected
 //! values. The uniformity tests of `entropy_provider_unittest.cc` draw their random
@@ -75,8 +67,13 @@
 //! same every time. The SHA-1 tests of the other files answer SHA-1 from a table of
 //! digests, in `test_support.rs`. The table holds SHA-1 digests of the exact inputs
 //! that the tests use, and the fake returns nothing for any other input. The
-//! uniformity tests use a reference SHA-1 implementation in `#[cfg(test)]`. The
-//! sticky activation tests simulate a field trial's group finalization with a
+//! uniformity tests use a reference SHA-1 implementation in `#[cfg(test)]`.
+//!
+//! The four `UseOneTimeRandomization*` tests of `entropy_provider_unittest.cc`
+//! use `FakeFieldTrial`, in the tests of `entropy_provider`. It applies the group
+//! choice rule of `base::FieldTrial` for one-time randomization (`AppendGroup`
+//! and `GetGroupBoundaryValue`), with no list and no observers. The sticky
+//! activation tests simulate a field trial's group finalization with a
 //! `FakeTrial`, which calls the observer, since the crates have no field trial
 //! list.
 //!
@@ -103,21 +100,40 @@
 //! - The C++ `base::PassKey`, sequence checkers and `WeakPtr`s are not here. The
 //!   field trial observer holds a `Weak` reference to the manager.
 //!   `StickyActivationManager::start_monitoring` does not register the observer
-//!   with a field trial list, since there is none. The caller registers it.
-//! - `base::FieldTrial::ParseFieldTrialsString` is ported in part, for the trial
-//!   and group names, in `sticky_activation_manager`.
+//!   with a field trial list, since there is none. The caller registers it. The
+//!   C++ observer posts the notification to the manager's sequence when the group
+//!   is finalized on another thread. That path is not ported: the manager holds
+//!   a `PrefService`, which is single-threaded here, so it stays on one thread.
+//! - `base::FieldTrial::ParseFieldTrialsString` is `parse_field_trials_string` in
+//!   `sticky_activation_manager`. It takes a `&str`, and it does not set the
+//!   override type of the entries, which the sticky code does not use.
 //! - `DumpWithoutCrashing` for an invalid sticky pref is not ported.
+//! - `TrialActivationOnDifferentThread` and
+//!   `DestroyConcurrentlyWithTrialActivationOnDifferentThread` run on the test
+//!   thread. The C++ finalizes the trial on a thread pool thread. The manager holds
+//!   an `Rc` and a `RefCell`, and `FieldTrialObserver` holds a `Weak` to it, so
+//!   neither can be sent to another thread without changing the public types. The
+//!   second test drops the manager before the notification, which is the order
+//!   that the C++ test forces with a blocking observer.
 //! - `base::FeatureList::RegisterExtraFeatureOverrides` is not in
 //!   `chromium_base`. `FeatureOverrides` applies its overrides with `set_enabled`
 //!   when it is dropped.
-//! - `GetCurrentPlatform` returns the Linux platform when there is no
-//!   `--fake-variations-platform` value: the build flags of ChromeOS cannot be
-//!   read at run time.
 //! - The crash keys are the Crashpad annotations, which Linux uses.
 //!   `SetMetricsClientIdFromGUID` and `ClearMetricsClientId` do nothing, as the
 //!   C++ does on Crashpad builds.
-//! - `GetSwitchesCrashKeys` keeps the switches in name order, then the arguments,
-//!   since `CommandLine` keeps no order. The C++ walks `argv`.
+//! - `set_switches_from_command_line` takes the switches in name order, then the
+//!   arguments, since `CommandLine` keeps no order. `set_switches_from_argv` takes
+//!   the switches in the order given, which is the C++ walk over `argv`.
+//! - The printer keys are plain crash keys. The C++ uses `Tag::kArray`, which
+//!   `components_crash_s1::crash_key::CrashKeyString` does not have.
+//! - `ClientFilterableState::get_current_platform_for_build` and
+//!   `get_hardware_class` take a [`client_filterable_state::BuildPlatform`],
+//!   where the C++ uses preprocessor conditions. The Linux and the ChromeOS
+//!   branches are both ported. The Windows, Apple, Android and Fuchsia branches
+//!   are not.
+//! - `hash_name` and the other name functions take `&str`. The field trial names
+//!   come from the protobuf seed as UTF-8, so the C++ bytes that are not UTF-8
+//!   cannot occur.
 //! - The shared memory is a trait, `UserStreamRegion`, since mapping memory needs
 //!   `unsafe` code. The caller supplies a region that the crash handler can read.
 //!   The writer changes the header words, the generation and the payload size

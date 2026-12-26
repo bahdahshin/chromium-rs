@@ -52,18 +52,63 @@ pub(crate) fn replace_crash_key_storage(storage: Option<Box<dyn TransitionalCras
     drop(previous);
 }
 
-/// Returns true if storage is installed for this thread.
+/// Returns true if storage is installed for this thread. While `f` of
+/// `with_crash_key_storage` runs, the storage is in use, so this returns true.
 pub(crate) fn crash_key_storage_is_installed() -> bool {
-    CRASH_KEY_STORAGE.with(|slot| slot.borrow().is_some())
+    CRASH_KEY_STORAGE.with(|slot| match slot.try_borrow() {
+        Ok(slot) => slot.is_some(),
+        Err(_) => true,
+    })
 }
 
 /// Runs `f` with the storage of this thread. Returns None if no storage is
-/// installed. `f` must not install or remove storage.
+/// installed, or if the storage is already in use: a crash key set from inside
+/// `f` does nothing, rather than panicking on the `RefCell`. `f` must not install
+/// or remove storage.
 pub(crate) fn with_crash_key_storage<R>(
     f: impl FnOnce(&mut dyn TransitionalCrashKeyStorage) -> R,
 ) -> Option<R> {
     CRASH_KEY_STORAGE.with(|slot| {
-        let mut slot = slot.borrow_mut();
+        let mut slot = slot.try_borrow_mut().ok()?;
         slot.as_mut().map(|storage| f(storage.as_mut()))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A storage that holds nothing, which is enough to test the access rules.
+    struct EmptyStorage;
+
+    impl TransitionalCrashKeyStorage for EmptyStorage {
+        fn set_key_value(&mut self, _key: &str, _value: &[u8]) -> usize {
+            CRASH_KEY_STORAGE_NUM_ENTRIES
+        }
+
+        fn set_value_at_index(&mut self, _index: usize, _value: &[u8]) {}
+
+        fn remove_at_index(&mut self, _index: usize) {}
+
+        fn get_value_for_key(&self, _key: &str) -> Option<Vec<u8>> {
+            None
+        }
+
+        fn entry_count(&self) -> usize {
+            0
+        }
+    }
+
+    #[test]
+    fn nested_access_gives_none_instead_of_panicking() {
+        replace_crash_key_storage(Some(Box::new(EmptyStorage)));
+        let outer = with_crash_key_storage(|_| {
+            assert!(crash_key_storage_is_installed());
+            with_crash_key_storage(|_| ())
+        });
+        assert_eq!(outer, Some(None));
+        assert!(crash_key_storage_is_installed());
+        replace_crash_key_storage(None);
+        assert!(!crash_key_storage_is_installed());
+    }
 }

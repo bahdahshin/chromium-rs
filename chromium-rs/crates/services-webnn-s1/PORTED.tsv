@@ -1,0 +1,115 @@
+# C++ file	lines	function	in Rust
+services/webnn/error.h	29	(file)	constants
+services/webnn/error.h	29	ToError	to_error
+services/webnn/public/cpp/webnn_device_util.h	13	(file)	declarations
+services/webnn/public/cpp/webnn_device_util.cc	30	(file)	constants
+services/webnn/public/cpp/webnn_device_util.cc	30	DeviceTypeToString	device_type_to_string
+services/webnn/public/cpp/webnn_device_util.cc	30	DeviceTypeFromString	device_type_from_string
+services/webnn/public/cpp/ep_device_info.h	23	(file)	declarations
+services/webnn/public/cpp/ep_device_info.cc	51	(file)	constants
+services/webnn/public/cpp/ep_device_info.cc	51	IsValidEpTargetArchitecture	is_valid_ep_target_architecture
+services/webnn/public/cpp/ep_device_info.cc	51	EpDeviceInfo::ToSwitchValue	EpDeviceInfo::to_switch_value
+services/webnn/public/cpp/ep_device_info.cc	51	EpDeviceInfo::FromSwitchValue	EpDeviceInfo::from_switch_value
+services/webnn/public/cpp/package_version.h	15	(file)	declarations
+services/webnn/public/cpp/execution_providers_info.h	261	(file)	constants
+services/webnn/public/cpp/execution_providers_info.h	261	EpWorkarounds::operator|=	builtin BitOrAssign::bitor_assign
+services/webnn/public/cpp/execution_providers_info.h	261	EpCompiledModelFormat	ep_compiled_model_format
+services/webnn/public/cpp/execution_providers_info.h	261	GetEpWorkaroundsForEp	get_ep_workarounds_for_ep
+services/webnn/public/cpp/webnn_trace.h	26	(file)	declarations
+services/webnn/public/cpp/webnn_trace.h	26	ScopedTrace::track	missing returns the trace ID, not a perfetto::Track, which no crate has; track_id returns the ID
+services/webnn/public/cpp/webnn_trace.cc	42	(file)	WEBNN_TRACE_CATEGORY
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::ScopedTrace	missing emits the trace begin event, which this port does not emit
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::~ScopedTrace	missing emits the trace end event, which this port does not emit
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::operator=	builtin move assignment
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::AddStep	missing emits the trace begin and end events, which this port does not emit
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::ScopedTrace	builtin move constructor
+services/webnn/public/cpp/webnn_trace.cc	42	ScopedTrace::ScopedTrace	missing emits the trace begin event, which this port does not emit
+services/webnn/public/cpp/webnn_types.h	10	(file)	declarations
+services/webnn/webnn_switches.h	42	(file)	constants
+services/webnn/webnn_switches.cc	48	(file)	constants
+services/webnn/webnn_switches.cc	48	GetWebNNSwitchesCopiedFromGpuProcessHost	missing the Windows, macOS and TFLite/LiteRT lists; the build flags are assumed off and these branches are not ported
+services/webnn/webnn_switches.cc	48	GetWebNNSwitchesCopiedFromGpuProcessHost	get_webnn_switches_copied_from_gpu_process_host
+services/webnn/webnn_switches.cc	48	GetWebNNSwitchesForRendererProcess	get_webnn_switches_for_renderer_process
+services/audio/reference_output.h	25	(file)	declarations
+services/audio/reference_output.h	25	ReferenceOutput::Listener::OnPlayoutData	ReferenceOutputListener::on_playout_data
+services/audio/reference_output.h	25	ReferenceOutput::Listener::OnReferenceStreamError	ReferenceOutputListener::on_reference_stream_error
+services/audio/reference_output.h	25	ReferenceOutput::StartListening	ReferenceOutput::start_listening
+services/audio/reference_output.h	25	ReferenceOutput::StopListening	ReferenceOutput::stop_listening
+services/audio/reference_signal_provider.h	36	(file)	declarations
+services/audio/reference_signal_provider.h	36	ReferenceSignalProvider::GetType	ReferenceSignalProvider::get_type
+services/audio/reference_signal_provider.h	36	ReferenceSignalProvider::StartListening	ReferenceSignalProvider::start_listening
+services/audio/reference_signal_provider.h	36	ReferenceSignalProvider::StopListening	ReferenceSignalProvider::stop_listening
+services/audio/reference_signal_provider.h	36	ReferenceSignalProviderFactory::GetReferenceSignalProvider	ReferenceSignalProviderFactory::get_reference_signal_provider
+services/on_device_model/public/cpp/capabilities.h	16	(file)	constants
+services/on_device_model/public/cpp/features.h	84	(file)	constants
+services/on_device_model/public/cpp/features.h	84	GetOnDeviceModelDefaultTopK	get_on_device_model_default_top_k
+services/on_device_model/public/cpp/features.h	84	GetOnDeviceModelMaxTopK	get_on_device_model_max_top_k
+services/on_device_model/public/cpp/features.h	84	GetOnDeviceModelDefaultTemperature	get_on_device_model_default_temperature
+services/on_device_model/public/cpp/features.cc	80	(file)	constants
+services/on_device_model/public/cpp/features.cc	80	IsGemma4Enabled	is_gemma4_enabled
+services/on_device_model/public/cpp/features.cc	80	IsConversationBackendEnabled	is_conversation_backend_enabled
+services/device/public/cpp/device_features.h	72	(file)	constants
+services/device/public/cpp/device_features.cc	159	(file)	constants
+services/device/public/cpp/device_features.cc	159	IsWindowsLocationPlatformSupported	other-system Windows
+services/device/public/cpp/device_features.cc	159	ShouldPreferLocationPortal	missing reads the Linux app sandbox, an operating system query; the caller passes its result to get_location_provider_manager_mode
+services/device/public/cpp/device_features.cc	159	IsOsLevelGeolocationPermissionSupportEnabled	is_os_level_geolocation_permission_support_enabled
+services/device/public/cpp/device_features.cc	159	GetLocationProviderManagerMode	get_location_provider_manager_mode
+services/device/public/cpp/usb/usb_utils.h	23	(file)	declarations
+services/device/public/cpp/usb/usb_utils.cc	92	(file)	declarations
+services/device/public/cpp/usb/usb_utils.cc	92	UsbDeviceFilterMatches	usb_device_filter_matches
+services/device/public/cpp/usb/usb_utils.cc	92	UsbDeviceFilterMatchesAny	usb_device_filter_matches_any
+services/device/public/cpp/usb/usb_utils.cc	92	BuildIsochronousPacketArray	build_isochronous_packet_array
+services/device/public/cpp/usb/usb_utils.cc	92	ConvertEndpointAddressToNumber	convert_endpoint_address_to_number
+services/device/public/cpp/usb/usb_utils.cc	92	ConvertEndpointNumberToAddress	convert_endpoint_number_to_address
+services/device/public/cpp/usb/usb_utils.cc	92	ConvertEndpointNumberToAddress	convert_endpoint_info_to_address
+services/device/public/cpp/usb/usb_utils.cc	92	GetUsbVersion	get_usb_version
+services/device/public/cpp/usb/usb_utils.cc	92	GetDeviceVersion	get_device_version
+chrome/installer/util/util_constants.h	200	(file)	constants
+chrome/installer/setup/brand_behaviors.h	16	(file)	missing declares brand functions implemented in brand-specific files outside the slice; they use base::FilePath, which no crate has
+chrome/installer/setup/setup_constants.h	33	(file)	constants
+chrome/installer/setup/setup_constants.cc	23	(file)	constants
+chrome/installer/util/google_update_constants.h	58	(file)	missing kRegProfilesActive and kRegProfilesSignedIn are declared but not defined in the source tree; the other constants are ported
+chrome/installer/util/google_update_constants.cc	56	(file)	constants
+chrome/installer/util/initial_preferences_constants.h	39	(file)	constants
+chrome/installer/util/google_update_settings.h	251	(file)	declarations
+chrome/installer/util/google_update_settings_posix.cc	113	(file)	missing the task runner, see CollectStatsConsentTaskRunner
+chrome/installer/util/google_update_settings_posix.cc	113	CollectStatsConsentTaskRunner	missing the lazy thread-pool sequenced task runner (g_collect_stats_consent_task_runner) has no counterpart in chromium-base
+chrome/installer/util/google_update_settings_posix.cc	113	GetCollectStatsConsent	get_collect_stats_consent
+chrome/installer/util/google_update_settings_posix.cc	113	SetCollectStatsConsent	set_collect_stats_consent
+chrome/installer/util/google_update_settings_posix.cc	113	LoadMetricsClientInfo	load_metrics_client_info
+chrome/installer/util/google_update_settings_posix.cc	113	StoreMetricsClientInfo	store_metrics_client_info
+chrome/installer/util/google_update_settings_posix.cc	113	GetLastRunTime	get_last_run_time
+chrome/installer/util/google_update_settings_posix.cc	113	SetLastRunTime	set_last_run_time
+chrome/installer/util/google_update_settings_posix.cc	113	GetCollectStatsConsentDefault	get_collect_stats_consent_default
+chrome/installer/util/google_update_settings.h	251	IsSystemInstall	other-system Windows
+chrome/installer/util/google_update_settings.h	251	CollectStatsConsentTaskRunner	missing the lazy thread-pool sequenced task runner (g_collect_stats_consent_task_runner) has no counterpart in chromium-base
+chrome/installer/util/google_update_settings.h	251	GetCollectStatsConsent	google_update_settings::get_collect_stats_consent
+chrome/installer/util/google_update_settings.h	251	SetCollectStatsConsent	google_update_settings::set_collect_stats_consent
+chrome/installer/util/google_update_settings.h	251	GetCollectStatsConsentDefault	google_update_settings::get_collect_stats_consent_default
+chrome/installer/util/google_update_settings.h	251	GetHashedCohortId	other-system Windows
+chrome/installer/util/google_update_settings.h	251	LoadMetricsClientInfo	google_update_settings::load_metrics_client_info
+chrome/installer/util/google_update_settings.h	251	StoreMetricsClientInfo	google_update_settings::store_metrics_client_info
+chrome/installer/util/google_update_settings.h	251	SetEulaConsent	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetLastRunTime	google_update_settings::get_last_run_time
+chrome/installer/util/google_update_settings.h	251	SetLastRunTime	google_update_settings::set_last_run_time
+chrome/installer/util/google_update_settings.h	251	RemoveLastRunTime	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetBrowser	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetLanguage	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetBrand	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetReactivationBrand	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetReferral	other-system Windows
+chrome/installer/util/google_update_settings.h	251	ClearReferral	other-system Windows
+chrome/installer/util/google_update_settings.h	251	UpdateInstallStatus	other-system Windows
+chrome/installer/util/google_update_settings.h	251	SetProgress	other-system Windows
+chrome/installer/util/google_update_settings.h	251	UpdateGoogleUpdateApKey	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetAppUpdatePolicy	other-system Windows
+chrome/installer/util/google_update_settings.h	251	AreAutoupdatesEnabled	other-system Windows
+chrome/installer/util/google_update_settings.h	251	ReenableAutoupdates	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetDownloadPreference	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetUninstallCommandLine	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetGoogleUpdateVersion	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetGoogleUpdateLastStartedAU	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetGoogleUpdateLastChecked	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetUpdateDetailForApp	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetUpdateDetailForGoogleUpdate	other-system Windows
+chrome/installer/util/google_update_settings.h	251	GetUpdateDetail	other-system Windows

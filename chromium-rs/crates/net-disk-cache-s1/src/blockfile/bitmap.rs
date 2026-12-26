@@ -536,8 +536,7 @@ mod tests {
     #[test]
     fn map() {
         // Tests set_map and get_map_for_testing, and the constructor that takes
-        // a span. The C++ test also checks that a bitmap shares the storage of
-        // a byte array. A copy is made here, so that part is not ported.
+        // a span.
         let map_size = 80usize;
         let local_map: Vec<u8> = (0..map_size).map(|i| i as u8).collect();
         let mut bitmap = Bitmap::new((map_size * 8) as i32, false);
@@ -547,11 +546,23 @@ mod tests {
         }
         assert_eq!(local_map, bitmap.get_map_for_testing().into_owned());
 
-        // The C++ test then changes `local_map`, which the bitmap shares. That
-        // part needs the aliasing of the storage, so it is not ported.
+        // A bitmap that shares the storage of the words. Safe Rust cannot also
+        // change the bytes that the words alias, so the C++ byte write is a write
+        // through the bitmap: byte 40 becomes 'a', which is in word 10.
         let mut words = to_uint32_span(&local_map);
-        let bitmap2 = Bitmap::from_span(&mut words, map_size * 8);
-        assert_eq!(local_map, bitmap2.get_map_for_testing().into_owned());
+        let changed_word = u32::from_ne_bytes([b'a', 41, 42, 43]);
+        let mut expected = local_map.clone();
+        expected[40] = b'a';
+        {
+            let mut bitmap2 = Bitmap::from_span(&mut words, map_size * 8);
+            assert_eq!(local_map, bitmap2.get_map_for_testing().into_owned());
+            bitmap2.set_map_element(10, changed_word);
+            assert_eq!(expected, bitmap2.get_map_for_testing().into_owned());
+        }
+        // The change is in the caller's words, and the copy does not see it.
+        assert_eq!(changed_word, words[10]);
+        assert_eq!(local_map, bitmap.get_map_for_testing().into_owned());
+        assert_ne!(expected, bitmap.get_map_for_testing().into_owned());
     }
 
     #[test]

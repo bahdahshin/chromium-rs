@@ -18,7 +18,7 @@ net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::GetLength	BasicCacheFile::
 net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::SetLength	BasicCacheFile::set_length
 net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::ReadAndCheck	BasicCacheFile::read_and_check
 net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::WriteAndCheck	BasicCacheFile::write_and_check
-net/disk_cache/blockfile/disk_format_base.h	48	(file)	CacheAddr, BLOCK_* constants, AllocBitmap, BlockFileHeader, SparseHeader, SparseData, NUM_SPARSE_BITS
+net/disk_cache/blockfile/disk_format_base.h	48	(file)	CacheAddr, BLOCK_* constants, AllocBitmap, BlockFileHeader, SparseHeader, SparseData, NUM_SPARSE_BITS, SPARSE_*_DISK_SIZE and BLOCK_FILE_HEADER_DISK_SIZE; to_bytes and from_bytes of BlockFileHeader, SparseHeader and SparseData (little-endian, checked sizes)
 net/disk_cache/blockfile/addr.h	117	(file)	FileType, Addr, MAX_BLOCK_SIZE, MAX_BLOCK_FILE, MAX_NUM_BLOCKS, FIRST_ADDITIONAL_BLOCK_FILE
 net/disk_cache/blockfile/addr.h	117	Addr::Addr	Addr::new
 net/disk_cache/blockfile/addr.h	117	Addr::Addr	Addr::from_cache_addr
@@ -136,7 +136,7 @@ net/disk_cache/cache_util_posix.cc	117	DeleteEntryAt	delete_entry_at
 net/disk_cache/cache_util_posix.cc	117	DeleteDirectoryContents	delete_directory_contents
 net/disk_cache/cache_util_posix.cc	117	DeleteCacheContents	delete_cache_contents
 net/disk_cache/cache_util_posix.cc	117	MoveCache	move_cache
-net/disk_cache/blockfile/disk_format.h	91	(file)	INDEX_* and VERSION* constants, LruData, IndexHeader, Index, EntryStore, ENTRY_* and *_ENTRY constants, RankingsNode
+net/disk_cache/blockfile/disk_format.h	91	(file)	INDEX_* and VERSION* constants, LruData, IndexHeader, Index, EntryStore, ENTRY_* and *_ENTRY constants, RankingsNode; to_bytes and from_bytes of IndexHeader, Index, EntryStore and RankingsNode (little-endian, 368, 256 and 36 bytes)
 net/disk_cache/blockfile/disk_format.cc	15	(file)	none
 net/disk_cache/blockfile/disk_format.cc	15	IndexHeader::IndexHeader	builtin Default
 net/disk_cache/blockfile/disk_format.cc	15	BlockFileHeader::BlockFileHeader	builtin Default

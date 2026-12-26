@@ -11,9 +11,10 @@
 //! ciphertext is the modulus size, and the plaintext limit is the modulus size
 //! minus 2 + 2 * SHA-1 digest size.
 //!
-//! The methods that the tests of this crate never call return the failure value
-//! of their C++ function (`None`, `false`, or an empty result). They do not
-//! stand in for real behaviour.
+//! The raw key accessors return constant bytes of the real sizes, which only let
+//! the export code of this crate run. They are not keys. The methods that the
+//! tests of this crate never call return the failure value of their C++ function
+//! (`None`, `false`, or an empty result). They do not stand in for real behaviour.
 
 use crate::kem::Kem;
 use crate::keypair::{Algorithm, Curve, KeyId, KeyLibrary};
@@ -39,6 +40,12 @@ const MASK: u8 = 0xa5;
 const KEM_SECRET_LEN: usize = 32;
 /// The ML-KEM-768 ciphertext size.
 const KEM_CIPHERTEXT_LEN: usize = 1088;
+/// The ML-KEM-768 public key size.
+const KEM_PUBLIC_LEN: usize = 1184;
+/// The byte that fills every stand-in private key.
+const FAKE_PRIVATE_BYTE: u8 = 0x11;
+/// The byte that fills every stand-in public key.
+const FAKE_PUBLIC_BYTE: u8 = 0x22;
 /// Counts the encapsulations, so that each one gives a new secret.
 static ENCAPSULATIONS: AtomicU64 = AtomicU64::new(0);
 
@@ -176,16 +183,30 @@ impl KeyLibrary for FakeKeyLibrary {
         None
     }
 
-    fn raw_private_key(&self, _: &FakeKey) -> Option<Vec<u8>> {
-        None
+    /// The stand-in raw X25519 private key: 32 constant bytes. Only the private
+    /// key of an X25519 or ML-KEM key has one.
+    fn raw_private_key(&self, key: &FakeKey) -> Option<Vec<u8>> {
+        match (key.id, key.private) {
+            (KeyId::X25519, true) => Some(vec![FAKE_PRIVATE_BYTE; 32]),
+            _ => None,
+        }
     }
 
-    fn raw_public_key(&self, _: &FakeKey) -> Option<Vec<u8>> {
-        None
+    /// The stand-in raw public key: constant bytes of the real size. Not a key.
+    fn raw_public_key(&self, key: &FakeKey) -> Option<Vec<u8>> {
+        match key.id {
+            KeyId::X25519 => Some(vec![FAKE_PUBLIC_BYTE; 32]),
+            KeyId::MlKem768 => Some(vec![FAKE_PUBLIC_BYTE; KEM_PUBLIC_LEN]),
+            _ => None,
+        }
     }
 
-    fn private_seed(&self, _: &FakeKey) -> Option<Vec<u8>> {
-        None
+    /// The stand-in ML-KEM seed: 64 constant bytes.
+    fn private_seed(&self, key: &FakeKey) -> Option<Vec<u8>> {
+        match (key.id, key.private) {
+            (KeyId::MlKem768, true) => Some(vec![FAKE_PRIVATE_BYTE; 64]),
+            _ => None,
+        }
     }
 
     fn rsa_exponent(&self, _: &FakeKey) -> Vec<u8> {

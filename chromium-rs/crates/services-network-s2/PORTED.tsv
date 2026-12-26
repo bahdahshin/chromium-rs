@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+services/network/data_remover_util.h	36	(file)	none: the header declares only functions
+services/network/data_remover_util.cc	33	(file)	none: the file has no constants or types
+services/network/data_remover_util.cc	33	ConvertClearDataFilterType	convert_clear_data_filter_type
+services/network/data_remover_util.cc	33	BindDoesUrlMatchFilter	bind_does_url_match_filter
+services/network/ssl_private_key_proxy.h	62	(file)	SSLPrivateKeyProxy
+services/network/ssl_private_key_proxy.cc	71	(file)	SSLPrivateKeyProxy, SignReply
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::SSLPrivateKeyProxy	SSLPrivateKeyProxy::new
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::GetProviderName	SSLPrivateKeyProxy::get_provider_name (net SSLPrivateKey impl)
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::GetAlgorithmPreferences	SSLPrivateKeyProxy::get_algorithm_preferences (net SSLPrivateKey impl)
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::Sign	SSLPrivateKeyProxy::sign (net SSLPrivateKey impl)
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::HandleSSLPrivateKeyError	SSLPrivateKeyProxy::handle_ssl_private_key_error
+services/network/ssl_private_key_proxy.cc	71	SSLPrivateKeyProxy::Callback	SSLPrivateKeyProxy::on_reply
+services/network/device_bound_session_service_delegate.h	76	(file)	DeviceBoundSessionServiceDelegate, CertificateTypemaps
+services/network/device_bound_session_service_delegate.cc	78	(file)	DeviceBoundSessionServiceDelegate, ResponderTarget (ClientCertificateResponder impl)
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::DeviceBoundSessionServiceDelegate	DeviceBoundSessionServiceDelegate::new
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::SelectClientCertificate	DeviceBoundSessionServiceDelegate::select_client_certificate
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::ContinueWithCertificate	ResponderTarget::continue_with_certificate
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::ContinueWithoutCertificate	ResponderTarget::continue_without_certificate
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::CancelRequest	ResponderTarget::cancel_request
+services/network/device_bound_session_service_delegate.cc	78	DeviceBoundSessionServiceDelegate::OnReceiverDisconnected	on_receiver_disconnected
+services/network/enterprise/encryption/encrypted_cache_file.h	101	(file)	DecryptionFailureReason, DecryptionSource, CryptoDeps, EncryptedCacheFile
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	(file)	DECRYPTION_FAILURE_REASON_MAX_VALUE, DECRYPTION_SOURCE_MAX_VALUE, OPEN_RESULT, READ_RESULT, WRITE_RESULT
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	RecordOpenResult	record_open_result
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	RecordReadResult	record_read_result
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	RecordWriteResult	record_write_result
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	GetDecryptionSourceSuffix	get_decryption_source_suffix
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	RecordDecryptionFailureDetails	record_decryption_failure_details
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	GetPhysicalOffset	get_physical_offset
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	GetChunkIndex	get_chunk_index
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	GetLogicalChunkStart	get_logical_chunk_start
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::EncryptedCacheFile	EncryptedCacheFile::new
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::IsValid	EncryptedCacheFile::is_valid
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::error_details	EncryptedCacheFile::error_details
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::Read	EncryptedCacheFile::read
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::Write	EncryptedCacheFile::write
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::GetInfo	EncryptedCacheFile::get_info
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::GetLength	EncryptedCacheFile::get_length
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::SetLength	EncryptedCacheFile::set_length
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::ReadAndCheck	EncryptedCacheFile::read_and_check
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::WriteAndCheck	EncryptedCacheFile::write_and_check
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::EnsureInitialized	EncryptedCacheFile::ensure_initialized
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::WriteChunk	EncryptedCacheFile::write_chunk
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::ReadAndDecryptChunk	EncryptedCacheFile::read_and_decrypt_chunk
+services/network/enterprise/encryption/encrypted_cache_file.cc	542	EncryptedCacheFile::EnsurePreviousChunkNotLast	EncryptedCacheFile::ensure_previous_chunk_not_last
+services/network/enterprise/encryption/encrypted_backend_file_operations.h	69	(file)	UnboundEncryptedBackendFileOperations, EncryptedBackendFileOperations
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	(file)	none beyond the classes in the header
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	UnboundEncryptedBackendFileOperations::UnboundEncryptedBackendFileOperations	UnboundEncryptedBackendFileOperations::new
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	UnboundEncryptedBackendFileOperations::Bind	UnboundEncryptedBackendFileOperations::bind
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::EncryptedBackendFileOperations	EncryptedBackendFileOperations::new
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::CreateDirectory	EncryptedBackendFileOperations::create_directory
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::PathExists	EncryptedBackendFileOperations::path_exists
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::DirectoryExists	EncryptedBackendFileOperations::directory_exists
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::OpenFile	EncryptedBackendFileOperations::open_file
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::DeleteFile	EncryptedBackendFileOperations::delete_file
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::ReplaceFile	EncryptedBackendFileOperations::replace_file
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::GetFileInfo	EncryptedBackendFileOperations::get_file_info
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::EnumerateFiles	EncryptedBackendFileOperations::enumerate_files
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::CleanupDirectory	EncryptedBackendFileOperations::cleanup_directory
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::Unbind	EncryptedBackendFileOperations::unbind
+services/network/enterprise/encryption/encrypted_backend_file_operations.cc	98	EncryptedBackendFileOperations::IsEncrypted	EncryptedBackendFileOperations::is_encrypted
+services/network/enterprise/encryption/encrypted_backend_file_operations_factory.h	44	(file)	EncryptedBackendFileOperationsFactory
+services/network/enterprise/encryption/encrypted_backend_file_operations_factory.cc	37	(file)	none beyond the class in the header
+services/network/enterprise/encryption/encrypted_backend_file_operations_factory.cc	37	EncryptedBackendFileOperationsFactory::EncryptedBackendFileOperationsFactory	EncryptedBackendFileOperationsFactory::new
+services/network/enterprise/encryption/encrypted_backend_file_operations_factory.cc	37	EncryptedBackendFileOperationsFactory::Create	EncryptedBackendFileOperationsFactory::create
+services/network/enterprise/encryption/encrypted_backend_file_operations_factory.cc	37	EncryptedBackendFileOperationsFactory::CreateUnbound	EncryptedBackendFileOperationsFactory::create_unbound
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.h	96	(file)	OSCryptCacheEncryptionDelegate, CacheEncryptor, SharedPrimitives
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	(file)	OSCryptCacheEncryptionDelegate, Inner, State
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::OSCryptCacheEncryptionDelegate	OSCryptCacheEncryptionDelegate::new
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::~OSCryptCacheEncryptionDelegate	builtin
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::GetEncryptionFileOperationsFactory	OSCryptCacheEncryptionDelegate::get_encryption_file_operations_factory (CacheEncryptionDelegate impl)
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::GetCacheEntryHasher	OSCryptCacheEncryptionDelegate::get_cache_entry_hasher (CacheEncryptionDelegate impl)
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::OnDisconnect	Inner::on_disconnect
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::Init	OSCryptCacheEncryptionDelegate::init (CacheEncryptionDelegate impl)
+services/network/enterprise/encryption/os_crypt_cache_encryption_delegate.cc	145	OSCryptCacheEncryptionDelegate::OnKeyAndEncryptorReceived	Inner::on_key_and_encryptor_received
+services/network/http_auth_cache_proxy_copier.h	49	(file)	HttpAuthCacheProxyCopier
+services/network/http_auth_cache_proxy_copier.cc	41	(file)	none beyond the class in the header
+services/network/http_auth_cache_proxy_copier.cc	41	HttpAuthCacheProxyCopier::SaveHttpAuthCache	HttpAuthCacheProxyCopier::save_http_auth_cache
+services/network/http_auth_cache_proxy_copier.cc	41	HttpAuthCacheProxyCopier::LoadHttpAuthCache	HttpAuthCacheProxyCopier::load_http_auth_cache
+services/network/http_server_properties_pref_delegate.h	47	(file)	HttpServerPropertiesPrefDelegate (PrefDelegate trait not implemented: it returns &Dict, and the pref value is an owned Dict)
+services/network/http_server_properties_pref_delegate.cc	60	(file)	PREF_PATH
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::HttpServerPropertiesPrefDelegate	HttpServerPropertiesPrefDelegate::new
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::~HttpServerPropertiesPrefDelegate	builtin
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::RegisterPrefs	HttpServerPropertiesPrefDelegate::register_prefs
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::GetServerProperties	HttpServerPropertiesPrefDelegate::get_server_properties (returns a copy)
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::SetServerProperties	HttpServerPropertiesPrefDelegate::set_server_properties
+services/network/http_server_properties_pref_delegate.cc	60	HttpServerPropertiesPrefDelegate::WaitForPrefLoad	HttpServerPropertiesPrefDelegate::wait_for_pref_load
+services/network/is_browser_initiated.h	19	(file)	IsBrowserInitiated
+services/network/keepalive_statistics_recorder.h	75	(file)	KeepaliveStatisticsRecorder, PerTopLevelFrameStats
+services/network/keepalive_statistics_recorder.h	75	KeepaliveStatisticsRecorder::per_top_level_frame_records	KeepaliveStatisticsRecorder::per_top_level_frame_records
+services/network/keepalive_statistics_recorder.h	75	KeepaliveStatisticsRecorder::num_inflight_requests	KeepaliveStatisticsRecorder::num_inflight_requests
+services/network/keepalive_statistics_recorder.h	75	KeepaliveStatisticsRecorder::peak_inflight_requests	KeepaliveStatisticsRecorder::peak_inflight_requests
+services/network/keepalive_statistics_recorder.h	75	KeepaliveStatisticsRecorder::AsWeakPtr	KeepaliveStatisticsRecorder::as_weak_ptr
+services/network/keepalive_statistics_recorder.cc	84	(file)	KeepaliveStatisticsRecorder
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::Register	KeepaliveStatisticsRecorder::register
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::Unregister	KeepaliveStatisticsRecorder::unregister
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::OnLoadStarted	KeepaliveStatisticsRecorder::on_load_started
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::OnLoadFinished	KeepaliveStatisticsRecorder::on_load_finished
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::NumInflightRequestsPerTopLevelFrame	KeepaliveStatisticsRecorder::num_inflight_requests_per_top_level_frame
+services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::GetTotalRequestSizePerTopLevelFrame	KeepaliveStatisticsRecorder::get_total_request_size_per_top_level_frame
+services/network/observer_wrapper.h	98	(file)	ObserverWrapper (get, operator-> and operator* are not ported)
+services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
+services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
+services/network/observer_wrapper.h	98	ObserverWrapper::get	missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
+services/network/observer_wrapper.h	98	ObserverWrapper::operator->	missing operator-> needs get(), which is not ported: missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
+services/network/observer_wrapper.h	98	ObserverWrapper::operator*	missing operator* needs get(), which is not ported: missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
+services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
+services/network/observer_wrapper.h	98	ObserverWrapper::operator=	builtin
+services/network/observer_wrapper.h	98	ObserverWrapper::TakeRemote	ObserverWrapper::take_remote
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.h	75	(file)	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	(file)	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::CertVerifierRequestImpl	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::Complete	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::DisconnectRequest	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::MojoReconnector	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::CreateURLLoaderFactory	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoCertVerifier	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify2QwacBinding	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::SetConfig	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::AddObserver	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::RemoveObserver	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::OnCertVerifierChanged	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::FlushForTesting	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/client_hints.h	165	(file)	PREFERS_* constants, WEB_EFFECTIVE_CONNECTION_TYPE_MAPPING, CLIENT_HINT_TO_NAME_MAP, ClientHintToDelegatedThirdPartiesHeader, parse_client_hint_to_delegated_third_parties_header
+services/network/public/cpp/client_hints.cc	149	(file)	CLIENT_HINT_TO_NAME_MAP, WEB_EFFECTIVE_CONNECTION_TYPE_MAPPING
+services/network/public/cpp/client_hints.cc	149	ClientHintNameComparator::operator()	builtin
+services/network/public/cpp/client_hints.cc	149	ParseClientHintsHeader	parse_client_hints_header
+services/network/public/cpp/client_hints.cc	149	ParseClientHintToDelegatedThirdPartiesHeader	parse_client_hint_to_delegated_third_parties_header
+services/network/public/cpp/client_hints.cc	149	LogClientHintsPersistenceMetrics	log_client_hints_persistence_metrics
+services/network/public/cpp/crash_keys.h	24	(file)	set_deserialization_crash_key_string, clear_deserialization_crash_key_string
+services/network/public/cpp/crash_keys.cc	29	(file)	crash_keys.rs (cached key in a thread_local OnceCell)
+services/network/public/cpp/crash_keys.cc	29	GetCrashKey	get_crash_key
+services/network/public/cpp/crash_keys.cc	29	SetDeserializationCrashKeyString	set_deserialization_crash_key_string
+services/network/public/cpp/crash_keys.cc	29	ClearDeserializationCrashKeyString	clear_deserialization_crash_key_string

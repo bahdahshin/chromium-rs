@@ -22,18 +22,38 @@ fn c_str_part(text: &str) -> &str {
     text.split('\0').next().unwrap_or_default()
 }
 
-/// `base::nix::GetXDGDirectory`: the variable `env_name` if it is an absolute
-/// path, else `fallback_dir` under the home directory.
-fn xdg_directory(platform: &dyn Platform, env_name: &str, fallback_dir: &str) -> PathBuf {
-    if let Some(value) = platform.env_var(env_name) {
-        if !value.is_empty() {
-            let path = PathBuf::from(value);
-            if path.is_absolute() {
-                return path;
-            }
+/// `FilePath::StripTrailingSeparators`: removes the separators at the end of
+/// `path`, but keeps a root. Other separators and `.` components are not
+/// changed.
+fn strip_trailing_separators(path: PathBuf) -> PathBuf {
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStrExt;
+        let bytes = path.as_os_str().as_bytes();
+        let mut end = bytes.len();
+        while end > 1 && bytes[end - 1] == b'/' {
+            end -= 1;
         }
+        if end == bytes.len() {
+            return path;
+        }
+        PathBuf::from(std::ffi::OsStr::from_bytes(&bytes[..end]))
     }
-    platform.home_dir().unwrap_or_default().join(fallback_dir)
+    #[cfg(not(unix))]
+    {
+        path
+    }
+}
+
+/// `base::nix::GetXDGDirectory`: the variable `env_name` if it is not empty (even
+/// if it is relative), else `fallback_dir` under the home directory. Trailing
+/// separators are removed, as `FilePath::StripTrailingSeparators` does.
+fn xdg_directory(platform: &dyn Platform, env_name: &str, fallback_dir: &str) -> PathBuf {
+    let path = match platform.env_var(env_name) {
+        Some(value) if !value.is_empty() => PathBuf::from(value),
+        _ => platform.home_dir().unwrap_or_default().join(fallback_dir),
+    };
+    strip_trailing_separators(path)
 }
 
 /// `GetXdgDataNssdbDirectory`.
@@ -280,7 +300,11 @@ impl<N: NssLibrary, P: Platform> NssContext<N, P> {
         let database_dir = get_initial_config_directory(&self.platform);
         let initialized = !database_dir.as_os_str().is_empty() && {
             let nss_config_dir = format!("sql:{}", database_dir.to_string_lossy());
-            self.nss.init_read_write(c_str_part(&nss_config_dir))
+            if self.platform.is_chromeos() {
+                self.nss.init_read_only(c_str_part(&nss_config_dir))
+            } else {
+                self.nss.init_read_write(c_str_part(&nss_config_dir))
+            }
         };
         if !initialized && !self.nss.no_db_init() {
             crash_on_nss_init_failure(&self.nss);

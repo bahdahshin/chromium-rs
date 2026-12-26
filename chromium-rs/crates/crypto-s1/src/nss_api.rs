@@ -49,8 +49,11 @@ pub trait NssLibrary {
     fn pr_init(&self);
     /// `NSS_VersionCheck`. Returns true if the library is at least `version`.
     fn version_check(&self, version: &str) -> bool;
-    /// `NSS_InitReadWrite`. Returns true on `SECSuccess`.
+    /// `NSS_InitReadWrite`. Returns true on `SECSuccess`. Used on Linux.
     fn init_read_write(&self, config_dir: &str) -> bool;
+    /// `NSS_Init`, which opens the database read-only. Returns true on
+    /// `SECSuccess`. Used on ChromeOS.
+    fn init_read_only(&self, config_dir: &str) -> bool;
     /// `NSS_NoDB_Init(nullptr)`. Returns true on `SECSuccess`.
     fn no_db_init(&self) -> bool;
     /// `PK11_SetPasswordFunc`, with a callback that uses the delegate of the

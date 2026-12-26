@@ -1,0 +1,156 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/cors/cors_error_status.h	39	(file)	module cors_error_status: types, constants and traits
+services/network/public/cpp/cors/cors_error_status.cc	44	(file)	module cors_error_status: types, constants and traits
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::CorsErrorStatus	for_deserialization
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::CorsErrorStatus	new
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::CorsErrorStatus	with_failed_parameter
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::CorsErrorStatus	with_resource_address_space
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::CorsErrorStatus	with_inconsistent_address_space
+services/network/public/cpp/cors/cors_error_status.cc	44	CorsErrorStatus::operator==	CorsErrorStatus::eq
+services/network/public/cpp/cors/cors_error_status.cc	44	operator<<	CorsErrorStatus::fmt
+services/network/public/cpp/cross_origin_embedder_policy.h	30	(file)	module cross_origin_embedder_policy: types, constants and traits
+services/network/public/cpp/cross_origin_embedder_policy.cc	31	(file)	module cross_origin_embedder_policy: types, constants and traits
+services/network/public/cpp/cross_origin_embedder_policy.cc	31	CrossOriginEmbedderPolicy::CrossOriginEmbedderPolicy	CrossOriginEmbedderPolicy::from_value
+services/network/public/cpp/cross_origin_embedder_policy.cc	31	CompatibleWithCrossOriginIsolated	compatible_with_cross_origin_isolated_policy
+services/network/public/cpp/cross_origin_embedder_policy.cc	31	CompatibleWithCrossOriginIsolated	compatible_with_cross_origin_isolated
+services/network/public/cpp/renderer_process_id.h	11	(file)	module renderer_process_id: types, constants and traits
+services/network/public/cpp/originating_process_id.h	39	(file)	module originating_process_id: types, constants and traits
+services/network/public/cpp/originating_process_id.cc	56	(file)	module originating_process_id: types, constants and traits
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::OriginatingProcessId	builtin Default
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::OriginatingProcessId	OriginatingProcessId::from_optional
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::browser	OriginatingProcessId::browser
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::renderer	OriginatingProcessId::renderer
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::is_browser	OriginatingProcessId::is_browser
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::renderer_process_id	OriginatingProcessId::renderer_process_id
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::is_null	OriginatingProcessId::is_null
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::GetUnsafeValue	OriginatingProcessId::get_unsafe_value
+services/network/public/cpp/originating_process_id.cc	56	OriginatingProcessId::FromUnsafeValue	OriginatingProcessId::from_unsafe_value
+services/network/public/cpp/originating_process_id.cc	56	WriteIntoTracedValue	write_into_traced_value
+services/network/public/cpp/originating_process_id.cc	56	std::hash::operator()	Hash::hash
+services/network/public/cpp/record_ontransfersizeupdate_utils.h	55	(file)	module record_ontransfersizeupdate_utils: types, constants and traits
+services/network/public/cpp/record_ontransfersizeupdate_utils.h	55	RecordOnTransferSizeUpdatedUMA	record_on_transfer_size_updated_uma
+services/network/public/cpp/request_mode.h	9	(file)	module request_mode: types, constants and traits
+services/network/public/cpp/request_mode.cc	18	(file)	module request_mode: types, constants and traits
+services/network/public/cpp/request_mode.cc	18	RequestModeToString	request_mode_to_string
+services/network/public/cpp/resolve_host_client_base.h	18	(file)	module resolve_host_client_base: types, constants and traits
+services/network/public/cpp/resolve_host_client_base.cc	13	(file)	module resolve_host_client_base: types, constants and traits
+services/network/public/cpp/resolve_host_client_base.cc	13	ResolveHostClientBase::OnTextResults	ResolveHostClientBase::on_text_results
+services/network/public/cpp/resolve_host_client_base.cc	13	ResolveHostClientBase::OnHostnameResults	ResolveHostClientBase::on_hostname_results
+services/network/public/cpp/simple_host_resolver.h	40	(file)	module simple_host_resolver: types, constants and traits
+services/network/public/cpp/simple_host_resolver.h	40	SimpleHostResolver::ResolveHost	SimpleHostResolver::resolve_host
+services/network/public/cpp/simple_host_resolver.h	40	SimpleHostResolver::GetNumOutstandingRequestsForTesting	SimpleHostResolver::get_num_outstanding_requests_for_testing
+services/network/public/cpp/simple_host_resolver.cc	77	(file)	module simple_host_resolver: types, constants and traits
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::SimpleHostResolverImpl	SimpleHostResolverImpl::new
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::ResolveHost	SimpleHostResolverImpl::resolve_host
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::GetNumOutstandingRequestsForTesting	SimpleHostResolverImpl::get_num_outstanding_requests_for_testing
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::OnComplete	on_complete
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::OnReceiverDisconnected	Inner::on_receiver_disconnected
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolverImpl::GetNetworkContext	Inner::network_context
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolver::Create	create_with_factory
+services/network/public/cpp/simple_host_resolver.cc	77	SimpleHostResolver::Create	create
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	(file)	module simple_url_loader_stream_consumer: types, constants and traits
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	SimpleURLLoaderStreamConsumer::OnDataReceived	SimpleURLLoaderStreamConsumer::on_data_received
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	SimpleURLLoaderStreamConsumer::OnComplete	SimpleURLLoaderStreamConsumer::on_complete
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	SimpleURLLoaderStreamConsumer::OnRetry	SimpleURLLoaderStreamConsumer::on_retry
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	SimpleURLLoaderStreamConsumer::SimpleURLLoaderStreamConsumer	builtin trait has no constructor
+services/network/public/cpp/simple_url_loader_stream_consumer.h	21	SimpleURLLoaderStreamConsumer::~SimpleURLLoaderStreamConsumer	builtin Drop
+services/network/public/cpp/transferable_directory.h	44	(file)	module transferable_directory: types, constants and traits
+services/network/public/cpp/transferable_directory.h	44	TransferableDirectory::HasValidHandle	has_valid_handle
+services/network/public/cpp/transferable_directory.cc	62	(file)	module transferable_directory: types, constants and traits
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::TransferableDirectory	builtin move
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::TransferableDirectory	from_path
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::TransferableDirectory	from_platform_handle
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::operator=	assign_from
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::operator=	assign_path
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::path	path
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::ClearPath	clear_path
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::IsOpenForTransferRequired	is_open_for_transfer_required
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::NeedsMount	needs_mount
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::TakeHandle	take_handle
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::OpenForTransfer	open_for_transfer
+services/network/public/cpp/transferable_directory.cc	62	TransferableDirectory::Mount	mount
+services/network/public/cpp/transferable_directory_mojom_traits.h	29	(file)	module transferable_directory_mojom_traits: types, constants and traits
+services/network/public/cpp/transferable_directory_mojom_traits.cc	54	(file)	module transferable_directory_mojom_traits: types, constants and traits
+services/network/public/cpp/transferable_directory_mojom_traits.cc	54	UnionTraits::GetTag	to_mojom
+services/network/public/cpp/transferable_directory_mojom_traits.cc	54	UnionTraits::path	to_mojom
+services/network/public/cpp/transferable_directory_mojom_traits.cc	54	UnionTraits::handle_for_ipc	to_mojom
+services/network/public/cpp/transferable_directory_mojom_traits.cc	54	UnionTraits::Read	from_mojom
+services/network/public/cpp/trust_token_http_headers.h	22	(file)	module trust_token_http_headers: types, constants and traits
+services/network/public/cpp/trust_token_http_headers.cc	14	(file)	module trust_token_http_headers: types, constants and traits
+services/network/public/cpp/trust_token_http_headers.cc	14	TrustTokensRequestHeaders	trust_tokens_request_headers
+services/network/resolve_host_request.h	52	(file)	module resolve_host_request: types, constants and traits
+services/network/resolve_host_request.cc	148	(file)	module resolve_host_request: types, constants and traits
+services/network/resolve_host_request.cc	148	TryToCanonicalizeHost	try_to_canonicalize_host
+services/network/resolve_host_request.cc	148	ResolveHostRequest::ResolveHostRequest	ResolveHostRequest::new
+services/network/resolve_host_request.cc	148	ResolveHostRequest::~ResolveHostRequest	ResolveHostRequest::drop_client
+services/network/resolve_host_request.cc	148	ResolveHostRequest::Start	ResolveHostRequest::start
+services/network/resolve_host_request.cc	148	ResolveHostRequest::Cancel	ResolveHostRequest::cancel
+services/network/resolve_host_request.cc	148	ResolveHostRequest::OnComplete	on_complete
+services/network/resolve_host_request.cc	148	ResolveHostRequest::GetResolveErrorInfo	get_resolve_error_info
+services/network/resolve_host_request.cc	148	ResolveHostRequest::GetAddressResults	get_address_results
+services/network/resolve_host_request.cc	148	ResolveHostRequest::GetAlternativeEndpoints	get_alternative_endpoints
+services/network/resolve_host_request.cc	148	ResolveHostRequest::SignalNonAddressResults	signal_non_address_results
+services/network/shared_dictionary/shared_dictionary_constants.h	22	(file)	module shared_dictionary_constants: types, constants and traits
+services/network/shared_dictionary/shared_dictionary_constants.cc	23	(file)	module shared_dictionary_constants: types, constants and traits
+services/network/shared_dictionary/shared_dictionary_constants.cc	23	GetDictionarySizeLimit	get_dictionary_size_limit
+services/network/shared_dictionary/shared_dictionary_constants.cc	23	SetDictionarySizeLimitForTesting	set_dictionary_size_limit_for_testing
+services/network/ssl_config_type_converter.h	13	(file)	module ssl_config_type_converter: types, constants and traits
+services/network/ssl_config_type_converter.cc	60	(file)	module ssl_config_type_converter: types, constants and traits
+services/network/ssl_config_type_converter.cc	60	MojoSSLVersionToNetSSLVersion	mojo_ssl_version_to_net_ssl_version
+services/network/ssl_config_type_converter.cc	60	MojoSSLConfigToSSLContextConfig	mojo_ssl_config_to_ssl_context_config
+services/network/ssl_config_type_converter.cc	60	MojoSSLConfigToCertVerifierConfig	mojo_ssl_config_to_cert_verifier_config
+services/network/ssl_config_service_mojo.h	40	(file)	module ssl_config_service_mojo: types, constants and traits
+services/network/ssl_config_service_mojo.cc	91	(file)	module ssl_config_service_mojo: types, constants and traits
+services/network/ssl_config_service_mojo.cc	91	IsSubdomain	is_subdomain
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::SSLConfigServiceMojo	SSLConfigServiceMojo::new
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::SetCertVerifierForConfiguring	SSLConfigServiceMojo::set_cert_verifier_for_configuring
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::OnSSLConfigUpdated	Inner::on_ssl_config_updated
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::GetSSLContextConfig	get_ssl_context_config
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::GetEchMode	get_ech_mode
+services/network/ssl_config_service_mojo.cc	91	SSLConfigServiceMojo::CanShareConnectionWithClientCerts	can_share_connection_with_client_certs
+services/network/throttling/network_conditions.h	48	(file)	module network_conditions: types, constants and traits
+services/network/throttling/network_conditions.h	48	NetworkConditions::offline	offline
+services/network/throttling/network_conditions.h	48	NetworkConditions::rule_id	rule_id
+services/network/throttling/network_conditions.h	48	NetworkConditions::latency	latency
+services/network/throttling/network_conditions.h	48	NetworkConditions::download_throughput	download_throughput
+services/network/throttling/network_conditions.h	48	NetworkConditions::upload_throughput	upload_throughput
+services/network/throttling/network_conditions.h	48	NetworkConditions::packet_loss	packet_loss
+services/network/throttling/network_conditions.h	48	NetworkConditions::packet_queue_length	packet_queue_length
+services/network/throttling/network_conditions.h	48	NetworkConditions::packet_reordering	packet_reordering
+services/network/throttling/network_conditions.cc	46	(file)	module network_conditions: types, constants and traits
+services/network/throttling/network_conditions.cc	46	NetworkConditions::NetworkConditions	builtin Default
+services/network/throttling/network_conditions.cc	46	NetworkConditions::NetworkConditions	NetworkConditions::new
+services/network/throttling/network_conditions.cc	46	NetworkConditions::NetworkConditions	NetworkConditions::with_speeds
+services/network/throttling/network_conditions.cc	46	NetworkConditions::NetworkConditions	NetworkConditions::with_all
+services/network/throttling/network_conditions.cc	46	NetworkConditions::IsThrottling	is_throttling
+services/network/throttling/throttling_network_interceptor.h	81	(file)	module throttling_network_interceptor: types, constants and traits
+services/network/throttling/throttling_network_interceptor.h	81	ThrottlingNetworkInterceptor::conditions	conditions
+services/network/throttling/throttling_network_interceptor.cc	240	(file)	module throttling_network_interceptor: types, constants and traits
+services/network/throttling/throttling_network_interceptor.cc	240	CalculateTickLength	calculate_tick_length
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::ThrottleRecord::ThrottleRecord	ThrottleRecord
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::ThrottleRecord::~ThrottleRecord	builtin Drop
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::ThrottlingNetworkInterceptor	ThrottlingNetworkInterceptor::new
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::~ThrottlingNetworkInterceptor	builtin Drop
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::GetWeakPtr	get_weak_ptr
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::FinishRecords	finish_records
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::UpdateConditions	update_conditions
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::UpdateThrottledRecords	Inner::update_throttled_records
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::UpdateThrottled	Inner::update_throttled
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::UpdateSuspended	Inner::update_suspended
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::CollectFinished	collect_finished
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::OnTimer	Inner::on_timer
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::CalculateDesiredTime	Inner::calculate_desired_time
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::ArmTimer	Inner::arm_timer
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::StartThrottle	ThrottlingNetworkInterceptor::start_throttle
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::StopThrottle	ThrottlingNetworkInterceptor::stop_throttle
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::RemoveRecord	remove_record
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::IsOffline	ThrottlingNetworkInterceptor::is_offline
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::SetSuspendWhenOffline	ThrottlingNetworkInterceptor::set_suspend_when_offline
+services/network/throttling/throttling_network_interceptor.cc	240	ThrottlingNetworkInterceptor::GetReadBufLen	ThrottlingNetworkInterceptor::get_read_buf_len
+services/network/trust_tokens/trust_token_parameterization.h	23	(file)	module trust_token_parameterization: types, constants and traits
+services/network/trust_tokens/trust_token_parameterization.cc	14	(file)	module trust_token_parameterization: types, constants and traits
+services/network/trust_tokens/trust_token_parameterization.cc	14	TrustTokenMaxKeysForVersion	trust_token_max_keys_for_version
+services/network/trust_tokens/trust_token_request_helper.h	28	(file)	module trust_token_request_helper: types, constants and traits
+services/network/trust_tokens/trust_token_request_helper.h	28	TrustTokenRequestHelper::Begin	TrustTokenRequestHelper::begin
+services/network/trust_tokens/trust_token_request_helper.h	28	TrustTokenRequestHelper::Finalize	TrustTokenRequestHelper::finalize
+services/network/trust_tokens/trust_token_request_helper.h	28	TrustTokenRequestHelper::CollectOperationResultWithStatus	TrustTokenRequestHelper::collect_operation_result_with_status

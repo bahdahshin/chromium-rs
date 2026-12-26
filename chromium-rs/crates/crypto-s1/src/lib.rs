@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++ line by line.
+//! Every file's code was compared with the C++. The test modules were checked
+//! for their C++ test names, expected values and death checks, not line by line.
 //!
 //! ## Not ported
 //!
@@ -42,10 +42,17 @@
 //! - `crypto/process_bound_string_unittest.cc`: `ProcessBoundEncryptionTest.Encryption`
 //!   and `EmptyString` are inside `#if BUILDFLAG(IS_WIN)`, so they are not compiled
 //!   for Linux.
+//! - `ProcessBound.Copy` and `ProcessBound.Move` are ported. The C++ tests
+//!   reach their self-copy and self-move through a pointer; the Rust tests
+//!   write `s = s.clone()` and `s = s`, which have the same effect.
+//!   The C++ moved-from checks use the moved-from object; the Rust tests use
+//!   `std::mem::take`, which leaves the default value in its place.
 //!
 //! The NSS tests are ported with a fake [`platform::Platform`]. `PRTimeConversion`
-//! uses the value that `PR_ImplodeTime` gives for the test's time, 1323485539342000
-//! microseconds since 1970, written as a constant.
+//! uses 1323485539342000 microseconds since 1970 for 2011-12-10 02:52:19.342 UTC,
+//! written as a constant. That is the value `PR_ImplodeTime` gives for the C++
+//! test's time. `chromium-base` has no constructor from an exploded time, so the
+//! C++ `FromUTCExploded` comparison is not made.
 //!
 //! ## Differences from the C++
 //!
@@ -64,17 +71,19 @@
 //! - Global singletons (`NSSInitSingleton`, `NSPRInitSingleton`) are held by an
 //!   [`nss_util::NssContext`] that the caller keeps.
 //! - `crypto::SecureAllocator` is not a Rust allocator. [`process_bound_string::SecureBuffer`]
-//!   zeroes its items when it is dropped, then calls its observer. The
+//!   zeroes its whole allocation (its capacity, not only its items) when it is
+//!   dropped, then calls its observer with those bytes. The
 //!   allocate and deallocate steps are part of `with_capacity` and `Drop`.
 //! - `SubtlePassKey` is a plain token. Its C++ friend list is not enforced here.
 //! - The `HmacSigner::Finish(span)` in C++ writes the MAC before it checks the
 //!   size. The port checks the size first.
-//! - The hash, HMAC, HKDF and PBKDF2 tests check the C++ vectors against
-//!   `reference.rs`, a test-only implementation of SHA-1, SHA-2, HMAC, HKDF and
-//!   PBKDF2. The AES and scrypt known-answer tests read their expected values
-//!   from a table in the fake primitives, because the ciphers and scrypt are
-//!   BoringSSL's. They check the calls and the results around the primitive, not
-//!   the cipher.
+//! - The hash, HMAC, HKDF, PBKDF2, AES-CBC, AES-CTR and scrypt tests check the
+//!   C++ vectors against `reference.rs`, a test-only implementation of those
+//!   algorithms written from the standards. The primitives in the tests are that
+//!   code, not BoringSSL, so the tests compare real output.
+//! - The MemorySanitizer branch of the NSS setup, which skips the persistent
+//!   database, is not ported: it is a build setting. On ChromeOS the database is
+//!   opened read-only (`NSS_Init`), as in the C++ code.
 //! - The PEM tests use a test-only PEM decoder in `tests.rs`. The EVP tests use a
 //!   codec that reads one DER SEQUENCE and keeps the key bytes. Their input files
 //!   are copied into `tests/data`.

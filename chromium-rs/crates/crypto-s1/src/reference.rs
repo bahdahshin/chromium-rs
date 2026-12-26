@@ -2,12 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Reference implementations of SHA-1, SHA-256, SHA-384, SHA-512, HMAC, HKDF
-//! and PBKDF2-HMAC-SHA1, written from FIPS 180-4, RFC 2104, RFC 5869 and
-//! RFC 8018. They are test code only: the crate itself takes these algorithms
-//! from its [`crate::primitives::Primitives`]. The C++ test vectors are checked
-//! against these functions, so that the tests compare real digests and not
-//! values that were put into a stand-in.
+//! Reference implementations of SHA-1, SHA-256, SHA-384, SHA-512, HMAC, HKDF,
+//! PBKDF2, AES-CBC, AES-CTR and scrypt, written from FIPS 180-4, FIPS 197,
+//! SP 800-38A, RFC 2104, RFC 5869, RFC 7914 and RFC 8018. They are test code
+//! only: the crate itself takes these algorithms from its
+//! [`crate::primitives::Primitives`]. The C++ test vectors are checked against
+//! these functions, so that the tests compare real output and not values that
+//! were put into a stand-in. The AES and scrypt code is slow and is used only
+//! with small inputs.
 //!
 //! The round constants are not typed in. They are the fractional parts of the
 //! roots of the first primes (FIPS 180-4, section 4.2), and were generated from
@@ -405,4 +407,378 @@ pub fn pbkdf2_hmac_sha1(password: &[u8], salt: &[u8], iterations: u32, len: usiz
     }
     out.truncate(len);
     out
+}
+
+/// PBKDF2 (RFC 8018) with HMAC-`alg`, for `len` bytes.
+pub fn pbkdf2(alg: Alg, password: &[u8], salt: &[u8], iterations: u32, len: usize) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut block_index = 1u32;
+    while out.len() < len {
+        let mut input = salt.to_vec();
+        input.extend_from_slice(&block_index.to_be_bytes());
+        let mut u = hmac(alg, password, &input);
+        let mut t = u.clone();
+        for _ in 1..iterations {
+            u = hmac(alg, password, &u);
+            for (acc, byte) in t.iter_mut().zip(&u) {
+                *acc ^= byte;
+            }
+        }
+        out.extend_from_slice(&t);
+        block_index += 1;
+    }
+    out.truncate(len);
+    out
+}
+
+/// Multiplication in GF(2^8) with the AES polynomial x^8 + x^4 + x^3 + x + 1
+/// (FIPS 197, section 4.2).
+fn gf_mul(mut a: u8, mut b: u8) -> u8 {
+    let mut product = 0u8;
+    while b != 0 {
+        if b & 1 != 0 {
+            product ^= a;
+        }
+        let high_bit = a & 0x80;
+        a <<= 1;
+        if high_bit != 0 {
+            a ^= 0x1b;
+        }
+        b >>= 1;
+    }
+    product
+}
+
+/// The AES S-box and its inverse. Each entry is the multiplicative inverse in
+/// GF(2^8), followed by the affine map of FIPS 197, section 5.1.1.
+fn aes_sboxes() -> &'static ([u8; 256], [u8; 256]) {
+    static TABLES: std::sync::OnceLock<([u8; 256], [u8; 256])> = std::sync::OnceLock::new();
+    TABLES.get_or_init(|| {
+        let mut sbox = [0u8; 256];
+        let mut inverse = [0u8; 256];
+        for x in 0..=255u8 {
+            let b = (1..=255u8).find(|&y| gf_mul(x, y) == 1).unwrap_or(0);
+            let s = b
+                ^ b.rotate_left(1)
+                ^ b.rotate_left(2)
+                ^ b.rotate_left(3)
+                ^ b.rotate_left(4)
+                ^ 0x63;
+            sbox[usize::from(x)] = s;
+            inverse[usize::from(s)] = x;
+        }
+        (sbox, inverse)
+    })
+}
+
+/// The round keys of AES for a key of 16, 24 or 32 bytes (FIPS 197, section 5.2).
+/// Each round key is 16 bytes in the order of the input block.
+fn aes_round_keys(key: &[u8]) -> Option<Vec<[u8; 16]>> {
+    if !matches!(key.len(), 16 | 24 | 32) {
+        return None;
+    }
+    let (sbox, _) = aes_sboxes();
+    let nk = key.len() / 4;
+    let rounds = nk + 6;
+    let mut words: Vec<[u8; 4]> = key.chunks(4).map(|c| [c[0], c[1], c[2], c[3]]).collect();
+    let mut rcon = 1u8;
+    for i in nk..4 * (rounds + 1) {
+        let mut t = words[i - 1];
+        if i % nk == 0 {
+            t = [
+                sbox[usize::from(t[1])] ^ rcon,
+                sbox[usize::from(t[2])],
+                sbox[usize::from(t[3])],
+                sbox[usize::from(t[0])],
+            ];
+            rcon = gf_mul(rcon, 2);
+        } else if nk > 6 && i % nk == 4 {
+            t = t.map(|byte| sbox[usize::from(byte)]);
+        }
+        let previous = words[i - nk];
+        words.push([
+            previous[0] ^ t[0],
+            previous[1] ^ t[1],
+            previous[2] ^ t[2],
+            previous[3] ^ t[3],
+        ]);
+    }
+    let keys = words
+        .chunks(4)
+        .map(|four| {
+            let mut round_key = [0u8; 16];
+            for (j, word) in four.iter().enumerate() {
+                round_key[4 * j..4 * j + 4].copy_from_slice(word);
+            }
+            round_key
+        })
+        .collect();
+    Some(keys)
+}
+
+/// `state[r + 4c]` is row `r`, column `c`, which is the byte order of the block.
+fn aes_shift_rows(state: &mut [u8; 16], inverse: bool) {
+    let old = *state;
+    for r in 1..4 {
+        for c in 0..4 {
+            let source_column = if inverse {
+                (c + 4 - r) % 4
+            } else {
+                (c + r) % 4
+            };
+            state[r + 4 * c] = old[r + 4 * source_column];
+        }
+    }
+}
+
+fn aes_mix_columns(state: &mut [u8; 16], inverse: bool) {
+    const FORWARD: [[u8; 4]; 4] = [[2, 3, 1, 1], [1, 2, 3, 1], [1, 1, 2, 3], [3, 1, 1, 2]];
+    const INVERSE: [[u8; 4]; 4] = [
+        [14, 11, 13, 9],
+        [9, 14, 11, 13],
+        [13, 9, 14, 11],
+        [11, 13, 9, 14],
+    ];
+    let matrix = if inverse { INVERSE } else { FORWARD };
+    for c in 0..4 {
+        let column = [
+            state[4 * c],
+            state[4 * c + 1],
+            state[4 * c + 2],
+            state[4 * c + 3],
+        ];
+        for (r, row) in matrix.iter().enumerate() {
+            state[4 * c + r] = (0..4).fold(0u8, |acc, k| acc ^ gf_mul(row[k], column[k]));
+        }
+    }
+}
+
+/// The AES block cipher, encrypting or decrypting one block with the standard
+/// (not the equivalent inverse) cipher of FIPS 197, section 5.
+fn aes_block(round_keys: &[[u8; 16]], block: &[u8; 16], decrypt: bool) -> [u8; 16] {
+    let (sbox, inverse_sbox) = aes_sboxes();
+    let table = if decrypt { inverse_sbox } else { sbox };
+    let rounds = round_keys.len() - 1;
+    let add = |state: &mut [u8; 16], key: &[u8; 16]| {
+        for (s, k) in state.iter_mut().zip(key) {
+            *s ^= k;
+        }
+    };
+    let sub = |state: &mut [u8; 16]| {
+        for s in state.iter_mut() {
+            *s = table[usize::from(*s)];
+        }
+    };
+    let mut state = *block;
+    if decrypt {
+        add(&mut state, &round_keys[rounds]);
+        for round in (1..rounds).rev() {
+            aes_shift_rows(&mut state, true);
+            sub(&mut state);
+            add(&mut state, &round_keys[round]);
+            aes_mix_columns(&mut state, true);
+        }
+        aes_shift_rows(&mut state, true);
+        sub(&mut state);
+        add(&mut state, &round_keys[0]);
+    } else {
+        add(&mut state, &round_keys[0]);
+        for round_key in round_keys.iter().take(rounds).skip(1) {
+            sub(&mut state);
+            aes_shift_rows(&mut state, false);
+            aes_mix_columns(&mut state, false);
+            add(&mut state, round_key);
+        }
+        sub(&mut state);
+        aes_shift_rows(&mut state, false);
+        add(&mut state, &round_keys[rounds]);
+    }
+    state
+}
+
+/// AES-CBC with PKCS#7 padding (SP 800-38A, section 6.2). Returns `None` for a
+/// key that is not 16, 24 or 32 bytes.
+pub fn aes_cbc_encrypt(key: &[u8], iv: &[u8; 16], plaintext: &[u8]) -> Option<Vec<u8>> {
+    let round_keys = aes_round_keys(key)?;
+    let pad_len = 16 - plaintext.len() % 16;
+    let mut padded = plaintext.to_vec();
+    padded.extend(std::iter::repeat_n(
+        u8::try_from(pad_len).unwrap_or(0),
+        pad_len,
+    ));
+    let mut out = Vec::with_capacity(padded.len());
+    let mut previous = *iv;
+    for chunk in padded.chunks(16) {
+        let mut block = [0u8; 16];
+        for (b, (p, q)) in block.iter_mut().zip(chunk.iter().zip(previous.iter())) {
+            *b = p ^ q;
+        }
+        previous = aes_block(&round_keys, &block, false);
+        out.extend_from_slice(&previous);
+    }
+    Some(out)
+}
+
+/// AES-CBC decryption that removes PKCS#7 padding. Returns `None` if the key is
+/// not supported, if the length is not a whole number of blocks, or if the
+/// padding is not valid.
+pub fn aes_cbc_decrypt(key: &[u8], iv: &[u8; 16], ciphertext: &[u8]) -> Option<Vec<u8>> {
+    let round_keys = aes_round_keys(key)?;
+    if ciphertext.is_empty() || !ciphertext.len().is_multiple_of(16) {
+        return None;
+    }
+    let mut out = Vec::with_capacity(ciphertext.len());
+    let mut previous = *iv;
+    for chunk in ciphertext.chunks(16) {
+        let mut block = [0u8; 16];
+        block.copy_from_slice(chunk);
+        let decrypted = aes_block(&round_keys, &block, true);
+        for (d, p) in decrypted.iter().zip(previous.iter()) {
+            out.push(d ^ p);
+        }
+        previous = block;
+    }
+    let pad_len = usize::from(*out.last()?);
+    if !(1..=16).contains(&pad_len) || pad_len > out.len() {
+        return None;
+    }
+    let body_len = out.len() - pad_len;
+    if out[body_len..]
+        .iter()
+        .any(|&byte| usize::from(byte) != pad_len)
+    {
+        return None;
+    }
+    out.truncate(body_len);
+    Some(out)
+}
+
+/// AES-CTR (SP 800-38A, section 6.5) with a 128-bit big-endian counter that
+/// increments over the whole block. Returns `None` for a key that is not 16, 24
+/// or 32 bytes.
+pub fn aes_ctr(key: &[u8], counter: &[u8; 16], input: &[u8]) -> Option<Vec<u8>> {
+    let round_keys = aes_round_keys(key)?;
+    let mut block = *counter;
+    let mut out = Vec::with_capacity(input.len());
+    for chunk in input.chunks(16) {
+        let keystream = aes_block(&round_keys, &block, false);
+        for (byte, k) in chunk.iter().zip(keystream.iter()) {
+            out.push(byte ^ k);
+        }
+        let next = u128::from_be_bytes(block).wrapping_add(1);
+        block = next.to_be_bytes();
+    }
+    Some(out)
+}
+
+/// scrypt (RFC 7914) with `cost` as N, `block_size` as r and `parallelization`
+/// as p. Returns `None` for the parameters that scrypt rejects: N must be a power
+/// of two of at least 2, and r and p must not be zero. The memory limit of
+/// BoringSSL is not checked here.
+pub fn scrypt(
+    password: &[u8],
+    salt: &[u8],
+    cost: u64,
+    block_size: u64,
+    parallelization: u64,
+    len: usize,
+) -> Option<Vec<u8>> {
+    if cost < 2 || !cost.is_power_of_two() || block_size == 0 || parallelization == 0 {
+        return None;
+    }
+    let r = usize::try_from(block_size).ok()?;
+    let n = usize::try_from(cost).ok()?;
+    let p = usize::try_from(parallelization).ok()?;
+    let block_bytes = 128 * r;
+    let blocks = pbkdf2(Alg::Sha256, password, salt, 1, p * block_bytes);
+    let mut mixed = Vec::with_capacity(blocks.len());
+    for chunk in blocks.chunks(block_bytes) {
+        mixed.extend(scrypt_ro_mix(chunk, n, r));
+    }
+    Some(pbkdf2(Alg::Sha256, password, &mixed, 1, len))
+}
+
+/// Salsa20/8 core (RFC 7914, section 3), in place on 16 little-endian words.
+fn salsa20_8(b: &mut [u32; 16]) {
+    let mut x = *b;
+    for _ in 0..4 {
+        // Column round.
+        x[4] ^= x[0].wrapping_add(x[12]).rotate_left(7);
+        x[8] ^= x[4].wrapping_add(x[0]).rotate_left(9);
+        x[12] ^= x[8].wrapping_add(x[4]).rotate_left(13);
+        x[0] ^= x[12].wrapping_add(x[8]).rotate_left(18);
+        x[9] ^= x[5].wrapping_add(x[1]).rotate_left(7);
+        x[13] ^= x[9].wrapping_add(x[5]).rotate_left(9);
+        x[1] ^= x[13].wrapping_add(x[9]).rotate_left(13);
+        x[5] ^= x[1].wrapping_add(x[13]).rotate_left(18);
+        x[14] ^= x[10].wrapping_add(x[6]).rotate_left(7);
+        x[2] ^= x[14].wrapping_add(x[10]).rotate_left(9);
+        x[6] ^= x[2].wrapping_add(x[14]).rotate_left(13);
+        x[10] ^= x[6].wrapping_add(x[2]).rotate_left(18);
+        x[3] ^= x[15].wrapping_add(x[11]).rotate_left(7);
+        x[7] ^= x[3].wrapping_add(x[15]).rotate_left(9);
+        x[11] ^= x[7].wrapping_add(x[3]).rotate_left(13);
+        x[15] ^= x[11].wrapping_add(x[7]).rotate_left(18);
+        // Row round.
+        x[1] ^= x[0].wrapping_add(x[3]).rotate_left(7);
+        x[2] ^= x[1].wrapping_add(x[0]).rotate_left(9);
+        x[3] ^= x[2].wrapping_add(x[1]).rotate_left(13);
+        x[0] ^= x[3].wrapping_add(x[2]).rotate_left(18);
+        x[6] ^= x[5].wrapping_add(x[4]).rotate_left(7);
+        x[7] ^= x[6].wrapping_add(x[5]).rotate_left(9);
+        x[4] ^= x[7].wrapping_add(x[6]).rotate_left(13);
+        x[5] ^= x[4].wrapping_add(x[7]).rotate_left(18);
+        x[11] ^= x[10].wrapping_add(x[9]).rotate_left(7);
+        x[8] ^= x[11].wrapping_add(x[10]).rotate_left(9);
+        x[9] ^= x[8].wrapping_add(x[11]).rotate_left(13);
+        x[10] ^= x[9].wrapping_add(x[8]).rotate_left(18);
+        x[12] ^= x[15].wrapping_add(x[14]).rotate_left(7);
+        x[13] ^= x[12].wrapping_add(x[15]).rotate_left(9);
+        x[14] ^= x[13].wrapping_add(x[12]).rotate_left(13);
+        x[15] ^= x[14].wrapping_add(x[13]).rotate_left(18);
+    }
+    for (out, add) in b.iter_mut().zip(x) {
+        *out = out.wrapping_add(add);
+    }
+}
+
+/// BlockMix (RFC 7914, section 4) on `2r` blocks of 16 words.
+fn scrypt_block_mix(input: &[u32], r: usize) -> Vec<u32> {
+    let blocks = 2 * r;
+    let mut x = [0u32; 16];
+    x.copy_from_slice(&input[(blocks - 1) * 16..blocks * 16]);
+    let mut output = vec![0u32; input.len()];
+    for i in 0..blocks {
+        for (word, b) in x.iter_mut().zip(&input[i * 16..(i + 1) * 16]) {
+            *word ^= b;
+        }
+        salsa20_8(&mut x);
+        // Even blocks go to the first half, odd blocks to the second.
+        let target = if i % 2 == 0 { i / 2 } else { r + i / 2 };
+        output[target * 16..(target + 1) * 16].copy_from_slice(&x);
+    }
+    output
+}
+
+/// ROMix (RFC 7914, section 5) on one block of `128 * r` bytes.
+fn scrypt_ro_mix(block: &[u8], n: usize, r: usize) -> Vec<u8> {
+    let words = 32 * r;
+    let mut x: Vec<u32> = block
+        .chunks(4)
+        .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+        .collect();
+    let mut v: Vec<Vec<u32>> = Vec::with_capacity(n);
+    for _ in 0..n {
+        v.push(x.clone());
+        x = scrypt_block_mix(&x, r);
+    }
+    for _ in 0..n {
+        // Integerify: the first word of the last block, as an index modulo N.
+        let index = usize::try_from(x[words - 16]).unwrap_or(0) % n;
+        for (word, other) in x.iter_mut().zip(&v[index]) {
+            *word ^= other;
+        }
+        x = scrypt_block_mix(&x, r);
+    }
+    x.iter().flat_map(|word| word.to_le_bytes()).collect()
 }

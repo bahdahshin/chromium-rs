@@ -1,0 +1,164 @@
+# C++ file	lines	function	in Rust
+components/history/core/browser/top_sites_constants.h	7	(file)	top_sites_constants::TOP_SITES_NUMBER
+components/history/core/browser/features.h	85	(file)	features (statics and params)
+components/history/core/browser/features.cc	110	(file)	features (statics and params)
+components/history/core/browser/features.cc	110	IsBrowsingHistoryFilterByDeviceEnabled	is_browsing_history_filter_by_device_enabled
+components/history/core/browser/history_backend_client.h	22	(file)	history_backend_client::URLAndTitle and the HistoryBackendClient trait
+components/history/core/browser/history_backend_client.h	22	HistoryBackendClient::IsPinnedURL	HistoryBackendClient::is_pinned_url
+components/history/core/browser/history_backend_client.h	22	HistoryBackendClient::GetPinnedURLs	HistoryBackendClient::get_pinned_urls
+components/history/core/browser/history_backend_client.h	22	HistoryBackendClient::IsWebSafe	HistoryBackendClient::is_web_safe
+components/history/core/browser/history_backend_client.cc	7	(file)	builtin no state to set up
+components/history/core/browser/history_backend_client.cc	7	HistoryBackendClient::HistoryBackendClient	builtin Default
+components/history/core/browser/history_backend_client.cc	7	HistoryBackendClient::~HistoryBackendClient	builtin Drop
+components/history/core/browser/history_constants.h	12	(file)	history_constants::FAVICONS_FILENAME, HISTORY_FILENAME, TOP_SITES_FILENAME, MAX_TITLE_CHANGES
+components/history/core/browser/history_constants.cc	15	(file)	history_constants::FAVICONS_FILENAME, HISTORY_FILENAME, TOP_SITES_FILENAME, MAX_TITLE_CHANGES
+components/history/core/browser/history_constants.cc	15	GetTitleSettingWindow	get_title_setting_window
+components/history/core/browser/history_db_task.h	13	(file)	history_db_task::HistoryDBTask trait
+components/history/core/browser/history_db_task.h	13	HistoryDBTask::RunOnDBThread	HistoryDBTask::run_on_db_thread
+components/history/core/browser/history_db_task.h	13	HistoryDBTask::DoneRunOnMainThread	HistoryDBTask::done_run_on_main_thread
+components/history/core/browser/journeys/journey_row.h	74	(file)	journeys::journey_row structs
+components/history/core/browser/journeys/journey_row.cc	66	(file)	journeys::journey_row structs
+components/history/core/browser/journeys/journey_row.cc	66	JourneyHistoryEntry::JourneyHistoryEntry	JourneyHistoryEntry::new
+components/history/core/browser/journeys/journey_row.cc	66	JourneyContinuationQuery::JourneyContinuationQuery	JourneyContinuationQuery::new
+components/history/core/browser/journeys/journey_row.cc	66	JourneyHistoryEntryCollection::JourneyHistoryEntryCollection	JourneyHistoryEntryCollection::new
+components/history/core/browser/journeys/journey_row.cc	66	JourneyRow::JourneyRow	JourneyRow::new
+components/history/core/browser/journeys/journey.h	67	(file)	journeys::journey structs
+components/history/core/browser/journeys/journey.cc	55	(file)	journeys::journey structs
+components/history/core/browser/journeys/journey.cc	55	JourneyVisit::JourneyVisit	JourneyVisit::new
+components/history/core/browser/journeys/journey.cc	55	JourneyVisitCollection::JourneyVisitCollection	JourneyVisitCollection::new
+components/history/core/browser/journeys/journey.cc	55	Journey::Journey	Journey::new
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	(file)	journeys::history_backend_for_journeys_sync::HistoryBackendForJourneysSync trait
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::AddObserver	HistoryBackendForJourneysSync::add_observer
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::RemoveObserver	HistoryBackendForJourneysSync::remove_observer
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::AddOrUpdateJourneyRows	HistoryBackendForJourneysSync::add_or_update_journey_rows
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::DeleteJourneys	HistoryBackendForJourneysSync::delete_journeys
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::GetAllJourneyRows	HistoryBackendForJourneysSync::get_all_journey_rows
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::GetAllJourneysWithVisits	HistoryBackendForJourneysSync::get_all_journeys_with_visits
+components/history/core/browser/journeys/history_backend_for_journeys_sync.h	25	HistoryBackendForJourneysSync::DeleteAllJourneys	HistoryBackendForJourneysSync::delete_all_journeys
+components/history/core/browser/keyword_id.h	8	(file)	keyword_id::KeywordId
+components/history/core/browser/url_row.h	179	(file)	url_row: UrlId, VisitId, URLRow, URLRows, annotations, URLResult
+components/history/core/browser/url_row.h	179	URLRow::id	URLRow::id
+components/history/core/browser/url_row.h	179	URLRow::set_id	URLRow::set_id
+components/history/core/browser/url_row.h	179	URLRow::set_url	URLRow::set_url
+components/history/core/browser/url_row.h	179	URLRow::url	URLRow::url
+components/history/core/browser/url_row.h	179	URLRow::title	URLRow::title
+components/history/core/browser/url_row.h	179	URLRow::set_title	URLRow::set_title
+components/history/core/browser/url_row.h	179	URLRow::visit_count	URLRow::visit_count
+components/history/core/browser/url_row.h	179	URLRow::set_visit_count	URLRow::set_visit_count
+components/history/core/browser/url_row.h	179	URLRow::typed_count	URLRow::typed_count
+components/history/core/browser/url_row.h	179	URLRow::set_typed_count	URLRow::set_typed_count
+components/history/core/browser/url_row.h	179	URLRow::last_visit	URLRow::last_visit
+components/history/core/browser/url_row.h	179	URLRow::set_last_visit	URLRow::set_last_visit
+components/history/core/browser/url_row.h	179	URLRow::hidden	URLRow::hidden
+components/history/core/browser/url_row.h	179	URLRow::set_hidden	URLRow::set_hidden
+components/history/core/browser/url_row.h	179	URLRow::URLRowHasURL::URLRowHasURL	URLRowHasURL::new
+components/history/core/browser/url_row.h	179	URLRow::URLRowHasURL::operator()	URLRowHasURL::call
+components/history/core/browser/url_row.h	179	URLResult::visit_id	URLResult::visit_id
+components/history/core/browser/url_row.h	179	URLResult::set_visit_id	URLResult::set_visit_id
+components/history/core/browser/url_row.h	179	URLResult::visit_time	URLResult::visit_time
+components/history/core/browser/url_row.h	179	URLResult::set_visit_time	URLResult::set_visit_time
+components/history/core/browser/url_row.h	179	URLResult::content_annotations	URLResult::content_annotations
+components/history/core/browser/url_row.h	179	URLResult::set_content_annotations	URLResult::set_content_annotations
+components/history/core/browser/url_row.h	179	URLResult::snippet	URLResult::snippet
+components/history/core/browser/url_row.h	179	URLResult::blocked_visit	URLResult::blocked_visit
+components/history/core/browser/url_row.h	179	URLResult::set_blocked_visit	URLResult::set_blocked_visit
+components/history/core/browser/url_row.h	179	URLResult::has_actor_source	URLResult::has_actor_source
+components/history/core/browser/url_row.h	179	URLResult::set_actor_source	URLResult::set_actor_source
+components/history/core/browser/url_row.h	179	URLResult::app_id	URLResult::app_id
+components/history/core/browser/url_row.h	179	URLResult::set_app_id	URLResult::set_app_id
+components/history/core/browser/url_row.h	179	URLResult::title_match_positions	URLResult::title_match_positions
+components/history/core/browser/url_row.cc	133	(file)	url_row: UrlId, VisitId, URLRow, URLRows, annotations, URLResult
+components/history/core/browser/url_row.cc	133	URLRow::URLRow	builtin Default
+components/history/core/browser/url_row.cc	133	URLRow::URLRow	URLRow::from_url
+components/history/core/browser/url_row.cc	133	URLRow::Swap	URLRow::swap
+components/history/core/browser/url_row.cc	133	URLRow::EstimateMemoryUsage	URLRow::estimate_memory_usage
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::Category::Category	Category::new
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::Category::FromStringViewVector	Category::from_string_view_vector
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::Category::ToString	Category::to_string_form
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::VisitContentModelAnnotations	VisitContentModelAnnotations::new
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::MergeCategoryIntoVector	VisitContentModelAnnotations::merge_category_into_vector
+components/history/core/browser/url_row.cc	133	VisitContentModelAnnotations::MergeFrom	VisitContentModelAnnotations::merge_from
+components/history/core/browser/url_row.cc	133	VisitContentAnnotations::VisitContentAnnotations	VisitContentAnnotations::new
+components/history/core/browser/url_row.cc	133	URLResult::URLResult	URLResult::new
+components/history/core/browser/url_row.cc	133	URLResult::URLResult	builtin From<URLRow>
+components/history/core/browser/url_row.cc	133	URLResult::CompareVisitTime	URLResult::compare_visit_time
+components/history/core/browser/url_utils.h	11	(file)	url_utils declarations
+components/history/core/browser/url_utils.cc	44	(file)	url_utils constants: none
+components/history/core/browser/url_utils.cc	44	HaveSameSchemeHostAndPort	have_same_scheme_host_and_port
+components/history/core/browser/url_utils.cc	44	IsPathPrefix	is_path_prefix
+components/history/core/browser/url_utils.cc	44	ToggleHTTPAndHTTPS	toggle_http_and_https
+components/history/core/browser/url_utils.cc	44	HostForTopHosts	host_for_top_hosts
+components/visitedlink/core/visited_link.h	19	(file)	visited_link::VisitedLink struct
+components/visitedlink/core/visited_link.cc	21	(file)	visited_link module
+components/visitedlink/core/visited_link.cc	21	VisitedLink::MaybeCreateSelfLink	VisitedLink::maybe_create_self_link
+components/visitedlink/core/visited_link.cc	21	VisitedLink::IsValid	VisitedLink::is_valid
+components/visitedlink/core/visited_link.cc	21	CreatePseudoPartitionedLink	create_pseudo_partitioned_link
+components/segmentation_platform/public/input_context.h	31	(file)	input_context::InputContext and InputContextKeysCallback
+components/segmentation_platform/public/input_context.cc	25	(file)	input_context::InputContext and InputContextKeysCallback
+components/segmentation_platform/public/input_context.cc	25	InputContext::GetMetadataArgument	InputContext::get_metadata_argument
+components/segmentation_platform/public/input_context.cc	25	InputContext::ToDebugValue	InputContext::to_debug_value
+components/segmentation_platform/public/input_context.cc	25	operator<<	builtin Display for InputContext
+components/bookmarks/browser/bookmark_uuids.h	12	(file)	bookmark_uuids constants
+components/bookmarks/browser/bookmark_uuids.cc	11	(file)	bookmark_uuids constants
+components/bookmarks/common/bookmark_features.h	24	(file)	bookmark_features module
+components/bookmarks/common/bookmark_features.cc	87	(file)	bookmark_features module
+components/bookmarks/common/bookmark_features.cc	87	GetBookmarkEncryptionStage	get_bookmark_encryption_stage
+components/bookmarks/common/bookmark_features.cc	87	ShouldWriteBookmarksToSecondaryFileOnDisk	should_write_bookmarks_to_secondary_file_on_disk
+components/bookmarks/common/bookmark_features.cc	87	ShouldVerifyBookmarksDataInSecondaryFileOnLoad	should_verify_bookmarks_data_in_secondary_file_on_load
+components/bookmarks/common/bookmark_features.cc	87	ShouldUseEncryptedBookmarksAsPrimarySource	should_use_encrypted_bookmarks_as_primary_source
+components/bookmarks/common/bookmark_features.cc	87	ShouldDeleteClearTextBookmarksFile	should_delete_clear_text_bookmarks_file
+components/bookmarks/common/bookmark_features.cc	87	GetBookmarkEncryptionStageNameForTesting	get_bookmark_encryption_stage_name_for_testing
+components/bookmarks/common/bookmark_features.cc	87	GetCurrentBookmarkEncryptionStageForTesting	get_current_bookmark_encryption_stage_for_testing
+components/leveldb_proto/public/proto_database.h	120	(file)	proto_database::ProtoDatabase trait, InitStatus, KeyIteratorAction, callback and filter aliases
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::Init	ProtoDatabase::init
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::Init	ProtoDatabase::init_with_options
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::UpdateEntries	ProtoDatabase::update_entries
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::UpdateEntriesWithRemoveFilter	ProtoDatabase::update_entries_with_remove_filter
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadEntries	ProtoDatabase::load_entries
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadEntriesWithFilter	ProtoDatabase::load_entries_with_filter
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadEntriesWithFilter	ProtoDatabase::load_entries_with_filter_and_options
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeysAndEntries	ProtoDatabase::load_keys_and_entries
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeysAndEntriesWithFilter	ProtoDatabase::load_keys_and_entries_with_filter
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeysAndEntriesWithFilter	ProtoDatabase::load_keys_and_entries_with_filter_and_options
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeysAndEntriesInRange	ProtoDatabase::load_keys_and_entries_in_range
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeysAndEntriesWhile	ProtoDatabase::load_keys_and_entries_while
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::LoadKeys	ProtoDatabase::load_keys
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::GetEntry	ProtoDatabase::get_entry
+components/leveldb_proto/public/proto_database.h	120	ProtoDatabase::Destroy	ProtoDatabase::destroy
+components/leveldb_proto/public/proto_database.cc	20	(file)	proto_database constants
+components/leveldb_proto/public/proto_database.cc	20	CreateSimpleOptions	create_simple_options
+components/content_settings/core/common/content_settings_constraints.h	54	(file)	content_settings_constraints::ContentSettingConstraints
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::expiration	ContentSettingConstraints::expiration
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::lifetime	ContentSettingConstraints::lifetime
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::set_lifetime	ContentSettingConstraints::set_lifetime
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::session_model	ContentSettingConstraints::session_model
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::set_session_model	ContentSettingConstraints::set_session_model
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::track_last_visit_for_autoexpiration	ContentSettingConstraints::track_last_visit_for_autoexpiration
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::set_track_last_visit_for_autoexpiration	ContentSettingConstraints::set_track_last_visit_for_autoexpiration
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::set_ephemeral_clears_persistent_grant	ContentSettingConstraints::set_ephemeral_clears_persistent_grant
+components/content_settings/core/common/content_settings_constraints.h	54	ContentSettingConstraints::ephemeral_clears_persistent_grant	ContentSettingConstraints::ephemeral_clears_persistent_grant
+components/content_settings/core/common/content_settings_constraints.cc	15	(file)	content_settings_constraints module
+components/content_settings/core/common/content_settings_constraints.cc	15	ContentSettingConstraints::ContentSettingConstraints	ContentSettingConstraints::new_now
+components/content_settings/core/common/content_settings_constraints.cc	15	ContentSettingConstraints::ContentSettingConstraints	ContentSettingConstraints::new
+components/content_settings/core/common/content_settings_constraints.cc	15	ContentSettingConstraints::Clone	builtin Clone
+components/content_settings/core/common/content_settings_types.h	12	(file)	content_settings_types::ContentSettingsType alias
+components/content_settings/core/common/content_settings_types.h	12	ContentSettingsTypeHash::operator()	ContentSettingsTypeHash::hash
+components/content_settings/core/common/features.h	34	(file)	content_settings_features statics
+components/content_settings/core/common/features.cc	39	(file)	content_settings_features statics
+chromeos/ash/components/network/network_ui_data.h	29	(file)	network_ui_data::NetworkUIData
+chromeos/ash/components/network/network_ui_data.h	29	NetworkUIData::onc_source	NetworkUIData::onc_source
+chromeos/ash/components/network/network_ui_data.cc	104	(file)	network_ui_data constants and tables
+chromeos/ash/components/network/network_ui_data.cc	104	EnumToString	NetworkUIData::get_onc_source_as_string (only for ONC sources)
+chromeos/ash/components/network/network_ui_data.cc	104	StringToEnum	string_to_onc_source
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::NetworkUIData	builtin Default
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::NetworkUIData	builtin Clone
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::operator=	NetworkUIData::assign_from
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::NetworkUIData	NetworkUIData::from_dict
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::CreateFromONC	NetworkUIData::create_from_onc
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::GetUserSettingsDictionary	NetworkUIData::get_user_settings_dictionary
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::SetUserSettingsDictionary	NetworkUIData::set_user_settings_dictionary
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::GetAsJson	NetworkUIData::get_as_json
+chromeos/ash/components/network/network_ui_data.cc	104	NetworkUIData::GetONCSourceAsString	NetworkUIData::get_onc_source_as_string
+chromeos/ash/components/network/text_message_suppression_state.h	14	(file)	text_message_suppression_state enums
+chromeos/ash/components/report/prefs/fresnel_pref_names.h	24	(file)	fresnel_pref_names constants
+chromeos/ash/components/report/prefs/fresnel_pref_names.cc	21	(file)	fresnel_pref_names constants
