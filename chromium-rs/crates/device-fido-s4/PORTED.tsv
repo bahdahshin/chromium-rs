@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+device/fido/attestation_statement.h	41	(file)	AttestationStatement and NoneAttestationStatement, the traits and structs of the header
+device/fido/attestation_statement.h	41	AttestationStatement::AsCBOR	AttestationStatement::as_cbor
+device/fido/attestation_statement.h	41	AttestationStatement::IsNoneAttestation	AttestationStatement::is_none_attestation
+device/fido/attestation_statement.h	41	AttestationStatement::IsSelfAttestation	AttestationStatement::is_self_attestation
+device/fido/attestation_statement.h	41	AttestationStatement::IsAttestationCertificateInappropriatelyIdentifying	AttestationStatement::is_attestation_certificate_inappropriately_identifying
+device/fido/attestation_statement.h	41	AttestationStatement::GetLeafCertificate	AttestationStatement::get_leaf_certificate
+device/fido/attestation_statement.h	41	AttestationStatement::format_name	AttestationStatement::format_name
+device/fido/attestation_statement.cc	32	(file)	NoneAttestationStatement and as_cbor, the none statement is in attestation_statement.rs
+device/fido/attestation_statement.cc	32	AttestationStatement::AttestationStatement	builtin base constructor: each statement type keeps its format name
+device/fido/attestation_statement.cc	32	NoneAttestationStatement::NoneAttestationStatement	NoneAttestationStatement::new
+device/fido/attestation_statement.cc	32	NoneAttestationStatement:: IsAttestationCertificateInappropriatelyIdentifying	NoneAttestationStatement::is_attestation_certificate_inappropriately_identifying
+device/fido/attestation_statement.cc	32	NoneAttestationStatement::IsNoneAttestation	NoneAttestationStatement::is_none_attestation
+device/fido/attestation_statement.cc	32	NoneAttestationStatement::IsSelfAttestation	NoneAttestationStatement::is_self_attestation
+device/fido/attestation_statement.cc	32	NoneAttestationStatement::GetLeafCertificate	NoneAttestationStatement::get_leaf_certificate
+device/fido/attestation_statement.cc	32	NoneAttestationStatement::AsCBOR	NoneAttestationStatement::as_cbor
+device/fido/attestation_statement.cc	32	AsCBOR	as_cbor
+device/fido/public_key.h	35	(file)	PublicKey, the struct of the header
+device/fido/public_key.cc	237	(file)	PublicKey parsing helpers, in public_key.rs
+device/fido/public_key.cc	237	ParseEc2CoseKey	parse_ec2_cose_key
+device/fido/public_key.cc	237	ParseOkpCoseKey	parse_okp_cose_key
+device/fido/public_key.cc	237	ParseRsaCoseKey	parse_rsa_cose_key
+device/fido/public_key.cc	237	ParseMldsaCoseKey	parse_mldsa_cose_key
+device/fido/public_key.cc	237	PublicKey::FromCOSEKey	PublicKey::from_cose_key
+device/fido/public_key.cc	237	PublicKey::FromSpkiDer	PublicKey::from_spki_der
+device/fido/public_key.cc	237	PublicKey::FromU2fRegistrationResponse	PublicKey::from_u2f_registration_response
+device/fido/public_key.cc	237	PublicKey::FromRawP256UncompressedPoint	PublicKey::from_raw_p256_uncompressed_point
+device/fido/public_key.cc	237	PublicKey::PublicKey	PublicKey::new
+device/fido/attested_credential_data.h	48	(file)	AttestedCredentialData, the struct of the header
+device/fido/attested_credential_data.h	48	AttestedCredentialData::credential_id	credential_id
+device/fido/attested_credential_data.h	48	AttestedCredentialData::aaguid	aaguid
+device/fido/attested_credential_data.cc	152	(file)	AttestedCredentialData, in attested_credential_data.rs
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::ConsumeFromCtapResponse	AttestedCredentialData::consume_from_ctap_response
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::CreateFromU2fRegisterResponse	AttestedCredentialData::create_from_u2f_register_response
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::AttestedCredentialData	AttestedCredentialData::new
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::AttestedCredentialData	AttestedCredentialData::with_credential_id
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::IsAaguidZero	AttestedCredentialData::is_aaguid_zero
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::DeleteAaguid	AttestedCredentialData::delete_aaguid
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::SerializeAsBytes	AttestedCredentialData::serialize_as_bytes
+device/fido/attested_credential_data.cc	152	AttestedCredentialData::public_key	AttestedCredentialData::public_key
+device/fido/authenticator_data.h	89	(file)	AuthenticatorData and Flag, in authenticator_data.rs
+device/fido/authenticator_data.h	89	AuthenticatorData::attested_data	AuthenticatorData::attested_data
+device/fido/authenticator_data.h	89	AuthenticatorData::extensions	AuthenticatorData::extensions
+device/fido/authenticator_data.h	89	AuthenticatorData::application_parameter	AuthenticatorData::application_parameter
+device/fido/authenticator_data.h	89	AuthenticatorData::flags	AuthenticatorData::flags
+device/fido/authenticator_data.h	89	AuthenticatorData::obtained_user_presence	AuthenticatorData::obtained_user_presence
+device/fido/authenticator_data.h	89	AuthenticatorData::obtained_user_verification	AuthenticatorData::obtained_user_verification
+device/fido/authenticator_data.h	89	AuthenticatorData::attestation_credential_included	AuthenticatorData::attestation_credential_included
+device/fido/authenticator_data.h	89	AuthenticatorData::extension_data_included	AuthenticatorData::extension_data_included
+device/fido/authenticator_data.h	89	AuthenticatorData::backup_eligible	AuthenticatorData::backup_eligible
+device/fido/authenticator_data.h	89	AuthenticatorData::backup_state	AuthenticatorData::backup_state
+device/fido/authenticator_data.h	89	AuthenticatorData::counter	AuthenticatorData::counter
+device/fido/authenticator_data.cc	183	(file)	FlagBits and authenticator_data_flags, in authenticator_data.rs
+device/fido/authenticator_data.cc	183	AuthenticatorDataFlags	authenticator_data_flags
+device/fido/authenticator_data.cc	183	AuthenticatorData::DecodeAuthenticatorData	AuthenticatorData::decode_authenticator_data
+device/fido/authenticator_data.cc	183	AuthenticatorData::AuthenticatorData	AuthenticatorData::new
+device/fido/authenticator_data.cc	183	AuthenticatorData::AuthenticatorData	AuthenticatorData::from_flags
+device/fido/authenticator_data.cc	183	AuthenticatorData::DeleteDeviceAaguid	AuthenticatorData::delete_device_aaguid
+device/fido/authenticator_data.cc	183	AuthenticatorData::EraseExtension	AuthenticatorData::erase_extension
+device/fido/authenticator_data.cc	183	AuthenticatorData::SerializeToByteArray	AuthenticatorData::serialize_to_byte_array
+device/fido/authenticator_data.cc	183	AuthenticatorData::GetCredentialId	AuthenticatorData::get_credential_id
+device/fido/authenticator_data.cc	183	AuthenticatorData::ValidateAuthenticatorDataStateOrCrash	AuthenticatorData::validate_authenticator_data_state_or_crash
+device/fido/opaque_attestation_statement.h	26	(file)	OpaqueAttestationStatement, in opaque_attestation_statement.rs
+device/fido/opaque_attestation_statement.cc	50	(file)	OpaqueAttestationStatement, in opaque_attestation_statement.rs
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement::OpaqueAttestationStatement	OpaqueAttestationStatement::new
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement::AsCBOR	OpaqueAttestationStatement::as_cbor
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement::IsNoneAttestation	OpaqueAttestationStatement::is_none_attestation
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement::IsSelfAttestation	OpaqueAttestationStatement::is_self_attestation
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement:: IsAttestationCertificateInappropriatelyIdentifying	OpaqueAttestationStatement::is_attestation_certificate_inappropriately_identifying
+device/fido/opaque_attestation_statement.cc	50	OpaqueAttestationStatement::GetLeafCertificate	OpaqueAttestationStatement::get_leaf_certificate
+device/fido/attestation_object.h	62	(file)	AttestationObject and ResponseFields, in attestation_object.rs
+device/fido/attestation_object.h	62	AttestationObject::rp_id_hash	AttestationObject::rp_id_hash
+device/fido/attestation_object.h	62	AttestationObject::authenticator_data	AttestationObject::authenticator_data
+device/fido/attestation_object.h	62	AttestationObject::attestation_statement	AttestationObject::attestation_statement
+device/fido/attestation_object.cc	139	(file)	AttestationObject, in attestation_object.rs
+device/fido/attestation_object.cc	139	AttestationObject::Parse	AttestationObject::parse
+device/fido/attestation_object.cc	139	AttestationObject::ParseForResponseFields	AttestationObject::parse_for_response_fields
+device/fido/attestation_object.cc	139	AttestationObject::AttestationObject	AttestationObject::new
+device/fido/attestation_object.cc	139	AttestationObject::GetCredentialId	AttestationObject::get_credential_id
+device/fido/attestation_object.cc	139	AttestationObject::EraseAttestationStatement	AttestationObject::erase_attestation_statement
+device/fido/attestation_object.cc	139	AttestationObject::EraseExtension	AttestationObject::erase_extension
+device/fido/attestation_object.cc	139	AttestationObject::IsSelfAttestation	AttestationObject::is_self_attestation
+device/fido/attestation_object.cc	139	AttestationObject::IsAttestationCertificateInappropriatelyIdentifying	AttestationObject::is_attestation_certificate_inappropriately_identifying
+device/fido/attestation_object.cc	139	AttestationObject::AsCBOR	AttestationObject::as_cbor
+device/fido/attestation_statement_formats.h	50	(file)	FidoAttestationStatement and PackedAttestationStatement, in attestation_statement_formats.rs
+device/fido/attestation_statement_formats.cc	170	(file)	constants and the certificate check, in attestation_statement_formats.rs
+device/fido/attestation_statement_formats.cc	170	IsCertificateInappropriatelyIdentifying	is_certificate_inappropriately_identifying
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::CreateFromU2fRegisterResponse	FidoAttestationStatement::create_from_u2f_register_response
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::FidoAttestationStatement	FidoAttestationStatement::new
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::AsCBOR	FidoAttestationStatement::as_cbor
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::IsNoneAttestation	FidoAttestationStatement::is_none_attestation
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::IsSelfAttestation	FidoAttestationStatement::is_self_attestation
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement:: IsAttestationCertificateInappropriatelyIdentifying	FidoAttestationStatement::is_attestation_certificate_inappropriately_identifying
+device/fido/attestation_statement_formats.cc	170	FidoAttestationStatement::GetLeafCertificate	FidoAttestationStatement::get_leaf_certificate
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement::PackedAttestationStatement	PackedAttestationStatement::new
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement::AsCBOR	PackedAttestationStatement::as_cbor
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement::IsNoneAttestation	PackedAttestationStatement::is_none_attestation
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement::IsSelfAttestation	PackedAttestationStatement::is_self_attestation
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement:: IsAttestationCertificateInappropriatelyIdentifying	PackedAttestationStatement::is_attestation_certificate_inappropriately_identifying
+device/fido/attestation_statement_formats.cc	170	PackedAttestationStatement::GetLeafCertificate	PackedAttestationStatement::get_leaf_certificate
+device/fido/cmtg_key_response.h	29	(file)	CmtgKeyResponse, in cmtg_key_response.rs
+device/fido/cmtg_key_response.cc	43	(file)	CmtgKeyResponse, in cmtg_key_response.rs
+device/fido/cmtg_key_response.cc	43	CmtgKeyResponse::CmtgKeyResponse	CmtgKeyResponse::new
+device/fido/cmtg_key_response.cc	43	CmtgSignaturesAsCbor	cmtg_signatures_as_cbor
+device/fido/cmtg_key_response.cc	43	IsValidCmtgKeysExtensionOutput	is_valid_cmtg_keys_extension_output
+device/fido/cmtg_key_response.cc	43	ParseCmtgKeyResponses	parse_cmtg_key_responses
+device/fido/public/public_key_credential_descriptor.h	38	(file)	PublicKeyCredentialDescriptor, in public_key_credential_descriptor.rs
+device/fido/public/public_key_credential_descriptor.cc	62	(file)	PublicKeyCredentialDescriptor key names, in public_key_credential_descriptor.rs
+device/fido/public/public_key_credential_descriptor.cc	62	PublicKeyCredentialDescriptor::CreateFromCBORValue	PublicKeyCredentialDescriptor::create_from_cbor_value
+device/fido/public/public_key_credential_descriptor.cc	62	PublicKeyCredentialDescriptor::PublicKeyCredentialDescriptor	PublicKeyCredentialDescriptor::new
+device/fido/public/public_key_credential_descriptor.cc	62	PublicKeyCredentialDescriptor::PublicKeyCredentialDescriptor	PublicKeyCredentialDescriptor::with_transports
+device/fido/public/public_key_credential_descriptor.cc	62	PublicKeyCredentialDescriptor::operator==	PublicKeyCredentialDescriptor::eq
+device/fido/public/public_key_credential_descriptor.cc	62	AsCBOR	as_cbor
+device/fido/public/public_key_credential_user_entity.h	38	(file)	PublicKeyCredentialUserEntity and SerializationOpts, in public_key_credential_user_entity.rs
+device/fido/public/public_key_credential_user_entity.cc	70	(file)	PublicKeyCredentialUserEntity key names, in public_key_credential_user_entity.rs
+device/fido/public/public_key_credential_user_entity.cc	70	PublicKeyCredentialUserEntity::CreateFromCBORValue	PublicKeyCredentialUserEntity::create_from_cbor_value
+device/fido/public/public_key_credential_user_entity.cc	70	PublicKeyCredentialUserEntity::PublicKeyCredentialUserEntity	PublicKeyCredentialUserEntity::new
+device/fido/public/public_key_credential_user_entity.cc	70	PublicKeyCredentialUserEntity::PublicKeyCredentialUserEntity	PublicKeyCredentialUserEntity::with_names
+device/fido/public/public_key_credential_user_entity.cc	70	PublicKeyCredentialUserEntity::operator==	PublicKeyCredentialUserEntity::eq
+device/fido/public/public_key_credential_user_entity.cc	70	AsCBOR	as_cbor
+device/fido/authenticator_get_assertion_response.h	53	(file)	AuthenticatorGetAssertionResponse, in authenticator_get_assertion_response.rs
+device/fido/authenticator_get_assertion_response.cc	65	(file)	constants of the U2F sign response, in authenticator_get_assertion_response.rs
+device/fido/authenticator_get_assertion_response.cc	65	AuthenticatorGetAssertionResponse::CreateFromU2fSignResponse	AuthenticatorGetAssertionResponse::create_from_u2f_sign_response
+device/fido/authenticator_get_assertion_response.cc	65	AuthenticatorGetAssertionResponse::AuthenticatorGetAssertionResponse	AuthenticatorGetAssertionResponse::new

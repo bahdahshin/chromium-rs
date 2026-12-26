@@ -6,6 +6,8 @@
 
 use std::collections::BTreeMap;
 
+use crate::time::{time_delta_from_string, TimeDelta};
+
 /// `base::Feature`. Declare as a `const` with the name and default from C++.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Feature {
@@ -30,6 +32,11 @@ impl FeatureList {
             .copied()
             .unwrap_or(feature.enabled_by_default)
     }
+    /// `FeatureList::IsFeatureOverridden`: whether the state was set, even to
+    /// the default state.
+    pub fn is_overridden(&self, feature: &Feature) -> bool {
+        self.overrides.contains_key(feature.name)
+    }
     pub fn set_param(&mut self, feature: &Feature, name: &str, value: &str) {
         self.params
             .insert((feature.name.to_owned(), name.to_owned()), value.to_owned());
@@ -45,9 +52,124 @@ impl FeatureList {
     }
 }
 
+/// `base::FeatureParam<T>`: a parameter of a feature, with its default value.
+#[derive(Clone, Copy, Debug)]
+pub struct FeatureParam<T> {
+    pub feature: &'static Feature,
+    pub name: &'static str,
+    pub default: T,
+}
+
+/// `base::FeatureParam<Enum>`: a parameter whose value is one of the `options`,
+/// matched by exact text. Its `Option` list is `options`.
+#[derive(Clone, Copy, Debug)]
+pub struct EnumFeatureParam<T: Copy + 'static> {
+    pub feature: &'static Feature,
+    pub name: &'static str,
+    pub default: T,
+    pub options: &'static [(&'static str, T)],
+}
+
+/// Parses the text of a feature parameter. `None` means the value is empty
+/// or invalid, and the default is used, as in `base::FeatureParam`.
+pub trait ParamValue: Sized {
+    fn parse_param(text: &str) -> Option<Self>;
+}
+
+impl<T: ParamValue + Copy> FeatureParam<T> {
+    /// `base::FeatureParam<T>::Get()`. Returns the default when the feature
+    /// is off, the parameter is not set, or its value does not parse.
+    pub fn get(&self, features: &FeatureList) -> T {
+        features
+            .param(self.feature, self.name)
+            .and_then(T::parse_param)
+            .unwrap_or(self.default)
+    }
+}
+
+impl FeatureParam<&'static str> {
+    /// `base::FeatureParam<std::string>::Get()`. A parameter that is set is
+    /// returned as it is, even when empty.
+    pub fn get_string(&self, features: &FeatureList) -> String {
+        features
+            .param(self.feature, self.name)
+            .unwrap_or(self.default)
+            .to_owned()
+    }
+}
+
+impl<T: Copy> EnumFeatureParam<T> {
+    /// `base::FeatureParam<Enum>::Get()`. An empty or unknown value gives the
+    /// default.
+    pub fn get(&self, features: &FeatureList) -> T {
+        match features.param(self.feature, self.name) {
+            None | Some("") => self.default,
+            Some(value) => self
+                .options
+                .iter()
+                .find(|(name, _)| *name == value)
+                .map_or(self.default, |(_, option)| *option),
+        }
+    }
+}
+
+impl ParamValue for bool {
+    fn parse_param(text: &str) -> Option<Self> {
+        match text {
+            "true" => Some(true),
+            "false" => Some(false),
+            _ => None,
+        }
+    }
+}
+
+impl ParamValue for i32 {
+    fn parse_param(text: &str) -> Option<Self> {
+        text.parse().ok()
+    }
+}
+
+impl ParamValue for f64 {
+    fn parse_param(text: &str) -> Option<Self> {
+        text.parse().ok()
+    }
+}
+
+/// `size_t` parameters: a negative value is invalid and gives the default.
+impl ParamValue for usize {
+    fn parse_param(text: &str) -> Option<Self> {
+        usize::try_from(text.parse::<i32>().ok()?).ok()
+    }
+}
+
+impl ParamValue for TimeDelta {
+    fn parse_param(text: &str) -> Option<Self> {
+        time_delta_from_string(text)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn typed_params() {
+        const F: Feature = Feature {
+            name: "F",
+            enabled_by_default: true,
+        };
+        const N: FeatureParam<i32> = FeatureParam {
+            feature: &F,
+            name: "n",
+            default: 3,
+        };
+        let mut list = FeatureList::default();
+        assert_eq!(3, N.get(&list));
+        list.set_param(&F, "n", "-5");
+        assert_eq!(-5, N.get(&list));
+        list.set_param(&F, "n", "x");
+        assert_eq!(3, N.get(&list));
+    }
 
     #[test]
     fn overrides_and_params() {

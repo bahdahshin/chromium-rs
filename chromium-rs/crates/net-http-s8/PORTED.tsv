@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+net/http/http_response_body_drainer.h	41	(file)	DRAIN_BODY_BUFFER_SIZE, TIMEOUT_IN_SECONDS, HttpStream, OneShotTimer, ResponseDrainerOwner, HttpResponseBodyDrainer
+net/http/http_response_body_drainer.cc	91	(file)	State, DrainerState, NEXT_DRAINER_ID
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::HttpResponseBodyDrainer	HttpResponseBodyDrainer::new
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::Start	HttpResponseBodyDrainer::start
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::DoLoop	do_loop
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::DoDrainResponseBody	do_drain_response_body
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::DoDrainResponseBodyComplete	do_drain_response_body_complete
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::OnIOComplete	on_io_complete
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::OnTimerFired	on_timer_fired
+net/http/http_response_body_drainer.cc	91	HttpResponseBodyDrainer::Finish	finish
+net/http/http_auth_cache.h	139	(file)	Entry, MAX_NUM_PATHS_PER_REALM_ENTRY, MAX_NUM_REALM_ENTRIES, HttpAuthCache
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::scheme_host_port	Entry::scheme_host_port
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::realm	Entry::realm
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::scheme	Entry::scheme
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::auth_challenge	Entry::auth_challenge
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::credentials	Entry::credentials
+net/http/http_auth_cache.h	139	HttpAuthCache::Entry::IncrementNonceCount	Entry::increment_nonce_count
+net/http/http_auth_cache.h	139	HttpAuthCache::set_tick_clock_for_testing	HttpAuthCache::set_tick_clock_for_testing
+net/http/http_auth_cache.h	139	HttpAuthCache::set_clock_for_testing	HttpAuthCache::set_clock_for_testing
+net/http/http_auth_cache.h	139	HttpAuthCache::key_server_entries_by_network_anonymization_key	HttpAuthCache::key_server_entries_by_network_anonymization_key
+net/http/http_auth_cache.cc	336	(file)	DefaultClock, EntryMapKey
+net/http/http_auth_cache.cc	336	GetParentDirectory	get_parent_directory
+net/http/http_auth_cache.cc	336	IsEnclosingPath	is_enclosing_path
+net/http/http_auth_cache.cc	336	CheckSchemeHostPortIsValid	scheme_host_port_is_valid
+net/http/http_auth_cache.cc	336	CheckPathIsValid	path_is_valid
+net/http/http_auth_cache.cc	336	IsEnclosedBy::IsEnclosedBy	builtin closure in HttpAuthCache::clear_entries_added_between
+net/http/http_auth_cache.cc	336	IsEnclosedBy::operator()	builtin closure in HttpAuthCache::clear_entries_added_between
+net/http/http_auth_cache.cc	336	HttpAuthCache::HttpAuthCache	HttpAuthCache::new
+net/http/http_auth_cache.cc	336	HttpAuthCache::SetKeyServerEntriesByNetworkAnonymizationKey	HttpAuthCache::set_key_server_entries_by_network_anonymization_key
+net/http/http_auth_cache.cc	336	HttpAuthCache::Lookup	HttpAuthCache::lookup
+net/http/http_auth_cache.cc	336	HttpAuthCache::LookupByPath	HttpAuthCache::lookup_by_path
+net/http/http_auth_cache.cc	336	HttpAuthCache::Add	HttpAuthCache::add
+net/http/http_auth_cache.cc	336	HttpAuthCache::Entry::UpdateStaleChallenge	Entry::update_stale_challenge
+net/http/http_auth_cache.cc	336	HttpAuthCache::Entry::IsEqualForTesting	Entry::is_equal_for_testing
+net/http/http_auth_cache.cc	336	HttpAuthCache::Entry::AddPath	Entry::add_path
+net/http/http_auth_cache.cc	336	HttpAuthCache::Entry::HasEnclosingPath	Entry::has_enclosing_path
+net/http/http_auth_cache.cc	336	HttpAuthCache::Remove	HttpAuthCache::remove
+net/http/http_auth_cache.cc	336	HttpAuthCache::ClearEntriesAddedBetween	HttpAuthCache::clear_entries_added_between
+net/http/http_auth_cache.cc	336	HttpAuthCache::ClearAllEntries	HttpAuthCache::clear_all_entries
+net/http/http_auth_cache.cc	336	HttpAuthCache::UpdateStaleChallenge	HttpAuthCache::update_stale_challenge
+net/http/http_auth_cache.cc	336	HttpAuthCache::CopyProxyEntriesFrom	HttpAuthCache::copy_proxy_entries_from
+net/http/http_auth_cache.cc	336	HttpAuthCache::EntryMapKey::EntryMapKey	builtin EntryMapKey struct literal in EntryMapKey::new
+net/http/http_auth_cache.cc	336	HttpAuthCache::EntryMapKey::operator<	builtin derive(Ord) on EntryMapKey
+net/http/http_auth_cache.cc	336	HttpAuthCache::GetEntriesSizeForTesting	HttpAuthCache::get_entries_size_for_testing
+net/http/http_auth_cache.cc	336	HttpAuthCache::LookupEntryIt	HttpAuthCache::lookup_entry_index
+net/http/http_auth_cache.cc	336	HttpAuthCache::EvictLeastRecentlyUsedEntry	HttpAuthCache::evict_least_recently_used_entry
+net/ssl/ssl_client_session_cache.h	87	(file)	SslSession, SslSessionRef, MemoryPressureThreshold, Config
+net/ssl/ssl_client_session_cache.h	87	SSLClientSessionCache::generation_number	SSLClientSessionCache::generation_number
+net/ssl/ssl_client_session_cache.cc	199	(file)	Key, Entry, LruCache, is_expired
+net/ssl/ssl_client_session_cache.cc	199	TieKeyFields	Key
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Key::operator==	builtin derive(PartialEq) on Key
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Key::operator<	builtin derive(Ord) on Key
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::SSLClientSessionCache	SSLClientSessionCache::new
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::~SSLClientSessionCache	builtin Drop for SSLClientSessionCache
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::size	SSLClientSessionCache::size
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::max_size	SSLClientSessionCache::max_size
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Lookup	SSLClientSessionCache::lookup
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Insert	SSLClientSessionCache::insert
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::ClearEarlyData	SSLClientSessionCache::clear_early_data
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::FlushForServers	SSLClientSessionCache::flush_for_servers
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Flush	SSLClientSessionCache::flush
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::SetClockForTesting	SSLClientSessionCache::set_clock_for_testing
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::IsExpired	SSLClientSessionCache::is_expired
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Entry::Push	Entry::push
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Entry::Pop	Entry::pop
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::Entry::ExpireSessions	Entry::expire_sessions
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::FlushExpiredSessions	SSLClientSessionCache::flush_expired_sessions
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::OnUpdateMemoryLimit	SSLClientSessionCache::on_update_memory_limit
+net/ssl/ssl_client_session_cache.cc	199	SSLClientSessionCache::OnReleaseMemory	SSLClientSessionCache::on_release_memory
+net/socket/websocket_endpoint_lock_manager.h	70	(file)	EndpointLockId, TaskRunner, WebSocketEndpointLockManager
+net/socket/websocket_endpoint_lock_manager.cc	161	(file)	LockKey, UNLOCK_DELAY_IN_MS, Waiter, LockInfo, Inner
+net/socket/websocket_endpoint_lock_manager.cc	161	SanitizeNak	Inner::sanitize_nak
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::EndpointLock::EndpointLock	EndpointLock::new
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::EndpointLock::~EndpointLock	builtin Drop for EndpointLock
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::EndpointLock::LockEndpoint	EndpointLock::lock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::EndpointLock::GotEndpointLock	Inner::lock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::WebSocketEndpointLockManager	WebSocketEndpointLockManager::new
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::~WebSocketEndpointLockManager	builtin Drop for WebSocketEndpointLockManager
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::UnlockEndpoint	WebSocketEndpointLockManager::unlock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::IsEmpty	WebSocketEndpointLockManager::is_empty
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::SetUnlockDelayForTesting	WebSocketEndpointLockManager::set_unlock_delay_for_testing
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::LockInfo::~LockInfo	builtin Drop of LockInfo (fields only)
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::LockInfo::LockInfo	builtin struct literal of LockInfo in Inner::lock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::LockEndpoint	Inner::lock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::UnlockEndpointInternal	Inner::unlock_endpoint_internal
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::UnlockEndpointAfterDelay	Inner::unlock_endpoint_after_delay
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::DelayedUnlockEndpoint	Inner::delayed_unlock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::SetLock	Inner::lock_endpoint
+net/socket/websocket_endpoint_lock_manager.cc	161	WebSocketEndpointLockManager::ClearLock	Inner::drop_endpoint_lock
+net/socket/connect_job_params.h	69	(file)	ConnectJobParams
+net/socket/connect_job_params.h	69	ConnectJobParams::is_http_proxy	ConnectJobParams::is_http_proxy
+net/socket/connect_job_params.h	69	ConnectJobParams::is_socks	ConnectJobParams::is_socks
+net/socket/connect_job_params.h	69	ConnectJobParams::is_transport	ConnectJobParams::is_transport
+net/socket/connect_job_params.h	69	ConnectJobParams::is_ssl	ConnectJobParams::is_ssl
+net/socket/connect_job_params.h	69	ConnectJobParams::http_proxy	ConnectJobParams::http_proxy
+net/socket/connect_job_params.h	69	ConnectJobParams::socks	ConnectJobParams::socks
+net/socket/connect_job_params.h	69	ConnectJobParams::transport	ConnectJobParams::transport
+net/socket/connect_job_params.h	69	ConnectJobParams::ssl	ConnectJobParams::ssl
+net/socket/connect_job_params.h	69	ConnectJobParams::take_http_proxy	ConnectJobParams::take_http_proxy
+net/socket/connect_job_params.h	69	ConnectJobParams::take_socks	ConnectJobParams::take_socks
+net/socket/connect_job_params.h	69	ConnectJobParams::take_transport	ConnectJobParams::take_transport
+net/socket/connect_job_params.h	69	ConnectJobParams::take_ssl	ConnectJobParams::take_ssl
+net/socket/connect_job_params.cc	21	(file)	ConnectJobParams
+net/socket/connect_job_params.cc	21	ConnectJobParams::ConnectJobParams	ConnectJobParams::from_http_proxy
+net/socket/connect_job_params.cc	21	ConnectJobParams::ConnectJobParams	ConnectJobParams::from_socks
+net/socket/connect_job_params.cc	21	ConnectJobParams::ConnectJobParams	ConnectJobParams::from_transport
+net/socket/connect_job_params.cc	21	ConnectJobParams::ConnectJobParams	ConnectJobParams::from_ssl
+net/base/transport_info.h	38	(file)	TransportInfo
+net/base/transport_info.cc	66	(file)	transport_info
+net/base/transport_info.cc	66	TransportTypeToString	transport_type_to_string
+net/base/transport_info.cc	66	TransportInfo::TransportInfo	TransportInfo::new
+net/base/transport_info.cc	66	TransportInfo::ToString	TransportInfo::fmt
+net/base/transport_info.cc	66	operator<<	builtin Display
+net/base/transport_info.cc	66	operator<<	builtin Display
+net/base/port_util.h	41	(file)	port_util
+net/base/port_util.cc	271	(file)	RESTRICTED_PORTS
+net/base/port_util.cc	271	GetExplicitlyAllowedPortsLock	allowed_ports
+net/base/port_util.cc	271	EXCLUSIVE_LOCKS_REQUIRED	allowed_ports
+net/base/port_util.cc	271	EXCLUSIVE_LOCKS_REQUIRED	allowed_ports
+net/base/port_util.cc	271	IsExplicitlyAllowedPort	is_explicitly_allowed_port
+net/base/port_util.cc	271	ParseRestrictedPortsFromFeatureParam	parse_restricted_ports_from_feature_param
+net/base/port_util.cc	271	MayConnectToLocalhost	may_connect_to_localhost
+net/base/port_util.cc	271	IsPortValid	is_port_valid
+net/base/port_util.cc	271	IsWellKnownPort	is_well_known_port
+net/base/port_util.cc	271	IsPortAllowedForScheme	is_port_allowed_for_scheme
+net/base/port_util.cc	271	IsProxyPortAllowed	is_proxy_port_allowed
+net/base/port_util.cc	271	IsProxyChainPortAllowed	is_proxy_chain_port_allowed
+net/base/port_util.cc	271	IsPortAllowedForIpEndpoint	is_port_allowed_for_ip_endpoint
+net/base/port_util.cc	271	GetCountOfExplicitlyAllowedPorts	get_count_of_explicitly_allowed_ports
+net/base/port_util.cc	271	SetExplicitlyAllowedPorts	set_explicitly_allowed_ports
+net/base/port_util.cc	271	ScopedPortException::ScopedPortException	ScopedPortException::new
+net/base/port_util.cc	271	ScopedPortException::~ScopedPortException	builtin Drop
+net/base/port_util.cc	271	IsAllowablePort	is_allowable_port
+net/base/port_util.cc	271	ScopedAllowablePortForTesting::ScopedAllowablePortForTesting	ScopedAllowablePortForTesting::new
+net/base/port_util.cc	271	ScopedAllowablePortForTesting::~ScopedAllowablePortForTesting	builtin Drop
+net/base/port_util.cc	271	ReloadLocalhostRestrictedPortsForTesting	reload_localhost_restricted_ports_for_testing

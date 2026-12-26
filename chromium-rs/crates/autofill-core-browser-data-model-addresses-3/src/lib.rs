@@ -5,6 +5,11 @@
 //! Partial port of Chromium's structured address model
 //! (components/autofill/core/browser/data_model/addresses/).
 //!
+//! ## State
+//!
+//! This crate has not been accepted, because the address component classes are
+//! not ported.
+//!
 //! ## C++ files covered
 //!
 //! * autofill_structured_address_constants.h
@@ -32,17 +37,23 @@
 //!
 //! ## Tests not ported
 //!
-//! * autofill_structured_address_component_unittest.cc. These tests use
-//!   `AddressComponent` subclasses and the test API. Only the tests of the
-//!   verification status functions are ported (see `verification_status`).
-//! * autofill_structured_address_unittest.cc,
-//!   autofill_structured_address_format_provider_unittest.cc, and the tests of
-//!   `AddressComponentsStore`. They depend on the classes above.
+//! * autofill_structured_address_component_unittest.cc: all 64 tests
+//!   (ConstructAndDestruct, TestGetRootNode, TestGetSupportedFieldType and the
+//!   others). They use `AddressComponent` and its subclasses.
+//! * autofill_structured_address_unittest.cc: all 42 tests. They use the
+//!   structured address nodes.
+//! * autofill_structured_address_format_provider_unittest.cc: the three tests
+//!   GetPatternReturnsEmpty, NonEmptyPatternsForHomeAddress and
+//!   NonEmptyPatternsForFullName. They need the format provider.
+//!
+//! No C++ unit test covers the verification status or merge mode functions.
+//! The Rust tests in `verification_status` were written from the C++ source.
 //!
 //! ## Differences from the C++
 //!
-//! * `VerificationStatus` is a Rust enum. `ToSafeVerificationStatus` takes an
-//!   `i32`, the type of the underlying C++ enum (an unscoped integer), and
+//! * `VerificationStatus` is a Rust enum. Its `Display` impl writes the same
+//!   text as C++ `operator<<`. `ToSafeVerificationStatus` takes an
+//!   `i32`, the underlying type of the C++ `enum class` (int), and
 //!   returns `None` for values outside the enum.
 //! * `MergeMode` is a set of `u32` constants, because the C++ code combines
 //!   the values as bit flags in an `unsigned int`.

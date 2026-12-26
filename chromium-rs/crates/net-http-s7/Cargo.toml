@@ -1,0 +1,29 @@
+[package]
+name = "net-http-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/http"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

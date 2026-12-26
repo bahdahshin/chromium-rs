@@ -1,0 +1,61 @@
+# C++ file	lines	function	in Rust
+media/base/media_switches.h	493	(file)	switches, the feature statics, the feature parameters and the BUILD_ constants in media_switches.rs
+media/base/media_switches.cc	983	(file)	media_switches.rs: features, parameters and BUILD_ constants; switches.rs: switch names
+media/base/media_switches.cc	983	GetEffectiveAutoplayPolicy	get_effective_autoplay_policy
+media/base/media_switches.cc	983	GetPassthroughAudioFormats	get_passthrough_audio_formats
+media/base/media_switches.cc	983	IsApplicationLoopbackCaptureSupported	is_application_loopback_capture_supported
+media/base/media_switches.cc	983	IsAudioProcessMlModelUsageEnabled	is_audio_process_ml_model_usage_enabled
+media/base/media_switches.cc	983	IsChromeWideEchoCancellationEnabled	is_chrome_wide_echo_cancellation_enabled
+media/base/media_switches.cc	983	IsDedicatedMediaServiceThreadEnabled	is_dedicated_media_service_thread_enabled
+media/base/media_switches.cc	983	IsHardwareSecureDecryptionEnabled	is_hardware_secure_decryption_enabled
+media/base/media_switches.cc	983	IsIamfAudioDecodingSupported	is_iamf_audio_decoding_supported
+media/base/media_switches.cc	983	IsLiveTranslateEnabled	is_live_translate_enabled
+media/base/media_switches.cc	983	IsRestrictOwnAudioSupported	is_restrict_own_audio_supported
+media/base/media_switches.cc	983	IsSystemEchoCancellationEnforced	is_system_echo_cancellation_enforced
+media/base/media_switches.cc	983	IsSystemEchoCancellationEnforcedAndAllowAgcInTandem	is_system_echo_cancellation_enforced_and_allow_agc_in_tandem
+media/base/media_switches.cc	983	IsSystemEchoCancellationEnforcedAndAllowNsInTandem	is_system_echo_cancellation_enforced_and_allow_ns_in_tandem
+media/base/media_switches.cc	983	IsSystemLoopbackAsAecReferenceEnabled	is_system_loopback_as_aec_reference_enabled
+media/base/media_switches.cc	983	IsSystemLoopbackAsAecReferenceForcedOn	is_system_loopback_as_aec_reference_forced_on
+media/base/media_switches.cc	983	IsSystemLoopbackCaptureSupported	is_system_loopback_capture_supported
+media/base/media_switches.cc	983	IsVideoCaptureAcceleratedJpegDecodingEnabled	is_video_capture_accelerated_jpeg_decoding_enabled
+media/base/media_switches.cc	983	IsAndroidZeroCopyVideoCaptureEnabled	other-system Android
+media/base/media_switches.cc	983	IsMacCatapSystemLoopbackCaptureSupported	other-system Apple
+media/base/media_switches.cc	983	IsMacSckSystemLoopbackCaptureSupported	other-system Apple
+media/base/media_switches.cc	983	IsMediaFoundationD3D11VideoCaptureEnabled	other-system Windows
+media/base/media_switches.cc	983	IsWindowsProcessLoopbackCaptureSupported	other-system Windows
+media/base/media_switches.cc	983	GetAecAddedDelay	get_aec_added_delay
+media/base/media_switches.cc	983	GetAecDelayNumFilters	get_aec_delay_num_filters
+media/base/media_switches.cc	983	IsMacAVFoundationPlaybackSupported	is_mac_av_foundation_playback_supported
+media/base/audio_codecs.h	59	(file)	AudioCodec AudioCodecProfile AUDIO_CODEC_MAX_VALUE
+media/base/audio_codecs.cc	264	(file)	AudioCodec AudioCodecProfile and the constants
+media/base/audio_codecs.cc	264	GetCodecName	get_codec_name
+media/base/audio_codecs.cc	264	GetProfileName	get_profile_name
+media/base/audio_codecs.cc	264	StringToAudioCodec	string_to_audio_codec
+media/base/audio_codecs.cc	264	operator<<	builtin Display
+media/base/audio_codecs.cc	264	ParseDolbyAc4CodecId	parse_dolby_ac4_codec_id
+media/base/audio_codecs.cc	264	ParseIamfCodecId	parse_iamf_codec_id
+media/base/encryption_scheme.h	21	(file)	EncryptionScheme EncryptionSchemeSet and the constants
+media/base/encryption_scheme.cc	19	(file)	EncryptionScheme and the constants
+media/base/encryption_scheme.cc	19	GetEncryptionSchemeName	get_encryption_scheme_name
+media/base/encryption_scheme.cc	19	operator<<	builtin Display
+media/base/buffering_state.h	35	(file)	BufferingState BufferingStateChangeReason SerializableBufferingState BufferingStateCb
+media/base/buffering_state.cc	23	(file)	BufferingState and BufferingStateChangeReason
+media/base/buffering_state.cc	23	BufferingStateToString	buffering_state_to_string
+media/base/media_serializers_base.h	37	(file)	serialize serialize_debug serialize_string media_serialize media_serialize_for_testing
+media/base/media_serializers_base.h	37	MediaSerializer::Serialize	serialize
+media/base/media_serializers_base.h	37	MediaSerializerDebug::Serialize	serialize_debug
+media/base/media_serializers_base.h	37	MediaSerializer<std::string>::Serialize	serialize_string
+media/base/media_serializers_base.h	37	MediaSerialize	media_serialize
+media/base/media_serializers_base.h	37	MediaSerializeForTesting	media_serialize_for_testing
+media/base/video_transformation.h	42	(file)	VideoRotation VideoTransformation NO_TRANSFORMATION VIDEO_ROTATION_MAX
+media/base/video_transformation.h	42	IsOrthogonal	is_orthogonal
+media/base/video_transformation.h	42	VideoTransformation::VideoTransformation	builtin new
+media/base/video_transformation.h	42	VideoTransformation::VideoTransformation	builtin From<VideoRotation>
+media/base/video_transformation.h	42	VideoTransformation::VideoTransformation	builtin Default
+media/base/video_transformation.h	42	VideoTransformation::IsOrthogonal	is_orthogonal
+media/base/video_spatial_format.h	25	(file)	VideoStereoMode VideoProjectionType VideoSpatialFormat
+media/base/video_spatial_format.cc	34	(file)	VideoSpatialFormat and the enum names
+media/base/video_spatial_format.cc	34	StereoModeToString	stereo_mode_to_string
+media/base/video_spatial_format.cc	34	ProjectionTypeToString	projection_type_to_string
+media/base/video_spatial_format.cc	34	VideoSpatialFormat::ToString	Display::fmt
+media/base/waiting.h	14	(file)	WaitingReason WaitingCb

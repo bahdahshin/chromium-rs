@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+url/url_canon_ip.h	335	(file)	types and constants: the base table, IPv6Parsed and the parse helpers
+url/url_canon_ip.h	335	BaseForType	base_for_type
+url/url_canon_ip.h	335	IPv4ComponentToNumber	ipv4_component_to_number
+url/url_canon_ip.h	335	DoIPv4AddressToNumber	do_ipv4_address_to_number
+url/url_canon_ip.h	335	IPv6Parsed::reset	reset
+url/url_canon_ip.h	335	DoParseIPv6	do_parse_ipv6
+url/url_canon_ip.h	335	CheckIPv6ComponentsSize	check_ipv6_components_size
+url/url_canon_ip.h	335	IPv6HexComponentToNumber	ipv6_hex_component_to_number
+url/url_canon_ip.h	335	DoIPv6AddressToNumber	do_ipv6_address_to_number
+url/url_canon_ip.h	335	IPv4AddressToNumber	ipv4_address_to_number
+url/url_canon_ip.h	335	IPv4AddressToNumber	ipv4_address_to_number
+url/url_canon_ip.h	335	IPv6AddressToNumber	ipv6_address_to_number
+url/url_canon_ip.h	335	IPv6AddressToNumber	ipv6_address_to_number
+url/url_canon_ip.cc	146	(file)	types and constants: none beyond url_canon_ip.h
+url/url_canon_ip.cc	146	DoCanonicalizeIPv4Address	do_canonicalize_ipv4_address
+url/url_canon_ip.cc	146	ChooseIPv6ContractionRange	choose_ipv6_contraction_range
+url/url_canon_ip.cc	146	DoCanonicalizeIPv6Address	do_canonicalize_ipv6_address
+url/url_canon_ip.cc	146	CanonHostInfo::AddressSpan	address_span
+url/url_canon_ip.cc	146	AppendIPv4Address	append_ipv4_address
+url/url_canon_ip.cc	146	AppendIPv6Address	append_ipv6_address
+url/url_canon_ip.cc	146	CanonicalizeIPAddress	canonicalize_ip_address
+url/url_canon_ip.cc	146	CanonicalizeIPAddress	canonicalize_ip_address
+url/url_canon_ip.cc	146	CanonicalizeIPv6Address	canonicalize_ipv6_address
+url/url_canon_ip.cc	146	CanonicalizeIPv6Address	canonicalize_ipv6_address
+url/scheme_host_port.h	54	(file)	types: SchemeHostPort and ConstructPolicy
+url/scheme_host_port.h	54	SchemeHostPort::host	host
+url/scheme_host_port.h	54	SchemeHostPort::scheme	scheme
+url/scheme_host_port.h	54	SchemeHostPort::port	port
+url/scheme_host_port.h	54	SchemeHostPort::AbslHashValue	builtin Hash derive
+url/scheme_host_port.cc	221	(file)	constants and the helper checks, see module docs
+url/scheme_host_port.cc	221	IsCanonicalScheme	is_canonical_scheme
+url/scheme_host_port.cc	221	IsCanonicalHost	is_canonical_host
+url/scheme_host_port.cc	221	CheckHostCanonicalization	check_host_canonicalization
+url/scheme_host_port.cc	221	IsValidInput	is_valid_input
+url/scheme_host_port.cc	221	SchemeHostPort::SchemeHostPort	new_with_policy
+url/scheme_host_port.cc	221	SchemeHostPort::SchemeHostPort	new
+url/scheme_host_port.cc	221	SchemeHostPort::SchemeHostPort	from_gurl
+url/scheme_host_port.cc	221	SchemeHostPort::IsValid	is_valid
+url/scheme_host_port.cc	221	SchemeHostPort::Serialize	serialize
+url/scheme_host_port.cc	221	SchemeHostPort::GetURL	get_url
+url/scheme_host_port.cc	221	SchemeHostPort::EstimateMemoryUsage	estimate_memory_usage
+url/scheme_host_port.cc	221	SchemeHostPort::SerializeInternal	serialize_internal
+url/scheme_host_port.cc	221	SchemeHostPort::ShouldDiscardHostAndPort	should_discard_host_and_port
+url/scheme_host_port.cc	221	operator<<	builtin Display
+url/origin.h	196	(file)	types: Origin and Origin::Nonce
+url/origin.h	196	Origin::CreateWithNonce	create_with_nonce
+url/origin.h	196	Origin::scheme	scheme
+url/origin.h	196	Origin::host	host
+url/origin.h	196	Origin::port	port
+url/origin.h	196	Origin::opaque	opaque
+url/origin.h	196	Origin::GetTupleOrPrecursorTupleIfOpaque	get_tuple_or_precursor_tuple_if_opaque
+url/origin.h	196	Origin::AbslHashValue	builtin Hash derive
+url/origin.h	196	Origin::Nonce::AbslHashValue	builtin Hash for Nonce
+url/origin.h	196	FromJniTrait<url::Origin, JOrigin>::Convert	other-system Android
+url/origin.h	196	ToJniTrait<JOrigin, url::Origin>::Convert	other-system Android
+url/origin.cc	300	(file)	constants and the helpers, see module docs
+url/origin.cc	300	Origin::Origin	new
+url/origin.cc	300	Origin::Create	create
+url/origin.cc	300	Origin::Resolve	resolve
+url/origin.cc	300	Origin::UnsafelyCreateTupleOriginWithoutNormalization	unsafely_create_tuple_origin_without_normalization
+url/origin.cc	300	Origin::UnsafelyCreateOpaqueOriginWithoutNormalization	unsafely_create_opaque_origin_without_normalization
+url/origin.cc	300	Origin::CreateFromNormalizedTuple	create_from_normalized_tuple
+url/origin.cc	300	Origin::CreateOpaqueFromNormalizedPrecursorTuple	create_opaque_from_normalized_precursor_tuple
+url/origin.cc	300	Origin::Serialize	serialize
+url/origin.cc	300	Origin::GetURL	get_url
+url/origin.cc	300	Origin::GetNonceForSerialization	get_nonce_for_serialization
+url/origin.cc	300	Origin::IsSameOriginWith	is_same_origin_with
+url/origin.cc	300	Origin::IsSameOriginWith	is_same_origin_with_url
+url/origin.cc	300	Origin::CanBeDerivedFrom	can_be_derived_from
+url/origin.cc	300	Origin::DomainIs	domain_is
+url/origin.cc	300	Origin::DeriveNewOpaqueOrigin	derive_new_opaque_origin
+url/origin.cc	300	Origin::GetNonceForTesting	get_nonce_for_testing
+url/origin.cc	300	Origin::GetDebugString	get_debug_string
+url/origin.cc	300	Origin::Origin	from_tuple
+url/origin.cc	300	Origin::Origin	from_nonce_and_tuple
+url/origin.cc	300	Origin::SerializeWithNonce	serialize_with_nonce
+url/origin.cc	300	Origin::Deserialize	deserialize
+url/origin.cc	300	Origin::WriteIntoTrace	write_into_trace
+url/origin.cc	300	Origin::EstimateMemoryUsage	estimate_memory_usage
+url/origin.cc	300	operator<<	builtin Display
+url/origin.cc	300	operator<<	builtin Display
+url/origin.cc	300	IsSameOriginWith	is_same_origin_with
+url/origin.cc	300	Origin::Nonce::Nonce	from_token
+url/origin.cc	300	Origin::Nonce::token	token
+url/origin.cc	300	Origin::Nonce::raw_token	raw_token
+url/origin.cc	300	Origin::Nonce::Nonce	builtin Clone
+url/origin.cc	300	Origin::Nonce::operator=	builtin Clone
+url/origin.cc	300	Origin::Nonce::Nonce	builtin move
+url/origin.cc	300	Origin::Nonce::operator=	builtin move
+url/origin.cc	300	Origin::Nonce::operator<=>	builtin Ord
+url/origin.cc	300	Origin::Nonce::operator==	builtin PartialEq
+url/origin_debug.h	23	(file)	types: ScopedOriginCrashKey, macro not ported
+url/origin_debug.cc	11	(file)	constants: none
+url/origin_debug.cc	11	ScopedOriginCrashKey::ScopedOriginCrashKey	new
+url/url_canon_host.cc	509	(file)	the lookup tables HOST_CHAR_LOOKUP and HOST_CHARACTER_TABLE, and the constants
+url/url_canon_host.cc	509	IsForbiddenHostCodePoint	is_forbidden_host_code_point
+url/url_canon_host.cc	509	ScanHostname	scan_hostname
+url/url_canon_host.cc	509	DoSimpleHost	do_simple_host
+url/url_canon_host.cc	509	DoIdnHost	do_idn_host
+url/url_canon_host.cc	509	DoComplexHost	do_complex_host_narrow
+url/url_canon_host.cc	509	DoComplexHost	do_complex_host_wide
+url/url_canon_host.cc	509	DoHostSubstring	do_host_substring
+url/url_canon_host.cc	509	DoOpaqueHost	do_opaque_host
+url/url_canon_host.cc	509	DoHost	do_host
+url/url_canon_host.cc	509	CanonicalizeHost	canonicalize_host
+url/url_canon_host.cc	509	CanonicalizeHost	canonicalize_host
+url/url_canon_host.cc	509	CanonicalizeSpecialHost	canonicalize_special_host
+url/url_canon_host.cc	509	CanonicalizeSpecialHost	canonicalize_special_host
+url/url_canon_host.cc	509	CanonicalizeFileHost	canonicalize_file_host
+url/url_canon_host.cc	509	CanonicalizeFileHost	canonicalize_file_host
+url/url_canon_host.cc	509	CanonicalizeNonSpecialHost	canonicalize_non_special_host
+url/url_canon_host.cc	509	CanonicalizeNonSpecialHost	canonicalize_non_special_host
+url/url_canon_host.cc	509	CanonicalizeHostVerbose	canonicalize_host_verbose
+url/url_canon_host.cc	509	CanonicalizeHostVerbose	canonicalize_host_verbose
+url/url_canon_host.cc	509	CanonicalizeHostVerbose	canonicalize_host_verbose
+url/url_canon_host.cc	509	CanonicalizeSpecialHostVerbose	canonicalize_special_host_verbose
+url/url_canon_host.cc	509	CanonicalizeSpecialHostVerbose	canonicalize_special_host_verbose
+url/url_canon_host.cc	509	CanonicalizeFileHostVerbose	canonicalize_file_host_verbose
+url/url_canon_host.cc	509	CanonicalizeFileHostVerbose	canonicalize_file_host_verbose
+url/url_canon_host.cc	509	CanonicalizeHostSubstring	canonicalize_host_substring
+url/url_canon_host.cc	509	CanonicalizeHostSubstring	canonicalize_host_substring
+url/url_canon_host.cc	509	CanonicalizeNonSpecialHostVerbose	canonicalize_non_special_host_verbose
+url/url_canon_host.cc	509	CanonicalizeNonSpecialHostVerbose	canonicalize_non_special_host_verbose
+url/url_canon_icu.h	19	(file)	types: IcuCharsetConverter
+url/url_canon_icu.cc	76	(file)	constants: none
+url/url_canon_icu.cc	76	appendURLEscapedChar	append_url_escaped_char
+url/url_canon_icu.cc	76	AppendHandlerInstaller::AppendHandlerInstaller	missing installs the ICU callback of the converter; the Charset implementation must do this, see the module docs
+url/url_canon_icu.cc	76	AppendHandlerInstaller::~AppendHandlerInstaller	missing restores the ICU callback; the Charset implementation must do this, see the module docs
+url/url_canon_icu.cc	76	IcuCharsetConverter::IcuCharsetConverter	new
+url/url_canon_icu.cc	76	IcuCharsetConverter::ConvertFromUtf16	convert_from_utf16
+url/url_canon_stdurl.cc	149	(file)	constants: the default ports are in default_port_for_scheme
+url/url_canon_stdurl.cc	149	DoCanonicalizeStandardUrl	do_canonicalize_standard_url
+url/url_canon_stdurl.cc	149	DefaultPortForScheme	default_port_for_scheme
+url/url_canon_stdurl.cc	149	CanonicalizeStandardUrl	canonicalize_standard_url
+url/url_canon_stdurl.cc	149	CanonicalizeStandardUrl	canonicalize_standard_url
+url/url_canon_stdurl.cc	149	ReplaceStandardUrl	replace_standard_url
+url/url_canon_stdurl.cc	149	ReplaceStandardUrl	replace_standard_url

@@ -1,0 +1,118 @@
+# C++ file	lines	function	in Rust
+remoting/protocol/socket_util.h	11	(file)	SocketErrorAction
+remoting/protocol/socket_util.cc	19	(file)	socket_util module
+remoting/protocol/socket_util.cc	19	GetSocketErrorAction	get_socket_error_action
+remoting/protocol/stream_packet_processor.h	21	(file)	StreamPacketProcessor
+remoting/protocol/stream_packet_processor.h	21	StreamPacketProcessor::Pack	StreamPacketProcessor::pack
+remoting/protocol/stream_packet_processor.h	21	StreamPacketProcessor::Unpack	StreamPacketProcessor::unpack
+remoting/protocol/stun_tcp_packet_processor.h	21	(file)	StunTcpPacketProcessor
+remoting/protocol/stun_tcp_packet_processor.cc	76	(file)	StunTcpPacketProcessor
+remoting/protocol/stun_tcp_packet_processor.cc	76	GetExpectedStunPacketSize	get_expected_stun_packet_size
+remoting/protocol/stun_tcp_packet_processor.cc	76	StunTcpPacketProcessor::GetInstance	StunTcpPacketProcessor::get_instance
+remoting/protocol/stun_tcp_packet_processor.cc	76	StunTcpPacketProcessor::Pack	StunTcpPacketProcessor::pack
+remoting/protocol/stun_tcp_packet_processor.cc	76	StunTcpPacketProcessor::Unpack	StunTcpPacketProcessor::unpack
+remoting/protocol/webrtc_audio_fifo_sink_adapter.h	52	(file)	WebrtcAudioFifoSinkAdapter, AudioTrack, AudioTrackSink, FormatChangedCallback
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	(file)	webrtc_audio_fifo_sink_adapter module
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::WebrtcAudioFifoSinkAdapter	WebrtcAudioFifoSinkAdapter::new
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::~WebrtcAudioFifoSinkAdapter	builtin Drop for WebrtcAudioFifoSinkAdapter
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::SetTrack	WebrtcAudioFifoSinkAdapter::set_track
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::OnData	AudioTrackSink::on_data (impl for WebrtcAudioFifoSinkAdapter)
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::OnFormatAcknowledged	WebrtcAudioFifoSinkAdapter::on_format_acknowledged
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::NotifyFormatChanged	WebrtcAudioFifoSinkAdapter::notify_format_changed
+remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::FormatHandshakeCompleteForTesting	WebrtcAudioFifoSinkAdapter::format_handshake_complete_for_testing
+remoting/base/async_file_util.h	41	(file)	async_file_util module
+remoting/base/async_file_util.h	41	WriteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	WriteImportantFileAndEnsureParentDirAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	WriteFileWithPermissionsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	ReadFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	DeleteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	FileExistsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	(file)	async_file_util module
+remoting/base/async_file_util.cc	133	GetFileTaskTraits	missing base::TaskTraits belongs to the thread pool, which this crate does not have.
+remoting/base/async_file_util.cc	133	ReadFileToString	read_file
+remoting/base/async_file_util.cc	133	WriteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	WriteImportantFileAndEnsureParentDirAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	WriteFileWithPermissionsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	ReadFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	DeleteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	FileExistsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/scoped_protobuf_http_request.h	16	(file)	ScopedProtobufHttpRequest
+remoting/base/scoped_protobuf_http_request.cc	11	(file)	ScopedProtobufHttpRequest
+remoting/base/scoped_protobuf_http_request.cc	11	ScopedProtobufHttpRequest::ScopedProtobufHttpRequest	ScopedProtobufHttpRequest::new
+remoting/base/scoped_protobuf_http_request.cc	11	ScopedProtobufHttpRequest::~ScopedProtobufHttpRequest	builtin Drop for ScopedProtobufHttpRequest
+remoting/base/security_key_socket_name.h	11	(file)	security_key_socket_name module
+remoting/base/security_key_socket_name.cc	33	(file)	security_key_socket_name module
+remoting/base/security_key_socket_name.cc	33	GetSocketNameOverride	SOCKET_NAME_OVERRIDE (thread_local)
+remoting/base/security_key_socket_name.cc	33	GetDefaultSecurityKeySocketName	get_default_security_key_socket_name
+remoting/base/security_key_socket_name.cc	33	SetDefaultSecurityKeySocketNameForTest	set_default_security_key_socket_name_for_test
+remoting/base/ssl_private_key_wrapper.h	29	(file)	SslPrivateKeyWrapper, SignCallback
+remoting/base/ssl_private_key_wrapper.cc	36	(file)	ssl_private_key_wrapper module
+remoting/base/ssl_private_key_wrapper.cc	36	SSLPrivateKeyWrapper::SSLPrivateKeyWrapper	SslPrivateKeyWrapper::new
+remoting/base/ssl_private_key_wrapper.cc	36	SSLPrivateKeyWrapper::Sign	SslPrivateKeyWrapper::sign
+remoting/base/ssl_private_key_wrapper.cc	36	SSLPrivateKeyWrapper::Callback	SslPrivateKeyWrapper::sign (the callback closure inside sign)
+remoting/proto/service_common.h	14	(file)	TachyonAccountInfoStruct, OperatingSystemInfoStruct
+remoting/proto/messaging_service.h	245	(file)	messaging_service structs and enums
+remoting/proto/messaging_service.cc	74	(file)	builtin Default for the messaging_service structs
+remoting/proto/network_traversal_service.h	50	(file)	StunServerStruct, TurnServerStruct, GenerateIceConfigResponseStruct
+remoting/proto/network_traversal_service.cc	29	(file)	builtin Default for the network_traversal_service structs
+remoting/proto/remote_support_service.h	20	(file)	RemoteSupportHostStruct
+remoting/proto/remote_support_service.cc	13	(file)	builtin Default for RemoteSupportHostStruct
+services/audio/crossfader.h	21	(file)	Crossfader
+services/audio/crossfader.cc	43	(file)	crossfader module
+services/audio/crossfader.cc	43	ComputeFadeInWindow	compute_fade_in_window
+services/audio/crossfader.cc	43	Crossfader::Crossfader	Crossfader::new
+services/audio/crossfader.cc	43	Crossfader::Crossfade	Crossfader::crossfade
+services/audio/crossfader.cc	43	Crossfader::Crossfade	Crossfader::crossfade_into_from
+services/audio/crossfader.cc	43	Crossfader::Crossfade	Crossfader::crossfade_into_to
+services/audio/input_glitch_counter.h	36	(file)	InputGlitchCounter
+services/audio/input_glitch_counter.cc	88	(file)	AudioGlitchResult, input_glitch_counter module
+services/audio/input_glitch_counter.cc	88	InputGlitchCounter::InputGlitchCounter	InputGlitchCounter::new
+services/audio/input_glitch_counter.cc	88	InputGlitchCounter::~InputGlitchCounter	builtin Drop for InputGlitchCounter
+services/audio/input_glitch_counter.cc	88	InputGlitchCounter::ReportDroppedData	InputGlitchCounter::report_dropped_data
+services/audio/input_glitch_counter.cc	88	InputGlitchCounter::ReportMissedReadDeadline	InputGlitchCounter::report_missed_read_deadline
+services/audio/input_glitch_counter.cc	88	InputGlitchCounter::UploadCompleteSamples	InputGlitchCounter::upload_complete_samples
+services/audio/local_muter.h	39	(file)	LocalMuter
+services/audio/local_muter.h	39	LocalMuter::group_id	LocalMuter::group_id
+services/audio/local_muter.h	39	LocalMuter::HasReceivers	LocalMuter::has_receivers
+services/audio/local_muter.h	39	LocalMuter::GetWeakPtr	LocalMuter::get_weak_ptr
+services/audio/local_muter.cc	43	(file)	local_muter module
+services/audio/local_muter.cc	43	LocalMuter::LocalMuter	LocalMuter::new
+services/audio/local_muter.cc	43	LocalMuter::~LocalMuter	builtin Drop for LocalMuter
+services/audio/local_muter.cc	43	LocalMuter::SetAllBindingsLostCallback	LocalMuter::set_all_bindings_lost_callback
+services/audio/local_muter.cc	43	LocalMuter::AddReceiver	LocalMuter::add_receiver
+services/audio/local_muter.cc	43	LocalMuter::OnBindingLost	LocalMuter::on_binding_lost
+services/audio/local_muter.cc	43	LocalMuter::OnSourceAdded	LocalMuter::on_source_added
+services/audio/local_muter.cc	43	LocalMuter::OnSourceRemoved	LocalMuter::on_source_removed
+services/audio/processing_audio_fifo.h	70	(file)	ProcessingAudioFifo, FifoType, ProcessingPlatform, WaitableEvent, ProcessingThread
+services/audio/processing_audio_fifo.h	70	ProcessingAudioFifo::fifo_size	ProcessingAudioFifo::fifo_size
+services/audio/processing_audio_fifo.cc	186	(file)	processing_audio_fifo module
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StatsReporter::StatsReporter	StatsReporter::new
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StatsReporter::~StatsReporter	builtin Drop for StatsReporter
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StatsReporter::LogPush	StatsReporter::log_push
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::ProcessingAudioFifo	ProcessingAudioFifo::new
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::~ProcessingAudioFifo	builtin Drop for ProcessingAudioFifo
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::AttachOnProcessedCallbackForTesting	ProcessingAudioFifo::attach_on_processed_callback_for_testing
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StopProcessingLoop	ProcessingAudioFifo::stop_processing_loop
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::GetDataAtIndex	Shared::slot
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::Start	ProcessingAudioFifo::start
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StartForTesting	ProcessingAudioFifo::start_for_testing
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::StartInternal	ProcessingAudioFifo::start_internal
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::PushData	ProcessingAudioFifo::push_data
+services/audio/processing_audio_fifo.cc	186	ProcessingAudioFifo::ProcessAudioLoop	process_audio_loop
+remoting/protocol/webrtc_video_track_source.h	52	(file)	WebrtcVideoTrackSource, VideoTrackSourceInterface, VideoSinkInterface, WebrtcVideoFrame
+remoting/protocol/webrtc_video_track_source.cc	103	(file)	webrtc_video_track_source module
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::WebrtcVideoTrackSource	WebrtcVideoTrackSource::new
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::~WebrtcVideoTrackSource	builtin Drop for WebrtcVideoTrackSource
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::state	WebrtcVideoTrackSource::state
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::remote	WebrtcVideoTrackSource::remote
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::is_screencast	WebrtcVideoTrackSource::is_screencast
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::needs_denoising	WebrtcVideoTrackSource::needs_denoising
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::GetStats	WebrtcVideoTrackSource::get_stats
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::AddOrUpdateSink	WebrtcVideoTrackSource::add_or_update_sink
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::RemoveSink	WebrtcVideoTrackSource::remove_sink
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::SupportsEncodedOutput	WebrtcVideoTrackSource::supports_encoded_output
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::GenerateKeyFrame	WebrtcVideoTrackSource::generate_key_frame
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::AddEncodedSink	WebrtcVideoTrackSource::add_encoded_sink
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::RemoveEncodedSink	WebrtcVideoTrackSource::remove_encoded_sink
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::SendCapturedFrame	WebrtcVideoTrackSource::send_captured_frame
+remoting/protocol/webrtc_video_track_source.cc	103	WebrtcVideoTrackSource::SendPendingFrame	WebrtcVideoTrackSource::send_pending_frame

@@ -1,0 +1,180 @@
+# C++ file	lines	function	in Rust
+remoting/protocol/audio_stub.h	20	(file)	constants and types of the file, see lib.rs
+remoting/protocol/audio_stub.h	20	AudioStub::ProcessAudioPacket	AudioStub::process_audio_packet
+remoting/protocol/webrtc_event_log_data.h	35	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_event_log_data.cc	66	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::WebrtcEventLogData	WebrtcEventLogData::new
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::SetMaxSectionSizeForTest	WebrtcEventLogData::set_max_section_size_for_test
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::SetMaxSectionsForTest	WebrtcEventLogData::set_max_sections_for_test
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::TakeLogData	WebrtcEventLogData::take_log_data
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::Write	WebrtcEventLogData::write
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::Clear	WebrtcEventLogData::clear
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::ClearLocked	WebrtcEventLogData::clear_locked
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::NeedNewSection	WebrtcEventLogData::need_new_section
+remoting/protocol/webrtc_event_log_data.cc	66	WebrtcEventLogData::CreateNewSection	WebrtcEventLogData::create_new_section
+remoting/protocol/client_authentication_config.h	22	(file)	constants and types of the file, see lib.rs
+remoting/protocol/client_authentication_config.cc	7	(file)	constants and types of the file, see lib.rs
+remoting/protocol/connection_to_host.h	59	(file)	constants and types of the file, see lib.rs
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::HostEventCallback::~HostEventCallback	builtin trait object, dropped by Rust
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::HostEventCallback::OnConnectionState	HostEventCallback::on_connection_state
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::HostEventCallback::OnConnectionReady	HostEventCallback::on_connection_ready
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::HostEventCallback::OnRouteChanged	HostEventCallback::on_route_changed
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::~ConnectionToHost	builtin trait object, dropped by Rust
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::set_client_stub	ConnectionToHost::set_client_stub
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::set_clipboard_stub	ConnectionToHost::set_clipboard_stub
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::set_video_renderer	ConnectionToHost::set_video_renderer
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::InitializeAudio	ConnectionToHost::initialize_audio
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::Connect	ConnectionToHost::connect
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::Disconnect	ConnectionToHost::disconnect
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::ApplyNetworkSettings	ConnectionToHost::apply_network_settings
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::clipboard_forwarder	ConnectionToHost::clipboard_forwarder
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::host_stub	ConnectionToHost::host_stub
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::input_stub	ConnectionToHost::input_stub
+remoting/protocol/connection_to_host.h	59	ConnectionToHost::state	ConnectionToHost::state
+remoting/protocol/connection_to_host.cc	18	(file)	constants and types of the file, see lib.rs
+remoting/protocol/connection_to_host.cc	18	ConnectionToHost::StateToString	state_to_string
+remoting/protocol/desktop_capturer_proxy.h	52	(file)	constants and types of the file, see lib.rs
+remoting/protocol/desktop_capturer_proxy.cc	249	(file)	constants and types of the file, see lib.rs
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::GetWeakPtr	Core::get_weak_ptr
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::Core	Core::new
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::~Core	builtin Rc drop of Core
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::SetCapturer	Core::set_capturer
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::CreateCapturer	Core::create_capturer
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::Start	Core::start
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::SetSharedMemoryFactory	Core::set_shared_memory_factory
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::SelectSource	Core::select_source
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::CaptureFrame	Core::capture_frame
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::SetMaxFrameRate	Core::set_max_frame_rate
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::Pause	Core::pause
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::BoostCaptureRate	Core::boost_capture_rate
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::OnFrameCaptureStart	CoreCallback::on_frame_capture_start
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::OnCaptureResult	CoreCallback::on_capture_result
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Core::RunCapturerTask	Core::run_capturer_task
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::DesktopCapturerProxy	DesktopCapturerProxy::new
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::~DesktopCapturerProxy	builtin Drop impl that posts the core to the capture runner
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::CreateCapturer	DesktopCapturerProxy::create_capturer
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::GetWeakPtr	DesktopCapturerProxy::get_weak_ptr
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::set_capturer	DesktopCapturerProxy::set_capturer
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::GetSetCapturerCallback	DesktopCapturerProxy::get_set_capturer_callback
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Start	DesktopCapturerProxy::start
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::SetSharedMemoryFactory	DesktopCapturerProxy::set_shared_memory_factory
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::CaptureFrame	DesktopCapturerProxy::capture_frame
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::SelectSource	DesktopCapturerProxy::select_source
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::OnFrameCaptureStarting	on_frame_capture_starting
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::OnFrameCaptured	on_frame_captured
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::GetLastFrameTraceId	DesktopCapturerProxy::get_last_frame_trace_id
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::SetMaxFrameRate	DesktopCapturerProxy::set_max_frame_rate
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::Pause	DesktopCapturerProxy::pause
+remoting/protocol/desktop_capturer_proxy.cc	249	DesktopCapturerProxy::BoostCaptureRate	DesktopCapturerProxy::boost_capture_rate
+remoting/protocol/frame_stats.h	58	(file)	constants and types of the file, see lib.rs
+remoting/protocol/frame_stats.h	58	FrameStatsConsumer::OnVideoFrameStats	FrameStatsConsumer::on_video_frame_stats
+remoting/protocol/frame_stats.h	58	FrameStatsConsumer::~FrameStatsConsumer	builtin trait object, dropped by Rust
+remoting/protocol/frame_stats.cc	108	(file)	constants and types of the file, see lib.rs
+remoting/protocol/frame_stats.cc	108	HostFrameStats::FromFrameStatsMessage	HostFrameStats::from_frame_stats_message
+remoting/protocol/frame_stats.cc	108	HostFrameStats::ToFrameStatsMessage	HostFrameStats::to_frame_stats_message
+remoting/protocol/sdp_message.h	37	(file)	constants and types of the file, see lib.rs
+remoting/protocol/sdp_message.h	37	SdpMessage::has_audio	SdpMessage::has_audio
+remoting/protocol/sdp_message.h	37	SdpMessage::has_video	SdpMessage::has_video
+remoting/protocol/sdp_message.cc	148	(file)	constants and types of the file, see lib.rs
+remoting/protocol/sdp_message.cc	148	SdpMessage::SdpMessage	SdpMessage::new
+remoting/protocol/sdp_message.cc	148	SdpMessage::ToString	SdpMessage::to_sdp_string
+remoting/protocol/sdp_message.cc	148	SdpMessage::NormalizedForSignature	SdpMessage::normalized_for_signature
+remoting/protocol/sdp_message.cc	148	SdpMessage::AddCodecParameter	SdpMessage::add_codec_parameter
+remoting/protocol/sdp_message.cc	148	SdpMessage::SetPreferredVideoFormat	SdpMessage::set_preferred_video_format
+remoting/protocol/sdp_message.cc	148	SdpMessage::FindCodecPayloads	SdpMessage::find_codec_payloads
+remoting/protocol/sdp_message.cc	148	SdpMessage::FindCodecPayloads	SdpMessage::find_codec_payloads_with_fmtp
+remoting/protocol/sdp_message.cc	148	SdpMessage::GetFmtpFragmentForSdpVideoFormat	get_fmtp_fragment_for_sdp_video_format
+remoting/protocol/session_plugin.h	17	(file)	constants and types of the file, see lib.rs
+remoting/protocol/session_plugin.h	17	SessionPlugin::GetNextMessage	SessionPlugin::get_next_message
+remoting/protocol/session_plugin.h	17	SessionPlugin::OnIncomingMessage	SessionPlugin::on_incoming_message
+remoting/protocol/video_channel_state_observer.h	15	(file)	constants and types of the file, see lib.rs
+remoting/protocol/video_channel_state_observer.h	15	VideoChannelStateObserver::OnEncodedFrameSent	VideoChannelStateObserver::on_encoded_frame_sent
+remoting/protocol/video_renderer.h	20	(file)	constants and types of the file, see lib.rs
+remoting/protocol/video_renderer.h	20	VideoRenderer::Initialize	VideoRenderer::initialize
+remoting/protocol/video_renderer.h	20	VideoRenderer::GetVideoStub	VideoRenderer::get_video_stub
+remoting/protocol/video_renderer.h	20	VideoRenderer::GetFrameConsumer	VideoRenderer::get_frame_consumer
+remoting/protocol/video_renderer.h	20	VideoRenderer::GetFrameStatsConsumer	VideoRenderer::get_frame_stats_consumer
+remoting/protocol/video_stats_stub.h	17	(file)	constants and types of the file, see lib.rs
+remoting/protocol/video_stats_stub.h	17	VideoStatsStub::OnVideoFrameStats	VideoStatsStub::on_video_frame_stats
+remoting/protocol/video_stream_event_router.h	34	(file)	constants and types of the file, see lib.rs
+remoting/protocol/video_stream_event_router.h	34	VideoStreamEventRouter::GetWeakPtr	VideoStreamEventRouter::get_weak_ptr
+remoting/protocol/video_stream_event_router.cc	61	(file)	constants and types of the file, see lib.rs
+remoting/protocol/video_stream_event_router.cc	61	VideoStreamEventRouter::OnEncodedFrameSent	VideoStreamEventRouter::on_encoded_frame_sent
+remoting/protocol/video_stream_event_router.cc	61	VideoStreamEventRouter::SetVideoChannelStateObserver	VideoStreamEventRouter::set_video_channel_state_observer
+remoting/protocol/video_stream_event_router.cc	61	VideoStreamEventRouter::GetObserver	VideoStreamEventRouter::get_observer
+remoting/protocol/webrtc_audio_module.h	99	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_audio_module.cc	289	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetAudioTaskRunner	WebrtcAudioModule::set_audio_task_runner
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::ActiveAudioLayer	active_audio_layer
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::RegisterAudioCallback	register_audio_callback
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::Init	init
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::Terminate	terminate
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::Initialized	initialized
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PlayoutDevices	playout_devices
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::RecordingDevices	recording_devices
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PlayoutDeviceName	playout_device_name
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::RecordingDeviceName	recording_device_name
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetPlayoutDevice	set_playout_device
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetPlayoutDevice	set_playout_device_windows
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetRecordingDevice	set_recording_device
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetRecordingDevice	set_recording_device_windows
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PlayoutIsAvailable	playout_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::InitPlayout	init_playout
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PlayoutIsInitialized	playout_is_initialized
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::RecordingIsAvailable	recording_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::InitRecording	init_recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::RecordingIsInitialized	recording_is_initialized
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StartPlayout	start_playout
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StopPlayout	stop_playout
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::Playing	playing
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StartRecording	start_recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StopRecording	stop_recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::Recording	recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::InitSpeaker	init_speaker
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SpeakerIsInitialized	speaker_is_initialized
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::InitMicrophone	init_microphone
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MicrophoneIsInitialized	microphone_is_initialized
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SpeakerVolumeIsAvailable	speaker_volume_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetSpeakerVolume	set_speaker_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SpeakerVolume	speaker_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MaxSpeakerVolume	max_speaker_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MinSpeakerVolume	min_speaker_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MicrophoneVolumeIsAvailable	microphone_volume_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetMicrophoneVolume	set_microphone_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MicrophoneVolume	microphone_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MaxMicrophoneVolume	max_microphone_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MinMicrophoneVolume	min_microphone_volume
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SpeakerMuteIsAvailable	speaker_mute_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetSpeakerMute	set_speaker_mute
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SpeakerMute	speaker_mute
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MicrophoneMuteIsAvailable	microphone_mute_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetMicrophoneMute	set_microphone_mute
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::MicrophoneMute	microphone_mute
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StereoPlayoutIsAvailable	stereo_playout_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetStereoPlayout	set_stereo_playout
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StereoPlayout	stereo_playout
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StereoRecordingIsAvailable	stereo_recording_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::SetStereoRecording	set_stereo_recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StereoRecording	stereo_recording
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PlayoutDelay	playout_delay
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::BuiltInAECIsAvailable	built_in_aec_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::BuiltInAGCIsAvailable	built_in_agc_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::BuiltInNSIsAvailable	built_in_ns_is_available
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::EnableBuiltInAEC	enable_built_in_aec
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::EnableBuiltInAGC	enable_built_in_agc
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::EnableBuiltInNS	enable_built_in_ns
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::GetPlayoutAudioParameters	other-system Apple iOS only, not ported
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::GetRecordAudioParameters	other-system Apple iOS only, not ported
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StartPlayoutOnAudioThread	start_playout_on_audio_thread
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::StopPlayoutOnAudioThread	stop_playout_on_audio_thread
+remoting/protocol/webrtc_audio_module.cc	289	WebrtcAudioModule::PollFromSource	poll_from_source
+remoting/protocol/webrtc_video_frame_adapter.h	33	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_video_frame_adapter.cc	55	(file)	constants and types of the file, see lib.rs
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::WebrtcVideoFrameAdapter	WebrtcVideoFrameAdapter::new
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::CreateVideoFrame	WebrtcVideoFrameAdapter::create_video_frame
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::TakeDesktopFrame	WebrtcVideoFrameAdapter::take_desktop_frame
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::TakeFrameStats	WebrtcVideoFrameAdapter::take_frame_stats
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::type	WebrtcVideoFrameAdapter::buffer_type
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::width	WebrtcVideoFrameAdapter::width
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::height	WebrtcVideoFrameAdapter::height
+remoting/protocol/webrtc_video_frame_adapter.cc	55	WebrtcVideoFrameAdapter::ToI420	WebrtcVideoFrameAdapter::to_i420

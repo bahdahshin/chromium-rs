@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+components/sync_device_info/device_info.h	262	(file)	enums DeviceType, SendTabReceivingType, SharingFeature, OsType, FormFactor, GlicExperimentalTriggeringState; structs SharingTargetInfo, SharingInfo, PhoneAsASecurityKeyInfo, PersonalContextInfo, BrowserActuatorInfo, GlicExperimentalTriggeringInfo; the StatusOrInfo aliases as enums; struct DeviceInfo
+components/sync_device_info/device_info.cc	279	(file)	the defaulted special members are derives (Clone, PartialEq, Default); no other code outside functions
+components/sync_device_info/device_info.cc	279	DeviceInfo::SharingInfo::SharingInfo	SharingInfo::new
+components/sync_device_info/device_info.cc	279	DeviceInfo::PhoneAsASecurityKeyInfo::NonRotatingFieldsEqual	PhoneAsASecurityKeyInfo::non_rotating_fields_equal
+components/sync_device_info/device_info.cc	279	DeviceInfo::GlicExperimentalTriggeringInfo::GlicExperimentalTriggeringInfo	GlicExperimentalTriggeringInfo::new
+components/sync_device_info/device_info.cc	279	DeviceInfo::DeviceInfo	DeviceInfo::new
+components/sync_device_info/device_info.cc	279	DeviceInfo::DeepCopyForTesting	DeviceInfo::deep_copy_for_testing
+components/sync_device_info/device_info.cc	279	DeviceInfo::guid	DeviceInfo::guid
+components/sync_device_info/device_info.cc	279	DeviceInfo::client_name	DeviceInfo::client_name
+components/sync_device_info/device_info.cc	279	DeviceInfo::chrome_version	DeviceInfo::chrome_version
+components/sync_device_info/device_info.cc	279	DeviceInfo::sync_user_agent	DeviceInfo::sync_user_agent
+components/sync_device_info/device_info.cc	279	DeviceInfo::public_id	DeviceInfo::public_id
+components/sync_device_info/device_info.cc	279	DeviceInfo::device_type	DeviceInfo::device_type
+components/sync_device_info/device_info.cc	279	DeviceInfo::os_type	DeviceInfo::os_type
+components/sync_device_info/device_info.cc	279	DeviceInfo::form_factor	DeviceInfo::form_factor
+components/sync_device_info/device_info.cc	279	DeviceInfo::signin_scoped_device_id	DeviceInfo::signin_scoped_device_id
+components/sync_device_info/device_info.cc	279	DeviceInfo::manufacturer_name	DeviceInfo::manufacturer_name
+components/sync_device_info/device_info.cc	279	DeviceInfo::model_name	DeviceInfo::model_name
+components/sync_device_info/device_info.cc	279	DeviceInfo::full_hardware_class	DeviceInfo::full_hardware_class
+components/sync_device_info/device_info.cc	279	DeviceInfo::android_os_build_fingerprint_prefix	DeviceInfo::android_os_build_fingerprint_prefix
+components/sync_device_info/device_info.cc	279	DeviceInfo::last_updated_timestamp	DeviceInfo::last_updated_timestamp
+components/sync_device_info/device_info.cc	279	DeviceInfo::pulse_interval	DeviceInfo::pulse_interval
+components/sync_device_info/device_info.cc	279	DeviceInfo::send_tab_to_self_receiving_type	DeviceInfo::send_tab_to_self_receiving_type
+components/sync_device_info/device_info.cc	279	DeviceInfo::desktop_to_ios_promo_receiving_enabled	DeviceInfo::desktop_to_ios_promo_receiving_enabled
+components/sync_device_info/device_info.cc	279	DeviceInfo::desktop_to_ios_promo_receiving_types	DeviceInfo::desktop_to_ios_promo_receiving_types
+components/sync_device_info/device_info.cc	279	DeviceInfo::glic_experimental_triggering_state	DeviceInfo::glic_experimental_triggering_state
+components/sync_device_info/device_info.cc	279	DeviceInfo::glic_experimental_triggering_version	DeviceInfo::glic_experimental_triggering_version
+components/sync_device_info/device_info.cc	279	DeviceInfo::glic_experimental_triggering_capabilities	DeviceInfo::glic_experimental_triggering_capabilities
+components/sync_device_info/device_info.cc	279	DeviceInfo::server_determined_model_name	DeviceInfo::server_determined_model_name
+components/sync_device_info/device_info.cc	279	DeviceInfo::sharing_info	DeviceInfo::sharing_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::paask_info	DeviceInfo::paask_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::personal_context_info	DeviceInfo::personal_context_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::browser_actuator_info	DeviceInfo::browser_actuator_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::fcm_registration_token	DeviceInfo::fcm_registration_token
+components/sync_device_info/device_info.cc	279	DeviceInfo::interested_data_types	DeviceInfo::interested_data_types
+components/sync_device_info/device_info.cc	279	DeviceInfo::auto_sign_out_last_signin_timestamp	DeviceInfo::auto_sign_out_last_signin_timestamp
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_public_id	DeviceInfo::set_public_id
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_full_hardware_class	DeviceInfo::set_full_hardware_class
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_send_tab_to_self_receiving_type	DeviceInfo::set_send_tab_to_self_receiving_type
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_desktop_to_ios_promo_receiving_enabled	DeviceInfo::set_desktop_to_ios_promo_receiving_enabled
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_desktop_to_ios_promo_receiving_types	DeviceInfo::set_desktop_to_ios_promo_receiving_types
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_glic_experimental_triggering_state	DeviceInfo::set_glic_experimental_triggering_state
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_glic_experimental_triggering_version	DeviceInfo::set_glic_experimental_triggering_version
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_glic_experimental_triggering_capabilities	DeviceInfo::set_glic_experimental_triggering_capabilities
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_sharing_info	DeviceInfo::set_sharing_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_paask_info	DeviceInfo::set_paask_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_personal_context_info	DeviceInfo::set_personal_context_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_browser_actuator_info	DeviceInfo::set_browser_actuator_info
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_client_name	DeviceInfo::set_client_name
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_fcm_registration_token	DeviceInfo::set_fcm_registration_token
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_interested_data_types	DeviceInfo::set_interested_data_types
+components/sync_device_info/device_info.cc	279	DeviceInfo::set_auto_sign_out_last_signin_timestamp	DeviceInfo::set_auto_sign_out_last_signin_timestamp
+components/strike_database/strike_database_base.h	39	(file)	trait StrikeDatabaseBase (KeyedService supertrait), const KEY_DELIMINATOR
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::AddStrikes	StrikeDatabaseBase::add_strikes
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::RemoveStrikes	StrikeDatabaseBase::remove_strikes
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::GetStrikes	StrikeDatabaseBase::get_strikes
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::ClearStrikes	StrikeDatabaseBase::clear_strikes
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::GetAllStrikeKeysForProject	StrikeDatabaseBase::get_all_strike_keys_for_project
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::ClearStrikesForKeys	StrikeDatabaseBase::clear_strikes_for_keys
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::ClearAllStrikesForProject	StrikeDatabaseBase::clear_all_strikes_for_project
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::ClearAllStrikes	StrikeDatabaseBase::clear_all_strikes
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::GetPrefixFromKey	StrikeDatabaseBase::get_prefix_from_key
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::SetStrikeData	StrikeDatabaseBase::set_strike_data
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::GetLastUpdatedTimestamp	StrikeDatabaseBase::get_last_updated_timestamp
+components/strike_database/strike_database_base.h	39	StrikeDatabaseBase::GetStrikeCache	StrikeDatabaseBase::get_strike_cache
+components/strike_database/strike_database_base.cc	5	(file)	nothing: the constructor and destructor are the trait defaults
+components/strike_database/strike_database.h	97	(file)	const STRIKE_DATABASE_FILE_NAME (kStrikeDatabaseFileName), ProtoDatabase, ProtoDatabaseProvider, ProtoDbType, StrikeDatabase struct
+components/strike_database/strike_database.cc	217	(file)	const STRIKE_DATABASE_FILE_NAME, const MAX_INIT_ATTEMPTS
+components/strike_database/strike_database.cc	217	StrikeDatabase::StrikeDatabase	StrikeDatabase::new
+components/strike_database/strike_database.cc	217	StrikeDatabase::AddStrikes	StrikeDatabase::add_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::RemoveStrikes	StrikeDatabase::remove_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetStrikes	StrikeDatabase::get_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearStrikes	StrikeDatabase::clear_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetStrikeCache	StrikeDatabase::get_strike_cache
+components/strike_database/strike_database.cc	217	StrikeDatabase::SetStrikeData	StrikeDatabase::set_strike_data
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetLastUpdatedTimestamp	StrikeDatabase::get_last_updated_timestamp
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetAllStrikeKeysForProject	StrikeDatabase::get_all_strike_keys_for_project
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearAllStrikesForProject	StrikeDatabase::clear_all_strikes_for_project
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearStrikesForKeys	StrikeDatabase::clear_strikes_for_keys
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearAllStrikes	StrikeDatabase::clear_all_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetPrefixFromKey	StrikeDatabase::get_prefix_from_key
+components/strike_database/strike_database.cc	217	StrikeDatabase::StrikeDatabase	StrikeDatabase::without_database
+components/strike_database/strike_database.cc	217	StrikeDatabase::OnDatabaseInit	StrikeDatabase::on_database_init
+components/strike_database/strike_database.cc	217	StrikeDatabase::OnDatabaseLoadKeysAndEntries	StrikeDatabase::on_database_load_keys_and_entries
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetProtoStrikes	StrikeDatabase::get_proto_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearAllProtoStrikes	StrikeDatabase::clear_all_proto_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearAllProtoStrikesForKeys	StrikeDatabase::clear_all_proto_strikes_for_keys
+components/strike_database/strike_database.cc	217	StrikeDatabase::ClearAllProtoStrikesForKey	StrikeDatabase::clear_all_proto_strikes_for_key
+components/strike_database/strike_database.cc	217	StrikeDatabase::GetProtoStrikeData	StrikeDatabase::get_proto_strike_data
+components/strike_database/strike_database.cc	217	StrikeDatabase::SetProtoStrikeData	StrikeDatabase::set_proto_strike_data
+components/strike_database/strike_database.cc	217	StrikeDatabase::OnGetProtoStrikes	StrikeDatabase::on_get_proto_strikes
+components/strike_database/strike_database.cc	217	StrikeDatabase::LoadKeys	StrikeDatabase::load_keys
+components/strike_database/strike_database.cc	217	StrikeDatabase::UpdateCache	StrikeDatabase::update_cache
+components/url_pattern/simple_url_pattern_matcher.h	108	(file)	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::protocol	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::username	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::password	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hostname	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::port	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::pathname	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::search	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hash	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	(file)	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	EscapePatternString	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	IsAbsolutePathname	is_absolute_pathname
+components/url_pattern/simple_url_pattern_matcher.cc	352	ResolveRelativePathnamePattern	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::PatternInit::PatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Create	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Component	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Match	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Create	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	ParseConstructorString	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreatePatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreateFromPatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::SimpleUrlPatternMatcher	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Match	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::HostOnlyMatch	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/webdata/common/web_data_results.h	67	(file)	enum WDResultType (Linux and ChromeOS values), struct WDTypedResult, struct WDResult<T>
+components/webdata/common/web_data_results.h	67	WDTypedResult::GetType	WDTypedResult::get_type
+components/webdata/common/web_data_results.h	67	WDTypedResult::WDTypedResult	WDTypedResult::new
+components/webdata/common/web_data_results.h	67	WDResult::WDResult	WDResult::new
+components/webdata/common/web_data_results.h	67	WDResult::WDResult	WDResult::new
+components/webdata/common/web_data_results.h	67	WDResult::GetValue	WDResult::get_value
+components/webdata/common/web_data_results.h	67	WDResult::GetValue	WDResult::take_value
+components/webdata/common/web_data_service_base.h	36	(file)	trait WebDatabaseServiceApi (the methods of WebDatabaseService that this class uses), type Handle, type ProfileErrorCallback
+components/webdata/common/web_data_service_base.cc	36	(file)	nothing outside the class
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::WebDataServiceBase	WebDataServiceBase::new
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::ShutdownOnUISequence	WebDataServiceBase::shutdown_on_ui_sequence
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::Init	WebDataServiceBase::init
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::ShutdownDatabase	WebDataServiceBase::shutdown_database
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::CancelRequest	WebDataServiceBase::cancel_request
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::GetDatabase	WebDataServiceBase::get_database
+components/webdata/common/web_data_service_base.cc	36	WebDataServiceBase::UsesInMemoryDatabaseForTesting	WebDataServiceBase::uses_in_memory_database_for_testing
+components/webdata/common/web_database_table.h	37	(file)	struct WebDatabaseTableBase (db, meta table, encryptor), trait WebDatabaseTable, type TypeKey
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::GetTypeKey	WebDatabaseTable::get_type_key
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::CreateTablesIfNecessary	WebDatabaseTable::create_tables_if_necessary
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::MigrateToVersion	WebDatabaseTable::migrate_to_version
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::db	WebDatabaseTableBase::db
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::meta_table	WebDatabaseTableBase::meta_table
+components/webdata/common/web_database_table.h	37	WebDatabaseTable::encryptor	WebDatabaseTableBase::encryptor
+components/webdata/common/web_database_table.cc	18	(file)	nothing outside the class
+components/webdata/common/web_database_table.cc	18	WebDatabaseTable::WebDatabaseTable	WebDatabaseTableBase::new
+components/webdata/common/web_database_table.cc	18	WebDatabaseTable::Init	WebDatabaseTable::init
+components/webdata/common/web_database_table.cc	18	WebDatabaseTable::Shutdown	WebDatabaseTable::shutdown
+components/webdata/common/web_database.h	63	(file)	enum InitResult, enum State, consts CURRENT_VERSION_NUMBER, DEPRECATED_VERSION_NUMBER, IN_MEMORY_PATH, struct WebDatabase, trait WebSqlConnection, struct WebDatabaseOptions, enum InitStatus, struct Transaction
+components/webdata/common/web_database.h	63	WebDatabase::set_error_callback	WebDatabase::set_error_callback
+components/webdata/common/web_database.cc	216	(file)	consts of the version numbers and histogram names
+components/webdata/common/web_database.cc	216	LogInitResult	log_init_result
+components/webdata/common/web_database.cc	216	ChangeVersion	change_version
+components/webdata/common/web_database.cc	216	FailedMigrationTo	WebDatabase::failed_migration_to
+components/webdata/common/web_database.cc	216	WebDatabase::WebDatabase	WebDatabase::new
+components/webdata/common/web_database.cc	216	WebDatabase::~WebDatabase	WebDatabase::drop
+components/webdata/common/web_database.cc	216	WebDatabase::AddTable	WebDatabase::add_table
+components/webdata/common/web_database.cc	216	WebDatabase::GetTable	WebDatabase::get_table
+components/webdata/common/web_database.cc	216	WebDatabase::BeginTransaction	WebDatabase::begin_transaction
+components/webdata/common/web_database.cc	216	WebDatabase::CommitTransaction	WebDatabase::commit_transaction
+components/webdata/common/web_database.cc	216	WebDatabase::AcquireTransaction	WebDatabase::acquire_transaction
+components/webdata/common/web_database.cc	216	WebDatabase::GetDiagnosticInfo	WebDatabase::get_diagnostic_info
+components/webdata/common/web_database.cc	216	WebDatabase::GetSQLConnection	WebDatabase::get_sql_connection
+components/webdata/common/web_database.cc	216	WebDatabase::Init	WebDatabase::init
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateOldVersionsAsNeeded	WebDatabase::migrate_old_versions_as_needed
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateToVersion	WebDatabase::migrate_to_version
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateToVersion58DropWebAppsAndIntents	WebDatabase::migrate_to_version58_drop_web_apps_and_intents
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateToVersion79DropLoginsTable	WebDatabase::migrate_to_version79_drop_logins_table
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateToVersion105DropIbansTable	WebDatabase::migrate_to_version105_drop_ibans_table
+components/webdata/common/web_database.cc	216	WebDatabase::MigrateToVersion154DropPlusAddressTables	WebDatabase::migrate_to_version154_drop_plus_address_tables

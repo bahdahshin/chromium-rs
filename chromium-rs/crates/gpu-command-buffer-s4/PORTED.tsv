@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/client/ring_buffer.h	70	(file)	Span
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::GetLargestFreeOrPendingSize	RingBuffer::get_largest_free_or_pending_size
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::GetUsedSize	RingBuffer::get_used_size
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::NumUsedBlocks	RingBuffer::num_used_blocks
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::GetOffset	missing takes a raw pointer; the Span carries its offset in Span::offset
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::RoundToAlignment	RingBuffer::round_to_alignment
+gpu/command_buffer/client/ring_buffer.h	70	RingBuffer::Block::Block	builtin struct literal
+gpu/command_buffer/client/ring_buffer.cc	161	(file)	builtin no other code
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::RingBuffer	RingBuffer::new
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::~RingBuffer	RingBuffer::drop
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::FreeOldestBlock	RingBuffer::free_oldest_block
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::Alloc	RingBuffer::alloc
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::FreePendingToken	RingBuffer::free_pending_token
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::DiscardBlock	RingBuffer::discard_block
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::GetLargestFreeSizeNoWaiting	RingBuffer::get_largest_free_size_no_waiting
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::GetLargestFreeSizeNoWaitingInternal	RingBuffer::get_largest_free_size_no_waiting_internal
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::GetTotalFreeSizeNoWaiting	RingBuffer::get_total_free_size_no_waiting
+gpu/command_buffer/client/ring_buffer.cc	161	RingBuffer::ShrinkLastBlock	RingBuffer::shrink_last_block
+gpu/command_buffer/client/transfer_buffer.h	183	(file)	TransferBufferInterface
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::shared_memory_guid	TransferBufferInterface::shared_memory_guid
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::Initialize	TransferBufferInterface::initialize
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetShmId	TransferBufferInterface::get_shm_id
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::Free	TransferBufferInterface::free
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::HaveBuffer	TransferBufferInterface::have_buffer
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::AllocUpTo	TransferBufferInterface::alloc_up_to
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::Alloc	TransferBufferInterface::alloc
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetOffset	TransferBufferInterface::get_offset
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::DiscardBlock	TransferBufferInterface::discard_block
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::FreePendingToken	TransferBufferInterface::free_pending_token
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetSize	TransferBufferInterface::get_size
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetFreeSize	TransferBufferInterface::get_free_size
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetFragmentedFreeSize	TransferBufferInterface::get_fragmented_free_size
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::ShrinkLastBlock	TransferBufferInterface::shrink_last_block
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetMaxSize	TransferBufferInterface::get_max_size
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::AcquireResultBuffer	TransferBufferInterface::acquire_result_buffer
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::ReleaseResultBuffer	TransferBufferInterface::release_result_buffer
+gpu/command_buffer/client/transfer_buffer.h	183	TransferBufferInterface::GetResultOffset	TransferBufferInterface::get_result_offset
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::ScopedTransferBufferPtr	ScopedTransferBufferPtr::new
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::ScopedTransferBufferPtr	ScopedTransferBufferPtr::empty
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::~ScopedTransferBufferPtr	ScopedTransferBufferPtr::drop
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::valid	ScopedTransferBufferPtr::valid
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::size	ScopedTransferBufferPtr::size
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::shm_id	ScopedTransferBufferPtr::shm_id
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::offset	ScopedTransferBufferPtr::offset
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::address	missing returns a raw pointer; use write_bytes and read_bytes
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::as_byte_span	ScopedTransferBufferPtr::as_byte_span
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferPtr::as_byte_span	ScopedTransferBufferPtr::as_byte_span
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferArray::ScopedTransferBufferArray	ScopedTransferBufferArray::new
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferArray::elements	missing returns a raw typed pointer; use write_elements
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedTransferBufferArray::num_elements	ScopedTransferBufferArray::num_elements
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::ScopedResultPtr	ScopedResultPtr::new
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::~ScopedResultPtr	ScopedResultPtr::drop
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::offset	ScopedResultPtr::offset
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::ScopedResultPtr	builtin move
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::operator=	builtin move assignment
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::operator*	missing returns a reference into the buffer; use write_bytes and read_bytes
+gpu/command_buffer/client/transfer_buffer.h	183	ScopedResultPtr::operator->	missing returns a reference into the buffer; use write_bytes and read_bytes
+gpu/command_buffer/client/transfer_buffer.cc	274	(file)	RETRY_SMALLER_TRANSFER_BUFFER_ON_OOM
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::TransferBuffer	TransferBuffer::new
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::~TransferBuffer	TransferBuffer::drop
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::shared_memory_guid	TransferBuffer::shared_memory_guid
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::Initialize	TransferBuffer::initialize
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::Free	TransferBuffer::free
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::HaveBuffer	TransferBuffer::have_buffer
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetOffset	TransferBuffer::get_offset
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::DiscardBlock	TransferBuffer::discard_block
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::FreePendingToken	TransferBuffer::free_pending_token
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetSize	TransferBuffer::get_size
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetFreeSize	TransferBuffer::get_free_size
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetFragmentedFreeSize	TransferBuffer::get_fragmented_free_size
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::ShrinkLastBlock	TransferBuffer::shrink_last_block
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetMaxSize	TransferBuffer::get_max_size
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::AllocateRingBuffer	TransferBuffer::allocate_ring_buffer
+gpu/command_buffer/client/transfer_buffer.cc	274	ComputePOTSize	compute_pot_size
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::ReallocateRingBuffer	TransferBuffer::reallocate_ring_buffer
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetPreviousRingBufferUsedBytes	TransferBuffer::get_previous_ring_buffer_used_bytes
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::ShrinkOrExpandRingBufferIfNecessary	TransferBuffer::shrink_or_expand_ring_buffer_if_necessary
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::AllocUpTo	TransferBuffer::alloc_up_to
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::Alloc	TransferBuffer::alloc
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::AcquireResultBuffer	TransferBuffer::acquire_result_buffer
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::ReleaseResultBuffer	TransferBuffer::release_result_buffer
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetResultOffset	TransferBuffer::get_result_offset
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetShmId	TransferBuffer::get_shm_id
+gpu/command_buffer/client/transfer_buffer.cc	274	TransferBuffer::GetCurrentMaxAllocationWithoutRealloc	TransferBuffer::get_current_max_allocation_without_realloc
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::ScopedTransferBufferPtr	builtin move
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::Release	ScopedTransferBufferPtr::release
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::Discard	ScopedTransferBufferPtr::discard
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::Reset	ScopedTransferBufferPtr::reset
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::Shrink	ScopedTransferBufferPtr::shrink
+gpu/command_buffer/client/transfer_buffer.cc	274	ScopedTransferBufferPtr::BelongsToBuffer	ScopedTransferBufferPtr::belongs_to_buffer
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	(file)	Layout
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	CheckedSizeOfPackedTypes	checked_size_of_packed_types
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	ComputeCheckedCombinedCopySize	compute_checked_combined_copy_size
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	CopyArraysToBuffer	copy_arrays_to_buffer
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	SizeOfPackedTypes	size_of_packed_types
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	ComputeCombinedCopySize	compute_combined_copy_size
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	ComputeCombinedCopySize	compute_combined_copy_size
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	ComputeMaxCopyCount	compute_max_copy_count
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	TransferArraysAndExecute	transfer_arrays_and_execute
+gpu/command_buffer/client/transfer_buffer_cmd_copy_helpers.h	144	TransferArraysAndExecute	transfer_arrays_and_execute_scoped
+gpu/command_buffer/service/multi_draw_manager.h	106	(file)	MultiDrawManager
+gpu/command_buffer/service/multi_draw_manager.cc	325	(file)	builtin no other code
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::ResultData::ResultData	ResultData::default
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::ResultData::operator=	ResultData::move_assign_from
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawManager	MultiDrawManager::new
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::Begin	MultiDrawManager::begin
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::End	MultiDrawManager::end
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawArrays	MultiDrawManager::multi_draw_arrays
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawArraysInstanced	MultiDrawManager::multi_draw_arrays_instanced
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawArraysInstancedBaseInstance	MultiDrawManager::multi_draw_arrays_instanced_base_instance
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawElements	MultiDrawManager::multi_draw_elements
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawElementsInstanced	MultiDrawManager::multi_draw_elements_instanced
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::MultiDrawElementsInstancedBaseVertexBaseInstance	MultiDrawManager::multi_draw_elements_instanced_base_vertex_base_instance
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::ResizeArrays	MultiDrawManager::resize_arrays
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::ValidateDrawcount	MultiDrawManager::validate_drawcount
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::EnsureDrawArraysFunction	MultiDrawManager::ensure_draw_arrays_function
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::EnsureDrawElementsFunction	MultiDrawManager::ensure_draw_elements_function
+gpu/command_buffer/service/multi_draw_manager.cc	325	MultiDrawManager::CopyArraysHelper	MultiDrawManager::copy_arrays_helper
+gpu/command_buffer/service/shader_translator.h	87	(file)	ShaderTranslator
+gpu/command_buffer/service/shader_translator.h	87	ShaderTranslatorInterface::Init	ShaderTranslatorInterface::init
+gpu/command_buffer/service/shader_translator.h	87	ShaderTranslatorInterface::Translate	ShaderTranslator::translate
+gpu/command_buffer/service/shader_translator.h	87	ShaderTranslatorInterface::GetStringForOptionsThatWouldAffectCompilation	ShaderTranslatorInterface::get_string_for_options_that_would_affect_compilation
+gpu/command_buffer/service/shader_translator.h	87	ShaderTranslator::DestructionObserver::OnDestruct	DestructionObserver::on_destruct
+gpu/command_buffer/service/shader_translator.cc	204	(file)	fill_map
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslatorInitializer::ShaderTranslatorInitializer	ensure_initialized
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslatorInitializer::~ShaderTranslatorInitializer	missing sh::Finalize at exit is not called; Rust statics are not destroyed at exit
+gpu/command_buffer/service/shader_translator.cc	204	GetAttributes	fill_map
+gpu/command_buffer/service/shader_translator.cc	204	GetUniforms	fill_map
+gpu/command_buffer/service/shader_translator.cc	204	GetVaryings	fill_map
+gpu/command_buffer/service/shader_translator.cc	204	GetOutputVariables	ShaderTranslator::translate
+gpu/command_buffer/service/shader_translator.cc	204	GetInterfaceBlocks	fill_map
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::ShaderTranslator	ShaderTranslator::new
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::Init	ShaderTranslator::init
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::GetCompileOptions	ShaderTranslator::get_compile_options
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::Translate	ShaderTranslator::translate
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::GetStringForOptionsThatWouldAffectCompilation	ShaderTranslator::get_string_for_options_that_would_affect_compilation
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::AddDestructionObserver	ShaderTranslator::add_destruction_observer
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::RemoveDestructionObserver	ShaderTranslator::remove_destruction_observer
+gpu/command_buffer/service/shader_translator.cc	204	ShaderTranslator::~ShaderTranslator	ShaderTranslator::drop
+gpu/command_buffer/service/shared_image/copy_image_plane.h	20	(file)	copy_image_plane
+gpu/command_buffer/service/shared_image/copy_image_plane.cc	48	(file)	builtin no other code
+gpu/command_buffer/service/shared_image/copy_image_plane.cc	48	ComputeBytesToCopy	compute_bytes_to_copy
+gpu/command_buffer/service/shared_image/copy_image_plane.cc	48	CopyImagePlane	copy_image_plane
+gpu/command_buffer/service/shared_image/copy_image_plane.cc	48	CopyImagePlane	copy_image_plane_span
+gpu/command_buffer/service/texture_base.h	20	(file)	TextureBase
+gpu/command_buffer/service/texture_base.h	20	TextureBase::service_id	TextureBase::service_id
+gpu/command_buffer/service/texture_base.h	20	TextureBase::target	TextureBase::target
+gpu/command_buffer/service/texture_base.cc	14	(file)	builtin no other code
+gpu/command_buffer/service/texture_base.cc	14	TextureBase::TextureBase	TextureBase::new
+gpu/command_buffer/service/texture_base.cc	14	TextureBase::SetTarget	TextureBase::set_target
+gpu/command_buffer/service/texture_base.cc	14	TextureBase::GetType	TextureTyped::get_type
+gpu/command_buffer/service/vulkan_context_provider.h	50	(file)	VulkanContextProvider
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::InitializeGrContext	VulkanContextProvider::initialize_gr_context
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::InitializeGraphiteContext	VulkanContextProvider::initialize_graphite_context
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetVulkanImplementation	VulkanContextProvider::get_vulkan_implementation
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetDeviceQueue	VulkanContextProvider::get_device_queue
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetGrContext	VulkanContextProvider::get_gr_context
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetGraphiteContext	VulkanContextProvider::get_graphite_context
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetGrSecondaryCBDrawContext	VulkanContextProvider::get_gr_secondary_cb_draw_context
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::EnqueueSecondaryCBSemaphores	VulkanContextProvider::enqueue_secondary_cb_semaphores
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::EnqueueSecondaryCBPostSubmitTask	VulkanContextProvider::enqueue_secondary_cb_post_submit_task
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::EnqueueSecondaryCBPresentationCallback	VulkanContextProvider::enqueue_secondary_cb_presentation_callback
+gpu/command_buffer/service/vulkan_context_provider.h	50	VulkanContextProvider::GetSyncCpuMemoryLimit	VulkanContextProvider::get_sync_cpu_memory_limit
+printing/backend/cups_weak_functions.h	8	(file)	missing weak linker declarations of CUPS functions; Rust has no weak symbols
+third_party/blink/renderer/core/html/parser/parser_synchronization_policy.h	9	(file)	ParserSynchronizationPolicy
+third_party/blink/renderer/modules/indexeddb/indexed_db.h	8	(file)	CursorType

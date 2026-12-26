@@ -1,0 +1,128 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/keyboard_layout_monitor_utils.h	17	(file)	XkbKeyMapUniquePtr, XkbKeymap trait (keymap owner)
+remoting/host/linux/keyboard_layout_monitor_utils.h	17	XkbKeyMapDeleter::operator()	XkbKeyMapDeleter::delete
+remoting/host/linux/keyboard_layout_monitor_utils.cc	223	(file)	constants: keysym module of GDK keyvals
+remoting/host/linux/keyboard_layout_monitor_utils.cc	223	DeadKeyToUtf8String	dead_key_to_utf8_string
+remoting/host/linux/keyboard_layout_monitor_utils.cc	223	KeyvalToFunction	keyval_to_function
+remoting/host/linux/pipewire_capture_stream.h	173	(file)	PipewireCaptureStream struct, ScreenCastStream trait, CaptureResult, DesktopRect, DesktopRegion, DesktopFrame, DesktopCapturerCallback, SharedScreenCastStreamObserver, FrameRateUpdateMode, FrameRateChangeCallback, INVALID_SCREEN_ID
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::StartScreenCastStream	ScreenCastStream::start_screen_cast_stream
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::StopScreenCastStream	ScreenCastStream::stop_screen_cast_stream
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::UpdateScreenCastStreamResolution	ScreenCastStream::update_screen_cast_stream_resolution
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::UpdateScreenCastStreamFrameRate	ScreenCastStream::update_screen_cast_stream_frame_rate
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::SetUseDamageRegion	ScreenCastStream::set_use_damage_region
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::SetObserver	ScreenCastStream::set_observer
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::SetSharedMemoryFactory	ScreenCastStream::set_shared_memory_factory
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::CaptureFrame	ScreenCastStream::capture_frame
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::CaptureCursor	ScreenCastStream::capture_cursor
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::ScreenCastStream::CaptureCursorPosition	ScreenCastStream::capture_cursor_position
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::GUARDED_BY_CONTEXT	missing thread annotation: the state is single-threaded, held in an Rc<RefCell<Inner>>, so there is no annotation to port
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::GUARDED_BY_CONTEXT	missing thread annotation: the state is single-threaded, held in an Rc<RefCell<Inner>>, so there is no annotation to port
+remoting/host/linux/pipewire_capture_stream.h	173	PipewireCaptureStream::GUARDED_BY_CONTEXT	missing thread annotation: the state is single-threaded, held in an Rc<RefCell<Inner>>, so there is no annotation to port
+remoting/host/linux/pipewire_capture_stream.cc	696	(file)	constants IDLE_FRAME_INTERVAL, RESOLUTION_RESTORE_FALLBACK_DELAY, BOUNCE_FILTER_MAX_DURATION, BOUNCE_WIDTH_DELTA, DEFAULT_FRAME_RATE; CompositorMode, CursorEvent, Timer, Inner, CallbackProxy
+remoting/host/linux/pipewire_capture_stream.cc	696	ComputeBounceResolution	compute_bounce_resolution
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::DefaultScreenCastStream	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::StartScreenCastStream	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::StopScreenCastStream	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::UpdateScreenCastStreamResolution	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::UpdateScreenCastStreamFrameRate	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::SetUseDamageRegion	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::SetObserver	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::SetSharedMemoryFactory	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::CaptureFrame	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::CaptureCursor	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	DefaultScreenCastStream::CaptureCursorPosition	missing webrtc SharedScreenCastStream wrapper: webrtc is not in any crate; the ScreenCastStream trait is the seam the port uses instead
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::GUARDED_BY	missing thread annotation: the state is single-threaded, held in an Rc<RefCell<Inner>>, so there is no annotation to port
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::GUARDED_BY	missing thread annotation: the state is single-threaded, held in an Rc<RefCell<Inner>>, so there is no annotation to port
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::CallbackProxy	CallbackProxy::new
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::StartStream	CallbackProxy::start_stream
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::StopStream	CallbackProxy::stop_stream
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::SetCallbacksEnabled	CallbackProxy::set_callbacks_enabled
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnFrameCaptureStart	CallbackProxy::on_frame_capture_start
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnCaptureResult	CallbackProxy::on_capture_result
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnCursorPositionChanged	CallbackProxy::on_cursor_position_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnCursorShapeChanged	CallbackProxy::on_cursor_shape_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnDesktopFrameChanged	CallbackProxy::on_desktop_frame_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnFailedToProcessBuffer	CallbackProxy::on_failed_to_process_buffer
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnBufferCorruptedMetadata	CallbackProxy::on_buffer_corrupted_metadata
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnBufferCorruptedData	CallbackProxy::on_buffer_corrupted_data
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnEmptyBuffer	CallbackProxy::on_empty_buffer
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnStreamConfigured	CallbackProxy::on_stream_configured
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnFrameRateChanged	CallbackProxy::on_frame_rate_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CallbackProxy::OnFormatChanged	CallbackProxy::on_format_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CreateForTesting	create_for_testing
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::PipewireCaptureStream	PipewireCaptureStream::new
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::PipewireCaptureStream	PipewireCaptureStream::new
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::~PipewireCaptureStream	builtin Drop (stops the capture and clears the stream observer)
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetPipeWireStream	set_pipewire_stream
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::StartVideoCapture	start_video_capture
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::StopVideoCapture	stop_video_capture
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetCallback	set_callback
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetUseDamageRegion	set_use_damage_region
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetResolution	set_resolution
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetMaxFrameRate	set_max_frame_rate
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::SetSharedMemoryFactory	set_shared_memory_factory
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CaptureCursor	capture_cursor
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CaptureCursorPosition	capture_cursor_position
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::AddCursorObserver	add_cursor_observer
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::mapping_id	mapping_id
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::resolution	resolution
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::set_screen_id	set_screen_id
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::screen_id	screen_id
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::GetWeakPtr	missing not ported: no Rust function for PipewireCaptureStream::GetWeakPtr in this module
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::RecaptureLatestFrameAsDirty	recapture_latest_frame_as_dirty
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::RemoveCursorObserver	missing no separate function: the Subscription that add_cursor_observer returns removes the observer when dropped
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnFrameCaptureStart	on_frame_capture_start
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnCaptureResult	on_capture_result
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnIdleFrameTimer	on_idle_frame_timer
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::ShouldBounceResolutionForFrameRate	should_bounce_resolution_for_frame_rate
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::NotifyFrameRateChange	notify_frame_rate_change
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::BeginResolutionBounce	begin_resolution_bounce
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::CancelResolutionBounce	cancel_resolution_bounce
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::StartResolutionRestoreTimer	start_resolution_restore_timer
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::RestoreResolutionAfterFrameRateChange	restore_resolution_after_frame_rate_change
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::ShouldDropBounceFrame	should_drop_bounce_frame
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnCursorPositionChanged	on_cursor_position_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnCursorShapeChanged	on_cursor_shape_changed
+remoting/host/linux/pipewire_capture_stream.cc	696	PipewireCaptureStream::OnStreamFormatChanged	stream_format_changed
+remoting/host/linux/pipewire_mouse_cursor_capturer.h	84	(file)	missing the constructor's stream manager and display callback wiring, AddObserver() with its subscription, GetWeakPtr() and Observer::Subscription are not ported; see the .cc rows
+remoting/host/linux/pipewire_mouse_cursor_capturer.h	84	PipewireMouseCursorCapturer::Observer::OnCursorShapeChanged	Observer::on_cursor_shape_changed
+remoting/host/linux/pipewire_mouse_cursor_capturer.h	84	PipewireMouseCursorCapturer::Observer::OnCursorPositionChanged	Observer::on_cursor_position_changed
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	(file)	no constants; helper monitors_of for OnDisplayInfo
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::PipewireMouseCursorCapturer	missing the display callback subscription and the stream manager observer need a shared handle to the capturer; new() only starts the monitor
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::~PipewireMouseCursorCapturer	builtin Drop (the C++ only checks the sequence)
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::AddObserver	missing the returned subscription removes the observer and needs a handle to the capturer; add_observer() is the rest
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::GetWeakPtr	missing WeakPtr to the capturer; Rust has no such pointer and needs a shared handle
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::GetLatestCursor	get_latest_cursor
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::GetLatestGlobalCursorPosition	get_latest_global_cursor_position
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::GetLatestFractionalCursorPosition	get_latest_fractional_cursor_position
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::OnPipewireCaptureStreamAdded	missing the stream AddCursorObserver() call needs an Rc of the capturer; on_pipewire_capture_stream_added() stores the subscription
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::OnPipewireCaptureStreamRemoved	on_pipewire_capture_stream_removed
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::OnCursorShapeChanged	on_cursor_shape_changed
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::OnCursorPositionChanged	on_cursor_position_changed
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::OnDisplayInfo	on_display_info
+remoting/host/linux/pipewire_mouse_cursor_capturer.cc	163	PipewireMouseCursorCapturer::RemoveObserver	remove_observer
+remoting/host/linux/systemd_utils.h	15	(file)	missing the zero-argument IsRunningInHeadlessSystemdSession() declaration, which calls libsystemd; the type aliases and the three-pointer overload are ported
+remoting/host/linux/systemd_utils.cc	66	(file)	constants: CRD_PAM_SERVICE_NAME
+remoting/host/linux/systemd_utils.cc	66	IsRunningInHeadlessSystemdSession	missing calls the sd_* functions of libsystemd, which no crate has; the version with function pointers is ported
+remoting/host/linux/systemd_utils.cc	66	IsRunningInHeadlessSystemdSession	is_running_in_headless_systemd_session_with
+remoting/host/setup/pin_validator.h	7	(file)	declares is_pin_valid only
+remoting/host/setup/pin_validator.cc	15	(file)	no constants
+remoting/host/setup/pin_validator.cc	15	IsPinValid	is_pin_valid
+remoting/host/terminal_process_monitor_linux.h	45	(file)	ProcessCheckResult struct, ProcessInfoCallback type, ProcessId type
+remoting/host/terminal_process_monitor_linux.cc	140	(file)	constants: POLLING_INTERVAL, WHITESPACE_ASCII
+remoting/host/terminal_process_monitor_linux.cc	140	SanitizeProcessName	sanitize_process_name
+remoting/host/terminal_process_monitor_linux.cc	140	GetProcessName	get_process_name
+remoting/host/terminal_process_monitor_linux.cc	140	GetProcessState	get_process_state
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::TerminalProcessMonitorLinux	TerminalProcessMonitorLinux::new
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::~TerminalProcessMonitorLinux	builtin Drop (calls stop_polling)
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::StartPolling	TerminalProcessMonitorLinux::start_polling
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::StopPolling	TerminalProcessMonitorLinux::stop_polling
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::PollProcess	MonitorState::poll_process
+remoting/host/terminal_process_monitor_linux.cc	140	TerminalProcessMonitorLinux::OnProcessChecked	MonitorState::on_process_checked
+remoting/client/common/frame_consumer_wrapper.h	26	(file)	FrameConsumerWrapper struct
+remoting/client/common/frame_consumer_wrapper.cc	24	(file)	no constants
+remoting/client/common/frame_consumer_wrapper.cc	24	FrameConsumerWrapper::FrameConsumerWrapper	FrameConsumerWrapper::new
+remoting/client/common/frame_consumer_wrapper.cc	24	FrameConsumerWrapper::Initialize	FrameConsumerWrapper::initialize
+remoting/client/common/frame_consumer_wrapper.cc	24	FrameConsumerWrapper::GetVideoStub	get_video_stub
+remoting/client/common/frame_consumer_wrapper.cc	24	FrameConsumerWrapper::GetFrameConsumer	get_frame_consumer
+remoting/client/common/frame_consumer_wrapper.cc	24	FrameConsumerWrapper::GetFrameStatsConsumer	get_frame_stats_consumer

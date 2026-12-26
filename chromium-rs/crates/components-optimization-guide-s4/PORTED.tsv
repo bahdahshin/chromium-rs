@@ -1,0 +1,127 @@
+# C++ file	lines	function	in Rust
+components/optimization_guide/content/browser/media_transcript_provider.h	26	(file)	RenderFrameHost, MediaTranscriptProvider (trait)
+components/optimization_guide/content/browser/media_transcript_provider.h	26	MediaTranscriptProvider::GetTranscriptsForFrame	MediaTranscriptProvider::get_transcripts_for_frame
+components/optimization_guide/content/browser/media_transcript_provider.h	26	MediaTranscriptProvider::HasTranscriptsForFrame	MediaTranscriptProvider::has_transcripts_for_frame
+components/optimization_guide/content/browser/media_transcript_provider.h	26	MediaTranscriptProvider::OnTranscriptionBeginForFrame	MediaTranscriptProvider::on_transcription_begin_for_frame
+components/optimization_guide/content/browser/media_transcript_provider.cc	24	(file)	user_data_key (private), see get_for and set_for
+components/optimization_guide/content/browser/media_transcript_provider.cc	24	MediaTranscriptProvider::GetFor	get_for
+components/optimization_guide/content/browser/media_transcript_provider.cc	24	MediaTranscriptProvider::SetFor	set_for
+components/optimization_guide/content/browser/media_transcript_provider.cc	24	MediaTranscriptProvider::UserDataKey	user_data_key
+components/optimization_guide/core/delivery/prediction_model_fetcher.h	30	(file)	PredictionModelFetchError, ModelsFetchedCallback, PredictionModelFetcher (trait)
+components/optimization_guide/core/delivery/prediction_model_fetcher.h	30	PredictionModelFetcher::FetchOptimizationGuideServiceModels	PredictionModelFetcher::fetch_optimization_guide_service_models
+components/optimization_guide/core/delivery/prefs.h	14	(file)	localstate constants module
+components/optimization_guide/core/delivery/prefs.cc	25	(file)	localstate constants module
+components/optimization_guide/core/delivery/prefs.cc	25	RegisterLocalStatePrefs	register_local_state_prefs
+components/optimization_guide/core/delivery/profile_download_service_tracker.h	14	(file)	BackgroundDownloadService, ProfileDownloadServiceTracker (traits)
+components/optimization_guide/core/delivery/profile_download_service_tracker.h	14	ProfileDownloadServiceTracker::GetBackgroundDownloadService	ProfileDownloadServiceTracker::get_background_download_service
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	(file)	FeatureCase, UserFeedbackCallback, MqlsFeatureMetadata, MqlsFeatureRegistry
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	MqlsFeatureMetadata::name	MqlsFeatureMetadata::name
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	MqlsFeatureMetadata::enterprise_policy	MqlsFeatureMetadata::enterprise_policy
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	MqlsFeatureMetadata::logging_feature_case	MqlsFeatureMetadata::logging_feature_case
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	MqlsFeatureMetadata::field_trial_feature	MqlsFeatureMetadata::field_trial_feature
+components/optimization_guide/core/feature_registry/mqls_feature_registry.h	70	MqlsFeatureMetadata::get_user_feedback_callback	MqlsFeatureMetadata::get_user_feedback_callback
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	(file)	MqlsFeatureRegistry INSTANCE (thread_local)
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureMetadata::MqlsFeatureMetadata	MqlsFeatureMetadata::new
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureMetadata::LoggingEnabledViaFieldTrial	MqlsFeatureMetadata::logging_enabled_via_field_trial
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureRegistry::GetInstance	MqlsFeatureRegistry::with_instance
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureRegistry::Register	MqlsFeatureRegistry::register
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureRegistry::GetFeature	MqlsFeatureRegistry::get_feature
+components/optimization_guide/core/feature_registry/mqls_feature_registry.cc	56	MqlsFeatureRegistry::ClearForTesting	MqlsFeatureRegistry::clear_for_testing
+components/optimization_guide/core/inference/execution_status.h	18	(file)	ExecutionStatus, MAX_VALUE
+components/optimization_guide/core/inference/execution_status.cc	23	(file)	ExecutionStatus names table (names_and_numbers)
+components/optimization_guide/core/inference/execution_status.cc	23	ExecutionStatusToString	execution_status_to_string
+components/optimization_guide/core/inference/model_executor.h	53	(file)	ModelExecutor (trait)
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::InitializeAndMoveToExecutionThread	ModelExecutor::initialize_and_move_to_execution_thread
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::UpdateModelFile	ModelExecutor::update_model_file
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::UnloadModel	ModelExecutor::unload_model
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::SetShouldUnloadModelOnComplete	ModelExecutor::set_should_unload_model_on_complete
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::SetShouldPreloadModel	ModelExecutor::set_should_preload_model
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::SendForExecution	ModelExecutor::send_for_execution
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::SendForBatchExecution	ModelExecutor::send_for_batch_execution
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::SendForBatchExecutionSync	ModelExecutor::send_for_batch_execution_sync
+components/optimization_guide/core/inference/model_executor.h	53	ModelExecutor::GetWeakPtrForExecutionThread	ModelExecutor::get_weak_ptr_for_execution_thread
+components/optimization_guide/core/model_execution/broker_init.h	40	(file)	BrokerInit struct and its fields
+components/optimization_guide/core/model_execution/broker_init.h	40	BrokerInit::is_complete	BrokerInit::is_complete
+components/optimization_guide/core/model_execution/broker_init.cc	68	(file)	BrokerInit state (State), histogram name
+components/optimization_guide/core/model_execution/broker_init.cc	68	BrokerInit::~BrokerInit	builtin Drop (the Rc state is dropped with the BrokerInit, so pending tasks are dropped and no latency is recorded)
+components/optimization_guide/core/model_execution/broker_init.cc	68	BrokerInit::QueueTask	BrokerInit::queue_task
+components/optimization_guide/core/model_execution/broker_init.cc	68	BrokerInit::QueueConsumerTask	BrokerInit::queue_consumer_task
+components/optimization_guide/core/model_execution/broker_init.cc	68	BrokerInit::Complete	BrokerInit::complete
+components/optimization_guide/core/model_execution/broker_init.cc	68	BrokerInit::FlushTasks	flush_tasks
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	(file)	Manifest, ManifestUiMetadata, DeviceCategory, ParseError, UninstallReason, PromptTemplateOverrideSkipReason
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	Manifest::uninstall_reason	Manifest::uninstall_reason
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	Manifest::GetDeviceCategoryConfig	Manifest::get_device_category_config
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	Manifest::GetRecipes	Manifest::get_recipes
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	Manifest::GetAssets	Manifest::get_assets
+components/optimization_guide/core/model_execution/manifest_broker/manifest.h	139	Manifest::GetDirectory	Manifest::get_directory
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	(file)	constants and statics: ON_DEVICE_WEB_SPEECH_POLISHER_MODEL, ON_DEVICE_MODEL_QUARANTINE, K_MANIFEST_ASSET_NAME, K_MANIFEST_FILE_NAME
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ReadManifestFile	read_manifest_file
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ComputeAssetIdByPublicKey	compute_asset_id_by_public_key
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	SelectDeviceCategoryConfig	select_device_category_config
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	CheckUniqueIdentifiers	check_unique_identifiers
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ValidateReferences	validate_references
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	RecordPromptTemplateOverrideSkipReason	record_prompt_template_override_skip_reason
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	IsValidRelativePath	is_valid_relative_path
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	StripWildcardSuffix	strip_wildcard_suffix
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ResolvePromptTemplateOverrides	resolve_prompt_template_overrides
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	DisablePostprocessedModels	disable_postprocessed_models
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ApplyQuarantineOverrides	apply_quarantine_overrides
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	References::AddAllUseCases	add_all_use_cases (References helper)
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	References::AddDependencies	add_dependencies (References helper)
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	References::CopyReferencedRecipes	copy_referenced_recipes (References helper)
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	References::CopyReferencedAssets	copy_referenced_assets (References helper)
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ValidateUniqueComponent	validate_unique_component
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ComputeRequiredAssetsBySolution	compute_required_assets_by_solution
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ConvertProtoToBaseModel	convert_proto_to_base_model
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ConvertProtoToModelCategory	convert_proto_to_model_category
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	GetLegacyModelCategory	get_legacy_model_category
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	GetLegacyModelDisplayName	get_legacy_model_display_name
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ValidateUiMetadata	validate_ui_metadata
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	ValidateTargetVersions	validate_target_versions
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	PatchLegacyUiMetadata	patch_legacy_ui_metadata
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	operator<<	builtin Display for DeviceCategory
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::Create	Manifest::create
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::CreateForTesting	Manifest::create_for_testing
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::CreateInternal	create_internal
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::Load	Manifest::load
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::Manifest	Manifest::new
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::Manifest	Manifest::from_parts
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::HasAssets	Manifest::has_assets
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetAssetById	Manifest::get_asset_by_id
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetAssetByPublicKey	Manifest::get_asset_by_public_key
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetUseCasesRequiringAsset	Manifest::get_use_cases_requiring_asset
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::IsSolutionQuarantined	Manifest::is_solution_quarantined
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetRequiredAssetsForSolution	Manifest::get_required_assets_for_solution
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetRequiredAssets	Manifest::get_required_assets
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetRequiredAssets	Manifest::get_required_assets_for_use_cases
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	Manifest::GetPromptTemplateOverride	Manifest::get_prompt_template_override
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	GetBaseModelForComponent	get_base_model_for_component
+components/optimization_guide/core/model_execution/manifest_broker/manifest.cc	685	GetManifestUiMetadata	get_manifest_ui_metadata
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_value_utils.h	9	(file)	number_to_string (declared here, see .cc row)
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_value_utils.cc	41	(file)	number_to_string (layout compared with double-to-string.cc; digits not compared, see lib.rs)
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_value_utils.cc	41	GetStringFromValue	get_string_from_value
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_value_utils.cc	41	AreValuesEqual	are_values_equal
+components/optimization_guide/core/model_execution/repetition_checker.h	31	(file)	get_on_device_model_num_repeats, get_on_device_model_min_repeat_chars, get_on_device_model_retract_repeats (const fn)
+components/optimization_guide/core/model_execution/repetition_checker.h	31	GetOnDeviceModelNumRepeats	get_on_device_model_num_repeats
+components/optimization_guide/core/model_execution/repetition_checker.h	31	GetOnDeviceModelMinRepeatChars	get_on_device_model_min_repeat_chars
+components/optimization_guide/core/model_execution/repetition_checker.h	31	GetOnDeviceModelRetractRepeats	get_on_device_model_retract_repeats
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	(file)	substr (private helper), NewlineBuffer, Chunk
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	HasRepeatingSuffix	has_repeating_suffix_with
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	HasRepeatingSuffix	has_repeating_suffix
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	GetNumTrailingNewlines	get_num_trailing_newlines
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	CheckTextContainsNonNewline	check_text_contains_non_newline
+components/optimization_guide/core/model_execution/repetition_checker.cc	65	NewlineBuffer::Append	NewlineBuffer::append
+components/history/core/browser/top_sites_observer.h	21	(file)	TopSites, ChangeReason (traits and enum)
+components/history/core/browser/top_sites_observer.h	21	TopSitesObserver::TopSitesLoaded	TopSitesObserver::top_sites_loaded
+components/history/core/browser/top_sites_observer.h	21	TopSitesObserver::TopSitesChanged	TopSitesObserver::top_sites_changed
+components/trusted_vault/command_line_switches.h	9	(file)	K_TRUSTED_VAULT_SERVICE_URL_SWITCH
+components/trusted_vault/command_line_switches.cc	18	(file)	K_TRUSTED_VAULT_SERVICE_URL_SWITCH
+components/trusted_vault/command_line_switches.cc	18	ExtractTrustedVaultServiceURLFromCommandLine	extract_trusted_vault_service_url_from_command_line
+components/bookmarks/browser/bookmark_form_factor.h	9	(file)	BookmarkFormFactor
+components/bookmarks/browser/titled_url_node_sorter.h	19	(file)	TitledUrlNodes, TitledUrlNodeSet, TitledUrlNodeSorter (trait)
+components/bookmarks/browser/titled_url_node_sorter.h	19	TitledUrlNodeSorter::SortMatches	TitledUrlNodeSorter::sort_matches
+components/bookmarks/common/bookmark_bar_visibility_state.h	11	(file)	BookmarkBarVisibilityState
+components/bookmarks/common/bookmark_pref_names.h	32	(file)	K_* preference name constants; the IS_ANDROID block (lines 50-87) is other-system Android and is not ported
+printing/backend/cups_ipp_constants.h	51	(file)	K_IPP_* and K_* constants (see cups_ipp_constants.rs and lib.rs)
+printing/backend/cups_ipp_constants.cc	50	(file)	K_IPP_* and K_* constant values (see lib.rs: CUPS macro values not compared)
+printing/backend/ipp_handler_map.h	16	(file)	CupsOptionProvider (trait), AttributeHandler, HandlerMap

@@ -1,0 +1,33 @@
+[package]
+name = "components-password-manager-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser (part 2)"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+content-public-s4 = { path = "../content-public-s4" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+third-party-api = { path = "../third-party-api" }
+net-http-s4 = { path = "../net-http-s4" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,81 @@
+# C++ file	lines	function	in Rust
+components/policy/core/common/schema.h	97	(file)	constants and types: SENSITIVE_VALUE_MASK, SCHEMA_OPTIONS_*, SchemaOnErrorStrategy, ErrorPathItem, PolicyErrorPath, SchemaList, Schema::Iterator as PropertiesIterator
+components/policy/core/common/schema.h	97	Schema::valid	valid
+components/policy/core/common/schema.cc	1421	(file)	constants and tables: CHROME_BUG, INVALID, SCHEMA_TYPES_TO_VALUE_TYPES and the ATTRIBUTES_AND_TYPES_FOR_* tables
+components/policy/core/common/schema.cc	1421	ErrorPathToString	error_path_to_string
+components/policy/core/common/schema.cc	1421	CompareToString	compare_to_string
+components/policy/core/common/schema.cc	1421	MapSchemaKeyToValueType	map_schema_key_to_value_type
+components/policy/core/common/schema.cc	1421	SchemaTypeToValueType	schema_type_to_value_type
+components/policy/core/common/schema.cc	1421	StrategyAllowUnknown	strategy_allow_unknown
+components/policy/core/common/schema.cc	1421	StrategyAllowInvalidListEntry	strategy_allow_invalid_list_entry
+components/policy/core/common/schema.cc	1421	StrategyAllowUnknownWithoutWarning	strategy_allow_unknown_without_warning
+components/policy/core/common/schema.cc	1421	SchemaErrorFound	schema_error_found
+components/policy/core/common/schema.cc	1421	AddListIndexPrefixToPath	add_list_index_prefix_to_path
+components/policy/core/common/schema.cc	1421	AddDictKeyPrefixToPath	add_dict_key_prefix_to_path
+components/policy/core/common/schema.cc	1421	IgnoreUnknownAttributes	ignore_unknown_attributes
+components/policy/core/common/schema.cc	1421	CheckType	check_type
+components/policy/core/common/schema.cc	1421	IsValidType	is_valid_type
+components/policy/core/common/schema.cc	1421	ValidateAttributesAndTypes	validate_attributes_and_types
+components/policy/core/common/schema.cc	1421	ValidateEnum	validate_enum
+components/policy/core/common/schema.cc	1421	ValidateProperties	validate_properties
+components/policy/core/common/schema.cc	1421	IsFieldTypeObject	is_field_type_object
+components/policy/core/common/schema.cc	1421	IsValidSchema	is_valid_schema
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::data	field tables
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::root_node	root_node
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::validation_schema_root_node	validation_schema_root_node
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::schema	schema_node
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::properties	properties_node
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::property	property_range
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::restriction	restriction
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::required_property	required_properties_range
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::int_enums	int_enum_range
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::string_enums	string_enum_range
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::case_insensitive_lookup	case_insensitive_lookup
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::Wrap	wrap
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseSchema	parse_schema
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::CompileRegex	compile_regex
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::DetermineStorageSizes	determine_storage_sizes
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::Parse	parse
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseDictionary	parse_dictionary
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::BuildCaseInsensitiveLookup	build_case_insensitive_lookup
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseList	parse_list
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseEnum	parse_enum
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseRangedInt	parse_ranged_int
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ParseStringPattern	parse_string_pattern
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::ResolveReferences	resolve_references
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::FindSensitiveChildren	find_sensitive_children
+components/policy/core/common/schema.cc	1421	Schema::InternalStorage::FindSensitiveChildrenRecursive	find_sensitive_children_recursive
+components/policy/core/common/schema.cc	1421	Schema::Iterator::Iterator	new
+components/policy/core/common/schema.cc	1421	Schema::Iterator::Iterator	builtin Clone
+components/policy/core/common/schema.cc	1421	Schema::Iterator::operator=	builtin Clone
+components/policy/core/common/schema.cc	1421	Schema::Iterator::IsAtEnd	is_at_end
+components/policy/core/common/schema.cc	1421	Schema::Iterator::Advance	advance
+components/policy/core/common/schema.cc	1421	Schema::Iterator::key	key
+components/policy/core/common/schema.cc	1421	Schema::Iterator::schema	schema
+components/policy/core/common/schema.cc	1421	Schema::Schema	builtin Default
+components/policy/core/common/schema.cc	1421	Schema::Schema	from_node
+components/policy/core/common/schema.cc	1421	Schema::Schema	builtin Clone
+components/policy/core/common/schema.cc	1421	Schema::operator=	builtin Clone
+components/policy/core/common/schema.cc	1421	Schema::Wrap	wrap
+components/policy/core/common/schema.cc	1421	Schema::Validate	validate
+components/policy/core/common/schema.cc	1421	Schema::Normalize	normalize
+components/policy/core/common/schema.cc	1421	Schema::MaskSensitiveValues	mask_sensitive_values
+components/policy/core/common/schema.cc	1421	Schema::Parse	parse
+components/policy/core/common/schema.cc	1421	Schema::ParseToDictAndValidate	parse_to_dict_and_validate
+components/policy/core/common/schema.cc	1421	Schema::type	value_type
+components/policy/core/common/schema.cc	1421	Schema::GetPropertiesIterator	get_properties_iterator
+components/policy/core/common/schema.cc	1421	CompareKeys	lower_bound
+components/policy/core/common/schema.cc	1421	Schema::GetKnownProperty	get_known_property
+components/policy/core/common/schema.cc	1421	Schema::GetKnownPropertyKeyCaseInsensitive	get_known_property_key_case_insensitive
+components/policy/core/common/schema.cc	1421	Schema::GetAdditionalProperties	get_additional_properties
+components/policy/core/common/schema.cc	1421	Schema::GetPatternProperties	get_pattern_properties
+components/policy/core/common/schema.cc	1421	Schema::GetRequiredProperties	get_required_properties
+components/policy/core/common/schema.cc	1421	Schema::GetProperty	get_property
+components/policy/core/common/schema.cc	1421	Schema::GetMatchingProperties	get_matching_properties
+components/policy/core/common/schema.cc	1421	Schema::GetItems	get_items
+components/policy/core/common/schema.cc	1421	Schema::ValidateIntegerRestriction	validate_integer_restriction
+components/policy/core/common/schema.cc	1421	Schema::ValidateStringRestriction	validate_string_restriction
+components/policy/core/common/schema.cc	1421	Schema::MaskSensitiveValuesRecursive	mask_sensitive_values_recursive
+components/policy/core/common/schema.cc	1421	Schema::GetValidationSchema	get_validation_schema
+components/policy/core/common/schema.cc	1421	Schema::IsSensitiveValue	is_sensitive_value
+components/policy/core/common/schema.cc	1421	Schema::HasSensitiveChildren	has_sensitive_children

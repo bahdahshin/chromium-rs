@@ -1,0 +1,83 @@
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! Rust port of `net/url_request/url_request.h` and `url_request.cc`.
+//! `url_request_context.h` and `url_request_context.cc` are not ported yet.
+//!
+//! ## State
+//!
+//! This is a partial port. The file-level state is partial, so the files count
+//! as not ported in `PORTED.tsv`. Every function that is ported was compared
+//! with the C++. Each function that is not ported is marked `missing` there.
+//!
+//! The request is held as `Rc<RefCell<URLRequest>>`, because the job in
+//! `net-url-request-s3` keeps a `Weak` to it.
+//!
+//! ## Not ported
+//!
+//! - `URLRequestContext` (url_request_context.h and .cc). `URLRequest::new`
+//!   takes the creation time and the net log from its caller, not from a
+//!   context. The destructor, `context()`, `network_delegate()` and the
+//!   context registry are missing with it.
+//! - The request lifecycle: `Start`, `StartJob`, `RestartWithJob`, `Cancel`,
+//!   `CancelWithError`, `CancelWithSSLError`, `DoCancel`, `Read`, `Redirect`,
+//!   `FollowDeferredRedirect`, `ReceivedRedirect`, the `Notify*` functions,
+//!   the continue and cancel calls for auth, certificates and local network
+//!   access, `AbortAndCloseConnection`, `PrepareToRestart` and
+//!   `RetryWithStorageAccess`. They call the network delegate and the
+//!   context, which are not ported.
+//! - The `Delegate` default bodies for `OnAuthRequired`,
+//!   `OnCertificateRequested`, `OnSSLCertificateError`,
+//!   `OnPlatformLocalNetworkAccessPermissionRequired` and `OnResponseStarted`.
+//!   Their C++ defaults call the request's cancel methods, which are not
+//!   ported. The trait does not declare them yet.
+//! - The upload stream: `set_upload` and `has_upload`. `UploadDataStream` is
+//!   generic over its internal reader, and `URLRequest` does not store one.
+//! - `GetStateAsValue`, `LogBlockedBy`, `LogAndReportBlockedBy`,
+//!   `LogUnblocked`, which need the net log output of the request. The
+//!   `URL_REQUEST_SET_PRIORITY` event of `SetPriority` is also left out for
+//!   this reason; the rest of `SetPriority` is ported.
+//! - Load timing, error details, cookies (`maybe_sent_cookies`,
+//!   `maybe_stored_cookies`, `CanSetCookie`), the MIME type, charset and
+//!   response code getters, the callbacks for the request and response
+//!   headers, the shared dictionary getter, the device bound session
+//!   fields, the storage access status functions, the idempotency fields,
+//!   `SetDefaultCookiePolicyToBlock`, `SetURLChain`, `set_isolation_info`
+//!   and its variant, and `SetReferrer`.
+//! - `GetWeakPtr`. The request is shared with `Rc`, and the job's weak
+//!   reference comes from the caller.
+//! - `URLRequestJob` is in `net-url-request-s3`. The trait `URLRequest` that
+//!   the job uses is not implemented for this struct yet.
+//!
+//! ## Tests not ported
+//!
+//! None of the tests of `url_request_unittest.cc` are ported yet. The file has
+//! about 14,000 lines, and most of its tests need the context, a mock HTTP
+//! transaction and a test delegate.
+//!
+//! ## Differences from the C++
+//!
+//! - The request is `Rc<RefCell<URLRequest>>`, not a stack or heap object
+//!   with a raw pointer to the delegate. The delegate is a `Weak` to a
+//!   `RefCell<dyn Delegate>`. A delegate that is gone gets no callbacks, as a
+//!   null C++ pointer would not.
+//! - The delegate methods take the request as `&Rc<RefCell<URLRequest>>`, so
+//!   that they can call back into it after the request's borrow is released.
+//! - `GetTotalReceivedBytes`, `GetTotalSentBytes` and `GetRawBodyBytes`
+//!   return `i64`, not `base::ByteSize`, as the job's trait does.
+//! - `URLRequest::new` takes the creation time, as the caller takes it from
+//!   its clock.
+//! - `set_method` and the other setters that are `DCHECK`ed in C++ use
+//!   `debug_assert!`.
+//! - `GetLoadState` returns the state and the parameter as UTF-16 code units.
+//!   The C++ `base::UTF8ToUTF16` of the blocked-by name converts invalid UTF-8
+//!   with replacement characters. Here the name is a `String`, so its bytes are
+//!   already UTF-8.
+//! - `ConvertRealLoadTimesToBlockingTimes` and `CreateNetLogWithSource` are
+//!   private in C++, and are `pub` or private here as the caller needs.
+//!
+//! ## Known C++ issues
+//!
+//! None found in the parts that are ported.
+pub mod url_request;

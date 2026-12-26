@@ -1,0 +1,107 @@
+# C++ file	lines	function	in Rust
+remoting/host/desktop_geometry.h	17	(file)	DesktopResolution: the class, in desktop_geometry.rs
+remoting/host/desktop_geometry.h	17	DesktopResolution::DesktopResolution	DesktopResolution::new
+remoting/host/desktop_geometry.h	17	DesktopResolution::dimensions	DesktopResolution::dimensions
+remoting/host/desktop_geometry.h	17	DesktopResolution::dpi	DesktopResolution::dpi
+remoting/host/file_transfer/ipc_file_operations.h	51	(file)	IpcFileOperations, IpcFileOperationsFactory and RequestHandler: ipc_file_operations.rs
+remoting/host/file_transfer/ipc_file_operations.h	51	IpcFileOperations::RequestHandler::BeginFileRead	RequestHandler::begin_file_read
+remoting/host/file_transfer/ipc_file_operations.h	51	IpcFileOperations::RequestHandler::BeginFileWrite	RequestHandler::begin_file_write
+remoting/host/file_transfer/ipc_file_operations.cc	285	(file)	IpcReader and IpcWriter, with ReaderShared and WriterShared: ipc_file_operations.rs
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::GUARDED_BY_CONTEXT	field state
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcFileOperations	builtin struct literal, made by IpcFileOperations::create_reader and create_writer
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::CreateReader	IpcFileOperations::create_reader
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::CreateWriter	IpcFileOperations::create_writer
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperationsFactory::IpcFileOperationsFactory	IpcFileOperationsFactory::new
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperationsFactory::CreateFileOperations	IpcFileOperationsFactory::create_file_operations
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::IpcReader	builtin struct literal, made by IpcFileOperations::create_reader
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::Open	IpcReader::open
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::ReadChunk	IpcReader::read_chunk
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::filename	IpcReader::filename
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::size	IpcReader::size
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::state	IpcReader::state
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::OnChannelDisconnected	ReaderShared::on_channel_disconnected
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::GetWeakPtr	ReaderShared::get_weak_ptr
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::OnOpenResult	ReaderShared::on_open_result
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcReader::OnReadResult	ReaderShared::on_read_result
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::IpcWriter	builtin struct literal, made by IpcFileOperations::create_writer
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::Open	IpcWriter::open
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::WriteChunk	IpcWriter::write_chunk
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::Close	IpcWriter::close
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::state	IpcWriter::state
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::OnChannelDisconnected	WriterShared::on_channel_disconnected
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::GetWeakPtr	WriterShared::get_weak_ptr
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::OnOpenResult	WriterShared::on_open_result
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::OnOperationResult	WriterShared::on_operation_result
+remoting/host/file_transfer/ipc_file_operations.cc	285	IpcFileOperations::IpcWriter::OnCloseResult	WriterShared::on_close_result
+remoting/host/file_transfer/session_file_operations_handler.h	31	(file)	SessionFileOperationsHandler: session_file_operations_handler.rs
+remoting/host/file_transfer/session_file_operations_handler.cc	156	(file)	MojoFileReader, MojoFileWriter and the callback wrappers: session_file_operations_handler.rs
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::filename	MojoFileReader::filename
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::size	MojoFileReader::size
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::MojoFileReader	MojoFileReader::new
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::GetWeakPtr	MojoFileReader::get_weak_ptr
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::Open	MojoFileReader::open
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::OnFileOpened	file_read_opened
+remoting/host/file_transfer/session_file_operations_handler.cc	156	ReadChunkCallbackWrapper	read_chunk_result
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileReader::ReadChunk	MojoFileReader::read_chunk
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::MojoFileWriter	MojoFileWriter::new
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::Open	MojoFileWriter::open
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::OnFileOpened	file_write_opened
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::GetWeakPtr	MojoFileWriter::get_weak_ptr
+remoting/host/file_transfer/session_file_operations_handler.cc	156	FileWriterCallbackWrapper	writer_error
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::WriteChunk	MojoFileWriter::write_chunk
+remoting/host/file_transfer/session_file_operations_handler.cc	156	MojoFileWriter::CloseFile	MojoFileWriter::close_file
+remoting/host/file_transfer/session_file_operations_handler.cc	156	SessionFileOperationsHandler::SessionFileOperationsHandler	SessionFileOperationsHandler::new
+remoting/host/file_transfer/session_file_operations_handler.cc	156	SessionFileOperationsHandler::BeginFileRead	SessionFileOperationsHandler::begin_file_read
+remoting/host/file_transfer/session_file_operations_handler.cc	156	SessionFileOperationsHandler::BeginFileWrite	SessionFileOperationsHandler::begin_file_write
+remoting/host/input_monitor/local_hotkey_input_monitor.h	22	(file)	input_monitor_local_hotkey: the trait LocalHotkeyInputMonitor
+remoting/host/input_monitor/local_hotkey_input_monitor.h	22	LocalHotkeyInputMonitor::Create	missing defined in input_monitor/local_hotkey_input_monitor_linux.cc, which makes LocalHotkeyInputMonitorX11 from local_hotkey_input_monitor_x11.{h,cc}; no crate has them
+remoting/host/linux/created_session_tracker.h	38	(file)	Entry: the struct, in created_session_tracker.rs
+remoting/host/linux/created_session_tracker.cc	261	(file)	constants and write_file_atomically (ImportantFileWriter); see lib.rs
+remoting/host/linux/created_session_tracker.cc	261	IsValidSessionId	is_valid_session_id
+remoting/host/linux/created_session_tracker.cc	261	IsValidUsername	is_valid_username
+remoting/host/linux/created_session_tracker.cc	261	ValidateEntry	validate_entry
+remoting/host/linux/created_session_tracker.cc	261	ValueToUid	value_to_uid
+remoting/host/linux/created_session_tracker.cc	261	ParseEntries	parse_entries
+remoting/host/linux/created_session_tracker.cc	261	SerializeEntries	serialize_entries
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::GetDefaultFilePath	CreatedSessionTracker::get_default_file_path
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::CreatedSessionTracker	CreatedSessionTracker::new
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::CreatedSessionTracker	CreatedSessionTracker::with_file_path
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::~CreatedSessionTracker	builtin Drop; the sequence DCHECK is left out
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::Load	CreatedSessionTracker::load
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::Add	CreatedSessionTracker::add
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::Remove	CreatedSessionTracker::remove
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::LoadForUpdate	CreatedSessionTracker::load_for_update
+remoting/host/linux/created_session_tracker.cc	261	CreatedSessionTracker::Save	CreatedSessionTracker::save
+remoting/host/linux/curtain_mode_wayland.h	16	(file)	CurtainModeWayland: the struct, in linux/curtain_mode_wayland.rs
+remoting/host/linux/curtain_mode_wayland.cc	9	(file)	CurtainModeWayland: the struct, in linux/curtain_mode_wayland.rs
+remoting/host/linux/curtain_mode_wayland.cc	9	CurtainModeWayland::CurtainModeWayland	CurtainModeWayland::new
+remoting/host/linux/curtain_mode_wayland.cc	9	CurtainModeWayland::~CurtainModeWayland	builtin Drop
+remoting/host/linux/curtain_mode_wayland.cc	9	CurtainModeWayland::Activate	CurtainModeWayland::activate (CurtainMode trait)
+remoting/host/linux/dbus_interfaces/org_freedesktop_DBus_ObjectManager.h	33	(file)	constants only, no functions: linux/dbus_interfaces/org_freedesktop_dbus_object_manager.rs
+remoting/host/linux/dbus_interfaces/org_freedesktop_host_portal_Registry.h	25	(file)	constants only, no functions: linux/dbus_interfaces/org_freedesktop_host_portal_registry.rs
+remoting/host/linux/dbus_interfaces/org_freedesktop_portal_RemoteDesktop.h	212	(file)	constants only, no functions: linux/dbus_interfaces/org_freedesktop_portal_remote_desktop.rs
+remoting/host/linux/dbus_interfaces/org_freedesktop_portal_ScreenCast.h	79	(file)	constants only, no functions: linux/dbus_interfaces/org_freedesktop_portal_screen_cast.rs
+remoting/host/linux/dbus_interfaces/org_gnome_DisplayManager.h	73	(file)	constants only, no functions: linux/dbus_interfaces/org_gnome_display_manager.rs
+remoting/host/linux/dbus_interfaces/org_gnome_Mutter_RemoteDesktop.h	297	(file)	constants only, no functions: linux/dbus_interfaces/org_gnome_mutter_remote_desktop.rs
+remoting/host/linux/fd_string_writer.h	31	(file)	FdStringWriter and the traits FileDescriptorWatcher and FileDescriptorController: linux/fd_string_writer.rs
+remoting/host/linux/fd_string_writer.cc	52	(file)	FdStringWriter and the traits FileDescriptorWatcher and FileDescriptorController: linux/fd_string_writer.rs
+remoting/host/linux/fd_string_writer.cc	52	FdStringWriter::Write	FdStringWriter::write
+remoting/host/linux/fd_string_writer.cc	52	FdStringWriter::FdStringWriter	builtin struct literal, made by FdStringWriter::write
+remoting/host/linux/fd_string_writer.cc	52	FdStringWriter::OnFdWritable	on_fd_writable
+remoting/host/linux/pipewire_mouse_cursor_monitor.h	27	(file)	PipewireMouseCursorMonitor, and the traits PipewireMouseCursorCapturer and its observer: linux/pipewire_mouse_cursor_monitor.rs
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	(file)	PipewireMouseCursorMonitor, and the traits PipewireMouseCursorCapturer and its observer: linux/pipewire_mouse_cursor_monitor.rs
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::PipewireMouseCursorMonitor	PipewireMouseCursorMonitor::new
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::Init	PipewireMouseCursorMonitor::init
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::SetPreferredCaptureInterval	PipewireMouseCursorMonitor::set_preferred_capture_interval
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::OnCursorShapeChanged	Observer::on_cursor_shape_changed
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::OnCursorPositionChanged	Observer::on_cursor_position_changed
+remoting/host/linux/pipewire_mouse_cursor_monitor.cc	56	PipewireMouseCursorMonitor::ReportInitialCursorInfo	Observer::report_initial_cursor_info
+remoting/host/linux/x11_keyboard.h	21	(file)	X11Keyboard: the trait, in linux/x11_keyboard.rs
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::~X11Keyboard	builtin Drop
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::GetUnusedKeycodes	X11Keyboard::get_unused_keycodes
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::PressKey	X11Keyboard::press_key
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::FindKeycode	X11Keyboard::find_keycode
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::ChangeKeyMapping	X11Keyboard::change_key_mapping
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::Flush	X11Keyboard::flush
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::Sync	X11Keyboard::sync
+remoting/host/linux/x11_keyboard.h	21	X11Keyboard::X11Keyboard	builtin trait has no constructor

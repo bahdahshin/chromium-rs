@@ -1,0 +1,159 @@
+# C++ file	lines	function	in Rust
+components/metrics/drive_metrics_provider.h	54	(file)	DriveMetricsProvider, SeekPenaltyResponse, DriveMetrics
+components/metrics/drive_metrics_provider.cc	115	(file)	FILE_EXE, PathKey, register_prefs, DriveInfoReader, PathService
+components/metrics/drive_metrics_provider.cc	115	RecordTriStateMetric	record_tri_state_metric
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::DriveMetricsProvider	DriveMetricsProvider::new
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::ProvideSystemProfileMetrics	provide_system_profile_metrics
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::RegisterPrefs	register_prefs
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::AsyncInit	async_init
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::GetDriveMetricsOnBackgroundThread	get_drive_metrics_on_background_thread
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::QuerySeekPenalty	query_seek_penalty
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::GotDriveMetrics	got_drive_metrics
+components/metrics/drive_metrics_provider.cc	115	DriveMetricsProvider::FillDriveMetrics	fill_drive_metrics
+components/metrics/dwa/dwa_pref_names.h	8	(file)	UNSENT_LOG_STORE_NAME, DWA_CLIENT_ID, DWA_CLIENT_ID_LAST_UPDATED
+components/metrics/dwa/dwa_pref_names.cc	6	(file)	UNSENT_LOG_STORE_NAME, DWA_CLIENT_ID, DWA_CLIENT_ID_LAST_UPDATED
+components/metrics/private_metrics/private_metrics_features.h	9	(file)	PRIVATE_METRICS_FEATURE
+components/metrics/private_metrics/private_metrics_features.cc	4	(file)	PRIVATE_METRICS_FEATURE
+components/metrics/dwa/dwa_recorder.h	35	(file)	DWA_FEATURE, DwaRecorder, FieldTrialNameHasher, ActiveFieldTrials
+components/metrics/dwa/dwa_recorder.cc	106	(file)	DWA_FEATURE, DwaRecorder, FieldTrialNameHasher, ActiveFieldTrials
+components/metrics/dwa/dwa_recorder.cc	106	PopulateFieldTrialsForDwaEvent	populate_field_trials_for_dwa_event
+components/metrics/dwa/dwa_recorder.cc	106	BuildDwaEvents	build_dwa_events
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::EnableRecording	DwaRecorder::enable_recording
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::DisableRecording	DwaRecorder::disable_recording
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::Purge	DwaRecorder::purge
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::IsEnabled	DwaRecorder::is_enabled
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::Get	DwaRecorder::with_global
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::AddEntry	DwaRecorder::add_entry
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::HasEntries	DwaRecorder::has_entries
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::TakeDwaEvents	DwaRecorder::take_dwa_events
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::GetEntriesForTesting	DwaRecorder::get_entries_for_testing
+components/metrics/dwa/dwa_recorder.cc	106	DwaRecorder::IsDwaOrPrivateMetricsFeatureEnabled	is_dwa_or_private_metrics_feature_enabled
+components/metrics/dwa/dwa_rotation_scheduler.h	19	(file)	DwaRotationScheduler
+components/metrics/dwa/dwa_rotation_scheduler.cc	17	(file)	DwaRotationScheduler
+components/metrics/dwa/dwa_rotation_scheduler.cc	17	DwaRotationScheduler::DwaRotationScheduler	DwaRotationScheduler::new
+components/metrics/dwa/dwa_rotation_scheduler.cc	17	DwaRotationScheduler::LogMetricsInitSequence	DwaRotationGate::log_metrics_init_sequence
+components/metrics/enabled_state_provider.h	12	(file)	EnabledStateProvider, set_ignore_force_field_trials_for_testing
+components/metrics/enabled_state_provider.h	12	EnabledStateProvider::IsConsentGiven	EnabledStateProvider::is_consent_given
+components/metrics/enabled_state_provider.cc	18	(file)	FORCE_FIELD_TRIALS_SWITCH, IGNORE_FORCE_FIELD_TRIALS_FOR_TESTING
+components/metrics/enabled_state_provider.cc	18	EnabledStateProvider::IsReportingEnabled	EnabledStateProvider::is_reporting_enabled
+components/metrics/enabled_state_provider.cc	18	EnabledStateProvider::SetIgnoreForceFieldTrialsForTesting	set_ignore_force_field_trials_for_testing
+components/metrics/histogram_encoder.h	17	(file)	HISTOGRAM_DENYLIST, MetricNameHasher, HistogramSamples
+components/metrics/histogram_encoder.cc	76	(file)	HISTOGRAM_DENYLIST, HISTOGRAM_DENYLIST_PARAM, MetricNameHasher, HistogramSamples
+components/metrics/histogram_encoder.cc	76	GetHistogramDenylist	histogram_denylist_hashes
+components/metrics/histogram_encoder.cc	76	EncodeHistogramDelta	encode_histogram_delta
+components/metrics/metrics_reporting_default_state.h	19	(file)	EnableMetricsDefault
+components/metrics/metrics_reporting_default_state.cc	25	(file)	EnableMetricsDefault
+components/metrics/metrics_reporting_default_state.cc	25	RegisterMetricsReportingStatePrefs	register_metrics_reporting_state_prefs
+components/metrics/metrics_reporting_default_state.cc	25	RecordMetricsReportingDefaultState	record_metrics_reporting_default_state
+components/metrics/metrics_reporting_default_state.cc	25	ForceRecordMetricsReportingDefaultState	force_record_metrics_reporting_default_state
+components/metrics/metrics_reporting_default_state.cc	25	GetMetricsReportingDefaultState	get_metrics_reporting_default_state
+components/metrics/structured/lib/event_storage.h	30	(file)	EventStorage
+components/metrics/structured/lib/event_storage.h	30	EventStorage::IsReady	is_ready
+components/metrics/structured/lib/event_storage.h	30	EventStorage::OnReady	on_ready
+components/metrics/structured/lib/event_storage.h	30	EventStorage::AddEvent	add_event
+components/metrics/structured/lib/event_storage.h	30	EventStorage::TakeEvents	take_events
+components/metrics/structured/lib/event_storage.h	30	EventStorage::RecordedEventsCount	recorded_events_count
+components/metrics/structured/lib/event_storage.h	30	EventStorage::HasEvents	has_events
+components/metrics/structured/lib/event_storage.h	30	EventStorage::Purge	purge
+components/metrics/structured/lib/event_storage.h	30	EventStorage::CopyEvents	copy_events
+components/metrics/structured/lib/event_storage.h	30	EventStorage::AddBatchEvents	add_batch_events
+components/metrics/structured/lib/key_util.h	15	(file)	KEY_SIZE
+components/metrics/structured/lib/key_util.cc	44	(file)	KEY_SIZE
+components/metrics/structured/lib/key_util.cc	44	GenerateNewKey	generate_new_key
+components/metrics/structured/lib/key_util.cc	44	CreateValueFromKeyProto	create_value_from_key_proto
+components/metrics/structured/lib/key_util.cc	44	CreateKeyProtoFromValue	create_key_proto_from_value
+components/metrics/structured/lib/persistent_proto_internal.h	82	(file)	ReadStatus, WriteStatus, IMPORTANT_FILE_TAG, ReadCallback, WriteCallback, PersistentProtoInternal
+components/metrics/structured/lib/persistent_proto_internal.h	82	PersistentProtoInternal::GetProto	field proto
+components/metrics/structured/lib/persistent_proto_internal.h	82	PersistentProtoInternal::get	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto_internal.h	82	PersistentProtoInternal::get	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto_internal.h	82	PersistentProtoInternal::has_value	PersistentProtoInternal::has_value
+components/metrics/structured/lib/persistent_proto_internal.h	82	PersistentProtoInternal::path	PersistentProtoInternal::path
+components/metrics/structured/lib/persistent_proto_internal.cc	173	(file)	read_file, remove_file, post_read
+components/metrics/structured/lib/persistent_proto_internal.cc	173	Read	read_file
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::PersistentProtoInternal	PersistentProtoInternal::new
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::~PersistentProtoInternal	builtin nothing to do: the queue and the state are dropped with the object
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::OnReadComplete	on_read_complete
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::QueueWrite	PersistentProtoInternal::queue_write
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::OnWriteAttempt	on_write_attempt
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::OnWriteComplete	on_write_complete
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::Purge	PersistentProtoInternal::purge
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::SerializeData	PersistentProtoInternal::serialize_data
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::StartWriteForTesting	PersistentProtoInternal::start_write_for_testing
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::UpdatePath	PersistentProtoInternal::update_path
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::DeallocProto	PersistentProtoInternal::dealloc_proto
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::QueueFileDelete	queue_file_delete
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::FlushQueuedWrites	flush_queued_writes
+components/metrics/structured/lib/persistent_proto_internal.cc	173	PersistentProtoInternal::SerializeProtoForWrite	serialize_proto_for_write
+components/metrics/structured/lib/persistent_proto.h	37	(file)	PersistentProto
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::PersistentProto	PersistentProto::new
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::~PersistentProto	builtin Drop calls dealloc_proto
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::get	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::get	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::operator->	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::operator->	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::operator*	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::operator*	PersistentProtoInternal::get
+components/metrics/structured/lib/persistent_proto.h	37	PersistentProto::GetProto	field proto
+components/metrics/structured/lib/key_data.h	47	(file)	KeyData, StorageDelegate
+components/metrics/structured/lib/key_data.h	47	KeyData::StorageDelegate::IsReady	StorageDelegate::is_ready
+components/metrics/structured/lib/key_data.h	47	KeyData::StorageDelegate::GetKey	StorageDelegate::get_key
+components/metrics/structured/lib/key_data.h	47	KeyData::StorageDelegate::UpsertKey	StorageDelegate::upsert_key
+components/metrics/structured/lib/key_data.h	47	KeyData::StorageDelegate::Purge	StorageDelegate::purge
+components/metrics/structured/lib/key_data.cc	110	(file)	u64_from_native_endian, hash_to_hex, in_days, saturate_to_i32
+components/metrics/structured/lib/key_data.cc	110	HashToHex	hash_to_hex
+components/metrics/structured/lib/key_data.cc	110	NowInDays	KeyData::now_in_days
+components/metrics/structured/lib/key_data.cc	110	KeyData::KeyData	KeyData::new
+components/metrics/structured/lib/key_data.cc	110	KeyData::Id	KeyData::id
+components/metrics/structured/lib/key_data.cc	110	KeyData::HmacMetric	KeyData::hmac_metric
+components/metrics/structured/lib/key_data.cc	110	KeyData::LastKeyRotation	KeyData::last_key_rotation
+components/metrics/structured/lib/key_data.cc	110	KeyData::GetKeyAgeInWeeks	KeyData::get_key_age_in_weeks
+components/metrics/structured/lib/key_data.cc	110	KeyData::Purge	KeyData::purge
+components/metrics/structured/lib/key_data.cc	110	KeyData::EnsureKeyUpdated	KeyData::ensure_key_updated
+components/metrics/structured/lib/key_data.cc	110	KeyData::GetKeyBytes	KeyData::get_key_bytes
+components/metrics/structured/lib/key_data_provider.h	37	(file)	KeyDataProvider, KeyDataProviderObserver
+components/metrics/structured/lib/key_data_provider.h	37	KeyDataProvider::Observer::OnKeyReady	KeyDataProviderObserver::on_key_ready
+components/metrics/structured/lib/key_data_provider.h	37	KeyDataProvider::IsReady	KeyDataProvider::is_ready
+components/metrics/structured/lib/key_data_provider.h	37	KeyDataProvider::GetId	KeyDataProvider::get_id
+components/metrics/structured/lib/key_data_provider.h	37	KeyDataProvider::GetKeyData	KeyDataProvider::get_key_data
+components/metrics/structured/lib/key_data_provider.h	37	KeyDataProvider::Purge	KeyDataProvider::purge
+components/metrics/structured/lib/key_data_provider.cc	25	(file)	KeyDataProvider
+components/metrics/structured/lib/key_data_provider.cc	25	KeyDataProvider::AddObserver	KeyDataProvider::add_observer
+components/metrics/structured/lib/key_data_provider.cc	25	KeyDataProvider::RemoveObserver	KeyDataProvider::remove_observer
+components/metrics/structured/lib/key_data_provider.cc	25	KeyDataProvider::IsProfileReady	KeyDataProvider::is_profile_ready
+components/metrics/structured/lib/key_data_provider.cc	25	KeyDataProvider::NotifyKeyReady	KeyDataProvider::notify_key_ready
+components/metrics/structured/lib/key_data_provider.cc	25	KeyDataProvider::GetSecondaryId	KeyDataProvider::get_secondary_id
+components/metrics/version_utils.h	14	(file)	VersionChannel, get_version_string, as_protobuf_channel, get_app_package_name, get_operating_system_name
+components/metrics/version_utils.cc	60	(file)	VersionChannel, get_version_string, as_protobuf_channel, get_app_package_name, get_operating_system_name
+components/metrics/version_utils.cc	60	GetVersionString	get_version_string
+components/metrics/version_utils.cc	60	AsProtobufChannel	as_protobuf_channel
+components/metrics/version_utils.cc	60	GetAppPackageName	get_app_package_name
+components/metrics/version_utils.cc	60	GetOperatingSystemName	get_operating_system_name
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_notification_result.h	14	(file)	TailoredSecurityNotificationResult
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_outcome.h	12	(file)	TailoredSecurityOutcome
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_observer.h	15	(file)	TailoredSecurityServiceObserver
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_observer.h	15	TailoredSecurityServiceObserver::OnTailoredSecurityBitChanged	on_tailored_security_bit_changed
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_observer.h	15	TailoredSecurityServiceObserver::OnSyncNotificationMessageRequest	on_sync_notification_message_request
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_observer.h	15	TailoredSecurityServiceObserver::OnTailoredSecurityServiceDestroyed	on_tailored_security_service_destroyed
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_util.h	17	(file)	TAILORED_SECURITY_DISABLED_DIALOG_SHOWN and the other user action names
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_util.cc	48	(file)	TAILORED_SECURITY_DISABLED_DIALOG_SHOWN and the other user action names
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_util.cc	48	GetUserActionString	get_user_action_string
+components/safe_browsing/core/browser/tailored_security_service/tailored_security_service_util.cc	48	RecordEnabledNotificationResult	record_enabled_notification_result
+components/safe_browsing/core/browser/web_ui/safe_browsing_local_state_delegate.h	16	(file)	SafeBrowsingLocalStateDelegate
+components/safe_browsing/core/browser/web_ui/safe_browsing_local_state_delegate.h	16	SafeBrowsingLocalStateDelegate::GetLocalState	get_local_state
+components/safe_browsing/core/common/phishing_classifier/features.h	47	(file)	FeatureMap, features
+components/safe_browsing/core/common/phishing_classifier/features.h	47	FeatureMap::features	FeatureMap::features
+components/safe_browsing/core/common/phishing_classifier/features.cc	47	(file)	FeatureMap, features, MAX_FEATURE_MAP_SIZE
+components/safe_browsing/core/common/phishing_classifier/features.cc	47	FeatureMap::AddBooleanFeature	FeatureMap::add_boolean_feature
+components/safe_browsing/core/common/phishing_classifier/features.cc	47	FeatureMap::AddRealFeature	FeatureMap::add_real_feature
+components/safe_browsing/core/common/phishing_classifier/features.cc	47	FeatureMap::Clear	FeatureMap::clear
+components/safe_browsing/core/common/scheme_logger.h	45	(file)	UrlScheme, URL_SCHEME_MAX_VALUE
+components/safe_browsing/core/common/scheme_logger.cc	50	(file)	UrlScheme, URL_SCHEME_MAX_VALUE, SCHEME_OPTIONS
+components/safe_browsing/core/common/scheme_logger.cc	50	LogScheme	log_scheme
+components/metrics/structured/lib/arena_persistent_proto.h	61	(file)	ArenaPersistentProto
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::ArenaPersistentProto	ArenaPersistentProto::new
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::~ArenaPersistentProto	builtin Drop calls dealloc_proto
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::get	PersistentProtoInternal::get
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::operator->	PersistentProtoInternal::get
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::operator*	PersistentProtoInternal::get
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::GetProto	field proto
+components/metrics/structured/lib/arena_persistent_proto.h	61	ArenaPersistentProto::arena	missing Rust has no protobuf arena, so there is nothing to return; the message is kept without one

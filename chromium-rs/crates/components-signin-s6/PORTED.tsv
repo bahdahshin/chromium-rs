@@ -1,0 +1,190 @@
+# C++ file	lines	function	in Rust
+components/signin/public/identity_manager/identity_manager.h	485	(file)	IdentityManager
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnPrimaryAccountChanged	Observer::on_primary_account_changed
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnRefreshTokenUpdatedForAccount	Observer::on_refresh_token_updated_for_account
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnRefreshTokenRemovedForAccount	Observer::on_refresh_token_removed_for_account
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnErrorStateOfRefreshTokenUpdatedForAccount	Observer::on_error_state_of_refresh_token_updated_for_account
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnRefreshTokensLoaded	Observer::on_refresh_tokens_loaded
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnAccountsInCookieUpdated	Observer::on_accounts_in_cookie_updated
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnAccountsCookieDeletedByUserAction	Observer::on_accounts_cookie_deleted_by_user_action
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnEndBatchOfRefreshTokenStateChanges	Observer::on_end_batch_of_refresh_token_state_changes
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnExtendedAccountInfoUpdated	Observer::on_extended_account_info_updated
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnExtendedAccountInfoRemoved	Observer::on_extended_account_info_removed
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnAccountsOnDeviceChanged	other-system Apple
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnEndBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnIdentityManagerShutdown	Observer::on_identity_manager_shutdown
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnAccessTokenRequested	DiagnosticsObserver::on_access_token_requested
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnAccessTokenRequestCompleted	DiagnosticsObserver::on_access_token_request_completed
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnAccessTokenRemovedFromCache	DiagnosticsObserver::on_access_token_removed_from_cache
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnRefreshTokenUpdatedForAccountFromSource	DiagnosticsObserver::on_refresh_token_updated_for_account_from_source
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnRefreshTokenRemovedForAccountFromSource	DiagnosticsObserver::on_refresh_token_removed_for_account_from_source
+components/signin/public/identity_manager/identity_manager.h	485	ScopedObservationTraits<signin::IdentityManager, signin::IdentityManager::DiagnosticsObserver>::AddObserver	IdentityManager::add_diagnostics_observer
+components/signin/public/identity_manager/identity_manager.h	485	ScopedObservationTraits<signin::IdentityManager, signin::IdentityManager::DiagnosticsObserver>::RemoveObserver	IdentityManager::remove_diagnostics_observer
+components/signin/public/identity_manager/identity_manager.h	485	FromJniTrait<signin::IdentityManager*, JIdentityManager>::Convert	other-system Android
+components/signin/public/identity_manager/identity_manager.h	485	ToJniTrait<JIdentityManager, signin::IdentityManager>::Convert	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	(file)	IdentityManager
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IdentityManager	IdentityManager::new
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::~IdentityManager	builtin Drop: the services are dropped with the struct. The Android Java object is not used.
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::Shutdown	missing notifies the observers only; the C++ also removes the diagnostics observer from the token service and releases the services, which the port does not do (see lib.rs)
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsBatchOfPrimaryAccountChangesInProgress	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::StartBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AddObserver	IdentityManager::add_observer
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveObserver	IdentityManager::remove_observer
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountInfo	IdentityManager::get_primary_account_info
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountId	IdentityManager::get_primary_account_id
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasPrimaryAccount	IdentityManager::has_primary_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::CreateAccessTokenFetcherWithDynamicScopesForAccount	IdentityManager::create_access_token_fetcher_with_dynamic_scopes_for_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::CreateAccessTokenFetcherForAccount	IdentityManager::create_access_token_fetcher_for_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::CreateAccessTokenFetcherForAccount	IdentityManager::create_access_token_fetcher_for_account_with_url_loader_factory
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveAccessTokenFromCache	IdentityManager::remove_access_token_from_cache
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsWithRefreshTokens	IdentityManager::get_accounts_with_refresh_tokens
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetExtendedAccountInfoForAccountsWithRefreshToken	IdentityManager::get_extended_account_info_for_accounts_with_refresh_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasPrimaryAccountWithRefreshToken	IdentityManager::has_primary_account_with_refresh_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshToken	IdentityManager::has_account_with_refresh_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenOnDevice	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AreRefreshTokensLoaded	IdentityManager::are_refresh_tokens_loaded
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenInPersistentErrorState	IdentityManager::has_account_with_refresh_token_in_persistent_error_state
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GenerateBindingKeyRegistrationToken	IdentityManager::generate_binding_key_registration_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithBoundRefreshToken	IdentityManager::has_account_with_bound_refresh_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenBoundToMtls	IdentityManager::has_account_with_refresh_token_bound_to_mtls
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AllBoundTokensShareSameBindingKey	IdentityManager::all_bound_tokens_share_same_binding_key
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetWrappedBindingKey	IdentityManager::get_wrapped_binding_key
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetErrorStateOfRefreshTokenForAccount	IdentityManager::get_error_state_of_refresh_token_for_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfo	IdentityManager::find_extended_account_info
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByAccountId	IdentityManager::find_extended_account_info_by_account_id
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByEmailAddress	IdentityManager::find_extended_account_info_by_email_address
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByGaiaId	IdentityManager::find_extended_account_info_by_gaia_id
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsInCookieJar	IdentityManager::get_accounts_in_cookie_jar
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetCachedAccountsInCookieJar	IdentityManager::get_cached_accounts_in_cookie_jar
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetSessionIndexForPrimaryAccount	IdentityManager::get_session_index_for_primary_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountMutator	IdentityManager::get_primary_account_mutator
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsMutator	IdentityManager::get_accounts_mutator
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsCookieMutator	IdentityManager::get_accounts_cookie_mutator
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetDeviceAccountsSynchronizer	IdentityManager::get_device_accounts_synchronizer
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsOnDevice	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindAccountInfoOnDeviceByGaiaId	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::SetCapabilityOverride	IdentityManager::set_capability_override
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AddDiagnosticsObserver	IdentityManager::add_diagnostics_observer
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveDiagnosticsObserver	IdentityManager::remove_diagnostics_observer
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnNetworkInitialized	IdentityManager::on_network_initialized
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::PickAccountIdForAccount	IdentityManager::pick_account_id_for_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterLocalStatePrefs	identity_manager::register_local_state_prefs
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterProfilePrefs	identity_manager::register_profile_prefs
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetDiagnosticsProvider	IdentityManager::get_diagnostics_provider
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::PrepareForAddingNewAccount	IdentityManager::prepare_for_adding_new_account
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetJavaObject	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FromJavaObject	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetIdentityMutatorJavaObject	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountInfo	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByAccountId	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByEmailAddress	other-system Android
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsClearPrimaryAccountAllowed	IdentityManager::is_clear_primary_account_allowed
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetWeakPtr	IdentityManager::get_weak_ptr
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedPrimaryAccountInfo	IdentityManager::find_extended_primary_account_info
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountManager	IdentityManager::services
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetTokenService	IdentityManager::services
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountTrackerService	IdentityManager::services
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountFetcherService	IdentityManager::services
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetGaiaCookieManagerService	IdentityManager::services
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountManagerFacade	missing returns the ChromeOS account manager facade, which is in chromeos/ash and not in this slice
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountInfoForAccountWithRefreshToken	IdentityManager::get_account_info_for_account_with_refresh_token
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnPrimaryAccountChanged	IdentityManager::on_primary_account_changed
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenAvailable	IdentityManager::on_refresh_token_available
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenRevoked	IdentityManager::on_refresh_token_revoked
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokensLoaded	IdentityManager::on_refresh_tokens_loaded
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchChanges	IdentityManager::on_end_batch_changes
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAuthErrorChanged	IdentityManager::on_auth_error_changed
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountsOnDeviceChanged	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountOnDeviceUpdated	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnGaiaAccountsInCookieUpdated	IdentityManager::on_gaia_accounts_in_cookie_updated
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnGaiaCookieDeletedByUserAction	IdentityManager::on_gaia_cookie_deleted_by_user_action
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccessTokenRequested	IdentityManager::on_access_token_requested
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnFetchAccessTokenComplete	IdentityManager::on_fetch_access_token_complete
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccessTokenRemoved	IdentityManager::on_access_token_removed
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenAvailableFromSource	IdentityManager::on_refresh_token_available_from_source
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenRevokedFromSource	IdentityManager::on_refresh_token_revoked_from_source
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountUpdated	IdentityManager::on_account_updated
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountRemoved	IdentityManager::on_account_removed
+components/signin/public/identity_manager/primary_account_access_token_fetcher.h	60	(file)	struct PrimaryAccountAccessTokenFetcher, enum Mode, traits IdentityManagerForPrimaryFetcher and PrimaryAccountChangeEventView
+components/signin/public/identity_manager/primary_account_access_token_fetcher.h	60	PrimaryAccountAccessTokenFetcher::access_token_request_retried	PrimaryAccountAccessTokenFetcher::access_token_request_retried
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	(file)	struct PrimaryAccountAccessTokenFetcher, enum Mode, traits IdentityManagerForPrimaryFetcher and PrimaryAccountChangeEventView
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::PrimaryAccountAccessTokenFetcher	PrimaryAccountAccessTokenFetcher::new
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::PrimaryAccountAccessTokenFetcher	PrimaryAccountAccessTokenFetcher::new_with_callback
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::Start	PrimaryAccountAccessTokenFetcher::start
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::GetAccountId	get_account_id
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::AreCredentialsAvailable	are_credentials_available
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::StartAccessTokenRequest	start_access_token_request
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::OnPrimaryAccountChanged	PrimaryAccountAccessTokenFetcher::on_primary_account_changed
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::OnRefreshTokenUpdatedForAccount	PrimaryAccountAccessTokenFetcher::on_refresh_token_updated_for_account
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::OnIdentityManagerShutdown	PrimaryAccountAccessTokenFetcher::on_identity_manager_shutdown
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::ProcessSigninStateChange	process_signin_state_change
+components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::OnAccessTokenFetchComplete	on_access_token_fetch_complete
+components/feed/core/v2/public/types.h	107	(file)	types: the structs, enums and id types of types.h, with the AccountInfo definitions of public_types.cc
+components/feed/core/v2/public/types.h	107	SerializeDebugStreamData	types::serialize_debug_stream_data
+components/feed/core/v2/public/types.h	107	DeserializeDebugStreamData	types::deserialize_debug_stream_data
+components/feed/core/v2/public/stream_type.h	27	(file)	stream_type: StreamType
+components/feed/core/v2/public/stream_type.h	27	StreamType::StreamType	StreamType::new
+components/feed/core/v2/public/stream_type.h	27	StreamType::operator<	builtin derived PartialOrd
+components/feed/core/v2/public/stream_type.h	27	StreamType::IsForYou	StreamType::is_for_you
+components/feed/core/v2/public/stream_type.h	27	StreamType::IsValid	StreamType::is_valid
+components/feed/core/v2/public/stream_type.h	27	StreamType::GetKind	StreamType::get_kind
+components/feed/core/v2/public/stream_type.h	27	operator<<	builtin Display impl
+components/feed/core/v2/public/stream_type.cc	11	(file)	stream_type: StreamType
+components/feed/core/v2/public/stream_type.cc	11	StreamType::ToString	StreamType::to_string_name
+components/feed/core/v2/config.h	45	(file)	config: struct Config
+components/feed/core/v2/config.cc	109	(file)	config: the feed config functions
+components/feed/core/v2/config.cc	109	CapabilityDisabled	capability_disabled
+components/feed/core/v2/config.cc	109	OverrideWithFinch	override_with_finch
+components/feed/core/v2/config.cc	109	OverrideWithSwitches	override_with_switches
+components/feed/core/v2/config.cc	109	GetFeedConfig	get_feed_config
+components/feed/core/v2/config.cc	109	SetUseFeedQueryRequests	set_use_feed_query_requests
+components/feed/core/v2/config.cc	109	SetFeedConfigForTesting	set_feed_config_for_testing
+components/feed/core/v2/config.cc	109	OverrideConfigWithFinchForTesting	override_config_with_finch_for_testing
+components/feed/core/v2/config.cc	109	Config::GetStalenessThreshold	Config::get_staleness_threshold
+components/feed/core/v2/public/feed_api.h	114	(file)	trait FeedApi with associated types SurfaceRenderer and LoggingParameters
+components/feed/core/v2/public/feed_api.h	114	FeedApi::CreateSurface	FeedApi::create_surface
+components/feed/core/v2/public/feed_api.h	114	FeedApi::DestroySurface	FeedApi::destroy_surface
+components/feed/core/v2/public/feed_api.h	114	FeedApi::AttachSurface	FeedApi::attach_surface
+components/feed/core/v2/public/feed_api.h	114	FeedApi::DetachSurface	FeedApi::detach_surface
+components/feed/core/v2/public/feed_api.h	114	FeedApi::IsArticlesListVisible	FeedApi::is_articles_list_visible
+components/feed/core/v2/public/feed_api.h	114	FeedApi::GetSessionId	FeedApi::get_session_id
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ExecuteRefreshTask	FeedApi::execute_refresh_task
+components/feed/core/v2/public/feed_api.h	114	FeedApi::LoadMore	FeedApi::load_more
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ManualRefresh	FeedApi::manual_refresh
+components/feed/core/v2/public/feed_api.h	114	FeedApi::FetchResource	FeedApi::fetch_resource
+components/feed/core/v2/public/feed_api.h	114	FeedApi::FetchImage	FeedApi::fetch_image
+components/feed/core/v2/public/feed_api.h	114	FeedApi::CancelImageFetch	FeedApi::cancel_image_fetch
+components/feed/core/v2/public/feed_api.h	114	FeedApi::GetPersistentKeyValueStore	FeedApi::get_persistent_key_value_store
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ExecuteOperations	FeedApi::execute_operations
+components/feed/core/v2/public/feed_api.h	114	FeedApi::CreateEphemeralChange	FeedApi::create_ephemeral_change
+components/feed/core/v2/public/feed_api.h	114	FeedApi::CreateEphemeralChangeFromPackedData	FeedApi::create_ephemeral_change_from_packed_data
+components/feed/core/v2/public/feed_api.h	114	FeedApi::CommitEphemeralChange	FeedApi::commit_ephemeral_change
+components/feed/core/v2/public/feed_api.h	114	FeedApi::RejectEphemeralChange	FeedApi::reject_ephemeral_change
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ProcessThereAndBackAgain	FeedApi::process_there_and_back_again
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ProcessViewAction	FeedApi::process_view_action
+components/feed/core/v2/public/feed_api.h	114	FeedApi::WasUrlRecentlyNavigatedFromFeed	FeedApi::was_url_recently_navigated_from_feed
+components/feed/core/v2/public/feed_api.h	114	FeedApi::InvalidateContentCacheFor	FeedApi::invalidate_content_cache_for
+components/feed/core/v2/public/feed_api.h	114	FeedApi::RecordContentViewed	FeedApi::record_content_viewed
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportSliceViewed	FeedApi::report_slice_viewed
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportFeedViewed	FeedApi::report_feed_viewed
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportOpenAction	FeedApi::report_open_action
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportOpenVisitComplete	FeedApi::report_open_visit_complete
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportStreamScrolled	FeedApi::report_stream_scrolled
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportStreamScrollStart	FeedApi::report_stream_scroll_start
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportOtherUserAction	FeedApi::report_other_user_action_for_surface
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportOtherUserAction	FeedApi::report_other_user_action_for_stream_type
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportOtherUserAction	FeedApi::report_other_user_action
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportInfoCardTrackViewStarted	FeedApi::report_info_card_track_view_started
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportInfoCardViewed	FeedApi::report_info_card_viewed
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportInfoCardClicked	FeedApi::report_info_card_clicked
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportInfoCardDismissedExplicitly	FeedApi::report_info_card_dismissed_explicitly
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ResetInfoCardStates	FeedApi::reset_info_card_states
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ReportContentSliceVisibleTimeForGoodVisits	FeedApi::report_content_slice_visible_time_for_good_visits
+components/feed/core/v2/public/feed_api.h	114	FeedApi::GetFeedUrls	FeedApi::get_feed_urls
+components/feed/core/v2/public/feed_api.h	114	FeedApi::GetDebugStreamData	FeedApi::get_debug_stream_data
+components/feed/core/v2/public/feed_api.h	114	FeedApi::ForceRefreshForDebugging	FeedApi::force_refresh_for_debugging
+components/feed/core/v2/public/feed_api.h	114	FeedApi::DumpStateForDebugging	FeedApi::dump_state_for_debugging
+components/feed/core/v2/public/feed_api.h	114	FeedApi::SetForcedStreamUpdateForDebugging	FeedApi::set_forced_stream_update_for_debugging
+components/feed/core/v2/public/feed_api.h	114	FeedApi::GetLastFetchTime	FeedApi::get_last_fetch_time
+components/feed/core/v2/public/feed_api.cc	5	(file)	builtin no data member, so the constructor and destructor are not needed

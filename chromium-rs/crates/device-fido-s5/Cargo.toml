@@ -1,0 +1,27 @@
+[package]
+name = "device-fido-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/fido"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+device-fido-cable-3 = { path = "../device-fido-cable-3" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s3 = { path = "../device-fido-s3" }
+services-device-s3 = { path = "../services-device-s3" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

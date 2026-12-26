@@ -1,0 +1,31 @@
+[package]
+name = "components-feed-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/feed/core/v2"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s3 = { path = "../components-signin-s3" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-variations-s2 = { path = "../components-variations-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+
+[features]
+# `ADDRESS_SANITIZER`: the AddressSanitizer variant of breakpad_linux_impl.h.
+address_sanitizer = []

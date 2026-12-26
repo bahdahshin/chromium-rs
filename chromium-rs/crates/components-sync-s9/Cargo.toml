@@ -1,0 +1,39 @@
+[package]
+name = "components-sync-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/model"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-signin-s1 = { path = "../components-signin-s1" }
+url-s2 = { path = "../url-s2" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s7 = { path = "../components-sync-s7" }
+net-socket-s1 = { path = "../net-socket-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s10 = { path = "../remoting-host-s10" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }
+
+[dev-dependencies]
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+components-sync-s4 = { path = "../components-sync-s4" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

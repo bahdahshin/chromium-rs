@@ -1,0 +1,111 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.h	77	(file)	types: ActorFormFillingError, ActorFormFillingRequestedData, ActorSuggestion, ActorFormFillingRequest, ActorFormFillingSelection, ActorSuggestionId in actor_form_filling_types.rs
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	(file)	Display impls and methods of the types above in actor_form_filling_types.rs
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	operator<<	builtin Display
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	ActorFormFillingRequestedDataToStringView	ActorFormFillingRequestedData::to_string_view
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	operator<<	builtin Display
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	ActorFormFillingRequestedDataToModelStringView	ActorFormFillingRequestedData::to_model_string_view
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	operator<<	builtin Display
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	operator<<	builtin Display
+components/autofill/core/browser/integrators/actor/actor_form_filling_types.cc	110	ActorFormFillingSelection::ActorFormFillingSelection	ActorFormFillingSelection::new
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	(file)	FillRequest, GetSuggestionsCallback, RetrieveSuggestionCallback, FillSuggestionsCallback and the trait ActorFormFillingService (Client is an associated type) in actor_form_filling_service.rs
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::GetSuggestions	get_suggestions
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::RetrieveSuggestionForCreditCardOpaqueToken	retrieve_suggestion_for_credit_card_opaque_token
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::FillSuggestions	fill_suggestions
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::ScrollToForm	scroll_to_form
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::PreviewForm	preview_form
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::ClearFormPreview	clear_form_preview
+components/autofill/core/browser/actor/actor_form_filling_service.h	58	ActorFormFillingService::FillForm	fill_form
+components/autofill/core/browser/data_model/autofill_ai/date_info.h	26	(file)	DateInfo struct and the IcuDateFormatter trait in date_info.rs
+components/autofill/core/browser/data_model/autofill_ai/date_info.cc	52	(file)	DateInfo methods in date_info.rs
+components/autofill/core/browser/data_model/autofill_ai/date_info.cc	52	DateInfo::SetDate	DateInfo::set_date
+components/autofill/core/browser/data_model/autofill_ai/date_info.cc	52	DateInfo::GetDate	DateInfo::get_date
+components/autofill/core/browser/data_model/autofill_ai/date_info.cc	52	DateInfo::GetIcuDate	DateInfo::get_icu_date
+components/autofill/core/browser/geo/alternative_state_name_map.h	70	(file)	types CountryCode, StateName, CanonicalStateName and the struct AlternativeStateNameMap in alternative_state_name_map.rs
+components/autofill/core/browser/geo/alternative_state_name_map.h	70	AlternativeStateNameMap::ClearAlternativeStateNameMapForTesting	AlternativeStateNameMap::clear_alternative_state_name_map_for_testing
+components/autofill/core/browser/geo/alternative_state_name_map.h	70	AlternativeStateNameMap::CaseInsensitiveLessComparator::operator()	builtin Ord: the reverse lookup map is keyed by the lowercased state name, so equal keys are the ones the comparator treats as equal
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	(file)	methods of AlternativeStateNameMap in alternative_state_name_map.rs
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::GetInstance	AlternativeStateNameMap::with_instance
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::NormalizeStateName	AlternativeStateNameMap::normalize_state_name
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::GetCanonicalStateName	AlternativeStateNameMap::canonical_state_name_for
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::GetCanonicalStateName	AlternativeStateNameMap::get_canonical_state_name
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::GetEntry	AlternativeStateNameMap::get_entry
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::AddEntry	AlternativeStateNameMap::add_entry
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::IsLocalisedStateNamesMapEmpty	AlternativeStateNameMap::is_localised_state_names_map_empty
+components/autofill/core/browser/geo/alternative_state_name_map.cc	95	AlternativeStateNameMap::ClearAlternativeStateNameMap	AlternativeStateNameMap::clear_alternative_state_name_map
+components/autofill/core/browser/geo/country_data.h	364	(file)	RequiredFieldsForAddressImport, the country table COUNTRY_ADDRESS_IMPORT_REQUIREMENTS_DATA and COUNTRY_CODES in country_data.rs
+components/autofill/core/browser/geo/country_data.h	364	FixedCountryCode::FixedCountryCode	builtin &str: country codes are &str keys, and the table holds only two letter codes
+components/autofill/core/browser/geo/country_data.h	364	FixedCountryCode::FixedCountryCode	builtin &str: country codes are &str keys, and the table holds only two letter codes
+components/autofill/core/browser/geo/country_data.h	364	FixedCountryCode::operator<=>	builtin Ord for &str keys
+components/autofill/core/browser/geo/country_data.h	364	FixedCountryCode::operator==	builtin PartialEq for &str keys
+components/autofill/core/browser/geo/country_data.h	364	FixedCountryCode::operator<=>	builtin Ord for &str keys
+components/autofill/core/browser/geo/country_data.h	364	CountryDataMap::country_codes	CountryDataMap::country_codes
+components/autofill/core/browser/geo/country_data.cc	44	(file)	COUNTRY_CODE_ALIASES and the CountryDataMap methods in country_data.rs
+components/autofill/core/browser/geo/country_data.cc	44	CountryDataMap::GetInstance	CountryDataMap::get_instance
+components/autofill/core/browser/geo/country_data.cc	44	CountryDataMap::HasCountryCode	CountryDataMap::has_country_code
+components/autofill/core/browser/geo/country_data.cc	44	CountryDataMap::GetRequiredFieldsForAddressImport	CountryDataMap::get_required_fields_for_address_import
+components/autofill/core/browser/geo/country_data.cc	44	CountryDataMap::HasCountryCodeAlias	CountryDataMap::has_country_code_alias
+components/autofill/core/browser/geo/country_data.cc	44	CountryDataMap::GetCountryCodeForAlias	CountryDataMap::get_country_code_for_alias
+components/autofill/core/browser/geo/state_names.h	12	(file)	state_names module in state_names.rs
+components/autofill/core/browser/geo/state_names.cc	92	(file)	STATE_DATA table in state_names.rs
+components/autofill/core/browser/geo/state_names.cc	92	GetAbbreviationForName	get_abbreviation_for_name
+components/autofill/core/browser/geo/state_names.cc	92	GetNameForAbbreviation	get_name_for_abbreviation
+components/autofill/core/browser/geo/state_names.cc	92	GetNameAndAbbreviation	get_name_and_abbreviation
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.h	56	(file)	kMaxCustomFormControlScriptSizeBytes, Entry, the RE2 traits and CustomFormControlScriptIndex in custom_form_control_script_index.rs
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.h	56	CustomFormControlScriptIndex::is_initialized	CustomFormControlScriptIndex::is_initialized
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	(file)	CompiledEntry struct and the methods of the index in custom_form_control_script_index.rs
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	ReadEntriesFromDirectory	read_entries_from_directory
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	CustomFormControlScriptIndex::CompiledEntry::CompiledEntry	builtin struct literal: CompiledEntry { host, filter, script }
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	CustomFormControlScriptIndex::InitializeFromDirectory	CustomFormControlScriptIndex::initialize_from_directory
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	CustomFormControlScriptIndex::SetEntries	CustomFormControlScriptIndex::set_entries
+components/autofill/core/browser/integrators/custom_form_controls/custom_form_control_script_index.cc	141	CustomFormControlScriptIndex::FindScript	CustomFormControlScriptIndex::find_script
+components/autofill/core/browser/metrics/payments/omnibox_autofill_metrics.h	41	(file)	enums OmniboxAutofillShowChipDecisionPart1, OmniboxAutofillShowChipDecisionPart2 and OmniboxAutofillEvents in omnibox_autofill_metrics.rs
+components/autofill/core/browser/metrics/payments/omnibox_autofill_metrics.cc	17	(file)	log functions in omnibox_autofill_metrics.rs
+components/autofill/core/browser/metrics/payments/omnibox_autofill_metrics.cc	17	LogOmniboxAutofillShowChipDecisionPart1	log_omnibox_autofill_show_chip_decision_part1
+components/autofill/core/browser/metrics/payments/omnibox_autofill_metrics.cc	17	LogOmniboxAutofillShowChipDecisionPart2	log_omnibox_autofill_show_chip_decision_part2
+components/autofill/core/browser/metrics/payments/omnibox_autofill_metrics.cc	17	LogOmniboxAutofillEvents	log_omnibox_autofill_events
+components/autofill/core/browser/metrics/payments/virtual_card_standalone_cvc_suggestion_metrics.h	18	(file)	enum VirtualCardStandaloneCvcSuggestionFormEvent in virtual_card_standalone_cvc_suggestion_metrics.rs
+components/autofill/core/browser/metrics/payments/virtual_card_standalone_cvc_suggestion_metrics.cc	9	(file)	log function in virtual_card_standalone_cvc_suggestion_metrics.rs
+components/autofill/core/browser/metrics/payments/virtual_card_standalone_cvc_suggestion_metrics.cc	9	LogVirtualCardStandaloneCvcSuggestionFormEventMetric	log_virtual_card_standalone_cvc_suggestion_form_event_metric
+components/autofill/core/browser/ml_model/logging/ml_log_router.h	27	(file)	MlLogReceiver trait and MlLogRouter struct in ml_log_router.rs
+components/autofill/core/browser/ml_model/logging/ml_log_router.h	27	MlLogReceiver::ProcessLog	process_log
+components/autofill/core/browser/ml_model/logging/ml_log_router.cc	21	(file)	MlLogRouter methods in ml_log_router.rs
+components/autofill/core/browser/ml_model/logging/ml_log_router.cc	21	MlLogRouter::ProcessLog	MlLogRouter::process_log
+components/autofill/core/browser/ml_model/logging/ml_log_router.cc	21	MlLogRouter::HasReceivers	MlLogRouter::has_receivers
+components/autofill/core/browser/ml_model/logging/ml_log_router.cc	21	MlLogRouter::AddObserver	MlLogRouter::add_observer
+components/autofill/core/browser/ml_model/logging/ml_log_router.cc	21	MlLogRouter::RemoveObserver	MlLogRouter::remove_observer
+components/autofill/core/browser/payments/otp_unmask_delegate.h	12	(file)	OtpUnmaskDelegate trait in otp_unmask_delegate.rs
+components/autofill/core/browser/payments/otp_unmask_delegate.h	12	OtpUnmaskDelegate::OnUnmaskPromptAccepted	on_unmask_prompt_accepted
+components/autofill/core/browser/payments/otp_unmask_delegate.h	12	OtpUnmaskDelegate::OnUnmaskPromptClosed	on_unmask_prompt_closed
+components/autofill/core/browser/payments/otp_unmask_delegate.h	12	OtpUnmaskDelegate::OnNewOtpRequested	on_new_otp_requested
+components/autofill/core/browser/payments/otp_unmask_result.h	13	(file)	OtpUnmaskResult enum in otp_unmask_result.rs
+components/autofill/core/browser/payments/payments_requests/payments_request_constants.h	8	(file)	UPLOAD_CARD_REQUEST_TIMEOUT in payments_request_constants.rs
+components/autofill/core/browser/payments/risk_data_loader.h	14	(file)	RiskDataLoader trait in risk_data_loader.rs
+components/autofill/core/browser/payments/risk_data_loader.h	14	RiskDataLoader::LoadRiskData	load_risk_data
+components/omnibox/browser/aim_eligibility_service_features.h	42	(file)	feature statics and parameters in aim_eligibility_service_features.rs
+components/omnibox/browser/aim_eligibility_service_features.cc	71	(file)	feature statics and parameters in aim_eligibility_service_features.rs
+components/omnibox/browser/lens_suggest_inputs_utils.h	21	(file)	LensOverlaySuggestInputsCallback, PaywallSignal in lens_suggest_inputs_utils.rs
+components/omnibox/browser/lens_suggest_inputs_utils.h	21	AreLensSuggestInputsReady	are_lens_suggest_inputs_ready
+components/omnibox/browser/omnibox_metrics_constants.h	15	(file)	constants in omnibox_metrics_constants.rs
+components/omnibox/browser/on_device_tail_model_executor_constants.h	6	(file)	constants in on_device_tail_model_executor_constants.rs
+components/omnibox/common/omnibox_focus_state.h	15	(file)	OmniboxFocusState and OmniboxFocusChangeReason in omnibox_focus_state.rs
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.h	24	(file)	EcdsaP256PublicKey struct and EcdsaP256CreateError in ecdsa_p256_public_key.rs
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.h	24	EcdsaP256PublicKey::bytes	EcdsaP256PublicKey::bytes
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.h	24	EcdsaP256PublicKey::EcdsaP256PublicKey	EcdsaP256PublicKey::from_default_construct_tag
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.cc	26	(file)	EcdsaP256PublicKey::create in ecdsa_p256_public_key.rs
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.cc	26	EcdsaP256PublicKey::Create	EcdsaP256PublicKey::create
+components/web_package/signed_web_bundles/ecdsa_p256_public_key.cc	26	EcdsaP256PublicKey::EcdsaP256PublicKey	builtin struct literal: EcdsaP256PublicKey { bytes: Some(key) }
+components/web_package/signed_web_bundles/ed25519_public_key.h	35	(file)	Ed25519PublicKey struct and ED25519_PUBLIC_KEY_LENGTH in ed25519_public_key.rs
+components/web_package/signed_web_bundles/ed25519_public_key.h	35	Ed25519PublicKey::bytes	Ed25519PublicKey::bytes
+components/web_package/signed_web_bundles/ed25519_public_key.h	35	Ed25519PublicKey::Ed25519PublicKey	Ed25519PublicKey::from_default_construct_tag
+components/web_package/signed_web_bundles/ed25519_public_key.cc	34	(file)	constructors in ed25519_public_key.rs; the static_assert that kLength equals ED25519_PUBLIC_KEY_LEN is not ported, because curve25519.h is not in the source tree
+components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Create	Ed25519PublicKey::create
+components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Create	Ed25519PublicKey::create_fixed
+components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Ed25519PublicKey	builtin struct literal: Ed25519PublicKey { bytes: Some(bytes) }
+components/web_package/web_bundle_utils.h	18	(file)	DEFAULT_MAX_MEMORY_PER_PROCESS in web_bundle_utils.rs
+components/web_package/web_bundle_utils.cc	66	(file)	constants in web_bundle_utils.rs
+components/web_package/web_bundle_utils.cc	66	CreateResourceResponse	create_resource_response
+components/web_package/web_bundle_utils.cc	66	CreateHeaderString	create_header_string
+components/web_package/web_bundle_utils.cc	66	CreateResourceResponseFromHeaderString	create_resource_response_from_header_string
+components/web_package/web_bundle_utils.cc	66	HasNoSniffHeader	has_no_sniff_header
+components/web_package/web_bundle_utils.cc	66	IsValidUuidInPackageURL	is_valid_uuid_in_package_url

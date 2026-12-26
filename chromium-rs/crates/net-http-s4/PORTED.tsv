@@ -1,0 +1,208 @@
+# C++ file	lines	function	in Rust
+net/http/http_response_info.h	86	(file)	http_response_info.rs: HttpResponseInfo, CacheEntryStatus, HttpResponseInfoDeps (trait for the pickle dependencies)
+net/http/http_response_info.cc	445	(file)	http_response_info.rs: constants, pickle adapters, connection_info_from_value
+net/http/http_response_info.cc	445	KeyExchangeGroupIsValid	key_exchange_group_is_valid
+net/http/http_response_info.cc	445	HttpResponseInfo::InitFromPickle	HttpResponseInfo::init_from_pickle
+net/http/http_response_info.cc	445	HttpResponseInfo::MakePickle	HttpResponseInfo::make_pickle
+net/http/http_response_info.cc	445	HttpResponseInfo::MakePickleWithSignedBodySizeForTesting	HttpResponseInfo::make_pickle_with_signed_body_size_for_testing
+net/http/http_response_info.cc	445	HttpResponseInfo::MakePickleImpl	HttpResponseInfo::make_pickle_impl
+net/http/http_response_info.cc	445	HttpResponseInfo::DidUseQuic	HttpResponseInfo::did_use_quic
+net/http/http_response_info.cc	445	HttpResponseInfo::WasFetchedViaProxy	HttpResponseInfo::was_fetched_via_proxy
+net/http/http_vary_data.h	47	(file)	http_vary_data.rs: HttpVaryData, HashType, Md5Hash, Sha256Hash, VaryDigest (trait)
+net/http/http_vary_data.h	47	HttpVaryData::is_valid	HttpVaryData::is_valid
+net/http/http_vary_data.h	47	HttpVaryData::hash_type	HttpVaryData::hash_type
+net/http/http_vary_data.cc	146	(file)	http_vary_data.rs: helper functions and the hash input buffer
+net/http/http_vary_data.cc	146	MakeMd5HasherForHttpVaryData	make_md5_hasher_for_http_vary_data
+net/http/http_vary_data.cc	146	AddField	add_field
+net/http/http_vary_data.cc	146	UpdateVaryContext	update_vary_context
+net/http/http_vary_data.cc	146	HandleAsVaryStar	handle_as_vary_star
+net/http/http_vary_data.cc	146	HttpVaryData::Init	HttpVaryData::init
+net/http/http_vary_data.cc	146	HttpVaryData::InitFromPickle	HttpVaryData::init_from_pickle
+net/http/http_vary_data.cc	146	HttpVaryData::Persist	HttpVaryData::persist
+net/http/http_vary_data.cc	146	HttpVaryData::MatchesRequest	HttpVaryData::matches_request
+net/http/http_request_info.h	59	(file)	http_request_info.rs: HttpRequestInfo, SharedDictionaryGetter, DEFAULT_PRIORITY_INCREMENTAL
+net/http/http_request_info.cc	18	(file)	http_request_info.rs
+net/http/http_request_info.cc	18	HttpRequestInfo::IsConsistent	HttpRequestInfo::is_consistent
+net/http/http_raw_request_headers.h	35	(file)	http_raw_request_headers.rs: HttpRawRequestHeaders, HeaderPair, RequestHeadersCallback
+net/http/http_raw_request_headers.h	35	HttpRawRequestHeaders::Assign	HttpRawRequestHeaders::assign
+net/http/http_raw_request_headers.h	35	HttpRawRequestHeaders::set_request_line	HttpRawRequestHeaders::set_request_line
+net/http/http_raw_request_headers.h	35	HttpRawRequestHeaders::headers	HttpRawRequestHeaders::headers
+net/http/http_raw_request_headers.h	35	HttpRawRequestHeaders::request_line	HttpRawRequestHeaders::request_line
+net/http/http_raw_request_headers.cc	22	(file)	http_raw_request_headers.rs
+net/http/http_raw_request_headers.cc	22	HttpRawRequestHeaders::Add	HttpRawRequestHeaders::add
+net/http/http_raw_request_headers.cc	22	HttpRawRequestHeaders::FindHeaderForTest	HttpRawRequestHeaders::find_header_for_test
+net/http/http_transaction_factory.h	19	(file)	http_transaction_factory.rs: HttpTransactionFactory (trait)
+net/http/http_transaction_factory.h	19	HttpTransactionFactory::CreateTransaction	HttpTransactionFactory::create_transaction
+net/http/http_transaction_factory.h	19	HttpTransactionFactory::GetCache	HttpTransactionFactory::get_cache
+net/http/http_transaction_factory.h	19	HttpTransactionFactory::GetSession	HttpTransactionFactory::get_session
+net/http/http_transaction.h	77	(file)	http_transaction.rs: HttpTransaction (trait), ConnectedCallback; SSLPrivateKey, TransportInfo etc. in external.rs
+net/http/http_transaction.h	77	HttpTransaction::Start	HttpTransaction::start
+net/http/http_transaction.h	77	HttpTransaction::RestartIgnoringLastError	HttpTransaction::restart_ignoring_last_error
+net/http/http_transaction.h	77	HttpTransaction::RestartWithCertificate	HttpTransaction::restart_with_certificate
+net/http/http_transaction.h	77	HttpTransaction::RestartWithAuth	HttpTransaction::restart_with_auth
+net/http/http_transaction.h	77	HttpTransaction::IsReadyToRestartForAuth	HttpTransaction::is_ready_to_restart_for_auth
+net/http/http_transaction.h	77	HttpTransaction::Read	HttpTransaction::read
+net/http/http_transaction.h	77	HttpTransaction::StopCaching	HttpTransaction::stop_caching
+net/http/http_transaction.h	77	HttpTransaction::GetTotalReceivedBytes	HttpTransaction::get_total_received_bytes
+net/http/http_transaction.h	77	HttpTransaction::GetTotalSentBytes	HttpTransaction::get_total_sent_bytes
+net/http/http_transaction.h	77	HttpTransaction::GetReceivedBodyBytes	HttpTransaction::get_received_body_bytes
+net/http/http_transaction.h	77	HttpTransaction::DoneReading	HttpTransaction::done_reading
+net/http/http_transaction.h	77	HttpTransaction::GetResponseInfo	HttpTransaction::get_response_info
+net/http/http_transaction.h	77	HttpTransaction::GetLoadState	HttpTransaction::get_load_state
+net/http/http_transaction.h	77	HttpTransaction::GetLoadTimingInfo	HttpTransaction::get_load_timing_info
+net/http/http_transaction.h	77	HttpTransaction::PopulateLoadTimingInternalInfo	HttpTransaction::populate_load_timing_internal_info
+net/http/http_transaction.h	77	HttpTransaction::GetRemoteEndpoint	HttpTransaction::get_remote_endpoint
+net/http/http_transaction.h	77	HttpTransaction::PopulateNetErrorDetails	HttpTransaction::populate_net_error_details
+net/http/http_transaction.h	77	HttpTransaction::SetPriority	HttpTransaction::set_priority
+net/http/http_transaction.h	77	HttpTransaction::SetWebSocketHandshakeStreamCreateHelper	HttpTransaction::set_web_socket_handshake_stream_create_helper
+net/http/http_transaction.h	77	HttpTransaction::SetConnectedCallback	HttpTransaction::set_connected_callback
+net/http/http_transaction.h	77	HttpTransaction::SetRequestHeadersCallback	HttpTransaction::set_request_headers_callback
+net/http/http_transaction.h	77	HttpTransaction::SetEarlyResponseHeadersCallback	HttpTransaction::set_early_response_headers_callback
+net/http/http_transaction.h	77	HttpTransaction::SetResponseHeadersCallback	HttpTransaction::set_response_headers_callback
+net/http/http_transaction.h	77	HttpTransaction::SetModifyRequestHeadersCallback	HttpTransaction::set_modify_request_headers_callback
+net/http/http_transaction.h	77	HttpTransaction::SetIsSharedDictionaryReadAllowedCallback	HttpTransaction::set_is_shared_dictionary_read_allowed_callback
+net/http/http_transaction.h	77	HttpTransaction::GetConnectionAttempts	HttpTransaction::get_connection_attempts
+net/http/http_transaction.h	77	HttpTransaction::CloseConnectionOnDestruction	HttpTransaction::close_connection_on_destruction
+net/http/http_transaction.cc	5	(file)	http_transaction.rs: default methods of HttpTransaction
+net/http/http_transaction.cc	5	HttpTransaction::DeferNetworkErrorLoggingForBodyDecoding	HttpTransaction::defer_network_error_logging_for_body_decoding
+net/http/http_transaction.cc	5	HttpTransaction::CompleteNetworkErrorLoggingForBodyDecoding	HttpTransaction::complete_network_error_logging_for_body_decoding
+net/http/alternate_protocol_usage.h	22	(file)	alternate_protocol_usage.rs: AlternateProtocolUsage, AdvertisedAltSvcState, ALTERNATE_PROTOCOL_USAGE_MAX
+net/ssl/ssl_connection_status_flags.h	48	(file)	ssl_connection_status_flags.rs: SSLVersion and the mask constants
+net/ssl/ssl_connection_status_flags.h	48	SSLConnectionStatusToCipherSuite	ssl_connection_status_to_cipher_suite
+net/ssl/ssl_connection_status_flags.h	48	SSLConnectionStatusToVersion	ssl_connection_status_to_version
+net/ssl/ssl_connection_status_flags.h	48	SSLConnectionStatusSetCipherSuite	ssl_connection_status_set_cipher_suite
+net/ssl/ssl_connection_status_flags.h	48	SSLConnectionStatusSetVersion	ssl_connection_status_set_version
+net/disk_cache/disk_cache.h	354	(file)	disk_cache.rs: Backend, Entry, BackendIterator, BackendFileOperations, FileSystem, CacheCreator, TrivialFileOperations, CreateCacheBackend
+net/disk_cache/disk_cache.h	354	Backend::Iterator::OpenNextEntry	BackendIterator::open_next_entry
+net/disk_cache/disk_cache.h	354	Backend::Backend	builtin C++ base-class constructor; each backend keeps its cache type
+net/disk_cache/disk_cache.h	354	Backend::GetCacheType	Backend::get_cache_type
+net/disk_cache/disk_cache.h	354	Backend::GetEntryCount	Backend::get_entry_count
+net/disk_cache/disk_cache.h	354	Backend::OpenOrCreateEntry	Backend::open_or_create_entry
+net/disk_cache/disk_cache.h	354	Backend::OpenEntry	Backend::open_entry
+net/disk_cache/disk_cache.h	354	Backend::CreateEntry	Backend::create_entry
+net/disk_cache/disk_cache.h	354	Backend::DoomEntry	Backend::doom_entry
+net/disk_cache/disk_cache.h	354	Backend::DoomAllEntries	Backend::doom_all_entries
+net/disk_cache/disk_cache.h	354	Backend::DoomEntriesBetween	Backend::doom_entries_between
+net/disk_cache/disk_cache.h	354	Backend::DoomEntriesSince	Backend::doom_entries_since
+net/disk_cache/disk_cache.h	354	Backend::CalculateSizeOfAllEntries	Backend::calculate_size_of_all_entries
+net/disk_cache/disk_cache.h	354	Backend::CreateIterator	Backend::create_iterator
+net/disk_cache/disk_cache.h	354	Backend::GetStats	Backend::get_stats
+net/disk_cache/disk_cache.h	354	Backend::OnExternalCacheHit	Backend::on_external_cache_hit
+net/disk_cache/disk_cache.h	354	Backend::MaxFileSize	Backend::max_file_size
+net/disk_cache/disk_cache.h	354	Backend::SetMaxBytes	Backend::set_max_bytes
+net/disk_cache/disk_cache.h	354	Backend::GetMaxBytesForTesting	Backend::get_max_bytes_for_testing
+net/disk_cache/disk_cache.h	354	Entry::Doom	Entry::doom
+net/disk_cache/disk_cache.h	354	Entry::Close	Entry::close
+net/disk_cache/disk_cache.h	354	Entry::GetKey	Entry::get_key
+net/disk_cache/disk_cache.h	354	Entry::GetLastUsed	Entry::get_last_used
+net/disk_cache/disk_cache.h	354	Entry::GetDataSize	Entry::get_data_size
+net/disk_cache/disk_cache.h	354	Entry::ReadData	Entry::read_data
+net/disk_cache/disk_cache.h	354	Entry::WriteData	Entry::write_data
+net/disk_cache/disk_cache.h	354	Entry::ReadSparseData	Entry::read_sparse_data
+net/disk_cache/disk_cache.h	354	Entry::WriteSparseData	Entry::write_sparse_data
+net/disk_cache/disk_cache.h	354	Entry::GetAvailableRange	Entry::get_available_range
+net/disk_cache/disk_cache.h	354	Entry::CouldBeSparse	Entry::could_be_sparse
+net/disk_cache/disk_cache.h	354	Entry::CancelSparseIO	Entry::cancel_sparse_io
+net/disk_cache/disk_cache.h	354	Entry::ReadyForSparseIO	Entry::ready_for_sparse_io
+net/disk_cache/disk_cache.h	354	Entry::SetLastUsedTimeForTest	Entry::set_last_used_time_for_test
+net/disk_cache/disk_cache.h	354	EntryDeleter::operator()	EntryDeleter::call
+net/disk_cache/disk_cache.h	354	EntryResult::net_error	EntryResult::net_error
+net/disk_cache/disk_cache.h	354	EntryResult::opened	EntryResult::opened
+net/disk_cache/disk_cache.h	354	RangeResult::RangeResult	RangeResult::default / RangeResult::from_error / RangeResult::from_range
+net/disk_cache/disk_cache.h	354	RangeResult::RangeResult	RangeResult::default / RangeResult::from_error / RangeResult::from_range
+net/disk_cache/disk_cache.h	354	BackendFileOperations::FileEnumerationEntry::FileEnumerationEntry	FileEnumerationEntry::new
+net/disk_cache/disk_cache.h	354	BackendFileOperations::FileEnumerator::Next	FileEnumerator::next
+net/disk_cache/disk_cache.h	354	BackendFileOperations::FileEnumerator::HasError	FileEnumerator::has_error
+net/disk_cache/disk_cache.h	354	BackendFileOperations::CreateDirectory	BackendFileOperations::create_directory
+net/disk_cache/disk_cache.h	354	BackendFileOperations::PathExists	BackendFileOperations::path_exists
+net/disk_cache/disk_cache.h	354	BackendFileOperations::DirectoryExists	BackendFileOperations::directory_exists
+net/disk_cache/disk_cache.h	354	BackendFileOperations::OpenFile	BackendFileOperations::open_file
+net/disk_cache/disk_cache.h	354	BackendFileOperations::DeleteFile	BackendFileOperations::delete_file
+net/disk_cache/disk_cache.h	354	BackendFileOperations::ReplaceFile	BackendFileOperations::replace_file
+net/disk_cache/disk_cache.h	354	BackendFileOperations::GetFileInfo	BackendFileOperations::get_file_info
+net/disk_cache/disk_cache.h	354	BackendFileOperations::EnumerateFiles	BackendFileOperations::enumerate_files
+net/disk_cache/disk_cache.h	354	BackendFileOperations::CleanupDirectory	BackendFileOperations::cleanup_directory
+net/disk_cache/disk_cache.h	354	BackendFileOperations::Unbind	BackendFileOperations::unbind
+net/disk_cache/disk_cache.h	354	BackendFileOperations::IsEncrypted	BackendFileOperations::is_encrypted
+net/disk_cache/disk_cache.h	354	UnboundBackendFileOperations::Bind	UnboundBackendFileOperations::bind
+net/disk_cache/disk_cache.h	354	BackendFileOperationsFactory::Create	BackendFileOperationsFactory::create
+net/disk_cache/disk_cache.h	354	BackendFileOperationsFactory::CreateUnbound	BackendFileOperationsFactory::create_unbound
+net/disk_cache/disk_cache.cc	667	(file)	disk_cache.rs: CacheCreator, TrivialFileOperations, BackendResult, EntryResult, CreateCacheBackend, cache test hooks
+net/disk_cache/disk_cache.cc	667	RecordDiskCacheInitTime	record_disk_cache_init_time
+net/disk_cache/disk_cache.cc	667	CacheCreator::CacheCreator	CacheCreator::new
+net/disk_cache/disk_cache.cc	667	CacheCreator::Run	CacheCreator::run
+net/disk_cache/disk_cache.cc	667	CacheCreator::FailAttempt	CacheCreator::fail_attempt
+net/disk_cache/disk_cache.cc	667	CacheCreator::InitEncryptionAndRun	CacheCreator::init_encryption_and_run
+net/disk_cache/disk_cache.cc	667	CacheCreator::TryCreateCleanupTrackerAndRun	CacheCreator::try_create_cleanup_tracker_and_run
+net/disk_cache/disk_cache.cc	667	CacheCreator::DoCallback	CacheCreator::do_callback
+net/disk_cache/disk_cache.cc	667	CacheCreator::OnEncryptionInitComplete	CacheCreator::on_encryption_init_complete
+net/disk_cache/disk_cache.cc	667	CacheCreator::OnIOComplete	CacheCreator::on_io_complete
+net/disk_cache/disk_cache.cc	667	CacheCreator::OnCacheCleanupComplete	CacheCreator::on_cache_cleanup_complete
+net/disk_cache/disk_cache.cc	667	TrivialFileEnumerator::TrivialFileEnumerator	TrivialFileEnumerator (struct holding the SimpleFileEnumerator)
+net/disk_cache/disk_cache.cc	667	TrivialFileEnumerator::Next	TrivialFileEnumerator as FileEnumerator::next
+net/disk_cache/disk_cache.cc	667	TrivialFileEnumerator::HasError	TrivialFileEnumerator as FileEnumerator::has_error
+net/disk_cache/disk_cache.cc	667	UnboundTrivialFileOperations::Bind	UnboundTrivialFileOperations::bind
+net/disk_cache/disk_cache.cc	667	BackendResult::MakeError	BackendResult::make_error
+net/disk_cache/disk_cache.cc	667	BackendResult::Make	BackendResult::make
+net/disk_cache/disk_cache.cc	667	CreateCacheBackendImpl	create_cache_backend_impl
+net/disk_cache/disk_cache.cc	667	CreateCacheBackend	create_cache_backend / create_cache_backend_with_post_cleanup (the C++ overloads)
+net/disk_cache/disk_cache.cc	667	CreateCacheBackend	create_cache_backend / create_cache_backend_with_post_cleanup (the C++ overloads)
+net/disk_cache/disk_cache.cc	667	CreateCacheBackend	create_cache_backend / create_cache_backend_with_post_cleanup (the C++ overloads)
+net/disk_cache/disk_cache.cc	667	FlushCacheThreadForTesting	flush_cache_thread_for_testing
+net/disk_cache/disk_cache.cc	667	FlushCacheThreadAsynchronouslyForTesting	flush_cache_thread_asynchronously_for_testing
+net/disk_cache/disk_cache.cc	667	WaitForBackendCleanupForTesting	wait_for_backend_cleanup_for_testing
+net/disk_cache/disk_cache.cc	667	Backend::CalculateSizeOfEntriesBetween	Backend::calculate_size_of_entries_between
+net/disk_cache/disk_cache.cc	667	Backend::GetEntryInMemoryData	Backend::get_entry_in_memory_data
+net/disk_cache/disk_cache.cc	667	Backend::OnBrowserIdle	Backend::on_browser_idle
+net/disk_cache/disk_cache.cc	667	Backend::SupportsSharedCache	missing needs the shared cache client of the SQL backend, which is not ported (behind ENABLE_DISK_CACHE_SQL_BACKEND)
+net/disk_cache/disk_cache.cc	667	Backend::RegisterSharedCacheClientRemote	missing needs the shared cache client of the SQL backend, which is not ported (behind ENABLE_DISK_CACHE_SQL_BACKEND)
+net/disk_cache/disk_cache.cc	667	Backend::OnEntryEligibleForSharedCache	missing needs the shared cache client of the SQL backend, which is not ported (behind ENABLE_DISK_CACHE_SQL_BACKEND)
+net/disk_cache/disk_cache.cc	667	Backend::ProcessAllSharedCacheEligibleEntriesForTest	missing needs the shared cache client of the SQL backend, which is not ported (behind ENABLE_DISK_CACHE_SQL_BACKEND)
+net/disk_cache/disk_cache.cc	667	Backend::GetSharedCacheEligibleEntriesCountForTest	missing needs the shared cache client of the SQL backend, which is not ported (behind ENABLE_DISK_CACHE_SQL_BACKEND)
+net/disk_cache/disk_cache.cc	667	Entry::SetEntryInMemoryData	Entry::set_entry_in_memory_data
+net/disk_cache/disk_cache.cc	667	EntryResult::EntryResult	EntryResult::default
+net/disk_cache/disk_cache.cc	667	EntryResult::operator=	builtin Rust move semantics replace the copy-assignment operator
+net/disk_cache/disk_cache.cc	667	EntryResult::MakeOpened	EntryResult::make_opened
+net/disk_cache/disk_cache.cc	667	EntryResult::MakeCreated	EntryResult::make_created
+net/disk_cache/disk_cache.cc	667	EntryResult::MakeError	EntryResult::make_error
+net/disk_cache/disk_cache.cc	667	EntryResult::ReleaseEntry	EntryResult::release_entry
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::TrivialFileOperations	TrivialFileOperations::new
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::~TrivialFileOperations	builtin no resource to release; Rc fields drop on their own
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::CreateDirectory	TrivialFileOperations::create_directory
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::PathExists	TrivialFileOperations::path_exists
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::DirectoryExists	TrivialFileOperations::directory_exists
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::OpenFile	TrivialFileOperations::open_file
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::DeleteFile	TrivialFileOperations::delete_file
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::ReplaceFile	TrivialFileOperations::replace_file
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::GetFileInfo	TrivialFileOperations::get_file_info
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::EnumerateFiles	TrivialFileOperations::enumerate_files
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::CleanupDirectory	TrivialFileOperations::cleanup_directory
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::Unbind	TrivialFileOperations::unbind
+net/disk_cache/disk_cache.cc	667	TrivialFileOperations::IsEncrypted	TrivialFileOperations::is_encrypted
+net/disk_cache/disk_cache.cc	667	TrivialFileOperationsFactory::Create	TrivialFileOperationsFactory::create
+net/disk_cache/disk_cache.cc	667	TrivialFileOperationsFactory::CreateUnbound	TrivialFileOperationsFactory::create_unbound
+net/disk_cache/cache_encryption_delegate.h	24	(file)	cache_encryption_delegate.rs: CacheEncryptionDelegate (trait)
+net/disk_cache/cache_encryption_delegate.h	24	CacheEncryptionDelegate::Init	CacheEncryptionDelegate::init
+net/disk_cache/cache_encryption_delegate.h	24	CacheEncryptionDelegate::GetEncryptionFileOperationsFactory	CacheEncryptionDelegate::get_encryption_file_operations_factory
+net/disk_cache/cache_encryption_delegate.h	24	CacheEncryptionDelegate::GetCacheEntryHasher	CacheEncryptionDelegate::get_cache_entry_hasher
+net/disk_cache/cache_file.h	25	(file)	cache_file.rs: CacheFile (trait)
+net/disk_cache/cache_file.h	25	CacheFile::IsValid	CacheFile::is_valid
+net/disk_cache/cache_file.h	25	CacheFile::error_details	CacheFile::error_details
+net/disk_cache/cache_file.h	25	CacheFile::Read	CacheFile::read
+net/disk_cache/cache_file.h	25	CacheFile::Write	CacheFile::write
+net/disk_cache/cache_file.h	25	CacheFile::GetInfo	CacheFile::get_info
+net/disk_cache/cache_file.h	25	CacheFile::GetLength	CacheFile::get_length
+net/disk_cache/cache_file.h	25	CacheFile::SetLength	CacheFile::set_length
+net/disk_cache/cache_file.h	25	CacheFile::ReadAndCheck	CacheFile::read_and_check
+net/disk_cache/cache_file.h	25	CacheFile::WriteAndCheck	CacheFile::write_and_check
+net/disk_cache/trivial_cache_entry_hasher.h	18	(file)	trivial_cache_entry_hasher.rs: CacheEntryHasher, SimpleEntryHashKey (traits)
+net/disk_cache/trivial_cache_entry_hasher.cc	10	(file)	trivial_cache_entry_hasher.rs: TrivialCacheEntryHasher
+net/disk_cache/trivial_cache_entry_hasher.cc	10	TrivialCacheEntryHasher::GetEntryHashKey	TrivialCacheEntryHasher::get_entry_hash_key
+net/disk_cache/backend_cleanup_tracker.h	35	(file)	backend_cleanup_tracker.rs: BackendCleanupTracker
+net/disk_cache/backend_cleanup_tracker.cc	66	(file)	backend_cleanup_tracker.rs: BackendCleanupTracker, thread_local tracker registry
+net/disk_cache/backend_cleanup_tracker.cc	66	GetAllTrackers	get_all_trackers
+net/disk_cache/backend_cleanup_tracker.cc	66	BackendCleanupTracker::TryCreate	BackendCleanupTracker::try_create
+net/disk_cache/backend_cleanup_tracker.cc	66	BackendCleanupTracker::AddPostCleanupCallback	BackendCleanupTracker::add_post_cleanup_callback
+net/disk_cache/backend_cleanup_tracker.cc	66	BackendCleanupTracker::AddPostCleanupCallbackImpl	BackendCleanupTracker::add_post_cleanup_callback_impl
+net/disk_cache/backend_cleanup_tracker.cc	66	BackendCleanupTracker::BackendCleanupTracker	BackendCleanupTracker::try_create
+net/disk_cache/backend_cleanup_tracker.cc	66	BackendCleanupTracker::~BackendCleanupTracker	builtin Drop impl posts the waiting callbacks

@@ -1,0 +1,122 @@
+# C++ file	lines	function	in Rust
+net/dns/dns_query.h	64	(file)	PaddingStrategy, DnsQuery fields
+net/dns/dns_query.h	64	DnsQuery::io_buffer	io_buffer
+net/dns/dns_query.h	64	DnsQuery::header_in_io_buffer	header_bytes
+net/dns/dns_query.h	64	DnsQuery::header_in_io_buffer	header_bytes
+net/dns/dns_query.cc	233	(file)	MAX_UDP_PAYLOAD_SIZE, HEADER_SIZE, OPT_RR_FIXED_SIZE, PADDING_BLOCK_LENGTH
+net/dns/dns_query.cc	233	QuestionSize	question_size
+net/dns/dns_query.cc	233	OptRecordSize	opt_record_size
+net/dns/dns_query.cc	233	DeterminePaddingSize	determine_padding_size
+net/dns/dns_query.cc	233	MergeOptRecordRdataAndAddPadding	merge_opt_record_rdata_and_add_padding
+net/dns/dns_query.cc	233	DnsQuery::DnsQuery	DnsQuery::new
+net/dns/dns_query.cc	233	DnsQuery::DnsQuery	DnsQuery::from_buffer
+net/dns/dns_query.cc	233	DnsQuery::DnsQuery	builtin Clone
+net/dns/dns_query.cc	233	DnsQuery::operator=	builtin Clone
+net/dns/dns_query.cc	233	DnsQuery::CloneWithNewId	clone_with_new_id
+net/dns/dns_query.cc	233	DnsQuery::Parse	parse
+net/dns/dns_query.cc	233	DnsQuery::id	id
+net/dns/dns_query.cc	233	DnsQuery::qname	qname
+net/dns/dns_query.cc	233	DnsQuery::qtype	qtype
+net/dns/dns_query.cc	233	DnsQuery::question	question
+net/dns/dns_query.cc	233	DnsQuery::question_size	question_size
+net/dns/dns_query.cc	233	DnsQuery::set_flags	set_flags
+net/dns/dns_query.cc	233	DnsQuery::DnsQuery	clone_with_new_id
+net/dns/dns_query.cc	233	DnsQuery::CopyFrom	copy_from
+net/dns/dns_query.cc	233	DnsQuery::ReadHeader	read_header
+net/dns/dns_query.cc	233	DnsQuery::ReadName	read_name
+net/dns/httpssvc_metrics.h	48	(file)	HttpssvcDnsRcode, HttpssvcMetrics
+net/dns/httpssvc_metrics.cc	103	(file)	HttpssvcDnsRcode
+net/dns/httpssvc_metrics.cc	103	TranslateDnsRcodeForHttpssvcExperiment	translate_dns_rcode_for_httpssvc_experiment
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::HttpssvcMetrics	HttpssvcMetrics::new
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::~HttpssvcMetrics	builtin Drop
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::SaveForAddressQuery	save_for_address_query
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::SaveForHttps	save_for_https
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::BuildMetricName	build_metric_name
+net/dns/httpssvc_metrics.cc	103	HttpssvcMetrics::RecordMetrics	record_metrics
+net/dns/mdns_client.h	96	(file)	TRANSACTION_TIMEOUT, transaction_flags, TransactionResult, ResultCallback, ListenerUpdateType, MDnsListenerDelegate, DatagramServerSocket, InterfaceIndexFamilyList
+net/dns/mdns_client.h	96	MDnsTransaction::Start	start
+net/dns/mdns_client.h	96	MDnsTransaction::GetName	get_name
+net/dns/mdns_client.h	96	MDnsTransaction::GetType	get_type
+net/dns/mdns_client.h	96	MDnsListener::Delegate::OnRecordUpdate	on_record_update
+net/dns/mdns_client.h	96	MDnsListener::Delegate::OnNsecRecord	on_nsec_record
+net/dns/mdns_client.h	96	MDnsListener::Delegate::OnCachePurged	on_cache_purged
+net/dns/mdns_client.h	96	MDnsListener::Start	start
+net/dns/mdns_client.h	96	MDnsListener::SetActiveRefresh	set_active_refresh
+net/dns/mdns_client.h	96	MDnsListener::GetName	get_name
+net/dns/mdns_client.h	96	MDnsListener::GetType	get_type
+net/dns/mdns_client.h	96	MDnsSocketFactory::CreateSockets	create_sockets
+net/dns/mdns_client.h	96	MDnsClient::CreateListener	create_listener
+net/dns/mdns_client.h	96	MDnsClient::CreateTransaction	create_transaction
+net/dns/mdns_client.h	96	MDnsClient::StartListening	start_listening
+net/dns/mdns_client.h	96	MDnsClient::StopListening	stop_listening
+net/dns/mdns_client.h	96	MDnsClient::IsListening	is_listening
+net/dns/mdns_client.cc	59	(file)	TRANSACTION_TIMEOUT
+net/dns/mdns_client.cc	59	Bind	bind
+net/dns/mdns_client.cc	59	MDnsSocketFactory::CreateDefault	missing returns MDnsSocketFactoryImpl, which is in net/dns/mdns_client_impl.h (net-dns-14, not ported)
+net/dns/mdns_client.cc	59	MDnsClient::CreateDefault	missing returns MDnsClientImpl, which is in net/dns/mdns_client_impl.cc (net-dns-14, not ported)
+net/dns/mdns_client.cc	59	GetMDnsInterfacesToBind	get_mdns_interfaces_to_bind
+net/dns/mdns_client.cc	59	CreateAndBindMDnsSocket	create_and_bind_mdns_socket
+net/cert/x509_util_nss.h	70	(file)	UPN_OID, NssLibrary, NssCertificate, NssSlot, CertName, Ava, GeneralName
+net/cert/x509_util_nss.cc	366	(file)	UPN_OID, Sha256HashValue
+net/cert/x509_util_nss.cc	366	DecodeAVAValue	decode_ava_value
+net/cert/x509_util_nss.cc	366	GetUniqueNicknameForSlot	get_unique_nickname_for_slot
+net/cert/x509_util_nss.cc	366	GetDefaultNickname	get_default_nickname
+net/cert/x509_util_nss.cc	366	SECItemAsSpan	secitem_as_span
+net/cert/x509_util_nss.cc	366	CERTCertificateAsSpan	cert_certificate_as_span
+net/cert/x509_util_nss.cc	366	IsSameCertificate	is_same_certificate
+net/cert/x509_util_nss.cc	366	IsSameCertificate	is_same_certificate_with_x509
+net/cert/x509_util_nss.cc	366	IsSameCertificate	is_same_x509_with_certificate
+net/cert/x509_util_nss.cc	366	IsSameCertificate	is_same_certificate_with_crypto_buffer
+net/cert/x509_util_nss.cc	366	IsSameCertificate	is_same_crypto_buffer_with_certificate
+net/cert/x509_util_nss.cc	366	CreateCERTCertificateFromBytes	create_cert_certificate_from_bytes
+net/cert/x509_util_nss.cc	366	CreateCERTCertificateFromX509Certificate	create_cert_certificate_from_x509_certificate
+net/cert/x509_util_nss.cc	366	CreateCERTCertificateListFromX509Certificate	create_cert_certificate_list_from_x509_certificate_failing
+net/cert/x509_util_nss.cc	366	CreateCERTCertificateListFromX509Certificate	create_cert_certificate_list_from_x509_certificate
+net/cert/x509_util_nss.cc	366	CreateCERTCertificateListFromBytes	create_cert_certificate_list_from_bytes
+net/cert/x509_util_nss.cc	366	DupCERTCertificate	dup_cert_certificate
+net/cert/x509_util_nss.cc	366	DupCERTCertificateList	dup_cert_certificate_list
+net/cert/x509_util_nss.cc	366	CreateX509CertificateFromCERTCertificate	create_x509_certificate_from_cert_certificate_with_chain_and_options
+net/cert/x509_util_nss.cc	366	CreateX509CertificateFromCERTCertificate	create_x509_certificate_from_cert_certificate_with_chain
+net/cert/x509_util_nss.cc	366	CreateX509CertificateFromCERTCertificate	create_x509_certificate_from_cert_certificate
+net/cert/x509_util_nss.cc	366	CreateX509CertificateListFromCERTCertificates	create_x509_certificate_list_from_cert_certificates
+net/cert/x509_util_nss.cc	366	GetDEREncoded	get_der_encoded
+net/cert/x509_util_nss.cc	366	GetPEMEncoded	get_pem_encoded
+net/cert/x509_util_nss.cc	366	GetRFC822SubjectAltNames	get_rfc822_subject_alt_names
+net/cert/x509_util_nss.cc	366	GetUPNSubjectAltNames	get_upn_subject_alt_names
+net/cert/x509_util_nss.cc	366	GetDefaultUniqueNickname	get_default_unique_nickname
+net/cert/x509_util_nss.cc	366	GetCERTNameDisplayName	get_cert_name_display_name
+net/cert/x509_util_nss.cc	366	GetValidityTimes	get_validity_times
+net/cert/x509_util_nss.cc	366	CalculateFingerprint256	calculate_fingerprint256
+net/cert/x509_util_nss.cc	366	ImportUserCert	import_user_cert
+net/http/http_auth_controller.h	109	(file)	HttpAuthController, InvalidateHandlerAction, AuthEvent, AuthTarget, HTTP_AUTH_COUNT
+net/http/http_auth_controller.h	109	HttpAuthController::has_handled_challenge	has_handled_challenge
+net/http/http_auth_controller.h	109	HttpAuthController::MatchesSchemeHostPort	matches_scheme_host_port
+net/http/http_auth_controller.cc	472	(file)	HttpAuthController, InvalidateHandlerAction, AuthEvent, AuthTarget, HTTP_AUTH_COUNT
+net/http/http_auth_controller.cc	472	ServerCertMatches	server_cert_matches
+net/http/http_auth_controller.cc	472	DetermineAuthTarget	determine_auth_target
+net/http/http_auth_controller.cc	472	ControllerParamsToValue	controller_params_to_value
+net/http/http_auth_controller.cc	472	HttpAuthController::HttpAuthController	new
+net/http/http_auth_controller.cc	472	HttpAuthController::~HttpAuthController	builtin Drop
+net/http/http_auth_controller.cc	472	HttpAuthController::BindToCallingNetLog	bind_to_calling_net_log
+net/http/http_auth_controller.cc	472	HttpAuthController::MaybeGenerateAuthToken	maybe_generate_auth_token
+net/http/http_auth_controller.cc	472	HttpAuthController::SelectPreemptiveAuth	select_preemptive_auth
+net/http/http_auth_controller.cc	472	HttpAuthController::AddAuthorizationHeader	add_authorization_header
+net/http/http_auth_controller.cc	472	HttpAuthController::HandleAuthChallenge	handle_auth_challenge
+net/http/http_auth_controller.cc	472	HttpAuthController::ResetAuth	reset_auth
+net/http/http_auth_controller.cc	472	HttpAuthController::HaveAuthHandler	have_auth_handler
+net/http/http_auth_controller.cc	472	HttpAuthController::HaveAuth	have_auth
+net/http/http_auth_controller.cc	472	HttpAuthController::NeedsHTTP11	needs_http11
+net/http/http_auth_controller.cc	472	HttpAuthController::InvalidateCurrentHandler	invalidate_current_handler
+net/http/http_auth_controller.cc	472	HttpAuthController::InvalidateRejectedAuthFromCache	invalidate_rejected_auth_from_cache
+net/http/http_auth_controller.cc	472	HttpAuthController::PrepareIdentityForReuse	prepare_identity_for_reuse
+net/http/http_auth_controller.cc	472	HttpAuthController::SelectNextAuthIdentityToTry	select_next_auth_identity_to_try
+net/http/http_auth_controller.cc	472	HttpAuthController::PopulateAuthChallenge	populate_auth_challenge
+net/http/http_auth_controller.cc	472	HttpAuthController::HandleGenerateTokenResult	handle_generate_token_result
+net/http/http_auth_controller.cc	472	HttpAuthController::OnGenerateAuthTokenDone	complete_generate_auth_token
+net/http/http_auth_controller.cc	472	HttpAuthController::HistogramAuthEvent	histogram_auth_event
+net/http/http_auth_controller.cc	472	HttpAuthController::TakeAuthInfo	take_auth_info
+net/http/http_auth_controller.cc	472	HttpAuthController::IsAuthSchemeDisabled	is_auth_scheme_disabled
+net/http/http_auth_controller.cc	472	HttpAuthController::DisableAuthScheme	disable_auth_scheme
+net/http/http_auth_controller.cc	472	HttpAuthController::DisableEmbeddedIdentity	disable_embedded_identity
+net/http/http_auth_controller.cc	472	HttpAuthController::OnConnectionClosed	on_connection_closed
+net/http/http_auth_controller.cc	472	HttpAuthController::InvalidateIfServerCertChanged	invalidate_if_server_cert_changed

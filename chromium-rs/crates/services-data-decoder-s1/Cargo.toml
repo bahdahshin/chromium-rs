@@ -1,0 +1,16 @@
+[package]
+name = "services-data-decoder-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/data_decoder"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s2 = { path = "../net-base-s2" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }

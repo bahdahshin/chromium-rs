@@ -1,0 +1,504 @@
+# C++ file	lines	function	in Rust
+content/public/browser/browser_context.h	239	(file)	BrowserContext (trait, partial)
+content/public/browser/browser_context.h	239	BrowserContext::CreateZoomLevelDelegate	BrowserContext::create_zoom_level_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetPath	BrowserContext::get_path
+content/public/browser/browser_context.h	239	BrowserContext::IsOffTheRecord	BrowserContext::is_off_the_record
+content/public/browser/browser_context.h	239	BrowserContext::GetDownloadManagerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetGuestManager	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetSpecialStoragePolicy	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetPlatformNotificationService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetPushMessagingService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetStorageNotificationService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetSSLHostStateDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetPermissionControllerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetClientHintsControllerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundFetchDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundSyncController	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::GetBrowsingDataRemoverDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
+content/public/browser/browser_context.h	239	BrowserContext::impl	missing private implementation pointer of the C++ class, not in this port
+content/public/browser/browser_context.h	239	BrowserContext::impl	missing private implementation pointer of the C++ class, not in this port
+content/public/browser/frame_type.h	13	(file)	FrameType
+content/public/browser/global_request_id.h	21	(file)	GlobalRequestID
+content/public/browser/global_request_id.h	21	GlobalRequestID::GlobalRequestID	GlobalRequestID::new
+content/public/browser/global_request_id.cc	19	(file)	GlobalRequestID::make_browser_initiated
+content/public/browser/global_request_id.cc	19	GlobalRequestID::WriteIntoTrace	missing tracing (perfetto TracedValue) is left out
+content/public/browser/global_request_id.cc	19	GlobalRequestID::MakeBrowserInitiated	GlobalRequestID::make_browser_initiated
+content/public/browser/initiator_navigation_state.h	14	(file)	InitiatorNavigationState
+content/public/browser/initiator_navigation_state.h	14	InitiatorNavigationState::~InitiatorNavigationState	builtin Drop
+content/public/browser/initiator_navigation_state.cc	4	(file)	InitiatorNavigationState
+content/public/browser/invalidate_type.h	14	(file)	INVALIDATE_TYPE_* (invalidate_type)
+content/public/browser/navigation_discard_reason.h	20	(file)	NavigationDiscardReason
+content/public/common/referrer.h	31	(file)	Referrer
+content/public/common/referrer.h	31	Referrer::Referrer	Referrer::new
+content/public/common/referrer.h	31	Referrer::Referrer	Referrer::from_blink
+content/public/common/referrer.cc	60	(file)	referrer
+content/public/common/referrer.cc	60	Referrer::Referrer	Referrer::from_blink
+content/public/common/referrer.cc	60	Referrer::SanitizeForRequest	Referrer::sanitize_for_request
+content/public/common/referrer.cc	60	Referrer::SanitizeForRequest	sanitize_blink_for_request
+content/public/common/referrer.cc	60	Referrer::SanitizeOriginForRequest	Referrer::sanitize_origin_for_request
+content/public/common/referrer.cc	60	Referrer::ReferrerPolicyForUrlRequest	Referrer::referrer_policy_for_url_request
+content/public/common/referrer.cc	60	Referrer::ConvertToPolicy	Referrer::convert_to_policy
+content/public/browser/navigation_entry.h	92	(file)	NavigationEntry (trait, partial)
+content/public/browser/navigation_entry.h	92	NavigationEntry::~NavigationEntry	builtin Drop
+content/public/browser/navigation_entry.h	92	NavigationEntry::IsInitialEntry	NavigationEntry::is_initial_entry
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetUniqueID	NavigationEntry::get_unique_id
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetPageType	NavigationEntry::get_page_type
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetURL	NavigationEntry::set_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetURL	NavigationEntry::get_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetBaseURLForDataURL	NavigationEntry::set_base_url_for_data_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetBaseURLForDataURL	NavigationEntry::get_base_url_for_data_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetDataURLAsString	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetDataURLAsString	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetReferrer	NavigationEntry::set_referrer
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetReferrer	NavigationEntry::get_referrer
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetVirtualURL	NavigationEntry::set_virtual_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetVirtualURL	NavigationEntry::get_virtual_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetTitle	NavigationEntry::set_title
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetTitle	NavigationEntry::get_title
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetApplicationTitle	NavigationEntry::set_application_title
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetApplicationTitle	NavigationEntry::get_application_title
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetPageState	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetPageState	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetTitleForDisplay	NavigationEntry::get_title_for_display
+content/public/browser/navigation_entry.h	92	NavigationEntry::IsViewSourceMode	NavigationEntry::is_view_source_mode
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetTransitionType	NavigationEntry::set_transition_type
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetTransitionType	NavigationEntry::get_transition_type
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetUserTypedURL	NavigationEntry::get_user_typed_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetHasPostData	NavigationEntry::set_has_post_data
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetHasPostData	NavigationEntry::get_has_post_data
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetPostID	NavigationEntry::set_post_id
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetPostID	NavigationEntry::get_post_id
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetPostData	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetPostData	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetFavicon	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetSSL	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetOriginalRequestURL	NavigationEntry::set_original_request_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetOriginalRequestURL	NavigationEntry::get_original_request_url
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetIsOverridingUserAgent	NavigationEntry::set_is_overriding_user_agent
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetIsOverridingUserAgent	NavigationEntry::get_is_overriding_user_agent
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetTimestamp	NavigationEntry::set_timestamp
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetTimestamp	NavigationEntry::get_timestamp
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetCanLoadLocalResources	NavigationEntry::set_can_load_local_resources
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetCanLoadLocalResources	NavigationEntry::get_can_load_local_resources
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetHttpStatusCode	NavigationEntry::set_http_status_code
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetHttpStatusCode	NavigationEntry::get_http_status_code
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetRedirectChain	NavigationEntry::set_redirect_chain
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetRedirectChain	NavigationEntry::get_redirect_chain
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetReplacedEntryData	missing needs FaviconStatus, SSLStatus, PageState, ResourceRequestBody or ReplacedNavigationEntryData, not in this port
+content/public/browser/navigation_entry.h	92	NavigationEntry::IsRestored	NavigationEntry::is_restored
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetExtraHeaders	NavigationEntry::get_extra_headers
+content/public/browser/navigation_entry.h	92	NavigationEntry::AddExtraHeaders	NavigationEntry::add_extra_headers
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetRemoveExtraHeadersOnCrossOriginRedirect	NavigationEntry::get_remove_extra_headers_on_cross_origin_redirect
+content/public/browser/navigation_entry.h	92	NavigationEntry::SetRemoveExtraHeadersOnCrossOriginRedirect	NavigationEntry::set_remove_extra_headers_on_cross_origin_redirect
+content/public/browser/navigation_entry.h	92	NavigationEntry::GetMainFrameDocumentSequenceNumber	NavigationEntry::get_main_frame_document_sequence_number
+content/public/browser/navigation_handle_timing.h	75	(file)	NavigationHandleTiming
+content/public/browser/navigation_handle_timing.cc	13	(file)	NavigationHandleTiming
+content/public/browser/navigation_throttle_registry.h	19	(file)	NavigationThrottleRegistry
+content/public/browser/navigation_throttle_registry.h	19	NavigationThrottleRegistry::GetNavigationHandle	NavigationThrottleRegistry::get_navigation_handle
+content/public/browser/navigation_throttle_registry.h	19	NavigationThrottleRegistry::AddThrottle	NavigationThrottleRegistry::add_throttle
+content/public/browser/navigation_throttle_registry.h	19	NavigationThrottleRegistry::HasThrottle	NavigationThrottleRegistry::has_throttle
+content/public/browser/navigation_throttle_registry.h	19	NavigationThrottleRegistry::EraseThrottleForTesting	NavigationThrottleRegistry::erase_throttle_for_testing
+content/public/browser/navigation_throttle.h	80	(file)	NavigationThrottle
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::ThrottleCheckResult::action	ThrottleCheckResult::action
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::ThrottleCheckResult::net_error_code	ThrottleCheckResult::net_error_code
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::ThrottleCheckResult::error_page_content	ThrottleCheckResult::error_page_content
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::GetNameForLogging	NavigationThrottle::get_name_for_logging
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::navigation_handle	missing needs the registry handle, which the throttle does not hold in Rust
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::set_resume_callback_for_testing	field resume_callback
+content/public/browser/navigation_throttle.h	80	NavigationThrottle::set_cancel_deferred_navigation_callback_for_testing	field cancel_deferred_navigation_callback
+content/public/browser/navigation_throttle.h	80	operator==	builtin PartialEq<ThrottleAction>
+content/public/browser/navigation_throttle.cc	83	(file)	navigation_throttle
+content/public/browser/navigation_throttle.cc	83	DefaultNetErrorCode	default_net_error_code
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::ThrottleCheckResult::ThrottleCheckResult	ThrottleCheckResult::new
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::ThrottleCheckResult::ThrottleCheckResult	ThrottleCheckResult::with_net_error
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::ThrottleCheckResult::ThrottleCheckResult	ThrottleCheckResult::with_error_page
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::ThrottleCheckResult::~ThrottleCheckResult	builtin Drop
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::NavigationThrottle	missing the registry reference is passed to resume and cancel_deferred_navigation instead of being held
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::~NavigationThrottle	builtin Drop
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::WillStartRequest	NavigationThrottle::will_start_request
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::WillRedirectRequest	NavigationThrottle::will_redirect_request
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::WillFailRequest	NavigationThrottle::will_fail_request
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::WillProcessResponse	NavigationThrottle::will_process_response
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::WillCommitWithoutUrlLoader	NavigationThrottle::will_commit_without_url_loader
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::Resume	resume
+content/public/browser/navigation_throttle.cc	83	NavigationThrottle::CancelDeferredNavigation	cancel_deferred_navigation
+content/public/browser/preloading_trigger_type.h	11	(file)	PreloadingTriggerType
+content/public/browser/prerender_host_id.h	8	(file)	PrerenderHostId
+content/public/browser/reload_type.h	10	(file)	ReloadType
+content/public/browser/restore_type.h	9	(file)	RestoreType
+content/public/browser/navigation_handle.h	251	(file)	NavigationHandle (trait, partial)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationId	NavigationHandle::get_navigation_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNextPageUkmSourceId	NavigationHandle::get_next_page_ukm_source_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetURL	NavigationHandle::get_url
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetStartingSiteInstance	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSourceSiteInstance	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInMainFrame	NavigationHandle::is_in_main_frame
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInPrimaryMainFrame	NavigationHandle::is_in_primary_main_frame
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetScriptToolInvocationId	NavigationHandle::get_script_tool_invocation_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInOutermostMainFrame	NavigationHandle::is_in_outermost_main_frame
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetBeforeUnloadExecutionMode	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInPrerenderedMainFrame	NavigationHandle::is_in_prerendered_main_frame
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsPrerenderedPageActivation	NavigationHandle::is_prerendered_page_activation
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPrerenderHostId	NavigationHandle::get_prerender_host_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInFencedFrameTree	NavigationHandle::is_in_fenced_frame_tree
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsGuestViewMainFrame	NavigationHandle::is_guest_view_main_frame
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigatingFrameType	NavigationHandle::get_navigating_frame_type
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsRendererInitiated	NavigationHandle::is_renderer_initiated
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsSameOrigin	NavigationHandle::is_same_origin
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetFrameTreeNodeId	NavigationHandle::get_frame_tree_node_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetParentFrame	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetParentFrameOrOuterDocument	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::NavigationStart	NavigationHandle::navigation_start
+content/public/browser/navigation_handle.h	251	NavigationHandle::NavigationInputStart	NavigationHandle::navigation_input_start
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationHandleTiming	NavigationHandle::get_navigation_handle_timing
+content/public/browser/navigation_handle.h	251	NavigationHandle::WasStartedFromContextMenu	NavigationHandle::was_started_from_context_menu
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSearchableFormURL	NavigationHandle::get_searchable_form_url
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSearchableFormEncoding	NavigationHandle::get_searchable_form_encoding
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetReloadType	NavigationHandle::get_reload_type
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetRestoreType	NavigationHandle::get_restore_type
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetBaseURLForDataURL	NavigationHandle::get_base_url_for_data_url
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsPost	NavigationHandle::is_post
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetRequestMethod	NavigationHandle::get_request_method
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPostData	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetReferrer	NavigationHandle::get_referrer
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetReferrer	NavigationHandle::set_referrer
+content/public/browser/navigation_handle.h	251	NavigationHandle::HasUserGesture	NavigationHandle::has_user_gesture
+content/public/browser/navigation_handle.h	251	NavigationHandle::StartedWithTransientActivation	NavigationHandle::started_with_transient_activation
+content/public/browser/navigation_handle.h	251	NavigationHandle::StartedByAd	NavigationHandle::started_by_ad
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSourceLocation	NavigationHandle::get_source_location
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPageTransition	NavigationHandle::get_page_transition
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationUIData	NavigationHandle::get_navigation_ui_data
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsExternalProtocol	NavigationHandle::is_external_protocol
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsServedFromBackForwardCache	NavigationHandle::is_served_from_back_forward_cache
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsPageActivation	NavigationHandle::is_page_activation
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsNavigatingFromInitialEmptyDocument	NavigationHandle::is_navigating_from_initial_empty_document
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsBlockedByConnectionAllowlist	NavigationHandle::is_blocked_by_connection_allowlist
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNetErrorCode	NavigationHandle::get_net_error_code
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNetExtendedErrorCode	NavigationHandle::get_net_extended_error_code
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetErrorNavigationTrigger	NavigationHandle::get_error_navigation_trigger
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetRenderFrameHost	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPreviousRenderFrameHostId	NavigationHandle::get_previous_render_frame_host_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetExpectedRenderProcessHostId	NavigationHandle::get_expected_render_process_host_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsSameDocument	NavigationHandle::is_same_document
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSameDocumentMetricsToken	NavigationHandle::get_same_document_metrics_token
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsHistory	NavigationHandle::is_history
+content/public/browser/navigation_handle.h	251	NavigationHandle::WasServerRedirect	NavigationHandle::was_server_redirect
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetRedirectChain	NavigationHandle::get_redirect_chain
+content/public/browser/navigation_handle.h	251	NavigationHandle::HasCommitted	NavigationHandle::has_committed
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsErrorPage	NavigationHandle::is_error_page
+content/public/browser/navigation_handle.h	251	NavigationHandle::HasSubframeNavigationEntryCommitted	NavigationHandle::has_subframe_navigation_entry_committed
+content/public/browser/navigation_handle.h	251	NavigationHandle::DidReplaceEntry	NavigationHandle::did_replace_entry
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetIgnoredDuplicateNavigationCount	NavigationHandle::get_ignored_duplicate_navigation_count
+content/public/browser/navigation_handle.h	251	NavigationHandle::ShouldUpdateHistory	NavigationHandle::should_update_history
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPreviousPrimaryMainFrameURL	NavigationHandle::get_previous_primary_main_frame_url
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSocketAddress	NavigationHandle::get_socket_address
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetRequestHeaders	NavigationHandle::get_request_headers
+content/public/browser/navigation_handle.h	251	NavigationHandle::RemoveRequestHeader	NavigationHandle::remove_request_header
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetRequestHeader	NavigationHandle::set_request_header
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetLCPPNavigationHint	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetLCPPNavigationHint	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetResponseHeaders	NavigationHandle::get_response_headers
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetDeviceBoundSessionUsage	NavigationHandle::get_device_bound_session_usage
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetDeclarativePerformanceObserverPolicy	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetConnectionInfo	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSSLInfo	NavigationHandle::get_ssl_info
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetAuthChallengeInfo	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetResolveErrorInfo	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetIsolationInfo	NavigationHandle::get_isolation_info
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetGlobalRequestID	NavigationHandle::get_global_request_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsDownload	NavigationHandle::is_download
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsFormSubmission	NavigationHandle::is_form_submission
+content/public/browser/navigation_handle.h	251	NavigationHandle::WasInitiatedByLinkClick	NavigationHandle::was_initiated_by_link_click
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsSignedExchangeInnerResponse	NavigationHandle::is_signed_exchange_inner_response
+content/public/browser/navigation_handle.h	251	NavigationHandle::HasPrefetchedAlternativeSubresourceSignedExchange	NavigationHandle::has_prefetched_alternative_subresource_signed_exchange
+content/public/browser/navigation_handle.h	251	NavigationHandle::WasResponseCached	NavigationHandle::was_response_cached
+content/public/browser/navigation_handle.h	251	NavigationHandle::NetworkAccessed	NavigationHandle::network_accessed
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetHrefTranslate	NavigationHandle::get_href_translate
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetInitiatorFrameToken	NavigationHandle::get_initiator_frame_token
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetScriptInjectorHost	NavigationHandle::get_script_injector_host
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetInitiatorProcessId	NavigationHandle::get_initiator_process_id
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetInitiatorOrigin	NavigationHandle::get_initiator_origin
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetInitiatorBaseUrl	NavigationHandle::get_initiator_base_url
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetInitiatorNavigationState	NavigationHandle::get_initiator_navigation_state
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetDnsAliases	NavigationHandle::get_dns_aliases
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsSameProcess	NavigationHandle::is_same_process
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetProcessSelectionUserData	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationEntry	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationEntryOffset	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::RegisterSubresourceOverride	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::ForceEnableOriginTrials	NavigationHandle::force_enable_origin_trials
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetIsOverridingUserAgent	NavigationHandle::set_is_overriding_user_agent
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetSilentlyIgnoreErrors	NavigationHandle::set_silently_ignore_errors
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetVisitedLinkSalt	NavigationHandle::set_visited_link_salt
+content/public/browser/navigation_handle.h	251	NavigationHandle::SandboxFlagsInitiator	NavigationHandle::sandbox_flags_initiator
+content/public/browser/navigation_handle.h	251	NavigationHandle::SandboxFlagsInherited	NavigationHandle::sandbox_flags_inherited
+content/public/browser/navigation_handle.h	251	NavigationHandle::SandboxFlagsToCommit	NavigationHandle::sandbox_flags_to_commit
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsWaitingToCommit	NavigationHandle::is_waiting_to_commit
+content/public/browser/navigation_handle.h	251	NavigationHandle::WasResourceHintsReceived	NavigationHandle::was_resource_hints_received
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsPdf	NavigationHandle::is_pdf
+content/public/browser/navigation_handle.h	251	NavigationHandle::WriteIntoTrace	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetNavigationTimeout	NavigationHandle::set_navigation_timeout
+content/public/browser/navigation_handle.h	251	NavigationHandle::CancelNavigationTimeout	NavigationHandle::cancel_navigation_timeout
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetAllowCookiesFromBrowser	NavigationHandle::set_allow_cookies_from_browser
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetResponseBody	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPrerenderTriggerType	NavigationHandle::get_prerender_trigger_type
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetPrerenderHistogramSuffix	NavigationHandle::get_prerender_histogram_suffix
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsPrerenderHostReused	NavigationHandle::is_prerender_host_reused
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetSafeRef	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetOriginToCommit	NavigationHandle::get_origin_to_commit
+content/public/browser/navigation_handle.h	251	NavigationHandle::RegisterThrottleForTesting	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsDeferredForTesting	NavigationHandle::is_deferred_for_testing
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsCommitDeferringConditionDeferredForTesting	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetJavaNavigationHandle	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetCommitDeferringConditionForTesting	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::ExistingDocumentWasDiscarded	NavigationHandle::existing_document_was_discarded
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetMutableRuntimeFeatureStateContext	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetContentSettings	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetContentSettingsForTesting	missing needs embedder types of other slices (WebContents, RenderFrameHost, SiteInstance, NavigationEntry)
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetIsAdTagged	NavigationHandle::set_is_ad_tagged
+content/public/browser/navigation_handle.h	251	NavigationHandle::SetIsAdTaggedByHostFilter	NavigationHandle::set_is_ad_tagged_by_host_filter
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsAdTaggedByHostFilter	NavigationHandle::is_ad_tagged_by_host_filter
+content/public/browser/navigation_handle.h	251	NavigationHandle::GetNavigationDiscardReason	NavigationHandle::get_navigation_discard_reason
+content/public/browser/navigation_handle.h	251	NavigationHandle::NeedsUrlLoader	NavigationHandle::needs_url_loader
+content/public/browser/navigation_handle.h	251	NavigationHandle::IsInitialWebUINavigation	NavigationHandle::is_initial_web_ui_navigation
+content/public/browser/navigation_handle.cc	12	(file)	NavigationHandle::get_web_contents (missing)
+content/public/browser/navigation_handle.cc	12	NavigationHandle::GetWebContents	missing defined in navigation_handle.cc through NavigationRequest, not in this slice
+content/public/browser/navigation_ui_data.h	52	(file)	NavigationUIData
+content/public/browser/navigation_ui_data.h	52	NavigationUIData::Clone	NavigationUIData::clone_ui_data
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::CloneableNavigationUIDataPtr	CloneableNavigationUIDataPtr::new
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::get	CloneableNavigationUIDataPtr::get
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::operator->	CloneableNavigationUIDataPtr::get
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::operator*	missing no dereference operator, use get
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::Clone	CloneableNavigationUIDataPtr::clone_data
+content/public/browser/navigation_ui_data.h	52	CloneableNavigationUIDataPtr::operator==	CloneableNavigationUIDataPtr::is_null
+content/public/browser/navigation_ui_data.cc	30	(file)	NavigationUIData
+content/public/browser/navigation_ui_data.cc	30	NavigationUIData::MaybeCreateForRedispatchedNavigation	NavigationUIData::maybe_create_for_redispatched_navigation
+content/public/browser/navigation_ui_data.cc	30	NavigationUIData::PopulateFromNavigationHandle	NavigationUIData::populate_from_navigation_handle
+content/public/browser/navigation_ui_data.cc	30	CloneableNavigationUIDataPtr::CloneableNavigationUIDataPtr	CloneableNavigationUIDataPtr::new
+content/public/browser/navigation_ui_data.cc	30	CloneableNavigationUIDataPtr::CloneableNavigationUIDataPtr	CloneableNavigationUIDataPtr::from_null
+content/public/browser/navigation_ui_data.cc	30	CloneableNavigationUIDataPtr::CloneableNavigationUIDataPtr	CloneableNavigationUIDataPtr::from_box
+content/public/browser/navigation_ui_data.cc	30	CloneableNavigationUIDataPtr::operator=	builtin Clone (assignment)
+content/public/browser/page_navigator.h	113	(file)	PageNavigator
+content/public/browser/page_navigator.h	113	PageNavigator::OpenURL	PageNavigator::open_url
+content/public/browser/page_navigator.cc	117	(file)	OpenURLParams
+content/public/browser/page_navigator.cc	117	OpenURLParams::OpenURLParams	OpenURLParams::new
+content/public/browser/page_navigator.cc	117	OpenURLParams::OpenURLParams	OpenURLParams::new_with_context_menu
+content/public/browser/page_navigator.cc	117	OpenURLParams::OpenURLParams	OpenURLParams::new_with_frame
+content/public/browser/page_navigator.cc	117	OpenURLParams::FromNavigationHandle	OpenURLParams::from_navigation_handle
+content/public/browser/page_navigator.cc	117	OpenURLParams::CreateBrowserInitiated	OpenURLParams::create_browser_initiated
+content/public/browser/page_navigator.cc	117	OpenURLParams::CreateRendererInitiated	OpenURLParams::create_renderer_initiated
+content/public/browser/page_navigator.cc	117	OpenURLParams::Valid	missing only compiled with DCHECK_IS_ON, left out
+content/public/browser/web_exposed_isolation_level.h	10	(file)	WebExposedIsolationLevel
+content/public/common/bindings_policy.h	20	(file)	BindingsPolicyValue, BindingsPolicySet
+content/public/common/isolated_world_ids.h	11	(file)	ISOLATED_WORLD_ID_*
+content/public/browser/render_frame_host.h	403	(file)	RenderFrameHost (not ported)
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetStorageKey	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetRoutingID	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetNavigationId	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameToken	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetDocumentToken	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetTracingTrack	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetReportingSource	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetAXTreeID	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetController	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetSiteInstance	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetProcess	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetGlobalId	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetGlobalFrameToken	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetStoragePartition	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetBrowserContext	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetLastResponseHead	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetView	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetRenderWidgetHost	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetParent	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetParentOrOuterDocument	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetParentOrOuterDocumentOrEmbedder	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetMainFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsInPrimaryMainFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetOutermostMainFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetOutermostMainFrameOrEmbedder	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFencedFrameRoot	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsNestedWithinFencedFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsPersistentWidgetRoot	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ForEachRenderFrameHostWithAction	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ForEachRenderFrameHost	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameTreeNodeId	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFocusedDOMNodeId	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFocusedEditableLevel	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFocusedElementPasswordLike	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFocusedElementTextInputType	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetDevToolsFrameToken	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetEmbeddingToken	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameName	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFrameDisplayNone	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameSize	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameDepth	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsCrossProcessSubframe	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetWebExposedIsolationLevel	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetLastCommittedURL	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetLastCommittedOrigin	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetNetworkIsolationKey	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetIsolationInfoForSubresources	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPendingIsolationInfoForSubresources	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetNetworkRestrictionsID	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetNativeView	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::AddMessageToConsole	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteJavaScriptMethod	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteJavaScript	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteJavaScriptInIsolatedWorld	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteJavaScriptForTests	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteJavaScriptWithUserGestureForTests	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecutePluginActionAtLocalLocation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::AccessibilityPerformAction	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ActivateFindInPageResultForAccessibility	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::InsertVisualStateCallback	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::CopyImageAt	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SaveImageAt	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetRenderViewHost	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetRemoteInterfaces	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetRemoteAssociatedInterfaces	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetVisibilityState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsLastCommitIPAddressPubliclyRoutable	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsRenderFrameLive	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetLifecycleState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsInLifecycleState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsActive	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsInactiveAndDisallowActivation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFocused	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetProxyCount	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPage	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::HasSelection	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::RequestTextSurroundingSelection	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SendInterventionReport	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetWebUI	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::AllowBindings	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetEnabledBindings	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SetWebUIProperty	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetJavaRenderFrameHost	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetJavaInterfaces	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::CouldDisplayBeforeUnloadDialog	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::DisableBeforeUnloadHangMonitorForTesting	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsBeforeUnloadHangMonitorDisabledForTesting	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetSuddenTerminationDisablerState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPermissionsPolicy	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPermissionsPolicyHeader	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFeatureEnabled	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ViewSource	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ExecuteMediaPlayerActionAtLocation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::RequestVideoFrameAtWithBoundsHint	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::CreateNetworkServiceDefaultFactory	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::MarkIsolatedWorldsAsRequiringSeparateURLLoaderFactory	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsSandboxed	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::FlushNetworkAndNavigationInterfacesForTesting	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::PrepareForInnerWebContentsAttach	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetFrameOwnerElementType	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::HasTransientUserActivation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ConsumeTransientUserActivation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::NotifyUserActivation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::Reload	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsDOMContentLoaded	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetScriptToolsReadyState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetScriptToolsForHostedAgents	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::UpdateToAdFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsAdFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SetIsXrOverlaySetup	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPageUkmSourceId	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ReportInspectorIssue	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::WriteIntoTrace	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::EnableWebRtcEventLogOutput	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::DisableWebRtcEventLogOutput	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::EnableWebRtcDataChannelLogOutput	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::DisableWebRtcDataChannelLogOutput	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsDocumentOnLoadCompletedInMainFrame	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::FaviconURLs	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetCanonicalUrl	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetOpenGraphMetadata	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsErrorDocument	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetDocumentRef	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetWeakDocumentPtr	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::EnableMojoJsBindings	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::EnableMojoJsBindingsWithBroker	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SetWantErrorMessageStackTrace	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsCredentialless	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsLastCrossDocumentNavigationStartedByUser	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetPendingCommitCrossDocumentNavigations	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetCookieSettingOverrides	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::ShouldChangeRenderFrameHostOnSameSiteNavigation	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsClipboardOwner	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::HasPolicyContainerHost	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetCrossOriginEmbedderPolicy	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetConnectionAllowlists	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::BuildClientSecurityState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsFullCookieAccessAllowed	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::IsStorageAccessRestricted	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::SetStorageAccessApiStatus	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetWebAuthRequestSecurityChecker	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::CreateDownloadUrlParameters	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	RenderFrameHost::GetCurrentInitiatorNavigationState	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	FromJniTrait<content::RenderFrameHost*, JRenderFrameHost>::Convert	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_frame_host.h	403	ToJniTrait<JRenderFrameHost, content::RenderFrameHost*>::Convert	missing RenderFrameHost is not ported yet; it needs the embedder types of other slices
+content/public/browser/render_widget_host_view.h	145	(file)	RenderWidgetHostView (trait, partial)
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::~RenderWidgetHostView	builtin Drop
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::InitAsChild	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetRenderWidgetHost	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetSize	RenderWidgetHostView::set_size
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::EnableAutoResize	RenderWidgetHostView::enable_auto_resize
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::DisableAutoResize	RenderWidgetHostView::disable_auto_resize
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetBounds	RenderWidgetHostView::set_bounds
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::TransformPointToRootCoordSpaceF	RenderWidgetHostView::transform_point_to_root_coord_space_f
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::TransformPointToRootCoordSpace	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::TransformRootPointToViewCoordSpace	RenderWidgetHostView::transform_root_point_to_view_coord_space
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::TryTransformRootPointToViewCoordSpace	RenderWidgetHostView::try_transform_root_point_to_view_coord_space
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetNativeView	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetNativeViewAccessible	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetTextInputClient	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::Focus	RenderWidgetHostView::focus
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::HasFocus	RenderWidgetHostView::has_focus
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetHasFocusForTesting	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::IsShowing	RenderWidgetHostView::is_showing
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetViewBounds	RenderWidgetHostView::get_view_bounds
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetSelectedText	RenderWidgetHostView::get_selected_text
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetTouchSelectionControllerClientManager	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetBackgroundColor	RenderWidgetHostView::set_background_color
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetBackgroundColor	RenderWidgetHostView::get_background_color
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::CopyBackgroundColorIfPresentFrom	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::LockPointer	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::ChangePointerLock	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::UnlockPointer	RenderWidgetHostView::unlock_pointer
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::IsPointerLocked	RenderWidgetHostView::is_pointer_locked
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetIsPointerLockedUnadjustedMovementForTesting	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::CanBePointerLocked	RenderWidgetHostView::can_be_pointer_locked
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::AccessibilityHasFocus	RenderWidgetHostView::accessibility_has_focus
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::LockKeyboard	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::UnlockKeyboard	RenderWidgetHostView::unlock_keyboard
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::IsKeyboardLocked	RenderWidgetHostView::is_keyboard_locked
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetKeyboardLayoutMap	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetVisibleViewportSize	RenderWidgetHostView::get_visible_viewport_size
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetVisibleViewportSizeDevicePx	RenderWidgetHostView::get_visible_viewport_size_device_px
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetInsets	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::IsSurfaceAvailableForCopy	RenderWidgetHostView::is_surface_available_for_copy
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::CopyFromSurface	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::CopyFromSurfaceSecure	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::CreateVideoCapturer	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetScreenInfo	RenderWidgetHostView::get_screen_info
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetScreenInfos	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetDeviceScaleFactor	RenderWidgetHostView::get_device_scale_factor
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetActive	RenderWidgetHostView::set_active
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::ShowDefinitionForSelection	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SpeakSelection	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetWindowFrameInScreen	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::ShowSharePicker	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetNSViewId	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::TakeFallbackContentFrom	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::GetVirtualKeyboardMode	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::NotifyVirtualKeyboardOverlayRect	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::IsHTMLFormPopup	RenderWidgetHostView::is_html_form_popup
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::HasSavedCompositorFrame	RenderWidgetHostView::has_saved_compositor_frame
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetShouldUseDefaultDeadlineOnResize	RenderWidgetHostView::set_should_use_default_deadline_on_resize
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetForceSpecifiedDeadline	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetSupportsAutoFill	missing needs native view, accessibility, pointer or keyboard lock, screen capture or text input types not in this port
+content/public/browser/render_widget_host_view.h	145	RenderWidgetHostView::SetEvictOnHide	RenderWidgetHostView::set_evict_on_hide
+content/public/browser/save_page_type.h	12	(file)	SavePageType
+content/public/browser/visibility.h	10	(file)	Visibility
+content/public/browser/web_contents_capability_type.h	13	(file)	WebContentsCapabilityType
+content/public/common/stop_find_action.h	16	(file)	STOP_FIND_ACTION_*

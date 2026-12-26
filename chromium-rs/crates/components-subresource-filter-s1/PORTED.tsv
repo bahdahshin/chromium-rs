@@ -1,0 +1,146 @@
+# C++ file	lines	function	in Rust
+components/subresource_filter/content/browser/ad_tagging_utils.h	10	(file)	ad_tagging_utils.h items: see lib.rs
+components/subresource_filter/content/browser/ad_tagging_utils.cc	21	(file)	ad_tagging_utils.cc items: see lib.rs
+components/subresource_filter/content/browser/ad_tagging_utils.cc	21	InterpretLoadPolicyAsEvidence	interpret_load_policy_as_evidence
+components/subresource_filter/core/common/scoped_timers.h	76	(file)	scoped_timers.h items: see lib.rs
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImpl::ScopedTimerImpl	ScopedTimerImpl::new
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImpl::ScopedTimerImpl	builtin move constructor (Rust moves)
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImpl::operator=	builtin move assignment
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImpl::~ScopedTimerImpl	builtin Drop
+components/subresource_filter/core/common/scoped_timers.h	76	TimeTicksProvider::IsSupported	TimeTicksProvider::is_supported
+components/subresource_filter/core/common/scoped_timers.h	76	TimeTicksProvider::WaitUntilInitialized	TimeTicksProvider::wait_until_initialized
+components/subresource_filter/core/common/scoped_timers.h	76	TimeTicksProvider::Now	TimeTicksProvider::now
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImplFactory::Start	ScopedTimerImplFactory::start
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImplFactory::StartIf	ScopedTimerImplFactory::start_if
+components/subresource_filter/core/common/scoped_timers.h	76	ScopedTimerImplFactory::IsSupported	ScopedTimerImplFactory::is_supported
+components/subresource_filter/core/common/time_measurements.h	95	(file)	time_measurements.h items: see lib.rs
+components/subresource_filter/core/common/time_measurements.h	95	ExportTimeDeltaToHistogram::ExportTimeDeltaToHistogram	ExportTimeDeltaToHistogram::new
+components/subresource_filter/core/common/time_measurements.h	95	ExportTimeDeltaToHistogram::operator()	ExportTimeDeltaToHistogram::call
+components/subresource_filter/core/common/time_measurements.cc	28	(file)	time_measurements.cc items: see lib.rs
+components/subresource_filter/core/common/time_measurements.cc	28	ScopedUmaHistogramThreadTimer::ScopedUmaHistogramThreadTimer	ScopedUmaHistogramThreadTimer::new
+components/subresource_filter/core/common/time_measurements.cc	28	ScopedUmaHistogramMicroThreadTimer::ScopedUmaHistogramMicroThreadTimer	ScopedUmaHistogramMicroThreadTimer::new
+components/subresource_filter/content/browser/page_load_statistics.h	22	(file)	page_load_statistics.h items: see lib.rs
+components/subresource_filter/content/browser/page_load_statistics.cc	94	(file)	page_load_statistics.cc items: see lib.rs
+components/subresource_filter/content/browser/page_load_statistics.cc	94	PageLoadStatistics::PageLoadStatistics	PageLoadStatistics::new
+components/subresource_filter/content/browser/page_load_statistics.cc	94	PageLoadStatistics::OnDocumentLoadStatistics	PageLoadStatistics::on_document_load_statistics
+components/subresource_filter/content/browser/page_load_statistics.cc	94	PageLoadStatistics::OnDidFinishLoad	PageLoadStatistics::on_did_finish_load
+components/subresource_filter/core/common/activation_list.h	14	(file)	activation_list.h items: see lib.rs
+components/subresource_filter/core/common/activation_list.cc	24	(file)	activation_list.cc items: see lib.rs
+components/subresource_filter/core/common/activation_list.cc	24	operator<<	builtin Display
+components/subresource_filter/core/common/activation_scope.h	13	(file)	activation_scope.h items: see lib.rs
+components/subresource_filter/core/common/activation_scope.cc	21	(file)	activation_scope.cc items: see lib.rs
+components/subresource_filter/core/common/activation_scope.cc	21	operator<<	builtin Display
+components/subresource_filter/core/browser/subresource_filter_features.h	107	(file)	subresource_filter_features.h items: see lib.rs
+components/subresource_filter/core/browser/subresource_filter_features.h	107	ConfigurationList::lexicographically_greatest_ruleset_flavor	ConfigurationList::lexicographically_greatest_ruleset_flavor
+components/subresource_filter/core/browser/subresource_filter_features.h	107	ConfigurationList::configs_by_decreasing_priority	ConfigurationList::configs_by_decreasing_priority
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	(file)	subresource_filter_features.cc items: see lib.rs
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	CommaSeparatedStrings::CommaSeparatedStrings	CommaSeparatedStrings::new
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	CommaSeparatedStrings::CaseInsensitiveContains	CommaSeparatedStrings::case_insensitive_contains
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	TakeVariationParamOrReturnEmpty	take_variation_param_or_return_empty
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseActivationLevel	parse_activation_level
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseActivationScope	parse_activation_scope
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseActivationList	parse_activation_list
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParsePerformanceMeasurementRate	parse_performance_measurement_rate
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseInt	parse_int
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	FillEnabledPresetConfigurations	fill_enabled_preset_configurations
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseExperimentalConfiguration	parse_experimental_configuration
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ParseEnabledConfigurations	parse_enabled_configurations
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	StreamToString	activation_level_number
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	SortConfigsByDecreasingPriority	sort_configs_by_decreasing_priority
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	GetLexicographicallyGreatestRulesetFlavor	get_lexicographically_greatest_ruleset_flavor
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	GetActiveConfigurationsLock	ACTIVE_CONFIGURATIONS
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	GetActiveConfigurations	ACTIVE_CONFIGURATIONS
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::MakePresetForLiveRunOnPhishingSites	Configuration::make_preset_for_live_run_on_phishing_sites
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::MakePresetForPerformanceTestingDryRunOnAllSites	Configuration::make_preset_for_performance_testing_dry_run_on_all_sites
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::MakePresetForLiveRunForBetterAds	Configuration::make_preset_for_live_run_for_better_ads
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::Configuration	Configuration::new
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::operator==	builtin PartialEq (derived)
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::ActivationConditions::ToTracedValue	ActivationConditions::to_traced_value
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::ActivationConditions::AddToValue	ActivationConditions::add_to_value
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::ToTracedValue	Configuration::to_traced_value
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::AddToValue	Configuration::add_to_value
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	Configuration::GetActivationState	Configuration::get_activation_state
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	operator<<	builtin Display
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	ConfigurationList::ConfigurationList	ConfigurationList::new
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	GetEnabledConfigurations	get_enabled_configurations
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	HasEnabledConfiguration	has_enabled_configuration
+components/subresource_filter/core/browser/subresource_filter_features.cc	339	GetAndSetActivateConfigurations	testing::get_and_set_activate_configurations
+components/subresource_filter/core/common/copying_file_stream.h	28	(file)	copying_file_stream.h items: see lib.rs
+components/subresource_filter/core/common/copying_file_stream.cc	22	(file)	copying_file_stream.cc items: see lib.rs
+components/subresource_filter/core/common/copying_file_stream.cc	22	CopyingFileInputStream::CopyingFileInputStream	CopyingFileInputStream::new
+components/subresource_filter/core/common/copying_file_stream.cc	22	CopyingFileInputStream::Read	CopyingInputStream::read
+components/subresource_filter/core/common/copying_file_stream.cc	22	CopyingFileOutputStream::CopyingFileOutputStream	CopyingFileOutputStream::new
+components/subresource_filter/core/common/copying_file_stream.cc	22	CopyingFileOutputStream::Write	CopyingOutputStream::write
+components/subresource_filter/core/common/first_party_origin.h	20	(file)	first_party_origin.h items: see lib.rs
+components/subresource_filter/core/common/first_party_origin.h	20	FirstPartyOrigin::origin	FirstPartyOrigin::origin
+components/subresource_filter/core/common/first_party_origin.cc	31	(file)	first_party_origin.cc items: see lib.rs
+components/subresource_filter/core/common/first_party_origin.cc	31	IsThirdPartyImpl	is_third_party_impl
+components/subresource_filter/core/common/first_party_origin.cc	31	FirstPartyOrigin::FirstPartyOrigin	FirstPartyOrigin::new
+components/subresource_filter/core/common/first_party_origin.cc	31	FirstPartyOrigin::IsThirdParty	FirstPartyOrigin::is_third_party
+components/subresource_filter/core/common/first_party_origin.cc	31	FirstPartyOrigin::IsThirdParty	FirstPartyOrigin::is_third_party_for
+components/subresource_filter/core/common/unindexed_ruleset.h	41	(file)	unindexed_ruleset.h items: see lib.rs
+components/subresource_filter/core/common/unindexed_ruleset.h	41	UnindexedRulesetReader::num_bytes_read	UnindexedRulesetReader::num_bytes_read
+components/subresource_filter/core/common/unindexed_ruleset.h	41	UnindexedRulesetWriter::max_rules_per_chunk	UnindexedRulesetWriter::max_rules_per_chunk
+components/subresource_filter/core/common/unindexed_ruleset.h	41	UnindexedRulesetWriter::had_error	UnindexedRulesetWriter::had_error
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	(file)	unindexed_ruleset.cc items: see lib.rs
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetReader::UnindexedRulesetReader	UnindexedRulesetReader::new
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetReader::ReadNextChunk	UnindexedRulesetReader::read_next_chunk
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::UnindexedRulesetWriter	UnindexedRulesetWriter::new
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::~UnindexedRulesetWriter	builtin Drop
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::AddUrlRule	UnindexedRulesetWriter::add_url_rule
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::AddStyleRule	UnindexedRulesetWriter::add_style_rule
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::WriteChunkIfFull	UnindexedRulesetWriter::write_chunk_if_full
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::IsPendingChunkEmpty	UnindexedRulesetWriter::is_pending_chunk_empty
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::Finish	UnindexedRulesetWriter::finish
+components/subresource_filter/core/common/unindexed_ruleset.cc	71	UnindexedRulesetWriter::WritePendingChunk	UnindexedRulesetWriter::write_pending_chunk
+components/subresource_filter/tools/ruleset_converter/ruleset_format.h	13	(file)	ruleset_format.h items: see lib.rs
+components/subresource_filter/tools/ruleset_converter/ruleset_format.cc	16	(file)	ruleset_format.cc items: see lib.rs
+components/subresource_filter/tools/ruleset_converter/ruleset_format.cc	16	ParseFlag	parse_flag
+components/paint_preview/common/file_stream.h	43	(file)	file_stream.h items: see lib.rs
+components/paint_preview/common/file_stream.h	43	FileWStream::DidWriteFail	FileWStream::did_write_fail
+components/paint_preview/common/file_stream.h	43	FileWStream::ActualBytesWritten	FileWStream::actual_bytes_written
+components/paint_preview/common/file_stream.h	43	FileRStream::length	FileRStream::length
+components/paint_preview/common/file_stream.cc	104	(file)	file_stream.cc items: see lib.rs
+components/paint_preview/common/file_stream.cc	104	ShouldWrite	should_write
+components/paint_preview/common/file_stream.cc	104	FileWStream::FileWStream	FileWStream::new
+components/paint_preview/common/file_stream.cc	104	FileWStream::FileWStream	FileWStream::with_max_size
+components/paint_preview/common/file_stream.cc	104	FileWStream::write	SkWStream::write (FileWStream impl)
+components/paint_preview/common/file_stream.cc	104	FileWStream::flush	SkWStream::flush (FileWStream impl)
+components/paint_preview/common/file_stream.cc	104	FileWStream::bytesWritten	SkWStream::bytes_written (FileWStream impl)
+components/paint_preview/common/file_stream.cc	104	FileWStream::Close	FileWStream::close
+components/paint_preview/common/file_stream.cc	104	FileRStream::FileRStream	FileRStream::new
+components/paint_preview/common/file_stream.cc	104	FileRStream::read	SkStream::read (FileRStream impl)
+components/paint_preview/common/file_stream.cc	104	FileRStream::isAtEnd	SkStream::is_at_end (FileRStream impl)
+components/paint_preview/common/file_stream.cc	104	FileRStream::hasLength	SkStream::has_length (FileRStream impl)
+components/paint_preview/common/file_stream.cc	104	FileRStream::getLength	SkStream::get_length (FileRStream impl)
+components/paint_preview/common/proto_validator.h	7	(file)	proto_validator.h items: see lib.rs
+components/paint_preview/common/proto_validator.cc	55	(file)	proto_validator.cc items: see lib.rs
+components/paint_preview/common/proto_validator.cc	55	RectProtoValid	rect_proto_valid
+components/paint_preview/common/proto_validator.cc	55	LinkDataProtoValid	link_data_proto_valid
+components/paint_preview/common/proto_validator.cc	55	ContentIdEmbeddingTokenPairProtoValid	content_id_embedding_token_pair_proto_valid
+components/paint_preview/common/proto_validator.cc	55	PaintPreviewFrameProtoValid	paint_preview_frame_proto_valid
+components/paint_preview/common/proto_validator.cc	55	MetadataProtoValid	metadata_proto_valid
+components/paint_preview/common/proto_validator.cc	55	PaintPreviewProtoValid	paint_preview_proto_valid
+components/paint_preview/common/redaction_params.h	35	(file)	redaction_params.h items: see lib.rs
+components/paint_preview/common/redaction_params.cc	42	(file)	redaction_params.cc items: see lib.rs
+components/paint_preview/common/redaction_params.cc	42	RedactionParams::RedactionParams	RedactionParams::new
+components/paint_preview/common/redaction_params.cc	42	RedactionParams::State::State	builtin Default (derived, State)
+components/paint_preview/common/redaction_params.cc	42	RedactionParams::ShouldRedactSubframe	RedactionParams::should_redact_subframe
+components/paint_preview/common/redaction_params.cc	42	RedactionParams::State::AllowlistContainsOrigin	State::allowlist_contains_origin
+components/paint_preview/common/redaction_params.cc	42	RedactionParams::State::AllowlistContainsSite	State::allowlist_contains_site
+components/paint_preview/player/bitmap_request.h	29	(file)	bitmap_request.h items: see lib.rs
+components/paint_preview/player/bitmap_request.cc	19	(file)	bitmap_request.cc items: see lib.rs
+components/paint_preview/player/bitmap_request.cc	19	BitmapRequest::BitmapRequest	BitmapRequest::new
+components/paint_preview/player/compositor_status.h	24	(file)	compositor_status.h items: see lib.rs
+components/paint_preview/public/paint_preview_compositor_client.h	44	(file)	paint_preview_compositor_client.h items: see lib.rs
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::Token	PaintPreviewCompositorClient::token
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::SetDisconnectHandler	PaintPreviewCompositorClient::set_disconnect_handler
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::BeginSeparatedFrameComposite	PaintPreviewCompositorClient::begin_separated_frame_composite
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::BitmapForSeparatedFrame	PaintPreviewCompositorClient::bitmap_for_separated_frame
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::BeginMainFrameComposite	PaintPreviewCompositorClient::begin_main_frame_composite
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::BitmapForMainFrame	PaintPreviewCompositorClient::bitmap_for_main_frame
+components/paint_preview/public/paint_preview_compositor_client.h	44	PaintPreviewCompositorClient::SetRootFrameUrl	PaintPreviewCompositorClient::set_root_frame_url
+components/paint_preview/public/paint_preview_compositor_service.h	23	(file)	paint_preview_compositor_service.h items: see lib.rs
+components/paint_preview/public/paint_preview_compositor_service.h	23	PaintPreviewCompositorService::CreateCompositor	PaintPreviewCompositorService::create_compositor
+components/paint_preview/public/paint_preview_compositor_service.h	23	PaintPreviewCompositorService::HasActiveClients	PaintPreviewCompositorService::has_active_clients
+components/paint_preview/public/paint_preview_compositor_service.h	23	PaintPreviewCompositorService::SetDisconnectHandler	PaintPreviewCompositorService::set_disconnect_handler

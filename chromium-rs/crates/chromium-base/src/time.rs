@@ -253,9 +253,124 @@ impl Clock for TestClock {
     }
 }
 
+/// `base::TimeDeltaFromString()`. It takes
+/// a sequence of `<number><unit>` pairs such as `1h30m`, where a number may
+/// have a fraction. The units are `ns`, `us`, `ms`, `s`, `m`, `h` and `d`.
+/// Nanoseconds count as zero, because `TimeDelta` has microsecond precision.
+pub fn time_delta_from_string(text: &str) -> Option<TimeDelta> {
+    let (sign, mut rest) = match text.strip_prefix('-') {
+        Some(rest) => (-1_i64, rest),
+        None => (1_i64, text.strip_prefix('+').unwrap_or(text)),
+    };
+    if rest.is_empty() {
+        return None;
+    }
+    if rest == "0" {
+        return Some(TimeDelta::ZERO);
+    }
+    if rest == "inf" {
+        return Some(if sign == 1 {
+            TimeDelta::MAX
+        } else {
+            TimeDelta::MIN
+        });
+    }
+    let mut micros: i64 = 0;
+    while !rest.is_empty() {
+        let (int_part, frac_part, frac_scale, after_number) = consume_duration_number(rest)?;
+        let (unit, after_unit) = consume_duration_unit(after_number)?;
+        if int_part != 0 {
+            micros = micros.saturating_add(sign.saturating_mul(int_part).saturating_mul(unit));
+        }
+        if frac_part != 0 {
+            let fraction = sign as f64 * frac_part as f64 / frac_scale as f64;
+            micros = micros.saturating_add((unit as f64 * fraction) as i64);
+        }
+        rest = after_unit;
+    }
+    Some(TimeDelta::from_micros(micros))
+}
+
+/// Parses a leading decimal number. Returns the integer part, the fraction
+/// as `frac_part / frac_scale`, and the rest of the input.
+fn consume_duration_number(text: &str) -> Option<(i64, i64, i64, &str)> {
+    let digits_len = text.bytes().take_while(u8::is_ascii_digit).count();
+    let int_text = text.get(..digits_len)?;
+    let mut rest = text.get(digits_len..)?;
+    let int_empty = int_text.is_empty();
+    let int_part: i64 = if int_empty { 0 } else { int_text.parse().ok()? };
+    let Some(after_dot) = rest.strip_prefix('.') else {
+        return if int_empty {
+            None
+        } else {
+            Some((int_part, 0, 1, rest))
+        };
+    };
+    rest = after_dot;
+    let mut frac_part: i64 = 0;
+    let mut frac_scale: i64 = 1;
+    let frac_len = rest.bytes().take_while(u8::is_ascii_digit).count();
+    for byte in rest.bytes().take(frac_len) {
+        let digit = i64::from(byte - b'0');
+        if frac_scale <= i64::MAX / 10 {
+            frac_part = frac_part * 10 + digit;
+            frac_scale *= 10;
+        }
+    }
+    rest = rest.get(frac_len..)?;
+    if int_empty && frac_scale == 1 {
+        return None;
+    }
+    Some((int_part, frac_part, frac_scale, rest))
+}
+
+/// Parses a leading unit. Returns the unit in microseconds and the rest.
+fn consume_duration_unit(text: &str) -> Option<(i64, &str)> {
+    // "ms" must come before "m" so that milliseconds are not minutes.
+    const UNITS: [(&str, i64); 7] = [
+        ("ns", 0),
+        ("us", 1),
+        ("ms", 1_000),
+        ("s", 1_000_000),
+        ("m", 60_000_000),
+        ("h", 3_600_000_000),
+        ("d", 86_400_000_000),
+    ];
+    UNITS
+        .iter()
+        .find_map(|(name, micros)| text.strip_prefix(name).map(|rest| (*micros, rest)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// From `TimeDelta.FromString` in `time_unittest.cc`.
+    #[test]
+    fn from_string() {
+        for (text, micros) in [
+            ("0", 0),
+            ("0s", 0),
+            ("1ms", 1_000),
+            ("-1ms", -1_000),
+            ("+2us", 2),
+            ("1.5m", 90_000_000),
+            ("1h30m", 5_400_000_000),
+            (".5s", 500_000),
+            ("1.s", 1_000_000),
+            ("2d", 172_800_000_000),
+            ("inf", i64::MAX),
+            ("-inf", i64::MIN),
+        ] {
+            let expected = Some(TimeDelta::from_micros(micros));
+            assert_eq!(expected, time_delta_from_string(text), "{text}");
+        }
+        for bad in [
+            "", "1", "1.1", ".s", ".", "s", "1 s", " 1s", "1s ", "--1s", "1x", "1mins", "-",
+        ] {
+            assert_eq!(None, time_delta_from_string(bad), "{bad}");
+        }
+    }
 
     #[test]
     fn units_and_infinity() {

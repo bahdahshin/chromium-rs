@@ -1,0 +1,31 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/payments/payments_request_details.h	480	(file)	missing the central class needs autofill_profile.h and payments_window_manager.h, and no crate has them completely; UnmaskRequestDetails needs LanguageTag, which no crate has
+components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_real_pan	missing UnmaskResponseDetails is not ported yet (see the file row)
+components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_dcvv	missing UnmaskResponseDetails is not ported yet (see the file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	(file)	missing the central class needs autofill_profile.h and payments_window_manager.h, and no crate has them completely; UnmaskRequestDetails needs LanguageTag, which no crate has
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::UnmaskDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::UnmaskRequestDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::UnmaskResponseDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeRequestDetails::OptChangeRequestDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeResponseDetails::OptChangeResponseDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/common/autocomplete_parsing_util.h	25	(file)	components_autofill_s8::autocomplete_parsing_result::AutocompleteParsingResult (struct, ported in components-autofill-s8)
+components/autofill/core/common/autocomplete_parsing_util.cc	242	(file)	constants kStandardizedAttributes-based lookups and kWellIntended keyword tables (in the functions below)
+components/autofill/core/common/autocomplete_parsing_util.cc	242	IsContactTypeHint	is_contact_type_hint
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ContactTypeHintMatchesFieldType	contact_type_hint_matches_field_type
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ParseStandardizedAutocompleteAttribute	parse_standardized_autocomplete_attribute
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ParseProposedAutocompleteAttribute	parse_proposed_autocomplete_attribute
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ParseNonStandardizedAutocompleteAttribute	parse_non_standardized_autocomplete_attribute
+components/autofill/core/common/autocomplete_parsing_util.cc	242	AutocompleteParsingResult::ToString	autocomplete_parsing_result_to_string
+components/autofill/core/common/autocomplete_parsing_util.cc	242	FieldTypeFromAutocompleteAttributeValue	field_type_from_autocomplete_attribute_value
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ParseAutocompleteAttribute	parse_autocomplete_attribute
+components/autofill/core/common/autocomplete_parsing_util.cc	242	IsAutocompleteTypeWrongButWellIntended	is_autocomplete_type_wrong_but_well_intended
+components/autofill/core/common/autocomplete_parsing_util.cc	242	ShouldIgnoreAutocompleteAttribute	should_ignore_autocomplete_attribute
+components/autofill/core/common/password_form_fill_data.h	95	(file)	ParsingResult, PasswordAndMetadata, TriggeringField, PasswordSuggestionRequest, PasswordFormFillData, LoginCollection (types)
+components/autofill/core/common/password_form_fill_data.cc	102	(file)	derived Clone, Default and PartialEq (builtin defaults and copies)
+components/autofill/core/common/password_form_fill_data.cc	102	TriggeringField::TriggeringField	TriggeringField::from_form_field
+components/autofill/core/common/password_form_fill_data.cc	102	TriggeringField::TriggeringField	TriggeringField::new
+components/autofill/core/common/password_form_fill_data.cc	102	PasswordSuggestionRequest::PasswordSuggestionRequest	PasswordSuggestionRequest::new
+components/autofill/core/common/password_form_fill_data.cc	102	MaybeClearPasswordValues	maybe_clear_password_values

@@ -1,0 +1,26 @@
+[package]
+name = "components-sync-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+crypto-s2 = { path = "../crypto-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+third-party-api = { path = "../third-party-api" }

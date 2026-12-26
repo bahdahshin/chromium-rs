@@ -1,0 +1,29 @@
+[package]
+name = "services-network-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-crash-s1 = { path = "../components-crash-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s6 = { path = "../services-network-s6" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

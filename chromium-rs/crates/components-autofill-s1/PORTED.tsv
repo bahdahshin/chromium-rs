@@ -1,0 +1,48 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/common/is_required.h	9	(file)	not needed: a Rust struct literal sets every field, as timing::CallTimerState requires
+components/autofill/content/renderer/timing.h	51	(file)	CallSite, CallTimerState and ScopedCallTimer (the fields and the struct)
+components/autofill/content/renderer/timing.cc	90	(file)	histograms() sink and the histogram names in the drop method
+components/autofill/content/renderer/timing.cc	90	CallSiteToString	call_site_to_string
+components/autofill/content/renderer/timing.cc	90	ScopedCallTimer::ScopedCallTimer	ScopedCallTimer::new
+components/autofill/content/renderer/timing.cc	90	ScopedCallTimer::~ScopedCallTimer	drop
+components/autofill/core/common/autofill_clock.h	18	(file)	AutofillClock with the test clock, kept per thread
+components/autofill/core/common/autofill_clock.cc	11	(file)	DefaultClock and ticks_now, the system clock
+components/autofill/core/common/autofill_clock.cc	11	AutofillClock::Now	AutofillClock::now
+components/autofill/core/common/autofill_features.h	492	(file)	feature and parameter declarations in autofill_features
+components/autofill/core/common/autofill_features.cc	586	(file)	all features and parameters for Linux in autofill_features
+components/autofill/core/common/autofill_regex_constants.h	141	(file)	constants in autofill_regex_constants
+components/autofill/core/common/autofill_regexes.h	51	(file)	ThreadSafe, RegexEngine and RegexPattern (the ICU calls), the static-pattern macro
+components/autofill/core/common/autofill_regexes.h	51	MatchesRegex	matches_regex_const
+components/autofill/core/common/autofill_regexes.cc	105	(file)	MAX_STRING_LENGTH and UREGEX_CASE_INSENSITIVE
+components/autofill/core/common/autofill_regexes.cc	105	CompileRegex	compile_regex
+components/autofill/core/common/autofill_regexes.cc	105	MatchesRegex	matches_regex
+components/autofill/core/common/autofill_regexes.cc	105	MatchAndReplace	match_and_replace
+components/autofill/core/common/autofill_regexes.cc	105	SplitByRegex	split_by_regex
+components/autofill/core/common/autofill_regexes.cc	105	AutofillRegexCache::AutofillRegexCache	AutofillRegexCache::new
+components/autofill/core/common/autofill_regexes.cc	105	AutofillRegexCache::~AutofillRegexCache	builtin Drop: the fields release themselves
+components/autofill/core/common/autofill_regexes.cc	105	AutofillRegexCache::GetRegexPattern	AutofillRegexCache::get_regex_pattern
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	(file)	DisplayStrings, OfferType and AutofillOfferData fields
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::offer_type	offer_type
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::offer_id	offer_id
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::expiry	expiry
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::issue_time	issue_time
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::merchant_origins	merchant_origins
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::offer_details_url	offer_details_url
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::display_strings	display_strings
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::offer_short_title	offer_short_title
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::promo_code	promo_code
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::issuer_name	issuer_name
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::SetOfferIdForTesting	set_offer_id_for_testing
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::SetMerchantOriginForTesting	set_merchant_origin_for_testing
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::SetPromoCode	set_promo_code
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::SetValuePropTextInDisplayStrings	set_value_prop_text_in_display_strings
+components/autofill/core/browser/data_model/payments/autofill_offer_data.h	81	AutofillOfferData::SetOfferDetailsUrl	set_offer_details_url
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	(file)	constructor, equality, compare, is_active and is_eligible_for_origin
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	AutofillOfferData::AutofillOfferData	AutofillOfferData::new
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	AutofillOfferData::operator==	eq
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	AutofillOfferData::Compare	compare
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	AutofillOfferData::IsActive	is_active
+components/autofill/core/browser/data_model/payments/autofill_offer_data.cc	118	AutofillOfferData::IsEligibleForOrigin	is_eligible_for_origin
+components/autofill/core/browser/data_model/valuables/valuable_types.h	27	(file)	ValuableId and ValuableMetadata
+components/autofill/core/browser/data_model/valuables/valuable_types.cc	15	(file)	constructor of ValuableMetadata
+components/autofill/core/browser/data_model/valuables/valuable_types.cc	15	ValuableMetadata::ValuableMetadata	ValuableMetadata::new

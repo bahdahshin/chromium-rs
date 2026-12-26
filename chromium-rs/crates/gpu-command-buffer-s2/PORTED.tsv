@@ -1,0 +1,194 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/client/cmd_buffer_helper.h	213	(file)	constants COMMANDS_PER_FLUSH_CHECK, PERIODIC_FLUSH_DELAY_IN_MICROSECONDS, AUTO_FLUSH_SMALL, AUTO_FLUSH_BIG; struct CommandBufferHelper
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetSpace	CommandBufferHelper::get_space
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetCmdSpace	CommandBufferHelper::get_cmd_space
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetImmediateCmdSpace	CommandBufferHelper::get_immediate_cmd_space
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetImmediateCmdSpaceTotalSize	CommandBufferHelper::get_immediate_cmd_space_total_size
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::Noop	CommandBufferHelper::noop
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::SetToken	CommandBufferHelper::set_token
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::SetBucketSize	CommandBufferHelper::set_bucket_size
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::SetBucketData	CommandBufferHelper::set_bucket_data
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::SetBucketDataImmediate	CommandBufferHelper::set_bucket_data_immediate
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetBucketStart	CommandBufferHelper::get_bucket_start
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetBucketData	CommandBufferHelper::get_bucket_data
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::InsertFenceSync	CommandBufferHelper::insert_fence_sync
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::command_buffer	CommandBufferHelper::command_buffer
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::get_ring_buffer	CommandBufferHelper::get_ring_buffer
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::get_ring_buffer_id	CommandBufferHelper::get_ring_buffer_id
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::flush_generation	CommandBufferHelper::flush_generation
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::HaveRingBuffer	CommandBufferHelper::have_ring_buffer
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::usable	CommandBufferHelper::usable
+gpu/command_buffer/client/cmd_buffer_helper.h	213	CommandBufferHelper::GetPutOffsetForTest	CommandBufferHelper::get_put_offset_for_test
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	(file)	no types of its own; the functions below are the file
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::CommandBufferHelper	CommandBufferHelper::new
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::SetAutomaticFlushes	CommandBufferHelper::set_automatic_flushes
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::IsContextLost	CommandBufferHelper::is_context_lost
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::CalcImmediateEntries	CommandBufferHelper::calc_immediate_entries
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::AllocateRingBuffer	CommandBufferHelper::allocate_ring_buffer
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::SetGetBuffer	CommandBufferHelper::set_get_buffer
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::FreeRingBuffer	CommandBufferHelper::free_ring_buffer
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::Initialize	CommandBufferHelper::initialize
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::~CommandBufferHelper	CommandBufferHelper::drop
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::UpdateCachedState	CommandBufferHelper::update_cached_state
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::WaitForGetOffsetInRange	CommandBufferHelper::wait_for_get_offset_in_range
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::Flush	CommandBufferHelper::flush
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::FlushLazy	CommandBufferHelper::flush_lazy
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::OrderingBarrier	CommandBufferHelper::ordering_barrier
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::PeriodicFlushCheck	CommandBufferHelper::periodic_flush_check
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::Finish	CommandBufferHelper::finish
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::InsertToken	CommandBufferHelper::insert_token
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::HasTokenPassed	CommandBufferHelper::has_token_passed
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::RefreshCachedToken	CommandBufferHelper::refresh_cached_token
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::HasCachedTokenPassed	CommandBufferHelper::has_cached_token_passed
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::WaitForToken	CommandBufferHelper::wait_for_token
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::WaitForAvailableEntries	CommandBufferHelper::wait_for_available_entries
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::GetTotalFreeEntriesNoWaiting	CommandBufferHelper::get_total_free_entries_no_waiting
+gpu/command_buffer/client/cmd_buffer_helper.cc	316	CommandBufferHelper::OnMemoryDump	CommandBufferHelper::on_memory_dump
+gpu/command_buffer/client/fenced_allocator.h	113	(file)	types Offset, INVALID_OFFSET, ALLOC_ALIGNMENT, State; struct FencedAllocator, FencedAllocatorWrapper
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocator::bytes_in_use	FencedAllocator::bytes_in_use
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocator::OffsetCmp::operator()	builtin partition_point in FencedAllocator::get_block_by_offset
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::FencedAllocatorWrapper	FencedAllocatorWrapper::new
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::Alloc	FencedAllocatorWrapper::alloc
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::Free	FencedAllocatorWrapper::free
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::FreePendingToken	FencedAllocatorWrapper::free_pending_token
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::FreeUnused	FencedAllocatorWrapper::free_unused
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::GetOffset	FencedAllocatorWrapper::get_offset
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::GetLargestFreeSize	FencedAllocatorWrapper::get_largest_free_size
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::GetLargestFreeOrPendingSize	FencedAllocatorWrapper::get_largest_free_or_pending_size
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::GetFreeSize	FencedAllocatorWrapper::get_free_size
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::CheckConsistency	FencedAllocatorWrapper::check_consistency
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::InUseOrFreePending	FencedAllocatorWrapper::in_use_or_free_pending
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::allocator	FencedAllocatorWrapper::allocator
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::bytes_in_use	FencedAllocatorWrapper::bytes_in_use
+gpu/command_buffer/client/fenced_allocator.h	113	FencedAllocatorWrapper::GetPointerStatusForTest	FencedAllocatorWrapper::get_pointer_status_for_test
+gpu/command_buffer/client/fenced_allocator.cc	192	(file)	no types of its own; the helpers round_down and round_up are below
+gpu/command_buffer/client/fenced_allocator.cc	192	RoundDown	round_down
+gpu/command_buffer/client/fenced_allocator.cc	192	RoundUp	round_up
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::FencedAllocator	FencedAllocator::new
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::~FencedAllocator	FencedAllocator::drop
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::Alloc	FencedAllocator::alloc
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::Free	FencedAllocator::free
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::FreePendingToken	FencedAllocator::free_pending_token
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::GetLargestFreeSize	FencedAllocator::get_largest_free_size
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::GetLargestFreeOrPendingSize	FencedAllocator::get_largest_free_or_pending_size
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::GetFreeSize	FencedAllocator::get_free_size
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::CheckConsistency	FencedAllocator::check_consistency
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::InUseOrFreePending	FencedAllocator::in_use_or_free_pending
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::GetBlockStatusForTest	FencedAllocator::get_block_status_for_test
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::CollapseFreeBlock	FencedAllocator::collapse_free_block
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::WaitForTokenAndFreeBlock	FencedAllocator::wait_for_token_and_free_block
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::FreeUnused	FencedAllocator::free_unused
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::AllocInBlock	FencedAllocator::alloc_in_block
+gpu/command_buffer/client/fenced_allocator.cc	192	FencedAllocator::GetBlockByOffset	FencedAllocator::get_block_by_offset
+gpu/command_buffer/client/mapped_memory.h	214	(file)	NO_LIMIT (kNoLimit); MappedBlock (the span); MemoryChunk, MappedMemoryManager, ScopedDedicatedChunk, ScopedMappedMemoryPtr
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetLargestFreeSizeWithoutWaiting	MemoryChunk::get_largest_free_size_without_waiting
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetLargestFreeSizeWithWaiting	MemoryChunk::get_largest_free_size_with_waiting
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetSize	MemoryChunk::get_size
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::shm_id	MemoryChunk::shm_id
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::shared_memory	MemoryChunk::shared_memory
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::Alloc	MemoryChunk::alloc
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetOffset	MemoryChunk::get_offset
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::Free	MemoryChunk::free
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::FreePendingToken	MemoryChunk::free_pending_token
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::FreeUnused	MemoryChunk::free_unused
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetFreeSize	MemoryChunk::get_free_size
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::IsInChunk	MemoryChunk::is_in_chunk
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::InUseOrFreePending	MemoryChunk::in_use_or_free_pending
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::bytes_in_use	MemoryChunk::bytes_in_use
+gpu/command_buffer/client/mapped_memory.h	214	MemoryChunk::GetPointerStatusForTest	MemoryChunk::get_pointer_status_for_test
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::chunk_size_multiple	MappedMemoryManager::chunk_size_multiple
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::set_chunk_size_multiple	MappedMemoryManager::set_chunk_size_multiple
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::max_allocated_bytes	MappedMemoryManager::max_allocated_bytes
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::set_max_allocated_bytes	MappedMemoryManager::set_max_allocated_bytes
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::set_max_dedicated_bytes_for_testing	MappedMemoryManager::set_max_dedicated_bytes_for_testing
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::AllocTyped	MappedMemoryManager::alloc_typed
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::num_chunks	MappedMemoryManager::num_chunks
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::bytes_in_use	MappedMemoryManager::bytes_in_use
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::allocated_memory	MappedMemoryManager::allocated_memory
+gpu/command_buffer/client/mapped_memory.h	214	MappedMemoryManager::dedicated_memory_for_testing	MappedMemoryManager::dedicated_memory_for_testing
+gpu/command_buffer/client/mapped_memory.h	214	ScopedDedicatedChunk::valid	ScopedDedicatedChunk::valid
+gpu/command_buffer/client/mapped_memory.h	214	ScopedDedicatedChunk::shm_id	ScopedDedicatedChunk::shm_id
+gpu/command_buffer/client/mapped_memory.h	214	ScopedDedicatedChunk::span	ScopedDedicatedChunk::span
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::ScopedMappedMemoryPtr	ScopedMappedMemoryPtr::new
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::~ScopedMappedMemoryPtr	ScopedMappedMemoryPtr::drop
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::valid	ScopedMappedMemoryPtr::valid
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::SetFlushAfterRelease	ScopedMappedMemoryPtr::set_flush_after_release
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::size	ScopedMappedMemoryPtr::size
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::shm_id	ScopedMappedMemoryPtr::shm_id
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::offset	ScopedMappedMemoryPtr::offset
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::address	ScopedMappedMemoryPtr::address
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::as_byte_span	ScopedMappedMemoryPtr::as_byte_span
+gpu/command_buffer/client/mapped_memory.h	214	ScopedMappedMemoryPtr::as_byte_span	ScopedMappedMemoryPtr::as_byte_span
+gpu/command_buffer/client/mapped_memory.cc	282	(file)	tracing ID counter NEXT_MAPPED_MEMORY_MANAGER_TRACING_ID; the Inner state of MappedMemoryManager
+gpu/command_buffer/client/mapped_memory.cc	282	MemoryChunk::MemoryChunk	MemoryChunk::new
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::MappedMemoryManager	MappedMemoryManager::new
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::~MappedMemoryManager	Inner::drop
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::Alloc	MappedMemoryManager::alloc_with_option
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::AllocDedicatedChunk	MappedMemoryManager::alloc_dedicated_chunk
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::Free	MappedMemoryManager::free
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::RemoveDedicatedChunk	MappedMemoryManager::remove_dedicated_chunk
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::FreePendingToken	MappedMemoryManager::free_pending_token
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::FreeUnused	MappedMemoryManager::free_unused
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::OnMemoryDump	MappedMemoryManager::on_memory_dump
+gpu/command_buffer/client/mapped_memory.cc	282	MappedMemoryManager::GetPointerStatusForTest	MappedMemoryManager::get_pointer_status_for_test
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedDedicatedChunk::ScopedDedicatedChunk	ScopedDedicatedChunk::new
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedDedicatedChunk::ScopedDedicatedChunk	builtin move construction
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedDedicatedChunk::operator=	builtin move assignment
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedDedicatedChunk::~ScopedDedicatedChunk	ScopedDedicatedChunk::drop
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedDedicatedChunk::Reset	ScopedDedicatedChunk::reset
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedMappedMemoryPtr::Release	ScopedMappedMemoryPtr::release
+gpu/command_buffer/client/mapped_memory.cc	282	ScopedMappedMemoryPtr::Reset	ScopedMappedMemoryPtr::reset
+gpu/command_buffer/client/dawn_client_memory_transfer_service.h	43	(file)	MemoryHandleUse, traits MemoryHandle and MemoryTransferService; SERIALIZED_MEMORY_TRANSFER_HANDLE_SIZE; struct DawnClientMemoryTransferService
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	(file)	DEDICATED_MIN_SIZE (kMinSize); SERIALIZED_MEMORY_TRANSFER_HANDLE_SIZE
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	CanUseDedicatedTransferBuffer	can_use_dedicated_transfer_buffer
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	SerializeMemoryTransferHandle	serialize_memory_transfer_handle
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::MemoryHandleImpl	builtin struct literal in DawnClientMemoryTransferService::create_memory_handle
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::~MemoryHandleImpl	MemoryHandleImpl::drop
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::IsInitialized	MemoryHandleImpl::is_initialized
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::GetSerializeCreateSize	MemoryHandleImpl::get_serialize_create_size
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::SerializeCreate	MemoryHandleImpl::serialize_create
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::GetData	MemoryHandleImpl::get_data
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::GetSerializeDataUpdateSize	MemoryHandleImpl::get_serialize_data_update_size
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::SerializeDataUpdate	MemoryHandleImpl::serialize_data_update
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImpl::DeserializeDataUpdate	MemoryHandleImpl::deserialize_data_update
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::MemoryHandleImplWithDedicatedChunk	builtin struct literal in DawnClientMemoryTransferService::create_memory_handle
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::~MemoryHandleImplWithDedicatedChunk	MemoryHandleImplWithDedicatedChunk::drop
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::IsInitialized	MemoryHandleImplWithDedicatedChunk::is_initialized
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::GetSerializeCreateSize	MemoryHandleImplWithDedicatedChunk::get_serialize_create_size
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::SerializeCreate	MemoryHandleImplWithDedicatedChunk::serialize_create
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::GetData	MemoryHandleImplWithDedicatedChunk::get_data
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::GetSerializeDataUpdateSize	MemoryHandleImplWithDedicatedChunk::get_serialize_data_update_size
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::SerializeDataUpdate	MemoryHandleImplWithDedicatedChunk::serialize_data_update
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MemoryHandleImplWithDedicatedChunk::DeserializeDataUpdate	MemoryHandleImplWithDedicatedChunk::deserialize_data_update
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::DawnClientMemoryTransferService	DawnClientMemoryTransferService::new
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::CreateMemoryHandle	DawnClientMemoryTransferService::create_memory_handle
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::AllocateSharedTransferBuffer	DawnClientMemoryTransferService::allocate_shared_transfer_buffer
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::AllocateDedicatedChunk	DawnClientMemoryTransferService::allocate_dedicated_chunk
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MarkHandleFree	ServiceState::mark_handle_free
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::MarkDedicatedChunkFree	ServiceState::mark_dedicated_chunk_free
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::FreeHandles	DawnClientMemoryTransferService::free_handles
+gpu/command_buffer/client/dawn_client_memory_transfer_service.cc	214	DawnClientMemoryTransferService::Disconnect	DawnClientMemoryTransferService::disconnect
+gpu/command_buffer/client/gpu_control.h	52	(file)	ClientBuffer and ClientGpuFence (opaque handles); trait GpuControl
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::SetGpuControlClient	GpuControl::set_gpu_control_client
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GetCapabilities	GpuControl::get_capabilities
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GetGLCapabilities	GpuControl::get_gl_capabilities
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::SignalQuery	GpuControl::signal_query
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::CancelAllQueries	GpuControl::cancel_all_queries
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::CreateGpuFence	GpuControl::create_gpu_fence
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GetGpuFence	GpuControl::get_gpu_fence
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::SetLock	GpuControl::set_lock
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::EnsureWorkVisible	GpuControl::ensure_work_visible
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GetNamespaceID	GpuControl::get_namespace_id
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GetCommandBufferID	GpuControl::get_command_buffer_id
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::FlushPendingWork	GpuControl::flush_pending_work
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::GenerateFenceSyncRelease	GpuControl::generate_fence_sync_release
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::IsFenceSyncReleased	GpuControl::is_fence_sync_released
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::SignalSyncToken	GpuControl::signal_sync_token
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::WaitSyncToken	GpuControl::wait_sync_token
+gpu/command_buffer/client/gpu_control.h	52	GpuControl::CanWaitUnverifiedSyncToken	GpuControl::can_wait_unverified_sync_token
+gpu/command_buffer/client/logging.h	30	(file)	GPU_CLIENT_DEBUG; struct LogSettings; macro gpu_client_log
+gpu/command_buffer/client/logging.h	30	LogSettings::enabled	LogSettings::enabled
+gpu/command_buffer/client/logging.cc	14	(file)	no types of its own; LogSettings::new reads the switch
+gpu/command_buffer/client/logging.cc	14	LogSettings::LogSettings	LogSettings::new
+gpu/command_buffer/client/ref_counted.h	7	(file)	no code: RefCountedThreadSafe is the base class that Arc replaces
+gpu/command_buffer/service/sequence_id.h	10	(file)	IdTypeU32<Tag>, SequenceId, WaitSequenceId, SyncPointOrderData, WaitSequenceTag

@@ -2,19 +2,28 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Port of the logic in `content_settings_pref.cc` that reads one content
-//! setting pref dictionary. It decides which rules are loaded, which entries
-//! are removed, and which entries are re-keyed to their canonical pattern.
+//! Port of `content_settings_pref.{h,cc}`: the class [`ContentSettingsPref`],
+//! which keeps the settings of one content type that are stored in one pref,
+//! and the logic that reads one pref dictionary. [`read_settings`] decides
+//! which rules are loaded, which entries are removed, and which entries are
+//! re-keyed to their canonical pattern. The class applies those changes to the
+//! pref through [`PrefStore`], and [`apply_edits`] does the same on a plain
+//! [`Dict`].
 //!
-//! The class `ContentSettingsPref` itself is not ported. It writes to a
-//! `PrefService`, which is not part of this crate. The caller applies the
-//! [`PrefEdit`]s returned by [`read_settings`] to the real pref, and only when
-//! the profile is not off the record. [`apply_edits`] is the same change on a
-//! plain [`Dict`], for callers that keep the pref as a value.
+//! The class is generic over its pref ([`PrefStore`]), its rule map
+//! ([`ValueMap`]) and its pattern parser ([`PatternCodec`]), because the
+//! `PrefService`, `OriginValueMap` and `ContentSettingsPattern` it uses are
+//! not in this crate.
+
+use std::rc::Rc;
+use std::sync::OnceLock;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use chromium_base::strings::string_to_int;
-use chromium_base::time::{Time, TimeDelta};
+use chromium_base::time::{Clock, Time, TimeDelta, TimeTicks};
 use chromium_base::value::{Dict, Value};
+
+use crate::provider::{PatternMatch, Rule};
 
 const EXPIRATION_KEY: &str = "expiration";
 const LAST_USED_KEY: &str = "last_used";
@@ -29,29 +38,9 @@ const AUTOREVOCATION_BYPASSED_BY_USER_KEY: &str = "autorevocation_bypassed_by_us
 /// A permission that was used more than this long ago loses its `last_used`.
 const LAST_USED_PERMISSION_EXPIRATION: TimeDelta = TimeDelta::from_hours(24);
 
-/// `content_settings::mojom::SessionModel`. The numbers are stored on disk, so
-/// they must not change. Value 2 was a removed model and is not a known value.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum SessionModel {
-    /// Persists until the expiry date, if one is set.
-    Durable,
-    /// Persists no longer than the user session.
-    UserSession,
-    /// Persists for the current tab session.
-    OneTime,
-}
-
-impl SessionModel {
-    /// `mojom::IsKnownEnumValue` for the stored integer.
-    fn from_stored(value: i32) -> Option<Self> {
-        match value {
-            0 => Some(Self::Durable),
-            1 => Some(Self::UserSession),
-            3 => Some(Self::OneTime),
-            _ => None,
-        }
-    }
-}
+/// `content_settings::mojom::SessionModel`, from the mojom types. Its numbers
+/// are stored on disk. The value 2 was removed and is not a known value.
+pub use chromium_mojom::components::content_settings::core::common::content_settings_enums::SessionModel;
 
 /// `ValueToTime`. A time is stored as a decimal string of microseconds since
 /// the Windows epoch. Any other value gives `None`.
@@ -129,7 +118,7 @@ fn get_session_model(dict: &Dict) -> Option<SessionModel> {
         .get(SESSION_MODEL_KEY)
         .and_then(Value::as_int)
         .unwrap_or(0);
-    SessionModel::from_stored(stored)
+    SessionModel::from_i32(stored)
 }
 
 /// `RuleMetaData::ComputeLifetime`. The C++ reads `base::Time::Now()` for the
@@ -192,8 +181,8 @@ pub fn should_remove_setting(
     // Remove user-session settings when the session is not restored. Durable
     // settings are kept.
     match session_model {
-        SessionModel::Durable => false,
-        SessionModel::UserSession | SessionModel::OneTime => !options.restore_session,
+        SessionModel::DURABLE => false,
+        SessionModel::USER_SESSION | SessionModel::ONE_TIME => !options.restore_session,
     }
 }
 
@@ -201,13 +190,508 @@ pub fn should_remove_setting(
 /// the key of a pref entry, which is a pair of pattern strings.
 pub trait PatternCodec {
     /// The pattern type. This crate does not parse patterns itself.
-    type Pattern;
+    type Pattern: PartialEq + Clone;
 
     /// Parses a key. `None` means that either pattern is invalid.
     fn parse(&self, text: &str) -> Option<(Self::Pattern, Self::Pattern)>;
 
     /// The canonical key for a pair of patterns.
     fn canonical_string(&self, primary: &Self::Pattern, secondary: &Self::Pattern) -> String;
+
+    /// `ContentSettingsPattern::Wildcard()`.
+    fn wildcard(&self) -> Self::Pattern;
+}
+
+/// The rules that a [`ValueMap`] iterator yields.
+pub type RuleIter<'a, P, M> = Box<dyn Iterator<Item = Rule<P, M>> + 'a>;
+
+/// The observers of a [`ContentSettingsPref`]: called with the two patterns
+/// and the content type.
+pub type NotifyCallback<P, T> = Box<dyn FnMut(&P, &P, T)>;
+
+/// `PrefService` as the content settings pref uses it: the dictionary of one
+/// pref. Writes go through [`PrefStore::update`], which is the
+/// `ScopedDictionaryPrefUpdate` of the C++ code.
+pub trait PrefStore {
+    /// `PrefService::GetDict`: a copy of the stored dictionary.
+    fn get_dict(&self) -> Dict;
+
+    /// `ScopedDictionaryPrefUpdate`: applies `edit` to the stored dictionary.
+    /// The observers of the pref are told after `edit` returns.
+    fn update(&mut self, edit: &mut dyn FnMut(&mut Dict));
+}
+
+/// `RuleMetaData`: the metadata of one rule. Only its fields are used here.
+pub trait RuleMetadata: Clone {
+    /// Builds the metadata of a rule that was read from the pref. This is
+    /// `RuleMetaData::set_*` with the values from `stored`.
+    fn from_stored<P>(stored: &StoredRule<P>) -> Self;
+
+    fn last_modified(&self) -> Time;
+    fn expiration(&self) -> Time;
+    fn session_model(&self) -> SessionModel;
+    fn last_used(&self) -> Time;
+    fn last_visited(&self) -> Time;
+    fn lifetime(&self) -> TimeDelta;
+    fn autorevocation_bypassed_by_user(&self) -> bool;
+}
+
+/// `OriginValueMap`: the in-memory rules of one pref. It keeps the rules of
+/// every content type of its pref. The C++ lock is not needed, because the
+/// class owns the map and changes it through `&mut self`.
+pub trait ValueMap {
+    /// The URL type that patterns match against.
+    type Url;
+    /// `ContentSettingsType`.
+    type ContentType: Copy + PartialEq;
+    /// `ContentSettingsPattern`.
+    type Pattern: PatternMatch<Self::Url>;
+    /// `RuleMetaData`.
+    type Metadata: RuleMetadata;
+
+    /// `SetValue`. Returns false when the map does not change.
+    fn set_value(
+        &mut self,
+        primary_pattern: Self::Pattern,
+        secondary_pattern: Self::Pattern,
+        content_type: Self::ContentType,
+        value: Value,
+        metadata: Self::Metadata,
+    ) -> bool;
+
+    /// `DeleteValue`. Returns false when there was no such rule.
+    fn delete_value(
+        &mut self,
+        primary_pattern: &Self::Pattern,
+        secondary_pattern: &Self::Pattern,
+        content_type: Self::ContentType,
+    ) -> bool;
+
+    /// `DeleteValues`: removes every rule of `content_type`.
+    fn delete_values(&mut self, content_type: Self::ContentType);
+
+    /// `clear`: removes every rule.
+    fn clear(&mut self);
+
+    /// `size`: the number of rules.
+    fn size(&self) -> usize;
+
+    /// `GetRuleIterator`. `None` when there are no rules of `content_type`.
+    fn get_rule_iterator(
+        &self,
+        content_type: Self::ContentType,
+    ) -> Option<RuleIter<'_, Self::Pattern, Self::Metadata>>;
+
+    /// `GetRule`: the rule that matches both URLs, if any.
+    fn get_rule(
+        &self,
+        primary_url: &Self::Url,
+        secondary_url: &Self::Url,
+        content_type: Self::ContentType,
+    ) -> Option<Rule<Self::Pattern, Self::Metadata>>;
+
+    /// `SetClockForTesting`.
+    fn set_clock_for_testing(&mut self, clock: Rc<dyn Clock>);
+}
+
+/// `base::DefaultClock`: the system clock. Its times are the same as those of
+/// `base::Time::Now()` and `base::TimeTicks::Now()`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct DefaultClock;
+
+impl Clock for DefaultClock {
+    fn now(&self) -> Time {
+        let since_unix = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|elapsed| elapsed.as_micros())
+            .unwrap_or(0);
+        Time::UNIX_EPOCH + TimeDelta::from_micros(i64::try_from(since_unix).unwrap_or(i64::MAX))
+    }
+
+    fn now_ticks(&self) -> TimeTicks {
+        static START: OnceLock<Instant> = OnceLock::new();
+        let start = START.get_or_init(Instant::now);
+        let elapsed = i64::try_from(start.elapsed().as_micros()).unwrap_or(i64::MAX);
+        TimeTicks::default() + TimeDelta::from_micros(elapsed)
+    }
+}
+
+/// `base::TimeToValue`: the microseconds since the Windows epoch, as a string.
+pub fn time_to_value(time: Time) -> Value {
+    Value::String(time.since_origin().in_micros().to_string())
+}
+
+/// `base::TimeDeltaToValue`: the microseconds, as a string.
+pub fn time_delta_to_value(delta: TimeDelta) -> Value {
+    Value::String(delta.in_micros().to_string())
+}
+
+fn is_none(value: &Value) -> bool {
+    matches!(value, Value::Null)
+}
+
+/// Sets, or with a `None` value clears, the fields of one pattern entry of the
+/// pref dictionary. This is `ContentSettingsPref::UpdatePref`.
+fn update_pattern_entry<M: RuleMetadata>(
+    dict: &mut Dict,
+    pattern_str: String,
+    value: &Value,
+    metadata: &M,
+) {
+    // `GetDictionaryWithoutPathExpansion` finds only a dictionary. For a value
+    // that is not a dictionary, the C++ code replaces it with an empty one.
+    if !is_none(value) && !matches!(dict.get(&pattern_str), Some(Value::Dict(_))) {
+        dict.insert(pattern_str.clone(), Value::Dict(Dict::new()));
+    }
+    let Some(Value::Dict(settings)) = dict.get_mut(&pattern_str) else {
+        return;
+    };
+    if is_none(value) {
+        for key in [
+            SETTING_KEY,
+            LAST_MODIFIED_KEY,
+            LAST_USED_KEY,
+            LAST_VISIT_KEY,
+            EXPIRATION_KEY,
+            SESSION_MODEL_KEY,
+            LIFETIME_KEY,
+            DECIDED_BY_RELATED_WEBSITE_SETS_KEY,
+            AUTOREVOCATION_BYPASSED_BY_USER_KEY,
+        ] {
+            settings.remove(key);
+        }
+    } else {
+        settings.insert(SETTING_KEY.to_string(), value.clone());
+        if metadata.last_modified() != Time::default() {
+            settings.insert(
+                LAST_MODIFIED_KEY.to_string(),
+                time_to_value(metadata.last_modified()),
+            );
+        }
+        if metadata.expiration() != Time::default() {
+            settings.insert(
+                EXPIRATION_KEY.to_string(),
+                time_to_value(metadata.expiration()),
+            );
+        }
+        if metadata.session_model() != SessionModel::DURABLE {
+            settings.insert(
+                SESSION_MODEL_KEY.to_string(),
+                Value::Int(metadata.session_model() as i32),
+            );
+        }
+        if metadata.last_used() != Time::default() {
+            settings.insert(
+                LAST_USED_KEY.to_string(),
+                time_to_value(metadata.last_used()),
+            );
+        }
+        if metadata.last_visited() != Time::default() {
+            settings.insert(
+                LAST_VISIT_KEY.to_string(),
+                time_to_value(metadata.last_visited()),
+            );
+        }
+        if metadata.lifetime() != TimeDelta::ZERO {
+            settings.insert(
+                LIFETIME_KEY.to_string(),
+                time_delta_to_value(metadata.lifetime()),
+            );
+        }
+        if metadata.autorevocation_bypassed_by_user() {
+            settings.insert(
+                AUTOREVOCATION_BYPASSED_BY_USER_KEY.to_string(),
+                Value::Bool(true),
+            );
+        }
+    }
+    let empty = settings.is_empty();
+    if empty {
+        dict.remove(&pattern_str);
+    }
+}
+
+/// The settings that `ContentSettingsPref` is created with.
+#[derive(Clone, Copy, Debug)]
+pub struct PrefSettings<T> {
+    /// The content type that the pref stores.
+    pub content_type: T,
+    /// The profile is off the record.
+    pub off_the_record: bool,
+    /// The session is restored. User-session settings are kept.
+    pub restore_session: bool,
+    /// `ShouldTypeExpireActively` for `content_type`.
+    pub type_expires_actively: fn(T) -> bool,
+}
+
+/// `ContentSettingsPref`: the settings of one content type that are stored in
+/// one pref. `S` is the pref, `V` is the in-memory rule map and `C` parses the
+/// pattern keys of the pref.
+///
+/// The C++ class also keeps a registrar for the pref and a list of observers.
+/// Here the owner calls [`ContentSettingsPref::on_pref_changed`] when the pref
+/// changes, and it is given `notify_callback` for the observers.
+pub struct ContentSettingsPref<C, S, V>
+where
+    C: PatternCodec,
+    S: PrefStore,
+    V: ValueMap<Pattern = C::Pattern>,
+{
+    content_type: V::ContentType,
+    codec: C,
+    /// `prefs_`. `None` after [`ContentSettingsPref::on_shutdown`].
+    prefs: Option<S>,
+    off_the_record: bool,
+    restore_session: bool,
+    /// Set while this object writes the pref, so that the change is ignored.
+    updating_preferences: bool,
+    value_map: V,
+    off_the_record_value_map: V,
+    notify_callback: NotifyCallback<C::Pattern, V::ContentType>,
+    type_expires_actively: fn(V::ContentType) -> bool,
+    clock: Rc<dyn Clock>,
+}
+
+impl<C, S, V> ContentSettingsPref<C, S, V>
+where
+    C: PatternCodec,
+    S: PrefStore,
+    V: ValueMap<Pattern = C::Pattern>,
+{
+    /// `ContentSettingsPref::ContentSettingsPref`. It reads the pref at once,
+    /// so `value_map` and `off_the_record_value_map` must be empty.
+    /// The clock is `DefaultClock`; the maps should use the same clock.
+    pub fn new(
+        settings: PrefSettings<V::ContentType>,
+        codec: C,
+        prefs: S,
+        value_map: V,
+        off_the_record_value_map: V,
+        notify_callback: NotifyCallback<C::Pattern, V::ContentType>,
+    ) -> Self {
+        let mut pref = Self {
+            content_type: settings.content_type,
+            codec,
+            prefs: Some(prefs),
+            off_the_record: settings.off_the_record,
+            restore_session: settings.restore_session,
+            updating_preferences: false,
+            value_map,
+            off_the_record_value_map,
+            notify_callback,
+            type_expires_actively: settings.type_expires_actively,
+            clock: Rc::new(DefaultClock),
+        };
+        pref.read_content_settings_from_pref();
+        pref
+    }
+
+    /// The options for one read, with the times the read needs.
+    fn read_options(&self) -> ReadOptions {
+        ReadOptions {
+            off_the_record: self.off_the_record,
+            restore_session: self.restore_session,
+            type_expires_actively: (self.type_expires_actively)(self.content_type),
+            now: self.clock.now(),
+            wall_now: DefaultClock.now(),
+        }
+    }
+
+    /// `GetRuleIterator`. `None` when there are no rules.
+    pub fn get_rule_iterator(
+        &self,
+        off_the_record: bool,
+    ) -> Option<RuleIter<'_, C::Pattern, V::Metadata>> {
+        if off_the_record {
+            self.off_the_record_value_map
+                .get_rule_iterator(self.content_type)
+        } else {
+            self.value_map.get_rule_iterator(self.content_type)
+        }
+    }
+
+    /// `GetRule`: the rule that matches both URLs, from the chosen map.
+    pub fn get_rule(
+        &self,
+        primary_url: &V::Url,
+        secondary_url: &V::Url,
+        off_the_record: bool,
+    ) -> Option<Rule<C::Pattern, V::Metadata>> {
+        if off_the_record {
+            self.off_the_record_value_map
+                .get_rule(primary_url, secondary_url, self.content_type)
+        } else {
+            self.value_map
+                .get_rule(primary_url, secondary_url, self.content_type)
+        }
+    }
+
+    /// `SetWebsiteSetting`. A `Null` value deletes the rule. Off the record the
+    /// rule is kept only in memory; otherwise the pref is written too.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the pref is written while the profile is off the record,
+    /// which the C++ `CHECK` in `UpdatePref` also forbids.
+    pub fn set_website_setting(
+        &mut self,
+        primary_pattern: C::Pattern,
+        secondary_pattern: C::Pattern,
+        value: Value,
+        metadata: V::Metadata,
+    ) {
+        let wildcard = self.codec.wildcard();
+        debug_assert!(primary_pattern != wildcard || secondary_pattern != wildcard);
+        let content_type = self.content_type;
+        let map = if self.off_the_record {
+            &mut self.off_the_record_value_map
+        } else {
+            &mut self.value_map
+        };
+        if is_none(&value) {
+            if !map.delete_value(&primary_pattern, &secondary_pattern, content_type) {
+                return;
+            }
+        } else if !map.set_value(
+            primary_pattern.clone(),
+            secondary_pattern.clone(),
+            content_type,
+            value.clone(),
+            metadata.clone(),
+        ) {
+            return;
+        }
+        if !self.off_the_record {
+            self.update_pref(&primary_pattern, &secondary_pattern, value, &metadata);
+        }
+        (self.notify_callback)(&primary_pattern, &secondary_pattern, content_type);
+    }
+
+    /// `ClearAllContentSettingsRules`: removes every rule of this content type,
+    /// and clears the pref when not off the record.
+    pub fn clear_all_content_settings_rules(&mut self) {
+        let content_type = self.content_type;
+        let map = if self.off_the_record {
+            &mut self.off_the_record_value_map
+        } else {
+            &mut self.value_map
+        };
+        map.delete_values(content_type);
+        if !self.off_the_record {
+            self.updating_preferences = true;
+            if let Some(prefs) = self.prefs.as_mut() {
+                prefs.update(&mut |dict| dict.clear());
+            }
+            self.updating_preferences = false;
+        }
+        let wildcard = self.codec.wildcard();
+        (self.notify_callback)(&wildcard, &wildcard, content_type);
+    }
+
+    /// `OnShutdown`: forgets the pref. Later reads see an empty pref, and
+    /// writes do nothing.
+    pub fn on_shutdown(&mut self) {
+        self.prefs = None;
+    }
+
+    /// `GetNumExceptions`: the number of rules in the normal map.
+    pub fn get_num_exceptions(&self) -> usize {
+        self.value_map.size()
+    }
+
+    /// `TryLockForTesting`. The map has no lock, so no other caller can hold
+    /// it, and this always succeeds.
+    pub fn try_lock_for_testing(&self) -> bool {
+        true
+    }
+
+    /// `SetClockForTesting`: the clock of this object and of both maps.
+    pub fn set_clock_for_testing(&mut self, clock: Rc<dyn Clock>) {
+        self.value_map.set_clock_for_testing(clock.clone());
+        self.off_the_record_value_map
+            .set_clock_for_testing(clock.clone());
+        self.clock = clock;
+    }
+
+    /// `ReadContentSettingsFromPref`: clears the normal map and loads the
+    /// pref into it. Changes made to the pref while reading are not seen as
+    /// external changes.
+    fn read_content_settings_from_pref(&mut self) {
+        self.updating_preferences = true;
+        self.value_map.clear();
+        let dict = self
+            .prefs
+            .as_ref()
+            .map(PrefStore::get_dict)
+            .unwrap_or_default();
+        if !dict.is_empty() {
+            self.read_settings_from_dictionary(&dict);
+        }
+        self.updating_preferences = false;
+    }
+
+    /// `ReadSettingsFromDictionary`: loads the rules, then applies the edits
+    /// to the pref.
+    fn read_settings_from_dictionary(&mut self, all_settings: &Dict) {
+        let options = self.read_options();
+        let outcome = read_settings(&self.codec, all_settings, &options);
+        for rule in outcome.rules {
+            let metadata = V::Metadata::from_stored(&rule);
+            self.value_map.set_value(
+                rule.primary_pattern,
+                rule.secondary_pattern,
+                self.content_type,
+                rule.value,
+                metadata,
+            );
+        }
+        if !outcome.edits.is_empty() {
+            if let Some(prefs) = self.prefs.as_mut() {
+                let edits = &outcome.edits;
+                prefs.update(&mut |dict| apply_edits(dict, edits));
+            }
+        }
+    }
+
+    /// `OnPrefChanged`: reloads the pref, unless this object is the one that
+    /// changed it.
+    pub fn on_pref_changed(&mut self) {
+        if self.updating_preferences {
+            return;
+        }
+        self.read_content_settings_from_pref();
+        let wildcard = self.codec.wildcard();
+        (self.notify_callback)(&wildcard, &wildcard, self.content_type);
+    }
+
+    /// `UpdatePref`: writes one rule to the pref dictionary.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the profile is off the record, like the C++ `CHECK`.
+    fn update_pref(
+        &mut self,
+        primary_pattern: &C::Pattern,
+        secondary_pattern: &C::Pattern,
+        value: Value,
+        metadata: &V::Metadata,
+    ) {
+        assert!(!self.off_the_record, "UpdatePref while off the record");
+        self.updating_preferences = true;
+        let codec = &self.codec;
+        if let Some(prefs) = self.prefs.as_mut() {
+            prefs.update(&mut |dict| {
+                let pattern_str = codec.canonical_string(primary_pattern, secondary_pattern);
+                update_pattern_entry(dict, pattern_str, &value, metadata);
+            });
+        }
+        self.updating_preferences = false;
+    }
+
+    /// `AssertLockNotHeld`. The C++ check is that the map lock is free. The
+    /// borrow checker already stops this object from using the map while
+    /// `update_pref` runs, so nothing is needed here.
+    pub fn assert_lock_not_held(&self) {}
 }
 
 /// A rule read from the pref, before it is turned into rule metadata.
@@ -390,6 +874,28 @@ pub fn apply_edits(dict: &mut Dict, edits: &[PrefEdit]) {
     }
 }
 
+/// `PermissionSettingsRegistry::Get(type)` with the delegate's `FromValue`
+/// and `IsValid`. This crate has no permission registry, so the lookup is a
+/// trait.
+pub trait PermissionValidity<T> {
+    /// `None` when `content_type` has no permission info. Otherwise whether
+    /// `value` converts to a setting of that type, and the setting is valid.
+    fn permission_accepts(&self, content_type: T, value: &Value) -> Option<bool>;
+}
+
+/// `IsValueAllowedForType`. A content type without permission info accepts
+/// any dictionary. The C++ uses it only in `DCHECK`s.
+pub fn is_value_allowed_for_type<T, R: PermissionValidity<T>>(
+    registry: &R,
+    value: &Value,
+    content_type: T,
+) -> bool {
+    match registry.permission_accepts(content_type, value) {
+        Some(allowed) => allowed,
+        None => matches!(value, Value::Dict(_)),
+    }
+}
+
 #[cfg(test)]
 #[allow(clippy::indexing_slicing)]
 mod tests {
@@ -417,6 +923,10 @@ mod tests {
 
         fn canonical_string(&self, primary: &String, secondary: &String) -> String {
             format!("{}|{}", primary.to_lowercase(), secondary.to_lowercase())
+        }
+
+        fn wildcard(&self) -> String {
+            "*".to_string()
         }
     }
 
@@ -460,16 +970,13 @@ mod tests {
 
     #[test]
     fn session_model_values_match_mojom() {
-        assert_eq!(SessionModel::from_stored(0), Some(SessionModel::Durable));
-        assert_eq!(
-            SessionModel::from_stored(1),
-            Some(SessionModel::UserSession)
-        );
+        assert_eq!(SessionModel::from_i32(0), Some(SessionModel::DURABLE));
+        assert_eq!(SessionModel::from_i32(1), Some(SessionModel::USER_SESSION));
         // 2 was removed from the enum.
-        assert_eq!(SessionModel::from_stored(2), None);
-        assert_eq!(SessionModel::from_stored(3), Some(SessionModel::OneTime));
-        assert_eq!(SessionModel::from_stored(4), None);
-        assert_eq!(SessionModel::from_stored(-1), None);
+        assert_eq!(SessionModel::from_i32(2), None);
+        assert_eq!(SessionModel::from_i32(3), Some(SessionModel::ONE_TIME));
+        assert_eq!(SessionModel::from_i32(4), None);
+        assert_eq!(SessionModel::from_i32(-1), None);
     }
 
     #[test]
@@ -529,19 +1036,19 @@ mod tests {
         // An expiry in the past is removed.
         assert!(should_remove_setting(
             past,
-            Some(SessionModel::Durable),
+            Some(SessionModel::DURABLE),
             &opts
         ));
         // A null expiry is never removed for expiry.
         assert!(!should_remove_setting(
             Time::default(),
-            Some(SessionModel::Durable),
+            Some(SessionModel::DURABLE),
             &opts
         ));
         // A user-session setting is kept only when the session is restored.
         assert!(should_remove_setting(
             future,
-            Some(SessionModel::UserSession),
+            Some(SessionModel::USER_SESSION),
             &opts
         ));
         let restored = ReadOptions {
@@ -550,12 +1057,12 @@ mod tests {
         };
         assert!(!should_remove_setting(
             future,
-            Some(SessionModel::UserSession),
+            Some(SessionModel::USER_SESSION),
             &restored
         ));
         assert!(should_remove_setting(
             future,
-            Some(SessionModel::OneTime),
+            Some(SessionModel::ONE_TIME),
             &opts
         ));
         // An off-the-record profile keeps everything that is not expired.
@@ -565,7 +1072,7 @@ mod tests {
         };
         assert!(!should_remove_setting(
             future,
-            Some(SessionModel::OneTime),
+            Some(SessionModel::ONE_TIME),
             &otr
         ));
         // An actively expiring type ignores the expiry date.
@@ -575,7 +1082,7 @@ mod tests {
         };
         assert!(!should_remove_setting(
             past,
-            Some(SessionModel::Durable),
+            Some(SessionModel::DURABLE),
             &active
         ));
     }
@@ -817,7 +1324,7 @@ mod tests {
         assert!(rule.autorevocation_bypassed_by_user);
         assert_eq!(rule.expiration, expiration);
         assert_eq!(rule.lifetime, TimeDelta::from_hours(1));
-        assert_eq!(rule.session_model, SessionModel::Durable);
+        assert_eq!(rule.session_model, SessionModel::DURABLE);
         assert!(outcome.edits.is_empty());
     }
 
@@ -877,5 +1384,438 @@ mod tests {
         let mut applied = dict.clone();
         apply_edits(&mut applied, &outcome.edits);
         assert_eq!(applied, pref(&[("a.com|*", Value::Null)]));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::indexing_slicing)]
+mod class_tests {
+    use std::cell::RefCell;
+    use std::collections::BTreeMap;
+    use std::rc::Rc;
+
+    use chromium_base::time::{TestClock, Time, TimeDelta};
+    use chromium_base::value::{Dict, Value};
+
+    use super::*;
+
+    type Log = Rc<RefCell<Vec<(String, String)>>>;
+
+    /// A codec for keys like "a.com|*". Both halves must be non-empty.
+    struct Codec;
+
+    impl PatternCodec for Codec {
+        type Pattern = String;
+
+        fn parse(&self, text: &str) -> Option<(String, String)> {
+            let (primary, secondary) = text.split_once('|')?;
+            if primary.is_empty() || secondary.is_empty() {
+                return None;
+            }
+            Some((primary.to_string(), secondary.to_string()))
+        }
+
+        fn canonical_string(&self, primary: &String, secondary: &String) -> String {
+            format!("{primary}|{secondary}")
+        }
+
+        fn wildcard(&self) -> String {
+            "*".to_string()
+        }
+    }
+
+    impl PatternMatch<String> for String {
+        fn matches(&self, url: &String) -> bool {
+            self == url
+        }
+    }
+
+    #[derive(Clone, Debug, PartialEq)]
+    struct Meta {
+        last_modified: Time,
+        expiration: Time,
+        session_model: SessionModel,
+        last_used: Time,
+        last_visited: Time,
+        lifetime: TimeDelta,
+        autorevocation: bool,
+    }
+
+    impl Meta {
+        fn durable() -> Self {
+            Self {
+                last_modified: Time::default(),
+                expiration: Time::default(),
+                session_model: SessionModel::DURABLE,
+                last_used: Time::default(),
+                last_visited: Time::default(),
+                lifetime: TimeDelta::ZERO,
+                autorevocation: false,
+            }
+        }
+    }
+
+    impl RuleMetadata for Meta {
+        fn from_stored<P>(stored: &StoredRule<P>) -> Self {
+            Self {
+                last_modified: stored.last_modified,
+                expiration: stored.expiration,
+                session_model: stored.session_model,
+                last_used: stored.last_used,
+                last_visited: stored.last_visited,
+                lifetime: stored.lifetime,
+                autorevocation: stored.autorevocation_bypassed_by_user,
+            }
+        }
+
+        fn last_modified(&self) -> Time {
+            self.last_modified
+        }
+        fn expiration(&self) -> Time {
+            self.expiration
+        }
+        fn session_model(&self) -> SessionModel {
+            self.session_model
+        }
+        fn last_used(&self) -> Time {
+            self.last_used
+        }
+        fn last_visited(&self) -> Time {
+            self.last_visited
+        }
+        fn lifetime(&self) -> TimeDelta {
+            self.lifetime
+        }
+        fn autorevocation_bypassed_by_user(&self) -> bool {
+            self.autorevocation
+        }
+    }
+
+    /// The rules of one pref, keyed by the two pattern strings.
+    #[derive(Default)]
+    struct Map {
+        rules: BTreeMap<(String, String), (Value, Meta)>,
+    }
+
+    impl ValueMap for Map {
+        type Url = String;
+        type ContentType = ();
+        type Pattern = String;
+        type Metadata = Meta;
+
+        fn set_value(
+            &mut self,
+            primary_pattern: String,
+            secondary_pattern: String,
+            _content_type: (),
+            value: Value,
+            metadata: Meta,
+        ) -> bool {
+            self.rules
+                .insert((primary_pattern, secondary_pattern), (value, metadata));
+            true
+        }
+
+        fn delete_value(&mut self, primary: &String, secondary: &String, _: ()) -> bool {
+            self.rules
+                .remove(&(primary.clone(), secondary.clone()))
+                .is_some()
+        }
+
+        fn delete_values(&mut self, _content_type: ()) {
+            self.rules.clear();
+        }
+
+        fn clear(&mut self) {
+            self.rules.clear();
+        }
+
+        fn size(&self) -> usize {
+            self.rules.len()
+        }
+
+        fn get_rule_iterator(
+            &self,
+            _content_type: (),
+        ) -> Option<Box<dyn Iterator<Item = Rule<String, Meta>> + '_>> {
+            if self.rules.is_empty() {
+                return None;
+            }
+            let rules: Vec<_> = self
+                .rules
+                .iter()
+                .map(|((primary, secondary), (value, metadata))| Rule {
+                    primary_pattern: primary.clone(),
+                    secondary_pattern: secondary.clone(),
+                    value: value.clone(),
+                    metadata: metadata.clone(),
+                })
+                .collect();
+            Some(Box::new(rules.into_iter()))
+        }
+
+        fn get_rule(
+            &self,
+            primary_url: &String,
+            secondary_url: &String,
+            _: (),
+        ) -> Option<Rule<String, Meta>> {
+            self.get_rule_iterator(())?.find(|rule| {
+                rule.primary_pattern.matches(primary_url)
+                    && rule.secondary_pattern.matches(secondary_url)
+            })
+        }
+
+        fn set_clock_for_testing(&mut self, _clock: Rc<dyn Clock>) {}
+    }
+
+    /// The pref dictionary, shared with the test so that it can be read.
+    #[derive(Clone)]
+    struct Store(Rc<RefCell<Dict>>);
+
+    impl PrefStore for Store {
+        fn get_dict(&self) -> Dict {
+            self.0.borrow().clone()
+        }
+
+        fn update(&mut self, edit: &mut dyn FnMut(&mut Dict)) {
+            edit(&mut self.0.borrow_mut());
+        }
+    }
+
+    fn settings(off_the_record: bool) -> PrefSettings<()> {
+        PrefSettings {
+            content_type: (),
+            off_the_record,
+            restore_session: false,
+            type_expires_actively: |_| false,
+        }
+    }
+
+    struct Fixture {
+        pref: ContentSettingsPref<Codec, Store, Map>,
+        dict: Rc<RefCell<Dict>>,
+        log: Log,
+    }
+
+    fn fixture(initial: Dict, off_the_record: bool) -> Fixture {
+        let dict = Rc::new(RefCell::new(initial));
+        let log: Log = Rc::new(RefCell::new(Vec::new()));
+        let notify_log = log.clone();
+        let pref = ContentSettingsPref::new(
+            settings(off_the_record),
+            Codec,
+            Store(dict.clone()),
+            Map::default(),
+            Map::default(),
+            Box::new(move |primary, secondary, _| {
+                notify_log
+                    .borrow_mut()
+                    .push((primary.clone(), secondary.clone()));
+            }),
+        );
+        Fixture { pref, dict, log }
+    }
+
+    fn setting_entry(value: i32) -> Value {
+        Value::Dict(BTreeMap::from([("setting".to_string(), Value::Int(value))]))
+    }
+
+    #[test]
+    fn constructor_reads_the_pref() {
+        let initial = BTreeMap::from([("a.com|*".to_string(), setting_entry(1))]);
+        let fixture = fixture(initial, false);
+        assert_eq!(fixture.pref.get_num_exceptions(), 1);
+        let rule = fixture
+            .pref
+            .get_rule(&"a.com".to_string(), &"*".to_string(), false);
+        assert_eq!(rule.map(|rule| rule.value), Some(Value::Int(1)));
+        assert!(fixture.log.borrow().is_empty());
+    }
+
+    #[test]
+    fn set_website_setting_writes_the_pref_and_notifies() {
+        let mut fixture = fixture(BTreeMap::new(), false);
+        fixture.pref.set_website_setting(
+            "b.com".to_string(),
+            "*".to_string(),
+            Value::Int(2),
+            Meta::durable(),
+        );
+        assert_eq!(fixture.pref.get_num_exceptions(), 1);
+        assert_eq!(
+            fixture.dict.borrow().get("b.com|*"),
+            Some(&setting_entry(2))
+        );
+        assert_eq!(
+            fixture.log.borrow().as_slice(),
+            [("b.com".to_string(), "*".to_string())]
+        );
+    }
+
+    #[test]
+    fn off_the_record_keeps_the_rule_out_of_the_pref() {
+        let mut fixture = fixture(BTreeMap::new(), true);
+        fixture.pref.set_website_setting(
+            "b.com".to_string(),
+            "*".to_string(),
+            Value::Int(2),
+            Meta::durable(),
+        );
+        assert!(fixture.dict.borrow().is_empty());
+        assert!(fixture
+            .pref
+            .get_rule(&"b.com".to_string(), &"*".to_string(), true)
+            .is_some());
+        assert!(fixture
+            .pref
+            .get_rule(&"b.com".to_string(), &"*".to_string(), false)
+            .is_none());
+    }
+
+    #[test]
+    fn null_value_deletes_the_entry() {
+        let initial = BTreeMap::from([("a.com|*".to_string(), setting_entry(1))]);
+        let mut fixture = fixture(initial, false);
+        fixture.pref.set_website_setting(
+            "a.com".to_string(),
+            "*".to_string(),
+            Value::Null,
+            Meta::durable(),
+        );
+        assert!(fixture.dict.borrow().is_empty());
+        assert_eq!(fixture.pref.get_num_exceptions(), 0);
+    }
+
+    #[test]
+    fn metadata_is_written_only_when_set() {
+        let mut fixture = fixture(BTreeMap::new(), false);
+        let meta = Meta {
+            session_model: SessionModel::USER_SESSION,
+            autorevocation: true,
+            lifetime: TimeDelta::from_secs(5),
+            ..Meta::durable()
+        };
+        fixture
+            .pref
+            .set_website_setting("c.com".to_string(), "*".to_string(), Value::Int(3), meta);
+        let dict = fixture.dict.borrow();
+        let Some(Value::Dict(entry)) = dict.get("c.com|*") else {
+            panic!("missing entry");
+        };
+        assert_eq!(entry.get("model"), Some(&Value::Int(1)));
+        assert_eq!(
+            entry.get("autorevocation_bypassed_by_user"),
+            Some(&Value::Bool(true))
+        );
+        assert_eq!(
+            entry.get("lifetime"),
+            Some(&Value::String("5000000".to_string()))
+        );
+        assert!(!entry.contains_key("last_modified"));
+        assert!(!entry.contains_key("expiration"));
+    }
+
+    #[test]
+    fn set_website_setting_replaces_a_non_dict_entry() {
+        let mut initial = BTreeMap::new();
+        initial.insert("c.com|*".to_string(), Value::String("junk".to_string()));
+        let mut fixture = fixture(initial, false);
+        fixture.pref.set_website_setting(
+            "c.com".to_string(),
+            "*".to_string(),
+            Value::Int(3),
+            Meta::durable(),
+        );
+        let dict = fixture.dict.borrow();
+        let Some(Value::Dict(entry)) = dict.get("c.com|*") else {
+            panic!("the entry should be a dictionary");
+        };
+        assert_eq!(entry.get("setting"), Some(&Value::Int(3)));
+    }
+
+    #[test]
+    fn clear_all_empties_map_and_pref() {
+        let initial = BTreeMap::from([("a.com|*".to_string(), setting_entry(1))]);
+        let mut fixture = fixture(initial, false);
+        fixture.pref.clear_all_content_settings_rules();
+        assert!(fixture.dict.borrow().is_empty());
+        assert_eq!(fixture.pref.get_num_exceptions(), 0);
+        assert_eq!(
+            fixture.log.borrow().as_slice(),
+            [("*".to_string(), "*".to_string())]
+        );
+    }
+
+    #[test]
+    fn on_pref_changed_reloads_and_notifies() {
+        let mut fixture = fixture(BTreeMap::new(), false);
+        fixture
+            .dict
+            .borrow_mut()
+            .insert("d.com|*".to_string(), setting_entry(4));
+        fixture.pref.on_pref_changed();
+        assert_eq!(fixture.pref.get_num_exceptions(), 1);
+        assert_eq!(fixture.log.borrow().len(), 1);
+    }
+
+    #[test]
+    fn shutdown_makes_writes_do_nothing_to_the_pref() {
+        let mut fixture = fixture(BTreeMap::new(), false);
+        fixture.pref.on_shutdown();
+        fixture.pref.set_website_setting(
+            "e.com".to_string(),
+            "*".to_string(),
+            Value::Int(1),
+            Meta::durable(),
+        );
+        assert!(fixture.dict.borrow().is_empty());
+        assert_eq!(fixture.pref.get_num_exceptions(), 1);
+    }
+
+    #[test]
+    fn set_clock_for_testing_does_not_panic_and_try_lock_succeeds() {
+        let mut fixture = fixture(BTreeMap::new(), false);
+        let clock = TestClock::default();
+        fixture.pref.set_clock_for_testing(Rc::new(clock));
+        assert!(fixture.pref.try_lock_for_testing());
+        fixture.pref.assert_lock_not_held();
+    }
+
+    #[test]
+    fn default_clock_is_after_the_epoch() {
+        assert!(DefaultClock.now() > Time::UNIX_EPOCH);
+        assert!(DefaultClock.now_ticks() >= TimeTicks::default());
+    }
+
+    struct Permissions;
+
+    impl PermissionValidity<u8> for Permissions {
+        fn permission_accepts(&self, content_type: u8, value: &Value) -> Option<bool> {
+            match content_type {
+                0 => None,
+                1 => Some(value.as_int().is_some_and(|n| (0..=2).contains(&n))),
+                _ => Some(false),
+            }
+        }
+    }
+
+    #[test]
+    fn is_value_allowed_for_type_cases() {
+        // No permission info: only dictionaries are allowed.
+        assert!(is_value_allowed_for_type(
+            &Permissions,
+            &Value::Dict(Dict::new()),
+            0
+        ));
+        assert!(!is_value_allowed_for_type(&Permissions, &Value::Int(1), 0));
+        // With permission info: the delegate decides.
+        assert!(is_value_allowed_for_type(&Permissions, &Value::Int(2), 1));
+        assert!(!is_value_allowed_for_type(&Permissions, &Value::Int(3), 1));
+        assert!(!is_value_allowed_for_type(
+            &Permissions,
+            &Value::Dict(Dict::new()),
+            2
+        ));
     }
 }

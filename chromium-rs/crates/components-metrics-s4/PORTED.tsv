@@ -1,0 +1,102 @@
+# C++ file	lines	function	in Rust
+components/metrics/machine_id_provider.h	24	(file)	trait MachineIdProvider
+components/metrics/cloned_install_detector.h	63	(file)	structs ClonedInstallInfo, ClonedInstallDetector; test override thread_local
+components/metrics/cloned_install_detector.cc	186	(file)	enum MachineIdState, constants, thread_local MACHINE_ID_PROVIDER_FOR_TESTING
+components/metrics/cloned_install_detector.cc	186	HasMachineId	ClonedInstallDetector::has_machine_id
+components/metrics/cloned_install_detector.cc	186	GetMachineId	get_machine_id
+components/metrics/cloned_install_detector.cc	186	HashRawId	hash_raw_id
+components/metrics/cloned_install_detector.cc	186	LogMachineIdState	log_machine_id_state
+components/metrics/cloned_install_detector.cc	186	LogCheckForClonedInstallDuration	log_check_for_cloned_install_duration
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::~ClonedInstallDetector	builtin Drop (State and posted replies hold Weak)
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::CheckForClonedInstall	ClonedInstallDetector::check_for_cloned_install
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::SaveMachineId	save_machine_id
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::ShouldResetClientIds	ClonedInstallDetector::should_reset_client_ids
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::ShouldResetUkmClientId	ClonedInstallDetector::should_reset_ukm_client_id
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::ClonedInstallDetectedInCurrentSession	ClonedInstallDetector::cloned_install_detected_in_current_session
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::AddOnClonedInstallDetectedCallback	ClonedInstallDetector::add_on_cloned_install_detected_callback
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::SaveMachineIdForTesting	ClonedInstallDetector::save_machine_id_for_testing
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::SetMachineIdProviderForTesting	ClonedInstallDetector::set_machine_id_provider_for_testing
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::RegisterPrefs	ClonedInstallDetector::register_prefs
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::ReadClonedInstallInfo	ClonedInstallDetector::read_cloned_install_info
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::ClearClonedInstallInfo	ClonedInstallDetector::clear_cloned_install_info
+components/metrics/cloned_install_detector.cc	186	ClonedInstallDetector::RecordClonedInstallInfo	ClonedInstallDetector::record_cloned_install_info
+components/metrics/content/extensions_helper.h	14	(file)	trait ExtensionsHelper<R>
+components/metrics/content/extensions_helper.h	14	ExtensionsHelper::IsExtensionProcess	ExtensionsHelper::is_extension_process
+components/metrics/early_safe_metrics_provider.h	7	(file)	trait EarlySafeMetricsProvider (marker)
+components/metrics/mapping/metrics_mapping_features.h	11	(file)	constants WEBIUM_METRICS_MAPPING, WEBIUM_METRICS_MAPPING_CONFIG
+components/metrics/mapping/metrics_mapping_features.cc	9	(file)	constants WEBIUM_METRICS_MAPPING, WEBIUM_METRICS_MAPPING_CONFIG
+components/metrics/metrics_upload_scheduler.h	25	(file)	struct MetricsUploadScheduler
+components/metrics/metrics_upload_scheduler.cc	58	(file)	constants and back_off_upload_interval
+components/metrics/metrics_upload_scheduler.cc	58	BackOffUploadInterval	back_off_upload_interval
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::MetricsUploadScheduler	MetricsUploadScheduler::new
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::GetUnsentLogsInterval	MetricsUploadScheduler::get_unsent_logs_interval
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::GetInitialBackoffInterval	MetricsUploadScheduler::get_initial_backoff_interval
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::UploadFinished	MetricsUploadScheduler::upload_finished
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::StopAndUploadCancelled	MetricsUploadScheduler::stop_and_upload_cancelled
+components/metrics/metrics_upload_scheduler.cc	58	MetricsUploadScheduler::RestartWithUnsentLogsInterval	missing MetricsScheduler::SetInterval is private in components-metrics-s2 (a small accessor missing from the public API)
+components/metrics/structured/histogram_util.h	42	(file)	constants, enums StorageManagerFlushStatus and RecordStatus
+components/metrics/structured/histogram_util.cc	66	(file)	functions below
+components/metrics/structured/histogram_util.cc	66	LogNumEventsInUpload	log_num_events_in_upload
+components/metrics/structured/histogram_util.cc	66	LogNumFilesPerExternalMetricsScan	log_num_files_per_external_metrics_scan
+components/metrics/structured/histogram_util.cc	66	LogEventFileSizeKB	log_event_file_size_kb
+components/metrics/structured/histogram_util.cc	66	LogUploadSizeBytes	log_upload_size_bytes
+components/metrics/structured/histogram_util.cc	66	LogExternalMetricsScanInUpload	log_external_metrics_scan_in_upload
+components/metrics/structured/histogram_util.cc	66	LogDroppedExternalMetrics	log_dropped_external_metrics
+components/metrics/structured/histogram_util.cc	66	LogDroppedProjectExternalMetrics	log_dropped_project_external_metrics
+components/metrics/structured/histogram_util.cc	66	LogProducedProjectExternalMetrics	log_produced_project_external_metrics
+components/metrics/structured/histogram_util.cc	66	LogStorageManagerFlushStatus	log_storage_manager_flush_status
+components/metrics/structured/histogram_util.cc	66	LogDiskQuotaExceededDelta	log_disk_quota_exceeded_delta
+components/metrics/structured/histogram_util.cc	66	LogFlushedBuffersAtUpload	log_flushed_buffers_at_upload
+components/metrics/structured/histogram_util.cc	66	LogMaxDiskSizeKb	log_max_disk_size_kb
+components/metrics/structured/histogram_util.cc	66	LogMaxMemorySizeKb	log_max_memory_size_kb
+components/metrics/structured/histogram_util.cc	66	LogStorageManagerRecordStatus	log_storage_manager_record_status
+components/metrics/structured/lib/resource_info.h	13	(file)	struct ResourceInfo
+components/metrics/structured/lib/resource_info.cc	13	(file)	impl ResourceInfo
+components/metrics/structured/lib/resource_info.cc	13	ResourceInfo::ResourceInfo	ResourceInfo::new
+components/metrics/structured/lib/resource_info.cc	13	ResourceInfo::HasRoom	ResourceInfo::has_room
+components/metrics/structured/lib/resource_info.cc	13	ResourceInfo::Consume	ResourceInfo::consume
+components/metrics/structured/lib/event_buffer.h	49	(file)	trait EventBuffer<T>, EventBufferResult, FlushError, FlushedKey
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::EventBuffer	builtin base constructor: implementors keep the ResourceInfo and return it from resource_info()
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::AddEvent	EventBuffer::add_event
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::Purge	EventBuffer::purge
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::Size	EventBuffer::size
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::Serialize	EventBuffer::serialize
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::Flush	EventBuffer::flush
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::IsInitialized	EventBuffer::is_initialized
+components/metrics/structured/lib/event_buffer.h	49	EventBuffer::resource_info	EventBuffer::resource_info
+components/metrics/structured/storage_manager.h	31	(file)	struct StorageManager, trait StorageDelegate
+components/metrics/structured/storage_manager.h	31	StorageManager::StorageDelegate::OnFlushed	StorageDelegate::on_flushed
+components/metrics/structured/storage_manager.h	31	StorageManager::set_delegate	StorageManager::set_delegate
+components/metrics/structured/storage_manager.h	31	StorageManager::unset_delegate	StorageManager::unset_delegate
+components/metrics/structured/storage_manager.cc	10	(file)	impl StorageManager
+components/metrics/structured/storage_manager.cc	10	StorageManager::NotifyOnFlushed	StorageManager::notify_on_flushed
+components/metrics/structured/structured_metrics_scheduler.h	20	(file)	struct StructuredMetricsScheduler
+components/metrics/structured/structured_metrics_scheduler.cc	16	(file)	impl StructuredMetricsScheduler
+components/metrics/structured/structured_metrics_scheduler.cc	16	StructuredMetricsScheduler::StructuredMetricsScheduler	StructuredMetricsScheduler::new
+components/metrics/structured/structured_metrics_scheduler.cc	16	StructuredMetricsScheduler::LogMetricsInitSequence	missing LogMetricsInitSequence override needs a hook in components-metrics-s2 MetricsRotationScheduler; its RotationGate always records UMA.InitSequence
+components/trusted_vault/local_recovery_factor.h	52	(file)	trait LocalRecoveryFactor, enums LocalRecoveryFactorType and RecoveryStatus, callback types
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::GetRecoveryFactorType	LocalRecoveryFactor::get_recovery_factor_type
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::AttemptRecovery	LocalRecoveryFactor::attempt_recovery
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::IsRegistered	LocalRecoveryFactor::is_registered
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::MarkAsNotRegistered	LocalRecoveryFactor::mark_as_not_registered
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::MaybeRegister	LocalRecoveryFactor::maybe_register
+components/trusted_vault/local_recovery_factor.h	52	LocalRecoveryFactor::CancelOngoingRegistrations	LocalRecoveryFactor::cancel_ongoing_registrations
+components/trusted_vault/recovery_key_store_certificate.h	76	(file)	structs ParsedRecoveryKeyStoreCertXml, ParsedRecoveryKeyStoreSigXml, RecoveryKeyStoreCertificate<C>, trait XmlParser and CertificatePlatform
+components/trusted_vault/recovery_key_store_certificate.h	76	RecoveryKeyStoreCertificate::endpoint_public_keys	RecoveryKeyStoreCertificate::endpoint_public_keys
+components/trusted_vault/recovery_key_store_certificate.cc	401	(file)	root_ca.rs (certificate bytes); ParsedRecoveryKeyStoreCertXml/SigXml constructors are struct literals
+components/trusted_vault/recovery_key_store_certificate.cc	401	ParseCertList	parse_cert_list
+components/trusted_vault/recovery_key_store_certificate.cc	401	CertificateFromBase64	certificate_from_base64
+components/trusted_vault/recovery_key_store_certificate.cc	401	ConstructTrustedCertStore	construct_trusted_cert_store
+components/trusted_vault/recovery_key_store_certificate.cc	401	ParsedRecoveryKeyStoreCertXML::ParsedRecoveryKeyStoreCertXML	builtin (struct literal)
+components/trusted_vault/recovery_key_store_certificate.cc	401	ParsedRecoveryKeyStoreSigXML::ParsedRecoveryKeyStoreSigXML	builtin (struct literal)
+components/trusted_vault/recovery_key_store_certificate.cc	401	ParseRecoveryKeyStoreCertXML	parse_recovery_key_store_cert_xml
+components/trusted_vault/recovery_key_store_certificate.cc	401	ParseRecoveryKeyStoreSigXML	parse_recovery_key_store_sig_xml
+components/trusted_vault/recovery_key_store_certificate.cc	401	VerifySignatureChain	verify_signature_chain
+components/trusted_vault/recovery_key_store_certificate.cc	401	VerifySignature	verify_signature
+components/trusted_vault/recovery_key_store_certificate.cc	401	ExtractEndpointPublicKeys	extract_endpoint_public_keys
+components/trusted_vault/recovery_key_store_certificate.cc	401	RecoveryKeyStoreCertificate::Parse	RecoveryKeyStoreCertificate::parse
+components/trusted_vault/recovery_key_store_certificate.cc	401	RecoveryKeyStoreCertificate::RecoveryKeyStoreCertificate	builtin (private constructor; parse builds the struct)
+components/trusted_vault/recovery_key_store_connection.h	64	(file)	trait RecoveryKeyStoreConnection<C>, enums, RecoveryKeyStoreEntry, callback types
+components/trusted_vault/recovery_key_store_connection.h	64	RecoveryKeyStoreConnection::UpdateRecoveryKeyStore	RecoveryKeyStoreConnection::update_recovery_key_store
+components/trusted_vault/recovery_key_store_connection.h	64	RecoveryKeyStoreConnection::ListRecoveryKeyStores	RecoveryKeyStoreConnection::list_recovery_key_stores
+components/trusted_vault/recovery_key_store_connection.h	64	RecoveryKeyStoreConnection::FetchRecoveryKeyStoreCertificates	RecoveryKeyStoreConnection::fetch_recovery_key_store_certificates

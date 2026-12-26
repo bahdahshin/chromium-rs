@@ -1,0 +1,21 @@
+[package]
+name = "chrome-services-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/platform_runtime"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+http-util = { path = "../http-util" }
+net-http-s1 = { path = "../net-http-s1" }
+ui-gl-s1 = { path = "../ui-gl-s1" }
+url-s2 = { path = "../url-s2" }

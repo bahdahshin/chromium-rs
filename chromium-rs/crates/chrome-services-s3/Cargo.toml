@@ -1,0 +1,22 @@
+[package]
+name = "chrome-services-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/sharing/nearby/platform"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chrome-services-s2 = { path = "../chrome-services-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }

@@ -1,0 +1,27 @@
+[package]
+name = "components-safe-browsing-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser/utils"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }

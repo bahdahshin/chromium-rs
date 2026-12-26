@@ -1,0 +1,25 @@
+[package]
+name = "gpu-config-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's gpu/config"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-viz-s1 = { path = "../components-viz-s1" }
+gpu-vulkan-s1 = { path = "../gpu-vulkan-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+ui-gl-s1 = { path = "../ui-gl-s1" }
+ui-gl-s2 = { path = "../ui-gl-s2" }
+ui-gl-s3 = { path = "../ui-gl-s3" }
+ui-gl-s4 = { path = "../ui-gl-s4" }

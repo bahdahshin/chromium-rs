@@ -1,0 +1,171 @@
+# C++ file	lines	function	in Rust
+components/segmentation_platform/embedder/home_modules/card_selection_signals.h	72	(file)	module embedder/home_modules/card_selection_signals
+components/segmentation_platform/embedder/home_modules/card_selection_signals.h	72	EphemeralHomeModuleRankToScore	ephemeral_home_module_rank_to_score
+components/segmentation_platform/embedder/home_modules/card_selection_signals.cc	43	(file)	module embedder/home_modules/card_selection_signals
+components/segmentation_platform/embedder/home_modules/card_selection_signals.cc	43	AllCardSignals::AllCardSignals	AllCardSignals::new
+components/segmentation_platform/embedder/home_modules/card_selection_signals.cc	43	AllCardSignals::GetSignal	AllCardSignals::get_signal
+components/segmentation_platform/embedder/home_modules/card_selection_signals.cc	43	CardSelectionSignals::CardSelectionSignals	CardSelectionSignals::new
+components/segmentation_platform/embedder/home_modules/card_selection_signals.cc	43	CardSelectionSignals::GetSignal	CardSelectionSignals::get_signal
+components/segmentation_platform/internal/metadata/feature_query.h	83	(file)	module internal/metadata/feature_query
+components/segmentation_platform/internal/metadata/feature_query.h	83	FeatureQuery::FromUMAFeature	FeatureQuery::from_uma_feature
+components/segmentation_platform/internal/metadata/feature_query.h	83	FeatureQuery::FromSqlFeature	FeatureQuery::from_sql_feature
+components/segmentation_platform/internal/metadata/feature_query.h	83	FeatureQuery::FromCustomInput	FeatureQuery::from_custom_input
+components/segmentation_platform/internal/metadata/feature_query.h	83	CreateFeatureQueryFromCustomInputName	create_feature_query_from_custom_input_name
+components/segmentation_platform/internal/metadata/feature_query.cc	10	(file)	module internal/metadata/feature_query
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	(file)	module embedder/home_modules/card_selection_info
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::~CardSelectionInfo	builtin Drop: the trait object is dropped by Rust
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::GetInputs	CardSelectionInfo::get_inputs
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::ComputeCardResult	CardSelectionInfo::compute_card_result
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::OnShow	CardSelectionInfo::on_show
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::OnInteract	CardSelectionInfo::on_interact
+components/segmentation_platform/embedder/home_modules/card_selection_info.h	80	CardSelectionInfo::card_name	CardSelectionInfo::card_name
+components/segmentation_platform/embedder/home_modules/card_selection_info.cc	26	(file)	module embedder/home_modules/card_selection_info
+components/segmentation_platform/embedder/home_modules/card_selection_info.cc	26	CardSelectionInfo::ShowResult::ShowResult	builtin Default
+components/segmentation_platform/embedder/home_modules/card_selection_info.cc	26	CardSelectionInfo::ShowResult::ShowResult	ShowResult::with_position
+components/segmentation_platform/embedder/home_modules/card_selection_info.cc	26	CardSelectionInfo::CardSelectionInfo	builtin nothing to construct: the trait has no state, each card stores its own name
+components/segmentation_platform/embedder/home_modules/card_selection_info.cc	26	CardSelectionInfo::OutputLabels	CardSelectionInfo::output_labels
+components/segmentation_platform/embedder/home_modules/constants.h	181	(file)	module embedder/home_modules/constants
+components/segmentation_platform/embedder/home_modules/constants.cc	92	(file)	module embedder/home_modules/constants
+components/segmentation_platform/embedder/home_modules/constants.cc	92	TipIdentifierForOutputLabel	tip_identifier_for_output_label
+components/segmentation_platform/embedder/home_modules/constants.cc	92	OutputLabelForTipIdentifier	output_label_for_tip_identifier
+components/segmentation_platform/public/features.h	238	(file)	module public/features
+components/segmentation_platform/public/features.cc	306	(file)	module public/features
+components/segmentation_platform/public/features.cc	306	IsMagicStackNTPThemeTipIosActionableEnabled	is_magic_stack_ntp_theme_tip_ios_actionable_enabled
+components/segmentation_platform/public/features.cc	306	IsMagicStackNTPCustomizationTipIosActionableEnabled	is_magic_stack_ntp_customization_tip_ios_actionable_enabled
+components/segmentation_platform/public/features.cc	306	IsMagicStackTipsNotificationTipIosActionableEnabled	is_magic_stack_tips_notification_tip_ios_actionable_enabled
+components/segmentation_platform/public/features.cc	306	GetMagicStackGeminiTipIosSubheaderVariant	get_magic_stack_gemini_tip_ios_subheader_variant
+components/segmentation_platform/embedder/home_modules/ephemeral_module_utils.h	21	(file)	module embedder/home_modules/ephemeral_module_utils
+components/segmentation_platform/embedder/home_modules/ephemeral_module_utils.cc	44	(file)	module embedder/home_modules/ephemeral_module_utils
+components/segmentation_platform/embedder/home_modules/ephemeral_module_utils.cc	44	GetForcedEphemeralModuleShowResult	get_forced_ephemeral_module_show_result
+components/segmentation_platform/internal/config_parser.h	25	(file)	module internal/config_parser
+components/segmentation_platform/internal/config_parser.cc	88	(file)	module internal/config_parser
+components/segmentation_platform/internal/config_parser.cc	88	ParseConfigFromString	parse_config_from_string
+components/segmentation_platform/internal/config_parser.cc	88	GetAllSegmentIdsFromConfigs	get_all_segment_ids_from_configs
+components/segmentation_platform/internal/constants.h	41	(file)	module internal/constants
+components/segmentation_platform/internal/constants.cc	33	(file)	module internal/constants
+components/segmentation_platform/internal/database/signal_key_internal.h	128	(file)	module internal/database/signal_key_internal
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	(file)	module internal/database/signal_key_internal
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	ClearKeyPrefix	clear_key_prefix
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	ClearKey	clear_key
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalToBinary	signal_key_internal_to_binary
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalFromBinary	signal_key_internal_from_binary
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalToDebugString	signal_key_internal_to_debug_string
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalPrefixToBinary	signal_key_internal_prefix_to_binary
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalPrefixFromBinary	signal_key_internal_prefix_from_binary
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	SignalKeyInternalPrefixToDebugString	signal_key_internal_prefix_to_debug_string
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	operator<<	builtin Display for SignalKeyInternalPrefix
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	operator<<	builtin Display for SignalKeyInternal
+components/segmentation_platform/internal/database/signal_key_internal.cc	136	operator==	builtin PartialEq (derived)
+components/segmentation_platform/internal/database/signal_key.h	98	(file)	module internal/database/signal_key
+components/segmentation_platform/internal/database/signal_key.h	98	SignalKey::kind	SignalKey::kind
+components/segmentation_platform/internal/database/signal_key.h	98	SignalKey::name_hash	SignalKey::name_hash
+components/segmentation_platform/internal/database/signal_key.h	98	SignalKey::range_start	SignalKey::range_start
+components/segmentation_platform/internal/database/signal_key.h	98	SignalKey::range_end	SignalKey::range_end
+components/segmentation_platform/internal/database/signal_key.cc	122	(file)	module internal/database/signal_key
+components/segmentation_platform/internal/database/signal_key.cc	122	ToInternalSignalKindRepresentation	to_internal_signal_kind_representation
+components/segmentation_platform/internal/database/signal_key.cc	122	FromInternalSignalKindRepresentation	from_internal_signal_kind_representation
+components/segmentation_platform/internal/database/signal_key.cc	122	StripResolutionSmallerThanSeconds	strip_resolution_smaller_than_seconds
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::SignalKey	SignalKey::new
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::SignalKey	builtin Default
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::IsValid	SignalKey::is_valid
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::ToBinary	SignalKey::to_binary
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::GetPrefixInBinary	SignalKey::get_prefix_in_binary
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::FromBinary	SignalKey::from_binary
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::ToDebugString	SignalKey::to_debug_string
+components/segmentation_platform/internal/database/signal_key.cc	122	SignalKey::operator<	SignalKey::is_less_than
+components/segmentation_platform/internal/database/signal_key.cc	122	operator<<	builtin Display for SignalKey
+components/segmentation_platform/internal/execution/processing/query_processor.h	39	(file)	module internal/execution/processing/query_processor
+components/segmentation_platform/internal/execution/processing/query_processor.h	39	QueryProcessor::Process	process
+components/segmentation_platform/public/database_client.h	75	(file)	module public/database_client
+components/segmentation_platform/public/database_client.h	75	DatabaseClient::ProcessFeatures	process_features
+components/segmentation_platform/public/database_client.h	75	DatabaseClient::AddEvent	add_event
+components/segmentation_platform/public/database_client.cc	31	(file)	module public/database_client
+components/segmentation_platform/public/database_client.cc	31	DatabaseClient::StructuredEvent::StructuredEvent	StructuredEvent::new
+components/segmentation_platform/internal/database/signal_database.h	78	(file)	module internal/database/signal_database
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::Initialize	initialize
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::WriteSample	write_sample
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::GetSamples	get_samples
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::GetAllSamples	get_all_samples
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::DeleteSamples	delete_samples
+components/segmentation_platform/internal/database/signal_database.h	78	SignalDatabase::CompactSamplesForDay	compact_samples_for_day
+components/segmentation_platform/internal/database/ukm_database.h	113	(file)	module internal/database/ukm_database
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::InitDatabase	init_database
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::StoreUkmEntry	store_ukm_entry
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::UpdateUrlForUkmSource	update_url_for_ukm_source
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::OnUrlValidated	on_url_validated
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::RemoveUrls	remove_urls
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::AddUmaMetric	add_uma_metric
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::RunReadOnlyQueries	run_read_only_queries
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::CleanupOldEntries	cleanup_old_entries
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::CleanupItems	cleanup_items
+components/segmentation_platform/internal/database/ukm_database.h	113	UkmDatabase::CommitTransactionForTesting	commit_transaction_for_testing
+components/segmentation_platform/internal/database/ukm_database.cc	22	(file)	module internal/database/ukm_database
+components/segmentation_platform/internal/database/ukm_database.cc	22	UkmDatabase::CustomSqlQuery::CustomSqlQuery	CustomSqlQuery::new
+components/segmentation_platform/internal/execution/model_execution_status.h	27	(file)	module internal/execution/model_execution_status
+components/segmentation_platform/internal/platform_options.h	32	(file)	module internal/platform_options
+components/segmentation_platform/internal/platform_options.cc	26	(file)	module internal/platform_options
+components/segmentation_platform/internal/platform_options.cc	26	PlatformOptions::PlatformOptions	PlatformOptions::new
+components/segmentation_platform/internal/platform_options.cc	26	PlatformOptions::CreateDefault	PlatformOptions::create_default
+components/segmentation_platform/internal/selection/segmentation_result_prefs.h	73	(file)	module internal/selection/segmentation_result_prefs
+components/segmentation_platform/internal/selection/segmentation_result_prefs.cc	70	(file)	module internal/selection/segmentation_result_prefs
+components/segmentation_platform/internal/selection/segmentation_result_prefs.cc	70	SelectedSegment::SelectedSegment	SelectedSegment::new
+components/segmentation_platform/internal/selection/segmentation_result_prefs.cc	70	SegmentationResultPrefs::SegmentationResultPrefs	SegmentationResultPrefs::new
+components/segmentation_platform/internal/selection/segmentation_result_prefs.cc	70	SegmentationResultPrefs::SaveSegmentationResultToPref	save_segmentation_result_to_pref
+components/segmentation_platform/internal/selection/segmentation_result_prefs.cc	70	SegmentationResultPrefs::ReadSegmentationResultFromPref	read_segmentation_result_from_pref
+components/segmentation_platform/internal/ukm_data_manager.h	87	(file)	module internal/ukm_data_manager
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::Initialize	initialize
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::BeginShutdown	begin_shutdown
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::StartObservation	start_observation
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::IsUkmEngineEnabled	is_ukm_engine_enabled
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::StartObservingUkm	start_observing_ukm
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::PauseOrResumeObservation	pause_or_resume_observation
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::GetOrCreateUrlHandler	get_or_create_url_handler
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::GetUkmDatabase	get_ukm_database
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::HasUkmDatabase	has_ukm_database
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::OnEntryAdded	on_entry_added
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::OnUkmSourceUpdated	on_ukm_source_updated
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::AddRef	add_ref
+components/segmentation_platform/internal/ukm_data_manager.h	87	UkmDataManager::RemoveRef	remove_ref
+components/segmentation_platform/public/field_trial_register.h	42	(file)	module public/field_trial_register
+components/segmentation_platform/public/field_trial_register.h	42	FieldTrialRegister::RegisterFieldTrial	register_field_trial
+components/segmentation_platform/public/field_trial_register.h	42	FieldTrialRegister::RegisterSubsegmentFieldTrialIfNeeded	register_subsegment_field_trial_if_needed
+components/segmentation_platform/public/local_state_helper.h	35	(file)	module public/local_state_helper
+components/segmentation_platform/public/local_state_helper.h	35	LocalStateHelper::GetInstance	missing defined in internal/local_state_helper_impl.cc, which is not in this slice; the embedder keeps the instance
+components/segmentation_platform/public/local_state_helper.h	35	LocalStateHelper::Initialize	initialize
+components/segmentation_platform/public/local_state_helper.h	35	LocalStateHelper::SetPrefTime	set_pref_time
+components/segmentation_platform/public/local_state_helper.h	35	LocalStateHelper::GetPrefTime	get_pref_time
+components/segmentation_platform/public/local_state_helper.h	35	LocalStateHelper::GetLocalStatePrefs	get_local_state_prefs
+components/segmentation_platform/public/segment_selection_result.h	38	(file)	module public/segment_selection_result
+components/segmentation_platform/public/segment_selection_result.cc	24	(file)	module public/segment_selection_result
+components/segmentation_platform/public/segment_selection_result.cc	24	SegmentSelectionResult::operator==	eq
+components/zucchini/crc32.h	19	(file)	module zucchini/crc32
+components/zucchini/crc32.cc	45	(file)	module zucchini/crc32
+components/zucchini/crc32.cc	45	MakeCrc32Table	make_crc32_table
+components/zucchini/crc32.cc	45	CalculateCrc32	calculate_crc32
+components/zucchini/version_info.h	32	(file)	module zucchini/version_info
+components/history/core/browser/history_client.h	66	(file)	module history/core/browser/history_client
+components/history/core/browser/history_client.h	66	HistoryClient::OnHistoryServiceCreated	on_history_service_created
+components/history/core/browser/history_client.h	66	HistoryClient::CanDeferBackendInit	can_defer_backend_init
+components/history/core/browser/history_client.h	66	HistoryClient::Shutdown	shutdown
+components/history/core/browser/history_client.h	66	HistoryClient::GetThreadSafeCanAddURLCallback	get_thread_safe_can_add_url_callback
+components/history/core/browser/history_client.h	66	HistoryClient::NotifyProfileError	notify_profile_error
+components/history/core/browser/history_client.h	66	HistoryClient::CreateBackendClient	create_backend_client
+components/history/core/browser/history_client.h	66	HistoryClient::UpdateBookmarkLastUsedTime	update_bookmark_last_used_time
+components/history/core/browser/history_context.h	40	(file)	module history/core/browser/history_context
+components/history/core/browser/history_context.h	40	Context::GetContextID	get_context_id
+components/history/core/browser/visit_delegate.h	78	(file)	module history/core/browser/visit_delegate
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::Init	init
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::AddURL	add_url
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::AddURLs	add_urls
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::DeleteURLs	delete_urls
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::DeleteAllURLs	delete_all_urls
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::AddVisitedLink	add_visited_link
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::DeleteVisitedLinks	delete_visited_links
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::DeleteAllVisitedLinks	delete_all_visited_links
+components/history/core/browser/visit_delegate.h	78	VisitDelegate::GetOrAddOriginSalt	get_or_add_origin_salt
+components/history/core/browser/visit_delegate.cc	15	(file)	module history/core/browser/visit_delegate
+components/history/core/browser/visit_delegate.cc	15	VisitDelegate::VisitDelegate	builtin nothing to construct: the trait has no state
+components/history/core/browser/visit_delegate.cc	15	VisitDelegate::~VisitDelegate	builtin Drop
+components/history/core/browser/web_history_service_observer.h	30	(file)	module history/core/browser/web_history_service_observer
+components/history/core/browser/web_history_service_observer.h	30	WebHistoryServiceObserver::OnWebHistoryEnabled	on_web_history_enabled
+components/history/core/browser/web_history_service_observer.h	30	WebHistoryServiceObserver::OnWebHistoryDeleted	on_web_history_deleted

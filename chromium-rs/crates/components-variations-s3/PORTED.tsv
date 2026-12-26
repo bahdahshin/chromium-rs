@@ -1,0 +1,108 @@
+# C++ file	lines	function	in Rust
+components/variations/processed_study.h	58	(file)	ProcessedStudy
+components/variations/processed_study.h	58	ProcessedStudy::study	ProcessedStudy::study
+components/variations/processed_study.h	58	ProcessedStudy::total_probability	ProcessedStudy::total_probability
+components/variations/processed_study.h	58	ProcessedStudy::all_assignments_to_one_group	ProcessedStudy::all_assignments_to_one_group
+components/variations/processed_study.cc	284	(file)	INVALID_STUDY_REASON_HISTOGRAM
+components/variations/processed_study.cc	284	LogInvalidReason	log_invalid_reason
+components/variations/processed_study.cc	284	ValidateVersionNumbers	validate_version_numbers
+components/variations/processed_study.cc	284	ValidateExperimentNames	validate_experiment_names
+components/variations/processed_study.cc	284	ValidateFeatureNames	validate_feature_names
+components/variations/processed_study.cc	284	ValidateAndComputeTotalProbability	validate_and_compute_total_probability
+components/variations/processed_study.cc	284	ValidateStudyTypeEnums	validate_study_type_enums
+components/variations/processed_study.cc	284	ValidateStudyAndComputeTotalProbability	validate_study_and_compute_total_probability
+components/variations/processed_study.cc	284	ProcessedStudy::Init	ProcessedStudy::init
+components/variations/processed_study.cc	284	ProcessedStudy::GetExperimentIndexByName	ProcessedStudy::get_experiment_index_by_name
+components/variations/processed_study.cc	284	ProcessedStudy::GetDefaultExperimentName	ProcessedStudy::get_default_experiment_name
+components/variations/processed_study.cc	284	ProcessedStudy::IsValidExperimentName	ProcessedStudy::is_valid_experiment_name
+components/variations/study_filtering.h	80	(file)	RUNTIME_MONITORING_STUDY_NAME
+components/variations/study_filtering.cc	358	(file)	VariationsLayers
+components/variations/study_filtering.cc	358	ConvertStudyDateToBaseTime	convert_study_date_to_base_time
+components/variations/study_filtering.cc	358	ContainsStringIgnoreCaseASCII	contains_string_ignore_case_ascii
+components/variations/study_filtering.cc	358	CheckStudyGroup	check_study_group
+components/variations/study_filtering.cc	358	CheckStudyChannel	check_study_channel
+components/variations/study_filtering.cc	358	CheckStudyFormFactor	check_study_form_factor
+components/variations/study_filtering.cc	358	CheckStudyCpuArchitecture	check_study_cpu_architecture
+components/variations/study_filtering.cc	358	CheckStudyHardwareClass	check_study_hardware_class
+components/variations/study_filtering.cc	358	CheckStudyHardwareManufacturer	check_study_hardware_manufacturer
+components/variations/study_filtering.cc	358	CheckStudyLocale	check_study_locale
+components/variations/study_filtering.cc	358	CheckStudyCountry	check_study_country
+components/variations/study_filtering.cc	358	CheckStudyPlatform	check_study_platform
+components/variations/study_filtering.cc	358	CheckStudyLowEndDevice	check_study_low_end_device
+components/variations/study_filtering.cc	358	CheckStudyPolicyRestriction	check_study_policy_restriction
+components/variations/study_filtering.cc	358	CheckStudyStartDate	check_study_start_date
+components/variations/study_filtering.cc	358	CheckStudyEndDate	check_study_end_date
+components/variations/study_filtering.cc	358	CheckStudyVersion	check_study_version
+components/variations/study_filtering.cc	358	CheckStudyOSVersion	check_study_os_version
+components/variations/study_filtering.cc	358	CheckStudyEnterprise	check_study_enterprise
+components/variations/study_filtering.cc	358	CheckStudyGoogleGroup	check_study_google_group
+components/variations/study_filtering.cc	358	CheckStudyEnterpriseGroup	check_study_enterprise_group
+components/variations/study_filtering.cc	358	GetClientCountryForStudy	get_client_country_for_study
+components/variations/study_filtering.cc	358	ShouldAddStudy	should_add_study
+components/variations/study_filtering.cc	358	FilterAndValidateStudies	filter_and_validate_studies
+components/variations/variations_associated_data.h	91	(file)	TimeWindow
+components/variations/variations_associated_data.h	91	TimeWindow::TimeWindow	TimeWindow::new
+components/variations/variations_associated_data.h	91	TimeWindow::start	TimeWindow::start
+components/variations/variations_associated_data.h	91	TimeWindow::end	TimeWindow::end
+components/variations/variations_associated_data.h	91	TimeWindow::IsValid	TimeWindow::is_valid
+components/variations/variations_associated_data.h	91	TimeWindow::Contains	TimeWindow::contains
+components/variations/variations_associated_data.cc	206	(file)	IdCollectionKey
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetInstance	missing GetInstance: the process-wide singleton is replaced by the thread_local GROUP_MAP, so there is no accessor
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::AssociateID	GroupMapAccessor::associate_id
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetID	GroupMapAccessor::get_id
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::HasIDForTrial	GroupMapAccessor::has_id_for_trial
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::HasAnyID	GroupMapAccessor::has_any_id
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::ClearAllMapsForTesting	GroupMapAccessor::clear_all_maps_for_testing
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetNextTimeWindowEvent	GroupMapAccessor::get_next_time_window_event
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
+components/variations/variations_associated_data.cc	206	AssociateGoogleVariationID	associate_google_variation_id
+components/variations/variations_associated_data.cc	206	AssociateGoogleVariationID	associate_google_variation_id
+components/variations/variations_associated_data.cc	206	AssociateGoogleVariationIDForTesting	associate_google_variation_id_for_testing
+components/variations/variations_associated_data.cc	206	GetGoogleVariationID	get_google_variation_id
+components/variations/variations_associated_data.cc	206	GetGoogleVariationID	get_google_variation_id_for_names
+components/variations/variations_associated_data.cc	206	HasGoogleVariationID	has_google_variation_id
+components/variations/variations_associated_data.cc	206	HasAnyGoogleVariationID	has_any_google_variation_id
+components/variations/variations_associated_data.cc	206	GetNextTimeWindowEvent	get_next_time_window_event
+components/variations/variations_associated_data.cc	206	ClearAllVariationIDs	test::clear_all_variation_ids
+components/variations/variations_associated_data.cc	206	ClearAllVariationParams	missing ClearAllVariationParams: clears base::FieldTrialList params, which no crate ports
+components/segmentation_platform/internal/data_collection/training_data_cache.h	35	(file)	TrainingDataCache
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	(file)	TrainingDataDatabase
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::TrainingDataCache	TrainingDataCache::new
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::StoreInputs	TrainingDataCache::store_inputs
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::GetInputsAndDelete	TrainingDataCache::get_inputs_and_delete
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::GetRequestId	TrainingDataCache::get_request_id
+components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::GenerateNextId	TrainingDataCache::generate_next_id
+components/segmentation_platform/internal/database/cached_result_provider.h	29	(file)	CachedResultProvider
+components/segmentation_platform/internal/database/cached_result_provider.cc	50	(file)	CachedResultProvider
+components/segmentation_platform/internal/database/cached_result_provider.cc	50	CachedResultProvider::CachedResultProvider	CachedResultProvider::new
+components/segmentation_platform/internal/database/cached_result_provider.cc	50	CachedResultProvider::GetPredictionResultForClient	CachedResultProvider::get_prediction_result_for_client
+components/segmentation_platform/internal/database/storage_service.h	146	(file)	StorageService
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::config_holder	StorageService::config_holder
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::cached_result_provider	StorageService::cached_result_provider
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::cached_result_writer	StorageService::cached_result_writer
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::model_manager	StorageService::model_manager
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::segment_info_database	StorageService::segment_info_database
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::signal_database	StorageService::signal_database
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::signal_storage_config	StorageService::signal_storage_config
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::ukm_data_manager	StorageService::ukm_data_manager
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::profile_id	StorageService::profile_id
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::client_result_prefs	StorageService::client_result_prefs_mut
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::set_cached_result_writer_for_testing	StorageService::set_cached_result_writer_for_testing
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::set_cached_result_provider_for_testing	StorageService::set_cached_result_provider_for_testing
+components/segmentation_platform/internal/database/storage_service.h	146	StorageService::set_profile_id_for_testing	StorageService::set_profile_id_for_testing
+components/segmentation_platform/internal/database/storage_service.cc	184	(file)	ServiceStatus
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::StorageService	missing constructor from a storage dir and leveldb ProtoDatabaseProvider: needs leveldb and SignalDatabaseImpl, ModelManagerImpl and DatabaseMaintenanceImpl, which no crate ports
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::StorageService	missing constructor from leveldb ProtoDatabase objects: needs leveldb, which no crate ports
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::StorageService	StorageService::new
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::~StorageService	builtin Drop, which calls remove_ref on the UKM data manager, as the destructor does
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::Initialize	StorageService::initialize
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::OnSegmentInfoDatabaseInitialized	StorageService::initialize (the callback closure for the segment info database)
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::OnSignalDatabaseInitialized	StorageService::initialize (the callback closure for the signal database)
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::OnSignalStorageConfigInitialized	StorageService::initialize (the callback closure for the signal storage config)
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::IsInitializationFinished	finish_if_all_initialized
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::MaybeFinishInitialization	finish_if_all_initialized
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::GetServiceStatus	StorageService::get_service_status
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::ExecuteDatabaseMaintenanceTasks	StorageService::execute_database_maintenance_tasks
+components/segmentation_platform/internal/database/storage_service.cc	184	StorageService::GetWeakPtr	StorageService::get_weak_ptr

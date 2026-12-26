@@ -1,0 +1,45 @@
+[package]
+name = "components-safe-browsing-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser/db"
+
+[lints]
+workspace = true
+
+[dependencies]
+components-url-formatter-s1 = { path = "../components-url-formatter-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-variations-s1 = { path = "../components-variations-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-url-request-s1 = { path = "../net-url-request-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

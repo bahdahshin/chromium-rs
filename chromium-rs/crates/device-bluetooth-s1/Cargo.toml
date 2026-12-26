@@ -1,0 +1,19 @@
+[package]
+name = "device-bluetooth-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/bluetooth"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+dbus-s3 = { path = "../dbus-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }

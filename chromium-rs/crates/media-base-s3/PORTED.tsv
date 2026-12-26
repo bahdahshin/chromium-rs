@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+media/base/audio_buffer.h	250	(file)	AudioBuffer, AudioBufferMemoryPool, ExternalMemory, AudioBufferSpec and the sample accessors, in audio_buffer.rs
+media/base/audio_buffer.h	250	AudioBuffer::ExternalMemory::span	ExternalMemory::span
+media/base/audio_buffer.h	250	AudioBuffer::channel_count	AudioBuffer::channel_count
+media/base/audio_buffer.h	250	AudioBuffer::frame_count	AudioBuffer::frame_count
+media/base/audio_buffer.h	250	AudioBuffer::sample_rate	AudioBuffer::sample_rate
+media/base/audio_buffer.h	250	AudioBuffer::sample_format	AudioBuffer::sample_format
+media/base/audio_buffer.h	250	AudioBuffer::channel_layout	AudioBuffer::channel_layout
+media/base/audio_buffer.h	250	AudioBuffer::timestamp	AudioBuffer::timestamp
+media/base/audio_buffer.h	250	AudioBuffer::duration	AudioBuffer::duration
+media/base/audio_buffer.h	250	AudioBuffer::set_timestamp	AudioBuffer::set_timestamp
+media/base/audio_buffer.h	250	AudioBuffer::end_of_stream	AudioBuffer::end_of_stream
+media/base/audio_buffer.h	250	AudioBuffer::bitstream_data	AudioBuffer::bitstream_data
+media/base/audio_buffer.h	250	AudioBuffer::interleaved_data	AudioBuffer::interleaved_data
+media/base/audio_buffer.h	250	AudioBuffer::IsCompatibleSampleFormat	AudioBuffer::is_compatible_sample_format
+media/base/audio_buffer.h	250	AudioBuffer::interleaved_data_cast	AudioBuffer::interleaved_data_cast
+media/base/audio_buffer.h	250	AudioBuffer::planar_data	AudioBuffer::planar_data
+media/base/audio_buffer.h	250	AudioBuffer::planar_channel	AudioBuffer::planar_channel
+media/base/audio_buffer.h	250	AudioBuffer::planar_channel_cast	AudioBuffer::planar_channel_cast
+media/base/audio_buffer.h	250	AudioBuffer::data_size	AudioBuffer::data_size
+media/base/audio_buffer.h	250	AudioBufferMemoryPool::GetChannelAlignment	AudioBufferMemoryPool::channel_alignment
+media/base/audio_buffer.cc	601	(file)	AudioBuffer, ExternalMemory, SelfOwnedMemory, the pool, the factories, the trims and the sample traits, in audio_buffer.rs
+media/base/audio_buffer.cc	601	AudioBuffer::ExternalMemory::ExternalMemory	OwnedMemory::new
+media/base/audio_buffer.cc	601	AudioBuffer::ExternalMemory::ExternalMemory	builtin move constructor
+media/base/audio_buffer.cc	601	AudioBuffer::ExternalMemory::operator=	builtin move assignment
+media/base/audio_buffer.cc	601	SelfOwnedMemory::SelfOwnedMemory	builtin tuple constructor
+media/base/audio_buffer.cc	601	SelfOwnedMemory::~SelfOwnedMemory	builtin Drop
+media/base/audio_buffer.cc	601	AllocateMemory	AudioBuffer::allocate
+media/base/audio_buffer.cc	601	PlanarRead	AudioBuffer::planar_read
+media/base/audio_buffer.cc	601	CalculateDuration	calculate_duration
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::AudioBufferMemoryPool	AudioBufferMemoryPool::new
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::AudioBufferMemoryPool	AudioBufferMemoryPool::with_alignment
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::ExternalMemoryFromPool::ExternalMemoryFromPool	AudioBufferMemoryPool::create_buffer
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::ExternalMemoryFromPool::~ExternalMemoryFromPool	builtin Drop
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::GetPoolSizeForTesting	AudioBufferMemoryPool::pool_size_for_testing
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::CreateBuffer	AudioBufferMemoryPool::create_buffer
+media/base/audio_buffer.cc	601	AudioBufferMemoryPool::ReturnBuffer	AudioBufferMemoryPool::return_buffer
+media/base/audio_buffer.cc	601	AudioBuffer::AudioBuffer	AudioBuffer::from_allocated
+media/base/audio_buffer.cc	601	AudioBuffer::AudioBuffer	AudioBuffer::from_external
+media/base/audio_buffer.cc	601	AudioBuffer::CopyFrom	AudioBuffer::copy_from
+media/base/audio_buffer.cc	601	AudioBuffer::CopyFrom	AudioBuffer::copy_from_audio_bus
+media/base/audio_buffer.cc	601	AudioBuffer::CopyFrom	AudioBuffer::copy_from_audio_bus_guess_layout
+media/base/audio_buffer.cc	601	AudioBuffer::CopyBitstreamFrom	AudioBuffer::copy_bitstream_from
+media/base/audio_buffer.cc	601	AudioBuffer::CreateBuffer	AudioBuffer::create_buffer
+media/base/audio_buffer.cc	601	AudioBuffer::CreateBitstreamBuffer	AudioBuffer::create_bitstream_buffer
+media/base/audio_buffer.cc	601	AudioBuffer::CreateEmptyBuffer	AudioBuffer::create_empty_buffer
+media/base/audio_buffer.cc	601	AudioBuffer::CreateFromExternalMemory	AudioBuffer::create_from_external_memory
+media/base/audio_buffer.cc	601	AudioBuffer::CreateEOSBuffer	AudioBuffer::create_eos_buffer
+media/base/audio_buffer.cc	601	AudioBuffer::WrapOrCopyToAudioBus	AudioBuffer::wrap_or_copy_to_audio_bus
+media/base/audio_buffer.cc	601	AudioBuffer::AdjustSampleRate	AudioBuffer::adjust_sample_rate
+media/base/audio_buffer.cc	601	AudioBuffer::ReadFrames	AudioBuffer::read_frames
+media/base/audio_buffer.cc	601	AudioBuffer::TrimStart	AudioBuffer::trim_start
+media/base/audio_buffer.cc	601	AudioBuffer::TrimEnd	AudioBuffer::trim_end
+media/base/audio_buffer.cc	601	AudioBuffer::TrimFrames	AudioBuffer::trim_frames
+media/base/audio_buffer.cc	601	AudioBuffer::TrimRange	AudioBuffer::trim_range
+media/base/audio_buffer.cc	601	AudioBuffer::IsBitstreamFormat	AudioBuffer::is_bitstream_format
+media/base/demuxer_stream.h	50	(file)	DemuxerStream trait, DemuxerStreamType and DemuxerStreamStatus, in demuxer_stream.rs
+media/base/demuxer_stream.h	50	DemuxerStream::Read	DemuxerStream::read
+media/base/demuxer_stream.h	50	DemuxerStream::audio_decoder_config	DemuxerStream::audio_decoder_config
+media/base/demuxer_stream.h	50	DemuxerStream::video_decoder_config	DemuxerStream::video_decoder_config
+media/base/demuxer_stream.h	50	DemuxerStream::type	DemuxerStream::stream_type
+media/base/demuxer_stream.h	50	DemuxerStream::SupportsConfigChanges	DemuxerStream::supports_config_changes
+media/base/demuxer_stream.cc	43	(file)	StreamLiveness name table and the trait defaults, in demuxer_stream.rs
+media/base/demuxer_stream.cc	43	GetStreamLivenessName	get_stream_liveness_name
+media/base/demuxer_stream.cc	43	DemuxerStream::GetTypeName	DemuxerStreamType::name
+media/base/demuxer_stream.cc	43	DemuxerStream::GetStatusName	DemuxerStreamStatus::name
+media/base/demuxer_stream.cc	43	DemuxerStream::liveness	DemuxerStream::liveness
+media/base/demuxer_stream.cc	43	DemuxerStream::ManagesTrackSwitchesInternally	DemuxerStream::manages_track_switches_internally
+media/base/demuxer_stream.cc	43	DemuxerStream::EnableBitstreamConverter	DemuxerStream::enable_bitstream_converter
+media/base/eme_constants.h	152	(file)	EME codec constants, EmeInitDataType, EmeConfig and the build flags, in eme_constants.rs
+media/base/eme_constants.h	152	GetMp4AudioCodecs	get_mp4_audio_codecs
+media/base/eme_constants.h	152	GetMp4VideoCodecs	get_mp4_video_codecs
+media/base/eme_constants.h	152	EmeConfig::SupportedRule	EmeConfig::supported_rule
+media/base/eme_constants.h	152	EmeConfig::UnsupportedRule	EmeConfig::unsupported_rule
+media/base/eme_constants.cc	29	(file)	init data type name table, in eme_constants.rs
+media/base/eme_constants.cc	29	EmeInitDataTypeToString	eme_init_data_type_to_string
+media/base/eme_constants.cc	29	StringToEmeInitDataType	string_to_eme_init_data_type
+media/base/video_aspect_ratio.h	37	(file)	VideoAspectRatio struct and AspectRatioType, in video_aspect_ratio.rs
+media/base/video_aspect_ratio.cc	61	(file)	constructors and conversions, in video_aspect_ratio.rs
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::VideoAspectRatio	VideoAspectRatio::new_typed
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::PAR	VideoAspectRatio::par
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::DAR	VideoAspectRatio::dar
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::VideoAspectRatio	VideoAspectRatio::from_natural_size
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::operator==	builtin PartialEq
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::IsValid	VideoAspectRatio::is_valid
+media/base/video_aspect_ratio.cc	61	VideoAspectRatio::GetNaturalSize	VideoAspectRatio::get_natural_size
+media/base/video_codecs.h	105	(file)	VideoCodec, VideoCodecProfile and CodecProfileLevel types, in video_codecs.rs
+media/base/video_codecs.cc	265	(file)	codec name tables, in video_codecs.rs
+media/base/video_codecs.cc	265	GetCodecName	get_codec_name
+media/base/video_codecs.cc	265	GetCodecNameForUMA	get_codec_name_for_uma
+media/base/video_codecs.cc	265	GetProfileName	get_profile_name
+media/base/video_codecs.cc	265	BuildH264MimeSuffix	build_h264_mime_suffix
+media/base/video_codecs.cc	265	VideoCodecProfileToVideoCodec	video_codec_profile_to_video_codec
+media/base/video_codecs.cc	265	operator<<	builtin Display
+media/base/color_plane_layout.h	20	(file)	ColorPlaneLayout struct, in color_plane_layout.rs
+media/base/color_plane_layout.cc	14	(file)	ColorPlaneLayout constructor and Display, in color_plane_layout.rs
+media/base/color_plane_layout.cc	14	ColorPlaneLayout::ColorPlaneLayout	ColorPlaneLayout::new
+media/base/color_plane_layout.cc	14	operator<<	builtin Display
+media/base/video_frame_layout.h	72	(file)	VideoFrameLayout struct, BUFFER_ADDRESS_ALIGNMENT and NO_MODIFIER, in video_frame_layout.rs; factories are in video_frame_layout.cc, not in this slice
+media/base/video_frame_layout.h	72	VideoFrameLayout::format	VideoFrameLayout::format
+media/base/video_frame_layout.h	72	VideoFrameLayout::coded_size	VideoFrameLayout::coded_size
+media/base/video_frame_layout.h	72	VideoFrameLayout::num_planes	VideoFrameLayout::num_planes
+media/base/video_frame_layout.h	72	VideoFrameLayout::planes	VideoFrameLayout::planes
+media/base/video_frame_layout.h	72	VideoFrameLayout::is_multi_planar	VideoFrameLayout::is_multi_planar
+media/base/video_frame_layout.h	72	VideoFrameLayout::buffer_addr_align	VideoFrameLayout::buffer_addr_align
+media/base/video_frame_layout.h	72	VideoFrameLayout::modifier	VideoFrameLayout::modifier
+media/base/capture_version.h	16	(file)	CaptureVersion struct, in capture_version.rs
+media/base/capture_version.cc	10	(file)	constructor and ToString, in capture_version.rs
+media/base/capture_version.cc	10	CaptureVersion::CaptureVersion	CaptureVersion::new
+media/base/capture_version.cc	10	CaptureVersion::ToString	CaptureVersion::fmt
+media/base/video_frame_metadata.h	89	(file)	CaptureMetadata, VideoFrameMetadata and EffectInfo structs, in video_frame_metadata.rs
+media/base/video_frame_metadata.cc	97	(file)	merge helpers, in video_frame_metadata.rs
+media/base/video_frame_metadata.cc	97	GetDefaultMetadata	VideoFrameMetadata::default
+media/base/video_frame_metadata.cc	97	CaptureMetadata::MergeMetadataFrom	CaptureMetadata::merge_metadata_from
+media/base/video_frame_metadata.cc	97	VideoFrameMetadata::MergeMetadataFrom	VideoFrameMetadata::merge_metadata_from
+media/base/video_frame_metadata.cc	97	VideoFrameMetadata::ClearTextureFrameMetadata	VideoFrameMetadata::clear_texture_frame_metadata
+media/base/encryption_pattern.h	29	(file)	EncryptionPattern struct and MAX_PATTERN_SIZE, in encryption_pattern.rs
+media/base/encryption_pattern.h	29	EncryptionPattern::crypt_byte_block	EncryptionPattern::crypt_byte_block
+media/base/encryption_pattern.h	29	EncryptionPattern::skip_byte_block	EncryptionPattern::skip_byte_block
+media/base/encryption_pattern.cc	30	(file)	constructors and Display, in encryption_pattern.rs
+media/base/encryption_pattern.cc	30	EncryptionPattern::Create	EncryptionPattern::create
+media/base/encryption_pattern.cc	30	operator<<	builtin Display
+media/base/encryption_pattern.cc	30	EncryptionPattern::EncryptionPattern	EncryptionPattern::create_with_features
+media/base/subsample_entry.h	25	(file)	SubsampleEntry struct, in subsample_entry.rs
+media/base/subsample_entry.h	25	SubsampleEntry::SubsampleEntry	builtin Default
+media/base/subsample_entry.h	25	SubsampleEntry::SubsampleEntry	SubsampleEntry::new
+media/base/subsample_entry.cc	41	(file)	verify and range functions, in subsample_entry.rs
+media/base/subsample_entry.cc	41	VerifySubsamplesMatchSize	verify_subsamples_match_size
+media/base/subsample_entry.cc	41	EncryptedRangesToSubsampleEntry	encrypted_ranges_to_subsample_entry

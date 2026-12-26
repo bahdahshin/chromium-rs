@@ -1,0 +1,21 @@
+# C++ file	lines	function	in Rust
+components/safe_browsing/core/browser/utils/url_loader_factory_params.h	7	(file)	declaration only; the mojom types come from chromium-mojom
+components/safe_browsing/core/browser/utils/url_loader_factory_params.cc	12	(file)	module url_loader_factory_params
+components/safe_browsing/core/browser/utils/url_loader_factory_params.cc	12	GetUrlLoaderFactoryParams	get_url_loader_factory_params
+components/safe_browsing/core/common/features.h	230	(file)	features and FeatureParams, as statics in features
+components/safe_browsing/core/common/features.cc	583	(file)	features and FeatureParams, as statics in features; iOS and Android ones not declared
+components/safe_browsing/core/common/features.cc	583	GetFeatureStatusList	features::get_feature_status_list
+components/safe_browsing/core/common/utils.h	47	(file)	declarations; BrowserPolicyConnector and Histograms and Primitives are used as traits or types
+components/safe_browsing/core/common/utils.cc	249	(file)	module utils; the anonymous constants are kAuthHeaderBearer and kUnsetHttpResponseCode
+components/safe_browsing/core/common/utils.cc	249	ShortURLForReporting	utils::short_url_for_reporting
+components/safe_browsing/core/common/utils.cc	249	GetProfileManagementStatus	utils::get_profile_management_status
+components/safe_browsing/core/common/utils.cc	249	SetDelayInPref	utils::set_delay_in_pref
+components/safe_browsing/core/common/utils.cc	249	GetDelayFromPref	utils::get_delay_from_pref
+components/safe_browsing/core/common/utils.cc	249	CanGetReputationOfUrl	utils::can_get_reputation_of_url
+components/safe_browsing/core/common/utils.cc	249	SetAccessToken	utils::set_access_token
+components/safe_browsing/core/common/utils.cc	249	RecordHttpResponseOrErrorCode	utils::record_http_response_or_error_code
+components/safe_browsing/core/common/utils.cc	249	ErrorIsRetriable	utils::error_is_retriable
+components/safe_browsing/core/common/utils.cc	249	GetExtraMetricsSuffix	utils::get_extra_metrics_suffix
+components/safe_browsing/core/common/utils.cc	249	GetExtraExtraMetricsSuffixes	utils::get_extra_extra_metrics_suffixes
+components/safe_browsing/core/common/utils.cc	249	GetThreatTypeStringForInterstitial	utils::get_threat_type_string_for_interstitial
+components/safe_browsing/core/common/utils.cc	249	GetClientSideDetectionTypeTier	utils::get_client_side_detection_type_tier

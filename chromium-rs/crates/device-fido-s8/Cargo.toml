@@ -1,0 +1,28 @@
+[package]
+name = "device-fido-s8"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/fido/bio"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-content-settings-s1 = { path = "../components-content-settings-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s3 = { path = "../device-fido-s3" }
+device-fido-s4 = { path = "../device-fido-s4" }
+device-fido-s5 = { path = "../device-fido-s5" }
+device-fido-s6 = { path = "../device-fido-s6" }
+device-fido-s7 = { path = "../device-fido-s7" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

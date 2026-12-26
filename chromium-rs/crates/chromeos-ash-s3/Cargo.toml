@@ -1,0 +1,18 @@
+[package]
+name = "chromeos-ash-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/growth"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromium-base = { path = "../chromium-base" }
+crypto-s1 = { path = "../crypto-s1" }
+url-s2 = { path = "../url-s2" }

@@ -1,0 +1,35 @@
+[package]
+name = "media-gpu-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/gpu"
+
+[lints]
+workspace = true
+
+[dependencies]
+media-base-s5 = { path = "../media-base-s5" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+h264-parser = { path = "../h264-parser" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s8 = { path = "../media-base-s8" }
+media-gpu-s1 = { path = "../media-gpu-s1" }
+media-gpu-s3 = { path = "../media-gpu-s3" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+media-parsers-s2 = { path = "../media-parsers-s2" }
+net-url-request-s2 = { path = "../net-url-request-s2" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+vp9-parser = { path = "../vp9-parser" }
+
+[dev-dependencies]
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s6 = { path = "../media-base-s6" }
+media-base-s7 = { path = "../media-base-s7" }

@@ -1,0 +1,147 @@
+# C++ file	lines	function	in Rust
+remoting/host/action_executor.h	19	(file)	trait ActionExecutor
+remoting/host/action_executor.h	19	ActionExecutor::ExecuteAction	ActionExecutor::execute_action
+remoting/host/action_executor.cc	8	(file)	impl dyn ActionExecutor
+remoting/host/action_executor.cc	8	ActionExecutor::Create	ActionExecutor::create
+remoting/host/active_display_monitor.h	20	(file)	trait ActiveDisplayMonitor
+remoting/host/active_display_monitor.cc	12	(file)	type Callback
+remoting/host/active_display_monitor.cc	12	ActiveDisplayMonitor::Create	ActiveDisplayMonitor::create
+remoting/host/base/desktop_environment_options.h	64	(file)	enum AudioPlaybackMode, struct DesktopEnvironmentOptions
+remoting/host/base/desktop_environment_options.cc	170	(file)	impl Default and accessors
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::CreateDefault	DesktopEnvironmentOptions::create_default
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::DesktopEnvironmentOptions	DesktopEnvironmentOptions::default
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::Initialize	DesktopEnvironmentOptions::initialize
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::desktop_capture_options	DesktopEnvironmentOptions::desktop_capture_options
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::desktop_capture_options	DesktopEnvironmentOptions::desktop_capture_options_mut
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_curtaining	DesktopEnvironmentOptions::enable_curtaining
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_curtaining	DesktopEnvironmentOptions::set_enable_curtaining
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_privacy_overlay	DesktopEnvironmentOptions::enable_privacy_overlay
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_privacy_overlay	DesktopEnvironmentOptions::set_enable_privacy_overlay
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_user_interface	DesktopEnvironmentOptions::enable_user_interface
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_user_interface	DesktopEnvironmentOptions::set_enable_user_interface
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_notifications	DesktopEnvironmentOptions::enable_notifications
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_notifications	DesktopEnvironmentOptions::set_enable_notifications
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::terminate_upon_input	DesktopEnvironmentOptions::terminate_upon_input
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_terminate_upon_input	DesktopEnvironmentOptions::set_terminate_upon_input
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_remote_webauthn	DesktopEnvironmentOptions::enable_remote_webauthn
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_remote_webauthn	DesktopEnvironmentOptions::set_enable_remote_webauthn
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::enable_security_key	DesktopEnvironmentOptions::enable_security_key
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_enable_security_key	DesktopEnvironmentOptions::set_enable_security_key
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::maximum_session_duration	DesktopEnvironmentOptions::maximum_session_duration
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_maximum_session_duration	DesktopEnvironmentOptions::set_maximum_session_duration
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::capture_video_on_dedicated_thread	DesktopEnvironmentOptions::capture_video_on_dedicated_thread
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_capture_video_on_dedicated_thread	DesktopEnvironmentOptions::set_capture_video_on_dedicated_thread
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::audio_playback_mode	DesktopEnvironmentOptions::audio_playback_mode
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::set_audio_playback_mode	DesktopEnvironmentOptions::set_audio_playback_mode
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::ApplySessionOptions	DesktopEnvironmentOptions::apply_session_options
+remoting/host/base/desktop_environment_options.cc	170	DesktopEnvironmentOptions::ApplySessionPolicies	DesktopEnvironmentOptions::apply_session_policies
+remoting/host/audio_capturer.h	16	(file)	missing IsSupported and Create are defined on each platform, outside this slice; the trait is ported
+remoting/host/audio_capturer.h	16	AudioCapturer::~AudioCapturer	builtin drop
+remoting/host/audio_capturer.cc	17	(file)	impl dyn AudioCapturer
+remoting/host/audio_capturer.cc	17	AudioCapturer::IsValidSampleRate	AudioCapturer::is_valid_sample_rate
+remoting/host/audio_capturer.cc	17	AudioCapturer::SetAudioPlaybackMode	AudioCapturer::set_audio_playback_mode
+remoting/host/base/host_exit_codes.h	27	(file)	enum HostExitCodes
+remoting/host/base/host_exit_codes.cc	28	(file)	HOST_EXIT_CODE_STRINGS table
+remoting/host/base/host_exit_codes.cc	28	ExitCodeToString	exit_code_to_string
+remoting/host/base/host_exit_codes.cc	28	ExitCodeToStringUnchecked	exit_code_to_string_unchecked
+remoting/host/base/screen_controls.h	19	(file)	trait ScreenControls
+remoting/host/base/screen_controls.h	19	ScreenControls::SetScreenResolution	ScreenControls::set_screen_resolution
+remoting/host/base/screen_controls.h	19	ScreenControls::SetVideoLayout	ScreenControls::set_video_layout
+remoting/host/base/screen_resolution.h	24	(file)	struct ScreenResolution
+remoting/host/base/screen_resolution.h	24	ScreenResolution::dimensions	ScreenResolution::dimensions
+remoting/host/base/screen_resolution.h	24	ScreenResolution::dpi	ScreenResolution::dpi
+remoting/host/base/screen_resolution.cc	41	(file)	impl Display and tests
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::ScreenResolution	builtin derive Default
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::ScreenResolution	ScreenResolution::new
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::ScaleDimensionsToDpi	ScreenResolution::scale_dimensions_to_dpi
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::IsEmpty	ScreenResolution::is_empty
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::Equals	ScreenResolution::equals
+remoting/host/base/screen_resolution.cc	41	ScreenResolution::operator==	builtin derive PartialEq
+remoting/host/base/screen_resolution.cc	41	operator<<	ScreenResolution::fmt
+remoting/host/base/switches.h	53	(file)	constants: Linux and ChromeOS names
+remoting/host/base/switches.cc	54	(file)	constants: Linux and ChromeOS names
+remoting/host/client_session_events.h	21	(file)	trait ClientSessionEvents
+remoting/host/client_session_events.h	21	ClientSessionEvents::OnDesktopAttached	ClientSessionEvents::on_desktop_attached
+remoting/host/client_session_events.h	21	ClientSessionEvents::OnDesktopDetached	ClientSessionEvents::on_desktop_detached
+remoting/host/client_session_events.h	21	ClientSessionEvents::OnSecurityKeyConnection	ClientSessionEvents::on_security_key_connection
+remoting/host/client_session_events.h	21	ClientSessionEvents::OnSessionServicesClientConnected	ClientSessionEvents::on_session_services_client_connected
+remoting/host/config_watcher.h	21	(file)	traits ConfigWatcher and ConfigWatcherDelegate
+remoting/host/config_watcher.h	21	ConfigWatcher::Delegate::~Delegate	builtin drop
+remoting/host/config_watcher.h	21	ConfigWatcher::Delegate::OnConfigUpdated	ConfigWatcherDelegate::on_config_updated
+remoting/host/config_watcher.h	21	ConfigWatcher::Delegate::OnConfigWatcherError	ConfigWatcherDelegate::on_config_watcher_error
+remoting/host/config_watcher.h	21	ConfigWatcher::Watch	ConfigWatcher::watch
+remoting/host/config_watcher.h	21	ConfigWatcher::ConfigWatcher	builtin no state to construct
+remoting/host/config_watcher.h	21	ConfigWatcher::~ConfigWatcher	builtin drop
+remoting/host/crash_process.h	13	(file)	functions
+remoting/host/crash_process.cc	21	(file)	functions
+remoting/host/crash_process.cc	21	CrashProcess	crash_process_location
+remoting/host/crash_process.cc	21	CrashProcess	crash_process
+remoting/host/desktop_display_info.h	74	(file)	structs DisplayGeometry, DesktopDisplayInfo, enum PixelType
+remoting/host/desktop_display_info.h	74	DesktopDisplayInfo::displays	DesktopDisplayInfo::displays
+remoting/host/desktop_display_info.h	74	DesktopDisplayInfo::set_pixel_type	DesktopDisplayInfo::set_pixel_type
+remoting/host/desktop_display_info.h	74	DesktopDisplayInfo::pixel_type	DesktopDisplayInfo::pixel_type
+remoting/host/desktop_display_info.cc	227	(file)	impl and tests
+remoting/host/desktop_display_info.cc	227	DisplayGeometry::DisplayGeometry	DisplayGeometry::new
+remoting/host/desktop_display_info.cc	227	DisplayGeometry::Contains	DisplayGeometry::contains
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::operator==	DesktopDisplayInfo::eq
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::operator!=	builtin ne
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::CalcSizeDips	DesktopDisplayInfo::calc_size_dips
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::Reset	DesktopDisplayInfo::reset
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::NumDisplays	DesktopDisplayInfo::num_displays
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::GetDisplayInfo	DesktopDisplayInfo::get_display_info
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::CalcDisplayOffset	DesktopDisplayInfo::calc_display_offset
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::AddDisplay	DesktopDisplayInfo::add_display
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::AddDisplayFrom	DesktopDisplayInfo::add_display_from
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::ToFractionalCoordinate	DesktopDisplayInfo::to_fractional_coordinate
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::GetVideoLayoutProto	DesktopDisplayInfo::get_video_layout_proto
+remoting/host/desktop_display_info.cc	227	DesktopDisplayInfo::CopyFromVideoLayoutProto	DesktopDisplayInfo::copy_from_video_layout_proto
+remoting/host/desktop_display_info.cc	227	operator<<	DisplayGeometry::fmt
+remoting/host/desktop_display_info_monitor.h	17	(file)	trait DesktopDisplayInfoMonitor
+remoting/host/desktop_display_info_monitor.h	17	DesktopDisplayInfoMonitor::Start	DesktopDisplayInfoMonitor::start
+remoting/host/desktop_display_info_monitor.h	17	DesktopDisplayInfoMonitor::IsStarted	DesktopDisplayInfoMonitor::is_started
+remoting/host/desktop_display_info_monitor.h	17	DesktopDisplayInfoMonitor::GetLatestDisplayInfo	DesktopDisplayInfoMonitor::get_latest_display_info
+remoting/host/desktop_display_info_monitor.h	17	DesktopDisplayInfoMonitor::AddCallback	DesktopDisplayInfoMonitor::add_callback
+remoting/host/desktop_environment.h	73	(file)	traits DesktopEnvironment and DesktopEnvironmentFactory
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateActionExecutor	DesktopEnvironment::create_action_executor
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateAudioCapturer	DesktopEnvironment::create_audio_capturer
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateInputInjector	DesktopEnvironment::create_input_injector
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateScreenControls	DesktopEnvironment::create_screen_controls
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateVideoCapturer	DesktopEnvironment::create_video_capturer
+remoting/host/desktop_environment.h	73	DesktopEnvironment::GetDisplayInfoMonitor	DesktopEnvironment::get_display_info_monitor
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateMouseCursorMonitor	DesktopEnvironment::create_mouse_cursor_monitor
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateKeyboardLayoutMonitor	DesktopEnvironment::create_keyboard_layout_monitor
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateActiveDisplayMonitor	DesktopEnvironment::create_active_display_monitor
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateFileOperations	DesktopEnvironment::create_file_operations
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateUrlForwarderConfigurator	DesktopEnvironment::create_url_forwarder_configurator
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateAgentIntegrationConfigurator	DesktopEnvironment::create_agent_integration_configurator
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateRemoteWebAuthnStateChangeNotifier	DesktopEnvironment::create_remote_webauthn_state_change_notifier
+remoting/host/desktop_environment.h	73	DesktopEnvironment::CreateAudioInjector	DesktopEnvironment::create_audio_injector
+remoting/host/desktop_environment.h	73	DesktopEnvironment::GetCapabilities	DesktopEnvironment::get_capabilities
+remoting/host/desktop_environment.h	73	DesktopEnvironment::SetCapabilities	DesktopEnvironment::set_capabilities
+remoting/host/desktop_environment.h	73	DesktopEnvironmentFactory::Create	DesktopEnvironmentFactory::create
+remoting/host/desktop_environment.h	73	DesktopEnvironmentFactory::SupportsAudioCapture	DesktopEnvironmentFactory::supports_audio_capture
+remoting/host/host_config.h	37	(file)	constants
+remoting/host/host_config.cc	66	(file)	functions
+remoting/host/host_config.cc	66	HostConfigFromJson	host_config_from_json
+remoting/host/host_config.cc	66	HostConfigToJson	host_config_to_json
+remoting/host/host_config.cc	66	HostConfigFromJsonFile	host_config_from_json_file
+remoting/host/host_config.cc	66	HostConfigToJsonFile	host_config_to_json_file
+remoting/host/host_config.cc	66	IsCorpHostConfig	is_corp_host_config
+remoting/host/host_event_logger.h	21	(file)	missing Create is defined outside this slice and needs HostStatusMonitor, which is not ported; the trait is ported
+remoting/host/host_event_logger.h	21	HostEventLogger::~HostEventLogger	builtin drop
+remoting/host/host_event_logger.h	21	HostEventLogger::HostEventLogger	builtin no state to construct
+remoting/host/input_injector_metadata.h	13	(file)	struct InputInjectorMetadata
+remoting/host/input_injector.h	24	(file)	missing Create and SupportsTouchEvents are defined on each platform, outside this slice; the trait is ported
+remoting/host/input_injector.h	24	InputInjector::Start	InputInjector::start
+remoting/host/input_injector.h	24	InputInjector::SetMetadata	InputInjector::set_metadata
+remoting/host/remote_open_url/url_forwarder_configurator.h	22	(file)	missing Create is defined for Linux outside this slice; the callback types and trait are ported
+remoting/host/remote_open_url/url_forwarder_configurator.h	22	UrlForwarderConfigurator::IsUrlForwarderSetUp	UrlForwarderConfigurator::is_url_forwarder_set_up
+remoting/host/remote_open_url/url_forwarder_configurator.h	22	UrlForwarderConfigurator::SetUpUrlForwarder	UrlForwarderConfigurator::set_up_url_forwarder
+remoting/host/remote_open_url/url_forwarder_configurator.cc	13	(file)	functions
+remoting/host/remote_open_url/url_forwarder_configurator.cc	13	UrlForwarderConfigurator::Create	UrlForwarderConfigurator::create_unsupported_platform (the branch for systems that are not Linux or Windows)
+remoting/host/usage_stats_consent.h	8	(file)	functions
+remoting/host/usage_stats_consent.h	8	GetUsageStatsConsent	get_usage_stats_consent
+remoting/host/usage_stats_consent.h	8	IsUsageStatsAllowed	is_usage_stats_allowed
+remoting/host/usage_stats_consent.h	8	SetUsageStatsConsent	set_usage_stats_consent
+remoting/host/webauthn/remote_webauthn_state_change_notifier.h	12	(file)	trait RemoteWebAuthnStateChangeNotifier
+remoting/host/webauthn/remote_webauthn_state_change_notifier.h	12	RemoteWebAuthnStateChangeNotifier::NotifyStateChange	RemoteWebAuthnStateChangeNotifier::notify_state_change

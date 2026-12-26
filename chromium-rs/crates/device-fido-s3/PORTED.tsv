@@ -1,0 +1,90 @@
+# C++ file	lines	function	in Rust
+device/fido/enclave/enclave_websocket_client.h	90	(file)	types SocketStatus, OnResponseCallback, State and WebSocketRequest; interface EnclaveWebSocketTransport (Mojo bindings)
+device/fido/enclave/enclave_websocket_client.cc	281	(file)	constants ENCLAVE_SEND_COOKIES_SWITCH, ENCLAVE_WEB_SOCKET_PROTOCOL, MAX_INCOMING_MESSAGE_SIZE; kTrafficAnnotation not ported (metadata only)
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::EnclaveWebSocketClient	EnclaveWebSocketClient::new
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::Write	EnclaveWebSocketClient::write
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::Connect	EnclaveWebSocketClient::connect
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::InternalWrite	EnclaveWebSocketClient::internal_write
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnOpeningHandshakeStarted	EnclaveWebSocketClient::on_opening_handshake_started
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnFailure	EnclaveWebSocketClient::on_failure
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnConnectionEstablished	EnclaveWebSocketClient::on_connection_established
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnDataFrame	EnclaveWebSocketClient::on_data_frame
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnDropChannel	EnclaveWebSocketClient::on_drop_channel
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnClosingHandshake	EnclaveWebSocketClient::on_closing_handshake
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::ReadFromDataPipe	EnclaveWebSocketClient::read_from_data_pipe
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::ProcessCompletedResponse	EnclaveWebSocketClient::process_completed_response
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::ClosePipe	EnclaveWebSocketClient::close_pipe
+device/fido/enclave/enclave_websocket_client.cc	281	EnclaveWebSocketClient::OnMojoPipeDisconnect	EnclaveWebSocketClient::on_mojo_pipe_disconnect
+device/fido/hid/fido_hid_packet.h	66	(file)	types FidoHidPacket (enum of the two packet types, replacing the abstract base), FidoHidInitPacket, FidoHidContinuationPacket
+device/fido/hid/fido_hid_packet.h	66	FidoHidPacket::GetSerializedData	FidoHidPacket::get_serialized_data
+device/fido/hid/fido_hid_packet.h	66	FidoHidPacket::GetPacketPayload	FidoHidPacket::get_packet_payload
+device/fido/hid/fido_hid_packet.h	66	FidoHidPacket::channel_id	FidoHidPacket::channel_id
+device/fido/hid/fido_hid_packet.h	66	FidoHidInitPacket::command	FidoHidInitPacket::command
+device/fido/hid/fido_hid_packet.h	66	FidoHidInitPacket::payload_length	FidoHidInitPacket::payload_length
+device/fido/hid/fido_hid_packet.h	66	FidoHidContinuationPacket::sequence	FidoHidContinuationPacket::sequence
+device/fido/hid/fido_hid_packet.cc	95	(file)	constants and includes only; no code outside functions
+device/fido/hid/fido_hid_packet.cc	95	FidoHidPacket::FidoHidPacket	builtin enum variants; the base class has no constructor in Rust
+device/fido/hid/fido_hid_packet.cc	95	FidoHidInitPacket::CreateFromSerializedData	FidoHidInitPacket::create_from_serialized_data
+device/fido/hid/fido_hid_packet.cc	95	FidoHidInitPacket::FidoHidInitPacket	FidoHidInitPacket::new
+device/fido/hid/fido_hid_packet.cc	95	FidoHidInitPacket::GetSerializedData	FidoHidInitPacket::get_serialized_data
+device/fido/hid/fido_hid_packet.cc	95	FidoHidContinuationPacket::CreateFromSerializedData	FidoHidContinuationPacket::create_from_serialized_data
+device/fido/hid/fido_hid_packet.cc	95	FidoHidContinuationPacket::FidoHidContinuationPacket	FidoHidContinuationPacket::new
+device/fido/hid/fido_hid_packet.cc	95	FidoHidContinuationPacket::GetSerializedData	FidoHidContinuationPacket::get_serialized_data
+device/fido/hid/fido_hid_message.h	52	(file)	type FidoHidMessage
+device/fido/hid/fido_hid_message.h	52	FidoHidMessage::channel_id	FidoHidMessage::channel_id
+device/fido/hid/fido_hid_message.h	52	FidoHidMessage::cmd	FidoHidMessage::cmd
+device/fido/hid/fido_hid_message.h	52	FidoHidMessage::GetPacketsForTesting	FidoHidMessage::get_packets_for_testing
+device/fido/hid/fido_hid_message.cc	136	(file)	no constants or code outside functions
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::Create	FidoHidMessage::create
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::CreateFromSerializedData	FidoHidMessage::create_from_serialized_data
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::MessageComplete	FidoHidMessage::message_complete
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::GetMessagePayload	FidoHidMessage::get_message_payload
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::PopNextPacket	FidoHidMessage::pop_next_packet
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::AddContinuationPacket	FidoHidMessage::add_continuation_packet
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::NumPackets	FidoHidMessage::num_packets
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::FidoHidMessage	FidoHidMessage::from_data
+device/fido/hid/fido_hid_message.cc	136	FidoHidMessage::FidoHidMessage	FidoHidMessage::from_init_packet
+device/fido/pin.h	229	(file)	enums PinEntryReason, PinEntryError, Permissions; constants PIN_UV_AUTH_TOKEN_SAFETY_PADDING, MIN_BYTES, MAX_BYTES; types PinRetriesRequest, UvRetriesRequest, RetriesResponse, KeyAgreementRequest, KeyAgreementResponse, SetRequest, EmptyResponse, ChangeRequest, ResetRequest, TokenRequest, PinTokenRequest, PinTokenWithPermissionsRequest, UvTokenRequest, HmacSecretRequest, TokenResponse; trait PinEnvironment
+device/fido/pin.h	229	TokenResponse::protocol	TokenResponse::protocol
+device/fido/pin.h	229	TokenResponse::token_for_testing	TokenResponse::token_for_testing
+device/fido/pin.cc	458	(file)	constants kMinBytes and kMaxBytes (MIN_BYTES, MAX_BYTES); traits PinEnvironment and AsCtapRequestValuePair (the overloads of AsCTAPRequestValuePair)
+device/fido/pin.cc	458	PermissionsToByte	permissions_to_byte
+device/fido/pin.cc	458	HasAtLeastFourCodepoints	has_at_least_four_codepoints
+device/fido/pin.cc	458	ValidatePIN	validate_pin
+device/fido/pin.cc	458	ValidatePIN	validate_pin_utf16
+device/fido/pin.cc	458	EncodePINCommand	encode_pin_command
+device/fido/pin.cc	458	RetriesResponse::ParsePinRetries	RetriesResponse::parse_pin_retries
+device/fido/pin.cc	458	RetriesResponse::ParseUvRetries	RetriesResponse::parse_uv_retries
+device/fido/pin.cc	458	RetriesResponse::Parse	RetriesResponse::parse
+device/fido/pin.cc	458	KeyAgreementResponse::KeyAgreementResponse	KeyAgreementResponse::new
+device/fido/pin.cc	458	KeyAgreementResponse::Parse	KeyAgreementResponse::parse
+device/fido/pin.cc	458	KeyAgreementResponse::ParseFromCOSE	KeyAgreementResponse::parse_from_cose
+device/fido/pin.cc	458	KeyAgreementResponse::X962	KeyAgreementResponse::x962
+device/fido/pin.cc	458	SetRequest::SetRequest	SetRequest::new
+device/fido/pin.cc	458	EncodeCOSEPublicKey	encode_cose_public_key
+device/fido/pin.cc	458	ChangeRequest::ChangeRequest	ChangeRequest::new
+device/fido/pin.cc	458	EmptyResponse::Parse	EmptyResponse::parse
+device/fido/pin.cc	458	TokenResponse::TokenResponse	builtin struct literal, built in TokenResponse::parse
+device/fido/pin.cc	458	TokenResponse::Parse	TokenResponse::parse
+device/fido/pin.cc	458	TokenResponse::PinAuth	TokenResponse::pin_auth
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	TokenRequest::TokenRequest	TokenRequest::new
+device/fido/pin.cc	458	TokenRequest::shared_key	TokenRequest::shared_key
+device/fido/pin.cc	458	PinTokenRequest::PinTokenRequest	PinTokenRequest::new
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	PinTokenWithPermissionsRequest::PinTokenWithPermissionsRequest	PinTokenWithPermissionsRequest::new
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	UvTokenRequest::UvTokenRequest	UvTokenRequest::new
+device/fido/pin.cc	458	AsCTAPRequestValuePair	AsCtapRequestValuePair::as_ctap_request_value_pair
+device/fido/pin.cc	458	ConcatSalts	concat_salts
+device/fido/pin.cc	458	HMACSecretRequest::HMACSecretRequest	HmacSecretRequest::new
+device/fido/pin.cc	458	HMACSecretRequest::Decrypt	HmacSecretRequest::decrypt
+device/bluetooth/dbus/bluetooth_metrics_helper.h	19	(file)	constants LATENCY_METRIC, RESULT_METRIC and the method names; dbus::DBusResult and GetResult are in dbus_result.rs
+device/bluetooth/dbus/bluetooth_metrics_helper.cc	23	(file)	no constants or code outside functions
+device/bluetooth/dbus/bluetooth_metrics_helper.cc	23	RecordSuccess	record_success
+device/bluetooth/dbus/bluetooth_metrics_helper.cc	23	RecordFailure	record_failure

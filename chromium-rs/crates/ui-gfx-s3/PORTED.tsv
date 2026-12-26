@@ -1,0 +1,287 @@
+# C++ file	lines	function	in Rust
+ui/gfx/ca_layer_params.h	29	(file)	file: its items are listed below and ported
+ui/gfx/ca_layer_params.cc	33	(file)	file: its items are listed below and ported
+ui/gfx/ca_layer_params.cc	33	CALayerParams::CloneWithoutFence	clone_without_fence
+ui/gfx/ca_layer_params.cc	33	CALayerParams::operator==	builtin PartialEq
+ui/gfx/ca_layer_params.cc	33	CALayerParams::IsEmpty	is_empty
+ui/gfx/swap_result.h	44	(file)	file: its items are listed below and ported
+ui/gfx/swap_result.h	44	SwapTimings::is_null	is_null
+ui/gfx/swap_result.cc	16	(file)	file: its items are listed below and ported
+ui/gfx/swap_result.cc	16	SwapCompletionResult::SwapCompletionResult	builtin Default
+ui/gfx/swap_result.cc	16	SwapCompletionResult::SwapCompletionResult	new
+ui/gfx/swap_result.cc	16	SwapCompletionResult::SwapCompletionResult	with_release_fence
+ui/gfx/color_space.h	255	(file)	file: its items are listed below and ported
+ui/gfx/color_space.h	255	ColorSpace::ColorSpace	builtin Default
+ui/gfx/color_space.h	255	ColorSpace::ColorSpace	from_ids
+ui/gfx/color_space.h	255	ColorSpace::ColorSpace	new
+ui/gfx/color_space.h	255	ColorSpace::CreateSRGB	create_srgb
+ui/gfx/color_space.h	255	ColorSpace::CreateDisplayP3D65	create_display_p3_d65
+ui/gfx/color_space.h	255	ColorSpace::CreateXYZD50	create_xyz_d50
+ui/gfx/color_space.h	255	ColorSpace::CreateExtendedSRGB	create_extended_srgb
+ui/gfx/color_space.h	255	ColorSpace::CreateSRGBLinear	create_srgb_linear
+ui/gfx/color_space.h	255	ColorSpace::CreateSCRGBLinear80Nits	create_scrgb_linear80_nits
+ui/gfx/color_space.h	255	ColorSpace::CreateHDR10	create_hdr10
+ui/gfx/color_space.h	255	ColorSpace::CreateHLG	create_hlg
+ui/gfx/color_space.h	255	ColorSpace::CreateJpeg	create_jpeg
+ui/gfx/color_space.h	255	ColorSpace::CreateREC601	create_rec601
+ui/gfx/color_space.h	255	ColorSpace::CreateREC709	create_rec709
+ui/gfx/color_space.h	255	ColorSpace::ToSkYUVColorSpace	to_sk_yuv_color_space_default
+ui/gfx/color_space.cc	1116	(file)	file: its items are listed below and ported
+ui/gfx/color_space.cc	1116	MatricesEqualWithinTolerance	matrices_equal_within_tolerance
+ui/gfx/color_space.cc	1116	CopyMatrixToArray	copy_matrix_to_array
+ui/gfx/color_space.cc	1116	CopyArrayToMatrix	copy_array_to_matrix
+ui/gfx/color_space.cc	1116	TransferFunctionsEqualWithinTolerance	transfer_functions_equal_within_tolerance
+ui/gfx/color_space.cc	1116	PrimaryIdContainsSRGB	primary_id_contains_srgb
+ui/gfx/color_space.cc	1116	GetSDRWhiteLevelFromPQSkTransferFunction	get_sdr_white_level_from_pq_sk_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_ids
+ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_primaries_and_transfer
+ui/gfx/color_space.cc	1116	ColorSpace::ColorSpace	from_sk_color_space
+ui/gfx/color_space.cc	1116	ColorSpace::IsValid	is_valid
+ui/gfx/color_space.cc	1116	ColorSpace::CreateExtendedSRGB10Bit	create_extended_srgb10_bit
+ui/gfx/color_space.cc	1116	ColorSpace::CreateCustom	create_custom
+ui/gfx/color_space.cc	1116	ColorSpace::CreateCustom	create_custom_with_transfer
+ui/gfx/color_space.cc	1116	ColorSpace::SetCustomPrimaries	set_custom_primaries
+ui/gfx/color_space.cc	1116	ColorSpace::SetCustomTransferFunction	set_custom_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::TransferParamCount	transfer_param_count
+ui/gfx/color_space.cc	1116	ColorSpace::operator==	builtin PartialEq
+ui/gfx/color_space.cc	1116	ColorSpace::IsWide	is_wide
+ui/gfx/color_space.cc	1116	ColorSpace::IsHDR	is_hdr
+ui/gfx/color_space.cc	1116	ColorSpace::IsToneMappedByDefault	is_tone_mapped_by_default
+ui/gfx/color_space.cc	1116	ColorSpace::IsAffectedBySDRWhiteLevel	is_affected_by_sdr_white_level
+ui/gfx/color_space.cc	1116	ColorSpace::FullRangeEncodedValues	full_range_encoded_values
+ui/gfx/color_space.cc	1116	ColorSpace::operator<	less_than
+ui/gfx/color_space.cc	1116	ColorSpace::GetHash	get_hash
+ui/gfx/color_space.cc	1116	ColorSpace::ToString	to_string_with
+ui/gfx/color_space.cc	1116	ColorSpace::GetAsFullRangeRGB	get_as_full_range_rgb
+ui/gfx/color_space.cc	1116	ColorSpace::GetWithCompatSRGB	get_with_compat_srgb
+ui/gfx/color_space.cc	1116	ColorSpace::GetContentColorUsage	get_content_color_usage
+ui/gfx/color_space.cc	1116	ColorSpace::GetAsRGB	get_as_rgb
+ui/gfx/color_space.cc	1116	ColorSpace::GetScaledColorSpace	get_scaled_color_space
+ui/gfx/color_space.cc	1116	ColorSpace::IsSuitableForBlending	is_suitable_for_blending
+ui/gfx/color_space.cc	1116	ColorSpace::GetWithMatrixAndRange	get_with_matrix_and_range
+ui/gfx/color_space.cc	1116	ColorSpace::GetAsHDR	get_as_hdr
+ui/gfx/color_space.cc	1116	ColorSpace::GetWithTransferFunction	get_with_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::GetWithTransferFunction	get_with_custom_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::GetWithSdrWhiteLevel	get_with_sdr_white_level
+ui/gfx/color_space.cc	1116	ColorSpace::ToSkColorSpace	to_sk_color_space
+ui/gfx/color_space.cc	1116	ColorSpace::AsGLColorSpace	as_gl_color_space
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryID	get_primary_id
+ui/gfx/color_space.cc	1116	ColorSpace::GetTransferID	get_transfer_id
+ui/gfx/color_space.cc	1116	ColorSpace::GetMatrixID	get_matrix_id
+ui/gfx/color_space.cc	1116	ColorSpace::GetRangeID	get_range_id
+ui/gfx/color_space.cc	1116	ColorSpace::HasExtendedSkTransferFn	has_extended_sk_transfer_fn
+ui/gfx/color_space.cc	1116	ColorSpace::IsTransferFunctionEqualTo	is_transfer_function_equal_to
+ui/gfx/color_space.cc	1116	ColorSpace::Contains	contains
+ui/gfx/color_space.cc	1116	ColorSpace::GetColorSpacePrimaries	get_color_space_primaries
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaries	get_primaries
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	primary_matrix_of
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	get_primary_matrix
+ui/gfx/color_space.cc	1116	ColorSpace::GetPrimaryMatrix	get_primary_matrix_m44
+ui/gfx/color_space.cc	1116	ColorSpace::GetTransferFunction	static_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::GetTransferFunction	get_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::GetInverseTransferFunction	get_inverse_transfer_function
+ui/gfx/color_space.cc	1116	ColorSpace::GetTransferMatrix	get_transfer_matrix
+ui/gfx/color_space.cc	1116	ColorSpace::GetRangeAdjustMatrix	get_range_adjust_matrix
+ui/gfx/color_space.cc	1116	ColorSpace::ToSkYUVColorSpace	to_sk_yuv_color_space
+ui/gfx/color_space.cc	1116	operator<<	to_string_with
+ui/gfx/display_color_spaces.h	124	(file)	file: its items are listed below and ported
+ui/gfx/display_color_spaces.h	124	ContentColorVolume::GetContentColorUsage	get_content_color_usage
+ui/gfx/display_color_spaces.h	124	ContentColorVolume::UnionWith	union_with
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::SetSDRMaxLuminanceNits	set_sdr_max_luminance_nits
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::GetSDRMaxLuminanceNits	get_sdr_max_luminance_nits
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::SetHDRMaxLuminanceRelative	set_hdr_max_luminance_relative
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::GetHDRMaxLuminanceRelative	get_hdr_max_luminance_relative
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::set_srgb_is_gamma22	set_srgb_is_gamma22
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::srgb_is_gamma22	srgb_is_gamma22
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::GetPrimaries	get_primaries
+ui/gfx/display_color_spaces.h	124	DisplayColorSpaces::SetPrimaries	set_primaries
+ui/gfx/display_color_spaces.h	124	DisplayColorSpacesRef::color_spaces	color_spaces
+ui/gfx/geometry/rounded_corners_f.h	70	(file)	file: its items are listed below and ported
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::Compare	compare
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::RoundedCornersF	builtin Default
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::RoundedCornersF	new
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::RoundedCornersF	from_corners
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::upper_left	upper_left
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::upper_right	upper_right
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::lower_right	lower_right
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::lower_left	lower_left
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::set_upper_left	set_upper_left
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::set_upper_right	set_upper_right
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::set_lower_right	set_lower_right
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::set_lower_left	set_lower_left
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::Set	set
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::IsEmpty	is_empty
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::Scale	scale
+ui/gfx/geometry/rounded_corners_f.h	70	RoundedCornersF::clamp	clamp
+ui/gfx/geometry/rounded_corners_f.h	70	ScaleRoundedCorners	scale_rounded_corners
+ui/gfx/geometry/rounded_corners_f.cc	8	(file)	file: its items are listed below and ported
+ui/gfx/geometry/rounded_corners_f.cc	8	RoundedCornersF::ToString	fmt
+ui/gfx/geometry/clamp_float_geometry.h	23	(file)	file: its items are listed below and ported
+ui/gfx/geometry/clamp_float_geometry.h	23	FloatGeometrySaturationHandler::NaN	nan
+ui/gfx/geometry/clamp_float_geometry.h	23	FloatGeometrySaturationHandler::Overflow	overflow
+ui/gfx/geometry/clamp_float_geometry.h	23	FloatGeometrySaturationHandler::Underflow	underflow
+ui/gfx/geometry/clamp_float_geometry.h	23	FloatGeometrySaturationHandler::max	max
+ui/gfx/geometry/clamp_float_geometry.h	23	FloatGeometrySaturationHandler::lowest	lowest
+ui/gfx/geometry/clamp_float_geometry.h	23	ClampFloatGeometry	clamp_float_geometry
+ui/gfx/geometry/axis_transform2d.h	143	(file)	file: its items are listed below and ported
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::AxisTransform2d	builtin Default
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::FromScaleAndTranslation	from_scale_and_translation
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PreScale	pre_scale
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PostScale	post_scale
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PreTranslate	pre_translate
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PostTranslate	post_translate
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PreConcat	pre_concat
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::PostConcat	post_concat
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::Determinant	determinant
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::IsInvertible	is_invertible
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::Invert	invert
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::Zoom	zoom
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::MapPoint	map_point
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::InverseMapPoint	inverse_map_point
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::MapRect	map_rect
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::InverseMapRect	inverse_map_rect
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::scale	scale
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::translation	translation
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::AxisTransform2d	new
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::MapX	map_x
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::MapY	map_y
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::InverseMapX	inverse_map_x
+ui/gfx/geometry/axis_transform2d.h	143	AxisTransform2d::InverseMapY	inverse_map_y
+ui/gfx/geometry/axis_transform2d.h	143	PreScaleAxisTransform2d	pre_scale_axis_transform2d
+ui/gfx/geometry/axis_transform2d.h	143	PostScaleAxisTransform2d	post_scale_axis_transform2d
+ui/gfx/geometry/axis_transform2d.h	143	PreTranslateAxisTransform2d	pre_translate_axis_transform2d
+ui/gfx/geometry/axis_transform2d.h	143	PostTranslateAxisTransform2d	post_translate_axis_transform2d
+ui/gfx/geometry/axis_transform2d.h	143	ConcatAxisTransform2d	concat_axis_transform2d
+ui/gfx/geometry/axis_transform2d.h	143	InvertAxisTransform2d	invert_axis_transform2d
+ui/gfx/geometry/axis_transform2d.cc	25	(file)	file: its items are listed below and ported
+ui/gfx/geometry/axis_transform2d.cc	25	AxisTransform2d::Decompose	decompose
+ui/gfx/geometry/axis_transform2d.cc	25	AxisTransform2d::ToString	to_string_cc
+ui/gfx/geometry/double4.h	34	(file)	file: its items are listed below and ported
+ui/gfx/geometry/double4.h	34	Sum	sum
+ui/gfx/geometry/double4.h	34	LoadDouble4	load_double4
+ui/gfx/geometry/double4.h	34	StoreDouble4	store_double4
+ui/gfx/geometry/double4.h	34	AllTrue	all_true_double
+ui/gfx/geometry/double4.h	34	AllTrue	all_true_float
+ui/gfx/geometry/matrix44.h	113	(file)	file: its items are listed below and ported
+ui/gfx/geometry/matrix44.h	113	Matrix44::Matrix44	builtin Default
+ui/gfx/geometry/matrix44.h	113	Matrix44::Matrix44	new_uninitialized
+ui/gfx/geometry/matrix44.h	113	Matrix44::Matrix44	new
+ui/gfx/geometry/matrix44.h	113	Matrix44::operator==	builtin PartialEq
+ui/gfx/geometry/matrix44.h	113	Matrix44::IsIdentity	is_identity
+ui/gfx/geometry/matrix44.h	113	Matrix44::IsIdentityOrTranslation	is_identity_or_translation
+ui/gfx/geometry/matrix44.h	113	Matrix44::IsScaleOrTranslation	is_scale_or_translation
+ui/gfx/geometry/matrix44.h	113	Matrix44::IsScale	is_scale
+ui/gfx/geometry/matrix44.h	113	Matrix44::IsFlat	is_flat
+ui/gfx/geometry/matrix44.h	113	Matrix44::HasPerspective	has_perspective
+ui/gfx/geometry/matrix44.h	113	Matrix44::Is2dTransform	is_2d_transform
+ui/gfx/geometry/matrix44.h	113	Matrix44::rc	rc
+ui/gfx/geometry/matrix44.h	113	Matrix44::set_rc	set_rc
+ui/gfx/geometry/matrix44.h	113	Matrix44::PreConcat	Matrix44Ext::pre_concat
+ui/gfx/geometry/matrix44.h	113	Matrix44::PostConcat	Matrix44Ext::post_concat
+ui/gfx/geometry/matrix44.h	113	Matrix44::Col	col
+ui/gfx/geometry/matrix44.h	113	Matrix44::SetCol	set_col
+ui/gfx/geometry/point_conversions.cc	13	(file)	file: its items are listed below and ported
+ui/gfx/geometry/point_conversions.cc	13	ToFlooredPoint	to_floored_point
+ui/gfx/geometry/point_conversions.cc	13	ToCeiledPoint	to_ceiled_point
+ui/gfx/geometry/point_conversions.cc	13	ToRoundedPoint	to_rounded_point
+ui/gfx/geometry/vector3d_f.h	90	(file)	Vector3dF in vector3d_f.rs
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Vector3dF	builtin constructor
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::x	x
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_x	set_x
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::y	y
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_y	set_y
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::z	z
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::set_z	set_z
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator+=	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::operator-=	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMin	set_to_min
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::SetToMax	set_to_max
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::Scale	scale
+ui/gfx/geometry/vector3d_f.h	90	Vector3dF::InvScale	inv_scale
+ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	operator+	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	operator-	builtin operator
+ui/gfx/geometry/vector3d_f.h	90	CrossProduct	cross_product
+ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_by
+ui/gfx/geometry/vector3d_f.h	90	ScaleVector3d	scale_vector3d_uniform
+ui/gfx/geometry/vector3d_f.cc	90	(file)	Vector3dF in vector3d_f.rs
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::ToString	to_string_cc
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::IsZero	is_zero
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Add	add_vector
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Subtract	subtract_vector
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::LengthSquared	length_squared
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Length	length
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Scale	scale
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::InvScale	inv_scale
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::Cross	cross
+ui/gfx/geometry/vector3d_f.cc	90	Vector3dF::GetNormalized	get_normalized
+ui/gfx/geometry/vector3d_f.cc	90	DotProduct	dot_product
+ui/gfx/geometry/vector3d_f.cc	90	ScaleVector3d	scale_vector3d
+ui/gfx/geometry/vector3d_f.cc	90	AngleBetweenVectorsInDegrees	angle_between_vectors_in_degrees
+ui/gfx/geometry/vector3d_f.cc	90	ClockwiseAngleBetweenVectorsInDegrees	clockwise_angle_between_vectors_in_degrees
+ui/gfx/geometry/matrix44.cc	512	(file)	file: its items are listed below and ported
+ui/gfx/geometry/matrix44.cc	512	SwapHighLow	swap_high_low
+ui/gfx/geometry/matrix44.cc	512	SwapInPairs	swap_in_pairs
+ui/gfx/geometry/matrix44.cc	512	InverseWithDouble4Cols	inverse_with_double4_cols
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajor	Matrix44Ext::get_col_major
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetColMajorF	Matrix44Ext::get_col_major_f
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate	Matrix44Ext::pre_translate
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreTranslate3d	Matrix44Ext::pre_translate3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate	Matrix44Ext::post_translate
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostTranslate3d	Matrix44Ext::post_translate3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale	Matrix44Ext::pre_scale
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PreScale3d	Matrix44Ext::pre_scale3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale	Matrix44Ext::post_scale
+ui/gfx/geometry/matrix44.cc	512	Matrix44::PostScale3d	Matrix44Ext::post_scale3d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateUnitSinCos	Matrix44Ext::rotate_unit_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutXAxisSinCos	Matrix44Ext::rotate_about_x_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutYAxisSinCos	Matrix44Ext::rotate_about_y_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::RotateAboutZAxisSinCos	Matrix44Ext::rotate_about_z_axis_sin_cos
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Skew	Matrix44Ext::skew
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyDecomposedSkews	Matrix44Ext::apply_decomposed_skews
+ui/gfx/geometry/matrix44.cc	512	Matrix44::ApplyPerspectiveDepth	Matrix44Ext::apply_perspective_depth
+ui/gfx/geometry/matrix44.cc	512	Matrix44::SetConcat	Matrix44Ext::set_concat
+ui/gfx/geometry/matrix44.cc	512	Matrix44::GetInverse	Matrix44Ext::get_inverse
+ui/gfx/geometry/matrix44.cc	512	Matrix44::IsInvertible	Matrix44Ext::is_invertible
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Determinant	Matrix44Ext::determinant
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Transpose	Matrix44Ext::transpose
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Zoom	Matrix44Ext::zoom
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector2	Matrix44Ext::map_vector2
+ui/gfx/geometry/matrix44.cc	512	Matrix44::MapVector4	Matrix44Ext::map_vector4
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Flatten	Matrix44Ext::flatten
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose2d	decompose_2d
+ui/gfx/geometry/matrix44.cc	512	Matrix44::Decompose	Matrix44Ext::decompose
+ui/gfx/geometry/decomposed_transform.h	18	(file)	DecomposedTransform in decomposed_transform.rs
+ui/gfx/geometry/decomposed_transform.cc	17	(file)	DecomposedTransform in decomposed_transform.rs
+ui/gfx/geometry/decomposed_transform.cc	17	DecomposedTransform::ToString	to_string_cc
+ui/gfx/geometry/quaternion.h	59	(file)	Quaternion in quaternion.rs
+ui/gfx/geometry/quaternion.h	59	Quaternion::Quaternion	new
+ui/gfx/geometry/quaternion.h	59	Quaternion::x	x
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_x	set_x
+ui/gfx/geometry/quaternion.h	59	Quaternion::y	y
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_y	set_y
+ui/gfx/geometry/quaternion.h	59	Quaternion::z	z
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_z	set_z
+ui/gfx/geometry/quaternion.h	59	Quaternion::w	w
+ui/gfx/geometry/quaternion.h	59	Quaternion::set_w	set_w
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator+	builtin operator
+ui/gfx/geometry/quaternion.h	59	Quaternion::operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	Quaternion::inverse	inverse
+ui/gfx/geometry/quaternion.h	59	Quaternion::flip	flip
+ui/gfx/geometry/quaternion.h	59	operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	operator*	builtin operator
+ui/gfx/geometry/quaternion.h	59	operator/	builtin operator
+ui/gfx/geometry/quaternion.cc	93	(file)	Quaternion in quaternion.rs
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	from_vector_and_angle
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Quaternion	from_vectors
+ui/gfx/geometry/quaternion.cc	93	Quaternion::FromAxisAngle	from_axis_angle
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Slerp	slerp
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Lerp	lerp
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Length	length
+ui/gfx/geometry/quaternion.cc	93	Quaternion::Normalized	normalized
+ui/gfx/geometry/quaternion.cc	93	Quaternion::ToString	to_string_cc
+ui/gfx/geometry/sin_cos_degrees.h	59	(file)	file: its items are listed below and ported
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCos::IsZeroAngle	is_zero_angle
+ui/gfx/geometry/sin_cos_degrees.h	59	SinCosDegrees	sin_cos_degrees

@@ -1,0 +1,117 @@
+# C++ file	lines	function	in Rust
+device/fido/bio/enrollment.h	142	(file)	file-level constants and types, see the module
+device/fido/bio/enrollment.h	142	ToBioEnrollmentEnum	to_bio_enrollment_enum
+device/fido/bio/enrollment.cc	258	(file)	file-level constants and types, see the module
+device/fido/bio/enrollment.cc	258	SetPinAuth	set_pin_auth
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForGetModality	for_get_modality
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForGetSensorInfo	for_get_sensor_info
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForEnrollBegin	for_enroll_begin
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForEnrollNextSample	for_enroll_next_sample
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForCancel	for_cancel
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForEnumerate	for_enumerate
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForRename	for_rename
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::ForDelete	for_delete
+device/fido/bio/enrollment.cc	258	BioEnrollmentRequest::BioEnrollmentRequest	builtin constructor, the private new(version) with no fields set
+device/fido/bio/enrollment.cc	258	BioEnrollmentResponse::Parse	parse_bio_enrollment_response
+device/fido/bio/enrollment.cc	258	BioEnrollmentResponse::operator==	bio_enrollment_response_eq
+device/fido/bio/enrollment.cc	258	AsCTAPRequestValuePair	as_ctap_request_value_pair
+device/fido/bio/enroller.h	52	(file)	file-level constants and types, see the module
+device/fido/bio/enroller.h	52	BioEnroller::Delegate::OnSampleCollected	on_sample_collected
+device/fido/bio/enroller.h	52	BioEnroller::Delegate::OnEnrollmentDone	on_enrollment_done
+device/fido/bio/enroller.h	52	BioEnroller::Delegate::OnEnrollmentError	on_enrollment_error
+device/fido/bio/enroller.h	52	BioEnroller::token	token
+device/fido/bio/enroller.h	52	BioEnroller::authenticator	authenticator
+device/fido/bio/enroller.cc	82	(file)	file-level constants and types, see the module
+device/fido/bio/enroller.cc	82	BioEnroller::BioEnroller	start
+device/fido/bio/enroller.cc	82	BioEnroller::Cancel	cancel
+device/fido/bio/enroller.cc	82	BioEnroller::FinishWithError	finish_with_error
+device/fido/bio/enroller.cc	82	BioEnroller::FinishSuccessfully	finish_successfully
+device/fido/bio/enroller.cc	82	BioEnroller::OnEnrollResponse	on_enroll_response
+device/fido/bio/enroller.cc	82	BioEnroller::OnEnrollCancelled	on_enroll_cancelled
+device/fido/credential_management.h	183	(file)	file-level constants and types, see the module
+device/fido/credential_management.h	183	CredentialManagementPreviewRequestAdapter::EncodeAsCBOR	encode_as_cbor
+device/fido/credential_management.h	183	CredentialManagementPreviewRequestAdapter::CredentialManagementPreviewRequestAdapter	new
+device/fido/credential_management.cc	352	(file)	file-level constants and types, see the module
+device/fido/credential_management.cc	352	CredentialManagementRequest::CredentialManagementRequest	new
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForGetCredsMetadata	for_get_creds_metadata
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForEnumerateRPsBegin	for_enumerate_rps_begin
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForEnumerateRPsGetNext	for_enumerate_rps_get_next
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForEnumerateCredentialsBegin	for_enumerate_credentials_begin
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForEnumerateCredentialsGetNext	for_enumerate_credentials_get_next
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForDeleteCredential	for_delete_credential
+device/fido/credential_management.cc	352	CredentialManagementRequest::ForUpdateUserInformation	for_update_user_information
+device/fido/credential_management.cc	352	CredentialsMetadataResponse::Parse	parse_credentials_metadata_response
+device/fido/credential_management.cc	352	EnumerateRPsResponse::Parse	parse_enumerate_rps_response
+device/fido/credential_management.cc	352	EnumerateRPsResponse::StringFixupPredicate	enumerate_rps_string_fixup_predicate
+device/fido/credential_management.cc	352	EnumerateRPsResponse::EnumerateRPsResponse	builtin constructor, the struct literal of EnumerateRpsResponse
+device/fido/credential_management.cc	352	EnumerateCredentialsResponse::Parse	parse_enumerate_credentials_response
+device/fido/credential_management.cc	352	EnumerateCredentialsResponse::StringFixupPredicate	enumerate_credentials_string_fixup_predicate
+device/fido/credential_management.cc	352	EnumerateCredentialsResponse::EnumerateCredentialsResponse	builtin constructor, the struct literal of device_fido_s7 EnumerateCredentialsResponse
+device/fido/credential_management.cc	352	AggregatedEnumerateCredentialsResponse::AggregatedEnumerateCredentialsResponse	builtin constructor, device_fido_s7 AggregatedEnumerateCredentialsResponse::new
+device/fido/credential_management.cc	352	AsCTAPRequestValuePair	as_ctap_request_value_pair
+device/fido/fido_device.h	72	(file)	file-level constants and types, see the module
+device/fido/fido_device.h	72	FidoDevice::DeviceTransact	device_transact
+device/fido/fido_device.h	72	FidoDevice::Cancel	cancel
+device/fido/fido_device.h	72	FidoDevice::GetId	get_id
+device/fido/fido_device.h	72	FidoDevice::DeviceTransport	device_transport
+device/fido/fido_device.h	72	FidoDevice::GetWeakPtr	get_weak_ptr
+device/fido/fido_device.h	72	FidoDevice::set_supported_protocol	set_supported_protocol
+device/fido/fido_device.h	72	FidoDevice::supported_protocol	supported_protocol
+device/fido/fido_device.h	72	FidoDevice::device_info	device_info
+device/fido/fido_device.h	72	FidoDevice::is_in_error_state	is_in_error_state
+device/fido/fido_device.h	72	FidoDevice::state_for_testing	state_for_testing
+device/fido/fido_device.h	72	FidoDevice::SetStateForTesting	set_state_for_testing
+device/fido/fido_device.cc	70	(file)	file-level constants and types, see the module
+device/fido/fido_device.cc	70	FidoDevice::TryWink	try_wink
+device/fido/fido_device.cc	70	FidoDevice::GetDisplayName	get_display_name
+device/fido/fido_device.cc	70	FidoDevice::GetTunnelDevice	get_tunnel_device
+device/fido/fido_device.cc	70	FidoDevice::DiscoverSupportedProtocolAndDeviceInfo	discover_supported_protocol_and_device_info
+device/fido/fido_device.cc	70	FidoDevice::SupportedProtocolIsInitialized	supported_protocol_is_initialized
+device/fido/fido_device.cc	70	FidoDevice::OnDeviceInfoReceived	on_device_info_received
+device/fido/fido_device.cc	70	FidoDevice::SetDeviceInfo	set_device_info
+device/fido/fido_device.cc	70	FidoDevice::NoSilentRequests	no_silent_requests
+device/fido/fido_device.cc	70	FidoDevice::IsStatusForUnrecognisedCredentialID	is_status_for_unrecognised_credential_id
+device/fido/device_operation.h	54	(file)	file-level constants and types, see the module
+device/fido/device_operation.h	54	GenericDeviceOperation::Start	start
+device/fido/device_operation.h	54	GenericDeviceOperation::Cancel	cancel
+device/fido/device_operation.h	54	DeviceOperation::DeviceOperation	new
+device/fido/device_operation.h	54	DeviceOperation::DispatchU2FCommand	dispatch_u2f_command
+device/fido/device_operation.h	54	DeviceOperation::request	request
+device/fido/device_operation.h	54	DeviceOperation::device	device
+device/fido/device_operation.h	54	DeviceOperation::callback	take_callback
+device/fido/ctap2_device_operation.h	152	(file)	file-level constants and types, see the module
+device/fido/ctap2_device_operation.h	152	Ctap2DeviceOperation::Ctap2DeviceOperation	new
+device/fido/ctap2_device_operation.h	152	Ctap2DeviceOperation::Start	start
+device/fido/ctap2_device_operation.h	152	Ctap2DeviceOperation::Cancel	cancel
+device/fido/ctap2_device_operation.h	152	Ctap2DeviceOperation::OnResponseReceived	handle_response
+device/fido/ctap_authenticator_selection_request.h	12	(file)	file-level constants and types, see the module
+device/fido/ctap_authenticator_selection_request.cc	8	(file)	file-level constants and types, see the module
+device/fido/ctap_authenticator_selection_request.cc	8	AsCTAPRequestValuePair	as_ctap_request_value_pair
+device/fido/fido_task.h	27	(file)	file-level constants and types, see the module
+device/fido/fido_task.h	27	FidoTask::Cancel	cancel
+device/fido/fido_task.h	27	FidoTask::StartTask	start_task
+device/fido/fido_task.h	27	FidoTask::device	device
+device/fido/fido_task.cc	15	(file)	file-level constants and types, see the module
+device/fido/fido_task.cc	15	FidoTask::FidoTask	post_start_task
+device/fido/pin_internal.h	75	(file)	file-level constants and types, see the module
+device/fido/pin_internal.h	75	Protocol::Encapsulate	encapsulate
+device/fido/pin_internal.h	75	Protocol::Encrypt	encrypt
+device/fido/pin_internal.h	75	Protocol::Decrypt	decrypt
+device/fido/pin_internal.h	75	Protocol::Authenticate	authenticate
+device/fido/pin_internal.h	75	Protocol::Verify	verify
+device/fido/pin_internal.h	75	Protocol::CalculateSharedKey	calculate_shared_key
+device/fido/pin_internal.cc	194	(file)	file-level constants and types, see the module
+device/fido/pin_internal.cc	194	ProtocolV1::Encapsulate	encapsulate
+device/fido/pin_internal.cc	194	ProtocolV1::Encrypt	encrypt
+device/fido/pin_internal.cc	194	ProtocolV1::Decrypt	decrypt
+device/fido/pin_internal.cc	194	ProtocolV1::Authenticate	authenticate
+device/fido/pin_internal.cc	194	ProtocolV1::Verify	verify
+device/fido/pin_internal.cc	194	ProtocolV1::CalculateSharedKey	calculate_shared_key
+device/fido/pin_internal.cc	194	ProtocolV2::GetHMACSubKey	hmac_sub_key
+device/fido/pin_internal.cc	194	ProtocolV2::GetAESSubKey	aes_sub_key
+device/fido/pin_internal.cc	194	ProtocolV2::Encrypt	encrypt
+device/fido/pin_internal.cc	194	ProtocolV2::Decrypt	decrypt
+device/fido/pin_internal.cc	194	ProtocolV2::Authenticate	authenticate
+device/fido/pin_internal.cc	194	ProtocolV2::Verify	verify
+device/fido/pin_internal.cc	194	ProtocolV2::CalculateSharedKey	calculate_shared_key
+device/fido/pin_internal.cc	194	ProtocolVersion	protocol_version

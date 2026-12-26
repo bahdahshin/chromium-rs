@@ -1,0 +1,77 @@
+# C++ file	lines	function	in Rust
+services/tracing/perfetto/privacy_filtered_fields-inl.h	790	(file)	MessageInfo and the 163 field tables
+services/tracing/perfetto/privacy_filtering_check.h	27	(file)	TraceStats struct, PrivacyFilteringCheck struct
+services/tracing/perfetto/privacy_filtering_check.h	27	PrivacyFilteringCheck::stats	stats
+services/tracing/perfetto/privacy_filtering_check.cc	164	(file)	ProtoDecoder, varint helpers, TRACE_PACKET table
+services/tracing/perfetto/privacy_filtering_check.cc	164	FindIndexOfValue	find_index_of_value
+services/tracing/perfetto/privacy_filtering_check.cc	164	LogDisallowedField	log_disallowed_field
+services/tracing/perfetto/privacy_filtering_check.cc	164	FilterProtoRecursively	filter_proto_recursively
+services/tracing/perfetto/privacy_filtering_check.cc	164	FilterProto	filter_proto
+services/tracing/perfetto/privacy_filtering_check.cc	164	PrivacyFilteringCheck::RemoveBlockedFields	remove_blocked_fields
+services/tracing/perfetto/privacy_filtering_check.cc	164	PrivacyFilteringCheck::CheckProtoForUnexpectedFields	check_proto_for_unexpected_fields
+services/tracing/public/cpp/perfetto/macros.h	4	(file)	include only, nothing to port
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.h	52	(file)	BackgroundTracingAgentImpl struct, HistogramSampleCallback, BackgroundTracingHost, SequencedTaskRunner, NamedTriggerManager traits
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	(file)	Sample32 alias
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::BackgroundTracingAgentImpl	new
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::~BackgroundTracingAgentImpl	builtin Drop
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::SetUMACallback	set_uma_callback
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::ClearUMACallback	clear_uma_callback
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::DoEmitNamedTrigger	do_emit_named_trigger
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::DoEmitNamedTriggerImpl	do_emit_named_trigger_impl
+services/tracing/public/cpp/background_tracing/background_tracing_agent_impl.cc	92	BackgroundTracingAgentImpl::OnHistogramChanged	on_histogram_changed
+services/tracing/public/cpp/background_tracing/background_tracing_agent_provider_impl.h	29	(file)	BackgroundTracingAgentProviderImpl struct
+services/tracing/public/cpp/background_tracing/background_tracing_agent_provider_impl.cc	27	(file)	constructors and destructor are defaults
+services/tracing/public/cpp/background_tracing/background_tracing_agent_provider_impl.cc	27	BackgroundTracingAgentProviderImpl::AddBinding	add_binding
+services/tracing/public/cpp/background_tracing/background_tracing_agent_provider_impl.cc	27	BackgroundTracingAgentProviderImpl::Create	create
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h	26	(file)	AgentObserver and TracingAgentObserverManager traits
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h	26	TracingAgentObserverManager::AgentObserver::OnAgentAdded	on_agent_added
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h	26	TracingAgentObserverManager::AgentObserver::OnAgentRemoved	on_agent_removed
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h	26	TracingAgentObserverManager::AddAgentObserver	add_agent_observer
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.h	26	TracingAgentObserverManager::RemoveAgentObserver	remove_agent_observer
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.cc	14	(file)	thread-local instance
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.cc	14	TracingAgentObserverManager::SetInstance	set_instance
+services/tracing/public/cpp/background_tracing/tracing_agent_observer_manager.cc	14	TracingAgentObserverManager::GetInstance	get_instance
+services/tracing/public/cpp/perfetto/trace_string_lookup.h	8	(file)	GetThreadType declaration, ThreadType enum
+services/tracing/public/cpp/perfetto/trace_string_lookup.cc	67	(file)	ThreadTypeEntry and THREAD_TYPES table
+services/tracing/public/cpp/perfetto/trace_string_lookup.cc	67	GetThreadType	get_thread_type
+services/tracing/public/cpp/perfetto/custom_event_recorder.h	35	(file)	ActiveProcessesCallback alias
+services/tracing/public/cpp/perfetto/custom_event_recorder.h	35	CustomEventRecorder::SetActiveProcessesCallback	set_active_processes_callback
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	(file)	ProcessId alias, RecurringUpdateSink and TrackEventSessionObservers traits, thread-local observers
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::CustomEventRecorder	new
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::~CustomEventRecorder	builtin Drop
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::GetInstance	get_instance
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::EmitRecurringUpdates	emit_recurring_updates
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::OnStart	on_start
+services/tracing/public/cpp/perfetto/custom_event_recorder.cc	69	CustomEventRecorder::WillClearIncrementalState	will_clear_incremental_state
+services/tracing/public/cpp/perfetto/flow_event_utils.h	13	(file)	FlowDirection, LegacyEventSink and EventContext traits
+services/tracing/public/cpp/perfetto/flow_event_utils.cc	12	(file)	FlowDirection enum
+services/tracing/public/cpp/perfetto/flow_event_utils.cc	12	FillFlowEvent	fill_flow_event
+services/tracing/public/cpp/perfetto/perfetto_data_source_names.h	21	(file)	data source name constants
+services/tracing/public/cpp/perfetto/interning_index.h	124	(file)	InterningID, InterningIndexEntry, CacheSet and CacheFor traits
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::IndexCache	new
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::Clear	clear
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::Find	find
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::Insert	insert
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::begin	begin
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::IndexCache::end	end
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::InterningIndex	new
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::GetCache	get_cache
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::LookupOrAdd	lookup_or_add
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::ResetEmittedState	reset_emitted_state
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::Clear	clear
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::ResetStateHelper	reset_state
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::ResetStateHelper	reset_state
+services/tracing/public/cpp/perfetto/interning_index.h	124	InterningIndex<TypeList<ValueTypes...>, SizeList<Sizes...>>::ResetStateForValueType	reset_state
+services/tracing/public/cpp/perfetto/perfetto_file_util.h	12	(file)	File and ScopedFile aliases
+services/tracing/public/cpp/perfetto/perfetto_file_util.cc	48	(file)	File and ScopedFile aliases, Windows branches not ported
+services/tracing/public/cpp/perfetto/perfetto_file_util.cc	48	ToPerfettoScopedFile	to_perfetto_scoped_file
+services/tracing/public/cpp/perfetto/perfetto_file_util.cc	48	FromPerfettoScopedFile	from_perfetto_scoped_file
+services/tracing/public/cpp/perfetto/shared_memory.h	32	(file)	ChromeBaseSharedMemory struct, SharedMemoryMapper and SharedMemoryMapping traits
+services/tracing/public/cpp/perfetto/shared_memory.h	32	ChromeBaseSharedMemory::region	region
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	(file)	SharedMemoryMapper trait
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::Factory::CreateSharedMemory	create_shared_memory
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::ChromeBaseSharedMemory	new
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::ChromeBaseSharedMemory	from_region
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::CloneRegion	clone_region
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::start	start
+services/tracing/public/cpp/perfetto/shared_memory.cc	31	ChromeBaseSharedMemory::size	size

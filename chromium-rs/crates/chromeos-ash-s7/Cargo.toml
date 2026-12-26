@@ -1,0 +1,25 @@
+[package]
+name = "chromeos-ash-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/login/auth/recovery"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

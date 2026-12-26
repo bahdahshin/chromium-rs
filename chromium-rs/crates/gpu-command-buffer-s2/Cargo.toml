@@ -1,0 +1,19 @@
+[package]
+name = "gpu-command-buffer-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's gpu/command_buffer/client"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+third-party-api = { path = "../third-party-api" }

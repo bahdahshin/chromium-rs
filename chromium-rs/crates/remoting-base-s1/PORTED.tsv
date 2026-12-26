@@ -1,0 +1,150 @@
+# C++ file	lines	function	in Rust
+remoting/base/name_value_map.h	40	(file)	NameMapElement struct
+remoting/base/name_value_map.h	40	ValueToNameUnchecked	value_to_name_unchecked
+remoting/base/name_value_map.h	40	ValueToName	value_to_name
+remoting/base/name_value_map.h	40	NameToValue	name_to_value
+remoting/base/authentication_method.h	17	(file)	AuthenticationMethod enum
+remoting/base/authentication_method.cc	25	(file)	kAuthenticationMethodStrings table
+remoting/base/authentication_method.cc	25	ParseAuthenticationMethodString	parse_authentication_method_string
+remoting/base/authentication_method.cc	25	AuthenticationMethodToString	authentication_method_to_string
+remoting/base/auto_thread_task_runner.h	33	(file)	class declaration
+remoting/base/auto_thread_task_runner.h	33	AutoThreadTaskRunner::task_runner	task_runner
+remoting/base/auto_thread_task_runner.cc	43	(file)	constants and the ChromeOS constructor, which has no stop task
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::AutoThreadTaskRunner	new
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::AutoThreadTaskRunner	with_stop_task
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::PostDelayedTask	post_delayed_task
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::PostNonNestableDelayedTask	post_non_nestable_delayed_task
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::RunsTasksInCurrentSequence	runs_tasks_in_current_sequence
+remoting/base/auto_thread_task_runner.cc	43	AutoThreadTaskRunner::~AutoThreadTaskRunner	builtin Drop: posts the stop task when the last reference goes
+remoting/base/file_path_util_linux.h	12	(file)	declarations
+remoting/base/file_path_util_linux.cc	26	(file)	kChromeRemoteDesktopDir constant and functions below
+remoting/base/file_path_util_linux.cc	26	GetVarLibDir	get_var_lib_dir
+remoting/base/file_path_util_linux.cc	26	GetRunDir	get_run_dir
+remoting/base/file_path_util_linux.cc	26	GetMultiProcessHostGlobalConfigDir	get_multi_process_host_global_config_dir
+remoting/base/file_path_util_linux.cc	26	GetPerUserConfigDir	get_per_user_config_dir
+remoting/base/file_path_util_linux.cc	26	GetPerUserConfigRelativeDir	get_per_user_config_relative_dir
+remoting/base/username.h	14	(file)	declarations
+remoting/base/username.cc	75	(file)	kConstants: user names for the network, peer connection and crashpad processes
+remoting/base/username.cc	75	GetUsername	get_username
+remoting/base/username.cc	75	GetNetworkProcessUsername	get_network_process_username
+remoting/base/username.cc	75	GetPeerConnectionProcessUsername	get_peer_connection_process_username
+remoting/base/username.cc	75	GetCrashpadProcessUsername	get_crashpad_process_username
+remoting/base/branding.h	15	(file)	declarations; the Windows service and event names are other-system
+remoting/base/branding.cc	78	(file)	kConfigDir: not defined on Linux
+remoting/base/branding.cc	78	GetConfigDirWithPrefix	other-system Windows
+remoting/base/branding.cc	78	GetPerUserDataDir	other-system Windows
+remoting/base/branding.cc	78	GetConfigDir	get_config_dir
+remoting/base/constants.h	23	(file)	constants, as Rust consts
+remoting/base/constants.cc	10	(file)	constants of the Linux and ChromeOS side
+remoting/base/errors.h	48	(file)	ErrorCode enum and kMaxValue (MAX_VALUE)
+remoting/base/errors.cc	121	(file)	kErrorCodeNames table
+remoting/base/errors.cc	121	ErrorCodeToString	error_code_to_string
+remoting/base/errors.cc	121	ParseErrorCode	parse_error_code
+remoting/base/errors.cc	121	ErrorCodeToProtoEnum	error_code_to_proto_enum
+remoting/base/fifo_buffer.h	28	(file)	kDefaultFifoBufferCapacity, Result enum and the two interfaces
+remoting/base/fifo_buffer.h	28	FifoBufferWriter::Write	FifoBufferWriter::write
+remoting/base/fifo_buffer.h	28	FifoBufferReader::Read	FifoBufferReader::read
+remoting/base/fifo_buffer.h	28	FifoBufferReader::Skip	FifoBufferReader::skip
+remoting/base/fifo_buffer.h	28	FifoBufferReader::Clear	FifoBufferReader::clear
+remoting/base/fifo_buffer.h	28	FifoBufferReader::GetBufferedBytes	FifoBufferReader::get_buffered_bytes
+remoting/base/http_status.h	55	(file)	Code enum with its constants, and class declaration
+remoting/base/http_status.h	55	HttpStatus::error_code	error_code
+remoting/base/http_status.h	55	HttpStatus::error_message	error_message
+remoting/base/http_status.h	55	HttpStatus::response_body	response_body
+remoting/base/http_status.cc	102	(file)	constants and anonymous functions
+remoting/base/http_status.cc	102	HttpStatusCodeToClientCode	http_status_code_to_client_code
+remoting/base/http_status.cc	102	NetErrorToClientCode	net_error_to_client_code
+remoting/base/http_status.cc	102	HttpStatus::OK	ok_instance
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	from_http_status_code
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	from_net_error
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	from_protobuf_status
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	new
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	from_protobuf_status_with_body
+remoting/base/http_status.cc	102	HttpStatus::HttpStatus	from_http_status_code_with_body
+remoting/base/http_status.cc	102	HttpStatus::ok	ok
+remoting/base/instance_identity_token_getter.h	17	(file)	TokenCallback type and interface
+remoting/base/instance_identity_token_getter.h	17	InstanceIdentityTokenGetter::RetrieveToken	retrieve_token
+remoting/base/ipc_fifo_buffer.h	42	(file)	classes; the sequence checker is not ported (single thread)
+remoting/base/ipc_fifo_buffer.cc	132	(file)	DCHECKs on the sequence are left out (single thread)
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferWriter::IpcFifoBufferWriter	new
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferWriter::TakeProducerHandle	take_producer_handle
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferWriter::Write	missing chromium-mojom data pipe writes part of the data when full and has no all-or-none write, so the C++ rule cannot be kept
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::IpcFifoBufferReader	new
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::TakeConsumerHandle	take_consumer_handle
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::Read	read
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::Skip	skip
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::Clear	clear
+remoting/base/ipc_fifo_buffer.cc	132	IpcFifoBufferReader::GetBufferedBytes	missing chromium-mojom data pipe has no query for the number of bytes buffered
+remoting/base/ipc_fifo_buffer.cc	132	CreateIpcFifoBuffer	create_ipc_fifo_buffer
+remoting/base/is_google_email.h	7	(file)	declaration
+remoting/base/is_google_email.cc	12	(file)	kGooglerEmailDomain constant
+remoting/base/is_google_email.cc	12	IsGoogleEmail	is_google_email
+remoting/base/port_range.h	29	(file)	PortRange class declaration
+remoting/base/port_range.h	29	PortRange::is_null	is_null
+remoting/base/port_range.h	29	PortRange::min_port	min_port
+remoting/base/port_range.h	29	PortRange::max_port	max_port
+remoting/base/port_range.cc	58	(file)	special members are defaults
+remoting/base/port_range.cc	58	PortRange::PortRange	create
+remoting/base/port_range.cc	58	PortRange::Create	create
+remoting/base/port_range.cc	58	PortRange::Parse	parse
+remoting/base/port_range.cc	58	operator<<	builtin Display
+remoting/base/session_policies.h	45	(file)	SessionPolicies struct and AudioMode enum
+remoting/base/session_policies.cc	87	(file)	helpers for the Display output
+remoting/base/session_policies.cc	87	operator<<	fmt_optional
+remoting/base/session_policies.cc	87	SessionPolicies::is_host_to_client_audio_allowed	is_host_to_client_audio_allowed
+remoting/base/session_policies.cc	87	SessionPolicies::is_client_to_host_audio_allowed	is_client_to_host_audio_allowed
+remoting/base/session_policies.cc	87	operator<<	builtin Display
+remoting/base/session_policies.cc	87	operator<<	builtin Display
+remoting/base/local_session_policies_provider.h	31	(file)	class declaration
+remoting/base/local_session_policies_provider.h	31	LocalSessionPoliciesProvider::get_local_policies	get_local_policies
+remoting/base/local_session_policies_provider.h	31	LocalSessionPoliciesProvider::send_policy_change_notifications	send_policy_change_notifications
+remoting/base/local_session_policies_provider.cc	21	(file)	constructors and destructor are defaults
+remoting/base/local_session_policies_provider.cc	21	LocalSessionPoliciesProvider::AddLocalPoliciesChangedCallback	add_local_policies_changed_callback
+remoting/base/local_session_policies_provider.cc	21	LocalSessionPoliciesProvider::set_local_policies	set_local_policies
+remoting/base/loggable.h	29	(file)	Loggable class declaration, and Location, which stands in for base::Location
+remoting/base/loggable.cc	66	(file)	Inner class: its fields are in Loggable
+remoting/base/loggable.cc	66	Loggable::Inner::Inner	builtin struct literal in new
+remoting/base/loggable.cc	66	Loggable::Loggable	new
+remoting/base/loggable.cc	66	Loggable::Loggable	builtin Clone
+remoting/base/loggable.cc	66	Loggable::operator=	builtin Clone
+remoting/base/loggable.cc	66	Loggable::AddContext	add_context
+remoting/base/loggable.cc	66	Loggable::UnexpectedWithContext	unexpected_with_context
+remoting/base/loggable.cc	66	Loggable::ToString	to_log_string
+remoting/base/loggable.cc	66	operator<<	builtin Display
+remoting/base/logging.h	20	(file)	HOST_LOG and HOST_DLOG are LOG, not ported; kRemotingHostLogProviderGuid is Windows only
+remoting/base/logging.h	20	InitHostLogging	missing defined in logging_linux.cc, which is not in this slice; it calls logging::InitLogging, which chromium-base does not have
+remoting/base/logging.cc	10	(file)	WEBRTC_VERBOSE_LOGGING constant
+remoting/base/logging.cc	10	InitHostLoggingCommon	init_host_logging_common
+remoting/base/oauth_token_info.h	22	(file)	OAuthTokenInfo struct
+remoting/base/oauth_token_info.h	22	OAuthTokenInfo::access_token	access_token
+remoting/base/oauth_token_info.h	22	OAuthTokenInfo::user_email	user_email
+remoting/base/oauth_token_info.h	22	OAuthTokenInfo::set_access_token	set_access_token
+remoting/base/oauth_token_info.h	22	OAuthTokenInfo::set_user_email	set_user_email
+remoting/base/oauth_token_info.cc	8	(file)	constructors
+remoting/base/oauth_token_info.cc	8	OAuthTokenInfo::OAuthTokenInfo	new
+remoting/base/oauth_token_info.cc	8	OAuthTokenInfo::OAuthTokenInfo	with_user_email
+remoting/base/oauth_token_getter.h	27	(file)	TokenStatus enum and TokenCallback type
+remoting/base/oauth_token_getter.h	27	OAuthTokenGetter::CallWithToken	call_with_token
+remoting/base/oauth_token_getter.h	27	OAuthTokenGetter::InvalidateCache	invalidate_cache
+remoting/base/oauth_token_getter.h	27	OAuthTokenGetter::GetWeakPtr	get_weak_ptr
+remoting/base/passwd_utils.h	25	(file)	PasswdUserInfo struct
+remoting/base/passwd_utils.cc	70	(file)	constants
+remoting/base/passwd_utils.cc	70	GetPasswdUserInfo	get_passwd_user_info
+remoting/base/protobuf_http_request_config.h	49	(file)	RetryPolicy and ProtobufHttpRequestConfig structs
+remoting/base/protobuf_http_request_config.cc	48	(file)	kBackoffPolicy static and thread-local retry policy
+remoting/base/protobuf_http_request_config.cc	48	ProtobufHttpRequestConfig::GetSimpleRetryPolicy	get_simple_retry_policy
+remoting/base/protobuf_http_request_config.cc	48	ProtobufHttpRequestConfig::ProtobufHttpRequestConfig	new
+remoting/base/protobuf_http_request_config.cc	48	ProtobufHttpRequestConfig::Validate	validate
+remoting/base/protobuf_http_request_config.cc	48	ProtobufHttpRequestConfig::HasRequestBody	has_request_body
+remoting/base/protobuf_http_request_config.cc	48	ProtobufHttpRequestConfig::UseSimpleRetryPolicy	use_simple_retry_policy
+remoting/base/rsa_key_pair.h	28	(file)	RsaKeyPair class declaration
+remoting/base/rsa_key_pair.h	28	RsaKeyPair::private_key	private_key
+remoting/base/rsa_key_pair.cc	53	(file)	constants and includes
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::RsaKeyPair	builtin struct literal in generate and from_string
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::Generate	generate
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::FromString	from_string
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::ToString	to_base64_string
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::GetPublicKey	get_public_key
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::GenerateCertificate	missing the certificate builder needs a DerTimeCodec from net-cert-s2, which this crate does not depend on
+remoting/base/rsa_key_pair.cc	53	RsaKeyPair::Sign	sign
+remoting/base/session_options_constants.h	26	(file)	Linux and ChromeOS constants as Rust consts; the Mac and Windows names are other-system

@@ -1,0 +1,214 @@
+# C++ file	lines	function	in Rust
+media/base/media_serializers.h	495	(file)	MediaSerialize
+media/base/media_serializers.h	495	MediaSerializer<const T>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<T&>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<base::Value>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<base::ListValue>::Serialize	MediaSerialize::media_serialize for Value (Value::List; Rust has no separate ListValue)
+media/base/media_serializers.h	495	MediaSerializer<std::vector<VecType>>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<std::unique_ptr<T>>::Serialize	missing no unique_ptr null case: an absent value is None, which serializes as unset
+media/base/media_serializers.h	495	MediaSerializer<std::optional<OptType>>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<char[len]>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<double>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<int64_t>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<uint32_t>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<float>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<gfx::Size>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<gfx::Rect>::Serialize	missing gfx::Rect has no ToString in ui-gfx-s1
+media/base/media_serializers.h	495	MediaSerializer<base::TimeDelta>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<base::Time>::Serialize	missing base::Time has no operator<< text form in chromium-base
+media/base/media_serializers.h	495	MediaSerializer<PictureInPictureEventsInfo::AutoPipReason>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<RendererType>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoDecoderType>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<AudioDecoderType>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<AudioCodec>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<AudioCodecProfile>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoCodec>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoCodecProfile>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<ChannelLayout>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<SampleFormat>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<CdmConfig>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<EncryptionScheme>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoTransformation>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoColorSpace>::Serialize	missing VideoColorSpace fields need the id names, which are not written
+media/base/media_serializers.h	495	MediaSerializer<gfx::HDRMetadata>::Serialize	missing gfx::HDRMetadata has no port in a crate
+media/base/media_serializers.h	495	MediaSerializer<AudioDecoderConfig>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoDecoderConfig::AlphaMode>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoDecoderConfig>::Serialize	missing needs VideoColorSpace and HDR metadata serializers, which are missing
+media/base/media_serializers.h	495	MediaSerializer<BufferingState>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<BufferingStateChangeReason>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<SerializableBufferingState<T>>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializerDebug<TypedStatus<T>>::Serialize	missing TypedStatus keeps its StatusData private in media-base-s4
+media/base/media_serializers.h	495	MediaSerializer<StatusData>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<base::Location>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<media::PictureInPictureEventsInfo::AutoPipInfo>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<VideoColorSpace::PrimaryID>::Serialize	missing the id names of the color space are not written
+media/base/media_serializers.h	495	MediaSerializer<VideoColorSpace::TransferID>::Serialize	missing the id names of the color space are not written
+media/base/media_serializers.h	495	MediaSerializer<VideoColorSpace::MatrixID>::Serialize	missing the id names of the color space are not written
+media/base/media_serializers.h	495	MediaSerializer<gfx::ColorSpace::RangeID>::Serialize	missing the id names of the color space are not written
+media/base/media_serializers.h	495	MediaSerializer<MediaTrack::Id>::Serialize	MediaSerialize::media_serialize
+media/base/media_serializers.h	495	MediaSerializer<Ranges<T>>::Serialize	MediaSerialize::media_serialize
+media/base/media_log_type_enforcement.h	52	(file)	MediaLogPropertyTypeSupport
+media/base/media_log_events.h	77	(file)	MediaLogEvent
+media/base/media_log_events.cc	12	(file)	media_log_events
+media/base/media_log_events.cc	12	TruncateUrlString	truncate_url_string
+media/base/media_log_properties.h	70	(file)	MediaLogProperty
+media/base/media_log_properties.cc	38	(file)	media_log_properties
+media/base/media_log_properties.cc	38	MediaLogPropertyKeyToString	media_log_property_key_to_string
+media/base/media_log.h	169	(file)	MediaLog
+media/base/media_log.h	169	MediaLog::SetProperty	MediaLog::set_property
+media/base/media_log.h	169	MediaLog::AddEvent	MediaLog::add_event
+media/base/media_log.h	169	MediaLog::NotifyError	missing TypedStatus does not expose its StatusData in media-base-s4
+media/base/media_log.h	169	MediaLog::CloneSafely	MediaLog::clone_safely
+media/base/media_log.h	169	MediaLog::set_should_log_to_debug_console	MediaLog::set_should_log_to_debug_console
+media/base/media_log.h	169	MediaLog::CreatePropertyRecord	MediaLog::create_property_record
+media/base/media_log.h	169	MediaLog::CreateEventRecord	MediaLog::create_event_record
+media/base/media_log.h	169	LogHelper::stream	LogHelper::write_str
+media/base/media_log.cc	129	(file)	MediaLog
+media/base/media_log.cc	129	MediaLog::MediaLog	MediaLog::new
+media/base/media_log.cc	129	MediaLog::MediaLog	MediaLog::from_parent
+media/base/media_log.cc	129	MediaLog::~MediaLog	builtin Drop
+media/base/media_log.cc	129	MediaLog::AddLogRecordLocked	MediaLogBackend::add_log_record_locked
+media/base/media_log.cc	129	MediaLog::GetErrorMessageLocked	MediaLogBackend::get_error_message_locked
+media/base/media_log.cc	129	MediaLog::Stop	MediaLog::stop
+media/base/media_log.cc	129	MediaLog::ShouldLogToDebugConsole	MediaLog::should_log_to_debug_console
+media/base/media_log.cc	129	MediaLog::AddMessage	MediaLog::add_message
+media/base/media_log.cc	129	MediaLog::OnWebMediaPlayerDestroyedLocked	MediaLogBackend::on_web_media_player_destroyed_locked
+media/base/media_log.cc	129	MediaLog::OnWebMediaPlayerDestroyed	MediaLog::on_web_media_player_destroyed
+media/base/media_log.cc	129	MediaLog::GetErrorMessage	MediaLog::get_error_message
+media/base/media_log.cc	129	MediaLog::Clone	MediaLog::clone_log
+media/base/media_log.cc	129	MediaLog::AddLogRecord	MediaLog::add_log_record
+media/base/media_log.cc	129	MediaLog::CreateRecord	MediaLog::create_record
+media/base/media_log.cc	129	MediaLog::InvalidateLog	MediaLog::invalidate_log
+media/base/media_log.cc	129	MediaLog::ParentLogRecord::ParentLogRecord	builtin struct literal in MediaLog::with_backend
+media/base/media_log.cc	129	LogHelper::LogHelper	LogHelper::new
+media/base/media_log.cc	129	LogHelper::LogHelper	builtin overload for a unique_ptr; callers pass &MediaLog
+media/base/media_log.cc	129	LogHelper::~LogHelper	builtin Drop
+media/base/media_util.h	25	(file)	NullMediaLogBackend
+media/base/media_util.h	25	NullMediaLog::AddLogRecordLocked	NullMediaLogBackend::add_log_record_locked
+media/base/media_util.cc	35	(file)	media_util
+media/base/media_util.cc	35	EmptyExtraData	empty_extra_data
+media/base/media_util.cc	35	ConvertAudioCodecToBitstreamFormat	convert_audio_codec_to_bitstream_format
+media/base/media_util.cc	35	MediaTraceIsEnabled	missing tracing (trace categories) is not ported
+media/base/media_util.cc	35	IsOpenH264SoftwareEncoderEnabled	missing needs the ENABLE_OPENH264 build flag and the feature list
+media/base/stream_parser_buffer.h	146	(file)	DecodeTimestamp
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator<	builtin derive PartialOrd
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator>	builtin derive PartialOrd
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator>=	builtin derive PartialOrd
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator<=	builtin derive PartialOrd
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator-	DecodeTimestamp::sub
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator+=	DecodeTimestamp::add_assign
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator-=	DecodeTimestamp::sub_assign
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator+	DecodeTimestamp::add
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator-	DecodeTimestamp::sub
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::operator/	DecodeTimestamp::ratio
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::IntDiv	DecodeTimestamp::int_div
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::FromSecondsD	DecodeTimestamp::from_seconds_d
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::FromMilliseconds	DecodeTimestamp::from_milliseconds
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::FromMicroseconds	DecodeTimestamp::from_microseconds
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::FromPresentationTime	DecodeTimestamp::from_presentation_time
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::InSecondsF	DecodeTimestamp::in_seconds_f
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::InMilliseconds	DecodeTimestamp::in_milliseconds
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::InMicroseconds	DecodeTimestamp::in_microseconds
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::is_inf	DecodeTimestamp::is_inf
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::ToPresentationTime	DecodeTimestamp::to_presentation_time
+media/base/stream_parser_buffer.h	146	DecodeTimestamp::DecodeTimestamp	DecodeTimestamp::new
+media/base/stream_parser_buffer.h	146	StreamParserBuffer::type	StreamParserBuffer::type_
+media/base/stream_parser_buffer.h	146	StreamParserBuffer::track_id	StreamParserBuffer::track_id
+media/base/stream_parser_buffer.h	146	StreamParserBuffer::preroll_buffer	StreamParserBuffer::preroll_buffer
+media/base/stream_parser_buffer.h	146	StreamParserBuffer::is_duration_estimated	StreamParserBuffer::is_duration_estimated
+media/base/stream_parser_buffer.h	146	StreamParserBuffer::set_is_duration_estimated	StreamParserBuffer::set_is_duration_estimated
+media/base/stream_parser_buffer.cc	143	(file)	stream_parser_buffer
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::CreateEOSBuffer	StreamParserBuffer::create_eos_buffer
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::CopyFrom	StreamParserBuffer::copy_from
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::FromExternalMemory	StreamParserBuffer::from_external_memory
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::FromArray	StreamParserBuffer::from_array
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::GetDecodeTimestamp	StreamParserBuffer::get_decode_timestamp
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::SetDecodeTimestamp	StreamParserBuffer::set_decode_timestamp
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::StreamParserBuffer	builtin struct literal in StreamParserBuffer::wrap
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::StreamParserBuffer	builtin struct literal in StreamParserBuffer::wrap
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::StreamParserBuffer	builtin struct literal in StreamParserBuffer::wrap
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::StreamParserBuffer	builtin struct literal in StreamParserBuffer::wrap
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::GetConfigId	StreamParserBuffer::get_config_id
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::SetConfigId	StreamParserBuffer::set_config_id
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::GetTypeName	StreamParserBuffer::get_type_name
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::SetPrerollBuffer	StreamParserBuffer::set_preroll_buffer
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::set_timestamp	StreamParserBuffer::set_timestamp
+media/base/stream_parser_buffer.cc	143	StreamParserBuffer::GetMemoryUsage	StreamParserBuffer::get_memory_usage
+media/base/decoder_status.h	63	(file)	DecoderStatusCodes
+media/base/decoder_status.h	63	DecoderStatusTraits::Group	DecoderStatusTraits::group
+media/base/decoder_status.h	63	ScopedDecodeTrace::track	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	(file)	decoder_status
+media/base/decoder_status.cc	86	GetDecodeStatusString	decoder_status_to_string
+media/base/decoder_status.cc	86	operator<<	decoder_status_to_string
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	ScopedDecodeTrace::~ScopedDecodeTrace	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	ScopedDecodeTrace::EndTrace	missing tracing (perfetto) is not ported
+media/base/audio_decoder.h	37	(file)	AudioDecoder
+media/base/audio_decoder.h	37	AudioDecoder::Initialize	AudioDecoder::initialize
+media/base/audio_decoder.h	37	AudioDecoder::Decode	AudioDecoder::decode
+media/base/audio_decoder.h	37	AudioDecoder::Reset	AudioDecoder::reset
+media/base/audio_decoder.h	37	AudioDecoder::GetDecoderType	AudioDecoder::get_decoder_type
+media/base/audio_decoder.cc	8	(file)	audio_decoder
+media/base/audio_decoder.cc	8	AudioDecoder::NeedsBitstreamConversion	AudioDecoder::needs_bitstream_conversion
+media/base/bit_reader.h	57	(file)	BitReader
+media/base/bit_reader.h	57	BitReader::ReadBits	BitReader::read_bits
+media/base/bit_reader.h	57	BitReader::ReadBits	BitReader::read_bits_to_bool
+media/base/bit_reader.h	57	BitReader::bits_available	BitReader::bits_available
+media/base/bit_reader.h	57	BitReader::bits_read	BitReader::bits_read
+media/base/bit_reader.cc	134	(file)	bit_reader
+media/base/bit_reader.cc	134	BitReader::BitReader	BitReader::new
+media/base/bit_reader.cc	134	BitReader::ReadFlag	BitReader::read_flag
+media/base/bit_reader.cc	134	BitReader::ReadString	BitReader::read_string
+media/base/bit_reader.cc	134	BitReader::ReadSpan	BitReader::read_span
+media/base/bit_reader.cc	134	BitReader::SkipBitsSmall	BitReader::skip_bits_small
+media/base/bit_reader.cc	134	BitReader::SkipBits	BitReader::skip_bits
+media/base/bit_reader.cc	134	BitReader::ReadBitsInternal	BitReader::read_bits_internal
+media/base/bit_reader.cc	134	BitReader::Refill	BitReader::refill
+media/base/bit_reader.cc	134	BitReader::RefillCurrentRegister	BitReader::refill_current_register
+media/base/bit_reader.cc	134	BitReader::GetBytes	BitReader::get_bytes
+media/base/container_names.h	56	(file)	MediaContainerName
+media/base/data_source.h	67	(file)	DataSource
+media/base/data_source.h	67	DataSourceInfo::GetMemoryUsage	DataSourceInfo::get_memory_usage
+media/base/data_source.h	67	DataSourceInfo::WouldTaintOrigin	DataSourceInfo::would_taint_origin
+media/base/data_source.h	67	DataSourceInfo::IsStreaming	DataSourceInfo::is_streaming
+media/base/data_source.h	67	DataSource::Read	DataSource::read
+media/base/data_source.h	67	DataSource::Stop	DataSource::stop
+media/base/data_source.h	67	DataSource::Abort	DataSource::abort
+media/base/data_source.h	67	DataSource::GetSize	DataSource::get_size
+media/base/data_source.h	67	DataSource::SetBitrate	DataSource::set_bitrate
+media/base/data_source.h	67	DataSource::PassedTimingAllowOriginCheck	DataSource::passed_timing_allow_origin_check
+media/base/data_source.cc	29	(file)	data_source
+media/base/data_source.cc	29	DataSource::AssumeFullyBuffered	DataSource::assume_fully_buffered
+media/base/data_source.cc	29	DataSource::GetMemoryUsage	data_source_get_memory_usage
+media/base/data_source.cc	29	DataSource::SetPreload	DataSource::set_preload
+media/base/data_source.cc	29	DataSource::GetUrlAfterRedirects	DataSource::get_url_after_redirects
+media/base/data_source.cc	29	DataSource::GetUrlDataOrigin	DataSource::get_url_data_origin
+media/base/data_source.cc	29	DataSource::HasOpaqueServiceWorkerSubstitution	DataSource::has_opaque_service_worker_substitution
+media/base/data_source.cc	29	DataSource::DidRedirect	DataSource::did_redirect
+media/base/data_source.cc	29	DataSource::StopPreloading	DataSource::stop_preloading
+media/base/data_source.cc	29	DataSource::OnMediaPlaybackRateChanged	DataSource::on_media_playback_rate_changed
+media/base/data_source.cc	29	DataSource::OnMediaIsPlaying	DataSource::on_media_is_playing
+media/base/demuxer.h	72	(file)	Demuxer
+media/base/demuxer.h	72	DemuxerHost::OnBufferedTimeRangesChanged	DemuxerHost::on_buffered_time_ranges_changed
+media/base/demuxer.h	72	DemuxerHost::SetDuration	DemuxerHost::set_duration
+media/base/demuxer.h	72	DemuxerHost::OnDemuxerError	DemuxerHost::on_demuxer_error
+media/base/demuxer.h	72	Demuxer::GetDisplayName	Demuxer::get_display_name
+media/base/demuxer.h	72	Demuxer::GetDemuxerType	Demuxer::get_demuxer_type
+media/base/demuxer.h	72	Demuxer::Initialize	Demuxer::initialize
+media/base/demuxer.h	72	Demuxer::AbortPendingReads	Demuxer::abort_pending_reads
+media/base/demuxer.h	72	Demuxer::StartWaitingForSeek	Demuxer::start_waiting_for_seek
+media/base/demuxer.h	72	Demuxer::CancelPendingSeek	Demuxer::cancel_pending_seek
+media/base/demuxer.h	72	Demuxer::Seek	Demuxer::seek
+media/base/demuxer.h	72	Demuxer::IsSeekable	Demuxer::is_seekable
+media/base/demuxer.h	72	Demuxer::Stop	Demuxer::stop
+media/base/demuxer.h	72	Demuxer::GetStartTime	Demuxer::get_start_time
+media/base/demuxer.h	72	Demuxer::GetTimelineOffset	Demuxer::get_timeline_offset
+media/base/demuxer.h	72	Demuxer::GetMemoryUsage	Demuxer::get_memory_usage
+media/base/demuxer.h	72	Demuxer::GetContainerForMetrics	Demuxer::get_container_for_metrics
+media/base/demuxer.h	72	Demuxer::OnTracksChanged	Demuxer::on_tracks_changed
+media/base/demuxer.h	72	Demuxer::SetPlaybackRate	Demuxer::set_playback_rate
+media/base/demuxer.cc	7	(file)	demuxer
+media/base/demuxer.cc	7	Demuxer::DisableCanChangeType	Demuxer::disable_can_change_type
+media/base/demuxer_memory_limit.h	38	(file)	DEMUXER_STREAM_AUDIO_MEMORY_LIMIT_DEFAULT

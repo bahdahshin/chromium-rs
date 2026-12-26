@@ -1,0 +1,60 @@
+# C++ file	lines	function	in Rust
+components/omnibox/browser/in_memory_url_index_types.h	75	(file)	in_memory_url_index_types: types TermMatch, TermMatches, WordStarts, the set and map aliases, HistoryInfoMap and the id types
+components/omnibox/browser/in_memory_url_index_types.h	75	TermMatch::TermMatch	TermMatch::new
+components/omnibox/browser/in_memory_url_index_types.h	75	TermMatch::TermMatch	builtin Default
+components/omnibox/browser/in_memory_url_index_types.cc	161	(file)	in_memory_url_index_types: constants NPOS, kMaxSignificantChars, kMaxCompareLength, kMaxEstimatedWords
+components/omnibox/browser/in_memory_url_index_types.cc	161	String16VectorFromString16Internal	string16_vector_from_string16_internal
+components/omnibox/browser/in_memory_url_index_types.cc	161	MatchTermsInString	match_terms_in_string
+components/omnibox/browser/in_memory_url_index_types.cc	161	MatchTermInString	match_term_in_string
+components/omnibox/browser/in_memory_url_index_types.cc	161	SortMatchComparator	sort_match_comparator
+components/omnibox/browser/in_memory_url_index_types.cc	161	SortMatches	sort_matches
+components/omnibox/browser/in_memory_url_index_types.cc	161	DeoverlapMatches	deoverlap_matches
+components/omnibox/browser/in_memory_url_index_types.cc	161	OffsetsFromTermMatches	offsets_from_term_matches
+components/omnibox/browser/in_memory_url_index_types.cc	161	ReplaceOffsetsInTermMatches	replace_offsets_in_term_matches
+components/omnibox/browser/in_memory_url_index_types.cc	161	String16SetFromString16	string16_set_from_string16
+components/omnibox/browser/in_memory_url_index_types.cc	161	String16VectorFromString16	string16_vector_from_string16
+components/omnibox/browser/in_memory_url_index_types.cc	161	Char16SetFromString16	char16_set_from_string16
+components/omnibox/browser/in_memory_url_index_types.cc	161	HistoryInfoMapValue::EstimateMemoryUsage	HistoryInfoMapValue::estimate_memory_usage
+components/omnibox/browser/in_memory_url_index_types.cc	161	RowWordStarts::EstimateMemoryUsage	RowWordStarts::estimate_memory_usage
+components/omnibox/browser/in_memory_url_index_types.cc	161	RowWordStarts::Clear	RowWordStarts::clear
+components/omnibox/common/omnibox_features.h	270	(file)	omnibox_features: const Feature and FeatureParam items for each feature and parameter, IS_ANDROID, IS_IOS, IS_CHROMEOS, SuggestRequestPriority, the EnumFeatureParam items, flag_descriptions; the Android-only features are left out
+components/omnibox/common/omnibox_features.cc	395	(file)	omnibox_features: the feature definitions and the platform values of the parameters; the JNI function that is only for Android is not ported
+components/omnibox/common/omnibox_features.cc	395	enable_if	enable_if
+components/optimization_guide/core/access_token_helper.h	27	(file)	access_token_helper: enum OptimizationGuideAccessTokenResult, the callback type, the trait TokenIdentityManager
+components/optimization_guide/core/access_token_helper.cc	72	(file)	access_token_helper: the constant histogram name
+components/optimization_guide/core/access_token_helper.cc	72	RecordAccessTokenResultHistogram	record_access_token_result_histogram
+components/optimization_guide/core/access_token_helper.cc	72	OnAccessTokenRequestCompleted	on_access_token_request_completed
+components/optimization_guide/core/access_token_helper.cc	72	HandleTokenRequestFlow	handle_token_request_flow
+components/optimization_guide/core/hints/optimization_metadata.h	41	(file)	optimization_metadata: struct OptimizationMetadata, the trait ProtoTypeName and parsed_any_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::ParsedMetadata	OptimizationMetadata::parsed_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::any_metadata	OptimizationMetadata::any_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::set_any_metadata	OptimizationMetadata::set_any_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::loading_predictor_metadata	OptimizationMetadata::loading_predictor_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::set_loading_predictor_metadata	OptimizationMetadata::set_loading_predictor_metadata
+components/optimization_guide/core/hints/optimization_metadata.h	41	OptimizationMetadata::empty	OptimizationMetadata::empty
+components/optimization_guide/core/hints/optimization_metadata.cc	7	(file)	optimization_metadata: the Clone and Default of the struct come from the derives
+components/optimization_guide/core/hints/optimization_guide_decision.h	52	(file)	optimization_guide_decision: enums OptimizationGuideDecision and OptimizationTypeDecision, the callback aliases and OptimizationGuideDecisionWithMetadata
+components/optimization_guide/core/hints/optimization_guide_decision.cc	16	(file)	optimization_guide_decision: none
+components/optimization_guide/core/hints/optimization_guide_decision.cc	16	GetStringForOptimizationGuideDecision	get_string_for_optimization_guide_decision
+components/optimization_guide/core/hints/store_update_data.h	45	(file)	store_update_data: struct StoreUpdateData
+components/optimization_guide/core/hints/store_update_data.h	45	StoreUpdateData::component_version	StoreUpdateData::component_version
+components/optimization_guide/core/hints/store_update_data.h	45	StoreUpdateData::update_time	StoreUpdateData::update_time
+components/optimization_guide/core/hints/store_update_data.h	45	StoreUpdateData::expiry_time	StoreUpdateData::expiry_time
+components/optimization_guide/core/hints/store_update_data.cc	90	(file)	store_update_data: constant MAX_STORE_DURATION
+components/optimization_guide/core/hints/store_update_data.cc	90	StoreUpdateData::CreateComponentStoreUpdateData	StoreUpdateData::create_component_store_update_data
+components/optimization_guide/core/hints/store_update_data.cc	90	StoreUpdateData::CreateFetchedStoreUpdateData	StoreUpdateData::create_fetched_store_update_data
+components/optimization_guide/core/hints/store_update_data.cc	90	StoreUpdateData::StoreUpdateData	StoreUpdateData::new
+components/optimization_guide/core/hints/store_update_data.cc	90	StoreUpdateData::MoveHintIntoUpdateData	StoreUpdateData::move_hint_into_update_data
+components/optimization_guide/core/hints/store_update_data.cc	90	StoreUpdateData::TakeUpdateEntries	StoreUpdateData::take_update_entries
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	(file)	model_quality_log_entry: struct ModelQualityLogEntry, trait ModelQualityLogsUploader, feature_case
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	ModelQualityLogEntry::set_model_execution_id	ModelQualityLogEntry::set_model_execution_id
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	ModelQualityLogEntry::model_execution_id	ModelQualityLogEntry::model_execution_id
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	ModelQualityLogEntry::set_error_response	ModelQualityLogEntry::set_error_response
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	ModelQualityLogEntry::set_model_execution_error	ModelQualityLogEntry::set_model_execution_error
+components/optimization_guide/core/model_quality/model_quality_log_entry.h	42	ModelQualityLogEntry::log_ai_data_request	ModelQualityLogEntry::log_ai_data_request
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	(file)	model_quality_log_entry: function set_mqls_log_for_web_ui
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	SetMqlsLogForWebUI	set_mqls_log_for_web_ui
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	ModelQualityLogEntry::ModelQualityLogEntry	ModelQualityLogEntry::new
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	ModelQualityLogEntry::~ModelQualityLogEntry	builtin Drop
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	ModelQualityLogEntry::Upload	ModelQualityLogEntry::upload
+components/optimization_guide/core/model_quality/model_quality_log_entry.cc	61	ModelQualityLogEntry::Drop	ModelQualityLogEntry::drop_entry

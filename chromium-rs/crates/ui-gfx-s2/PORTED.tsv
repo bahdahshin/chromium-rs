@@ -1,0 +1,311 @@
+# C++ file	lines	function	in Rust
+ui/gfx/color_palette.h	127	(file)	constants: see color_palette.rs
+ui/gfx/font.h	69	(file)	Font, Weight and font_style in font.rs; PlatformFont and PlatformFontFactory are traits the caller supplies
+ui/gfx/font.h	69	Font::platform_font	platform_font
+ui/gfx/font.cc	93	(file)	Font, Weight, font_weight_from_int in font.rs; the Apple CTFont code is other-system
+ui/gfx/font.cc	93	Font::Font	new_default
+ui/gfx/font.cc	93	Font::Font	builtin Clone
+ui/gfx/font.cc	93	Font::operator=	builtin Clone
+ui/gfx/font.cc	93	Font::Font	other-system Apple
+ui/gfx/font.cc	93	Font::Font	from_platform_font
+ui/gfx/font.cc	93	Font::Font	from_name_and_size
+ui/gfx/font.cc	93	Font::~Font	builtin Drop
+ui/gfx/font.cc	93	Font::Derive	derive
+ui/gfx/font.cc	93	Font::GetHeight	get_height
+ui/gfx/font.cc	93	Font::GetBaseline	get_baseline
+ui/gfx/font.cc	93	Font::GetCapHeight	get_cap_height
+ui/gfx/font.cc	93	Font::GetExpectedTextWidth	get_expected_text_width
+ui/gfx/font.cc	93	Font::GetStyle	get_style
+ui/gfx/font.cc	93	Font::GetFontName	get_font_name
+ui/gfx/font.cc	93	Font::GetActualFontName	get_actual_font_name
+ui/gfx/font.cc	93	Font::GetActualFontNames	get_actual_font_names
+ui/gfx/font.cc	93	Font::GetFontSize	get_font_size
+ui/gfx/font.cc	93	Font::GetWeight	get_weight
+ui/gfx/font.cc	93	Font::GetFontRenderParams	get_font_render_params
+ui/gfx/font.cc	93	Font::GetCTFont	other-system Apple
+ui/gfx/font.cc	93	operator<<	fmt
+ui/gfx/font.cc	93	FontWeightFromInt	font_weight_from_int
+ui/gfx/font_list.h	53	(file)	FontList trait in font_list.rs; font_list.cc is not in this slice
+ui/gfx/extension_set.cc	19	(file)	extension_set.rs
+ui/gfx/extension_set.cc	19	MakeExtensionSet	make_extension_set
+ui/gfx/extension_set.cc	19	HasExtension	has_extension
+ui/gfx/extension_set.cc	19	MakeExtensionString	make_extension_string
+ui/gfx/frame_data.cc	7	(file)	frame_data.rs
+ui/gfx/frame_data.cc	7	FrameData::FrameData	frame_data_new
+ui/gfx/geometry/insets_f.cc	11	(file)	InsetsFCc trait in geometry/insets_f.rs
+ui/gfx/geometry/insets_f.cc	11	InsetsF::ToOutsets	to_outsets
+ui/gfx/geometry/vector2d.cc	29	(file)	Vector2dCc trait in geometry/vector2d.rs
+ui/gfx/geometry/vector2d.cc	29	Vector2d::IsZero	is_zero
+ui/gfx/geometry/vector2d.cc	29	Vector2d::Add	add_vector
+ui/gfx/geometry/vector2d.cc	29	Vector2d::Subtract	subtract_vector
+ui/gfx/geometry/vector2d.cc	29	operator-	builtin Neg
+ui/gfx/geometry/vector2d.cc	29	Vector2d::LengthSquared	length_squared
+ui/gfx/geometry/vector2d.cc	29	Vector2d::Length	length
+ui/gfx/geometry/vector2d.cc	29	Vector2d::ToString	to_string_cc
+ui/gfx/geometry/insets.cc	52	(file)	InsetsCc trait and the scale_to_*_insets functions in geometry/insets.rs
+ui/gfx/geometry/insets.cc	52	Insets::ToOutsets	to_outsets
+ui/gfx/geometry/insets.cc	52	Insets::Offset	offset
+ui/gfx/geometry/insets.cc	52	ScaleToCeiledInsets	scale_to_ceiled_insets
+ui/gfx/geometry/insets.cc	52	ScaleToCeiledInsets	scale_to_ceiled_insets_uniform
+ui/gfx/geometry/insets.cc	52	ScaleToFlooredInsets	scale_to_floored_insets
+ui/gfx/geometry/insets.cc	52	ScaleToFlooredInsets	scale_to_floored_insets_uniform
+ui/gfx/geometry/insets.cc	52	ScaleToRoundedInsets	scale_to_rounded_insets
+ui/gfx/geometry/insets.cc	52	ScaleToRoundedInsets	scale_to_rounded_insets_uniform
+ui/gfx/geometry/insets_outsets_base.cc	13	(file)	InsetsOutsetsBaseCc trait in geometry/insets_outsets_base.rs
+ui/gfx/geometry/insets_outsets_base.cc	13	InsetsOutsetsBase::ToString	to_string_cc
+ui/gfx/geometry/point_f.cc	48	(file)	PointFCc trait and scale_point in geometry/point_f.rs; the Apple conversions are other-system
+ui/gfx/geometry/point_f.cc	48	PointF::PointF	other-system Apple
+ui/gfx/geometry/point_f.cc	48	PointF::ToCGPoint	other-system Apple
+ui/gfx/geometry/point_f.cc	48	PointF::SetToMin	set_to_min
+ui/gfx/geometry/point_f.cc	48	PointF::SetToMax	set_to_max
+ui/gfx/geometry/point_f.cc	48	PointF::IsWithinDistance	is_within_distance
+ui/gfx/geometry/point_f.cc	48	PointF::ToString	to_string_cc
+ui/gfx/geometry/point_f.cc	48	PointF::WriteIntoTrace	write_into_trace
+ui/gfx/geometry/point_f.cc	48	ScalePoint	scale_point
+ui/gfx/geometry/size_f.cc	38	(file)	SizeFCc trait and scale_size in geometry/size_f.rs; the Apple conversions are other-system
+ui/gfx/geometry/size_f.cc	38	SizeF::SizeF	other-system Apple
+ui/gfx/geometry/size_f.cc	38	SizeF::ToCGSize	other-system Apple
+ui/gfx/geometry/size_f.cc	38	SizeF::GetArea	get_area
+ui/gfx/geometry/size_f.cc	38	SizeF::Enlarge	enlarge
+ui/gfx/geometry/size_f.cc	38	SizeF::SetToMin	set_to_min
+ui/gfx/geometry/size_f.cc	38	SizeF::SetToMax	set_to_max
+ui/gfx/geometry/size_f.cc	38	SizeF::ToString	to_string_cc
+ui/gfx/geometry/size_f.cc	38	ScaleSize	scale_size
+ui/gfx/geometry/vector2d_f.cc	61	(file)	Vector2dFCc trait, cross_product, dot_product and scale_vector2d in geometry/vector2d_f.rs
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::ToString	to_string_cc
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::WriteIntoTrace	write_into_trace
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::IsZero	is_zero
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::Add	add_vector
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::Subtract	subtract_vector
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::LengthSquared	length_squared
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::Length	length
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::Scale	scale_xy
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::InvScale	inv_scale_xy
+ui/gfx/geometry/vector2d_f.cc	61	CrossProduct	cross_product
+ui/gfx/geometry/vector2d_f.cc	61	DotProduct	dot_product
+ui/gfx/geometry/vector2d_f.cc	61	ScaleVector2d	scale_vector2d
+ui/gfx/geometry/vector2d_f.cc	61	Vector2dF::SlopeAngleRadians	slope_angle_radians
+ui/gfx/geometry/rect.h	220	(file)	Rect in geometry/rect.rs; the Windows and Apple conversions are other-system
+ui/gfx/geometry/rect.h	220	Rect::Rect	new
+ui/gfx/geometry/rect.h	220	Rect::Rect	from_xywh
+ui/gfx/geometry/rect.h	220	Rect::Rect	from_size
+ui/gfx/geometry/rect.h	220	Rect::Rect	from_origin_size
+ui/gfx/geometry/rect.h	220	Rect::x	x
+ui/gfx/geometry/rect.h	220	Rect::set_x	set_x
+ui/gfx/geometry/rect.h	220	Rect::y	y
+ui/gfx/geometry/rect.h	220	Rect::set_y	set_y
+ui/gfx/geometry/rect.h	220	Rect::width	width
+ui/gfx/geometry/rect.h	220	Rect::set_width	set_width
+ui/gfx/geometry/rect.h	220	Rect::height	height
+ui/gfx/geometry/rect.h	220	Rect::set_height	set_height
+ui/gfx/geometry/rect.h	220	Rect::origin	origin
+ui/gfx/geometry/rect.h	220	Rect::set_origin	set_origin
+ui/gfx/geometry/rect.h	220	Rect::size	size
+ui/gfx/geometry/rect.h	220	Rect::set_size	set_size
+ui/gfx/geometry/rect.h	220	Rect::right	right
+ui/gfx/geometry/rect.h	220	Rect::bottom	bottom
+ui/gfx/geometry/rect.h	220	Rect::top_right	top_right
+ui/gfx/geometry/rect.h	220	Rect::bottom_left	bottom_left
+ui/gfx/geometry/rect.h	220	Rect::bottom_right	bottom_right
+ui/gfx/geometry/rect.h	220	Rect::left_center	left_center
+ui/gfx/geometry/rect.h	220	Rect::top_center	top_center
+ui/gfx/geometry/rect.h	220	Rect::right_center	right_center
+ui/gfx/geometry/rect.h	220	Rect::bottom_center	bottom_center
+ui/gfx/geometry/rect.h	220	Rect::OffsetFromOrigin	offset_from_origin
+ui/gfx/geometry/rect.h	220	Rect::SetRect	set_rect
+ui/gfx/geometry/rect.h	220	Rect::SetByBounds	set_by_bounds
+ui/gfx/geometry/rect.h	220	Rect::SetHorizontalBounds	set_horizontal_bounds
+ui/gfx/geometry/rect.h	220	Rect::SetVerticalBounds	set_vertical_bounds
+ui/gfx/geometry/rect.h	220	Rect::Inset	inset_uniform
+ui/gfx/geometry/rect.h	220	Rect::Outset	outset_uniform
+ui/gfx/geometry/rect.h	220	Rect::Outset	outset
+ui/gfx/geometry/rect.h	220	Rect::Offset	offset
+ui/gfx/geometry/rect.h	220	Rect::operator+=	builtin AddAssign
+ui/gfx/geometry/rect.h	220	Rect::operator-=	builtin SubAssign
+ui/gfx/geometry/rect.h	220	Rect::IsEmpty	is_empty
+ui/gfx/geometry/rect.h	220	Rect::Contains	contains
+ui/gfx/geometry/rect.h	220	Rect::ClampWidthOrHeight	clamp_width_or_height
+ui/gfx/geometry/rect.h	220	operator+	builtin Add
+ui/gfx/geometry/rect.h	220	ScaleToEnclosingRect	scale_to_enclosing_rect
+ui/gfx/geometry/rect.h	220	ScaleToEnclosingRect	scale_to_enclosing_rect_uniform
+ui/gfx/geometry/rect.h	220	ScaleToEnclosedRect	scale_to_enclosed_rect
+ui/gfx/geometry/rect.h	220	ScaleToEnclosedRect	scale_to_enclosed_rect_uniform
+ui/gfx/geometry/rect.h	220	ScaleToRoundedRect	scale_to_rounded_rect
+ui/gfx/geometry/rect.h	220	ScaleToRoundedRect	scale_to_rounded_rect_uniform
+ui/gfx/geometry/rect.cc	331	(file)	Rect in geometry/rect.rs; the Windows and Apple code is other-system
+ui/gfx/geometry/rect.cc	331	AdjustAlongAxis	adjust_along_axis
+ui/gfx/geometry/rect.cc	331	SaturatedClampRange	saturated_clamp_range
+ui/gfx/geometry/rect.cc	331	Rect::Rect	other-system Windows
+ui/gfx/geometry/rect.cc	331	Rect::ToRECT	other-system Windows
+ui/gfx/geometry/rect.cc	331	Rect::Rect	other-system Apple
+ui/gfx/geometry/rect.cc	331	Rect::ToCGRect	other-system Apple
+ui/gfx/geometry/rect.cc	331	Rect::AdjustForSaturatedRight	adjust_for_saturated_right
+ui/gfx/geometry/rect.cc	331	Rect::AdjustForSaturatedBottom	adjust_for_saturated_bottom
+ui/gfx/geometry/rect.cc	331	Rect::Inset	inset
+ui/gfx/geometry/rect.cc	331	Rect::Offset	offset_by_vector
+ui/gfx/geometry/rect.cc	331	Rect::InsetsFrom	insets_from
+ui/gfx/geometry/rect.cc	331	Rect::operator<	builtin PartialOrd
+ui/gfx/geometry/rect.cc	331	Rect::Contains	contains_xy
+ui/gfx/geometry/rect.cc	331	Rect::Contains	contains_rect
+ui/gfx/geometry/rect.cc	331	Rect::Intersects	intersects
+ui/gfx/geometry/rect.cc	331	Rect::Intersect	intersect
+ui/gfx/geometry/rect.cc	331	Rect::InclusiveIntersect	inclusive_intersect
+ui/gfx/geometry/rect.cc	331	Rect::Union	union
+ui/gfx/geometry/rect.cc	331	Rect::UnionEvenIfEmpty	union_even_if_empty
+ui/gfx/geometry/rect.cc	331	Rect::Subtract	subtract
+ui/gfx/geometry/rect.cc	331	Rect::AdjustToFit	adjust_to_fit
+ui/gfx/geometry/rect.cc	331	Rect::CenterPoint	center_point
+ui/gfx/geometry/rect.cc	331	Rect::ToCenteredSize	to_centered_size
+ui/gfx/geometry/rect.cc	331	Rect::ClampToCenteredSize	clamp_to_centered_size
+ui/gfx/geometry/rect.cc	331	Rect::Transpose	transpose
+ui/gfx/geometry/rect.cc	331	Rect::SplitVertically	split_vertically
+ui/gfx/geometry/rect.cc	331	Rect::SplitHorizontally	split_horizontally
+ui/gfx/geometry/rect.cc	331	Rect::SharesEdgeWith	shares_edge_with
+ui/gfx/geometry/rect.cc	331	Rect::ManhattanDistanceToPoint	manhattan_distance_to_point
+ui/gfx/geometry/rect.cc	331	Rect::ManhattanInternalDistance	manhattan_internal_distance
+ui/gfx/geometry/rect.cc	331	Rect::ToString	fmt
+ui/gfx/geometry/rect.cc	331	Rect::ApproximatelyEqual	approximately_equal
+ui/gfx/geometry/rect.cc	331	operator+	builtin Add
+ui/gfx/geometry/rect.cc	331	operator-	builtin Sub
+ui/gfx/geometry/rect.cc	331	IntersectRects	intersect_rects
+ui/gfx/geometry/rect.cc	331	UnionRects	union_rects
+ui/gfx/geometry/rect.cc	331	UnionRects	union_rects_slice
+ui/gfx/geometry/rect.cc	331	UnionRectsEvenIfEmpty	union_rects_even_if_empty
+ui/gfx/geometry/rect.cc	331	SubtractRects	subtract_rects
+ui/gfx/geometry/rect.cc	331	BoundingRect	bounding_rect
+ui/gfx/geometry/rect.cc	331	ScaleToEnclosingRectIgnoringError	scale_to_enclosing_rect_ignoring_error
+ui/gfx/geometry/rect.cc	331	MaximumCoveredRect	maximum_covered_rect
+ui/gfx/geometry/rect_conversions.h	19	(file)	geometry/rect_conversions.rs
+ui/gfx/geometry/rect_conversions.cc	97	(file)	geometry/rect_conversions.rs; the two helpers are private
+ui/gfx/geometry/rect_conversions.cc	97	FloorIgnoringError	floor_ignoring_error
+ui/gfx/geometry/rect_conversions.cc	97	CeilIgnoringError	ceil_ignoring_error
+ui/gfx/geometry/rect_conversions.cc	97	ToEnclosingRect	to_enclosing_rect
+ui/gfx/geometry/rect_conversions.cc	97	ToEnclosingRectIgnoringError	to_enclosing_rect_ignoring_error
+ui/gfx/geometry/rect_conversions.cc	97	ToEnclosedRect	to_enclosed_rect
+ui/gfx/geometry/rect_conversions.cc	97	ToEnclosedRectIgnoringError	to_enclosed_rect_ignoring_error
+ui/gfx/geometry/rect_conversions.cc	97	ToNearestRect	to_nearest_rect
+ui/gfx/geometry/rect_conversions.cc	97	IsNearestRectWithinDistance	is_nearest_rect_within_distance
+ui/gfx/geometry/rect_conversions.cc	97	ToRoundedRect	to_rounded_rect
+ui/gfx/geometry/rect_conversions.cc	97	ToFlooredRectDeprecated	to_floored_rect_deprecated
+ui/gfx/geometry/rect_f.h	170	(file)	RectF in geometry/rect_f.rs; the Apple conversions are other-system
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	new
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	from_xywh
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	from_size
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	from_int_size
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	from_origin_size
+ui/gfx/geometry/rect_f.h	170	RectF::RectF	builtin From
+ui/gfx/geometry/rect_f.h	170	RectF::x	x
+ui/gfx/geometry/rect_f.h	170	RectF::set_x	set_x
+ui/gfx/geometry/rect_f.h	170	RectF::y	y
+ui/gfx/geometry/rect_f.h	170	RectF::set_y	set_y
+ui/gfx/geometry/rect_f.h	170	RectF::width	width
+ui/gfx/geometry/rect_f.h	170	RectF::set_width	set_width
+ui/gfx/geometry/rect_f.h	170	RectF::height	height
+ui/gfx/geometry/rect_f.h	170	RectF::set_height	set_height
+ui/gfx/geometry/rect_f.h	170	RectF::origin	origin
+ui/gfx/geometry/rect_f.h	170	RectF::set_origin	set_origin
+ui/gfx/geometry/rect_f.h	170	RectF::size	size
+ui/gfx/geometry/rect_f.h	170	RectF::set_size	set_size
+ui/gfx/geometry/rect_f.h	170	RectF::right	right
+ui/gfx/geometry/rect_f.h	170	RectF::bottom	bottom
+ui/gfx/geometry/rect_f.h	170	RectF::top_right	top_right
+ui/gfx/geometry/rect_f.h	170	RectF::bottom_left	bottom_left
+ui/gfx/geometry/rect_f.h	170	RectF::bottom_right	bottom_right
+ui/gfx/geometry/rect_f.h	170	RectF::left_center	left_center
+ui/gfx/geometry/rect_f.h	170	RectF::top_center	top_center
+ui/gfx/geometry/rect_f.h	170	RectF::right_center	right_center
+ui/gfx/geometry/rect_f.h	170	RectF::bottom_center	bottom_center
+ui/gfx/geometry/rect_f.h	170	RectF::OffsetFromOrigin	offset_from_origin
+ui/gfx/geometry/rect_f.h	170	RectF::SetRect	set_rect
+ui/gfx/geometry/rect_f.h	170	RectF::Inset	inset_uniform
+ui/gfx/geometry/rect_f.h	170	RectF::Outset	outset_uniform
+ui/gfx/geometry/rect_f.h	170	RectF::Outset	outset
+ui/gfx/geometry/rect_f.h	170	RectF::Offset	offset_by_vector
+ui/gfx/geometry/rect_f.h	170	RectF::IsEmpty	is_empty
+ui/gfx/geometry/rect_f.h	170	RectF::Contains	contains
+ui/gfx/geometry/rect_f.h	170	RectF::InclusiveContains	inclusive_contains
+ui/gfx/geometry/rect_f.h	170	RectF::Scale	scale
+ui/gfx/geometry/rect_f.h	170	RectF::Scale	scale_xy
+ui/gfx/geometry/rect_f.h	170	RectF::InvScale	inv_scale
+ui/gfx/geometry/rect_f.h	170	RectF::InvScale	inv_scale_xy
+ui/gfx/geometry/rect_f.h	170	operator+	builtin Add
+ui/gfx/geometry/rect_f.h	170	operator-	builtin Sub
+ui/gfx/geometry/rect_f.h	170	operator+	builtin Add
+ui/gfx/geometry/rect_f.h	170	ScaleRect	scale_rect
+ui/gfx/geometry/rect_f.h	170	ScaleRect	scale_rect_uniform
+ui/gfx/geometry/rect_f.h	170	ScaleRect	scale_rect_to_size
+ui/gfx/geometry/rect_f.h	170	ScaleRect	scale_rect_to_int_size
+ui/gfx/geometry/rect_f.h	170	TransposeRect	transpose_rect
+ui/gfx/geometry/rect_f.cc	322	(file)	RectF in geometry/rect_f.rs; the Apple code is other-system
+ui/gfx/geometry/rect_f.cc	322	AdjustAlongAxis	adjust_along_axis
+ui/gfx/geometry/rect_f.cc	322	RectF::RectF	other-system Apple
+ui/gfx/geometry/rect_f.cc	322	RectF::ToCGRect	other-system Apple
+ui/gfx/geometry/rect_f.cc	322	RectF::Inset	inset
+ui/gfx/geometry/rect_f.cc	322	RectF::Offset	offset
+ui/gfx/geometry/rect_f.cc	322	RectF::operator+=	builtin AddAssign
+ui/gfx/geometry/rect_f.cc	322	RectF::operator-=	builtin SubAssign
+ui/gfx/geometry/rect_f.cc	322	RectF::InsetsFrom	insets_from
+ui/gfx/geometry/rect_f.cc	322	RectF::operator<	builtin PartialOrd
+ui/gfx/geometry/rect_f.cc	322	RectF::Contains	contains_xy
+ui/gfx/geometry/rect_f.cc	322	RectF::InclusiveContains	inclusive_contains_xy
+ui/gfx/geometry/rect_f.cc	322	RectF::Contains	contains_rect
+ui/gfx/geometry/rect_f.cc	322	RectF::Intersects	intersects
+ui/gfx/geometry/rect_f.cc	322	RectF::Intersect	intersect
+ui/gfx/geometry/rect_f.cc	322	RectF::InclusiveIntersect	inclusive_intersect
+ui/gfx/geometry/rect_f.cc	322	RectF::Union	union
+ui/gfx/geometry/rect_f.cc	322	RectF::UnionEvenIfEmpty	union_even_if_empty
+ui/gfx/geometry/rect_f.cc	322	RectF::Subtract	subtract
+ui/gfx/geometry/rect_f.cc	322	RectF::AdjustToFit	adjust_to_fit
+ui/gfx/geometry/rect_f.cc	322	RectF::CenterPoint	center_point
+ui/gfx/geometry/rect_f.cc	322	RectF::ClampToCenteredSize	clamp_to_centered_size
+ui/gfx/geometry/rect_f.cc	322	RectF::Transpose	transpose
+ui/gfx/geometry/rect_f.cc	322	RectF::SplitVertically	split_vertically
+ui/gfx/geometry/rect_f.cc	322	RectF::SplitHorizontally	split_horizontally
+ui/gfx/geometry/rect_f.cc	322	RectF::SharesEdgeWith	shares_edge_with
+ui/gfx/geometry/rect_f.cc	322	RectF::ManhattanDistanceToPoint	manhattan_distance_to_point
+ui/gfx/geometry/rect_f.cc	322	RectF::ManhattanInternalDistance	manhattan_internal_distance
+ui/gfx/geometry/rect_f.cc	322	RectF::ClosestPoint	closest_point
+ui/gfx/geometry/rect_f.cc	322	RectF::IsExpressibleAsRect	is_expressible_as_rect
+ui/gfx/geometry/rect_f.cc	322	RectF::IsFinite	is_finite
+ui/gfx/geometry/rect_f.cc	322	IntersectRects	intersect_rects
+ui/gfx/geometry/rect_f.cc	322	UnionRects	union_rects
+ui/gfx/geometry/rect_f.cc	322	UnionRects	union_rects_slice
+ui/gfx/geometry/rect_f.cc	322	UnionRectsEvenIfEmpty	union_rects_even_if_empty
+ui/gfx/geometry/rect_f.cc	322	SubtractRects	subtract_rects
+ui/gfx/geometry/rect_f.cc	322	BoundingRect	bounding_rect
+ui/gfx/geometry/rect_f.cc	322	MaximumCoveredRect	maximum_covered_rect
+ui/gfx/geometry/rect_f.cc	322	MapRect	map_rect
+ui/gfx/geometry/rect_f.cc	322	RectF::ToString	fmt
+ui/gfx/geometry/rect_f.cc	322	RectF::ApproximatelyEqual	approximately_equal
+ui/gfx/gpu_fence.h	31	(file)	GpuFence in gpu_fence.rs
+ui/gfx/gpu_fence.cc	98	(file)	GpuFence and FenceStatus in gpu_fence.rs; the sync file calls are the SyncFile trait
+ui/gfx/gpu_fence.cc	98	GpuFence::GpuFence	new
+ui/gfx/gpu_fence.cc	98	GpuFence::GetGpuFenceHandle	get_gpu_fence_handle
+ui/gfx/gpu_fence.cc	98	GpuFence::AsClientGpuFence	as_client_gpu_fence
+ui/gfx/gpu_fence.cc	98	GpuFence::FromClientGpuFence	from_client_gpu_fence
+ui/gfx/gpu_fence.cc	98	GpuFence::Wait	wait
+ui/gfx/gpu_fence.cc	98	GpuFence::GetStatusChangeTime	get_status_change_time
+ui/gfx/gpu_fence.cc	98	GpuFence::GetMaxTimestamp	get_max_timestamp
+ui/gfx/vsync_provider.cc	19	(file)	vsync_provider.rs; FixedVSyncProvider itself is in ui-gfx-s1
+ui/gfx/vsync_provider.cc	19	FixedVSyncProvider::GetVSyncParameters	get_vsync_parameters
+ui/gfx/vsync_provider.cc	19	FixedVSyncProvider::GetVSyncParametersIfAvailable	get_vsync_parameters_if_available
+ui/gfx/vsync_provider.cc	19	FixedVSyncProvider::SupportGetVSyncParametersIfAvailable	support_get_vsync_parameters_if_available
+ui/gfx/vsync_provider.cc	19	FixedVSyncProvider::IsHWClock	is_hw_clock
+ui/gfx/native_pixmap_handle.h	70	(file)	NativePixmapPlane and NativePixmapHandle in native_pixmap_handle.rs; the Fuchsia fields are left out; CloneHandleForIPC and CanFitImageForSizeAndFormat are defined in native_pixmap_handle.cc, which is not in this slice
+ui/gfx/native_pixmap.h	42	(file)	NativePixmap trait in native_pixmap.rs
+ui/gfx/native_pixmap.h	42	NativePixmap::NativePixmap	builtin Default
+ui/gfx/native_pixmap.h	42	NativePixmap::AreDmaBufFdsValid	are_dma_buf_fds_valid
+ui/gfx/native_pixmap.h	42	NativePixmap::GetDmaBufFd	get_dma_buf_fd
+ui/gfx/native_pixmap.h	42	NativePixmap::GetDmaBufPitch	get_dma_buf_pitch
+ui/gfx/native_pixmap.h	42	NativePixmap::GetDmaBufOffset	get_dma_buf_offset
+ui/gfx/native_pixmap.h	42	NativePixmap::GetDmaBufPlaneSize	get_dma_buf_plane_size
+ui/gfx/native_pixmap.h	42	NativePixmap::GetNumberOfPlanes	get_number_of_planes
+ui/gfx/native_pixmap.h	42	NativePixmap::SupportsZeroCopyWebGPUImport	supports_zero_copy_webgpu_import
+ui/gfx/native_pixmap.h	42	NativePixmap::GetSharedImageFormat	get_shared_image_format
+ui/gfx/native_pixmap.h	42	NativePixmap::GetFormatModifier	get_format_modifier
+ui/gfx/native_pixmap.h	42	NativePixmap::GetBufferSize	get_buffer_size
+ui/gfx/native_pixmap.h	42	NativePixmap::GetUniqueId	get_unique_id
+ui/gfx/native_pixmap.h	42	NativePixmap::ScheduleOverlayPlane	schedule_overlay_plane
+ui/gfx/native_pixmap.h	42	NativePixmap::ExportHandle	export_handle
+ui/gfx/native_pixmap.h	42	NativePixmap::~NativePixmap	builtin Drop
+ui/gfx/video_types.h	11	(file)	ProtectedVideoType in video_types.rs

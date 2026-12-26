@@ -1,0 +1,32 @@
+[package]
+name = "chromeos-ash-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/boca/babelorca"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+crypto-s1 = { path = "../crypto-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+dbus-s3 = { path = "../dbus-s3" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

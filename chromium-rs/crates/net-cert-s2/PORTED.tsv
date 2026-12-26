@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+net/cert/asn1_util.h	30	(file)	module asn1_util
+net/cert/asn1_util.cc	236	(file)	module asn1_util
+net/cert/asn1_util.cc	236	SeekToIssuer	seek_to_issuer
+net/cert/asn1_util.cc	236	SeekToSubject	seek_to_subject
+net/cert/asn1_util.cc	236	SeekToSPKI	seek_to_spki
+net/cert/asn1_util.cc	236	SeekToExtensions	seek_to_extensions
+net/cert/asn1_util.cc	236	ExtractExtensionWithOID	extract_extension_with_oid
+net/cert/asn1_util.cc	236	ExtractSubjectFromDERCert	extract_subject_from_der_cert
+net/cert/asn1_util.cc	236	ExtractIssuerAndSubjectFromDERCert	extract_issuer_and_subject_from_der_cert
+net/cert/asn1_util.cc	236	ExtractSPKIFromDERCert	extract_spki_from_der_cert
+net/cert/asn1_util.cc	236	ExtractSubjectPublicKeyFromSPKI	extract_subject_public_key_from_spki
+net/cert/asn1_util.cc	236	HasCanSignHttpExchangesDraftExtension	has_can_sign_http_exchanges_draft_extension
+net/cert/asn1_util.cc	236	ExtractSignatureAlgorithmsFromDERCert	extract_signature_algorithms_from_der_cert
+net/cert/asn1_util.cc	236	ExtractExtensionFromDERCert	extract_extension_from_der_cert
+net/cert/cert_database.h	43	(file)	module cert_database
+net/cert/cert_database.h	43	CertDatabase::Observer::OnTrustStoreChanged	on_trust_store_changed
+net/cert/cert_database.h	43	CertDatabase::Observer::OnClientCertStoreChanged	on_client_cert_store_changed
+net/cert/cert_database.cc	38	(file)	module cert_database
+net/cert/cert_database.cc	38	RecordNotificationHistogram	record_notification_histogram
+net/cert/cert_database.cc	38	CertDatabase::GetInstance	get_instance
+net/cert/cert_database.cc	38	CertDatabase::AddObserver	CertDatabase::add_observer
+net/cert/cert_database.cc	38	CertDatabase::RemoveObserver	CertDatabase::remove_observer
+net/cert/cert_database.cc	38	CertDatabase::NotifyObserversTrustStoreChanged	CertDatabase::notify_observers_trust_store_changed
+net/cert/cert_database.cc	38	CertDatabase::NotifyObserversClientCertStoreChanged	CertDatabase::notify_observers_client_cert_store_changed
+net/cert/cert_database.cc	38	CertDatabase::CertDatabase	CertDatabase::new
+net/cert/cert_net_fetcher.h	42	(file)	module cert_net_fetcher
+net/cert/cert_net_fetcher.h	42	CertNetFetcher::Request::WaitForResult	CertNetFetcherRequest::wait_for_result
+net/cert/cert_net_fetcher.h	42	CertNetFetcher::Shutdown	CertNetFetcher::shutdown
+net/cert/cert_net_fetcher.h	42	CertNetFetcher::FetchCaIssuers	CertNetFetcher::fetch_ca_issuers
+net/cert/cert_net_fetcher.h	42	CertNetFetcher::FetchCrl	CertNetFetcher::fetch_crl
+net/cert/cert_net_fetcher.h	42	CertNetFetcher::FetchOcsp	CertNetFetcher::fetch_ocsp
+net/cert/cert_status_flags_list.h	21	(file)	module cert_status_flags_list
+net/cert/cert_status_flags.h	17	(file)	module cert_status_flags
+net/cert/cert_status_flags.h	17	IsCertStatusError	is_cert_status_error
+net/cert/cert_status_flags.cc	45	(file)	module cert_status_flags
+net/cert/cert_status_flags.cc	45	MapCertStatusToNetError	map_cert_status_to_net_error
+net/cert/ct_policy_status.h	24	(file)	module ct_policy_status
+net/cert/ct_policy_status.cc	36	(file)	module ct_policy_status
+net/cert/ct_policy_status.cc	36	CTPolicyComplianceToString	ct_policy_compliance_to_string
+net/cert/ct_policy_status.cc	36	CTRequirementStatusToString	ct_requirement_status_to_string
+net/cert/sct_status_flags.h	16	(file)	module sct_status_flags
+net/cert/sct_status_flags.cc	15	(file)	module sct_status_flags
+net/cert/sct_status_flags.cc	15	IsValidSCTStatus	is_valid_sct_status
+net/cert/signed_certificate_timestamp.h	70	(file)	module signed_certificate_timestamp
+net/cert/signed_certificate_timestamp.cc	78	(file)	module signed_certificate_timestamp
+net/cert/signed_certificate_timestamp.cc	78	SignedCertificateTimestamp::LessThan::operator()	LessThan::call
+net/cert/signed_certificate_timestamp.cc	78	SignedCertificateTimestamp::Persist	SignedCertificateTimestamp::persist
+net/cert/signed_certificate_timestamp.cc	78	SignedCertificateTimestamp::CreateFromPickle	SignedCertificateTimestamp::create_from_pickle
+net/cert/signed_certificate_timestamp.cc	78	SignedEntryData::Reset	SignedEntryData::reset
+net/cert/signed_certificate_timestamp.cc	78	DigitallySigned::SignatureParametersMatch	DigitallySigned::signature_parameters_match
+net/cert/ct_sct_to_string.h	17	(file)	module ct_sct_to_string
+net/cert/ct_sct_to_string.cc	62	(file)	module ct_sct_to_string
+net/cert/ct_sct_to_string.cc	62	HashAlgorithmToString	hash_algorithm_to_string
+net/cert/ct_sct_to_string.cc	62	SignatureAlgorithmToString	signature_algorithm_to_string
+net/cert/ct_sct_to_string.cc	62	SignatureSchemeToString	signature_scheme_to_string
+net/cert/ct_sct_to_string.cc	62	OriginToString	origin_to_string
+net/cert/ct_sct_to_string.cc	62	StatusToString	status_to_string
+net/cert/signed_certificate_timestamp_and_status.h	23	(file)	module signed_certificate_timestamp_and_status
+net/cert/signed_certificate_timestamp_and_status.cc	14	(file)	module signed_certificate_timestamp_and_status
+net/cert/signed_certificate_timestamp_and_status.cc	14	SignedCertificateTimestampAndStatus::SignedCertificateTimestampAndStatus	SignedCertificateTimestampAndStatus::new
+net/cert/ct_signed_certificate_timestamp_log_param.h	13	(file)	module ct_signed_certificate_timestamp_log_param
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	(file)	module ct_signed_certificate_timestamp_log_param
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	SetBinaryData	set_binary_data
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	SCTToDictionary	sct_to_dictionary
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	SCTListToPrintableValues	missing The list holds net-ssl-s1 SignedCertificateTimestamp, a marker trait with no fields, so the SCT fields cannot be read here.
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	NetLogSignedCertificateTimestampParams	missing It needs SCTListToPrintableValues, which reads the fields of the SCTs in the list; net-ssl-s1 does not expose them.
+net/cert/ct_signed_certificate_timestamp_log_param.cc	60	NetLogRawSignedCertificateTimestampParams	net_log_raw_signed_certificate_timestamp_params
+net/cert/x509_certificate_net_log_param.h	12	(file)	module x509_certificate_net_log_param
+net/cert/x509_certificate_net_log_param.cc	18	(file)	module x509_certificate_net_log_param
+net/cert/x509_certificate_net_log_param.cc	18	NetLogX509CertificateList	net_log_x509_certificate_list
+net/cert/cert_verify_result.h	49	(file)	module cert_verify_result
+net/cert/cert_verify_result.cc	45	(file)	module cert_verify_result
+net/cert/cert_verify_result.cc	45	CertVerifyResult::Reset	CertVerifyResult::reset
+net/cert/cert_verify_result.cc	45	CertVerifyResult::NetLogParams	missing It needs the PEM chain of verified_cert, which net-ssl-s1 X509Certificate does not have, and the SCT fields, which the list of net-ssl-s1 does not expose (see ct_signed_certificate_timestamp_log_param).
+net/cert/ct_verifier.h	20	(file)	module ct_verifier
+net/cert/ct_verifier.h	20	CTVerifier::Verify	CtVerifier::verify
+net/cert/scoped_nss_types.h	16	(file)	module scoped_nss_types
+net/cert/scoped_nss_types.h	16	FreeCERTCertificate::operator()	builtin Drop of the Box<dyn NssCertificate>; the implementor Drop calls CERT_DestroyCertificate
+net/cert/time_conversions.h	23	(file)	module time_conversions
+net/cert/time_conversions.cc	21	(file)	module time_conversions
+net/cert/time_conversions.cc	21	EncodeTimeAsGeneralizedTime	encode_time_as_generalized_time
+net/cert/time_conversions.cc	21	GeneralizedTimeToTime	generalized_time_to_time
+net/websockets/websocket_errors.h	27	(file)	module websocket_errors
+net/websockets/websocket_errors.cc	26	(file)	module websocket_errors
+net/websockets/websocket_errors.cc	26	WebSocketErrorToNetError	websocket_error_to_net_error
+net/websockets/websocket_handshake_constants.h	17	(file)	module websocket_handshake_constants
+net/websockets/websocket_handshake_request_info.h	19	(file)	module websocket_handshake_request_info
+net/websockets/websocket_handshake_request_info.cc	9	(file)	module websocket_handshake_request_info
+net/websockets/websocket_handshake_request_info.cc	9	WebSocketHandshakeRequestInfo::WebSocketHandshakeRequestInfo	WebSocketHandshakeRequestInfo::new
+net/websockets/websocket_handshake_response_info.h	26	(file)	module websocket_handshake_response_info
+net/websockets/websocket_handshake_response_info.cc	16	(file)	module websocket_handshake_response_info
+net/websockets/websocket_handshake_response_info.cc	16	WebSocketHandshakeResponseInfo::WebSocketHandshakeResponseInfo	WebSocketHandshakeResponseInfo::new
+net/quic/network_connection.h	28	(file)	module network_connection
+net/quic/network_connection.h	28	NetworkConnection::connection_type	NetworkConnection::connection_type
+net/quic/network_connection.h	28	NetworkConnection::connection_description	NetworkConnection::connection_description
+net/quic/network_connection.cc	25	(file)	module network_connection
+net/quic/network_connection.cc	25	NetworkConnection::NetworkConnection	NetworkConnection::new
+net/quic/network_connection.cc	25	NetworkConnection::~NetworkConnection	NetworkConnection::drop
+net/quic/network_connection.cc	25	NetworkConnection::OnIPAddressChanged	IpAddressRole::on_ip_address_changed
+net/quic/network_connection.cc	25	NetworkConnection::OnConnectionTypeChanged	ConnectionTypeRole::on_connection_type_changed
+net/quic/quic_clock_skew_detector.h	15	(file)	module quic_clock_skew_detector
+net/quic/quic_clock_skew_detector.cc	17	(file)	module quic_clock_skew_detector
+net/quic/quic_clock_skew_detector.cc	17	QuicClockSkewDetector::QuicClockSkewDetector	QuicClockSkewDetector::new
+net/quic/quic_clock_skew_detector.cc	17	QuicClockSkewDetector::ClockSkewDetected	QuicClockSkewDetector::clock_skew_detected
+net/quic/quic_zero_rtt_no_ticket_reason.h	10	(file)	module quic_zero_rtt_no_ticket_reason
+net/quic/quic_crypto_client_config_handle.h	23	(file)	module quic_crypto_client_config_handle
+net/quic/quic_crypto_client_config_handle.h	23	QuicCryptoClientConfigHandle::GetConfig	QuicCryptoClientConfigHandle::get_config
+net/quic/quic_crypto_client_config_handle.h	23	QuicCryptoClientConfigHandle::TakeNoTicketReasonForLastLookup	QuicCryptoClientConfigHandle::take_no_ticket_reason_for_last_lookup
+net/quic/quic_crypto_client_config_handle.cc	5	(file)	module quic_crypto_client_config_handle
+net/quic/quic_socket_config_step.h	17	(file)	module quic_socket_config_step
+net/quic/quic_socket_config_step.cc	18	(file)	module quic_socket_config_step
+net/quic/quic_socket_config_step.cc	18	QuicSocketConfigStepToString	quic_socket_config_step_to_string
+net/spdy/multiplexed_session_creation_initiator.h	10	(file)	module multiplexed_session_creation_initiator
+net/spdy/spdy_session_key.h	67	(file)	module spdy_session_key
+net/spdy/spdy_session_key.h	67	SpdySessionKey::host_port_pair	SpdySessionKey::host_port_pair
+net/spdy/spdy_session_key.h	67	SpdySessionKey::privacy_mode	SpdySessionKey::privacy_mode
+net/spdy/spdy_session_key.h	67	SpdySessionKey::proxy_chain	SpdySessionKey::proxy_chain
+net/spdy/spdy_session_key.h	67	SpdySessionKey::session_usage	SpdySessionKey::session_usage
+net/spdy/spdy_session_key.h	67	SpdySessionKey::socket_tag	SpdySessionKey::socket_tag
+net/spdy/spdy_session_key.h	67	SpdySessionKey::network_anonymization_key	SpdySessionKey::network_anonymization_key
+net/spdy/spdy_session_key.h	67	SpdySessionKey::secure_dns_policy	SpdySessionKey::secure_dns_policy
+net/spdy/spdy_session_key.h	67	SpdySessionKey::disable_cert_verification_network_fetches	SpdySessionKey::disable_cert_verification_network_fetches
+net/spdy/spdy_session_key.h	67	SpdySessionKey::target_network	SpdySessionKey::target_network
+net/spdy/spdy_session_key.cc	86	(file)	module spdy_session_key
+net/spdy/spdy_session_key.cc	86	SpdySessionKey::SpdySessionKey	SpdySessionKey::new
+net/spdy/spdy_session_key.cc	86	SpdySessionKey::operator<	SpdySessionKey::less_than
+net/spdy/spdy_session_key.cc	86	SpdySessionKey::CompareForAliasing	SpdySessionKey::compare_for_aliasing
+net/spdy/spdy_session_key.cc	86	operator<<	SpdySessionKey::fmt
+net/dns/public/dns_protocol.h	68	(file)	module dns_protocol
+net/dns/public/secure_dns_mode.h	17	(file)	module secure_dns_mode
+net/dns/public/util.h	17	(file)	module util
+net/dns/public/util.cc	77	(file)	module util
+net/dns/public/util.cc	77	GetMdnsIPEndPoint	get_mdns_ip_endpoint
+net/dns/public/util.cc	77	GetMdnsGroupEndPoint	get_mdns_group_end_point
+net/dns/public/util.cc	77	GetMdnsReceiveEndPoint	get_mdns_receive_end_point
+net/dns/public/util.cc	77	GetNameForHttpsQuery	get_name_for_https_query

@@ -1,0 +1,174 @@
+# C++ file	lines	function	in Rust
+url/url_canon.h	717	(file)	types: CanonMode, CharsetConverter, CanonHostInfo and Family, UrlComponentSource, Replacements; SchemeType is url_4::scheme_registry::SchemeType; functions declared here but defined in other .cc files are not in this crate
+url/url_canon.h	717	CanonOutputT::Resize	resize
+url/url_canon.h	717	CanonOutputT::at	at
+url/url_canon.h	717	CanonOutputT::length	length
+url/url_canon.h	717	CanonOutputT::capacity	capacity
+url/url_canon.h	717	CanonOutputT::view	view
+url/url_canon.h	717	CanonOutputT::data	data
+url/url_canon.h	717	CanonOutputT::set_length	set_length
+url/url_canon.h	717	CanonOutputT::push_back	push_back
+url/url_canon.h	717	CanonOutputT::Append	append
+url/url_canon.h	717	CanonOutputT::ReserveSizeIfNeeded	reserve_size_if_needed
+url/url_canon.h	717	CanonOutputT::Insert	insert
+url/url_canon.h	717	CanonOutputT::Span	span
+url/url_canon.h	717	CanonOutputT::Grow	grow
+url/url_canon.h	717	RawCanonOutputT::RawCanonOutputT	new_raw
+url/url_canon.h	717	RawCanonOutputT::~RawCanonOutputT	builtin drop: Vec frees the buffer
+url/url_canon.h	717	RawCanonOutputT::Resize	resize
+url/url_canon.h	717	CharsetConverter::CharsetConverter	builtin default: no state
+url/url_canon.h	717	CharsetConverter::~CharsetConverter	builtin drop: no state
+url/url_canon.h	717	CharsetConverter::ConvertFromUtf16	convert_from_utf16
+url/url_canon.h	717	CanonHostInfo::CanonHostInfo	builtin default
+url/url_canon.h	717	CanonHostInfo::IsIPAddress	is_ip_address
+url/url_canon.h	717	CanonHostInfo::AddressLength	address_length
+url/url_canon.h	717	UrlComponentSource::UrlComponentSource	new
+url/url_canon.h	717	Replacements::Replacements	new
+url/url_canon.h	717	Replacements::SetScheme	set_scheme
+url/url_canon.h	717	Replacements::SetSchemeStr	set_scheme_str
+url/url_canon.h	717	Replacements::SetSchemeStr	set_scheme_str
+url/url_canon.h	717	Replacements::SetSchemeUnchanged	set_scheme_unchanged
+url/url_canon.h	717	Replacements::MaybeScheme	maybe_scheme
+url/url_canon.h	717	Replacements::IsSchemeOverridden	is_scheme_overridden
+url/url_canon.h	717	Replacements::SetUsername	set_username
+url/url_canon.h	717	Replacements::SetUsernameStr	set_username_str
+url/url_canon.h	717	Replacements::SetUsernameStr	set_username_str
+url/url_canon.h	717	Replacements::ClearUsername	clear_username
+url/url_canon.h	717	Replacements::MaybeUsername	maybe_username
+url/url_canon.h	717	Replacements::IsUsernameOverridden	is_username_overridden
+url/url_canon.h	717	Replacements::SetPassword	set_password
+url/url_canon.h	717	Replacements::SetPasswordStr	set_password_str
+url/url_canon.h	717	Replacements::SetPasswordStr	set_password_str
+url/url_canon.h	717	Replacements::ClearPassword	clear_password
+url/url_canon.h	717	Replacements::MaybePassword	maybe_password
+url/url_canon.h	717	Replacements::IsPasswordOverridden	is_password_overridden
+url/url_canon.h	717	Replacements::SetHost	set_host
+url/url_canon.h	717	Replacements::SetHostStr	set_host_str
+url/url_canon.h	717	Replacements::SetHostStr	set_host_str
+url/url_canon.h	717	Replacements::ClearHost	clear_host
+url/url_canon.h	717	Replacements::MaybeHost	maybe_host
+url/url_canon.h	717	Replacements::SpecUntilHostOrEmpty	spec_until_host_or_empty
+url/url_canon.h	717	Replacements::IsHostOverridden	is_host_overridden
+url/url_canon.h	717	Replacements::SetPort	set_port
+url/url_canon.h	717	Replacements::SetPortStr	set_port_str
+url/url_canon.h	717	Replacements::SetPortStr	set_port_str
+url/url_canon.h	717	Replacements::ClearPort	clear_port
+url/url_canon.h	717	Replacements::MaybePort	maybe_port
+url/url_canon.h	717	Replacements::IsPortOverridden	is_port_overridden
+url/url_canon.h	717	Replacements::SetPath	set_path
+url/url_canon.h	717	Replacements::SetPathStr	set_path_str
+url/url_canon.h	717	Replacements::SetPathStr	set_path_str
+url/url_canon.h	717	Replacements::ClearPath	clear_path
+url/url_canon.h	717	Replacements::MaybePath	maybe_path
+url/url_canon.h	717	Replacements::IsPathOverridden	is_path_overridden
+url/url_canon.h	717	Replacements::SetQuery	set_query
+url/url_canon.h	717	Replacements::SetQueryStr	set_query_str
+url/url_canon.h	717	Replacements::SetQueryStr	set_query_str
+url/url_canon.h	717	Replacements::ClearQuery	clear_query
+url/url_canon.h	717	Replacements::MaybeQuery	maybe_query
+url/url_canon.h	717	Replacements::IsQueryOverridden	is_query_overridden
+url/url_canon.h	717	Replacements::SetRef	set_ref
+url/url_canon.h	717	Replacements::SetRefStr	set_ref_str
+url/url_canon.h	717	Replacements::SetRefStr	set_ref_str
+url/url_canon.h	717	Replacements::ClearRef	clear_ref
+url/url_canon.h	717	Replacements::MaybeRef	maybe_ref
+url/url_canon.h	717	Replacements::IsRefOverridden	is_ref_overridden
+url/url_canon.h	717	Replacements::sources	sources
+url/url_canon.h	717	Replacements::components	components
+url/url_canon.h	717	Replacements::Placeholder	placeholder
+url/url_canon.cc	7	(file)	no code outside functions: the explicit instantiations are generic in Rust
+url/url_parse_internal.h	84	(file)	helpers in parsed-free module url_parse_internal; ParsePathInternal and the other parser functions are in url_parse.cc, not in this crate
+url/url_parse_internal.h	84	IsSlashOrBackslash	is_slash_or_backslash
+url/url_parse_internal.h	84	IsSlashOrBackslash	is_slash_or_backslash
+url/url_parse_internal.h	84	ShouldTrimFromUrl	should_trim_from_url
+url/url_parse_internal.h	84	ShouldTrimFromUrl	should_trim_from_url
+url/url_parse_internal.h	84	TrimUrl	trim_url
+url/url_parse_internal.h	84	CountConsecutiveSlashesOrBackslashes	count_consecutive_slashes_or_backslashes
+url/url_parse_internal.h	84	IsSlash	is_slash
+url/url_parse_internal.h	84	IsSlash	is_slash
+url/url_parse_internal.h	84	CountConsecutiveSlashes	count_consecutive_slashes
+url/url_file.h	58	(file)	no constants or types outside the functions
+url/url_file.h	58	IsWindowsDriveSeparator	is_windows_drive_separator
+url/url_file.h	58	IsWindowsDriveSeparator	is_windows_drive_separator
+url/url_file.h	58	DoesContainWindowsDriveSpecUntil	does_contain_windows_drive_spec_until
+url/url_file.h	58	DoesBeginWindowsDriveSpec	does_begin_windows_drive_spec
+url/url_file.h	58	DoesBeginUncPath	does_begin_unc_path
+url/url_constants.h	59	(file)	narrow constants re-exported from url_4::url_constants; UTF-16 constants are the `*16` names written in url_constants.rs
+url/url_util_internal.h	13	(file)	CompareSchemeComponent is ported in url_4::url_util_internal::compare_scheme_component; nothing else here
+url/url_canon_etc.cc	274	(file)	constant tables kSchemeCanonical and kShouldEscapeCharInFragment, as const arrays
+url/url_canon_etc.cc	274	IsRemovableURLWhitespace	is_removable_url_whitespace
+url/url_canon_etc.cc	274	DoRemoveUrlWhitespace	remove_url_whitespace
+url/url_canon_etc.cc	274	IsSchemeFirstChar	is_scheme_first_char
+url/url_canon_etc.cc	274	DoScheme	canonicalize_scheme
+url/url_canon_etc.cc	274	DoUserInfo	canonicalize_user_info
+url/url_canon_etc.cc	274	DoPort	canonicalize_port
+url/url_canon_etc.cc	274	DoCanonicalizeRef	canonicalize_ref
+url/url_canon_etc.cc	274	RemoveUrlWhitespace	remove_url_whitespace
+url/url_canon_etc.cc	274	RemoveUrlWhitespace	remove_url_whitespace
+url/url_canon_etc.cc	274	CanonicalSchemeChar	canonical_scheme_char
+url/url_canon_etc.cc	274	CanonicalizeScheme	canonicalize_scheme
+url/url_canon_etc.cc	274	CanonicalizeScheme	canonicalize_scheme
+url/url_canon_etc.cc	274	CanonicalizeUserInfo	canonicalize_user_info
+url/url_canon_etc.cc	274	CanonicalizeUserInfo	canonicalize_user_info
+url/url_canon_etc.cc	274	CanonicalizePort	canonicalize_port
+url/url_canon_etc.cc	274	CanonicalizePort	canonicalize_port
+url/url_canon_etc.cc	274	CanonicalizeRef	canonicalize_ref
+url/url_canon_etc.cc	274	CanonicalizeRef	canonicalize_ref
+url/url_canon_filesystemurl.cc	95	(file)	no constants or types
+url/url_canon_filesystemurl.cc	95	DoCanonicalizeFileSystemUrl	do_canonicalize_file_system_url
+url/url_canon_filesystemurl.cc	95	CanonicalizeFileSystemUrl	canonicalize_file_system_url
+url/url_canon_filesystemurl.cc	95	CanonicalizeFileSystemUrl	canonicalize_file_system_url
+url/url_canon_filesystemurl.cc	95	ReplaceFileSystemUrl	replace_file_system_url
+url/url_canon_filesystemurl.cc	95	ReplaceFileSystemUrl	replace_file_system_url_utf16
+url/url_canon_fileurl.cc	158	(file)	no constants or types
+url/url_canon_fileurl.cc	158	IsLocalhost	is_localhost
+url/url_canon_fileurl.cc	158	IsLocalhost	is_localhost
+url/url_canon_fileurl.cc	158	DoFindWindowsDriveLetter	do_find_windows_drive_letter
+url/url_canon_fileurl.cc	158	FileDoDriveSpec	file_do_drive_spec
+url/url_canon_fileurl.cc	158	DoFileCanonicalizePath	do_file_canonicalize_path
+url/url_canon_fileurl.cc	158	DoCanonicalizeFileUrl	do_canonicalize_file_url
+url/url_canon_fileurl.cc	158	FindWindowsDriveLetter	find_windows_drive_letter
+url/url_canon_fileurl.cc	158	FindWindowsDriveLetter	find_windows_drive_letter
+url/url_canon_fileurl.cc	158	CanonicalizeFileUrl	canonicalize_file_url
+url/url_canon_fileurl.cc	158	CanonicalizeFileUrl	canonicalize_file_url
+url/url_canon_fileurl.cc	158	FileCanonicalizePath	file_canonicalize_path
+url/url_canon_fileurl.cc	158	FileCanonicalizePath	file_canonicalize_path
+url/url_canon_fileurl.cc	158	ReplaceFileUrl	replace_file_url
+url/url_canon_fileurl.cc	158	ReplaceFileUrl	replace_file_url_utf16
+url/url_canon_mailtourl.cc	87	(file)	no constants or types
+url/url_canon_mailtourl.cc	87	ShouldEncodeMailboxCharacter	should_encode_mailbox_character
+url/url_canon_mailtourl.cc	87	DoCanonicalizeMailtoUrl	do_canonicalize_mailto_url
+url/url_canon_mailtourl.cc	87	CanonicalizeMailtoUrl	canonicalize_mailto_url
+url/url_canon_mailtourl.cc	87	CanonicalizeMailtoUrl	canonicalize_mailto_url
+url/url_canon_mailtourl.cc	87	ReplaceMailtoUrl	replace_mailto_url
+url/url_canon_mailtourl.cc	87	ReplaceMailtoUrl	replace_mailto_url_utf16
+url/url_canon_non_special_url.cc	135	(file)	no constants or types
+url/url_canon_non_special_url.cc	135	DoCanonicalizeNonSpecialUrl	do_canonicalize_non_special_url
+url/url_canon_non_special_url.cc	135	CanonicalizeNonSpecialUrl	canonicalize_non_special_url
+url/url_canon_non_special_url.cc	135	CanonicalizeNonSpecialUrl	canonicalize_non_special_url
+url/url_canon_non_special_url.cc	135	ReplaceNonSpecialUrl	replace_non_special_url
+url/url_canon_non_special_url.cc	135	ReplaceNonSpecialUrl	replace_non_special_url_utf16
+url/url_canon_pathurl.cc	93	(file)	no constants or types
+url/url_canon_pathurl.cc	93	DoCanonicalizePathComponent	do_canonicalize_path_component
+url/url_canon_pathurl.cc	93	DoCanonicalizePathUrl	do_canonicalize_path_url
+url/url_canon_pathurl.cc	93	CanonicalizePathUrl	canonicalize_path_url
+url/url_canon_pathurl.cc	93	CanonicalizePathUrl	canonicalize_path_url
+url/url_canon_pathurl.cc	93	CanonicalizePathUrlPath	canonicalize_path_url_path
+url/url_canon_pathurl.cc	93	CanonicalizePathUrlPath	canonicalize_path_url_path
+url/url_canon_pathurl.cc	93	ReplacePathUrl	replace_path_url
+url/url_canon_pathurl.cc	93	ReplacePathUrl	replace_path_url_utf16
+url/url_canon_query.cc	77	(file)	no constants or types
+url/url_canon_query.cc	77	AppendRaw8BitQueryString	append_raw_8bit_query_string
+url/url_canon_query.cc	77	RunConverter	run_converter
+url/url_canon_query.cc	77	RunConverter	run_converter
+url/url_canon_query.cc	77	DoConvertToQueryEncoding	do_convert_to_query_encoding
+url/url_canon_query.cc	77	DoCanonicalizeQuery	do_canonicalize_query
+url/url_canon_query.cc	77	CanonicalizeQuery	canonicalize_query
+url/url_canon_query.cc	77	CanonicalizeQuery	canonicalize_query
+url/url_canon_query.cc	77	ConvertUTF16ToQueryEncoding	convert_utf16_to_query_encoding
+cc/input/browser_controls_state.h	11	(file)	enum BrowserControlsState, with MAX_VALUE for kMaxValue
+ipc/ipc_listener.h	21	(file)	trait Listener; ToDebugString is declared but defined in ipc_listener.cc, not here
+ipc/ipc_listener.h	21	Listener::OnChannelConnected	on_channel_connected
+ipc/ipc_listener.h	21	Listener::OnChannelError	on_channel_error
+ipc/ipc_listener.h	21	Listener::OnAssociatedInterfaceRequest	missing needs mojo::ScopedInterfaceEndpointHandle, which chromium-mojom does not have yet
+ipc/ipc_listener.h	21	Listener::~Listener	builtin drop: a trait has no destructor

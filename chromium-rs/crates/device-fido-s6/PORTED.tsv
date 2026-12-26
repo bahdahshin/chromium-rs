@@ -1,0 +1,38 @@
+# C++ file	lines	function	in Rust
+device/fido/authenticator_make_credential_response.h	52	(file)	AuthenticatorMakeCredentialResponse, the struct of the header
+device/fido/authenticator_make_credential_response.cc	115	(file)	the struct and the functions of the file, see the rows below
+device/fido/authenticator_make_credential_response.cc	115	AuthenticatorMakeCredentialResponse::CreateFromU2fRegisterResponse	AuthenticatorMakeCredentialResponse::create_from_u2f_register_response
+device/fido/authenticator_make_credential_response.cc	115	AuthenticatorMakeCredentialResponse::AuthenticatorMakeCredentialResponse	AuthenticatorMakeCredentialResponse::new
+device/fido/authenticator_make_credential_response.cc	115	AuthenticatorMakeCredentialResponse::GetCBOREncodedAttestationObject	AuthenticatorMakeCredentialResponse::get_cbor_encoded_attestation_object
+device/fido/authenticator_make_credential_response.cc	115	AuthenticatorMakeCredentialResponse::GetRpIdHash	AuthenticatorMakeCredentialResponse::get_rp_id_hash
+device/fido/authenticator_make_credential_response.cc	115	AsCTAPStyleCBORBytes	as_ctap_style_cbor_bytes
+device/fido/device_response_converter.h	36	(file)	CborPathPredicate, the type of the header
+device/fido/device_response_converter.cc	864	(file)	the constants and helpers of the file, see the rows below
+device/fido/device_response_converter.cc	864	ParseCmtgKeyResponsesFromOutputs	parse_cmtg_key_responses_from_outputs
+device/fido/device_response_converter.cc	864	ConvertStringToProtocolVersion	convert_string_to_protocol_version
+device/fido/device_response_converter.cc	864	ConvertStringToCtap2Version	convert_string_to_ctap2_version
+device/fido/device_response_converter.cc	864	GetPRFOutputs	get_prf_outputs
+device/fido/device_response_converter.cc	864	GetResponseCode	get_response_code
+device/fido/device_response_converter.cc	864	ReadCTAPMakeCredentialResponse	read_ctap_make_credential_response
+device/fido/device_response_converter.cc	864	ReadCTAPGetAssertionResponse	read_ctap_get_assertion_response
+device/fido/device_response_converter.cc	864	ReadCTAPGetInfoResponse	read_ctap_get_info_response
+device/fido/device_response_converter.cc	864	FixInvalidUTF8String	fix_invalid_utf8_string
+device/fido/device_response_converter.cc	864	FixInvalidUTF8Value	fix_invalid_utf8_value
+device/fido/device_response_converter.cc	864	FixInvalidUTF8	fix_invalid_utf8
+device/fido/device_response_converter.cc	864	ToPINUVAuthProtocol	to_pin_uv_auth_protocol
+device/fido/device_response_converter.cc	864	RedactCtapGetAssertionResponse	redact_ctap_get_assertion_response
+device/fido/ctap_request_common.h	27	(file)	HmacSecret, the struct of the header
+device/fido/ctap_request_common.cc	68	(file)	the functions of the file, see the rows below
+device/fido/ctap_request_common.cc	68	HMACSecret::HMACSecret	HmacSecret::new
+device/fido/ctap_request_common.cc	68	HMACSecret::Parse	HmacSecret::parse
+device/fido/ctap_request_common.cc	68	HMACSecret::AsCBORMapValue	HmacSecret::as_cbor_map_value
+device/fido/ctap_get_assertion_request.h	86	(file)	CtapGetAssertionOptions, CtapGetAssertionRequest and CtapGetNextAssertionRequest, the structs of the header
+device/fido/ctap_get_assertion_request.h	86	CtapGetAssertionRequest::Parse	CtapGetAssertionRequest::parse
+device/fido/ctap_get_assertion_request.cc	361	(file)	the helpers of the file, see the rows below
+device/fido/ctap_get_assertion_request.cc	361	IsGetAssertionOptionMapFormatCorrect	is_get_assertion_option_map_format_correct
+device/fido/ctap_get_assertion_request.cc	361	AreGetAssertionRequestMapKeysCorrect	are_get_assertion_request_map_keys_correct
+device/fido/ctap_get_assertion_request.cc	361	operator<	prf_input_less
+device/fido/ctap_get_assertion_request.cc	361	CtapGetAssertionRequest::Parse	CtapGetAssertionRequest::parse_with_opts
+device/fido/ctap_get_assertion_request.cc	361	CtapGetAssertionRequest::CtapGetAssertionRequest	CtapGetAssertionRequest::new
+device/fido/ctap_get_assertion_request.cc	361	AsCTAPRequestValuePair	as_ctap_request_value_pair
+device/fido/ctap_get_assertion_request.cc	361	AsCTAPRequestValuePair	as_ctap_next_request_value_pair

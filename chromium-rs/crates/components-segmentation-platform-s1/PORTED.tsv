@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+components/segmentation_platform/public/types/processed_value.h	52	(file)	types: ProcessedValueType, ProcessedValue and Tensor in public::types::processed_value
+components/segmentation_platform/public/types/processed_value.cc	134	(file)	types: ProcessedValue impls and Display in public::types::processed_value
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<bool>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<i32>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<f32>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<f64>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<&str>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<Time>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<i64>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin From<&GURL>
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ProcessedValue	builtin Clone
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::operator=	builtin Clone
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::operator==	PartialEq::eq
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::ToDebugValue	ProcessedValue::to_debug_value
+components/segmentation_platform/public/types/processed_value.cc	134	ProcessedValue::FromFloat	ProcessedValue::from_float
+components/segmentation_platform/public/types/processed_value.cc	134	operator<<	Display::fmt
+components/segmentation_platform/internal/database/ukm_types.h	44	(file)	types: UkmEventHash, UkmMetricHash, UrlId, UmaMetricEntry, CleanupItem, aliases in internal::database::ukm_types
+components/segmentation_platform/internal/database/ukm_types.cc	25	(file)	CleanupItem constants and functions in internal::database::ukm_types
+components/segmentation_platform/internal/database/ukm_types.cc	25	CleanupItem::CleanupItem	CleanupItem::new
+components/segmentation_platform/internal/database/ukm_types.cc	25	CleanupItem::IsUma	CleanupItem::is_uma
+components/segmentation_platform/public/constants.h	184	(file)	constants: all string constants in public::constants
+components/segmentation_platform/public/constants.cc	50	(file)	constants: string constants in public::constants
+components/segmentation_platform/public/constants.cc	50	SegmentIdToHistogramVariantInternal	segment_id_to_histogram_variant_internal
+components/segmentation_platform/public/constants.cc	50	SegmentIdToHistogramVariant	segment_id_to_histogram_variant
+components/segmentation_platform/public/constants.cc	50	GetSubsegmentKey	get_subsegment_key
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	(file)	features module (DefaultValue, UMAFeature, SqlFeature, CustomInput, Feature) and MetadataWriter types
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::Value::Value	builtin DefaultValue::Single
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::Value::Value	builtin DefaultValue::Span
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::Value::Value	builtin DefaultValue::Array
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::DefaultValue	builtin DefaultValue::Single
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::DefaultValue	builtin DefaultValue::Span
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	DefaultValue::DefaultValue	builtin DefaultValue::Array
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAFeature::FromUserAction	UMAFeature::from_user_action
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAFeature::FromValueHistogram	UMAFeature::from_value_histogram
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAFeature::FromEnumHistogram	UMAFeature::from_enum_histogram
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAFeature::FromEnumHistogram	UMAFeature::from_enum_histogram
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAFeature::FromLatestOrDefaultValue	UMAFeature::from_latest_or_default_value
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	Feature::FromUMAFeature	Feature::from_uma_feature
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	Feature::FromSqlFeature	Feature::from_sql_feature
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	Feature::FromCustomInput	Feature::from_custom_input
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UserAction	features::user_action
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAEnum	features::uma_enum
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAEnum	features::uma_enum
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMACount	features::uma_count
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	InputContext	features::input_context
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	LatestOrDefaultValue	features::latest_or_default_value
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMASum	features::uma_sum
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	UMAAggregate	features::uma_aggregate
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	MetadataWriter::AddFeatures	MetadataWriter::add_feature_set
+components/segmentation_platform/internal/metadata/metadata_writer.h	306	MetadataWriter::AddOutputConfigForMultiClassClassifier	MetadataWriter::add_output_config_for_multi_class_classifier_from_label_set
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	(file)	MetadataWriter: the writer functions in internal::metadata::metadata_writer
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	FillDefaultValues	fill_default_values
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	FillCustomInput	fill_custom_input
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	PopulateMultiClassClassifier	populate_multi_class_classifier
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::MetadataWriter	MetadataWriter::new
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddUmaFeatures	MetadataWriter::add_uma_features
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddFeatures	MetadataWriter::add_features
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddSqlFeature	MetadataWriter::add_sql_feature
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddSqlFeature	MetadataWriter::add_sql_feature_with_bind_values
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddCustomInput	MetadataWriter::add_custom_input
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddDiscreteMappingEntries	MetadataWriter::add_discrete_mapping_entries
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddBooleanSegmentDiscreteMapping	MetadataWriter::add_boolean_segment_discrete_mapping
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddBooleanSegmentDiscreteMappingWithSubsegments	MetadataWriter::add_boolean_segment_discrete_mapping_with_subsegments
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::SetSegmentationMetadataConfig	MetadataWriter::set_segmentation_metadata_config
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::SetDefaultSegmentationMetadataConfig	MetadataWriter::set_default_segmentation_metadata_config
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForBinaryClassifier	MetadataWriter::add_output_config_for_binary_classifier
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::SetIgnorePreviousModelTTLInOutputConfig	MetadataWriter::set_ignore_previous_model_ttl_in_output_config
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForMultiClassClassifier	MetadataWriter::add_output_config_for_multi_class_classifier
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForMultiClassClassifier	MetadataWriter::add_output_config_for_multi_class_classifier
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForMultiClassClassifier	MetadataWriter::add_output_config_for_multi_class_classifier_with_thresholds
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForBinnedClassifier	MetadataWriter::add_output_config_for_binned_classifier
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddOutputConfigForGenericPredictor	MetadataWriter::add_output_config_for_generic_predictor
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddPredictedResultTTLInOutputConfig	MetadataWriter::add_predicted_result_ttl_in_output_config
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddDelayTrigger	MetadataWriter::add_delay_trigger
+components/segmentation_platform/internal/metadata/metadata_writer.cc	304	MetadataWriter::AddFromInputContext	MetadataWriter::add_from_input_context
+components/segmentation_platform/public/input_delegate.h	34	(file)	InputDelegate, InputDelegateHolder and ProcessedCallback in public::input_delegate
+components/segmentation_platform/public/input_delegate.h	34	InputDelegate::Process	InputDelegate::process
+components/segmentation_platform/public/input_delegate.cc	20	(file)	InputDelegateHolder in public::input_delegate
+components/segmentation_platform/public/input_delegate.cc	20	InputDelegateHolder::GetDelegate	InputDelegateHolder::get_delegate
+components/segmentation_platform/public/input_delegate.cc	20	InputDelegateHolder::SetDelegate	InputDelegateHolder::set_delegate
+components/segmentation_platform/public/model_provider.h	63	(file)	ModelProvider, DefaultModelProvider, ModelProviderFactory and their types in public::model_provider
+components/segmentation_platform/public/model_provider.h	63	ModelProvider::InitAndFetchModel	ModelProvider::init_and_fetch_model
+components/segmentation_platform/public/model_provider.h	63	ModelProvider::ExecuteModelWithInput	ModelProvider::execute_model_with_input
+components/segmentation_platform/public/model_provider.h	63	ModelProvider::ModelAvailable	ModelProvider::model_available
+components/segmentation_platform/public/model_provider.h	63	DefaultModelProvider::GetModelConfig	DefaultModelProvider::get_model_config
+components/segmentation_platform/public/model_provider.h	63	ModelProviderFactory::CreateProvider	ModelProviderFactory::create_provider
+components/segmentation_platform/public/model_provider.h	63	ModelProviderFactory::CreateDefaultProvider	ModelProviderFactory::create_default_provider
+components/segmentation_platform/public/model_provider.cc	24	(file)	ModelProvider functions in public::model_provider
+components/segmentation_platform/public/model_provider.cc	24	ModelProvider::ModelProvider	builtin the segment id is kept by each implementer and returned by ModelProvider::segment_id
+components/segmentation_platform/public/model_provider.cc	24	DefaultModelProvider::ModelConfig::ModelConfig	ModelConfig::new
+components/segmentation_platform/public/model_provider.cc	24	DefaultModelProvider::DefaultModelProvider	builtin DefaultModelProvider is a trait and has no state of its own
+components/segmentation_platform/public/model_provider.cc	24	DefaultModelProvider::InitAndFetchModel	default_init_and_fetch_model
+components/segmentation_platform/public/model_provider.cc	24	DefaultModelProvider::ModelAvailable	default_model_available
+components/segmentation_platform/public/trigger.h	8	(file)	TrainingRequestId and FeatureProcessorStateId in public::trigger
+components/segmentation_platform/public/config.h	45	(file)	Config and Config::SegmentMetadata in public::config
+components/segmentation_platform/public/config.cc	43	(file)	Config functions in public::config
+components/segmentation_platform/public/config.cc	43	Config::SegmentMetadata::SegmentMetadata	SegmentMetadata::new
+components/segmentation_platform/public/config.cc	43	Config::SegmentMetadata::SegmentMetadata	SegmentMetadata::with_default_provider
+components/segmentation_platform/public/config.cc	43	Config::SegmentMetadata::operator==	PartialEq::eq
+components/segmentation_platform/public/config.cc	43	Config::AddSegmentId	Config::add_segment_id
+components/segmentation_platform/public/config.cc	43	Config::AddSegmentId	Config::add_segment_id_with_provider
+components/segmentation_platform/public/config.cc	43	Config::GetSegmentationFilterName	Config::get_segmentation_filter_name
+components/segmentation_platform/public/config.cc	43	Config::GetSegmentUmaName	Config::get_segment_uma_name
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.h	23	(file)	ChromeUserEngagement and its feature flag in embedder::default_model::chrome_user_engagement
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	(file)	ChromeUserEngagement functions and constants in embedder::default_model::chrome_user_engagement
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	UserEngagementBucketToString	user_engagement_bucket_to_string
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	ChromeUserEngagement::GetConfig	ChromeUserEngagement::get_config
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	ChromeUserEngagement::ChromeUserEngagement	ChromeUserEngagement::new
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	ChromeUserEngagement::GetModelConfig	ChromeUserEngagement::get_model_config
+components/segmentation_platform/embedder/default_model/chrome_user_engagement.cc	123	ChromeUserEngagement::ExecuteModelWithInput	ChromeUserEngagement::execute_model_with_input
+components/segmentation_platform/embedder/home_modules/tips_manager/constants.h	35	(file)	TipIdentifier, TipPresentationContext and the keys in embedder::home_modules::tips_manager::constants
+components/segmentation_platform/embedder/home_modules/tips_manager/constants.cc	73	(file)	names and keys in embedder::home_modules::tips_manager::constants
+components/segmentation_platform/embedder/home_modules/tips_manager/constants.cc	73	NameForTipIdentifier	name_for_tip_identifier
+components/segmentation_platform/embedder/home_modules/tips_manager/constants.cc	73	TipIdentifierForName	tip_identifier_for_name
+components/segmentation_platform/embedder/home_modules/tips_manager/constants.cc	73	NameForTipPresentationContext	name_for_tip_presentation_context
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.h	23	(file)	OptimizationTargetSegmentationDummy and its feature flag in embedder::default_model::optimization_target_segmentation_dummy
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.cc	71	(file)	OptimizationTargetSegmentationDummy functions and constants in embedder::default_model::optimization_target_segmentation_dummy
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.cc	71	OptimizationTargetSegmentationDummy::GetConfig	OptimizationTargetSegmentationDummy::get_config
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.cc	71	OptimizationTargetSegmentationDummy::OptimizationTargetSegmentationDummy	OptimizationTargetSegmentationDummy::new
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.cc	71	OptimizationTargetSegmentationDummy::GetModelConfig	OptimizationTargetSegmentationDummy::get_model_config
+components/segmentation_platform/embedder/default_model/optimization_target_segmentation_dummy.cc	71	OptimizationTargetSegmentationDummy::ExecuteModelWithInput	OptimizationTargetSegmentationDummy::execute_model_with_input
+components/segmentation_platform/internal/database/database_maintenance.h	10	(file)	DatabaseMaintenance trait in internal::database::database_maintenance
+components/segmentation_platform/internal/database/database_maintenance.h	10	DatabaseMaintenance::ExecuteMaintenanceTasks	DatabaseMaintenance::execute_maintenance_tasks

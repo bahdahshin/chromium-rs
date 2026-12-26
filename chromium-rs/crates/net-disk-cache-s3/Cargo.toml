@@ -1,0 +1,39 @@
+[package]
+name = "net-disk-cache-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/disk_cache/blockfile"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s6 = { path = "../media-base-s6" }
+media-base-s9 = { path = "../media-base-s9" }
+media-gpu-s3 = { path = "../media-gpu-s3" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-disk-cache-s1 = { path = "../net-disk-cache-s1" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+url-s2 = { path = "../url-s2" }
+websocket-frames = { path = "../websocket-frames" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-http-s8 = { path = "../net-http-s8" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+net-network-error-logging-s1 = { path = "../net-network-error-logging-s1" }

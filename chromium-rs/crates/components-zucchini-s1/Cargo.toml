@@ -1,0 +1,20 @@
+[package]
+name = "components-zucchini-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/zucchini"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s2 = { path = "../chrome-installer-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-variations-s2 = { path = "../components-variations-s2" }

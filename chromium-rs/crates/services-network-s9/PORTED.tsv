@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/cors/origin_access_entry.h	55	(file)	is_subdomain_of_host, MatchResult
+services/network/public/cpp/cors/origin_access_entry.h	55	OriginAccessEntry::host_is_ip_address	OriginAccessEntry::host_is_ip_address
+services/network/public/cpp/cors/origin_access_entry.h	55	OriginAccessEntry::priority	OriginAccessEntry::priority
+services/network/public/cpp/cors/origin_access_entry.h	55	OriginAccessEntry::registrable_domain	OriginAccessEntry::registrable_domain
+services/network/public/cpp/cors/origin_access_entry.cc	119	(file)	CorsDeps, MatchResult
+services/network/public/cpp/cors/origin_access_entry.cc	119	IsPublicSuffixSubdomainOfHost	is_public_suffix_subdomain_of_host
+services/network/public/cpp/cors/origin_access_entry.cc	119	IsSubdomainOfHost	is_subdomain_of_host
+services/network/public/cpp/cors/origin_access_entry.cc	119	OriginAccessEntry::OriginAccessEntry	OriginAccessEntry::new
+services/network/public/cpp/cors/origin_access_entry.cc	119	OriginAccessEntry::MatchesOrigin	OriginAccessEntry::matches_origin
+services/network/public/cpp/cors/origin_access_entry.cc	119	OriginAccessEntry::MatchesDomain	OriginAccessEntry::matches_domain
+services/network/public/cpp/cors/origin_access_entry.cc	119	OriginAccessEntry::CreateCorsOriginPattern	OriginAccessEntry::create_cors_origin_pattern
+services/network/public/cpp/cors/origin_access_list.h	83	(file)	AccessState
+services/network/public/cpp/cors/origin_access_list.cc	157	(file)	AccessState, PatternsMap
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::SetAllowListForOrigin	OriginAccessList::set_allow_list_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::AddAllowListEntryForOrigin	OriginAccessList::add_allow_list_entry_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::SetBlockListForOrigin	OriginAccessList::set_block_list_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::AddBlockListEntryForOrigin	OriginAccessList::add_block_list_entry_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::ClearForOrigin	OriginAccessList::clear_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::Clear	OriginAccessList::clear
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::CheckAccessState	OriginAccessList::check_access_state
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::CheckAccessState	OriginAccessList::check_access_state_for_request
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::CreateCorsOriginAccessPatternsList	OriginAccessList::create_cors_origin_access_patterns_list
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::SetForOrigin	set_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::AddForOrigin	add_for_origin
+services/network/public/cpp/cors/origin_access_list.cc	157	OriginAccessList::GetHighestPriorityOfRuleForOrigin	get_highest_priority_of_rule_for_origin
+services/network/public/cpp/net_adapters.h	123	(file)	StagingBuffer, StagingBufferPool, NetToMojoPendingBuffer, NetToMojoIOBuffer, MojoToNetPendingBuffer, MojoToNetIOBuffer, DataPipeProducerHandle
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::StagingBufferPool::HasBufferForTesting	StagingBufferPool::has_buffer_for_testing
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::StagingBufferPool::GetWeakPtr	StagingBufferPool::get_weak_ptr
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::buffer	NetToMojoPendingBuffer::bytes
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::size	NetToMojoPendingBuffer::size
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::data	NetToMojoPendingBuffer::bytes
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::begin	builtin iterator: the bytes are taken with bytes() instead
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::end	builtin iterator: the bytes are taken with bytes() instead
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::StagingBuffer::span	StagingBuffer::bytes
+services/network/public/cpp/net_adapters.h	123	NetToMojoPendingBuffer::staging_buffer	NetToMojoPendingBuffer::staging_buffer
+services/network/public/cpp/net_adapters.h	123	MojoToNetPendingBuffer::buffer	MojoToNetPendingBuffer::bytes
+services/network/public/cpp/net_adapters.h	123	MojoToNetPendingBuffer::size	MojoToNetPendingBuffer::size
+services/network/public/cpp/net_adapters.h	123	MojoToNetPendingBuffer::data	MojoToNetPendingBuffer::bytes
+services/network/public/cpp/net_adapters.h	123	MojoToNetPendingBuffer::begin	builtin iterator: the bytes are taken with bytes() instead
+services/network/public/cpp/net_adapters.h	123	MojoToNetPendingBuffer::end	builtin iterator: the bytes are taken with bytes() instead
+services/network/public/cpp/net_adapters.cc	166	(file)	MAX_BUF_SIZE, StagingBuffer, StagingBufferPool, NetToMojoPendingBuffer, NetToMojoIOBuffer, MojoToNetPendingBuffer, MojoToNetIOBuffer
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::StagingBuffer::StagingBuffer	StagingBuffer::new
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::StagingBufferPool::Reset	StagingBufferPool::reset
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::StagingBufferPool::Take	StagingBufferPool::take
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::StagingBufferPool::PutIfUniquelyOwned	StagingBufferPool::put_if_uniquely_owned
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::NetToMojoPendingBuffer	NetToMojoPendingBuffer::new
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::~NetToMojoPendingBuffer	builtin Drop: ends the write with 0 bytes when it was not completed
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::BeginWrite	begin_write
+services/network/public/cpp/net_adapters.cc	166	NetToMojoPendingBuffer::Complete	NetToMojoPendingBuffer::complete
+services/network/public/cpp/net_adapters.cc	166	NetToMojoIOBuffer::NetToMojoIOBuffer	NetToMojoIOBuffer::new
+services/network/public/cpp/net_adapters.cc	166	NetToMojoIOBuffer::~NetToMojoIOBuffer	builtin Drop: the staging or pending buffer is released
+services/network/public/cpp/net_adapters.cc	166	MojoToNetPendingBuffer::MojoToNetPendingBuffer	MojoToNetPendingBuffer::new
+services/network/public/cpp/net_adapters.cc	166	MojoToNetPendingBuffer::BeginRead	MojoToNetPendingBuffer::begin_read
+services/network/public/cpp/net_adapters.cc	166	MojoToNetPendingBuffer::CompleteRead	MojoToNetPendingBuffer::complete_read
+services/network/public/cpp/net_adapters.cc	166	MojoToNetPendingBuffer::ReleaseHandle	MojoToNetPendingBuffer::release_handle
+services/network/public/cpp/net_adapters.cc	166	MojoToNetPendingBuffer::IsComplete	MojoToNetPendingBuffer::is_complete
+services/network/public/cpp/net_adapters.cc	166	MojoToNetIOBuffer::MojoToNetIOBuffer	MojoToNetIOBuffer::new
+services/network/public/cpp/net_adapters.cc	166	MojoToNetIOBuffer::~MojoToNetIOBuffer	builtin Drop: completes the read of the pending buffer
+services/network/public/cpp/source_stream_to_data_pipe.h	52	(file)	SourceStreamToDataPipe, State, Inner
+services/network/public/cpp/source_stream_to_data_pipe.h	52	SourceStreamToDataPipe::TransferredBytes	SourceStreamToDataPipe::transferred_bytes
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	(file)	do_loop, do_begin_write, do_begin_write_complete, do_read_data, did_read, on_io_complete, do_read_data_complete, on_writable, cleanup_and_run_callback
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::SourceStreamToDataPipe	SourceStreamToDataPipe::new
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::Start	SourceStreamToDataPipe::start
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DoLoop	do_loop
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DoBeginWrite	do_begin_write
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::OnDataPipeWritable	SourceStreamToDataPipe::on_data_pipe_writable
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DoBeginWriteComplete	do_begin_write_complete
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DoReadData	do_read_data
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DidRead	did_read
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::OnIOComplete	on_io_complete
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::DoReadDataComplete	do_read_data_complete
+services/network/public/cpp/source_stream_to_data_pipe.cc	134	SourceStreamToDataPipe::CleanupAndRunCallback	cleanup_and_run_callback
+services/network/shared_dictionary/shared_dictionary_cache.h	32	(file)	SharedDictionaryCache
+services/network/shared_dictionary/shared_dictionary_cache.cc	35	(file)	LruCache
+services/network/shared_dictionary/shared_dictionary_cache.cc	35	SharedDictionaryCache::SharedDictionaryCache	SharedDictionaryCache::new
+services/network/shared_dictionary/shared_dictionary_cache.cc	35	SharedDictionaryCache::Get	SharedDictionaryCache::get
+services/network/shared_dictionary/shared_dictionary_cache.cc	35	SharedDictionaryCache::Put	SharedDictionaryCache::put
+services/network/shared_dictionary/shared_dictionary_cache.cc	35	SharedDictionaryCache::Clear	SharedDictionaryCache::clear
+services/network/trust_tokens/trust_token_persister.h	62	(file)	TrustTokenPersister, PstKeyMatcher, PstTimeMatcher, IssuerRedemptionRecordMap
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::GetIssuerConfig	TrustTokenPersister::get_issuer_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::GetToplevelConfig	TrustTokenPersister::get_toplevel_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::GetIssuerToplevelPairConfig	TrustTokenPersister::get_issuer_toplevel_pair_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::SetIssuerConfig	TrustTokenPersister::set_issuer_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::SetToplevelConfig	TrustTokenPersister::set_toplevel_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::SetIssuerToplevelPairConfig	TrustTokenPersister::set_issuer_toplevel_pair_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::DeleteIssuerConfig	TrustTokenPersister::delete_issuer_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::DeleteToplevelConfig	TrustTokenPersister::delete_toplevel_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::DeleteIssuerToplevelPairConfig	TrustTokenPersister::delete_issuer_toplevel_pair_config
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::GetStoredTrustTokenCounts	TrustTokenPersister::get_stored_trust_token_counts
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::GetRedemptionRecords	TrustTokenPersister::get_redemption_records
+services/network/trust_tokens/trust_token_persister.h	62	TrustTokenPersister::DeleteForOrigins	TrustTokenPersister::delete_for_origins
+services/network/trust_tokens/in_memory_trust_token_persister.h	50	(file)	InMemoryTrustTokenPersister
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	(file)	InMemoryTrustTokenPersister
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::GetToplevelConfig	InMemoryTrustTokenPersister::get_toplevel_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::GetIssuerConfig	InMemoryTrustTokenPersister::get_issuer_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::GetIssuerToplevelPairConfig	InMemoryTrustTokenPersister::get_issuer_toplevel_pair_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::SetToplevelConfig	InMemoryTrustTokenPersister::set_toplevel_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::SetIssuerConfig	InMemoryTrustTokenPersister::set_issuer_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::SetIssuerToplevelPairConfig	InMemoryTrustTokenPersister::set_issuer_toplevel_pair_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::DeleteIssuerConfig	InMemoryTrustTokenPersister::delete_issuer_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::DeleteToplevelConfig	InMemoryTrustTokenPersister::delete_toplevel_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::DeleteIssuerToplevelPairConfig	InMemoryTrustTokenPersister::delete_issuer_toplevel_pair_config
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::GetStoredTrustTokenCounts	InMemoryTrustTokenPersister::get_stored_trust_token_counts
+services/network/trust_tokens/in_memory_trust_token_persister.cc	176	InMemoryTrustTokenPersister::GetRedemptionRecords	InMemoryTrustTokenPersister::get_redemption_records
+services/network/trust_tokens/trust_token_store.h	82	(file)	TrustTokenStore, RecordExpiryDelegate, TrustTokenClock
+services/network/trust_tokens/trust_token_store.h	82	TrustTokenStore::RecordExpiryDelegate::IsRecordExpired	RecordExpiryDelegate::is_record_expired
+services/network/trust_tokens/trust_token_store.cc	326	(file)	SystemClock, NeverExpiringExpiryDelegate
+services/network/trust_tokens/trust_token_store.cc	326	NeverExpiringExpiryDelegate::IsRecordExpired	NeverExpiringExpiryDelegate::is_record_expired
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::TrustTokenStore	TrustTokenStore::new
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::CreateForTesting	TrustTokenStore::create_for_testing
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::RecordIssuance	TrustTokenStore::record_issuance
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::TimeSinceLastIssuance	TrustTokenStore::time_since_last_issuance
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::IsRedemptionLimitHit	TrustTokenStore::is_redemption_limit_hit
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::TimeSinceLastRedemption	TrustTokenStore::time_since_last_redemption
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::IsAssociated	TrustTokenStore::is_associated
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::SetAssociation	TrustTokenStore::set_association
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::PruneStaleIssuerState	TrustTokenStore::prune_stale_issuer_state
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::AddTokens	TrustTokenStore::add_tokens
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::CountTokens	TrustTokenStore::count_tokens
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::RetrieveMatchingTokens	TrustTokenStore::retrieve_matching_tokens
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::DeleteToken	TrustTokenStore::delete_token
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::SetRedemptionRecord	TrustTokenStore::set_redemption_record
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::RetrieveNonstaleRedemptionRecord	TrustTokenStore::retrieve_nonstale_redemption_record
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::ClearDataForFilter	TrustTokenStore::clear_data_for_filter
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::ClearDataForPredicate	TrustTokenStore::clear_data_for_predicate
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::DeleteStoredTrustTokens	TrustTokenStore::delete_stored_trust_tokens
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::GetStoredTrustTokenCounts	TrustTokenStore::get_stored_trust_token_counts
+services/network/trust_tokens/trust_token_store.cc	326	TrustTokenStore::GetRedemptionRecords	TrustTokenStore::get_redemption_records
+storage/browser/file_system/copy_or_move_hook_delegate.h	41	(file)	CopyOrMoveHookDelegate, ErrorAction, StatusCallback, ErrorCallback
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	(file)	BaseCopyOrMoveHookDelegate
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::CopyOrMoveHookDelegate	BaseCopyOrMoveHookDelegate::new
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnBeginProcessFile	CopyOrMoveHookDelegate::on_begin_process_file
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnBeginProcessDirectory	CopyOrMoveHookDelegate::on_begin_process_directory
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnProgress	CopyOrMoveHookDelegate::on_progress
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnError	CopyOrMoveHookDelegate::on_error
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnEndCopy	CopyOrMoveHookDelegate::on_end_copy
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnEndMove	CopyOrMoveHookDelegate::on_end_move
+storage/browser/file_system/copy_or_move_hook_delegate.cc	50	CopyOrMoveHookDelegate::OnEndRemoveSource	CopyOrMoveHookDelegate::on_end_remove_source

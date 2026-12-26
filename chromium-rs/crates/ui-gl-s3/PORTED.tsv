@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+ui/gl/gl_surface_egl.h	176	(file)	GlSurfaceEgl, NativeViewGlSurfaceEgl, PbufferGlSurfaceEgl, SurfacelessEgl and their traits (types)
+ui/gl/gl_surface_egl.h	176	NativeViewGLSurfaceEGL::presentation_helper	NativeViewGlSurfaceEgl::presentation_helper
+ui/gl/gl_surface_egl.cc	888	(file)	constants ALL_TIMESTAMPS and FRAMES_AGO_TO_GET_SERVER_TIMESTAMPS (constants and types)
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::EGLSyncControlVSyncProvider	EglSyncControlHooks::new
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::~EGLSyncControlVSyncProvider	builtin drop
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::IsSupported	EglSyncControlHooks::is_supported
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::GetSyncValues	EglSyncControlHooks::get_sync_values
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::GetMscRate	EglSyncControlHooks::get_msc_rate
+ui/gl/gl_surface_egl.cc	888	EGLSyncControlVSyncProvider::IsHWClock	EglSyncControlHooks::is_hw_clock
+ui/gl/gl_surface_egl.cc	888	ValidateEglConfig	validate_egl_config
+ui/gl/gl_surface_egl.cc	888	IsAndroidEmulator	is_android_emulator
+ui/gl/gl_surface_egl.cc	888	ChooseConfig	choose_config
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GLSurfaceEGL	GlSurfaceEgl::new
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetFormat	GlSurfaceEgl::get_format
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetGLDisplay	GlSurfaceEgl::get_gl_display
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetConfig	GlSurfaceEgl::get_config
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetNativeVisualID	GlSurfaceEgl::get_native_visual_id
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetEGLDisplay	GlSurfaceEgl::get_egl_display
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::GetGLDisplayEGL	get_gl_display_egl
+ui/gl/gl_surface_egl.cc	888	GLSurfaceEGL::~GLSurfaceEGL	builtin drop
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::NativeViewGLSurfaceEGL	other-system Android
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::NativeViewGLSurfaceEGL	NativeViewGlSurfaceEgl::new
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetConfig	other-system Android
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::Initialize	NativeViewGlSurfaceEgl::initialize_with_format
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SupportsSwapTimestamps	NativeViewGlSurfaceEgl::supports_swap_timestamps
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SetEnableSwapTimestamps	NativeViewGlSurfaceEgl::set_enable_swap_timestamps
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::InitializeNativeWindow	NativeViewGlSurfaceEgl::initialize_native_window
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::Destroy	NativeViewGlSurfaceEgl::destroy
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::IsOffscreen	NativeViewGlSurfaceEgl::is_offscreen
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SwapBuffers	NativeViewGlSurfaceEgl::swap_buffers
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::UpdateSwapEvents	NativeViewGlSurfaceEgl::update_swap_events
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::TraceSwapEvents	missing tracing: TRACE_EVENT output is not ported
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::CreateVsyncProviderInternal	NativeViewGlSurfaceEgl::create_vsync_provider_internal
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetSize	NativeViewGlSurfaceEgl::get_size
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::Resize	NativeViewGlSurfaceEgl::resize
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::Recreate	NativeViewGlSurfaceEgl::recreate
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetHandle	NativeViewGlSurfaceEgl::get_handle
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetOrigin	NativeViewGlSurfaceEgl::get_origin
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetEGLTimestampClient	NativeViewGlSurfaceEgl::get_egl_timestamp_client
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::IsEGLTimestampSupported	NativeViewGlSurfaceEgl::is_egl_timestamp_supported
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetFrameTimestampInfoIfAvailable	NativeViewGlSurfaceEgl::get_frame_timestamp_info_if_available
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SetPresentationTimestamp	other-system Android
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SwapBuffersWithDamage	NativeViewGlSurfaceEgl::swap_buffers_with_damage
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::OnMakeCurrent	NativeViewGlSurfaceEgl::on_make_current
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::GetVSyncProvider	NativeViewGlSurfaceEgl::get_vsync_provider
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::SetVSyncEnabled	NativeViewGlSurfaceEgl::set_vsync_enabled
+ui/gl/gl_surface_egl.cc	888	NativeViewGLSurfaceEGL::~NativeViewGLSurfaceEGL	builtin drop
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::PbufferGLSurfaceEGL	PbufferGlSurfaceEgl::new
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::Initialize	PbufferGlSurfaceEgl::initialize_with_format
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::Destroy	PbufferGlSurfaceEgl::destroy
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::IsOffscreen	PbufferGlSurfaceEgl::is_offscreen
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::SwapBuffers	PbufferGlSurfaceEgl::swap_buffers
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::GetSize	PbufferGlSurfaceEgl::get_size
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::Resize	PbufferGlSurfaceEgl::resize
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::GetHandle	PbufferGlSurfaceEgl::get_handle
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::GetShareHandle	PbufferGlSurfaceEgl::get_share_handle
+ui/gl/gl_surface_egl.cc	888	PbufferGLSurfaceEGL::~PbufferGLSurfaceEGL	builtin drop
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::SurfacelessEGL	SurfacelessEgl::new
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::Initialize	SurfacelessEgl::initialize_with_format
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::Destroy	SurfacelessEgl::destroy
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::IsOffscreen	SurfacelessEgl::is_offscreen
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::IsSurfaceless	SurfacelessEgl::is_surfaceless
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::SwapBuffers	SurfacelessEgl::swap_buffers
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::GetSize	SurfacelessEgl::get_size
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::Resize	SurfacelessEgl::resize
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::GetHandle	SurfacelessEgl::get_handle
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::GetShareHandle	SurfacelessEgl::get_share_handle
+ui/gl/gl_surface_egl.cc	888	SurfacelessEGL::~SurfacelessEGL	builtin drop
+ui/gl/gl_fence.h	32	(file)	GlFence and GlFenceEnvironment (traits)
+ui/gl/gl_fence.h	32	GLFence::HasCompleted	GlFence::has_completed
+ui/gl/gl_fence.h	32	GLFence::ClientWait	GlFence::client_wait
+ui/gl/gl_fence.h	32	GLFence::ServerWait	GlFence::server_wait
+ui/gl/gl_fence.cc	117	(file)	free functions and GlFence defaults (types and functions)
+ui/gl/gl_fence.cc	117	GLFence::GLFence	builtin trait GlFence has no constructor
+ui/gl/gl_fence.cc	117	GLFence::~GLFence	builtin drop
+ui/gl/gl_fence.cc	117	GLFence::IsSupported	is_supported
+ui/gl/gl_fence.cc	117	GLFence::Create	create
+ui/gl/gl_fence.cc	117	GLFence::ResetSupported	GlFence::reset_supported
+ui/gl/gl_fence.cc	117	GLFence::ResetState	GlFence::reset_state
+ui/gl/gl_fence.cc	117	GLFence::Invalidate	GlFence::invalidate
+ui/gl/gl_fence.cc	117	GLFence::IsGpuFenceSupported	is_gpu_fence_supported
+ui/gl/gl_fence.cc	117	GLFence::CreateFromGpuFence	create_from_gpu_fence
+ui/gl/gl_fence.cc	117	GLFence::CreateFromGpuFenceHandle	create_from_gpu_fence_handle
+ui/gl/gl_fence.cc	117	GLFence::CreateForGpuFence	create_for_gpu_fence
+ui/gl/gl_fence.cc	117	GLFence::GetGpuFenceHandle	GlFence::get_gpu_fence_handle
+ui/gl/gl_fence.cc	117	GLFence::GetGpuFence	GlFence::get_gpu_fence
+ui/gl/init/create_gr_gl_interface.h	16	(file)	GrGlInterface, BoundFunction and GlDriverProcs (types)
+ui/gl/init/create_gr_gl_interface.cc	487	(file)	BINDINGS, the extension lists and the GL constants (tables and constants)
+ui/gl/init/create_gr_gl_interface.cc	487	glFenceSyncEmulateEGL	EglFenceEmulation::fence_sync
+ui/gl/init/create_gr_gl_interface.cc	487	glDeleteSyncEmulateEGL	EglFenceEmulation::delete_sync
+ui/gl/init/create_gr_gl_interface.cc	487	glClientWaitSyncEmulateEGL	EglFenceEmulation::client_wait_sync
+ui/gl/init/create_gr_gl_interface.cc	487	glWaitSyncEmulateEGL	EglFenceEmulation::wait_sync
+ui/gl/init/create_gr_gl_interface.cc	487	glIsSyncEmulateEGL	EglFenceEmulation::is_sync
+ui/gl/init/create_gr_gl_interface.cc	487	bind_with_api	missing typed Skia function pointer; decisions are in create_gr_gl_interface
+ui/gl/init/create_gr_gl_interface.cc	487	FlushHelper::FlushHelper	missing macOS flush helper; only used on macOS, not ported
+ui/gl/init/create_gr_gl_interface.cc	487	FlushHelper::~FlushHelper	missing macOS flush helper; only used on macOS, not ported
+ui/gl/init/create_gr_gl_interface.cc	487	bind_impl	missing typed Skia function pointer; decisions are in create_gr_gl_interface
+ui/gl/init/create_gr_gl_interface.cc	487	bind_timed_compile_function	missing typed Skia function pointer; recorded as Wrapper::TimedCompileShader
+ui/gl/init/create_gr_gl_interface.cc	487	bind_timed_link_function	missing typed Skia function pointer; recorded as Wrapper::TimedLinkProgram
+ui/gl/init/create_gr_gl_interface.cc	487	BindWithTraits::bind	missing typed Skia function pointer; traits are BindTraits
+ui/gl/init/create_gr_gl_interface.cc	487	GetStringHook	get_string_hook
+ui/gl/init/create_gr_gl_interface.cc	487	CreateGrGLInterface	create_gr_gl_interface
+ui/gl/scoped_binders.h	124	(file)	GlBindingCalls and the Scoped* binder structs (types)
+ui/gl/scoped_binders.cc	207	(file)	GL constants, current_state_restorer and debug_check_restorer (constants and functions)
+ui/gl/scoped_binders.cc	207	ScopedFramebufferBinder::ScopedFramebufferBinder	ScopedFramebufferBinder::new
+ui/gl/scoped_binders.cc	207	ScopedFramebufferBinder::~ScopedFramebufferBinder	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedActiveTexture::ScopedActiveTexture	ScopedActiveTexture::new
+ui/gl/scoped_binders.cc	207	ScopedActiveTexture::~ScopedActiveTexture	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedTextureBinder::ScopedTextureBinder	ScopedTextureBinder::new
+ui/gl/scoped_binders.cc	207	ScopedTextureBinder::~ScopedTextureBinder	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedUseProgram::ScopedUseProgram	ScopedUseProgram::new
+ui/gl/scoped_binders.cc	207	ScopedUseProgram::~ScopedUseProgram	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedVertexAttribArray::ScopedVertexAttribArray	ScopedVertexAttribArray::new
+ui/gl/scoped_binders.cc	207	ScopedVertexAttribArray::~ScopedVertexAttribArray	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedBufferBinder::ScopedBufferBinder	ScopedBufferBinder::new
+ui/gl/scoped_binders.cc	207	ScopedBufferBinder::~ScopedBufferBinder	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedViewport::ScopedViewport	ScopedViewport::new
+ui/gl/scoped_binders.cc	207	ScopedViewport::~ScopedViewport	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedColorMask::ScopedColorMask	ScopedColorMask::new
+ui/gl/scoped_binders.cc	207	ScopedColorMask::~ScopedColorMask	builtin drop
+ui/gl/scoped_binders.cc	207	ScopedCapability::ScopedCapability	ScopedCapability::new
+ui/gl/scoped_binders.cc	207	ScopedCapability::~ScopedCapability	builtin drop

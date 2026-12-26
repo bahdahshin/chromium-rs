@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/boca/babelorca/tachyon_response.h	35	(file)	tachyon_response::Status
+chromeos/ash/components/boca/babelorca/tachyon_response.h	35	TachyonResponse::status	TachyonResponse::status
+chromeos/ash/components/boca/babelorca/tachyon_response.h	35	TachyonResponse::response_body	TachyonResponse::response_body
+chromeos/ash/components/boca/babelorca/tachyon_response.h	35	TachyonResponse::error_message	TachyonResponse::error_message
+chromeos/ash/components/boca/babelorca/tachyon_response.cc	54	(file)	is_successful_status
+chromeos/ash/components/boca/babelorca/tachyon_response.cc	54	TachyonResponse::TachyonResponse	TachyonResponse::from_status
+chromeos/ash/components/boca/babelorca/tachyon_response.cc	54	TachyonResponse::TachyonResponse	TachyonResponse::from_rpc_code
+chromeos/ash/components/boca/babelorca/tachyon_response.cc	54	TachyonResponse::TachyonResponse	TachyonResponse::from_net_result
+chromeos/ash/components/boca/babelorca/tachyon_response.cc	54	TachyonResponse::ok	TachyonResponse::ok
+chromeos/ash/components/cryptohome/cryptohome_parameters.h	89	(file)	Identification, AccountIdentifier, KeyType, ProviderData, Policy, KeyDefinition, Authorization, PRIV_*
+chromeos/ash/components/cryptohome/cryptohome_parameters.h	89	Identification::id	Identification::id
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	(file)	PRIV_* constants and the types of cryptohome_parameters.h
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Identification::Identification	Identification::from_account_id
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Identification::Identification	Identification::from_string
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Identification::FromString	Identification::from_string
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Identification::operator<	builtin derive(PartialOrd, Ord)
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	CreateAccountIdentifierFromAccountId	create_account_identifier_from_account_id
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	CreateAccountIdentifierFromIdentification	create_account_identifier_from_identification
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::ProviderData	ProviderData::with_name
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::ProviderData	builtin derive(Clone)
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::ProviderData	ProviderData::with_number
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::ProviderData	ProviderData::with_bytes
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::operator=	builtin derive(Clone)
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::ProviderData::operator==	builtin derive(PartialEq)
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::CreateForPassword	KeyDefinition::create_for_password
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::CreateForChallengeResponse	KeyDefinition::create_for_challenge_response
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	KeyDefinition::operator==	KeyDefinition::eq
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Authorization::Authorization	Authorization::new
+chromeos/ash/components/cryptohome/cryptohome_parameters.cc	114	Authorization::Authorization	Authorization::from_key_definition
+chromeos/ash/components/dbus/dbus_thread_manager.h	20	(file)	DBusThreadManager
+chromeos/ash/components/dbus/dbus_thread_manager.cc	32	(file)	INSTANCE (thread_local)
+chromeos/ash/components/dbus/dbus_thread_manager.cc	32	DBusThreadManager::Initialize	DBusThreadManager::initialize
+chromeos/ash/components/dbus/dbus_thread_manager.cc	32	DBusThreadManager::IsInitialized	DBusThreadManager::is_initialized
+chromeos/ash/components/dbus/dbus_thread_manager.cc	32	DBusThreadManager::Shutdown	DBusThreadManager::shutdown
+chromeos/ash/components/dbus/dbus_thread_manager.cc	32	DBusThreadManager::Get	DBusThreadManager::get
+chromeos/ash/components/login/auth/public/auth_factors_configuration.h	34	(file)	AuthFactorsConfiguration
+chromeos/ash/components/login/auth/public/auth_factors_configuration.h	34	AuthFactorsConfiguration::GetConfiguredFactors	AuthFactorsConfiguration::get_configured_factors
+chromeos/ash/components/login/auth/public/auth_factors_configuration.h	34	AuthFactorsConfiguration::get_supported_factors	AuthFactorsConfiguration::get_supported_factors
+chromeos/ash/components/login/auth/public/auth_factors_configuration.cc	39	(file)	AuthFactorsConfiguration
+chromeos/ash/components/login/auth/public/auth_factors_configuration.cc	39	AuthFactorsConfiguration::AuthFactorsConfiguration	AuthFactorsConfiguration::new
+chromeos/ash/components/login/auth/public/auth_factors_configuration.cc	39	AuthFactorsConfiguration::HasConfiguredFactor	AuthFactorsConfiguration::has_configured_factor
+chromeos/ash/components/login/auth/public/auth_factors_configuration.cc	39	AuthFactorsConfiguration::FindFactorByType	AuthFactorsConfiguration::find_factor_by_type
+chromeos/ash/components/network/network_handler_callbacks.h	33	(file)	K_DBUS_FAILED_ERROR, ResultCallback, PropertiesCallback, ErrorCallback, ServiceResultCallback
+chromeos/ash/components/network/network_handler_callbacks.cc	41	(file)	K_DBUS_FAILED_ERROR
+chromeos/ash/components/network/network_handler_callbacks.cc	41	SuppressError	suppress_error
+chromeos/ash/components/network/network_handler_callbacks.cc	41	RunErrorCallback	run_error_callback
+chromeos/ash/components/network/network_handler_callbacks.cc	41	ShillErrorCallbackFunction	shill_error_callback_function
+chromeos/ash/components/network/network_type_pattern.h	32	(file)	NetworkTypePattern
+chromeos/ash/components/network/network_type_pattern.cc	126	(file)	PATTERN_* names, NETWORK_TYPE_* bits, SHILL_TYPE_TO_FLAG
+chromeos/ash/components/network/network_type_pattern.cc	126	ShillNetworkTypeToFlag	shill_network_type_to_flag
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Default	NetworkTypePattern::default_pattern
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Wireless	NetworkTypePattern::wireless
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Mobile	NetworkTypePattern::mobile
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Physical	NetworkTypePattern::physical
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::NonVirtual	NetworkTypePattern::non_virtual
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Ethernet	NetworkTypePattern::ethernet
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::EthernetOrEthernetEAP	NetworkTypePattern::ethernet_or_ethernet_eap
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::WiFi	NetworkTypePattern::wifi
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Cellular	NetworkTypePattern::cellular
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::VPN	NetworkTypePattern::vpn
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Tether	NetworkTypePattern::tether
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Primitive	NetworkTypePattern::primitive
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::Equals	NetworkTypePattern::equals
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::MatchesType	NetworkTypePattern::matches_type
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::MatchesPattern	NetworkTypePattern::matches_pattern
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::operator|	NetworkTypePattern::bitor
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::ToDebugString	NetworkTypePattern::to_debug_string
+chromeos/ash/components/network/network_type_pattern.cc	126	NetworkTypePattern::NetworkTypePattern	NetworkTypePattern::from_bits
+chromeos/ash/components/network/network_state_handler_observer.h	43	(file)	NetworkStateHandlerObserver (the alias NetworkStateHandlerScopedObservation is base::ScopedObservation, not ported)
+chromeos/ash/components/network/network_state_handler_observer.cc	32	(file)	NetworkStateHandlerObserver
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::NetworkListChanged	NetworkStateHandlerObserver::network_list_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::DeviceListChanged	NetworkStateHandlerObserver::device_list_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::DefaultNetworkChanged	NetworkStateHandlerObserver::default_network_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::PortalStateChanged	NetworkStateHandlerObserver::portal_state_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::NetworkConnectionStateChanged	NetworkStateHandlerObserver::network_connection_state_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::ActiveNetworksChanged	NetworkStateHandlerObserver::active_networks_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::NetworkPropertiesUpdated	NetworkStateHandlerObserver::network_properties_updated
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::DevicePropertiesUpdated	NetworkStateHandlerObserver::device_properties_updated
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::ScanRequested	NetworkStateHandlerObserver::scan_requested
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::ScanStarted	NetworkStateHandlerObserver::scan_started
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::ScanCompleted	NetworkStateHandlerObserver::scan_completed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::NetworkIdentifierTransitioned	NetworkStateHandlerObserver::network_identifier_transitioned
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::HostnameChanged	NetworkStateHandlerObserver::hostname_changed
+chromeos/ash/components/network/network_state_handler_observer.cc	32	NetworkStateHandlerObserver::OnShuttingDown	NetworkStateHandlerObserver::on_shutting_down
+chromeos/ash/components/network/shill_property_util.h	40	(file)	shill_property_util functions; names in shill_constants
+chromeos/ash/components/network/shill_property_util.cc	340	(file)	shill_constants, SKIP_PROPERTIES
+chromeos/ash/components/network/shill_property_util.cc	340	ValidateUTF8	validate_utf8
+chromeos/ash/components/network/shill_property_util.cc	340	CopyStringFromDictionary	copy_string_from_dictionary
+chromeos/ash/components/network/shill_property_util.cc	340	GetStringFromDictionary	get_string_from_dictionary
+chromeos/ash/components/network/shill_property_util.cc	340	SetSSID	set_ssid
+chromeos/ash/components/network/shill_property_util.cc	340	GetSSIDFromProperties	get_ssid_from_properties
+chromeos/ash/components/network/shill_property_util.cc	340	GetNetworkIdFromProperties	get_network_id_from_properties
+chromeos/ash/components/network/shill_property_util.cc	340	GetNameFromProperties	get_name_from_properties
+chromeos/ash/components/network/shill_property_util.cc	340	GetUIDataFromValue	get_ui_data_from_value
+chromeos/ash/components/network/shill_property_util.cc	340	GetUIDataFromProperties	get_ui_data_from_properties
+chromeos/ash/components/network/shill_property_util.cc	340	SetRandomMACPolicy	set_random_mac_policy
+chromeos/ash/components/network/shill_property_util.cc	340	SetUIDataAndSource	set_ui_data_and_source
+chromeos/ash/components/network/shill_property_util.cc	340	CopyIdentifyingProperties	copy_identifying_properties
+chromeos/ash/components/network/shill_property_util.cc	340	DoIdentifyingPropertiesMatch	do_identifying_properties_match
+chromeos/ash/components/network/shill_property_util.cc	340	IsLoggableShillProperty	is_loggable_shill_property
+chromeos/ash/components/osauth/public/auth_factor_engine_factory.h	15	(file)	AuthFactorEngineFactory
+chromeos/ash/components/osauth/public/auth_factor_engine_factory.h	15	AuthFactorEngineFactory::GetFactor	AuthFactorEngineFactory::get_factor
+chromeos/ash/components/osauth/public/auth_factor_engine_factory.h	15	AuthFactorEngineFactory::CreateEngine	AuthFactorEngineFactory::create_engine
+chromeos/ash/components/report/utils/device_metadata_utils.h	13	(file)	device_metadata_utils functions
+chromeos/ash/components/report/utils/device_metadata_utils.cc	40	(file)	HARDWARE_CLASS_KEY_NOT_FOUND
+chromeos/ash/components/report/utils/device_metadata_utils.cc	40	GetChromeChannel	get_chrome_channel
+chromeos/ash/components/report/utils/device_metadata_utils.cc	40	GetChromeMilestone	get_chrome_milestone
+chromeos/ash/components/report/utils/device_metadata_utils.cc	40	GetFullHardwareClass	get_full_hardware_class
+chromeos/ash/components/report/utils/time_utils.h	32	(file)	MONDAY_DAY_OF_WEEK_INDEX, THURSDAY_DAY_OF_WEEK_INDEX, ACTIVATE_DATE_KEY_NOT_FOUND, NUMBER_OF_DAYS_IN_WEEK, MONTHS_IN_YEAR
+chromeos/ash/components/report/utils/time_utils.cc	251	(file)	Exploded, explode_utc, from_utc_exploded, TimezoneOffsets, IS_ACTIVATE_DATE_SET_HISTOGRAM
+chromeos/ash/components/report/utils/time_utils.cc	251	RecordIsActivateDateSet	record_is_activate_date_set
+chromeos/ash/components/report/utils/time_utils.cc	251	ConvertGmtToPt	convert_gmt_to_pt
+chromeos/ash/components/report/utils/time_utils.cc	251	GetPreviousMonth	get_previous_month
+chromeos/ash/components/report/utils/time_utils.cc	251	GetNextMonth	get_next_month
+chromeos/ash/components/report/utils/time_utils.cc	251	GetPreviousYear	get_previous_year
+chromeos/ash/components/report/utils/time_utils.cc	251	IsSameYearAndMonth	is_same_year_and_month
+chromeos/ash/components/report/utils/time_utils.cc	251	IsFirstActiveUnderNDaysAgo	is_first_active_under_n_days_ago
+chromeos/ash/components/report/utils/time_utils.cc	251	FormatTimestampToMidnightGMTString	format_timestamp_to_midnight_gmt_string
+chromeos/ash/components/report/utils/time_utils.cc	251	TimeToYYYYMMDDString	time_to_yyyymmdd_string
+chromeos/ash/components/report/utils/time_utils.cc	251	TimeToYYYYMMString	time_to_yyyymm_string
+chromeos/ash/components/report/utils/time_utils.cc	251	VpdActivateDateWeekAsTime	vpd_activate_date_week_as_time
+chromeos/ash/components/report/utils/time_utils.cc	251	GetFirstActiveWeek	get_first_active_week
+chromeos/ash/components/report/utils/time_utils.cc	251	FirstMondayOfISONewYear	first_monday_of_iso_new_year
+chromeos/ash/components/report/utils/time_utils.cc	251	ConvertTimeToISO8601String	convert_time_to_iso8601_string
+printing/printing_utils.h	44	(file)	DocumentTitleText, LocalePaperSizes
+printing/printing_utils.cc	114	(file)	MAX_DOCUMENT_TITLE_LENGTH, iso_a4_microns
+printing/printing_utils.cc	114	SimplifyDocumentTitleWithLength	simplify_document_title_with_length
+printing/printing_utils.cc	114	SimplifyDocumentTitle	simplify_document_title
+printing/printing_utils.cc	114	SimplifyDocumentTitleWithLengthForTesting	simplify_document_title_with_length_for_testing
+printing/printing_utils.cc	114	GetDefaultPaperSizeFromLocaleMicrons	get_default_paper_size_from_locale_microns
+printing/printing_utils.cc	114	SizesEqualWithinEpsilon	sizes_equal_within_epsilon
+printing/printing_utils.cc	114	GetCenteredPageContentRect	other-system Windows
+printing/printing_utils.cc	114	GetPrintableAreaDeviceUnits	other-system Windows
+printing/printing_utils.cc	114	LooksLikePdf	looks_like_pdf

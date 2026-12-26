@@ -12,6 +12,10 @@
 //!   ([`adapter`]), the discovery queue and sessions ([`discovery`]), the
 //!   default pairing delegates ([`pairing`]), and the device list and the
 //!   device timeout ([`devices`]).
+//! - `device/bluetooth/advertisement.h` and `.cc`: the Mojo
+//!   `bluetooth::Advertisement` ([`advertisement`]).
+//! - `device/bluetooth/bluetooth_adapter_stub.cc`: `BluetoothAdapter::create_adapter`
+//!   in [`adapter`].
 //!
 //! The platform parts of the C++ class are the pure virtual methods and the
 //! defaults that only the platform overrides. They are the [`platform::Platform`]
@@ -19,21 +23,22 @@
 //!
 //! The crate has no dependencies beyond `chromium-base`, and no `unsafe` code.
 //!
+//! ## State
+//!
+//! This crate has not been accepted, because most of the adapter is not
+//! ported.
+//!
 //! ## Not ported
 //!
-//! - `device/bluetooth/adapter.{h,cc}` (the Mojo `bluetooth::Adapter`) and
-//!   `device/bluetooth/advertisement.{h,cc}` (the Mojo `bluetooth::Advertisement`).
-//!   They are Mojo glue: each method forwards to the platform adapter and wraps
-//!   the result in a Mojo message. The Mojo types and the platform
-//!   `BluetoothAdvertisement`, `BluetoothSocket` and `BluetoothLocalGattService`
-//!   are not in this slice.
+//! - `device/bluetooth/adapter.{h,cc}` (the Mojo `bluetooth::Adapter`). It is
+//!   Mojo glue: each method forwards to the platform adapter and wraps the
+//!   result in a Mojo message. It needs the core methods listed below, and the
+//!   GATT, socket and advertisement types, which are not in this slice.
 //! - `device/bluetooth/bluetooth_adapter_factory.{h,cc}`. It is a process-wide
 //!   singleton that creates the platform adapter through `CreateAdapter()`. It
-//!   also owns the Windows classic adapter and the macOS permission check, so it
-//!   depends on code for each platform.
-//! - `device/bluetooth/bluetooth_adapter_stub.cc`. It holds one
-//!   `CreateAdapter()` that aborts. Each platform supplies that function, so
-//!   there is nothing to port here.
+//!   needs `BluetoothAdapter::Initialize` and `IsInitialized`, which are not
+//!   ported yet, and it also owns the Windows classic adapter and the macOS
+//!   permission check.
 //! - `BluetoothAdapter::RetrieveGattConnectedDevicesWithDiscoveryFilter`,
 //!   `CreateRfcommService`, `CreateL2capService`, `RegisterAdvertisement`,
 //!   `SetAdvertisingInterval`, `ResetAdvertising`, `ConnectDevice`,
@@ -43,22 +48,20 @@
 //!   `Notify*` methods for GATT, MTU, battery, pairing and blocking. They need
 //!   the GATT, socket, advertisement or low-energy scan types, which are not in
 //!   this slice. The C++ forwarders to the observers are not ported with them.
-//! - `GetSystemName`, `Shutdown` and the logging calls. They are platform
-//!   details or logging, not logic.
-//! - `BluetoothAdapter::GetPendingAdvertisementsForTesting`. It returns an empty
-//!   list, and the advertisement type is not in this slice.
+//! - The logging calls. They are not ported.
+//! - `BluetoothAdapter::GetPendingAdvertisementsForTesting`. The advertisement
+//!   list is not in this crate.
 //! - `BluetoothAdapter::CanonicalizeBluetoothAddress` is not in this slice, in
 //!   `device/bluetooth/public/cpp/bluetooth_address.cc`. The platform supplies
 //!   it through [`platform::Platform::canonicalize_address`].
 //!
 //! ## Tests not ported
 //!
-//! Each C++ test is listed here by name, unless it is ported under the same
-//! name in a Rust test. The Rust tests that port a C++ test say so in their
-//! doc comments.
+//! Each C++ test is listed here by name, unless it is ported in a Rust test
+//! whose doc comment names the C++ test.
 //!
-//! - `device/bluetooth/advertisement_unittest.cc` (2 tests). They test the
-//!   Mojo `bluetooth::Advertisement`, which is not ported.
+//! - `device/bluetooth/advertisement_unittest.cc`: both tests are ported in
+//!   [`advertisement`], as `test_unregister` and `test_on_destroy_calls_unregister`.
 //! - `device/bluetooth/adapter_unittest.cc` (27 tests). They test the Mojo
 //!   `bluetooth::Adapter`, and the platform advertisement, socket, GATT and
 //!   supported-roles code that the adapter forwards to. Not ported:
@@ -67,7 +70,7 @@
 //!   `MemoryCleanUp_ResetGattServiceMojoRemote`,
 //!   `TestCreateRfcommServiceInsecurely_*` (3),
 //!   `TestIsLeScatternetDualRoleSupported_*` (2, need `GetSupportedRoles`),
-//!   and `TestMetricsOnShutdown_*` (2, need `Shutdown`, which is not ported).
+//!   and `TestMetricsOnShutdown_*` (2, the Mojo adapter and metrics are not ported).
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothAdapterTest`
 //!   (14 tests):
 //!   - Ported under the same behaviour: `NoDefaultPairingDelegate`,
@@ -142,6 +145,7 @@
 //!   Device-name filters are not modelled.
 
 pub mod adapter;
+pub mod advertisement;
 pub mod devices;
 pub mod discovery;
 pub mod filter;

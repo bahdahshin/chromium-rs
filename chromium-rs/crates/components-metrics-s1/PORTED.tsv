@@ -1,0 +1,128 @@
+# C++ file	lines	function	in Rust
+components/metrics/client_info.h	15	(file)	client_info
+components/metrics/client_info.cc	5	(file)	client_info
+components/metrics/client_info.cc	5	ClientInfo::ClientInfo	builtin Default
+components/metrics/metrics_pref_names.h	96	(file)	metrics_pref_names
+components/metrics/birth_year_offset_state.h	26	(file)	birth_year_offset_state
+components/metrics/birth_year_offset_state.cc	54	(file)	birth_year_offset_state
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::BirthYearOffsetState	BirthYearOffsetState::new
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::RegisterPrefs	BirthYearOffsetState::register_prefs
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::EnsureOffset	BirthYearOffsetState::ensure_offset
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::OnClientIdBackupRecovered	BirthYearOffsetState::on_client_id_backup_recovered
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::OnNewClientIdCreated	BirthYearOffsetState::on_new_client_id_created
+components/metrics/birth_year_offset_state.cc	54	BirthYearOffsetState::OnMetricsIdsReset	BirthYearOffsetState::on_metrics_ids_reset
+components/metrics/metrics_provider.h	53	(file)	metrics_provider
+components/metrics/metrics_provider.cc	71	(file)	metrics_provider
+components/metrics/metrics_provider.cc	71	MetricsProvider::MetricsProvider	builtin trait, no state to set up
+components/metrics/metrics_provider.cc	71	MetricsProvider::~MetricsProvider	builtin Drop
+components/metrics/metrics_provider.cc	71	MetricsProvider::Init	init
+components/metrics/metrics_provider.cc	71	MetricsProvider::AsyncInit	async_init
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideHistograms	provide_histograms
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnDidCreateMetricsLog	on_did_create_metrics_log
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnRecordingEnabled	on_recording_enabled
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnRecordingDisabled	on_recording_disabled
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnClientStateCleared	on_client_state_cleared
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnAppEnterBackground	on_app_enter_background
+components/metrics/metrics_provider.cc	71	MetricsProvider::OnPageLoadStarted	on_page_load_started
+components/metrics/metrics_provider.cc	71	MetricsProvider::HasIndependentMetrics	has_independent_metrics
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideIndependentMetrics	provide_independent_metrics
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideSystemProfileMetrics	provide_system_profile_metrics
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideSystemProfileMetricsWithLogCreationTime	provide_system_profile_metrics_with_log_creation_time
+components/metrics/metrics_provider.cc	71	MetricsProvider::HasPreviousSessionData	has_previous_session_data
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvidePreviousSessionData	provide_previous_session_data
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideCurrentSessionData	provide_current_session_data
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideCurrentSessionUKMData	provide_current_session_ukm_data
+components/metrics/metrics_provider.cc	71	MetricsProvider::ProvideStabilityMetrics	provide_stability_metrics
+components/metrics/metrics_provider.cc	71	MetricsProvider::ClearSavedStabilityMetrics	clear_saved_stability_metrics
+components/metrics/metrics_provider.cc	71	MetricsProvider::RecordHistogramSnapshots	record_histogram_snapshots
+components/metrics/metrics_provider.cc	71	MetricsProvider::RecordInitialHistogramSnapshots	record_initial_histogram_snapshots
+components/metrics/call_stacks/call_stack_profile_metrics_provider.h	47	(file)	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	(file)	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	SamplingProfilerReportingEnabled	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	GetCpuInterceptorCallbackInstance	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::GetUnretrievedProfiles	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::GetInstance	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::RetrieveProfiles	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::SetCollectionEnabled	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::IsCollectionEnabledForProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::MaybeCollectProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::MaybeCollectSerializedProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	PendingProfiles::ResetToDefaultStateForTesting	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	ReceivedProfileCounter::GetInstance	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	ReceivedProfileCounter::WasMinimallySuccessful	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	ReceivedProfileCounter::OnRetrieveProfiles	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	ReceivedProfileCounter::GetSuccessfullyCollectedCounts	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	ReceivedProfileCounter::ResetToDefaultStateForTesting	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	IsHeapOrRefSetProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::ReceiveProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::ReceiveSerializedProfile	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::SetCpuInterceptorCallbackForTesting	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::GetSuccessfullyCollectedCounts	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::OnRecordingEnabled	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::OnRecordingDisabled	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::ProvideCurrentSessionData	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_metrics_provider.cc	300	CallStackProfileMetricsProvider::ResetStaticStateForTesting	missing not yet ported: the class needs the sampling profiler call stacks and the PendingProfiles singleton
+components/metrics/call_stacks/call_stack_profile_collector.h	20	(file)	missing not yet ported: wraps the mojo CallStackProfileCollector interface
+components/metrics/call_stacks/call_stack_profile_collector.cc	25	(file)	missing not yet ported: wraps the mojo CallStackProfileCollector interface
+components/metrics/call_stacks/call_stack_profile_collector.cc	25	CallStackProfileCollector::Create	missing not yet ported: wraps the mojo CallStackProfileCollector interface
+components/metrics/call_stacks/call_stack_profile_collector.cc	25	CallStackProfileCollector::Collect	missing not yet ported: wraps the mojo CallStackProfileCollector interface
+components/metrics/call_stacks/call_stack_profile_metadata.h	63	(file)	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	(file)	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	MatchesNameHashIndexAndKey::MatchesNameHashIndexAndKey	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	MatchesNameHashIndexAndKey::operator()	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	FindLastOpenEndedMetadataValue	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	ClearExistingMetadata	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	SetMetadataItem	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::RecordMetadata	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::CreateSampleMetadata	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::ApplyMetadata	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::SetMetadata	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::MetadataKeyCompare::operator()	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::MetadataKey::MetadataKey	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::CreateMetadataMap	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::GetNewOrModifiedMetadataItems	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::GetDeletedMetadataItems	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/call_stack_profile_metadata.cc	220	CallStackProfileMetadata::MaybeAppendNameHash	missing not yet ported: metadata map logic, not started in this session
+components/metrics/call_stacks/stack_sampling_recorder.h	28	(file)	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	(file)	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	IsSafeOutputFile	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::StackSamplingRecorder	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::StackSamplingRecorder	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::Start	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::GetSuccessfullyCollectedCounts	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::WriteFile	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/call_stacks/stack_sampling_recorder.cc	100	StackSamplingRecorder::WriteFileHelper	missing not yet ported: needs file locking, the owner and mode check, and the cros status proto
+components/metrics/child_histogram_fetcher_impl.h	42	(file)	missing not yet ported: uses the child histogram mojo interface
+components/metrics/child_histogram_fetcher_impl.cc	78	(file)	missing not yet ported: uses the child histogram mojo interface
+components/metrics/child_histogram_fetcher_impl.cc	78	ChildHistogramFetcherFactoryImpl::Create	missing not yet ported: uses the child histogram mojo interface
+components/metrics/child_histogram_fetcher_impl.cc	78	ChildHistogramFetcherFactoryImpl::CreateFetcher	missing not yet ported: uses the child histogram mojo interface
+components/metrics/child_histogram_fetcher_impl.cc	78	ChildHistogramFetcherImpl::GetChildNonPersistentHistogramData	missing not yet ported: uses the child histogram mojo interface
+components/metrics/child_histogram_fetcher_impl.cc	78	ChildHistogramFetcherImpl::Ping	missing not yet ported: uses the child histogram mojo interface
+components/metrics/clean_exit_beacon.h	96	(file)	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.h	96	CleanExitBeacon::exited_cleanly	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.h	96	CleanExitBeacon::browser_last_live_timestamp	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	(file)	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	RecordBeaconConsistency	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	MaybeIncrementCrashStreak	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	RecordBeaconFileState	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	MaybeGetFileContents	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	WriteBeaconFileContentViaTempFile	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	WriteBeaconFileContentInPlace	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	WriteBeaconFileContent	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::CleanExitBeacon	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::Initialize	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::DidPreviousSessionExitCleanly	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::IsExtendedSafeModeSupported	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::WriteBeaconValue	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::ExitedCleanly	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::UpdateLastLiveTimestamp	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::GetUserDataDirForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::GetBeaconFilePathForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::RegisterPrefs	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::EnsureCleanShutdown	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::SetStabilityExitedCleanlyForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::CreateBeaconFileContentsForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::ResetStabilityExitedCleanlyForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::SkipCleanShutdownStepsForTesting	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::IsBeaconFileSupported	missing not yet ported: the beacon file and its prefs, not started in this session
+components/metrics/clean_exit_beacon.cc	356	CleanExitBeacon::WriteBeaconFile	missing not yet ported: the beacon file and its prefs, not started in this session

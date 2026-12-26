@@ -1,0 +1,20 @@
+[package]
+name = "remoting-protocol-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+gpu-command-buffer-s6 = { path = "../gpu-command-buffer-s6" }
+net-base-s1 = { path = "../net-base-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+third-party-api = { path = "../third-party-api" }

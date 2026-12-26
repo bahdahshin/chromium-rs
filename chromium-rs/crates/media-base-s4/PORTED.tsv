@@ -1,0 +1,154 @@
+# C++ file	lines	function	in Rust
+media/base/video_color_space.h	97	(file)	video_color_space
+media/base/video_color_space.h	97	VideoColorSpace::range	VideoColorSpace::range
+media/base/video_color_space.cc	470	(file)	video_color_space
+media/base/video_color_space.cc	470	ToMediaPrimaryID	to_media_primary_id
+media/base/video_color_space.cc	470	ToGfxPrimaryID	to_gfx_primary_id
+media/base/video_color_space.cc	470	ToMediaTransferID	to_media_transfer_id
+media/base/video_color_space.cc	470	ToGfxTransferID	to_gfx_transfer_id
+media/base/video_color_space.cc	470	ToMediaMatrixID	to_media_matrix_id
+media/base/video_color_space.cc	470	ToGfxMatrixID	to_gfx_matrix_id
+media/base/video_color_space.cc	470	VideoColorSpace::GetPrimaryID	get_primary_id
+media/base/video_color_space.cc	470	VideoColorSpace::GetTransferID	get_transfer_id
+media/base/video_color_space.cc	470	VideoColorSpace::GetMatrixID	get_matrix_id
+media/base/video_color_space.cc	470	VideoColorSpace::VideoColorSpace	VideoColorSpace::new
+media/base/video_color_space.cc	470	VideoColorSpace::VideoColorSpace	VideoColorSpace::from_ints
+media/base/video_color_space.cc	470	VideoColorSpace::VideoColorSpace	VideoColorSpace::from_parts
+media/base/video_color_space.cc	470	VideoColorSpace::IsSpecified	VideoColorSpace::is_specified
+media/base/video_color_space.cc	470	VideoColorSpace::primaries	VideoColorSpace::primaries
+media/base/video_color_space.cc	470	VideoColorSpace::transfer	VideoColorSpace::transfer
+media/base/video_color_space.cc	470	VideoColorSpace::matrix	VideoColorSpace::matrix
+media/base/video_color_space.cc	470	VideoColorSpace::IsHDR	VideoColorSpace::is_hdr
+media/base/video_color_space.cc	470	VideoColorSpace::ToGfxColorSpace	VideoColorSpace::to_gfx_color_space
+media/base/video_color_space.cc	470	VideoColorSpace::GuessGfxColorSpace	VideoColorSpace::guess_gfx_color_space
+media/base/video_color_space.cc	470	VideoColorSpace::ToString	VideoColorSpace::to_string_form
+media/base/video_color_space.cc	470	VideoColorSpace::REC709	VideoColorSpace::rec709
+media/base/video_color_space.cc	470	VideoColorSpace::REC601	VideoColorSpace::rec601
+media/base/video_color_space.cc	470	VideoColorSpace::JPEG	VideoColorSpace::jpeg
+media/base/video_color_space.cc	470	VideoColorSpace::FromGfxColorSpace	VideoColorSpace::from_gfx_color_space
+media/base/video_types.h	82	(file)	video_types
+media/base/video_types.cc	407	(file)	video_types
+media/base/video_types.cc	407	VideoPixelFormatToString	video_pixel_format_to_string
+media/base/video_types.cc	407	IsValidVideoPixelFormat	is_valid_video_pixel_format_value
+media/base/video_types.cc	407	VideoChromaSamplingToString	video_chroma_sampling_to_string
+media/base/video_types.cc	407	operator<<	builtin Display
+media/base/video_types.cc	407	FourccToString	fourcc_to_string
+media/base/video_types.cc	407	VideoPixelFormatToChromaSampling	video_pixel_format_to_chroma_sampling
+media/base/video_types.cc	407	IsYuvPlanar	is_yuv_planar
+media/base/video_types.cc	407	IsRGB	is_rgb
+media/base/video_types.cc	407	IsOpaque	is_opaque
+media/base/video_types.cc	407	BitDepth	bit_depth
+media/base/ranges.h	109	(file)	ranges
+media/base/ranges.h	109	Ranges::Add	Ranges::add
+media/base/ranges.h	109	Ranges::DCheckLT	Ranges::add
+media/base/ranges.h	109	Ranges::size	Ranges::size
+media/base/ranges.h	109	Ranges::start	Ranges::start
+media/base/ranges.h	109	Ranges::end	Ranges::end
+media/base/ranges.h	109	Ranges::back	Ranges::back
+media/base/ranges.h	109	Ranges::contains	Ranges::contains
+media/base/ranges.h	109	Ranges::empty	Ranges::is_empty
+media/base/ranges.h	109	Ranges::clear	Ranges::clear
+media/base/ranges.h	109	Ranges::IntersectionWith	Ranges::intersection_with
+media/base/ranges.cc	9	(file)	ranges
+media/base/ranges.cc	9	Ranges::DCheckLT	Ranges::add
+media/base/picture_in_picture_events_info.h	32	(file)	picture_in_picture_events_info
+media/base/picture_in_picture_events_info.cc	22	(file)	picture_in_picture_events_info
+media/base/picture_in_picture_events_info.cc	22	PictureInPictureEventsInfo::AutoPipReasonToString	auto_pip_reason_to_string
+media/base/media_log_message_levels.h	15	(file)	media_log_message_levels
+media/base/media_log_message_levels.cc	18	(file)	media_log_message_levels
+media/base/media_log_message_levels.cc	18	MediaLogMessageLevelToString	media_log_message_level_to_string
+media/base/media_status.h	39	(file)	media_status
+media/base/media_status.cc	8	(file)	media_status
+media/base/overlay_info.h	23	(file)	overlay_info
+media/base/overlay_info.cc	12	(file)	overlay_info
+media/base/overlay_info.cc	12	OverlayInfo::HasValidRoutingToken	OverlayInfo::has_valid_routing_token
+media/base/overlay_info.cc	12	OverlayInfo::RefersToSameOverlayAs	OverlayInfo::refers_to_same_overlay_as
+media/base/media_player_logging_id.h	11	(file)	media_player_logging_id
+media/base/media_player_logging_id.cc	9	(file)	media_player_logging_id
+media/base/media_player_logging_id.cc	9	GetNextMediaPlayerLoggingID	get_next_media_player_logging_id
+media/base/media_log_record.h	32	(file)	media_log_record
+media/base/media_log_record.h	32	MediaLogRecord::MediaLogRecord	MediaLogRecord::default
+media/base/media_log_record.h	32	MediaLogRecord::MediaLogRecord	builtin Clone
+media/base/media_log_record.h	32	MediaLogRecord::operator=	builtin Clone
+media/base/audio_decoder_config.h	96	(file)	audio_decoder_config
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::codec	AudioDecoderConfig::codec
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::bytes_per_channel	AudioDecoderConfig::bytes_per_channel
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::channel_layout_config	AudioDecoderConfig::channel_layout_config
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::channel_layout	AudioDecoderConfig::channel_layout
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::channels	AudioDecoderConfig::channels
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::samples_per_second	AudioDecoderConfig::samples_per_second
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::sample_format	AudioDecoderConfig::sample_format
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::bytes_per_frame	AudioDecoderConfig::bytes_per_frame
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::seek_preroll	AudioDecoderConfig::seek_preroll
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::codec_delay	AudioDecoderConfig::codec_delay
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::extra_data	AudioDecoderConfig::extra_data
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::is_encrypted	AudioDecoderConfig::is_encrypted
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::encryption_scheme	AudioDecoderConfig::encryption_scheme
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::set_profile	AudioDecoderConfig::set_profile
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::profile	AudioDecoderConfig::profile
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::should_discard_decoder_delay	AudioDecoderConfig::should_discard_decoder_delay
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::disable_discard_decoder_delay	AudioDecoderConfig::disable_discard_decoder_delay
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::set_target_output_channel_layout	AudioDecoderConfig::set_target_output_channel_layout
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::target_output_channel_layout	AudioDecoderConfig::target_output_channel_layout
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::set_target_output_sample_format	AudioDecoderConfig::set_target_output_sample_format
+media/base/audio_decoder_config.h	96	AudioDecoderConfig::target_output_sample_format	AudioDecoderConfig::target_output_sample_format
+media/base/audio_decoder_config.cc	108	(file)	audio_decoder_config
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::AudioDecoderConfig	AudioDecoderConfig::default
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::AudioDecoderConfig	AudioDecoderConfig::new
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::Initialize	AudioDecoderConfig::initialize
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::IsValidConfig	AudioDecoderConfig::is_valid_config
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::Matches	AudioDecoderConfig::matches
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::AsHumanReadableString	AudioDecoderConfig::as_human_readable_string
+media/base/audio_decoder_config.cc	108	AudioDecoderConfig::SetIsEncrypted	AudioDecoderConfig::set_is_encrypted
+media/base/status.h	286	(file)	status
+media/base/status.h	286	StatusTraitsHelper::OkEnumValue	TypedStatusTraits::ok_enum_value
+media/base/status.h	286	StatusTraitsHelper::HasOkEnumValue	has_ok_enum_value
+media/base/status.h	286	StatusTraitsHelper::RenderGroupAndCode	render_group_and_code
+media/base/status.h	286	StatusTraitsHelper::IsOk	is_ok_code
+media/base/status.h	286	OkCodeInhibitor::OkCodeInhibitor	missing compile-time check only; debug_assert in constructors instead
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::default
+media/base/status.h	286	TypedStatus::TypedStatus	builtin Clone
+media/base/status.h	286	TypedStatus::TypedStatus	builtin move
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from_code
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from_code_with_message
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from_code_with_data
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from_code_with_message_and_data
+media/base/status.h	286	TypedStatus::TypedStatus	TypedStatus::from_code_with_cause
+media/base/status.h	286	TypedStatus::operator=	builtin Clone
+media/base/status.h	286	TypedStatus::is_ok	is_ok
+media/base/status.h	286	TypedStatus::code	code
+media/base/status.h	286	TypedStatus::message	message
+media/base/status.h	286	TypedStatus::AddHere	add_here
+media/base/status.h	286	TypedStatus::WithData	with_data
+media/base/status.h	286	TypedStatus::WithData	set_data
+media/base/status.h	286	TypedStatus::AddCause	add_cause
+media/base/status.h	286	TypedStatus::AddCause	set_cause
+media/base/status.h	286	TypedStatus::Log	missing logging to the log sink, not ported
+media/base/status.h	286	TypedStatus::DebugLog	missing logging to the log sink, not ported
+media/base/status.h	286	TypedStatus::operator==	TypedStatus::eq
+media/base/status.h	286	TypedStatus::operator!=	builtin PartialEq
+media/base/status.h	286	TypedStatus::operator==	TypedStatus::equals_code
+media/base/status.h	286	TypedStatus::operator!=	builtin PartialEq
+media/base/status.h	286	TypedStatus::LogInternal	missing logging to the log sink, not ported
+media/base/status.h	286	operator==	code_equals_status
+media/base/status.h	286	operator!=	builtin PartialEq
+media/base/status.cc	85	(file)	status
+media/base/status.cc	85	StatusData::StatusData	StatusData::new
+media/base/status.cc	85	StatusData::StatusData	builtin Clone
+media/base/status.cc	85	StatusData::copy	StatusData::clone
+media/base/status.cc	85	StatusData::operator=	builtin Clone
+media/base/status.cc	85	StatusData::AddLocation	add_location
+media/base/status.cc	85	StatusData::RenderToLogWriter	missing rendering to the log writer, not ported
+media/base/status.cc	85	operator<<	missing stream output for logging only, not ported
+media/base/status.cc	85	OkStatus	ok_status
+media/base/bitrate.h	42	(file)	bitrate
+media/base/bitrate.h	42	Bitrate::ConstantBitrate	constant_bitrate
+media/base/bitrate.h	42	Bitrate::mode	mode
+media/base/bitrate.h	42	Bitrate::target_bps	target_bps
+media/base/bitrate.h	42	Bitrate::Bitrate	Bitrate::default
+media/base/bitrate.cc	28	(file)	bitrate
+media/base/bitrate.cc	28	Bitrate::VariableBitrate	variable_bitrate
+media/base/bitrate.cc	28	Bitrate::ExternalRateControl	external_rate_control
+media/base/bitrate.cc	28	Bitrate::peak_bps	peak_bps
+media/base/bitrate.cc	28	Bitrate::ToString	to_string_form

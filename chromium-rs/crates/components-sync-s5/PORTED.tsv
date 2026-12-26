@@ -1,0 +1,179 @@
+# C++ file	lines	function	in Rust
+components/sync/base/weak_handle.h	92	(file)	WeakHandle, WeakHandleCore (merged into WeakHandle)
+components/sync/base/weak_handle.h	92	WeakHandleCore::WeakHandleCore	WeakHandle::new
+components/sync/base/weak_handle.h	92	WeakHandleCore::Get	WeakHandle::get
+components/sync/base/weak_handle.h	92	WeakHandleCore::Call	WeakHandle::call
+components/sync/base/weak_handle.h	92	WeakHandle::WeakHandle	builtin Default
+components/sync/base/weak_handle.h	92	WeakHandle::WeakHandle	WeakHandle::new
+components/sync/base/weak_handle.h	92	WeakHandle::WeakHandle (template, from WeakHandle<U>)	WeakHandle::convert
+components/sync/base/weak_handle.h	92	WeakHandle::IsInitialized	is_initialized
+components/sync/base/weak_handle.h	92	WeakHandle::Reset	reset
+components/sync/base/weak_handle.h	92	WeakHandle::Get	get
+components/sync/base/weak_handle.h	92	WeakHandle::Call	call
+components/sync/base/weak_handle.h	92	MakeWeakHandle	make_weak_handle
+components/sync/base/weak_handle.cc	19	(file)	none
+components/sync/base/weak_handle.cc	19	WeakHandleCoreBase::WeakHandleCoreBase	WeakHandle::new (the owner queue is passed in)
+components/sync/base/weak_handle.cc	19	WeakHandleCoreBase::IsOnOwnerThread	WeakHandle::is_on_owner_thread
+components/sync/base/weak_handle.cc	19	WeakHandleCoreBase::PostToOwnerThread	WeakHandle::call
+components/sync/engine/cycle/debug_info_getter.h	14	(file)	DebugInfoGetter
+components/sync/engine/cycle/debug_info_getter.h	14	DebugInfoGetter::GetDebugInfo	get_debug_info
+components/sync/engine/cycle/debug_info_getter.h	14	DebugInfoGetter::ClearDebugInfo	clear_debug_info
+components/sync/engine/events/protocol_event_buffer.h	23	(file)	ProtocolEventBuffer::DEFAULT_BUFFER_SIZE
+components/sync/engine/events/protocol_event_buffer.cc	33	(file)	none
+components/sync/engine/events/protocol_event_buffer.cc	33	GetBufferSize	ProtocolEventBuffer::get_buffer_size
+components/sync/engine/events/protocol_event_buffer.cc	33	ProtocolEventBuffer::ProtocolEventBuffer	ProtocolEventBuffer::new
+components/sync/engine/events/protocol_event_buffer.cc	33	ProtocolEventBuffer::RecordProtocolEvent	ProtocolEventBuffer::record_protocol_event
+components/sync/engine/events/protocol_event_buffer.cc	33	ProtocolEventBuffer::GetBufferedProtocolEvents	ProtocolEventBuffer::get_buffered_protocol_events
+components/sync/model/data_type_store.h	56	(file)	DataTypeStore, stand-ins for the types of data_type_store_base.h
+components/sync/model/data_type_store.h	56	DataTypeStore::ReadData	DataTypeStore::read_data
+components/sync/model/data_type_store.h	56	DataTypeStore::ReadAllData	DataTypeStore::read_all_data
+components/sync/model/data_type_store.h	56	DataTypeStore::ReadAllMetadata	DataTypeStore::read_all_metadata
+components/sync/model/data_type_store.h	56	DataTypeStore::ReadAllDataAndMetadata	DataTypeStore::read_all_data_and_metadata
+components/sync/model/data_type_store.h	56	DataTypeStore::ReadAllDataAndPreprocess	DataTypeStore::read_all_data_and_preprocess
+components/sync/model/data_type_store.h	56	DataTypeStore::CreateWriteBatch	DataTypeStore::create_write_batch
+components/sync/model/data_type_store.h	56	DataTypeStore::CreateWriteBatch	DataTypeStore::create_write_batch_with_metadata
+components/sync/model/data_type_store.h	56	DataTypeStore::CommitWriteBatch	DataTypeStore::commit_write_batch
+components/sync/model/data_type_store.h	56	DataTypeStore::DeleteAllDataAndMetadata	DataTypeStore::delete_all_data_and_metadata
+components/sync/protocol/attachment_metadata.h	44	(file)	AttachmentMetadata, BlobRef, TemporaryBlobId
+components/sync/protocol/attachment_metadata.cc	88	(file)	none
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::ForNew	AttachmentMetadata::for_new
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::FromProto	AttachmentMetadata::from_proto
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::GetTemporaryBlobId	AttachmentMetadata::get_temporary_blob_id
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::GetAttachmentId	AttachmentMetadata::get_attachment_id
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::ToProto	AttachmentMetadata::to_proto
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::EstimateMemoryUsage	AttachmentMetadata::estimate_memory_usage
+components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::AttachmentMetadata	builtin Clone
+components/sync/protocol/attachment_metadata.cc	88	PrintTo	builtin Display (AttachmentMetadata::fmt)
+components/sync/protocol/proto_value_conversions.h	265	(file)	ProtoValueConversionOptions, UniquePositionDebugString
+components/sync/protocol/proto_value_conversions.cc	328	(file)	the *_to_value functions, with the IMPLEMENT_PROTO_TO_VALUE and _WITH_OPTIONS macros
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueVisitor	ToValueVisitor::new
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	ToValueVisitor::visit_bytes
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitSecret	ToValueVisitor::visit_secret
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitEnum	ToValueVisitor::visit_enum
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_entity_specifics
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_get_update_triggers
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_autofill_wallet_specifics
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_unique_position
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueDictImpl	ToValueVisitor::to_value_dict_impl
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_string
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_int64
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_uint64
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_uint32
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_int32
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_bool
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	to_value_float
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	to_value_double
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitImpl	ToValueVisitor::visit_impl
+components/sync/protocol/entity_data.h	43	(file)	EntityData
+components/sync/protocol/entity_data.h	43	EntityData::is_deleted	EntityData::is_deleted
+components/sync/protocol/entity_data.cc	86	(file)	builtin Default for EntityData; the copy and move operations are builtin too
+components/sync/protocol/entity_data.cc	86	EntityData::ToDictionaryValue	EntityData::to_dictionary_value
+components/sync/protocol/entity_data.cc	86	EntityData::EstimateMemoryUsage	EntityData::estimate_memory_usage
+components/sync/protocol/entity_data.cc	86	PrintTo	print_to
+components/sync/model/data_type_sync_bridge.h	72	(file)	DataTypeSyncBridge, CommitAttemptFailedBehavior
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::MergeFullSyncData	DataTypeSyncBridge::merge_full_sync_data
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::ApplyIncrementalSyncChanges	DataTypeSyncBridge::apply_incremental_sync_changes
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::GetDataForCommit	DataTypeSyncBridge::get_data_for_commit
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::GetAllDataForDebugging	DataTypeSyncBridge::get_all_data_for_debugging
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::GetClientTag	DataTypeSyncBridge::get_client_tag
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::GetStorageKey	DataTypeSyncBridge::get_storage_key
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::TrimAllSupportedFieldsFromRemoteSpecifics	DataTypeSyncBridge::trim_all_supported_fields_from_remote_specifics
+components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::IsEntityDataValid	DataTypeSyncBridge::is_entity_data_valid
+components/sync/model/data_type_sync_bridge.cc	75	(file)	none
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::DataTypeSyncBridge	DataTypeSyncBridge::model_starting (the second half: the implementor stores the processor, and the caller passes the bridge in an Rc<RefCell<_>>)
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::CreateMetadataChangeList	DataTypeSyncBridge::create_metadata_change_list (default: InMemoryMetadataChangeList)
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::OnSyncStarting	DataTypeSyncBridge::on_sync_starting
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::SupportsGetClientTag	DataTypeSyncBridge::supports_get_client_tag
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::SupportsGetStorageKey	DataTypeSyncBridge::supports_get_storage_key
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::SupportsIncrementalUpdates	DataTypeSyncBridge::supports_incremental_updates
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::SupportsUniquePositions	DataTypeSyncBridge::supports_unique_positions
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::GetUniquePosition	DataTypeSyncBridge::get_unique_position
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::ResolveConflict	DataTypeSyncBridge::resolve_conflict
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::ApplyDisableSyncChanges	DataTypeSyncBridge::apply_disable_sync_changes
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::OnCommitAttemptErrors	DataTypeSyncBridge::on_commit_attempt_errors
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::OnSyncPaused	DataTypeSyncBridge::on_sync_paused
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::OnCommitAttemptFailed	DataTypeSyncBridge::on_commit_attempt_failed
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::EstimateSyncOverheadMemoryUsage	DataTypeSyncBridge::estimate_sync_overhead_memory_usage
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::change_processor	DataTypeSyncBridge::change_processor
+components/sync/model/data_type_sync_bridge.cc	75	DataTypeSyncBridge::change_processor	DataTypeSyncBridge::change_processor_mut
+components/sync/model/in_memory_metadata_change_list.h	68	(file)	InMemoryMetadataChangeList, MetadataChangeList impl
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::InMemoryMetadataChangeList	InMemoryMetadataChangeList::with_allow_changes_on_destruction and InMemoryMetadataChangeList::new
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::~InMemoryMetadataChangeList	builtin Drop
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::UpdateDataTypeState	MetadataChangeList::update_data_type_state
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::ClearDataTypeState	MetadataChangeList::clear_data_type_state
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::UpdateMetadata	MetadataChangeList::update_metadata
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::ClearMetadata	MetadataChangeList::clear_metadata
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::TransferChangesTo	MetadataChangeList::transfer_changes_to
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::DropAllChanges	MetadataChangeList::drop_all_changes
+components/sync/model/in_memory_metadata_change_list.h	68	InMemoryMetadataChangeList::DropMetadataChangeForStorageKey	InMemoryMetadataChangeList::drop_metadata_change_for_storage_key
+components/sync/model/in_memory_metadata_change_list.cc	80	(file)	none
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::InMemoryMetadataChangeList	InMemoryMetadataChangeList::with_allow_changes_on_destruction
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::~InMemoryMetadataChangeList	builtin Drop
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::TransferChangesTo	MetadataChangeList::transfer_changes_to
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::DropAllChanges	MetadataChangeList::drop_all_changes
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::DropMetadataChangeForStorageKey	InMemoryMetadataChangeList::drop_metadata_change_for_storage_key
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::UpdateDataTypeState	MetadataChangeList::update_data_type_state
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::ClearDataTypeState	MetadataChangeList::clear_data_type_state
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::UpdateMetadata	MetadataChangeList::update_metadata
+components/sync/model/in_memory_metadata_change_list.cc	80	InMemoryMetadataChangeList::ClearMetadata	MetadataChangeList::clear_metadata
+components/sync/model/empty_metadata_change_list.h	20	(file)	EmptyMetadataChangeList
+components/sync/model/empty_metadata_change_list.cc	14	(file)	none
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::UpdateDataTypeState	EmptyMetadataChangeList::update_data_type_state
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::ClearDataTypeState	EmptyMetadataChangeList::clear_data_type_state
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::UpdateMetadata	EmptyMetadataChangeList::update_metadata
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::ClearMetadata	EmptyMetadataChangeList::clear_metadata
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::TransferChangesTo	EmptyMetadataChangeList::transfer_changes_to
+components/sync/model/empty_metadata_change_list.cc	14	EmptyMetadataChangeList::DropAllChanges	EmptyMetadataChangeList::drop_all_changes
+components/sync/nigori/cryptographer_impl.h	86	(file)	CryptographerImpl
+components/sync/nigori/cryptographer_impl.cc	239	(file)	none
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::CreateEmpty	CryptographerImpl::create_empty
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::FromSingleKeyForTesting	CryptographerImpl::from_single_key_for_testing
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::FromLocalProto	CryptographerImpl::from_local_proto
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::IsLocalProtoValid	CryptographerImpl::is_local_proto_valid
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::CryptographerImpl	CryptographerImpl::new
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::ToLocalProto	CryptographerImpl::to_local_proto
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::ExportEncryptedKeyBag	CryptographerImpl::export_encrypted_key_bag
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::RotatePrimaryKeyByDerivation	CryptographerImpl::rotate_primary_key_by_derivation
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::SetCrossUserSharingKeyPair	CryptographerImpl::set_cross_user_sharing_key_pair
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::EmplaceKeysFrom	CryptographerImpl::emplace_keys_from
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::TryFollowRemoteKeyRotation	CryptographerImpl::try_follow_remote_key_rotation
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::ReplaceCrossUserSharingKeys	CryptographerImpl::replace_cross_user_sharing_keys
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::SelectPrimaryEncryptionKey	CryptographerImpl::select_primary_encryption_key
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::InvalidatePrimaryEncryptionKey	CryptographerImpl::invalidate_primary_encryption_key
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::ClearAllKeys	CryptographerImpl::clear_all_keys
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::HasKey	CryptographerImpl::has_key
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::HasCrossUserSharingKeyPair	CryptographerImpl::has_cross_user_sharing_key_pair
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::CrossUserSharingKeyPairSizeForMetrics	CryptographerImpl::cross_user_sharing_key_pair_size_for_metrics
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::GetCrossUserSharingKeyPair	CryptographerImpl::get_cross_user_sharing_key_pair
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::ExportPrimaryKey	CryptographerImpl::export_primary_key
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::Clone	CryptographerImpl::clone
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::KeyBagSizeForTesting	CryptographerImpl::key_bag_size_for_testing
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::CanEncrypt	Cryptographer::can_encrypt
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::CanDecrypt	Cryptographer::can_decrypt
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::GetPrimaryEncryptionKeyName	Cryptographer::get_primary_encryption_key_name
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::EncryptString	Cryptographer::encrypt_string
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::DecryptToString	Cryptographer::decrypt_to_bytes
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::AuthEncryptForCrossUserSharing	Cryptographer::auth_encrypt_for_cross_user_sharing
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::AuthDecryptForCrossUserSharing	Cryptographer::auth_decrypt_for_cross_user_sharing
+components/sync/nigori/cryptographer_impl.cc	239	CryptographerImpl::SelectPrimaryCrossUserSharingKey	CryptographerImpl::select_primary_cross_user_sharing_key
+components/sync/service/type_status_map_for_debugging.h	22	(file)	TypeStatusForDebugging, TypeStatusForDebugging::Severity, TypeStatusMapForDebugging
+components/feed/core/v2/public/persistent_key_value_store.h	32	(file)	PersistentKeyValueStore, PersistentKeyValueStore::Result
+components/feed/core/v2/public/persistent_key_value_store.h	32	PersistentKeyValueStore::ClearAll	PersistentKeyValueStore::clear_all
+components/feed/core/v2/public/persistent_key_value_store.h	32	PersistentKeyValueStore::Put	PersistentKeyValueStore::put
+components/feed/core/v2/public/persistent_key_value_store.h	32	PersistentKeyValueStore::Get	PersistentKeyValueStore::get
+components/feed/core/v2/public/persistent_key_value_store.h	32	PersistentKeyValueStore::Delete	PersistentKeyValueStore::delete
+components/feed/core/v2/public/persistent_key_value_store.cc	8	(file)	PersistentKeyValueStore::Result (defaults and moves are derived)
+storage/browser/file_system/sandbox_origin_database_interface.h	33	(file)	SandboxOriginDatabaseInterface, OriginRecord
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::HasOriginPath	SandboxOriginDatabaseInterface::has_origin_path
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::GetPathForOrigin	SandboxOriginDatabaseInterface::get_path_for_origin
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::RemovePathForOrigin	SandboxOriginDatabaseInterface::remove_path_for_origin
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::ListAllOrigins	SandboxOriginDatabaseInterface::list_all_origins
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::DropDatabase	SandboxOriginDatabaseInterface::drop_database
+storage/browser/file_system/sandbox_origin_database_interface.h	33	SandboxOriginDatabaseInterface::RewriteDatabase	SandboxOriginDatabaseInterface::rewrite_database
+storage/browser/file_system/sandbox_origin_database_interface.cc	9	(file)	none
+storage/browser/file_system/sandbox_origin_database_interface.cc	9	SandboxOriginDatabaseInterface::OriginRecord::OriginRecord	OriginRecord::new

@@ -1,0 +1,134 @@
+# C++ file	lines	function	in Rust
+media/formats/hls/parse_status.h	193	(file)	types ParseStatus and ParseStatusCode, reused from sql-s2
+media/formats/hls/parse_status.h	193	ParseStatusTraits::Group	group
+media/formats/hls/parse_status.h	193	ParseStatusTraits::ReadableCodeName	readable_code_name
+media/formats/hls/source_string.h	100	(file)	types SourceString, ResolvedSourceString, SourceLineIterator; the SourceStringBase class is the trait in source_string
+media/formats/hls/source_string.h	100	SourceStringBase::Line	line_number
+media/formats/hls/source_string.h	100	SourceStringBase::Column	column_number
+media/formats/hls/source_string.h	100	SourceStringBase::Str	str_bytes
+media/formats/hls/source_string.h	100	SourceStringBase::Empty	is_empty_str
+media/formats/hls/source_string.h	100	SourceStringBase::Size	size
+media/formats/hls/source_string.h	100	SourceString::Create	source_string_create
+media/formats/hls/source_string.h	100	SourceString::ContainsSubstitutions	SourceString::contains_substitutions
+media/formats/hls/source_string.h	100	ResolvedSourceString::Create	resolved_source_string_create
+media/formats/hls/source_string.h	100	ResolvedSourceString::Create	resolved_source_string_create_from_source
+media/formats/hls/source_string.h	100	ResolvedSourceString::ContainsSubstitutions	ResolvedSourceString::contains_substitutions
+media/formats/hls/source_string.h	100	SourceLineIterator::CurrentLineForTesting	current_line_for_testing
+media/formats/hls/source_string.h	100	SourceLineIterator::SourceForTesting	source_for_testing
+media/formats/hls/source_string.cc	102	(file)	the trait and type methods are in source_string.rs
+media/formats/hls/source_string.cc	102	SourceStringBase::CreateForTesting	create_for_testing
+media/formats/hls/source_string.cc	102	SourceStringBase::CreateForTesting	create_for_testing_at
+media/formats/hls/source_string.cc	102	SourceStringBase::Substr	substr
+media/formats/hls/source_string.cc	102	SourceStringBase::Consume	consume
+media/formats/hls/source_string.cc	102	SourceStringBase::ConsumeDelimiter	consume_delimiter
+media/formats/hls/source_string.cc	102	SourceStringBase::TrimStart	trim_start
+media/formats/hls/source_string.cc	102	SourceStringBase::TrimEnd	trim_end
+media/formats/hls/source_string.cc	102	SourceStringBase::SourceStringBase	builtin constructor of the trait impls
+media/formats/hls/source_string.cc	102	SourceString::SourceString	builtin constructor
+media/formats/hls/source_string.cc	102	ResolvedSourceString::ResolvedSourceString	builtin constructor
+media/formats/hls/source_string.cc	102	SourceString::SkipVariableSubstitution	skip_variable_substitution
+media/formats/hls/source_string.cc	102	SourceLineIterator::SourceLineIterator	SourceLineIterator::new
+media/formats/hls/source_string.cc	102	SourceLineIterator::Next	SourceLineIterator::next_line
+media/formats/hls/types.h	331	(file)	types and constants of types.h: aliases, VariableName (sql-s2), ByteRange, AttributeMap and the parsers
+media/formats/hls/types.h	331	DecimalResolution::Area	area
+media/formats/hls/types.h	331	SubstitutingParser::ParseWithSubstitution	parse_with_substitution
+media/formats/hls/types.h	331	SubstitutingParser::ParseWithoutSubstitution	parse_without_substitution
+media/formats/hls/types.h	331	Quoted::Parse	quoted_parse
+media/formats/hls/types.h	331	EnumeratedStringList::Parse	enumerated_string_list_parse
+media/formats/hls/types.h	331	HexRepr::ParserImpl::Parse	HexRepr::parse_impl
+media/formats/hls/types.h	331	HexRepr::Parse	HexRepr::parse
+media/formats/hls/types.h	331	ByteRange::GetLength	get_length
+media/formats/hls/types.h	331	ByteRange::GetOffset	get_offset
+media/formats/hls/types.h	331	ByteRange::GetEnd	get_end
+media/formats/hls/types.h	331	ByteRange::ByteRange	builtin constructor
+media/formats/hls/types.h	331	AttributeMap::MakeStorage	make_storage
+media/formats/hls/types.h	331	VariableName::GetName	get_name
+media/formats/hls/types.h	331	VariableName::VariableName	builtin constructor
+media/formats/hls/types.h	331	StableId::CreateForTesting	StableId::create_for_testing
+media/formats/hls/types.h	331	StableId::Str	StableId::as_str
+media/formats/hls/types.h	331	StableId::StableId	builtin constructor
+media/formats/hls/types.h	331	operator<	builtin operator
+media/formats/hls/types.h	331	operator>	builtin operator
+media/formats/hls/types.h	331	InstreamId::GetType	get_type
+media/formats/hls/types.h	331	InstreamId::GetNumber	get_number
+media/formats/hls/types.h	331	InstreamId::InstreamId	builtin constructor
+media/formats/hls/types.h	331	AudioChannels::GetMaxChannels	get_max_channels
+media/formats/hls/types.h	331	AudioChannels::GetAudioCodingIdentifiers	get_audio_coding_identifiers
+media/formats/hls/types.cc	392	(file)	the parse functions of types.cc are in types.rs
+media/formats/hls/types.cc	392	TimeDelta::Parse	time_delta_parse
+media/formats/hls/types.cc	392	ByteRangeExpression::ByteRangeExpression	ByteRangeExpression::new
+media/formats/hls/types.cc	392	ByteRangeExpression::Parse	ByteRangeExpression::parse
+media/formats/hls/types.cc	392	ISO8601Date::Parse	iso8601_date_parse
+media/formats/hls/types.cc	392	RawStr::Parse	raw_str_parse
+media/formats/hls/types.cc	392	RawInt::Parse	raw_int_parse
+media/formats/hls/types.cc	392	RawFloat::Parse	raw_float_parse
+media/formats/hls/types.cc	392	YesOrNo::Parse	yes_or_no_parse
+media/formats/hls/types.cc	392	DecimalResolution::Parse	decimal_resolution_parse
+media/formats/hls/types.cc	392	IsOneOf	is_one_of
+media/formats/hls/types.cc	392	ExtractAttributeName	extract_attribute_name
+media/formats/hls/types.cc	392	ExtractAttributeValue	extract_attribute_value
+media/formats/hls/types.cc	392	ParseDecimalInteger	parse_decimal_integer
+media/formats/hls/types.cc	392	ParseDecimalFloatingPoint	parse_decimal_floating_point
+media/formats/hls/types.cc	392	ParseSignedDecimalFloatingPoint	parse_signed_decimal_floating_point
+media/formats/hls/types.cc	392	DecimalResolution::Parse	DecimalResolution::parse
+media/formats/hls/types.cc	392	ByteRange::Validate	ByteRange::validate
+media/formats/hls/types.cc	392	ParseQuotedString	parse_quoted_string
+media/formats/hls/types.cc	392	ParseQuotedStringWithoutSubstitution	parse_quoted_string_without_substitution
+media/formats/hls/types.cc	392	AttributeListIterator::AttributeListIterator	AttributeListIterator::new
+media/formats/hls/types.cc	392	AttributeListIterator::Next	AttributeListIterator::next_item
+media/formats/hls/types.cc	392	AttributeMap::AttributeMap	AttributeMap::new
+media/formats/hls/types.cc	392	AttributeMap::Fill	AttributeMap::fill
+media/formats/hls/types.cc	392	AttributeMap::FillUntilError	AttributeMap::fill_until_error
+media/formats/hls/types.cc	392	VariableName::Parse	VariableName::parse
+media/formats/hls/types.cc	392	StableId::Parse	StableId::parse
+media/formats/hls/types.cc	392	InstreamId::Parse	InstreamId::parse
+media/formats/hls/types.cc	392	AudioChannels::AudioChannels	builtin constructor
+media/formats/hls/types.cc	392	AudioChannels::Parse	AudioChannels::parse
+media/formats/hls/types.cc	392	DecimalResolution::Szudzik	DecimalResolution::szudzik
+media/formats/common/offset_byte_queue.h	28	(file)	struct OffsetByteQueue in offset_byte_queue.rs
+media/formats/common/offset_byte_queue.h	28	OffsetByteQueue::head	head
+media/formats/common/offset_byte_queue.h	28	OffsetByteQueue::tail	tail
+media/formats/common/offset_byte_queue.cc	44	(file)	methods of OffsetByteQueue in offset_byte_queue.rs
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::Reset	reset
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::Push	push
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::Data	data
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::Pop	pop
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::DataAt	data_at
+media/formats/common/offset_byte_queue.cc	44	OffsetByteQueue::Trim	trim
+media/formats/mp2t/es_parser.h	48	(file)	trait EsParser in es_parser.rs
+media/formats/mp2t/es_parser.h	48	EsParser::Flush	flush
+media/formats/mp2t/es_parser.h	48	EsParser::ParseFromEsQueue	parse_from_es_queue
+media/formats/mp2t/es_parser.h	48	EsParser::ResetInternal	reset_internal
+media/formats/mp2t/es_parser.cc	52	(file)	TimingDesc and EsParserState in es_parser.rs
+media/formats/mp2t/es_parser.cc	52	EsParser::TimingDesc::TimingDesc	builtin Default
+media/formats/mp2t/es_parser.cc	52	EsParser::TimingDesc::TimingDesc	TimingDesc::new
+media/formats/mp2t/es_parser.cc	52	EsParser::EsParser	EsParserState::new
+media/formats/mp2t/es_parser.cc	52	EsParser::~EsParser	builtin Drop
+media/formats/mp2t/es_parser.cc	52	EsParser::Parse	EsParser::parse
+media/formats/mp2t/es_parser.cc	52	EsParser::Reset	EsParser::reset
+media/formats/mp2t/es_parser.cc	52	EsParser::GetTimingDescriptor	EsParserState::get_timing_descriptor
+media/formats/webm/webm_tracks_parser.h	95	(file)	struct WebMTracksParser fields in webm_tracks_parser.rs
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::audio_track_num	audio_track_num
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::video_track_num	video_track_num
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::ignored_tracks	ignored_tracks
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::audio_encryption_key_id	audio_encryption_key_id
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::audio_decoder_config	audio_decoder_config
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::video_encryption_key_id	video_encryption_key_id
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::video_decoder_config	video_decoder_config
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::detected_audio_track_count	detected_audio_track_count
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::detected_video_track_count	detected_video_track_count
+media/formats/webm/webm_tracks_parser.h	95	WebMTracksParser::media_tracks	media_tracks
+media/formats/webm/webm_tracks_parser.cc	278	(file)	methods of WebMTracksParser in webm_tracks_parser.rs
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::WebMTracksParser	WebMTracksParser::new
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::PrecisionCappedDefaultDuration	precision_capped_default_duration
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::Reset	reset
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::ResetTrackEntry	reset_track_entry
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::Parse	parse
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::GetAudioDefaultDuration	get_audio_default_duration
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::GetVideoDefaultDuration	get_video_default_duration
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnListStart	on_list_start
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnListEnd	on_list_end
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnUInt	on_uint
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnFloat	on_float
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnBinary	on_binary
+media/formats/webm/webm_tracks_parser.cc	278	WebMTracksParser::OnString	on_string

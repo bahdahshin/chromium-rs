@@ -1,0 +1,97 @@
+# C++ file	lines	function	in Rust
+content/public/browser/allow_service_worker_result.h	26	(file)	constants and types
+content/public/browser/allow_service_worker_result.h	26	AllowServiceWorkerResult::javascript_blocked_by_policy	AllowServiceWorkerResult::javascript_blocked_by_policy
+content/public/browser/allow_service_worker_result.h	26	AllowServiceWorkerResult::cookies_blocked_by_policy	AllowServiceWorkerResult::cookies_blocked_by_policy
+content/public/browser/allow_service_worker_result.h	26	AllowServiceWorkerResult::operator bool	AllowServiceWorkerResult::allowed
+content/public/browser/allow_service_worker_result.cc	25	(file)	constants and types
+content/public/browser/allow_service_worker_result.cc	25	AllowServiceWorkerResult::Yes	AllowServiceWorkerResult::yes
+content/public/browser/allow_service_worker_result.cc	25	AllowServiceWorkerResult::No	AllowServiceWorkerResult::no
+content/public/browser/allow_service_worker_result.cc	25	AllowServiceWorkerResult::FromPolicy	AllowServiceWorkerResult::from_policy
+content/public/browser/allow_service_worker_result.cc	25	AllowServiceWorkerResult::AllowServiceWorkerResult	AllowServiceWorkerResult::new
+content/public/common/content_constants.h	31	(file)	constants and types
+content/public/common/content_constants.cc	40	(file)	constants and types
+content/public/common/content_constants.cc	40	GetCorsExemptRequestedWithHeaderName	get_cors_exempt_requested_with_header_name
+content/public/common/child_process_id.h	12	(file)	constants and types
+content/public/browser/global_routing_id.h	101	(file)	constants and types
+content/public/browser/global_routing_id.h	101	GlobalRoutingID::GlobalRoutingID	GlobalRoutingID::new
+content/public/browser/global_routing_id.h	101	GlobalRoutingID::AbslHashValue	builtin derive(Hash)
+content/public/browser/global_routing_id.h	101	operator<<	builtin Display
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostId::GlobalRenderFrameHostId	GlobalRenderFrameHostId::new
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostId::GlobalRenderFrameHostId	GlobalRenderFrameHostId::from_unsafe_values
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostId::operator bool	GlobalRenderFrameHostId::is_valid
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostId::AbslHashValue	builtin derive(Hash)
+content/public/browser/global_routing_id.h	101	operator<<	builtin Display
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostIdHasher::operator()	GlobalRenderFrameHostIdHasher::hash
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostToken::GlobalRenderFrameHostToken	GlobalRenderFrameHostToken::new
+content/public/browser/global_routing_id.h	101	GlobalRenderFrameHostToken::GlobalRenderFrameHostToken	GlobalRenderFrameHostToken::from_child_process_id
+content/public/browser/global_routing_id.h	101	operator<<	builtin Display
+content/public/browser/back_forward_cache.h	134	(file)	constants and types
+content/public/browser/back_forward_cache.h	134	BackForwardCache::Flush	BackForwardCache::flush
+content/public/browser/back_forward_cache.h	134	BackForwardCache::Flush	BackForwardCache::flush_with_reason
+content/public/browser/back_forward_cache.h	134	BackForwardCache::SetEmbedderSuppliedCacheSize	BackForwardCache::set_embedder_supplied_cache_size
+content/public/browser/back_forward_cache.h	134	BackForwardCache::SetEmbedderSuppliedTimeToLive	BackForwardCache::set_embedder_supplied_time_to_live
+content/public/browser/back_forward_cache.h	134	BackForwardCache::SetEmbedderSuppliedCacheForwardEntriesAllowed	BackForwardCache::set_embedder_supplied_cache_forward_entries_allowed
+content/public/browser/back_forward_cache.h	134	BackForwardCache::DisableForTesting	BackForwardCache::disable_for_testing
+content/public/browser/pre_prefetch_handle.h	13	(file)	constants and types
+content/public/browser/browser_task_traits.h	38	(file)	constants and types
+content/public/browser/browser_task_traits.h	38	BrowserTaskTraits::BrowserTaskTraits	BrowserTaskTraits::new
+content/public/browser/browser_task_traits.h	38	BrowserTaskTraits::task_type	BrowserTaskTraits::task_type
+content/public/browser/browser_task_traits.h	38	BrowserTaskTraits::priority	BrowserTaskTraits::priority
+content/public/browser/browser_thread.h	110	(file)	constants and types
+content/public/browser/browser_thread.h	110	BrowserThread::DeleteOnThread::Destruct	destruct_on_thread
+content/public/browser/browser_thread.h	110	BrowserThread::DeleteOnThread::operator()	destruct_on_thread
+content/public/browser/browser_thread.h	110	ScopedValidateBrowserThreadDebugChecker::UNLOCK_FUNCTION	ScopedValidateBrowserThreadDebugChecker::drop
+content/public/common/btm_utils.h	6	(file)	constants and types
+content/public/common/content_features.h	393	(file)	constants and types
+content/public/common/content_features.cc	700	(file)	constants and types
+content/public/common/content_features.cc	700	GetVideoCaptureServiceConfiguration	get_video_capture_service_configuration
+content/public/common/content_features.cc	700	IsVideoCaptureServiceEnabledForOutOfProcess	is_video_capture_service_enabled_for_out_of_process
+content/public/common/content_features.cc	700	IsVideoCaptureServiceEnabledForBrowserProcess	is_video_capture_service_enabled_for_browser_process
+content/public/common/content_features.cc	700	IsPushSubscriptionChangeEventEnabled	is_push_subscription_change_event_enabled
+content/public/common/content_features.cc	700	IsFluidResizeEnabled	other-system Android
+content/public/browser/prefetch_handle.h	71	(file)	constants and types
+content/public/browser/prefetch_handle.h	71	PrefetchStalenessAtomicState::SetStale	PrefetchStalenessAtomicState::set_stale
+content/public/browser/prefetch_handle.h	71	PrefetchStalenessAtomicState::IsStale	PrefetchStalenessAtomicState::is_stale
+content/public/browser/prefetch_handle.h	71	PrefetchHandle::SetOnPrefetchHeadReceivedCallback	PrefetchHandle::set_on_prefetch_head_received_callback
+content/public/browser/prefetch_handle.h	71	PrefetchHandle::SetOnPrefetchCompletedOrFailedCallback	PrefetchHandle::set_on_prefetch_completed_or_failed_callback
+content/public/browser/prefetch_handle.h	71	PrefetchHandle::IsAlive	PrefetchHandle::is_alive
+content/public/browser/prefetch_handle.h	71	PrefetchHandle::IsPrefetchStale	PrefetchHandle::is_prefetch_stale
+content/public/browser/prefetch_handle.h	71	PrefetchHandle::GetStalenessAtomicState	PrefetchHandle::staleness_atomic_state
+content/public/browser/prefetch_handle.cc	60	(file)	constants and types
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::CreateOnUIThread	CrossThreadPrefetchHandle::create_on_ui_thread
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::CrossThreadPrefetchHandle	CrossThreadPrefetchHandle::new
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::operator=	builtin move assignment (the old value is dropped through Drop)
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::~CrossThreadPrefetchHandle	builtin Drop
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::IsPrefetchStale	CrossThreadPrefetchHandle::is_prefetch_stale
+content/public/browser/prefetch_handle.cc	60	CrossThreadPrefetchHandle::Reset	CrossThreadPrefetchHandle::reset
+content/public/browser/prefetch_priority.h	11	(file)	constants and types
+content/public/browser/prefetch_request_status_listener.h	14	(file)	constants and types
+content/public/browser/prefetch_request_status_listener.h	14	PrefetchRequestStatusListener::OnPrefetchStartFailedGeneric	PrefetchRequestStatusListener::on_prefetch_start_failed_generic
+content/public/browser/prefetch_request_status_listener.h	14	PrefetchRequestStatusListener::OnPrefetchStartFailedDuplicate	PrefetchRequestStatusListener::on_prefetch_start_failed_duplicate
+content/public/browser/prefetch_request_status_listener.h	14	PrefetchRequestStatusListener::OnPrefetchResponseCompleted	PrefetchRequestStatusListener::on_prefetch_response_completed
+content/public/browser/prefetch_request_status_listener.h	14	PrefetchRequestStatusListener::OnPrefetchResponseError	PrefetchRequestStatusListener::on_prefetch_response_error
+content/public/browser/prefetch_request_status_listener.h	14	PrefetchRequestStatusListener::OnPrefetchResponseServerError	PrefetchRequestStatusListener::on_prefetch_response_server_error
+content/public/browser/preloading.h	114	(file)	constants and types
+content/public/browser/preloading.h	114	PreloadingPredictor::PreloadingPredictor	PreloadingPredictor::new
+content/public/browser/preloading.h	114	PreloadingPredictor::ukm_value	PreloadingPredictor::ukm_value
+content/public/browser/preloading.h	114	PreloadingPredictor::name	PreloadingPredictor::name
+content/public/browser/preloading.h	114	PreloadingPredictor::operator==	builtin PartialEq
+content/public/browser/preloading.h	114	PreloadingPredictor::operator<=>	builtin Ord
+content/public/browser/preload_pipeline_info.h	17	(file)	constants and types
+content/public/browser/zoom_level_delegate.h	11	(file)	constants and types
+content/public/browser/zoom_level_delegate.h	11	ZoomLevelDelegate::InitHostZoomMap	ZoomLevelDelegate::init_host_zoom_map
+content/public/browser/zoom_level_delegate.h	11	ZoomLevelDelegate::~ZoomLevelDelegate	builtin (a trait has no destructor to write)
+content/public/browser/child_process_host.h	62	(file)	constants and types
+content/public/browser/child_process_host.h	62	ChildProcessHost::ForceShutdown	ChildProcessHost::force_shutdown
+content/public/browser/child_process_host.h	62	ChildProcessHost::GetMojoInvitation	ChildProcessHost::mojo_invitation
+content/public/browser/child_process_host.h	62	ChildProcessHost::CreateChannel	ChildProcessHost::create_channel
+content/public/browser/child_process_host.h	62	ChildProcessHost::IsChannelOpening	ChildProcessHost::is_channel_opening
+content/public/browser/child_process_host.h	62	ChildProcessHost::BindReceiver	ChildProcessHost::bind_receiver
+content/public/browser/child_process_host.h	62	ChildProcessHost::SetBatterySaverMode	ChildProcessHost::set_battery_saver_mode
+content/public/browser/child_process_host.h	62	ChildProcessHost::ReinitializeLogging	ChildProcessHost::reinitialize_logging
+content/public/browser/child_process_host.h	62	ChildProcessHost::DumpProfilingData	ChildProcessHost::dump_profiling_data
+content/public/browser/child_process_host.h	62	ChildProcessHost::SetProfilingFile	ChildProcessHost::set_profiling_file
+content/public/browser/editable_level.h	10	(file)	constants and types
+content/public/browser/error_navigation_trigger.h	28	(file)	constants and types
+content/public/browser/frame_tree_node_id.h	11	(file)	constants and types
+content/public/common/page_type.h	9	(file)	constants and types

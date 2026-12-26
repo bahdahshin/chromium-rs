@@ -1,0 +1,42 @@
+[package]
+name = "services-network-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-log-s1 = { path = "../net-log-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s3 = { path = "../net-base-s3" }
+net-cert-s1 = { path = "../net-cert-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-device-bound-sessions-s1 = { path = "../net-device-bound-sessions-s1" }
+net-disk-cache-s1 = { path = "../net-disk-cache-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s3 = { path = "../net-http-s3" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s5 = { path = "../net-http-s5" }
+net-http-s8 = { path = "../net-http-s8" }
+net-nqe-s1 = { path = "../net-nqe-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+third-party-api = { path = "../third-party-api" }
+services-network-s1 = { path = "../services-network-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }

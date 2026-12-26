@@ -1,0 +1,131 @@
+# C++ file	lines	function	in Rust
+media/gpu/accelerated_video_decoder.h	43	(file)	trait AcceleratedVideoDecoder, DecodeResult, K_VPX_MAX_NUM_OF_SIZE_CHANGE_FAILURES
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::SetStream	AcceleratedVideoDecoder::set_stream
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::Flush	AcceleratedVideoDecoder::flush
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::Reset	AcceleratedVideoDecoder::reset
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::Decode	AcceleratedVideoDecoder::decode
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetPicSize	AcceleratedVideoDecoder::get_pic_size
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetVisibleRect	AcceleratedVideoDecoder::get_visible_rect
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetProfile	AcceleratedVideoDecoder::get_profile
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetBitDepth	AcceleratedVideoDecoder::get_bit_depth
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetChromaSampling	AcceleratedVideoDecoder::get_chroma_sampling
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetVideoColorSpace	AcceleratedVideoDecoder::get_video_color_space
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetRequiredNumOfPictures	AcceleratedVideoDecoder::get_required_num_of_pictures
+media/gpu/accelerated_video_decoder.h	43	AcceleratedVideoDecoder::GetNumReferenceFrames	AcceleratedVideoDecoder::get_num_reference_frames
+media/gpu/av1_builder.h	168	(file)	AV1BitstreamBuilder, AV1SequenceHeader, AV1FrameHeader, AV1TileInfoLimits, K_MAX_TEMPORAL_LAYER_NUM
+media/gpu/av1_builder.h	168	AV1BitstreamBuilder::OutstandingBits	AV1BitstreamBuilder::outstanding_bits
+media/gpu/av1_builder.cc	680	(file)	K_PRIMARY_REFERENCE_NONE, K_REFS_PER_FRAME, K_NUM_REF_FRAMES, K_ALL_FRAMES
+media/gpu/av1_builder.cc	680	IsIntraFrame	is_intra_frame
+media/gpu/av1_builder.cc	680	OrderHintBits	order_hint_bits
+media/gpu/av1_builder.cc	680	GetRelativeDist	get_relative_dist
+media/gpu/av1_builder.cc	680	RefOrderHint	ref_order_hint
+media/gpu/av1_builder.cc	680	IsSkipModeAllowed	is_skip_mode_allowed
+media/gpu/av1_builder.cc	680	IsCodedLossless	is_coded_lossless
+media/gpu/av1_builder.cc	680	WriteDeltaQ	write_delta_q
+media/gpu/av1_builder.cc	680	WriteFrameAndRenderSize	write_frame_and_render_size
+media/gpu/av1_builder.cc	680	TileLog2	tile_log2
+media/gpu/av1_builder.cc	680	ResolveTileGridLog2	resolve_tile_grid_log2
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::GetTileInfoLimits	AV1BitstreamBuilder::get_tile_info_limits
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::BuildSequenceHeaderOBU	AV1BitstreamBuilder::build_sequence_header_obu
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::BuildFrameHeaderOBU	AV1BitstreamBuilder::build_frame_header_obu
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::BuildTileGroupPreamble	AV1BitstreamBuilder::build_tile_group_preamble
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::BuildHDRCLLMetadataOBU	AV1BitstreamBuilder::build_hdr_cll_metadata_obu
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::BuildHDRMDCVMetadataOBU	AV1BitstreamBuilder::build_hdr_mdcv_metadata_obu
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::Write	AV1BitstreamBuilder::write
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::WriteBool	AV1BitstreamBuilder::write_bool
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::Flush	AV1BitstreamBuilder::flush
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::PutAlignBits	AV1BitstreamBuilder::put_align_bits
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::PutTrailingBits	AV1BitstreamBuilder::put_trailing_bits
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::WriteOBUHeader	AV1BitstreamBuilder::write_obu_header
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::WriteValueInLeb128	AV1BitstreamBuilder::write_value_in_leb128
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::WriteSU	AV1BitstreamBuilder::write_su
+media/gpu/av1_builder.cc	680	AV1BitstreamBuilder::AppendBitstreamBuffer	AV1BitstreamBuilder::append_bitstream_buffer
+media/gpu/codec_picture.h	47	(file)	CodecPicture (struct)
+media/gpu/codec_picture.h	47	CodecPicture::bitstream_id	CodecPicture::bitstream_id
+media/gpu/codec_picture.h	47	CodecPicture::set_bitstream_id	CodecPicture::set_bitstream_id
+media/gpu/codec_picture.h	47	CodecPicture::visible_rect	CodecPicture::visible_rect
+media/gpu/codec_picture.h	47	CodecPicture::set_visible_rect	CodecPicture::set_visible_rect
+media/gpu/codec_picture.h	47	CodecPicture::decrypt_config	CodecPicture::decrypt_config
+media/gpu/codec_picture.h	47	CodecPicture::set_decrypt_config	CodecPicture::set_decrypt_config
+media/gpu/codec_picture.h	47	CodecPicture::get_colorspace	CodecPicture::get_colorspace
+media/gpu/codec_picture.h	47	CodecPicture::set_colorspace	CodecPicture::set_colorspace
+media/gpu/codec_picture.h	47	CodecPicture::dynamic_hdr_metadata	CodecPicture::dynamic_hdr_metadata
+media/gpu/codec_picture.cc	32	(file)	impl Default for CodecPicture
+media/gpu/codec_picture.cc	32	CodecPicture::CodecPicture	builtin Default
+media/gpu/codec_picture.cc	32	CodecPicture::~CodecPicture	builtin Drop (no code)
+media/gpu/codec_picture.cc	32	CodecPicture::SetDynamicHdrMetadata	CodecPicture::set_dynamic_hdr_metadata
+media/gpu/codec_picture.cc	32	CodecPicture::SetDynamicHdrMetadata	CodecPicture::set_dynamic_hdr_metadata_from_buffer
+media/gpu/codec_picture.cc	32	CodecPicture::CopyCommonFieldsFrom	CodecPicture::copy_common_fields_from
+media/gpu/av1_picture.h	22	(file)	AV1Picture<H> (struct), AV1PictureRef
+media/gpu/av1_picture.cc	18	(file)	impl Default for AV1Picture<H>
+media/gpu/av1_picture.cc	18	AV1Picture::Duplicate	AV1Picture::duplicate
+media/gpu/av1_picture.cc	18	AV1Picture::CreateDuplicate	AV1Picture::create_duplicate
+media/gpu/exponential_moving_average.h	40	(file)	ExponentialMovingAverage (struct), AsF32
+media/gpu/exponential_moving_average.h	40	ExponentialMovingAverage::curr_window_size	ExponentialMovingAverage::curr_window_size
+media/gpu/exponential_moving_average.h	40	ExponentialMovingAverage::max_window_size	ExponentialMovingAverage::max_window_size
+media/gpu/exponential_moving_average.h	40	ExponentialMovingAverage::mean	ExponentialMovingAverage::mean
+media/gpu/exponential_moving_average.h	40	ExponentialMovingAverage::update_max_window_size	ExponentialMovingAverage::update_max_window_size
+media/gpu/exponential_moving_average.h	40	ExponentialMovingAverage::AddValue	ExponentialMovingAverage::add_value
+media/gpu/exponential_moving_average.cc	14	(file)	none outside functions
+media/gpu/exponential_moving_average.cc	14	ExponentialMovingAverage::ExponentialMovingAverage	ExponentialMovingAverage::new
+media/gpu/exponential_moving_average.cc	14	ExponentialMovingAverage::GetStdDeviation	ExponentialMovingAverage::get_std_deviation
+media/gpu/h264_rate_control_util.h	19	(file)	K_MAX_NUM_TEMPORAL_LAYERS, K_QP_MAX, K_QP_MIN
+media/gpu/h264_rate_control_util.cc	32	(file)	none outside functions
+media/gpu/h264_rate_control_util.cc	32	QP2QStepSize	qp2_q_step_size
+media/gpu/h264_rate_control_util.cc	32	QStepSize2QP	q_step_size2_qp
+media/gpu/h264_rate_control_util.cc	32	ClampedTimestampDiff	clamped_timestamp_diff
+media/gpu/h264_rate_control_util.cc	32	ClampedLinearInterpolation	clamped_linear_interpolation
+media/gpu/frame_size_estimator.h	29	(file)	FrameSizeEstimator (struct)
+media/gpu/frame_size_estimator.h	29	FrameSizeEstimator::qp_size_mean	FrameSizeEstimator::qp_size_mean
+media/gpu/frame_size_estimator.h	29	FrameSizeEstimator::size_correction_mean	FrameSizeEstimator::size_correction_mean
+media/gpu/frame_size_estimator.cc	63	(file)	none outside functions
+media/gpu/frame_size_estimator.cc	63	CalculateQSteps	calculate_q_steps
+media/gpu/frame_size_estimator.cc	63	FrameSizeEstimator::FrameSizeEstimator	FrameSizeEstimator::new
+media/gpu/frame_size_estimator.cc	63	FrameSizeEstimator::Estimate	FrameSizeEstimator::estimate
+media/gpu/frame_size_estimator.cc	63	FrameSizeEstimator::InverseEstimate	FrameSizeEstimator::inverse_estimate
+media/gpu/frame_size_estimator.cc	63	FrameSizeEstimator::Update	FrameSizeEstimator::update
+media/gpu/frame_size_estimator.cc	63	FrameSizeEstimator::UpdateMaxWindowSize	FrameSizeEstimator::update_max_window_size
+media/gpu/gpu_video_encode_accelerator_helpers.h	43	(file)	VEAEncodingLatencyMetricsHelper (struct)
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	(file)	K_MAX_SPATIAL_LAYERS, K_MAX_TEMPORAL_LAYERS, K_MAX_BITSTREAM_BUFFER_SIZE_IN_BYTES, K_BITSTREAM_BUFFER_SIZE_TABLE, K_1080P/K_1440P_SIZE_IN_PIXELS
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	GetMaxEncodeBitstreamBufferSize	get_max_encode_bitstream_buffer_size
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	AllocateBitrateForDefaultEncodingWithBitrates	allocate_bitrate_for_default_encoding_with_bitrates
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	GetEncodeBitstreamBufferSize	get_encode_bitstream_buffer_size
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	GetEncodeBitstreamBufferSize	get_encode_bitstream_buffer_size_for_size
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	GetFpsAllocation	get_fps_allocation
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	AllocateBitrateForDefaultEncoding	allocate_bitrate_for_default_encoding
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	AllocateDefaultBitrateForTesting	allocate_default_bitrate_for_testing
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	BitrateToBitrateAllocation	bitrate_to_bitrate_allocation
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	VEAEncodingLatencyMetricsHelper::VEAEncodingLatencyMetricsHelper	VEAEncodingLatencyMetricsHelper::new
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	VEAEncodingLatencyMetricsHelper::~VEAEncodingLatencyMetricsHelper	VEAEncodingLatencyMetricsHelper::drop
+media/gpu/gpu_video_encode_accelerator_helpers.cc	206	VEAEncodingLatencyMetricsHelper::EncodeOneFrame	VEAEncodingLatencyMetricsHelper::encode_one_frame
+media/gpu/h264_dpb.h	107	(file)	REF_LIST_SIZE, H264SliceHeaderType, H264PictureField, H264PictureRef, H264PictureVector, H264Picture (struct), H264DPB::K_DPB_MAX_SIZE
+media/gpu/h264_dpb.h	107	H264DPB::max_num_pics	H264DPB::max_num_pics
+media/gpu/h264_dpb.h	107	H264DPB::begin	H264DPB::iter_mut
+media/gpu/h264_dpb.h	107	H264DPB::end	H264DPB::iter_mut
+media/gpu/h264_dpb.h	107	H264DPB::begin	H264DPB::iter
+media/gpu/h264_dpb.h	107	H264DPB::end	H264DPB::iter
+media/gpu/h264_dpb.h	107	H264DPB::rbegin	H264DPB::iter
+media/gpu/h264_dpb.h	107	H264DPB::rend	H264DPB::iter
+media/gpu/h264_dpb.h	107	H264DPB::size	H264DPB::size
+media/gpu/h264_dpb.h	107	H264DPB::IsFull	H264DPB::is_full
+media/gpu/h264_dpb.cc	126	(file)	impl Deref for H264Picture, impl Default for H264DPB
+media/gpu/h264_dpb.cc	126	H264Picture::AsV4L2H264Picture	missing V4L2H264Picture is in another slice; no crate has it
+media/gpu/h264_dpb.cc	126	H264Picture::AsVaapiH264Picture	missing VaapiH264Picture is in another slice; no crate has it
+media/gpu/h264_dpb.cc	126	H264Picture::AsD3D11H264Picture	missing D3D11H264Picture is in another slice; no crate has it
+media/gpu/h264_dpb.cc	126	H264DPB::H264DPB	builtin Default
+media/gpu/h264_dpb.cc	126	H264DPB::Clear	H264DPB::clear
+media/gpu/h264_dpb.cc	126	H264DPB::set_max_num_pics	H264DPB::set_max_num_pics
+media/gpu/h264_dpb.cc	126	H264DPB::UpdatePicPositions	H264DPB::update_pic_positions
+media/gpu/h264_dpb.cc	126	H264DPB::Delete	H264DPB::delete
+media/gpu/h264_dpb.cc	126	H264DPB::DeleteUnused	H264DPB::delete_unused
+media/gpu/h264_dpb.cc	126	H264DPB::StorePic	H264DPB::store_pic
+media/gpu/h264_dpb.cc	126	H264DPB::CountRefPics	H264DPB::count_ref_pics
+media/gpu/h264_dpb.cc	126	H264DPB::MarkAllUnusedForRef	H264DPB::mark_all_unused_for_ref
+media/gpu/h264_dpb.cc	126	H264DPB::GetShortRefPicByPicNum	H264DPB::get_short_ref_pic_by_pic_num
+media/gpu/h264_dpb.cc	126	H264DPB::GetLongRefPicByLongTermPicNum	H264DPB::get_long_ref_pic_by_long_term_pic_num
+media/gpu/h264_dpb.cc	126	H264DPB::GetLongRefPicByLongTermIdx	H264DPB::get_long_ref_pic_by_long_term_idx
+media/gpu/h264_dpb.cc	126	H264DPB::GetLowestFrameNumWrapShortRefPic	H264DPB::get_lowest_frame_num_wrap_short_ref_pic
+media/gpu/h264_dpb.cc	126	H264DPB::GetNotOutputtedPicsAppending	H264DPB::get_not_outputted_pics_appending
+media/gpu/h264_dpb.cc	126	H264DPB::GetShortTermRefPicsAppending	H264DPB::get_short_term_ref_pics_appending
+media/gpu/h264_dpb.cc	126	H264DPB::GetLongTermRefPicsAppending	H264DPB::get_long_term_ref_pics_appending
+media/gpu/windows/av1_guids.h	5	(file)	none: the header has only the Windows includes (dxva.h, initguid.h) and no code; it is built only on Windows

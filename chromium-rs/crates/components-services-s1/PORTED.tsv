@@ -1,0 +1,96 @@
+# C++ file	lines	function	in Rust
+components/services/storage/indexed_db/locks/partitioned_lock_id.h	16	(file)	indexed_db/locks/partitioned_lock_id.rs
+components/services/storage/indexed_db/locks/partitioned_lock_id.cc	15	(file)	indexed_db/locks/partitioned_lock_id.rs
+components/services/storage/indexed_db/locks/partitioned_lock_id.cc	15	operator<<	builtin Display
+components/services/storage/indexed_db/locks/partitioned_lock.h	30	(file)	indexed_db/locks/partitioned_lock.rs
+components/services/storage/indexed_db/locks/partitioned_lock.h	30	PartitionedLock::is_locked	PartitionedLock::is_locked
+components/services/storage/indexed_db/locks/partitioned_lock.h	30	PartitionedLock::lock_id	PartitionedLock::lock_id
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	(file)	indexed_db/locks/partitioned_lock.rs
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	PartitionedLock::~PartitionedLock	builtin Drop
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	PartitionedLock::PartitionedLock	PartitionedLock::new_locked
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	PartitionedLock::PartitionedLock	builtin move
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	PartitionedLock::operator=	builtin assignment
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	PartitionedLock::Release	PartitionedLock::release
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	operator<<	builtin Display
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	operator<	builtin Ord
+components/services/storage/indexed_db/locks/partitioned_lock.cc	41	operator==	builtin PartialEq
+components/services/storage/indexed_db/locks/partitioned_lock_manager.h	111	(file)	indexed_db/locks/partitioned_lock_manager.rs
+components/services/storage/indexed_db/locks/partitioned_lock_manager.h	111	PartitionedLockManager::Lock::CanBeAcquired	LockRequest::can_be_acquired
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	(file)	indexed_db/locks/partitioned_lock_manager.rs
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockHolder::CancelLockRequest	PartitionedLockHolder::cancel_lock_request
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::PartitionedLockRequest::PartitionedLockRequest	builtin derive
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::LockRequest::LockRequest	builtin struct literal
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::LocksHeldForTesting	PartitionedLockManager::locks_held_for_testing
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::RequestsWaitingForMetrics	PartitionedLockManager::requests_waiting_for_metrics
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::RequestsWaitingForTesting	PartitionedLockManager::requests_waiting_for_testing
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::AcquireLocks	PartitionedLockManager::acquire_locks
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::TestLock	PartitionedLockManager::test_lock
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::GetUnacquirableLocks	PartitionedLockManager::get_unacquirable_locks
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::IsBlockingAnyRequest	PartitionedLockManager::is_blocking_any_request
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::RemoveLockId	PartitionedLockManager::remove_lock_id
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::ToDebugValue	PartitionedLockManager::to_debug_value
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::AcquireLock	PartitionedLockManager::acquire_lock
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::LockReleased	PartitionedLockManager::lock_released
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	PartitionedLockManager::GetQueuedRequests	PartitionedLockManager::get_queued_requests
+components/services/storage/indexed_db/locks/partitioned_lock_manager.cc	255	operator<	builtin Ord
+components/services/storage/indexed_db/scopes/varint_coding.h	10	(file)	indexed_db/scopes/varint_coding.rs
+components/services/storage/indexed_db/scopes/varint_coding.cc	45	(file)	indexed_db/scopes/varint_coding.rs
+components/services/storage/indexed_db/scopes/varint_coding.cc	45	EncodeVarInt	encode_var_int
+components/services/storage/indexed_db/scopes/varint_coding.cc	45	DecodeVarInt	decode_var_int
+components/services/storage/public/cpp/buckets/bucket_id.h	7	(file)	storage/buckets/bucket_id.rs
+components/services/storage/public/cpp/buckets/bucket_locator.h	31	(file)	storage/buckets/bucket_locator.rs
+components/services/storage/public/cpp/buckets/bucket_locator.h	31	BucketLocator::is_null	BucketLocator::is_null
+components/services/storage/public/cpp/buckets/bucket_locator.cc	33	(file)	storage/buckets/bucket_locator.rs
+components/services/storage/public/cpp/buckets/bucket_locator.cc	33	BucketLocator::BucketLocator	BucketLocator::new
+components/services/storage/public/cpp/buckets/bucket_locator.cc	33	BucketLocator::ForDefaultBucket	BucketLocator::for_default_bucket
+components/services/storage/public/cpp/buckets/bucket_locator.cc	33	BucketLocator::IsEquivalentTo	BucketLocator::is_equivalent_to
+components/services/storage/public/cpp/buckets/bucket_locator.cc	33	CompareBucketLocators::operator()	CompareBucketLocators::compare
+components/services/storage/public/cpp/buckets/constants.h	8	(file)	storage/buckets/constants.rs
+components/services/storage/public/cpp/buckets/constants.cc	4	(file)	storage/buckets/constants.rs
+components/services/storage/public/cpp/buckets/bucket_info.h	49	(file)	storage/buckets/bucket_info.rs
+components/services/storage/public/cpp/buckets/bucket_info.h	49	BucketInfo::ToBucketLocator	BucketInfo::to_bucket_locator
+components/services/storage/public/cpp/buckets/bucket_info.h	49	BucketInfo::is_default	BucketInfo::is_default
+components/services/storage/public/cpp/buckets/bucket_info.h	49	BucketInfo::is_null	BucketInfo::is_null
+components/services/storage/public/cpp/buckets/bucket_info.cc	37	(file)	storage/buckets/bucket_info.rs
+components/services/storage/public/cpp/buckets/bucket_info.cc	37	BucketInfo::BucketInfo	BucketInfo::new
+components/services/storage/public/cpp/buckets/bucket_info.cc	37	operator==	builtin PartialEq
+components/services/storage/public/cpp/buckets/bucket_info.cc	37	operator<	builtin Ord
+components/services/storage/public/cpp/buckets/bucket_info.cc	37	BucketInfosToBucketLocators	bucket_infos_to_bucket_locators
+components/services/storage/public/cpp/buckets/bucket_init_params.h	27	(file)	storage/buckets/bucket_init_params.rs
+components/services/storage/public/cpp/buckets/bucket_init_params.cc	18	(file)	storage/buckets/bucket_init_params.rs
+components/services/storage/public/cpp/buckets/bucket_init_params.cc	18	BucketInitParams::ForDefaultBucket	BucketInitParams::for_default_bucket
+components/services/storage/public/cpp/buckets/bucket_init_params.cc	18	BucketInitParams::BucketInitParams	BucketInitParams::new
+components/services/storage/public/cpp/quota_error_or.h	33	(file)	storage/quota_error_or.rs
+components/services/storage/public/cpp/quota_error_or.h	33	DetailedQuotaError::DetailedQuotaError	DetailedQuotaError::from
+components/services/storage/public/cpp/quota_error_or.h	33	operator==	builtin PartialEq
+components/os_crypt/async/common/encryptor.h	115	(file)	os_crypt_async/common/encryptor.rs
+components/os_crypt/async/common/encryptor.cc	257	(file)	os_crypt_async/common/encryptor.rs
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Key	Key::default_construct
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Key	Key::new
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Key	builtin Clone
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Clone	Key::clone_key
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Encryptor	Encryptor::new
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Encryptor	Encryptor::default_construct
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Encrypt	Key::encrypt
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::Key::Decrypt	Key::decrypt
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::EncryptString	Encryptor::encrypt_string
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::DecryptString	Encryptor::decrypt_string
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::EncryptString	Encryptor::encrypt_string_to
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::DecryptData	Encryptor::decrypt_data
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::EncryptString16	Encryptor::encrypt_string16
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::DecryptString16	Encryptor::decrypt_string16
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::IsEncryptionAvailable	Encryptor::is_encryption_available
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::IsDecryptionAvailable	Encryptor::is_decryption_available
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::provider_for_encryption	Encryptor::provider_for_encryption
+components/os_crypt/async/common/encryptor.cc	257	Encryptor::DefaultEncryptionProviderAvailable	Encryptor::default_encryption_provider_available
+components/os_crypt/async/browser/key_provider.h	29	(file)	os_crypt_async/browser/key_provider.rs
+components/os_crypt/async/browser/key_provider.h	29	KeyProvider::GetKey	KeyProvider::get_key
+components/os_crypt/async/browser/key_provider.h	29	KeyProvider::UseForEncryption	KeyProvider::use_for_encryption
+components/os_crypt/async/browser/os_crypt_async.h	51	(file)	os_crypt_async/browser/os_crypt_async.rs
+components/os_crypt/async/browser/os_crypt_async.h	51	OSCryptAsync::GUARDED_BY_CONTEXT	missing thread-safety annotation macro; the crate is single-threaded and has no annotation
+components/os_crypt/async/browser/os_crypt_async.cc	144	(file)	os_crypt_async/browser/os_crypt_async.rs
+components/os_crypt/async/browser/os_crypt_async.cc	144	SortProviders	sort_providers
+components/os_crypt/async/browser/os_crypt_async.cc	144	OSCryptAsync::OSCryptAsync	OSCryptAsync::new
+components/os_crypt/async/browser/os_crypt_async.cc	144	OSCryptAsync::HandleKey	handle_key
+components/os_crypt/async/browser/os_crypt_async.cc	144	OSCryptAsync::SetEncryptorInstance	set_encryptor_instance
+components/os_crypt/async/browser/os_crypt_async.cc	144	OSCryptAsync::GetInstance	OSCryptAsync::get_instance

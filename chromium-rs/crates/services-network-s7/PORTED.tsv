@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/simple_url_loader.h	183	(file)	SimpleURLLoader
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToString	SimpleURLLoader::download_to_string
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToStringOfUnboundedSizeUntilCrashAndDie	SimpleURLLoader::download_to_string_of_unbounded_size
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadHeadersOnly	SimpleURLLoader::download_headers_only
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToFile	SimpleURLLoader::download_to_file
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToTempFile	SimpleURLLoader::download_to_temp_file
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadAsStream	SimpleURLLoader::download_as_stream
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetOnRedirectCallback	SimpleURLLoader::set_on_redirect_callback
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetOnResponseStartedCallback	SimpleURLLoader::set_on_response_started_callback
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetOnUploadProgressCallback	SimpleURLLoader::set_on_upload_progress_callback
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetOnDownloadProgressCallback	SimpleURLLoader::set_on_download_progress_callback
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetAllowPartialResults	SimpleURLLoader::set_allow_partial_results
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetAllowHttpErrorResults	SimpleURLLoader::set_allow_http_error_results
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachFileForUpload	SimpleURLLoader::attach_file_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachFileForUpload	SimpleURLLoader::attach_file_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetRetryOptions	SimpleURLLoader::set_retry_options
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetURLLoaderFactoryOptions	SimpleURLLoader::set_url_loader_factory_options
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetRequestID	SimpleURLLoader::set_request_id
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::SetTimeoutDuration	SimpleURLLoader::set_timeout_duration
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::NetError	SimpleURLLoader::net_error
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::ResponseInfo	SimpleURLLoader::with_response_info
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::TakeResponseInfo	SimpleURLLoader::take_response_info
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::CompletionStatus	SimpleURLLoader::with_completion_status
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::GetFinalURL	SimpleURLLoader::get_final_url
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::LoadedFromCache	SimpleURLLoader::loaded_from_cache
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::GetContentSize	SimpleURLLoader::get_content_size
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::GetNumRetries	SimpleURLLoader::get_num_retries
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::GetWeakPtr	missing no WeakPtr to a loader is handed out; the loader is not shared
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::AttachFileForUploadInternal	SimpleURLLoader::attach_file_for_upload
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToFileInternal	SimpleURLLoader::download_to_file
+services/network/public/cpp/simple_url_loader.h	183	SimpleURLLoader::DownloadToTempFileInternal	SimpleURLLoader::download_to_temp_file
+services/network/public/cpp/simple_url_loader.cc	1419	(file)	FILE_UPLOAD_EVENT_CALLBACKS
+services/network/public/cpp/simple_url_loader.cc	1419	GetFileUploadEventCallbacks	FILE_UPLOAD_EVENT_CALLBACKS
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::StringUploadDataPipeGetter	StringUploadDataPipeGetter::new
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::GetRemoteForNewUpload	StringUploadDataPipeGetter::get_remote_for_new_upload
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::Read	StringUploadDataPipeGetter::read
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::Clone	StringUploadDataPipeGetter::clone
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::MojoReadyCallback	StringUploadDataPipeGetter::mojo_ready
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::WriteData	StringUploadDataPipeGetter::write_data
+services/network/public/cpp/simple_url_loader.cc	1419	StringUploadDataPipeGetter::ResetBodyPipe	StringUploadDataPipeGetter::reset_body_pipe
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::created_from	missing base::Location is used only for tracing, which is left out
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::GetTaskPriority	missing only chooses the priority of the file sequence, which is not ported
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::Delegate::Delegate	builtin BodyReaderDelegate trait
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::Delegate::OnDataRead	BodyReaderDelegate::on_data_read
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::Delegate::OnDone	BodyReaderDelegate::on_done
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::BodyReader	BodyReader::new
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::Start	BodyReader::start
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::Resume	BodyReader::resume
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::total_bytes_read	BodyReader::total_bytes_read
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::MojoReadyCallback	BodyReader::start
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::ReadData	BodyReader::read_data
+services/network/public/cpp/simple_url_loader.cc	1419	BodyReader::ClosePipe	BodyReader::close_pipe
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::BodyHandler	BodyHandler::new
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::RequiresBodyDataPipe	BodyHandler::requires_body_data_pipe
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::NotifyConsumerOfCompletion	BodyHandler::notify_consumer_of_completion
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::PrepareToRetry	BodyHandler::prepare_to_retry
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::simple_url_loader	missing the handler holds a Weak to the loader state, and calls Handle directly
+services/network/public/cpp/simple_url_loader.cc	1419	BodyHandler::ReportProgress	BodyHandler::report_progress
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::SaveToStringBodyHandler	BodyHandler::save_to_string
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::NotifyConsumerOfCompletion	BodyHandler::notify_consumer_of_completion
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::PrepareToRetry	BodyHandler::prepare_to_retry
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::OnDataRead	BodyReaderDelegate::on_data_read
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToStringBodyHandler::OnDone	BodyReaderDelegate::on_done
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::HeadersOnlyBodyHandler	BodyHandler::headers_only
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::RequiresBodyDataPipe	BodyHandler::requires_body_data_pipe
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::NotifyConsumerOfCompletion	BodyHandler::notify_consumer_of_completion
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::PrepareToRetry	BodyHandler::prepare_to_retry
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::OnDataRead	BodyReaderDelegate::on_data_read
+services/network/public/cpp/simple_url_loader.cc	1419	HeadersOnlyBodyHandler::OnDone	BodyReaderDelegate::on_done
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::SaveToFileBodyHandler	BodyHandler::save_to_file
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::~SaveToFileBodyHandler	builtin Drop of FileWriter
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::NotifyConsumerOfCompletion	BodyHandler::notify_consumer_of_completion
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::PrepareToRetry	BodyHandler::prepare_to_retry
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::FileWriter	FileWriter::start_writing
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::StartWriting	FileWriter::start_writing
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::DeleteFile	FileWriter::delete_file
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::Destroy	missing FileWriter::Destroy posts the delete to the file sequence; here the writer is dropped on the loader queue
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::~FileWriter	builtin Drop of FileWriter
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::StartWritingOnFileSequence	missing the file error is not mapped with net::FileErrorToNetError or net::MapSystemError; every failure to create the file is ERR_FILE_NOT_FOUND
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::OnDataRead	FileWriter::write
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::OnDone	FileWriter::close_file
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::DeleteFileOnFileSequence	FileWriter::delete_file
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::InvokeCallbackAsynchronously	missing the callback is called directly after the file is deleted, not from a posted task
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::OnDone	BodyHandler::report_file_done
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::DownloadAsStreamBodyHandler	BodyHandler::download_as_stream
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::NotifyConsumerOfCompletion	BodyHandler::notify_consumer_of_completion
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::PrepareToRetry	BodyHandler::prepare_to_retry
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::OnDataRead	BodyReaderDelegate::on_data_read
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::OnDone	BodyReaderDelegate::on_done
+services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::Resume	BodyHandler::resume_reader
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SimpleURLLoaderImpl	SimpleURLLoader::create
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SimpleURLLoaderImpl	SimpleURLLoader::create
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::~SimpleURLLoaderImpl	builtin Drop for SimpleURLLoader
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadToString	SimpleURLLoader::download_to_string
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadToStringOfUnboundedSizeUntilCrashAndDie	SimpleURLLoader::download_to_string_of_unbounded_size
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadHeadersOnly	SimpleURLLoader::download_headers_only
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadToFileInternal	SimpleURLLoader::download_to_file
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadToTempFileInternal	SimpleURLLoader::download_to_temp_file
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DownloadAsStream	SimpleURLLoader::download_as_stream
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetOnRedirectCallback	SimpleURLLoader::set_on_redirect_callback
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetOnResponseStartedCallback	SimpleURLLoader::set_on_response_started_callback
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetOnUploadProgressCallback	SimpleURLLoader::set_on_upload_progress_callback
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetOnDownloadProgressCallback	SimpleURLLoader::set_on_download_progress_callback
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetAllowPartialResults	SimpleURLLoader::set_allow_partial_results
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetAllowHttpErrorResults	SimpleURLLoader::set_allow_http_error_results
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUploadInternal	Handle::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUploadInternal	Handle::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachStringForUpload	SimpleURLLoader::attach_string_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AttachFileForUploadInternal	Handle::attach_file_for_upload
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetRetryOptions	SimpleURLLoader::set_retry_options
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetURLLoaderFactoryOptions	SimpleURLLoader::set_url_loader_factory_options
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetRequestID	SimpleURLLoader::set_request_id
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetTimeoutDuration	SimpleURLLoader::set_timeout_duration
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::NetError	SimpleURLLoader::net_error
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::GetFinalURL	SimpleURLLoader::get_final_url
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::LoadedFromCache	SimpleURLLoader::loaded_from_cache
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::GetContentSize	SimpleURLLoader::get_content_size
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::GetNumRetries	SimpleURLLoader::get_num_retries
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::GetWeakPtr	missing no WeakPtr to a loader is handed out; the loader is not shared
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::ResponseInfo	SimpleURLLoader::with_response_info
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::TakeResponseInfo	SimpleURLLoader::take_response_info
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::CompletionStatus	SimpleURLLoader::with_completion_status
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnBodyHandlerDone	Handle::on_body_handler_done
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnBodyHandlerProgress	Handle::on_body_handler_progress
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::DispatchDownloadProgress	Handle::dispatch_download_progress
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::FinishWithResult	Handle::finish_with_result
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::Start	Handle::start
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReadyToStart	missing starts a request once the factory clone is ready; a Rust factory is an Rc and needs no clone
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::StartRequest	Handle::start_request
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AdoptRequest	Handle::adopt_request
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetPipesAndStartTimeoutTimer	Handle::set_pipes_and_start_timeout_timer
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::Retry	Handle::retry
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveEarlyHints	ClientTarget::on_receive_early_hints
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveResponse	Handle::on_receive_response
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveRedirect	missing the mojom URLRequestRedirectInfo is an empty placeholder in the Rust bindings, so the new URL and the headers to remove cannot be read and FollowRedirect cannot be sent
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnTransferSizeUpdated	ClientTarget::on_transfer_size_updated
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnUploadProgress	ClientTarget::on_upload_progress
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnComplete	Handle::on_complete
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnMojoDisconnect	Handle::on_mojo_disconnect
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::MaybeComplete	Handle::maybe_complete
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoader::Create	SimpleURLLoader::create
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoader::Create	SimpleURLLoader::create
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoader::SetTimeoutTickClockForTest	missing the timeout runs on the clock of the TaskQueue given to create, so no separate tick clock is used
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoader::SetFileUploadEventCallbacks	SimpleURLLoader::set_file_upload_event_callbacks
+services/network/public/cpp/initiator_lock_compatibility.h	34	(file)	InitiatorLockCompatibility
+services/network/public/cpp/initiator_lock_compatibility.cc	46	(file)	InitiatorLockCompatibility::MAX_VALUE
+services/network/public/cpp/initiator_lock_compatibility.cc	46	GetRequestInitiatorOriginLockCrashKey	REQUEST_INITIATOR_ORIGIN_LOCK_CRASH_KEY
+services/network/public/cpp/initiator_lock_compatibility.cc	46	VerifyRequestInitiatorLock	verify_request_initiator_lock
+services/network/public/cpp/initiator_lock_compatibility.cc	46	ScopedRequestInitiatorOriginLockCrashKey:: ScopedRequestInitiatorOriginLockCrashKey	ScopedRequestInitiatorOriginLockCrashKey::new
+services/network/public/cpp/loading_params.h	16	(file)	MAX_NUM_CONSUMED_BYTES_IN_TASK
+services/network/public/cpp/loading_params.cc	26	(file)	MAX_BYTES_TO_SNIFF
+services/network/public/cpp/loading_params.cc	26	GetDataPipeDefaultAllocationSize	get_data_pipe_default_allocation_size
+services/service_manager/public/cpp/service_executable/service_main.h	6	(file)	ServiceMainFn

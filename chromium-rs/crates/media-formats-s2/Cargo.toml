@@ -1,0 +1,23 @@
+[package]
+name = "media-formats-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/formats/hls"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s2 = { path = "../media-base-s2" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s5 = { path = "../media-base-s5" }
+media-base-s6 = { path = "../media-base-s6" }
+media-base-s8 = { path = "../media-base-s8" }
+media-base-s9 = { path = "../media-base-s9" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+sql-s2 = { path = "../sql-s2" }
+webm-parser = { path = "../webm-parser" }

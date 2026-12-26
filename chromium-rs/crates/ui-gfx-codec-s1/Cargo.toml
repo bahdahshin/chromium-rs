@@ -1,0 +1,18 @@
+[package]
+name = "ui-gfx-codec-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/gfx/codec"
+
+[features]
+fuzzing_build_mode_unsafe_for_production = []
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

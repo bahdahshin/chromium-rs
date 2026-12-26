@@ -1,0 +1,89 @@
+# C++ file	lines	function	in Rust
+net/dns/dns_response.h	132	(file)	DnsResourceRecord, DnsRecordParser, DnsResponse, ResponseOptions, DnsQuery (trait)
+net/dns/dns_response.h	132	DnsRecordParser::IsValid	DnsRecordParser::is_valid
+net/dns/dns_response.h	132	DnsRecordParser::AtEnd	DnsRecordParser::at_end
+net/dns/dns_response.h	132	DnsRecordParser::GetOffset	DnsRecordParser::offset
+net/dns/dns_response.h	132	DnsResponse::io_buffer	DnsResponse::io_buffer
+net/dns/dns_response.h	132	DnsResponse::io_buffer	DnsResponse::io_buffer
+net/dns/dns_response.h	132	DnsResponse::io_buffer_size	DnsResponse::io_buffer_size
+net/dns/dns_response.h	132	DnsResponse::qtypes	DnsResponse::qtypes
+net/dns/dns_response.h	132	DnsResponse::dotted_qnames	DnsResponse::dotted_qnames
+net/dns/dns_response.cc	508	(file)	constants kHeaderSize, kRcodeMask, DnsQuery trait; no other items
+net/dns/dns_response.cc	508	DnsResourceRecord::DnsResourceRecord	builtin derive(Clone, Default)
+net/dns/dns_response.cc	508	DnsResourceRecord::DnsResourceRecord	builtin derive(Clone, Default)
+net/dns/dns_response.cc	508	DnsResourceRecord::operator=	builtin derive(Clone)
+net/dns/dns_response.cc	508	DnsResourceRecord::operator=	builtin derive(Clone)
+net/dns/dns_response.cc	508	DnsResourceRecord::SetOwnedRdata	DnsResourceRecord::set_owned_rdata
+net/dns/dns_response.cc	508	DnsResourceRecord::CalculateRecordSize	DnsResourceRecord::calculate_record_size
+net/dns/dns_response.cc	508	DnsRecordParser::DnsRecordParser	DnsRecordParser::new
+net/dns/dns_response.cc	508	DnsRecordParser::ReadName	DnsRecordParser::read_name
+net/dns/dns_response.cc	508	DnsRecordParser::ReadRecord	DnsRecordParser::read_record
+net/dns/dns_response.cc	508	DnsRecordParser::ReadQuestion	DnsRecordParser::read_question
+net/dns/dns_response.cc	508	DnsResponse::DnsResponse	DnsResponse::with_options
+net/dns/dns_response.cc	508	DnsResponse::DnsResponse	builtin Default
+net/dns/dns_response.cc	508	DnsResponse::DnsResponse	DnsResponse::from_io_buffer
+net/dns/dns_response.cc	508	DnsResponse::DnsResponse	DnsResponse::with_length
+net/dns/dns_response.cc	508	DnsResponse::DnsResponse	DnsResponse::from_data
+net/dns/dns_response.cc	508	DnsResponse::CreateEmptyNoDataResponse	DnsResponse::create_empty_no_data_response
+net/dns/dns_response.cc	508	DnsResponse::InitParse	DnsResponse::init_parse
+net/dns/dns_response.cc	508	DnsResponse::InitParseWithoutQuery	DnsResponse::init_parse_without_query
+net/dns/dns_response.cc	508	DnsResponse::id	DnsResponse::id
+net/dns/dns_response.cc	508	DnsResponse::IsValid	DnsResponse::is_valid
+net/dns/dns_response.cc	508	DnsResponse::flags	DnsResponse::flags
+net/dns/dns_response.cc	508	DnsResponse::rcode	DnsResponse::rcode
+net/dns/dns_response.cc	508	DnsResponse::question_count	DnsResponse::question_count
+net/dns/dns_response.cc	508	DnsResponse::answer_count	DnsResponse::answer_count
+net/dns/dns_response.cc	508	DnsResponse::authority_count	DnsResponse::authority_count
+net/dns/dns_response.cc	508	DnsResponse::additional_answer_count	DnsResponse::additional_answer_count
+net/dns/dns_response.cc	508	DnsResponse::GetSingleQType	DnsResponse::get_single_qtype
+net/dns/dns_response.cc	508	DnsResponse::GetSingleDottedName	DnsResponse::get_single_dotted_name
+net/dns/dns_response.cc	508	DnsResponse::Parser	DnsResponse::parser
+net/dns/dns_response.cc	508	DnsResponse::header	DnsResponse::header
+net/dns/dns_response.cc	508	DnsResponse::WriteHeader	write_header
+net/dns/dns_response.cc	508	DnsResponse::WriteQuestion	write_question
+net/dns/dns_response.cc	508	DnsResponse::WriteRecord	write_record
+net/dns/dns_response.cc	508	DnsResponse::WriteAnswer	write_answer
+net/dns/record_rdata.h	151	(file)	constants kType of each record type, ResponseOptions is in dns_response
+net/dns/record_rdata.h	151	RecordRdata::IsEqual	RecordRdata::is_equal
+net/dns/record_rdata.h	151	RecordRdata::Type	RecordRdata::r#type
+net/dns/record_rdata.h	151	SrvRecordRdata::priority	SrvRecordRdata::priority
+net/dns/record_rdata.h	151	SrvRecordRdata::weight	SrvRecordRdata::weight
+net/dns/record_rdata.h	151	SrvRecordRdata::port	SrvRecordRdata::port
+net/dns/record_rdata.h	151	SrvRecordRdata::target	SrvRecordRdata::target
+net/dns/record_rdata.h	151	ARecordRdata::address	ARecordRdata::address
+net/dns/record_rdata.h	151	AAAARecordRdata::address	AAAARecordRdata::address
+net/dns/record_rdata.h	151	CnameRecordRdata::cname	CnameRecordRdata::cname
+net/dns/record_rdata.h	151	PtrRecordRdata::ptrdomain	PtrRecordRdata::ptrdomain
+net/dns/record_rdata.h	151	TxtRecordRdata::texts	TxtRecordRdata::texts
+net/dns/record_rdata.h	151	NsecRecordRdata::bitmap_length	NsecRecordRdata::bitmap_length
+net/dns/record_rdata.cc	241	(file)	constants kSrvRecordMinimumSize, kHttpsRdataMinimumSize
+net/dns/record_rdata.cc	241	RecordRdata::HasValidSize	has_valid_size
+net/dns/record_rdata.cc	241	SrvRecordRdata::CreateInstance	SrvRecordRdata::create
+net/dns/record_rdata.cc	241	SrvRecordRdata::Create	SrvRecordRdata::create
+net/dns/record_rdata.cc	241	SrvRecordRdata::Type	SrvRecordRdata::r#type
+net/dns/record_rdata.cc	241	SrvRecordRdata::IsEqual	SrvRecordRdata::is_equal
+net/dns/record_rdata.cc	241	ARecordRdata::CreateInstance	ARecordRdata::create
+net/dns/record_rdata.cc	241	ARecordRdata::Create	ARecordRdata::create
+net/dns/record_rdata.cc	241	ARecordRdata::Type	ARecordRdata::r#type
+net/dns/record_rdata.cc	241	ARecordRdata::IsEqual	ARecordRdata::is_equal
+net/dns/record_rdata.cc	241	AAAARecordRdata::CreateInstance	AAAARecordRdata::create
+net/dns/record_rdata.cc	241	AAAARecordRdata::Create	AAAARecordRdata::create
+net/dns/record_rdata.cc	241	AAAARecordRdata::Type	AAAARecordRdata::r#type
+net/dns/record_rdata.cc	241	AAAARecordRdata::IsEqual	AAAARecordRdata::is_equal
+net/dns/record_rdata.cc	241	CnameRecordRdata::CreateInstance	CnameRecordRdata::create
+net/dns/record_rdata.cc	241	CnameRecordRdata::Create	CnameRecordRdata::create
+net/dns/record_rdata.cc	241	CnameRecordRdata::Type	CnameRecordRdata::r#type
+net/dns/record_rdata.cc	241	CnameRecordRdata::IsEqual	CnameRecordRdata::is_equal
+net/dns/record_rdata.cc	241	PtrRecordRdata::CreateInstance	PtrRecordRdata::create
+net/dns/record_rdata.cc	241	PtrRecordRdata::Create	PtrRecordRdata::create
+net/dns/record_rdata.cc	241	PtrRecordRdata::Type	PtrRecordRdata::r#type
+net/dns/record_rdata.cc	241	PtrRecordRdata::IsEqual	PtrRecordRdata::is_equal
+net/dns/record_rdata.cc	241	TxtRecordRdata::CreateInstance	TxtRecordRdata::create
+net/dns/record_rdata.cc	241	TxtRecordRdata::Create	TxtRecordRdata::create
+net/dns/record_rdata.cc	241	TxtRecordRdata::Type	TxtRecordRdata::r#type
+net/dns/record_rdata.cc	241	TxtRecordRdata::IsEqual	TxtRecordRdata::is_equal
+net/dns/record_rdata.cc	241	NsecRecordRdata::CreateInstance	NsecRecordRdata::create
+net/dns/record_rdata.cc	241	NsecRecordRdata::Create	NsecRecordRdata::create
+net/dns/record_rdata.cc	241	NsecRecordRdata::Type	NsecRecordRdata::r#type
+net/dns/record_rdata.cc	241	NsecRecordRdata::IsEqual	NsecRecordRdata::is_equal
+net/dns/record_rdata.cc	241	NsecRecordRdata::GetBit	NsecRecordRdata::get_bit

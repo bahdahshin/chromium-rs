@@ -1,0 +1,21 @@
+[package]
+name = "media-parsers-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/parsers"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+h264-parser = { path = "../h264-parser" }
+media-base-s2 = { path = "../media-base-s2" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s5 = { path = "../media-base-s5" }
+media-base-s9 = { path = "../media-base-s9" }
+webm-parser = { path = "../webm-parser" }

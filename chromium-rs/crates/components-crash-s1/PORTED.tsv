@@ -1,0 +1,143 @@
+# C++ file	lines	function	in Rust
+components/crash/content/browser/error_reporting/error_reporting_util.h	8	(file)	declaration only: redact_url_for_error_reports
+components/crash/content/browser/error_reporting/error_reporting_util.cc	13	(file)	includes only
+components/crash/content/browser/error_reporting/error_reporting_util.cc	13	RedactUrlForErrorReports	redact_url_for_error_reports
+components/crash/content/browser/error_reporting/javascript_error_report.h	40	(file)	types JavaScriptErrorReport, WindowType, SourceSystem
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	(file)	the defaults are derived in javascript_error_report.rs
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::JavaScriptErrorReport	builtin Default and Clone
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::JavaScriptErrorReport	builtin Clone
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::JavaScriptErrorReport	builtin Clone
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::~JavaScriptErrorReport	builtin Drop
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::operator=	builtin clone_from
+components/crash/content/browser/error_reporting/javascript_error_report.cc	11	JavaScriptErrorReport::operator=	builtin clone_from
+components/crash/content/browser/error_reporting/js_error_report_processor.h	25	(file)	trait JsErrorReportProcessor
+components/crash/content/browser/error_reporting/js_error_report_processor.h	25	JsErrorReportProcessor::SendErrorReport	send_error_report
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	(file)	thread_local DEFAULT_PROCESSOR
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	GetPointer	DEFAULT_PROCESSOR
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	JsErrorReportProcessor::Get	get
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	JsErrorReportProcessor::SetDefault	set_default
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	JsErrorReportProcessor::JsErrorReportProcessor	builtin Default (trait has no state)
+components/crash/content/browser/error_reporting/js_error_report_processor.cc	18	JsErrorReportProcessor::~JsErrorReportProcessor	builtin Drop
+components/crash/core/app/chrome_crashpad_handler.cc	4	(file)	no items besides main
+components/crash/core/app/chrome_crashpad_handler.cc	4	main	main
+components/crash/core/app/crash_reporter_client.h	107	(file)	trait CrashReporterClient, struct ProductInfo
+components/crash/core/app/crash_reporter_client.h	107	ProductInfo::ProductInfo	new
+components/crash/core/app/crash_reporter_client.h	107	ProductInfo::product_name	product_name
+components/crash/core/app/crash_reporter_client.h	107	ProductInfo::version	version
+components/crash/core/app/crash_reporter_client.h	107	ProductInfo::channel	channel
+components/crash/core/app/crash_reporter_client.cc	139	(file)	static CLIENT, const GOOGLE_CHROME_UPLOAD_URL
+components/crash/core/app/crash_reporter_client.cc	139	SetCrashReporterClient	set_crash_reporter_client
+components/crash/core/app/crash_reporter_client.cc	139	GetCrashReporterClient	get_crash_reporter_client
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::SetCrashReporterClientIdFromGUID	set_crash_reporter_client_id_from_guid
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetAlternativeCrashDumpLocation	other-system Windows
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetProductNameAndVersion	other-system Windows
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetWerRuntimeExceptionModule	other-system Windows
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetShouldDumpLargerDumps	get_should_dump_larger_dumps
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetReporterLogFilename	get_reporter_log_filename
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::HandleCrashDump	handle_crash_dump
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetCrashDumpLocation	get_crash_dump_location
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetCrashMetricsLocation	get_crash_metrics_location
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::CrashReporterClient	builtin Default (trait has no state)
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::~CrashReporterClient	builtin Drop
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetProductInfo	get_product_info
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::IsRunningUnattended	is_running_unattended
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetCollectStatsConsent	get_collect_stats_consent
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetCollectStatsInSample	get_collect_stats_in_sample
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::ReportingIsEnforcedByPolicy	reporting_is_enforced_by_policy
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetCrashDumpPercentage	other-system Android
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetBrowserProcessType	other-system Android
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::ShouldWriteMinidumpToLog	other-system Android
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetSanitizationInformation	get_sanitization_information
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetUploadUrl	get_upload_url
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::ShouldRateLimitUploads	should_rate_limit_uploads
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::ShouldCompressUploads	should_compress_uploads
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetExtraProcessAnnotations	get_extra_process_annotations
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::ShouldMonitorCrashHandlerExpensively	should_monitor_crash_handler_expensively
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::EnableBreakpadForProcess	enable_breakpad_for_process
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::GetUserStreamSharedMemoryRegions	get_user_stream_shared_memory_regions
+components/crash/core/app/crash_reporter_client.cc	139	CrashReporterClient::WriteUserStreamData	write_user_stream_data
+components/crash/core/app/crash_switches.h	15	(file)	consts CRASHPAD_HANDLER, CRASHPAD_HANDLER_PID, CRASH_LOOP_BEFORE
+components/crash/core/app/crash_switches.cc	13	(file)	consts CRASHPAD_HANDLER, CRASHPAD_HANDLER_PID, CRASH_LOOP_BEFORE
+components/crash/core/app/minidump_with_crashpad_info.h	17	(file)	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	(file)	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MinidumpUpdater::MinidumpUpdater	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MinidumpUpdater::Initialize	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MinidumpUpdater::AppendSimpleDictionary	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MinidumpUpdater::WriteData	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MinidumpUpdater::WriteAndAdvance	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	MiniDumpWriteDumpWithCrashpadInfo	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	AppendFileContents	other-system Windows
+components/crash/core/app/minidump_with_crashpad_info.cc	240	DumpAndReportProcess	other-system Windows
+components/crash/core/app/shared_memory_user_stream_args.h	25	(file)	const USER_STREAM_REGION_SWITCH, and the trait SharedMemoryHandles
+components/crash/core/app/shared_memory_user_stream_args.cc	130	(file)	const USER_STREAM_REGION_SWITCH
+components/crash/core/app/shared_memory_user_stream_args.cc	130	DeserializeSharedMemoryUserStreamArgument	deserialize_shared_memory_user_stream_argument
+components/crash/core/app/shared_memory_user_stream_args.cc	130	AppendSharedMemoryUserStreamArgs	append_shared_memory_user_stream_args
+components/crash/core/app/shared_memory_user_stream_args.cc	130	ExtractSharedMemoryUserStreamArgs	extract_shared_memory_user_stream_args
+components/crash/core/common/shared_memory_user_stream.h	25	(file)	consts USER_STREAM_MAGIC, USER_STREAM_VERSION, NO_ACTIVE_SLOT_HEADER_OFFSET; structs SharedMemoryUserStreamHeader and SharedMemoryUserStreamSlotHeader
+components/crash/core/common/shared_memory_user_stream_reader.h	15	(file)	struct UserStreamData
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	(file)	enum ReadSlotError
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	AtomicLoad	read_u32
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	ValidateAndGetHeader	validate_and_get_header
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	ValidateAndGetSlotHeader	validate_and_get_slot_header
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	TryReadSlotPayload	try_read_slot_payload
+components/crash/core/common/shared_memory_user_stream_reader.cc	127	ExtractSharedMemoryUserStreamData	extract_shared_memory_user_stream_data
+components/crash/core/app/shared_memory_user_stream_data_source.h	26	(file)	traits ProcessSnapshot, MinidumpUserExtensionStreamDataSource, UserStreamDataSource, SharedMemoryMapping, SharedMemoryMapper; type UserStreamDataSources
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	(file)	struct VectorExtensionStreamDataSource
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	VectorExtensionStreamDataSource::VectorExtensionStreamDataSource	VectorExtensionStreamDataSource
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	VectorExtensionStreamDataSource::StreamDataSize	stream_data_size
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	VectorExtensionStreamDataSource::ReadStreamData	read_stream_data
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	SharedMemoryUserStreamDataSource::SharedMemoryUserStreamDataSource	new
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	SharedMemoryUserStreamDataSource::ProduceStreamData	produce_stream_data
+components/crash/core/app/shared_memory_user_stream_data_source.cc	60	CreateSharedMemoryUserStreamDataSources	create_shared_memory_user_stream_data_sources
+components/crash/core/app/shared_memory_user_stream_mach_port.h	15	(file)	other-system Apple
+components/crash/core/app/shared_memory_user_stream_mach_port.cc	162	(file)	other-system Apple
+components/crash/core/app/shared_memory_user_stream_mach_port.cc	162	GetMessageSize	other-system Apple
+components/crash/core/app/shared_memory_user_stream_mach_port.cc	162	SendSharedMemoryUserStreamsToPort	other-system Apple
+components/crash/core/app/shared_memory_user_stream_mach_port.cc	162	ReceiveSharedMemoryUserStreamsFromPort	other-system Apple
+components/crash/core/common/crash_export.h	19	(file)	no code: the export macros are not needed in Rust
+components/crash/core/common/crash_key.h	124	(file)	CrashKeyString, ScopedCrashKeyString, CrashKeyLike, Annotation, SetCrashKeyStringToStackTrace
+components/crash/core/common/crash_key.h	124	CrashKeyStringImpl::CrashKeyStringImpl	new
+components/crash/core/common/crash_key.h	124	CrashKeyStringBreakpad::CrashKeyStringBreakpad	new
+components/crash/core/common/crash_key.h	124	CrashKeyStringBreakpad::CrashKeyStringBreakpad	new
+components/crash/core/common/crash_key.h	124	ScopedCrashKeyString::ScopedCrashKeyString	new
+components/crash/core/common/crash_key.h	124	ScopedCrashKeyString::~ScopedCrashKeyString	builtin Drop
+components/crash/core/common/crash_key.h	124	SetCrashKeyStringToStackTrace	set_crash_key_string_to_stack_trace
+components/crash/core/common/crash_key.cc	26	(file)	no statics
+components/crash/core/common/crash_key.cc	26	FormatStackTrace	format_stack_trace
+components/crash/core/common/crash_key_internal.h	16	(file)	trait TransitionalCrashKeyStorage, consts CRASH_KEY_STORAGE_*
+components/crash/core/common/crash_key_stubs.cc	21	(file)	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	CrashKeyStringImpl::Set	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	CrashKeyStringImpl::Clear	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	CrashKeyStringImpl::is_set	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	InitializeCrashKeys	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	GetCrashKeyValue	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	InitializeCrashKeysForTesting	other-system Fuchsia
+components/crash/core/common/crash_key_stubs.cc	21	ResetCrashKeysForTesting	other-system Fuchsia
+components/crash/core/common/crash_key_base_support.h	6	(file)	function initialize_crash_key_base_support
+components/crash/core/common/crash_key_base_support.cc	84	(file)	enum CrashKeySize, struct BaseCrashKeyString, trait CrashKeyImplementation
+components/crash/core/common/crash_key_base_support.cc	84	BaseCrashKeyString::BaseCrashKeyString	new
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::Allocate	allocate
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::Set	set
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::Clear	clear
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::OutputCrashKeysToStream	output_crash_keys_to_stream
+components/crash/core/common/crash_key_base_support.cc	84	InitializeCrashKeyBaseSupport	initialize_crash_key_base_support
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::CrashKeyBaseSupport	builtin Default
+components/crash/core/common/crash_key_base_support.cc	84	CrashKeyBaseSupport::~CrashKeyBaseSupport	builtin Drop
+components/crash/core/common/crash_key_breakpad.cc	109	(file)	const CHUNK_NAME_FORMAT (as format!), static CRASH_KEY_STORAGE
+components/crash/core/common/crash_key_breakpad.cc	109	GetCrashKeyStorage	crash_key_storage_is_installed
+components/crash/core/common/crash_key_breakpad.cc	109	ResetCrashKeyStorageForTesting	reset_crash_key_storage_for_testing
+components/crash/core/common/crash_key_breakpad.cc	109	CrashKeyStringImpl::Set	set
+components/crash/core/common/crash_key_breakpad.cc	109	CrashKeyStringImpl::Clear	clear
+components/crash/core/common/crash_key_breakpad.cc	109	CrashKeyStringImpl::is_set	is_set
+components/crash/core/common/crash_key_breakpad.cc	109	InitializeCrashKeys	initialize_crash_keys
+components/crash/core/common/crash_key_breakpad.cc	109	GetCrashKeyValue	get_crash_key_value
+components/crash/core/common/crash_key_breakpad.cc	109	InitializeCrashKeysForTesting	initialize_crash_keys_for_testing
+components/crash/core/common/crash_key_breakpad.cc	109	ResetCrashKeysForTesting	reset_crash_keys_for_testing
+components/crash/core/common/crash_key_crashpad.cc	35	(file)	trait AnnotationList and its thread-local slot
+components/crash/core/common/crash_key_crashpad.cc	35	InitializeCrashKeys	initialize_crash_keys
+components/crash/core/common/crash_key_crashpad.cc	35	GetCrashKeyValue	get_crash_key_value
+components/crash/core/common/crash_key_crashpad.cc	35	InitializeCrashKeysForTesting	initialize_crash_keys_for_testing
+components/crash/core/common/crash_key_crashpad.cc	35	ResetCrashKeysForTesting	reset_crash_keys_for_testing
+components/crash/core/common/crash_key_rust_shim.h	7	(file)	function register_annotation
+components/crash/core/common/crash_key_rust_shim.cc	17	(file)	static_asserts on crashpad::Annotation are not ported
+components/crash/core/common/crash_key_rust_shim.cc	17	RegisterAnnotation	register_annotation

@@ -1,0 +1,188 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/common/capabilities.h	133	(file)	structs Capabilities, ShaderPrecision, PerStagePrecisions, GLCapabilities and the GL enum constants
+gpu/command_buffer/common/capabilities.h	133	GLCapabilities::ShaderPrecision::ShaderPrecision	ShaderPrecision::new
+gpu/command_buffer/common/capabilities.h	133	GLCapabilities::VisitStagePrecisions	GLCapabilities::visit_stage_precisions
+gpu/command_buffer/common/capabilities.h	133	GLCapabilities::VisitPrecisions	GLCapabilities::visit_precisions
+gpu/command_buffer/common/capabilities.cc	10	(file)	defaults of Capabilities and GLCapabilities in their impl Default
+gpu/command_buffer/client/webgpu_export.h	16	(file)	macro WEBGPU_EXPORT, empty without COMPONENT_BUILD: not ported
+gpu/command_buffer/common/common_cmd_format.h	69	(file)	SizedResult and QuerySync; the static_asserts are const asserts and tests
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::GetData	SizedResult::get_data
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::ComputeSize	SizedResult::compute_size
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::ComputeMaxResults	SizedResult::compute_max_results
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::SetNumResults	SizedResult::set_num_results
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::GetNumResults	SizedResult::get_num_results
+gpu/command_buffer/common/common_cmd_format.h	69	SizedResult::CopyResult	SizedResult::copy_result
+gpu/command_buffer/common/common_cmd_format.h	69	QuerySync::Reset	QuerySync::reset
+gpu/command_buffer/common/context_creation_attribs.h	27	(file)	ContextType enum
+gpu/command_buffer/common/context_creation_attribs.cc	61	(file)	functions below
+gpu/command_buffer/common/context_creation_attribs.cc	61	IsWebGLContextType	is_webgl_context_type
+gpu/command_buffer/common/context_creation_attribs.cc	61	IsWebGL1OrES2ContextType	is_webgl1_or_es2_context_type
+gpu/command_buffer/common/context_creation_attribs.cc	61	IsWebGL2OrES3ContextType	is_webgl2_or_es3_context_type
+gpu/command_buffer/common/context_creation_attribs.cc	61	IsWebGL2OrES3OrHigherContextType	is_webgl2_or_es3_or_higher_context_type
+gpu/command_buffer/common/context_creation_attribs.cc	61	ContextTypeToLabel	context_type_to_label
+gpu/command_buffer/common/debug_marker_manager.h	38	(file)	DebugMarkerManager and its Group, below
+gpu/command_buffer/common/debug_marker_manager.h	38	DebugMarkerManager::Group::name	field name
+gpu/command_buffer/common/debug_marker_manager.h	38	DebugMarkerManager::Group::marker	field marker
+gpu/command_buffer/common/debug_marker_manager.cc	31	(file)	functions below
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::Group::Group	Group::new
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::Group::SetMarker	Group::set_marker
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::DebugMarkerManager	DebugMarkerManager::new
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::SetMarker	DebugMarkerManager::set_marker
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::GetMarker	DebugMarkerManager::get_marker
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::PushGroup	DebugMarkerManager::push_group
+gpu/command_buffer/common/debug_marker_manager.cc	31	DebugMarkerManager::PopGroup	DebugMarkerManager::pop_group
+gpu/command_buffer/common/gl2_types.h	26	(file)	GL type aliases in gl2_types.rs
+gpu/command_buffer/common/gles2_utils_export.h	16	(file)	macro GLES2_UTILS_EXPORT, empty without COMPONENT_BUILD: not ported
+gpu/command_buffer/common/gpu_command_buffer_common_export.h	16	(file)	macro GPU_COMMAND_BUFFER_COMMON_EXPORT, empty without COMPONENT_BUILD: not ported
+gpu/command_buffer/common/gpu_memory_allocation.h	29	(file)	PriorityCutoff enum and MemoryAllocation struct
+gpu/command_buffer/common/gpu_memory_allocation.h	29	MemoryAllocation::MemoryAllocation	builtin Default impl (MemoryAllocation())
+gpu/command_buffer/common/gpu_memory_allocation.h	29	MemoryAllocation::MemoryAllocation	MemoryAllocation::from_bytes_limit
+gpu/command_buffer/common/gpu_memory_allocation.h	29	MemoryAllocation::Equals	MemoryAllocation::equals
+gpu/command_buffer/common/id_allocator.h	29	(file)	IdAllocator struct, ResourceId and INVALID_RESOURCE
+gpu/command_buffer/common/id_allocator.cc	151	(file)	functions below
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::IdAllocator	IdAllocator::new
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::AllocateID	IdAllocator::allocate_id
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::AllocateIDAtOrAbove	IdAllocator::allocate_id_at_or_above
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::AllocateIDRange	IdAllocator::allocate_id_range
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::MarkAsUsed	IdAllocator::mark_as_used
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::FreeID	IdAllocator::free_id
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::FreeIDRange	IdAllocator::free_id_range
+gpu/command_buffer/common/id_allocator.cc	151	IdAllocator::InUse	IdAllocator::in_use
+gpu/command_buffer/common/raster_cmd_enums.h	13	(file)	MsaaMode enum and the raster command constants
+gpu/command_buffer/common/scheduling_priority.h	14	(file)	SchedulingPriority enum and SCHEDULING_PRIORITY_LAST
+gpu/command_buffer/common/scheduling_priority.cc	15	(file)	functions below
+gpu/command_buffer/common/scheduling_priority.cc	15	SchedulingPriorityToString	scheduling_priority_to_string
+gpu/command_buffer/common/shared_image_pool_id.h	27	(file)	SharedImagePoolId struct
+gpu/command_buffer/common/shared_image_pool_id.h	27	SharedImagePoolId::operator<=>	builtin derive PartialOrd and Ord
+gpu/command_buffer/common/shared_image_pool_id.h	27	SharedImagePoolId::AbslHashValue	builtin derive Hash
+gpu/command_buffer/common/shared_image_pool_id.h	27	SharedImagePoolId::IsValid	SharedImagePoolId::is_valid
+gpu/command_buffer/common/shared_image_pool_id.h	27	SharedImagePoolId::GetToken	SharedImagePoolId::get_token
+gpu/command_buffer/common/shared_image_pool_id.cc	12	(file)	functions below
+gpu/command_buffer/common/shared_image_pool_id.cc	12	SharedImagePoolId::SharedImagePoolId	builtin derive Default (the empty id)
+gpu/command_buffer/common/shared_image_pool_id.cc	12	SharedImagePoolId::Create	SharedImagePoolId::create
+gpu/command_buffer/common/shared_image_pool_id.cc	12	SharedImagePoolId::ToString	SharedImagePoolId::to_string_repr
+gpu/command_buffer/common/shm_count.h	56	(file)	ShmCountBase, GpuProcessShmCount, ScopedIncrement, GpuProcessHostShmCount, below
+gpu/command_buffer/common/shm_count.h	56	ShmCountBase::region	ShmCountBase::region
+gpu/command_buffer/common/shm_count.h	56	GpuProcessShmCount::ScopedIncrement::ScopedIncrement	ScopedIncrement::new
+gpu/command_buffer/common/shm_count.h	56	GpuProcessShmCount::ScopedIncrement::~ScopedIncrement	builtin Drop for ScopedIncrement
+gpu/command_buffer/common/shm_count.h	56	GpuProcessHostShmCount::CloneRegion	GpuProcessHostShmCount::clone_region
+gpu/command_buffer/common/shm_count.cc	48	(file)	functions below
+gpu/command_buffer/common/shm_count.cc	48	ShmCountBase::Initialize	ShmCountBase::initialize
+gpu/command_buffer/common/shm_count.cc	48	ShmCountBase::IsInitialized	ShmCountBase::is_initialized
+gpu/command_buffer/common/shm_count.cc	48	ShmCountBase::AsAtomic	ShmCountBase::as_atomic
+gpu/command_buffer/common/shm_count.cc	48	GpuProcessShmCount::GpuProcessShmCount	GpuProcessShmCount::new
+gpu/command_buffer/common/shm_count.cc	48	GpuProcessShmCount::Increment	GpuProcessShmCount::increment
+gpu/command_buffer/common/shm_count.cc	48	GpuProcessShmCount::Decrement	GpuProcessShmCount::decrement
+gpu/command_buffer/common/shm_count.cc	48	GpuProcessHostShmCount::GpuProcessHostShmCount	GpuProcessHostShmCount::new
+gpu/command_buffer/common/shm_count.cc	48	GpuProcessHostShmCount::GetCount	GpuProcessHostShmCount::get_count
+gpu/command_buffer/common/skia_utils.h	23	(file)	functions below, in the raster module
+gpu/command_buffer/common/skia_utils.cc	115	(file)	functions below; anonymous namespace class SkiaGpuTraceMemoryDump
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::SkiaGpuTraceMemoryDump	SkiaGpuTraceMemoryDump::new
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::dumpNumericValue	SkiaGpuTraceMemoryDump::dump_numeric_value
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::dumpStringValue	SkiaGpuTraceMemoryDump::dump_string_value
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::setMemoryBacking	SkiaGpuTraceMemoryDump::set_memory_backing
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::setDiscardableMemoryBacking	SkiaGpuTraceMemoryDump::set_discardable_memory_backing
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::getRequestedDetails	SkiaGpuTraceMemoryDump::get_requested_details
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::shouldDumpWrappedObjects	SkiaGpuTraceMemoryDump::should_dump_wrapped_objects
+gpu/command_buffer/common/skia_utils.cc	115	SkiaGpuTraceMemoryDump::GetOrCreateAllocatorDump	ProcessMemoryDump::get_or_create_allocator_dump
+gpu/command_buffer/common/skia_utils.cc	115	DumpGrMemoryStatistics	dump_gr_memory_statistics
+gpu/command_buffer/common/skia_utils.cc	115	DumpBackgroundGrMemoryStatistics	dump_background_gr_memory_statistics
+gpu/command_buffer/common/swap_buffers_complete_params.h	26	(file)	SwapBuffersCompleteParams struct, with a Default impl
+gpu/command_buffer/common/swap_buffers_complete_params.cc	9	(file)	special members are Rust's own moves and Drop
+gpu/command_buffer/common/thread_local.h	45	(file)	ThreadLocalKey type, functions below
+gpu/command_buffer/common/thread_local.h	45	ThreadLocalAlloc	thread_local_alloc
+gpu/command_buffer/common/thread_local.h	45	ThreadLocalFree	thread_local_free
+gpu/command_buffer/common/thread_local.h	45	ThreadLocalSetValue	thread_local_set_value
+gpu/command_buffer/common/thread_local.h	45	ThreadLocalGetValue	thread_local_get_value
+gpu/command_buffer/common/webgpu_cmd_enums.h	24	(file)	PowerPreference and DawnReturnDataType enums and the webgpu constants
+gpu/command_buffer/service/async_api_interface.h	22	(file)	trait AsyncAPIInterface
+gpu/command_buffer/service/async_api_interface.h	22	AsyncAPIInterface::BeginDecoding	AsyncAPIInterface::begin_decoding
+gpu/command_buffer/service/async_api_interface.h	22	AsyncAPIInterface::EndDecoding	AsyncAPIInterface::end_decoding
+gpu/command_buffer/service/async_api_interface.h	22	AsyncAPIInterface::DoCommands	AsyncAPIInterface::do_commands
+gpu/command_buffer/service/async_api_interface.h	22	AsyncAPIInterface::GetLogPrefix	AsyncAPIInterface::get_log_prefix
+gpu/command_buffer/service/client_service_map.h	141	(file)	MapId trait and the constants of ClientServiceMap
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::ClientServiceMap	builtin Default impl (ClientServiceMap())
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::ClientServiceMap	ClientServiceMap::with_invalid_service_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::SetIDMapping	ClientServiceMap::set_id_mapping
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::RemoveClientID	ClientServiceMap::remove_client_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::Clear	ClientServiceMap::clear
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::GetServiceID	ClientServiceMap::get_service_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::HasClientID	ClientServiceMap::has_client_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::GetServiceIDOrInvalid	ClientServiceMap::get_service_id_or_invalid
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::GetClientID	ClientServiceMap::get_client_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::invalid_service_id	ClientServiceMap::invalid_service_id
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::ForEach	ClientServiceMap::for_each
+gpu/command_buffer/service/client_service_map.h	141	ClientServiceMap::GetServiceIDFromMap	ClientServiceMap::get_service_id_from_map
+gpu/command_buffer/service/dawn_wire_server.h	19	(file)	trait WireServer, WireServerDescriptor and DawnWireServer struct
+gpu/command_buffer/service/dawn_wire_server.cc	25	(file)	functions below
+gpu/command_buffer/service/dawn_wire_server.cc	25	DawnWireServer::Create	DawnWireServer::create
+gpu/command_buffer/service/dawn_wire_server.cc	25	DawnWireServer::HandleCommands	DawnWireServer::handle_commands
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	(file)	trait GlContextVirtualDelegate
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::initialized	GlContextVirtualDelegate::initialized
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::GetContextState	GlContextVirtualDelegate::get_context_state
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreState	GlContextVirtualDelegate::restore_state
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreGlobalState	GlContextVirtualDelegate::restore_global_state
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::ClearAllAttributes	GlContextVirtualDelegate::clear_all_attributes
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreActiveTexture	GlContextVirtualDelegate::restore_active_texture
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreAllTextureUnitAndSamplerBindings	GlContextVirtualDelegate::restore_all_texture_unit_and_sampler_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreActiveTextureUnitBinding	GlContextVirtualDelegate::restore_active_texture_unit_binding
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreBufferBinding	GlContextVirtualDelegate::restore_buffer_binding
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreBufferBindings	GlContextVirtualDelegate::restore_buffer_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreFramebufferBindings	GlContextVirtualDelegate::restore_framebuffer_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreRenderbufferBindings	GlContextVirtualDelegate::restore_renderbuffer_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreProgramBindings	GlContextVirtualDelegate::restore_program_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreTextureUnitBindings	GlContextVirtualDelegate::restore_texture_unit_bindings
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreVertexAttribArray	GlContextVirtualDelegate::restore_vertex_attrib_array
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::RestoreAllExternalTextureBindingsIfNeeded	GlContextVirtualDelegate::restore_all_external_texture_bindings_if_needed
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::PauseTransformFeedback	GlContextVirtualDelegate::pause_transform_feedback
+gpu/command_buffer/service/gl_context_virtual_delegate.h	36	GLContextVirtualDelegate::GetQueryManager	GlContextVirtualDelegate::get_query_manager
+gpu/command_buffer/service/decoder_context.h	92	(file)	trait DecoderContext, with associated types for the decoder's own classes
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::Destroy	DecoderContext::destroy
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetCapabilities	DecoderContext::get_capabilities
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetGLCapabilities	DecoderContext::get_gl_capabilities
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetFeatureInfo	DecoderContext::get_feature_info
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetGLContext	DecoderContext::get_gl_context
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetGLSurface	DecoderContext::get_gl_surface
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::MakeCurrent	DecoderContext::make_current
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::MarkContextLost	DecoderContext::mark_context_lost
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::WasContextLost	DecoderContext::was_context_lost
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::WasContextLostByRobustnessExtension	DecoderContext::was_context_lost_by_robustness_extension
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::CheckResetStatus	DecoderContext::check_reset_status
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::SetQueryCallback	DecoderContext::set_query_callback
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::CancelAllQueries	DecoderContext::cancel_all_queries
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetGpuFenceManager	DecoderContext::get_gpu_fence_manager
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::HasPendingQueries	DecoderContext::has_pending_queries
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::ProcessPendingQueries	DecoderContext::process_pending_queries
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::HasMoreIdleWork	DecoderContext::has_more_idle_work
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::PerformIdleWork	DecoderContext::perform_idle_work
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::HasPollingWork	DecoderContext::has_polling_work
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::PerformPollingWork	DecoderContext::perform_polling_work
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetContextGroup	DecoderContext::get_context_group
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetErrorState	DecoderContext::get_error_state
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::BindFramebuffer	DecoderContext::bind_framebuffer
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::IsCompressedTextureFormat	DecoderContext::is_compressed_texture_format
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::ClearLevel	DecoderContext::clear_level
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::ClearCompressedTextureLevel	DecoderContext::clear_compressed_texture_level
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::ClearCompressedTextureLevel3D	DecoderContext::clear_compressed_texture_level_3d
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::ClearLevel3D	DecoderContext::clear_level_3d
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::SetLogCommands	DecoderContext::set_log_commands
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::outputter	DecoderContext::outputter
+gpu/command_buffer/service/decoder_context.h	92	DecoderContext::GetRasterDecoderId	DecoderContext::get_raster_decoder_id
+gpu/command_buffer/service/framebuffer_completeness_cache.h	24	(file)	FramebufferCompletenessCache struct
+gpu/command_buffer/service/framebuffer_completeness_cache.cc	12	(file)	functions below
+gpu/command_buffer/service/framebuffer_completeness_cache.cc	12	FramebufferCompletenessCache::IsComplete	FramebufferCompletenessCache::is_complete
+gpu/command_buffer/service/framebuffer_completeness_cache.cc	12	FramebufferCompletenessCache::SetComplete	FramebufferCompletenessCache::set_complete
+gpu/command_buffer/service/gpu_command_buffer_service_export.h	16	(file)	macro GPU_COMMAND_BUFFER_SERVICE_EXPORT, empty without COMPONENT_BUILD: not ported
+gpu/command_buffer/service/gpu_fence_manager.h	50	(file)	GpuFenceManager and GpuFenceEntry structs
+gpu/command_buffer/service/gpu_fence_manager.cc	90	(file)	functions below
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::~GpuFenceManager	builtin Drop (checks that Destroy was called)
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::CreateGpuFence	GpuFenceManager::create_gpu_fence and create_gpu_fence_with (the null GL fence gives false)
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::CreateGpuFenceFromHandle	GpuFenceManager::create_gpu_fence_from_handle
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::IsValidGpuFence	GpuFenceManager::is_valid_gpu_fence
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::GetGpuFence	GpuFenceManager::get_gpu_fence
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::GpuFenceServerWait	GpuFenceManager::gpu_fence_server_wait and gpu_fence_server_wait_with (the null GL fence gives false)
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::RemoveGpuFence	GpuFenceManager::remove_gpu_fence
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::Destroy	GpuFenceManager::destroy
+gpu/command_buffer/service/gpu_switches.h	34	(file)	switch names as &str constants
+gpu/command_buffer/service/gpu_switches.cc	25	(file)	switch names as &str constants
+gpu/command_buffer/service/shared_image/d3d_access_object.h	12	(file)	other-system Windows

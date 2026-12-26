@@ -1,0 +1,192 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/data_model/data_model_util.h	55	(file)	constants and types in data_model_util.rs: Date, MonthContext, MonthWidth, DataModelUtilDeps, MIN/MAX_AFFIX_LENGTH_FOR_FORMAT_STRING
+components/autofill/core/browser/data_model/data_model_util.h	55	IsDateSeparatorChar	is_date_separator_char
+components/autofill/core/browser/data_model/data_model_util.h	55	ParseDate	parse_date
+components/autofill/core/browser/data_model/data_model_util.cc	527	(file)	constants and internal helpers in data_model_util.rs
+components/autofill/core/browser/data_model/data_model_util.cc	527	Consume	consume
+components/autofill/core/browser/data_model/data_model_util.cc	527	ConsumeNumber	consume_number
+components/autofill/core/browser/data_model/data_model_util.cc	527	ConsumeSeparator	consume_separator
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsWordChar	is_word_char
+components/autofill/core/browser/data_model/data_model_util.cc	527	MatchesMonth	matches_month
+components/autofill/core/browser/data_model/data_model_util.cc	527	GetMonthsSpan	DataModelUtilDeps::month_names
+components/autofill/core/browser/data_model/data_model_util.cc	527	ContainsOnlyDigitsOrWhitespace	contains_only_digits_or_whitespace
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsWordCodePoint	is_word_code_point
+components/autofill/core/browser/data_model/data_model_util.cc	527	HasValidDigitLeadingBoundary	has_valid_digit_leading_boundary
+components/autofill/core/browser/data_model/data_model_util.cc	527	HasValidMonthBoundary	has_valid_month_boundary
+components/autofill/core/browser/data_model/data_model_util.cc	527	MatchMonthNameLength	match_month_name_length
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseNamedMonthForLocale	parse_named_month_for_locale
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseNamedMonth	parse_named_month
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsValidDateFormat	is_valid_date_format
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseDate	parse_date
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsValidDateForFormat	is_valid_date_for_format
+components/autofill/core/browser/data_model/data_model_util.cc	527	FormatDate	format_date
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsValidAffixFormat	is_valid_affix_format
+components/autofill/core/browser/data_model/data_model_util.cc	527	IsValidFlightNumberFormat	is_valid_flight_number_format
+components/autofill/core/browser/data_model/data_model_util.cc	527	Expiration2DigitMonthAsString	expiration_2digit_month_as_string
+components/autofill/core/browser/data_model/data_model_util.cc	527	Expiration2DigitYearAsString	expiration_2digit_year_as_string
+components/autofill/core/browser/data_model/data_model_util.cc	527	Expiration4DigitYearAsString	expiration_4digit_year_as_string
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseMonthFromString	parse_month_from_string
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseYearFromString	parse_year_from_string
+components/autofill/core/browser/data_model/data_model_util.cc	527	ParseExpirationDate	parse_expiration_date
+components/autofill/core/browser/data_model/data_model_util.cc	527	GetExpirationMonth	get_expiration_month
+components/autofill/core/browser/data_model/data_model_util.cc	527	GetExpirationYear	get_expiration_year
+components/autofill/core/browser/data_model/data_model_util.cc	527	FindPossiblePhoneCountryCode	find_possible_phone_country_code
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	(file)	types in payments/autofill_wallet_usage_data.rs
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	VirtualCardUsageData::instrument_id	VirtualCardUsageData::instrument_id
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	VirtualCardUsageData::usage_data_id	VirtualCardUsageData::usage_data_id
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	VirtualCardUsageData::virtual_card_last_four	VirtualCardUsageData::virtual_card_last_four
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	VirtualCardUsageData::merchant_origin	VirtualCardUsageData::merchant_origin
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	AutofillWalletUsageData::virtual_card_usage_data	AutofillWalletUsageData::virtual_card_usage_data
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.h	57	AutofillWalletUsageData::usage_data_type	AutofillWalletUsageData::usage_data_type
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.cc	36	(file)	constants and types in payments/autofill_wallet_usage_data.rs
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.cc	36	VirtualCardUsageData::VirtualCardUsageData	VirtualCardUsageData::new
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.cc	36	operator==	VirtualCardUsageData::eq
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.cc	36	AutofillWalletUsageData::ForVirtualCard	AutofillWalletUsageData::for_virtual_card
+components/autofill/core/browser/data_model/payments/autofill_wallet_usage_data.cc	36	AutofillWalletUsageData::AutofillWalletUsageData	builtin struct literal in AutofillWalletUsageData::for_virtual_card
+components/autofill/core/common/dense_set.h	468	(file)	BitWord, Bitset, DenseSetBounds, DenseEnum, DenseInteger, DenseSet, Cursor in dense_set.rs; the C++ aliases and constants are generics and const parameters
+components/autofill/core/common/dense_set.h	468	PreviousBitIndex	previous_bit_index
+components/autofill/core/common/dense_set.h	468	NextBitIndex	next_bit_index
+components/autofill/core/common/dense_set.h	468	Bitset::num_set_bits	Bitset::num_set_bits
+components/autofill/core/common/dense_set.h	468	Bitset::get_bit	Bitset::get_bit
+components/autofill/core/common/dense_set.h	468	Bitset::set_bit	Bitset::set_bit
+components/autofill/core/common/dense_set.h	468	Bitset::unset_bit	Bitset::unset_bit
+components/autofill/core/common/dense_set.h	468	Bitset::previous_set_bit	Bitset::previous_set_bit
+components/autofill/core/common/dense_set.h	468	Bitset::next_set_bit	Bitset::next_set_bit
+components/autofill/core/common/dense_set.h	468	Bitset::operator|=	Bitset::bitor_assign
+components/autofill/core/common/dense_set.h	468	Bitset::operator&=	Bitset::bitand_assign
+components/autofill/core/common/dense_set.h	468	Bitset::operator&	Bitset::bitand
+components/autofill/core/common/dense_set.h	468	Bitset::operator~	Bitset::not
+components/autofill/core/common/dense_set.h	468	Bitset::data	Bitset::data
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::num_set_bits	Bitset::num_set_bits (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::previous_set_bit	Bitset::previous_set_bit (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::next_set_bit	Bitset::next_set_bit (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::get_bit	Bitset::get_bit (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::set_bit	Bitset::set_bit (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::unset_bit	Bitset::unset_bit (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::operator|=	Bitset::bitor_assign (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::operator&=	Bitset::bitand_assign (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::operator&	Bitset::bitand (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::operator~	Bitset::not (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	Bitset<Word, 1u>::data	Bitset::data (the generic impl also covers N = 1)
+components/autofill/core/common/dense_set.h	468	IntegralDenseSetTraits::from_underlying	IntegralBounds::from_underlying
+components/autofill/core/common/dense_set.h	468	IntegralDenseSetTraits::to_underlying	IntegralBounds::to_underlying
+components/autofill/core/common/dense_set.h	468	IntegralDenseSetTraits::is_valid	DenseSetBounds::is_valid
+components/autofill/core/common/dense_set.h	468	EnumDenseSetTraits::from_underlying	EnumBounds::from_underlying
+components/autofill/core/common/dense_set.h	468	EnumDenseSetTraits::to_underlying	EnumBounds::to_underlying
+components/autofill/core/common/dense_set.h	468	EnumDenseSetTraits::is_valid	DenseSetBounds::is_valid
+components/autofill/core/common/dense_set.h	468	DenseSet::to_underlying	DenseSetBounds::to_underlying
+components/autofill/core/common/dense_set.h	468	DenseSet::from_underlying	DenseSetBounds::from_underlying
+components/autofill/core/common/dense_set.h	468	DenseSet::ceil_div	ceil_div
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator==	builtin PartialEq derive on Cursor
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator*	Cursor::value
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator++	Cursor::advance
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator++	Cursor::advance (postfix form is the same step)
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator--	Cursor::retreat
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::operator--	Cursor::retreat (postfix form is the same step)
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::Iterator	builtin struct literal of Cursor
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::SkipBackward	Cursor::retreat (the backward search is done there)
+components/autofill/core/common/dense_set.h	468	DenseSet::Iterator::SkipForward	Cursor::skip_forward
+components/autofill/core/common/dense_set.h	468	DenseSet::DenseSet	builtin Default for DenseSet
+components/autofill/core/common/dense_set.h	468	DenseSet::DenseSet	DenseSet::from_values
+components/autofill/core/common/dense_set.h	468	DenseSet::DenseSet	DenseSet::from_projected
+components/autofill/core/common/dense_set.h	468	DenseSet::all	DenseSet::all
+components/autofill/core/common/dense_set.h	468	DenseSet::data	DenseSet::data
+components/autofill/core/common/dense_set.h	468	DenseSet::begin	DenseSet::begin
+components/autofill/core/common/dense_set.h	468	DenseSet::cbegin	DenseSet::begin (one const-agnostic method)
+components/autofill/core/common/dense_set.h	468	DenseSet::end	DenseSet::end
+components/autofill/core/common/dense_set.h	468	DenseSet::cend	DenseSet::end (one const-agnostic method)
+components/autofill/core/common/dense_set.h	468	DenseSet::rbegin	DenseSet::rbegin
+components/autofill/core/common/dense_set.h	468	DenseSet::crbegin	DenseSet::rbegin (one const-agnostic method)
+components/autofill/core/common/dense_set.h	468	DenseSet::rend	DenseSet::rend
+components/autofill/core/common/dense_set.h	468	DenseSet::crend	DenseSet::rend (one const-agnostic method)
+components/autofill/core/common/dense_set.h	468	DenseSet::empty	DenseSet::empty
+components/autofill/core/common/dense_set.h	468	DenseSet::size	DenseSet::size
+components/autofill/core/common/dense_set.h	468	DenseSet::max_size	DenseSet::max_size
+components/autofill/core/common/dense_set.h	468	DenseSet::clear	DenseSet::clear
+components/autofill/core/common/dense_set.h	468	DenseSet::insert	DenseSet::insert
+components/autofill/core/common/dense_set.h	468	DenseSet::insert_all	DenseSet::insert_all
+components/autofill/core/common/dense_set.h	468	DenseSet::intersect	DenseSet::intersect
+components/autofill/core/common/dense_set.h	468	DenseSet::erase	DenseSet::erase
+components/autofill/core/common/dense_set.h	468	DenseSet::erase	DenseSet::erase_at
+components/autofill/core/common/dense_set.h	468	DenseSet::erase	DenseSet::erase_range
+components/autofill/core/common/dense_set.h	468	DenseSet::erase_all	DenseSet::erase_all
+components/autofill/core/common/dense_set.h	468	DenseSet::count	DenseSet::count
+components/autofill/core/common/dense_set.h	468	DenseSet::find	DenseSet::find
+components/autofill/core/common/dense_set.h	468	DenseSet::contains	DenseSet::contains
+components/autofill/core/common/dense_set.h	468	DenseSet::contains_none	DenseSet::contains_none
+components/autofill/core/common/dense_set.h	468	DenseSet::contains_any	DenseSet::contains_any
+components/autofill/core/common/dense_set.h	468	DenseSet::contains_all	DenseSet::contains_all
+components/autofill/core/common/dense_set.h	468	DenseSet::lower_bound	DenseSet::lower_bound
+components/autofill/core/common/dense_set.h	468	DenseSet::upper_bound	DenseSet::upper_bound
+components/autofill/core/common/dense_set.h	468	DenseSet::value_to_index	DenseSet::index_of
+components/autofill/core/common/dense_set.h	468	DenseSet::index_to_value	Cursor::value
+components/autofill/core/common/dense_set.h	468	Intersection	intersection
+components/autofill/core/common/dense_set.h	468	Union	union
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	(file)	PaymentRail, ActionRequired, PaymentInstrument in payments/payment_instrument.rs
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::instrument_id	PaymentInstrument::instrument_id
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::supported_rails	PaymentInstrument::supported_rails
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::action_required	PaymentInstrument::action_required
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::nickname	PaymentInstrument::nickname
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::display_icon_url	PaymentInstrument::display_icon_url
+components/autofill/core/browser/data_model/payments/payment_instrument.h	53	PaymentInstrument::is_fido_enrolled	PaymentInstrument::is_fido_enrolled
+components/autofill/core/browser/data_model/payments/payment_instrument.cc	34	(file)	constants and types in payments/payment_instrument.rs
+components/autofill/core/browser/data_model/payments/payment_instrument.cc	34	PaymentInstrument::PaymentInstrument	PaymentInstrument::new
+components/autofill/core/browser/data_model/payments/payment_instrument.cc	34	PaymentInstrument::IsSupported	PaymentInstrument::is_supported
+components/autofill/core/browser/data_model/payments/bank_account.h	46	(file)	AccountType, BankAccount in payments/bank_account.rs
+components/autofill/core/browser/data_model/payments/bank_account.h	46	BankAccount::payment_instrument	BankAccount::payment_instrument
+components/autofill/core/browser/data_model/payments/bank_account.h	46	BankAccount::bank_name	BankAccount::bank_name
+components/autofill/core/browser/data_model/payments/bank_account.h	46	BankAccount::account_number_suffix	BankAccount::account_number_suffix
+components/autofill/core/browser/data_model/payments/bank_account.h	46	BankAccount::account_type	BankAccount::account_type
+components/autofill/core/browser/data_model/payments/bank_account.cc	28	(file)	constants and types in payments/bank_account.rs
+components/autofill/core/browser/data_model/payments/bank_account.cc	28	BankAccount::BankAccount	BankAccount::new
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	(file)	BenefitId, LinkedCardInstrumentId, CreditCardBenefit, CreditCardBenefitBase and the category and merchant types in payments/credit_card_benefit.rs
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardBenefitBase::benefit_id	CreditCardBenefitBase::benefit_id
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardBenefitBase::linked_card_instrument_id	CreditCardBenefitBase::linked_card_instrument_id
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardBenefitBase::benefit_description	CreditCardBenefitBase::benefit_description
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardBenefitBase::start_time	CreditCardBenefitBase::start_time
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardBenefitBase::expiry_time	CreditCardBenefitBase::expiry_time
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardCategoryBenefit::benefit_category	CreditCardCategoryBenefit::benefit_category
+components/autofill/core/browser/data_model/payments/credit_card_benefit.h	134	CreditCardMerchantBenefit::merchant_domains	CreditCardMerchantBenefit::merchant_domains
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	(file)	constants and types in payments/credit_card_benefit.rs
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	GetTypeForCardBenefit	get_type_for_card_benefit
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardBenefitBase::CreditCardBenefitBase	CreditCardBenefitBase::new
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardBenefitBase::IsActiveBenefit	CreditCardBenefitBase::is_active_benefit
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardBenefitBase::IsValidForWriteFromSync	CreditCardBenefitBase::is_valid_for_write_from_sync
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardFlatRateBenefit::CreditCardFlatRateBenefit	CreditCardFlatRateBenefit::new
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardFlatRateBenefit::IsValidForWriteFromSync	CreditCardFlatRateBenefit::is_valid_for_write_from_sync
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardCategoryBenefit::IsTravelSubcategory	CreditCardCategoryBenefit::is_travel_subcategory
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardCategoryBenefit::CreditCardCategoryBenefit	CreditCardCategoryBenefit::new
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardCategoryBenefit::IsValidForWriteFromSync	CreditCardCategoryBenefit::is_valid_for_write_from_sync
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardMerchantBenefit::CreditCardMerchantBenefit	CreditCardMerchantBenefit::new
+components/autofill/core/browser/data_model/payments/credit_card_benefit.cc	133	CreditCardMerchantBenefit::IsValidForWriteFromSync	CreditCardMerchantBenefit::is_valid_for_write_from_sync
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.h	24	(file)	CreditCardCloudTokenData in payments/credit_card_cloud_token_data.rs
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	(file)	constants and types in payments/credit_card_cloud_token_data.rs
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::operator==	CreditCardCloudTokenData::eq (PartialEq impl, compare() == 0)
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::ExpirationMonthAsString	CreditCardCloudTokenData::expiration_month_as_string
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::Expiration2DigitYearAsString	CreditCardCloudTokenData::expiration_2digit_year_as_string
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::Expiration4DigitYearAsString	CreditCardCloudTokenData::expiration_4digit_year_as_string
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::SetExpirationMonthFromString	CreditCardCloudTokenData::set_expiration_month_from_string
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::SetExpirationYearFromString	CreditCardCloudTokenData::set_expiration_year_from_string
+components/autofill/core/browser/data_model/payments/credit_card_cloud_token_data.cc	63	CreditCardCloudTokenData::Compare	CreditCardCloudTokenData::compare
+components/autofill/core/browser/data_model/usage_history_information.h	35	(file)	UsageHistoryInformation in usage_history_information.rs
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::use_count	UsageHistoryInformation::use_count
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::set_use_count	UsageHistoryInformation::set_use_count
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::usage_history_size	UsageHistoryInformation::usage_history_size
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::use_date	UsageHistoryInformation::use_date
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::modification_date	UsageHistoryInformation::modification_date
+components/autofill/core/browser/data_model/usage_history_information.h	35	UsageHistoryInformation::set_modification_date	UsageHistoryInformation::set_modification_date
+components/autofill/core/browser/data_model/usage_history_information.cc	64	(file)	constants and types in usage_history_information.rs
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::UsageHistoryInformation	UsageHistoryInformation::new
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::GetDaysSinceLastUse	UsageHistoryInformation::get_days_since_last_use
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::use_date	UsageHistoryInformation::use_date_at
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::set_use_date	UsageHistoryInformation::set_use_date
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::RecordUseDate	UsageHistoryInformation::record_use_date
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::GetRankingScore	UsageHistoryInformation::get_ranking_score
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::MergeUsageHistories	UsageHistoryInformation::merge_usage_histories
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::UseDateEqualsInSeconds	UsageHistoryInformation::use_date_equals_in_seconds
+components/autofill/core/browser/data_model/usage_history_information.cc	64	UsageHistoryInformation::HasGreaterRankingThan	UsageHistoryInformation::has_greater_ranking_than
+components/autofill/core/browser/data_model/payments/payments_metadata.h	22	(file)	PaymentsMetadata in payments/payments_metadata.rs
+components/autofill/core/browser/data_model/payments/payments_metadata.cc	16	(file)	constants and types in payments/payments_metadata.rs
+components/autofill/core/browser/data_model/payments/payments_metadata.cc	16	PaymentsMetadata::PaymentsMetadata	PaymentsMetadata::from_model
+components/autofill/core/browser/data_model/payments/payments_metadata.cc	16	PaymentsMetadata::IsDeletable	PaymentsMetadata::is_deletable
+components/autofill/core/browser/data_model/payments/payments_metadata.cc	16	operator<<	PaymentsMetadata::fmt (Display impl)

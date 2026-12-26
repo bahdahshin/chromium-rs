@@ -1,0 +1,63 @@
+# C++ file	lines	function	in Rust
+chromeos/components/onc/onc_signature.h	116	(file)	OncValueSignature OncFieldSignature ValueType DefaultValueSetterFunc and the static signatures
+chromeos/components/onc/onc_signature.cc	560	(file)	statics for every signature, and the credential table
+chromeos/components/onc/onc_signature.cc	560	GetFieldSignature	get_field_signature
+chromeos/components/onc/onc_signature.cc	560	FieldIsCredential	field_is_credential
+chromeos/components/onc/onc_utils.h	64	(file)	CertPemsByGuidMap IdToApnMap UnpackedMessage VariableExpander CertificateCodec
+chromeos/components/onc/onc_utils.cc	866	(file)	kUnableToDecrypt and kUnableToDecode are logging only and left out; IdToAPNMap is IdToApnMap
+chromeos/components/onc/onc_utils.cc	866	GetString	get_string
+chromeos/components/onc/onc_utils.cc	866	GetInt	get_int
+chromeos/components/onc/onc_utils.cc	866	ExpandField	expand_field
+chromeos/components/onc/onc_utils.cc	866	CanContainPasswordPlaceholder	can_contain_password_placeholder
+chromeos/components/onc/onc_utils.cc	866	IsUserLoginPasswordPlaceholder	is_user_login_password_placeholder
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::Mask	OncMaskValues::mask
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::OncMaskValues	OncMaskValues::new
+chromeos/components/onc/onc_utils.cc	866	OncMaskValues::MapField	Mapper::map_field (impl for OncMaskValues)
+chromeos/components/onc/onc_utils.cc	866	GetServerAndCACertsByGUID	get_server_and_ca_certs_by_guid
+chromeos/components/onc/onc_utils.cc	866	SetAPNDictAndRecommendedIfNone	set_apn_dict_and_recommended_if_none
+chromeos/components/onc/onc_utils.cc	866	AddCustomAPNListToRecommended	add_custom_apn_list_to_recommended
+chromeos/components/onc/onc_utils.cc	866	FillInCellularDefaultsInOncObject	fill_in_cellular_defaults_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	FillInCellularDefaultsInNetworks	fill_in_cellular_defaults_in_networks
+chromeos/components/onc/onc_utils.cc	866	BuildIdToAPNMap	build_id_to_apn_map
+chromeos/components/onc/onc_utils.cc	866	ExtractAPNsByIdsAndSetAdminSource	extract_apns_by_ids_and_set_admin_source
+chromeos/components/onc/onc_utils.cc	866	UpdateCellularFieldsWithAdminApns	update_cellular_fields_with_admin_apns
+chromeos/components/onc/onc_utils.cc	866	ConstructAndSetPSIMAdminAPNs	construct_and_set_psim_admin_apns
+chromeos/components/onc/onc_utils.cc	866	ApplyAdminApnsToOncObject	apply_admin_apns_to_onc_object
+chromeos/components/onc/onc_utils.cc	866	ConfigureAdminApnsInCellularNetworks	configure_admin_apns_in_cellular_networks
+chromeos/components/onc/onc_utils.cc	866	FillInHexSSIDFieldsInNetworks	fill_in_hex_ssid_fields_in_networks
+chromeos/components/onc/onc_utils.cc	866	SetHiddenSSIDFieldsInNetworks	set_hidden_ssid_fields_in_networks
+chromeos/components/onc/onc_utils.cc	866	GUIDRefToPEMEncoding	guid_ref_to_pem_encoding
+chromeos/components/onc/onc_utils.cc	866	ResolveSingleCertRef	resolve_single_cert_ref
+chromeos/components/onc/onc_utils.cc	866	ResolveCertRefList	resolve_cert_ref_list
+chromeos/components/onc/onc_utils.cc	866	ResolveSingleCertRefToList	resolve_single_cert_ref_to_list
+chromeos/components/onc/onc_utils.cc	866	ResolveCertRefsOrRefToList	resolve_cert_refs_or_ref_to_list
+chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInObject	resolve_server_cert_refs_in_object
+chromeos/components/onc/onc_utils.cc	866	ReadDictionaryFromJson	read_dictionary_from_json
+chromeos/components/onc/onc_utils.cc	866	UnpackMessage	unpack_message
+chromeos/components/onc/onc_utils.cc	866	MakeCryptoPassKey	make_crypto_pass_key
+chromeos/components/onc/onc_utils.cc	866	VerifyHmacSha1ForEncryptedOnc	verify_hmac_sha1_for_encrypted_onc
+chromeos/components/onc/onc_utils.cc	866	Decrypt	decrypt
+chromeos/components/onc/onc_utils.cc	866	GetSourceAsString	get_source_as_string
+chromeos/components/onc/onc_utils.cc	866	IsPolicyOncSource	is_policy_onc_source
+chromeos/components/onc/onc_utils.cc	866	ExpandStringsInOncObject	expand_strings_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	ExpandStringsInNetworks	expand_strings_in_networks
+chromeos/components/onc/onc_utils.cc	866	FillInCellularCustomAPNListField	fill_in_cellular_custom_apn_list_field
+chromeos/components/onc/onc_utils.cc	866	FillInCellularCustomAPNListFieldsInOncObject	fill_in_cellular_custom_apn_list_fields_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	FillInHexSSIDFieldsInOncObject	fill_in_hex_ssid_fields_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	FillInHexSSIDField	fill_in_hex_ssid_field
+chromeos/components/onc/onc_utils.cc	866	SetHiddenSSIDFieldInOncObject	set_hidden_ssid_field_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	SetHiddenSSIDField	set_hidden_ssid_field
+chromeos/components/onc/onc_utils.cc	866	MaskCredentialsInOncObject	mask_credentials_in_onc_object
+chromeos/components/onc/onc_utils.cc	866	DecodePEM	decode_pem
+chromeos/components/onc/onc_utils.cc	866	ParseAndValidateOncForImport	parse_and_validate_onc_for_import
+chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInNetworks	resolve_server_cert_refs_in_networks
+chromeos/components/onc/onc_utils.cc	866	ResolveServerCertRefsInNetwork	resolve_server_cert_refs_in_network
+chromeos/components/onc/onc_mapper.h	44	(file)	trait Mapper: see onc_mapper.rs
+chromeos/components/onc/onc_mapper.cc	114	(file)	constants and the default bodies: see onc_mapper.rs
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapValue	Mapper::map_value
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapObject	Mapper::map_object
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapPrimitive	Mapper::map_primitive
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapFields	Mapper::map_fields
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapField	Mapper::map_field
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapArray	Mapper::map_array
+chromeos/components/onc/onc_mapper.cc	114	Mapper::MapEntry	Mapper::map_entry

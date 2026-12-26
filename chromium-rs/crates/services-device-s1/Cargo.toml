@@ -1,0 +1,21 @@
+[package]
+name = "services-device-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device/fingerprint"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+media-base-s1 = { path = "../media-base-s1" }
+net-url-request-s2 = { path = "../net-url-request-s2" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+third-party-api = { path = "../third-party-api" }

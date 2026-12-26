@@ -1,0 +1,125 @@
+# C++ file	lines	function	in Rust
+media/base/video_frame.h	429	(file)	builtin VideoFrameId, Plane, StorageType, FrameControlType, MAX_PLANES, FRAME_ADDRESS_ALIGNMENT, ReleaseMailboxCb types
+media/base/video_frame.h	429	VideoFrame::SyncTokenClient::GenerateSyncToken	SyncTokenClient::generate_sync_token
+media/base/video_frame.h	429	VideoFrame::SyncTokenClient::WaitSyncToken	SyncTokenClient::wait_sync_token
+media/base/video_frame.h	429	VideoFrame::shm_region	missing ReadOnlySharedMemoryRegion is not in chromium-base
+media/base/video_frame.h	429	VideoFrame::hdr_metadata	hdr_metadata
+media/base/video_frame.h	429	VideoFrame::set_hdr_metadata	set_hdr_metadata
+media/base/video_frame.h	429	VideoFrame::layout	layout
+media/base/video_frame.h	429	VideoFrame::format	format
+media/base/video_frame.h	429	VideoFrame::storage_type	storage_type
+media/base/video_frame.h	429	VideoFrame::coded_size	coded_size
+media/base/video_frame.h	429	VideoFrame::visible_rect	visible_rect
+media/base/video_frame.h	429	VideoFrame::natural_size	natural_size
+media/base/video_frame.h	429	VideoFrame::stride	stride
+media/base/video_frame.h	429	VideoFrame::data	data
+media/base/video_frame.h	429	VideoFrame::data_span	data_span
+media/base/video_frame.h	429	VideoFrame::writable_span	missing a frame that wraps another frame panics on writes; C++ writes through the wrapped frame
+media/base/video_frame.h	429	VideoFrame::writable_data	missing a frame that wraps another frame panics on writes; C++ writes through the wrapped frame
+media/base/video_frame.h	429	VideoFrame::metadata	metadata
+media/base/video_frame.h	429	VideoFrame::metadata	metadata
+media/base/video_frame.h	429	VideoFrame::set_metadata	set_metadata
+media/base/video_frame.h	429	VideoFrame::clear_metadata	clear_metadata
+media/base/video_frame.h	429	VideoFrame::timestamp	timestamp
+media/base/video_frame.h	429	VideoFrame::set_timestamp	set_timestamp
+media/base/video_frame.h	429	VideoFrame::unique_id	unique_id
+media/base/video_frame.cc	1615	(file)	builtin layout helpers (private: layout_create, create_planes, layout_fits_in_contiguous_buffer_of_size)
+media/base/video_frame.cc	1615	GetNextID	get_next_id
+media/base/video_frame.cc	1615	Intersection	intersection
+media/base/video_frame.cc	1615	VideoFrame::StorageTypeToString	storage_type_to_string
+media/base/video_frame.cc	1615	VideoFrame::StorageTypeAllowsDirectCpuAccess	storage_type_allows_direct_cpu_access
+media/base/video_frame.cc	1615	VideoFrame::IsValidPlane	is_valid_plane
+media/base/video_frame.cc	1615	VideoFrame::SampleSize	sample_size
+media/base/video_frame.cc	1615	AreValidPixelFormatsForWrap	are_valid_pixel_formats_for_wrap
+media/base/video_frame.cc	1615	GetDefaultLayout	get_default_layout
+media/base/video_frame.cc	1615	VideoFrame::IsValidConfig	is_valid_config
+media/base/video_frame.cc	1615	VideoFrame::CreateFrame	create_frame
+media/base/video_frame.cc	1615	VideoFrame::CreateVideoHoleFrame	create_video_hole_frame
+media/base/video_frame.cc	1615	VideoFrame::WrapTrackingToken	wrap_tracking_token
+media/base/video_frame.cc	1615	VideoFrame::CreateZeroInitializedFrame	create_zero_initialized_frame
+media/base/video_frame.cc	1615	VideoFrame::CreateFrameForNativeTexturesInternal	create_frame_for_native_textures_internal
+media/base/video_frame.cc	1615	VideoFrame::WrapSharedImage	wrap_shared_image
+media/base/video_frame.cc	1615	VideoFrame::WrapMappableSharedImage	wrap_mappable_shared_image
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalData	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalDataWithLayout	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalYuvDataWithLayout	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalYuvData	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalYuvData	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalYuvaData	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
+media/base/video_frame.cc	1615	VideoFrame::WrapExternalDmabufs	wrap_external_dmabufs
+media/base/video_frame.cc	1615	VideoFrame::WrapUnacceleratedIOSurface	other-system Apple
+media/base/video_frame.cc	1615	VideoFrame::WrapVideoFrame	missing STORAGE_SHMEM branch: ReadOnlySharedMemoryRegion is not ported, so such frames return None
+media/base/video_frame.cc	1615	VideoFrame::CreateEOSFrame	create_eos_frame
+media/base/video_frame.cc	1615	VideoFrame::CreateColorFrame	create_color_frame
+media/base/video_frame.cc	1615	VideoFrame::CreateBlackFrame	create_black_frame
+media/base/video_frame.cc	1615	VideoFrame::CreateTransparentFrame	create_transparent_frame
+media/base/video_frame.cc	1615	VideoFrame::NumPlanes	num_planes
+media/base/video_frame.cc	1615	VideoFrame::AllocationSize	allocation_size
+media/base/video_frame.cc	1615	VideoFrame::PlaneSize	plane_size
+media/base/video_frame.cc	1615	VideoFrame::PlaneSizeInSamples	plane_size_in_samples
+media/base/video_frame.cc	1615	VideoFrame::PlaneHorizontalBitsPerPixel	plane_horizontal_bits_per_pixel
+media/base/video_frame.cc	1615	VideoFrame::PlaneBitsPerPixel	plane_bits_per_pixel
+media/base/video_frame.cc	1615	VideoFrame::RowBytes	row_bytes_for
+media/base/video_frame.cc	1615	VideoFrame::BytesPerElement	bytes_per_element
+media/base/video_frame.cc	1615	VideoFrame::ComputeStrides	compute_strides
+media/base/video_frame.cc	1615	VideoFrame::Rows	rows_of
+media/base/video_frame.cc	1615	VideoFrame::Columns	columns_of
+media/base/video_frame.cc	1615	VideoFrame::UpdateHashWithFrameForTesting	update_hash_with_frame_for_testing
+media/base/video_frame.cc	1615	VideoFrame::HexHashOfFrameForTesting	hex_hash_of_frame_for_testing
+media/base/video_frame.cc	1615	VideoFrame::BackWithSharedMemory	missing ReadOnlySharedMemoryRegion is not in chromium-base
+media/base/video_frame.cc	1615	VideoFrame::BackWithOwnedSharedMemory	missing ReadOnlySharedMemoryRegion is not in chromium-base
+media/base/video_frame.cc	1615	VideoFrame::HasDirectCpuAccess	has_direct_cpu_access
+media/base/video_frame.cc	1615	VideoFrame::HasSharedImage	has_shared_image
+media/base/video_frame.cc	1615	VideoFrame::HasMappableSharedImage	has_mappable_shared_image
+media/base/video_frame.cc	1615	VideoFrame::HasNativeMappableSharedImage	has_native_mappable_shared_image
+media/base/video_frame.cc	1615	VideoFrame::AsyncMappingIsNonBlocking	async_mapping_is_non_blocking
+media/base/video_frame.cc	1615	VideoFrame::GetGpuMemoryBufferHandle	get_gpu_memory_buffer_handle
+media/base/video_frame.cc	1615	VideoFrame::IsSameAllocation	is_same_allocation
+media/base/video_frame.cc	1615	VideoFrame::ColorSpace	color_space
+media/base/video_frame.cc	1615	VideoFrame::set_color_space	set_color_space
+media/base/video_frame.cc	1615	VideoFrame::CompatRGBColorSpace	compat_rgb_color_space
+media/base/video_frame.cc	1615	VideoFrame::row_bytes	row_bytes
+media/base/video_frame.cc	1615	VideoFrame::rows	rows
+media/base/video_frame.cc	1615	VideoFrame::columns	columns
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleRowBytes	get_visible_row_bytes
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleRows	get_visible_rows
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleColumns	get_visible_columns
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleDataInternal	visible_plane_range
+media/base/video_frame.cc	1615	VideoFrame::GetVisiblePlaneData	get_visible_plane_data
+media/base/video_frame.cc	1615	VideoFrame::GetWritableVisiblePlaneData	missing a frame that wraps another frame panics on writes; C++ writes through the wrapped frame
+media/base/video_frame.cc	1615	VideoFrame::visible_data	visible_data
+media/base/video_frame.cc	1615	VideoFrame::GetWritableVisibleData	missing a frame that wraps another frame panics on writes; C++ writes through the wrapped frame
+media/base/video_frame.cc	1615	GetVisiblePlaneSkPixmap	missing Skia SkPixmap is not in the crates
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleSkYUVAPixmaps	missing Skia SkYUVAPixmaps is not in the crates
+media/base/video_frame.cc	1615	VideoFrame::GetVisibleRGBPlanePixmap	missing Skia SkPixmap is not in the crates
+media/base/video_frame.cc	1615	VideoFrame::GetWritableVisibleSkYUVAPixmaps	missing Skia SkYUVAPixmaps is not in the crates
+media/base/video_frame.cc	1615	VideoFrame::GetWritableVisibleRGBPlanePixmap	missing Skia SkPixmap is not in the crates
+media/base/video_frame.cc	1615	VideoFrame::acquire_sync_token	acquire_sync_token
+media/base/video_frame.cc	1615	VideoFrame::shared_image	shared_image
+media/base/video_frame.cc	1615	VideoFrame::NumDmabufFds	num_dmabuf_fds
+media/base/video_frame.cc	1615	VideoFrame::HasDmaBufs	has_dma_bufs
+media/base/video_frame.cc	1615	VideoFrame::GetDmabufFd	get_dmabuf_fd
+media/base/video_frame.cc	1615	VideoFrame::SetReleaseMailboxCB	set_release_mailbox_cb
+media/base/video_frame.cc	1615	VideoFrame::SetReleaseMailboxCB	set_release_mailbox_cb_with_lost_resource
+media/base/video_frame.cc	1615	VideoFrame::HasReleaseMailboxCB	has_release_mailbox_cb
+media/base/video_frame.cc	1615	VideoFrame::SetLostSharedImageResource	set_lost_shared_image_resource
+media/base/video_frame.cc	1615	VideoFrame::AddDestructionObserver	add_destruction_observer
+media/base/video_frame.cc	1615	VideoFrame::UpdateReleaseSyncToken	update_release_sync_token
+media/base/video_frame.cc	1615	VideoFrame::UpdateAcquireSyncToken	update_acquire_sync_token
+media/base/video_frame.cc	1615	VideoFrame::AsHumanReadableString	missing prints the configuration and timestamp only; color space, HDR metadata and shared image are not printed
+media/base/video_frame.cc	1615	VideoFrame::BitDepth	bit_depth
+media/base/video_frame.cc	1615	VideoFrame::VideoFrame	new / new_with_frame_control
+media/base/video_frame.cc	1615	VideoFrame::~VideoFrame	builtin Drop
+media/base/video_frame.cc	1615	VideoFrame::ConfigToString	config_to_string
+media/base/video_frame.cc	1615	VideoFrame::DetermineAlignedSize	determine_aligned_size
+media/base/video_frame.cc	1615	VideoFrame::IsValidSize	is_valid_size
+media/base/video_frame.cc	1615	VideoFrame::IsValidCodedSize	is_valid_coded_size
+media/base/video_frame.cc	1615	VideoFrame::IsValidConfigInternal	is_valid_config_internal
+media/base/video_frame.cc	1615	VideoFrame::CreateFullySpecifiedLayoutWithStrides	create_fully_specified_layout_with_strides
+media/base/video_frame.cc	1615	VideoFrame::CreateFrameInternal	create_frame_internal
+media/base/video_frame.cc	1615	VideoFrame::CreateFrameWithLayout	create_frame_with_layout
+media/base/video_frame.cc	1615	VideoFrame::CommonAlignment	common_alignment
+media/base/video_frame.cc	1615	VideoFrame::AllocateMemory	allocate_memory
+media/base/video_frame.cc	1615	VideoFrame::IsValidSharedMemoryFrame	missing ReadOnlySharedMemoryRegion is not in chromium-base
+media/base/video_frame.cc	1615	VideoFrame::CalculatePlaneSize	calculate_plane_size_of
+media/base/video_frame.cc	1615	VideoFrame::CalculatePlaneSize	calculate_plane_size

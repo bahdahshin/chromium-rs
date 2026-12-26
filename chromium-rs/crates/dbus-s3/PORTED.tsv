@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+dbus/property.h	282	(file)	constants PROPERTIES_INTERFACE, PROPERTIES_GET_ALL, PROPERTIES_GET, PROPERTIES_SET and PROPERTIES_CHANGED, the callback types and the PropertyBase trait in property.rs
+dbus/property.h	282	PropertyBase::name	PropertyBase::name
+dbus/property.h	282	PropertyBase::is_valid	PropertyBase::is_valid
+dbus/property.h	282	PropertyBase::set_valid	PropertyBase::set_valid
+dbus/property.h	282	PropertyBase::PopValueFromReader	PropertyBase::pop_value_from_reader
+dbus/property.h	282	PropertyBase::AppendSetValueToWriter	PropertyBase::append_set_value_to_writer
+dbus/property.h	282	PropertyBase::ReplaceValueWithSetValue	PropertyBase::replace_value_with_set_value
+dbus/property.h	282	PropertyBase::property_set	PropertyBase::property_set
+dbus/property.h	282	PropertySet::object_proxy	PropertySet::object_proxy
+dbus/property.h	282	PropertySet::interface	PropertySet::interface
+dbus/property.h	282	PropertySet::GetWeakPtr	PropertySet::get_weak_ptr
+dbus/property.h	282	Property::Property	Property::new
+dbus/property.h	282	Property::~Property	builtin Drop
+dbus/property.h	282	Property::value	Property::value
+dbus/property.h	282	Property::Get	Property::get
+dbus/property.h	282	Property::GetAndBlock	Property::get_and_block
+dbus/property.h	282	Property::Set	Property::set
+dbus/property.h	282	Property::SetAndBlock	Property::set_and_block
+dbus/property.h	282	Property::ReplaceValueWithSetValue	PropertyBase::replace_value_with_set_value
+dbus/property.h	282	Property::ReplaceValue	Property::replace_value
+dbus/property.h	282	Property::ReplaceSetValueForTesting	Property::replace_set_value_for_testing
+dbus/property.h	282	Property::GetSetValueForTesting	Property::get_set_value_for_testing
+dbus/property.cc	601	(file)	the PropertyValue implementations for each value type, and the helpers for maps of bytes, in property.rs
+dbus/property.cc	601	PropertyBase::PropertyBase	Property::new
+dbus/property.cc	601	PropertyBase::Init	PropertyBase::init
+dbus/property.cc	601	PropertySet::PropertySet	PropertySet::new
+dbus/property.cc	601	PropertySet::RegisterProperty	PropertySet::register_property
+dbus/property.cc	601	PropertySet::ConnectSignals	PropertySet::connect_signals
+dbus/property.cc	601	PropertySet::ChangedReceived	PropertySet::changed_received
+dbus/property.cc	601	PropertySet::ChangedConnected	PropertySet::changed_connected
+dbus/property.cc	601	PropertySet::Get	PropertySet::get
+dbus/property.cc	601	PropertySet::OnGet	PropertySet::on_get
+dbus/property.cc	601	PropertySet::GetAndBlock	PropertySet::get_and_block
+dbus/property.cc	601	PropertySet::GetAll	PropertySet::get_all
+dbus/property.cc	601	PropertySet::OnGetAll	PropertySet::on_get_all
+dbus/property.cc	601	PropertySet::Set	PropertySet::set
+dbus/property.cc	601	PropertySet::SetAndBlock	PropertySet::set_and_block
+dbus/property.cc	601	PropertySet::OnSet	PropertySet::on_set
+dbus/property.cc	601	PropertySet::UpdatePropertiesFromReader	PropertySet::update_properties_from_reader
+dbus/property.cc	601	PropertySet::UpdatePropertyFromReader	PropertySet::update_property_from_reader
+dbus/property.cc	601	PropertySet::InvalidatePropertiesFromReader	PropertySet::invalidate_properties_from_reader
+dbus/property.cc	601	PropertySet::NotifyPropertyChanged	PropertySet::notify_property_changed
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::Property	builtin Default
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::vector<std::string>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::vector<std::string>>::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::vector<ObjectPath>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::vector<ObjectPath>>::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::vector<uint8_t>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::vector<uint8_t>>::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::map<std::string, std::string>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::map<std::string, std::string>>::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::vector<std::pair<std::vector<uint8_t>, uint16_t>>>:: PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::vector<std::pair<std::vector<uint8_t>, uint16_t>>>:: AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::map<std::string, std::vector<uint8_t>>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::map<std::string, std::vector<uint8_t>>>:: AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/property.cc	601	Property<std::map<uint16_t, std::vector<uint8_t>>>::PopValueFromReader	PropertyValue::pop_value_from_reader
+dbus/property.cc	601	Property<std::map<uint16_t, std::vector<uint8_t>>>::AppendSetValueToWriter	PropertyValue::append_set_value_to_writer
+dbus/object_manager.h	112	(file)	constants OBJECT_MANAGER_* and the Interface trait in object_manager.rs
+dbus/object_manager.h	112	ObjectManager::Interface::~Interface	builtin Drop
+dbus/object_manager.h	112	ObjectManager::Interface::CreateProperties	Interface::create_properties
+dbus/object_manager.h	112	ObjectManager::Interface::ObjectAdded	Interface::object_added
+dbus/object_manager.h	112	ObjectManager::Interface::ObjectRemoved	Interface::object_removed
+dbus/object_manager.cc	413	(file)	constants and the Object struct in object_manager.rs, and the filter key
+dbus/object_manager.cc	413	ObjectManager::Object::Object	Object::new
+dbus/object_manager.cc	413	ObjectManager::Create	ObjectManager::create
+dbus/object_manager.cc	413	ObjectManager::ObjectManager	ObjectManager::new
+dbus/object_manager.cc	413	ObjectManager::~ObjectManager	builtin Drop
+dbus/object_manager.cc	413	ObjectManager::RegisterInterface	register_interface
+dbus/object_manager.cc	413	ObjectManager::UnregisterInterface	unregister_interface
+dbus/object_manager.cc	413	ObjectManager::IsInterfaceRegisteredForTesting	is_interface_registered_for_testing
+dbus/object_manager.cc	413	ObjectManager::GetObjects	get_objects
+dbus/object_manager.cc	413	ObjectManager::GetObjectsWithInterface	get_objects_with_interface
+dbus/object_manager.cc	413	ObjectManager::GetObjectProxy	get_object_proxy
+dbus/object_manager.cc	413	ObjectManager::GetProperties	get_properties
+dbus/object_manager.cc	413	ObjectManager::GetManagedObjects	get_managed_objects
+dbus/object_manager.cc	413	ObjectManager::CleanUp	clean_up
+dbus/object_manager.cc	413	ObjectManager::SetupMatchRuleAndFilter	setup_match_rule_and_filter
+dbus/object_manager.cc	413	ObjectManager::OnSetupMatchRuleAndFilterComplete	on_setup_match_rule_and_filter_complete
+dbus/object_manager.cc	413	ObjectManager::HandleMessageThunk	handle_message_thunk
+dbus/object_manager.cc	413	ObjectManager::HandleMessage	handle_message
+dbus/object_manager.cc	413	ObjectManager::NotifyPropertiesChanged	notify_properties_changed
+dbus/object_manager.cc	413	ObjectManager::NotifyPropertiesChangedHelper	notify_properties_changed_helper
+dbus/object_manager.cc	413	ObjectManager::OnGetManagedObjects	on_get_managed_objects
+dbus/object_manager.cc	413	ObjectManager::InterfacesAddedReceived	interfaces_added_received
+dbus/object_manager.cc	413	ObjectManager::InterfacesAddedConnected	interfaces_added_connected
+dbus/object_manager.cc	413	ObjectManager::InterfacesRemovedReceived	interfaces_removed_received
+dbus/object_manager.cc	413	ObjectManager::InterfacesRemovedConnected	interfaces_removed_connected
+dbus/object_manager.cc	413	ObjectManager::UpdateObject	update_object
+dbus/object_manager.cc	413	ObjectManager::AddInterface	add_interface
+dbus/object_manager.cc	413	ObjectManager::RemoveInterface	remove_interface
+dbus/object_manager.cc	413	ObjectManager::UpdateServiceNameOwner	update_service_name_owner
+dbus/object_manager.cc	413	ObjectManager::NameOwnerChanged	name_owner_changed

@@ -1,0 +1,126 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/network/cellular_esim_profile.h	51	(file)	enum State; struct CellularESimProfile (fields)
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::state	CellularESimProfile::state
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::path	CellularESimProfile::path
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::eid	CellularESimProfile::eid
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::iccid	CellularESimProfile::iccid
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::name	CellularESimProfile::name
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::nickname	CellularESimProfile::nickname
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::service_provider	CellularESimProfile::service_provider
+chromeos/ash/components/network/cellular_esim_profile.h	51	CellularESimProfile::activation_code	CellularESimProfile::activation_code
+chromeos/ash/components/network/cellular_esim_profile.cc	87	(file)	KEY_* constants; State::from_number
+chromeos/ash/components/network/cellular_esim_profile.cc	87	CellularESimProfile::FromDictionaryValue	CellularESimProfile::from_dictionary_value
+chromeos/ash/components/network/cellular_esim_profile.cc	87	CellularESimProfile::CellularESimProfile	CellularESimProfile::new
+chromeos/ash/components/network/cellular_esim_profile.cc	87	CellularESimProfile::ToDictionaryValue	CellularESimProfile::to_dictionary_value
+chromeos/ash/components/network/network_metadata_observer.h	20	(file)	trait NetworkMetadataObserver
+chromeos/ash/components/network/network_metadata_observer.cc	13	(file)	trait NetworkMetadataObserver default methods
+chromeos/ash/components/network/network_metadata_observer.cc	13	NetworkMetadataObserver::OnFirstConnectionToNetwork	NetworkMetadataObserver::on_first_connection_to_network
+chromeos/ash/components/network/network_metadata_observer.cc	13	NetworkMetadataObserver::OnNetworkCreated	NetworkMetadataObserver::on_network_created
+chromeos/ash/components/network/network_metadata_observer.cc	13	NetworkMetadataObserver::OnNetworkUpdate	NetworkMetadataObserver::on_network_update
+chromeos/ash/components/phonehub/message_receiver.h	57	(file)	trait Observer; struct MessageReceiver
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnPhoneStatusSnapshotReceived	Observer::on_phone_status_snapshot_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnPhoneStatusUpdateReceived	Observer::on_phone_status_update_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnFeatureSetupResponseReceived	Observer::on_feature_setup_response_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnFetchCameraRollItemsResponseReceived	Observer::on_fetch_camera_roll_items_response_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnFetchCameraRollItemDataResponseReceived	Observer::on_fetch_camera_roll_item_data_response_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnPingResponseReceived	Observer::on_ping_response_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnAppStreamUpdateReceived	Observer::on_app_stream_update_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnAppListUpdateReceived	Observer::on_app_list_update_received
+chromeos/ash/components/phonehub/message_receiver.h	57	MessageReceiver::Observer::OnAppListIncrementalUpdateReceived	Observer::on_app_list_incremental_update_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	(file)	MessageReceiver (struct and methods)
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::AddObserver	MessageReceiver::add_observer
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::RemoveObserver	MessageReceiver::remove_observer
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyPhoneStatusSnapshotReceived	MessageReceiver::notify_phone_status_snapshot_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyPhoneStatusUpdateReceived	MessageReceiver::notify_phone_status_update_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyFeatureSetupResponseReceived	MessageReceiver::notify_feature_setup_response_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyFetchCameraRollItemsResponseReceived	MessageReceiver::notify_fetch_camera_roll_items_response_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyFetchCameraRollItemDataResponseReceived	MessageReceiver::notify_fetch_camera_roll_item_data_response_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyPingResponseReceived	MessageReceiver::notify_ping_response_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyAppStreamUpdateReceived	MessageReceiver::notify_app_stream_update_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyAppListUpdateReceived	MessageReceiver::notify_app_list_update_received
+chromeos/ash/components/phonehub/message_receiver.cc	57	MessageReceiver::NotifyAppListIncrementalUpdateReceived	MessageReceiver::notify_app_list_incremental_update_received
+chromeos/ash/components/phonehub/message_sender.h	39	(file)	trait MessageSender
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendCrosState	MessageSender::send_cros_state
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendUpdateNotificationModeRequest	MessageSender::send_update_notification_mode_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendUpdateBatteryModeRequest	MessageSender::send_update_battery_mode_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendDismissNotificationRequest	MessageSender::send_dismiss_notification_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendNotificationInlineReplyRequest	MessageSender::send_notification_inline_reply_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendShowNotificationAccessSetupRequest	MessageSender::send_show_notification_access_setup_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendFeatureSetupRequest	MessageSender::send_feature_setup_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendRingDeviceRequest	MessageSender::send_ring_device_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendFetchCameraRollItemsRequest	MessageSender::send_fetch_camera_roll_items_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendFetchCameraRollItemDataRequest	MessageSender::send_fetch_camera_roll_item_data_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendInitiateCameraRollItemTransferRequest	MessageSender::send_initiate_camera_roll_item_transfer_request
+chromeos/ash/components/phonehub/message_sender.h	39	MessageSender::SendPingRequest	MessageSender::send_ping_request
+chromeos/ash/components/phonehub/pref_names.h	26	(file)	pref path constants (pub const)
+chromeos/ash/components/phonehub/pref_names.cc	36	(file)	pref path constants (pub const)
+chromeos/ash/components/proximity_auth/messenger.h	20	(file)	trait Messenger
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::~Messenger	builtin Drop: a trait has no destructor; implementors drop as usual
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::AddObserver	Messenger::add_observer
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::RemoveObserver	Messenger::remove_observer
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::DispatchUnlockEvent	Messenger::dispatch_unlock_event
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::RequestUnlock	Messenger::request_unlock
+chromeos/ash/components/proximity_auth/messenger.h	20	Messenger::GetChannel	Messenger::get_channel
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	(file)	trait PsmClientLibrary; trait Delegate
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::SetPsmRlweClient	Delegate::set_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::GetPsmRlweClient	Delegate::get_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::Create	Delegate::create
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::CreateForTesting	Delegate::create_for_testing
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::CreateOprfRequest	Delegate::create_oprf_request
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::CreateQueryRequest	Delegate::create_query_request
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.h	82	PsmClientManager::Delegate::ProcessQueryResponse	Delegate::process_query_response
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	(file)	struct PsmClientManager
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::PsmClientManager	PsmClientManager::new
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::SetPsmRlweClient	PsmClientManager::set_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::GetPsmRlweClient	PsmClientManager::get_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::Create	PsmClientManager::create
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::CreateForTesting	PsmClientManager::create_for_testing
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::CreateOprfRequest	PsmClientManager::create_oprf_request
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::CreateQueryRequest	PsmClientManager::create_query_request
+chromeos/ash/components/report/device_metrics/use_case/psm_client_manager.cc	49	PsmClientManager::ProcessQueryResponse	PsmClientManager::process_query_response
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	(file)	trait UseCase; struct ChromeDeviceMetadataParameters
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::Run	UseCase::run
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::CheckMembershipOprf	UseCase::check_membership_oprf
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::OnCheckMembershipOprfComplete	UseCase::on_check_membership_oprf_complete
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::CheckMembershipQuery	UseCase::check_membership_query
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::OnCheckMembershipQueryComplete	UseCase::on_check_membership_query_complete
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::CheckIn	UseCase::check_in
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::OnCheckInComplete	UseCase::on_check_in_complete
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::GetLastPingTimestamp	UseCase::get_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::SetLastPingTimestamp	UseCase::set_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::GetPsmIdentifiersToQuery	UseCase::get_psm_identifiers_to_query
+chromeos/ash/components/report/device_metrics/use_case/use_case.h	84	UseCase::GenerateImportRequestBody	UseCase::generate_import_request_body
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	(file)	struct UseCaseParameters; CHECK_MEMBERSHIP_ANNOTATION and CHECK_IN_ANNOTATION
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::UseCaseParameters	UseCaseParameters::new
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetActiveTs	UseCaseParameters::get_active_ts
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetChromeDeviceParams	UseCaseParameters::get_chrome_device_params
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetUrlLoaderFactory	UseCaseParameters::get_url_loader_factory
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetHighEntropySeed	UseCaseParameters::get_high_entropy_seed
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetLocalState	UseCaseParameters::get_local_state
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCaseParameters::GetPsmClientManager	UseCaseParameters::get_psm_client_manager
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCase::UseCase	builtin no constructor on a trait; implementors hold the UseCaseParameters
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCase::GetCheckMembershipTrafficTag	UseCase::get_check_membership_traffic_tag
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCase::GetCheckInTrafficTag	UseCase::get_check_in_traffic_tag
+chromeos/ash/components/report/device_metrics/use_case/use_case.cc	115	UseCase::GetParams	UseCase::get_params
+chromeos/ash/components/report/utils/psm_utils.h	14	(file)	fn generate_psm_identifier (declared here, defined in psm_utils.cc)
+chromeos/ash/components/report/utils/psm_utils.cc	34	(file)	fn generate_psm_identifier; fn get_digest_string
+chromeos/ash/components/report/utils/psm_utils.cc	34	GetDigestString	get_digest_string
+chromeos/ash/components/report/utils/psm_utils.cc	34	GeneratePsmIdentifier	generate_psm_identifier
+chromeos/ash/components/report/utils/uma_utils.h	25	(file)	enums PsmRequest, PsmUseCase, CheckMembershipResponseCases (MAX_VALUE)
+chromeos/ash/components/report/utils/uma_utils.cc	48	(file)	histogram variant names
+chromeos/ash/components/report/utils/uma_utils.cc	48	PsmRequestHistogramVariant	psm_request_histogram_variant
+chromeos/ash/components/report/utils/uma_utils.cc	48	PsmUseCaseHistogramVariant	psm_use_case_histogram_variant
+chromeos/ash/components/report/utils/uma_utils.cc	48	RecordIsDevicePingRequired	record_is_device_ping_required
+chromeos/ash/components/report/utils/uma_utils.cc	48	RecordNetErrorCode	record_net_error_code
+chromeos/ash/components/report/utils/uma_utils.cc	48	RecordCheckMembershipCases	record_check_membership_cases
+chromeos/ash/components/tether/device_id_tether_network_guid_map.h	20	(file)	struct DeviceIdTetherNetworkGuidMap
+chromeos/ash/components/tether/device_id_tether_network_guid_map.cc	15	(file)	struct DeviceIdTetherNetworkGuidMap
+chromeos/ash/components/tether/device_id_tether_network_guid_map.cc	15	DeviceIdTetherNetworkGuidMap::GetDeviceIdForTetherNetworkGuid	DeviceIdTetherNetworkGuidMap::get_device_id_for_tether_network_guid
+chromeos/ash/components/tether/device_id_tether_network_guid_map.cc	15	DeviceIdTetherNetworkGuidMap::GetTetherNetworkGuidForDeviceId	DeviceIdTetherNetworkGuidMap::get_tether_network_guid_for_device_id
+chromeos/ash/components/tether/tether_host_fetcher.h	30	(file)	trait Observer; struct TetherHostFetcher
+chromeos/ash/components/tether/tether_host_fetcher.h	30	TetherHostFetcher::Observer::OnTetherHostUpdated	Observer::on_tether_host_updated
+chromeos/ash/components/tether/tether_host_fetcher.cc	22	(file)	struct TetherHostFetcher (methods)
+chromeos/ash/components/tether/tether_host_fetcher.cc	22	TetherHostFetcher::AddObserver	TetherHostFetcher::add_observer
+chromeos/ash/components/tether/tether_host_fetcher.cc	22	TetherHostFetcher::RemoveObserver	TetherHostFetcher::remove_observer
+chromeos/ash/components/tether/tether_host_fetcher.cc	22	TetherHostFetcher::GetTetherHost	TetherHostFetcher::get_tether_host
+chromeos/ash/components/tether/tether_host_fetcher.cc	22	TetherHostFetcher::NotifyTetherHostUpdated	TetherHostFetcher::notify_tether_host_updated

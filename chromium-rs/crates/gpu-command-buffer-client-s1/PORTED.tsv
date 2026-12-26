@@ -1,0 +1,224 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/common/mailbox.h	44	(file)	TracingImportance, Name, GL_MAILBOX_SIZE_CHROMIUM
+gpu/command_buffer/common/mailbox.h	44	Mailbox::FromVolatile	Mailbox::from_volatile
+gpu/command_buffer/common/mailbox.h	44	Mailbox::AbslHashValue	builtin Hash
+gpu/command_buffer/common/mailbox.h	44	std::hash<gpu::Mailbox>::operator()	builtin Hash
+gpu/command_buffer/common/mailbox.cc	80	(file)	constants and Generate helpers in mailbox.rs
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Mailbox	builtin Default
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::IsZero	Mailbox::is_zero
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetZero	Mailbox::set_zero
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::SetName	Mailbox::set_name
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Generate	Mailbox::generate
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::Verify	Mailbox::verify
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToU32	Mailbox::to_u32
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::ToDebugString	Mailbox::to_debug_string
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator==	builtin PartialEq
+gpu/command_buffer/common/mailbox.cc	80	Mailbox::operator<=>	builtin Ord
+gpu/command_buffer/common/sync_token.h	77	(file)	CommandBufferId, SyncToken fields, GL_SYNC_TOKEN_SIZE_CHROMIUM
+gpu/command_buffer/common/sync_token.h	77	SyncPointClientId::operator<	builtin PartialOrd
+gpu/command_buffer/common/sync_token.h	77	SyncToken::Set	SyncToken::set
+gpu/command_buffer/common/sync_token.h	77	SyncToken::Clear	SyncToken::clear
+gpu/command_buffer/common/sync_token.h	77	SyncToken::SetVerifyFlush	SyncToken::set_verify_flush
+gpu/command_buffer/common/sync_token.h	77	SyncToken::HasData	SyncToken::has_data
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetData	SyncToken::set_data
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetConstData	SyncToken::get_const_data
+gpu/command_buffer/common/sync_token.h	77	SyncToken::verified_flush	SyncToken::verified_flush
+gpu/command_buffer/common/sync_token.h	77	SyncToken::namespace_id	SyncToken::namespace_id
+gpu/command_buffer/common/sync_token.h	77	SyncToken::command_buffer_id	SyncToken::command_buffer_id
+gpu/command_buffer/common/sync_token.h	77	SyncToken::release_count	SyncToken::release_count
+gpu/command_buffer/common/sync_token.h	77	SyncToken::GetClientId	SyncToken::get_client_id
+gpu/command_buffer/common/sync_token.cc	46	(file)	no constants or types
+gpu/command_buffer/common/sync_token.cc	46	SyncPointClientId::SyncPointClientId	SyncPointClientId::new
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	builtin Default
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::SyncToken	SyncToken::new
+gpu/command_buffer/common/sync_token.cc	46	SyncToken::ToDebugString	SyncToken::to_debug_string
+gpu/command_buffer/common/sync_token.cc	46	ReduceSyncTokens	reduce_sync_tokens
+gpu/command_buffer/common/shared_image_usage.h	128	(file)	SharedImageUsage, LAST_CLIENT_USAGE, LAST_SHARED_IMAGE_USAGE, label constants
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	builtin From
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	SharedImageUsageSet::from_mask
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::SharedImageUsageSet	SharedImageUsageSet::from_usages
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::PutAll	SharedImageUsageSet::put_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::RemoveAll	SharedImageUsageSet::remove_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::empty	SharedImageUsageSet::empty
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::Has	SharedImageUsageSet::has
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAll	SharedImageUsageSet::has_all
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::HasAny	SharedImageUsageSet::has_any
+gpu/command_buffer/common/shared_image_usage.h	128	SharedImageUsageSet::operator|=	builtin BitOrAssign
+gpu/command_buffer/common/shared_image_usage.h	128	Intersection	intersection
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.h	128	operator|	builtin BitOr
+gpu/command_buffer/common/shared_image_usage.cc	67	(file)	kExoTextureLabelPrefix, kCanvasResourceRasterDebugLabel
+gpu/command_buffer/common/shared_image_usage.cc	67	IsValidClientUsage	is_valid_client_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	HasGLES2ReadOrWriteUsage	has_gles2_read_or_write_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	CreateLabelForSharedImageUsage	create_label_for_shared_image_usage
+gpu/command_buffer/common/shared_image_usage.cc	67	SharedImageUsageSet::ToString	SharedImageUsageSet::to_debug_string
+gpu/command_buffer/common/shared_image_info.h	68	(file)	SharedImageMetadata struct
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::new
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::new_with_default_origin
+gpu/command_buffer/common/shared_image_info.h	68	SharedImageInfo::SharedImageInfo	SharedImageInfo::from_metadata
+gpu/command_buffer/common/shared_image_capabilities.h	30	(file)	SharedImageCapabilities struct; Windows fields not ported
+gpu/command_buffer/common/shared_image_capabilities.cc	7	(file)	builtin Default, Clone and Drop
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	(file)	GpuMemoryBufferHandleInfo struct
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	GpuMemoryBufferHandleInfo::new
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::GpuMemoryBufferHandleInfo	builtin Clone
+gpu/ipc/common/gpu_memory_buffer_handle_info.h	28	GpuMemoryBufferHandleInfo::operator=	builtin Clone
+ui/gfx/buffer_usage_util.h	8	(file)	declaration only, see buffer_usage_util.rs
+ui/gfx/buffer_usage_util.cc	32	(file)	no constants
+ui/gfx/buffer_usage_util.cc	32	BufferUsageToString	buffer_usage_to_string
+gpu/command_buffer/client/internal/mappable_buffer.h	37	(file)	CopyNativeBufferToShMemCallback alias; SetUsePreMappedMemory is Windows only
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Map	MappableBuffer::map
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::MapAsync	MappableBuffer::map_async
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::AsyncMappingIsNonBlocking	MappableBuffer::async_mapping_is_non_blocking
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::memory	MappableBuffer::memory
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::Unmap	MappableBuffer::unmap
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::stride	MappableBuffer::stride
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::GetType	MappableBuffer::get_type
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::CloneHandle	MappableBuffer::clone_handle
+gpu/command_buffer/client/internal/mappable_buffer.h	37	MappableBuffer::SetUsePreMappedMemory	other-system Windows
+gpu/command_buffer/client/client_shared_image.h	614	(file)	module client_shared_image; the feature names are the features module; the GL constants are private
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateEmptyResult	SharedImageExportResult::create_empty_result
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	SharedImageExportResult::create_for_testing_read
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::CreateForTesting	SharedImageExportResult::create_for_testing
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	SharedImageExportResult::is_equal_for_testing_token
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageExportResult::IsEqualForTesting	SharedImageExportResult::is_equal_for_testing
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::mailbox	ClientSharedImage::mailbox
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::format	ClientSharedImage::format
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::EstimatedSizeInBytes	ClientSharedImage::estimated_size_in_bytes
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::size	ClientSharedImage::size
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::array_layers	ClientSharedImage::array_layers
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::color_space	ClientSharedImage::color_space
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::surface_origin	ClientSharedImage::surface_origin
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::alpha_type	ClientSharedImage::alpha_type
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::usage	ClientSharedImage::usage
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::buffer_usage	ClientSharedImage::buffer_usage
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::debug_label	ClientSharedImage::debug_label
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::is_software	ClientSharedImage::is_software
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::HasHolder	ClientSharedImage::has_holder
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GetGUIDForTracing	ClientSharedImage::get_guid_for_tracing
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::UpdateDestructionSyncToken	ClientSharedImage::update_destruction_sync_token
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::creation_sync_token	ClientSharedImage::creation_sync_token
+gpu/command_buffer/client/client_shared_image.h	614	ClientSharedImage::GUARDED_BY	field state
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::ScopedAccess::texture_id	ScopedAccess::texture_id
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageTexture::id	SharedImageTexture::id
+gpu/command_buffer/client/client_shared_image.h	614	SharedImageFenceHelper::gl	SharedImageFenceHelper::gl
+gpu/command_buffer/client/client_shared_image.cc	1507	(file)	module client_shared_image; the GL constants and the features are Rust constants; the Windows, Android, Apple and Fuchsia code is other-system
+gpu/command_buffer/client/client_shared_image.cc	1507	GMBIsNative	gmb_is_native
+gpu/command_buffer/client/client_shared_image.cc	1507	ComputeTextureTargetForSharedImage	compute_texture_target_for_shared_image
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::SharedImageExportResult	builtin Default
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::HasData	SharedImageExportResult::has_data
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageExportResult::ToDebugString	SharedImageExportResult::to_debug_string
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::ScopedMapping	ScopedMapping::new_uninitialized
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::~ScopedMapping	builtin Drop
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetMemoryForPlane	ScopedMapping::get_memory_for_plane
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Stride	ScopedMapping::stride
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Size	ScopedMapping::size
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::IsSharedMemory	ScopedMapping::is_shared_memory
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Init	ScopedMapping::init
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateMappableBufferFromHandle	create_mappable_buffer_from_handle
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::Create	ScopedMapping::create
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::StartCreateAsync	ScopedMapping::start_create_async
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::FinishCreateAsync	ScopedMapping::finish_create_async
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ScopedMapping::GetSkPixmapForPlane	ScopedMapping::get_sk_pixmap_for_plane
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::new
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::from_mapping
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::create_for_testing_full
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::from_exported
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::import_unowned
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::from_handle_info
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ClientSharedImage	ClientSharedImage::new_unowned
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::~ClientSharedImage	builtin Drop
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetStrideForVideoFrame	ClientSharedImage::get_stride_for_video_frame
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSharedMemoryForVideoFrame	ClientSharedImage::is_shared_memory_for_video_frame
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::AsyncMappingIsNonBlocking	ClientSharedImage::async_mapping_is_non_blocking
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	ClientSharedImage::signal_latest_sync_token_with_callback_id
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SignalLatestSyncToken	ClientSharedImage::signal_latest_sync_token
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::IsSyncTokenSignaled	ClientSharedImage::is_sync_token_signaled
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForDisplayCompositor	ClientSharedImage::get_sync_tokens_for_display_compositor
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSyncTokensForVideoFrame	ClientSharedImage::get_sync_tokens_for_video_frame
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndDisplayCompositorAccess	ClientSharedImage::end_display_compositor_access
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Map	ClientSharedImage::map
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::FinishMapAsyncForTests	ClientSharedImage::finish_map_async_for_tests
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MapAsync	ClientSharedImage::map_async
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetGpuMemoryBufferType	ClientSharedImage::get_gpu_memory_buffer_type
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CloneGpuMemoryBufferHandle	ClientSharedImage::clone_gpu_memory_buffer_handle
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetTextureTarget	ClientSharedImage::get_texture_target
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::MakeUnowned	ClientSharedImage::make_unowned
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::Export	ClientSharedImage::export
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::ImportUnowned	ClientSharedImage::import_unowned
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGpuFenceForSyncTokens	ClientSharedImage::create_gpu_fence_for_sync_tokens
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	ClientSharedImage::backing_was_externally_updated
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BackingWasExternallyUpdated	ClientSharedImage::backing_was_externally_updated_with_fence
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBuffer	ClientSharedImage::copy_to_gpu_memory_buffer
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyToGpuMemoryBufferAsync	ClientSharedImage::copy_to_gpu_memory_buffer_async
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::OnMemoryDump	ClientSharedImage::on_memory_dump
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GetSharedImageInterface	ClientSharedImage::get_shared_image_interface
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginAccess	ClientSharedImage::begin_access
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndAccess	ClientSharedImage::end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateGLTexture	ClientSharedImage::create_gl_texture
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginRasterAccess	ClientSharedImage::begin_raster_access
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginGLAccessForCopySharedImage	ClientSharedImage::begin_gl_access_for_copy_shared_image
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::SetUsePreMappedMemory	other-system Windows only; the premapped memory of the DXGI buffer
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateSoftwareForTesting	ClientSharedImage::create_software_for_testing
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_metadata
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_format
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_color_space
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_usage
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_metadata_target
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_full
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CreateForTesting	ClientSharedImage::create_for_testing_async_map
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CopyNativeGmbToSharedMemoryAsync	ClientSharedImage::copy_native_gmb_to_shared_memory_async
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::RunOnTaskRunner	ClientSharedImage::run_on_task_runner
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	ClientSharedImage::wait_sync_token_and_finish
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndFinish	ClientSharedImage::wait_sync_token_and_finish_all
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenAndSignal	ClientSharedImage::wait_sync_token_and_signal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokenInternal	ClientSharedImage::wait_sync_token_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::WaitSyncTokensInternal	ClientSharedImage::wait_sync_tokens_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenLocked	store_sync_token_locked
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::StoreSyncTokenInternal	ClientSharedImage::store_sync_token_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::PackExportResultInternal	ClientSharedImage::pack_export_result_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportInternal	ClientSharedImage::end_export_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::GenSyncTokenInternal	ClientSharedImage::gen_sync_token_internal
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUTextureAccess	ClientSharedImage::begin_webgpu_texture_access
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokensLocked	ClientSharedImage::collect_sync_tokens_locked
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::CollectSyncTokens	ClientSharedImage::collect_sync_tokens
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifySyncTokensLocked	ClientSharedImage::verify_sync_tokens_locked
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::VerifyAndCollectSyncTokens	ClientSharedImage::verify_and_collect_sync_tokens
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	ClientSharedImage::end_import
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndImport	ClientSharedImage::end_import_all
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExport	ClientSharedImage::end_export
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::EndExportAsVector	ClientSharedImage::end_export_as_vector
+gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::ExportedSharedImage	ExportedSharedImage::new
+gpu/command_buffer/client/client_shared_image.cc	1507	ExportedSharedImage::Clone	ExportedSharedImage::clone_export
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::ScopedAccess	ScopedAccess::new
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::~ScopedAccess	builtin Drop
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::DidEndAccess	SharedImageTexture::did_end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::ScopedAccess::EndAccess	ScopedAccess::end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::SharedImageTexture	SharedImageTexture::new
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::~SharedImageTexture	builtin Drop
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::BeginAccess	SharedImageTexture::begin_access
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageTexture::DidEndAccess	SharedImageTexture::did_end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::SharedImageFenceHelper	SharedImageFenceHelper::new
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::GetTexture	SharedImageFenceHelper::get_texture
+gpu/command_buffer/client/client_shared_image.cc	1507	SharedImageFenceHelper::DeleteUnusedTextures	SharedImageFenceHelper::delete_unused_textures
+gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::RasterScopedAccess	RasterScopedAccess::new
+gpu/command_buffer/client/client_shared_image.cc	1507	RasterScopedAccess::EndAccess	RasterScopedAccess::end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::WebGPUTextureScopedAccess	WebGPUTextureScopedAccess::new
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::EndAccess	WebGPUTextureScopedAccess::end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::texture	WebGPUTextureScopedAccess::texture
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::ClearContext	WebGPUTextureScopedAccess::clear_context
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUTextureScopedAccess::SetNeedsPresent	WebGPUTextureScopedAccess::set_needs_present
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebGPUBufferAccess	ClientSharedImage::begin_webgpu_buffer_access
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::WebGPUBufferScopedAccess	WebGPUBufferScopedAccess::new
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::EndAccess	WebGPUBufferScopedAccess::end_access
+gpu/command_buffer/client/client_shared_image.cc	1507	WebGPUBufferScopedAccess::buffer	WebGPUBufferScopedAccess::buffer
+gpu/command_buffer/client/client_shared_image.cc	1507	ClientSharedImage::BeginWebNNAccess	ClientSharedImage::begin_webnn_access
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::WebNNScopedAccess	WebNNScopedAccess::new
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::~WebNNScopedAccess	builtin Drop
+gpu/command_buffer/client/client_shared_image.cc	1507	WebNNScopedAccess::EndAccess	WebNNScopedAccess::end_access
+gpu/command_buffer/common/shared_image_trace_utils.h	23	(file)	the module shared_image_trace_utils; the includes are Rust's own
+gpu/command_buffer/common/shared_image_trace_utils.h	23	GetSharedImageGUIDForTracing	get_shared_image_guid_for_tracing
+gpu/command_buffer/common/shared_image_trace_utils.cc	18	(file)	the module shared_image_trace_utils; the includes are Rust's own
+gpu/command_buffer/common/shared_image_trace_utils.cc	18	GetSharedImageGUIDForTracing	get_shared_image_guid_for_tracing

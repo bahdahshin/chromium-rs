@@ -1,0 +1,18 @@
+[package]
+name = "chromeos-ash-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/dbus/audio"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+chromeos-components-s1 = { path = "../chromeos-components-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+net-log-s1 = { path = "../net-log-s1" }

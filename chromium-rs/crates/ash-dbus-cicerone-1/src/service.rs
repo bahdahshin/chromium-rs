@@ -2,17 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Service availability events and reply decoding.
+//! Service availability events and signal delivery to the observers.
 
-/// Receives events about the Cicerone service. Each method has a default that
-/// does nothing, as in the C++ `CiceroneClient::Observer`.
-pub trait ServiceObserver {
-    /// Called when the Cicerone service exits.
-    fn service_stopped(&mut self) {}
+use chromium_base::observers::ObserverList;
 
-    /// Called when the Cicerone service starts or restarts.
-    fn service_started(&mut self) {}
-}
+use crate::observer::CiceroneObserver;
+use crate::spec::CiceroneSpec;
 
 /// Handles a change of the owner of the Cicerone bus name, as
 /// `NameOwnerChangedReceived` does.
@@ -20,107 +15,173 @@ pub trait ServiceObserver {
 /// An empty `old_owner` means the name had no owner before. An empty
 /// `new_owner` means it has none now. If both are set, both events are sent,
 /// stop first.
-pub fn name_owner_changed(
+pub fn name_owner_changed<S: CiceroneSpec>(
+    observers: &ObserverList<dyn CiceroneObserver<S>>,
     old_owner: &str,
     new_owner: &str,
-    observers: &mut [&mut dyn ServiceObserver],
 ) {
     if !old_owner.is_empty() {
-        for observer in observers.iter_mut() {
-            observer.service_stopped();
-        }
+        observers.notify(|observer| observer.cicerone_service_stopped());
     }
     if !new_owner.is_empty() {
-        for observer in observers.iter_mut() {
-            observer.service_started();
-        }
+        observers.notify(|observer| observer.cicerone_service_started());
     }
 }
 
-/// Decodes the reply of a call, as `OnDBusProtoResponse` does.
-///
-/// Returns `None` when there is no reply (the call failed or timed out), and
-/// also when the reply does not decode. Otherwise returns the decoded value.
-/// `decode` is the caller's protobuf parser.
-pub fn decode_reply<R>(reply: Option<&[u8]>, decode: impl FnOnce(&[u8]) -> Option<R>) -> Option<R> {
-    decode(reply?)
+/// Passes a parsed signal to the observers. A signal that did not parse is
+/// dropped, and no observer is called, as the C++ `On...Signal` handlers do.
+pub fn deliver_signal<S: CiceroneSpec, P>(
+    observers: &ObserverList<dyn CiceroneObserver<S>>,
+    parsed: Option<P>,
+    notify: impl Fn(&dyn CiceroneObserver<S>, &P),
+) {
+    let Some(parsed) = parsed else { return };
+    observers.notify(|observer| notify(observer, &parsed));
 }
 
 #[cfg(test)]
 mod tests {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    use chromium_proto::components::reporting::proto::synced::session_affiliated_user::SessionAffiliatedUser;
+
     use super::*;
+    use crate::method::Method;
+    use crate::signals::SignalKind;
+
+    /// Test names for the signals. The payload is any generated message.
+    struct TestSpec;
+
+    impl CiceroneSpec for TestSpec {
+        type ContainerStartedSignal = SessionAffiliatedUser;
+        type ContainerShutdownSignal = SessionAffiliatedUser;
+        type LxdContainerCreatedSignal = SessionAffiliatedUser;
+        type LxdContainerDeletedSignal = SessionAffiliatedUser;
+        type LxdContainerDownloadingSignal = SessionAffiliatedUser;
+        type TremplinStartedSignal = SessionAffiliatedUser;
+        type LxdContainerStartingSignal = SessionAffiliatedUser;
+        type ExportLxdContainerProgressSignal = SessionAffiliatedUser;
+        type ImportLxdContainerProgressSignal = SessionAffiliatedUser;
+        type PendingAppListUpdatesSignal = SessionAffiliatedUser;
+        type StartLxdProgressSignal = SessionAffiliatedUser;
+        type FileWatchTriggeredSignal = SessionAffiliatedUser;
+        type LowDiskSpaceTriggeredSignal = SessionAffiliatedUser;
+        type InhibitScreensaverSignal = SessionAffiliatedUser;
+        type UninhibitScreensaverSignal = SessionAffiliatedUser;
+
+        fn interface_name() -> &'static str {
+            "test.interface"
+        }
+        fn service_name() -> &'static str {
+            "test.service"
+        }
+        fn service_path() -> &'static str {
+            "/test/service"
+        }
+        fn method_name(_method: Method) -> &'static str {
+            "TestMethod"
+        }
+        fn signal_name(signal: SignalKind) -> &'static str {
+            match signal {
+                SignalKind::ContainerStarted => "ContainerStarted",
+                _ => "OtherSignal",
+            }
+        }
+    }
 
     #[derive(Default)]
     struct Recorder {
-        events: Vec<&'static str>,
+        events: RefCell<Vec<String>>,
     }
 
-    impl ServiceObserver for Recorder {
-        fn service_stopped(&mut self) {
-            self.events.push("stopped");
+    impl CiceroneObserver<TestSpec> for Recorder {
+        fn cicerone_service_stopped(&self) {
+            self.events.borrow_mut().push("stopped".to_string());
         }
-        fn service_started(&mut self) {
-            self.events.push("started");
+        fn cicerone_service_started(&self) {
+            self.events.borrow_mut().push("started".to_string());
         }
+        fn on_container_started(&self, signal: &SessionAffiliatedUser) {
+            let email = signal.user_email.clone().unwrap_or_default();
+            self.events.borrow_mut().push(format!("container:{email}"));
+        }
+    }
+
+    fn list_of(recorders: &[&Rc<Recorder>]) -> ObserverList<dyn CiceroneObserver<TestSpec>> {
+        let list = ObserverList::default();
+        for r in recorders {
+            let obs: Rc<dyn CiceroneObserver<TestSpec>> = (*r).clone();
+            list.add(&obs);
+        }
+        list
     }
 
     #[test]
     fn owner_gone_only_sends_stopped() {
-        let mut r = Recorder::default();
-        name_owner_changed(":1.5", "", &mut [&mut r]);
-        assert_eq!(r.events, vec!["stopped"]);
+        let r = Rc::new(Recorder::default());
+        name_owner_changed(&list_of(&[&r]), ":1.5", "");
+        assert_eq!(*r.events.borrow(), vec!["stopped"]);
     }
 
     #[test]
     fn owner_appeared_only_sends_started() {
-        let mut r = Recorder::default();
-        name_owner_changed("", ":1.6", &mut [&mut r]);
-        assert_eq!(r.events, vec!["started"]);
+        let r = Rc::new(Recorder::default());
+        name_owner_changed(&list_of(&[&r]), "", ":1.6");
+        assert_eq!(*r.events.borrow(), vec!["started"]);
     }
 
     #[test]
     fn owner_replaced_sends_stopped_then_started() {
-        let mut r = Recorder::default();
-        name_owner_changed(":1.5", ":1.6", &mut [&mut r]);
-        assert_eq!(r.events, vec!["stopped", "started"]);
+        let r = Rc::new(Recorder::default());
+        name_owner_changed(&list_of(&[&r]), ":1.5", ":1.6");
+        assert_eq!(*r.events.borrow(), vec!["stopped", "started"]);
     }
 
     #[test]
     fn no_owner_before_or_after_sends_nothing() {
-        let mut r = Recorder::default();
-        name_owner_changed("", "", &mut [&mut r]);
-        assert!(r.events.is_empty());
+        let r = Rc::new(Recorder::default());
+        name_owner_changed(&list_of(&[&r]), "", "");
+        assert!(r.events.borrow().is_empty());
     }
 
     #[test]
     fn every_observer_gets_each_event() {
-        let mut a = Recorder::default();
-        let mut b = Recorder::default();
-        name_owner_changed(":1.5", ":1.6", &mut [&mut a, &mut b]);
-        assert_eq!(a.events, vec!["stopped", "started"]);
-        assert_eq!(b.events, vec!["stopped", "started"]);
+        let a = Rc::new(Recorder::default());
+        let b = Rc::new(Recorder::default());
+        name_owner_changed(&list_of(&[&a, &b]), ":1.5", ":1.6");
+        assert_eq!(*a.events.borrow(), vec!["stopped", "started"]);
+        assert_eq!(*b.events.borrow(), vec!["stopped", "started"]);
     }
 
     #[test]
-    fn missing_reply_decodes_to_none_without_parsing() {
-        let mut parsed = false;
-        let out: Option<u32> = decode_reply(None, |_| {
-            parsed = true;
-            Some(7)
+    fn a_dropped_observer_is_skipped() {
+        let a = Rc::new(Recorder::default());
+        let list = list_of(&[&a]);
+        drop(a);
+        name_owner_changed(&list, ":1.5", ":1.6");
+        assert!(list.is_empty());
+    }
+
+    #[test]
+    fn signal_that_did_not_parse_calls_no_observer() {
+        let r = Rc::new(Recorder::default());
+        deliver_signal::<TestSpec, SessionAffiliatedUser>(&list_of(&[&r]), None, |o, s| {
+            o.on_container_started(s)
         });
-        assert_eq!(out, None);
-        assert!(!parsed);
+        assert!(r.events.borrow().is_empty());
     }
 
     #[test]
-    fn reply_that_fails_to_decode_is_none() {
-        let out: Option<u32> = decode_reply(Some(&[1, 2]), |_| None);
-        assert_eq!(out, None);
-    }
-
-    #[test]
-    fn reply_that_decodes_is_passed_through() {
-        let out = decode_reply(Some(&[9]), |bytes| bytes.first().copied());
-        assert_eq!(out, Some(9));
+    fn parsed_signal_is_passed_to_each_observer() {
+        let r = Rc::new(Recorder::default());
+        let signal = SessionAffiliatedUser {
+            user_email: Some("a@b".to_string()),
+            ..Default::default()
+        };
+        deliver_signal::<TestSpec, SessionAffiliatedUser>(&list_of(&[&r]), Some(signal), |o, s| {
+            o.on_container_started(s)
+        });
+        assert_eq!(*r.events.borrow(), vec!["container:a@b"]);
     }
 }

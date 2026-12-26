@@ -1,0 +1,59 @@
+# C++ file	lines	function	in Rust
+components/password_manager/core/browser/features/password_features.h	92	(file)	features; Android-only features not ported
+components/password_manager/core/browser/features/password_features.cc	182	(file)	features with Linux values; Android-only features not ported
+components/password_manager/core/browser/leak_detection/leak_detection_check_factory.h	43	(file)	trait LeakDetectionCheckFactory with associated types
+components/password_manager/core/browser/leak_detection/leak_detection_check_factory.h	43	LeakDetectionCheckFactory::TryCreateLeakCheck	try_create_leak_check
+components/password_manager/core/browser/leak_detection/leak_detection_check_factory.h	43	LeakDetectionCheckFactory::TryCreateBulkLeakCheck	try_create_bulk_leak_check
+components/password_manager/core/browser/password_manager_switches.h	17	(file)	constants of the Linux switches
+components/password_manager/core/browser/password_manager_switches.cc	8	(file)	constants of the Linux switches
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	(file)	trait PasswordChangeServiceInterface with associated types
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	PasswordChangeServiceInterface::IsPasswordChangeAvailable	is_password_change_available
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	PasswordChangeServiceInterface::IsPasswordChangeSupported	is_password_change_supported
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	PasswordChangeServiceInterface::RecordLoginAttemptQuality	record_login_attempt_quality
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	PasswordChangeServiceInterface::AddChangePasswordUrlOverride	add_change_password_url_override
+components/password_manager/core/browser/password_change/password_change_service_interface.h	26	PasswordChangeServiceInterface::GetCredentialsProviderForActorSurface	get_credentials_provider_for_actor_surface
+components/password_manager/core/browser/password_change/password_change_service_interface.cc	17	(file)	get_change_password_url_overrides; no other code
+components/password_manager/core/browser/password_change/password_change_service_interface.cc	17	GetChangePasswordUrlOverrides	get_change_password_url_overrides
+components/password_manager/core/browser/password_cross_domain_confirmation_popup_controller.h	18	(file)	enum CrossDomainPasswordFillingConfirmation and empty trait
+components/password_manager/core/browser/password_form_cache.h	32	(file)	traits PasswordFormCache and PasswordFormManagerObserver
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormManagerObserver::OnPasswordFormParsed	on_password_form_parsed
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormCache::GetPasswordForm	get_password_form
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormCache::GetPasswordForm	get_password_form_by_field
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormCache::AddObserver	add_observer
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormCache::RemoveObserver	remove_observer
+components/password_manager/core/browser/password_form_cache.h	32	PasswordFormCache::GetFormManagers	get_form_managers
+components/password_manager/core/browser/password_form_cache.cc	5	(file)	constructor and destructor are defaults; no other code
+components/password_manager/core/browser/password_manager_constants.h	23	(file)	constants
+components/password_manager/core/browser/password_manager_constants.cc	20	(file)	constants
+components/password_manager/core/browser/password_store/actionable_error.h	15	(file)	enum ActionableError
+components/password_manager/core/browser/password_store/interactions_stats.h	16	(file)	struct InteractionsStats
+components/password_manager/core/browser/password_store/password_store_backend_error.h	36	(file)	enum PasswordStoreBackendErrorType and struct PasswordStoreBackendError
+components/password_manager/core/browser/password_store/password_store_backend_error.cc	14	(file)	copy and move are derived; no other code
+components/password_manager/core/browser/password_store/password_store_backend_error.cc	14	PasswordStoreBackendError::PasswordStoreBackendError	PasswordStoreBackendError::new
+components/password_manager/core/browser/password_string.h	83	(file)	struct PasswordString; the operators are in password_string.cc
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentHash::operator()	TransparentHash::hash_password
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentHash::operator()	TransparentHash::hash_slice
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentEqual::operator()	TransparentEqual::eq_passwords
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentEqual::operator()	TransparentEqual::eq_password_and_slice
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentEqual::operator()	TransparentEqual::eq_slice_and_password
+components/password_manager/core/browser/password_string.h	83	PasswordString::TransparentEqual::operator()	TransparentEqual::eq_slices
+components/password_manager/core/browser/password_string.h	83	PasswordString::AbslHashValue	Hash::hash
+components/password_manager/core/browser/password_string.cc	100	(file)	functions of the rows below; no other code
+components/password_manager/core/browser/password_string.cc	100	UseProcessBoundBacking	use_process_bound_backing
+components/password_manager/core/browser/password_string.cc	100	PasswordString::PasswordString	Default::default
+components/password_manager/core/browser/password_string.cc	100	PasswordString::PasswordString	PasswordString::with_features
+components/password_manager/core/browser/password_string.cc	100	PasswordString::PasswordString	builtin move
+components/password_manager/core/browser/password_string.cc	100	PasswordString::operator=	builtin move assignment
+components/password_manager/core/browser/password_string.cc	100	PasswordString::secure_value	PasswordString::secure_value
+components/password_manager/core/browser/password_string.cc	100	PasswordString::value	PasswordString::value
+components/password_manager/core/browser/password_string.cc	100	PasswordString::empty	PasswordString::empty
+components/password_manager/core/browser/password_string.cc	100	PasswordString::size	PasswordString::size
+components/password_manager/core/browser/password_string.cc	100	PasswordString::clear	PasswordString::clear
+components/password_manager/core/browser/password_string.cc	100	operator==	PartialEq::eq
+components/password_manager/core/browser/password_string.cc	100	operator==	PartialEq::eq
+components/password_manager/core/browser/password_string.cc	100	operator==	PartialEq::eq
+components/password_manager/core/browser/password_string.cc	100	operator==	PartialEq::eq
+components/password_manager/core/common/password_manager_constants.h	50	(file)	constants
+components/password_manager/core/common/password_manager_features.h	13	(file)	constants and features
+components/password_manager/core/common/password_manager_features.cc	19	(file)	features and constants
+components/password_manager/core/common/password_manager_pref_names.h	163	(file)	constants (Linux and ChromeOS names)

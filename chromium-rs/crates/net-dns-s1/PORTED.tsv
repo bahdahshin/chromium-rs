@@ -1,0 +1,147 @@
+# C++ file	lines	function	in Rust
+net/dns/host_resolver.h	294	(file)	Host ResolveHostRequest ServiceEndpointRequest ServiceEndpointRequestDelegate ProbeRequest MdnsListener MdnsListenerDelegate HttpsSvcbOptions ManagerOptions HostResolverFactory ResolveHostParameters CacheUsage HasConnectionEndpointMetadata HostResolver
+net/dns/host_resolver.h	294	HostResolver::Host::operator==	builtin derive PartialEq
+net/dns/host_resolver.h	294	HostResolver::Host::operator<	builtin derive PartialOrd
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::Start	ResolveHostRequest::start
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetAddressResults	ResolveHostRequest::get_address_results
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetEndpointResults	ResolveHostRequest::get_endpoint_results
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetTextResults	ResolveHostRequest::get_text_results
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetHostnameResults	ResolveHostRequest::get_hostname_results
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetDnsAliasResults	ResolveHostRequest::get_dns_alias_results
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetResolveErrorInfo	ResolveHostRequest::get_resolve_error_info
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetStaleInfo	ResolveHostRequest::get_stale_info
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::ChangeRequestPriority	ResolveHostRequest::change_request_priority
+net/dns/host_resolver.h	294	HostResolver::ResolveHostRequest::GetResolutionDetails	ResolveHostRequest::get_resolution_details
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::Delegate::OnServiceEndpointsUpdated	ServiceEndpointRequestDelegate::on_service_endpoints_updated
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::Delegate::OnServiceEndpointRequestFinished	ServiceEndpointRequestDelegate::on_service_endpoint_request_finished
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::Start	ServiceEndpointRequest::start
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::GetEndpointResults	ServiceEndpointRequest::get_endpoint_results
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::GetDnsAliasResults	ServiceEndpointRequest::get_dns_alias_results
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::EndpointsCryptoReady	ServiceEndpointRequest::endpoints_crypto_ready
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::GetResolveErrorInfo	ServiceEndpointRequest::get_resolve_error_info
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::GetStaleInfo	ServiceEndpointRequest::get_stale_info
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::IsStaleWhileRefreshing	ServiceEndpointRequest::is_stale_while_refreshing
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::ChangeRequestPriority	ServiceEndpointRequest::change_request_priority
+net/dns/host_resolver.h	294	HostResolver::ServiceEndpointRequest::GetResolutionDetails	ServiceEndpointRequest::get_resolution_details
+net/dns/host_resolver.h	294	HostResolver::ProbeRequest::Start	ProbeRequest::start
+net/dns/host_resolver.h	294	HostResolver::MdnsListener::Delegate::OnAddressResult	MdnsListenerDelegate::on_address_result
+net/dns/host_resolver.h	294	HostResolver::MdnsListener::Delegate::OnTextResult	MdnsListenerDelegate::on_text_result
+net/dns/host_resolver.h	294	HostResolver::MdnsListener::Delegate::OnHostnameResult	MdnsListenerDelegate::on_hostname_result
+net/dns/host_resolver.h	294	HostResolver::MdnsListener::Delegate::OnUnhandledResult	MdnsListenerDelegate::on_unhandled_result
+net/dns/host_resolver.h	294	HostResolver::MdnsListener::Start	MdnsListener::start
+net/dns/host_resolver.h	294	HostResolver::OnShutdown	HostResolver::on_shutdown
+net/dns/host_resolver.h	294	HostResolver::CreateRequest	HostResolver::create_request
+net/dns/host_resolver.h	294	HostResolver::CreateRequest	HostResolver::create_request_for_host_port
+net/dns/host_resolver.h	294	HostResolver::CreateServiceEndpointRequest	HostResolver::create_service_endpoint_request
+net/dns/host_resolver.h	294	HostResolver::IsHappyEyeballsV3Enabled	HostResolver::is_happy_eyeballs_v3_enabled
+net/dns/host_resolver.h	294	HostResolver::AllAlternativeEndpointsHaveEch	all_alternative_endpoints_have_ech
+net/dns/host_resolver.cc	512	(file)	HostResolver FailingRequestImpl FailingServiceEndpointRequestImpl FailingMdnsListenerImpl HttpsSvcbOptions Host ManagerOptions
+net/dns/host_resolver.cc	512	FailingRequestImpl::FailingRequestImpl	builtin struct literal FailingRequestImpl
+net/dns/host_resolver.cc	512	FailingRequestImpl::Start	FailingRequestImpl::start
+net/dns/host_resolver.cc	512	FailingRequestImpl::Start	FailingRequestImpl::start
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetAddressResults	FailingRequestImpl::get_address_results
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetEndpointResults	FailingRequestImpl::get_endpoint_results
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetTextResults	FailingRequestImpl::get_text_results
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetHostnameResults	FailingRequestImpl::get_hostname_results
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetDnsAliasResults	FailingRequestImpl::get_dns_alias_results
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetResolveErrorInfo	FailingRequestImpl::get_resolve_error_info
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetStaleInfo	FailingRequestImpl::get_stale_info
+net/dns/host_resolver.cc	512	FailingRequestImpl::GetResolutionDetails	FailingRequestImpl::get_resolution_details
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::FailingServiceEndpointRequestImpl	builtin struct literal FailingServiceEndpointRequestImpl
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::Start	FailingServiceEndpointRequestImpl::start
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::GetEndpointResults	FailingServiceEndpointRequestImpl::get_endpoint_results
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::GetDnsAliasResults	FailingServiceEndpointRequestImpl::get_dns_alias_results
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::EndpointsCryptoReady	FailingServiceEndpointRequestImpl::endpoints_crypto_ready
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::GetResolveErrorInfo	FailingServiceEndpointRequestImpl::get_resolve_error_info
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::GetStaleInfo	FailingServiceEndpointRequestImpl::get_stale_info
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::IsStaleWhileRefreshing	FailingServiceEndpointRequestImpl::is_stale_while_refreshing
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::GetResolutionDetails	FailingServiceEndpointRequestImpl::get_resolution_details
+net/dns/host_resolver.cc	512	FailingServiceEndpointRequestImpl::ChangeRequestPriority	FailingServiceEndpointRequestImpl::change_request_priority
+net/dns/host_resolver.cc	512	FailingMdnsListenerImpl::FailingMdnsListenerImpl	builtin struct literal FailingMdnsListenerImpl
+net/dns/host_resolver.cc	512	FailingMdnsListenerImpl::Start	FailingMdnsListenerImpl::start
+net/dns/host_resolver.cc	512	GetTimeDeltaFromDictString	get_time_delta_from_dict_string
+net/dns/host_resolver.cc	512	HostResolver::Host::Host	builtin enum variants Host::SchemeHostPort and Host::HostPortPair
+net/dns/host_resolver.cc	512	HostResolver::Host::HasScheme	Host::has_scheme
+net/dns/host_resolver.cc	512	HostResolver::Host::GetScheme	Host::get_scheme
+net/dns/host_resolver.cc	512	HostResolver::Host::GetHostname	Host::get_hostname
+net/dns/host_resolver.cc	512	HostResolver::Host::GetHostnameWithoutBrackets	Host::get_hostname_without_brackets
+net/dns/host_resolver.cc	512	HostResolver::Host::GetPort	Host::get_port
+net/dns/host_resolver.cc	512	HostResolver::Host::ToString	Host::fmt (Display, so to_string)
+net/dns/host_resolver.cc	512	HostResolver::Host::AsSchemeHostPort	Host::as_scheme_host_port
+net/dns/host_resolver.cc	512	HostResolver::Host::AsHostPortPair	Host::as_host_port_pair
+net/dns/host_resolver.cc	512	HostResolver::HttpsSvcbOptions::FromDict	HttpsSvcbOptions::from_dict
+net/dns/host_resolver.cc	512	HostResolver::HttpsSvcbOptions::FromFeatures	HttpsSvcbOptions::from_features
+net/dns/host_resolver.cc	512	HostResolver::Factory::CreateResolver	HostResolverFactory::create_resolver
+net/dns/host_resolver.cc	512	HostResolver::Factory::CreateStandaloneResolver	HostResolverFactory::create_standalone_resolver
+net/dns/host_resolver.cc	512	HostResolver::ServiceEndpointRequest::DebugString	ServiceEndpointRequest::debug_string
+net/dns/host_resolver.cc	512	HostResolver::CreateDohProbeRequest	HostResolver::create_doh_probe_request
+net/dns/host_resolver.cc	512	HostResolver::CreateMdnsListener	HostResolver::create_mdns_listener
+net/dns/host_resolver.cc	512	HostResolver::GetHostCache	HostResolver::get_host_cache
+net/dns/host_resolver.cc	512	HostResolver::GetDnsConfigAsValue	HostResolver::get_dns_config_as_value
+net/dns/host_resolver.cc	512	HostResolver::SetRequestContext	HostResolver::set_request_context
+net/dns/host_resolver.cc	512	HostResolver::GetManagerForTesting	HostResolver::get_manager_for_testing
+net/dns/host_resolver.cc	512	HostResolver::GetContextForTesting	HostResolver::get_context_for_testing
+net/dns/host_resolver.cc	512	HostResolver::GetTargetNetworkForTesting	HostResolver::get_target_network_for_testing
+net/dns/host_resolver.cc	512	HostResolver::CreateResolver	create_resolver
+net/dns/host_resolver.cc	512	HostResolver::CreateStandaloneResolver	create_standalone_resolver
+net/dns/host_resolver.cc	512	HostResolver::CreateStandaloneContextResolver	create_standalone_context_resolver
+net/dns/host_resolver.cc	512	HostResolver::CreateStandaloneNetworkBoundResolver	create_standalone_network_bound_resolver
+net/dns/host_resolver.cc	512	HostResolver::DnsQueryTypeSetToAddressFamily	dns_query_type_set_to_address_family
+net/dns/host_resolver.cc	512	HostResolver::ParametersToHostResolverFlags	parameters_to_host_resolver_flags
+net/dns/host_resolver.cc	512	HostResolver::SquashErrorCode	squash_error_code
+net/dns/host_resolver.cc	512	HostResolver::EndpointResultToAddressList	endpoint_result_to_address_list
+net/dns/host_resolver.cc	512	HostResolver::MayUseNAT64ForIPv4Literal	may_use_nat64_for_ipv4_literal
+net/dns/host_resolver.cc	512	HostResolver::GetTaskRunner	get_task_runner
+net/dns/host_resolver.cc	512	HostResolver::CreateFailingRequest	create_failing_request
+net/dns/host_resolver.cc	512	HostResolver::CreateFailingProbeRequest	create_failing_probe_request
+net/dns/host_resolver.cc	512	HostResolver::CreateFailingServiceEndpointRequest	create_failing_service_endpoint_request
+net/dns/host_resolver.cc	512	HostResolver::CreateFailingMdnsListener	create_failing_mdns_listener
+net/dns/public/resolve_error_info.h	20	(file)	ResolveErrorInfo
+net/dns/public/resolve_error_info.cc	16	(file)	ResolveErrorInfo
+net/dns/public/resolve_error_info.cc	16	ResolveErrorInfo::ResolveErrorInfo	ResolveErrorInfo::new (builtin Default, Clone and PartialEq)
+net/dns/dns_platform_attempt_factory.h	21	(file)	DnsPlatformAttemptFactory
+net/dns/dns_platform_attempt_factory.h	21	DnsPlatformAttemptFactory::CreateDnsPlatformAttempt	DnsPlatformAttemptFactory::create_dns_platform_attempt
+net/base/net_info_source_list.h	19	(file)	NET_INFO_PROXY_SETTINGS NET_INFO_FIELD_TRIALS (all constants)
+net/dns/dns_alias_utility.h	14	(file)	empty_dns_aliases fix_up_dns_aliases
+net/dns/dns_alias_utility.cc	53	(file)	empty_dns_aliases fix_up_dns_aliases
+net/dns/dns_alias_utility.cc	53	FixUpDnsAliasesImpl	fix_up_dns_aliases
+net/dns/dns_alias_utility.cc	53	EmptyDnsAliases	empty_dns_aliases
+net/dns/dns_alias_utility.cc	53	FixUpDnsAliases	fix_up_dns_aliases
+net/dns/dns_alias_utility.cc	53	FixUpDnsAliases	fix_up_dns_aliases
+net/dns/public/dns_config_overrides.h	43	(file)	DnsConfigOverrides DnsConfig
+net/dns/public/dns_config_overrides.cc	85	(file)	DnsConfigOverrides DnsConfig
+net/dns/public/dns_config_overrides.cc	85	DnsConfigOverrides::CreateOverridingEverythingWithDefaults	DnsConfigOverrides::create_overriding_everything_with_defaults
+net/dns/public/dns_config_overrides.cc	85	DnsConfigOverrides::OverridesEverything	DnsConfigOverrides::overrides_everything
+net/dns/public/dns_config_overrides.cc	85	DnsConfigOverrides::ApplyOverrides	DnsConfigOverrides::apply_overrides
+net/dns/public/dns_query_type.h	32	(file)	DnsQueryType DnsQueryTypeSet DNS_QUERY_TYPES DNS_QUERY_TYPE_MAX
+net/dns/public/dns_query_type.cc	15	(file)	DnsQueryType DnsQueryTypeSet DNS_QUERY_TYPES DNS_QUERY_TYPE_MAX
+net/dns/public/dns_query_type.cc	15	IsAddressType	is_address_type
+net/dns/public/dns_query_type.cc	15	HasAddressType	has_address_type
+net/dns/public/host_resolver_results.h	43	(file)	HostResolverEndpointResult ServiceEndpoint
+net/dns/public/host_resolver_results.cc	43	(file)	HostResolverEndpointResult ServiceEndpoint
+net/dns/public/host_resolver_results.cc	43	ServiceEndpoint::ServiceEndpoint	ServiceEndpoint::new (builtin Default, Clone)
+net/dns/public/host_resolver_results.cc	43	ServiceEndpoint::ToValue	ServiceEndpoint::to_value
+net/dns/public/host_resolver_source.h	27	(file)	HostResolverSource HOST_RESOLVER_SOURCES
+net/dns/public/host_resolver_source.cc	17	(file)	HostResolverSource HOST_RESOLVER_SOURCES
+net/dns/public/host_resolver_source.cc	17	ToValue	to_value
+net/dns/public/host_resolver_source.cc	17	HostResolverSourceFromValue	host_resolver_source_from_value
+net/dns/public/insecure_dns_mode.h	11	(file)	InsecureDnsMode
+net/dns/public/mdns_listener_update_type.h	10	(file)	MdnsListenerUpdateType
+net/dns/mapped_host_resolver.h	63	(file)	MappedHostResolver HostMappingRules RewriteResult
+net/dns/mapped_host_resolver.h	63	MappedHostResolver::AddRuleFromString	MappedHostResolver::add_rule_from_string
+net/dns/mapped_host_resolver.h	63	MappedHostResolver::SetRulesFromString	MappedHostResolver::set_rules_from_string
+net/dns/mapped_host_resolver.cc	131	(file)	MappedHostResolver HostMappingRules RewriteResult
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::MappedHostResolver	MappedHostResolver::new
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::OnShutdown	HostResolver::on_shutdown
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::CreateRequest	HostResolver::create_request
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::CreateRequest	HostResolver::create_request_for_host_port
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::CreateServiceEndpointRequest	HostResolver::create_service_endpoint_request
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::CreateDohProbeRequest	HostResolver::create_doh_probe_request
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::CreateMdnsListener	HostResolver::create_mdns_listener
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::GetHostCache	HostResolver::get_host_cache
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::GetDnsConfigAsValue	HostResolver::get_dns_config_as_value
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::SetRequestContext	HostResolver::set_request_context
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::IsHappyEyeballsV3Enabled	HostResolver::is_happy_eyeballs_v3_enabled
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::GetManagerForTesting	HostResolver::get_manager_for_testing
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::GetContextForTesting	HostResolver::get_context_for_testing
+net/dns/mapped_host_resolver.cc	131	MappedHostResolver::GetTargetNetworkForTesting	HostResolver::get_target_network_for_testing

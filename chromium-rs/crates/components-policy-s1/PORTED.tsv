@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+components/policy/core/browser/configuration_policy_handler_parameters.h	10	(file)	configuration_policy_handler_parameters.rs: PolicyHandlerParameters
+components/policy/core/browser/developer_tools_availability.h	11	(file)	developer_tools_availability.rs: DeveloperToolsAvailability
+components/policy/core/browser/signin/profile_separation_policies.h	52	(file)	profile_separation_policies.rs: the enums and ProfileSeparationPolicies
+components/policy/core/browser/signin/profile_separation_policies.h	52	ProfileSeparationPolicies::managed_accounts_signin_restrictions	managed_accounts_signin_restrictions
+components/policy/core/browser/signin/profile_separation_policies.h	52	ProfileSeparationPolicies::profile_separation_settings	profile_separation_settings
+components/policy/core/browser/signin/profile_separation_policies.h	52	ProfileSeparationPolicies::profile_separation_data_migration_settings	profile_separation_data_migration_settings
+components/policy/core/browser/signin/profile_separation_policies.cc	38	(file)	profile_separation_policies.rs: the constructors and checks
+components/policy/core/browser/signin/profile_separation_policies.cc	38	ProfileSeparationPolicies::ProfileSeparationPolicies	ProfileSeparationPolicies::new
+components/policy/core/browser/signin/profile_separation_policies.cc	38	ProfileSeparationPolicies::ProfileSeparationPolicies	ProfileSeparationPolicies::from_managed_accounts_signin_restrictions
+components/policy/core/browser/signin/profile_separation_policies.cc	38	ProfileSeparationPolicies::ProfileSeparationPolicies	ProfileSeparationPolicies::from_all
+components/policy/core/browser/signin/profile_separation_policies.cc	38	ProfileSeparationPolicies::Empty	ProfileSeparationPolicies::empty
+components/policy/core/browser/signin/profile_separation_policies.cc	38	ProfileSeparationPolicies::Valid	ProfileSeparationPolicies::valid
+components/policy/core/browser/url_list/url_list_policy_pref_names.h	11	(file)	url_list_policy_pref_names.rs: the pref names
+components/policy/core/browser/webui/policy_webui_constants.h	10	(file)	policy_webui_constants.rs: the keys
+components/policy/core/browser/webui/policy_webui_constants.cc	7	(file)	policy_webui_constants.rs: the keys
+components/policy/core/browser/webui/statistics_collector.h	11	(file)	statistics_collector.rs
+components/policy/core/browser/webui/statistics_collector.cc	29	(file)	statistics_collector.rs: the histogram names
+components/policy/core/browser/webui/statistics_collector.cc	29	RecordPolicyUIButtonUsage	record_policy_ui_button_usage
+components/policy/core/common/cloud/chrome_browser_cloud_management_metrics.h	11	(file)	chrome_browser_cloud_management_metrics.rs: the enum
+components/policy/core/common/cloud/client_data_delegate.h	19	(file)	client_data_delegate.rs: ClientDataDelegate trait
+components/policy/core/common/cloud/client_data_delegate.h	19	ClientDataDelegate::FillRegisterBrowserRequest	fill_register_browser_request
+components/policy/core/common/cloud/cloud_policy_client_proto_types.h	20	(file)	cloud_policy_client_proto_types.rs: ExtensionInstallDecision
+components/policy/core/common/cloud/cloud_policy_client_proto_types.cc	15	(file)	cloud_policy_client_proto_types.rs: constructor
+components/policy/core/common/cloud/cloud_policy_client_proto_types.cc	15	ExtensionInstallDecision::ExtensionInstallDecision	ExtensionInstallDecision::new
+components/policy/core/common/policy_switches.h	28	(file)	policy_switches.rs: the switch names and checks
+components/policy/core/common/policy_switches.cc	39	(file)	policy_switches.rs: the checks, with the build flag as a constant
+components/policy/core/common/policy_switches.cc	39	IsFakeDmserverEnabled	is_fake_dmserver_enabled
+components/policy/core/common/policy_switches.cc	39	FakeDmserverAlwaysEnrolls	fake_dmserver_always_enrolls
+components/policy/core/common/policy_switches.cc	39	IsFakeDmserverEnabled	is_fake_dmserver_enabled
+components/policy/core/common/policy_switches.cc	39	FakeDmserverAlwaysEnrolls	fake_dmserver_always_enrolls
+components/policy/core/common/cloud/cloud_policy_constants.h	163	(file)	cloud_policy_constants.rs: the constants and enums
+components/policy/core/common/cloud/cloud_policy_constants.cc	161	(file)	cloud_policy_constants.rs: the constants and functions
+components/policy/core/common/cloud/cloud_policy_constants.cc	161	GetChromeUserPolicyType	get_chrome_user_policy_type
+components/policy/core/common/cloud/cloud_policy_constants.cc	161	GetPolicyVerificationKey	get_policy_verification_key
+components/policy/core/common/cloud/cloud_policy_client_types.h	43	(file)	cloud_policy_client_types.rs: PolicyTypeToFetch and ExtensionsProvider
+components/policy/core/common/cloud/cloud_policy_client_types.h	43	PolicyTypeToFetch::ExtensionsProvider::GetExtensions	get_extensions
+components/policy/core/common/cloud/cloud_policy_client_types.h	43	PolicyTypeToFetch::policy_type	policy_type
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	(file)	cloud_policy_client_types.rs: the implementations
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	IsExtensionInstallPolicyType	is_extension_install_policy_type
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	ExtensionIdAndVersion::operator<	builtin PartialOrd and Ord, derived in field order
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	ExtensionIdAndVersion::ToString	ExtensionIdAndVersion::fmt (Display; to_string comes from it)
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	PolicyTypeToFetch::PolicyTypeToFetch	PolicyTypeToFetch::new
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	PolicyTypeToFetch::PolicyTypeToFetch	PolicyTypeToFetch::with_extensions_provider
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	PolicyTypeToFetch::settings_entity_id	settings_entity_id
+components/policy/core/common/cloud/cloud_policy_client_types.cc	56	PolicyTypeToFetch::extension_ids_and_version	extension_ids_and_version
+components/policy/core/common/cloud/cloud_policy_refresh_scheduler_observer.h	15	(file)	cloud_policy_refresh_scheduler_observer.rs: trait
+components/policy/core/common/cloud/cloud_policy_refresh_scheduler_observer.h	15	CloudPolicyRefreshSchedulerObserver::OnFetchAttempt	on_fetch_attempt
+components/policy/core/common/cloud/cloud_policy_refresh_scheduler_observer.h	15	CloudPolicyRefreshSchedulerObserver::OnRefreshSchedulerDestruction	on_refresh_scheduler_destruction
+components/policy/core/common/policy_namespace.h	37	(file)	policy_namespace.rs: PolicyNamespace and PolicyDomain
+components/policy/core/common/policy_namespace.h	37	PolicyNamespaceHash::operator()	PolicyNamespaceHash::hash
+components/policy/core/common/policy_namespace.cc	13	(file)	policy_namespace.rs: the constructor
+components/policy/core/common/policy_namespace.cc	13	PolicyNamespace::PolicyNamespace	PolicyNamespace::new
+components/policy/core/common/values_util.h	16	(file)	values_util.rs: ComponentPolicyMap
+components/policy/core/common/values_util.cc	59	(file)	values_util.rs: the helpers and hash
+components/policy/core/common/values_util.cc	59	ValueToStringSet	value_to_string_set
+components/policy/core/common/values_util.cc	59	CopyComponentPolicyMap	copy_component_policy_map
+components/policy/core/common/values_util.cc	59	PolicyValueHash	policy_value_hash
+components/policy/core/common/cloud/component_cloud_policy_service_observer.h	17	(file)	component_cloud_policy_service_observer.rs: trait
+components/policy/core/common/cloud/component_cloud_policy_service_observer.h	17	ComponentCloudPolicyServiceObserver::OnComponentPolicyUpdated	on_component_policy_updated
+components/policy/core/common/cloud/component_cloud_policy_service_observer.h	17	ComponentCloudPolicyServiceObserver::OnComponentPolicyServiceDestruction	on_component_policy_service_destruction
+components/policy/core/common/cloud/dm_auth.h	64	(file)	dm_auth.rs: DMAuth and DMAuthTokenType
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::empty	empty
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::dm_token	dm_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::has_dm_token	has_dm_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::enrollment_token	enrollment_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::has_enrollment_token	has_enrollment_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::oauth_token	oauth_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::has_oauth_token	has_oauth_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::oidc_id_token	oidc_id_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::has_oidc_id_token	has_oidc_id_token
+components/policy/core/common/cloud/dm_auth.h	64	DMAuth::token_type	token_type
+components/policy/core/common/cloud/dm_auth.cc	28	(file)	dm_auth.rs: the constructors and getters
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::FromDMToken	from_dm_token
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::FromOAuthToken	from_oauth_token
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::FromEnrollmentToken	from_enrollment_token
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::FromOidcResponse	from_oidc_response
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::NoAuth	no_auth
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::DMAuth	new
+components/policy/core/common/cloud/dm_auth.cc	28	DMAuth::Clone	clone_auth
+components/policy/core/common/cloud/dm_token.h	28	(file)	dm_token.rs: DMToken
+components/policy/core/common/cloud/dm_token.cc	28	(file)	dm_token.rs: the constructors and getters
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::CreateValidToken	create_valid_token
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::CreateInvalidToken	create_invalid_token
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::CreateEmptyToken	create_empty_token
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::DMToken	new
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::value	value
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::is_valid	is_valid
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::is_invalid	is_invalid
+components/policy/core/common/cloud/dm_token.cc	28	DMToken::is_empty	is_empty
+components/policy/core/common/cloud/enterprise_metrics.h	212	(file)	enterprise_metrics.rs: the enums and histogram names
+components/policy/core/common/cloud/network_name_cache.h	78	(file)	network_name_cache.rs: NetworkNameCache and BackgroundSequence
+components/policy/core/common/cloud/network_name_cache.cc	195	(file)	network_name_cache.rs: the implementation
+components/policy/core/common/cloud/network_name_cache.cc	195	QueryNetworkName	query_network_name
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::CreateForTesting	create_for_testing
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::NetworkNameCache	new_with_wifi_ssid
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::NetworkNameCache	new
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::~NetworkNameCache	builtin Drop (removes the observer, cancels the queries and timer)
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::GetNetworkName	get_network_name
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::WaitForRefresh	wait_for_refresh
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::SetProviderForTesting	set_provider_for_testing
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::OnNetworkChanged	on_network_changed
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::Refresh	refresh
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::OnRefreshed	on_refreshed
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::OnRefreshTimeout	on_refresh_timeout
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::UpdateTimeoutTimer	update_timeout_timer
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::StopTimeoutTimer	stop_timeout_timer
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::RunWaiters	run_waiters
+components/policy/core/common/cloud/network_name_cache.cc	195	NetworkNameCache::Waiter::Waiter	new
+components/policy/core/common/cloud/policy_invalidation_scope.h	11	(file)	policy_invalidation_scope.rs: the enum
+components/policy/core/common/cloud/policy_value_validator.h	29	(file)	policy_value_validator.rs: trait and issue types
+components/policy/core/common/cloud/policy_value_validator.h	29	PolicyValueValidator::ValidateValues	validate_values
+components/policy/core/common/cloud/signing_service.h	17	(file)	signing_service.rs: trait
+components/policy/core/common/cloud/signing_service.h	17	SigningService::SignData	sign_data
+components/policy/core/common/json_schema_constants.h	26	(file)	json_schema_constants.rs: the constants
+components/policy/core/common/json_schema_constants.cc	24	(file)	json_schema_constants.rs: the constants
+components/policy/core/common/policy_paths.h	9	(file)	policy_paths.rs: POLICY_PATH
+components/policy/core/common/policy_paths.cc	14	(file)	policy_paths.rs: POLICY_PATH, policy_path(Branding) with the three values
+components/policy/core/common/proxy_settings_constants.h	6	(file)	proxy_settings_constants.rs: PROXY_PAC_MANDATORY
+components/policy/core/common/proxy_settings_constants.cc	4	(file)	proxy_settings_constants.rs: PROXY_PAC_MANDATORY
+components/policy/core/common/remote_commands/remote_commands_factory.h	18	(file)	remote_commands_factory.rs: trait
+components/policy/core/common/remote_commands/remote_commands_factory.h	18	RemoteCommandsFactory::BuildJobForType	build_job_for_type
+components/policy/core/common/remote_commands/remote_commands_factory.cc	4	(file)	remote_commands_factory.rs: the destructor is the trait's
+components/policy/core/common/remote_commands/remote_commands_fetch_reason.h	13	(file)	remote_commands_fetch_reason.rs: the enum

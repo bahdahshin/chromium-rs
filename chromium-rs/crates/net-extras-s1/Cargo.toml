@@ -1,0 +1,25 @@
+[package]
+name = "net-extras-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/extras/sqlite"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-log-s1 = { path = "../net-log-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-s1 = { path = "../url-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+third-party-api = { path = "../third-party-api" }
