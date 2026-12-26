@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the trace exporter's background
-//! sequence is missing, not every file was compared with the C++, and three
-//! C++ tests are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -46,9 +45,11 @@
 //! - `services/metrics/public/cpp/metrics_export.h`: the `METRICS_EXPORT`
 //!   macro only sets symbol visibility, which Rust does not need.
 //! - `TraceJsonExporterService::Worker::CreateTaskRunner`: it makes a
-//!   background sequence. This port runs the export on the calling thread,
-//!   because the data pipes of `chromium-mojom` are single-threaded and cannot
-//!   move to another thread. The done callback is still posted, as in C++.
+//!   background sequence. This port cannot make one, and it is not a choice.
+//!   The data pipes of `chromium-mojom` are built on `Rc` and are not `Send`,
+//!   so the worker cannot move to another thread, and `chromium-base` has no
+//!   thread-pool sequence. The export runs on the calling thread. The done
+//!   callback is still posted, as in C++.
 //! - The trace processor (Perfetto's `TraceProcessorStorage` and its JSON
 //!   export) is not ported. [`trace_json_exporter_service::TraceProcessor`] is
 //!   the trait that the caller supplies.
@@ -67,24 +68,27 @@
 //!     error needs the real JPEG encoder and decoder of Skia, which the test
 //!     compares pixel by pixel, so that part is not ported.
 //!   - `DestroyedDuringGetPixels` is not ported. It destroys the processor from
-//!     inside its pixel callback, and the callback still runs. This port borrows
-//!     the processor for the whole call and always runs the callback (see
-//!     "Differences" below), so the test describes behaviour this port does not
-//!     have.
+//!     inside its pixel callback, and expects the callback and the disconnect
+//!     not to happen. Safe Rust does not allow a value to be dropped while one
+//!     of its `&self` methods is running on it, and the pipe holds the processor
+//!     through an `Rc` for the whole call. So the processor stays alive during
+//!     `get_jpg_image_data`, and the callback runs (see "Differences" below).
 //! - `services/tracing/trace_json_exporter_service_unittest.cc`:
 //!   - `ExportHandlesJsonConsumerDisconnect` is ported as
 //!     `export_handles_json_consumer_disconnect`, through the service, with the
 //!     fake processor's input format in place of protos.
-//!   - `ExportValidTraceToJson` and `ExportWithAgentLabelFilter` feed Perfetto
-//!     protobuf traces to Perfetto's trace processor, which the crate takes as
-//!     the trait `TraceProcessor`. Their expected JSON is Perfetto's output.
-//!     The crate's own part of each, the export through the pipes and the label
-//!     filter, is tested with the fake processor in
-//!     `export_writes_the_json_and_reports_success` and
-//!     `agent_label_filter_keeps_only_matching_agents`.
-//!   - `ExportMalformedTraceDoesNotCrash` feeds 128 bytes of 0xff to Perfetto's
-//!     parser, and its expected result is Perfetto's decision about those bytes.
-//!     The crate's failure path is tested by `malformed_trace_fails_without_export`.
+//!   - `ExportValidTraceToJson` is ported as `export_valid_trace_to_json`, with
+//!     the fake processor. The fake reads `label:value` lines, not protobufs,
+//!     and writes its own JSON. Perfetto's protobuf parsing and its JSON are not
+//!     checked.
+//!   - `ExportWithAgentLabelFilter` is ported as
+//!     `export_with_agent_label_filter`: the filter keeps the events of its label
+//!     and drops the others. Perfetto's output shape (no top-level
+//!     `traceEvents` wrapper) is not checked, since the fake always writes it.
+//!   - `ExportMalformedTraceDoesNotCrash` is ported as
+//!     `export_malformed_trace_does_not_crash`: the same 128 bytes of 0xff fail
+//!     to parse, and nothing is written. The fake decides which bytes fail, so
+//!     Perfetto's choice of bad input is not checked.
 //! - `services/metrics/public/cpp/metrics_utils_unittest.cc`: all tests are
 //!   ported in [`metrics_utils`].
 //!
@@ -109,9 +113,9 @@
 //!   is posted to the task queue given to `ImageProcessor::new`, so it runs
 //!   after `get_jpg_image_data` returns, as in C++.
 //! - The image processor always calls the callback. The C++ drops it, and does
-//!   not call it, when the processor is destroyed during `get_pixels`. In this
-//!   port the processor is borrowed during that call, so it cannot be destroyed
-//!   there. That is why `DestroyedDuringGetPixels` is not ported.
+//!   not call it, when the processor is destroyed during `get_pixels`. Here
+//!   the processor cannot be destroyed during that call, because Rust does not
+//!   allow it while a method is running. See `DestroyedDuringGetPixels` above.
 //! - `ImageProcessor::get_pending_remote` takes the task queue that the pipe
 //!   is made on, and an `Rc` of the processor, which the receiver set keeps.
 //! - The data source config reads its raw strings as plain strings. The C++

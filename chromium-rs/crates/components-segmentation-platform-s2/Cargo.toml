@@ -1,0 +1,25 @@
+[package]
+name = "components-segmentation-platform-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform, the embedder home modules, zucchini crc32 and components/history interfaces"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+sql-s1 = { path = "../sql-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }

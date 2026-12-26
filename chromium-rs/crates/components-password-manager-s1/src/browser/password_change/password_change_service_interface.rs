@@ -60,9 +60,13 @@ pub trait PasswordChangeServiceInterface {
 /// `KEEP_WHITESPACE` and `SPLIT_WANT_NONEMPTY`.
 ///
 /// The C++ function reads `base::CommandLine::ForCurrentProcess()`. Here the
-/// caller passes that command line.
+/// caller passes that command line. As in `GetSwitchValueASCII`, a value that
+/// is not ASCII gives no URLs.
 pub fn get_change_password_url_overrides(command_line: &CommandLine) -> Vec<GURL> {
     let urls = command_line.switch_value(PASSWORD_CHANGE_URL);
+    if !urls.is_ascii() {
+        return Vec::new();
+    }
     urls.split(',')
         .filter(|piece| !piece.is_empty())
         .map(gurl)
@@ -76,6 +80,13 @@ mod tests {
     #[test]
     fn no_switch_gives_no_urls() {
         let command_line = CommandLine::from_argv(["chrome"]);
+        assert!(get_change_password_url_overrides(&command_line).is_empty());
+    }
+
+    #[test]
+    fn non_ascii_value_gives_no_urls() {
+        let mut command_line = CommandLine::from_argv(["chrome"]);
+        command_line.append_switch(PASSWORD_CHANGE_URL, "https://a.com/,https://b\u{e9}.com/");
         assert!(get_change_password_url_overrides(&command_line).is_empty());
     }
 

@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because some interfaces were only
-//! compared by their signatures, and `webrtc_types` was not reviewed in depth.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -56,8 +56,10 @@
 //!   ported.
 //! - `remoting/host/remote_open_url/url_forwarder_configurator.h`:
 //!   `UrlForwarderConfigurator::Create` is declared here and defined for Linux
-//!   outside this slice. The C++ version in the `.cc` file is compiled for the
-//!   other systems only, and is marked as such.
+//!   outside this slice, so the Linux `Create` is not ported. The `.cc` file
+//!   has the other definition, which is compiled for every system except Linux
+//!   and Windows, ChromeOS included. It is ported as
+//!   `create_unsupported_platform`, and returns null as the C++ does.
 //! - `remoting/host/base/switches.{h,cc}`: the Windows and Apple names.
 //! - `remoting/host/desktop_environment.h`: the classes that no ported crate
 //!   has (`KeyboardLayoutMonitor`, `FileOperations`,
@@ -100,9 +102,13 @@
 //!   build flag is not checked.
 //! - `DesktopCaptureOptions` has only the fields this slice uses.
 //! - `DesktopEnvironmentOptions::capture_video_on_dedicated_thread` returns the
-//!   stored value, as the Linux branch does.
+//!   stored value, as the Linux branch does. The ChromeOS branch, which returns
+//!   false, is tested through a private helper.
 //! - Logging (`LOG`, `HOST_LOG`, `NOTIMPLEMENTED`) is left out.
 //! - `CreateCallback` gets `None` where the C++ passes a null `unique_ptr`.
+//! - `DesktopEnvironment` returns its capturers, cursor monitor and input
+//!   injector as associated types, not as trait objects, so an implementation
+//!   names one concrete type for each.
 
 pub mod action_executor;
 pub mod active_display_monitor;

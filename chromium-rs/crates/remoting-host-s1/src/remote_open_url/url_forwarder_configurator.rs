@@ -35,3 +35,23 @@ pub trait UrlForwarderConfigurator {
     /// change of the setup. It may run after this object is destroyed.
     fn set_up_url_forwarder(&mut self, callback: SetUpUrlForwarderCallback);
 }
+
+/// The branch of `UrlForwarderConfigurator::Create` for the systems that are
+/// neither Linux nor Windows, which includes ChromeOS. It returns null, as the
+/// C++ does. The Linux `Create` is defined in `url_forwarder_configurator_linux.cc`,
+/// which is not ported, so the Linux build does not call this.
+impl dyn UrlForwarderConfigurator {
+    pub fn create_unsupported_platform() -> Option<Box<dyn UrlForwarderConfigurator>> {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn create_on_unsupported_platform_gives_none() {
+        assert!(<dyn UrlForwarderConfigurator>::create_unsupported_platform().is_none());
+    }
+}

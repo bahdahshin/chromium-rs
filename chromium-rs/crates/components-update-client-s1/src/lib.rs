@@ -81,8 +81,8 @@
 //!   is per thread, not a global.
 //! - The file error mapping follows `base::File::OSErrorToFileError`, from the
 //!   errno of the I/O error. An error without an errno gives `FAILED`.
-//! - `ResumableFileWriter` uses `O_NOFOLLOW` only on Linux, where the value is
-//!   `0o400000`. Other systems open without it.
+//! - `ResumableFileWriter` uses `O_NOFOLLOW` only on Linux, where the value
+//!   depends on the processor architecture. Other systems open without it.
 //! - Callbacks are `Box<dyn FnOnce>` for `OnceCallback`, and `Rc<dyn Fn>` for
 //!   `RepeatingCallback`. A cancellation callback is run with no borrow held.
 

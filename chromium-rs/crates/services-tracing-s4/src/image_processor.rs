@@ -46,7 +46,8 @@ pub trait ImageBackend: SkiaCodecs {
 }
 
 /// `ImageAnnotation`'s `ScaleImage`. Returns `None` where the C++ would crash
-/// on an allocation failure.
+/// on an allocation failure, and where the backend's drawing fails. The caller
+/// then reports an empty encoding, as for a failed encode.
 fn scale_image<B: ImageBackend>(backend: &B, source: &SkBitmap, scale: f32) -> Option<SkBitmap> {
     // Set up another bitmap to hold the scaled image. The size is truncated to
     // an int, as in the C++.

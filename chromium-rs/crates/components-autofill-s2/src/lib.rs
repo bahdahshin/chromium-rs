@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of its larger files, among
-//! them `dense_set` and `data_model_util`, were not compared with the C++ line
-//! by line in the second review.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -46,6 +45,13 @@
 //!
 //! - `std::u16string` and `std::u16string_view` are `String` and `&str`. Positions
 //!   are byte offsets. Where the C++ counts UTF-16 units, the port counts them too.
+//! - The digit value of a character in `HasValidDigitLeadingBoundary` is known
+//!   only for the ASCII and fullwidth digits. Other Unicode digits have no value
+//!   here, so after one of them a month name is rejected, where the C++ accepts
+//!   a zero digit of the same kind.
+//! - `u_isdigit()` and `u_isalnum()` are approximated by `char::is_numeric()` and
+//!   `char::is_alphanumeric()`. These also accept numbers that are not decimal
+//!   digits, such as superscript two.
 //! - `DenseSet` stores its bits in `u64` words for every element type. The C++
 //!   word type is only reported by `storage_size_in_bytes`, which gives the C++
 //!   `sizeof`.

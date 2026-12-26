@@ -9,7 +9,8 @@ use std::hash::{Hash, Hasher};
 use crate::renderer_process_id::RendererProcessId;
 
 /// This is the magic legacy value for the browser process. It is kept for now
-/// during the transition, and to keep the hash values the same.
+/// during the transition: the browser process is written and hashed as this
+/// integer, as in C++. The hash values are not the same as C++ `std::hash`.
 const BROWSER_PROCESS_ID: i32 = 0;
 
 /// `network::OriginatingProcessId`: a process that a network context is owned

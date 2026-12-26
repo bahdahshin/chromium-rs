@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 56% of its lines count after two repairs, not 65%. Stage 3 goes on anyway, by decision. In [its first batch](#stage-3-batch-1) 51% of the lines count.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 58% of its lines count after its repairs, not 65%. Stage 3 goes on anyway, by decision. After [its second batch](#stage-3-batch-2), 77% of the lines of both batches count. But each slice takes more agents than planned, so 1,900 agents would reach about 7.8%.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -295,14 +295,14 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 36 slices: 26 new ones from all waves, and the 10 weakest of the pilot. `url-4` was replaced by `device-bluetooth-floss-2`, because later crates cover its files.
 
-| | At first | After repair 1 | After repair 2 | Share |
-|---|---:|---:|---:|---:|
-| Lines handled | 59,035 | 59,115 | 59,115 | 100% |
-| Fully ported | 40,474 | 40,293 | 40,293 | 68.2% |
-| Fully ported and accepted, which is what counts | 19,917 | 27,022 | 32,857 | 55.6% |
-| Not counted, only lack code for other systems | 1,288 | 1,266 | 1,266 | 2.1% |
+| | At first | After repair 1 | After repair 2 | After repair 3 | Share |
+|---|---:|---:|---:|---:|---:|
+| Lines handled | 59,035 | 59,115 | 59,115 | 59,115 | 100% |
+| Fully ported | 40,474 | 40,293 | 40,293 | 40,293 | 68.2% |
+| Fully ported and accepted, which is what counts | 19,917 | 27,022 | 32,857 | 34,165 | 57.8% |
+| Not counted, only lack code for other systems | 1,288 | 1,266 | 1,266 | 1,266 | 2.1% |
 
-**Stage 2 missed its condition of 65%.** 13 of 36 slices were accepted at first, 18 after 11 nearly finished slices were repaired, and 22 after the second repair, which ran with the first batch of stage 3. The amount of ported code is on target, but most of it was not accepted:
+**Stage 2 missed its condition of 65%.** 13 of 36 slices were accepted at first, 18 after 11 nearly finished slices were repaired, 22 after the second repair, which ran with the first batch of stage 3, and 23 after the third, which ran with the second batch. The amount of ported code is on target, but most of it was not accepted:
 
 - **C++ tests are missing.** In `crypto-s2`, for example, 36 of 62 are still not ported.
 - **Reviews were not finished.** Several reviewers did not compare every file, so they could not accept the slice.
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-**Forecast for all lines of the plan:** about 8.7% if later stages do as well as this one after its repairs, and 10.6% if all fully ported code were also accepted.
+The [current forecast](#stage-3-batch-2) is in the section on batch 2 of stage 3.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -320,7 +320,7 @@ A comparison by hand of code that reads network or stored data covered the Safe 
 |---|---:|---:|---|
 | `components-crash-s1` | 1,699 | 65% | Accepted |
 | `crypto-s1` | 1,688 | 93% | Accepted |
-| `crypto-s2` | 1,676 | 99% | Not accepted: 36 of its 62 C++ tests are not ported, and `keypair` was not compared with the C++ line by line |
+| `crypto-s2` | 1,676 | 99% | Not accepted: 36 of its 62 C++ tests are not ported |
 | `crypto-obsolete-s1` | 1,127 | 51% | Accepted |
 | `components-variations-s1` | 1,632 | 99% | Accepted |
 | `components-metrics-s1` | 1,695 | 19% | Not accepted: 12 of its 19 files are not ported |
@@ -343,7 +343,7 @@ A comparison by hand of code that reads network or stored data covered the Safe 
 | `media-gpu-s3` | 1,683 | 12% | Not accepted: the decoding of encrypted streams and nine C++ tests are missing |
 | `services-data-decoder-s1` | 1,479 | 100% | Accepted |
 | `services-tracing-s1` | 1,697 | 100% | Accepted |
-| `services-tracing-s4` | 1,488 | 88% | Not accepted: the trace exporter's background sequence is missing, not every file was compared with the C++, and three C++ tests are not ported |
+| `services-tracing-s4` | 1,488 | 88% | Accepted |
 | `device-bluetooth-1` | 1,997 | 3% | Not accepted: most of the adapter is not ported |
 | `sync-engine-loopback-server-1` | 1,927 | 100% | Accepted |
 | `services-network-17` | 1,516 | 13% | Not accepted: most of the WebTransport class is not ported |
@@ -359,18 +359,16 @@ A comparison by hand of code that reads network or stored data covered the Safe 
 
 28 new slices, and a second repair of six slices of stage 2. The repair of rejected slices and a second review are part of each batch now.
 
-| | Lines | Share |
-|---|---:|---:|
-| Handled | 44,143 | 100% |
-| Fully ported | 40,574 | 91.9% |
-| Fully ported and accepted, which is what counts | 22,684 | 51.4% |
-| Not counted, only lack code for other systems | 808 | 1.8% |
+| | At first | Share | After batch 2 | Share |
+|---|---:|---:|---:|---:|
+| Handled | 44,143 | 100% | 44,143 | 100% |
+| Fully ported | 40,574 | 91.9% | 40,954 | 92.8% |
+| Fully ported and accepted, which is what counts | 22,684 | 51.4% | 36,326 | 82.3% |
+| Not counted, only lack code for other systems | 808 | 1.8% | 507 | 1.1% |
 
-**The porting works now, the reviews do not keep up.** Almost all lines are fully ported, and few C++ tests are missing. But only 16 of 28 slices are accepted. For most of the others, the reviewer did not compare every file with the C++. Four slices that a reviewer accepted are not counted for the same reason: `components-history-s1`, `components-trusted-vault-s1`, `remoting-host-s1` and `services-webnn-s1`. From batch 2 on, each reviewer gets one slice instead of two, and the open slices of this batch are reviewed again.
+**At first, the reviews did not keep up.** Almost all lines were ported, but only 16 of 28 slices were accepted. For most of the others, the reviewer had not compared every file with the C++. The 12 open slices were repaired and reviewed again with batch 2, one reviewer for each. Now 25 of 28 are accepted.
 
 **Cost:** 73 agents and 16.2 million tokens, about 222,000 for each.
-
-**Forecast for all lines of the plan:** about 8.1% if everything that follows does as well as this batch.
 
 A script compared the names of all C++ tests with the Rust tests, for each slice. A comparison by hand of code that reads network, certificate or stored data covered the certificate and ASN.1 helpers, database identifiers, the crash stream reader, the disk cache keys, the host configuration, session options, port ranges, and the cipher and MAC functions of `crypto-s1`. It found and fixed three errors that the reviewers had missed:
 
@@ -385,19 +383,19 @@ The other readers of such data in this batch have not been compared by hand.
 | `chromeos-ash-s1` | 1,799 | 100% | Accepted |
 | `components-autofill-s1` | 1,795 | 100% | Accepted |
 | `components-autofill-s3` | 1,794 | 100% | Not accepted: eight C++ tests that need the autofill manager are not ported |
-| `components-autofill-s2` | 1,795 | 100% | Not accepted: most of its larger files, among them `dense_set` and `data_model_util`, were not compared with the C++ line by line in the second review |
+| `components-autofill-s2` | 1,795 | 100% | Accepted |
 | `components-autofill-s4` | 1,800 | 100% | Accepted |
 | `components-autofill-s5` | 1,228 | 100% | Accepted |
-| `components-signin-s1` | 1,714 | 96% | Not accepted: four C++ tests of the diagnostics provider are not ported, and some tests were not compared with the C++ |
-| `components-history-s1` | 1,649 | 100% | Not accepted: the second review did not compare every file with the C++ |
-| `components-optimization-guide-s1` | 1,508 | 100% | Not accepted: not every file was compared with the C++ line by line |
-| `components-password-manager-s1` | 992 | 100% | Not accepted: not every file was compared with the C++ line by line |
+| `components-signin-s1` | 1,714 | 96% | Not accepted: four C++ tests of the diagnostics provider are not ported |
+| `components-history-s1` | 1,649 | 100% | Accepted |
+| `components-optimization-guide-s1` | 1,508 | 100% | Accepted |
+| `components-password-manager-s1` | 992 | 100% | Accepted |
 | `components-signin-s2` | 1,655 | 100% | Accepted |
 | `components-signin-s3` | 1,796 | 100% | Accepted |
 | `components-sync-s1` | 1,799 | 100% | Accepted |
 | `components-sync-s2` | 1,332 | 100% | Accepted |
-| `components-trusted-vault-s1` | 1,100 | 94% | Not accepted: several interface headers were only compared by the names of their methods |
-| `device-bluetooth-s1` | 1,633 | 72% | Not accepted: two C++ tests of the BlueZ service records are not ported, and ten interface headers were not compared with the C++ |
+| `components-trusted-vault-s1` | 1,100 | 94% | Accepted |
+| `device-bluetooth-s1` | 1,633 | 72% | Not accepted: two C++ tests of the BlueZ service records and 22 of the GATT descriptors are not ported, and four headers for Windows were not compared with the C++ |
 | `device-fido-s1` | 1,025 | 80% | Accepted |
 | `gpu-command-buffer-s4` | 1,731 | 73% | Accepted |
 | `net-cert-s2` | 1,744 | 94% | Accepted |
@@ -405,11 +403,77 @@ The other readers of such data in this batch have not been compared by hand.
 | `net-disk-cache-s2` | 1,066 | 96% | Accepted |
 | `remoting-base-s1` | 1,727 | 84% | Accepted |
 | `remoting-base-s2` | 1,268 | 100% | Accepted |
-| `remoting-host-s1` | 1,255 | 92% | Not accepted: some interfaces were only compared by their signatures, and `webrtc_types` was not reviewed in depth |
-| `services-network-s2` | 2,573 | 87% | Not accepted: `MojoCertVerifier` and its nine C++ tests are not ported |
-| `services-network-s3` | 1,655 | 100% | Not accepted: 17 of its files were not compared with the C++ line by line |
-| `services-webnn-s1` | 1,966 | 64% | Not accepted: eight of its files were not compared with the C++ line by line in the second review |
+| `remoting-host-s1` | 1,255 | 93% | Accepted |
+| `services-network-s2` | 2,573 | 100% | Accepted |
+| `services-network-s3` | 1,655 | 100% | Accepted |
+| `services-webnn-s1` | 1,966 | 65% | Accepted |
 | `sql-s1` | 1,769 | 98% | Accepted |
+
+### Stage 3, batch 2
+
+26 new slices. Six open slices of earlier batches were repaired, and eight were reviewed again. Each reviewer had one slice, and had to list the files that it compared.
+
+| | Lines | Share |
+|---|---:|---:|
+| Handled | 42,266 | 100% |
+| Fully ported | 36,746 | 86.9% |
+| Fully ported and accepted, which is what counts | 30,103 | 71.2% |
+| Not counted, only lack code for other systems | 867 | 2.1% |
+
+21 of 26 slices are accepted. Together, 76.9% of the lines of both batches count, which is more than the 65% that the plan needs.
+
+**Cost:** 92 agents and 21.1 million tokens, about 229,000 for each.
+
+**Forecast: about 7.8% with 1,900 agents.** The share of lines that count is high enough now, but the plan assumed more lines for each agent. Repairs and second reviews are the reason.
+
+| | |
+|---|---:|
+| Lines that count so far, in all stages | about 224,000 (1.9%) |
+| Lines that count for each agent in stage 3 so far | about 450 |
+| Agents left in the plan (535 in stage 3, 1,000 in stage 4) | 1,535 |
+| Lines that count at the end, at this rate | about 910,000 (7.8%) |
+| Agents needed for 10% at this rate, in addition to the 1,900 | about 570 |
+
+Earlier forecasts in this plan's history (8.1% and 8.7%) used only the share of lines that count, not the agents that it takes, so they were too high.
+
+A comparison by hand covered the parts of this batch that handle keys, certificates, network settings and protected files. It found and fixed five errors that the agents had missed:
+
+- The remoting code reads files only if they are not symbolic links. On ARM and PowerPC the check was silently off, because `gpu-command-buffer-s6` used the flag values of x86. `components-update-client-s1`, from stage 2, had the same error.
+- `MojoCertVerifier` in `services-network-s2` passed on a successful result when the returned certificate could not be read. The C++ aborts the request.
+- `remoting-protocol-s1` ignored bitrates and creation times that are whole numbers.
+- The reader of protected files reported a missing file when `/proc` is not mounted. Now it reports an error.
+- A Direct3D flag in `net-disk-cache-s3` had a wrong value. All other Direct3D and DXGI constants that a script could find were compared with the headers of MinGW and are right.
+
+Not everything in this batch that reads such data has been compared by hand.
+
+| Slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chrome-installer-s1` | 1,402 | 100% | Accepted |
+| `gpu-command-buffer-s6` | 1,776 | 58% | Not accepted: one C++ test of the shared memory factory checks a copy of its logic, because the factory is not ported |
+| `remoting-protocol-s1` | 1,435 | 95% | Accepted |
+| `chromeos-ash-s2` | 1,798 | 100% | Accepted |
+| `chromeos-ash-s3` | 1,798 | 64% | Accepted |
+| `chromeos-ash-s4` | 1,799 | 100% | Accepted |
+| `chromeos-ash-s5` | 944 | 100% | Accepted |
+| `components-autofill-s6` | 1,787 | 94% | Accepted |
+| `components-bookmarks-s1` | 1,522 | 100% | Accepted |
+| `components-metrics-s2` | 1,638 | 92% | Accepted |
+| `services-on-device-model-s1` | 1,535 | 81% | Accepted |
+| `components-optimization-guide-s2` | 1,773 | 72% | Accepted |
+| `remoting-host-s3` | 1,539 | 100% | Accepted |
+| `remoting-host-s2` | 1,794 | 80% | Accepted |
+| `components-optimization-guide-s3` | 1,219 | 90% | Accepted |
+| `components-segmentation-platform-s2` | 3,004 | 99% | Accepted |
+| `components-segmentation-platform-s3` | 1,109 | 100% | Accepted |
+| `components-sync-s3` | 1,796 | 100% | Not accepted: 15 of 21 C++ tests of the Nigori encryption are not ported |
+| `components-trusted-vault-s2` | 1,507 | 98% | Accepted |
+| `components-variations-s2` | 1,761 | 100% | Not accepted: most C++ tests of the seed reader and writer are not ported |
+| `device-bluetooth-s2` | 1,651 | 100% | Accepted |
+| `net-cert-s4` | 1,094 | 85% | Not accepted: the verification in the caching certificate verifier and eight of its C++ tests are not ported |
+| `net-disk-cache-s3` | 1,689 | 100% | Accepted |
+| `net-http-s9` | 1,398 | 89% | Accepted |
+| `remoting-host-s4` | 1,789 | 11% | Accepted |
+| `services-network-s4` | 1,709 | 66% | Not accepted: the network connection tracker, the data pipe source stream, the net log proxy and the opener of files for upload are not ported |
 
 ## 5. Rules for each slice
 
@@ -448,7 +512,7 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 | Risk | Response |
 |---|---|
-| The 65% is not reached | It was not. Each batch of stage 3 includes a repair and a second review, and its result is reported |
+| The 65% is not reached | Stage 2 did not reach it. The batches of stage 3 do, with a repair and a second review in each, but these cost agents, so 1,900 are not enough for 10% |
 | Interfaces are wrong, and many slices build on them | Review shared code first; change it only between batches |
 | Fakes hide errors in how parts fit together | Replace fakes with the real port when it exists, and run the tests again |
 | Agents claim more than they ported | Function list checked by script |

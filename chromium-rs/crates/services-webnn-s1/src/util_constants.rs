@@ -133,6 +133,8 @@ pub const CHROME_CHANNEL_BETA: &str = "beta";
 pub const CHROME_CHANNEL_STABLE: &str = "";
 pub const CHROME_CHANNEL_STABLE_EXPLICIT: &str = "stable";
 pub const MAX_APP_MODEL_ID_LENGTH: usize = 64;
+/// `kMaxDMTokenLength`: the longest device management token, in bytes.
+pub const MAX_DM_TOKEN_LENGTH: usize = 4096;
 pub const SETUP_HISTOGRAM_ALLOCATOR_NAME: &str = "SetupMetrics";
 
 pub mod switches {

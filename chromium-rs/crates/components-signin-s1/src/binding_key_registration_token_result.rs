@@ -7,6 +7,11 @@
 use components_prefs_s1::unexportable_key_id::UnexportableSigningKeyId;
 
 /// The result of registering a binding key. It is move-only, as in C++.
+///
+/// `registration_token` is a `String`, while the C++ field is a `std::string`, which
+/// may hold any bytes. A Rust `String` must be valid UTF-8, so a token with other bytes
+/// cannot be stored here. The field type is kept, because changing it would change the
+/// public signature. This is documented in `lib.rs`.
 #[derive(Debug)]
 pub struct BindingKeyRegistrationTokenResult {
     pub binding_key_id: UnexportableSigningKeyId,

@@ -4,8 +4,9 @@
 
 //! Port of `components/trusted_vault/trusted_vault_access_token_fetcher.h`.
 //!
-//! `signin::AccessTokenInfo` is not in a crate yet, so the trait takes it as
-//! the associated type `AccessTokenInfo`.
+//! `signin::AccessTokenInfo` is in `components-signin-s1`, which this crate
+//! does not depend on, so the trait takes it as the associated type
+//! `AccessTokenInfo`.
 
 use google_apis_gaia_s1::core_account_id::CoreAccountId;
 

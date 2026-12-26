@@ -57,16 +57,20 @@ pub fn parse_bluetooth_address(input: &[u8], output: &mut [u8]) -> bool {
         if !separators_match {
             return false;
         }
-        let mut ok = true;
+        // Stops at the first pair that is not hex, as the C++ `&&` chain does,
+        // so the bytes after it are not written.
         for (index, start) in [0usize, 3, 6, 9, 12, 15].into_iter().enumerate() {
-            let byte = output.get_mut(index..index + 1);
-            let digits = input.get(start..start + 2);
-            ok &= match (digits, byte) {
-                (Some(digits), Some(byte)) => hex_to_span(digits, byte),
-                _ => false,
+            let (Some(digits), Some(byte)) = (
+                input.get(start..start + 2),
+                output.get_mut(index..index + 1),
+            ) else {
+                return false;
             };
+            if !hex_to_span(digits, byte) {
+                return false;
+            }
         }
-        return ok;
+        return true;
     }
     false
 }
@@ -117,6 +121,10 @@ mod tests {
         // Wrong length, and output of the wrong size.
         assert!(!parse_bluetooth_address(b"0011223344", &mut out));
         assert!(!parse_bluetooth_address(b"1A2B3C4D5E6F", &mut [0u8; 5]));
+        // Bytes before the bad pair are written, and the bytes after it are not.
+        let mut partly = [0xee; 6];
+        assert!(!parse_bluetooth_address(b"00:11:2G:33:44:55", &mut partly));
+        assert_eq!(partly, [0x00, 0x11, 0xee, 0xee, 0xee, 0xee]);
         // Non-ASCII bytes do not panic.
         assert!(!parse_bluetooth_address(
             "é1:11:22:33:44:55".as_bytes(),

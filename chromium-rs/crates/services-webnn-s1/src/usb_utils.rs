@@ -274,9 +274,21 @@ mod tests {
             ],
             ..UsbAlternateInterfaceInfo::default()
         };
+        // The fixture of the C++ `FakeUsbDeviceInfo(vendor, product, strings,
+        // configurations)` constructor: device class, subclass and protocol
+        // 0xff, USB version 2.00 and device version 1.00.
         UsbDeviceInfo {
             vendor_id: 0x18d1,
             product_id: 0x4ee2,
+            class_code: 0xff,
+            subclass_code: 0xff,
+            protocol_code: 0xff,
+            usb_version_major: 0x02,
+            usb_version_minor: 0x00,
+            usb_version_subminor: 0x00,
+            device_version_major: 0x01,
+            device_version_minor: 0x00,
+            device_version_subminor: 0x00,
             serial_number: Some("ABC123".to_string()),
             configurations: vec![UsbConfigurationInfo {
                 interfaces: vec![UsbInterfaceInfo {

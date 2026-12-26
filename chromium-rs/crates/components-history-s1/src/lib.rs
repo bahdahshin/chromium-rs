@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the second review did not compare
-//! every file with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -101,6 +101,9 @@
 //!
 //! - Feature state is read from a `FeatureList` that the caller passes in.
 //!   There is no global list.
+//! - The public suffix list that `SchemefulSite` uses is a `graph` parameter of
+//!   `VisitedLink::maybe_create_self_link` and `create_pseudo_partitioned_link`,
+//!   since there is no global list.
 //! - `ContentSettingConstraints::ContentSettingConstraints()` takes
 //!   `base::Time::Now()`. Here it is [`content_settings_constraints::ContentSettingConstraints::new_now`],
 //!   which takes a clock.
@@ -125,6 +128,14 @@
 //! - `InputContext` is not reference counted. Callers that share it use `Rc`.
 //! - `operator<<` of `InputContext` is the `Display` impl, which writes the
 //!   JSON of `to_debug_value()`.
+//! - `CreateSimpleOptions()` caches `SysInfo::IsLowEndDeviceOrPartialLowEndModeEnabled()`
+//!   in a static on the first call. `create_simple_options` takes the value as
+//!   a parameter, and the caller passes the same value each time.
+//! - `ProtoDatabase` keys and serialized values are `Vec<u8>` and `&[u8]`,
+//!   because C++ `std::string` can hold any bytes. The entry type `T` is
+//!   generic, so the caller decides what the stored values are.
+//! - `GetBookmarkEncryptionStageNameForTesting` returns `None` for
+//!   `kDisabled`, which has no name in the map. The C++ reaches `NOTREACHED()`.
 
 pub mod bookmark_features;
 pub mod bookmark_uuids;

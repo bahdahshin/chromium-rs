@@ -98,30 +98,30 @@ services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder
 services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::OnLoadFinished	KeepaliveStatisticsRecorder::on_load_finished
 services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::NumInflightRequestsPerTopLevelFrame	KeepaliveStatisticsRecorder::num_inflight_requests_per_top_level_frame
 services/network/keepalive_statistics_recorder.cc	84	KeepaliveStatisticsRecorder::GetTotalRequestSizePerTopLevelFrame	KeepaliveStatisticsRecorder::get_total_request_size_per_top_level_frame
-services/network/observer_wrapper.h	98	(file)	ObserverWrapper (get, operator-> and operator* are not ported)
+services/network/observer_wrapper.h	98	(file)	ObserverWrapper ObserverPtr
 services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
 services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
-services/network/observer_wrapper.h	98	ObserverWrapper::get	missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
-services/network/observer_wrapper.h	98	ObserverWrapper::operator->	missing operator-> needs get(), which is not ported: missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
-services/network/observer_wrapper.h	98	ObserverWrapper::operator*	missing operator* needs get(), which is not ported: missing mojo::Remote has no reference to its target, so get() cannot return the implementation pointer
+services/network/observer_wrapper.h	98	ObserverWrapper::get	ObserverWrapper::get
+services/network/observer_wrapper.h	98	ObserverWrapper::operator->	ObserverWrapper::observer
+services/network/observer_wrapper.h	98	ObserverWrapper::operator*	ObserverWrapper::observer
 services/network/observer_wrapper.h	98	ObserverWrapper::ObserverWrapper	ObserverWrapper::new and ObserverWrapper::default
 services/network/observer_wrapper.h	98	ObserverWrapper::operator=	builtin
 services/network/observer_wrapper.h	98	ObserverWrapper::TakeRemote	ObserverWrapper::take_remote
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.h	75	(file)	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	(file)	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::CertVerifierRequestImpl	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::Complete	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::DisconnectRequest	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::MojoReconnector	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::CreateURLLoaderFactory	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoCertVerifier	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify2QwacBinding	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::SetConfig	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::AddObserver	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::RemoveObserver	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::OnCertVerifierChanged	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
-services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::FlushForTesting	missing no typemap in this workspace converts net::CertVerifier RequestParams and CertVerifyResult to or from the mojom types, so the mojo verifier is not ported
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.h	75	(file)	MojoCertVerifier ReconnectURLLoaderFactory MojoCertTypemaps certificate_to_mojom request_params_to_mojom
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	(file)	RequestTarget RequestState MojoRequest ObserverList ClientTarget ReconnectorTarget
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::CertVerifierRequestImpl	RequestTarget (built by MojoCertVerifier::verify)
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::Complete	RequestTarget::complete
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	CertVerifierRequestImpl::DisconnectRequest	disconnect_request
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::MojoReconnector	ReconnectorTarget
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoReconnector::CreateURLLoaderFactory	ReconnectorTarget::create_url_loader_factory
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::MojoCertVerifier	MojoCertVerifier::new
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify	MojoCertVerifier::verify
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::Verify2QwacBinding	MojoCertVerifier::verify_2qwac_binding
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::SetConfig	MojoCertVerifier::set_config
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::AddObserver	MojoCertVerifier::add_observer
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::RemoveObserver	MojoCertVerifier::remove_observer
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::OnCertVerifierChanged	ClientTarget::on_cert_verifier_changed
+services/network/public/cpp/cert_verifier/mojo_cert_verifier.cc	170	MojoCertVerifier::FlushForTesting	MojoCertVerifier::flush_for_testing
 services/network/public/cpp/client_hints.h	165	(file)	PREFERS_* constants, WEB_EFFECTIVE_CONNECTION_TYPE_MAPPING, CLIENT_HINT_TO_NAME_MAP, ClientHintToDelegatedThirdPartiesHeader, parse_client_hint_to_delegated_third_parties_header
 services/network/public/cpp/client_hints.cc	149	(file)	CLIENT_HINT_TO_NAME_MAP, WEB_EFFECTIVE_CONNECTION_TYPE_MAPPING
 services/network/public/cpp/client_hints.cc	149	ClientHintNameComparator::operator()	builtin

@@ -11,6 +11,10 @@ use remoting_base_s2::session_options::SessionOptions;
 
 use crate::webrtc_types::DesktopCaptureOptions;
 
+/// `BUILDFLAG(IS_LINUX)`. This crate is the Linux build, so it is true. ChromeOS
+/// is not Linux here.
+const IS_LINUX: bool = true;
+
 /// `AudioPlaybackMode`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AudioPlaybackMode {
@@ -159,10 +163,17 @@ impl DesktopEnvironmentOptions {
         self.maximum_session_duration = duration;
     }
 
-    /// `capture_video_on_dedicated_thread()`. The Linux branch returns the
-    /// stored value. The other systems return false, and are not ported.
+    /// `capture_video_on_dedicated_thread()`, for the Linux build: the stored
+    /// value.
     pub fn capture_video_on_dedicated_thread(&self) -> bool {
-        self.capture_video_on_dedicated_thread
+        self.capture_video_on_dedicated_thread_for(IS_LINUX)
+    }
+
+    /// `capture_video_on_dedicated_thread()` with the platform as a parameter, so
+    /// that the other branch, which returns false, can be tested. The C++ returns
+    /// the stored value only on Linux.
+    fn capture_video_on_dedicated_thread_for(&self, is_linux: bool) -> bool {
+        is_linux && self.capture_video_on_dedicated_thread
     }
 
     pub fn set_capture_video_on_dedicated_thread(&mut self, use_dedicated_thread: bool) {
@@ -235,6 +246,16 @@ mod tests {
 
     // The other two tests of the C++ file check the ScreenCaptureKit capturer
     // that only the Apple build sets. They are not ported.
+    #[test]
+    fn dedicated_thread_is_only_used_on_linux() {
+        let mut options = DesktopEnvironmentOptions::default();
+        options.set_capture_video_on_dedicated_thread(true);
+        assert!(options.capture_video_on_dedicated_thread());
+        assert!(options.capture_video_on_dedicated_thread_for(true));
+        // The ChromeOS branch of the C++ returns false.
+        assert!(!options.capture_video_on_dedicated_thread_for(false));
+    }
+
     #[test]
     fn disabled_privacy_overlay_does_not_enable_sck_capturer() {
         let mut options = DesktopEnvironmentOptions::default();

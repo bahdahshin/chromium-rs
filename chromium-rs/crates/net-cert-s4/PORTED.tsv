@@ -1,0 +1,72 @@
+# C++ file	lines	function	in Rust
+net/cert/caching_cert_verifier.h	94	(file)	CachedResult, CacheValidityPeriod, CacheExpirationFunctor
+net/cert/caching_cert_verifier.h	94	CachingCertVerifier::cache_hits	CachingCertVerifier::cache_hits
+net/cert/caching_cert_verifier.h	94	CachingCertVerifier::requests	CachingCertVerifier::requests
+net/cert/caching_cert_verifier.cc	167	(file)	MAX_CACHE_ENTRIES
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CachingCertVerifier	CachingCertVerifier::new
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::~CachingCertVerifier	CachingCertVerifier::drop
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::Verify	missing needs OnRequestFinished: the result of CertVerifier::verify is not given back on completion
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::Verify2QwacBinding	CachingCertVerifier::verify_2qwac_binding
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::SetConfig	CachingCertVerifier::set_config
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::AddObserver	CachingCertVerifier::add_observer
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::RemoveObserver	CachingCertVerifier::remove_observer
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheValidityPeriod::CacheValidityPeriod	CacheValidityPeriod::new
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheValidityPeriod::CacheValidityPeriod	CacheValidityPeriod::new
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheExpirationFunctor::operator()	CacheExpirationFunctor::less
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnRequestFinished	missing needs the result after an asynchronous completion, which CertVerifier::verify does not give back
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::AddResultToCache	CachingCertVerifier::add_result_to_cache
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnCertVerifierChanged	CachingCertVerifier::on_cert_verifier_changed
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnTrustStoreChanged	CachingCertVerifier::on_trust_store_changed
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::ClearCache	CachingCertVerifier::clear_cache
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::GetCacheSize	CachingCertVerifier::get_cache_size
+net/cert/cert_type.h	12	(file)	CertType, NUM_CERT_TYPES
+net/cert/chrome_root_store_mtc_ca_certificate.h	39	(file)	CHROME_ROOT_STORE_MTC_CA_MIN_SERIAL, CHROME_ROOT_STORE_MTC_CA_MAX_SERIAL, BsslSignatureAlgorithm, ProtoSignatureAlgorithm, MtcCaCertificateEncoder
+net/cert/chrome_root_store_mtc_ca_certificate.h	39	SignerSignatureAlgorithmToBsslSignatureAlgorithm	signer_signature_algorithm_to_bssl_signature_algorithm
+net/cert/chrome_root_store_mtc_ca_certificate.h	39	EncodeChromeRootStoreMtcCaCertificate	encode_chrome_root_store_mtc_ca_certificate
+net/cert/ct_policy_enforcer.h	49	(file)	CtPolicyEnforcer
+net/cert/ct_policy_enforcer.h	49	CTPolicyEnforcer::CheckCompliance	CtPolicyEnforcer::check_compliance
+net/cert/ct_policy_enforcer.h	49	CTPolicyEnforcer::GetLogDisqualificationTime	CtPolicyEnforcer::get_log_disqualification_time
+net/cert/ct_policy_enforcer.h	49	CTPolicyEnforcer::IsCtEnabled	CtPolicyEnforcer::is_ct_enabled
+net/cert/ct_policy_enforcer.h	49	CTPolicyEnforcer::IsLogDataTimely	CtPolicyEnforcer::is_log_data_timely
+net/cert/ct_policy_enforcer.cc	21	(file)	DefaultCtPolicyEnforcer
+net/cert/ct_policy_enforcer.cc	21	DefaultCTPolicyEnforcer::CheckCompliance	DefaultCtPolicyEnforcer::check_compliance
+net/cert/ct_policy_enforcer.cc	21	DefaultCTPolicyEnforcer::GetLogDisqualificationTime	DefaultCtPolicyEnforcer::get_log_disqualification_time
+net/cert/ct_policy_enforcer.cc	21	DefaultCTPolicyEnforcer::IsCtEnabled	DefaultCtPolicyEnforcer::is_ct_enabled
+net/cert/ct_policy_enforcer.cc	21	DefaultCTPolicyEnforcer::IsLogDataTimely	DefaultCtPolicyEnforcer::is_log_data_timely
+net/cert/internal/chrome_root_store_data.h	46	(file)	StaticChromeRootCertConstraints, ChromeRootCertInfo, EvMetadata, CompiledChromeRootStore trait
+net/cert/internal/platform_trust_store.h	27	(file)	PlatformTrustStore trait, CertWithTrust
+net/cert/internal/platform_trust_store.h	27	PlatformTrustStore::GetAllUserAddedCerts	PlatformTrustStore::get_all_user_added_certs
+net/cert/internal/platform_trust_store.cc	15	(file)	CertWithTrust
+net/cert/internal/platform_trust_store.cc	15	PlatformTrustStore::CertWithTrust::CertWithTrust	CertWithTrust::new
+net/cert/signed_tree_head.h	35	(file)	SignedTreeHead, SignedTreeHeadVersion, STH_ROOT_HASH_LENGTH
+net/cert/signed_tree_head.cc	47	(file)	SignedTreeHead, SignedTreeHeadVersion
+net/cert/signed_tree_head.cc	47	SignedTreeHead::SignedTreeHead	SignedTreeHead::new
+net/cert/signed_tree_head.cc	47	PrintTo	SignedTreeHead::print_to
+net/cert/signed_tree_head.cc	47	operator==	SignedTreeHead::eq
+net/ssl/openssl_ssl_util.h	58	(file)	ERR_LIB_OFFSET, ERR_LIB_MASK, ERR_REASON_MASK, OpenSslErrorInfo, OpenSslErrorQueue, SslErrorCodes, SslErrorReason, SslConnection, SslCredentialApi, ConfigureSslCredentialParams, PrivateKeyVariant
+net/ssl/openssl_ssl_util.cc	287	(file)	SSL_ERROR_* constants, TLS*_VERSION constants, OPENSSL_NET_ERROR_LIB
+net/ssl/openssl_ssl_util.cc	287	OpenSSLNetErrorLibSingleton::OpenSSLNetErrorLibSingleton	open_ssl_net_error_lib
+net/ssl/openssl_ssl_util.cc	287	OpenSSLNetErrorLibSingleton::net_error_lib	open_ssl_net_error_lib
+net/ssl/openssl_ssl_util.cc	287	OpenSSLNetErrorLib	open_ssl_net_error_lib
+net/ssl/openssl_ssl_util.cc	287	MapOpenSSLErrorSSL	map_open_ssl_error_ssl
+net/ssl/openssl_ssl_util.cc	287	NetLogOpenSSLErrorParams	net_log_open_ssl_error_params
+net/ssl/openssl_ssl_util.cc	287	OpenSSLPutNetError	open_ssl_put_net_error
+net/ssl/openssl_ssl_util.cc	287	MapOpenSSLError	map_open_ssl_error
+net/ssl/openssl_ssl_util.cc	287	MapOpenSSLErrorWithDetails	map_open_ssl_error_with_details
+net/ssl/openssl_ssl_util.cc	287	NetLogOpenSSLError	net_log_open_ssl_error
+net/ssl/openssl_ssl_util.cc	287	GetNetSSLVersion	get_net_ssl_version
+net/ssl/openssl_ssl_util.cc	287	GetSSLHandshakeDetails	get_ssl_handshake_details
+net/ssl/openssl_ssl_util.cc	287	GetCertChainRawVector	get_cert_chain_raw_vector_for_cert
+net/ssl/openssl_ssl_util.cc	287	GetCertChainRawVector	get_cert_chain_raw_vector
+net/ssl/openssl_ssl_util.cc	287	ConfigureSSLCredential	configure_ssl_credential
+net/ssl/ssl_cipher_suite_names.h	28	(file)	CipherSuiteStrings, SslCipherTable, SslCipher, KeyExchangeNid, AuthNid, CipherNid, DigestNid, OBSOLETE_SSL_* constants
+net/ssl/ssl_cipher_suite_names.cc	169	(file)	UNKNOWN_NAME, SSL_SIGN_* constants
+net/ssl/ssl_cipher_suite_names.cc	169	ObsoleteSSLStatusForProtocol	obsolete_ssl_status_for_protocol
+net/ssl/ssl_cipher_suite_names.cc	169	ObsoleteSSLStatusForCipherSuite	obsolete_ssl_status_for_cipher_suite
+net/ssl/ssl_cipher_suite_names.cc	169	ObsoleteSSLStatusForSignature	obsolete_ssl_status_for_signature
+net/ssl/ssl_cipher_suite_names.cc	169	SSLCipherSuiteToStrings	ssl_cipher_suite_to_strings
+net/ssl/ssl_cipher_suite_names.cc	169	SSLVersionToString	ssl_version_to_string
+net/ssl/ssl_cipher_suite_names.cc	169	SSLCipherSuiteToStandardName	ssl_cipher_suite_to_standard_name
+net/ssl/ssl_cipher_suite_names.cc	169	ParseSSLCipherString	parse_ssl_cipher_string
+net/ssl/ssl_cipher_suite_names.cc	169	ObsoleteSSLStatus	obsolete_ssl_status
+net/ssl/ssl_cipher_suite_names.cc	169	IsTLSCipherSuiteAllowedByHTTP2	is_tls_cipher_suite_allowed_by_http2

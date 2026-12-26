@@ -13,6 +13,11 @@ use std::marker::PhantomData;
 /// The tag is only a type: `TypedValue<A, i32>` and `TypedValue<B, i32>` cannot
 /// be mixed up, and there is no implicit conversion to `T`. Use [`value`].
 ///
+/// The C++ class also has `explicit operator T()`. Rust cannot write it: a generic
+/// `impl<T> From<TypedValue<..>> for T` is rejected by the orphan and coherence rules,
+/// because it would overlap with the blanket `impl<T> From<T> for T`. So the value is
+/// read with [`value`] only.
+///
 /// [`value`]: TypedValue::value
 pub struct TypedValue<Tag, T> {
     value: T,

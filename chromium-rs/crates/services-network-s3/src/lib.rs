@@ -28,8 +28,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 17 of its files were not compared
-//! with the C++ line by line.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -60,7 +60,8 @@
 //! The other tests of the slice are ported. The ones of
 //! `transferable_directory_unittest.cc` are `TransferableDirectoryTest.ManipulatePathOnly`,
 //! `TransferableDirectoryTest.OpenAndMountNotSupportedForPlatform` and
-//! `TransferableDirectoryTest.MojoTraitsWithPath`.
+//! `TransferableDirectoryTest.MojoTraitsWithPath`. The last one calls the traits
+//! directly, without serializing a Mojo message.
 //!
 //! `simple_host_resolver_unittest.cc`: `SimpleHostResolverTest.ResolveFourAddresses`
 //! is ported against `test_network_context`, a fake `NetworkContext` in the
@@ -68,8 +69,10 @@
 //! host in the mapping resolves to its address, and any other host fails with
 //! `ERR_NAME_NOT_RESOLVED`. The C++ test instead uses
 //! `TestNetworkContextWithHostResolver` in `services/network/test`, which is
-//! not ported. It would give a real resolver from `net-dns-s1`'s
-//! `create_standalone_resolver`. So this test checks only the conversion that
+//! not ported. A real resolver would come from `net-dns-s1`'s
+//! `create_standalone_resolver`, but that needs a `HostResolverConstructors`,
+//! and none is implemented in the tree. The test also does not set the mapping
+//! rules of the C++ test. So this test checks only the conversion that
 //! `SimpleHostResolver` does, not the resolver.
 //!
 //! `ssl_config_service_mojo_unittest.cc`: all tests are ported. The platform ECH
@@ -104,7 +107,8 @@
 //!   config after each update, not during it.
 //! - `SSL_GROUP_MLKEM1024` is not in `net-cert-s1`. The constant here is the IANA
 //!   codepoint 0x0202. It is not checked against BoringSSL, whose headers are not
-//!   in the source tree.
+//!   in the source tree, and not against the IANA registry, which could not be
+//!   reached when this was written.
 //! - `base::TaskPriority` is a local enum with the one value that the file uses,
 //!   since `chromium-base` has no task priorities.
 //! - `ThrottlingNetworkInterceptor`: when the rotation shift is negative, nothing
@@ -113,6 +117,9 @@
 //!   `transferable_directory_mojom_traits` returns `None` for a path that is not
 //!   valid UTF-8, where the C++ sends the bytes.
 //! - The arithmetic of the throttling code wraps, and does not panic.
+//! - `SimpleHostResolver` takes its network context as an `Rc`, which it keeps.
+//!   If the factory gives no context, or `create` gets none, the callback runs
+//!   at once with `ERR_FAILED`.
 
 #![allow(non_upper_case_globals, non_camel_case_types, non_snake_case)]
 

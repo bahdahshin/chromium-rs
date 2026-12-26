@@ -18,6 +18,11 @@ pub enum SiteVisit {
     Repeat = 2,
 }
 
+impl SiteVisit {
+    /// `kSiteVisitMaxValue`.
+    pub const MAX_VALUE: SiteVisit = SiteVisit::Repeat;
+}
+
 /// `ReferringApp`: which app, if any, sent the user to the page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(i32)]
@@ -28,6 +33,11 @@ pub enum ReferringApp {
     SmsApp = 3,
 }
 
+impl ReferringApp {
+    /// `kReferringAppMaxValue`.
+    pub const MAX_VALUE: ReferringApp = ReferringApp::SmsApp;
+}
+
 /// `FieldDetectionHeuristic`: how the form fields were detected.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(i32)]
@@ -35,6 +45,11 @@ pub enum FieldDetectionHeuristic {
     NoDetectionHeuristic = 0,
     AutofillLocal = 1,
     AutofillServer = 2,
+}
+
+impl FieldDetectionHeuristic {
+    /// `kFieldDetectionHeuristicMaxValue`.
+    pub const MAX_VALUE: FieldDetectionHeuristic = FieldDetectionHeuristic::AutofillServer;
 }
 
 /// `CreditCardFormEvent`: one event, as the number of the histogram bucket. The
@@ -404,6 +419,20 @@ mod tests {
 
     /// The event names that the C++ test uses for each (site, app, heuristic).
     const LOG_EVENT_NAMES: [&str; 2] = ["OnAfterFocusOnFormField", "OnFieldTypesDetermined"];
+
+    #[test]
+    fn max_values() {
+        assert_eq!(SiteVisit::MAX_VALUE, SiteVisit::Repeat);
+        assert_eq!(ReferringApp::MAX_VALUE, ReferringApp::SmsApp);
+        assert_eq!(
+            FieldDetectionHeuristic::MAX_VALUE,
+            FieldDetectionHeuristic::AutofillServer
+        );
+        assert_eq!(
+            CreditCardFormEvent::MAX_VALUE,
+            CreditCardFormEvent::REPEAT_SITE_VISIT_SMS_REFERRING_APP_AUTOFILL_SERVER_HEURISTIC
+        );
+    }
 
     #[test]
     fn get_expected_event() {

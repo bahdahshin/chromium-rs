@@ -85,8 +85,9 @@ impl TransferableDirectory {
     }
 
     /// `TransferableDirectory::IsOpenForTransferRequired()`. It is true on the
-    /// platforms that need a handle to send a directory. On Linux and ChromeOS
-    /// it is false.
+    /// platforms that need a handle to send a directory. The C++ value comes from
+    /// `IS_DIRECTORY_TRANSFER_REQUIRED`, a build flag that is not in the source
+    /// tree. This port uses false, see lib.rs.
     pub fn is_open_for_transfer_required() -> bool {
         false
     }

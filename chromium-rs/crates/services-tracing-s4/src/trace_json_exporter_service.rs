@@ -144,7 +144,7 @@ impl<S: JsonStream> JsonPipeOutputWriter<S> {
         let mut bytes: &[u8] = self.buffer.as_bytes();
         while !bytes.is_empty() {
             match stream.write_some(bytes) {
-                Ok(written) if written > 0 => bytes = &bytes[written..],
+                Ok(written) if written > 0 => bytes = bytes.get(written..).unwrap_or(&[]),
                 Ok(_) | Err(DataPipeError::ShouldWait) => {
                     if !stream.wait_writable() {
                         return disconnected(self);
@@ -282,11 +282,17 @@ mod tests {
     struct FakeProcessor {
         trace: Vec<u8>,
         end_of_file_fails: bool,
+        /// A byte that makes `parse` fail when it is in the data. The choice of
+        /// byte is the fake's, since Perfetto's parser is not ported.
+        reject_byte: Option<u8>,
     }
 
     impl TraceProcessor for FakeProcessor {
         fn parse(&mut self, data: &[u8]) -> Result<(), String> {
             if data.windows(3).any(|window| window == b"BAD") {
+                return Err("malformed".to_string());
+            }
+            if self.reject_byte.is_some_and(|byte| data.contains(&byte)) {
                 return Err("malformed".to_string());
             }
             self.trace.extend_from_slice(data);
@@ -391,12 +397,56 @@ mod tests {
     }
 
     #[test]
+    fn export_valid_trace_to_json() {
+        // As ExportValidTraceToJson. The fake reads `label:value` lines instead
+        // of protos, so the event is the line, and its label is the name. The
+        // JSON is the fake's, not Perfetto's: only the event is checked.
+        let (success, json) = run_export(&[b"MyTestEvent:test_cat\n"], "", 1 << 16);
+        assert!(success);
+        assert_eq!("{\"traceEvents\":[{\"label\":\"MyTestEvent\"}]}", json);
+    }
+
+    #[test]
+    fn export_with_agent_label_filter() {
+        // As ExportWithAgentLabelFilter, with the label `traceEvents`. The
+        // filter keeps the events of that label and drops the others. The fake
+        // always writes the top-level wrapper, which is Perfetto's choice in the
+        // C++ and is not checked here.
+        let (success, json) = run_export(
+            &[b"traceEvents:FilteredEvent\n", b"other:Dropped\n"],
+            "traceEvents",
+            1 << 16,
+        );
+        assert!(success);
+        assert!(json.contains("{\"label\":\"traceEvents\"}"), "{json}");
+        assert!(!json.contains("\"other\""), "filtered label kept in {json}");
+    }
+
+    #[test]
+    fn export_malformed_trace_does_not_crash() {
+        // As ExportMalformedTraceDoesNotCrash: 128 bytes of 0xff fail to parse,
+        // so the export fails and writes no JSON. The fake rejects 0xff bytes.
+        // Which bytes Perfetto's parser rejects is not checked here.
+        let processor = FakeProcessor {
+            reject_byte: Some(0xff),
+            ..Default::default()
+        };
+        let (proto_producer, proto_consumer) = data_pipe(1 << 16);
+        assert_eq!(Ok(128), proto_producer.write(&[0xffu8; 128]));
+        drop(proto_producer);
+        let (json_producer, json_consumer) = data_pipe(1 << 16);
+        assert!(!run_worker(processor, "", &proto_consumer, json_producer));
+        let bytes = json_consumer.read(usize::MAX).unwrap_or_default();
+        assert!(bytes.is_empty());
+    }
+
+    #[test]
     fn end_of_file_error_fails_the_export() {
         // A processor that fails at the end of the file. The worker is run
         // directly, because the factory makes processors that succeed.
         let processor = FakeProcessor {
-            trace: Vec::new(),
             end_of_file_fails: true,
+            ..Default::default()
         };
         let (proto_producer, proto_consumer) = data_pipe(1 << 16);
         drop(proto_producer);

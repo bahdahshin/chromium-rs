@@ -68,6 +68,9 @@
 //!   `kMaxStrikesForSaveCardBottomSheetIos` (iOS, a parameter),
 //!   `kAutofillSyncEwalletAccounts`, `kAutofillEnableRemoveBillingAddressEditFromPaymentsSettings`
 //!   and `kAutofillTouchToFillPaymentsBindTargetFieldIds` (Android).
+//! - `kAutofillParseVcnCardOnFileStandaloneCvcFields` is declared in
+//!   `autofill_payments_features.h`, but no `.cc` of the source tree defines it,
+//!   so this crate has no feature of that name.
 //! - The `LOG_AF` macro, `Voidify` and the `Null` stream of `LoggerTraits`.
 //!   [`logging::log_macros::log_af`] replaces them, see the differences below.
 //! - The `static_assert` in the default `LoggerTraits`. It only tells the
@@ -118,15 +121,17 @@
 //!   not from a global one.
 //! - [`transliterator`]: ICU is a trait. The cache of transliterators is a
 //!   [`transliterator::TransliteratorCache`] that the caller owns, not a global
-//!   map with a lock. Its tests use a stand-in for ICU that maps the characters
-//!   the tests use, so the expected values that depend on ICU's rules (for
-//!   example "ā" to "a" in `RemoveDiacriticsAndConvertToLowerCase`) are not
-//!   checked. The tests check the logic of this file: the country and feature
-//!   choice, the empty value, the cache and the fallback to lower case.
-//!   Three C++ expectations are not checked for this reason: "ā" to "a" in
-//!   `RemoveDiacriticsAndConvertToLowerCase`, `ABC.Ó` to "abc.o" in the
-//!   default transliteration test, and "ä_ö_ü_ß" to "a_o_u_ss" for an empty
-//!   country. The Rust tests check the rules that are chosen for them instead.
+//!   map with a lock. Its tests use a stand-in for ICU whose transliterator
+//!   only lowercases the text, so the expected values that depend on ICU's
+//!   rules are not checked. The tests check the logic of this file: the country
+//!   and feature choice, the empty value, the cache, the fallback to lower case
+//!   and the direction of the alternative-name transliterations, by the ICU
+//!   rules that are chosen for them.
+//!   The C++ expectations that are not checked for this reason are: "ā" to "a"
+//!   in `RemoveDiacriticsAndConvertToLowerCase`, `ABC.Ó` to "abc.o" in the
+//!   default transliteration test, "ä_ö_ü_ß" to "a_o_u_ss" for an empty country, and
+//!   "ä_ö_ü_ß" and "Ä_Ö_Ü_ß" to "ae_oe_ue_ss" for `DE`. The Rust tests check the
+//!   rules that are chosen for them instead.
 //! - [`logging::log_buffer`]: the `operator<<` overloads are methods that return
 //!   `&mut Self`, for example `buffer.tag("div").text("x").ctag()`. `Tag`,
 //!   `CTag`, `Attrib`, `Br`, `Tr` and `SetParentTagContainsPII` are not types;

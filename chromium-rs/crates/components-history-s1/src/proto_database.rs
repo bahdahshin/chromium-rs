@@ -10,6 +10,10 @@
 //!
 //! Callbacks run where the C++ runs them, which the implementation decides.
 //! A `std::unique_ptr` argument that C++ can leave null is an `Option`.
+//!
+//! Keys and serialized values are `std::string` in C++, which can hold any
+//! bytes. They are `Vec<u8>` and `&[u8]` here, so no key is lost or changed by
+//! a conversion to UTF-8.
 
 use std::collections::BTreeMap;
 use std::rc::Rc;
@@ -49,32 +53,34 @@ pub type InitCallback = Box<dyn FnOnce(bool)>;
 pub type InitStatusCallback = Box<dyn FnOnce(InitStatus)>;
 /// `leveldb_proto::Callbacks::UpdateCallback`.
 pub type UpdateCallback = Box<dyn FnOnce(bool)>;
-/// `leveldb_proto::Callbacks::LoadKeysCallback`.
-pub type LoadKeysCallback = Box<dyn FnOnce(bool, Option<Vec<String>>)>;
+/// `leveldb_proto::Callbacks::LoadKeysCallback`: the keys.
+pub type LoadKeysCallback = Box<dyn FnOnce(bool, Option<Vec<Vec<u8>>>)>;
 /// `leveldb_proto::Callbacks::DestroyCallback`.
 pub type DestroyCallback = Box<dyn FnOnce(bool)>;
-/// `leveldb_proto::Callbacks::LoadCallback`.
-pub type LoadCallback = Box<dyn FnOnce(bool, Option<Vec<String>>)>;
-/// `leveldb_proto::Callbacks::GetCallback`.
-pub type GetCallback = Box<dyn FnOnce(bool, Option<String>)>;
-/// `leveldb_proto::Callbacks::LoadKeysAndEntriesCallback`.
-pub type LoadKeysAndEntriesCallback = Box<dyn FnOnce(bool, Option<BTreeMap<String, String>>)>;
+/// `leveldb_proto::Callbacks::LoadCallback`: the serialized entries.
+pub type LoadCallback = Box<dyn FnOnce(bool, Option<Vec<Vec<u8>>>)>;
+/// `leveldb_proto::Callbacks::GetCallback`: the serialized entry.
+pub type GetCallback = Box<dyn FnOnce(bool, Option<Vec<u8>>)>;
+/// `leveldb_proto::Callbacks::LoadKeysAndEntriesCallback`: the serialized
+/// entries, by key.
+pub type LoadKeysAndEntriesCallback = Box<dyn FnOnce(bool, Option<BTreeMap<Vec<u8>, Vec<u8>>>)>;
 
 /// `leveldb_proto::Callbacks::Internal<T>::LoadCallback`.
 pub type InternalLoadCallback<T> = Box<dyn FnOnce(bool, Option<Vec<T>>)>;
 /// `leveldb_proto::Callbacks::Internal<T>::GetCallback`.
 pub type InternalGetCallback<T> = Box<dyn FnOnce(bool, Option<T>)>;
 /// `leveldb_proto::Callbacks::Internal<T>::LoadKeysAndEntriesCallback`.
-pub type InternalLoadKeysAndEntriesCallback<T> = Box<dyn FnOnce(bool, Option<BTreeMap<String, T>>)>;
+pub type InternalLoadKeysAndEntriesCallback<T> =
+    Box<dyn FnOnce(bool, Option<BTreeMap<Vec<u8>, T>>)>;
 
 /// `leveldb_proto::Util::Internal<T>::KeyEntryVector`: key and value pairs.
-pub type KeyEntryVector<T> = Vec<(String, T)>;
+pub type KeyEntryVector<T> = Vec<(Vec<u8>, T)>;
 
 /// `leveldb_proto::KeyFilter`. A repeating callback, so it can be shared.
-pub type KeyFilter = Rc<dyn Fn(&str) -> bool>;
+pub type KeyFilter = Rc<dyn Fn(&[u8]) -> bool>;
 
 /// `leveldb_proto::KeyIteratorController`.
-pub type KeyIteratorController = Rc<dyn Fn(&str) -> KeyIteratorAction>;
+pub type KeyIteratorController = Rc<dyn Fn(&[u8]) -> KeyIteratorAction>;
 
 /// `leveldb_proto::ProtoDatabase<P, T>`. Each method is asynchronous in C++,
 /// and calls `callback` when it completes.
@@ -99,7 +105,7 @@ pub trait ProtoDatabase<P, T = P> {
     fn update_entries(
         &mut self,
         entries_to_save: KeyEntryVector<T>,
-        keys_to_remove: Vec<String>,
+        keys_to_remove: Vec<Vec<u8>>,
         callback: UpdateCallback,
     );
 
@@ -124,7 +130,7 @@ pub trait ProtoDatabase<P, T = P> {
         &mut self,
         key_filter: &KeyFilter,
         options: &Self::ReadOptions,
-        target_prefix: &str,
+        target_prefix: &[u8],
         callback: InternalLoadCallback<T>,
     );
 
@@ -143,15 +149,15 @@ pub trait ProtoDatabase<P, T = P> {
         &mut self,
         filter: &KeyFilter,
         options: &Self::ReadOptions,
-        target_prefix: &str,
+        target_prefix: &[u8],
         callback: InternalLoadKeysAndEntriesCallback<T>,
     );
 
     /// `LoadKeysAndEntriesInRange`: keys with `start <= key <= end`.
     fn load_keys_and_entries_in_range(
         &mut self,
-        start: &str,
-        end: &str,
+        start: &[u8],
+        end: &[u8],
         callback: InternalLoadKeysAndEntriesCallback<T>,
     );
 
@@ -159,7 +165,7 @@ pub trait ProtoDatabase<P, T = P> {
     /// controller says for each key whether to load it and whether to go on.
     fn load_keys_and_entries_while(
         &mut self,
-        start: &str,
+        start: &[u8],
         controller: &KeyIteratorController,
         callback: InternalLoadKeysAndEntriesCallback<T>,
     );
@@ -169,7 +175,7 @@ pub trait ProtoDatabase<P, T = P> {
 
     /// `GetEntry`: loads the entry for `key`. `None` means there is no such
     /// entry, and the success flag is still true.
-    fn get_entry(&mut self, key: &str, callback: InternalGetCallback<T>);
+    fn get_entry(&mut self, key: &[u8], callback: InternalGetCallback<T>);
 
     /// `Destroy`: destroys the database.
     fn destroy(&mut self, callback: DestroyCallback);
@@ -192,7 +198,8 @@ const DATABASE_WRITE_BUFFER_SIZE_BYTES_FOR_LOW_END_DEVICE: usize = 128 * 1024;
 
 /// `CreateSimpleOptions()`. `is_low_end_device` is what
 /// `base::SysInfo::IsLowEndDeviceOrPartialLowEndModeEnabled()` returns. The
-/// C++ reads it once, and the caller passes the same value each time here.
+/// C++ reads it once, into a static, and the caller passes the same value each
+/// time here.
 pub fn create_simple_options(is_low_end_device: bool) -> SimpleOptions {
     SimpleOptions {
         create_if_missing: true,

@@ -1,0 +1,203 @@
+# C++ file	lines	function	in Rust
+components/sync/base/account_pref_utils.h	41	(file)	declarations of the functions below
+components/sync/base/account_pref_utils.cc	81	(file)	no constants or types
+components/sync/base/account_pref_utils.cc	81	GetAccountKeyedPrefValue	get_account_keyed_pref_value
+components/sync/base/account_pref_utils.cc	81	SetAccountKeyedPrefValue	set_account_keyed_pref_value
+components/sync/base/account_pref_utils.cc	81	ClearAccountKeyedPrefValue	clear_account_keyed_pref_value
+components/sync/base/account_pref_utils.cc	81	GetAccountKeyedPrefDictEntry	get_account_keyed_pref_dict_entry
+components/sync/base/account_pref_utils.cc	81	SetAccountKeyedPrefDictEntry	set_account_keyed_pref_dict_entry
+components/sync/base/account_pref_utils.cc	81	RemoveAccountKeyedPrefDictEntry	remove_account_keyed_pref_dict_entry
+components/sync/base/account_pref_utils.cc	81	KeepAccountKeyedPrefValuesOnlyForUsers	keep_account_keyed_pref_values_only_for_users
+components/sync/base/extensions_activity.h	28	(file)	struct Record, type Records, struct ExtensionsActivity
+components/sync/base/extensions_activity.cc	23	(file)	constructors and destructor are Default and Drop
+components/sync/base/extensions_activity.cc	23	ExtensionsActivity::GetAndClearRecords	ExtensionsActivity::get_and_clear_records
+components/sync/base/extensions_activity.cc	23	ExtensionsActivity::PutRecords	ExtensionsActivity::put_records
+components/sync/base/extensions_activity.cc	23	ExtensionsActivity::UpdateRecord	ExtensionsActivity::update_record
+components/sync/base/pref_names.h	78	(file)	constants: base::pref_names prefs and internal
+components/sync/base/sync_invalidation_adapter.h	23	(file)	struct SyncInvalidationAdapter
+components/sync/base/sync_invalidation_adapter.cc	20	(file)	impl SyncInvalidation for SyncInvalidationAdapter
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::SyncInvalidationAdapter	SyncInvalidationAdapter::new
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::IsUnknownVersion	is_unknown_version
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::GetPayload	payload
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::GetVersion	version
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::Acknowledge	acknowledge
+components/sync/base/sync_invalidation_adapter.cc	20	SyncInvalidationAdapter::Drop	drop_invalidation
+components/sync/engine/commit_contributor.h	16	(file)	trait CommitContributor
+components/sync/engine/commit_contributor.h	16	CommitContributor::GetContribution	get_contribution
+components/sync/engine/cryptographer.h	53	(file)	trait Cryptographer, struct CrossUserSharingAuthEncryptedData
+components/sync/engine/cryptographer.h	53	Cryptographer::CanEncrypt	can_encrypt
+components/sync/engine/cryptographer.h	53	Cryptographer::CanDecrypt	can_decrypt
+components/sync/engine/cryptographer.h	53	Cryptographer::GetPrimaryEncryptionKeyName	get_primary_encryption_key_name
+components/sync/engine/cryptographer.h	53	Cryptographer::EncryptString	encrypt_string
+components/sync/engine/cryptographer.h	53	Cryptographer::DecryptToString	decrypt_to_bytes
+components/sync/engine/cryptographer.h	53	Cryptographer::AuthEncryptForCrossUserSharing	auth_encrypt_for_cross_user_sharing
+components/sync/engine/cryptographer.h	53	Cryptographer::AuthDecryptForCrossUserSharing	auth_decrypt_for_cross_user_sharing
+components/sync/engine/cryptographer.cc	43	(file)	constructors and destructors are Default and Drop
+components/sync/engine/cryptographer.cc	43	Cryptographer::CrossUserSharingAuthEncryptedData:: CrossUserSharingAuthEncryptedData	CrossUserSharingAuthEncryptedData::new
+components/sync/engine/cryptographer.cc	43	Cryptographer::Encrypt	Cryptographer::encrypt
+components/sync/engine/cryptographer.cc	43	Cryptographer::Decrypt	Cryptographer::decrypt
+components/sync/engine/cycle/entity_change_metric_recording.h	18	(file)	enum DataTypeEntityChange
+components/sync/engine/cycle/entity_change_metric_recording.cc	17	(file)	constant ENTITY_CHANGE_HISTOGRAM_PREFIX
+components/sync/engine/cycle/entity_change_metric_recording.cc	17	RecordEntityChangeMetrics	record_entity_change_metrics
+components/sync/engine/cycle/entity_change_metric_recording.cc	17	GetEntityChangeHistogramNameForTest	get_entity_change_histogram_name_for_test
+components/sync/engine/data_type_configurer.h	38	(file)	trait DataTypeConfigurer, struct ConfigureParams
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::ConfigureDataTypes	configure_data_types
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::ConnectDataType	connect_data_type
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::DisconnectDataType	disconnect_data_type
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::ClearNigoriDataForMigration	clear_nigori_data_for_migration
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::RecordNigoriMemoryUsageAndCountsHistograms	record_nigori_memory_usage_and_counts_histograms
+components/sync/engine/data_type_configurer.h	38	DataTypeConfigurer::GetNigoriNodeForDebugging	get_nigori_node_for_debugging
+components/sync/engine/data_type_configurer.cc	12	(file)	ConfigureParams has Default; the rest is derive
+components/sync/engine/data_type_processor_metrics.h	18	(file)	declarations of the functions below
+components/sync/engine/data_type_processor_metrics.cc	49	(file)	no constants
+components/sync/engine/data_type_processor_metrics.cc	49	LogDataTypeConfigurationTime	log_data_type_configuration_time
+components/sync/engine/data_type_processor_metrics.cc	49	LogNonReflectionUpdateFreshnessToUma	log_non_reflection_update_freshness_to_uma
+components/sync/engine/data_type_processor_metrics.cc	49	LogClearMetadataWhileStoppedHistogram	log_clear_metadata_while_stopped_histogram
+components/sync/engine/keystore_keys_handler.h	16	(file)	trait KeystoreKeysHandler
+components/sync/engine/keystore_keys_handler.h	16	KeystoreKeysHandler::NeedKeystoreKey	need_keystore_key
+components/sync/engine/keystore_keys_handler.h	16	KeystoreKeysHandler::SetKeystoreKeys	set_keystore_keys
+components/sync/engine/net/url_translator.h	8	(file)	declaration of append_sync_query_string
+components/sync/engine/net/url_translator.cc	19	(file)	constants PARAMETER_CLIENT, PARAMETER_CLIENT_ID, CLIENT_NAME
+components/sync/engine/net/url_translator.cc	19	AppendSyncQueryString	append_sync_query_string
+components/sync/engine/nudge_handler.h	16	(file)	trait NudgeHandler
+components/sync/engine/nudge_handler.h	16	NudgeHandler::NudgeForInitialDownload	nudge_for_initial_download
+components/sync/engine/nudge_handler.h	16	NudgeHandler::NudgeForCommit	nudge_for_commit
+components/sync/engine/nudge_handler.h	16	NudgeHandler::SetHasPendingInvalidations	set_has_pending_invalidations
+components/sync/engine/polling_constants.h	17	(file)	constants of polling_constants
+components/sync/engine/required_passphrase_verifier.h	16	(file)	trait RequiredPassphraseVerifier
+components/sync/engine/required_passphrase_verifier.h	16	RequiredPassphraseVerifier::IsValidDecryptionPassphrase	is_valid_decryption_passphrase
+components/sync/engine/required_passphrase_verifier.h	16	RequiredPassphraseVerifier::IsValidDecryptionBootstrapToken	is_valid_decryption_bootstrap_token
+components/sync/engine/required_passphrase_verifier.h	16	RequiredPassphraseVerifier::Clone	clone_verifier
+components/sync/engine/sync_access_token_fetcher.h	13	(file)	trait SyncAccessTokenFetcher
+components/sync/engine/sync_access_token_fetcher.h	13	SyncAccessTokenFetcher::FetchAccessToken	fetch_access_token
+components/sync/engine/sync_string_conversions.h	9	(file)	declarations of the functions below
+components/sync/engine/sync_string_conversions.cc	28	(file)	match arms of the two functions below
+components/sync/engine/sync_string_conversions.cc	28	ConnectionStatusToString	connection_status_to_string
+components/sync/engine/sync_string_conversions.cc	28	PassphraseTypeToString	passphrase_type_to_string
+components/sync/invalidations/fcm_registration_token_observer.h	10	(file)	trait FcmRegistrationTokenObserver
+components/sync/invalidations/fcm_registration_token_observer.h	10	FCMRegistrationTokenObserver::OnFCMRegistrationTokenChanged	on_fcm_registration_token_changed
+components/sync/invalidations/invalidations_listener.h	11	(file)	trait InvalidationsListener
+components/sync/invalidations/invalidations_listener.h	11	InvalidationsListener::OnInvalidationReceived	on_invalidation_received
+components/sync/model/crypto/key_derivation_params.h	23	(file)	struct KeyDerivationParams
+components/sync/model/crypto/key_derivation_params.h	23	KeyDerivationParams::method	method
+components/sync/model/crypto/key_derivation_params.cc	23	(file)	constructors are new and derive Clone
+components/sync/model/crypto/key_derivation_params.cc	23	KeyDerivationParams::KeyDerivationParams	KeyDerivationParams::new
+components/sync/model/crypto/key_derivation_params.cc	23	KeyDerivationParams::scrypt_salt	scrypt_salt
+components/sync/model/crypto/key_derivation_params.cc	23	KeyDerivationParams::CreateForPbkdf2	create_for_pbkdf2
+components/sync/model/crypto/key_derivation_params.cc	23	KeyDerivationParams::CreateForScrypt	create_for_scrypt
+components/sync/model/crypto/nigori.h	77	(file)	struct Nigori, NigoriPassKey, NigoriType, constant IV_SIZE
+components/sync/model/crypto/nigori.cc	239	(file)	constants DEFAULT_SCRYPT_COST_PARAMETER, PBKDF2_SALT, NIGORI_KEY_NAME; struct NigoriStream and Keys
+components/sync/model/crypto/nigori.cc	239	NigoriStream::operator<<	NigoriStream::append_value
+components/sync/model/crypto/nigori.cc	239	NigoriStream::operator<<	NigoriStream::append_type
+components/sync/model/crypto/nigori.cc	239	NigoriStream::str	NigoriStream::into_bytes
+components/sync/model/crypto/nigori.cc	239	GetHistogramSuffixForKeyDerivationMethod	histogram_suffix_for_key_derivation_method
+components/sync/model/crypto/nigori.cc	239	GetScryptCostParameter	SCRYPT_COST_PARAMETER
+components/sync/model/crypto/nigori.cc	239	Nigori::MakeCryptoPassKey	make_crypto_pass_key
+components/sync/model/crypto/nigori.cc	239	Nigori::SetUseScryptCostParameterForTesting	set_use_scrypt_cost_parameter_for_testing
+components/sync/model/crypto/nigori.cc	239	Nigori::Keys::InitByDerivationUsingPbkdf2	Keys::init_by_derivation_using_pbkdf2
+components/sync/model/crypto/nigori.cc	239	Nigori::Keys::InitByDerivationUsingScrypt	Keys::init_by_derivation_using_scrypt
+components/sync/model/crypto/nigori.cc	239	Nigori::Keys::InitByImport	Keys::init_by_import
+components/sync/model/crypto/nigori.cc	239	NigoriPassKey::ForTesting	NigoriPassKey::for_testing
+components/sync/model/crypto/nigori.cc	239	Nigori::CreateByDerivation	Nigori::create_by_derivation
+components/sync/model/crypto/nigori.cc	239	Nigori::CreateByImport	Nigori::create_by_import
+components/sync/model/crypto/nigori.cc	239	Nigori::GetKeyName	Nigori::get_key_name
+components/sync/model/crypto/nigori.cc	239	Nigori::Encrypt	Nigori::encrypt
+components/sync/model/crypto/nigori.cc	239	Nigori::EncryptToBytes	Nigori::encrypt_to_bytes
+components/sync/model/crypto/nigori.cc	239	Nigori::Decrypt	Nigori::decrypt
+components/sync/model/crypto/nigori.cc	239	Nigori::DecryptFromBytes	Nigori::decrypt_from_bytes
+components/sync/model/crypto/nigori.cc	239	Nigori::ExportKeys	Nigori::export_keys
+components/sync/model/crypto/nigori.cc	239	Nigori::GenerateScryptSalt	Nigori::generate_scrypt_salt
+components/sync/model/crypto/nigori.cc	239	Nigori::CreateByDerivationForTesting	Nigori::create_by_derivation_for_testing
+components/sync/model/crypto/nigori.cc	239	Nigori::CreateByDerivationImpl	Nigori::create_by_derivation_impl
+components/sync/nigori/nigori_local_change_processor.h	40	(file)	trait NigoriLocalChangeProcessor, struct NigoriMetadataBatch
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::ModelReadyToSync	model_ready_to_sync
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::Put	put
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::IsEntityUnsynced	is_entity_unsynced
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::GetMetadata	get_metadata
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::ReportError	report_error
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::GetControllerDelegate	get_controller_delegate
+components/sync/nigori/nigori_local_change_processor.h	40	NigoriLocalChangeProcessor::IsTrackingMetadata	is_tracking_metadata
+components/sync/nigori/nigori_local_change_processor.cc	10	(file)	NigoriMetadataBatch has derive Default and Clone
+components/sync/nigori/nigori_local_change_processor.cc	10	NigoriMetadataBatch::NigoriMetadataBatch	builtin Clone
+components/sync/nigori/nigori_sync_bridge.h	24	(file)	trait NigoriSyncBridge
+components/sync/nigori/nigori_sync_bridge.h	24	NigoriSyncBridge::MergeFullSyncData	merge_full_sync_data
+components/sync/nigori/nigori_sync_bridge.h	24	NigoriSyncBridge::ApplyIncrementalSyncChanges	apply_incremental_sync_changes
+components/sync/nigori/nigori_sync_bridge.h	24	NigoriSyncBridge::GetDataForCommit	get_data_for_commit
+components/sync/nigori/nigori_sync_bridge.h	24	NigoriSyncBridge::GetDataForDebugging	get_data_for_debugging
+components/sync/nigori/nigori_sync_bridge.h	24	NigoriSyncBridge::ApplyDisableSyncChanges	apply_disable_sync_changes
+components/sync/service/sync_error.h	40	(file)	struct SyncError, enum ErrorType
+components/sync/service/sync_error.cc	54	(file)	no constants
+components/sync/service/sync_error.cc	54	SyncError::CreateFromModelError	create_from_model_error
+components/sync/service/sync_error.cc	54	SyncError::CreateFromErrorType	create_from_error_type
+components/sync/service/sync_error.cc	54	SyncError::SyncError	SyncError::new
+components/sync/service/sync_error.cc	54	SyncError::location	location
+components/sync/service/sync_error.cc	54	SyncError::message	message
+components/sync/service/sync_error.cc	54	SyncError::error_type	error_type
+components/sync/service/sync_error.cc	54	SyncError::model_error_type	model_error_type
+components/sync/service/sync_error.cc	54	SyncError::GetMessagePrefix	get_message_prefix
+components/sync/service/bookmark_sync_error_state.h	15	(file)	struct BookmarkSyncErrorState
+components/sync/service/bookmark_sync_error_state.cc	30	(file)	no constants
+components/sync/service/bookmark_sync_error_state.cc	30	IsBookmarksLimitExceededError	is_bookmarks_limit_exceeded_error
+components/sync/service/bookmark_sync_error_state.cc	30	BookmarkSyncErrorState::IsActionableError	is_actionable_error
+components/sync/service/bookmark_sync_error_state.cc	30	BookmarkSyncErrorState::AcknowledgeError	acknowledge_error
+components/sync/service/data_type_encryption_handler.h	13	(file)	trait DataTypeEncryptionHandler
+components/sync/service/data_type_encryption_handler.h	13	DataTypeEncryptionHandler::HasCryptoError	has_crypto_error
+components/sync/service/data_type_encryption_handler.h	13	DataTypeEncryptionHandler::GetAllEncryptedDataTypes	get_all_encrypted_data_types
+components/sync/service/device_statistics_request.h	18	(file)	trait DeviceStatisticsRequest, enum DeviceStatisticsRequestState
+components/sync/service/device_statistics_request.h	18	DeviceStatisticsRequest::Start	start
+components/sync/service/device_statistics_request.h	18	DeviceStatisticsRequest::GetState	get_state
+components/sync/service/device_statistics_request.h	18	DeviceStatisticsRequest::GetResults	get_results
+components/sync/service/glue/sync_transport_data_prefs.h	52	(file)	struct SyncTransportDataPrefs
+components/sync/service/glue/sync_transport_data_prefs.cc	175	(file)	constants SYNC_GAIA_ID and the other pref keys
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SyncTransportDataPrefs	SyncTransportDataPrefs::new
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::RegisterProfilePrefs	register_profile_prefs
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::ClearForCurrentAccount	clear_for_current_account
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::KeepAccountSettingsPrefsOnlyForUsers	keep_account_settings_prefs_only_for_users
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetLastSyncedTime	get_last_synced_time
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetLastSyncedTime	set_last_synced_time
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetLastPollTime	get_last_poll_time
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetLastPollTime	set_last_poll_time
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetPollInterval	get_poll_interval
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetPollInterval	set_poll_interval
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetCurrentSyncingGaiaId	set_current_syncing_gaia_id
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetCurrentSyncingGaiaId	get_current_syncing_gaia_id
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::ClearCurrentSyncingGaiaId	clear_current_syncing_gaia_id
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::HasCurrentSyncingGaiaId	has_current_syncing_gaia_id
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::ClearCurrentSyncingGaiaId	clear_current_syncing_gaia_id_pref
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetCurrentDeviceCacheGuidsForAllGaiaIds	get_current_device_cache_guids_for_all_gaia_ids
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetCacheGuid	set_cache_guid
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetCacheGuid	get_cache_guid
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetBirthday	set_birthday
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetBirthday	get_birthday
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::SetBagOfChips	set_bag_of_chips
+components/sync/service/glue/sync_transport_data_prefs.cc	175	SyncTransportDataPrefs::GetBagOfChips	get_bag_of_chips
+components/sync/service/sync_client.h	41	(file)	trait SyncClient
+components/sync/service/sync_client.h	41	SyncClient::GetPrefService	get_pref_service
+components/sync/service/sync_client.h	41	SyncClient::GetIdentityManager	get_identity_manager
+components/sync/service/sync_client.h	41	SyncClient::GetNetworkTimeTracker	get_network_time_tracker
+components/sync/service/sync_client.h	41	SyncClient::GetLocalSyncBackendFolder	get_local_sync_backend_folder
+components/sync/service/sync_client.h	41	SyncClient::GetSyncInvalidationsService	get_sync_invalidations_service
+components/sync/service/sync_client.h	41	SyncClient::GetTrustedVaultClient	get_trusted_vault_client
+components/sync/service/sync_client.h	41	SyncClient::GetExtensionsActivity	get_extensions_activity
+components/sync/service/sync_client.h	41	SyncClient::GetSyncEngineFactory	get_sync_engine_factory
+components/sync/service/sync_client.h	41	SyncClient::IsCustomPassphraseAllowed	is_custom_passphrase_allowed
+components/sync/service/sync_client.h	41	SyncClient::RegisterTrustedVaultAutoUpgradeSyntheticFieldTrial	register_trusted_vault_auto_upgrade_synthetic_field_trial
+components/sync/service/sync_client.h	41	SyncClient::IsMetricsAndCrashReportingEnabled	is_metrics_and_crash_reporting_enabled
+components/sync/service/sync_engine_factory.h	25	(file)	trait SyncEngineFactory
+components/sync/service/sync_engine_factory.h	25	SyncEngineFactory::CreateSyncEngine	create_sync_engine
+components/sync/service/sync_engine_factory.h	25	SyncEngineFactory::HasTransportDataIncludingFirstSync	has_transport_data_including_first_sync
+components/sync/service/sync_engine_factory.h	25	SyncEngineFactory::CleanupOnDisableSync	cleanup_on_disable_sync
+components/sync/service/sync_engine_factory.h	25	SyncEngineFactory::ClearTransportDataForAccount	clear_transport_data_for_account
+components/sync/service/sync_token_status.h	17	(file)	struct SyncTokenStatus, with Default
+components/sync/service/trusted_vault_synthetic_field_trial.h	35	(file)	struct TrustedVaultAutoUpgradeSyntheticFieldTrialGroup, constant TRUSTED_VAULT_AUTO_UPGRADE_SYNTHETIC_FIELD_TRIAL_NAME
+components/sync/service/trusted_vault_synthetic_field_trial.h	35	TrustedVaultAutoUpgradeSyntheticFieldTrialGroup::is_valid	is_valid
+components/sync/service/trusted_vault_synthetic_field_trial.h	35	TrustedVaultAutoUpgradeSyntheticFieldTrialGroup::name	name
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	(file)	constants MAX_COHORT_ID and MAX_GROUP_TYPE_INDEX
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	GetGroupTypeName	get_group_type_name
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	GetGroupName	get_group_name
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	TrustedVaultAutoUpgradeSyntheticFieldTrialGroup:: GetMultiProfileConflictGroupName	get_multi_profile_conflict_group_name
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	TrustedVaultAutoUpgradeSyntheticFieldTrialGroup::FromProto	from_proto
+components/sync/service/trusted_vault_synthetic_field_trial.cc	83	PrintTo	builtin Display
+components/paint_preview/common/version.h	7	(file)	constant PAINT_PREVIEW_VERSION
+components/paint_preview/common/version.cc	4	(file)	constant PAINT_PREVIEW_VERSION
+components/url_formatter/spoof_checks/idn_spoof_checker_types.h	30	(file)	enum SkeletonType, struct TopDomainEntry, enum IdnSpoofCheckerResult

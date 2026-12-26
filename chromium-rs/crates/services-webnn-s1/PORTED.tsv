@@ -65,7 +65,10 @@ services/device/public/cpp/usb/usb_utils.cc	92	ConvertEndpointNumberToAddress	co
 services/device/public/cpp/usb/usb_utils.cc	92	GetUsbVersion	get_usb_version
 services/device/public/cpp/usb/usb_utils.cc	92	GetDeviceVersion	get_device_version
 chrome/installer/util/util_constants.h	200	(file)	constants
-chrome/installer/setup/brand_behaviors.h	16	(file)	missing declares brand functions implemented in brand-specific files outside the slice; they use base::FilePath, which no crate has
+chrome/installer/setup/brand_behaviors.h	16	(file)	brand_behaviors
+chrome/installer/setup/brand_behaviors.h	16	installer::UpdateInstallStatus	BrandBehaviors::update_install_status
+chrome/installer/setup/brand_behaviors.h	16	installer::GetDistributionData	BrandBehaviors::get_distribution_data
+chrome/installer/setup/brand_behaviors.h	16	installer::DoPostUninstallOperations	BrandBehaviors::do_post_uninstall_operations
 chrome/installer/setup/setup_constants.h	33	(file)	constants
 chrome/installer/setup/setup_constants.cc	23	(file)	constants
 chrome/installer/util/google_update_constants.h	58	(file)	missing kRegProfilesActive and kRegProfilesSignedIn are declared but not defined in the source tree; the other constants are ported

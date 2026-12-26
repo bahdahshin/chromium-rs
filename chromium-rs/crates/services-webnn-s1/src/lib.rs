@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because eight of its files were not
-//! compared with the C++ line by line in the second review.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -32,6 +32,8 @@
 //! - `services/device/public/cpp/device_features.{h,cc}`: [`device_features`]
 //! - `services/device/public/cpp/usb/usb_utils.{h,cc}`: [`usb_utils`]
 //! - `chrome/installer/util/util_constants.h`: [`util_constants`]
+//! - `chrome/installer/setup/brand_behaviors.h`: [`brand_behaviors`], as a
+//!   trait
 //! - `chrome/installer/setup/setup_constants.{h,cc}`: [`setup_constants`]
 //! - `chrome/installer/util/google_update_constants.{h,cc}`:
 //!   [`google_update_constants`]
@@ -51,9 +53,6 @@
 //! - `services/device/public/cpp/device_features.cc`: the Windows check, and
 //!   `ShouldPreferLocationPortal`, which queries the Linux app sandbox. The
 //!   caller passes its result to [`device_features::get_location_provider_manager_mode`].
-//! - `chrome/installer/setup/brand_behaviors.h`: three functions implemented in
-//!   brand-specific files outside this slice. They use `base::FilePath`, which
-//!   no crate has.
 //! - `chrome/installer/util/google_update_settings.h`: the functions defined in
 //!   `google_update_settings_win.cc` (the Windows registry) are not ported,
 //!   because that file is compiled only for Windows. Of the functions in
@@ -67,11 +66,11 @@
 //!   `UpdateInstallStatus`, `SetProgress`, the update-policy functions,
 //!   `GetUninstallCommandLine`, `GetGoogleUpdateVersion`, the update details)
 //!   are defined in the Windows file only and are not ported.
-//! - `chrome/installer/util/google_update_settings.h`: the types `UpdatePolicy`
-//!   (enum) and `ProductData` (struct), and the static members of
-//!   `GoogleUpdateSettings` (`kPoliciesKey` and the other `k...` values). They
-//!   are declared for every platform, but only the Windows functions use them,
-//!   so they are not ported here.
+//! - `chrome/installer/util/google_update_settings.h`: the static members of
+//!   `GoogleUpdateSettings` (`kPoliciesKey` and the other `k...` values). Their
+//!   definitions are in `google_update_settings_win.cc`, which is compiled only
+//!   for Windows, so they are not ported. The types `UpdatePolicy` and
+//!   `ProductData` are ported in [`google_update_settings`].
 //! - `chrome/installer/util/google_update_constants.h`: `kRegProfilesActive` and
 //!   `kRegProfilesSignedIn` are declared, but no definition is in the source
 //!   tree. The other constants are ported.
@@ -109,11 +108,16 @@
 //! - `setup_constants` and `util_constants`: the branding-only constants
 //!   (`GOOGLE_CHROME_BRANDING`) are included in every build. The C++ constant
 //!   names are kept in SCREAMING_SNAKE_CASE, without the `k` prefix.
+//! - `webnn_switches`: the Windows and macOS switch names are declared on every
+//!   platform, although the C++ header declares them only on those systems.
+//! - `brand_behaviors`: the three functions are a trait, and `std::wstring` is
+//!   a `String`.
 //! - `usb_utils`: the two `ConvertEndpointNumberToAddress` overloads are
 //!   [`usb_utils::convert_endpoint_number_to_address`] and
 //!   [`usb_utils::convert_endpoint_info_to_address`].
 
 pub mod audio_reference;
+pub mod brand_behaviors;
 pub mod device_features;
 pub mod ep_device_info;
 pub mod error;

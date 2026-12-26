@@ -26,7 +26,7 @@
 //! ## State
 //!
 //! This crate has not been accepted, because four C++ tests of the diagnostics
-//! provider are not ported, and some tests were not compared with the C++.
+//! provider are not ported.
 //!
 //! ## Not ported
 //!
@@ -38,19 +38,24 @@
 //!   `crypto_s1::primitives::Primitives`, since the crate takes the primitives as a trait.
 //! - `BoundSessionOAuthMultiLoginDelegate` is generic over the result type, since the
 //!   result type is not in this crate.
-//! - `LOG` calls, such as the error in `IsImageSizeValid`.
+//! - `LOG` calls. `IsImageSizeValid` does not write its `LOG(ERROR)` line when the size is too
+//!   large. Its `label` argument is accepted and not used. The result is the same as in C++.
 //!
 //! ## Tests not ported
 //!
 //! - `DiagnosticsProviderTest.Basic`, `GetDetailedStateOfLoadingOfRefreshTokens`,
 //!   `GetDelayBeforeMakingAccessTokenRequests` and `GetDelayBeforeMakingCookieRequests`
-//!   (4 tests in `diagnostics_provider_unittest.cc`). They use `IdentityTestEnvironment`,
-//!   `IdentityManager` and `DiagnosticsProviderImpl` (`internal/identity_manager/diagnostics_provider_impl.cc`).
-//!   No crate in this tree has them, and this crate holds only the `DiagnosticsProvider`
-//!   trait. So the tests would run no logic of this crate. Porting them needs
-//!   `IdentityManager`, which is not ported.
+//!   (4 tests in `diagnostics_provider_unittest.cc`). Each test gets the provider with
+//!   `IdentityManager::GetDiagnosticsProvider()` in `IdentityTestEnvironment`. The logic
+//!   they check is `DiagnosticsProviderImpl` in
+//!   `internal/identity_manager/diagnostics_provider_impl.cc`. That file is in no crate
+//!   (it is not in `crates/INDEX.tsv`), and it is outside this slice. This crate holds only
+//!   the `DiagnosticsProvider` trait, so the tests would run no logic of this crate.
 //! - `ReferringAppTest.FromReferrinugAppInfo` in `credit_card_form_event_unittest.cc`. It is
 //!   compiled only for Android, like `FromReferringAppInfo`.
+//! - The `static_cast<int>(ValueA(42))` line of `TypedIdTest.Value` in `typed_value_unittest.cc`.
+//!   It uses the explicit conversion to `T`, which `TypedValue` does not have (see below). The
+//!   `value()` line of the same test is ported.
 //!
 //! ## Differences from the C++
 //!
@@ -60,10 +65,13 @@
 //!   returned by `cast_executable_type_to_string`.
 //! - Pointers are indices or slices. `BufferViewBase` is `ConstBufferView` and
 //!   `MutableBufferView`, and `seek` takes an offset.
+//! - `read<T>` and `write<T>` are only for the integer types `u8`, `u16`, `u32` and `u64`
+//!   (the `Pod` trait). The C++ templates accept any trivially copyable type.
 //! - Integer templates over `T` are functions over the `BitInt` trait. The bit operations
 //!   behave as in C++ for every width.
-//! - `TypedValue` has no `explicit operator T()`. Rust has no conversion to a type
-//!   parameter, so the value is read with `value()`.
+//! - `TypedValue` has no `explicit operator T()`. This is a limit of Rust, not a choice: a
+//!   generic `impl<T> From<TypedValue<..>> for T` is rejected by the orphan and coherence
+//!   rules, since it overlaps with `impl<T> From<T> for T`. The value is read with `value()`.
 //! - The `static_assert` in `TypedIdTest.StrongType` that the two tags do not convert
 //!   is not a runtime check. In Rust the two tagged types have no conversion, which
 //!   the compiler checks. The test only checks that the two tags are different types.
@@ -81,8 +89,10 @@
 //!   (3, 11, 12, 51, 58, 60, 79 and 91). They keep their values, so that the values are not
 //!   reused. They are documented in `oauth_consumer_id.rs`.
 //! - `BindingKeyRegistrationTokenResult::registration_token` is a `String`, while the C++
-//!   field is a `std::string`. A token that is not valid UTF-8 cannot be stored. The crate
-//!   does not check this.
+//!   field is a `std::string`, which may hold any bytes. A Rust `String` must be valid
+//!   UTF-8, so a token with bytes that are not UTF-8 cannot be stored in this type. The
+//!   field type is kept, because a `Vec<u8>` would change the public signature. Callers
+//!   that get such a token from the C++ side cannot pass it through this crate.
 
 pub mod access_token_info;
 pub mod account_capabilities_constants;

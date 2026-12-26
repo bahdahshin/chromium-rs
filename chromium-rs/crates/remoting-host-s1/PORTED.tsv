@@ -138,7 +138,10 @@ remoting/host/remote_open_url/url_forwarder_configurator.h	22	(file)	missing Cre
 remoting/host/remote_open_url/url_forwarder_configurator.h	22	UrlForwarderConfigurator::IsUrlForwarderSetUp	UrlForwarderConfigurator::is_url_forwarder_set_up
 remoting/host/remote_open_url/url_forwarder_configurator.h	22	UrlForwarderConfigurator::SetUpUrlForwarder	UrlForwarderConfigurator::set_up_url_forwarder
 remoting/host/remote_open_url/url_forwarder_configurator.cc	13	(file)	functions
-remoting/host/remote_open_url/url_forwarder_configurator.cc	13	UrlForwarderConfigurator::Create	other-system Apple
-remoting/host/usage_stats_consent.h	8	(file)	missing the three functions are defined outside this slice
+remoting/host/remote_open_url/url_forwarder_configurator.cc	13	UrlForwarderConfigurator::Create	UrlForwarderConfigurator::create_unsupported_platform (the branch for systems that are not Linux or Windows)
+remoting/host/usage_stats_consent.h	8	(file)	functions
+remoting/host/usage_stats_consent.h	8	GetUsageStatsConsent	get_usage_stats_consent
+remoting/host/usage_stats_consent.h	8	IsUsageStatsAllowed	is_usage_stats_allowed
+remoting/host/usage_stats_consent.h	8	SetUsageStatsConsent	set_usage_stats_consent
 remoting/host/webauthn/remote_webauthn_state_change_notifier.h	12	(file)	trait RemoteWebAuthnStateChangeNotifier
 remoting/host/webauthn/remote_webauthn_state_change_notifier.h	12	RemoteWebAuthnStateChangeNotifier::NotifyStateChange	RemoteWebAuthnStateChangeNotifier::notify_state_change

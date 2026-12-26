@@ -8,8 +8,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because two C++ tests of the BlueZ
-//! service records are not ported, and ten interface headers were not compared
-//! with the C++.
+//! service records and 22 of the GATT descriptors are not ported, and four
+//! headers for Windows were not compared with the C++.
 //!
 //! ## C++ files covered
 //!
@@ -118,8 +118,8 @@
 //!   argument, and return the value of the other branch when it is `false`.
 //! - `CHECK` failures that the C++ turns into a crash return `None` or an empty
 //!   result instead: see [`bluez::service_attribute_value`],
-//!   [`bluez::service_record`], [`media::opus_constants`] and
-//!   [`bluetooth_socket_thread`].
+//!   [`bluez::service_record`] and [`media::opus_constants`]. The `DCHECK`s of
+//!   [`bluetooth_socket_thread`] are `debug_assert!`s.
 //! - [`bluetooth_socket_thread::BluetoothSocketThread`] does not start an OS
 //!   thread. Its task runner is a [`chromium_base::task::TaskQueue`] that the
 //!   caller runs.

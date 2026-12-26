@@ -64,7 +64,7 @@ services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::JsonPi
 services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::AppendString	JsonPipeOutputWriter::append_string
 services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::Flush	JsonPipeOutputWriter::flush
 services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::WriteBuffer	JsonPipeOutputWriter::write_buffer
-services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::CreateTaskRunner	missing background sequence: this port has no task runner, so the export runs on the calling thread
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::CreateTaskRunner	missing the data pipes of chromium-mojom are Rc-based and not Send, and chromium-base has no thread-pool sequence, so the export runs on the calling thread
 services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::Worker	run_worker
 services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::OnDataAvailable	run_worker
 services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::OnDataComplete	run_worker

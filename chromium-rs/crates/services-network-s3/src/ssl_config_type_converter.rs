@@ -19,8 +19,9 @@ use net_cert_s1::ssl_config_service::{
 use net_ssl_s1::ssl_config::{SSL_PROTOCOL_VERSION_TLS1_2, SSL_PROTOCOL_VERSION_TLS1_3};
 
 /// `SSL_GROUP_MLKEM1024`. It is not in the crates of this port, so it is the
-/// IANA codepoint of ML-KEM-1024 (0x0202). The value is not checked against
-/// BoringSSL, because its headers are not in the source tree.
+/// IANA codepoint of ML-KEM-1024, taken from memory as 0x0202. The value is not
+/// checked against BoringSSL, whose headers are not in the source tree, nor
+/// against the IANA registry.
 pub const SSL_GROUP_MLKEM1024: u16 = 0x0202;
 
 /// `mojo::MojoSSLVersionToNetSSLVersion(network::mojom::SSLVersion)`.

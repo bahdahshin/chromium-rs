@@ -1,0 +1,115 @@
+# C++ file	lines	function	in Rust
+net/http/bidirectional_stream_request_info.h	27	(file)	struct BidirectionalStreamRequestInfo (fields, default values in new)
+net/http/bidirectional_stream_request_info.cc	5	(file)	builtin Default (same as the C++ defaulted constructor and destructor)
+net/http/cache_body_decompressor.h	66	(file)	constants MAX_CONSECUTIVE_ZERO_OUTPUT_COUNT and MAX_DECOMPRESSED_BODY_SIZE; traits ZstdDCtx and ZstdDecompressorFactory; struct ZstdProgress
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::input_buffer	CacheBodyDecompressor::input_buffer
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::has_leftover	CacheBodyDecompressor::has_leftover
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::leftover_len	CacheBodyDecompressor::leftover_len
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::consecutive_zero_output_count	CacheBodyDecompressor::consecutive_zero_output_count
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::frame_complete	CacheBodyDecompressor::frame_complete
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::set_expected_content_length	CacheBodyDecompressor::set_expected_content_length
+net/http/cache_body_decompressor.h	66	CacheBodyDecompressor::total_output_bytes	CacheBodyDecompressor::total_output_bytes
+net/http/cache_body_decompressor.cc	154	(file)	constant ZSTD_WINDOW_LOG_MAX (23), used by init; zstd itself is behind ZstdDecompressorFactory
+net/http/cache_body_decompressor.cc	154	CustomCalloc	missing zstd allocation hook (calloc) for ZSTD_createDCtx_advanced; zstd is supplied by ZstdDecompressorFactory, which allocates its own context
+net/http/cache_body_decompressor.cc	154	CustomFree	missing zstd allocation hook (free) for ZSTD_createDCtx_advanced; zstd is supplied by ZstdDecompressorFactory, which frees its own context
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::ZstdDCtxDeleter::operator()	builtin Drop of Box<dyn ZstdDCtx>
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::~CacheBodyDecompressor	builtin Drop (calls reset)
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::Init	CacheBodyDecompressor::init
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::EnsureInputBuffer	CacheBodyDecompressor::ensure_input_buffer
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::Decompress	CacheBodyDecompressor::decompress
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::DecompressLeftover	CacheBodyDecompressor::decompress_leftover
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::DoDecompress	CacheBodyDecompressor::do_decompress
+net/http/cache_body_decompressor.cc	154	CacheBodyDecompressor::Reset	CacheBodyDecompressor::reset
+net/http/http_stream_pool_request_info.h	52	(file)	struct HttpStreamPoolRequestInfo<'a>; move-only, so no Clone
+net/http/http_stream_pool_request_info.cc	47	(file)	builtin move constructor, move assignment and destructor (Rust moves and drops fields)
+net/http/http_stream_pool_request_info.cc	47	HttpStreamPoolRequestInfo::HttpStreamPoolRequestInfo	HttpStreamPoolRequestInfo::new
+net/http/partial_data.h	70	(file)	struct PartialData; constants LENGTH_HEADER, RANGE_HEADER, DATA_STREAM and the CachedRange state
+net/http/partial_data.h	70	PartialData::initial_validation	PartialData::initial_validation
+net/http/partial_data.h	70	PartialData::range_requested	PartialData::range_requested
+net/http/partial_data.cc	371	(file)	constants kLengthHeader, kRangeHeader and kDataStream; free functions range_header_value and get_available_range_completed
+net/http/partial_data.cc	371	PartialData::Init	PartialData::init
+net/http/partial_data.cc	371	PartialData::SetHeaders	PartialData::set_headers
+net/http/partial_data.cc	371	PartialData::RestoreHeaders	PartialData::restore_headers
+net/http/partial_data.cc	371	PartialData::ShouldValidateCache	PartialData::should_validate_cache
+net/http/partial_data.cc	371	PartialData::PrepareCacheValidation	PartialData::prepare_cache_validation
+net/http/partial_data.cc	371	PartialData::IsCurrentRangeCached	PartialData::is_current_range_cached
+net/http/partial_data.cc	371	PartialData::IsLastRange	PartialData::is_last_range
+net/http/partial_data.cc	371	PartialData::UpdateFromStoredHeaders	PartialData::update_from_stored_headers
+net/http/partial_data.cc	371	PartialData::SetRangeToStartDownload	PartialData::set_range_to_start_download
+net/http/partial_data.cc	371	PartialData::IsRequestedRangeOK	PartialData::is_requested_range_ok
+net/http/partial_data.cc	371	PartialData::ResponseHeadersOK	PartialData::response_headers_ok
+net/http/partial_data.cc	371	PartialData::FixResponseHeaders	PartialData::fix_response_headers
+net/http/partial_data.cc	371	PartialData::FixContentLength	PartialData::fix_content_length
+net/http/partial_data.cc	371	PartialData::CacheRead	PartialData::cache_read
+net/http/partial_data.cc	371	PartialData::IsNetworkReadOK	PartialData::is_network_read_ok
+net/http/partial_data.cc	371	PartialData::CacheWrite	PartialData::cache_write
+net/http/partial_data.cc	371	PartialData::OnCacheReadCompleted	PartialData::on_cache_read_completed
+net/http/partial_data.cc	371	PartialData::OnNetworkReadCompleted	PartialData::on_network_read_completed
+net/http/partial_data.cc	371	PartialData::GetNextRangeLen	PartialData::get_next_range_len
+net/http/partial_data.cc	371	PartialData::GetAvailableRangeCompleted	get_available_range_completed
+net/http/proxy_fallback.h	12	(file)	declaration of CanFalloverToNextProxy as can_fallover_to_next_proxy
+net/http/proxy_fallback.cc	61	(file)	no other code
+net/http/proxy_fallback.cc	61	CanFalloverToNextProxy	can_fallover_to_next_proxy
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	(file)	trait NamedTriggerObserver, trait RuleHost, struct TriggerRule (stand-in) and the metadata structs, RuleTriggeredCallback
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::trigger_chance	BackgroundTracingRule::trigger_chance
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::delay	BackgroundTracingRule::delay
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::rule_name	BackgroundTracingRule::rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::triggered_value	BackgroundTracingRule::triggered_value
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::flow_id	BackgroundTracingRule::flow_id
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::is_crash	BackgroundTracingRule::is_crash
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::is_startup	BackgroundTracingRule::is_startup
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::DoInstall	BackgroundTracingRule::do_install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::DoUninstall	BackgroundTracingRule::do_uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.h	62	BackgroundTracingRule::installed	BackgroundTracingRule::installed
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	(file)	constant STARTUP_TRACING_TRIGGER_NAME; free functions ticks_plus, ticks_minus, snapped_to_next_tick; RuleKind and the kind structs
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::~BackgroundTracingRule	BackgroundTracingRule::drop
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::Install	BackgroundTracingRule::install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::Uninstall	BackgroundTracingRule::uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::OnNamedTrigger	BackgroundTracingRule::on_named_trigger
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::OnRuleTriggered	BackgroundTracingRule::on_rule_triggered
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::GetDefaultRuleName	BackgroundTracingRule::default_rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::ToProtoForTesting	BackgroundTracingRule::to_proto_for_testing
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::GenerateMetadataProto	BackgroundTracingRule::generate_metadata_proto
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::Setup	BackgroundTracingRule::setup
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::NamedTriggerRule	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::Create	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::DoInstall	BackgroundTracingRule::do_install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::DoUninstall	BackgroundTracingRule::do_uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::ToProtoForTesting	BackgroundTracingRule::to_proto_for_testing
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::GenerateMetadataProto	BackgroundTracingRule::generate_metadata_proto
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	NamedTriggerRule::GetDefaultRuleName	BackgroundTracingRule::default_rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::HistogramRule	BackgroundTracingRule::histogram_kind
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::Create	BackgroundTracingRule::histogram_kind
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::DoInstall	BackgroundTracingRule::do_install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::DoUninstall	BackgroundTracingRule::do_uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::ToProtoForTesting	BackgroundTracingRule::to_proto_for_testing
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::GenerateMetadataProto	BackgroundTracingRule::generate_metadata_proto
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::OnAgentAdded	BackgroundTracingRule::on_agent_added
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::OnAgentRemoved	BackgroundTracingRule::on_agent_removed
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::OnHistogramChangedCallback	BackgroundTracingRule::on_histogram_changed
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	HistogramRule::GetDefaultRuleName	BackgroundTracingRule::default_rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	TimerRule::Create	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	TimerRule::DoInstall	BackgroundTracingRule::do_install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	TimerRule::DoUninstall	BackgroundTracingRule::do_uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	TimerRule::GenerateMetadataProto	BackgroundTracingRule::generate_metadata_proto
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	TimerRule::GetDefaultRuleName	BackgroundTracingRule::default_rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::RepeatingIntervalRule	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::Create	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::DoInstall	BackgroundTracingRule::do_install
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::DoUninstall	BackgroundTracingRule::do_uninstall
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::ToProtoForTesting	BackgroundTracingRule::to_proto_for_testing
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::GenerateMetadataProto	BackgroundTracingRule::generate_metadata_proto
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::GetDefaultRuleName	BackgroundTracingRule::default_rule_name
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::GetFireTimeForInterval	BackgroundTracingRule::get_fire_time_for_interval
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::GetNextIntervalStart	BackgroundTracingRule::get_next_interval_start
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::UpdateNextFireTime	BackgroundTracingRule::update_next_fire_time
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::ScheduleNextTick	BackgroundTracingRule::schedule_next_tick
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	RepeatingIntervalRule::OnTick	BackgroundTracingRule::on_tick
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::Create	BackgroundTracingRule::create
+services/tracing/public/cpp/background_tracing/background_tracing_rule.cc	418	BackgroundTracingRule::Append	BackgroundTracingRule::append
+services/tracing/public/cpp/background_tracing/triggers_data_source.h	20	(file)	struct TriggersDataSource; struct ChromeTriggerPacket; trait TriggerTraceSink
+services/tracing/public/cpp/background_tracing/triggers_data_source.cc	33	(file)	constants TRACE_CLOCK_ID and DATA_SOURCE_NAME
+services/tracing/public/cpp/background_tracing/triggers_data_source.cc	33	TriggersDataSource::Register	TriggersDataSource::register
+services/tracing/public/cpp/background_tracing/triggers_data_source.cc	33	TriggersDataSource::EmitTrigger	TriggersDataSource::emit_trigger
+services/tracing/public/cpp/background_tracing/triggers_data_source.cc	33	TriggersDataSource::OnStart	TriggersDataSource::on_start
+services/tracing/public/cpp/background_tracing/triggers_data_source.cc	33	TriggersDataSource::OnStop	TriggersDataSource::on_stop

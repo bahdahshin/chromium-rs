@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++ line by line.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -81,14 +81,17 @@
 //! - `kPasskeyUnlockPromo` is `BASE_RUNTIME_MUTABLE_FEATURE` in C++. Its
 //!   mutability is not modelled.
 //! - `std::u16string` is `Vec<u16>`, so a password keeps its code units even
-//!   when they are not valid UTF-16. The `char16_t` constants are `&str`, which
-//!   hold the same characters, since each one is valid UTF-16 text.
+//!   when they are not valid UTF-16. Most `char16_t` string constants are
+//!   `&str`, which hold the same characters, since each one is valid UTF-16
+//!   text. The preview mask and the replacement character are `u16` values.
 //! - `PasswordString` keeps the units in one of two backings, plain or process
-//!   bound, as the C++ `std::variant` does. A Rust move leaves nothing behind,
-//!   so the C++ move constructor's clearing of its source is done by
-//!   `std::mem::take`, and a test that moves onto itself is a move out and
-//!   back. The plain `Vec` of the caller is consumed. Only the process-bound
-//!   copy is zeroed, because a moved `Vec` can not be cleared from outside.
+//!   bound, as the C++ `std::variant` does. A Rust move does not clear the
+//!   source. Where the C++ move constructor leaves the source empty, a caller
+//!   uses `std::mem::take`, which leaves an empty `PasswordString` behind, and
+//!   a test that moves onto itself is a move out and back. The plain `Vec` of
+//!   the caller is moved into the value and is not zeroed. Only the
+//!   process-bound copy of the caller's units is zeroed, after it has been
+//!   encrypted.
 //! - `Debug` of `PasswordString` does not print the password.
 //! - `PasswordStoreBackendError` derives its copy and move operations, and the
 //!   Linux build has only the error type field.

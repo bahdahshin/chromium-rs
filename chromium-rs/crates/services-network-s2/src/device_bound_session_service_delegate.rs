@@ -192,12 +192,10 @@ impl DeviceBoundSessionServiceDelegate {
         cert_info: Rc<SSLCertRequestInfo>,
         callback: SelectClientCertificateCallback,
     ) {
-        let Some(observer) = self
-            .inner
-            .url_loader_network_observer
-            .as_ref()
-            .filter(|observer| observer.is_connected())
-        else {
+        // C++ checks `is_bound()`, which is true for a remote whose pipe has
+        // closed too. A call on such a remote is dropped with its responder,
+        // and the responder then disconnects, which cancels the request.
+        let Some(observer) = self.inner.url_loader_network_observer.as_ref() else {
             callback(None, None, true);
             return;
         };
@@ -223,7 +221,9 @@ impl DeviceBoundSessionServiceDelegate {
 #[cfg(test)]
 mod tests {
     use std::cell::RefCell;
+    use std::sync::Arc;
 
+    use chromium_base::time::Time;
     use chromium_mojom::bindings::{pipe, Receiver};
     use chromium_mojom::mojo::public::mojom::base::byte_size::ByteSize;
     use chromium_mojom::mojo::public::mojom::base::unguessable_token::UnguessableToken;
@@ -237,11 +237,85 @@ mod tests {
         AuthChallengeResponder, LoadInfo, LocalNetworkAccessResult, TransportType,
     };
     use chromium_mojom::url::mojom::url::Url;
+    use net_ssl_s1::x509_certificate::{CertPrincipal, CryptoBuffer, SignatureAlgorithm};
 
     use super::*;
 
-    /// The certificates of the tests. The tests here use no certificate, so
-    /// the typemaps convert only the request information.
+    #[derive(Debug)]
+    struct FakeBuffer(Vec<u8>);
+
+    impl CryptoBuffer for FakeBuffer {
+        fn bytes(&self) -> &[u8] {
+            &self.0
+        }
+    }
+
+    /// A certificate that holds only its buffers. No X.509 parser is in the
+    /// workspace, so the test checks the bytes that cross the mojom boundary.
+    #[derive(Debug)]
+    struct FakeCert {
+        buffers: Vec<Arc<dyn CryptoBuffer>>,
+        principal: CertPrincipal,
+    }
+
+    impl FakeCert {
+        fn create(leaf: &[u8], intermediates: &[Vec<u8>]) -> Rc<dyn X509Certificate> {
+            let buffers = std::iter::once(leaf.to_vec())
+                .chain(intermediates.iter().cloned())
+                .map(|bytes| Arc::new(FakeBuffer(bytes)) as Arc<dyn CryptoBuffer>)
+                .collect();
+            Rc::new(Self {
+                buffers,
+                principal: CertPrincipal::default(),
+            })
+        }
+    }
+
+    impl X509Certificate for FakeCert {
+        fn serial_number(&self) -> &[u8] {
+            &[]
+        }
+        fn subject(&self) -> &CertPrincipal {
+            &self.principal
+        }
+        fn issuer(&self) -> &CertPrincipal {
+            &self.principal
+        }
+        fn valid_start(&self) -> Time {
+            Time::UNIX_EPOCH
+        }
+        fn valid_expiry(&self) -> Time {
+            Time::UNIX_EPOCH
+        }
+        fn signature_algorithm(&self) -> Option<SignatureAlgorithm> {
+            None
+        }
+        fn set_valid_start_for_testing(&mut self, _time: Time) {}
+        fn set_valid_expiry_for_testing(&mut self, _time: Time) {}
+        fn cert_buffer(&self) -> &Arc<dyn CryptoBuffer> {
+            &self.buffers[0]
+        }
+        fn cert_buffers(&self) -> &[Arc<dyn CryptoBuffer>] {
+            &self.buffers
+        }
+        fn equals_excluding_chain(&self, other: &dyn X509Certificate) -> bool {
+            self.cert_buffer().bytes() == other.cert_buffer().bytes()
+        }
+        fn equals_including_chain(&self, other: &dyn X509Certificate) -> bool {
+            self.cert_buffers()
+                .iter()
+                .map(|buffer| buffer.bytes())
+                .eq(other.cert_buffers().iter().map(|buffer| buffer.bytes()))
+        }
+        fn has_expired(&self) -> bool {
+            false
+        }
+        fn verify_name_match(&self, _hostname: &str) -> bool {
+            true
+        }
+    }
+
+    /// The certificates are the bytes of the mojom form.
     struct FakeTypemaps;
 
     impl CertificateTypemaps for FakeTypemaps {
@@ -254,9 +328,21 @@ mod tests {
 
         fn certificate_from_mojom(
             &self,
-            _certificate: MojomX509Certificate,
+            certificate: MojomX509Certificate,
         ) -> Option<Rc<dyn X509Certificate>> {
-            None
+            Some(FakeCert::create(
+                &certificate.cert,
+                &certificate.intermediates,
+            ))
+        }
+    }
+
+    /// The `DummySSLPrivateKey` of the C++ test. It signs nothing.
+    struct DummySSLPrivateKey;
+
+    impl MojomSSLPrivateKey for DummySSLPrivateKey {
+        fn sign(&self, _algorithm: u16, _input: Vec<u8>, callback: Box<dyn FnOnce(i32, Vec<u8>)>) {
+            callback(0, Vec::new());
         }
     }
 
@@ -450,6 +536,88 @@ mod tests {
         let result = select(&delegate);
         queue.run_until_idle();
         assert_eq!(*result.borrow(), Some((false, true)));
+    }
+
+    /// Like `select`, but it records the certificate and whether a key came.
+    type CertSelection = Rc<RefCell<Option<(Option<Rc<dyn X509Certificate>>, bool, bool)>>>;
+
+    fn select_recording_certificate(delegate: &DeviceBoundSessionServiceDelegate) -> CertSelection {
+        let result: CertSelection = Rc::new(RefCell::new(None));
+        let callback_result = Rc::clone(&result);
+        delegate.select_client_certificate(
+            &url_parse_s1::gurl("https://example.com"),
+            Rc::new(SSLCertRequestInfo::new()),
+            Box::new(move |certificate, private_key, cancel| {
+                *callback_result.borrow_mut() = Some((certificate, private_key.is_some(), cancel));
+            }),
+        );
+        result
+    }
+
+    #[test]
+    fn select_client_certificate_cert_selected() {
+        let queue = TaskQueue::default();
+        // The key receivers are kept alive, as the C++ self-owned receiver is.
+        let keys: Rc<RefCell<Vec<Receiver<dyn MojomSSLPrivateKey>>>> =
+            Rc::new(RefCell::new(Vec::new()));
+        let keys_for_observer = Rc::clone(&keys);
+        let queue_for_observer = queue.clone();
+        let test_cert = FakeCert::create(b"ok_cert", &[]);
+        let mojom_cert = MojomX509Certificate {
+            cert: b"ok_cert".to_vec(),
+            intermediates: Vec::new(),
+        };
+        let (delegate, _receiver) = delegate_with(
+            &queue,
+            Box::new(move |responder| {
+                let responder = responder.bind();
+                let (key_remote, key_receiver) =
+                    pipe::<dyn MojomSSLPrivateKey>(&queue_for_observer);
+                keys_for_observer
+                    .borrow_mut()
+                    .push(key_receiver.bind(Rc::new(DummySSLPrivateKey)));
+                let certificate = mojom_cert.clone();
+                responder.call(move |responder| {
+                    responder.continue_with_certificate(
+                        certificate,
+                        "DummyProvider".to_owned(),
+                        vec![1, 2],
+                        key_remote,
+                    );
+                });
+            }),
+        );
+        let result = select_recording_certificate(&delegate);
+        queue.run_until_idle();
+
+        let result = result.borrow();
+        let (certificate, has_key, cancel) = result.as_ref().expect("the callback ran");
+        assert!(!cancel);
+        let certificate = certificate.as_ref().expect("the certificate was selected");
+        assert!(test_cert.equals_including_chain(certificate.as_ref()));
+        assert!(has_key);
+    }
+
+    /// The observer is bound, but its pipe is closed. C++ still sends the
+    /// request, and the responder that goes with it cancels the request.
+    #[test]
+    fn select_client_certificate_observer_disconnected() {
+        let queue = TaskQueue::default();
+        let (observer_remote, observer_receiver) =
+            pipe::<dyn URLLoaderNetworkServiceObserver>(&queue);
+        drop(observer_receiver);
+        let delegate = DeviceBoundSessionServiceDelegate::new(
+            Some(observer_remote),
+            queue.clone(),
+            Rc::new(FakeTypemaps),
+        );
+        let result = select_recording_certificate(&delegate);
+        queue.run_until_idle();
+        let result = result.borrow();
+        let (certificate, has_key, cancel) = result.as_ref().expect("the callback ran");
+        assert!(certificate.is_none());
+        assert!(!has_key);
+        assert!(*cancel);
     }
 
     #[test]

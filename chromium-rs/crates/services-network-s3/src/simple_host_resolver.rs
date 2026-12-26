@@ -67,8 +67,9 @@ pub fn create_with_factory(
     Box::new(SimpleHostResolverImpl::new(None, Some(factory), queue))
 }
 
-/// `SimpleHostResolver::Create(mojom::NetworkContext*)`. The context must
-/// outlive the resolver, as in C++.
+/// `SimpleHostResolver::Create(mojom::NetworkContext*)`. The C++ takes a raw
+/// pointer that must outlive the resolver. Here the resolver holds an `Rc`, so
+/// the context stays alive as long as the resolver does.
 pub fn create(
     network_context: Rc<dyn NetworkContext>,
     queue: TaskQueue,
@@ -244,6 +245,7 @@ impl SimpleHostResolver for SimpleHostResolverImpl {
 mod tests {
     use super::*;
     use crate::test_network_context::FakeNetworkContext;
+    use chromium_mojom::services::network::public::mojom::host_resolver::DnsQueryType;
     use chromium_mojom::services::network::public::mojom::host_resolver::HostResolverHost as Host;
     use chromium_mojom::services::network::public::mojom::network_param::HostPortPair;
     use net_base_s2::net_error_list::{ERR_FAILED, ERR_NAME_NOT_RESOLVED, OK};
@@ -341,7 +343,10 @@ mod tests {
                     port: request.port,
                 }),
                 NetworkAnonymizationKey::Empty(Default::default()),
-                Some(ResolveHostParameters::default()),
+                Some(ResolveHostParameters {
+                    dns_query_type: DnsQueryType::A,
+                    ..ResolveHostParameters::default()
+                }),
                 Box::new(move |result, _info, addresses, _endpoints| {
                     *sink.borrow_mut() = Some((result, addresses));
                 }),

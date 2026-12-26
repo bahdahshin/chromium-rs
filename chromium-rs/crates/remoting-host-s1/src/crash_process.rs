@@ -26,7 +26,8 @@ pub fn crash_process_location(location: &Location, function_name: &str) -> ! {
 /// `CrashProcess(function_name, file_name, line_number)`. The C++ stops the
 /// process with `NOTREACHED()`. This port panics with the same message:
 /// "Requested by FUNCTION at FILE, line LINE.", cut to 1023 bytes at a
-/// character boundary. The C++ cut can split a UTF-8 sequence.
+/// character boundary. A cut that would split a UTF-8 sequence moves back to
+/// the start of that sequence, so the message can be up to three bytes short.
 ///
 /// # Panics
 ///

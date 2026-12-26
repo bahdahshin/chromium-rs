@@ -64,10 +64,15 @@ impl CreditCardCloudTokenData {
     }
 
     /// `Compare()`: compares the fields in order, and returns -1, 0 or 1. The
-    /// expiration is compared as the strings of its digits.
+    /// expiration is compared as the strings of its digits. The C++ fields
+    /// that are `std::string` are compared by their bytes, the `std::u16string`
+    /// fields by their UTF-16 code units.
     pub fn compare(&self, other: &Self) -> i32 {
         let comparisons = [
-            compare_strings(&self.masked_card_id, &other.masked_card_id),
+            compare_bytes(
+                self.masked_card_id.as_bytes(),
+                other.masked_card_id.as_bytes(),
+            ),
             compare_strings(&self.suffix, &other.suffix),
             compare_strings(
                 &self.expiration_2digit_year_as_string(),
@@ -77,8 +82,11 @@ impl CreditCardCloudTokenData {
                 &self.expiration_month_as_string(),
                 &other.expiration_month_as_string(),
             ),
-            compare_strings(&self.card_art_url, &other.card_art_url),
-            compare_strings(&self.instrument_token, &other.instrument_token),
+            compare_bytes(self.card_art_url.as_bytes(), other.card_art_url.as_bytes()),
+            compare_bytes(
+                self.instrument_token.as_bytes(),
+                other.instrument_token.as_bytes(),
+            ),
         ];
         comparisons.into_iter().find(|c| *c != 0).unwrap_or(0)
     }
@@ -98,7 +106,17 @@ impl PartialEq for CreditCardCloudTokenData {
 /// encodings, which differs from the UTF-8 byte order for characters above
 /// U+FFFF.
 fn compare_strings(a: &str, b: &str) -> i32 {
-    match a.encode_utf16().cmp(b.encode_utf16()) {
+    sign(a.encode_utf16().cmp(b.encode_utf16()))
+}
+
+/// `std::string::compare()` in the sign form of [`CreditCardCloudTokenData::compare`].
+/// The C++ compares the bytes, which are the UTF-8 bytes of the Rust strings.
+fn compare_bytes(a: &[u8], b: &[u8]) -> i32 {
+    sign(a.cmp(b))
+}
+
+fn sign(ordering: std::cmp::Ordering) -> i32 {
+    match ordering {
         std::cmp::Ordering::Less => -1,
         std::cmp::Ordering::Equal => 0,
         std::cmp::Ordering::Greater => 1,
@@ -146,6 +164,33 @@ mod tests {
         assert_eq!(compare_strings("\u{1F600}", "\u{FFFD}"), -1);
         assert_eq!(compare_strings("\u{FFFD}", "\u{1F600}"), 1);
         assert_eq!(compare_strings("a", "a"), 0);
+    }
+
+    #[test]
+    fn compare_orders_std_string_fields_by_bytes() {
+        // The C++ `std::string` fields compare their bytes, so U+1F600 (F0 9F
+        // 98 80) is above U+FFFD (EF BF BD), unlike the UTF-16 order above.
+        assert_eq!(
+            compare_bytes("\u{1F600}".as_bytes(), "\u{FFFD}".as_bytes()),
+            1
+        );
+        assert_eq!(
+            compare_bytes("\u{FFFD}".as_bytes(), "\u{1F600}".as_bytes()),
+            -1
+        );
+        assert_eq!(compare_bytes(b"a", b"a"), 0);
+
+        let base = CreditCardCloudTokenData {
+            masked_card_id: "\u{FFFD}".to_string(),
+            ..Default::default()
+        };
+        let other = CreditCardCloudTokenData {
+            masked_card_id: "\u{1F600}".to_string(),
+            ..Default::default()
+        };
+        assert_eq!(base.compare(&other), -1);
+        assert_eq!(other.compare(&base), 1);
+        assert!(base != other);
     }
 
     #[test]

@@ -1,0 +1,23 @@
+[package]
+name = "components-metrics-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/metrics"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s3 = { path = "../components-signin-s3" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+crypto-s2 = { path = "../crypto-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

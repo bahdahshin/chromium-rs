@@ -1373,8 +1373,10 @@ mod tests {
             assert!(file.write(0, data).is_some());
         }
 
-        // Corrupt a byte in the middle of the payload.
-        let payload_offset = HEADER_SIZE as u64 + 5;
+        // Corrupt a byte in the middle of the payload. The C++ test writes the
+        // literal 48 + 5 here, which is a payload byte because the header is 40
+        // bytes, so the literal is kept.
+        let payload_offset = 48 + 5;
         fixture.corrupt_byte(payload_offset);
         fixture.histograms = Histograms::default();
         {

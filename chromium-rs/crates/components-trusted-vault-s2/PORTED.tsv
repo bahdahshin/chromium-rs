@@ -1,0 +1,113 @@
+# C++ file	lines	function	in Rust
+components/trusted_vault/domain_state_handler.h	42	(file)	traits DomainStateHandler and DomainStateHandlerDelegate; types IsEnrolledCallback and FetchKeysCallback
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::Delegate::OnDegradedRecoverabilityChanged	on_degraded_recoverability_changed
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::Delegate::FetchKeys	fetch_keys
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::HintDegradedRecoverabilityChanged	hint_degraded_recoverability_changed
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::Reset	reset
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::GetIsRecoverabilityDegraded	get_is_recoverability_degraded
+components/trusted_vault/domain_state_handler.h	42	DomainStateHandler::IsEnrolled	is_enrolled
+components/trusted_vault/enrollment_handler.h	23	(file)	trait EnrollmentHandler; the UMA outcome types are associated types
+components/trusted_vault/enrollment_handler.h	23	EnrollmentHandler::CanEnroll	can_enroll
+components/trusted_vault/enrollment_handler.h	23	EnrollmentHandler::Enroll	enroll
+components/trusted_vault/proto_time_conversion.h	11	(file)	module proto_time_conversion: no declarations
+components/trusted_vault/proto_time_conversion.cc	10	(file)	module proto_time_conversion: the functions below
+components/trusted_vault/proto_time_conversion.cc	10	TimeToProtoTime	time_to_proto_time
+components/trusted_vault/proto_time_conversion.cc	10	ProtoTimeToTime	proto_time_to_time
+components/trusted_vault/securebox.h	71	(file)	structs SecureBoxPublicKey, SecureBoxPrivateKey and SecureBoxKeyPair, trait SecureBoxCrypto, functions securebox_symmetric_encrypt and decrypt
+components/trusted_vault/securebox.h	71	SecureBoxKeyPair::private_key	private_key
+components/trusted_vault/securebox.h	71	SecureBoxKeyPair::public_key	public_key
+components/trusted_vault/securebox.cc	208	(file)	module securebox: the functions below and the impls of its classes
+components/trusted_vault/securebox.cc	208	ConcatBytes	concat_bytes
+components/trusted_vault/securebox.cc	208	SecureBoxComputeSecret	secure_box_compute_secret
+components/trusted_vault/securebox.cc	208	SecureBoxEncryptImpl	secure_box_encrypt_impl
+components/trusted_vault/securebox.cc	208	SecureBoxDecryptImpl	secure_box_decrypt_impl
+components/trusted_vault/securebox.cc	208	SecureBoxSymmetricEncrypt	secure_box_symmetric_encrypt
+components/trusted_vault/securebox.cc	208	SecureBoxSymmetricDecrypt	secure_box_symmetric_decrypt
+components/trusted_vault/securebox.cc	208	SecureBoxPublicKey::CreateByImport	create_by_import
+components/trusted_vault/securebox.cc	208	SecureBoxPublicKey::SecureBoxPublicKey	new_for_key_pair
+components/trusted_vault/securebox.cc	208	SecureBoxPublicKey::SecureBoxPublicKey	from_key
+components/trusted_vault/securebox.cc	208	SecureBoxPublicKey::ExportToBytes	export_to_bytes
+components/trusted_vault/securebox.cc	208	SecureBoxPublicKey::Encrypt	encrypt
+components/trusted_vault/securebox.cc	208	SecureBoxPrivateKey::CreateByImport	create_by_import
+components/trusted_vault/securebox.cc	208	SecureBoxPrivateKey::SecureBoxPrivateKey	new_for_key_pair
+components/trusted_vault/securebox.cc	208	SecureBoxPrivateKey::SecureBoxPrivateKey	from_key
+components/trusted_vault/securebox.cc	208	SecureBoxPrivateKey::ExportToBytes	export_to_bytes
+components/trusted_vault/securebox.cc	208	SecureBoxPrivateKey::Decrypt	decrypt
+components/trusted_vault/securebox.cc	208	SecureBoxKeyPair::GenerateRandom	generate_random
+components/trusted_vault/securebox.cc	208	SecureBoxKeyPair::CreateByPrivateKeyImport	create_by_private_key_import
+components/trusted_vault/securebox.cc	208	SecureBoxKeyPair::SecureBoxKeyPair	from_private_key
+components/trusted_vault/trusted_vault_connection.h	297	(file)	types and the trait TrustedVaultConnection, with the callback and result types
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::RegisterAuthenticationFactor	register_authentication_factor
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::RegisterLocalDeviceWithoutKeys	register_local_device_without_keys
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::ReregisterLocalDevice	reregister_local_device
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadNewKeys	download_new_keys
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadSecurityDomainState	download_security_domain_state
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadGaiaPasswordPublicKey	download_gaia_password_public_key
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::RotateSharedKey	rotate_shared_key
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadAuthenticationFactorsRegistrationState	download_authentication_factors_registration_state
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadAuthenticationFactorsRegistrationState	download_authentication_factors_registration_state_filtered
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::DownloadProductKeys	download_product_keys
+components/trusted_vault/trusted_vault_connection.h	297	TrustedVaultConnection::UploadProductKey	upload_product_key
+components/trusted_vault/trusted_vault_connection.cc	58	(file)	module trusted_vault_connection: the constructors below and the Default impl of the result
+components/trusted_vault/trusted_vault_connection.cc	58	UsableRecoveryPinMetadata::UsableRecoveryPinMetadata	new
+components/trusted_vault/trusted_vault_connection.cc	58	GpmPinMetadata::GpmPinMetadata	new
+components/trusted_vault/trusted_vault_connection.cc	58	MemberKeys::MemberKeys	new
+components/trusted_vault/trusted_vault_connection.cc	58	VaultMember::VaultMember	new
+components/trusted_vault/trusted_vault_crypto.h	37	(file)	module trusted_vault_crypto: no declarations beyond the functions below
+components/trusted_vault/trusted_vault_crypto.cc	124	(file)	module trusted_vault_crypto: the functions below
+components/trusted_vault/trusted_vault_crypto.cc	124	GetProductKeyAeadAlgorithm	get_product_key_aead_algorithm
+components/trusted_vault/trusted_vault_crypto.cc	124	DecryptTrustedVaultWrappedKey	decrypt_trusted_vault_wrapped_key
+components/trusted_vault/trusted_vault_crypto.cc	124	ComputeTrustedVaultWrappedKey	compute_trusted_vault_wrapped_key
+components/trusted_vault/trusted_vault_crypto.cc	124	ComputeMemberProof	compute_member_proof
+components/trusted_vault/trusted_vault_crypto.cc	124	VerifyMemberProof	verify_member_proof
+components/trusted_vault/trusted_vault_crypto.cc	124	ComputeRotationProof	compute_rotation_proof
+components/trusted_vault/trusted_vault_crypto.cc	124	VerifyRotationProof	verify_rotation_proof
+components/trusted_vault/trusted_vault_crypto.cc	124	WrapProductKey	wrap_product_key
+components/trusted_vault/trusted_vault_crypto.cc	124	UnwrapProductKey	unwrap_product_key
+components/subresource_filter/core/browser/subresource_filter_constants.h	33	(file)	constants INDEXED_RULESET_BASE_DIRECTORY_NAME, UNINDEXED_RULESET_BASE_DIRECTORY_NAME, RULESET_DATA_FILE_NAME, LICENSE_FILE_NAME, SENTINEL_FILE_NAME, UNINDEXED_RULESET_LICENSE_FILE_NAME, UNINDEXED_RULESET_DATA_FILE_NAME, UMA_FILTER_TAG and the console messages
+components/subresource_filter/core/browser/subresource_filter_constants.cc	19	(file)	constants: the same as in the header, with their values
+components/subresource_filter/core/common/activation_decision.h	14	(file)	enum ActivationDecision and ACTIVATION_DECISION_MAX
+components/subresource_filter/core/common/common_features.h	12	(file)	missing kDelayUnsafeAds, kInsecureDelayParam and kNonIsolatedDelayParam: their definitions are in a file that is not in the source tree; AD_TAGGING and SUBRESOURCE_FILTER_PREWARM are ported
+components/subresource_filter/core/common/common_features.cc	5	(file)	statics AD_TAGGING and SUBRESOURCE_FILTER_PREWARM
+components/subresource_filter/core/common/ruleset_config.h	12	(file)	struct RulesetConfig
+components/subresource_filter/core/common/constants.h	7	(file)	static SAFE_BROWSING_RULESET_CONFIG
+components/subresource_filter/core/common/constants.cc	10	(file)	const SAFE_BROWSING_RULESET_CONFIG
+components/subresource_filter/core/common/load_policy.h	12	(file)	enum LoadPolicy
+components/subresource_filter/core/common/load_policy.cc	7	(file)	module load_policy: the function below
+components/subresource_filter/core/common/load_policy.cc	7	MoreRestrictiveLoadPolicy	more_restrictive_load_policy
+components/subresource_filter/core/common/memory_mapped_ruleset.h	34	(file)	struct MemoryMappedRuleset and its impl
+components/subresource_filter/core/common/memory_mapped_ruleset.h	34	MemoryMappedRuleset::data	data
+components/subresource_filter/core/common/memory_mapped_ruleset.h	34	MemoryMappedRuleset::AsWeakPtr	as_weak_ptr
+components/subresource_filter/core/common/memory_mapped_ruleset.cc	24	(file)	module memory_mapped_ruleset: the functions below
+components/subresource_filter/core/common/memory_mapped_ruleset.cc	24	MemoryMappedRuleset::CreateAndInitialize	create_and_initialize
+components/subresource_filter/core/common/memory_mapped_ruleset.cc	24	MemoryMappedRuleset::SetMemoryMapFailuresForTesting	set_memory_map_failures_for_testing
+components/omnibox/browser/autocomplete_scheme_classifier.h	11	(file)	trait AutocompleteSchemeClassifier
+components/omnibox/browser/autocomplete_scheme_classifier.h	11	AutocompleteSchemeClassifier::GetInputTypeForScheme	get_input_type_for_scheme
+components/omnibox/browser/history_match.h	21	(file)	struct HistoryMatch and type HistoryMatches
+components/omnibox/browser/history_match.cc	25	(file)	module history_match: the functions below
+components/omnibox/browser/history_match.cc	25	HistoryMatch::HistoryMatch	builtin Default
+components/omnibox/browser/history_match.cc	25	HistoryMatch::EqualsGURL	equals_gurl
+components/omnibox/browser/history_match.cc	25	HistoryMatch::IsHostOnly	is_host_only_url
+components/omnibox/browser/history_match.cc	25	HistoryMatch::EstimateMemoryUsage	estimate_memory_usage
+components/omnibox/browser/history_match.cc	25	HistoryMatch::IsHostOnly	is_host_only
+components/omnibox/browser/omnibox_event_global_tracker.h	27	(file)	struct OmniboxEventGlobalTracker, type OnUrlOpenedCallbackList
+components/omnibox/browser/omnibox_event_global_tracker.cc	14	(file)	module omnibox_event_global_tracker: the functions below
+components/omnibox/browser/omnibox_event_global_tracker.cc	14	OmniboxEventGlobalTracker::GetInstance	missing GetInstance: a singleton of OmniboxLog, a class that no crate has. The tracker is generic over the log type, and the caller creates it with new
+components/omnibox/browser/omnibox_event_global_tracker.cc	14	OmniboxEventGlobalTracker::RegisterCallback	register_callback
+components/omnibox/browser/omnibox_event_global_tracker.cc	14	OmniboxEventGlobalTracker::OnURLOpened	on_url_opened
+components/omnibox/browser/tailored_word_break_iterator.h	27	(file)	struct TailoredWordBreakIterator and its private base WordBreakBase
+components/omnibox/browser/tailored_word_break_iterator.cc	74	(file)	module tailored_word_break_iterator: the functions below
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::TailoredWordBreakIterator	new
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::Advance	advance
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::IsWord	is_word
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::GetString	get_string
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::prev	prev
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::pos	pos
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::HasSpecialWord	has_special_word
+components/omnibox/browser/tailored_word_break_iterator.cc	74	TailoredWordBreakIterator::AdvanceInSpecialWord	advance_in_special_word
+components/leveldb_proto/internal/leveldb_proto_feature_list.h	9	(file)	statics LEVEL_DB_PROTO_ASYNC_WRITE and PROTO_DB_SHARED_MIGRATION
+components/leveldb_proto/internal/leveldb_proto_feature_list.cc	5	(file)	module leveldb_proto_feature_list: the statics above
+components/leveldb_proto/public/shared_proto_database_client_list.h	90	(file)	enum ProtoDbType, the arrays BLOCKLISTED_DB_FOR_SHARED_IMPL and OBSOLETE_SHARED_PROTO_DB_TYPE_CLIENTS, and struct SharedProtoDatabaseClientList; the LAST sentinel is not a variant
+components/leveldb_proto/public/shared_proto_database_client_list.cc	134	(file)	module shared_proto_database_client_list: the functions below
+components/leveldb_proto/public/shared_proto_database_client_list.cc	134	SharedProtoDatabaseClientList::ProtoDbTypeToString	proto_db_type_to_string
+components/leveldb_proto/public/shared_proto_database_client_list.cc	134	SharedProtoDatabaseClientList::ShouldUseSharedDB	should_use_shared_db

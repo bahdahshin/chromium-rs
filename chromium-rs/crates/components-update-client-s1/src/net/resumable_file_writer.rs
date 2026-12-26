@@ -62,7 +62,16 @@ fn file_error_of(error: &io::Error) -> FileError {
 
 /// `O_NOFOLLOW` on Linux. Other systems open without this flag.
 #[cfg(target_os = "linux")]
-const O_NOFOLLOW: i32 = 0o400000;
+const O_NOFOLLOW: i32 = if cfg!(any(
+    target_arch = "arm",
+    target_arch = "aarch64",
+    target_arch = "powerpc",
+    target_arch = "powerpc64"
+)) {
+    0o100000
+} else {
+    0o400000
+};
 
 #[derive(Clone, Copy)]
 enum Access {

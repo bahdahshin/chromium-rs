@@ -42,20 +42,21 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because several interface headers were
-//! only compared by the names of their methods.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
 //! - `features.cc`: `kTrustedVaultRefreshStalePreEnrollmentKey` is compiled
 //!   only for Android, so it is not here.
-//! - `CoreAccountInfo`, `signin::AccessTokenInfo` and
-//!   `LocalRecoveryFactorType` are in headers that no crate has. The traits
-//!   take them as associated types, which the caller chooses.
+//! - `CoreAccountInfo` and `LocalRecoveryFactorType` are in headers that no
+//!   crate has. `signin::AccessTokenInfo` is in `components-signin-s1`, which
+//!   this crate does not depend on. The traits take these types as associated
+//!   types, which the caller chooses.
 //! - `base::FunctionRef` is `&mut dyn FnMut`, and `base::OnceCallback` is
 //!   `Box<dyn FnOnce>`.
-//! - `base::CheckedObserver` is not needed: observers are `Rc`s, and
-//!   `ObserverList` of `chromium_base` removes them when they are dropped.
+//! - `base::CheckedObserver` is not needed: observers are `Rc`s, and an
+//!   `ObserverList` of `chromium_base` skips an observer once it is dropped.
 //! - `input_state.cc`: `EstimateMemoryUsage`, which is four overloads for the
 //!   configs and the `InputState` method. They use
 //!   `base::trace_event::EstimateMemoryUsage`, which is not ported. Its values
@@ -92,7 +93,8 @@
 //!   `AssignBytesToProtoString` takes a `Vec<u8>` in place of `std::string`.
 //! - `GetTrustedVaultKeysWithVersions` uses wrapping arithmetic for the key
 //!   versions.
-//! - GURLs are built with `url_parse_s1::gurl`, which has no IDNA support.
+//! - GURLs are built with `url_parse_s1::gurl`, whose default parser has no
+//!   IDNA support.
 //! - The `CHECK`s of the URL functions are `assert!`s, with a `# Panics`
 //!   note on each function.
 //! - `URLPrefix::GetInlineAutocompleteOffset` returns `None` where C++ returns
@@ -101,8 +103,9 @@
 //!   values, not a bit set over `Feature_MIN` to `Feature_MAX`. Both hold the
 //!   same values.
 //! - `RecordToLogs` returns the two sets, where C++ writes two out parameters.
-//! - `AutocompleteProviderListener` and `TrustedVaultClient` take their
-//!   callbacks and observers as trait objects.
+//! - `TrustedVaultClient` takes its callbacks as boxed `FnOnce` values and its
+//!   observers as `Rc` trait objects. `AutocompleteProviderListener` takes the
+//!   provider as an `Option` reference, with no callback.
 //! - `SimpleCaseInsensitiveCompareUCS2` is a struct with a `call` method that
 //!   takes the case mapping from [`autocomplete_i18n::UToLower`].
 

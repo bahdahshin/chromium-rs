@@ -76,9 +76,23 @@ impl ProfileMetricsService {
     }
 
     /// `UmaHistogramEnumeration(name, sample)`. The enumerator is recorded as
-    /// its number, so the caller passes `as i64`.
+    /// its number, so the caller passes `as i64`. The C++ template reads
+    /// `kMaxValue` from the enum type, which this form does not have: the
+    /// sample is recorded as it is. Use
+    /// [`Self::uma_histogram_enumeration_with_max`] for the C++ clamp.
     pub fn uma_histogram_enumeration(&self, name: &str, sample: i64) {
         self.record(name, sample);
+    }
+
+    /// `UmaHistogramEnumeration(name, sample)` for an enum whose `kMaxValue` is
+    /// `max_value`. C++ reads that value from the type. Here the caller passes
+    /// it, and a sample at or above `max_value + 1` is recorded at `max_value +
+    /// 1`, the overflow bucket of `UmaHistogramExactLinear`.
+    pub fn uma_histogram_enumeration_with_max(&self, name: &str, sample: i64, max_value: i64) {
+        self.record(
+            name,
+            exact_linear_bucket(sample, max_value.saturating_add(1)),
+        );
     }
 
     /// `UmaHistogramEnumeration(name, sample, enum_size)`. C++ checks that the
@@ -252,6 +266,28 @@ mod tests {
         // UmaHistogramExactLinear.
         service.uma_histogram_enumeration_with_size("Test.Enum", 35, 29);
         expect_unique_sample(&histograms, "Test.Enum", 29, 1);
+    }
+
+    #[test]
+    fn uma_histogram_enumeration_with_max_clamps_to_the_overflow_bucket() {
+        let histograms = Histograms::default();
+        let service = ProfileMetricsService::new(None, histograms.clone());
+        // kMaxValue is 1, so the buckets are 0 and 1, and the overflow bucket
+        // is 2.
+        service.uma_histogram_enumeration_with_max("Test.Enum", 5, 1);
+        service.uma_histogram_enumeration_with_max("Test.Enum", 1, 1);
+        assert_eq!(histograms.count("Test.Enum", 2), 1);
+        assert_eq!(histograms.count("Test.Enum", 1), 1);
+        assert_eq!(histograms.total("Test.Enum"), 2);
+    }
+
+    #[test]
+    fn uma_histogram_enumeration_records_the_sample_as_it_is() {
+        let histograms = Histograms::default();
+        let service = ProfileMetricsService::new(None, histograms.clone());
+        // Without kMaxValue, the two-argument form has no bound to clamp at.
+        service.uma_histogram_enumeration("Test.Enum", 5);
+        expect_unique_sample(&histograms, "Test.Enum", 5, 1);
     }
 
     #[test]

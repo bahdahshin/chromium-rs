@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/graphite_shared_context.h	166	(file)	GraphiteContext
+gpu/command_buffer/service/graphite_shared_context.h	166	GraphiteSharedContext::Delegate::FlushBackend	Delegate::flush_backend
+gpu/command_buffer/service/graphite_shared_context.h	166	GraphiteSharedContext::Delegate::MarkContextLost	Delegate::mark_context_lost
+gpu/command_buffer/service/graphite_shared_context.h	166	GraphiteSharedContext::Delegate::IsContextLost	Delegate::is_context_lost
+gpu/command_buffer/service/graphite_shared_context.h	166	GraphiteSharedContext::Delegate::ReportProgress	Delegate::report_progress
+gpu/command_buffer/service/graphite_shared_context.h	166	GraphiteSharedContext::IsThreadSafe	GraphiteSharedContext::is_thread_safe
+gpu/command_buffer/service/graphite_shared_context.cc	683	(file)	InsertRecordingStatusUma
+gpu/command_buffer/service/graphite_shared_context.cc	683	InsertRecordingStatusUma	insert_recording_status_uma
+gpu/command_buffer/service/graphite_shared_context.cc	683	PendingCommandsRangeSuffix	pending_commands_range_suffix
+gpu/command_buffer/service/graphite_shared_context.cc	683	CreateFinishedProcThreadSafe	missing thread-safe finished proc: the context runs on one thread, so no lock or posted proc is needed
+gpu/command_buffer/service/graphite_shared_context.cc	683	CreateFinishedProcWithCleanup	create_finished_proc_with_cleanup
+gpu/command_buffer/service/graphite_shared_context.cc	683	CreateAsyncReadContextThreadSafe	missing thread-safe async read context: the context runs on one thread
+gpu/command_buffer/service/graphite_shared_context.cc	683	ReadPixelsCallbackThreadSafe	missing thread-safe read pixels callback: the context runs on one thread
+gpu/command_buffer/service/graphite_shared_context.cc	683	AutoReset::AutoReset	missing AutoReset of the thread-safety flag: the single-thread port has no atomic flag
+gpu/command_buffer/service/graphite_shared_context.cc	683	AutoReset::~AutoReset	missing AutoReset of the thread-safety flag: the single-thread port has no atomic flag
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::AutoLock::AutoLock	missing AutoLock: the single-thread port has no lock
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::AutoLock::~AutoLock	missing AutoLock: the single-thread port has no lock
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::Delegate::CreateSubmitCleanupCallback	Delegate::create_submit_cleanup_callback
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::GraphiteSharedContext	GraphiteSharedContext::new
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::IsContextLost	GraphiteSharedContext::is_context_lost
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::backend	GraphiteSharedContext::backend
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::makeRecorder	GraphiteSharedContext::make_recorder
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::makePrecompileContext	GraphiteSharedContext::make_precompile_context
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::set_simulated_insert_status	GraphiteSharedContext::set_simulated_insert_status
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::AddPendingWaitSemaphore	GraphiteSharedContext::add_pending_wait_semaphore
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::AddPendingSignalSemaphore	GraphiteSharedContext::add_pending_signal_semaphore
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::submit_generation	GraphiteSharedContext::submit_generation
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::insertRecording	GraphiteSharedContext::insert_recording
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::InsertSemaphoreOnlyRecording	GraphiteSharedContext::insert_semaphore_only_recording
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::InsertRecordingImpl	GraphiteSharedContext::insert_recording_impl
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::ForceFlushBackendOnNextSubmit	GraphiteSharedContext::force_flush_backend_on_next_submit
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::submit	GraphiteSharedContext::submit
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::SubmitImpl	GraphiteSharedContext::submit_impl
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::submitAndFlushBackend	GraphiteSharedContext::submit_and_flush_backend
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::SubmitAndFlushBackendImpl	GraphiteSharedContext::submit_and_flush_backend_impl
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::hasUnfinishedGpuWork	GraphiteSharedContext::has_unfinished_gpu_work
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::RunLockedAndSubmitSync	GraphiteSharedContext::run_locked_and_submit_sync
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixels	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixels	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixelsYUV420	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixelsYUV420	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixelsYUVA420	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::asyncRescaleAndReadPixelsYUVA420	GraphiteSharedContext::async_rescale_and_read_pixels
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::checkAsyncWorkCompletion	GraphiteSharedContext::check_async_work_completion
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::deleteBackendTexture	GraphiteSharedContext::delete_backend_texture
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::setMutableState	GraphiteSharedContext::set_mutable_state
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::freeGpuResources	GraphiteSharedContext::free_gpu_resources
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::performDeferredCleanup	GraphiteSharedContext::perform_deferred_cleanup
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::currentBudgetedBytes	GraphiteSharedContext::current_budgeted_bytes
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::currentPurgeableBytes	GraphiteSharedContext::current_purgeable_bytes
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::maxBudgetedBytes	GraphiteSharedContext::max_budgeted_bytes
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::setMaxBudgetedBytes	GraphiteSharedContext::set_max_budgeted_bytes
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::dumpMemoryStatistics	GraphiteSharedContext::dump_memory_statistics
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::isDeviceLost	GraphiteSharedContext::is_device_lost
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::maxTextureSize	GraphiteSharedContext::max_texture_size
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::supportsProtectedContent	GraphiteSharedContext::supports_protected_content
+gpu/command_buffer/service/graphite_shared_context.cc	683	GraphiteSharedContext::supportedGpuStats	GraphiteSharedContext::supported_gpu_stats
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.h	60	(file)	DawnObjects
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	(file)	DawnSharedTextureCache
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::TextureMetadata::TextureMetadata	builtin constructor: TextureMetadata struct literal
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::SharedTextureData::~SharedTextureData	builtin destructor: Drop for SharedTextureData
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::GetTextureCache	DawnSharedTextureCache::texture_cache
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::GetSharedTextureMemory	DawnSharedTextureCache::get_shared_texture_memory
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::MaybeCacheSharedTextureMemory	DawnSharedTextureCache::maybe_cache_shared_texture_memory
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::EraseDawnSharedTextureCache	DawnSharedTextureCache::erase_dawn_shared_texture_cache
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::GetCachedWGPUTexture	DawnSharedTextureCache::get_cached_wgpu_texture
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::RemoveWGPUTextureFromCache	DawnSharedTextureCache::remove_wgpu_texture_from_cache
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::MaybeCacheWGPUTexture	DawnSharedTextureCache::maybe_cache_wgpu_texture
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::DestroyWGPUTextureIfNotCached	DawnSharedTextureCache::destroy_wgpu_texture_if_not_cached
+gpu/command_buffer/service/shared_image/dawn_shared_texture_cache.cc	136	DawnSharedTextureCache::EraseDataIfDeviceLost	DawnSharedTextureCache::erase_data_if_device_lost
+gpu/command_buffer/service/shared_image/end_access_state.h	31	(file)	EndAccessState
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	(file)	EndAccessState
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::EndAccessState	builtin constructor: Default for EndAccessState
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::EndAccessState	EndAccessState::with_state
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::operator=	builtin operator=: Rust assignment moves the value, and the old value drops
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::~EndAccessState	builtin destructor: Drop for EndAccessState
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::NeedsApply	EndAccessState::needs_apply
+gpu/command_buffer/service/shared_image/end_access_state.cc	64	EndAccessState::Apply	EndAccessState::apply
+gpu/command_buffer/service/shared_memory_region_wrapper.h	41	(file)	SharedMemoryMapper
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	(file)	SharedMemoryMapper
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	RowByteAlignmentForSharedImageFormatFirstPlane	row_byte_alignment_for_first_plane
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	ValidateStride	validate_stride
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::Initialize	SharedMemoryRegionWrapper::initialize
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::IsValid	SharedMemoryRegionWrapper::is_valid
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::GetMemory	SharedMemoryRegionWrapper::get_memory
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::GetStride	SharedMemoryRegionWrapper::get_stride
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::GetMemoryPlanes	SharedMemoryRegionWrapper::get_memory_planes
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::MakePixmapForPlane	SharedMemoryRegionWrapper::make_pixmap_for_plane
+gpu/command_buffer/service/shared_memory_region_wrapper.cc	130	SharedMemoryRegionWrapper::GetMappingGuid	SharedMemoryRegionWrapper::get_mapping_guid
+remoting/base/capabilities.h	9	(file)	has_capability
+remoting/base/capabilities.cc	28	(file)	intersect_capabilities
+remoting/base/capabilities.cc	28	HasCapability	has_capability
+remoting/base/capabilities.cc	28	IntersectCapabilities	intersect_capabilities
+remoting/base/cpu_utils.h	18	(file)	ScopedSimdMemoryAlignmentForTesting
+remoting/base/cpu_utils.cc	52	(file)	DEFAULT_ALIGNMENT_BYTES
+remoting/base/cpu_utils.cc	52	IsCpuSupported	is_cpu_supported
+remoting/base/cpu_utils.cc	52	GetSimdMemoryAlignment	get_simd_memory_alignment
+remoting/base/cpu_utils.cc	52	ScopedSimdMemoryAlignmentForTesting::ScopedSimdMemoryAlignmentForTesting	ScopedSimdMemoryAlignmentForTesting::new
+remoting/base/cpu_utils.cc	52	ScopedSimdMemoryAlignmentForTesting::~ScopedSimdMemoryAlignmentForTesting	builtin destructor: Drop for ScopedSimdMemoryAlignmentForTesting
+remoting/base/oauth_token_getter_proxy.h	28	(file)	OAuthTokenGetterProxy
+remoting/base/oauth_token_getter_proxy.cc	60	(file)	OAuthTokenGetterProxy
+remoting/base/oauth_token_getter_proxy.cc	60	ResolveCallback	missing ResolveCallback: the reply hop to the caller's task runner is not ported; the callback runs inline
+remoting/base/oauth_token_getter_proxy.cc	60	OAuthTokenGetterProxy::OAuthTokenGetterProxy	OAuthTokenGetterProxy::new
+remoting/base/oauth_token_getter_proxy.cc	60	OAuthTokenGetterProxy::OAuthTokenGetterProxy	missing one-argument constructor: it takes the current sequence's task runner, which is not ported
+remoting/base/oauth_token_getter_proxy.cc	60	OAuthTokenGetterProxy::CallWithToken	OAuthTokenGetterProxy::call_with_token
+remoting/base/oauth_token_getter_proxy.cc	60	OAuthTokenGetterProxy::InvalidateCache	OAuthTokenGetterProxy::invalidate_cache
+remoting/base/oauth_token_getter_proxy.cc	60	OAuthTokenGetterProxy::GetWeakPtr	OAuthTokenGetterProxy::get_weak_ptr
+remoting/base/passthrough_oauth_token_getter.h	30	(file)	PassthroughOAuthTokenGetter
+remoting/base/passthrough_oauth_token_getter.h	30	PassthroughOAuthTokenGetter::set_username	PassthroughOAuthTokenGetter::set_username
+remoting/base/passthrough_oauth_token_getter.h	30	PassthroughOAuthTokenGetter::set_access_token	PassthroughOAuthTokenGetter::set_access_token
+remoting/base/passthrough_oauth_token_getter.cc	27	(file)	PassthroughOAuthTokenGetter::with_token_info
+remoting/base/passthrough_oauth_token_getter.cc	27	PassthroughOAuthTokenGetter::PassthroughOAuthTokenGetter	PassthroughOAuthTokenGetter::new
+remoting/base/passthrough_oauth_token_getter.cc	27	PassthroughOAuthTokenGetter::~PassthroughOAuthTokenGetter	builtin destructor: no resources to release, so no Drop is needed
+remoting/base/passthrough_oauth_token_getter.cc	27	PassthroughOAuthTokenGetter::CallWithToken	PassthroughOAuthTokenGetter::call_with_token
+remoting/base/passthrough_oauth_token_getter.cc	27	PassthroughOAuthTokenGetter::InvalidateCache	PassthroughOAuthTokenGetter::invalidate_cache
+remoting/base/passthrough_oauth_token_getter.cc	27	PassthroughOAuthTokenGetter::GetWeakPtr	PassthroughOAuthTokenGetter::get_weak_ptr
+remoting/base/secure_file_reader.h	18	(file)	read_secure_file
+remoting/base/secure_file_reader.cc	160	(file)	check_secure_directory
+remoting/base/secure_file_reader.cc	160	ErrnoLoggable	errno_loggable
+remoting/base/secure_file_reader.cc	160	CheckOwnerAndMode	check_owner_and_mode
+remoting/base/secure_file_reader.cc	160	OpenSecureDirectory	open_secure_directory
+remoting/base/secure_file_reader.cc	160	ReadSecureFile	read_secure_file
+remoting/base/secure_file_reader.cc	160	CheckSecureDirectory	check_secure_directory
+remoting/base/weighted_samples.h	17	(file)	WeightedSamples
+remoting/base/weighted_samples.cc	18	(file)	WeightedSamples
+remoting/base/weighted_samples.cc	18	WeightedSamples::WeightedSamples	WeightedSamples::new
+remoting/base/weighted_samples.cc	18	WeightedSamples::Record	WeightedSamples::record
+remoting/base/weighted_samples.cc	18	WeightedSamples::WeightedAverage	WeightedSamples::weighted_average

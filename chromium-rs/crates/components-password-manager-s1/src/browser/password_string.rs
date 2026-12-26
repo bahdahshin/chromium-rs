@@ -346,6 +346,8 @@ mod tests {
                     let same_hash = hasher.hash_password(a) == hasher.hash_password(b);
                     if equal {
                         assert!(same_hash, "equal values {i} and {j} hash differently");
+                    } else {
+                        assert!(!same_hash, "unequal values {i} and {j} hash the same");
                     }
                 }
             }

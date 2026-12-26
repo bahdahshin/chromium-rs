@@ -14,7 +14,7 @@
 //! ## State
 //!
 //! This crate has not been accepted, because 36 of its 62 C++ tests are not
-//! ported, and `keypair` was not compared with the C++ line by line.
+//! ported.
 //!
 //! ## Not ported
 //!
@@ -96,9 +96,17 @@
 //!   as the C++ `base::span<const uint8_t, N>` arguments are.
 //! - `std::vector` and `std::optional` results are `Vec<u8>` and `Option`.
 //!   Byte buffers are `&[u8]`, so the non-UTF-8 data of the C++ strings is kept.
-//! - `aead::Aead` keeps an `EVP_AEAD_CTX` that is always initialized. The
-//!   key-size `CHECK_EQ` that the C++ code makes non-fatal until M164 is fatal
-//!   here, so the "uninitialized context" guards of `aead.cc` are not needed.
+//! - `aead::Aead` keeps an `EVP_AEAD_CTX` that is always initialized. This is a
+//!   deliberate choice. The C++ `CHECK_EQ` on the key size is non-fatal until
+//!   M164: when the sizes differ, `aead.cc` skips `EVP_AEAD_CTX_init`, and later
+//!   calls return an error or an empty result, or hit a null algorithm. Here
+//!   `Aead::new` panics on a wrong key size, so no context without a key can
+//!   exist, and the guards for that state in `aead.cc` have no counterpart.
+//! - `PublicKey::from_rsa_public_key_components`: the C++ code CHECKs that
+//!   `EVP_PKEY_set1_RSA` succeeds. The library call here returns `None` when it
+//!   fails, and the caller sees a missing key. The C++ failure cannot happen with
+//!   a valid `RSA` object, so the two differ only in a case that the C++ code
+//!   treats as impossible.
 //! - `encrypt::decrypt` CHECKs that the key is RSA, as the C++ CHECK of
 //!   `EVP_PKEY_decrypt_init` does. The library returns only success or failure,
 //!   so this check is made here.

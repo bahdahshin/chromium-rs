@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++ line by line.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -61,7 +61,10 @@
 //!   `GetInstance` is one per thread and reads the command line on its first call.
 //! - Histograms are recorded in a [`chromium_base::metrics::Histograms`] that the
 //!   caller passes in. Exact linear samples at or above the limit are recorded at
-//!   the limit, and a negative one as 0. Custom times are recorded in
+//!   the limit, and a negative one as 0. The two-argument
+//!   `UmaHistogramEnumeration` has no `kMaxValue` to read, so it records the
+//!   sample as it is; `uma_histogram_enumeration_with_max` takes the maximum and
+//!   gives the C++ clamp. Custom times are recorded in
 //!   milliseconds, without the bucket limits. The histogram test checks that no
 //!   suffixed histogram exists by naming the suffixes, since the stand-in cannot
 //!   list names.

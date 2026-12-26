@@ -22,6 +22,9 @@ pub const INVALID_OFFSET: OffsetT = OffsetT::MAX - 1;
 pub type KeyT = u32;
 
 /// `IsImageSizeValid`: whether `size` is at most `OFFSET_BOUND`.
+///
+/// The C++ writes a `LOG(ERROR)` line with `label`, `size` and the bound when the
+/// size is too large. That log is not ported, so `label` is not used.
 pub fn is_image_size_valid(size: u64, _label: &str) -> bool {
     size <= u64::from(OFFSET_BOUND)
 }

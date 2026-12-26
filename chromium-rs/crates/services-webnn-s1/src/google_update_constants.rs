@@ -6,6 +6,18 @@
 //! declared but undefined `kRegProfilesActive` and `kRegProfilesSignedIn` are
 //! not ported.
 
+/// `google_update::Tristate`. The values are the C++ enumerators.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(i32)]
+pub enum Tristate {
+    /// `TRISTATE_FALSE`.
+    TristateFalse = 0,
+    /// `TRISTATE_TRUE`.
+    TristateTrue = 1,
+    /// `TRISTATE_NONE`.
+    TristateNone = 2,
+}
+
 pub const CHROME_UPGRADE_CODE: &str = "{8A69D345-D564-463C-AFF1-A69D9E530F96}";
 pub const GOOGLE_UPDATE_UPGRADE_CODE: &str = "{430FD4D0-B729-4F61-AA34-91526481799D}";
 pub const GOOGLE_UPDATE_SETUP_EXE: &str = "GoogleUpdateSetup.exe";

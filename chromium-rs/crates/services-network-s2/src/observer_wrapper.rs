@@ -4,11 +4,13 @@
 
 //! Port of `services/network/observer_wrapper.h`.
 //!
-//! The C++ `operator->`, `operator*` and `get()` give the calling code a
-//! pointer to the observer. A bound `mojo::Remote` has no such pointer in Rust:
-//! its calls are posted with [`Remote::call`]. So the wrapper's calls are
-//! [`ObserverWrapper::call`], which posts the call when a remote is bound, and
-//! runs it at once on the fallback. `get()` is not ported, for that reason.
+//! The C++ `get()`, `operator->` and `operator*` give the calling code the
+//! observer. In Rust a bound `mojo::Remote` is a message pipe, not an object, so
+//! its calls are posted with [`Remote::call`]. [`ObserverWrapper::get`] gives
+//! an [`ObserverPtr`], which is the remote or the fallback, and its `call`
+//! posts a call to the remote or runs it at once on the fallback.
+//! [`ObserverWrapper::observer`] is `operator->` and `operator*`, and
+//! [`ObserverWrapper::call`] is the same as `observer().call`.
 //!
 //! The C++ fallback is a raw pointer that the owner keeps alive. Here it is an
 //! `Rc`, which keeps the observer alive as long as the wrapper holds it.
@@ -25,6 +27,28 @@ enum Target<T: ?Sized + 'static> {
     Remote,
     /// The fallback observer, which is used because no remote is bound.
     Fallback(Rc<T>),
+}
+
+/// What [`ObserverWrapper::get`] gives: the `T*` of the C++ code. In C++ a bound
+/// remote is a proxy object that sends its calls. In Rust the calls of a bound
+/// remote are posted with [`Remote::call`], so this is either the remote or the
+/// fallback observer itself.
+pub enum ObserverPtr<'a, T: ?Sized + 'static> {
+    /// The bound remote. Its calls are posted.
+    Remote(&'a Remote<T>),
+    /// The fallback observer. Its calls run at once.
+    Fallback(&'a T),
+}
+
+impl<T: ?Sized + 'static> ObserverPtr<'_, T> {
+    /// `ptr->Method(...)`: runs `call` on the observer. A remote posts it, and
+    /// the fallback runs it at once.
+    pub fn call(&self, call: impl FnOnce(&T) + 'static) {
+        match self {
+            Self::Remote(remote) => remote.call(call),
+            Self::Fallback(observer) => call(observer),
+        }
+    }
 }
 
 /// `network::ObserverWrapper`: an observer that is either a Mojo remote or,
@@ -66,6 +90,28 @@ impl<T: ?Sized + 'static> ObserverWrapper<T> {
     /// `explicit operator bool`: whether the wrapper has an observer.
     pub fn is_some(&self) -> bool {
         !matches!(self.target, Target::None)
+    }
+
+    /// `T* get() const`: the bound remote, or the fallback. `None` if there is
+    /// no observer.
+    pub fn get(&self) -> Option<ObserverPtr<'_, T>> {
+        match &self.target {
+            Target::None => None,
+            Target::Remote => self.remote.as_ref().map(ObserverPtr::Remote),
+            Target::Fallback(observer) => Some(ObserverPtr::Fallback(observer.as_ref())),
+        }
+    }
+
+    /// `operator->` and `operator*`, which give the same observer here.
+    ///
+    /// # Panics
+    ///
+    /// Panics if there is no observer, as the C++ `CHECK(get())` does.
+    pub fn observer(&self) -> ObserverPtr<'_, T> {
+        match self.get() {
+            Some(observer) => observer,
+            None => panic!("ObserverWrapper has no observer"),
+        }
     }
 
     /// The calls of `operator->` and `operator*`. A bound remote posts the call,

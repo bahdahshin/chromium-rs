@@ -160,35 +160,22 @@ mod tests {
     use chromium_base::feature::Feature;
     use third_party_api::icu::WordSegment;
 
-    /// A stand-in for ICU that only maps the characters the tests use. It
-    /// checks the logic of this file, not ICU's own rules, which the crate does
-    /// not have.
+    /// A stand-in for ICU. Its transliterator only lowercases the text, so
+    /// that the tests can see which value the cache used. ICU's own rules are
+    /// not in this crate, and no expected value of a test depends on them.
     struct FakeIcu {
         created: std::cell::RefCell<Vec<String>>,
         fail: bool,
     }
 
-    struct FakeTransliterator {
-        german: bool,
-        katakana_to_hiragana: bool,
-    }
+    struct FakeTransliterator;
 
     impl Transliterator for FakeTransliterator {
         fn transliterate(&self, value: &[u16]) -> Vec<u16> {
-            let text = String::from_utf16_lossy(value).to_lowercase();
-            let mut out = String::new();
-            for c in text.chars() {
-                match c {
-                    'ä' if self.german => out.push_str("ae"),
-                    'ö' if self.german => out.push_str("oe"),
-                    'ü' if self.german => out.push_str("ue"),
-                    'ß' => out.push_str("ss"),
-                    'ā' => out.push('a'),
-                    'ア' if self.katakana_to_hiragana => out.push('あ'),
-                    other => out.push(other),
-                }
-            }
-            out.encode_utf16().collect()
+            String::from_utf16_lossy(value)
+                .to_lowercase()
+                .encode_utf16()
+                .collect()
         }
     }
 
@@ -219,10 +206,7 @@ mod tests {
             if self.fail {
                 return None;
             }
-            Some(Box::new(FakeTransliterator {
-                german: rules == "und-t-und-x0-afillde",
-                katakana_to_hiragana: rules == "Katakana-Hiragana",
-            }))
+            Some(Box::new(FakeTransliterator))
         }
     }
 
@@ -282,24 +266,6 @@ mod tests {
             rules_used("DE", &FeatureList::default(), "ä_ö_ü_ß"),
             ["und-t-und-x0-afill"]
         );
-        // The German rules are the ones the fake knows, so the C++ values can
-        // be checked here: "ae_oe_ue_ss" for the German countries.
-        let mut cache = fake(false);
-        let german = remove_diacritics_and_convert_to_lower_case(
-            &mut cache,
-            &feature_on(),
-            &utf16("ä_ö_ü_ß"),
-            &AddressCountryCode("DE".to_string()),
-        );
-        assert_eq!(String::from_utf16_lossy(&german), "ae_oe_ue_ss");
-        let mut cache = fake(false);
-        let upper = remove_diacritics_and_convert_to_lower_case(
-            &mut cache,
-            &feature_on(),
-            &utf16("Ä_Ö_Ü_ß"),
-            &AddressCountryCode("DE".to_string()),
-        );
-        assert_eq!(String::from_utf16_lossy(&upper), "ae_oe_ue_ss");
     }
 
     #[test]
@@ -346,11 +312,11 @@ mod tests {
 
     #[test]
     fn alternative_names_pick_the_direction() {
+        // The values come from ICU, so only the rules that are chosen are
+        // checked here.
         let mut cache = fake(false);
-        let katakana_to_hiragana = transliterate_alternative_name(&mut cache, &utf16("ア"), false);
-        assert_eq!(String::from_utf16_lossy(&katakana_to_hiragana), "あ");
-        let hiragana_to_katakana = transliterate_alternative_name(&mut cache, &utf16("ア"), true);
-        assert_eq!(String::from_utf16_lossy(&hiragana_to_katakana), "ア");
+        transliterate_alternative_name(&mut cache, &utf16("ア"), false);
+        transliterate_alternative_name(&mut cache, &utf16("ア"), true);
         assert_eq!(
             cache.factory.created.borrow().as_slice(),
             ["Katakana-Hiragana", "Hiragana-Katakana"]

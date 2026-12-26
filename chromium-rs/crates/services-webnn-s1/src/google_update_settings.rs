@@ -13,7 +13,40 @@
 //!
 //! `CollectStatsConsentTaskRunner` is not ported, see the crate documentation.
 
+use chromium_base::time::Time;
 use components_metrics_s1::client_info::ClientInfo;
+
+/// `GoogleUpdateSettings::UpdatePolicy`. The values are set by Google Update
+/// and must not change.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(i32)]
+pub enum UpdatePolicy {
+    UpdatesDisabled = 0,
+    AutomaticUpdates = 1,
+    ManualUpdatesOnly = 2,
+    AutoUpdatesOnly = 3,
+}
+
+/// `GoogleUpdateSettings::UPDATE_POLICIES_COUNT`: the number of policies.
+pub const UPDATE_POLICIES_COUNT: i32 = 4;
+
+/// `GoogleUpdateSettings::ProductData`: product data that Google Update
+/// tracks.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ProductData {
+    /// The currently installed version.
+    pub version: String,
+    /// The time that Google Update last updated this product.
+    pub last_success: Time,
+    /// The result reported by the most recent run of an installer or updater.
+    pub last_result: i32,
+    /// The error code reported by the most recent run of an installer or
+    /// updater.
+    pub last_error_code: i32,
+    /// The extra error code reported by the most recent run of an installer or
+    /// updater. On Windows it is a Win32 HRESULT.
+    pub last_extra_code: i32,
+}
 
 /// The methods of `installer::ClientIdBackupFileManager` that the posix
 /// functions call. The class itself is not ported.

@@ -1,0 +1,142 @@
+# C++ file	lines	function	in Rust
+components/optimization_guide/core/delivery/model_enums.h	19	(file)	PredictionModelStoreModelRemovalReason
+components/optimization_guide/core/delivery/model_util.h	40	(file)	model_util, declarations only
+components/optimization_guide/core/delivery/model_util.cc	269	(file)	model_util
+components/optimization_guide/core/delivery/model_util.cc	269	GetStringNameForOptimizationTarget	get_string_name_for_optimization_target
+components/optimization_guide/core/delivery/model_util.cc	269	StringToFilePath	string_to_file_path
+components/optimization_guide/core/delivery/model_util.cc	269	FilePathToString	file_path_to_string
+components/optimization_guide/core/delivery/model_util.cc	269	GetBaseFileNameForModels	get_base_file_name_for_models
+components/optimization_guide/core/delivery/model_util.cc	269	GetBaseFileNameForModelInfo	get_base_file_name_for_model_info
+components/optimization_guide/core/delivery/model_util.cc	269	GetModelFilePaths	get_model_file_paths
+components/optimization_guide/core/delivery/model_util.cc	269	CheckAllPathsExist	check_all_paths_exist
+components/optimization_guide/core/delivery/model_util.cc	269	ConvertToRelativePath	convert_to_relative_path
+components/optimization_guide/core/delivery/model_util.cc	269	GetModelCacheKeyHash	get_model_cache_key_hash
+components/optimization_guide/core/delivery/model_util.cc	269	RecordPredictionModelStoreModelRemovalVersionHistogram	record_prediction_model_store_model_removal_version_histogram
+components/optimization_guide/core/delivery/model_util.cc	269	IsPredictionModelVersionInKillSwitch	is_prediction_model_version_in_kill_switch
+components/optimization_guide/core/delivery/model_util.cc	269	ParseModelInfoFromFile	parse_model_info_from_file
+components/optimization_guide/core/delivery/model_util.cc	269	IsValidModelDownloadURL	is_valid_model_download_url
+components/optimization_guide/core/delivery/model_info.h	25	(file)	ModelInfo
+components/optimization_guide/core/delivery/model_info.cc	94	(file)	model_info
+components/optimization_guide/core/delivery/model_info.cc	94	ModelInfo::CreateFromProto	ModelInfo::create_from_proto
+components/optimization_guide/core/delivery/model_info.cc	94	ModelInfo::GetAdditionalFileWithBaseName	ModelInfo::get_additional_file_with_base_name
+components/optimization_guide/core/delivery/model_info.cc	94	LoadAndVerifyModelOffThread	load_and_verify_model_off_thread
+components/optimization_guide/core/delivery/optimization_target_model_observer.h	16	(file)	OptimizationTargetModelObserver
+components/optimization_guide/core/delivery/optimization_target_model_observer.h	16	OptimizationTargetModelObserver::OnModelUpdated	on_model_updated
+components/optimization_guide/core/delivery/prediction_model_download_observer.h	16	(file)	PredictionModelDownloadObserver
+components/optimization_guide/core/delivery/prediction_model_download_observer.h	16	PredictionModelDownloadObserver::OnModelReady	on_model_ready
+components/optimization_guide/core/delivery/prediction_model_download_observer.h	16	PredictionModelDownloadObserver::OnModelDownloadStarted	on_model_download_started
+components/optimization_guide/core/delivery/prediction_model_download_observer.h	16	PredictionModelDownloadObserver::OnModelDownloadFailed	on_model_download_failed
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.h	43	(file)	EnterprisePolicyValue
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.h	43	EnterprisePolicyPref::name	name
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	(file)	enterprise_policy_registry
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyPref::EnterprisePolicyPref	EnterprisePolicyPref::new
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyPref::GetValue	EnterprisePolicyPref::get_value
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyRegistry::GetInstance	with_instance
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyRegistry::CreateForTesting	EnterprisePolicyRegistry::create_for_testing
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyRegistry::Register	EnterprisePolicyRegistry::register
+components/optimization_guide/core/feature_registry/enterprise_policy_registry.cc	43	EnterprisePolicyRegistry::RegisterProfilePrefs	EnterprisePolicyRegistry::register_profile_prefs
+components/optimization_guide/core/filters/bloom_filter.h	28	(file)	BloomFilter
+components/optimization_guide/core/filters/bloom_filter.h	28	BloomFilter::bytes	bytes
+components/optimization_guide/core/filters/bloom_filter.cc	51	(file)	bloom_filter
+components/optimization_guide/core/filters/bloom_filter.cc	51	MurmurHash3	murmur_hash3
+components/optimization_guide/core/filters/bloom_filter.cc	51	BloomFilter::BloomFilter	BloomFilter::new
+components/optimization_guide/core/filters/bloom_filter.cc	51	BloomFilter::BloomFilter	BloomFilter::with_filter_data
+components/optimization_guide/core/filters/bloom_filter.cc	51	BloomFilter::Contains	contains
+components/optimization_guide/core/filters/bloom_filter.cc	51	BloomFilter::Add	add
+components/optimization_guide/core/filters/optimization_filter.h	34	(file)	OptimizationFilter
+components/optimization_guide/core/filters/optimization_filter.cc	88	(file)	optimization_filter
+components/optimization_guide/core/filters/optimization_filter.cc	88	MatchesRegexp	matches_regexp
+components/optimization_guide/core/filters/optimization_filter.cc	88	OptimizationFilter::OptimizationFilter	OptimizationFilter::new
+components/optimization_guide/core/filters/optimization_filter.cc	88	OptimizationFilter::Matches	matches
+components/optimization_guide/core/filters/optimization_filter.cc	88	OptimizationFilter::ContainsHostSuffix	contains_host_suffix
+components/optimization_guide/core/filters/optimization_filter.cc	88	OptimizationFilter::BloomFilterContains	bloom_filter_contains
+components/optimization_guide/core/filters/optimization_hints_component_observer.h	12	(file)	OptimizationHintsComponentObserver
+components/optimization_guide/core/filters/optimization_hints_component_observer.h	12	OptimizationHintsComponentObserver::OnHintsComponentAvailable	on_hints_component_available
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.h	36	(file)	hints_component_info
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.h	36	OptimizationHintsComponentUpdateListener::hints_component_info	hints_component_info
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	(file)	optimization_hints_component_update_listener
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	OptimizationHintsComponentUpdateListener::GetInstance	STATE
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	OptimizationHintsComponentUpdateListener::AddObserver	add_observer
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	OptimizationHintsComponentUpdateListener::RemoveObserver	remove_observer
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	OptimizationHintsComponentUpdateListener::MaybeUpdateHintsComponent	maybe_update_hints_component
+components/optimization_guide/core/filters/optimization_hints_component_update_listener.cc	48	OptimizationHintsComponentUpdateListener::ResetStateForTesting	reset_state_for_testing
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	(file)	InsertionOrderedSet
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::insert	InsertionOrderedSet::insert
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::clear	InsertionOrderedSet::clear
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::empty	InsertionOrderedSet::is_empty
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::size	InsertionOrderedSet::len
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::vector	InsertionOrderedSet::vector
+components/optimization_guide/core/hints/insertion_ordered_set.h	29	InsertionOrderedSet::set	InsertionOrderedSet::set
+components/optimization_guide/core/hints/memory_hint.h	23	(file)	MemoryHint
+components/optimization_guide/core/hints/memory_hint.h	23	MemoryHint::expiry_time	expiry_time
+components/optimization_guide/core/hints/memory_hint.h	23	MemoryHint::hint	hint
+components/optimization_guide/core/hints/memory_hint.cc	10	(file)	MemoryHint
+components/optimization_guide/core/hints/memory_hint.cc	10	MemoryHint::MemoryHint	MemoryHint::new
+components/optimization_guide/core/hints/memory_hint.cc	10	MemoryHint::MemoryHint	MemoryHint::from_hint
+components/optimization_guide/core/hints/tab_url_provider.h	18	(file)	TabUrlProvider
+components/optimization_guide/core/hints/tab_url_provider.h	18	TabUrlProvider::GetUrlsOfActiveTabs	get_urls_of_active_tabs
+components/optimization_guide/core/hints/top_host_provider.h	14	(file)	TopHostProvider
+components/optimization_guide/core/hints/top_host_provider.h	14	TopHostProvider::GetTopHosts	get_top_hosts
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_status.h	9	(file)	ProtoStatus
+components/optimization_guide/core/model_execution/on_device_model_execution_proto_descriptors.h	44	(file)	missing protobuf reflection functions, implementation not in source tree, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.h	143	(file)	MultimodalType
+components/optimization_guide/core/model_execution/multimodal_message.h	143	MultimodalMessageReadView::GetTypeName	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.h	143	MultimodalMessage::edit	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.h	143	MultimodalMessage::read	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.h	143	MultimodalMessage::GetTypeName	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	(file)	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::MultimodalMessageEditView	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::MarkPending	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::Set	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::Set	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::Set	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::GetMutableMessage	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::MutableRepeatedField	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageEditView::CheckTypeAndMergeFrom	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::MultimodalMessageReadView	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::MultimodalMessageReadView	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::IsPending	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetMultimodalType	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetImage	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetAudio	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetValue	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetRepeated	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetNested	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessageReadView::GetEnclosingMessage	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageEditView::RepeatedMultimodalMessageEditView	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageEditView::Add	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageEditView::Add	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageEditView::Get	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageEditView::MarkIncomplete	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageReadView::RepeatedMultimodalMessageReadView	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageReadView::Size	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageReadView::Get	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	RepeatedMultimodalMessageReadView::IsIncomplete	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	ClearPending	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessage::MultimodalMessage	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessage::Clone	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessage::Merge	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/multimodal_message.cc	307	MultimodalMessage::BuildProtoMessage	missing needs generic protobuf reflection and SkBitmap or AudioBuffer overlays, see lib.rs
+components/optimization_guide/core/model_execution/on_device_features.h	27	(file)	OnDeviceFeature
+components/optimization_guide/core/model_execution/on_device_features.h	27	OnDeviceFeatureSet	OnDeviceFeatureSet
+components/optimization_guide/core/model_execution/on_device_features.cc	129	(file)	on_device_features
+components/optimization_guide/core/model_execution/on_device_features.cc	129	GetVariantName	get_variant_name
+components/optimization_guide/core/model_execution/on_device_features.cc	129	ToModelExecutionFeatureProto	to_model_execution_feature_proto
+components/optimization_guide/core/model_execution/on_device_features.cc	129	ToOnDeviceFeature	to_on_device_feature
+components/optimization_guide/core/model_execution/on_device_features.cc	129	ToUseCaseName	to_use_case_name
+components/optimization_guide/core/model_execution/on_device_features.cc	129	GetFeatureForUseCase	get_feature_for_use_case
+components/optimization_guide/core/model_execution/on_device_model_validator.h	54	(file)	OnDeviceModelValidationResult
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	(file)	on_device_model_validator
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	IsOnDeviceModelValidationEnabled	is_on_device_model_validation_enabled
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	ShouldOnDeviceModelBlockOnValidationFailure	should_on_device_model_block_on_validation_failure
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	ShouldOnDeviceModelClearValidationOnVersionChange	should_on_device_model_clear_validation_on_version_change
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	GetOnDeviceModelValidationDelay	get_on_device_model_validation_delay
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	GetOnDeviceModelValidationAttemptCount	get_on_device_model_validation_attempt_count
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::OnDeviceModelValidator	OnDeviceModelValidator::new
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::~OnDeviceModelValidator	builtin Drop (the C++ destructor is `= default`)
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::ValidateNextPrompt	OnDeviceModelValidator::validate_next_prompt
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::OnResponse	OnDeviceModelValidator::on_response
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::OnComplete	OnDeviceModelValidator::on_complete
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::OnToolCalls	OnDeviceModelValidator::on_tool_calls
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::OnResponderDisconnect	OnDeviceModelValidator::on_responder_disconnect
+components/optimization_guide/core/model_execution/on_device_model_validator.cc	104	OnDeviceModelValidator::FinishValidation	OnDeviceModelValidator::finish_validation

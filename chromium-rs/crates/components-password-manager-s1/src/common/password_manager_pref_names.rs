@@ -6,10 +6,8 @@
 //!
 //! Only the preference names that exist on Linux and ChromeOS are here. The
 //! names that are defined only for Windows, macOS, iOS, Apple or Android are
-//! not ported, with one exception: `BIOMETRIC_AUTHENTICATION_BEFORE_FILLING`
-//! is defined in C++ for Mac, Windows and Android only. It is kept here under
-//! its C++ name, but it is not defined in the Linux or ChromeOS build, and no
-//! code in this crate reads it.
+//! not ported. `BIOMETRIC_AUTHENTICATION_BEFORE_FILLING` is defined in C++ for
+//! Mac, Windows, Android and ChromeOS, so it is here.
 
 pub const AUTOMATED_PASSWORD_CHANGE_ENABLED: &str = "automated_password_change_enabled";
 pub const AUTOMATIC_PASSKEY_UPGRADES: &str = "credentials_enable_automatic_passkey_upgrades";
