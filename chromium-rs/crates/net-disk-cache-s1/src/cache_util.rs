@@ -596,6 +596,42 @@ mod tests {
         assert!(entries.is_empty(), "left: {entries:?}");
     }
 
+    /// Sets the permission bits of `path`, as `SetPosixFilePermissions` does.
+    #[cfg(unix)]
+    fn set_mode(path: &Path, mode: u32) {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(path, fs::Permissions::from_mode(mode))
+            .expect("set the permissions of the test directory");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cleanup_directory_succeeds_when_target_directory_is_inaccessible() {
+        let f = Fixture::new();
+        // A child directory is made inaccessible, so the background deletion
+        // cannot remove it. Renaming `cache_dir` itself still succeeds.
+        set_mode(&f.dir1, 0);
+        set_mode(&f.cache_dir, 0);
+        let result = Rc::new(Cell::new(None));
+        let seen = Rc::clone(&result);
+        super::cleanup_directory(
+            &f.runner,
+            &f.runner,
+            &f.cache_dir,
+            Box::new(move |ok| seen.set(Some(ok))),
+        );
+        f.runner.run_until_idle();
+        // Restore the permissions, so that the fixture can be removed. The
+        // folder may have been deleted, so a failure here is ignored.
+        use std::os::unix::fs::PermissionsExt;
+        let old_dir = f.tmp.join("old_Cache_000");
+        for path in [old_dir.clone(), old_dir.join("dir01")] {
+            let _ = fs::set_permissions(&path, fs::Permissions::from_mode(0o755));
+        }
+        assert_eq!(result.get(), Some(true));
+        assert!(!path_exists(&f.cache_dir));
+    }
+
     #[test]
     fn cleanup_directory_sync_moves_and_cleans() {
         let f = Fixture::new();

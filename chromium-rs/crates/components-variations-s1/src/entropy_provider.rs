@@ -374,3 +374,292 @@ mod tests {
         assert!(!providers.has_limited_entropy());
     }
 }
+
+#[cfg(test)]
+mod uniformity_tests {
+    //! `SHA1EntropyIsUniform` and `NormalizedMurmurHashEntropyIsUniform`. The C++
+    //! draws random UUIDs and random low entropy values. These tests draw them from
+    //! a seeded generator, so a run is the same every time. SHA-1 is the reference
+    //! implementation below, since the digests of random inputs are not in the
+    //! known answers of `test_support`.
+
+    use std::cell::Cell;
+
+    use chromium_base::token::Random;
+    use crypto_obsolete_s1::primitives::ObsoletePrimitives;
+    use crypto_s1::primitives::{HashState, HmacState};
+
+    use super::*;
+
+    /// Size of the low entropy source for testing.
+    const MAX_LOW_ENTROPY_SIZE: u32 = 8000;
+
+    /// The trial names of the C++ test.
+    const TEST_TRIAL_NAMES: [&str; 3] = ["TestTrial", "AnotherTestTrial", "NewTabButton"];
+
+    /// SHA-1 of `data`, from FIPS 180-4. It is only used by these tests.
+    fn reference_sha1(data: &[u8]) -> [u8; 20] {
+        let mut h: [u32; 5] = [
+            0x6745_2301,
+            0xEFCD_AB89,
+            0x98BA_DCFE,
+            0x1032_5476,
+            0xC3D2_E1F0,
+        ];
+        let mut message = data.to_vec();
+        let bit_length = (data.len() as u64).wrapping_mul(8);
+        message.push(0x80);
+        while message.len() % 64 != 56 {
+            message.push(0);
+        }
+        message.extend_from_slice(&bit_length.to_be_bytes());
+        for chunk in message.chunks(64) {
+            let mut w = [0u32; 80];
+            for (i, word) in w.iter_mut().take(16).enumerate() {
+                let bytes = [
+                    chunk[4 * i],
+                    chunk[4 * i + 1],
+                    chunk[4 * i + 2],
+                    chunk[4 * i + 3],
+                ];
+                *word = u32::from_be_bytes(bytes);
+            }
+            for i in 16..80 {
+                w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+            }
+            let [mut a, mut b, mut c, mut d, mut e] = h;
+            for (i, wi) in w.iter().enumerate() {
+                let (f, k) = match i {
+                    0..=19 => ((b & c) | (!b & d), 0x5A82_7999),
+                    20..=39 => (b ^ c ^ d, 0x6ED9_EBA1),
+                    40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1B_BCDC),
+                    _ => (b ^ c ^ d, 0xCA62_C1D6),
+                };
+                let temp = a
+                    .rotate_left(5)
+                    .wrapping_add(f)
+                    .wrapping_add(e)
+                    .wrapping_add(k)
+                    .wrapping_add(*wi);
+                e = d;
+                d = c;
+                c = b.rotate_left(30);
+                b = a;
+                a = temp;
+            }
+            for (state, value) in h.iter_mut().zip([a, b, c, d, e]) {
+                *state = state.wrapping_add(value);
+            }
+        }
+        let mut digest = [0u8; 20];
+        for (out, word) in digest.chunks_mut(4).zip(h) {
+            out.copy_from_slice(&word.to_be_bytes());
+        }
+        digest
+    }
+
+    /// A SHA-1 state that keeps its input, and hashes it when it is finished.
+    struct ReferenceSha1 {
+        data: Vec<u8>,
+    }
+
+    impl HashState for ReferenceSha1 {
+        fn update(&mut self, data: &[u8]) {
+            self.data.extend_from_slice(data);
+        }
+
+        fn finish(&mut self) -> Vec<u8> {
+            reference_sha1(&self.data).to_vec()
+        }
+
+        fn digest_size(&self) -> usize {
+            20
+        }
+
+        fn clone_state(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 {
+                data: self.data.clone(),
+            })
+        }
+    }
+
+    /// The SHA-1 answers of the reference implementation.
+    struct ReferencePrimitives;
+
+    impl ObsoletePrimitives for ReferencePrimitives {
+        fn sha1_start(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 { data: Vec::new() })
+        }
+
+        fn md5_start(&self) -> Box<dyn HashState> {
+            panic!("MD5 is not used by these tests")
+        }
+
+        fn hmac_sha1_start(&self, _key: &[u8]) -> Box<dyn HmacState> {
+            panic!("HMAC is not used by these tests")
+        }
+    }
+
+    /// A seeded generator (splitmix64), in place of the random numbers of the C++.
+    struct SeededRandom(Cell<u64>);
+
+    impl Random for SeededRandom {
+        fn next_u64(&self) -> u64 {
+            let state = self.0.get().wrapping_add(0x9E37_79B9_7F4A_7C15);
+            self.0.set(state);
+            let mut z = state;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^ (z >> 31)
+        }
+    }
+
+    /// `base::Uuid::GenerateRandomV4().AsLowercaseString()`, from random bits.
+    fn random_uuid(random: &SeededRandom) -> String {
+        let high = random.next_u64();
+        let low = random.next_u64();
+        let mut bytes = [0u8; 16];
+        bytes[..8].copy_from_slice(&high.to_be_bytes());
+        bytes[8..].copy_from_slice(&low.to_be_bytes());
+        bytes[6] = (bytes[6] & 0x0F) | 0x40;
+        bytes[8] = (bytes[8] & 0x3F) | 0x80;
+        let hex: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+        format!(
+            "{}-{}-{}-{}-{}",
+            &hex[0..8],
+            &hex[8..12],
+            &hex[12..16],
+            &hex[16..20],
+            &hex[20..32]
+        )
+    }
+
+    /// The Chi-Square statistic of `values`, for a uniform distribution where each
+    /// entry has the expected value `expected_value`.
+    fn compute_chi_square(values: &[i32], expected_value: f64) -> f64 {
+        values
+            .iter()
+            .map(|&value| {
+                let delta = f64::from(value) - expected_value;
+                (delta * delta) / expected_value
+            })
+            .sum()
+    }
+
+    /// The generator of one trial, which draws the entropy values itself.
+    trait TrialEntropyGenerator {
+        fn generate_entropy_value(&self, random: &SeededRandom) -> f64;
+    }
+
+    struct Sha1Generator {
+        trial_name: &'static str,
+        primitives: ReferencePrimitives,
+    }
+
+    impl TrialEntropyGenerator for Sha1Generator {
+        fn generate_entropy_value(&self, random: &SeededRandom) -> f64 {
+            // A random UUID, with 13 more bits of entropy from a low entropy source,
+            // as metrics_service.cc uses it.
+            let low_entropy_source = random.int_in(0, MAX_LOW_ENTROPY_SIZE as i32 - 1);
+            let high_entropy_source = format!(
+                "{}{}",
+                random_uuid(random),
+                u16::try_from(low_entropy_source).unwrap_or(0)
+            );
+            Sha1EntropyProvider::new(&self.primitives, &high_entropy_source)
+                .get_entropy_for_trial(self.trial_name, 0)
+        }
+    }
+
+    struct NormalizedMurmurHashGenerator {
+        trial_name: &'static str,
+    }
+
+    impl TrialEntropyGenerator for NormalizedMurmurHashGenerator {
+        fn generate_entropy_value(&self, random: &SeededRandom) -> f64 {
+            let value = random.int_in(0, MAX_LOW_ENTROPY_SIZE as i32 - 1);
+            let provider = NormalizedMurmurHashEntropyProvider::new(ValueInRange {
+                value: u32::try_from(value).unwrap_or(0),
+                range: MAX_LOW_ENTROPY_SIZE,
+            });
+            provider.get_entropy_for_trial(self.trial_name, 0)
+        }
+    }
+
+    /// Tests the uniformity of `generator` with the Chi-Square goodness of fit test,
+    /// as `PerformEntropyUniformityTest` does.
+    fn perform_entropy_uniformity_test(trial_name: &str, generator: &dyn TrialEntropyGenerator) {
+        // Number of buckets in the simulated field trials.
+        const BUCKET_COUNT: usize = 20;
+        // The number of iterations before the result is checked, and the most
+        // iterations that are tried before giving up.
+        const CHECK_ITERATION_COUNT: usize = 10_000;
+        const MAX_ITERATION_COUNT: usize = 100_000;
+        // The Chi-Square threshold for 19 degrees of freedom, at 99.9% confidence.
+        const CHI_SQUARE_THRESHOLD: f64 = 43.82;
+
+        let random = SeededRandom(Cell::new(0x1234_5678_9ABC_DEF0));
+        let mut distribution = vec![0i32; BUCKET_COUNT];
+        for i in 1..=MAX_ITERATION_COUNT {
+            let entropy_value = generator.generate_entropy_value(&random);
+            let bucket = (BUCKET_COUNT as f64 * entropy_value) as usize;
+            assert!(bucket < BUCKET_COUNT, "bucket {bucket} is out of range");
+            distribution[bucket] += 1;
+
+            // The statistic is checked every CHECK_ITERATION_COUNT iterations. A
+            // result above the threshold is not a failure yet: the distribution must
+            // converge before MAX_ITERATION_COUNT.
+            if i % CHECK_ITERATION_COUNT == 0 {
+                let expected_value_per_bucket = i as f64 / BUCKET_COUNT as f64;
+                let chi_square = compute_chi_square(&distribution, expected_value_per_bucket);
+                if chi_square < CHI_SQUARE_THRESHOLD {
+                    break;
+                }
+                assert_ne!(
+                    i, MAX_ITERATION_COUNT,
+                    "failed for trial {trial_name} with chi_square = {chi_square} after {MAX_ITERATION_COUNT} iterations"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn reference_sha1_matches_known_vectors() {
+        // FIPS 180 examples, to check the reference implementation.
+        let abc = reference_sha1(b"abc");
+        assert_eq!(
+            abc,
+            [
+                0xa9, 0x99, 0x3e, 0x36, 0x47, 0x06, 0x81, 0x6a, 0xba, 0x3e, 0x25, 0x71, 0x78, 0x50,
+                0xc2, 0x6c, 0x9c, 0xd0, 0xd8, 0x9d
+            ]
+        );
+        let empty = reference_sha1(b"");
+        assert_eq!(
+            empty,
+            [
+                0xda, 0x39, 0xa3, 0xee, 0x5e, 0x6b, 0x4b, 0x0d, 0x32, 0x55, 0xbf, 0xef, 0x95, 0x60,
+                0x18, 0x90, 0xaf, 0xd8, 0x07, 0x09
+            ]
+        );
+    }
+
+    #[test]
+    fn sha1_entropy_is_uniform() {
+        for name in TEST_TRIAL_NAMES {
+            let generator = Sha1Generator {
+                trial_name: name,
+                primitives: ReferencePrimitives,
+            };
+            perform_entropy_uniformity_test(name, &generator);
+        }
+    }
+
+    #[test]
+    fn normalized_murmur_hash_entropy_is_uniform() {
+        for name in TEST_TRIAL_NAMES {
+            let generator = NormalizedMurmurHashGenerator { trial_name: name };
+            perform_entropy_uniformity_test(name, &generator);
+        }
+    }
+}

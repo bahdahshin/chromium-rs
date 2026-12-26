@@ -22,6 +22,10 @@ pub trait AsyncAPIInterface {
     /// Executes up to `num_commands` commands from `buffer`, which holds
     /// `num_entries` command buffer entries. If `entries_processed` is given, it
     /// is set to the number of entries processed.
+    ///
+    /// The C++ buffer is `const volatile void*`, shared memory that another
+    /// process may write. Here it is a slice, so the caller must not write to
+    /// the memory while this runs.
     fn do_commands(
         &mut self,
         num_commands: u32,

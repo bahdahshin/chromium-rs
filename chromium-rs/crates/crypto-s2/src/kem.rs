@@ -103,3 +103,6 @@ pub fn encapsulate<L: KeyLibrary>(lib: &L, mech: Kem, pubkey: &PublicKey<L::Key>
     );
     result
 }
+
+#[cfg(test)]
+mod tests;

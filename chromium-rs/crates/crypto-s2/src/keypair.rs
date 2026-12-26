@@ -987,3 +987,6 @@ impl<K: Clone> PublicKey<K> {
         evp_is_rsa2048_or_greater(lib, &self.key)
     }
 }
+
+#[cfg(test)]
+mod tests;

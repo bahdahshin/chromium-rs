@@ -6,9 +6,10 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because only the loading of the state
-//! file, the progress tokens and the bookmark migration were compared with the
-//! C++, and two tests of the migration are not ported.
+//! Every file was compared with the C++ in review. The differences that remain
+//! are listed under "Differences from the C++" below. The migration test omits
+//! four assertions on the encoding of a unique position, which this crate
+//! takes through `LoopbackEnv`.
 //!
 //! ## C++ files covered
 //!
@@ -51,15 +52,19 @@
 //! - loopback_server_unittest.cc: all 14 tests are ported in
 //!   `loopback_server::tests`, with `PostAndProcessHeaders` replaced by
 //!   `LoopbackConnectionManager::post_buffer`.
-//! - loopback_server_bookmark_migration_unittest.cc: not ported. It uses real
-//!   `ClientTagHash` values and `UniquePosition` encodings, which this crate
-//!   takes from `LoopbackEnv`.
-//! - persistent_bookmark_entity_unittest.cc: `CreateNew`, `CreateFromEntity`
-//!   and most of `CreateUpdatedVersion` are ported in
-//!   `persistent_bookmark_entity::tests`. Not ported: the step of
-//!   `CreateUpdatedVersion` that replaces a non-bookmark server entity, which
-//!   needs `PersistentUniqueClientEntity::CreateFromSpecificsForTesting`, a
-//!   file that is not ported here.
+//! - loopback_server_bookmark_migration_unittest.cc: both tests are ported in
+//!   `loopback_server_bookmark_migration::tests`, with the tag hashes taken
+//!   from `TestEnv`. Not checked: the four assertions on the encoding of the
+//!   unique position (that the value is gone, that the compressed form is set,
+//!   and that `UniquePosition::FromProto` is valid). That encoding is in
+//!   components/sync/base/unique_position.cc, which this crate takes through
+//!   `LoopbackEnv`, so the assertions test that component, not this crate.
+//! - persistent_bookmark_entity_unittest.cc: all three tests are ported in
+//!   `persistent_bookmark_entity::tests`. In `CreateUpdatedVersion`, the
+//!   non-bookmark server entity is made by `LoopbackEnv::unique_client_from_entity`,
+//!   not by `PersistentUniqueClientEntity::CreateFromSpecificsForTesting`,
+//!   because that class is not ported here. The step tests the branch of this
+//!   crate that handles a server entity that is not a bookmark.
 //! - persistent_permanent_entity_unittest.cc: its tests are ported in
 //!   `persistent_permanent_entity::tests`.
 //!
@@ -78,6 +83,25 @@
 //! - `IsChild` follows parents without recursion, and stops at a cycle. The C++
 //!   recursion has no limit.
 //! - The observer is owned by the server, not a raw pointer.
+//! - Protocol strings are UTF-8, because the wire layer of `chromium-proto`
+//!   decodes `string` fields as `String`. A client message or a state file
+//!   with other bytes in a string fails to decode: the message is handled as
+//!   an empty message, and the state file is not loaded. The C++ keeps the
+//!   bytes. Keystore keys are `Vec<u8>`, as in the C++.
+//! - Where the C++ `CHECK`s a condition that the input can cause, this port
+//!   does not crash. A NIGORI commit without a server entity fails the commit
+//!   (`commit_entity` returns an empty ID). An ID for a type that is not a
+//!   protocol type gives no prefix check on commit, and no entity is moved by
+//!   `trigger_migration_for_testing`. The C++ `CHECK`s the other conditions of
+//!   `TriggerMigrationForTesting` and `BuildEntryResponseForSuccessfulCommit`,
+//!   and this port skips the step.
+//! - `LoadStateFromFile` records the platform file error with the histogram
+//!   value only. The C++ also gives the histogram the `-FILE_ERROR_MAX`
+//!   boundary, which `LoopbackEnv::record_histogram` does not take.
+//! - The `ClientTagHash` values in the tests come from `TestEnv`, which is a
+//!   deterministic stand-in, because no crate has the real `ClientTagHash`. The
+//!   expected hashes in the migration and bookmark tests therefore check the
+//!   wiring and the ID format, not the hash values.
 
 pub mod entity_id;
 pub mod environment;

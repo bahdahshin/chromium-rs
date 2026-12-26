@@ -93,18 +93,20 @@ impl CacheFile for BasicCacheFile {
         self.error
     }
 
-    /// `Read(offset, data)`: one positional read. Returns the number of bytes
-    /// read, or `None` on error.
+    /// `Read(offset, data)`: best-effort positional read. Returns the number of
+    /// bytes read, or `None` on error.
     fn read(&mut self, offset: i64, data: &mut [u8]) -> Option<usize> {
-        let offset = u64::try_from(offset).ok()?;
-        self.with_file(|file| read_once(file, data, offset)).ok()
+        let start = start_of_range(offset, data.len())?;
+        self.with_file(|file| read_best_effort(file, data, start))
+            .ok()
     }
 
-    /// `Write(offset, data)`: one positional write. Returns the number of bytes
-    /// written, or `None` on error.
+    /// `Write(offset, data)`: best-effort positional write. Returns the number
+    /// of bytes written, or `None` on error.
     fn write(&mut self, offset: i64, data: &[u8]) -> Option<usize> {
-        let offset = u64::try_from(offset).ok()?;
-        self.with_file(|file| write_once(file, data, offset)).ok()
+        let start = start_of_range(offset, data.len())?;
+        self.with_file(|file| write_best_effort(file, data, start))
+            .ok()
     }
 
     /// `GetInfo(file_info)`. Returns false if the information cannot be read.
@@ -155,71 +157,71 @@ impl CacheFile for BasicCacheFile {
         self.with_file(|file| file.set_len(length)).is_ok()
     }
 
-    /// `ReadAndCheck(offset, data)`: reads all of `data`. Returns false if the
-    /// file ends first or an error occurs.
+    /// `ReadAndCheck(offset, data)`: `Read(offset, data) == data.size()`.
     fn read_and_check(&mut self, offset: i64, data: &mut [u8]) -> bool {
-        let Ok(mut position) = u64::try_from(offset) else {
-            return false;
-        };
-        let mut done = 0;
-        while done < data.len() {
-            let Some(read) = self.read(position_as_i64(position), &mut data[done..]) else {
-                return false;
-            };
-            if read == 0 {
-                return false;
-            }
-            done += read;
-            position += read as u64;
-        }
-        true
+        let len = data.len();
+        self.read(offset, data) == Some(len)
     }
 
-    /// `WriteAndCheck(offset, data)`: writes all of `data`. Returns false if
-    /// fewer bytes were written or an error occurs.
+    /// `WriteAndCheck(offset, data)`: `Write(offset, data) == data.size()`.
     fn write_and_check(&mut self, offset: i64, data: &[u8]) -> bool {
-        let Ok(mut position) = u64::try_from(offset) else {
-            return false;
-        };
-        let mut done = 0;
-        while done < data.len() {
-            let Some(written) = self.write(position_as_i64(position), &data[done..]) else {
-                return false;
-            };
-            if written == 0 {
-                return false;
+        self.write(offset, data) == Some(data.len())
+    }
+}
+
+/// `IsReadWriteRangeValid` and the start of the range: the offset must not be
+/// negative for the call to succeed, and the last byte of the range must fit in
+/// an `i64`. Returns the start as an unsigned offset.
+fn start_of_range(offset: i64, size: usize) -> Option<u64> {
+    let start = u64::try_from(offset).ok()?;
+    if size > 0 {
+        let last = i64::try_from(size - 1).ok()?;
+        offset.checked_add(last)?;
+    }
+    Some(start)
+}
+
+/// `base::File::Read`: reads until `data` is full or the file ends. An
+/// interrupted call is retried. An error after some bytes were read returns
+/// those bytes; an error before any byte is returned as the error.
+fn read_best_effort(file: &File, data: &mut [u8], offset: u64) -> io::Result<usize> {
+    let mut done = 0usize;
+    while done < data.len() {
+        let position = offset + done as u64;
+        match file.read_at(&mut data[done..], position) {
+            Ok(0) => break,
+            Ok(read) => done += read,
+            Err(err) if err.kind() == ErrorKind::Interrupted => continue,
+            Err(err) => {
+                if done > 0 {
+                    break;
+                }
+                return Err(err);
             }
-            done += written;
-            position += written as u64;
         }
-        true
     }
+    Ok(done)
 }
 
-/// One positional read, retried on `EINTR`.
-fn read_once(file: &File, data: &mut [u8], offset: u64) -> io::Result<usize> {
-    loop {
-        match file.read_at(data, offset) {
+/// `base::File::Write`: writes until `data` is all written. The rules for
+/// errors and interruptions are those of [`read_best_effort`].
+fn write_best_effort(file: &File, data: &[u8], offset: u64) -> io::Result<usize> {
+    let mut done = 0usize;
+    while done < data.len() {
+        let position = offset + done as u64;
+        match file.write_at(&data[done..], position) {
+            Ok(0) => break,
+            Ok(written) => done += written,
             Err(err) if err.kind() == ErrorKind::Interrupted => continue,
-            result => return result,
+            Err(err) => {
+                if done > 0 {
+                    break;
+                }
+                return Err(err);
+            }
         }
     }
-}
-
-/// One positional write, retried on `EINTR`.
-fn write_once(file: &File, data: &[u8], offset: u64) -> io::Result<usize> {
-    loop {
-        match file.write_at(data, offset) {
-            Err(err) if err.kind() == ErrorKind::Interrupted => continue,
-            result => return result,
-        }
-    }
-}
-
-/// Converts a file offset that fits in `i64`. A larger offset cannot be read,
-/// so it is clamped, and the read then fails.
-fn position_as_i64(position: u64) -> i64 {
-    i64::try_from(position).unwrap_or(i64::MAX)
+    Ok(done)
 }
 
 /// Maps an I/O error to a `base::File::Error`, for the common `errno` values.

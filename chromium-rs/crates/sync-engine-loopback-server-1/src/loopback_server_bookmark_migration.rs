@@ -179,3 +179,294 @@ pub fn migrate_loopback_server_legacy_bookmarks(
     }
     proto.store_birthday = Some(new_birthday);
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::entity_id;
+    use crate::test_env::TestEnv;
+    use chromium_proto::components::sync::protocol::{
+        bookmark_specifics::BookmarkSpecifics,
+        encryption::EncryptedData,
+        entity_specifics::{EntitySpecifics, EntitySpecifics_SpecificsVariantOneof as Variant},
+        loopback_server::LoopbackServerEntity as ProtoEntity,
+    };
+    use components_sync_base_2::get_specifics_field_number_from_data_type;
+
+    /// `UniquePosition::kSuffixLength`.
+    const SUFFIX_LENGTH: usize = 28;
+
+    fn bookmark_specifics_entity(entity: &mut SyncEntity) -> &mut BookmarkSpecifics {
+        let specifics = entity
+            .specifics
+            .get_or_insert_with(EntitySpecifics::default);
+        specifics.specifics_variant = Some(Variant::Bookmark(BookmarkSpecifics::default()));
+        match &mut specifics.specifics_variant {
+            Some(Variant::Bookmark(bookmark)) => bookmark,
+            _ => unreachable!("the variant was set just above"),
+        }
+    }
+
+    #[test]
+    fn should_migrate_legacy_bookmark_entities_and_tombstones() {
+        let env = TestEnv::new();
+        let mut proto = LoopbackServerProto {
+            version: Some(1),
+            store_birthday: Some(12345),
+            last_version_assigned: Some(100),
+            ..LoopbackServerProto::default()
+        };
+
+        let folder_guid = env.random_uuid_v4();
+        let bookmark_guid = env.random_uuid_v4();
+        let deleted_guid = env.random_uuid_v4();
+
+        // 1. Permanent bookmark bar folder.
+        let mut bar_sync = SyncEntity {
+            id_string: Some("32904_bookmark_bar".to_string()),
+            server_defined_unique_tag: Some("bookmark_bar".to_string()),
+            parent_id_string: Some("32904_google_chrome_bookmarks".to_string()),
+            name: Some("Bookmark Bar".to_string()),
+            version: Some(1),
+            ..SyncEntity::default()
+        };
+        bookmark_specifics_entity(&mut bar_sync);
+        proto.entities.push(ProtoEntity {
+            r#type: Some(LoopbackServerEntity_Type::PERMANENT),
+            entity: Some(bar_sync),
+            ..ProtoEntity::default()
+        });
+
+        // 2. Legacy bookmark folder without `parent_guid` in specifics (tests
+        // fallback to `kOtherBookmarksFolderUuid`).
+        let mut folder_sync = SyncEntity {
+            id_string: Some(format!("32904_{folder_guid}")),
+            version: Some(10),
+            name: Some("Folder 1".to_string()),
+            folder: Some(true),
+            parent_id_string: Some("32904_bookmark_bar".to_string()),
+            originator_cache_guid: Some("legacy_cache_guid".to_string()),
+            originator_client_item_id: Some(folder_guid.clone()),
+            unique_position: Some(UniquePosition {
+                value: Some(vec![b'a'; SUFFIX_LENGTH]),
+                ..UniquePosition::default()
+            }),
+            ..SyncEntity::default()
+        };
+        bookmark_specifics_entity(&mut folder_sync);
+        proto.entities.push(ProtoEntity {
+            r#type: Some(LoopbackServerEntity_Type::BOOKMARK),
+            entity: Some(folder_sync),
+            ..ProtoEntity::default()
+        });
+
+        // 3. Legacy bookmark inside the folder with `parent_guid` already
+        // populated in specifics (preserved during migration).
+        let mut bookmark_sync = SyncEntity {
+            id_string: Some(format!("32904_{bookmark_guid}")),
+            version: Some(20),
+            name: Some("URL 1".to_string()),
+            folder: Some(false),
+            parent_id_string: Some(format!("32904_{folder_guid}")),
+            originator_cache_guid: Some("legacy_cache_guid".to_string()),
+            originator_client_item_id: Some(bookmark_guid.clone()),
+            unique_position: Some(env.random_initial_unique_position()),
+            ..SyncEntity::default()
+        };
+        {
+            let bookmark = bookmark_specifics_entity(&mut bookmark_sync);
+            bookmark.url = Some("https://google.com/".to_string());
+            bookmark.parent_guid = Some(folder_guid.clone());
+        }
+        proto.entities.push(ProtoEntity {
+            r#type: Some(LoopbackServerEntity_Type::BOOKMARK),
+            entity: Some(bookmark_sync),
+            ..ProtoEntity::default()
+        });
+
+        // 4. Legacy deleted tombstone entity.
+        let tombstone_sync = SyncEntity {
+            id_string: Some(format!("32904_{deleted_guid}")),
+            deleted: Some(true),
+            version: Some(30),
+            ..SyncEntity::default()
+        };
+        proto.entities.push(ProtoEntity {
+            r#type: Some(LoopbackServerEntity_Type::TOMBSTONE),
+            data_type: get_specifics_field_number_from_data_type(DataType::Bookmarks)
+                .map(i64::from),
+            entity: Some(tombstone_sync),
+            ..ProtoEntity::default()
+        });
+
+        migrate_loopback_server_legacy_bookmarks(&env, &mut proto);
+
+        // Store birthday should be bumped.
+        assert_ne!(12345, proto.store_birthday());
+
+        let expected_folder_tag_hash = env.client_tag_hash(DataType::Bookmarks, &folder_guid);
+        let expected_bookmark_tag_hash = env.client_tag_hash(DataType::Bookmarks, &bookmark_guid);
+        let expected_deleted_tag_hash = env.client_tag_hash(DataType::Bookmarks, &deleted_guid);
+
+        let expected_folder_id =
+            entity_id::create_id(DataType::Bookmarks, &expected_folder_tag_hash, 0).unwrap();
+        let expected_bookmark_id =
+            entity_id::create_id(DataType::Bookmarks, &expected_bookmark_tag_hash, 0).unwrap();
+        let expected_deleted_id =
+            entity_id::create_id(DataType::Bookmarks, &expected_deleted_tag_hash, 0).unwrap();
+
+        // Verify migrated folder entity.
+        assert_eq!(
+            LoopbackServerEntity_Type::UNIQUE,
+            proto.entities[1].r#type()
+        );
+        let migrated_folder = proto.entities[1].entity();
+        assert_eq!(expected_folder_id, migrated_folder.id_string());
+        assert_eq!(expected_folder_tag_hash, migrated_folder.client_tag_hash());
+        assert!(!migrated_folder.has_parent_id_string());
+        assert!(!migrated_folder.has_unique_position());
+        assert!(!migrated_folder.has_folder());
+        assert!(migrated_folder.originator_cache_guid().is_empty());
+        assert!(migrated_folder.originator_client_item_id().is_empty());
+        assert_eq!(folder_guid, migrated_folder.specifics().bookmark().guid());
+        assert_eq!(
+            "Folder 1",
+            migrated_folder
+                .specifics()
+                .bookmark()
+                .legacy_canonicalized_title()
+        );
+        assert_eq!(
+            "Folder 1",
+            migrated_folder.specifics().bookmark().full_title()
+        );
+        assert_eq!(
+            OTHER_BOOKMARKS_FOLDER_UUID,
+            migrated_folder.specifics().bookmark().parent_guid()
+        );
+        assert_eq!(
+            BookmarkSpecifics_Type::FOLDER,
+            migrated_folder.specifics().bookmark().r#type()
+        );
+        assert!(migrated_folder.specifics().bookmark().has_unique_position());
+        // The encoding of the position (no value, compressed form, validity) is
+        // checked by UniquePosition, which this crate takes through LoopbackEnv.
+
+        // Verify migrated bookmark entity.
+        assert_eq!(
+            LoopbackServerEntity_Type::UNIQUE,
+            proto.entities[2].r#type()
+        );
+        let migrated_bookmark = proto.entities[2].entity();
+        assert_eq!(expected_bookmark_id, migrated_bookmark.id_string());
+        assert_eq!(
+            expected_bookmark_tag_hash,
+            migrated_bookmark.client_tag_hash()
+        );
+        assert!(!migrated_bookmark.has_parent_id_string());
+        assert!(!migrated_bookmark.has_unique_position());
+        assert!(!migrated_bookmark.has_folder());
+        assert!(migrated_bookmark.originator_cache_guid().is_empty());
+        assert!(migrated_bookmark.originator_client_item_id().is_empty());
+        assert_eq!(
+            bookmark_guid,
+            migrated_bookmark.specifics().bookmark().guid()
+        );
+        assert_eq!(
+            "URL 1",
+            migrated_bookmark
+                .specifics()
+                .bookmark()
+                .legacy_canonicalized_title()
+        );
+        assert_eq!(
+            "URL 1",
+            migrated_bookmark.specifics().bookmark().full_title()
+        );
+        assert_eq!(
+            folder_guid,
+            migrated_bookmark.specifics().bookmark().parent_guid()
+        );
+        assert_eq!(
+            BookmarkSpecifics_Type::URL,
+            migrated_bookmark.specifics().bookmark().r#type()
+        );
+        assert_eq!(
+            "https://google.com/",
+            migrated_bookmark.specifics().bookmark().url()
+        );
+
+        // Verify migrated tombstone entity.
+        assert_eq!(
+            LoopbackServerEntity_Type::TOMBSTONE,
+            proto.entities[3].r#type()
+        );
+        let migrated_tombstone = proto.entities[3].entity();
+        assert_eq!(expected_deleted_id, migrated_tombstone.id_string());
+        assert_eq!(
+            expected_deleted_tag_hash,
+            migrated_tombstone.client_tag_hash()
+        );
+    }
+
+    #[test]
+    fn should_migrate_encrypted_legacy_bookmark_entity() {
+        let env = TestEnv::new();
+        let mut proto = LoopbackServerProto {
+            version: Some(1),
+            store_birthday: Some(12345),
+            last_version_assigned: Some(100),
+            ..LoopbackServerProto::default()
+        };
+
+        let bookmark_guid = env.random_uuid_v4();
+
+        let mut bookmark_sync = SyncEntity {
+            id_string: Some(format!("32904_{bookmark_guid}")),
+            version: Some(20),
+            name: Some("encrypted".to_string()),
+            folder: Some(true),
+            parent_id_string: Some("32904_bookmark_bar".to_string()),
+            originator_cache_guid: Some("legacy_cache_guid".to_string()),
+            originator_client_item_id: Some(bookmark_guid.clone()),
+            ..SyncEntity::default()
+        };
+        bookmark_specifics_entity(&mut bookmark_sync);
+        bookmark_sync
+            .specifics
+            .get_or_insert_with(EntitySpecifics::default)
+            .encrypted = Some(EncryptedData {
+            key_name: Some("key1".to_string()),
+            blob: Some("ciphertext".to_string()),
+            ..EncryptedData::default()
+        });
+        proto.entities.push(ProtoEntity {
+            r#type: Some(LoopbackServerEntity_Type::BOOKMARK),
+            entity: Some(bookmark_sync),
+            ..ProtoEntity::default()
+        });
+
+        migrate_loopback_server_legacy_bookmarks(&env, &mut proto);
+
+        let expected_tag_hash = env.client_tag_hash(DataType::Bookmarks, &bookmark_guid);
+        let expected_id = entity_id::create_id(DataType::Bookmarks, &expected_tag_hash, 0).unwrap();
+
+        assert_eq!(
+            LoopbackServerEntity_Type::UNIQUE,
+            proto.entities[0].r#type()
+        );
+        let migrated_bookmark = proto.entities[0].entity();
+        assert_eq!(expected_id, migrated_bookmark.id_string());
+        assert_eq!(expected_tag_hash, migrated_bookmark.client_tag_hash());
+        assert!(!migrated_bookmark.has_folder());
+        assert!(migrated_bookmark.originator_cache_guid().is_empty());
+        assert!(migrated_bookmark.originator_client_item_id().is_empty());
+        assert_eq!(
+            "ciphertext",
+            migrated_bookmark.specifics().encrypted().blob()
+        );
+        assert!(!migrated_bookmark.specifics().bookmark().has_guid());
+        assert!(!migrated_bookmark.specifics().bookmark().has_parent_guid());
+        assert!(!migrated_bookmark.specifics().bookmark().has_type());
+    }
+}

@@ -12,6 +12,7 @@
 //! require for global state.
 
 use std::cell::RefCell;
+use std::rc::Rc;
 
 use crate::crash_key::{Annotation, CrashKeyString};
 use crate::crash_key_crashpad::annotations;
@@ -184,13 +185,21 @@ impl CrashKeyImplementation for CrashKeyBaseSupport {
 }
 
 thread_local! {
-    static CRASH_KEY_IMPLEMENTATION: RefCell<Option<Box<dyn CrashKeyImplementation>>> =
+    static CRASH_KEY_IMPLEMENTATION: RefCell<Option<Rc<dyn CrashKeyImplementation>>> =
         const { RefCell::new(None) };
+}
+
+/// The installed implementation, if any. The slot is not borrowed while the
+/// implementation runs, so that the implementation may install another one, or
+/// call these functions again.
+fn installed_implementation() -> Option<Rc<dyn CrashKeyImplementation>> {
+    CRASH_KEY_IMPLEMENTATION.with(|slot| slot.borrow().clone())
 }
 
 /// Installs the implementation of the base crash key API, or removes it with
 /// `None`. The previous one is dropped after the slot is released.
 pub fn set_crash_key_implementation(implementation: Option<Box<dyn CrashKeyImplementation>>) {
+    let implementation: Option<Rc<dyn CrashKeyImplementation>> = implementation.map(Rc::from);
     let previous = CRASH_KEY_IMPLEMENTATION.with(|slot| slot.replace(implementation));
     drop(previous);
 }
@@ -201,31 +210,23 @@ pub fn allocate_crash_key_string(
     name: &'static str,
     size: CrashKeySize,
 ) -> Option<&'static BaseCrashKeyString> {
-    CRASH_KEY_IMPLEMENTATION.with(|slot| {
-        slot.borrow()
-            .as_ref()
-            .and_then(|imp| imp.allocate(name, size))
-    })
+    installed_implementation().and_then(|imp| imp.allocate(name, size))
 }
 
 /// Sets the value of a crash key, if an implementation is installed. This is
 /// `base::debug::SetCrashKeyString()`.
 pub fn set_crash_key_string(crash_key: &BaseCrashKeyString, value: &[u8]) {
-    CRASH_KEY_IMPLEMENTATION.with(|slot| {
-        if let Some(imp) = slot.borrow().as_ref() {
-            imp.set(crash_key, value);
-        }
-    });
+    if let Some(imp) = installed_implementation() {
+        imp.set(crash_key, value);
+    }
 }
 
 /// Clears the value of a crash key, if an implementation is installed. This is
 /// `base::debug::ClearCrashKeyString()`.
 pub fn clear_crash_key_string(crash_key: &BaseCrashKeyString) {
-    CRASH_KEY_IMPLEMENTATION.with(|slot| {
-        if let Some(imp) = slot.borrow().as_ref() {
-            imp.clear(crash_key);
-        }
-    });
+    if let Some(imp) = installed_implementation() {
+        imp.clear(crash_key);
+    }
 }
 
 /// Makes base use the crash key support of this crate. This is
@@ -256,6 +257,47 @@ mod tests {
         set_crash_key_string(crash_key, &[b'a'; 64]);
         assert_eq!(crash_key.value(), vec![b'a'; 64]);
         set_crash_key_implementation(None);
+    }
+
+    /// An implementation that removes itself from the slot while `set` runs, as
+    /// an implementation may do.
+    struct RemovesItselfOnSet {
+        set_calls: Rc<std::cell::Cell<u32>>,
+    }
+
+    impl CrashKeyImplementation for RemovesItselfOnSet {
+        fn allocate(
+            &self,
+            _name: &'static str,
+            _size: CrashKeySize,
+        ) -> Option<&'static BaseCrashKeyString> {
+            None
+        }
+
+        fn set(&self, _crash_key: &BaseCrashKeyString, _value: &[u8]) {
+            self.set_calls.set(self.set_calls.get() + 1);
+            // This used to panic: the slot was borrowed while `set` ran.
+            set_crash_key_implementation(None);
+            set_crash_key_implementation(None);
+        }
+
+        fn clear(&self, _crash_key: &BaseCrashKeyString) {}
+
+        fn output_crash_keys_to_stream(&self, _out: &mut Vec<u8>) {}
+    }
+
+    #[test]
+    fn implementation_may_replace_itself_while_it_runs() {
+        let set_calls = Rc::new(std::cell::Cell::new(0));
+        set_crash_key_implementation(Some(Box::new(RemovesItselfOnSet {
+            set_calls: Rc::clone(&set_calls),
+        })));
+        let crash_key = BaseCrashKeyString::new("reentrant", CrashKeySize::Size64);
+        set_crash_key_string(&crash_key, b"value");
+        assert_eq!(set_calls.get(), 1);
+        // The implementation removed itself, so later calls do nothing.
+        set_crash_key_string(&crash_key, b"again");
+        assert_eq!(set_calls.get(), 1);
     }
 
     #[test]

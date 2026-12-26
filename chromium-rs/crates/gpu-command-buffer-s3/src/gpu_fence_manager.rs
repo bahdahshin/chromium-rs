@@ -52,13 +52,28 @@ impl GpuFenceManager {
     /// `CreateGpuFence(client_id)`: makes a GL fence for `client_id`. Returns
     /// false if the id is already used.
     pub fn create_gpu_fence(&mut self, client_id: u32, env: &dyn GlFenceEnvironment) -> bool {
+        self.create_gpu_fence_with(client_id, || Some(create_for_gpu_fence(env)))
+    }
+
+    /// `CreateGpuFence(client_id)` with the GL fence made by `make_fence`. A
+    /// `None` from `make_fence` is the null that `GLFence::CreateForGpuFence()`
+    /// returns, and then this returns false and keeps no entry. Returns false
+    /// too if the id is already used. `make_fence` is not called in that case.
+    pub fn create_gpu_fence_with(
+        &mut self,
+        client_id: u32,
+        make_fence: impl FnOnce() -> Option<Box<dyn GlFence>>,
+    ) -> bool {
         // This must be a new entry.
         if self.gpu_fence_entries.contains_key(&client_id) {
             return false;
         }
+        let Some(gl_fence) = make_fence() else {
+            return false;
+        };
         let entry = GpuFenceEntry {
             fence_handle: GpuFenceHandle::default(),
-            gl_fence: Some(create_for_gpu_fence(env)),
+            gl_fence: Some(gl_fence),
         };
         let previous = self.gpu_fence_entries.insert(client_id, entry);
         debug_assert!(previous.is_none());
@@ -119,14 +134,35 @@ impl GpuFenceManager {
         env: &dyn GlFenceEnvironment,
         features: &FeatureList,
     ) -> bool {
+        self.gpu_fence_server_wait_with(
+            client_id,
+            |handle| Some(create_from_gpu_fence_handle(env, handle)),
+            features,
+        )
+    }
+
+    /// `GpuFenceServerWait(client_id)` with the GL fence for a handle made by
+    /// `make_fence`. A `None` from `make_fence` is the null that
+    /// `GLFence::CreateFromGpuFenceHandle()` returns, and then this returns
+    /// false. A fence made in this context does not use `make_fence`.
+    ///
+    /// # Panics
+    /// Debug builds: if an entry has both or neither of a handle and a GL fence.
+    pub fn gpu_fence_server_wait_with(
+        &self,
+        client_id: u32,
+        make_fence: impl FnOnce(GpuFenceHandle) -> Option<Box<dyn GlFence>>,
+        features: &FeatureList,
+    ) -> bool {
         let Some(entry) = self.gpu_fence_entries.get(&client_id) else {
             return false;
         };
         debug_assert!(entry.gl_fence.is_some() || !entry.fence_handle.is_null());
         debug_assert!(entry.gl_fence.is_none() || entry.fence_handle.is_null());
         if !entry.fence_handle.is_null() {
-            let gl_fence =
-                create_from_gpu_fence_handle(env, entry.fence_handle.clone_handle(features));
+            let Some(gl_fence) = make_fence(entry.fence_handle.clone_handle(features)) else {
+                return false;
+            };
             gl_fence.server_wait();
             return true;
         }
@@ -452,6 +488,40 @@ mod tests {
         let scoped_fence = handle2.release();
         assert_eq!(scoped_fence.map(|fd| fd.as_raw_fd()), Some(fd_number));
         // The fixture's TearDown calls Destroy(false).
+        manager.destroy(false);
+    }
+
+    /// `CreateGpuFence` returns false when `GLFence::CreateForGpuFence()` gives
+    /// null, and keeps no entry. An id that is in use is refused before any
+    /// fence is made.
+    #[test]
+    fn create_with_null_gl_fence_fails() {
+        let mut manager = GpuFenceManager::new();
+        assert!(!manager.create_gpu_fence_with(1, || None));
+        assert!(!manager.is_valid_gpu_fence(1));
+
+        let (env, _log) = new_env();
+        assert!(manager.create_gpu_fence(1, &env));
+        let mut made = false;
+        assert!(!manager.create_gpu_fence_with(1, || {
+            made = true;
+            None
+        }));
+        assert!(!made);
+        assert!(manager.remove_gpu_fence(1));
+    }
+
+    /// `GpuFenceServerWait` returns false when `GLFence::CreateFromGpuFenceHandle()`
+    /// gives null. The entry stays, as the C++ leaves it in the map.
+    #[test]
+    fn server_wait_with_null_gl_fence_fails() {
+        let mut manager = GpuFenceManager::new();
+        let features = FeatureList::default();
+        assert!(manager.create_gpu_fence_from_handle(1, handle_from_dev_null()));
+        assert!(!manager.gpu_fence_server_wait_with(1, |_handle| None, &features));
+        assert!(manager.is_valid_gpu_fence(1));
+        // An id that is not used is false, and the closure is not called.
+        assert!(!manager.gpu_fence_server_wait_with(2, |_handle| None, &features));
         manager.destroy(false);
     }
 

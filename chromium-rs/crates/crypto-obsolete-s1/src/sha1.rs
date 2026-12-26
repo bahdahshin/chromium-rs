@@ -161,9 +161,7 @@ mod tests {
     fn known_answer() {
         let input = "The quick brown fox jumps over the lazy dog";
         let expected = hex("2fd4e1c67a2d28fced849ee1bb76e7391b93eb12");
-        let fake = FakeObsolete::new(|t| {
-            t.sha1.push((input.as_bytes().to_vec(), expected.clone()));
-        });
+        let fake = FakeObsolete::new();
         assert_eq!(Sha1::hash(&fake, input.as_bytes()).to_vec(), expected);
     }
 
@@ -171,9 +169,7 @@ mod tests {
     fn streaming_matches_one_shot() {
         let input = "The quick brown fox jumps over the lazy dog";
         let expected = hex("2fd4e1c67a2d28fced849ee1bb76e7391b93eb12");
-        let fake = FakeObsolete::new(|t| {
-            t.sha1.push((input.as_bytes().to_vec(), expected.clone()));
-        });
+        let fake = FakeObsolete::new();
         let mut hasher = Sha1::new(&fake);
         hasher.update(&input.as_bytes()[..10]);
         // The copy has the same state, so it gets the same digest from the rest.
@@ -188,78 +184,47 @@ mod tests {
 
     #[test]
     fn hmac_known_answer() {
-        let fake = FakeObsolete::new(|t| {
-            t.hmac.push((
-                vec![0x0b; 20],
-                b"Hi There".to_vec(),
-                hex("b617318655057264e28bc0b6fb378c8ef146be00"),
-            ));
-            t.hmac.push((
-                b"Jefe".to_vec(),
-                b"what do ya want for nothing?".to_vec(),
-                hex("effcdf6ae5eb2fa2d27416d5f184df9c259a7c79"),
-            ));
-            t.hmac.push((
-                vec![0xaa; 20],
-                vec![0xdd; 50],
-                hex("125d7342b9ac11cd91a39af48aa17b4f63f175d3"),
-            ));
-            t.hmac.push((
-                vec![0xaa; 80],
-                b"Test Using Larger Than Block-Size Key - Hash Key First".to_vec(),
-                hex("aa4ae5e15272d00e95705637ce8a3b55ed402112"),
-            ));
-        });
-
-        let cases: [(Vec<u8>, Vec<u8>, &str); 4] = [
-            (
-                vec![0x0b; 20],
-                b"Hi There".to_vec(),
-                "b617318655057264e28bc0b6fb378c8ef146be00",
-            ),
-            (
-                b"Jefe".to_vec(),
-                b"what do ya want for nothing?".to_vec(),
-                "effcdf6ae5eb2fa2d27416d5f184df9c259a7c79",
-            ),
-            (
-                vec![0xaa; 20],
-                vec![0xdd; 50],
-                "125d7342b9ac11cd91a39af48aa17b4f63f175d3",
-            ),
-            (
-                vec![0xaa; 80],
-                b"Test Using Larger Than Block-Size Key - Hash Key First".to_vec(),
-                "aa4ae5e15272d00e95705637ce8a3b55ed402112",
-            ),
-        ];
-        for (key, data, expected) in cases {
+        let fake = FakeObsolete::new();
+        {
+            let key = vec![0x0b; 20];
+            let data = b"Hi There";
+            let expected = hex("b617318655057264e28bc0b6fb378c8ef146be00");
+            let result = Sha1::sign_hmac(&fake, &key, data);
+            assert_eq!(result.to_vec(), expected);
+            assert!(Sha1::verify_hmac(&fake, &key, data, &result));
+        }
+        {
+            let key = b"Jefe";
+            let data = b"what do ya want for nothing?";
+            let expected = hex("effcdf6ae5eb2fa2d27416d5f184df9c259a7c79");
+            let result = Sha1::sign_hmac(&fake, key, data);
+            assert_eq!(result.to_vec(), expected);
+            assert!(Sha1::verify_hmac(&fake, key, data, &result));
+        }
+        {
+            let key = vec![0xaa; 20];
+            let data = vec![0xdd; 50];
+            let expected = hex("125d7342b9ac11cd91a39af48aa17b4f63f175d3");
             let result = Sha1::sign_hmac(&fake, &key, &data);
-            assert_eq!(result.to_vec(), hex(expected));
+            assert_eq!(result.to_vec(), expected);
             assert!(Sha1::verify_hmac(&fake, &key, &data, &result));
+        }
+        {
+            let key = vec![0xaa; 80];
+            let data = b"Test Using Larger Than Block-Size Key - Hash Key First";
+            let expected = hex("aa4ae5e15272d00e95705637ce8a3b55ed402112");
+            let result = Sha1::sign_hmac(&fake, &key, data);
+            assert_eq!(result.to_vec(), expected);
+            assert!(Sha1::verify_hmac(&fake, &key, data, &result));
         }
     }
 
     #[test]
     fn hmac_verify_failures() {
+        let fake = FakeObsolete::new();
         let key = vec![0xaa; 20];
         let data = vec![0xdd; 50];
-        let tag_bytes = hex("125d7342b9ac11cd91a39af48aa17b4f63f175d3");
-        // The tags that the wrong key and the wrong data give. They are not
-        // equal to `tag_bytes`, which is what the check relies on.
-        let mut wrong_key = key.clone();
-        wrong_key[0] ^= 0x01;
-        let mut wrong_data = data.clone();
-        wrong_data[0] ^= 0x01;
-        let fake = FakeObsolete::new(|t| {
-            t.hmac.push((key.clone(), data.clone(), tag_bytes.clone()));
-            t.hmac
-                .push((wrong_key.clone(), data.clone(), vec![0x11; 20]));
-            t.hmac
-                .push((key.clone(), wrong_data.clone(), vec![0x22; 20]));
-        });
         let tag = Sha1::sign_hmac(&fake, &key, &data);
-        assert!(Sha1::verify_hmac(&fake, &key, &data, &tag));
 
         let mut bad_first_byte = tag;
         bad_first_byte[0] ^= 0x01;
@@ -269,27 +234,24 @@ mod tests {
         bad_last_byte[SHA1_SIZE - 1] ^= 0x80;
         assert!(!Sha1::verify_hmac(&fake, &key, &data, &bad_last_byte));
 
+        let mut wrong_key = key.clone();
+        wrong_key[0] ^= 0x01;
         assert!(!Sha1::verify_hmac(&fake, &wrong_key, &data, &tag));
+
+        let mut wrong_data = data.clone();
+        wrong_data[0] ^= 0x01;
         assert!(!Sha1::verify_hmac(&fake, &key, &wrong_data, &tag));
     }
 
     #[test]
     fn hmac_empty_inputs() {
-        let expected = hex("fbdb1d1b18aa6c08324b7d64b71fb76370690e1d");
-        let non_empty = b"data";
-        let empty_key_tag_bytes = hex("257d2c35443af1e2fe590bcf71d7cfc2e7253310");
-        let empty_data_tag_bytes = hex("f4c2c7ad50fbb334463a8ca9d4e539a2007ffe10");
-        let fake = FakeObsolete::new(|t| {
-            t.hmac.push((Vec::new(), Vec::new(), expected.clone()));
-            t.hmac
-                .push((Vec::new(), non_empty.to_vec(), empty_key_tag_bytes.clone()));
-            t.hmac
-                .push((non_empty.to_vec(), Vec::new(), empty_data_tag_bytes.clone()));
-        });
+        let fake = FakeObsolete::new();
         let empty_tag = Sha1::sign_hmac(&fake, &[], &[]);
+        let expected = hex("fbdb1d1b18aa6c08324b7d64b71fb76370690e1d");
         assert_eq!(empty_tag.to_vec(), expected);
         assert!(Sha1::verify_hmac(&fake, &[], &[], &empty_tag));
 
+        let non_empty = b"data";
         let empty_key_tag = Sha1::sign_hmac(&fake, &[], non_empty);
         assert!(Sha1::verify_hmac(&fake, &[], non_empty, &empty_key_tag));
         assert_ne!(empty_key_tag, empty_tag);
@@ -301,15 +263,9 @@ mod tests {
 
     #[test]
     fn hmac_for_testing() {
+        let fake = FakeObsolete::new();
         let key = vec![0xaa; 20];
         let data = vec![0xdd; 50];
-        let fake = FakeObsolete::new(|t| {
-            t.hmac.push((
-                key.clone(),
-                data.clone(),
-                hex("125d7342b9ac11cd91a39af48aa17b4f63f175d3"),
-            ));
-        });
         let mut tag = Sha1::sign_hmac_for_testing(&fake, &key, &data);
         assert!(Sha1::verify_hmac_for_testing(&fake, &key, &data, &tag));
         tag[0] ^= 0x01;
@@ -319,9 +275,7 @@ mod tests {
     #[test]
     fn finish_with_wrong_digest_size_panics() {
         // A primitive that returns the wrong size is a CHECK failure in C++.
-        let fake = FakeObsolete::new(|t| {
-            t.sha1.push((b"x".to_vec(), vec![1, 2, 3]));
-        });
+        let fake = FakeObsolete::with_wrong_digest_size();
         assert!(panics(|| {
             let _ = Sha1::hash(&fake, b"x");
         }));

@@ -46,24 +46,27 @@ impl<'a> FileLock<'a> {
         }
     }
 
-    /// `Lock()`: acquires the lock again, unless it is already acquired.
+    /// `Lock()`: increments the counter, unless `acquired` is set.
+    ///
+    /// As in C++, `acquired` is set only by the constructor and never cleared,
+    /// so this does nothing, and [`FileLock::unlock`] always decrements the
+    /// counter, also when it is called again or from `Drop`.
     pub fn lock(&mut self) {
         if self.acquired {
             return;
         }
         self.updating.set(self.updating.get().wrapping_add(1));
         barrier();
-        self.acquired = true;
     }
 
-    /// `Unlock()`: releases the lock, unless it is not acquired.
+    /// `Unlock()`: decrements the counter, unless `acquired` is not set. See
+    /// [`FileLock::lock`] for why `acquired` is not changed here.
     pub fn unlock(&mut self) {
         if !self.acquired {
             return;
         }
         barrier();
         self.updating.set(self.updating.get().wrapping_sub(1));
-        self.acquired = false;
     }
 }
 
@@ -71,5 +74,46 @@ impl Drop for FileLock<'_> {
     /// `~FileLock()`: calls `Unlock()`.
     fn drop(&mut self) {
         self.unlock();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::Cell;
+
+    use super::FileLock;
+
+    // The expected values follow the C++ code: the constructor sets `acquired_`,
+    // `Lock()` does nothing while it is set, and `Unlock()` always decrements.
+    #[test]
+    fn constructor_increments_and_drop_decrements() {
+        let updating = Cell::new(0);
+        {
+            let _lock = FileLock::new(&updating);
+            assert_eq!(updating.get(), 1);
+        }
+        assert_eq!(updating.get(), 0);
+    }
+
+    #[test]
+    fn lock_does_nothing_after_construction() {
+        let updating = Cell::new(0);
+        {
+            let mut lock = FileLock::new(&updating);
+            lock.lock();
+            assert_eq!(updating.get(), 1);
+        }
+        assert_eq!(updating.get(), 0);
+    }
+
+    #[test]
+    fn unlock_then_drop_decrements_twice() {
+        let updating = Cell::new(0);
+        {
+            let mut lock = FileLock::new(&updating);
+            lock.unlock();
+            assert_eq!(updating.get(), 0);
+        }
+        assert_eq!(updating.get(), -1);
     }
 }

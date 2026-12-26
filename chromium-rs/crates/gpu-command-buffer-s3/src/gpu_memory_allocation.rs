@@ -22,6 +22,11 @@ pub enum PriorityCutoff {
     AllowEverything,
 }
 
+impl PriorityCutoff {
+    /// `CUTOFF_LAST`: the last value of the enum, which is `AllowEverything`.
+    pub const LAST: PriorityCutoff = PriorityCutoff::AllowEverything;
+}
+
 /// `MemoryAllocation`: the limits of a renderer when it is visible.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MemoryAllocation {

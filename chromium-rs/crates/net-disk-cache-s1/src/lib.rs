@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++, and mapped files are only written back on a flush.
+//! This crate has not been accepted, because the byte layout of its structures
+//! on disk is not ported, and not every file was compared with the C++.
 //!
 //! ## C++ files covered
 //!
@@ -54,6 +54,10 @@
 //! - The Windows, Apple, Android and Fuchsia code. The ChromeOS branch of
 //!   `MoveCache` is ported, but not selected, since the Linux build is the one
 //!   ported.
+//! - The byte layout of the on-disk structures in `disk_format_base.h` and
+//!   `disk_format.h`: their packing, the sizes that the C++ `static_assert`s
+//!   check, and the byte order of the file. The Rust structs have the same
+//!   fields, but nothing in this crate reads or writes their bytes.
 //! - The stress-cache checks, which are off in the normal build. The macros
 //!   [`stress_notreached`] and [`stress_dcheck`] do nothing.
 //! - The `CacheEntryHasher` trait is defined in `net-http-s4`, where the trivial
@@ -69,12 +73,15 @@
 //!   Rust cannot share the bytes, so [`blockfile::bitmap::to_uint32_span`] makes a
 //!   copy. The other checks of `Map` are ported.
 //! - `net/disk_cache/cache_util_unittest.cc`,
-//!   `CleanupDirectoryFailsWhenParentDirectoryIsInaccessible` and
-//!   `CleanupDirectorySucceedsWhenTargetDirectoryIsInaccessible`: they remove
-//!   permissions with `chmod`, which `root` ignores, so the tests need a user
-//!   that is not root. The read-only parent check of
-//!   `MoveCacheFailsForSymlinkAndRenameFailure` is in the same case, and is not
-//!   ported. The other checks of that test are ported.
+//!   `CleanupDirectoryFailsWhenParentDirectoryIsInaccessible`: it removes the
+//!   permissions of the parent directory with `chmod`, and expects the rename of
+//!   the cache directory to fail. The test needs a user that is not `root`,
+//!   since `root` ignores the permission bits. The test is not ported, and the
+//!   reason is the environment, not the port.
+//! - `net/disk_cache/cache_util_unittest.cc`, `MoveCacheFailsForSymlinkAndRenameFailure`:
+//!   the part with a read-only parent directory, which expects the rename to
+//!   fail. It is the same case as above and is not ported. The other checks of
+//!   that test are ported.
 //!
 //! The other tests of the four `*_unittest.cc` files are ported with the same
 //! inputs and expected values, in the `tests` modules of their files.
@@ -109,10 +116,12 @@
 //! - [`backend_experiment`] takes the [`chromium_base::feature::FeatureList`] to
 //!   read, in place of the global one.
 //! - [`basic_cache_file::BasicCacheFile`] reads and writes with positional
-//!   calls. `read_and_check` and `write_and_check` loop until the whole buffer is
-//!   done, or the file ends, or an error occurs. The `base::File::Error` values
-//!   are the same numbers. An `errno` that is not listed maps to
-//!   `FILE_ERROR_FAILED`.
+//!   calls. `read` and `write` are best-effort, as `base::File::Read` is: they
+//!   loop until the whole buffer is done, or the file ends, or an error occurs,
+//!   and an error after some bytes returns those bytes. `read_and_check` and
+//!   `write_and_check` are the whole-buffer comparison of `base::File`. The
+//!   `base::File::Error` values are the same numbers. An `errno` that is not
+//!   listed maps to `FILE_ERROR_FAILED`.
 //! - [`blockfile::bitmap::Bitmap::new`] zeroes its memory when `clear_bits` is
 //!   false, since uninitialized memory is not used. `to_uint32_span` returns the
 //!   words as a copy, read in native byte order.

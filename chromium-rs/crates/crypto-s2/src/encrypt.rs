@@ -4,8 +4,8 @@
 
 //! `crypto/encrypt.h` and `crypto/encrypt.cc`: one-shot RSA-OAEP encryption.
 
-use crate::check;
-use crate::keypair::{KeyLibrary, PrivateKey, PublicKey};
+use crate::keypair::{KeyId, KeyLibrary, PrivateKey, PublicKey};
+use crate::{check, check_bool};
 
 /// `SHA_DIGEST_LENGTH`: the size of a SHA-1 digest, which OAEP uses twice.
 const SHA_DIGEST_LENGTH: usize = 20;
@@ -37,6 +37,11 @@ pub fn encrypt<L: KeyLibrary>(
 }
 
 /// `crypto::encrypt::Decrypt`. Returns `None` if decryption fails.
+///
+/// # Panics
+///
+/// Panics if `key` is not an RSA key. The C++ code CHECKs `EVP_PKEY_decrypt_init`,
+/// which fails for other key types.
 pub fn decrypt<L: KeyLibrary>(
     lib: &L,
     kind: EncryptionKind,
@@ -44,7 +49,13 @@ pub fn decrypt<L: KeyLibrary>(
     ciphertext: &[u8],
 ) -> Option<Vec<u8>> {
     match kind {
-        EncryptionKind::RsaOaepSha1 => lib.rsa_oaep_sha1_decrypt(key.key(), ciphertext),
+        EncryptionKind::RsaOaepSha1 => {
+            check_bool(
+                lib.key_id(key.key()) == KeyId::Rsa,
+                "CHECK(EVP_PKEY_decrypt_init)",
+            );
+            lib.rsa_oaep_sha1_decrypt(key.key(), ciphertext)
+        }
     }
 }
 
@@ -88,3 +99,6 @@ pub fn get_max_plaintext_size_private<L: KeyLibrary>(
             .wrapping_sub(2 * SHA_DIGEST_LENGTH),
     }
 }
+
+#[cfg(test)]
+mod tests;

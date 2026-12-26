@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because its review was not finished, and
-//! some C++ tests of PEM reading and file hashing are not ported.
+//! This crate has not been accepted, because not every file was compared with
+//! the C++ line by line.
 //!
 //! ## Not ported
 //!
@@ -20,8 +20,8 @@
 //! - `crypto/nss_util.h` and `crypto/nss_util_internal.h`: the ChromeOS
 //!   declarations (TPM token, user slots, `GetSoftwareNSSDBPath`) are defined in
 //!   other files that are not in this slice.
-//! - `crypto/openssl_util.cc`: `OpenSSLErrorCallback` only logs the error queue,
-//!   which is left out.
+//! - `crypto/openssl_util.cc`: `OpenSSLErrorCallback` is ported as
+//!   `openssl_error_callback`, but its `DVLOG` logging is left out.
 //! - `crypto/process_bound_string.cc`: the Windows branch (`CryptProtectMemory`).
 //!   The Linux branch is ported.
 //! - `crypto/pem.cc` and `crypto/aes_*.cc` and `crypto/evp.cc` call BoringSSL.
@@ -30,20 +30,18 @@
 //!
 //! ## Tests not ported
 //!
-//! - `crypto/evp_unittest.cc`: both tests need the RSA 2048 key fixtures from
-//!   `crypto/test`, which are not in this slice.
-//! - `crypto/pem_unittest.cc`: `SingleMessage`, `MultipleMessages` and `NoMessages`
-//!   read `crypto/test/data` files, which are not in this slice. `MissingFile` is
-//!   ported in `pem.rs`.
-//! - `crypto/hash_unittest.cc`: `HashKindEVPMDConversions` depends on the
-//!   `EVP_MD` pointers. `HashFileSuccess` and `HashFileFailure` read
-//!   `crypto/test/data`.
-//! - `crypto/aes_ctr_unittest.cc`: `InPlaceAndOverlappingBuffers` checks that
-//!   overlapping buffers die. Rust's borrow rules make such a call impossible to
-//!   write, so only the in-place part is ported (with a copy of the input).
-//! - `crypto/process_bound_string_unittest.cc`: the Windows-only tests
-//!   `ProcessBoundEncryptionTest.Encryption` and `EmptyString` are not run on
-//!   Linux.
+//! Of the 51 `TEST`, `TEST_F` and `TEST_P` names in the C++ unit tests of this
+//! slice, all but these are ported.
+//!
+//! - `crypto/hash_unittest.cc`: `HashKindEVPMDConversions` compares BoringSSL
+//!   `EVP_MD` pointers. The mapping to and from those pointers is the caller's
+//!   side of [`primitives::Primitives`], so no logic of this crate is tested.
+//! - `crypto/aes_ctr_unittest.cc`: `InPlaceAndOverlappingBuffers` is ported for
+//!   the in-place part only. Its four death checks pass input and output that
+//!   overlap, which safe Rust cannot express, so they have no counterpart.
+//! - `crypto/process_bound_string_unittest.cc`: `ProcessBoundEncryptionTest.Encryption`
+//!   and `EmptyString` are inside `#if BUILDFLAG(IS_WIN)`, so they are not compiled
+//!   for Linux.
 //!
 //! The NSS tests are ported with a fake [`platform::Platform`]. `PRTimeConversion`
 //! uses the value that `PR_ImplodeTime` gives for the test's time, 1323485539342000
@@ -71,6 +69,15 @@
 //! - `SubtlePassKey` is a plain token. Its C++ friend list is not enforced here.
 //! - The `HmacSigner::Finish(span)` in C++ writes the MAC before it checks the
 //!   size. The port checks the size first.
+//! - The hash, HMAC, HKDF and PBKDF2 tests check the C++ vectors against
+//!   `reference.rs`, a test-only implementation of SHA-1, SHA-2, HMAC, HKDF and
+//!   PBKDF2. The AES and scrypt known-answer tests read their expected values
+//!   from a table in the fake primitives, because the ciphers and scrypt are
+//!   BoringSSL's. They check the calls and the results around the primitive, not
+//!   the cipher.
+//! - The PEM tests use a test-only PEM decoder in `tests.rs`. The EVP tests use a
+//!   codec that reads one DER SEQUENCE and keeps the key bytes. Their input files
+//!   are copied into `tests/data`.
 
 pub mod aes_cbc;
 pub mod aes_ctr;
@@ -95,5 +102,7 @@ pub mod secure_util;
 pub mod sha2;
 pub mod subtle_passkey;
 
+#[cfg(test)]
+mod reference;
 #[cfg(test)]
 mod tests;

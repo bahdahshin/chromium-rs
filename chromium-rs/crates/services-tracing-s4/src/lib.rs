@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because callbacks run at once, where the
-//! C++ posts them.
+//! This crate has not been accepted, because the trace exporter's background
+//! sequence is missing, and one test of the image processor is not ported.
 //!
 //! ## Files ported
 //!
@@ -45,7 +45,9 @@
 //! - `services/metrics/public/cpp/metrics_export.h`: the `METRICS_EXPORT`
 //!   macro only sets symbol visibility, which Rust does not need.
 //! - `TraceJsonExporterService::Worker::CreateTaskRunner`: it makes a
-//!   background sequence. This port runs the export on the calling thread.
+//!   background sequence. This port runs the export on the calling thread,
+//!   because the data pipes of `chromium-mojom` are single-threaded and cannot
+//!   move to another thread. The done callback is still posted, as in C++.
 //! - The trace processor (Perfetto's `TraceProcessorStorage` and its JSON
 //!   export) is not ported. [`trace_json_exporter_service::TraceProcessor`] is
 //!   the trait that the caller supplies.
@@ -58,14 +60,30 @@
 //! ## Tests not ported
 //!
 //! - `services/image_annotation/public/cpp/image_processor_unittest.cc`:
-//!   `ImageContent` needs a real JPEG codec, and compares decoded pixels.
-//!   `DestroyedDuringGetPixels` needs mojo disconnects and the thread pool.
-//!   `NullImage` is ported as `null_image_gives_empty_bytes_and_records_zero_pixels`.
-//! - `services/tracing/trace_json_exporter_service_unittest.cc`: all four
-//!   tests (`ExportValidTraceToJson`, `ExportWithAgentLabelFilter`,
-//!   `ExportMalformedTraceDoesNotCrash` and `ExportHandlesJsonConsumerDisconnect`)
-//!   use real Perfetto traces and protos. The export and the buffering are
-//!   tested with a fake processor in `trace_json_exporter_service::tests`.
+//!   - `NullImage` is ported as `null_image_gives_empty_bytes_and_records_zero_pixels`.
+//!   - `ImageContent` is ported in part, as
+//!     `source_pixel_count_is_recorded_for_each_image`. Its check of the JPEG
+//!     error needs the real JPEG encoder and decoder of Skia, which the test
+//!     compares pixel by pixel, so that part is not ported.
+//!   - `DestroyedDuringGetPixels` is not ported. It destroys the processor from
+//!     inside its pixel callback, and the callback still runs. This port borrows
+//!     the processor for the whole call and always runs the callback (see
+//!     "Differences" below), so the test describes behaviour this port does not
+//!     have.
+//! - `services/tracing/trace_json_exporter_service_unittest.cc`:
+//!   - `ExportHandlesJsonConsumerDisconnect` is ported as
+//!     `export_handles_json_consumer_disconnect`, through the service, with the
+//!     fake processor's input format in place of protos.
+//!   - `ExportValidTraceToJson` and `ExportWithAgentLabelFilter` feed Perfetto
+//!     protobuf traces to Perfetto's trace processor, which the crate takes as
+//!     the trait `TraceProcessor`. Their expected JSON is Perfetto's output.
+//!     The crate's own part of each, the export through the pipes and the label
+//!     filter, is tested with the fake processor in
+//!     `export_writes_the_json_and_reports_success` and
+//!     `agent_label_filter_keeps_only_matching_agents`.
+//!   - `ExportMalformedTraceDoesNotCrash` feeds 128 bytes of 0xff to Perfetto's
+//!     parser, and its expected result is Perfetto's decision about those bytes.
+//!     The crate's failure path is tested by `malformed_trace_fails_without_export`.
 //! - `services/metrics/public/cpp/metrics_utils_unittest.cc`: all tests are
 //!   ported in [`metrics_utils`].
 //!
@@ -81,18 +99,25 @@
 //!   C++ hits `NOTREACHED`.
 //! - A URL spec is converted to a proto string with lossy UTF-8. Canonical
 //!   specs are ASCII, so nothing is lost in practice.
-//! - The trace exporter runs synchronously. A data pipe cannot be waited on, so
-//!   an empty proto pipe that is still open, or a full JSON pipe, fails the
-//!   export. A second `ExportJson` during an export is ignored, and its
-//!   callback is not run.
-//! - The image processor scales and encodes on the calling thread, and calls
-//!   the callback before `get_jpg_image_data` returns.
+//! - The trace exporter's export runs synchronously, and its done callback is
+//!   posted to the task queue given to `TraceJsonExporterService::new`. A data
+//!   pipe cannot be waited on, so an empty proto pipe that is still open, or a
+//!   full JSON pipe, fails the export. A second `ExportJson` during an export is
+//!   ignored, and its callback is not run.
+//! - The image processor scales and encodes on the calling thread. Its callback
+//!   is posted to the task queue given to `ImageProcessor::new`, so it runs
+//!   after `get_jpg_image_data` returns, as in C++.
 //! - The image processor always calls the callback. The C++ drops it, and does
 //!   not call it, when the processor is destroyed during `get_pixels`. In this
 //!   port the processor is borrowed during that call, so it cannot be destroyed
 //!   there. That is why `DestroyedDuringGetPixels` is not ported.
 //! - `ImageProcessor::get_pending_remote` takes the task queue that the pipe
 //!   is made on, and an `Rc` of the processor, which the receiver set keeps.
+//! - The data source config reads its raw strings as plain strings. The C++
+//!   sets a raw field of the Perfetto config only when it is not empty, so an
+//!   empty raw field here is the same as an unset one there.
+//! - The trace exporter's zero-byte write fails the export. See
+//!   [`trace_json_exporter_service`].
 
 pub mod data_source_config_mojom_traits;
 pub mod data_source_descriptor_mojom_traits;

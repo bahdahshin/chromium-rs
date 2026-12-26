@@ -8,8 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 18 C++ tests of two files are not
-//! ported.
+//! This crate has not been accepted, because not every file was compared with
+//! the C++ line by line, and five C++ tests on field trials and threads are
+//! not ported.
 //!
 //! ## Files covered
 //!
@@ -40,32 +41,49 @@
 //! ## Not ported
 //!
 //! - `components/crash/core/common/objc_zombie.h`: Apple only. Its functions
-//!   are defined in an Objective-C file.
+//!   `ZombieEnable` and `ZombieDisable` are declared outside any Apple condition,
+//!   and their definitions are in `objc_zombie.mm`, which is not in the source
+//!   tree. The NSObject category is inside `BUILDFLAG(IS_APPLE)`.
 //! - `components/variations/feature_list_creator/feature_list_creator_client.h`:
 //!   the methods are ported with associated types for the `FlagsState`,
 //!   `FlagsStorage` and `MetricsServicesManager` types, which the embedder supplies.
 //! - The Windows, Android, Apple and Fuchsia parts of the files above.
-//! - The `NSObject` category in `objc_zombie.h`.
 //!
 //! ## Tests not ported
 //!
-//! - `components/variations/entropy_provider_unittest.cc`: the uniformity tests,
-//!   `SHA1EntropyIsUniform` and `NormalizedMurmurHashEntropyIsUniform`, which need
-//!   the real SHA-1 and the UUID and random generators, and the four
-//!   `UseOneTimeRandomization*` tests, which need the field trial list.
-//! - `components/variations/client_filterable_state_unittest.cc`: the Android
-//!   tests, `GetCurrentPlatformRespectsAndroidDeviceInfo`, and the platform
-//!   switch test for Android, which the Linux build does not run.
+//! - `components/variations/entropy_provider_unittest.cc`: the three
+//!   `UseOneTimeRandomization*` tests. They create trials with
+//!   `base::FieldTrialList::FactoryGetFieldTrial`, append groups and read the
+//!   group names that `base::FieldTrial` picks. The entropy providers they pass in
+//!   are the only part of this crate that they use, and those providers are
+//!   tested by the other entropy tests. No crate has `base::FieldTrial`.
+//! - `components/variations/client_filterable_state_unittest.cc`:
+//!   `GetCurrentPlatformRespectsAndroidDeviceInfo`, which is compiled only for
+//!   Android.
 //! - `components/crash/core/common/crash_keys_unittest.cc`: `Switches` and
 //!   `FilterFlags`. They check that the switches keep their command line order,
-//!   and `CommandLine` here keeps no order.
-//! - `components/variations/sticky_activation_manager_unittest.cc`.
-//! - `components/crash/core/common/shared_memory_user_stream_writer_unittest.cc`.
+//!   and `CommandLine` here keeps no order (it stores them in a sorted map).
+//! - `components/variations/sticky_activation_manager_unittest.cc`:
+//!   `TrialActivationOnDifferentThread` and
+//!   `DestroyConcurrentlyWithTrialActivationOnDifferentThread`. They finalize a
+//!   trial on a thread pool thread. The manager holds an `Rc` and a `RefCell`, so
+//!   it is not `Send`, and this port keeps it on one thread.
 //!
-//! The tests of `hashing_unittest.cc`, `variations_murmur_hash_unittest.cc`,
-//! `experiment_group_ids_unittest.cc` and the others listed in the test modules
-//! of the files above are ported with the same inputs and expected values. The
-//! SHA-1 tests answer SHA-1 from a table of digests, in `test_support.rs`.
+//! The other tests of the files above are ported with the same inputs and expected
+//! values. The uniformity tests of `entropy_provider_unittest.cc` draw their random
+//! values from a seeded generator, not from the C++ random numbers, so a run is the
+//! same every time. The SHA-1 tests of the other files answer SHA-1 from a table of
+//! digests, in `test_support.rs`. The table holds SHA-1 digests of the exact inputs
+//! that the tests use, and the fake returns nothing for any other input. The
+//! uniformity tests use a reference SHA-1 implementation in `#[cfg(test)]`. The
+//! sticky activation tests simulate a field trial's group finalization with a
+//! `FakeTrial`, which calls the observer, since the crates have no field trial
+//! list.
+//!
+//! The six tests of `shared_memory_user_stream_writer_unittest.cc` are ported
+//! with a `FakeRegion`. The writer and the test share its storage, and the header
+//! and slot words are atomics, as in the shared memory. The payload bytes are a
+//! separate buffer, so no byte is seen through both views.
 //!
 //! ## Differences from the C++
 //!
@@ -102,6 +120,9 @@
 //!   since `CommandLine` keeps no order. The C++ walks `argv`.
 //! - The shared memory is a trait, `UserStreamRegion`, since mapping memory needs
 //!   `unsafe` code. The caller supplies a region that the crash handler can read.
+//!   The writer changes the header words, the generation and the payload size
+//!   with atomic stores, not plain writes. The crash handler reads them the same
+//!   way, and the generation still orders the payload before the active slot.
 
 pub mod client_filterable_state;
 pub mod crash_keys;

@@ -16,7 +16,7 @@ pub struct Version {
 
 impl Version {
     /// `Version(std::string_view)`. Each dot-separated part must be a decimal
-    /// number that fits in `u32`. Leading zeros are allowed only in the first
+    /// number that fits in `u32`. Leading zeros are rejected only in the first
     /// part. A leading `+` is rejected. On failure the version is invalid.
     pub fn parse(version: &str) -> Version {
         match parse_components(version) {

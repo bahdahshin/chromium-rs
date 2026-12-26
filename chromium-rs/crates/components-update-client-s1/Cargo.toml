@@ -9,6 +9,12 @@ description = "Rust port of files from Chromium's components/update_client"
 [lints]
 workspace = true
 
+[features]
+# ChromeOS builds (`IS_CHROMEOS`) report the OS as `cros`.
+chromeos = []
+# Google Chrome branding (`GOOGLE_CHROME_BRANDING`) uses the Google product names.
+google-chrome-branding = []
+
 [dependencies]
 chromium-base = { path = "../chromium-base" }
 components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }

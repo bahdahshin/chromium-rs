@@ -1715,7 +1715,7 @@ crypto/nss_util_internal.h	crypto-s1	ported
 crypto/nss_util.h	crypto-s1	ported
 crypto/nss_util.cc	crypto-s1	ported
 crypto/openssl_util.h	crypto-s1	ported
-crypto/openssl_util.cc	crypto-s1	partly
+crypto/openssl_util.cc	crypto-s1	ported
 crypto/secure_hash.h	crypto-s1	ported
 crypto/secure_hash.cc	crypto-s1	ported
 crypto/sha2.h	crypto-s1	ported
@@ -1758,9 +1758,9 @@ crypto/encrypt.cc	crypto-s2	ported
 crypto/kem.h	crypto-s2	ported
 crypto/kem.cc	crypto-s2	ported
 crypto/scoped_cng_types.h	crypto-s2	partly
-crypto/obsolete/sha1.h	crypto-obsolete-s1	ported
+crypto/obsolete/sha1.h	crypto-obsolete-s1	partly
 crypto/obsolete/sha1.cc	crypto-obsolete-s1	ported
-crypto/obsolete/md5.h	crypto-obsolete-s1	ported
+crypto/obsolete/md5.h	crypto-obsolete-s1	partly
 crypto/obsolete/md5.cc	crypto-obsolete-s1	ported
 crypto/nss_key_util.h	crypto-obsolete-s1	ported
 crypto/nss_key_util.cc	crypto-obsolete-s1	ported
@@ -1990,7 +1990,7 @@ components/update_client/unzipper.h	components-update-client-s1	ported
 components/update_client/update_query_params_delegate.h	components-update-client-s1	ported
 components/update_client/update_query_params_delegate.cc	components-update-client-s1	ported
 components/update_client/update_query_params.h	components-update-client-s1	ported
-components/update_client/update_query_params.cc	components-update-client-s1	partly
+components/update_client/update_query_params.cc	components-update-client-s1	ported
 components/visitedlink/browser/visitedlink_delegate.h	components-update-client-s1	ported
 components/cbor/cbor_export.h	components-update-client-s1	ported
 components/cbor/constants.h	components-update-client-s1	ported
@@ -2030,6 +2030,7 @@ chrome/updater/usage_stats_permissions.h	chrome-updater-s1	ported
 chrome/updater/usage_stats_permissions_linux.cc	chrome-updater-s1	ported
 chrome/updater/util/progress_sampler.h	chrome-updater-s1	ported
 chrome/updater/util/progress_sampler.cc	chrome-updater-s1	ported
+chrome/updater/activity_impl_util_linux.cc	chrome-updater-s1	ported
 components/policy/core/browser/configuration_policy_handler_parameters.h	components-policy-s1	ported
 components/policy/core/browser/developer_tools_availability.h	components-policy-s1	ported
 components/policy/core/browser/signin/profile_separation_policies.h	components-policy-s1	ported
@@ -2193,7 +2194,7 @@ gpu/command_buffer/service/framebuffer_completeness_cache.h	gpu-command-buffer-s
 gpu/command_buffer/service/framebuffer_completeness_cache.cc	gpu-command-buffer-s3	ported
 gpu/command_buffer/service/gpu_command_buffer_service_export.h	gpu-command-buffer-s3	ported
 gpu/command_buffer/service/gpu_fence_manager.h	gpu-command-buffer-s3	ported
-gpu/command_buffer/service/gpu_fence_manager.cc	gpu-command-buffer-s3	partly
+gpu/command_buffer/service/gpu_fence_manager.cc	gpu-command-buffer-s3	ported
 gpu/command_buffer/service/gpu_switches.h	gpu-command-buffer-s3	ported
 gpu/command_buffer/service/gpu_switches.cc	gpu-command-buffer-s3	ported
 gpu/command_buffer/service/shared_image/d3d_access_object.h	gpu-command-buffer-s3	partly

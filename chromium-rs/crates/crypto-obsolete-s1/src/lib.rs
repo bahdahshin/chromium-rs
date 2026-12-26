@@ -21,8 +21,10 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because its hash tests only compare a
-//! stand-in with itself, and three C++ signature tests are not ported.
+//! The hash tests check real digests: the test-only reference functions in
+//! `tests::reference` are checked against the known answers of the C++ tests.
+//! Three C++ signature tests are not ported, for the reasons under "Tests not
+//! ported".
 //!
 //! ## Not ported
 //!
@@ -43,9 +45,12 @@
 //! ## Tests not ported
 //!
 //! - `crypto/sign_unittest.cc`, `Sign.CertificateSignatureKnownAnswer` and
-//!   `Sign.VerifyRSAPSSKnownAnswer`: they check real RSA signatures from real
-//!   certificates. The port does not compute RSA, so these need the caller's
-//!   primitives. They are not in this crate.
+//!   `Sign.VerifyRSAPSSKnownAnswer`: they check that real RSA signatures from
+//!   real certificates verify. Whether they verify is the RSA arithmetic of the
+//!   library, which this crate takes as [`primitives::DigestContext`]; the port
+//!   does not compute RSA. The crate's own part of these tests, the RSA-PSS
+//!   parameters and the digest of each kind, is checked by
+//!   `sign::tests::rsa_pss_kinds_set_pss_parameters_with_their_digest`.
 //! - `crypto/sign_unittest.cc`, `Sign.VerifyFailureClearsErrorStack`: the port
 //!   has no BoringSSL error queue, so the empty-error-queue checks are not made.
 //!   The bad-signature results are checked in
@@ -60,9 +65,11 @@
 //!   `crypto/keypair.h` are not in this crate, so the signatures are fake too.
 //! - `crypto/nss_key_util_unittest.cc`: the three tests use a fake NSS in
 //!   `nss_key_util::tests`, not a real NSS database.
-//! - `crypto/obsolete/sha1_unittest.cc` and `md5_unittest.cc`: the known answers
-//!   are in the tables that [`tests::FakeObsolete`] answers from, so the tests
-//!   check the calls and the sizes, not the hash function.
+//! - `crypto/obsolete/sha1_unittest.cc` and `md5_unittest.cc`: all five SHA-1
+//!   tests and the MD5 test are ported, with the same inputs and expected values.
+//!   [`tests::FakeObsolete`] computes the digests and MACs with the reference
+//!   functions in `tests::reference`. They pass the known answers of these
+//!   tests, so the tests check real digests.
 //!
 //! ## Differences from the C++
 //!
@@ -72,8 +79,9 @@
 //!   `# Panics`. `DCHECK` is `debug_assert!` or is left out where the Rust
 //!   type already rules the case out.
 //! - `Sha1` and `Md5` are not copied with a copy constructor. [`Clone`] copies
-//!   the hash state, as `EVP_MD_CTX_copy_ex` does. The move constructors are
-//!   Rust moves.
+//!   the hash state, as `EVP_MD_CTX_copy_ex` does. The C++ move constructors
+//!   also copy the state (`*this = other`), so the source keeps it. In Rust the
+//!   source is moved and cannot be used afterwards.
 //! - `Sha1::Update` has one function for the `std::string_view` and the span
 //!   overloads. A `&[u8]` is accepted, so the caller passes `s.as_bytes()`.
 //! - `Sha1::Finish(span)` is [`sha1::Sha1::finish_into`], and `Sha1::Finish()` is

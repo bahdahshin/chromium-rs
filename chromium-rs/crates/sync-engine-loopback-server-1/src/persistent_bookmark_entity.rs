@@ -357,6 +357,37 @@ mod tests {
         )
         .is_some());
 
+        // Succeeds when the existing server entity is not a bookmark entity
+        // (e.g. a tombstone or unexpected non-bookmark entity), replacing it
+        // using the committing client's metadata without downcasting. The
+        // non-bookmark entity is a unique client entity from the environment,
+        // since PersistentUniqueClientEntity is not ported here.
+        let non_bookmark_source = SyncEntity {
+            name: Some("non_unique_name".to_string()),
+            client_tag_hash: Some("client_tag".to_string()),
+            specifics: Some(EntitySpecifics {
+                specifics_variant: Some(Variant::Preference(PreferenceSpecifics::default())),
+                ..EntitySpecifics::default()
+            }),
+            ..SyncEntity::default()
+        };
+        let Some(non_bookmark_server_entity) =
+            env.unique_client_from_entity(&non_bookmark_source, 0)
+        else {
+            panic!("the non-bookmark server entity must be created");
+        };
+        assert!(non_bookmark_server_entity.as_bookmark_entity().is_none());
+        let Some(replaced_entity) = PersistentBookmarkEntity::create_updated_version(
+            &env,
+            &client_entity,
+            non_bookmark_server_entity.as_ref(),
+            "parent_id",
+            "updating_guid",
+        ) else {
+            panic!("a non-bookmark server entity must be replaced");
+        };
+        assert_eq!(replaced_entity.originator_cache_guid, "updating_guid");
+
         // Fails when client_entity is not actually a bookmark.
         let preference = SyncEntity {
             specifics: Some(EntitySpecifics {

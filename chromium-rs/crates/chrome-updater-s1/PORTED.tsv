@@ -6,7 +6,10 @@ chrome/updater/updater_scope.h	25	IsSystemInstall	is_system_install
 chrome/updater/updater_scope.h	25	UpdaterScopeToString	updater_scope_to_string
 chrome/updater/updater_scope.h	25	operator<<	UpdaterScope::fmt
 chrome/updater/activity_impl.h	9	(file)	re-exports clear_active_bit and get_active_bit from activity_impl_posix
-chrome/updater/activity_impl_util_posix.h	15	(file)	ActivityUtilPosix trait, the functions are supplied by the caller
+chrome/updater/activity_impl_util_posix.h	15	(file)	ActivityUtilPosix trait and PosixActivityUtil, the Linux implementation
+chrome/updater/activity_impl_util_linux.cc	80	(file)	module activity_impl_util_posix: get_home_dir_paths, get_active_file
+chrome/updater/activity_impl_util_linux.cc	80	GetHomeDirPaths	get_home_dir_paths
+chrome/updater/activity_impl_util_linux.cc	80	GetActiveFile	get_active_file
 chrome/updater/activity_impl_posix.cc	58	(file)	clear_active_bit_in_home_dir, get_active_bit and clear_active_bit
 chrome/updater/activity_impl_posix.cc	58	ClearActiveBit	clear_active_bit_in_home_dir
 chrome/updater/activity_impl_posix.cc	58	GetActiveBit	get_active_bit

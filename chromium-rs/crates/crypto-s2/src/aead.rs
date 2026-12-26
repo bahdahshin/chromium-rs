@@ -256,3 +256,6 @@ impl<'a, L: AeadLibrary> Aead<'a, L> {
         self.lib.open(&self.ctx, nonce, ciphertext, additional_data)
     }
 }
+
+#[cfg(test)]
+mod tests;

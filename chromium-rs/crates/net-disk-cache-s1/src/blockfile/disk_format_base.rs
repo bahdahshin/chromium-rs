@@ -6,9 +6,10 @@
 //! of the block files.
 //!
 //! A block file stores blocks of one size. It has a fixed-size header
-//! ([`BlockFileHeader`]) for bookkeeping, and grows as needed. The on-disk
-//! format is little-endian and packed, as in C++; these are plain Rust structs
-//! with the same fields.
+//! ([`BlockFileHeader`]) for bookkeeping, and grows as needed. These are plain
+//! Rust structs with the same fields. Their byte layout, the sizes that the C++
+//! `static_assert`s check and the byte order of the file are not ported: nothing
+//! in this crate reads or writes the bytes of a file.
 
 use std::cell::Cell;
 

@@ -6,9 +6,12 @@
 //! primitives are a fake that returns the expected values for the inputs in the
 //! test vectors, so these tests check the logic around each call.
 
+use crate::evp::KeyCodec;
 use crate::hash::{self, HashKind};
 use crate::kdf::{Pbkdf2HmacSha1Params, ScryptParams};
+use crate::pem::{PemDecoder, PemToken};
 use crate::primitives::{HashState, HmacState, Primitives};
+use crate::reference;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -39,14 +42,6 @@ type CipherVector = (Vec<u8>, [u8; 16], Vec<u8>, Vec<u8>);
 #[derive(Default)]
 #[allow(clippy::type_complexity)]
 struct Table {
-    /// kind, input, digest
-    hashes: Vec<(HashKind, Vec<u8>, Vec<u8>)>,
-    /// kind, key, data, mac
-    macs: Vec<(HashKind, Vec<u8>, Vec<u8>, Vec<u8>)>,
-    /// kind, secret, salt, info, out
-    hkdf: Vec<(HashKind, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>)>,
-    /// password, salt, iterations, out
-    pbkdf2: Vec<(Vec<u8>, Vec<u8>, u32, Vec<u8>)>,
     /// password, salt, [cost, block size, parallelization, max memory], out
     scrypt: Vec<(Vec<u8>, Vec<u8>, [u64; 4], Vec<u8>)>,
     /// key, iv, plaintext, ciphertext
@@ -69,8 +64,9 @@ impl Fake {
     }
 }
 
+/// The hash and MAC states compute the digest with the reference
+/// implementation, so the C++ vectors are checked against real digests.
 struct FakeHash {
-    table: Rc<Table>,
     kind: HashKind,
     data: Vec<u8>,
 }
@@ -80,19 +76,13 @@ impl HashState for FakeHash {
         self.data.extend_from_slice(data);
     }
     fn finish(&mut self) -> Vec<u8> {
-        self.table
-            .hashes
-            .iter()
-            .find(|(kind, input, _)| *kind == self.kind && *input == self.data)
-            .map(|(_, _, digest)| digest.clone())
-            .unwrap_or_default()
+        reference::digest(reference::Alg::from(self.kind), &self.data)
     }
     fn digest_size(&self) -> usize {
         hash::digest_size_for_hash_kind(self.kind)
     }
     fn clone_state(&self) -> Box<dyn HashState> {
         Box::new(FakeHash {
-            table: Rc::clone(&self.table),
             kind: self.kind,
             data: self.data.clone(),
         })
@@ -100,7 +90,6 @@ impl HashState for FakeHash {
 }
 
 struct FakeHmac {
-    table: Rc<Table>,
     kind: HashKind,
     key: Vec<u8>,
     data: Vec<u8>,
@@ -111,21 +100,13 @@ impl HmacState for FakeHmac {
         self.data.extend_from_slice(data);
     }
     fn finish(&mut self) -> Vec<u8> {
-        self.table
-            .macs
-            .iter()
-            .find(|(kind, key, data, _)| {
-                *kind == self.kind && *key == self.key && *data == self.data
-            })
-            .map(|(_, _, _, mac)| mac.clone())
-            .unwrap_or_default()
+        reference::hmac(reference::Alg::from(self.kind), &self.key, &self.data)
     }
 }
 
 impl Primitives for Fake {
     fn hash_start(&self, kind: HashKind) -> Box<dyn HashState> {
         Box::new(FakeHash {
-            table: Rc::clone(&self.table),
             kind,
             data: Vec::new(),
         })
@@ -133,7 +114,6 @@ impl Primitives for Fake {
 
     fn hmac_start(&self, kind: HashKind, key: &[u8]) -> Box<dyn HmacState> {
         Box::new(FakeHmac {
-            table: Rc::clone(&self.table),
             kind,
             key: key.to_vec(),
             data: Vec::new(),
@@ -148,16 +128,9 @@ impl Primitives for Fake {
         info: &[u8],
         out: &mut [u8],
     ) -> bool {
-        let found = self.table.hkdf.iter().find(|(k, s, a, i, o)| {
-            *k == kind && s == secret && a == salt && i == info && o.len() == out.len()
-        });
-        match found {
-            Some((_, _, _, _, expected)) => {
-                out.copy_from_slice(expected);
-                true
-            }
-            None => false,
-        }
+        let okm = reference::hkdf(reference::Alg::from(kind), secret, salt, info, out.len());
+        out.copy_from_slice(&okm);
+        true
     }
 
     fn pbkdf2_hmac_sha1(
@@ -167,16 +140,9 @@ impl Primitives for Fake {
         iterations: u32,
         out: &mut [u8],
     ) -> bool {
-        let found = self.table.pbkdf2.iter().find(|(p, s, i, o)| {
-            p == password && s == salt && *i == iterations && o.len() == out.len()
-        });
-        match found {
-            Some((_, _, _, expected)) => {
-                out.copy_from_slice(expected);
-                true
-            }
-            None => false,
-        }
+        let okm = reference::pbkdf2_hmac_sha1(password, salt, iterations, out.len());
+        out.copy_from_slice(&okm);
+        true
     }
 
     fn scrypt(&self, password: &[u8], salt: &[u8], params: &ScryptParams, out: &mut [u8]) -> bool {
@@ -257,13 +223,7 @@ fn a_repeated(count: usize) -> Vec<u8> {
 
 #[test]
 fn sha256_empty() {
-    let fake = Fake::new(|t| {
-        t.hashes.push((
-            HashKind::Sha256,
-            Vec::new(),
-            hex("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
-        ));
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(
         crate::sha2::sha256_hash(&fake, &[]).to_vec(),
         hex("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
@@ -273,20 +233,14 @@ fn sha256_empty() {
 #[test]
 fn sha256_test1() {
     let expected = hex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha256, b"abc".to_vec(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(crate::sha2::sha256_hash(&fake, b"abc").to_vec(), expected);
 }
 
 #[test]
 fn sha256_test1_string() {
     let expected = hex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha256, b"abc".to_vec(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     let hash = crate::sha2::sha256_hash_string(&fake, b"abc");
     assert_eq!(hash.len(), crate::sha2::SHA256_LENGTH);
     assert_eq!(hash, expected);
@@ -296,10 +250,7 @@ fn sha256_test1_string() {
 fn sha256_test2() {
     let input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
     let expected = hex("248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha256, input.to_vec(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(crate::sha2::sha256_hash(&fake, input).to_vec(), expected);
 }
 
@@ -307,10 +258,7 @@ fn sha256_test2() {
 fn sha256_test3() {
     let input = a_repeated(1_000_000);
     let expected = hex("cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha256, input.clone(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(crate::sha2::sha256_hash(&fake, &input).to_vec(), expected);
 }
 
@@ -320,10 +268,7 @@ fn sha256_test3() {
 fn hash_sha256_fips_short_message() {
     let message = hex("0a27847cdc98bd6f62220b046edd762b");
     let expected = hex("80c25ec1600587e7f28b18b1b18e3cdc89928e39cab3bc25e4d4a4c139bcedc4");
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha256, message.clone(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(hash::sha256(&fake, &message).to_vec(), expected);
 }
 
@@ -334,10 +279,7 @@ fn hash_sha384() {
         "3b04f96965ad2fbabd4df25d5d8c95589d069c312ee48539090b2d7b495d2446",
         "c31eb2b8f8ffb3012bdce065323d9f48"
     ));
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha384, message.clone(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     let mut digest = [0; 48];
     hash::hash_into(&fake, HashKind::Sha384, &message, &mut digest);
     assert_eq!(digest.to_vec(), expected);
@@ -350,10 +292,7 @@ fn hash_sha512() {
         "0d8521f8f2f3900332d1a1a55c60ba81d04d28dfe8c504b6328ae787925fe018",
         "8f2ba91c3a9f0c1653c4bf0ada356455ea36fd31f8e73e3951cad4ebba8c6e04"
     ));
-    let fake = Fake::new(|t| {
-        t.hashes
-            .push((HashKind::Sha512, message.clone(), expected.clone()))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(hash::sha512(&fake, &message).to_vec(), expected);
 }
 
@@ -391,7 +330,7 @@ fn hash_wrong_digest_size_dies() {
 
 #[test]
 fn hash_use_after_finish_dies() {
-    let fake = Fake::new(|t| t.hashes.push((HashKind::Sha256, Vec::new(), vec![0; 32])));
+    let fake = Fake::new(|_| {});
     let mut hasher = hash::Hasher::new(&fake, HashKind::Sha256);
     hasher.update(&[]);
     let mut result = [0u8; 32];
@@ -403,13 +342,7 @@ fn hash_use_after_finish_dies() {
 #[test]
 fn hash_string_view_hash() {
     let expected = hex("dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f");
-    let fake = Fake::new(|t| {
-        t.hashes.push((
-            HashKind::Sha256,
-            b"Hello, World!".to_vec(),
-            expected.clone(),
-        ))
-    });
+    let fake = Fake::new(|_| {});
     assert_eq!(hash::sha256(&fake, b"Hello, World!").to_vec(), expected);
 }
 
@@ -422,20 +355,10 @@ fn hash_digest_sizes() {
 
 // ---- hmac_unittest.cc ----
 
-fn hmac_fake(kind: HashKind, expected: &[u8]) -> Fake {
-    let key = vec![0xaa; 20];
-    let data = vec![0xdd; 50];
-    let expected = expected.to_vec();
-    Fake::new(move |t| {
-        t.macs
-            .push((kind, key.clone(), data.clone(), expected.clone()))
-    })
-}
-
 #[test]
 fn hmac_one_shot_sha256() {
     let expected = hex("773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe");
-    let fake = hmac_fake(HashKind::Sha256, &expected);
+    let fake = Fake::new(|_| {});
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let result = crate::hmac::sign_sha256(&fake, &key, &data);
     assert_eq!(result.to_vec(), expected);
@@ -451,7 +374,7 @@ fn hmac_one_shot_sha384() {
         "88062608d3e6ad8a0aa2ace014c8a86f0aa635d947ac9febe83ef4e55966144b",
         "2a5ab39dc13814b94e3ab6e101a34f27"
     ));
-    let fake = hmac_fake(HashKind::Sha384, &expected);
+    let fake = Fake::new(|_| {});
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let mut result = [0u8; 48];
     crate::hmac::sign(&fake, HashKind::Sha384, &key, &data, &mut result);
@@ -479,7 +402,7 @@ fn hmac_one_shot_sha512() {
         "fa73b0089d56a284efb0f0756c890be9b1b5dbdd8ee81a3655f83e33b2279d39",
         "bf3e848279a722c806b485a47e67c807b946a337bee8942674278859e13292fb"
     ));
-    let fake = hmac_fake(HashKind::Sha512, &expected);
+    let fake = Fake::new(|_| {});
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let result = crate::hmac::sign_sha512(&fake, &key, &data);
     assert_eq!(result.to_vec(), expected);
@@ -524,7 +447,7 @@ fn hmac_streaming_sha512() {
         "fa73b0089d56a284efb0f0756c890be9b1b5dbdd8ee81a3655f83e33b2279d39",
         "bf3e848279a722c806b485a47e67c807b946a337bee8942674278859e13292fb"
     ));
-    let fake = hmac_fake(HashKind::Sha512, &expected);
+    let fake = Fake::new(|_| {});
     let key = vec![0xaa; 20];
     let (data1, data2) = (vec![0xdd; 32], vec![0xdd; 18]);
     let mut signer = crate::hmac::HmacSigner::new(&fake, HashKind::Sha512, &key);
@@ -538,6 +461,67 @@ fn hmac_streaming_sha512() {
     assert!(verifier.finish(&result));
 }
 
+// ---- hash_unittest.cc (HashFile) ----
+
+/// A file opened from the disk, as `base::File` is in C++. A file that could not
+/// be opened is not valid.
+struct DiskFile(Option<std::fs::File>);
+
+impl hash::FileLike for DiskFile {
+    fn is_valid(&self) -> bool {
+        self.0.is_some()
+    }
+    fn read_at_current_pos(&mut self, buffer: &mut [u8]) -> Option<usize> {
+        use std::io::Read;
+        self.0.as_mut()?.read(buffer).ok()
+    }
+}
+
+fn test_data(name: &str) -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/data")
+        .join(name)
+}
+
+#[test]
+fn hash_file_success() {
+    let fake = Fake::new(|_| {});
+    let cases = [
+        (
+            HashKind::Sha256,
+            "f286954f1cd9bf768df3ce4184dfe19b463ab20e8152c73c6cb8fa626122832f",
+        ),
+        (
+            HashKind::Sha512,
+            concat!(
+                "99348f3093f3cc287c781019c854e0101f3c7f4b88b8a15621f75dae99970950",
+                "63be3003154c7966b0a97e611729e2cabee706f7ce5d0d6605d71392fa941948"
+            ),
+        ),
+    ];
+    for (kind, hash_hex) in cases {
+        let mut file = DiskFile(std::fs::File::open(test_data("plain-text.txt")).ok());
+        let mut digest = vec![0; hash::digest_size_for_hash_kind(kind)];
+        assert!(hash::hash_file(&fake, kind, &mut file, &mut digest));
+        assert_eq!(digest, hex(hash_hex));
+    }
+}
+
+#[test]
+fn hash_file_failure() {
+    let fake = Fake::new(|_| {});
+    let mut file = DiskFile(std::fs::File::open(test_data("does-not-exist")).ok());
+    let mut buffer = [0u8; 64];
+    buffer[0] = 1;
+    assert!(!hash::hash_file(
+        &fake,
+        HashKind::Sha256,
+        &mut file,
+        &mut buffer
+    ));
+    assert!(buffer.iter().all(|&v| v == 0));
+}
+
 // ---- kdf_unittest.cc ----
 
 #[test]
@@ -546,16 +530,7 @@ fn kdf_pbkdf2_hmac_sha1_known_answers() {
         (1u32, "0c60c80f961f0e71f3a9b524af6012062fe037a6"),
         (2u32, "ea6c014dc72d6f8ccd1ed92ace1d41f0d8de8957"),
     ];
-    let fake = Fake::new(|t| {
-        for (iterations, result) in cases {
-            t.pbkdf2.push((
-                b"password".to_vec(),
-                b"salt".to_vec(),
-                iterations,
-                hex(result),
-            ));
-        }
-    });
+    let fake = Fake::new(|_| {});
     for (iterations, result) in cases {
         let mut key = [0u8; 20];
         crate::kdf::pbkdf2_hmac_sha1(
@@ -631,15 +606,7 @@ fn kdf_hkdf_sha256_known_answer() {
         "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf",
         "34007208d5b887185865"
     ));
-    let fake = Fake::new(|t| {
-        t.hkdf.push((
-            HashKind::Sha256,
-            secret.clone(),
-            salt.clone(),
-            info.clone(),
-            expected.clone(),
-        ));
-    });
+    let fake = Fake::new(|_| {});
     let mut out = [0u8; 42];
     crate::kdf::hkdf(&fake, HashKind::Sha256, &secret, &salt, &info, &mut out);
     assert_eq!(out.to_vec(), expected);
@@ -810,24 +777,7 @@ fn aes_ctr_mismatched_buffer_sizes_die() {
 // ---- secure_hash_unittest.cc ----
 
 fn secure_hash_fake() -> Fake {
-    let a1 = a_repeated(10001);
-    let d1 = vec![b'd'; 10001];
-    let mut a1d1 = a1.clone();
-    a1d1.extend_from_slice(&d1);
-    Fake::new(move |t| {
-        let a3 = a_repeated(1_000_000);
-        let vectors = [
-            (HashKind::Sha256, a3, "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"),
-            (HashKind::Sha512, a_repeated(1_000_000), "e718483d0ce769644e2e42c7bc15b4638e1f98b13b2044285632a803afa973ebde0ff244877ea60a4cb0432ce577c31beb009c5c2c49aa2e4eadb217ad8cc09b"),
-            (HashKind::Sha256, a1.clone(), "0cab99a058600ffaad1292d0c53c0548ebaf88dd1d01030345705f018a813909"),
-            (HashKind::Sha512, a1.clone(), "ea03b2233229c8878633a370c7b240eaefd955e2b379d6b33f5eff89fd867b10e2c13b2ff52980a0b0f9cf47a7ff73acd2669e53789fc6077ab7091fa43b1800"),
-            (HashKind::Sha256, a1d1.clone(), "4c8e265ac3851f1fa5041cc788531cc7804715fb47ff72b12837b04d6e222e4d"),
-            (HashKind::Sha512, a1d1.clone(), "416d468d8a843df943ace64d5b60d71ab1e62dd3e697af6f34978f01d41506fa69480e240d988476d2954c1602fd71d425b38ff260a30edbe98732fcf32d0a28"),
-        ];
-        for (kind, input, digest) in vectors {
-            t.hashes.push((kind, input, hex(digest)));
-        }
-    })
+    Fake::new(|_| {})
 }
 
 fn secure_hash_params() -> [(crate::secure_hash::Algorithm, HashKind, usize); 2] {
@@ -1160,5 +1110,187 @@ fn nss_password_func_cancel_and_nul() {
     assert_eq!(
         crate::nss_util::pkcs11_password_func(Some(&nul), "slot", false),
         Some("ab".to_string())
+    );
+}
+
+// ---- pem_unittest.cc ----
+
+/// Reads the `-----BEGIN type-----` blocks of `text` whose body is base64. The
+/// tests use it as the PEM decoder, since BoringSSL's decoder is not ported.
+fn pem_blocks(text: &[u8]) -> Vec<PemToken> {
+    let Ok(text) = std::str::from_utf8(text) else {
+        return Vec::new();
+    };
+    let mut blocks = Vec::new();
+    let mut current: Option<(String, String)> = None;
+    for line in text.lines() {
+        if let Some(name) = line
+            .strip_prefix("-----BEGIN ")
+            .and_then(|rest| rest.strip_suffix("-----"))
+        {
+            current = Some((name.to_string(), String::new()));
+        } else if let Some(name) = line
+            .strip_prefix("-----END ")
+            .and_then(|rest| rest.strip_suffix("-----"))
+        {
+            if let Some((begin, body)) = current.take() {
+                if begin == name {
+                    if let Some(data) = chromium_base::strings::base64_decode(&body) {
+                        blocks.push(PemToken { name: begin, data });
+                    }
+                }
+            }
+        } else if let Some((_, body)) = current.as_mut() {
+            body.push_str(line.trim());
+        }
+    }
+    blocks
+}
+
+struct TestPemDecoder;
+
+impl PemDecoder for TestPemDecoder {
+    fn decode(&self, text: &[u8], allowed_types: &[&str]) -> Vec<PemToken> {
+        pem_blocks(text)
+            .into_iter()
+            .filter(|block| allowed_types.contains(&block.name.as_str()))
+            .collect()
+    }
+
+    fn decode_single(&self, text: &[u8], allowed_type: &str) -> Option<Vec<u8>> {
+        let mut found = pem_blocks(text)
+            .into_iter()
+            .filter(|block| block.name == allowed_type);
+        let first = found.next()?;
+        if found.next().is_some() {
+            return None;
+        }
+        Some(first.data)
+    }
+}
+
+#[test]
+fn pem_single_message() {
+    let result = crate::pem::single_message_from_file(
+        &TestPemDecoder,
+        &test_data("one-message.pem"),
+        "SINGLE MESSAGE",
+    );
+    assert_eq!(result, Some(b"crypto test data single message".to_vec()));
+}
+
+#[test]
+fn pem_multiple_messages() {
+    let result = crate::pem::messages_from_file(
+        &TestPemDecoder,
+        &test_data("three-messages.pem"),
+        &["TYPE ONE"],
+    );
+    assert_eq!(result.len(), 2);
+    assert_eq!(result[0].data, b"crypto test data message one");
+    assert_eq!(result[1].data, b"crypto test data message three");
+}
+
+#[test]
+fn pem_no_messages() {
+    let file = test_data("not-pem.txt");
+    assert!(crate::pem::messages_from_file(&TestPemDecoder, &file, &["BLOCK"]).is_empty());
+    assert_eq!(
+        crate::pem::single_message_from_file(&TestPemDecoder, &file, "BLOCK"),
+        None
+    );
+}
+
+// ---- evp_unittest.cc ----
+
+/// Returns the length of the DER SEQUENCE at the front of `input`, if it is one
+/// that fits in `input`. Keys are SEQUENCEs, so this is the outer structure of
+/// the fixtures.
+fn der_sequence_len(input: &[u8]) -> Option<usize> {
+    let (&tag, rest) = input.split_first()?;
+    if tag != 0x30 {
+        return None;
+    }
+    let (&first, rest) = rest.split_first()?;
+    let (len, header) = if first < 0x80 {
+        (usize::from(first), 2)
+    } else {
+        let count = usize::from(first & 0x7f);
+        if count == 0 || count > 4 {
+            return None;
+        }
+        let bytes = rest.get(..count)?;
+        let len = bytes
+            .iter()
+            .fold(0usize, |acc, byte| (acc << 8) | usize::from(*byte));
+        (len, 2 + count)
+    };
+    let total = header.checked_add(len)?;
+    (total <= input.len()).then_some(total)
+}
+
+/// Reads one key from the front of `input`, which is then moved past it.
+fn parse_der_key(input: &mut &[u8]) -> Option<Vec<u8>> {
+    let len = der_sequence_len(input)?;
+    let (key, rest) = input.split_at(len);
+    *input = rest;
+    Some(key.to_vec())
+}
+
+/// A key codec that keeps keys as their DER bytes, which is enough to check the
+/// logic of the crate around the codec.
+struct DerCodec;
+
+impl KeyCodec for DerCodec {
+    type Key = Vec<u8>;
+
+    fn parse_public_key(&self, input: &mut &[u8]) -> Option<Vec<u8>> {
+        parse_der_key(input)
+    }
+
+    fn parse_private_key(&self, input: &mut &[u8]) -> Option<Vec<u8>> {
+        parse_der_key(input)
+    }
+
+    fn marshal_public_key(&self, key: &Vec<u8>) -> Option<Vec<u8>> {
+        Some(key.clone())
+    }
+
+    fn marshal_private_key(&self, key: &Vec<u8>) -> Option<Vec<u8>> {
+        Some(key.clone())
+    }
+}
+
+/// `EVPTest.PublicKeyRoundTrip`, with the RSA-2048 public key of `test_support.cc`.
+#[test]
+fn evp_public_key_round_trip() {
+    let bytes: &[u8] = include_bytes!("../tests/data/rsa2048_public.der");
+    let key = crate::evp::public_key_from_bytes(&DerCodec, bytes);
+    let Some(key) = key else {
+        panic!("the RSA-2048 public key must parse");
+    };
+    assert_eq!(crate::evp::public_key_to_bytes(&DerCodec, &key), bytes);
+    let mut trailing = bytes.to_vec();
+    trailing.push(0);
+    assert_eq!(
+        crate::evp::public_key_from_bytes(&DerCodec, &trailing),
+        None
+    );
+}
+
+/// `EVPTest.PrivateKeyRoundTrip`, with the RSA-2048 private key of `test_support.cc`.
+#[test]
+fn evp_private_key_round_trip() {
+    let bytes: &[u8] = include_bytes!("../tests/data/rsa2048_private.der");
+    let key = crate::evp::private_key_from_bytes(&DerCodec, bytes);
+    let Some(key) = key else {
+        panic!("the RSA-2048 private key must parse");
+    };
+    assert_eq!(crate::evp::private_key_to_bytes(&DerCodec, &key), bytes);
+    let mut trailing = bytes.to_vec();
+    trailing.push(0);
+    assert_eq!(
+        crate::evp::private_key_from_bytes(&DerCodec, &trailing),
+        None
     );
 }

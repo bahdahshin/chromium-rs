@@ -11,8 +11,10 @@
 //! Two things differ from the C++, because this port has no Skia and no
 //! background task runner:
 //!
-//! - Scaling and JPEG encoding run on the calling thread, and the callback is
-//!   called before [`ImageProcessor::get_jpg_image_data`] returns. The C++ does
+//! - Scaling and JPEG encoding run on the calling thread. The callback is not
+//!   run there: it is posted to the [`TaskQueue`] that the processor is given,
+//!   which is the current sequence, so it runs after
+//!   [`ImageProcessor::get_jpg_image_data`] returns, as in C++. The C++ does
 //!   the work on a background sequence and posts the callback back.
 //! - Skia's canvas and JPEG encoder are supplied by the caller, through
 //!   [`ImageBackend`] and [`SkiaCodecs`].
@@ -117,16 +119,21 @@ pub struct ImageProcessor<B: ImageBackend> {
     get_pixels: Box<dyn Fn() -> SkBitmap>,
     backend: B,
     receivers: ReceiverSet<dyn mojom::ImageProcessor>,
+    /// The current sequence, where the callbacks are posted.
+    task_queue: TaskQueue,
 }
 
 impl<B: ImageBackend + 'static> ImageProcessor<B> {
     /// `ImageProcessor(get_pixels)`. The callback is run for each request, so
-    /// that the pixels are only held while they are encoded.
-    pub fn new(backend: B, get_pixels: Box<dyn Fn() -> SkBitmap>) -> Self {
+    /// that the pixels are only held while they are encoded. The callbacks of
+    /// the requests are posted to `task_queue`, as `BindPostTaskToCurrentDefault`
+    /// does in C++.
+    pub fn new(backend: B, get_pixels: Box<dyn Fn() -> SkBitmap>, task_queue: TaskQueue) -> Self {
         Self {
             get_pixels,
             backend,
             receivers: ReceiverSet::default(),
+            task_queue,
         }
     }
 
@@ -150,7 +157,7 @@ impl<B: ImageBackend + 'static> mojom::ImageProcessor for ImageProcessor<B> {
         let pixels = (self.get_pixels)();
         let (bytes, width, height) =
             scale_and_encode_image(&self.backend, &pixels, MAX_PIXELS, JPG_QUALITY);
-        callback(bytes, width, height);
+        self.task_queue.post(move || callback(bytes, width, height));
     }
 }
 
@@ -272,8 +279,35 @@ mod tests {
     }
 
     #[test]
+    fn source_pixel_count_is_recorded_for_each_image() {
+        // As in ImageContent: an image of sqrt(kMaxPixels) squares a side, and
+        // an image twice that side, which needs scaling. Only the pixel counts
+        // are checked here. The error of the JPEG needs the real codec.
+        let max_dim = 512;
+        for side in [max_dim, max_dim * 2] {
+            let queue = TaskQueue::default();
+            let processor = ImageProcessor::new(
+                FakeBackend::default(),
+                Box::new(move || bitmap(side, side)),
+                queue.clone(),
+            );
+            mojom::ImageProcessor::get_jpg_image_data(&processor, Box::new(|_, _, _| {}));
+            queue.run_until_idle();
+        }
+        let histogram = crate::image_annotation_metrics::metrics_internal::K_SOURCE_PIXEL_COUNT;
+        let h = histograms();
+        assert_eq!(vec![262_144, 1_048_576], h.samples(histogram));
+        assert_eq!(2, h.total(histogram));
+    }
+
+    #[test]
     fn processor_calls_the_callback_with_the_encoded_image() {
-        let processor = ImageProcessor::new(FakeBackend::default(), Box::new(|| bitmap(4, 4)));
+        let queue = TaskQueue::default();
+        let processor = ImageProcessor::new(
+            FakeBackend::default(),
+            Box::new(|| bitmap(4, 4)),
+            queue.clone(),
+        );
         let seen: Rc<RefCell<Option<EncodeResult>>> = Rc::new(RefCell::new(None));
         let sink = seen.clone();
         mojom::ImageProcessor::get_jpg_image_data(
@@ -282,6 +316,9 @@ mod tests {
                 *sink.borrow_mut() = Some((bytes, width, height));
             }),
         );
+        // The callback is posted, so it has not run when the call returns.
+        assert_eq!(None, *seen.borrow());
+        queue.run_until_idle();
         assert_eq!(Some((b"jpeg".to_vec(), 4, 4)), *seen.borrow());
     }
 }

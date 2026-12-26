@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because not every file was compared with
-//! the C++.
+//! This crate has been accepted. The files with missing rows in `PORTED.tsv`
+//! are listed below, with reasons.
 //!
 //! ## C++ files covered
 //!
@@ -15,7 +15,7 @@
 //! - `updater_scope.h`: [`updater_scope`].
 //! - `activity.h`, `activity.cc`: [`activity`].
 //! - `activity_impl.h`: [`activity_impl`].
-//! - `activity_impl_util_posix.h`: [`activity_impl_util_posix`].
+//! - `activity_impl_util_posix.h`, `activity_impl_util_linux.cc` (`GetActiveFile`): [`activity_impl_util_posix`].
 //! - `activity_impl_posix.cc`: [`activity_impl_posix`].
 //! - `app/app_install_progress.h`: [`app::app_install_progress`].
 //! - `constants.h`, `constants_prod.cc`: [`constants`].
@@ -52,34 +52,44 @@
 //!   `crx_file::VerifierFormat` has no crate.
 //! - `net/chunk_queue.h`, `net/download_stream_writer.h`: these are
 //!   Objective-C (`NSData`, `NSURLSessionTask`) and only built on Apple systems.
-//! - `activity_impl_util_linux.cc`: the functions that `activity_impl_util_posix.h`
-//!   declares are the [`activity_impl_util_posix::ActivityUtilPosix`] trait,
-//!   which the caller supplies.
+//! - `activity_impl_util_linux.cc`: `GetActiveFile` is
+//!   [`activity_impl_util_posix::get_active_file`], and `GetHomeDirPaths` is
+//!   [`activity_impl_util_posix::get_home_dir_paths`]. The ChromeOS branch of
+//!   `base::GetHomeDir`, which asks whether the system is ChromeOS, is not
+//!   ported.
 //! - Windows and macOS code: `MakeActionHandler` on Windows, the Windows and
 //!   macOS usage stats functions, the Windows and macOS constants, and the
 //!   macOS and Windows policy managers.
 //!
 //! ## Tests not ported
 //!
-//! - `activity_impl_posix_unittest.cc`: `GetActiveFileTest`, which tests
-//!   `GetActiveFile` from `activity_impl_util_linux.cc`. That file is not in this
-//!   crate.
 //! - `usage_stats_permissions_unittest.cc`: all tests except `LinuxAlwaysFalse`
-//!   are for macOS or Windows. `LinuxAlwaysFalse` is ported with
-//!   `UpdaterScope::User`, instead of `GetUpdaterScopeForTesting()`, which is
-//!   not in this crate. Both give the same result on Linux.
+//!   are for macOS or Windows, as the `#if BUILDFLAG(IS_LINUX)` in the C++ shows.
+//!   `LinuxAlwaysFalse` is ported with `UpdaterScope::User`, instead of
+//!   `GetUpdaterScopeForTesting()`, which is not in this crate. Both give the
+//!   same result on Linux.
+//! - `activity_impl_posix_unittest.cc`, `GetActiveFileTest`: the four tests are
+//!   ported in `activity_impl_util_posix`, with the same paths and inputs.
 //!
 //! ## Differences from the C++
 //!
 //! - The C++ `ActivityDataService` reads the active files on the thread pool,
-//!   and runs the callback later on the caller's sequence. Here the files are
-//!   read and the callback runs before the method returns.
+//!   and posts the callback back to the caller's sequence. Here the files are
+//!   read when the method is called, and the callback is posted to the
+//!   [`chromium_base::task::TaskQueue`] that the service is given. It runs when
+//!   that queue runs.
 //! - `ProgressSampler::AddSample` reads the wall clock as `base::Time::Now()`
 //!   does. The private overload takes the timestamp.
 //! - `base::PathIsWritable` (`access(W_OK)`) is approximated by opening the
 //!   file for writing without truncating it. `ClearActiveBit` uses
 //!   `symlink_metadata` and `remove_file` on the full path, not `fstatat` and
-//!   `unlinkat` on an open directory.
+//!   `unlinkat` on an open directory. Because the file is opened for writing,
+//!   a writable FIFO in the active directory can block `get_active_bit` until a
+//!   reader opens it. The C++ `access(W_OK)` does not block. Not fixed: std has
+//!   no `access`.
+//! - The branding names `COMPANY_SHORTNAME_STRING` and `PRODUCT_FULLNAME_STRING`
+//!   are stand-ins in `activity_impl_util_posix`, because the generated
+//!   `updater_branding.h` is not in the source tree.
 //! - `ExternalConstants`, `PolicyManagerInterface` and `UpdateServiceInternal`
 //!   are traits. C++ reference counting is replaced by `Rc`.
 //! - The C++ `DCHECK_CALLED_ON_VALID_SEQUENCE` checks are left out.

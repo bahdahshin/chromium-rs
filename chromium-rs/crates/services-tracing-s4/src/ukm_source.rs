@@ -57,7 +57,9 @@ fn set_truncated_url(url: &GURL, url_info: &mut UrlInfo) {
         return;
     }
 
-    url_info.url = Some(spec_to_string(&spec[..K_MAX_URL_LENGTH]));
+    // The spec is longer than the limit here, so the cut is in range.
+    let cut = spec.get(..K_MAX_URL_LENGTH).unwrap_or(spec);
+    url_info.url = Some(spec_to_string(cut));
     url_info.truncation_status = Some(get_truncation_status(url));
 }
 

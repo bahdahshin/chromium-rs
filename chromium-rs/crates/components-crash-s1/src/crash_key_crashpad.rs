@@ -10,6 +10,7 @@
 //! parallel.
 
 use std::cell::RefCell;
+use std::rc::Rc;
 
 use crate::crash_key::Annotation;
 use crate::crash_key_base_support::initialize_crash_key_base_support;
@@ -27,24 +28,26 @@ pub trait AnnotationList {
 }
 
 thread_local! {
-    static ANNOTATION_LIST: RefCell<Option<Box<dyn AnnotationList>>> =
+    static ANNOTATION_LIST: RefCell<Option<Rc<dyn AnnotationList>>> =
         const { RefCell::new(None) };
 }
 
 /// Installs the annotation list of this thread, or removes it with `None`. The
 /// previous list is dropped after the slot is released.
 pub fn install_annotation_list(list: Option<Box<dyn AnnotationList>>) {
+    let list: Option<Rc<dyn AnnotationList>> = list.map(Rc::from);
     let previous = ANNOTATION_LIST.with(|slot| slot.replace(list));
     drop(previous);
 }
 
 /// Runs `f` with the annotation list of this thread, or returns None if none is
 /// installed.
+///
+/// The slot is not borrowed while `f` runs, so the list may install another
+/// list, or remove itself, from inside `f`.
 pub(crate) fn with_annotation_list<R>(f: impl FnOnce(&dyn AnnotationList) -> R) -> Option<R> {
-    ANNOTATION_LIST.with(|slot| {
-        let slot = slot.borrow();
-        slot.as_ref().map(|list| f(list.as_ref()))
-    })
+    let list = ANNOTATION_LIST.with(|slot| slot.borrow().clone())?;
+    Some(f(list.as_ref()))
 }
 
 /// Returns the annotations of the list, or None if there is no list.
@@ -153,6 +156,32 @@ mod tests {
         assert!(get_crash_key_value("anything").is_empty());
         // Nothing to clear, and no panic.
         reset_crash_keys_for_testing();
+    }
+
+    /// A list that removes itself while `add` runs, as a list may do.
+    struct RemovesItselfOnAdd;
+
+    impl AnnotationList for RemovesItselfOnAdd {
+        fn register(&self) {}
+
+        fn get(&self) -> Option<Vec<&'static dyn Annotation>> {
+            Some(Vec::new())
+        }
+
+        fn add(&self, _annotation: &'static dyn Annotation) {
+            // This used to panic: the slot was borrowed while `add` ran.
+            install_annotation_list(None);
+        }
+    }
+
+    #[test]
+    fn list_may_remove_itself_while_it_runs() {
+        install_annotation_list(Some(Box::new(RemovesItselfOnAdd)));
+        let key: &'static CrashKeyString<16> = Box::leak(Box::new(CrashKeyString::new("self")));
+        register_annotation(key);
+        // The list was removed by `add`, so nothing is listed now.
+        assert!(get_crash_key_value("self").is_empty());
+        assert!(annotations().is_none());
     }
 
     #[test]

@@ -13,6 +13,11 @@ pub enum ContextType {
     Opengles3,
 }
 
+impl ContextType {
+    /// `CONTEXT_TYPE_LAST`: the last value of the enum, which is `Opengles3`.
+    pub const LAST: ContextType = ContextType::Opengles3;
+}
+
 /// `IsWebGLContextType()`: true for WebGL 1 and WebGL 2.
 pub fn is_webgl_context_type(context_type: ContextType) -> bool {
     match context_type {

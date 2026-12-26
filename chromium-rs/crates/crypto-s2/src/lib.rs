@@ -13,8 +13,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 56 of its 62 C++ tests are not
-//! ported.
+//! This crate has not been accepted, because 40 of its 62 C++ tests are not
+//! ported, and most of its files were not compared with the C++ line by line.
 //!
 //! ## Not ported
 //!
@@ -30,33 +30,43 @@
 //!
 //! ## Tests not ported
 //!
-//! The C++ tests check known answers and round trips with real BoringSSL keys,
-//! ciphertexts and HPKE vectors. This crate has no library of its own, so these
-//! tests need the caller's [`keypair::KeyLibrary`], [`aead::AeadLibrary`] and
-//! [`hpke::HpkeLibrary`]:
+//! 40 of the 62 C++ tests are not ported. The ported ones are in `src/aead/tests.rs`,
+//! `src/encrypt/tests.rs`, `src/kem/tests.rs`, `src/keypair/tests.rs` and
+//! `ecdsa_utils.rs`. The tests of `src/aead`, `src/encrypt`, `src/kem` and
+//! `src/keypair` use `test_support::FakeKeyLibrary`, which is not BoringSSL: its
+//! RSA-OAEP and ML-KEM are stand-ins that check the sizes, key types and call
+//! order of this crate. Their expected values are the C++ sizes, not outputs of
+//! the stand-in.
 //!
-//! - `crypto/aead_unittest.cc`: all tests (`AeadTest.SealOpenString`,
-//!   `SealOpenSpan`, `SealOpenWrongKey`, `WrongKeySizeDies`,
-//!   `WrongNonceSizeDies`, `OneShotRoundTrips`).
-//! - `crypto/encrypt_unittest.cc`: all tests (`EncryptTest.RsaOaepSha1`,
-//!   `RsaOaepSha1KnownAnswer`, `TooLargeMessage`, `GetSizes`, `InvalidKeyType`).
-//! - `crypto/hpke_unittest.cc`: all tests (`HpkeTest.AuthSealOpenRoundTrip`,
-//!   `AuthOpenCorruptedCiphertext`, `AuthOpenWrongInfo`,
-//!   `AuthOpenTooShortEncryptedData`, `AuthOpenKnownAnswer`,
+//! Not ported, with the reason:
+//!
+//! - `crypto/encrypt_unittest.cc`: `EncryptTest.RsaOaepSha1KnownAnswer`. It
+//!   decrypts a fixed ciphertext with the fixed RSA-2048 key of
+//!   `crypto/test_support`. Only BoringSSL's RSA arithmetic is tested.
+//! - `crypto/kem_unittest.cc`: `KemTest.Mlkem768KnownAnswer`,
+//!   `Mlkem768CorruptedCiphertext` and `Mlkem768WrongPrivateKey`. The first
+//!   checks a Wycheproof vector of ML-KEM. The other two test ML-KEM's implicit
+//!   rejection. Only BoringSSL's ML-KEM arithmetic is tested.
+//! - `crypto/kex_unittest.cc`: all six tests (`Kex.EcdhP256KnownAnswer`,
+//!   `EcdhP384KnownAnswer`, `EcdhP384Roundtrip`, `X25519Roundtrip`,
+//!   `X25519KnownAnswer`, `X25519LowOrderPoint`). They check ECDH and X25519
+//!   results against RFC vectors, the symmetry of the shared secret, and the
+//!   low-order point rejection. Only BoringSSL's curve arithmetic is tested.
+//! - `crypto/keypair_unittest.cc`, not ported yet: `Keypair.GenerateAndRoundtripPrivateKey`,
+//!   `RoundtripEd25519Key`, `RoundtripX25519Key`, `RoundtripMlkem768Key`,
+//!   `InvalidMlkem768PublicKey`, `RoundtripMldsa44Key`, `RoundtripMldsa65Key`,
+//!   `RoundtripMldsa87Key`, `ExportPublicKey`, `ImportWithTrailingJunkFails`,
+//!   `X962UncompressedForm`, `ImportUncompressed`, `RsaPublicComponents`,
+//!   `IsRsa2048OrGreater`, `RoundtripRSAPrivateKey`, `RoundtripEcP256PrivateKey`,
+//!   `HardcodedEcP256PrivateKeys` and `HardcodedRSAPrivateKey`. They need the
+//!   key encodings (PKCS#8, SPKI, raw and marshalled forms) in the fake library.
+//! - `crypto/hpke_unittest.cc`, not ported yet: all twelve tests
+//!   (`HpkeTest.AuthSealOpenRoundTrip`, `AuthOpenCorruptedCiphertext`,
+//!   `AuthOpenWrongInfo`, `AuthOpenTooShortEncryptedData`, `AuthOpenKnownAnswer`,
 //!   `OpenKnownAnswerAesGcm`, `SealOpenRoundTripMlkem768`,
 //!   `OpenCorruptedCiphertextMlkem768`, `OpenKnownAnswerMlkem768`,
 //!   `AuthModeUnsupportedMlkem768`, `OpenTooShortEncryptedDataMlkem768`,
-//!   `MismatchedKeyTypes`).
-//! - `crypto/kem_unittest.cc`: all tests (`KemTest.Mlkem768RoundTrip`,
-//!   `Mlkem768MultipleEncapsulations`, `Mlkem768KnownAnswer`,
-//!   `Mlkem768InvalidCiphertextLength`, `Mlkem768CorruptedCiphertext`,
-//!   `Mlkem768WrongPrivateKey`, `WrongKeyTypeDeath`).
-//! - `crypto/kex_unittest.cc`: all tests (`Kex.EcdhP256KnownAnswer`,
-//!   `EcdhP384Roundtrip`, `X25519Roundtrip`, `X25519KnownAnswer`,
-//!   `X25519LowOrderPoint`, `EcdhP384KnownAnswer`).
-//! - `crypto/keypair_unittest.cc`: all tests (`Keypair.GenerateAndRoundtripPrivateKey`
-//!   through `Keypair.HardcodedRSAPrivateKey`), because they generate or import
-//!   real keys.
+//!   `MismatchedKeyTypes`). They need an [`hpke::HpkeLibrary`] fake.
 //!
 //! The tests of `crypto/ecdsa_utils_unittest.cc` are ported in `ecdsa_utils.rs`,
 //! with a fake library that parses and writes the DER signature and knows one
@@ -80,6 +90,9 @@
 //! - `aead::Aead` keeps an `EVP_AEAD_CTX` that is always initialized. The
 //!   key-size `CHECK_EQ` that the C++ code makes non-fatal until M164 is fatal
 //!   here, so the "uninitialized context" guards of `aead.cc` are not needed.
+//! - `encrypt::decrypt` CHECKs that the key is RSA, as the C++ CHECK of
+//!   `EVP_PKEY_decrypt_init` does. The library returns only success or failure,
+//!   so this check is made here.
 //! - The legacy `std::string` overloads of `Aead::Seal` and `Aead::Open` are
 //!   `seal_legacy` and `open_legacy`. They return `Option<Vec<u8>>` where the C++
 //!   returns `bool` and writes to an output string.
@@ -100,6 +113,8 @@ pub mod hpke;
 pub mod kem;
 pub mod kex;
 pub mod keypair;
+#[cfg(test)]
+mod test_support;
 
 /// A C++ `CHECK` on a library result: the call must have succeeded.
 ///

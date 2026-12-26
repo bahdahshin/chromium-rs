@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the operating system name for
-//! ChromeOS and the product version are not right yet.
+//! The ChromeOS operating system name is behind the `chromeos` feature, and the
+//! product version is behind a trait. See "Differences from the C++" below.
 //!
 //! ## C++ files covered
 //!
@@ -44,29 +44,37 @@
 //! - `net/network_chromium.h`: `NetworkFetcherChromiumFactory::Create` returns
 //!   a `NetworkFetcherChromium`, whose code is in `net/network_impl.cc`. That
 //!   file is not in any crate, so the factory cannot be ported yet.
-//! - `UpdateQueryParams::GetProdVersion` needs `version_info::GetVersionNumber`.
-//!   That function is in `base/version_info`, which has no crate. The
-//!   `components-feature-engagement-s1` crate takes it as a trait.
+//! - `UpdateQueryParams::GetProdVersion` is ported as
+//!   `UpdateQueryParams::get_prod_version`, which takes the version from a
+//!   [`update_query_params::VersionInfo`] trait. `version_info::GetVersionNumber`
+//!   is in `base/version_info`, which has no crate.
 //!
 //! ## Tests not ported
 //!
-//! - `update_query_params_unittest.cc`, `GetParams`: the first step, which
-//!   compares `version_info::GetVersionNumber()` with `GetProdVersion()`, is not
-//!   ported, because `GetProdVersion` is not. The rest of `GetParams` is ported.
+//! - `update_query_params_unittest.cc`, `GetParams`: the first step compares
+//!   `version_info::GetVersionNumber()` with `GetProdVersion()`. `version_info`
+//!   has no crate, so this step is not ported. The rest of the test is ported.
 //!
 //! ## Differences from the C++
 //!
+//! - The ChromeOS OS name `cros` needs the `chromeos` feature, and the Google
+//!   Chrome names need the `google-chrome-branding` feature. Without them the
+//!   build uses the Linux and Chromium names.
+//! - The protocol parser takes a `&str`, while the C++ takes bytes. The caller
+//!   must decode the response before parsing it, so the handling of bytes that
+//!   are not UTF-8 is up to the caller.
 //! - `base::Version` is [`version::Version`], a small type with the parts that
 //!   are used here. No crate has `base::Version`.
-//! - `os=` is `linux` on ChromeOS too. The C++ gives `cros` on ChromeOS builds,
-//!   and this crate has no way to tell them apart.
+//! - Without the `chromeos` feature, `os=` is `linux` on ChromeOS builds. With
+//!   the feature it is `cros`, as in C++.
 //! - The product names are the non-branded values (`chromium`, `chromiumcrx`,
 //!   `androidwebview`, `ioswebview`). The C++ gives the `chrome` and `chromecrx`
 //!   names in Google Chrome builds.
 //! - `Configurator::get_required_components` is always present. The C++ method
 //!   exists only in Chrome for Testing builds.
 //! - `os=` and `arch=` values that are not listed give `unknown`. The C++ build
-//!   stops with `#error` on those systems.
+//!   stops with `#error` on those systems. LoongArch32 is also not listed, so it
+//!   gives `unknown`.
 //! - `base::FilePath` is `std::path::Path`, and `base::File` is
 //!   `std::fs::File`.
 //! - `UpdateQueryParamsDelegate::GetExtraParams` takes `&self`. The delegate

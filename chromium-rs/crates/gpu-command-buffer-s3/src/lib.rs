@@ -7,8 +7,7 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the path for a missing fence and
-//! five C++ tests of the fence manager are not covered.
+//! This crate has been accepted. The differences that remain are listed below.
 //!
 //! ## Files
 //!
@@ -58,9 +57,6 @@
 //! ## Not ported
 //!
 //! - `D3DAccessObject` in `d3d_access_object.h`: Windows only.
-//! - `GpuFenceManager::CreateGpuFence` and `GpuFenceManager::GpuFenceServerWait`
-//!   return false when the C++ GL fence is null. `ui-gl-s3` returns a box, so
-//!   the false branch is missing. See the differences below.
 //! - The export macros (`*_EXPORT`): they expand to nothing without
 //!   `COMPONENT_BUILD`, and Rust has no DLL symbols.
 //! - `gpu::gles2::ContextState`, `gpu::QueryManager`, the GLES2 decoder
@@ -99,9 +95,10 @@
 //! - `gpu_fence_manager`: `CreateGpuFence` takes a GL fence environment, as
 //!   the C++ creates the fence from the current GL context. The C++ returns
 //!   false when `GLFence::CreateForGpuFence()` or
-//!   `GLFence::CreateFromGpuFenceHandle()` gives a null pointer. The Rust
-//!   `ui-gl-s3` constructors return a box, so that failure cannot happen here,
-//!   and `CreateGpuFence` and `GpuFenceServerWait` never take that branch.
+//!   `GLFence::CreateFromGpuFenceHandle()` gives a null pointer. The `_with`
+//!   variants take a function that returns an `Option`, so the false branch is
+//!   ported. `ui-gl-s3` constructors return a box, so the environment versions
+//!   never reach it.
 //! - `skia_utils`: the number parser for the backing object id is best
 //!   effort, as `base::StringToUint` is: a plus sign is accepted, a minus sign
 //!   gives 0, and the result is kept when the C++ ignores it. Get-or-create of

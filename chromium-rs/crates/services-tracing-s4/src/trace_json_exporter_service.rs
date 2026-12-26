@@ -11,11 +11,15 @@
 //!
 //! Differences from the C++:
 //!
-//! - The export runs on the calling thread, and [`TraceJsonExporter::export_json`]
-//!   calls its callback before it returns. The C++ runs it on a background
-//!   sequence and posts the callback back.
+//! - The export runs on the calling thread. The C++ runs it on a background
+//!   sequence. Its data pipes are single-threaded, so they cannot move there.
+//!   The callback of [`TraceJsonExporter::export_json`] is not run before the
+//!   call returns: it is posted to the [`TaskQueue`] that the service is given,
+//!   as the C++ posts it to the current sequence.
 //! - A data pipe cannot be waited on here. When the proto pipe is empty but
 //!   still open, or the JSON pipe is full, the export fails. The C++ waits.
+//! - A write that reports zero bytes written, without an error, also fails the
+//!   export, as a full pipe does. The C++ would write again at once.
 //! - A second `ExportJson` during an export is ignored, and its callback is not
 //!   run. The C++ reports a bad message to close the pipe, and this port has no
 //!   pipe to close.
@@ -23,6 +27,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use chromium_base::task::TaskQueue;
 use chromium_mojom::bindings::{
     DataPipeConsumer, DataPipeError, DataPipeProducer, PendingReceiver, ReceiverSet,
 };
@@ -215,14 +220,19 @@ fn run_worker<P: TraceProcessor, S: JsonStream>(
 pub struct TraceJsonExporterService<F: TraceProcessorFactory> {
     factory: F,
     worker_running: Cell<bool>,
+    /// The current sequence, where the callbacks of `ExportJson` are posted.
+    task_queue: TaskQueue,
 }
 
 impl<F: TraceProcessorFactory + 'static> TraceJsonExporterService<F> {
     /// The constructor. The service is bound to `receivers` by [`Self::bind`].
-    pub fn new(factory: F) -> Self {
+    /// The callbacks of `ExportJson` are posted to `task_queue`, as
+    /// `BindPostTaskToCurrentDefault` posts them in C++.
+    pub fn new(factory: F, task_queue: TaskQueue) -> Self {
         Self {
             factory,
             worker_running: Cell::new(false),
+            task_queue,
         }
     }
 
@@ -255,7 +265,7 @@ impl<F: TraceProcessorFactory + 'static> TraceJsonExporter for TraceJsonExporter
         let processor = self.factory.create_instance();
         let success = run_worker(processor, &agent_label_filter, &proto_stream, json_stream);
         self.worker_running.set(false);
-        callback(success);
+        self.task_queue.post(move || callback(success));
     }
 }
 
@@ -328,7 +338,8 @@ mod tests {
     /// Runs one export of `chunks` through the trait method. Returns the
     /// callback result and the bytes that the JSON pipe received.
     fn run_export(chunks: &[&[u8]], label: &str, json_capacity: usize) -> (bool, String) {
-        let service = TraceJsonExporterService::new(FakeFactory);
+        let queue = TaskQueue::default();
+        let service = TraceJsonExporterService::new(FakeFactory, queue.clone());
         let (proto_producer, proto_consumer) = data_pipe(1 << 20);
         let (json_producer, json_consumer) = data_pipe(json_capacity);
         for chunk in chunks {
@@ -346,6 +357,7 @@ mod tests {
             json_producer,
             Box::new(move |success| *sink.borrow_mut() = Some(success)),
         );
+        queue.run_until_idle();
         let success = result.borrow().unwrap_or(false);
         let bytes = json_consumer.read(usize::MAX).unwrap_or_default();
         (success, String::from_utf8_lossy(&bytes).into_owned())
@@ -427,6 +439,37 @@ mod tests {
     }
 
     #[test]
+    fn export_handles_json_consumer_disconnect() {
+        // As ExportHandlesJsonConsumerDisconnect, through the service. Each line
+        // is one event of the fake processor, and the labels are long enough
+        // for the JSON of the second run to go over 100 KiB. Both runs fail.
+        for event_count in [1usize, 2000] {
+            let queue = TaskQueue::default();
+            let service = TraceJsonExporterService::new(FakeFactory, queue.clone());
+            let (proto_producer, proto_consumer) = data_pipe(1 << 20);
+            let (json_producer, json_consumer) = data_pipe(1 << 16);
+            drop(json_consumer);
+            let label = "D".repeat(100);
+            for _ in 0..event_count {
+                let line = format!("{label}:1\n").into_bytes();
+                assert_eq!(Ok(line.len()), proto_producer.write(&line));
+            }
+            drop(proto_producer);
+            let result: Rc<RefCell<Option<bool>>> = Rc::new(RefCell::new(None));
+            let sink = result.clone();
+            TraceJsonExporter::export_json(
+                &service,
+                String::new(),
+                proto_consumer,
+                json_producer,
+                Box::new(move |success| *sink.borrow_mut() = Some(success)),
+            );
+            queue.run_until_idle();
+            assert_eq!(Some(false), *result.borrow());
+        }
+    }
+
+    #[test]
     fn closed_json_consumer_fails_large_export() {
         let label = "y".repeat(4000);
         let chunks: Vec<Vec<u8>> = (0..40)
@@ -445,5 +488,31 @@ mod tests {
             &proto_consumer,
             json_producer
         ));
+    }
+
+    #[test]
+    fn callback_is_posted_and_runs_after_export_json_returns() {
+        let queue = TaskQueue::default();
+        let service = TraceJsonExporterService::new(FakeFactory, queue.clone());
+        let (proto_producer, proto_consumer) = data_pipe(1 << 16);
+        assert_eq!(Ok(4), proto_producer.write(b"a:1\n"));
+        drop(proto_producer);
+        let (json_producer, json_consumer) = data_pipe(1 << 16);
+        let result: Rc<RefCell<Option<bool>>> = Rc::new(RefCell::new(None));
+        let sink = result.clone();
+        TraceJsonExporter::export_json(
+            &service,
+            String::new(),
+            proto_consumer,
+            json_producer,
+            Box::new(move |success| *sink.borrow_mut() = Some(success)),
+        );
+        // The export has run, but the callback is only posted.
+        assert_eq!(None, *result.borrow());
+        assert_eq!(1, queue.pending_count());
+        queue.run_until_idle();
+        assert_eq!(Some(true), *result.borrow());
+        let bytes = json_consumer.read(usize::MAX).unwrap_or_default();
+        assert!(!bytes.is_empty());
     }
 }

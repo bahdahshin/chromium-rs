@@ -176,11 +176,11 @@ gpu/command_buffer/service/gpu_command_buffer_service_export.h	16	(file)	macro G
 gpu/command_buffer/service/gpu_fence_manager.h	50	(file)	GpuFenceManager and GpuFenceEntry structs
 gpu/command_buffer/service/gpu_fence_manager.cc	90	(file)	functions below
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::~GpuFenceManager	builtin Drop (checks that Destroy was called)
-gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::CreateGpuFence	missing the null return of ui-gl-s3 (GLFence creation returns a box there, so the C++ false branch cannot be written)
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::CreateGpuFence	GpuFenceManager::create_gpu_fence and create_gpu_fence_with (the null GL fence gives false)
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::CreateGpuFenceFromHandle	GpuFenceManager::create_gpu_fence_from_handle
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::IsValidGpuFence	GpuFenceManager::is_valid_gpu_fence
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::GetGpuFence	GpuFenceManager::get_gpu_fence
-gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::GpuFenceServerWait	missing the null return of ui-gl-s3 (GLFence creation returns a box there, so the C++ false branch cannot be written)
+gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::GpuFenceServerWait	GpuFenceManager::gpu_fence_server_wait and gpu_fence_server_wait_with (the null GL fence gives false)
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::RemoveGpuFence	GpuFenceManager::remove_gpu_fence
 gpu/command_buffer/service/gpu_fence_manager.cc	90	GpuFenceManager::Destroy	GpuFenceManager::destroy
 gpu/command_buffer/service/gpu_switches.h	34	(file)	switch names as &str constants

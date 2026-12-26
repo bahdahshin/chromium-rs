@@ -95,27 +95,34 @@ impl Clone for Md5 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::tests::{hex, FakeObsolete};
+    use crate::tests::{hex, panics, FakeObsolete};
 
     #[test]
     fn known_answer() {
         let input = "The quick brown fox jumps over the lazy dog";
         let expected = hex("9e107d9d372bb6826bd81d3542a419d6");
-        let fake = FakeObsolete::new(|t| {
-            t.md5.push((input.as_bytes().to_vec(), expected.clone()));
-        });
+        let fake = FakeObsolete::new();
         assert_eq!(Md5::hash(&fake, input.as_bytes()).to_vec(), expected);
     }
 
     #[test]
     fn hash_for_testing_matches_hash() {
-        let fake = FakeObsolete::new(|t| {
-            t.md5
-                .push((b"abc".to_vec(), hex("900150983cd24fb0d6963f7d28e17f72")));
-        });
+        let fake = FakeObsolete::new();
         assert_eq!(
             Md5::hash_for_testing(&fake, b"abc"),
             Md5::hash(&fake, b"abc")
         );
+        assert_eq!(
+            Md5::hash(&fake, b"abc").to_vec(),
+            hex("900150983cd24fb0d6963f7d28e17f72")
+        );
+    }
+
+    #[test]
+    fn finish_with_wrong_digest_size_panics() {
+        let fake = FakeObsolete::with_wrong_digest_size();
+        assert!(panics(|| {
+            let _ = Md5::hash(&fake, b"x");
+        }));
     }
 }

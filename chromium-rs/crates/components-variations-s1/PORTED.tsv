@@ -130,13 +130,13 @@ components/crash/core/common/crash_keys.cc	166	IsDefaultBoringSwitch	is_default_
 components/crash/core/common/crash_keys.cc	166	ResetCommandLineForTesting	reset_command_line_for_testing
 components/crash/core/common/crash_keys.cc	166	ScopedPrinterInfo::ScopedPrinterInfo	ScopedPrinterInfo::new
 components/crash/core/common/crash_keys.cc	166	ScopedPrinterInfo::~ScopedPrinterInfo	builtin Drop
-components/crash/core/common/objc_zombie.h	22	(file)	other-system Apple
+components/crash/core/common/objc_zombie.h	22	(file)	missing ZombieEnable and ZombieDisable are declared outside any Apple condition; their definitions are in objc_zombie.mm, which is not in the source tree
 components/crash/core/common/shared_memory_user_stream_writer.h	27	(file)	shared_memory_user_stream_writer
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	(file)	shared_memory_user_stream_writer
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	GetSlotSize	slot_size
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	GetSlotHeaderOffset	slot_header_offset
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	CalculateUserStreamBufferSize	buffer_size
-components/crash/core/common/shared_memory_user_stream_writer.cc	107	GetSlotHeader	slot_header_range
+components/crash/core/common/shared_memory_user_stream_writer.cc	107	GetSlotHeader	slot_header_word_offsets
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	SharedMemoryUserStreamWriter::SharedMemoryUserStreamWriter	SharedMemoryUserStreamWriter::new
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	SharedMemoryUserStreamWriter::WriteData	SharedMemoryUserStreamWriter::write_data
 components/crash/core/common/shared_memory_user_stream_writer.cc	107	SharedMemoryUserStreamWriter::DuplicateRegion	SharedMemoryUserStreamWriter::duplicate_region

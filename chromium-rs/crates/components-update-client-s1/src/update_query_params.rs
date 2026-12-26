@@ -21,8 +21,9 @@ pub enum ProdId {
 }
 
 /// `kOs`. Windows, Apple, Android, Fuchsia and OpenBSD branches are included.
-/// ChromeOS and Linux are both `linux` here. Other systems give `unknown`,
-/// where C++ stops the build.
+/// The `chromeos` feature gives `cros` for ChromeOS, as in C++. Without it,
+/// ChromeOS builds report `linux`. Other systems give `unknown`, where C++
+/// stops the build.
 const OS: &str = if cfg!(target_os = "macos") {
     "mac"
 } else if cfg!(windows) {
@@ -33,14 +34,18 @@ const OS: &str = if cfg!(target_os = "macos") {
     "fuchsia"
 } else if cfg!(target_os = "openbsd") {
     "openbsd"
+} else if cfg!(feature = "chromeos") {
+    "cros"
 } else if cfg!(target_os = "linux") {
     "linux"
 } else {
     "unknown"
 };
 
-/// `kArch`. Architectures other than these give `unknown`, where C++ stops the
-/// build.
+/// `kArch`. The little-endian MIPS names are used only for little-endian
+/// targets, as the C++ `ARCH_CPU_MIPSEL` and `ARCH_CPU_MIPS64EL` macros are.
+/// Architectures other than these, including LoongArch32, give `unknown`,
+/// where C++ stops the build.
 const ARCH: &str = if cfg!(target_arch = "x86_64") {
     "x64"
 } else if cfg!(target_arch = "x86") {
@@ -49,8 +54,12 @@ const ARCH: &str = if cfg!(target_arch = "x86_64") {
     "arm"
 } else if cfg!(target_arch = "aarch64") {
     "arm64"
-} else if cfg!(target_arch = "mips64") {
+} else if cfg!(all(target_arch = "mips64", target_endian = "little")) {
     "mips64el"
+} else if cfg!(all(target_arch = "mips", target_endian = "little")) {
+    "mipsel"
+} else if cfg!(target_arch = "powerpc64") {
+    "ppc64"
 } else if cfg!(target_arch = "riscv64") {
     "riscv64"
 } else if cfg!(target_arch = "loongarch64") {
@@ -59,15 +68,35 @@ const ARCH: &str = if cfg!(target_arch = "x86_64") {
     "unknown"
 };
 
-// Names for a Chromium build, which is not Google Chrome branded.
+// Names for Google Chrome branding (`google-chrome-branding` feature) or for a
+// Chromium build.
+#[cfg(feature = "google-chrome-branding")]
+const CHROME: &str = "chrome";
+#[cfg(feature = "google-chrome-branding")]
+const CRX: &str = "chromecrx";
+#[cfg(feature = "google-chrome-branding")]
+const WEBVIEW: &str = "googleandroidwebview";
+#[cfg(feature = "google-chrome-branding")]
+const IOS_WEBVIEW: &str = "googleioswebview";
+#[cfg(not(feature = "google-chrome-branding"))]
 const CHROME: &str = "chromium";
+#[cfg(not(feature = "google-chrome-branding"))]
 const CRX: &str = "chromiumcrx";
+#[cfg(not(feature = "google-chrome-branding"))]
 const WEBVIEW: &str = "androidwebview";
+#[cfg(not(feature = "google-chrome-branding"))]
 const IOS_WEBVIEW: &str = "ioswebview";
 
 thread_local! {
     static DELEGATE: RefCell<Option<Rc<dyn UpdateQueryParamsDelegate>>> =
         const { RefCell::new(None) };
+}
+
+/// The part of `version_info` that `GetProdVersion` needs. `version_info` has
+/// no crate, so the caller supplies it.
+pub trait VersionInfo {
+    /// `version_info::GetVersionNumber()`.
+    fn get_version_number(&self) -> String;
 }
 
 /// `UpdateQueryParams`. The C++ class has only static members.
@@ -102,6 +131,13 @@ impl UpdateQueryParams {
     /// Returns the value for the `arch=` parameter.
     pub fn get_arch() -> &'static str {
         ARCH
+    }
+
+    /// `UpdateQueryParams::GetProdVersion`, with the version number taken from
+    /// `version_info` (`version_info::GetVersionNumber` in C++). The C++ function
+    /// reads a global, so the caller supplies it here.
+    pub fn get_prod_version(version_info: &dyn VersionInfo) -> String {
+        version_info.get_version_number()
     }
 
     /// Sets the delegate. `None` removes it.
@@ -155,14 +191,40 @@ mod tests {
         assert!(!params.contains("os_arch="));
     }
 
+    struct FakeVersionInfo(&'static str);
+
+    impl VersionInfo for FakeVersionInfo {
+        fn get_version_number(&self) -> String {
+            self.0.to_owned()
+        }
+    }
+
     #[test]
     fn get_params() {
+        // The C++ test starts by comparing version_info::GetVersionNumber()
+        // with GetProdVersion(). version_info has no crate, so that step is not
+        // ported; see lib.rs.
         test_params(ProdId::Crx, false);
         test_params(ProdId::Chrome, false);
         UpdateQueryParams::set_delegate(Some(Rc::new(TestDelegate)));
         test_params(ProdId::Crx, true);
         test_params(ProdId::Chrome, true);
         UpdateQueryParams::set_delegate(None);
+    }
+
+    #[test]
+    fn get_prod_version_forwards_version_info() {
+        // This only checks that the caller's version is passed on. It is not
+        // the C++ check against version_info::GetVersionNumber().
+        let version = FakeVersionInfo("1.2.3.4");
+        assert_eq!(UpdateQueryParams::get_prod_version(&version), "1.2.3.4");
+    }
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64", not(feature = "chromeos")))]
+    #[test]
+    fn os_and_arch_on_linux_x64() {
+        assert_eq!(UpdateQueryParams::get_os(), "linux");
+        assert_eq!(UpdateQueryParams::get_arch(), "x64");
     }
 
     #[test]

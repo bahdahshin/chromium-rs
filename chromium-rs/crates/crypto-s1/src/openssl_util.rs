@@ -50,6 +50,14 @@ pub fn clear_openssl_err_stack(primitives: &dyn Primitives) {
     primitives.clear_errors();
 }
 
+/// The callback that `ERR_print_errors_cb` calls for each entry of the error
+/// queue. It logs the entry at `DVLOG(1)` in C++, which is left out here, and
+/// returns 1 so that the queue is read to the end.
+#[must_use]
+pub fn openssl_error_callback(_text: &[u8]) -> i32 {
+    1
+}
+
 /// `crypto::OpenSSLErrStackTracer`: clears the error queue when it ends.
 pub struct OpenSSLErrStackTracer<'a> {
     primitives: &'a dyn Primitives,

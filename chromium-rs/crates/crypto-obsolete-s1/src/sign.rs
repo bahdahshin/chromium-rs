@@ -314,8 +314,8 @@ impl<'a, P: SignPrimitives> Verifier<'a, P> {
 mod tests {
     use super::*;
     use crate::tests::{
-        panics, FakeKey, FakeSignPrimitives, FAKE_EC, FAKE_ED25519, FAKE_MLDSA44, FAKE_MLDSA65,
-        FAKE_MLDSA87, FAKE_RSA,
+        panics, take_pss_calls, FakeKey, FakeSignPrimitives, FAKE_EC, FAKE_ED25519, FAKE_MLDSA44,
+        FAKE_MLDSA65, FAKE_MLDSA87, FAKE_RSA,
     };
 
     const DATA: [u8; 32] = [
@@ -472,6 +472,43 @@ mod tests {
         let mut verifier = Verifier::new(&prims, SignatureKind::EcdsaSha256, FAKE_EC, &bad_sig);
         verifier.update(&data);
         assert!(!verifier.finish());
+    }
+
+    #[test]
+    fn rsa_pss_kinds_set_pss_parameters_with_their_digest() {
+        // The padding, MGF1 digest and salt length are set only for the RSA-PSS
+        // kinds, and the MGF1 digest is the named hash, as ConfigurePkeyCtx does.
+        let prims = FakeSignPrimitives;
+        take_pss_calls();
+
+        sign(&prims, SignatureKind::RsaPssSha384, &FAKE_RSA, &DATA);
+        assert_eq!(take_pss_calls(), vec![HashKind::Sha384]);
+
+        assert!(!verify(
+            &prims,
+            SignatureKind::RsaPssSha512,
+            &FAKE_RSA,
+            &DATA,
+            &[]
+        ));
+        assert_eq!(take_pss_calls(), vec![HashKind::Sha512]);
+
+        let signer = Signer::new(&prims, SignatureKind::RsaPssSha256, FAKE_RSA);
+        assert_eq!(take_pss_calls(), vec![HashKind::Sha256]);
+        drop(signer);
+
+        let _ = Verifier::new(&prims, SignatureKind::RsaPssSha256, FAKE_RSA, &[]);
+        assert_eq!(take_pss_calls(), vec![HashKind::Sha256]);
+
+        sign(&prims, SignatureKind::RsaPkcs1Sha256, &FAKE_RSA, &DATA);
+        assert!(!verify(
+            &prims,
+            SignatureKind::RsaPkcs1Sha256,
+            &FAKE_RSA,
+            &DATA,
+            &[]
+        ));
+        assert!(take_pss_calls().is_empty());
     }
 
     #[test]
