@@ -132,12 +132,16 @@ fn is_ip_literal_host(host: &str) -> bool {
     .is_some()
 }
 
-/// True if the IPv4 address is in 169.254.0.0/16, or the IPv6 address is in
-/// fe80::/10. This is `IPAddress::IsLinkLocal`.
+/// True if the IPv4 address is in 169.254.0.0/16, the IPv4-mapped IPv6 address
+/// is in ::ffff:169.254.0.0/112, or the IPv6 address is in fe80::/10. This is
+/// `IPAddress::IsLinkLocal`.
 fn is_link_local(ip: &IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => v4.octets()[0] == 169 && v4.octets()[1] == 254,
-        IpAddr::V6(v6) => v6.segments()[0] & 0xffc0 == 0xfe80,
+        IpAddr::V6(v6) => match v6.to_ipv4_mapped() {
+            Some(mapped) => mapped.octets()[0] == 169 && mapped.octets()[1] == 254,
+            None => v6.segments()[0] & 0xffc0 == 0xfe80,
+        },
     }
 }
 

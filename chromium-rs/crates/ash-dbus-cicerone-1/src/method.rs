@@ -14,7 +14,8 @@ pub const DEFAULT_TIMEOUT: TimeDelta = TimeDelta::from_minutes(1);
 pub const LONG_OPERATION_TIMEOUT: TimeDelta = TimeDelta::from_minutes(3);
 
 /// One method that the client calls on Cicerone. The D-Bus method name and the
-/// request and response protobufs belong to the transport adapter, not here.
+/// request and response protobufs come from the caller, through
+/// [`crate::spec::CiceroneSpec`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Method {
     LaunchContainerApplication,
@@ -80,6 +81,12 @@ impl Method {
             _ => DEFAULT_TIMEOUT,
         }
     }
+
+    /// The timeout of [`Method::timeout`] in milliseconds, as D-Bus takes it.
+    /// Both timeouts are a few minutes, so they always fit in an `i32`.
+    pub fn timeout_ms(self) -> i32 {
+        i32::try_from(self.timeout().in_millis()).unwrap_or(i32::MAX)
+    }
 }
 
 #[cfg(test)]
@@ -113,9 +120,21 @@ mod tests {
     }
 
     #[test]
+    fn timeout_ms_matches_the_timeout() {
+        assert_eq!(Method::StartLxd.timeout_ms(), 60_000);
+        assert_eq!(Method::StopLxdContainer.timeout_ms(), 180_000);
+        for m in Method::ALL {
+            assert_eq!(i64::from(m.timeout_ms()), m.timeout().in_millis(), "{m:?}");
+        }
+    }
+
+    #[test]
     fn all_lists_each_method_once() {
         for (i, m) in Method::ALL.iter().enumerate() {
-            assert!(!Method::ALL[i + 1..].contains(m), "{m:?} listed twice");
+            assert!(
+                !Method::ALL.iter().skip(i + 1).any(|n| n == m),
+                "{m:?} listed twice"
+            );
         }
     }
 }

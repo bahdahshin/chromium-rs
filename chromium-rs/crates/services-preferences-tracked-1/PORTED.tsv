@@ -1,0 +1,116 @@
+# C++ file	lines	function	in Rust
+services/preferences/tracked/device_id.h	10	(file)	MachineIdStatus
+services/preferences/tracked/device_id_stub.cc	6	(file)	get_deterministic_machine_specific_id
+services/preferences/tracked/device_id_stub.cc	6	GetDeterministicMachineSpecificId	get_deterministic_machine_specific_id
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	(file)	DictionaryHashStoreContents
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::DictionaryHashStoreContents	DictionaryHashStoreContents::new
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::CopyContents	DictionaryHashStoreContents::copy_contents
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::IsCopyable	DictionaryHashStoreContents::is_copyable
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::MakeCopy	DictionaryHashStoreContents::make_copy
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetUMASuffix	DictionaryHashStoreContents::get_uma_suffix
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::Reset	DictionaryHashStoreContents::reset
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetAtomicPrefAuthenticator	DictionaryHashStoreContents::get_atomic_pref_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetSplitPrefAuthenticators	DictionaryHashStoreContents::get_split_pref_authenticators
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::SetAtomicPrefAuthenticator	DictionaryHashStoreContents::set_atomic_pref_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::SetSplitPrefAuthenticator	DictionaryHashStoreContents::set_split_pref_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::ImportAuthenticator	DictionaryHashStoreContents::import_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::RemoveAuthenticator	DictionaryHashStoreContents::remove_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::SupportsSuperAuthenticator	DictionaryHashStoreContents::supports_super_authenticator
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetSuperHmac	DictionaryHashStoreContents::get_super_hmac
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::SetSuperHmac	DictionaryHashStoreContents::set_super_hmac
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetSuperEncryptedHash	DictionaryHashStoreContents::get_super_encrypted_hash
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::SetSuperEncryptedHash	DictionaryHashStoreContents::set_super_encrypted_hash
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetContents	DictionaryHashStoreContents::get_contents
+services/preferences/tracked/dictionary_hash_store_contents.cc	142	DictionaryHashStoreContents::GetMutableContents	DictionaryHashStoreContents::get_mutable_contents
+services/preferences/tracked/dictionary_hash_store_contents.h	42	(file)	DictionaryHashStoreContents
+services/preferences/tracked/features.cc	14	(file)	ENCRYPTED_PREF_HASHING
+services/preferences/tracked/features.h	14	(file)	ENCRYPTED_PREF_HASHING
+services/preferences/tracked/hash_store_contents.h	36	(file)	HashStoreContents
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::~HashStoreContents	builtin Drop
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::IsCopyable	HashStoreContents::is_copyable
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::MakeCopy	HashStoreContents::make_copy
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetUMASuffix	HashStoreContents::get_uma_suffix
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::Reset	HashStoreContents::reset
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetAtomicPrefAuthenticator	HashStoreContents::get_atomic_pref_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetSplitPrefAuthenticators	HashStoreContents::get_split_pref_authenticators
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::SetAtomicPrefAuthenticator	HashStoreContents::set_atomic_pref_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::SetSplitPrefAuthenticator	HashStoreContents::set_split_pref_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::ImportAuthenticator	HashStoreContents::import_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::RemoveAuthenticator	HashStoreContents::remove_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::SupportsSuperAuthenticator	HashStoreContents::supports_super_authenticator
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetContents	HashStoreContents::get_contents
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetSuperHmac	HashStoreContents::get_super_hmac
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::SetSuperHmac	HashStoreContents::set_super_hmac
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::GetSuperEncryptedHash	HashStoreContents::get_super_encrypted_hash
+services/preferences/tracked/hash_store_contents.h	36	HashStoreContents::SetSuperEncryptedHash	HashStoreContents::set_super_encrypted_hash
+services/preferences/tracked/interceptable_pref_filter.cc	28	(file)	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.cc	28	InterceptablePrefFilter::InterceptablePrefFilter	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.cc	28	InterceptablePrefFilter::FilterOnLoad	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.cc	28	InterceptablePrefFilter::InterceptNextFilterOnLoad	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.cc	28	InterceptablePrefFilter::OnStoreDeletionFromDisk	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.h	37	(file)	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.h	37	InterceptablePrefFilter::OnEncryptorReceived	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.h	37	InterceptablePrefFilter::SetMigratedPaths	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.h	37	InterceptablePrefFilter::FinalizeFilterOnLoad	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/interceptable_pref_filter.h	37	InterceptablePrefFilter::AsWeakPtr	missing FinalizeFilterOnLoad and the filter-on-load interceptor need a weak owner of the filter, which PrefFilter with &mut self cannot provide
+services/preferences/tracked/pref_hash_calculator.cc	224	(file)	remove_empty_value_dict_entries
+services/preferences/tracked/pref_hash_calculator.cc	224	RemoveEmptyValueDictEntries	remove_empty_value_dict_entries
+services/preferences/tracked/pref_hash_calculator.cc	224	RemoveEmptyValueListEntries	remove_empty_value_list_entries
+services/preferences/tracked/pref_hash_calculator.cc	224	ValueAsString	value_as_string_dict
+services/preferences/tracked/pref_hash_calculator.cc	224	ValueAsString	value_as_string
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::PrefHashCalculator	PrefHashCalculator::new
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::~PrefHashCalculator	builtin Drop
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::CalculateHmac	PrefHashCalculator::calculate_hmac
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::CalculateHmac	PrefHashCalculator::calculate_hmac_dict
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::ValidateHmac	PrefHashCalculator::validate_hmac
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::IsKeyLoss	PrefHashCalculator::is_key_loss
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::ValidateHmac	PrefHashCalculator::validate_hmac_dict
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::ValidateHmac	PrefHashCalculator::validate_hmac_str
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::CalculateEncryptedHash	PrefHashCalculator::calculate_encrypted_hash
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::CalculateEncryptedHash	PrefHashCalculator::calculate_encrypted_hash_dict
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::ValidateEncryptedHash	PrefHashCalculator::validate_encrypted_hash
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::HmacSign	PrefHashCalculator::hmac_sign
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::HmacVerify	PrefHashCalculator::hmac_verify
+services/preferences/tracked/pref_hash_calculator.cc	224	PrefHashCalculator::Hash	PrefHashCalculator::hash
+services/preferences/tracked/pref_hash_calculator.h	58	(file)	ValidationResult
+services/preferences/tracked/pref_hash_filter.cc	529	(file)	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	GetDeprecatedPrefs	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	CleanupDeprecatedTrackedPreferences	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	GetValueTypeString	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::PrefHashFilter	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::~PrefHashFilter	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::SetPrefService	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::SetMigratedPaths	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::RegisterProfilePrefs	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::GetResetTime	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::ClearResetTime	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::SetResetTimeForTesting	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::Initialize	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::FilterUpdate	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::OnEncryptorReceived	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::FilterSerializeData	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::OnStoreDeletionFromDisk	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::FinalizeFilterOnLoad	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::DeferredEncryptorRevalidation	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::AsWeakPtr	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::CopyContentsForRevalidation	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::CloneResetList	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::UpdateTrackedPreferencesResetListInPrefStore	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::ClearFromExternalStore	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::FlushToExternalStore	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::GetOnWriteSynchronousCallbacks	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::SetOnDeferredRevalidationCompleteForTesting	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::MaybeRecordTrackedPreferenceResetCount	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::RecordPrefValueChanges	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.cc	529	PrefHashFilter::SetDeprecatedPrefsForTesting	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_filter.h	134	(file)	missing the filter needs PrefService, PrefRegistrySimple and UMA histograms, not ported yet
+services/preferences/tracked/pref_hash_store.cc	7	(file)	PrefHashStore
+services/preferences/tracked/pref_hash_store.cc	7	PrefHashStore::BeginTransaction	PrefHashStore::begin_transaction_without_encryptor
+services/preferences/tracked/pref_hash_store.h	38	(file)	PrefHashStore
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::~PrefHashStore	builtin Drop
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::BeginTransaction	PrefHashStore::begin_transaction
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::ComputeHmac	PrefHashStore::compute_hmac
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::ComputeSplitHmacs	PrefHashStore::compute_split_hmacs
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::ComputeEncryptedHash	PrefHashStore::compute_encrypted_hash
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::ComputeEncryptedHash	PrefHashStore::compute_encrypted_hash_dict
+services/preferences/tracked/pref_hash_store.h	38	PrefHashStore::ComputeSplitEncryptedHashes	PrefHashStore::compute_split_encrypted_hashes

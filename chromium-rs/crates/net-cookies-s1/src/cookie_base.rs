@@ -773,3 +773,156 @@ fn apply_same_site_cookie_warning_to_status(
     // warn about the cookie at all.
     status.maybe_clear_same_site_warning();
 }
+
+#[cfg(test)]
+mod tests {
+    use chromium_base::time::{Time, TimeDelta};
+    use net_cookies_s2::cookie_constants::{CookieAccessSemantics, CookieEffectiveSameSite};
+    use net_cookies_s2::cookie_constants::{CookieSameSite, CookieSourceScheme};
+    use url_s2::url_util::UrlFunctions;
+
+    use super::{CookieBase, CookieBaseOps};
+    use crate::cookie_util::CookieEnv;
+    use crate::test_support::Fixture;
+
+    /// `TestCookie` of `cookie_base_unittest.cc`: a `CookieBase` whose
+    /// lax-allow-unsafe threshold age can be set.
+    struct TestCookie {
+        base: CookieBase,
+        lax_unsafe_age: Option<TimeDelta>,
+    }
+
+    impl TestCookie {
+        /// The `Builder` defaults: name "name", domain "www.example.test", path
+        /// "/foo", created now, not secure, not HttpOnly, unspecified SameSite,
+        /// no partition key, unset source scheme and PORT_UNSPECIFIED.
+        fn new(
+            fixture: &Fixture,
+            lax_unsafe_age: Option<TimeDelta>,
+            same_site: CookieSameSite,
+        ) -> Self {
+            Self {
+                base: CookieBase::new(
+                    "name".to_owned(),
+                    "www.example.test".to_owned(),
+                    "/foo".to_owned(),
+                    fixture.now,
+                    false,
+                    false,
+                    same_site,
+                    None,
+                    CookieSourceScheme::Unset,
+                    -1,
+                ),
+                lax_unsafe_age,
+            }
+        }
+
+        fn effective_same_site(
+            &self,
+            env: &CookieEnv<'_, impl UrlFunctions>,
+            access_semantics: CookieAccessSemantics,
+        ) -> CookieEffectiveSameSite {
+            self.get_effective_same_site(env, access_semantics)
+        }
+
+        fn is_recently_created_for_testing(&self, env: &CookieEnv<'_, impl UrlFunctions>) -> bool {
+            self.base
+                .is_recently_created(env.now, self.lax_allow_unsafe_threshold_age(env))
+        }
+    }
+
+    impl CookieBaseOps for TestCookie {
+        fn cookie_base(&self) -> &CookieBase {
+            &self.base
+        }
+
+        // The override of the C++ test class: the base class returns MIN.
+        fn lax_allow_unsafe_threshold_age<D: UrlFunctions>(
+            &self,
+            _env: &CookieEnv<'_, D>,
+        ) -> TimeDelta {
+            self.lax_unsafe_age.unwrap_or(TimeDelta::MIN)
+        }
+    }
+
+    // Ported from cookie_base_unittest.cc: GetLaxAllowUnsafeThresholdAge.
+    #[test]
+    fn get_lax_allow_unsafe_threshold_age() {
+        let fixture = Fixture::new(Time::from_time_t(1_700_000_000));
+        let env = fixture.env();
+        // With no override, this is the base class's value.
+        let cookie = TestCookie::new(&fixture, None, CookieSameSite::Unspecified);
+        assert_eq!(cookie.lax_allow_unsafe_threshold_age(&env), TimeDelta::MIN);
+    }
+
+    // Ported from cookie_base_unittest.cc: GetEffectiveSameSite.
+    #[test]
+    fn get_effective_same_site() {
+        use CookieAccessSemantics::{Legacy, Nonlegacy};
+        use CookieEffectiveSameSite::{LaxMode, NoRestriction, StrictMode};
+        // Cases whose behavior does not depend on the cookie's age.
+        let cases = [
+            (CookieSameSite::Unspecified, Legacy, NoRestriction),
+            (CookieSameSite::NoRestriction, Nonlegacy, NoRestriction),
+            (CookieSameSite::NoRestriction, Legacy, NoRestriction),
+            (CookieSameSite::LaxMode, Nonlegacy, LaxMode),
+            (CookieSameSite::LaxMode, Legacy, LaxMode),
+            (CookieSameSite::StrictMode, Nonlegacy, StrictMode),
+            (CookieSameSite::StrictMode, Legacy, StrictMode),
+        ];
+        for (same_site, access_semantics, expected) in cases {
+            let mut fixture = Fixture::new(Time::from_time_t(1_700_000_000));
+            let cookie = TestCookie::new(&fixture, Some(TimeDelta::from_secs(60)), same_site);
+            {
+                let env = fixture.env();
+                assert_eq!(
+                    cookie.lax_allow_unsafe_threshold_age(&env),
+                    TimeDelta::from_secs(60)
+                );
+                assert!(cookie.is_recently_created_for_testing(&env));
+                assert_eq!(cookie.effective_same_site(&env, access_semantics), expected);
+            }
+            // Fast forward time so the cookie is now older than the threshold.
+            fixture.now = fixture.now + TimeDelta::from_secs(300);
+            let env = fixture.env();
+            assert_eq!(
+                cookie.lax_allow_unsafe_threshold_age(&env),
+                TimeDelta::from_secs(60)
+            );
+            assert!(!cookie.is_recently_created_for_testing(&env));
+            assert_eq!(cookie.effective_same_site(&env, access_semantics), expected);
+        }
+    }
+
+    // Ported from cookie_base_unittest.cc: GetEffectiveSameSiteAgeThreshold.
+    #[test]
+    fn get_effective_same_site_age_threshold() {
+        let mut fixture = Fixture::new(Time::from_time_t(1_700_000_000));
+        let cookie = TestCookie::new(
+            &fixture,
+            Some(TimeDelta::from_secs(60)),
+            CookieSameSite::Unspecified,
+        );
+        {
+            let env = fixture.env();
+            assert_eq!(
+                cookie.lax_allow_unsafe_threshold_age(&env),
+                TimeDelta::from_secs(60)
+            );
+            assert!(cookie.is_recently_created_for_testing(&env));
+            assert_eq!(
+                cookie.effective_same_site(&env, CookieAccessSemantics::Nonlegacy),
+                CookieEffectiveSameSite::LaxModeAllowUnsafe
+            );
+        }
+        // Fast forward time so the cookie is now older than the threshold.
+        fixture.now = fixture.now + TimeDelta::from_secs(300);
+        let env = fixture.env();
+        assert!(!cookie.is_recently_created_for_testing(&env));
+        assert_eq!(
+            cookie.effective_same_site(&env, CookieAccessSemantics::Nonlegacy),
+            CookieEffectiveSameSite::LaxMode
+        );
+    }
+}

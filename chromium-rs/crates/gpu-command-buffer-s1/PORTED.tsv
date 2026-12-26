@@ -1,0 +1,195 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/common/buffer.h	108	(file)	module buffer
+gpu/command_buffer/common/buffer.h	108	BufferBacking::GetMemory	BufferBacking::get_memory
+gpu/command_buffer/common/buffer.h	108	BufferBacking::GetMemory	BufferBacking::get_memory
+gpu/command_buffer/common/buffer.h	108	BufferBacking::as_byte_span	BufferBacking::as_byte_span
+gpu/command_buffer/common/buffer.h	108	BufferBacking::as_byte_span	BufferBacking::as_byte_span
+gpu/command_buffer/common/buffer.h	108	BufferBacking::GetSize	BufferBacking::get_size
+gpu/command_buffer/common/buffer.h	108	Buffer::backing	Buffer::backing
+gpu/command_buffer/common/buffer.h	108	Buffer::memory	Buffer::memory
+gpu/command_buffer/common/buffer.h	108	Buffer::memory	Buffer::memory
+gpu/command_buffer/common/buffer.h	108	Buffer::as_byte_span	Buffer::as_byte_span
+gpu/command_buffer/common/buffer.h	108	Buffer::as_byte_span	Buffer::as_byte_span
+gpu/command_buffer/common/buffer.h	108	Buffer::size	Buffer::size
+gpu/command_buffer/common/buffer.h	108	MakeBackingFromSharedMemory	make_backing_from_shared_memory
+gpu/command_buffer/common/buffer.h	108	MakeBufferFromSharedMemory	make_buffer_from_shared_memory
+gpu/command_buffer/common/buffer.h	108	MakeMemoryBuffer	make_memory_buffer
+gpu/command_buffer/common/buffer.cc	108	(file)	module buffer
+gpu/command_buffer/common/buffer.cc	108	BufferBacking::shared_memory_region	BufferBacking::shared_memory_region
+gpu/command_buffer/common/buffer.cc	108	BufferBacking::GetGUID	BufferBacking::get_guid
+gpu/command_buffer/common/buffer.cc	108	MemoryBufferBacking::MemoryBufferBacking	MemoryBufferBacking::new
+gpu/command_buffer/common/buffer.cc	108	MemoryBufferBacking::GetMemory	MemoryBufferBacking::get_memory
+gpu/command_buffer/common/buffer.cc	108	MemoryBufferBacking::as_byte_span	BufferBacking::as_byte_span
+gpu/command_buffer/common/buffer.cc	108	MemoryBufferBacking::GetSize	MemoryBufferBacking::get_size
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::SharedMemoryBufferBacking	SharedMemoryBufferBacking::new
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::shared_memory_region	SharedMemoryBufferBacking::shared_memory_region
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::GetGUID	SharedMemoryBufferBacking::get_guid
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::GetMemory	SharedMemoryBufferBacking::get_memory
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::as_byte_span	BufferBacking::as_byte_span
+gpu/command_buffer/common/buffer.cc	108	SharedMemoryBufferBacking::GetSize	SharedMemoryBufferBacking::get_size
+gpu/command_buffer/common/buffer.cc	108	Buffer::Buffer	Buffer::new
+gpu/command_buffer/common/buffer.cc	108	Buffer::GetSpanData	Buffer::get_span_data
+gpu/command_buffer/common/buffer.cc	108	Buffer::GetDataAddress	Buffer::get_data_address
+gpu/command_buffer/common/buffer.cc	108	Buffer::GetDataAddressAndSize	Buffer::get_data_address_and_size
+gpu/command_buffer/common/buffer.cc	108	Buffer::GetRemainingSize	Buffer::get_remaining_size
+gpu/command_buffer/common/buffer.cc	108	GetNextBufferId	get_next_buffer_id
+gpu/command_buffer/common/buffer.cc	108	GetBufferGUIDForTracing	get_buffer_guid_for_tracing
+gpu/command_buffer/common/constants.h	57	(file)	module constants
+gpu/command_buffer/common/constants.h	57	IsError	is_error
+gpu/command_buffer/common/command_buffer.h	60	(file)	module command_buffer
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::State::State	builtin Default for State
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::InRange	in_range
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::GetLastState	CommandBuffer::get_last_state
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::Flush	CommandBuffer::flush
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::OrderingBarrier	CommandBuffer::ordering_barrier
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::WaitForTokenInRange	CommandBuffer::wait_for_token_in_range
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::WaitForGetOffsetInRange	CommandBuffer::wait_for_get_offset_in_range
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::SetGetBuffer	CommandBuffer::set_get_buffer
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::CreateTransferBuffer	CommandBuffer::create_transfer_buffer
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::DestroyTransferBuffer	CommandBuffer::destroy_transfer_buffer
+gpu/command_buffer/common/command_buffer.h	60	CommandBuffer::ForceLostContext	CommandBuffer::force_lost_context
+gpu/command_buffer/common/discardable_handle.h	75	(file)	module discardable_handle
+gpu/command_buffer/common/discardable_handle.h	75	SerializableSkiaHandle::SerializableSkiaHandle	SerializableSkiaHandle::new
+gpu/command_buffer/common/discardable_handle.h	75	DiscardableHandleBase::shm_id	DiscardableHandleBase::shm_id
+gpu/command_buffer/common/discardable_handle.h	75	DiscardableHandleBase::byte_offset	DiscardableHandleBase::byte_offset
+gpu/command_buffer/common/discardable_handle.h	75	ClientDiscardableHandle::IsValid	ClientDiscardableHandle::is_valid
+gpu/command_buffer/common/discardable_handle.cc	107	(file)	module discardable_handle
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::DiscardableHandleBase	DiscardableHandleBase::new
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::ValidateParameters	DiscardableHandleBase::validate_parameters
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::IsLockedForTesting	DiscardableHandleBase::is_locked_for_testing
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::IsDeletedForTesting	DiscardableHandleBase::is_deleted_for_testing
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::BufferForTesting	DiscardableHandleBase::buffer_for_testing
+gpu/command_buffer/common/discardable_handle.cc	107	DiscardableHandleBase::AsAtomic	DiscardableHandleBase::as_atomic
+gpu/command_buffer/common/discardable_handle.cc	107	ClientDiscardableHandle::ClientDiscardableHandle	ClientDiscardableHandle::new
+gpu/command_buffer/common/discardable_handle.cc	107	ClientDiscardableHandle::ClientDiscardableHandle	ClientDiscardableHandle::new
+gpu/command_buffer/common/discardable_handle.cc	107	ClientDiscardableHandle::Lock	ClientDiscardableHandle::lock
+gpu/command_buffer/common/discardable_handle.cc	107	ClientDiscardableHandle::CanBeReUsed	ClientDiscardableHandle::can_be_re_used
+gpu/command_buffer/common/discardable_handle.cc	107	ServiceDiscardableHandle::ServiceDiscardableHandle	ServiceDiscardableHandle::new
+gpu/command_buffer/common/discardable_handle.cc	107	ServiceDiscardableHandle::ServiceDiscardableHandle	ServiceDiscardableHandle::new
+gpu/command_buffer/common/discardable_handle.cc	107	ServiceDiscardableHandle::Unlock	ServiceDiscardableHandle::unlock
+gpu/command_buffer/common/discardable_handle.cc	107	ServiceDiscardableHandle::Delete	ServiceDiscardableHandle::delete
+gpu/command_buffer/common/discardable_handle.cc	107	ServiceDiscardableHandle::ForceDelete	ServiceDiscardableHandle::force_delete
+gpu/command_buffer/client/client_discardable_manager.h	53	(file)	module client_discardable_manager
+gpu/command_buffer/client/client_discardable_manager.h	53	ClientDiscardableManager::CheckPendingForTesting	ClientDiscardableManager::check_pending_for_testing
+gpu/command_buffer/client/client_discardable_manager.h	53	ClientDiscardableManager::SetElementCountForTesting	ClientDiscardableManager::set_element_count_for_testing
+gpu/command_buffer/client/client_discardable_manager.cc	214	(file)	module client_discardable_manager
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::CompareFreeRanges::operator()	builtin Ord on the start offset, as BTreeMap order
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::FreeOffsetSet	FreeOffsetSet::new
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::HasFreeOffset	FreeOffsetSet::has_free_offset
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::HasUsedOffset	FreeOffsetSet::has_used_offset
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::TakeFreeOffset	FreeOffsetSet::take_free_offset
+gpu/command_buffer/client/client_discardable_manager.cc	214	FreeOffsetSet::ReturnFreeOffset	FreeOffsetSet::return_free_offset
+gpu/command_buffer/client/client_discardable_manager.cc	214	AllocationSize	allocation_size
+gpu/command_buffer/client/client_discardable_manager.cc	214	GetNextHandleId	get_next_handle_id
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::Allocation::Allocation	Allocation::new
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::ClientDiscardableManager	ClientDiscardableManager::new
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::CreateHandle	ClientDiscardableManager::create_handle
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::LockHandle	ClientDiscardableManager::lock_handle
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::FreeHandle	ClientDiscardableManager::free_handle
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::HandleIsValid	ClientDiscardableManager::handle_is_valid
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::GetHandle	ClientDiscardableManager::get_handle
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::HandleIsDeleted	ClientDiscardableManager::handle_is_deleted
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::FindAllocation	ClientDiscardableManager::find_allocation
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::FindExistingAllocation	ClientDiscardableManager::find_existing_allocation
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::ReturnAllocation	ClientDiscardableManager::return_allocation
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::CheckPending	ClientDiscardableManager::check_pending
+gpu/command_buffer/client/client_discardable_manager.cc	214	ClientDiscardableManager::CheckDeleted	ClientDiscardableManager::check_deleted
+gpu/command_buffer/client/client_font_manager.h	42	(file)	module client_font_manager
+gpu/command_buffer/client/client_font_manager.h	42	ClientFontManager::Client::~Client	builtin Drop for the Client trait
+gpu/command_buffer/client/client_font_manager.h	42	ClientFontManager::Client::MapFontBuffer	Client::map_font_buffer
+gpu/command_buffer/client/client_font_manager.h	42	ClientFontManager::strike_server	ClientFontManager::strike_server
+gpu/command_buffer/client/client_font_manager.cc	132	(file)	module client_font_manager
+gpu/command_buffer/client/client_font_manager.cc	132	Serializer::Serializer	Serializer::new
+gpu/command_buffer/client/client_font_manager.cc	132	Serializer::Write	Serializer::write_u32
+gpu/command_buffer/client/client_font_manager.cc	132	Serializer::WriteData	Serializer::write_data
+gpu/command_buffer/client/client_font_manager.cc	132	Serializer::AlignMemory	Serializer::align_memory
+gpu/command_buffer/client/client_font_manager.cc	132	ClientFontManager::ClientFontManager	ClientFontManager::new
+gpu/command_buffer/client/client_font_manager.cc	132	ClientFontManager::createHandle	ClientFontManager::create_handle
+gpu/command_buffer/client/client_font_manager.cc	132	ClientFontManager::lockHandle	ClientFontManager::lock_handle
+gpu/command_buffer/client/client_font_manager.cc	132	ClientFontManager::isHandleDeleted	ClientFontManager::is_handle_deleted
+gpu/command_buffer/client/client_font_manager.cc	132	ClientFontManager::Serialize	ClientFontManager::serialize
+gpu/command_buffer/common/cmd_buffer_common.h	444	(file)	module cmd_buffer_common
+gpu/command_buffer/common/cmd_buffer_common.h	444	ComputeNumEntries	compute_num_entries
+gpu/command_buffer/common/cmd_buffer_common.h	444	RoundSizeToMultipleOfEntries	round_size_to_multiple_of_entries
+gpu/command_buffer/common/cmd_buffer_common.h	444	CommandHeader::Init	CommandHeader::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	CommandHeader::SetCmd	CommandHeader::set_cmd
+gpu/command_buffer/common/cmd_buffer_common.h	444	CommandHeader::SetCmdBySize	CommandHeader::set_cmd_by_size
+gpu/command_buffer/common/cmd_buffer_common.h	444	CommandHeader::SetCmdByTotalSize	CommandHeader::set_cmd_by_total_size
+gpu/command_buffer/common/cmd_buffer_common.h	444	CommandHeader::FromVolatile	CommandHeader::from_volatile
+gpu/command_buffer/common/cmd_buffer_common.h	444	ImmediateDataAddress	immediate_data_address
+gpu/command_buffer/common/cmd_buffer_common.h	444	NextCmdAddress	next_cmd_address
+gpu/command_buffer/common/cmd_buffer_common.h	444	NextImmediateCmdAddress	next_immediate_cmd_address
+gpu/command_buffer/common/cmd_buffer_common.h	444	NextImmediateCmdAddressTotalSize	next_immediate_cmd_address_total_size
+gpu/command_buffer/common/cmd_buffer_common.h	444	Noop::SetHeader	Noop::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	Noop::Init	Noop::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	Noop::Set	Noop::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetToken::SetHeader	SetToken::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetToken::Init	SetToken::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetToken::Set	SetToken::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketSize::SetHeader	SetBucketSize::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketSize::Init	SetBucketSize::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketSize::Set	SetBucketSize::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketData::SetHeader	SetBucketData::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketData::Init	SetBucketData::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketData::Set	SetBucketData::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketDataImmediate::SetHeader	SetBucketDataImmediate::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketDataImmediate::Init	SetBucketDataImmediate::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	SetBucketDataImmediate::Set	SetBucketDataImmediate::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketStart::SetHeader	GetBucketStart::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketStart::Init	GetBucketStart::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketStart::Set	GetBucketStart::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketData::SetHeader	GetBucketData::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketData::Init	GetBucketData::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	GetBucketData::Set	GetBucketData::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	InsertFenceSync::SetHeader	InsertFenceSync::set_header
+gpu/command_buffer/common/cmd_buffer_common.h	444	InsertFenceSync::Init	InsertFenceSync::init
+gpu/command_buffer/common/cmd_buffer_common.h	444	InsertFenceSync::Set	InsertFenceSync::set
+gpu/command_buffer/common/cmd_buffer_common.h	444	InsertFenceSync::release_count	InsertFenceSync::release_count
+gpu/command_buffer/common/cmd_buffer_common.cc	19	(file)	module cmd_buffer_common
+gpu/command_buffer/common/cmd_buffer_common.cc	19	GetCommandName	get_command_name
+gpu/command_buffer/common/context_result.h	16	(file)	module context_result
+gpu/command_buffer/common/context_result.cc	7	(file)	module context_result
+gpu/command_buffer/common/context_result.cc	7	IsFatalOrSurfaceFailure	is_fatal_or_surface_failure
+gpu/command_buffer/client/context_support.h	42	(file)	module context_support
+gpu/command_buffer/client/context_support.h	42	ContextSupport::FlushPendingWork	ContextSupport::flush_pending_work
+gpu/command_buffer/client/context_support.h	42	ContextSupport::SignalSyncToken	ContextSupport::signal_sync_token
+gpu/command_buffer/client/context_support.h	42	ContextSupport::IsSyncTokenSignaled	ContextSupport::is_sync_token_signaled
+gpu/command_buffer/client/context_support.h	42	ContextSupport::GetSyncPointClientId	ContextSupport::get_sync_point_client_id
+gpu/command_buffer/client/context_support.h	42	ContextSupport::SignalQuery	ContextSupport::signal_query
+gpu/command_buffer/client/context_support.h	42	ContextSupport::GetGpuFence	ContextSupport::get_gpu_fence
+gpu/command_buffer/client/context_support.h	42	ContextSupport::SetAggressivelyFreeResources	ContextSupport::set_aggressively_free_resources
+gpu/command_buffer/client/context_support.h	42	ContextSupport::SetErrorMessageCallback	ContextSupport::set_error_message_callback
+gpu/command_buffer/client/context_support.h	42	ContextSupport::MapTransferCacheEntry	ContextSupport::map_transfer_cache_entry
+gpu/command_buffer/client/context_support.h	42	ContextSupport::UnmapAndCreateTransferCacheEntry	ContextSupport::unmap_and_create_transfer_cache_entry
+gpu/command_buffer/client/context_support.h	42	ContextSupport::ThreadsafeLockTransferCacheEntry	ContextSupport::threadsafe_lock_transfer_cache_entry
+gpu/command_buffer/client/context_support.h	42	ContextSupport::UnlockTransferCacheEntries	ContextSupport::unlock_transfer_cache_entries
+gpu/command_buffer/client/context_support.h	42	ContextSupport::DeleteTransferCacheEntry	ContextSupport::delete_transfer_cache_entry
+gpu/command_buffer/client/context_support.h	42	ContextSupport::GetTransferBufferFreeSize	ContextSupport::get_transfer_buffer_free_size
+gpu/command_buffer/client/shared_memory_limits.h	69	(file)	module shared_memory_limits
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::SharedMemoryLimits	SharedMemoryLimits::new
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::ForMailboxContext	SharedMemoryLimits::for_mailbox_context
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::ForGPURasterContext	SharedMemoryLimits::for_gpu_raster_context
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::ForWebGPUContext	SharedMemoryLimits::for_webgpu_context
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::ForDisplayCompositor	other-system Android
+gpu/command_buffer/client/shared_memory_limits.h	69	SharedMemoryLimits::ForDisplayCompositor	SharedMemoryLimits::for_display_compositor
+gpu/command_buffer/common/dawn_memory_transfer_handle.h	17	(file)	module dawn_memory_transfer_handle
+gpu/command_buffer/client/dawn_wire_client.h	15	(file)	module dawn_wire_client
+gpu/command_buffer/client/dawn_wire_client.cc	12	(file)	module dawn_wire_client
+gpu/command_buffer/client/dawn_wire_client.cc	12	DawnWireClient::HandleCommands	DawnWireClient::handle_commands
+gpu/command_buffer/client/gles2_c_lib_export.h	16	(file)	no code: export macros only
+gpu/command_buffer/client/gles2_impl_export.h	16	(file)	no code: export macros only
+gpu/command_buffer/client/gpu_command_buffer_client_export.h	16	(file)	no code: export macros only
+gpu/command_buffer/common/command_buffer_id.h	8	(file)	module command_buffer_id
+gpu/command_buffer/client/gpu_control_client.h	16	(file)	module gpu_control_client
+gpu/command_buffer/client/gpu_control_client.h	16	GpuControlClient::OnGpuControlLostContext	GpuControlClient::on_gpu_control_lost_context
+gpu/command_buffer/client/gpu_control_client.h	16	GpuControlClient::OnGpuControlLostContextMaybeReentrant	GpuControlClient::on_gpu_control_lost_context_maybe_reentrant
+gpu/command_buffer/client/gpu_control_client.h	16	GpuControlClient::OnGpuControlErrorMessage	GpuControlClient::on_gpu_control_error_message
+gpu/command_buffer/client/gpu_control_client.h	16	GpuControlClient::OnGpuControlReturnData	GpuControlClient::on_gpu_control_return_data
+gpu/command_buffer/client/gpu_switches.h	8	(file)	module gpu_switches
+gpu/command_buffer/client/gpu_switches.cc	5	(file)	module gpu_switches
+gpu/command_buffer/client/interface_base.h	15	(file)	module interface_base
+gpu/command_buffer/client/interface_base.h	15	InterfaceBase::GenSyncTokenCHROMIUM	InterfaceBase::gen_sync_token_chromium
+gpu/command_buffer/client/interface_base.h	15	InterfaceBase::GenUnverifiedSyncTokenCHROMIUM	InterfaceBase::gen_unverified_sync_token_chromium
+gpu/command_buffer/client/interface_base.h	15	InterfaceBase::VerifySyncTokensCHROMIUM	InterfaceBase::verify_sync_tokens_chromium
+gpu/command_buffer/client/interface_base.h	15	InterfaceBase::WaitSyncTokenCHROMIUM	InterfaceBase::wait_sync_token_chromium
+gpu/command_buffer/client/interface_base.h	15	InterfaceBase::ShallowFlushCHROMIUM	InterfaceBase::shallow_flush_chromium

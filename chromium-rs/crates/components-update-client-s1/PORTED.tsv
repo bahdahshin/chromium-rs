@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+components/update_client/activity_data_service.h	26	(file)	module activity_data_service: DATE/DAYS constants and trait ActivityDataService
+components/update_client/activity_data_service.h	26	ActivityDataService::GetActiveBits	get_active_bits
+components/update_client/activity_data_service.h	26	ActivityDataService::GetAndClearActiveBits	get_and_clear_active_bits
+components/update_client/activity_data_service.h	26	ActivityDataService::GetDaysSinceLastActive	get_days_since_last_active
+components/update_client/activity_data_service.h	26	ActivityDataService::GetDaysSinceLastRollCall	get_days_since_last_roll_call
+components/update_client/update_client_errors.h	124	(file)	module update_client_errors: enums Error, ErrorCategory, CrxDownloaderError, UnpackerError, InstallError, ServiceError, ProtocolError, CategorizedError
+components/update_client/network.h	76	(file)	module network: header constants, ResumableDownloadResult, callback aliases, trait NetworkFetcher, trait NetworkFetcherFactory
+components/update_client/network.h	76	NetworkFetcher::PostRequest	NetworkFetcher::post_request
+components/update_client/network.h	76	NetworkFetcher::DownloadToFile	NetworkFetcher::download_to_file
+components/update_client/network.h	76	NetworkFetcherFactory::Create	NetworkFetcherFactory::create
+components/update_client/network.cc	33	(file)	module network: NetworkFetcher::download_to_file_resumable is the default method of the trait
+components/update_client/network.cc	33	NetworkFetcher::DownloadToFileResumable	NetworkFetcher::download_to_file_resumable
+components/update_client/cancellation.h	31	(file)	module cancellation: enum CancelMode, CancelCallback alias, struct Cancellation
+components/update_client/cancellation.cc	41	(file)	module cancellation: all of cancellation.cc is in struct Cancellation
+components/update_client/cancellation.cc	41	Cancellation::Cancel	Cancellation::cancel
+components/update_client/cancellation.cc	41	Cancellation::CancelWithMode	Cancellation::cancel_with_mode
+components/update_client/cancellation.cc	41	Cancellation::IsCancelled	Cancellation::is_cancelled
+components/update_client/cancellation.cc	41	Cancellation::OnCancel	Cancellation::on_cancel
+components/update_client/cancellation.cc	41	Cancellation::Clear	Cancellation::clear
+components/update_client/command_line_config_policy.h	18	(file)	module command_line_config_policy: trait CommandLineConfigPolicy with default values
+components/update_client/command_line_config_policy.cc	31	(file)	module command_line_config_policy: default methods of the trait
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::BackgroundDownloadsEnabled	background_downloads_enabled
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::DeltaUpdatesEnabled	delta_updates_enabled
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::FastUpdate	fast_update
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::PingsEnabled	pings_enabled
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::TestRequest	test_request
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::UrlSourceOverride	url_source_override
+components/update_client/command_line_config_policy.cc	31	CommandLineConfigPolicy::InitialDelay	initial_delay
+components/update_client/configurator.h	72	(file)	module configurator: UpdaterStateAttributes, UpdaterStateProvider, trait Configurator (methods of other slices missing, see rows)
+components/update_client/configurator.h	72	Configurator::InitialDelay	initial_delay
+components/update_client/configurator.h	72	Configurator::NextCheckDelay	next_check_delay
+components/update_client/configurator.h	72	Configurator::OnDemandDelay	on_demand_delay
+components/update_client/configurator.h	72	Configurator::UpdateDelay	update_delay
+components/update_client/configurator.h	72	Configurator::UpdateUrl	update_url
+components/update_client/configurator.h	72	Configurator::PingUrl	ping_url
+components/update_client/configurator.h	72	Configurator::GetProdId	get_prod_id
+components/update_client/configurator.h	72	Configurator::GetBrowserVersion	get_browser_version
+components/update_client/configurator.h	72	Configurator::GetChannel	get_channel
+components/update_client/configurator.h	72	Configurator::GetLang	get_lang
+components/update_client/configurator.h	72	Configurator::GetOSLongName	get_os_long_name
+components/update_client/configurator.h	72	Configurator::GetDeviceFormFactor	get_device_form_factor
+components/update_client/configurator.h	72	Configurator::ExtraRequestParams	extra_request_params
+components/update_client/configurator.h	72	Configurator::GetDownloadPreference	get_download_preference
+components/update_client/configurator.h	72	Configurator::GetNetworkFetcherFactory	get_network_fetcher_factory
+components/update_client/configurator.h	72	Configurator::GetCrxDownloaderFactory	missing CrxDownloaderFactory is not in any crate yet (other slice)
+components/update_client/configurator.h	72	Configurator::GetUnzipperFactory	get_unzipper_factory
+components/update_client/configurator.h	72	Configurator::GetPatcherFactory	get_patcher_factory
+components/update_client/configurator.h	72	Configurator::EnabledBackgroundDownloader	enabled_background_downloader
+components/update_client/configurator.h	72	Configurator::EnabledCupSigning	enabled_cup_signing
+components/update_client/configurator.h	72	Configurator::GetPrefService	get_pref_service
+components/update_client/configurator.h	72	Configurator::GetPersistedData	missing PersistedData is in another slice and has no crate
+components/update_client/configurator.h	72	Configurator::IsPerUserInstall	is_per_user_install
+components/update_client/configurator.h	72	Configurator::GetProtocolHandlerFactory	missing ProtocolHandlerFactory is in another slice and has no crate
+components/update_client/configurator.h	72	Configurator::IsMachineExternallyManaged	is_machine_externally_managed
+components/update_client/configurator.h	72	Configurator::GetUpdaterStateProvider	get_updater_state_provider
+components/update_client/configurator.h	72	Configurator::GetCrxCache	missing CrxCache is in another slice and has no crate
+components/update_client/configurator.h	72	Configurator::GetDownloadCacheRoot	get_download_cache_root
+components/update_client/configurator.h	72	Configurator::GetRequiredComponents	get_required_components
+components/update_client/configurator.h	72	Configurator::IsConnectionMetered	is_connection_metered
+components/update_client/configurator.h	72	Configurator::IsVisiblePageLoading	is_visible_page_loading
+components/update_client/net/network_chromium.h	28	(file)	missing NetworkFetcherChromiumFactory::Create returns NetworkFetcherChromium, whose code is in net/network_impl.cc, which has no crate
+components/update_client/net/resumable_file_writer.h	44	(file)	module net::resumable_file_writer: enum CloseReason, struct ResumableFileWriter
+components/update_client/net/resumable_file_writer.cc	219	(file)	module net::resumable_file_writer: all functions are in impl ResumableFileWriter and file_error_to_net
+components/update_client/net/resumable_file_writer.cc	219	FileErrorToNetError	file_error_to_net
+components/update_client/net/resumable_file_writer.cc	219	OpenAndVerifyLength	open_and_verify_length
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::ResumableFileWriter	ResumableFileWriter::new
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::~ResumableFileWriter	builtin Drop
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::EnsureCanOpen	ResumableFileWriter::ensure_can_open
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::OpenForAppend	ResumableFileWriter::open_for_append
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::OpenForTruncate	ResumableFileWriter::open_for_truncate
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::VerifyFileLength	ResumableFileWriter::verify_file_length
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::WriteChunk	ResumableFileWriter::write_chunk
+components/update_client/net/resumable_file_writer.cc	219	ResumableFileWriter::FlushAndClose	ResumableFileWriter::flush_and_close
+components/update_client/patcher.h	40	(file)	module patcher: traits Patcher and PatcherFactory, PatchCompleteCallback alias
+components/update_client/patcher.h	40	Patcher::PatchPuffPatch	Patcher::patch_puff_patch
+components/update_client/patcher.h	40	Patcher::PatchZucchini	Patcher::patch_zucchini
+components/update_client/patcher.h	40	PatcherFactory::Create	PatcherFactory::create
+components/update_client/protocol_definition.h	119	(file)	module protocol_definition::protocol_request: all structs and constants
+components/update_client/pipeline_util.h	16	(file)	module pipeline_util: MakeSimpleOperationEvent functions
+components/update_client/pipeline_util.cc	37	(file)	module pipeline_util: all functions are in make_simple_operation_event*
+components/update_client/pipeline_util.cc	37	MakeSimpleOperationEvent	make_simple_operation_event
+components/update_client/pipeline_util.cc	37	MakeSimpleOperationEvent	make_simple_operation_event_from_result
+components/update_client/protocol_parser.h	65	(file)	module protocol_parser: structs Data, Operation, Pipeline, App, Results, ProtocolParser, trait ProtocolParserImpl, constant NO_DAYSTART
+components/update_client/protocol_parser.h	65	ProtocolParser::results	ProtocolParser::results
+components/update_client/protocol_parser.h	65	ProtocolParser::errors	ProtocolParser::errors
+components/update_client/protocol_parser.h	65	ProtocolParser::DoParse	ProtocolParserImpl::do_parse
+components/update_client/protocol_parser.cc	19	(file)	module protocol_parser: constants and types; functions are in ProtocolParser and parse_error
+components/update_client/protocol_parser.cc	19	ProtocolParser::ParseError	parse_error
+components/update_client/protocol_parser.cc	19	ProtocolParser::Parse	ProtocolParser::parse
+components/update_client/protocol_parser_json.h	18	(file)	module protocol_parser_json: struct ProtocolParserJson
+components/update_client/protocol_parser_json.cc	289	(file)	module protocol_parser_json: functions of the anonymous namespace are private fns
+components/update_client/protocol_parser_json.cc	289	GetValueString	get_value_string
+components/update_client/protocol_parser_json.cc	289	Parse	parse_required
+components/update_client/protocol_parser_json.cc	289	ParseVersion	parse_version
+components/update_client/protocol_parser_json.cc	289	ParseOptional	parse_optional
+components/update_client/protocol_parser_json.cc	289	ParseNumberWithDefault	parse_number_with_default
+components/update_client/protocol_parser_json.cc	289	ParseWithDefault	parse_with_default
+components/update_client/protocol_parser_json.cc	289	ParseWithDefault	parse_nested_with_default
+components/update_client/protocol_parser_json.cc	289	ParseOperation	parse_operation
+components/update_client/protocol_parser_json.cc	289	ParsePipeline	parse_pipeline
+components/update_client/protocol_parser_json.cc	289	ParseData	parse_data
+components/update_client/protocol_parser_json.cc	289	ParseUpdateCheck	parse_update_check
+components/update_client/protocol_parser_json.cc	289	ParseApp	parse_app
+components/update_client/protocol_parser_json.cc	289	ProtocolParserJSON::DoParse	ProtocolParserJson::do_parse
+components/update_client/protocol_parser_json.cc	289	ProtocolParserJSON::ParseJSON	parse_json
+components/update_client/task.h	22	(file)	module task: trait Task
+components/update_client/task.h	22	Task::Run	Task::run
+components/update_client/task.h	22	Task::Cancel	Task::cancel
+components/update_client/task.h	22	Task::ids	Task::ids
+components/update_client/task.h	22	Task::name	Task::name
+components/update_client/task.h	22	Task::IsForeground	Task::is_foreground
+components/update_client/task_traits.h	15	(file)	module task_traits: struct TaskTraits, TASK_TRAITS constants
+components/update_client/unzipper.h	35	(file)	module unzipper: traits Unzipper and UnzipperFactory, UnzipCompleteCallback alias
+components/update_client/unzipper.h	35	Unzipper::Unzip	Unzipper::unzip
+components/update_client/unzipper.h	35	Unzipper::DecodeXz	Unzipper::decode_xz
+components/update_client/unzipper.h	35	UnzipperFactory::Create	UnzipperFactory::create
+components/update_client/update_query_params_delegate.h	15	(file)	module update_query_params_delegate: trait UpdateQueryParamsDelegate
+components/update_client/update_query_params_delegate.h	15	UpdateQueryParamsDelegate::GetExtraParams	UpdateQueryParamsDelegate::get_extra_params
+components/update_client/update_query_params_delegate.cc	5	(file)	module update_query_params_delegate: the trait has no other code
+components/update_client/update_query_params.h	21	(file)	module update_query_params: struct UpdateQueryParams, enum ProdId, constants
+components/update_client/update_query_params.cc	101	(file)	module update_query_params: constants and thread-local delegate
+components/update_client/update_query_params.cc	101	UpdateQueryParams::Get	UpdateQueryParams::get
+components/update_client/update_query_params.cc	101	UpdateQueryParams::GetProdIdString	UpdateQueryParams::get_prod_id_string
+components/update_client/update_query_params.cc	101	UpdateQueryParams::GetOS	UpdateQueryParams::get_os
+components/update_client/update_query_params.cc	101	UpdateQueryParams::GetArch	UpdateQueryParams::get_arch
+components/update_client/update_query_params.cc	101	UpdateQueryParams::GetProdVersion	missing version_info::GetVersionNumber is in base/version_info, which has no crate, so GetProdVersion cannot be ported
+components/update_client/update_query_params.cc	101	UpdateQueryParams::SetDelegate	UpdateQueryParams::set_delegate
+components/visitedlink/browser/visitedlink_delegate.h	42	(file)	module visitedlink_delegate: traits UrlEnumerator, VisitedLinkEnumerator and VisitedLinkDelegate
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::URLEnumerator::OnURL	UrlEnumerator::on_url
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::URLEnumerator::OnComplete	UrlEnumerator::on_complete
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::VisitedLinkEnumerator::OnVisitedLink	VisitedLinkEnumerator::on_visited_link
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::VisitedLinkEnumerator::OnVisitedLinkComplete	VisitedLinkEnumerator::on_visited_link_complete
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::RebuildTable	VisitedLinkDelegate::rebuild_table
+components/visitedlink/browser/visitedlink_delegate.h	42	VisitedLinkDelegate::BuildVisitedLinkTable	VisitedLinkDelegate::build_visited_link_table
+components/cbor/cbor_export.h	16	(file)	none: CBOR_EXPORT is the C++ shared-library export macro; Rust has no use for it
+components/cbor/constants.h	22	(file)	module cbor_constants: constants, UNSUPPORTED_MAJOR_TYPE and SimpleValue
+components/cbor/experiment_metrics.h	9	(file)	module cbor_experiment_metrics: ShouldRecordMetrics
+components/cbor/experiment_metrics.h	9	ShouldRecordMetrics	should_record_metrics

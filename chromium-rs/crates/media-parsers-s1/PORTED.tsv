@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+media/parsers/bit_reader_macros.h	174	(file)	macro_rules! return_if_num_bits_remain_negative, read_bits_or_return and the other macros of the header (bit_reader_macros.rs)
+media/parsers/h265_nalu_parser.h	119	(file)	H265Nalu NAL unit type constants, H265NaluResult
+media/parsers/h265_nalu_parser.h	119	H265NaluParser::validate_extended_bitstream	validate_extended_bitstream
+media/parsers/h265_nalu_parser.cc	128	(file)	none beyond the functions below
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::H265NaluParser	new
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::~H265NaluParser	builtin Drop
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::Reset	reset
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::SetStream	set_stream
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::SetEncryptedStream	set_encrypted_stream
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::LocateNALU	locate_nalu
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::AdvanceToNextNALU	advance_to_next_nalu
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::IsNaluHeaderEncrypted	is_nalu_header_encrypted
+media/parsers/h265_nalu_parser.cc	128	H265NaluParser::GetCurrentSubsamples	get_current_subsamples
+media/parsers/av1_svc_utils.h	17	(file)	Av1SequenceHeader, Av1ObuHeader, Av1StatusCode, Av1ObuParser
+media/parsers/av1_svc_utils.cc	44	(file)	none beyond the functions below; kOperatingPoint is operating point 0 in the fields
+media/parsers/av1_svc_utils.cc	44	IsAV1RtpWildcardOperatingPoint	is_av1_rtp_wildcard_operating_point
+media/parsers/av1_svc_utils.cc	44	IsAV1SpatialLayerSequence	is_av1_spatial_layer_sequence
+media/parsers/av1_svc_utils.cc	44	HasAV1SpatialLayerObu	has_av1_spatial_layer_obu
+media/parsers/av1_svc_utils.cc	44	ParseOneAV1Frame	parse_one_av1_frame
+media/parsers/h26x_parser.h	37	(file)	H26xSEIContentLightLevelInfo, H26xSEIMasteringDisplayInfo, H26xSEIUserDataRegisteredT35 structs
+media/parsers/h26x_parser.cc	31	(file)	none beyond the functions below
+media/parsers/h26x_parser.cc	31	H26xSEIContentLightLevelInfo::ToSkHdr	H26xSEIContentLightLevelInfo::to_sk_hdr
+media/parsers/h26x_parser.cc	31	H26xSEIMasteringDisplayInfo::ToSkHdr	H26xSEIMasteringDisplayInfo::to_sk_hdr
+media/parsers/temporal_scalability_id_extractor.h	66	(file)	ReferenceBufferSlot, BitstreamMetadata, Av1FrameHeader, Av1ChunkDecoder, TemporalScalabilityIdExtractor
+media/parsers/temporal_scalability_id_extractor.cc	210	(file)	none beyond the functions below
+media/parsers/temporal_scalability_id_extractor.cc	210	IsAV1SpatialLayerStream	is_av1_spatial_layer_stream
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::TemporalScalabilityIdExtractor	new
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::ParseChunk	parse_chunk
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::ParseH264	parse_h264
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::ParseHEVC	parse_hevc
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::ParseVP9	missing needs the Vp9Parser state across chunks, which vp9-parser cannot keep; VP9 chunks are rejected (see crate docs)
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::ParseAV1	parse_av1
+media/parsers/temporal_scalability_id_extractor.cc	210	TemporalScalabilityIdExtractor::AssignTemporalIdBySvcSpec	assign_temporal_id_by_svc_spec
+media/formats/webm/tracks_builder.h	91	(file)	TracksBuilder and Track structs; webm constants come from webm-parser
+media/formats/webm/tracks_builder.cc	301	(file)	none beyond the functions below
+media/formats/webm/tracks_builder.cc	301	GetUIntMkvSize	get_uint_mkv_size
+media/formats/webm/tracks_builder.cc	301	GetUIntSize	get_uint_size
+media/formats/webm/tracks_builder.cc	301	MasterElementSize	master_element_size
+media/formats/webm/tracks_builder.cc	301	UIntElementSize	uint_element_size
+media/formats/webm/tracks_builder.cc	301	DoubleElementSize	double_element_size
+media/formats/webm/tracks_builder.cc	301	StringElementSize	string_element_size
+media/formats/webm/tracks_builder.cc	301	SerializeInt	serialize_int
+media/formats/webm/tracks_builder.cc	301	SerializeDouble	serialize_double
+media/formats/webm/tracks_builder.cc	301	WriteElementId	write_element_id
+media/formats/webm/tracks_builder.cc	301	WriteUInt	write_uint
+media/formats/webm/tracks_builder.cc	301	WriteMasterElement	write_master_element
+media/formats/webm/tracks_builder.cc	301	WriteUIntElement	write_uint_element
+media/formats/webm/tracks_builder.cc	301	WriteDoubleElement	write_double_element
+media/formats/webm/tracks_builder.cc	301	WriteStringElement	write_string_element
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::TracksBuilder	new
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::TracksBuilder	default
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::AddVideoTrack	add_video_track
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::AddAudioTrack	add_audio_track
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::AddTextTrack	add_text_track
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Finish	finish
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::AddTrackInternal	add_track_internal
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::GetTracksSize	get_tracks_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::GetTracksPayloadSize	get_tracks_payload_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::WriteTracks	write_tracks
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::Track	Track::new
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::GetSize	Track::get_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::GetVideoPayloadSize	Track::get_video_payload_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::GetAudioPayloadSize	Track::get_audio_payload_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::GetPayloadSize	Track::get_payload_size
+media/formats/webm/tracks_builder.cc	301	TracksBuilder::Track::Write	Track::write
+media/formats/webm/webm_content_encodings.h	64	(file)	Scope, Type, EncryptionAlgo and CipherMode enums; ORDER_INVALID
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::order	order
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::set_order	set_order
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::scope	scope
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::set_scope	set_scope
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::type	encoding_type
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::set_type	set_type
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::encryption_algo	encryption_algo
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::set_encryption_algo	set_encryption_algo
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::encryption_key_id	encryption_key_id
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::cipher_mode	cipher_mode
+media/formats/webm/webm_content_encodings.h	64	ContentEncoding::set_cipher_mode	set_cipher_mode
+media/formats/webm/webm_content_encodings.cc	19	(file)	none beyond the functions below
+media/formats/webm/webm_content_encodings.cc	19	ContentEncoding::ContentEncoding	default
+media/formats/webm/webm_content_encodings.cc	19	ContentEncoding::SetEncryptionKeyId	set_encryption_key_id
+media/formats/webm/webm_crypto_helpers.h	15	(file)	webm_create_decrypt_config (declaration)
+media/formats/webm/webm_crypto_helpers.cc	111	(file)	none beyond the functions below
+media/formats/webm/webm_crypto_helpers.cc	111	GenerateWebMCounterBlock	generate_webm_counter_block
+media/formats/webm/webm_crypto_helpers.cc	111	ExtractSubsamples	extract_subsamples
+media/formats/webm/webm_crypto_helpers.cc	111	WebMCreateDecryptConfig	webm_create_decrypt_config
+media/formats/webm/webm_info_parser.h	31	(file)	WebMInfoParser (struct), forwards to webm_parser::info_parser
+media/formats/webm/webm_info_parser.h	31	WebMInfoParser::timecode_scale_ns	WebMInfoParser::timecode_scale_ns
+media/formats/webm/webm_info_parser.h	31	WebMInfoParser::duration	WebMInfoParser::duration
+media/formats/webm/webm_info_parser.h	31	WebMInfoParser::date_utc	WebMInfoParser::date_utc
+media/formats/webm/webm_info_parser.cc	72	(file)	impl WebMParserClient for WebMInfoParser
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::WebMInfoParser	builtin Default (WebMInfoParser::new)
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::Parse	WebMInfoParser::parse
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnListStart	WebMInfoParser::on_list_start
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnListEnd	WebMInfoParser::on_list_end
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnUInt	WebMInfoParser::on_uint
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnFloat	WebMInfoParser::on_float
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnBinary	WebMInfoParser::on_binary
+media/formats/webm/webm_info_parser.cc	72	WebMInfoParser::OnString	WebMInfoParser::on_string

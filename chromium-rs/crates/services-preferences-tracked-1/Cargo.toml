@@ -1,0 +1,18 @@
+[package]
+name = "services-preferences-tracked-1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/preferences/tracked"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+crypto-s1 = { path = "../crypto-s1" }

@@ -1,0 +1,111 @@
+# C++ file	lines	function	in Rust
+chrome/updater/prefs_impl.h	35	(file)	missing needs the prefs implementation and the updater scope, not in this crate
+chrome/updater/registration_data.h	7	(file)	missing alias for the updater mojom RegistrationRequest, which is not in chromium-mojom
+chrome/updater/remove_uninstalled_apps_task.cc	177	(file)	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	AppInfo::AppInfo	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	PingInfo::PingInfo	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	GetRegisteredApps	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	GetAppIDsToRemove	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	UninstallPingSent	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	RemoveAppIDsAndSendUninstallPings	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	RemoveUninstalledAppsTask::RemoveUninstalledAppsTask	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.cc	177	RemoveUninstalledAppsTask::Run	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task.h	40	(file)	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task_posix.cc	37	(file)	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task_posix.cc	37	PathOwnedByRoot	missing uses base::File::Lstat and the UninstallPingReason type, which are not in this crate
+chrome/updater/remove_uninstalled_apps_task_posix.cc	37	RemoveUninstalledAppsTask::GetUnregisterReason	missing needs UninstallPingReason, which is not in this crate
+chrome/updater/service_proxy_factory.h	23	(file)	missing needs the Mojo service proxy, not in this crate
+chrome/updater/setup.h	9	(file)	missing declares InstallCandidate, which needs UpdaterScope and the thread pool
+chrome/updater/setup_linux.cc	16	(file)	missing forwards to posix Setup, which is not in this crate
+chrome/updater/setup_linux.cc	16	InstallCandidate	missing posts Setup to a thread pool; the thread pool is not in this crate
+chrome/updater/tag.cc	757	(file)	constants in tag_internal and tag.rs; anonymous-namespace types are structs and enums in tag.rs
+chrome/updater/tag.cc	757	ParseNeedsAdminEnum	parse_needs_admin_enum
+chrome/updater/tag.cc	757	ParseBool	parse_bool
+chrome/updater/tag.cc	757	CaseInsensitiveASCIICompare::operator()	builtin eq_ignore_ascii_case, used for the case-insensitive key lookup
+chrome/updater/tag.cc	757	ParseBundleName	parse_bundle_name
+chrome/updater/tag.cc	757	ParseInstallationId	parse_installation_id
+chrome/updater/tag.cc	757	ParseBrandCode	parse_brand_code
+chrome/updater/tag.cc	757	ParseClientId	parse_client_id
+chrome/updater/tag.cc	757	ParseOmahaExperimentLabels	parse_omaha_experiment_labels
+chrome/updater/tag.cc	757	ParseReferralId	parse_referral_id
+chrome/updater/tag.cc	757	ParseBrowserType	parse_browser_type
+chrome/updater/tag.cc	757	ParseLanguage	parse_language
+chrome/updater/tag.cc	757	ParseFlighting	parse_flighting
+chrome/updater/tag.cc	757	ParseUsageStats	parse_usage_stats
+chrome/updater/tag.cc	757	ParseAppId	parse_app_id
+chrome/updater/tag.cc	757	ParseRuntimeMode	parse_runtime_mode
+chrome/updater/tag.cc	757	ParseAdditionalParameters	parse_additional_parameters
+chrome/updater/tag.cc	757	ParseExperimentLabels	parse_experiment_labels
+chrome/updater/tag.cc	757	ParseAppName	parse_app_name
+chrome/updater/tag.cc	757	ParseNeedsAdmin	parse_needs_admin
+chrome/updater/tag.cc	757	ParseInstallDataIndex	parse_install_data_index
+chrome/updater/tag.cc	757	ParseUntrustedData	parse_untrusted_data
+chrome/updater/tag.cc	757	ParseNeedsAdmin	parse_needs_admin
+chrome/updater/tag.cc	757	FindAppIdInTagArgs	find_app_id_in_tag_args
+chrome/updater/tag.cc	757	ParseInstallerData	parse_installer_data
+chrome/updater/tag.cc	757	Split	split
+chrome/updater/tag.cc	757	ParseTag	parse_tag
+chrome/updater/tag.cc	757	ParseAppInstallerDataArgs	parse_app_installer_data_args
+chrome/updater/tag.cc	757	IsValidArgs	is_valid_args
+chrome/updater/tag.cc	757	U16IntToBigEndian	missing only used by BinaryWriteTag, which writes the file and is not ported
+chrome/updater/tag.cc	757	ReadFileTail	missing reads the file tail; needs the PE, MSI and PKG readers, not in this crate
+chrome/updater/tag.cc	757	ParseTagBuffer	tag_from_buffer
+chrome/updater/tag.cc	757	ReadEntireFile	missing reads a whole file; file access is not ported
+chrome/updater/tag.cc	757	AdvanceIt	internal::advance_it
+chrome/updater/tag.cc	757	CheckRange	internal::check_range
+chrome/updater/tag.cc	757	AppArgs::AppArgs	AppArgs::new
+chrome/updater/tag.cc	757	Parse	parse
+chrome/updater/tag.cc	757	operator<<	ErrorCode::fmt
+chrome/updater/tag.cc	757	operator<<	NeedsAdmin::fmt
+chrome/updater/tag.cc	757	operator<<	BrowserType::fmt
+chrome/updater/tag.cc	757	GetTagFromTagString	get_tag_from_tag_string
+chrome/updater/tag.cc	757	ReadTagAndOffset	read_tag_and_offset
+chrome/updater/tag.cc	757	ReadTag	read_tag
+chrome/updater/tag.cc	757	CreateBinary	missing writes a new binary file; file access is not ported
+chrome/updater/tag.cc	757	BinaryReadTagString	binary_read_tag_string
+chrome/updater/tag.cc	757	BinaryReadTag	binary_read_tag
+chrome/updater/tag.cc	757	BinaryWriteTag	missing writes the tag into a file; only the byte layout is in binary_write_tag_contents
+chrome/updater/tag.cc	757	ReadTagFromApplicationInstanceXattr	other-system Apple
+chrome/updater/tag.cc	757	WriteTagStringToApplicationInstanceXattr	other-system Apple
+chrome/updater/tag.h	139	(file)	types, constants and declarations in tag.rs and parse.rs
+chrome/updater/tag_internal.h	26	(file)	constants in tag_internal.rs
+chrome/updater/update_block_check.cc	14	(file)	missing non-Windows body needs UpdateService::Priority, which is not in this crate
+chrome/updater/update_block_check.cc	14	ShouldBlockUpdateForMeteredNetwork	missing needs UpdateService::Priority, which is not in this crate
+chrome/updater/update_block_check.h	10	(file)	missing declares a function that takes UpdateService::Priority, which is not in this crate
+chrome/updater/update_service.cc	84	(file)	missing operator<< and operator== need base::Version, which is not in chromium-base
+chrome/updater/update_service.cc	84	operator<<	missing needs base::Version, which is not in chromium-base
+chrome/updater/update_service.cc	84	operator==	missing needs base::Version, which is not in chromium-base
+chrome/updater/update_service.h	105	(file)	missing interface needs the UpdateState, RegistrationRequest and Priority types, which are not in this crate
+chrome/updater/update_service.h	105	UpdateService::GetVersion	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::FetchPolicies	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::RegisterApp	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::GetAppStates	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::RunPeriodicTasks	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::CheckForUpdate	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::Update	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::UpdateAll	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::Install	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::CancelInstalls	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::RunInstaller	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::GetUpdaterState	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.h	105	UpdateService::GetPoliciesJson	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service_impl.cc	192	(file)	missing class needs PersistedData, Configurator and UpdateServiceImplImpl, not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::UpdateServiceImpl	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::GetVersion	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::FetchPolicies	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::RegisterApp	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::GetAppStates	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::RunPeriodicTasks	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::CheckForUpdate	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::Update	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::UpdateAll	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::Install	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::CancelInstalls	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::RunInstaller	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::GetUpdaterState	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::GetPoliciesJson	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::AcceptEula	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::IsEulaAccepted	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::IsOemMode	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::~UpdateServiceImpl	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
+chrome/updater/update_service_impl.h	81	(file)	missing class needs PersistedData, Configurator and UpdateServiceImplImpl, not in this crate

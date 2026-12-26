@@ -18,8 +18,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 54 C++ tests of `l10n_util` and
-//! `resource_bundle` are not ported.
+//! This crate has not been accepted, because most C++ tests of `l10n_util` and
+//! many of `resource_bundle` are not ported.
 //!
 //! ## Not ported
 //!
@@ -54,20 +54,59 @@
 //!
 //! ## Tests not ported
 //!
-//! - `l10n/l10n_util_unittest.cc` (25 tests): not ported. The tests
-//!   expect real ICU display names, real locale data, the platform matchers
-//!   and environment variables, and the expected values are ICU's, which this
-//!   port does not have. The tests in [`l10n_util`] are new. They run the same
-//!   logic against fixed data (`FakeServices`), and they check behaviour that
-//!   the C++ tests check the rules of: the zh-TW and zh-CN names, the English
-//!   fallback, the `und` country rule, the user-facing locale rules, the
-//!   accept-language filters, and the preferred and fallback locale.
-//! - `resource/resource_bundle_unittest.cc` (29 tests): not ported. The
-//!   tests read real `.pak` files and images, and check Skia bitmaps and the
-//!   real font list. The tests in [`resource_bundle`] are new. They use a fake
-//!   loader, fake codecs and a fake font list, and they cover the scale
-//!   fallback, the string decoding and overriding, the mangling, the Lottie
-//!   prefix, the PNG marker, the font cache, and the shared-instance slot.
+//! The C++ tests that are not ported, with the reason. Each one needs something
+//! this crate does not have: real ICU locale data and collation, the platform
+//! language matchers, `.pak` files on disk, the real PNG and Lottie codecs, or
+//! the platform locale environment.
+//!
+//! - `l10n/l10n_util_unittest.cc`, 25 tests, one ported. The other 24 need real ICU
+//!   display names, collation and matchers, and the platform locale variables:
+//!   `GetAppLocale_HasDefaultLocale_UseLocaleFromEnvironment`,
+//!   `GetAppLocale_UseLocaleFromEnvironment_FirstEntryWinsOverExactFallback`,
+//!   `GetAppLocaleBasicTest`, `GetAppLocale_NoPlatformHasDefaultLocale`,
+//!   `GetAppLocale_PlatformHasDefaultLocale`,
+//!   `GetAppLocale_PlatformHasDefaultLocalePtBr`,
+//!   `GetAppLocale_SupportsLocalePreference`,
+//!   `GetAppLocale_NoSupportsLocalePreference`,
+//!   `GetAppLocale_NoSupportsLocalePreference_Nb`, `GetAppLocaleWin`,
+//!   `SortStringsUsingFunction`, `GetDisplayNameForLocaleWithLanguageSubtagOnly`,
+//!   `GetDisplayNameForLocale`, `GetDisplayNameForCountry` (`MAYBE_`),
+//!   `GetUserFacingUILocaleList`, `PlatformLocalesIsSorted`,
+//!   `AcceptLanguageMatcher`, `IsAcceptLanguageDisplayable`,
+//!   `KeepAcceptedLanguages`, `AllLegacyAcceptLanguagesWork`,
+//!   `ScopedApplicationLocale`, `ScopedApplicationLocaleFormatsNumbers`,
+//!   `ScopedApplicationLocaleFormatsLists`, and
+//!   `SetRtlForTestingInvalidatesIsLayoutRtlCache`.
+//!   `GetDisplayNameForCountryEmptyCode` is ported as
+//!   `get_display_name_for_country_empty_code`. The other tests in [`l10n_util`]
+//!   are new. They run the same rules against `FakeServices`, and they are not
+//!   the C++ tests.
+//! - `resource/resource_bundle_unittest.cc`, 29 tests. Ported, with the C++
+//!   names, in [`resource_bundle`]: `DelegateGetPathForResourcePack`,
+//!   `DelegateGetImageNamed`, `DelegateGetNativeImageNamed`,
+//!   `DelegateHasDataResource`, `DelegateLoadDataResourceBytes`,
+//!   `DelegateGetRawDataResource`, `DelegateGetLocalizedString`,
+//!   `DelegateGetLocalizedStringWithOverride`, `OverrideStringResource`,
+//!   `CanOverrideStringResources` (this port always has the DCHECK on), and
+//!   `GetLocaleFilePathMatchesStringOverload`. Not ported, since they need a
+//!   `.pak` fixture or real codecs: `DelegateLoadDataResourceInto`,
+//!   `IsCompressed`, `LocaleDataPakExists` (needs the locales directory),
+//!   `ResourceBundleImageTest.HasDataResource`,
+//!   `ResourceBundleImageTest.LoadDataResourceBytes`,
+//!   `ResourceBundleImageTest.LoadDataResourceBytesNotFound`,
+//!   `ResourceBundleImageTest.LoadDataResourceStringForScale`,
+//!   `ResourceBundleImageTest.LoadLocalizedResourceString`,
+//!   `ResourceBundleImageTest.GetLocalizedStringEmptyEntryDoesNotDump`,
+//!   `ResourceBundleImageTest.LoadDataResourceString`,
+//!   `ResourceBundleImageTest.LoadDataResourceInto`,
+//!   `ResourceBundleImageTest.LoadDataResourceIntoCompressedEmpty`,
+//!   `ResourceBundleImageTest.GetRawDataResource`,
+//!   `ResourceBundleImageTest.GetRawDataResourceWhileAddingDataPack`,
+//!   `ResourceBundleImageTest.GetImageNamed`,
+//!   `ResourceBundleImageTest.GetImageNamedFallback1x`,
+//!   `ResourceBundleImageTest.FallbackToNone`, and
+//!   `ResourceBundleImageTest.Lottie`. Their fixtures are PNG and pak files
+//!   written by the test, which need the real codecs.
 //! - `gl/solid_color_pool_base_unittest.cc`: all seven tests are ported in
 //!   [`solid_color_pool_base`], with the `FakeContent` of the C++ replaced by a
 //!   payload id. The content pointer comparison becomes a comparison of ids.

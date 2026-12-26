@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 58% of its lines count, not 80%. Stage 2, the proof run, is next.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 34% of its lines count, not 65%. Stage 3 waits for a decision.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -281,8 +281,8 @@ All are fixed and tested.
 
 | The 96,723 lines of the 300 most-used headers | Lines | Share |
 |---|---:|---:|
-| Count | 56,249 | 58.2% |
-| Ported, but in a slice that was not accepted | 4,150 | 4.3% |
+| Count | 56,944 | 58.9% |
+| Ported, but in a slice that was not accepted | 3,455 | 3.6% |
 | Only lack code for other systems | 8,061 | 8.3% |
 | Have missing functions | 23,220 | 24.0% |
 | In no slice, mostly Windows and ChromeOS files | 5,043 | 5.2% |
@@ -290,6 +290,70 @@ All are fixed and tested.
 **Stage 1 missed its condition of 80%.** It would also miss it if files that lack only code for other systems counted. It used 143 agents, not the 100 planned.
 
 Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is just under the 64.5% that 10% needs, but it includes two repair rounds. Batch 2 alone, without a repair, had 46%. At that rate the total would be about 7.3%. Stage 2 has to show which of the two is closer.
+
+### Stage 2, proof run
+
+36 slices: 26 new ones from all waves, and the 10 weakest of the pilot. `url-4` was replaced by `device-bluetooth-floss-2`, because later crates cover its files.
+
+| | Lines | Share |
+|---|---:|---:|
+| Lines handled | 59,035 | 100% |
+| Fully ported | 40,474 | 68.6% |
+| Fully ported and accepted, which is what counts | 19,917 | 33.7% |
+| Not counted, only lack code for other systems | 1,288 | 2.2% |
+
+**Stage 2 missed its condition of 65%.** 13 of 36 slices were accepted. The amount of ported code is on target, but most of it was not accepted:
+
+- **C++ tests are missing.** In `crypto-s2`, for example, 56 of 62 are not ported.
+- **Reviews were not finished.** Several reviewers did not compare every file, so they could not accept the slice.
+- **The largest class is still left out** in most of the pilot slices, such as the Bluetooth adapter and the address components.
+
+**Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again.
+
+**Forecast for all lines of the plan:** about 5.6% if later stages do as well as this one, and 10.6% if all fully ported code were also accepted.
+
+Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
+
+A comparison by hand of code that reads network or stored data covered the Safe Browsing decoders, the address format of the disk cache, and how the sync server loads its state. It found and fixed two errors: the decoder of the older Safe Browsing lists refused lists with a negative value, and the sync server misread numbers with a plus sign or leading spaces. A wrong field number in `services-tracing-s1` was fixed too. The other readers of such data in this stage have not been compared by hand.
+
+| Slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `components-crash-s1` | 1,699 | 65% | Not accepted: not every file was compared with the C++ line by line |
+| `crypto-s1` | 1,688 | 91% | Not accepted: its review was not finished, and some C++ tests of PEM reading and file hashing are not ported |
+| `crypto-s2` | 1,676 | 99% | Not accepted: 56 of its 62 C++ tests are not ported |
+| `crypto-obsolete-s1` | 1,127 | 94% | Not accepted: its hash tests only compare a stand-in with itself, and three C++ signature tests are not ported |
+| `components-variations-s1` | 1,632 | 99% | Not accepted: 18 C++ tests of two files are not ported |
+| `components-metrics-s1` | 1,695 | 19% | Not accepted: 12 of its 19 files are not ported |
+| `printing-s1` | 1,669 | 85% | Accepted |
+| `media-parsers-s1` | 1,530 | 86% | Accepted |
+| `components-policy-s2` | 1,531 | 90% | Accepted |
+| `net-disk-cache-s1` | 1,700 | 91% | Not accepted: not every file was compared with the C++, and mapped files are only written back on a flush |
+| `services-network-s1` | 1,696 | 52% | Not accepted: the readers of data pipes are missing |
+| `components-update-client-s1` | 1,649 | 88% | Not accepted: the operating system name for ChromeOS and the product version are not right yet |
+| `chrome-updater-s1` | 1,578 | 83% | Not accepted: not every file was compared with the C++ |
+| `components-policy-s1` | 1,699 | 100% | Accepted |
+| `components-policy-s3` | 1,518 | 100% | Accepted |
+| `components-safe-browsing-s1` | 1,696 | 66% | Not accepted: some files, among them the navigation observer helpers, are not ported |
+| `components-segmentation-platform-s1` | 1,694 | 100% | Accepted |
+| `gpu-command-buffer-s1` | 1,697 | 96% | Accepted |
+| `gpu-command-buffer-s3` | 1,677 | 94% | Not accepted: the path for a missing fence and five C++ tests of the fence manager are not covered |
+| `gpu-command-buffer-s2` | 1,700 | 100% | Accepted |
+| `gpu-command-buffer-s5` | 1,698 | 100% | Accepted |
+| `media-gpu-s1` | 1,694 | 93% | Accepted |
+| `media-gpu-s3` | 1,683 | 12% | Not accepted: the decoding of encrypted streams and nine C++ tests are missing |
+| `services-data-decoder-s1` | 1,479 | 100% | Accepted |
+| `services-tracing-s1` | 1,697 | 100% | Accepted |
+| `services-tracing-s4` | 1,488 | 88% | Not accepted: callbacks run at once, where the C++ posts them |
+| `device-bluetooth-1` | 1,997 | 3% | Not accepted: most of the adapter is not ported |
+| `sync-engine-loopback-server-1` | 1,927 | 100% | Not accepted: only the loading of the state file, the progress tokens and the bookmark migration were compared with the C++, and two tests of the migration are not ported |
+| `services-network-17` | 1,516 | 13% | Not accepted: most of the WebTransport class is not ported |
+| `services-preferences-tracked-1` | 1,319 | 45% | Not accepted: the main filter is not ported |
+| `ash-dbus-cicerone-1` | 1,112 | 100% | Accepted |
+| `autofill-core-browser-data-model-addresses-3` | 1,886 | 0% | Not accepted: the address component classes are not ported |
+| `chrome-updater-6` | 1,752 | 9% | Not accepted: most of the tag writing and some C++ tests are missing |
+| `content-settings-core-browser-2` | 1,986 | 30% | Not accepted: the preference provider and the settings registry are not ported |
+| `safe-browsing-content-renderer-phishing-classifier-1` | 1,498 | 4% | Not accepted: 14 of its 18 files are not ported |
+| `device-bluetooth-floss-2` | 1,752 | 16% | Not accepted: most of the device and service classes are not ported |
 
 ## 5. Rules for each slice
 
@@ -337,6 +401,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. If stage 2 misses its condition: stop, or lower the target?
+1. Stage 2 missed its condition: repair its slices first, lower the target, or stop?
 2. Do files count that lack only code for other systems? The answer so far is no.
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

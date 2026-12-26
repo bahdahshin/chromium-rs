@@ -1,0 +1,145 @@
+# C++ file	lines	function	in Rust
+chrome/updater/action_handler.h	16	(file)	ActionHandler, an empty enum that stands for update_client::ActionHandler
+chrome/updater/action_handler.h	16	MakeActionHandler	make_action_handler
+chrome/updater/updater_scope.h	25	(file)	UpdaterScope enum
+chrome/updater/updater_scope.h	25	IsSystemInstall	is_system_install
+chrome/updater/updater_scope.h	25	UpdaterScopeToString	updater_scope_to_string
+chrome/updater/updater_scope.h	25	operator<<	UpdaterScope::fmt
+chrome/updater/activity_impl.h	9	(file)	re-exports clear_active_bit and get_active_bit from activity_impl_posix
+chrome/updater/activity_impl_util_posix.h	15	(file)	ActivityUtilPosix trait, the functions are supplied by the caller
+chrome/updater/activity_impl_posix.cc	58	(file)	clear_active_bit_in_home_dir, get_active_bit and clear_active_bit
+chrome/updater/activity_impl_posix.cc	58	ClearActiveBit	clear_active_bit_in_home_dir
+chrome/updater/activity_impl_posix.cc	58	GetActiveBit	get_active_bit
+chrome/updater/activity_impl_posix.cc	58	ClearActiveBit	clear_active_bit
+chrome/updater/activity.h	27	(file)	ActivityDataService struct
+chrome/updater/activity.cc	60	(file)	ActivityDataService
+chrome/updater/activity.cc	60	ActivityDataService::ActivityDataService	ActivityDataService::new
+chrome/updater/activity.cc	60	ActivityDataService::GetActiveBits	ActivityDataService::get_active_bits
+chrome/updater/activity.cc	60	ActivityDataService::GetAndClearActiveBits	ActivityDataService::get_and_clear_active_bits
+chrome/updater/activity.cc	60	ActivityDataService::GetDaysSinceLastActive	ActivityDataService::get_days_since_last_active
+chrome/updater/activity.cc	60	ActivityDataService::GetDaysSinceLastRollCall	ActivityDataService::get_days_since_last_roll_call
+chrome/updater/app/app_install_progress.h	77	(file)	CompletionCodes, AppCompletionInfo, ObserverCompletionInfo, AppInstallProgress trait
+chrome/updater/app/app_install_progress.h	77	IsCompletionCodeSuccess	is_completion_code_success
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnCheckingForUpdate	AppInstallProgress::on_checking_for_update
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnUpdateAvailable	AppInstallProgress::on_update_available
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnWaitingToDownload	AppInstallProgress::on_waiting_to_download
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnDownloading	AppInstallProgress::on_downloading
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnWaitingRetryDownload	AppInstallProgress::on_waiting_retry_download
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnWaitingToInstall	AppInstallProgress::on_waiting_to_install
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnInstalling	AppInstallProgress::on_installing
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnPause	AppInstallProgress::on_pause
+chrome/updater/app/app_install_progress.h	77	AppInstallProgress::OnComplete	AppInstallProgress::on_complete
+chrome/updater/change_owners_task.h	12	(file)	missing MakeChangeOwnersTask takes PersistedData, which no crate has
+chrome/updater/constants.h	294	(file)	constants as module constants and UninstallPingReason enum
+chrome/updater/constants_prod.cc	4	(file)	EXECUTABLE_SUFFIX
+chrome/updater/enum_traits.h	20	(file)	EnumTraits trait
+chrome/updater/enum_traits.h	20	CheckedCastToEnum	checked_cast_to_enum
+chrome/updater/external_constants.h	52	(file)	ExternalConstants trait, EventLoggingPermissionProvider struct, ExternalConstantsBase
+chrome/updater/external_constants.h	52	ExternalConstants::UpdateURL	ExternalConstants::update_url
+chrome/updater/external_constants.h	52	ExternalConstants::CrashUploadURL	ExternalConstants::crash_upload_url
+chrome/updater/external_constants.h	52	ExternalConstants::AppLogoURL	ExternalConstants::app_logo_url
+chrome/updater/external_constants.h	52	ExternalConstants::EventLoggingURL	ExternalConstants::event_logging_url
+chrome/updater/external_constants.h	52	ExternalConstants::UseCUP	ExternalConstants::use_cup
+chrome/updater/external_constants.h	52	ExternalConstants::InitialDelay	ExternalConstants::initial_delay
+chrome/updater/external_constants.h	52	ExternalConstants::ServerKeepAliveTime	ExternalConstants::server_keep_alive_time
+chrome/updater/external_constants.h	52	ExternalConstants::CrxVerifierFormat	missing crx_file::VerifierFormat has no crate
+chrome/updater/external_constants.h	52	ExternalConstants::CrxPublicKeyHash	ExternalConstants::crx_public_key_hash
+chrome/updater/external_constants.h	52	ExternalConstants::MinimumEventLoggingCooldown	ExternalConstants::minimum_event_logging_cooldown
+chrome/updater/external_constants.h	52	ExternalConstants::GetEventLoggingPermissionProvider	ExternalConstants::get_event_logging_permission_provider
+chrome/updater/external_constants.h	52	ExternalConstants::DictPolicies	ExternalConstants::dict_policies
+chrome/updater/external_constants.h	52	ExternalConstants::OverinstallTimeout	ExternalConstants::overinstall_timeout
+chrome/updater/external_constants.h	52	ExternalConstants::IdleCheckPeriod	ExternalConstants::idle_check_period
+chrome/updater/external_constants.h	52	ExternalConstants::IsMachineManaged	ExternalConstants::is_machine_managed
+chrome/updater/external_constants.h	52	ExternalConstants::CecaConnectionTimeout	ExternalConstants::ceca_connection_timeout
+chrome/updater/external_constants.cc	8	(file)	ExternalConstantsBase
+chrome/updater/external_constants.cc	8	ExternalConstants::ExternalConstants	ExternalConstantsBase::new
+chrome/updater/ipc/ipc_names.h	11	(file)	missing Mojo NamedPlatformChannel::ServerName has no crate, and the functions are implemented in other files
+chrome/updater/ipc/ipc_security.h	40	(file)	missing named_mojo_ipc_server types have no crate, and the functions are implemented in other files
+chrome/updater/ipc/ipc_support.h	23	(file)	missing Mojo core and base::Thread have no crate
+chrome/updater/ipc/ipc_support.cc	20	(file)	missing Mojo core and base::Thread have no crate
+chrome/updater/ipc/ipc_support.cc	20	ScopedIPCSupportWrapper::ScopedIPCSupportWrapper	missing starts the Mojo core and an IO thread, which no crate has
+chrome/updater/update_service_internal.h	18	(file)	UpdateServiceInternal trait and RpcError alias
+chrome/updater/update_service_internal.h	18	UpdateServiceInternal::Run	UpdateServiceInternal::run
+chrome/updater/update_service_internal.h	18	UpdateServiceInternal::Hello	UpdateServiceInternal::hello
+chrome/updater/ipc/update_service_internal_proxy_impl.h	21	(file)	UpdateServiceInternalProxyImpl trait
+chrome/updater/ipc/update_service_internal_proxy_impl.h	21	UpdateServiceInternalProxyImpl::Run	UpdateServiceInternalProxyImpl::run
+chrome/updater/ipc/update_service_internal_proxy_impl.h	21	UpdateServiceInternalProxyImpl::Hello	UpdateServiceInternalProxyImpl::hello
+chrome/updater/net/chunk_queue.h	29	(file)	other-system Apple
+chrome/updater/net/download_stream_writer.h	74	(file)	other-system Apple
+chrome/updater/net/fallback_net_fetcher.h	83	(file)	FallbackNetFetcher struct and its state
+chrome/updater/net/fallback_net_fetcher.cc	137	(file)	FallbackNetFetcher and Shared
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::FallbackNetFetcher	FallbackNetFetcher::new
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::PostRequest	FallbackNetFetcher::post_request
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::ResponseStarted	Shared::response_started
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::PostRequestDone	Shared::post_request_done
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::DownloadToFile	FallbackNetFetcher::download_to_file
+chrome/updater/net/fallback_net_fetcher.cc	137	FallbackNetFetcher::DownloadToFileDone	Shared::download_to_file_done
+chrome/updater/policy/manager.h	59	(file)	UpdatesSuppressedTimes struct and PolicyManagerInterface trait
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::source	PolicyManagerInterface::source
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::HasActiveDevicePolicies	PolicyManagerInterface::has_active_device_policies
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::CloudPolicyOverridesPlatformPolicy	PolicyManagerInterface::cloud_policy_overrides_platform_policy
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetLastCheckPeriod	PolicyManagerInterface::get_last_check_period
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetUpdatesSuppressedTimes	PolicyManagerInterface::get_updates_suppressed_times
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetDownloadPreference	PolicyManagerInterface::get_download_preference
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetPackageCacheSizeLimitMBytes	PolicyManagerInterface::get_package_cache_size_limit_m_bytes
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetPackageCacheExpirationTimeDays	PolicyManagerInterface::get_package_cache_expiration_time_days
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetEffectivePolicyForAppInstalls	PolicyManagerInterface::get_effective_policy_for_app_installs
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetEffectivePolicyForAppUpdates	PolicyManagerInterface::get_effective_policy_for_app_updates
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetTargetVersionPrefix	PolicyManagerInterface::get_target_version_prefix
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::IsRollbackToTargetVersionAllowed	PolicyManagerInterface::is_rollback_to_target_version_allowed
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetMajorVersionRolloutPolicy	PolicyManagerInterface::get_major_version_rollout_policy
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetMinorVersionRolloutPolicy	PolicyManagerInterface::get_minor_version_rollout_policy
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetProxyMode	PolicyManagerInterface::get_proxy_mode
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetProxyPacUrl	PolicyManagerInterface::get_proxy_pac_url
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetProxyServer	PolicyManagerInterface::get_proxy_server
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetTargetChannel	PolicyManagerInterface::get_target_channel
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetForceInstallApps	PolicyManagerInterface::get_force_install_apps
+chrome/updater/policy/manager.h	59	PolicyManagerInterface::GetAppsWithPolicy	PolicyManagerInterface::get_apps_with_policy
+chrome/updater/policy/manager.cc	155	(file)	DefaultValuesPolicyManager struct and the UpdatesSuppressedTimes methods
+chrome/updater/policy/manager.cc	155	UpdatesSuppressedTimes::valid	UpdatesSuppressedTimes::valid
+chrome/updater/policy/manager.cc	155	UpdatesSuppressedTimes::contains	UpdatesSuppressedTimes::contains
+chrome/updater/policy/manager.cc	155	UpdatesSuppressedTimes::ToString	UpdatesSuppressedTimes::fmt
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::HasActiveDevicePolicies	DefaultValuesPolicyManager::has_active_device_policies
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::source	DefaultValuesPolicyManager::source
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::CloudPolicyOverridesPlatformPolicy	DefaultValuesPolicyManager::cloud_policy_overrides_platform_policy
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetLastCheckPeriod	DefaultValuesPolicyManager::get_last_check_period
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetUpdatesSuppressedTimes	DefaultValuesPolicyManager::get_updates_suppressed_times
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetDownloadPreference	DefaultValuesPolicyManager::get_download_preference
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetPackageCacheSizeLimitMBytes	DefaultValuesPolicyManager::get_package_cache_size_limit_m_bytes
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetPackageCacheExpirationTimeDays	DefaultValuesPolicyManager::get_package_cache_expiration_time_days
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetEffectivePolicyForAppInstalls	DefaultValuesPolicyManager::get_effective_policy_for_app_installs
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetEffectivePolicyForAppUpdates	DefaultValuesPolicyManager::get_effective_policy_for_app_updates
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetTargetVersionPrefix	DefaultValuesPolicyManager::get_target_version_prefix
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::IsRollbackToTargetVersionAllowed	DefaultValuesPolicyManager::is_rollback_to_target_version_allowed
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetMajorVersionRolloutPolicy	DefaultValuesPolicyManager::get_major_version_rollout_policy
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetMinorVersionRolloutPolicy	DefaultValuesPolicyManager::get_minor_version_rollout_policy
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetProxyMode	DefaultValuesPolicyManager::get_proxy_mode
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetProxyPacUrl	DefaultValuesPolicyManager::get_proxy_pac_url
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetProxyServer	DefaultValuesPolicyManager::get_proxy_server
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetTargetChannel	DefaultValuesPolicyManager::get_target_channel
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetForceInstallApps	DefaultValuesPolicyManager::get_force_install_apps
+chrome/updater/policy/manager.cc	155	DefaultValuesPolicyManager::GetAppsWithPolicy	DefaultValuesPolicyManager::get_apps_with_policy
+chrome/updater/policy/manager.cc	155	GetDefaultValuesPolicyManager	get_default_values_policy_manager
+chrome/updater/policy/platform_policy_manager.h	10	(file)	declared in platform_policy_manager.rs, see the function below
+chrome/updater/policy/platform_policy_manager.cc	13	(file)	platform_policy_manager module
+chrome/updater/policy/platform_policy_manager.cc	13	CreatePlatformPolicyManager	create_platform_policy_manager
+chrome/updater/posix/setup.h	10	(file)	missing Setup, UninstallCandidate, PromoteCandidate and Uninstall are implemented in setup_linux.cc, which is not in this crate
+chrome/updater/update_service_internal_impl_inactive.h	8	(file)	make_inactive_update_service_internal, declared here and defined in the .rs file
+chrome/updater/update_service_internal_impl_inactive.cc	29	(file)	UpdateServiceInternalImplInactive struct
+chrome/updater/update_service_internal_impl_inactive.cc	29	UpdateServiceInternalImplInactive::Run	UpdateServiceInternalImplInactive::run
+chrome/updater/update_service_internal_impl_inactive.cc	29	UpdateServiceInternalImplInactive::Hello	UpdateServiceInternalImplInactive::hello
+chrome/updater/update_service_internal_impl_inactive.cc	29	MakeInactiveUpdateServiceInternal	make_inactive_update_service_internal
+chrome/updater/usage_stats_permissions.h	41	(file)	usage_stats_permissions module, Linux only
+chrome/updater/usage_stats_permissions_linux.cc	16	(file)	usage_stats_permissions module
+chrome/updater/usage_stats_permissions_linux.cc	16	AnyAppEnablesUsageStats	any_app_enables_usage_stats
+chrome/updater/usage_stats_permissions_linux.cc	16	RemoteEventLoggingAllowed	remote_event_logging_allowed
+chrome/updater/util/progress_sampler.h	34	(file)	ProgressSampler struct
+chrome/updater/util/progress_sampler.h	34	ProgressSampler::Sample::Sample	builtin struct literal
+chrome/updater/util/progress_sampler.cc	70	(file)	progress_sampler module
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::ProgressSampler	ProgressSampler::new
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::AddSample	ProgressSampler::add_sample
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::GetRemainingTime	ProgressSampler::get_remaining_time
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::AddSample	ProgressSampler::add_sample_at
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::HasEnoughSamples	ProgressSampler::has_enough_samples
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::GetAverageSpeedPerMs	ProgressSampler::get_average_speed_per_ms
+chrome/updater/util/progress_sampler.cc	70	ProgressSampler::Reset	ProgressSampler::reset

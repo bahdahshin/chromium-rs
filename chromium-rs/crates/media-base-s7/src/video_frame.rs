@@ -19,6 +19,9 @@ use std::sync::Mutex;
 
 use chromium_base::time::TimeDelta;
 use chromium_base::token::UnguessableToken;
+use components_viz_s1::shared_image_format::{
+    MultiPlaneFormat, SharedImageFormat, SinglePlaneFormat,
+};
 use gpu_command_buffer_client_s1::client_shared_image::ClientSharedImage;
 use gpu_command_buffer_client_s1::sync_token::SyncToken;
 use media_base_s1::limits;
@@ -29,7 +32,9 @@ use media_base_s3::video_frame_metadata::VideoFrameMetadata;
 use media_base_s4::video_types::{self, VideoPixelFormat};
 use ui_gfx_s1::geometry::size::Size;
 use ui_gfx_s2::geometry::rect::Rect;
+use ui_gfx_s2::native_pixmap_handle::NativePixmapHandle;
 use ui_gfx_s3::color_space::ColorSpace;
+use ui_gfx_s5::gpu_memory_buffer_handle::{GpuMemoryBufferHandle, GpuMemoryBufferType};
 use ui_gfx_s5::hdr_metadata::HdrMetadata;
 
 /// `VideoFrame::kFrameAddressAlignment`: the alignment of each plane's address
@@ -506,6 +511,87 @@ fn are_valid_pixel_formats_for_wrap(source: VideoPixelFormat, target: VideoPixel
 }
 
 /// `media::IsYuvPlanar` as used by the wrap functions.
+/// `media::SharedImageFormatToVideoPixelFormat` (`media/base/format_utils.cc`,
+/// which is not in this crate's slice). `None` for a format with no pixel
+/// format.
+pub fn shared_image_format_to_video_pixel_format(
+    format: SharedImageFormat,
+) -> Option<VideoPixelFormat> {
+    use VideoPixelFormat as F;
+    let single = |a: SharedImageFormat| format == a;
+    if single(SinglePlaneFormat::BGRX_8888) {
+        Some(F::Xrgb)
+    } else if single(SinglePlaneFormat::BGRA_8888) {
+        Some(F::Argb)
+    } else if single(SinglePlaneFormat::RGBX_8888) {
+        Some(F::Xbgr)
+    } else if single(SinglePlaneFormat::RGBA_8888) {
+        Some(F::Abgr)
+    } else if single(SinglePlaneFormat::RGBA_1010102) {
+        Some(F::Xb30)
+    } else if single(SinglePlaneFormat::BGRA_1010102) {
+        Some(F::Xr30)
+    } else if single(SinglePlaneFormat::RGBA_F16) {
+        Some(F::Rgbaf16)
+    } else if single(SinglePlaneFormat::Y410) {
+        Some(F::Y410)
+    } else if single(SinglePlaneFormat::Y210) {
+        Some(F::Y210)
+    } else if single(MultiPlaneFormat::I420) {
+        Some(F::I420)
+    } else if single(MultiPlaneFormat::I420A) {
+        Some(F::I420A)
+    } else if single(MultiPlaneFormat::YV12) {
+        Some(F::Yv12)
+    } else if single(MultiPlaneFormat::NV12) {
+        Some(F::Nv12)
+    } else if single(MultiPlaneFormat::NV16) {
+        Some(F::Nv16)
+    } else if single(MultiPlaneFormat::NV24) {
+        Some(F::Nv24)
+    } else if single(MultiPlaneFormat::NV12A) {
+        Some(F::Nv12A)
+    } else if single(MultiPlaneFormat::P010) {
+        Some(F::P010Le)
+    } else if single(MultiPlaneFormat::P210) {
+        Some(F::P210Le)
+    } else if single(MultiPlaneFormat::P410) {
+        Some(F::P410Le)
+    } else {
+        None
+    }
+}
+
+/// `media::VideoPixelFormatToSharedImageFormat` (`media/base/format_utils.cc`).
+/// `None` for a pixel format with no shared image format.
+pub fn video_pixel_format_to_shared_image_format(
+    pixel_format: VideoPixelFormat,
+) -> Option<SharedImageFormat> {
+    use VideoPixelFormat as F;
+    Some(match pixel_format {
+        F::Argb => SinglePlaneFormat::BGRA_8888,
+        F::Xrgb => SinglePlaneFormat::BGRX_8888,
+        F::Abgr => SinglePlaneFormat::RGBA_8888,
+        F::Xbgr => SinglePlaneFormat::RGBX_8888,
+        F::Xb30 => SinglePlaneFormat::RGBA_1010102,
+        F::Xr30 => SinglePlaneFormat::BGRA_1010102,
+        F::Rgbaf16 => SinglePlaneFormat::RGBA_F16,
+        F::Y410 => SinglePlaneFormat::Y410,
+        F::Y210 => SinglePlaneFormat::Y210,
+        F::Yv12 => MultiPlaneFormat::YV12,
+        F::Nv12 => MultiPlaneFormat::NV12,
+        F::Nv16 => MultiPlaneFormat::NV16,
+        F::Nv24 => MultiPlaneFormat::NV24,
+        F::Nv12A => MultiPlaneFormat::NV12A,
+        F::P010Le => MultiPlaneFormat::P010,
+        F::P210Le => MultiPlaneFormat::P210,
+        F::P410Le => MultiPlaneFormat::P410,
+        F::I420 => MultiPlaneFormat::I420,
+        F::I420A => MultiPlaneFormat::I420A,
+        _ => return None,
+    })
+}
+
 fn is_yuv_planar(format: VideoPixelFormat) -> bool {
     video_types::is_yuv_planar(format)
 }
@@ -1072,6 +1158,235 @@ impl VideoFrame {
         Some(Rc::new(frame))
     }
 
+    /// `VideoFrame::CreateFrameForNativeTexturesInternal`: a frame without
+    /// pixel memory, whose pixels are in a shared image.
+    fn create_frame_for_native_textures_internal(
+        format: VideoPixelFormat,
+        coded_size: &Size,
+        visible_rect: &Rect,
+        natural_size: &Size,
+        timestamp: TimeDelta,
+    ) -> Option<VideoFrame> {
+        use VideoPixelFormat as F;
+        let supported = matches!(
+            format,
+            F::Argb
+                | F::Xrgb
+                | F::Nv12
+                | F::Nv16
+                | F::Nv24
+                | F::Nv12A
+                | F::I420
+                | F::Abgr
+                | F::Xbgr
+                | F::Xr30
+                | F::Xb30
+                | F::P010Le
+                | F::P210Le
+                | F::P410Le
+                | F::Rgbaf16
+                | F::Yv12
+                | F::Bgra
+                | F::Y410
+                | F::Y210
+        );
+        if !supported {
+            return None;
+        }
+        let storage = StorageType::Opaque;
+        if !Self::is_valid_config(format, storage, coded_size, visible_rect, natural_size) {
+            return None;
+        }
+        let layout = layout_create(format, coded_size)?;
+        Some(Self::new(
+            layout,
+            storage,
+            *visible_rect,
+            *natural_size,
+            timestamp,
+        ))
+    }
+
+    /// `VideoFrame::WrapSharedImage`: a frame whose pixels are in `shared_image`.
+    ///
+    /// The frame keeps `shared_image`. The C++ code does this only when the
+    /// feature `kVideoFrameRetainSharedImageOwnership` is on, which it is by
+    /// default; the other branch (`MakeUnowned`) needs a mappable buffer
+    /// factory, which this function does not take, so it is not ported.
+    ///
+    /// The C++ code also compares `format` with the format of `shared_image`
+    /// and only logs a mismatch: the check that would dump it is commented out
+    /// in the C++ code, so no check is made here.
+    pub fn wrap_shared_image(
+        format: VideoPixelFormat,
+        shared_image: Rc<ClientSharedImage>,
+        sync_token: SyncToken,
+        shared_image_release_cb: Option<ReleaseMailboxCb>,
+        visible_rect: &Rect,
+        natural_size: &Size,
+        timestamp: TimeDelta,
+    ) -> Option<Rc<VideoFrame>> {
+        let coded_size = shared_image.size();
+        let mut frame = Self::create_frame_for_native_textures_internal(
+            format,
+            &coded_size,
+            visible_rect,
+            natural_size,
+            timestamp,
+        )?;
+        *lock(&frame.acquire_sync_token) = sync_token;
+        frame.set_color_space(*shared_image.color_space());
+        frame.shared_image = Some(shared_image);
+        if let Some(release_cb) = shared_image_release_cb {
+            frame.set_release_mailbox_cb(release_cb);
+        }
+        Some(Rc::new(frame))
+    }
+
+    /// `VideoFrame::WrapMappableSharedImage`: a frame over a mappable shared
+    /// image. The plane layout comes from the strides of the shared image, or
+    /// from its native pixmap handle when the buffer is a native pixmap.
+    ///
+    /// The auxiliary-plane branch is taken as if `kVideoFrameAuxiliaryPixmapPlanes`
+    /// were on, which the C++ code enables by default on Linux.
+    pub fn wrap_mappable_shared_image(
+        shared_image: Rc<ClientSharedImage>,
+        sync_token: SyncToken,
+        shared_image_release_cb: Option<ReleaseMailboxCb>,
+        visible_rect: &Rect,
+        natural_size: &Size,
+        timestamp: TimeDelta,
+    ) -> Option<Rc<VideoFrame>> {
+        let si_format = shared_image.format();
+        let format = shared_image_format_to_video_pixel_format(si_format)?;
+        let storage = StorageType::MappableSharedImage;
+        let coded_size = shared_image.size();
+        if !Self::is_valid_config(format, storage, &coded_size, visible_rect, natural_size) {
+            return None;
+        }
+
+        let num_planes = usize::try_from(si_format.number_of_planes()).unwrap_or(0);
+        let mut planes: Vec<ColorPlaneLayout> = Vec::with_capacity(num_planes);
+        for plane in 0..num_planes {
+            let stride = shared_image.get_stride_for_video_frame(plane as u32);
+            let plane_size = Self::plane_size_in_samples(format, plane, &coded_size);
+            // The C++ arithmetic is on size_t, so it wraps; the wrapping
+            // operations do the same.
+            let rows = (plane_size.height() as usize).wrapping_sub(1);
+            let row_bytes = (plane_size.width() as usize)
+                .wrapping_mul(Self::bytes_per_element(format, plane) as usize);
+            let size = rows.wrapping_mul(stride).wrapping_add(row_bytes);
+            planes.push(ColorPlaneLayout::new(stride, 0, size));
+        }
+
+        let mut modifier = NativePixmapHandle::NO_MODIFIER;
+        if shared_image.get_gpu_memory_buffer_type() == GpuMemoryBufferType::NativePixmap {
+            let gmb_handle = shared_image.clone_gpu_memory_buffer_handle();
+            if gmb_handle.is_null() {
+                return None;
+            }
+            let pixmap = gmb_handle.native_pixmap_handle()?;
+            if pixmap.planes.is_empty() {
+                return None;
+            }
+            // Buffers with a format modifier may have auxiliary planes after
+            // the format's planes, e.g. for compression metadata. They are not
+            // part of the layout.
+            let has_auxiliary_planes = pixmap.planes.len() > num_planes
+                && pixmap.modifier != NativePixmapHandle::NO_MODIFIER
+                && pixmap.modifier != NativePixmapHandle::LINEAR_MODIFIER;
+            if pixmap.planes.len() != num_planes && !has_auxiliary_planes {
+                return None;
+            }
+            for (i, plane_layout) in planes.iter_mut().enumerate() {
+                let plane = pixmap.planes.get(i)?;
+                *plane_layout = ColorPlaneLayout::new(
+                    plane.stride as usize,
+                    plane.offset as usize,
+                    plane.size as usize,
+                );
+            }
+            modifier = pixmap.modifier;
+        }
+
+        let layout = layout_create_with_planes(
+            format,
+            &coded_size,
+            planes,
+            VideoFrameLayout::BUFFER_ADDRESS_ALIGNMENT,
+            modifier,
+        )?;
+        let mut frame = Self::new(layout, storage, *visible_rect, *natural_size, timestamp);
+        if let Some(release_cb) = shared_image_release_cb {
+            frame.set_release_mailbox_cb(release_cb);
+        }
+        *lock(&frame.acquire_sync_token) = sync_token;
+        // The C++ code cannot make an unowned copy of a mappable shared image,
+        // because it owns a mappable buffer, so it keeps the shared image.
+        frame.set_color_space(*shared_image.color_space());
+        frame.shared_image = Some(shared_image);
+        Some(Rc::new(frame))
+    }
+
+    /// `VideoFrame::HasNativeMappableSharedImage`.
+    ///
+    /// # Panics
+    ///
+    /// If the frame is a mappable shared image frame without its shared image.
+    pub fn has_native_mappable_shared_image(&self) -> bool {
+        if let Some(wrapped) = &self.wrapped_frame {
+            return wrapped.has_native_mappable_shared_image();
+        }
+        if self.has_mappable_shared_image() {
+            let shared_image = self
+                .shared_image
+                .as_ref()
+                .expect("CHECK(shared_image_) in HasNativeMappableSharedImage");
+            return !shared_image.is_shared_memory_for_video_frame();
+        }
+        false
+    }
+
+    /// `VideoFrame::AsyncMappingIsNonBlocking`.
+    ///
+    /// # Panics
+    ///
+    /// If the frame is not a mappable shared image frame.
+    pub fn async_mapping_is_non_blocking(&self) -> bool {
+        if let Some(wrapped) = &self.wrapped_frame {
+            return wrapped.async_mapping_is_non_blocking();
+        }
+        assert!(
+            self.has_mappable_shared_image(),
+            "CHECK(HasMappableSharedImage())"
+        );
+        self.shared_image
+            .as_ref()
+            .expect("CHECK(shared_image_) in AsyncMappingIsNonBlocking")
+            .async_mapping_is_non_blocking()
+    }
+
+    /// `VideoFrame::GetGpuMemoryBufferHandle`: a copy of the handle of the
+    /// buffer behind the shared image, or a null handle.
+    ///
+    /// # Panics
+    ///
+    /// If the frame is a mappable shared image frame without its shared image.
+    pub fn get_gpu_memory_buffer_handle(&self) -> GpuMemoryBufferHandle {
+        if let Some(wrapped) = &self.wrapped_frame {
+            return wrapped.get_gpu_memory_buffer_handle();
+        }
+        if self.has_mappable_shared_image() {
+            assert!(self.has_shared_image(), "CHECK(HasSharedImage())");
+            return self
+                .shared_image
+                .as_ref()
+                .expect("a frame with a shared image holds one")
+                .clone_gpu_memory_buffer_handle();
+        }
+        GpuMemoryBufferHandle::default()
+    }
+
     /// `VideoFrame::WrapVideoFrame`: a frame that shows `frame` with a new
     /// format, visible rectangle and natural size.
     ///
@@ -1251,10 +1566,15 @@ impl VideoFrame {
         let Some(allocation_size) = buffer_size.checked_add(align - 1) else {
             return false;
         };
-        // The C++ code calloc()s or malloc()s; both are zero here, so the
-        // zero_initialize_memory flag makes no difference in this port.
+        // The C++ code calloc()s or malloc()s and returns false when that
+        // fails. The buffer is always zeroed, which is allowed for both cases.
         let _ = zero_initialize_memory;
-        self.pixels = vec![0u8; allocation_size];
+        let mut pixels: Vec<u8> = Vec::new();
+        if pixels.try_reserve_exact(allocation_size).is_err() {
+            return false;
+        }
+        pixels.resize(allocation_size, 0);
+        self.pixels = pixels;
         // The alignment offset depends on the address of the buffer, which is
         // not a fixed value, so it is computed from the address.
         let address = self.pixels.as_ptr() as usize;
@@ -2197,10 +2517,11 @@ fn size_to_string(size: &Size) -> String {
     format!("{}x{}", size.width(), size.height())
 }
 
-/// `gfx::Rect::ToString()`: "(x,y) WxH".
+/// `gfx::Rect::ToString()`: the origin as `Point::ToString` ("x,y"), a space,
+/// and the size as `Size::ToString` ("WxH").
 fn rect_to_string(rect: &Rect) -> String {
     format!(
-        "({},{}) {}x{}",
+        "{},{} {}x{}",
         rect.x(),
         rect.y(),
         rect.width(),

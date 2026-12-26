@@ -14,16 +14,8 @@
 //! - Shared memory backing: `BackWithSharedMemory`, `BackWithOwnedSharedMemory`,
 //!   `shm_region` and `IsValidSharedMemoryFrame`. `base::ReadOnlySharedMemoryRegion`
 //!   is not in `chromium-base`.
-//! - `WrapSharedImage` and `WrapMappableSharedImage`. They need the conversion
-//!   between `VideoPixelFormat` and `SharedImageFormat`, and the stride and
-//!   unowned-copy methods of `ClientSharedImage`, which the crates do not have.
-//!   `CreateFrameForNativeTexturesInternal` is used only by `WrapSharedImage`,
-//!   so it is not ported either.
 //! - `WrapVideoFrame` with `STORAGE_SHMEM` frames. Such a frame is not wrapped:
 //!   the function returns `None`.
-//! - `HasNativeMappableSharedImage`, `AsyncMappingIsNonBlocking` and
-//!   `GetGpuMemoryBufferHandle`. They need `ClientSharedImage` methods that the
-//!   crate does not have.
 //! - `GetVisibleSkYUVAPixmaps`, `GetWritableVisibleSkYUVAPixmaps`,
 //!   `GetVisibleRGBPlanePixmap`, `GetWritableVisibleRGBPlanePixmap` and
 //!   `GetVisiblePlaneSkPixmap`: they need Skia pixmaps.
@@ -37,37 +29,45 @@
 //!   `PORTED.tsv`.
 //! - `writable_span` and the other writable accessors panic for a frame that
 //!   wraps another frame, because the wrapped pixels sit behind an `Rc`.
-//! - The `kVideoFrameRetainSharedImageOwnership` and
-//!   `kVideoFrameAuxiliaryPixmapPlanes` features: they only affect shared
-//!   images, so they are not ported.
+//! - The `kVideoFrameRetainSharedImageOwnership` branch that makes an unowned
+//!   copy of the shared image (`MakeUnowned`) is not ported: it needs a mappable
+//!   buffer factory, which the functions do not take. The frame keeps the
+//!   shared image, which is the branch the feature selects by default.
+//! - `kVideoFrameAuxiliaryPixmapPlanes` is treated as enabled, which the C++
+//!   code does by default on Linux. There is no switch for it.
 //!
 //! ## Tests not ported
 //!
 //! The tests of `media/base/video_frame_unittest.cc` that are ported are
 //! `CreateZeroInitializedFrame`, `CreateBlackFrame`,
-//! `DestructChainOfWrappedVideoFrames`, `WrapExternalData`,
-//! `IsValidConfig_OddCodedSize`, `CreateFrame_OddWidth`, `CreateFrame_OddSize`,
-//! `RowsColumnsAndRowBytes`, `AllocationSize_OddSize`,
+//! `DestructChainOfWrappedVideoFrames`, `WrapVideoFrame` (in part),
+//! `WrapExternalData`, `IsValidConfig_OddCodedSize`, `CreateFrame_OddWidth`,
+//! `CreateFrame_OddSize`, `RowsColumnsAndRowBytes`, `AllocationSize_OddSize`,
 //! `NoFrameSizeExceedsUint32`, `WrapExternalDataWithInvalidLayout`,
-//! `AccessPlaneDataSpans`, `WrappedPlaneDataAccess` and `WrapTrackingToken`.
-//! `CreateFrame` and `WrapVideoFrame` are ported in part.
+//! `AccessPlaneDataSpans`, `WrappedPlaneDataAccess`, `WrapTrackingToken`,
+//! `WrapMappableSharedImage`, `WrapExternalDmabufs`,
+//! `WrapSharedImageUnsetReleaseSyncToken` and `WrapSharedImageSetReleaseSyncToken`.
+//! `CreateFrame` is ported in part.
 //!
-//! - `CreateFrame`: the YV12 colour checks (`InitializeYV12Frame`,
-//!   `ExpectFrameColor`, which need libyuv) and the hash checks are not ported.
-//!   The hash functions are ported: they take the SHA-256 implementation as a
-//!   `Sha256Hasher` trait, which the test that uses them has not supplied.
+//! - `CreateFrame`: the YV12 colour checks (`InitializeYV12Frame` and
+//!   `ExpectFrameColor`) and the hash checks are not ported. The hash functions
+//!   are ported: they take the SHA-256 implementation as a `Sha256Hasher`
+//!   trait, which the test that uses them has not supplied.
 //! - `WrapVideoFrame`: the check that clearing the metadata of the base frame
 //!   does not change the wrapping frame. That needs `&mut` access to a frame
 //!   that is shared, which this port does not give.
 //! - `AccessPlaneDataSpans` compares the content of the planes, not their
 //!   addresses, because `WrapExternalData` copies its input.
-//! - `WrapSharedMemory`, `WrapMappableSharedImage`, `WrapExternalDmabufs`,
-//!   `WrapMappableSharedImageWithAuxiliaryPlanes`,
-//!   `WrapMappableSharedImageRejectsExtraPlanesWithoutTiledModifier`,
-//!   `WrapSharedImageUnsetReleaseSyncToken`, `WrapSharedImageSetReleaseSyncToken`:
-//!   they need shared memory, shared images, or DMA buffers, as described above.
-//! - `CheckFrameExtents` and `SharedImageSkPixmaps`, and
-//!   `GetVisibleSkYUVAPixmaps`: they need the pixel hash or Skia.
+//! - `WrapExternalDmabufs` passes open descriptors on `/dev/null` where the C++
+//!   test passes invalid ones, because an `OwnedFd` cannot be invalid.
+//! - `WrapSharedMemory`, and `WrapMappableSharedImageWithAuxiliaryPlanes` and
+//!   `WrapMappableSharedImageRejectsExtraPlanesWithoutTiledModifier`: the
+//!   first needs shared memory. The other two need `clone_gpu_memory_buffer_handle`
+//!   to return the planes of a native pixmap, and the fake mappable buffer of
+//!   `gpu-command-buffer-client-s1::test_support` returns none. Their behaviour is
+//!   ported; the tests are not.
+//! - `CheckFrameExtents` needs the pixel hash. `SharedImageSkPixmaps` and
+//!   `GetVisibleSkYUVAPixmaps` need Skia.
 //! - `VideoFrameMetadata.MergeMetadata`, `VideoFrameMetadata.ClearTextureMetadata`
 //!   and `VideoFrameMetadata.PartialMergeMetadata` test the class of
 //!   `media-base-s3`, not this crate.
@@ -83,11 +83,17 @@
 //! - The mutable accessors take `&mut self`. A frame that is shared with `Rc`
 //!   must be unique to be written, so clients use `Rc::get_mut`.
 //! - Buffers are aligned to the layout's `buffer_addr_align` by offsetting into
-//!   a larger `Vec<u8>`, as the C++ code offsets into an allocation.
+//!   a larger `Vec<u8>`, as the C++ code offsets into an allocation. The buffer
+//!   is always zeroed, and a failed allocation returns `false` as in the C++ code.
+//! - `WrapSharedImage` does not compare the format of the shared image with the
+//!   pixel format: the C++ check that would report a mismatch is commented out.
 //! - The hash functions take the SHA-256 implementation as a `Sha256Hasher`
 //!   trait, because the crates do not have SHA-256.
 //! - The layout factories of `video_frame_layout.cc` are private functions in
 //!   `video_frame.rs`, because that file is not in this crate's slice.
+//! - `SharedImageFormatToVideoPixelFormat` and `VideoPixelFormatToSharedImageFormat`
+//!   of `format_utils.cc` are copied into `video_frame.rs` as public functions,
+//!   because that file is not in this crate's slice.
 //! - The `ID` type is `VideoFrameId`. `unique_id` comes from a process-wide
 //!   atomic counter that starts at 1.
 

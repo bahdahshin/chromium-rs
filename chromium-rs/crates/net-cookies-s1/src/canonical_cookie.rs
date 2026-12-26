@@ -268,6 +268,45 @@ fn append_cookie_line_entry(cookie: &CanonicalCookie, cookie_line: &mut String) 
     cookie_line.push_str(cookie.value());
 }
 
+/// `HttpUtil::TimeFormatHTTP()`, which the `http-util` crate does not provide:
+/// `Sun, 06 Nov 1994 08:49:37 GMT`, from the UTC fields of `time`.
+fn time_format_http(time: Time) -> String {
+    const WEEKDAYS: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    let seconds = time.to_time_t();
+    let days = seconds.div_euclid(86_400);
+    let second_of_day = seconds.rem_euclid(86_400);
+    // Days since 1970-01-01, which was a Thursday (index 4).
+    let weekday = (days + 4).rem_euclid(7) as usize;
+    // Civil date from a day count (proleptic Gregorian calendar).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z - era * 146_097;
+    let year_of_era =
+        (day_of_era - day_of_era / 1_460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let shifted_month = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * shifted_month + 2) / 5 + 1;
+    let month = if shifted_month < 10 {
+        shifted_month + 3
+    } else {
+        shifted_month - 9
+    };
+    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    format!(
+        "{}, {:02} {} {:04} {:02}:{:02}:{:02} GMT",
+        WEEKDAYS[weekday],
+        day,
+        MONTHS[(month - 1) as usize],
+        year,
+        second_of_day / 3600,
+        second_of_day % 3600 / 60,
+        second_of_day % 60,
+    )
+}
+
 /// `CookieSameSiteToCookieSameSiteForMetrics()`.
 fn cookie_same_site_to_cookie_same_site_for_metrics(same_site: CookieSameSite) -> i64 {
     // The C++ adds one to the enum value.
@@ -1328,6 +1367,49 @@ impl CanonicalCookie {
         cookie_line
     }
 
+    /// `BuildCookieAttributesLine()`: the cookie with its attributes, as
+    /// written in a `Set-Cookie` header.
+    pub fn build_cookie_attributes_line(cookie: &CanonicalCookie) -> String {
+        let mut cookie_line = String::new();
+        // In Mozilla, if you set a cookie like "AAA", it will have an empty token
+        // and a value of "AAA". When it sends the cookie back, it will send "AAA",
+        // so we need to avoid sending "=AAA" for a blank token value.
+        if !cookie.name().is_empty() {
+            cookie_line.push_str(cookie.name());
+            cookie_line.push('=');
+        }
+        cookie_line.push_str(cookie.value());
+        if !cookie.domain().is_empty() {
+            cookie_line.push_str("; domain=");
+            cookie_line.push_str(cookie.domain());
+        }
+        if !cookie.path().is_empty() {
+            cookie_line.push_str("; path=");
+            cookie_line.push_str(cookie.path());
+        }
+        if cookie.expiry_date() != Time::default() {
+            cookie_line.push_str("; expires=");
+            cookie_line.push_str(&time_format_http(cookie.expiry_date()));
+        }
+        if cookie.secure_attribute() {
+            cookie_line.push_str("; secure");
+        }
+        if cookie.is_http_only() {
+            cookie_line.push_str("; httponly");
+        }
+        if cookie.is_partitioned() && !has_nonce(cookie.partition_key()) {
+            cookie_line.push_str("; partitioned");
+        }
+        match cookie.same_site() {
+            CookieSameSite::NoRestriction => cookie_line.push_str("; samesite=none"),
+            CookieSameSite::LaxMode => cookie_line.push_str("; samesite=lax"),
+            CookieSameSite::StrictMode => cookie_line.push_str("; samesite=strict"),
+            // Nothing is appended if the samesite attribute was not set.
+            CookieSameSite::Unspecified => {}
+        }
+        cookie_line
+    }
+
     /// `GetAndAdjustPortForTrustworthyUrls()`.
     fn get_and_adjust_port_for_trustworthy_urls<D: UrlFunctions>(
         deps: &D,
@@ -1445,5 +1527,80 @@ impl CookieBaseOps for CanonicalCookie {
                 cookie_same_site_to_cookie_same_site_for_metrics(self.same_site()),
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use chromium_base::time::Time;
+    use net_cookies_s2::cookie_partition_key::{AncestorChainBit, CookiePartitionKey};
+    use url_parse_s1::gurl;
+
+    use super::*;
+    use crate::test_support::Fixture;
+
+    // The cookie time of the tests: the C++ tests use base::Time::Now().
+    fn test_now() -> Time {
+        Time::from_time_t(1_700_000_000)
+    }
+
+    // Ported from canonical_cookie_unittest.cc: BuildCookieAttributesLine.
+    #[test]
+    fn build_cookie_attributes_line() {
+        let mut fixture = Fixture::new(test_now());
+        let url = gurl("https://example.com/");
+        let create = |fixture: &Fixture, line: &str, key: Option<CookiePartitionKey>| {
+            CanonicalCookie::create_for_testing(
+                &fixture.env(),
+                &url,
+                line,
+                test_now(),
+                CookieSourceType::Other,
+                None,
+                key,
+                None,
+            )
+            .expect("the cookie is valid")
+        };
+        let cookie = create(&fixture, "A=B", None);
+        assert_eq!(
+            CanonicalCookie::build_cookie_attributes_line(&cookie),
+            "A=B; domain=example.com; path=/"
+        );
+        // Nameless cookies are sent back without a prefixed '='.
+        let cookie = create(&fixture, "C", None);
+        assert_eq!(
+            CanonicalCookie::build_cookie_attributes_line(&cookie),
+            "C; domain=example.com; path=/"
+        );
+        // An empty name with a value that contains '=' is written as the spec
+        // says, when the feature that rejects it is disabled.
+        fixture.features.set_enabled(
+            &net_base_s3::features::COOKIE_PARSE_REJECT_EMPTY_NAME_AMBIGUOUS,
+            false,
+        );
+        let cookie = create(&fixture, "=H=I", None);
+        assert_eq!(
+            CanonicalCookie::build_cookie_attributes_line(&cookie),
+            "H=I; domain=example.com; path=/"
+        );
+        fixture.features = chromium_base::feature::FeatureList::default();
+        // All attributes.
+        let key = CookiePartitionKey::from_url_for_testing(
+            fixture.env().deps,
+            fixture.env().suffixes,
+            &url,
+            AncestorChainBit::SameSite,
+            None,
+        );
+        let cookie = create(
+            &fixture,
+            "A=B; domain=.example.com; path=/; secure; httponly; partitioned; samesite=lax",
+            Some(key),
+        );
+        assert_eq!(
+            CanonicalCookie::build_cookie_attributes_line(&cookie),
+            "A=B; domain=.example.com; path=/; secure; httponly; partitioned; samesite=lax"
+        );
     }
 }

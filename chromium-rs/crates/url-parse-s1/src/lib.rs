@@ -13,15 +13,21 @@
 //! ## Tests ported
 //! - `url/url_parse_unittest.cc` in `tests/url_parse_unittest.rs`, except the
 //!   Windows-only cases in its `#ifdef WIN32` branch.
+//! - `url/url_util_unittest.cc` in `tests/url_util_unittest.rs`, except
+//!   `TestCanonicalizeWindowsPathWithLeadingNUL`, which is Windows-only.
+//! - `url/scheme_host_port_unittest.cc` in
+//!   `tests/scheme_host_port_unittest.rs`, except its `FUZZ_TEST_F` cases,
+//!   which need the fuzzing domains of `url/fuzz_test_utils.h`.
 //!
 //! ## Tests not ported
-//! - `url/gurl_unittest.cc`, `url/url_util_unittest.cc`,
-//!   `url/url_canon_unittest.cc`, `url/scheme_host_port_unittest.cc` and
+//! - `url/gurl_unittest.cc`, `url/url_canon_unittest.cc` and
 //!   `url/origin_unittest.cc`. These are not in `tests/` yet.
 //!
 //! ## Differences from the C++
 //! - `operator<<` for `Component` and `Parsed` is `Debug`, in another format.
 //! - An index outside the text reads as no character. C++ stops the program.
+//! - The scheme_host_port tests use a stand-in for ICU that maps only the name
+//!   "☃.net" to "xn--n3h.net". Other non-ASCII host names are invalid there.
 
 pub mod url_parse;
 

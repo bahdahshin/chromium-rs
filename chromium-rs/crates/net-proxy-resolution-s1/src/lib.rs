@@ -37,8 +37,9 @@
 //!   platforms are other systems. The direct service and the ChromeOS unset
 //!   service are ported. The `LOG(ERROR)` of the ChromeOS branch is not.
 //! - `net/proxy_resolution/proxy_host_matching_rules.cc`: the general rule
-//!   parser, `SchemeHostPortMatcherRule::FromUntrimmedRawString`, is in no
-//!   slice. The caller passes it in as a [`proxy_host_matching_rules::RuleParser`].
+//!   parser, `SchemeHostPortMatcherRule::FromUntrimmedRawString`, is in
+//!   `net-base-s4`. The caller passes it in as a
+//!   [`proxy_host_matching_rules::RuleParser`].
 //! - `net/proxy_resolution/proxy_host_matching_rules.cc`: the IP checks use
 //!   `std::net`, not `net::IPAddress`, because `net-base-s1` is not a
 //!   dependency of this crate. `net::IsLocalhost` is a private helper here
@@ -48,14 +49,24 @@
 //! - The build flags that the C++ `CHECK`s test. `ENABLE_BRACKETED_PROXY_URIS`
 //!   and `ENABLE_QUIC_PROXY_SUPPORT` are on, so the checks cannot fail.
 //!
+//! ## Tests ported
+//!
+//! - `proxy_config_unittest.cc` as `proxy_config_unittest`, except the
+//!   `EXPECT_CHECK_DEATH` cases, which need the builds where the flags are off.
+//! - `proxy_host_matching_rules_unittest.cc` as `proxy_host_matching_rules_unittest`.
+//! - `proxy_info_unittest.cc` as `proxy_info_unittest`.
+//! - `proxy_list_unittest.cc` as `proxy_list_unittest`, except the
+//!   `EXPECT_DEATH_IF_SUPPORTED` case of `MultiProxyChainToPacString`, which is
+//!   checked as `None` instead.
+//! - `tests.rs` holds further tests of this crate, with the helpers in `test_deps`.
+//!
 //! ## Tests not ported
 //!
-//! The tests in `tests.rs` cover the parts that need no `GURL` and no PAC
-//! parser. These C++ tests are not ported, because they need a `GURL` or the
-//! URI and PAC parsers, which need the `url` parser deps: `proxy_config_unittest.cc`,
-//! `proxy_host_matching_rules_unittest.cc`, `proxy_info_unittest.cc` (the
-//! parsing cases), and `proxy_list_unittest.cc` (the `SetFromPacString`,
-//! `RemoveProxiesWithoutScheme` and `Fallback` cases that parse PAC strings).
+//! - `proxy_config_unittest.cc`: `ParseProxyRulesDisallowQuicProxySupportIfBuildFlagDisabled`
+//!   and `ParseProxyRulesDisallowMultiProxyChainsInReleaseBuilds`. They check
+//!   for a crash in builds where the flags are off, and these builds are not
+//!   ported.
+//! - `proxy_list_unittest.cc`: none.
 //!
 //! ## Differences from the C++
 //!
@@ -65,6 +76,14 @@
 //!   It has `copy_from`, which takes the parser. The types that hold it,
 //!   [`proxy_config::ProxyRules`], [`proxy_config::ProxyConfig`] and their
 //!   rules, are not `Clone` for the same reason.
+//! - `kBypassProxyForUnspecifiedIpAddresses` is read as its default value. The
+//!   C++ checks the live `FeatureList` state, which a test can override. The
+//!   public `matches_implicit_rules` has no feature list parameter, so an
+//!   override does not change the result here.
+//! - The traffic annotation of `DIRECT_PROXY_TRAFFIC_ANNOTATION` has no text.
+//!   The `sender`, `description` and `policy` text of the C++ annotation is
+//!   not kept, because `define_network_traffic_annotation` in `net-log-s1`
+//!   ignores it.
 //! - `TimeTicks::Now()` is not in `chromium-base`. Methods that need the
 //!   current time take `now: TimeTicks`.
 //! - `NetLogWithSource` is in `net-extras-s1`, which is not a dependency. The
@@ -91,5 +110,15 @@ pub mod proxy_resolver;
 pub mod proxy_retry_info;
 pub mod resolve_host_request;
 
+#[cfg(test)]
+mod proxy_config_unittest;
+#[cfg(test)]
+mod proxy_host_matching_rules_unittest;
+#[cfg(test)]
+mod proxy_info_unittest;
+#[cfg(test)]
+mod proxy_list_unittest;
+#[cfg(test)]
+mod test_deps;
 #[cfg(test)]
 mod tests;

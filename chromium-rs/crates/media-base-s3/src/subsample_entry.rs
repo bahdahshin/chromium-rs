@@ -59,6 +59,15 @@ pub fn encrypted_ranges_to_subsample_entry(
         else {
             break;
         };
+        // DCHECKs of the C++ code.
+        debug_assert!(
+            encrypted_start >= cur,
+            "Encrypted range started before the current buffer pointer."
+        );
+        debug_assert!(
+            encrypted_end <= end,
+            "Encrypted range is outside the buffer range."
+        );
         let clear_bytes = encrypted_start.wrapping_sub(cur) as u32;
         let cypher_bytes = encrypted_end.wrapping_sub(encrypted_start) as u32;
         subsamples.push(SubsampleEntry::new(clear_bytes, cypher_bytes));

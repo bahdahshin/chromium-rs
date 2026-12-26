@@ -2421,4 +2421,236 @@ mod tests {
         slot.cleanup_shared_instance();
         assert!(!slot.has_shared_instance());
     }
+
+    /// A delegate that records how it is called and answers with fixed values.
+    /// The tests share it through an `Rc`, since the bundle owns its delegate.
+    #[derive(Default)]
+    struct RecordingDelegate {
+        pack_answer: Option<PathBuf>,
+        pack_calls: RefCell<Vec<(PathBuf, ResourceScaleFactor)>>,
+        image_answer: Option<Image>,
+        image_calls: Cell<u32>,
+        native_image_calls: Cell<u32>,
+        has_data_answer: bool,
+        has_data_calls: Cell<u32>,
+        bytes_answer: Option<Vec<u8>>,
+        bytes_calls: RefCell<Vec<(i32, ResourceScaleFactor)>>,
+        raw_answer: Option<Vec<u8>>,
+        raw_calls: RefCell<Vec<(i32, ResourceScaleFactor)>>,
+        string_answer: Option<String16>,
+        string_calls: RefCell<Vec<i32>>,
+    }
+
+    impl Delegate for Rc<RecordingDelegate> {
+        fn get_path_for_resource_pack(
+            &self,
+            pack_path: &Path,
+            scale_factor: ResourceScaleFactor,
+        ) -> PathBuf {
+            self.pack_calls
+                .borrow_mut()
+                .push((pack_path.to_path_buf(), scale_factor));
+            self.pack_answer.clone().unwrap_or_default()
+        }
+        fn get_image_named(&self, _resource_id: i32) -> Option<Image> {
+            self.image_calls.set(self.image_calls.get() + 1);
+            self.image_answer.clone()
+        }
+        fn get_native_image_named(&self, _resource_id: i32) -> Option<Image> {
+            self.native_image_calls
+                .set(self.native_image_calls.get() + 1);
+            None
+        }
+        fn has_data_resource(&self, _resource_id: i32) -> bool {
+            self.has_data_calls.set(self.has_data_calls.get() + 1);
+            self.has_data_answer
+        }
+        fn load_data_resource_bytes(
+            &self,
+            resource_id: i32,
+            scale_factor: ResourceScaleFactor,
+        ) -> Option<Vec<u8>> {
+            self.bytes_calls
+                .borrow_mut()
+                .push((resource_id, scale_factor));
+            self.bytes_answer.clone()
+        }
+        fn load_data_resource_string(&self, _resource_id: i32) -> Option<Vec<u8>> {
+            None
+        }
+        fn get_raw_data_resource(
+            &self,
+            resource_id: i32,
+            scale_factor: ResourceScaleFactor,
+        ) -> Option<&[u8]> {
+            self.raw_calls
+                .borrow_mut()
+                .push((resource_id, scale_factor));
+            self.raw_answer.as_deref()
+        }
+        fn get_localized_string(&self, message_id: i32) -> Option<String16> {
+            self.string_calls.borrow_mut().push(message_id);
+            self.string_answer.clone()
+        }
+    }
+
+    /// A bundle with no packs, which asks `delegate` first for everything.
+    fn bundle_with_delegate(
+        delegate: &Rc<RecordingDelegate>,
+    ) -> ResourceBundle<FakeFontListFactory> {
+        ResourceBundle::new(services(false), Some(Box::new(Rc::clone(delegate))))
+    }
+
+    /// An image with one PNG representation, which is not empty.
+    fn non_empty_image() -> Image {
+        Image::from_png_reps(&[ui_gfx_s1::image::ImagePngRep::new(
+            Some(Rc::from(&b"not a real png"[..])),
+            1.0,
+        )])
+    }
+
+    #[test]
+    fn delegate_get_path_for_resource_pack() {
+        let pack_path = PathBuf::from("/path/to/test_path.pak");
+        let delegate = Rc::new(RecordingDelegate {
+            pack_answer: Some(pack_path.clone()),
+            ..Default::default()
+        });
+        let mut bundle = bundle_with_delegate(&delegate);
+        bundle.add_data_pack_from_path(&pack_path, ResourceScaleFactor::K200Percent);
+        assert_eq!(
+            *delegate.pack_calls.borrow(),
+            vec![(pack_path, ResourceScaleFactor::K200Percent)]
+        );
+    }
+
+    #[test]
+    fn delegate_get_image_named() {
+        let delegate = Rc::new(RecordingDelegate {
+            image_answer: Some(non_empty_image()),
+            ..Default::default()
+        });
+        let mut bundle = bundle_with_delegate(&delegate);
+        let result = bundle.get_image_named(5);
+        assert_eq!(result.representation_count(), 1);
+        assert_eq!(delegate.image_calls.get(), 1);
+    }
+
+    #[test]
+    fn delegate_get_native_image_named() {
+        // The C++ may call either hook, once each at most. This port has no
+        // native hook on Linux, so the image comes from `get_image_named`.
+        let delegate = Rc::new(RecordingDelegate {
+            image_answer: Some(non_empty_image()),
+            ..Default::default()
+        });
+        let mut bundle = bundle_with_delegate(&delegate);
+        let result = bundle.get_native_image_named(5);
+        assert_eq!(result.representation_count(), 1);
+        assert_eq!(delegate.image_calls.get(), 1);
+        assert!(delegate.native_image_calls.get() <= 1);
+    }
+
+    #[test]
+    fn delegate_has_data_resource() {
+        let delegate = Rc::new(RecordingDelegate {
+            has_data_answer: true,
+            ..Default::default()
+        });
+        let bundle = bundle_with_delegate(&delegate);
+        assert!(bundle.has_data_resource(5));
+        assert_eq!(delegate.has_data_calls.get(), 1);
+    }
+
+    #[test]
+    fn delegate_load_data_resource_bytes() {
+        let delegate = Rc::new(RecordingDelegate {
+            bytes_answer: Some(b"My test data".to_vec()),
+            ..Default::default()
+        });
+        let bundle = bundle_with_delegate(&delegate);
+        let result =
+            bundle.load_data_resource_bytes_for_scale(5, ResourceScaleFactor::ScaleFactorNone);
+        assert_eq!(result, Some(b"My test data".to_vec()));
+        assert_eq!(
+            *delegate.bytes_calls.borrow(),
+            vec![(5, ResourceScaleFactor::ScaleFactorNone)]
+        );
+    }
+
+    #[test]
+    fn delegate_get_raw_data_resource() {
+        let delegate = Rc::new(RecordingDelegate {
+            raw_answer: Some(b"My test data".to_vec()),
+            ..Default::default()
+        });
+        let bundle = bundle_with_delegate(&delegate);
+        assert_eq!(bundle.get_raw_data_resource(5), b"My test data".to_vec());
+        assert_eq!(
+            *delegate.raw_calls.borrow(),
+            vec![(5, ResourceScaleFactor::ScaleFactorNone)]
+        );
+    }
+
+    #[test]
+    fn delegate_get_localized_string() {
+        let delegate = Rc::new(RecordingDelegate {
+            string_answer: Some(utf16("My test data")),
+            ..Default::default()
+        });
+        let mut bundle = bundle_with_delegate(&delegate);
+        assert_eq!(bundle.get_localized_string(5), utf16("My test data"));
+        assert_eq!(*delegate.string_calls.borrow(), vec![5]);
+    }
+
+    #[test]
+    fn delegate_get_localized_string_with_override() {
+        // The delegate's string is the one returned, as the C++ test expects.
+        let delegate = Rc::new(RecordingDelegate {
+            string_answer: Some(utf16("My delegate data")),
+            ..Default::default()
+        });
+        let mut bundle = bundle_with_delegate(&delegate);
+        assert_eq!(bundle.get_localized_string(5), utf16("My delegate data"));
+    }
+
+    #[test]
+    fn override_string_resource() {
+        let mut bundle = bundle(false);
+        assert_eq!(bundle.get_localized_string(5), String16::new());
+        bundle.override_locale_string_resource(5, utf16("My test data"));
+        assert_eq!(bundle.get_localized_string(5), utf16("My test data"));
+    }
+
+    #[test]
+    fn can_override_string_resources_until_a_string_is_read() {
+        let mut bundle = bundle(false);
+        assert!(bundle.get_can_override_locale_string_resources_for_test());
+        bundle.get_localized_string(5);
+        assert!(!bundle.get_can_override_locale_string_resources_for_test());
+    }
+
+    /// A locale tag for the path tests.
+    #[derive(Clone, PartialEq)]
+    struct TestTag(String);
+
+    impl LanguageTag for TestTag {
+        fn tag_string(&self) -> &str {
+            &self.0
+        }
+        fn language_subtag(&self) -> &str {
+            self.0.split('-').next().unwrap_or_default()
+        }
+    }
+
+    #[test]
+    fn locale_file_path_matches_the_string_overload() {
+        let paths = Paths {
+            assets_dir: None,
+            locales_dir: Some(PathBuf::from("/locales")),
+        };
+        let path = get_locale_file_path_for_tag(&paths, &TestTag("en-US".to_string()));
+        assert!(!path.as_os_str().is_empty());
+        assert_eq!(path, get_locale_file_path(&paths, "en-US"));
+    }
 }

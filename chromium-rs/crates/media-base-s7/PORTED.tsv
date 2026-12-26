@@ -37,9 +37,9 @@ media/base/video_frame.cc	1615	VideoFrame::CreateFrame	create_frame
 media/base/video_frame.cc	1615	VideoFrame::CreateVideoHoleFrame	create_video_hole_frame
 media/base/video_frame.cc	1615	VideoFrame::WrapTrackingToken	wrap_tracking_token
 media/base/video_frame.cc	1615	VideoFrame::CreateZeroInitializedFrame	create_zero_initialized_frame
-media/base/video_frame.cc	1615	VideoFrame::CreateFrameForNativeTexturesInternal	missing only used by WrapSharedImage, which is not ported
-media/base/video_frame.cc	1615	VideoFrame::WrapSharedImage	missing needs VideoPixelFormat/SharedImageFormat conversion and ClientSharedImage stride and unowned copy
-media/base/video_frame.cc	1615	VideoFrame::WrapMappableSharedImage	missing needs SharedImageFormat conversion, ClientSharedImage stride, and native pixmap planes
+media/base/video_frame.cc	1615	VideoFrame::CreateFrameForNativeTexturesInternal	create_frame_for_native_textures_internal
+media/base/video_frame.cc	1615	VideoFrame::WrapSharedImage	wrap_shared_image
+media/base/video_frame.cc	1615	VideoFrame::WrapMappableSharedImage	wrap_mappable_shared_image
 media/base/video_frame.cc	1615	VideoFrame::WrapExternalData	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
 media/base/video_frame.cc	1615	VideoFrame::WrapExternalDataWithLayout	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
 media/base/video_frame.cc	1615	VideoFrame::WrapExternalYuvDataWithLayout	missing copies the caller's bytes into the frame; C++ keeps a view of them, so later writes by the caller are not seen
@@ -71,9 +71,9 @@ media/base/video_frame.cc	1615	VideoFrame::BackWithOwnedSharedMemory	missing Rea
 media/base/video_frame.cc	1615	VideoFrame::HasDirectCpuAccess	has_direct_cpu_access
 media/base/video_frame.cc	1615	VideoFrame::HasSharedImage	has_shared_image
 media/base/video_frame.cc	1615	VideoFrame::HasMappableSharedImage	has_mappable_shared_image
-media/base/video_frame.cc	1615	VideoFrame::HasNativeMappableSharedImage	missing needs ClientSharedImage::is_shared_memory_for_video_frame
-media/base/video_frame.cc	1615	VideoFrame::AsyncMappingIsNonBlocking	missing needs ClientSharedImage::async_mapping_is_non_blocking
-media/base/video_frame.cc	1615	VideoFrame::GetGpuMemoryBufferHandle	missing needs the GpuMemoryBufferHandle clone path from ClientSharedImage
+media/base/video_frame.cc	1615	VideoFrame::HasNativeMappableSharedImage	has_native_mappable_shared_image
+media/base/video_frame.cc	1615	VideoFrame::AsyncMappingIsNonBlocking	async_mapping_is_non_blocking
+media/base/video_frame.cc	1615	VideoFrame::GetGpuMemoryBufferHandle	get_gpu_memory_buffer_handle
 media/base/video_frame.cc	1615	VideoFrame::IsSameAllocation	is_same_allocation
 media/base/video_frame.cc	1615	VideoFrame::ColorSpace	color_space
 media/base/video_frame.cc	1615	VideoFrame::set_color_space	set_color_space

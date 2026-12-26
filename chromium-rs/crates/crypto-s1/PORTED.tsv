@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+crypto/nss_crypto_module_delegate.h	17	(file)	(file) types and callback interface: see nss_crypto_module_delegate.rs
+crypto/nss_crypto_module_delegate.h	17	CryptoModuleBlockingPasswordDelegate::wincx	wincx
+crypto/nss_crypto_module_delegate.h	17	CryptoModuleBlockingPasswordDelegate::RequestPassword	request_password
+crypto/nss_crypto_module_delegate.h	17	CryptoModuleBlockingPasswordDelegate::~CryptoModuleBlockingPasswordDelegate	builtin Drop
+crypto/scoped_nss_types.h	59	(file)	(file) typedefs: see scoped_nss_types.rs
+crypto/scoped_nss_types.h	59	NSSDestroyer::operator()	builtin Drop: the owner frees the NSS object in its Drop
+crypto/scoped_nss_types.h	59	NSSDestroyer1::operator()	builtin Drop: the owner frees the NSS object in its Drop
+crypto/nss_util_internal.h	64	(file)	(file) functions and classes are in nss_util_internal.rs and nss_util.rs
+crypto/nss_util.h	31	(file)	(file) declarations are in nss_util.rs; ChromeOS ones are not in this slice
+crypto/nss_util.cc	277	(file)	(file) see nss_util.rs
+crypto/nss_util.cc	277	GetXdgDataNssdbDirectory	get_xdg_data_nssdb_directory
+crypto/nss_util.cc	277	GetHomeNssdbDirectory	get_home_nssdb_directory
+crypto/nss_util.cc	277	GetDefaultNSSConfigDirectory	get_default_nss_config_directory
+crypto/nss_util.cc	277	PrepareDefaultConfigDirectory	prepare_default_config_directory
+crypto/nss_util.cc	277	GetInitialConfigDirectory	get_initial_config_directory
+crypto/nss_util.cc	277	PKCS11PasswordFunc	pkcs11_password_func
+crypto/nss_util.cc	277	NSPRInitSingleton::NSPRInitSingleton	ensure_nspr_init
+crypto/nss_util.cc	277	GetNSPRInitSingleton	ensure_nspr_init
+crypto/nss_util.cc	277	CrashOnNSSInitFailure	crash_on_nss_init_failure
+crypto/nss_util.cc	277	NSSInitSingleton::OpenSoftwareNSSDB	open_software_nss_db
+crypto/nss_util.cc	277	NSSInitSingleton::CloseSoftwareNSSDB	close_software_nss_db
+crypto/nss_util.cc	277	NSSInitSingleton::NSSInitSingleton	init_nss_singleton
+crypto/nss_util.cc	277	GetNSSInitSingleton	nss_init_singleton
+crypto/nss_util.cc	277	OpenSoftwareNSSDB	open_software_nss_db
+crypto/nss_util.cc	277	CloseSoftwareNSSDB	close_software_nss_db
+crypto/nss_util.cc	277	EnsureNSPRInit	ensure_nspr_init
+crypto/nss_util.cc	277	EnsureNSSInit	ensure_nss_init
+crypto/nss_util.cc	277	CheckNSSVersion	check_nss_version
+crypto/nss_util.cc	277	AutoSECMODListReadLock::AutoSECMODListReadLock	AutoSECMODListReadLock::new
+crypto/nss_util.cc	277	AutoSECMODListReadLock::~AutoSECMODListReadLock	builtin Drop
+crypto/nss_util.cc	277	PRTimeToBaseTime	prtime_to_base_time
+crypto/nss_util.cc	277	BaseTimeToPRTime	base_time_to_prtime
+crypto/nss_util.cc	277	LoadNSSModule	load_nss_module
+crypto/nss_util.cc	277	GetNSSErrorMessage	get_nss_error_message
+crypto/openssl_util.h	60	(file)	(file) see openssl_util.rs
+crypto/openssl_util.h	60	ScopedOpenSSLSafeSizeBuffer::ScopedOpenSSLSafeSizeBuffer	ScopedOpenSSLSafeSizeBuffer::new
+crypto/openssl_util.h	60	ScopedOpenSSLSafeSizeBuffer::~ScopedOpenSSLSafeSizeBuffer	builtin Drop
+crypto/openssl_util.h	60	ScopedOpenSSLSafeSizeBuffer::safe_buffer	safe_buffer
+crypto/openssl_util.h	60	OpenSSLErrStackTracer::OpenSSLErrStackTracer	OpenSSLErrStackTracer::new
+crypto/openssl_util.h	60	OpenSSLErrStackTracer::~OpenSSLErrStackTracer	builtin Drop
+crypto/openssl_util.h	60	CbbAsSpan	cbb_as_span
+crypto/openssl_util.h	60	CryptoBufferAsSpan	crypto_buffer_as_span
+crypto/openssl_util.cc	25	(file)	(file) see openssl_util.rs
+crypto/openssl_util.cc	25	OpenSSLErrorCallback	missing only logs the OpenSSL error queue (DVLOG); logging is left out
+crypto/openssl_util.cc	25	ClearOpenSSLERRStack	clear_openssl_err_stack
+crypto/secure_hash.h	26	(file)	(file) see secure_hash.rs
+crypto/secure_hash.h	26	SecureHash::~SecureHash	builtin Drop
+crypto/secure_hash.h	26	SecureHash::Update	SecureHash::update
+crypto/secure_hash.h	26	SecureHash::Finish	SecureHash::finish
+crypto/secure_hash.h	26	SecureHash::GetHashLength	SecureHash::get_hash_length
+crypto/secure_hash.h	26	SecureHash::Clone	SecureHash::clone_box
+crypto/secure_hash.h	26	SecureHash::SecureHash	builtin default: the trait has no state
+crypto/secure_hash.cc	65	(file)	(file) see secure_hash.rs
+crypto/secure_hash.cc	65	SecureHashSHA256::SecureHashSHA256	SecureHashImpl::new
+crypto/secure_hash.cc	65	SecureHashSHA256::SecureHashSHA256	builtin Clone
+crypto/secure_hash.cc	65	SecureHashSHA256::~SecureHashSHA256	builtin Drop
+crypto/secure_hash.cc	65	SecureHashSHA256::Update	SecureHashImpl::update
+crypto/secure_hash.cc	65	SecureHashSHA256::Finish	SecureHashImpl::finish
+crypto/secure_hash.cc	65	SecureHashSHA256::Clone	SecureHashImpl::clone_box
+crypto/secure_hash.cc	65	SecureHashSHA256::GetHashLength	SecureHashImpl::get_hash_length
+crypto/secure_hash.cc	65	SecureHashSHA512::SecureHashSHA512	SecureHashImpl::new
+crypto/secure_hash.cc	65	SecureHashSHA512::SecureHashSHA512	builtin Clone
+crypto/secure_hash.cc	65	SecureHashSHA512::~SecureHashSHA512	builtin Drop
+crypto/secure_hash.cc	65	SecureHashSHA512::Update	SecureHashImpl::update
+crypto/secure_hash.cc	65	SecureHashSHA512::Finish	SecureHashImpl::finish
+crypto/secure_hash.cc	65	SecureHashSHA512::Clone	SecureHashImpl::clone_box
+crypto/secure_hash.cc	65	SecureHashSHA512::GetHashLength	SecureHashImpl::get_hash_length
+crypto/secure_hash.cc	65	SecureHash::Create	create
+crypto/sha2.h	15	(file)	(file) see sha2.rs
+crypto/sha2.cc	16	(file)	(file) see sha2.rs
+crypto/sha2.cc	16	SHA256Hash	sha256_hash
+crypto/sha2.cc	16	SHA256HashString	sha256_hash_string
+crypto/hash.h	73	(file)	(file) see hash.rs
+crypto/hash.h	73	DigestSizeForHashKind	digest_size_for_hash_kind
+crypto/hash.cc	123	(file)	(file) see hash.rs
+crypto/hash.cc	123	Hash	hash_into
+crypto/hash.cc	123	Hash	hash_into
+crypto/hash.cc	123	Hash	hash
+crypto/hash.cc	123	Hash	hash
+crypto/hash.cc	123	Sha256	sha256
+crypto/hash.cc	123	Sha256	sha256
+crypto/hash.cc	123	Sha512	sha512
+crypto/hash.cc	123	Sha512	sha512
+crypto/hash.cc	123	EVPMDForHashKind	missing returns a BoringSSL EVP_MD pointer; the port passes HashKind to Primitives
+crypto/hash.cc	123	HashKindForEVPMD	missing takes a BoringSSL EVP_MD pointer; the port has no counterpart
+crypto/hash.cc	123	Hasher::Hasher	Hasher::new
+crypto/hash.cc	123	Hasher::Hasher	builtin Clone
+crypto/hash.cc	123	Hasher::Hasher	builtin move: Rust moves the state
+crypto/hash.cc	123	Hasher::operator=	builtin Clone
+crypto/hash.cc	123	Hasher::operator=	builtin move: Rust moves the state
+crypto/hash.cc	123	Hasher::Update	Hasher::update
+crypto/hash.cc	123	Hasher::Update	Hasher::update
+crypto/hash.cc	123	Hasher::Finish	Hasher::finish
+crypto/hash.cc	123	HashFile	hash_file
+crypto/subtle_passkey.h	51	(file)	(file) see subtle_passkey.rs
+crypto/subtle_passkey.cc	8	(file)	(file) see subtle_passkey.rs
+crypto/subtle_passkey.cc	8	SubtlePassKey::ForTesting	SubtlePassKey::for_testing
+crypto/kdf.h	42	(file)	(file) see kdf.rs
+crypto/kdf.h	42	Hkdf	hkdf_array
+crypto/kdf.cc	42	(file)	(file) see kdf.rs
+crypto/kdf.cc	42	Pbkdf2HmacSha1	pbkdf2_hmac_sha1
+crypto/kdf.cc	42	Scrypt	scrypt
+crypto/kdf.cc	42	Hkdf	hkdf
+crypto/random.h	18	(file)	(file) see random.rs
+crypto/random.h	18	RandBytesAsArray	rand_bytes_as_array
+crypto/random.cc	14	(file)	(file) see random.rs
+crypto/random.cc	14	RandBytes	rand_bytes
+crypto/random.cc	14	RandBytesAsVector	rand_bytes_as_vector
+crypto/secure_util.h	11	(file)	(file) see secure_util.rs
+crypto/secure_util.cc	20	(file)	(file) see secure_util.rs
+crypto/secure_util.cc	20	SecureMemEqual	secure_mem_equal
+crypto/secure_util.cc	20	SecureZeroBuffer	secure_zero_buffer
+crypto/hmac.h	61	(file)	(file) see hmac.rs
+crypto/hmac.cc	96	(file)	(file) see hmac.rs
+crypto/hmac.cc	96	Sign	sign
+crypto/hmac.cc	96	Verify	verify
+crypto/hmac.cc	96	SignSha256	sign_sha256
+crypto/hmac.cc	96	SignSha512	sign_sha512
+crypto/hmac.cc	96	VerifySha256	verify_sha256
+crypto/hmac.cc	96	VerifySha512	verify_sha512
+crypto/hmac.cc	96	HmacSigner::HmacSigner	HmacSigner::new
+crypto/hmac.cc	96	HmacSigner::Update	HmacSigner::update
+crypto/hmac.cc	96	HmacSigner::Finish	HmacSigner::finish_into
+crypto/hmac.cc	96	HmacSigner::Finish	HmacSigner::finish
+crypto/hmac.cc	96	HmacVerifier::HmacVerifier	HmacVerifier::new
+crypto/hmac.cc	96	HmacVerifier::Update	HmacVerifier::update
+crypto/hmac.cc	96	HmacVerifier::Finish	HmacVerifier::finish
+crypto/process_bound_string.h	138	(file)	(file) see process_bound_string.rs
+crypto/process_bound_string.h	138	NoOpDeallocateObserver::operator()	NoOpDeallocateObserver::observe
+crypto/process_bound_string.h	138	SecureAllocator::SecureAllocator	builtin conversion: Rust has no allocator type
+crypto/process_bound_string.h	138	SecureAllocator::allocate	SecureBuffer::with_capacity
+crypto/process_bound_string.h	138	SecureAllocator::deallocate	SecureBuffer::drop
+crypto/process_bound_string.h	138	ProcessBound::operator=	builtin Clone
+crypto/process_bound_string.h	138	ProcessBound::ProcessBound	builtin move: mem::take leaves the default value
+crypto/process_bound_string.h	138	ProcessBound::operator=	builtin move: mem::take leaves the default value
+crypto/process_bound_string.h	138	ProcessBound::ProcessBound	ProcessBound::new
+crypto/process_bound_string.h	138	ProcessBound::~ProcessBound	builtin Drop
+crypto/process_bound_string.h	138	ProcessBound::value	value
+crypto/process_bound_string.h	138	ProcessBound::secure_value	secure_value
+crypto/process_bound_string.h	138	ProcessBound::size	size
+crypto/process_bound_string.h	138	ProcessBound::empty	empty
+crypto/process_bound_string.h	138	ProcessBound::is_encrypted	is_encrypted
+crypto/process_bound_string.h	138	ProcessBound::DecryptData	decrypt_data
+crypto/process_bound_string.cc	64	(file)	(file) see process_bound_string.rs
+crypto/process_bound_string.cc	64	MaybeRoundUp	maybe_round_up
+crypto/process_bound_string.cc	64	MaybeEncryptBuffer	maybe_encrypt_buffer
+crypto/process_bound_string.cc	64	MaybeDecryptBuffer	maybe_decrypt_buffer
+crypto/aes_cbc.h	17	(file)	(file) see aes_cbc.rs
+crypto/aes_cbc.cc	54	(file)	(file) see aes_cbc.rs
+crypto/aes_cbc.cc	54	Encrypt	encrypt
+crypto/aes_cbc.cc	54	Decrypt	decrypt
+crypto/aes_ctr.h	25	(file)	(file) see aes_ctr.rs
+crypto/aes_ctr.cc	55	(file)	(file) see aes_ctr.rs
+crypto/aes_ctr.cc	55	DoCTR	do_ctr
+crypto/aes_ctr.cc	55	Encrypt	encrypt
+crypto/aes_ctr.cc	55	Decrypt	decrypt
+crypto/aes_ctr.cc	55	Encrypt	encrypt_to_vec
+crypto/aes_ctr.cc	55	Decrypt	decrypt_to_vec
+crypto/crypto_export.h	16	(file)	(file) no code: CRYPTO_EXPORT is a build setting
+crypto/evp.h	15	(file)	(file) see evp.rs
+crypto/evp.cc	36	(file)	(file) see evp.rs
+crypto/evp.cc	36	PublicKeyFromBytes	public_key_from_bytes
+crypto/evp.cc	36	PrivateKeyFromBytes	private_key_from_bytes
+crypto/evp.cc	36	PublicKeyToBytes	public_key_to_bytes
+crypto/evp.cc	36	PrivateKeyToBytes	private_key_to_bytes
+crypto/pem.h	21	(file)	(file) see pem.rs
+crypto/pem.cc	33	(file)	(file) see pem.rs
+crypto/pem.cc	33	MessagesFromFile	messages_from_file
+crypto/pem.cc	33	SingleMessageFromFile	single_message_from_file

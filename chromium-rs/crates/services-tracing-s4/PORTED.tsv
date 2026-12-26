@@ -1,0 +1,143 @@
+# C++ file	lines	function	in Rust
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	(file)	constants and types: see the module docs
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::name	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::target_buffer	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::trace_duration_ms	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::tracing_session_id	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::chrome_config	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::legacy_config	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::track_event_config_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::etw_config_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::system_metrics_config_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::histogram_samples_config_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::chromium_sampling_heap_profiler_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::chromium_stack_sampling_profiler_raw	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.h	71	StructTraits<tracing::mojom::DataSourceConfigDataView, perfetto::DataSourceConfig>::interceptor_config	DataSourceConfig::to_mojom
+services/tracing/public/mojom/data_source_config_mojom_traits.cc	60	(file)	constants and types: see the module docs
+services/tracing/public/mojom/data_source_config_mojom_traits.cc	60	StructTraits:: Read	DataSourceConfig::from_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	(file)	constants and types: see the module docs
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::name	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::id	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::will_notify_on_start	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::will_notify_on_stop	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::handles_incremental_state_clear	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.h	38	StructTraits<tracing::mojom::DataSourceRegistrationDataView, perfetto::DataSourceDescriptor>::track_event_descriptor_raw	DataSourceDescriptor::to_mojom
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.cc	26	(file)	constants and types: see the module docs
+services/tracing/public/mojom/data_source_descriptor_mojom_traits.cc	26	StructTraits:: Read	DataSourceDescriptor::from_mojom
+services/tracing/public/mojom/interceptor_config_mojom_traits.h	30	(file)	constants and types: see the module docs
+services/tracing/public/mojom/interceptor_config_mojom_traits.h	30	StructTraits<tracing::mojom::InterceptorConfigDataView, perfetto::protos::gen::InterceptorConfig>::name	interceptor_config_to_mojom
+services/tracing/public/mojom/interceptor_config_mojom_traits.h	30	StructTraits<tracing::mojom::InterceptorConfigDataView, perfetto::protos::gen::InterceptorConfig>::console_config	output_to_mojom
+services/tracing/public/mojom/interceptor_config_mojom_traits.cc	27	(file)	constants and types: see the module docs
+services/tracing/public/mojom/interceptor_config_mojom_traits.cc	27	StructTraits:: Read	interceptor_config_from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	(file)	constants and types: see the module docs
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	EnumTraits<tracing::mojom::BufferFillPolicy, perfetto::TraceConfig::BufferConfig::FillPolicy>::ToMojom	FillPolicy::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	EnumTraits<tracing::mojom::BufferFillPolicy, perfetto::TraceConfig::BufferConfig::FillPolicy>::FromMojom	FillPolicy::from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::BufferConfigDataView, perfetto::TraceConfig::BufferConfig>::size_kb	BufferConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::BufferConfigDataView, perfetto::TraceConfig::BufferConfig>::fill_policy	BufferConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::DataSourceDataView, perfetto::TraceConfig::DataSource>::config	DataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::DataSourceDataView, perfetto::TraceConfig::DataSource>::producer_name_filter	DataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::PerfettoBuiltinDataSourceDataView, perfetto::TraceConfig::BuiltinDataSource>::disable_clock_snapshotting	BuiltinDataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::PerfettoBuiltinDataSourceDataView, perfetto::TraceConfig::BuiltinDataSource>::disable_trace_config	BuiltinDataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::PerfettoBuiltinDataSourceDataView, perfetto::TraceConfig::BuiltinDataSource>::disable_system_info	BuiltinDataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::PerfettoBuiltinDataSourceDataView, perfetto::TraceConfig::BuiltinDataSource>::disable_service_events	BuiltinDataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::PerfettoBuiltinDataSourceDataView, perfetto::TraceConfig::BuiltinDataSource>::primary_trace_clock_id	BuiltinDataSource::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::IncrementalStateConfigDataView, perfetto::TraceConfig::IncrementalStateConfig>::clear_period_ms	IncrementalStateConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::data_sources	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::perfetto_builtin_data_source	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::buffers	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::incremental_state_config	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::duration_ms	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::flush_period	TraceConfig::flush_period
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::flush_timeout	TraceConfig::flush_timeout
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::write_into_file	TraceConfig::to_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::trace_uuid	TraceConfig::trace_uuid
+services/tracing/public/mojom/trace_config_mojom_traits.h	162	StructTraits<tracing::mojom::TraceConfigDataView, perfetto::TraceConfig>::unique_session_name	TraceConfig::unique_session_name
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	(file)	constants and types: see the module docs
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	StructTraits:: Read	BufferConfig::from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	StructTraits:: Read	DataSource::from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	StructTraits:: Read	BuiltinDataSource::from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	StructTraits:: Read	IncrementalStateConfig::from_mojom
+services/tracing/public/mojom/trace_config_mojom_traits.cc	102	StructTraits:: Read	TraceConfig::from_mojom
+services/tracing/trace_json_exporter_service.h	32	(file)	constants and types: see the module docs
+services/tracing/trace_json_exporter_service.cc	180	(file)	constants and types: see the module docs
+services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::JsonPipeOutputWriter	JsonPipeOutputWriter::new
+services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::AppendString	JsonPipeOutputWriter::append_string
+services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::Flush	JsonPipeOutputWriter::flush
+services/tracing/trace_json_exporter_service.cc	180	JsonPipeOutputWriter::WriteBuffer	JsonPipeOutputWriter::write_buffer
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::CreateTaskRunner	missing background sequence: this port has no task runner, so the export runs on the calling thread
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::Worker	run_worker
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::OnDataAvailable	run_worker
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::OnDataComplete	run_worker
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::RunExport	run_export
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::Worker::Finish	run_worker
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::TraceJsonExporterService	TraceJsonExporterService::new
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::~TraceJsonExporterService	builtin Drop
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::ExportJson	TraceJsonExporterService::export_json
+services/tracing/trace_json_exporter_service.cc	180	TraceJsonExporterService::OnExportComplete	TraceJsonExporterService::export_json
+services/image_annotation/image_annotation_utils.h	14	(file)	constants and types: see the module docs
+services/image_annotation/image_annotation_utils.cc	16	(file)	constants and types: see the module docs
+services/image_annotation/image_annotation_utils.cc	16	ParseDescFailureReason	parse_desc_failure_reason
+services/image_annotation/image_annotation_metrics.h	86	(file)	constants and types: see the module docs
+services/image_annotation/image_annotation_metrics.cc	99	(file)	constants and types: see the module docs
+services/image_annotation/image_annotation_metrics.cc	99	ReportCacheHit	report_cache_hit
+services/image_annotation/image_annotation_metrics.cc	99	ReportJsonParseSuccess	report_json_parse_success
+services/image_annotation/image_annotation_metrics.cc	99	ReportPixelFetchSuccess	report_pixel_fetch_success
+services/image_annotation/image_annotation_metrics.cc	99	ReportOcrAnnotation	report_ocr_annotation
+services/image_annotation/image_annotation_metrics.cc	99	ReportDescAnnotation	report_desc_annotation
+services/image_annotation/image_annotation_metrics.cc	99	ReportDescFailure	report_desc_failure
+services/image_annotation/image_annotation_metrics.cc	99	ReportServerNetError	report_server_net_error
+services/image_annotation/image_annotation_metrics.cc	99	ReportServerResponseCode	report_server_response_code
+services/image_annotation/image_annotation_metrics.cc	99	ReportServerLatency	report_server_latency
+services/image_annotation/image_annotation_metrics.cc	99	ReportImageRequestIncludesDesc	report_image_request_includes_desc
+services/image_annotation/image_annotation_metrics.cc	99	ReportImageRequestIncludesIcon	report_image_request_includes_icon
+services/image_annotation/image_annotation_metrics.cc	99	ReportServerRequestSizeKB	report_server_request_size_kb
+services/image_annotation/image_annotation_metrics.cc	99	ReportServerResponseSizeBytes	report_server_response_size_bytes
+services/image_annotation/image_annotation_metrics.cc	99	ReportOcrStatus	report_ocr_status
+services/image_annotation/image_annotation_metrics.cc	99	ReportDescStatus	report_desc_status
+services/image_annotation/image_annotation_metrics.cc	99	ReportEngineKnown	report_engine_known
+services/image_annotation/image_annotation_metrics.cc	99	ReportSourcePixelCount	report_source_pixel_count
+services/image_annotation/image_annotation_metrics.cc	99	ReportEncodedJpegSize	report_encoded_jpeg_size
+services/image_annotation/image_annotation_metrics.cc	99	ReportClientResult	report_client_result
+services/image_annotation/image_annotation_metrics.cc	99	ReportMantaImageResult	report_manta_image_result
+services/image_annotation/public/cpp/image_processor.h	31	(file)	constants and types: see the module docs
+services/image_annotation/public/cpp/image_processor.cc	80	(file)	constants and types: see the module docs
+services/image_annotation/public/cpp/image_processor.cc	80	ScaleImage	scale_image
+services/image_annotation/public/cpp/image_processor.cc	80	ScaleAndEncodeImage	scale_and_encode_image
+services/image_annotation/public/cpp/image_processor.cc	80	ImageProcessor::ImageProcessor	ImageProcessor::new
+services/image_annotation/public/cpp/image_processor.cc	80	ImageProcessor::GetPendingRemote	ImageProcessor::get_pending_remote
+services/image_annotation/public/cpp/image_processor.cc	80	ImageProcessor::GetJpgImageData	ImageProcessor::get_jpg_image_data
+services/metrics/public/cpp/metrics_export.h	16	(file)	constants and types: see the module docs
+services/metrics/public/cpp/metrics_utils.h	17	(file)	constants and types: see the module docs
+services/metrics/public/cpp/metrics_utils.cc	72	(file)	constants and types: see the module docs
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMin	get_exponential_bucket_min
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMinForUserTiming	get_exponential_bucket_min_for_user_timing
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMinForFineUserTiming	get_exponential_bucket_min_for_fine_user_timing
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMinForCounts1000	get_exponential_bucket_min_for_counts_1000
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMinForBytes	get_exponential_bucket_min_for_bytes
+services/metrics/public/cpp/metrics_utils.cc	72	GetExponentialBucketMinForBytesUnder1KB	get_exponential_bucket_min_for_bytes_under_1kb
+services/metrics/public/cpp/metrics_utils.cc	72	GetLinearBucketMin	get_linear_bucket_min
+services/metrics/public/cpp/metrics_utils.cc	72	GetLinearBucketMin	get_linear_bucket_min_f64
+services/metrics/public/cpp/metrics_utils.cc	72	GetSemanticBucketMinForDurationTiming	get_semantic_bucket_min_for_duration_timing
+services/metrics/public/cpp/ukm_recorder_impl_utils.h	28	(file)	constants and types: see the module docs
+services/metrics/public/cpp/ukm_recorder_impl_utils.cc	33	(file)	constants and types: see the module docs
+services/metrics/public/cpp/ukm_recorder_impl_utils.cc	33	RecordDroppedEntry	record_dropped_entry
+services/metrics/public/cpp/ukm_recorder_impl_utils.cc	33	RecordDroppedWebDXFeaturesSet	record_dropped_web_dx_features_set
+services/metrics/public/cpp/ukm_source.h	66	(file)	constants and types: see the module docs
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::id	id
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::url	url
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::resolved_urls	resolved_urls
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::urls	urls
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::navigation_data	navigation_data
+services/metrics/public/cpp/ukm_source.h	66	UkmSource::creation_time	creation_time
+services/metrics/public/cpp/ukm_source.cc	202	(file)	constants and types: see the module docs
+services/metrics/public/cpp/ukm_source.cc	202	GetTruncationStatus	get_truncation_status
+services/metrics/public/cpp/ukm_source.cc	202	SetTruncatedURL	set_truncated_url
+services/metrics/public/cpp/ukm_source.cc	202	ToProtobufSourceType	to_protobuf_source_type
+services/metrics/public/cpp/ukm_source.cc	202	ToProtobufActivityType	to_protobuf_activity_type
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::SetAndroidActivityTypeState	UkmSource::set_android_activity_type_state
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::NavigationData::CopyWithSanitizedUrls	NavigationData::copy_with_sanitized_urls
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::UkmSource	UkmSource::new
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::UkmSource	UkmSource::from_navigation_data
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::UpdateUrl	UkmSource::update_url
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::set_resolved_urls	UkmSource::set_resolved_urls
+services/metrics/public/cpp/ukm_source.cc	202	UkmSource::PopulateProto	UkmSource::populate_proto

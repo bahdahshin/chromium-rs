@@ -7,25 +7,27 @@
 //!
 //! ## Not ported
 //!
-//! - `CanonicalCookie::BuildCookieAttributesLine()` (`canonical_cookie.cc`).
-//!   It formats the `Expires` attribute with `HttpUtil::TimeFormatHTTP()`,
-//!   which the `http-util` crate does not provide.
 //! - The `operator<<` and `PrintTo` functions are Rust's `Debug` output.
+//! - `CanonicalCookie::BuildCookieAttributesLine()` is ported, but
+//!   `HttpUtil::TimeFormatHTTP()` is not in the `http-util` crate. It is
+//!   written as a private function of `canonical_cookie.rs`
+//!   (`time_format_http`), from the same formula.
 //!
 //! ## Tests not ported
 //!
-//! Only the tests of `cookie_util_unittest.cc` that need no cookie store and no
-//! SameSite context are ported, in `cookie_util.rs`: `TestDomainIsHostOnly`,
-//! `TestIsDomainMatch`, `TestIsOnPath`, `TestIsOnPathCaseSensitive`,
-//! `ParseCookieMaxAge` and `TestRequestCookieParsing`. Not ported: the rest of `cookie_util_unittest.cc`
-//! (the `GetCookieDomainWithString`, date parsing, prefix,
-//! partitioning and `ComputeSameSiteContext` tests) and all of
-//! `canonical_cookie_unittest.cc`.
+//! Ported: all of `cookie_util_unittest.cc` except the Windows branch of
+//! `GetCookieDomainWithString_UnknownSchemeUrl`, all of `cookie_base_unittest.cc`,
+//! and `CanonicalCookieTest.BuildCookieAttributesLine` of
+//! `canonical_cookie_unittest.cc`. The tests are in `cookie_util.rs`,
+//! `cookie_util_tests.rs`, `cookie_base.rs` and `canonical_cookie.rs`.
+//!
+//! Not ported: the other 78 tests of `canonical_cookie_unittest.cc`.
 //!
 //! ## Differences from the C++
 //!
 //! - Names and values are `String`. Bytes that are not UTF-8 are replaced when a
-//!   cookie line is parsed. The C++ keeps them. **This is a mistake to repair.**
+//!   cookie line is parsed. The C++ keeps them. The signatures are kept, so
+//!   this is not changed here.
 //! - The global state of the C++ (feature flags, the public suffix list, the
 //!   IDNA tables, the URL functions, the clock and the histograms) is passed in
 //!   a `cookie_util::CookieEnv`, so no global is needed.
@@ -48,3 +50,8 @@ pub mod cookie_base;
 pub mod cookie_util;
 pub mod ref_unique_cookie_key;
 pub mod unique_cookie_key;
+
+#[cfg(test)]
+mod cookie_util_tests;
+#[cfg(test)]
+mod test_support;

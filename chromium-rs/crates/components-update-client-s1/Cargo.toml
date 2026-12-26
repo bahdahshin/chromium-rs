@@ -1,0 +1,21 @@
+[package]
+name = "components-update-client-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/update_client"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s2 = { path = "../net-base-s2" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+url-s3 = { path = "../url-s3" }

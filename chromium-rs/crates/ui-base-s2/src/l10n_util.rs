@@ -674,6 +674,14 @@ mod tests {
         assert!(get_display_name_for_country(&services, "", &en).is_empty());
     }
 
+    /// `GetDisplayNameForCountryEmptyCode`.
+    #[test]
+    fn get_display_name_for_country_empty_code() {
+        let services = FakeServices::default();
+        let en = services.known_language_tag("en");
+        assert_eq!(get_display_name_for_country(&services, "", &en), utf16(""));
+    }
+
     #[test]
     fn user_facing_ui_locales_skip_chinese_and_norwegian_without_data() {
         let services = FakeServices::default();

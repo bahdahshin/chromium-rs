@@ -7,18 +7,33 @@
 
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
+use chromium_base::feature::FeatureList;
 use chromium_base::time::TimeDelta;
+use chromium_mojom::gpu::ipc::common::constants::CommandBufferNamespace;
+use components_viz_s1::shared_image_format::{
+    MultiPlaneFormat, SharedImageFormat, SinglePlaneFormat,
+};
+use gpu_command_buffer_client_s1::client_shared_image::ClientSharedImage;
+use gpu_command_buffer_client_s1::mailbox::Mailbox;
+use gpu_command_buffer_client_s1::shared_image_info::SharedImageMetadata;
+use gpu_command_buffer_client_s1::shared_image_usage::SharedImageUsageSet;
+use gpu_command_buffer_client_s1::sync_token::{CommandBufferId, SyncToken};
+use gpu_command_buffer_client_s1::test_support::CounterRandom;
 use media_base_s1::limits;
 use media_base_s1::timestamp_constants::NO_TIMESTAMP;
 use media_base_s3::color_plane_layout::ColorPlaneLayout;
 use media_base_s3::video_frame_layout::VideoFrameLayout;
 use media_base_s4::video_types::{self, VideoPixelFormat};
+use third_party_api::skia::AlphaType;
+use ui_gfx_s1::buffer_types::BufferUsage;
 use ui_gfx_s1::geometry::size::Size;
+use ui_gfx_s1::surface_origin::SurfaceOrigin;
 use ui_gfx_s2::geometry::rect::Rect;
+use ui_gfx_s3::color_space::ColorSpace;
 
-use crate::video_frame::{Plane, StorageType, VideoFrame};
+use crate::video_frame::{Plane, StorageType, SyncTokenClient, VideoFrame};
 
 /// `CreateTestY16Frame`: fills the visible area with a gradient, the upper byte
 /// counting up and the lower byte counting down.
@@ -756,4 +771,291 @@ fn wrap_external_data_with_layout_mjpeg_single_plane() {
         TimeDelta::default(),
     )
     .is_none());
+}
+
+/// `VideoFrame.WrapMappableSharedImage`.
+#[test]
+fn wrap_mappable_shared_image() {
+    use components_viz_s1::shared_image_format::MultiPlaneFormat;
+    use gpu_command_buffer_client_s1::shared_image_info::SharedImageInfo;
+    use gpu_command_buffer_client_s1::shared_image_usage::{
+        SharedImageUsageSet, SHARED_IMAGE_USAGE_CPU_WRITE_ONLY, SHARED_IMAGE_USAGE_DISPLAY_READ,
+    };
+    use gpu_command_buffer_client_s1::sync_token::SyncToken;
+    use gpu_command_buffer_client_s1::test_support::{new_call_log, TestSharedImageInterface};
+    use ui_gfx_s3::color_space::ColorSpace;
+
+    let coded_size = Size::new(256, 256);
+    let visible_rect = Rect::from_size(coded_size);
+    let timestamp = TimeDelta::from_millis(1);
+    let test_sii = TestSharedImageInterface::new(FeatureList::default(), new_call_log());
+
+    // Setting some default usage in order to get a mappable shared image.
+    let si_usage = SharedImageUsageSet::from(SHARED_IMAGE_USAGE_CPU_WRITE_ONLY)
+        | SHARED_IMAGE_USAGE_DISPLAY_READ;
+    let info = SharedImageInfo::new_with_default_origin(
+        MultiPlaneFormat::NV12,
+        coded_size,
+        ColorSpace::default(),
+        si_usage,
+        "VideoFrameTest",
+        1,
+    );
+    let shared_image = test_sii
+        .create_shared_image_with_usage(&info, BufferUsage::GpuRead)
+        .expect("shared image");
+    let mailbox = *shared_image.mailbox();
+    let frame = VideoFrame::wrap_mappable_shared_image(
+        shared_image,
+        test_sii.gen_verified_sync_token(),
+        Some(Box::new(|_: &SyncToken| {})),
+        &visible_rect,
+        &coded_size,
+        timestamp,
+    )
+    .expect("frame");
+
+    assert_eq!(frame.layout().format(), VideoPixelFormat::Nv12);
+    assert_eq!(frame.layout().coded_size(), &coded_size);
+    assert_eq!(frame.layout().num_planes(), 2);
+    assert!(!frame.layout().is_multi_planar());
+    for plane in frame.layout().planes().iter().take(2) {
+        assert_eq!(plane.stride, coded_size.width() as usize);
+    }
+    assert_eq!(frame.storage_type(), StorageType::MappableSharedImage);
+    assert_eq!(frame.coded_size(), &coded_size);
+    assert_eq!(frame.visible_rect(), &visible_rect);
+    assert_eq!(frame.timestamp(), timestamp);
+    assert!(frame.has_shared_image());
+    assert!(frame.has_release_mailbox_cb());
+    assert_eq!(*frame.shared_image().mailbox(), mailbox);
+    assert!(frame.has_mappable_shared_image());
+
+    // Wrapped mappable shared image frames propagate the information of the
+    // wrapped frame.
+    let wrapped = VideoFrame::wrap_video_frame(
+        Rc::clone(&frame),
+        frame.format(),
+        &visible_rect,
+        visible_rect.size(),
+    )
+    .expect("wrapped");
+    assert_eq!(wrapped.storage_type(), StorageType::MappableSharedImage);
+    assert_eq!(wrapped.coded_size(), &coded_size);
+    assert_eq!(wrapped.visible_rect(), &visible_rect);
+    assert_eq!(wrapped.timestamp(), timestamp);
+    assert!(wrapped.has_shared_image());
+    assert!(wrapped.has_release_mailbox_cb());
+    assert_eq!(*wrapped.shared_image().mailbox(), mailbox);
+    assert!(wrapped.has_mappable_shared_image());
+}
+
+/// `VideoFrame.WrapExternalDmabufs`. The C++ test passes three invalid
+/// descriptors. An `OwnedFd` cannot be invalid, so open descriptors on
+/// `/dev/null` stand in for them: the test checks only that the frame keeps
+/// them and that wrapping frames share them.
+#[test]
+fn wrap_external_dmabufs() {
+    use std::fs::File;
+    use std::os::fd::OwnedFd;
+
+    let coded_size = Size::new(256, 256);
+    let visible_rect = Rect::from_size(coded_size);
+    let strides = [384usize, 192, 192];
+    let offsets = [0usize, 100, 200];
+    let sizes = [100usize, 50, 50];
+    let planes: Vec<ColorPlaneLayout> = (0..3)
+        .map(|i| ColorPlaneLayout::new(strides[i], offsets[i], sizes[i]))
+        .collect();
+    let timestamp = TimeDelta::from_millis(1);
+    let layout = VideoFrameLayout::from_parts(
+        VideoPixelFormat::I420,
+        coded_size,
+        planes,
+        false,
+        VideoFrameLayout::BUFFER_ADDRESS_ALIGNMENT,
+        VideoFrameLayout::NO_MODIFIER,
+    );
+    let fds: Vec<OwnedFd> = (0..3)
+        .map(|_| File::open("/dev/null").map(OwnedFd::from))
+        .collect::<Result<_, _>>()
+        .expect("descriptor");
+    let frame = VideoFrame::wrap_external_dmabufs(
+        &layout,
+        &visible_rect,
+        visible_rect.size(),
+        fds,
+        timestamp,
+    )
+    .expect("frame");
+
+    assert_eq!(frame.layout().format(), VideoPixelFormat::I420);
+    assert_eq!(frame.layout().coded_size(), &coded_size);
+    assert_eq!(frame.layout().num_planes(), 3);
+    assert!(!frame.layout().is_multi_planar());
+    for (i, plane) in frame.layout().planes().iter().enumerate() {
+        assert_eq!(plane.stride, strides[i]);
+        assert_eq!(plane.offset, offsets[i]);
+        assert_eq!(plane.size, sizes[i]);
+    }
+    assert!(frame.has_dma_bufs());
+    assert_eq!(frame.num_dmabuf_fds(), 3);
+    assert_eq!(frame.coded_size(), &coded_size);
+    assert_eq!(frame.visible_rect(), &visible_rect);
+    assert_eq!(frame.timestamp(), timestamp);
+
+    // Wrapped DMABUF frames must share the same memory as their wrappee.
+    let wrapped = VideoFrame::wrap_video_frame(
+        Rc::clone(&frame),
+        frame.format(),
+        &visible_rect,
+        visible_rect.size(),
+    )
+    .expect("wrapped");
+    assert_eq!(frame.num_dmabuf_fds(), wrapped.num_dmabuf_fds());
+    for i in 0..frame.num_dmabuf_fds() {
+        assert_eq!(frame.get_dmabuf_fd(i), wrapped.get_dmabuf_fd(i));
+    }
+
+    // Multi-level wrapping shares the same memory as well.
+    let wrapped2 = VideoFrame::wrap_video_frame(
+        Rc::clone(&wrapped),
+        frame.format(),
+        &visible_rect,
+        visible_rect.size(),
+    )
+    .expect("wrapped2");
+    assert_eq!(frame.num_dmabuf_fds(), wrapped2.num_dmabuf_fds());
+    for i in 0..frame.num_dmabuf_fds() {
+        assert_eq!(frame.get_dmabuf_fd(i), wrapped2.get_dmabuf_fd(i));
+    }
+    assert_eq!(wrapped.num_dmabuf_fds(), wrapped2.num_dmabuf_fds());
+    for i in 0..wrapped2.num_dmabuf_fds() {
+        assert_eq!(wrapped.get_dmabuf_fd(i), wrapped2.get_dmabuf_fd(i));
+    }
+}
+
+/// `SimpleSyncTokenClient` (`media/base/simple_sync_token_client.cc`, not in
+/// this crate's slice): generates one sync token and waits for none.
+struct SimpleSyncTokenClient {
+    sync_token: SyncToken,
+}
+
+impl SyncTokenClient for SimpleSyncTokenClient {
+    fn generate_sync_token(&mut self, sync_token: &mut SyncToken) {
+        *sync_token = self.sync_token;
+    }
+
+    fn wait_sync_token(&mut self, _sync_token: &SyncToken) {}
+}
+
+/// A shared image for tests, as `gpu::ClientSharedImage::CreateForTesting`.
+fn testing_shared_image(
+    format: SharedImageFormat,
+    size: Size,
+    color_space: ColorSpace,
+) -> Rc<ClientSharedImage> {
+    let metadata = SharedImageMetadata {
+        format,
+        size,
+        color_space,
+        surface_origin: SurfaceOrigin::TopLeft,
+        alpha_type: AlphaType::Opaque,
+        usage: SharedImageUsageSet::default(),
+        array_layers: 1,
+    };
+    let mailbox = Mailbox::generate(&CounterRandom::new(1));
+    // GL_TEXTURE_2D
+    ClientSharedImage::create_for_testing_full(
+        mailbox,
+        &metadata,
+        SyncToken::default(),
+        0x0DE1,
+        false,
+    )
+}
+
+/// `VideoFrame.WrapSharedImageUnsetReleaseSyncToken`.
+#[test]
+fn wrap_shared_image_unset_release_sync_token() {
+    let called_sync_token = Arc::new(Mutex::new(SyncToken::new(
+        CommandBufferNamespace::GPU_IO,
+        CommandBufferId::from_unsafe_value(1),
+        1,
+    )));
+    {
+        let si_size = Size::new(10, 10);
+        let shared_image = testing_shared_image(
+            SinglePlaneFormat::BGRA_8888,
+            si_size,
+            ColorSpace::create_srgb(),
+        );
+        let sink = Arc::clone(&called_sync_token);
+        let frame = VideoFrame::wrap_shared_image(
+            VideoPixelFormat::Argb,
+            shared_image,
+            SyncToken::default(),
+            Some(Box::new(move |token: &SyncToken| {
+                *sink.lock().expect("lock") = *token;
+            })),
+            &Rect::from_size(si_size),
+            &si_size,
+            TimeDelta::default(),
+        )
+        .expect("frame");
+        assert_eq!(frame.format(), VideoPixelFormat::Argb);
+        assert_eq!(frame.storage_type(), StorageType::Opaque);
+        assert!(frame.has_shared_image());
+    }
+    // Nobody set a sync token on the frame, so the release callback ran with
+    // the default sync token.
+    assert!(!called_sync_token.lock().expect("lock").has_data());
+}
+
+/// `VideoFrame.WrapSharedImageSetReleaseSyncToken`.
+#[test]
+fn wrap_shared_image_set_release_sync_token() {
+    let namespace = CommandBufferNamespace::GPU_IO;
+    let command_buffer_id = CommandBufferId::from_unsafe_value(0x123);
+    let si_size = Size::new(10, 10);
+    let shared_image =
+        testing_shared_image(MultiPlaneFormat::I420, si_size, ColorSpace::create_rec709());
+
+    let mut sync_token = SyncToken::new(namespace, command_buffer_id, 7);
+    sync_token.set_verify_flush();
+    let target = shared_image.get_texture_target();
+    let mut release_sync_token = SyncToken::new(namespace, command_buffer_id, 111);
+    release_sync_token.set_verify_flush();
+
+    let called_sync_token = Arc::new(Mutex::new(SyncToken::default()));
+    {
+        let sink = Arc::clone(&called_sync_token);
+        let frame = VideoFrame::wrap_shared_image(
+            VideoPixelFormat::I420,
+            Rc::clone(&shared_image),
+            sync_token,
+            Some(Box::new(move |token: &SyncToken| {
+                *sink.lock().expect("lock") = *token;
+            })),
+            &Rect::from_size(si_size),
+            &si_size,
+            TimeDelta::default(),
+        )
+        .expect("frame");
+
+        assert_eq!(frame.storage_type(), StorageType::Opaque);
+        assert_eq!(frame.format(), VideoPixelFormat::I420);
+        assert_eq!(VideoFrame::num_planes(frame.format()), 3);
+        assert!(frame.has_shared_image());
+        assert_eq!(*frame.shared_image().mailbox(), *shared_image.mailbox());
+        assert_eq!(frame.shared_image().get_texture_target(), target);
+        assert_eq!(frame.acquire_sync_token(), sync_token);
+
+        let mut client = SimpleSyncTokenClient {
+            sync_token: release_sync_token,
+        };
+        frame.update_release_sync_token(&mut client);
+        assert_eq!(frame.acquire_sync_token(), sync_token);
+    }
+    assert_eq!(*called_sync_token.lock().expect("lock"), release_sync_token);
 }

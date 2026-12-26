@@ -5,6 +5,11 @@
 //! Metainstaller tags for the updater. Port of the tag parser and binary tag
 //! helpers in `chrome/updater`.
 //!
+//! ## State
+//!
+//! This crate has not been accepted, because most of the tag writing and some
+//! C++ tests are missing.
+//!
 //! ## C++ files covered
 //!
 //! - `chrome/updater/tag.h`: the types, `Parse`, `ReadTag`, `ReadTagAndOffset`,

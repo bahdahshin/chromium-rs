@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+crypto/keypair.h	136	(file)	(file) types and the key classes are in keypair.rs; Algorithm and Curve are its enums
+crypto/keypair.h	136	PrivateKey::key	key
+crypto/keypair.h	136	PrivateKey::key	key
+crypto/keypair.h	136	PublicKey::key	key
+crypto/keypair.h	136	PublicKey::key	key
+crypto/keypair.cc	583	(file)	(file) see keypair.rs
+crypto/keypair.cc	583	GenerateRsa	generate_rsa
+crypto/keypair.cc	583	GeneratePkey	generate_pkey
+crypto/keypair.cc	583	SupportedEvpAlgorithms	supported_evp_algorithms
+crypto/keypair.cc	583	CBBToVector	cbb_to_vector
+crypto/keypair.cc	583	ExportEVPPublicKey	export_evp_public_key
+crypto/keypair.cc	583	EVP_PKEYFromEcPoint	evp_pkey_from_ec_point
+crypto/keypair.cc	583	EvpToUncompressedX962Point	evp_to_uncompressed_x962_point
+crypto/keypair.cc	583	EvpToRawPublicKey	evp_to_raw_public_key
+crypto/keypair.cc	583	EvpIsRsa2048OrGreater	evp_is_rsa2048_or_greater
+crypto/keypair.cc	583	PrivateKey::PrivateKey	from_evp_pkey
+crypto/keypair.cc	583	PrivateKey::PrivateKey	builtin Clone: the copy constructor adds a reference, and the move is a Rust move
+crypto/keypair.cc	583	PrivateKey::operator=	builtin Clone: copy assignment is clone_from by Rust's Clone
+crypto/keypair.cc	583	PrivateKey::GenerateRsa2048	generate_rsa_2048
+crypto/keypair.cc	583	PrivateKey::GenerateEcP256	generate_ec_p256
+crypto/keypair.cc	583	PrivateKey::GenerateEcP384	generate_ec_p384
+crypto/keypair.cc	583	PrivateKey::GenerateEd25519	generate_ed25519
+crypto/keypair.cc	583	PrivateKey::GenerateX25519	generate_x25519
+crypto/keypair.cc	583	PrivateKey::GenerateMldsa44	generate_mldsa44
+crypto/keypair.cc	583	PrivateKey::GenerateMldsa65	generate_mldsa65
+crypto/keypair.cc	583	PrivateKey::GenerateMldsa87	generate_mldsa87
+crypto/keypair.cc	583	PrivateKey::GenerateMlkem768	generate_mlkem768
+crypto/keypair.cc	583	PrivateKey::FromPrivateKeyInfo	from_private_key_info
+crypto/keypair.cc	583	PrivateKey::FromRSAPrivateKey	from_rsa_private_key
+crypto/keypair.cc	583	PrivateKey::FromEcP256PrivateKey	from_ec_p256_private_key
+crypto/keypair.cc	583	PrivateKey::FromEcP256PrivateScalar	from_ec_p256_private_scalar
+crypto/keypair.cc	583	PrivateKey::FromEd25519PrivateKey	from_ed25519_private_key
+crypto/keypair.cc	583	PrivateKey::FromX25519PrivateKey	from_x25519_private_key
+crypto/keypair.cc	583	PrivateKey::FromMldsa44PrivateKey	from_mldsa44_private_key
+crypto/keypair.cc	583	PrivateKey::FromMldsa65PrivateKey	from_mldsa65_private_key
+crypto/keypair.cc	583	PrivateKey::FromMldsa87PrivateKey	from_mldsa87_private_key
+crypto/keypair.cc	583	PrivateKey::FromMlkem768PrivateKey	from_mlkem768_private_key
+crypto/keypair.cc	583	PrivateKey::ToPrivateKeyInfo	to_private_key_info
+crypto/keypair.cc	583	PrivateKey::ToRSAPrivateKey	to_rsa_private_key
+crypto/keypair.cc	583	PrivateKey::ToEcP256PrivateKey	to_ec_p256_private_key
+crypto/keypair.cc	583	PrivateKey::ToEcP256PrivateScalar	to_ec_p256_private_scalar
+crypto/keypair.cc	583	PrivateKey::ToEd25519PrivateKey	to_ed25519_private_key
+crypto/keypair.cc	583	PrivateKey::ToX25519PrivateKey	to_x25519_private_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa44PrivateKey	to_mldsa44_private_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa65PrivateKey	to_mldsa65_private_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa87PrivateKey	to_mldsa87_private_key
+crypto/keypair.cc	583	PrivateKey::ToMlkem768PrivateKey	to_mlkem768_private_key
+crypto/keypair.cc	583	PrivateKey::ToSubjectPublicKeyInfo	to_subject_public_key_info
+crypto/keypair.cc	583	PrivateKey::ToUncompressedX962Point	to_uncompressed_x962_point
+crypto/keypair.cc	583	PrivateKey::ToEd25519PublicKey	to_ed25519_public_key
+crypto/keypair.cc	583	PrivateKey::ToX25519PublicKey	to_x25519_public_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa44PublicKey	to_mldsa44_public_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa65PublicKey	to_mldsa65_public_key
+crypto/keypair.cc	583	PrivateKey::ToMldsa87PublicKey	to_mldsa87_public_key
+crypto/keypair.cc	583	PrivateKey::ToMlkem768PublicKey	to_mlkem768_public_key
+crypto/keypair.cc	583	PrivateKey::IsRsa	is_rsa
+crypto/keypair.cc	583	PrivateKey::IsEc	is_ec
+crypto/keypair.cc	583	PrivateKey::IsEd25519	is_ed25519
+crypto/keypair.cc	583	PrivateKey::IsX25519	is_x25519
+crypto/keypair.cc	583	PrivateKey::IsMldsa44	is_mldsa44
+crypto/keypair.cc	583	PrivateKey::IsMldsa65	is_mldsa65
+crypto/keypair.cc	583	PrivateKey::IsMldsa87	is_mldsa87
+crypto/keypair.cc	583	PrivateKey::IsMlkem768	is_mlkem768
+crypto/keypair.cc	583	PrivateKey::IsEcP256	is_ec_p256
+crypto/keypair.cc	583	PrivateKey::IsEcP384	is_ec_p384
+crypto/keypair.cc	583	PrivateKey::IsEcP521	is_ec_p521
+crypto/keypair.cc	583	PrivateKey::IsRsa2048OrGreater	is_rsa2048_or_greater
+crypto/keypair.cc	583	PrivateKey::PrivateKey	new
+crypto/keypair.cc	583	PublicKey::PublicKey	from_evp_pkey
+crypto/keypair.cc	583	PublicKey::PublicKey	builtin Clone: the copy constructor adds a reference, and the move is a Rust move
+crypto/keypair.cc	583	PublicKey::operator=	builtin Clone: copy assignment is clone_from by Rust's Clone
+crypto/keypair.cc	583	PublicKey::FromPrivateKey	from_private_key
+crypto/keypair.cc	583	PublicKey::FromSubjectPublicKeyInfo	from_subject_public_key_info
+crypto/keypair.cc	583	PublicKey::FromRsaPublicKeyComponents	from_rsa_public_key_components
+crypto/keypair.cc	583	PublicKey::FromEcP256Point	from_ec_p256_point
+crypto/keypair.cc	583	PublicKey::FromEcP384Point	from_ec_p384_point
+crypto/keypair.cc	583	PublicKey::FromEcP521Point	from_ec_p521_point
+crypto/keypair.cc	583	PublicKey::FromEd25519PublicKey	from_ed25519_public_key
+crypto/keypair.cc	583	PublicKey::FromX25519PublicKey	from_x25519_public_key
+crypto/keypair.cc	583	PublicKey::FromMldsa44PublicKey	from_mldsa44_public_key
+crypto/keypair.cc	583	PublicKey::FromMldsa65PublicKey	from_mldsa65_public_key
+crypto/keypair.cc	583	PublicKey::FromMldsa87PublicKey	from_mldsa87_public_key
+crypto/keypair.cc	583	PublicKey::FromMlkem768PublicKey	from_mlkem768_public_key
+crypto/keypair.cc	583	PublicKey::ToSubjectPublicKeyInfo	to_subject_public_key_info
+crypto/keypair.cc	583	PublicKey::ToUncompressedX962Point	to_uncompressed_x962_point
+crypto/keypair.cc	583	PublicKey::ToEd25519PublicKey	to_ed25519_public_key
+crypto/keypair.cc	583	PublicKey::ToX25519PublicKey	to_x25519_public_key
+crypto/keypair.cc	583	PublicKey::ToMldsa44PublicKey	to_mldsa44_public_key
+crypto/keypair.cc	583	PublicKey::ToMldsa65PublicKey	to_mldsa65_public_key
+crypto/keypair.cc	583	PublicKey::ToMldsa87PublicKey	to_mldsa87_public_key
+crypto/keypair.cc	583	PublicKey::ToMlkem768PublicKey	to_mlkem768_public_key
+crypto/keypair.cc	583	PublicKey::GetRsaExponent	get_rsa_exponent
+crypto/keypair.cc	583	PublicKey::GetRsaModulus	get_rsa_modulus
+crypto/keypair.cc	583	PublicKey::IsRsa	is_rsa
+crypto/keypair.cc	583	PublicKey::IsEc	is_ec
+crypto/keypair.cc	583	PublicKey::IsEd25519	is_ed25519
+crypto/keypair.cc	583	PublicKey::IsX25519	is_x25519
+crypto/keypair.cc	583	PublicKey::IsMldsa44	is_mldsa44
+crypto/keypair.cc	583	PublicKey::IsMldsa65	is_mldsa65
+crypto/keypair.cc	583	PublicKey::IsMldsa87	is_mldsa87
+crypto/keypair.cc	583	PublicKey::IsMlkem768	is_mlkem768
+crypto/keypair.cc	583	PublicKey::IsEcP256	is_ec_p256
+crypto/keypair.cc	583	PublicKey::IsEcP384	is_ec_p384
+crypto/keypair.cc	583	PublicKey::IsEcP521	is_ec_p521
+crypto/keypair.cc	583	PublicKey::IsRsa2048OrGreater	is_rsa2048_or_greater
+crypto/keypair.cc	583	PublicKey::PublicKey	new
+crypto/hpke.h	48	(file)	(file) types are in hpke.rs: KemType, KdfType, AeadType and HpkeParams
+crypto/hpke.cc	271	(file)	(file) see hpke.rs
+crypto/hpke.cc	271	ParamsAreSupported	params_are_supported
+crypto/hpke.cc	271	GetKem	get_kem
+crypto/hpke.cc	271	GetAead	get_aead
+crypto/hpke.cc	271	ExportPrivateKeyRaw	export_private_key_raw
+crypto/hpke.cc	271	ExportPublicKeyRaw	export_public_key_raw
+crypto/hpke.cc	271	SealInternal	seal_internal
+crypto/hpke.cc	271	OpenInternal	open_internal
+crypto/hpke.cc	271	AuthSeal	auth_seal
+crypto/hpke.cc	271	AuthOpen	auth_open
+crypto/hpke.cc	271	Seal	seal
+crypto/hpke.cc	271	Open	open
+crypto/aead.h	77	(file)	(file) Algorithm, the AeadLibrary trait and the Aead class are in aead.rs
+crypto/aead.cc	179	(file)	(file) see aead.rs
+crypto/aead.cc	179	AeadForAlgorithm	aead_for_algorithm
+crypto/aead.cc	179	KeySizeFor	key_size_for
+crypto/aead.cc	179	NonceSizeFor	nonce_size_for
+crypto/aead.cc	179	Seal	seal
+crypto/aead.cc	179	Open	open
+crypto/aead.cc	179	Aead::Aead	new
+crypto/aead.cc	179	Aead::Seal	seal
+crypto/aead.cc	179	Aead::Seal	seal_legacy
+crypto/aead.cc	179	Aead::Open	open
+crypto/aead.cc	179	Aead::Open	open_legacy
+crypto/aead.cc	179	Aead::KeyLength	key_length
+crypto/aead.cc	179	Aead::NonceLength	nonce_length
+crypto/aead.cc	179	Aead::Seal	seal_impl
+crypto/aead.cc	179	Aead::Open	open_impl
+crypto/kex.h	17	(file)	(file) see kex.rs
+crypto/kex.cc	44	(file)	(file) see kex.rs
+crypto/kex.cc	44	DeriveSharedECDHSecret	derive_shared_ecdh_secret
+crypto/kex.cc	44	EcdhP256	ecdh_p256
+crypto/kex.cc	44	EcdhP384	ecdh_p384
+crypto/kex.cc	44	X25519	x25519
+crypto/ecdsa_utils.h	28	(file)	(file) see ecdsa_utils.rs
+crypto/ecdsa_utils.cc	89	(file)	(file) see ecdsa_utils.rs
+crypto/ecdsa_utils.cc	89	ConvertEcdsaDerSignatureToRaw	convert_ecdsa_der_signature_to_raw
+crypto/ecdsa_utils.cc	89	ConvertEcdsaDerSignatureToRaw	convert_ecdsa_der_signature_to_raw_with_group
+crypto/ecdsa_utils.cc	89	ConvertEcdsaRawSignatureToDer	convert_ecdsa_raw_signature_to_der
+crypto/ecdsa_utils.cc	89	ConvertEcdsaRawSignatureToDer	convert_ecdsa_raw_signature_to_der_with_group
+crypto/ecdsa_utils.cc	89	ConvertEcdsaRawComponentsToDer	convert_ecdsa_raw_components_to_der
+crypto/encrypt.h	28	(file)	(file) EncryptionKind is in encrypt.rs
+crypto/encrypt.cc	72	(file)	(file) see encrypt.rs
+crypto/encrypt.cc	72	Encrypt	encrypt
+crypto/encrypt.cc	72	Decrypt	decrypt
+crypto/encrypt.cc	72	GetCiphertextSize	get_ciphertext_size_public
+crypto/encrypt.cc	72	GetCiphertextSize	get_ciphertext_size_private
+crypto/encrypt.cc	72	GetMaxPlaintextSize	get_max_plaintext_size_public
+crypto/encrypt.cc	72	GetMaxPlaintextSize	get_max_plaintext_size_private
+crypto/kem.h	24	(file)	(file) Kem and EncapResult are in kem.rs
+crypto/kem.cc	61	(file)	(file) see kem.rs
+crypto/kem.cc	61	KemToEvpKem	kem_to_evp_kem
+crypto/kem.cc	61	CanUsePrivateKeyForKem	can_use_private_key_for_kem
+crypto/kem.cc	61	CanUsePublicKeyForKem	can_use_public_key_for_kem
+crypto/kem.cc	61	Decapsulate	decapsulate
+crypto/kem.cc	61	Encapsulate	encapsulate
+crypto/scoped_cng_types.h	19	(file)	(file) Windows CNG handle traits: other-system only, see lib.rs
+crypto/scoped_cng_types.h	19	NCryptObjectTraits::InvalidValue	other-system Windows
+crypto/scoped_cng_types.h	19	NCryptObjectTraits::Free	other-system Windows

@@ -66,6 +66,17 @@ pub struct BluetoothAdapter<P: Platform> {
 }
 
 impl<P: Platform> BluetoothAdapter<P> {
+    /// `BluetoothAdapter::CreateAdapter` in `bluetooth_adapter_stub.cc`, for a
+    /// build with no Bluetooth support. Callers assume that the adapter is never
+    /// created there, so this stops at once.
+    ///
+    /// # Panics
+    ///
+    /// Always. The C++ `NOTREACHED()` crashes the same way.
+    pub fn create_adapter() -> ! {
+        panic!("BluetoothAdapter::CreateAdapter called on a platform without Bluetooth support");
+    }
+
     /// Creates an adapter with no observers, devices or pending requests.
     /// `clock` gives the system time used for the device timeout.
     pub fn new(platform: P, clock: Rc<dyn Clock>, ui_task_runner: TaskQueue) -> Self {
@@ -178,6 +189,16 @@ impl<P: Platform> BluetoothAdapter<P> {
                 (callbacks.error_callback)();
             }
         }
+    }
+
+    /// `BluetoothAdapter::Shutdown`. On Linux and ChromeOS the C++ only logs
+    /// that it is not implemented, so there is nothing to do here.
+    pub fn shutdown(&mut self) {}
+
+    /// `BluetoothAdapter::GetSystemName`. The C++ only logs that it is not
+    /// implemented and returns an empty string.
+    pub fn get_system_name(&self) -> String {
+        String::new()
     }
 
     /// `IsExtendedAdvertisementsAvailable()`.
