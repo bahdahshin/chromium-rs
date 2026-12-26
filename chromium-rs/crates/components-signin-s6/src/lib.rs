@@ -15,22 +15,23 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 68 C++ tests of
-//! `IdentityManager` are not ported, and that class was not fully compared
-//! with the C++.
+//! This crate has not been accepted, because 31 of the 68 C++ tests of
+//! `IdentityManager` and three of the access token fetcher are not ported, and
+//! the others were only partly compared with the C++.
 //!
 //! ## Not ported
 //!
 //! - `identity_manager.h` and `identity_manager.cc`: [`identity_manager::IdentityManager`]
 //!   is ported with the calls it makes on its services as traits in
-//!   [`identity_manager`]. These parts are not ported:
-//!   - `GetWeakPtr`: the port has no weak factory. The embedder holds the
-//!     identity manager in an `Rc` and uses `Rc::downgrade`.
-//!   - `RegisterLocalStatePrefs` and `RegisterProfilePrefs`: they call the
-//!     `RegisterPrefs` functions of the internal services
-//!     (`PrimaryAccountManager`, `ProfileOAuth2TokenService`,
-//!     `AccountFetcherService`, `AccountTrackerService`,
-//!     `GaiaCookieManagerService`), which have no crate.
+//!   [`identity_manager`]. `GetWeakPtr` is [`identity_manager::IdentityManager::get_weak_ptr`],
+//!   which returns `Rc::downgrade` of the `Rc` the embedder holds.
+//!   `RegisterLocalStatePrefs` and `RegisterProfilePrefs` are
+//!   [`identity_manager::register_local_state_prefs`] and
+//!   [`identity_manager::register_profile_prefs`]. They call the
+//!   `RegisterPrefs` functions of the internal services through the
+//!   [`identity_manager::InternalServicePrefs`] trait, in the C++ order. The
+//!   internal services themselves have no crate, so the prefs they register
+//!   are not defined here. These parts are not ported:
 //!   - `GetAccountManagerFacade`: the ChromeOS account manager facade is in
 //!     `chromeos/ash`, which is not in this slice.
 //!   - The Android JNI functions, and the iOS-only methods, are compiled only
@@ -41,8 +42,10 @@
 //!   have the implicit constructors and copy operations of Rust, not the C++
 //!   ones. The `operator<<` of `NetworkResponseInfo` is the `Display` impl in
 //!   [`types`]. `SerializeDebugStreamData` and `DeserializeDebugStreamData` are
-//!   defined in `components/feed/core/v2/types.cc`, which is not in this slice,
-//!   and they are not ported.
+//!   are ported as [`types::serialize_debug_stream_data`] and
+//!   [`types::deserialize_debug_stream_data`]. They are defined in
+//!   `components/feed/core/v2/types.cc`, which is not in this slice; the port
+//!   follows that file's base64 and pickle layout.
 //! - `types.h`: `DisplayMetrics`, `ChromeInfo` and the id types are plain data.
 //!   The `base::IdTypeU32` template is modeled by [`types::IdTypeU32`].
 //! - `feed_api.h`: `feed::SurfaceRenderer` and `feed::LoggingParameters` have
@@ -74,14 +77,53 @@
 //!   that this fetcher passes to the token fetcher. They are not ports of the
 //!   three tests above.
 //! - `components/signin/public/identity_manager/identity_manager_unittest.cc`:
-//!   not ported. Its fixture builds the real internal services: the
-//!   `AccountTrackerService`, the `PrimaryAccountManager`, the
-//!   `GaiaCookieManagerService`, the token service, `TestSigninClient` and the
-//!   pref services. The implementations of these classes are in
-//!   `components/signin/internal` and in `identity_test_utils.cc`, and none is in
-//!   a slice. The tests check the state that those services give the
-//!   `IdentityManager`, so they cannot be ported against the fakes of this
-//!   crate. The 68 `TEST` cases of the file are not ported.
+//!   37 of its 68 `TEST_F` cases are ported in `identity_manager::unittest`,
+//!   against the fake services of `identity_manager::fake`. The fake services
+//!   queue the events that the real services would send, and the fixture
+//!   flushes them, as the C++ `IdentityTestEnvironment` does.
+//!   The other 31 are not ported, each for the reason below.
+//!   - `PrimaryAccountInfoAfterSignin`, `PrimaryAccountInfoAfterSigninAndSignout`
+//!     and `HasPrimaryAccount`: they call `PrimaryAccountChangeEvent::GetEventTypeFor`
+//!     and `GetPreviousState`. The `PrimaryAccountChangeEvent` trait of this port
+//!     does not have them, and `primary_account_change_event.cc` has no crate.
+//!   - `PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval`: it uses
+//!     `EnableAccountRemovalForTest` and the revoke internals of the token
+//!     service, which are not in a slice.
+//!   - `CreateAccessTokenFetcherWithCustomURLLoaderFactory`,
+//!     `ObserveAccessTokenFetch`, `ObserveAccessTokenRequestCompletionWithoutRefreshToken`,
+//!     `ObserveAccessTokenRequestCompletionWithRefreshToken` and
+//!     `ObserveAccessTokenRequestCompletionAfterRevokingRefreshToken`: the
+//!     diagnostics they check come from `OAuth2AccessTokenManager`
+//!     (`google_apis/gaia/oauth2_access_token_manager.cc`), which has no crate.
+//!   - `IdentityManagerReflectsUpdatedEmailAddress`: ChromeOS only, and it
+//!     depends on the account info HTTP fetch of `AccountFetcherService`, which
+//!     has no crate.
+//!   - `CallbackSentOnSecondaryAccountRefreshTokenUpdateWithValidTokenWhenNoPrimaryAccount`,
+//!     `...WithInvalidTokenWhenNoPrimaryAccount` and
+//!     `...RemovalWhenNoPrimaryAccount`: they use `WithCookie(true)`, which
+//!     needs `GaiaCookieManagerService`, which has no crate.
+//!   - `CallbackSentOnUpdateToAccountsInCookieWithNoAccounts`,
+//!     `...WithOneAccount`, `...WithTwoAccounts`,
+//!     `CallbackSentOnUpdateToSignOutAccountsInCookie`,
+//!     `CallbackSentOnUpdateToAccountsInCookieWithStaleAccounts`,
+//!     `GetAccountsInCookieJarWithNoAccounts`, `...WithOneAccount`,
+//!     `...WithTwoAccounts`, `CallbackSentOnSetAccountsInCookieCompleted_Success`,
+//!     `CallbackSentOnSetAccountsInCookieCompleted_Failure` and
+//!     `CallbackSentOnAccountsCookieDeletedByUserAction`: the cookie list comes
+//!     from `GaiaCookieManagerService::ListAccounts` over HTTP, and the setting
+//!     of the cookie is `SetAccountsInCookie`. Neither service has a crate.
+//!   - `OnNetworkInitialized`: it needs the `services/network` cookie manager
+//!     and the `GaiaCookieManagerService` listener, which have no crate.
+//!   - `BatchChangeObserversAreNotifiedOnCredentialsUpdate`: it needs the
+//!     batch update of `ProfileOAuth2TokenService`, which is not in a slice,
+//!     and the `TestIdentityManagerObserver`, which has no crate.
+//!   - `ObserveOnAccountUpdated`: it needs the HTTP account info fetch of
+//!     `AccountFetcherService`, which has no crate.
+//!   - `BatchOfPrimaryAccountChanges`, `FindAccountInfoOnDeviceByGaiaIdFound`
+//!     and `FindAccountInfoOnDeviceByGaiaIdMissing`: they are compiled only for
+//!     iOS (`IS_IOS`), and this port is built for Linux.
+//!   - `AccountInfoFetchedWhenRefreshTokenAvailable`: it is compiled only for
+//!     Android (`IS_ANDROID`).
 //!
 //! ## Differences from the C++
 //!
@@ -89,7 +131,18 @@
 //!   them. The port takes an [`identity_manager::IdentityManagerServices`]
 //!   value. [`identity_manager::IdentityManager::shutdown`] notifies the
 //!   observers but does not release the services, since they belong to the
-//!   caller.
+//!   caller. It also does not remove the diagnostics observer from the token
+//!   service, which the port does not register with.
+//! - `GetDeviceAccountsSynchronizer` and the other mutator accessors return a
+//!   reference to what the services provide. The C++ returns null for some of
+//!   them on Linux (the device accounts synchronizer), and the port cannot
+//!   return null there.
+//! - [`identity_manager::IdentityManager`] reads
+//!   `kAvoidAutoTriggerListAccountsOnStale` from the `FeatureList` given to
+//!   [`identity_manager::IdentityManager::new`], not from a process-wide list.
+//! - `DeserializeDebugStreamData` returns `None` when the `bless_nonce` or the
+//!   `load_stream_status` bytes are not UTF-8, because those fields are
+//!   `String`. The C++ `std::string` accepts any bytes there.
 //! - When an account is removed, the C++ calls `AccountFetcherService::DestroyFetchers`
 //!   only on Android. The port does not call it.
 //! - The C++ observers are raw pointers, observed through `ObserverList`. The

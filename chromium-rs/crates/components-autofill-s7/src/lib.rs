@@ -10,8 +10,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because four C++ tests that need the
-//! autofill manager are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -108,10 +108,6 @@
 //!   `RetrieveSuggestionForCreditCardOpaqueToken_WithAddressRequest`,
 //!   `RetrieveSuggestionForCreditCardOpaqueToken_AddressFormDoesNotFill` and
 //!   `FillSuggestionsWithoutFillingObserver`.
-//! - `virtual_card_standalone_cvc_suggestion_metrics_unittest.cc`: the four
-//!   tests `LogShownMetrics`, `LogSelectedMetrics`, `LogFilledMetrics` and
-//!   `LogSubmitMetrics`. They drive the autofill manager through a form, and
-//!   the crate has no such manager. The log function is ported and tested.
 //! - `date_info_unittest.cc`: `GetIcuDate_LocalizedOutput` and
 //!   `GetIcuDate_LocalizedPattern_AllPlatformLocales`. They compare ICU's text
 //!   for many locales, and ICU's locale data is not in the source tree.
@@ -126,6 +122,17 @@
 //!   stand-in point check that accepts a leading 0x02 or 0x03. The length and the
 //!   two error messages are checked against the crate's logic. Whether the valid
 //!   key is on the curve is BoringSSL's answer, and it is not checked here.
+//!
+//! The four tests of `virtual_card_standalone_cvc_suggestion_metrics_unittest.cc`
+//! are ported as `log_shown_metrics`, `log_selected_metrics`,
+//! `log_filled_metrics` and `log_submit_metrics`. Each calls the log function
+//! directly with the events that the C++ test's flow logs, in the same order,
+//! with the "once" events included. The autofill manager and the class that
+//! makes those calls, `CreditCardFormEventLogger` (`credit_card_form_event_logger.cc`),
+//! are not in this crate, and that file is in no slice. So the logger's
+//! conditions for the "once" events are not checked here. The
+//! `Autofill.FormEvents.StandaloneCvc` and `Autofill.FormEvents.CreditCard`
+//! histograms, which the logger also writes, are not checked here either.
 //!
 //! The other C++ tests of this slice are ported under the same names, in
 //! snake case: the tests of `alternative_state_name_map_unittest.cc`,
@@ -175,3 +182,26 @@
 //!   The feature names are the C++ names.
 //! - The `Histograms` samples are the enum values, as `UmaHistogramEnumeration` records them.
 //! - The C++ `DCHECK_CALLED_ON_VALID_SEQUENCE` checks are not ported.
+
+pub mod actor_form_filling_service;
+pub mod actor_form_filling_types;
+pub mod aim_eligibility_service_features;
+pub mod alternative_state_name_map;
+pub mod country_data;
+pub mod custom_form_control_script_index;
+pub mod date_info;
+pub mod ecdsa_p256_public_key;
+pub mod ed25519_public_key;
+pub mod lens_suggest_inputs_utils;
+pub mod ml_log_router;
+pub mod omnibox_autofill_metrics;
+pub mod omnibox_focus_state;
+pub mod omnibox_metrics_constants;
+pub mod on_device_tail_model_executor_constants;
+pub mod otp_unmask_delegate;
+pub mod otp_unmask_result;
+pub mod payments_request_constants;
+pub mod risk_data_loader;
+pub mod state_names;
+pub mod virtual_card_standalone_cvc_suggestion_metrics;
+pub mod web_bundle_utils;

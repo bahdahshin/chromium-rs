@@ -5,11 +5,13 @@
 //! Port of `components/web_package/signed_web_bundles/ed25519_public_key.h` and
 //! `.cc`.
 //!
-//! `Create` only checks the length. The C++ file includes BoringSSL's
-//! `curve25519.h` only for the `static_assert` on the length, which is a
-//! `const` check here.
+//! `Create` only checks the length. The C++ file has a `static_assert` that
+//! `kLength` equals BoringSSL's `ED25519_PUBLIC_KEY_LEN` from `curve25519.h`.
+//! That header is not in the source tree, so the value 32 is not compared with
+//! it. The port uses 32 for `kLength` only.
 
-/// `Ed25519PublicKey::kLength` and `ED25519_PUBLIC_KEY_LEN`.
+/// `Ed25519PublicKey::kLength`. The C++ name of the BoringSSL value is
+/// `ED25519_PUBLIC_KEY_LEN`, which is not compared here.
 pub const ED25519_PUBLIC_KEY_LENGTH: usize = 32;
 
 /// `web_package::Ed25519PublicKey`.
@@ -110,9 +112,6 @@ mod tests {
 
     #[test]
     fn default_construct_has_no_bytes() {
-        assert_eq!(
-            Ed25519PublicKey::from_default_construct_tag().bytes(),
-            None
-        );
+        assert_eq!(Ed25519PublicKey::from_default_construct_tag().bytes(), None);
     }
 }

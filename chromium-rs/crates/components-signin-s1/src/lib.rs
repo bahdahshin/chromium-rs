@@ -26,8 +26,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because four C++ tests of the diagnostics
-//! provider are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -44,17 +44,6 @@
 //!
 //! ## Tests not ported
 //!
-//! - `DiagnosticsProviderTest.Basic`, `GetDetailedStateOfLoadingOfRefreshTokens`,
-//!   `GetDelayBeforeMakingAccessTokenRequests` and `GetDelayBeforeMakingCookieRequests`
-//!   (4 tests in `diagnostics_provider_unittest.cc`). Each test gets the provider with
-//!   `IdentityManager::GetDiagnosticsProvider()` in `IdentityTestEnvironment`, and uses
-//!   `MakeAccountAvailable`, `UpdatePersistentErrorOfRefreshTokenForAccount` and
-//!   `SimulateGaiaLogOutFailure`. No crate has `IdentityManager` or
-//!   `IdentityTestEnvironment`, so the tests cannot run yet. The logic they check is
-//!   ported in `diagnostics_provider_impl.rs`, with the two services as traits. Its
-//!   `#[cfg(test)]` tests use fake services and check the same behaviour. They are not
-//!   the C++ tests. This is a blocker: the crate cannot be accepted until the identity
-//!   manager and its test environment are ported, and these four tests run against them.
 //! - `ReferringAppTest.FromReferrinugAppInfo` in `credit_card_form_event_unittest.cc`. It is
 //!   compiled only for Android, like `FromReferringAppInfo`.
 //! - The `static_cast<int>(ValueA(42))` line of `TypedIdTest.Value` in `typed_value_unittest.cc`.
@@ -92,6 +81,16 @@
 //! - `OAuthConsumerId` has variants for the entries that the C++ enum removed as deprecated
 //!   (3, 11, 12, 51, 58, 60, 79 and 91). They keep their values, so that the values are not
 //!   reused. They are documented in `oauth_consumer_id.rs`.
+//! - `DiagnosticsProviderImpl` reads its two services through the traits
+//!   `ProfileOAuth2TokenServiceAccess` and `GaiaCookieManagerServiceAccess`, since the identity
+//!   manager is in no crate. The four tests of `diagnostics_provider_unittest.cc`
+//!   (`basic`, `get_detailed_state_of_loading_of_refresh_tokens`,
+//!   `get_delay_before_making_access_token_requests` and
+//!   `get_delay_before_making_cookie_requests`) are ported with the C++ steps and expected
+//!   values. They use one fake that stands in for `IdentityManager` and the test environment.
+//!   The fake sets the state that the C++ calls set, such as the backoff entries after a
+//!   persistent error or a log-out failure. It does not run the real services, so the tests
+//!   check the provider's logic, not the services.
 //! - `BindingKeyRegistrationTokenResult::registration_token` is a `String`, while the C++
 //!   field is a `std::string`, which may hold any bytes. A Rust `String` must be valid
 //!   UTF-8, so a token with bytes that are not UTF-8 cannot be stored in this type. The

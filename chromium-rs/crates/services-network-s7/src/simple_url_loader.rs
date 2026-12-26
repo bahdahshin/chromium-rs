@@ -21,6 +21,10 @@ pub mod body_reader;
 pub mod environment;
 
 mod body;
+#[cfg(test)]
+mod matrix_tests;
+#[cfg(test)]
+mod scripted_server;
 mod string_upload;
 #[cfg(test)]
 mod tests;

@@ -17,11 +17,12 @@
 //! slice, so the embedder provides them.
 
 use std::cell::Cell;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use chromium_base::feature::FeatureList;
 use chromium_base::observers::ObserverList;
 use chromium_base::time::{Clock, Time};
+use components_prefs_s1::pref_registry_simple::PrefRegistrySimple;
 use components_signin_s1::accounts_in_cookie_jar_info::AccountsInCookieJarInfo;
 use components_signin_s1::binding_key_registration_token_result::BindingKeyRegistrationTokenResult;
 use components_signin_s1::consent_level::ConsentLevel;
@@ -38,6 +39,11 @@ use crypto_obsolete_s1::sign::SignatureKind;
 use google_apis_gaia_s1::core_account_id::CoreAccountId;
 use google_apis_gaia_s1::gaia_id::GaiaId;
 use google_apis_gaia_s1::google_service_auth_error::{GoogleServiceAuthError, State};
+
+#[cfg(test)]
+mod fake;
+#[cfg(test)]
+mod unittest;
 
 /// The part of `PrimaryAccountChangeEvent` that the identity manager reads.
 pub trait PrimaryAccountChangeEvent {
@@ -322,6 +328,44 @@ pub trait IdentityManagerServices {
     fn device_accounts_synchronizer(&self) -> &Self::DeviceAccountsSynchronizer;
 }
 
+/// The `RegisterPrefs` functions of the internal services that the identity
+/// manager registers. Those services are in `components/signin/internal`, which
+/// is in no slice, so the embedder supplies these functions. The function
+/// bodies of the C++ services are not ported here.
+pub trait InternalServicePrefs {
+    /// `PrimaryAccountManager::RegisterPrefs`.
+    fn primary_account_manager_register_prefs(registry: &PrefRegistrySimple);
+
+    /// `ProfileOAuth2TokenService::RegisterProfilePrefs`.
+    fn token_service_register_profile_prefs(registry: &PrefRegistrySimple);
+
+    /// `PrimaryAccountManager::RegisterProfilePrefs`.
+    fn primary_account_manager_register_profile_prefs(registry: &PrefRegistrySimple);
+
+    /// `AccountFetcherService::RegisterPrefs`.
+    fn account_fetcher_register_prefs(registry: &PrefRegistrySimple);
+
+    /// `AccountTrackerService::RegisterPrefs`.
+    fn account_tracker_register_prefs(registry: &PrefRegistrySimple);
+
+    /// `GaiaCookieManagerService::RegisterPrefs`.
+    fn gaia_cookie_manager_register_prefs(registry: &PrefRegistrySimple);
+}
+
+/// `IdentityManager::RegisterLocalStatePrefs`, in the same order of calls.
+pub fn register_local_state_prefs<P: InternalServicePrefs>(registry: &PrefRegistrySimple) {
+    P::primary_account_manager_register_prefs(registry);
+}
+
+/// `IdentityManager::RegisterProfilePrefs`, in the same order of calls.
+pub fn register_profile_prefs<P: InternalServicePrefs>(registry: &PrefRegistrySimple) {
+    P::token_service_register_profile_prefs(registry);
+    P::primary_account_manager_register_profile_prefs(registry);
+    P::account_fetcher_register_prefs(registry);
+    P::account_tracker_register_prefs(registry);
+    P::gaia_cookie_manager_register_prefs(registry);
+}
+
 /// `signin::IdentityManager`.
 ///
 /// The C++ class is observed through `ScopedObservation` and through the
@@ -349,6 +393,14 @@ impl<S: IdentityManagerServices> IdentityManager<S> {
             diagnostics_observation_list: ObserverList::default(),
             shut_down: Cell::new(false),
         }
+    }
+
+    /// `IdentityManager::GetWeakPtr`. The C++ weak pointer is invalidated when
+    /// the identity manager is destroyed, and so is this one: the embedder
+    /// holds the `IdentityManager` in an `Rc`, and the weak pointer is the
+    /// [`Weak`] of that `Rc`.
+    pub fn get_weak_ptr(this: &Rc<Self>) -> Weak<Self> {
+        Rc::downgrade(this)
     }
 
     /// `IdentityManager::Shutdown`. Notifies the observers. The services are

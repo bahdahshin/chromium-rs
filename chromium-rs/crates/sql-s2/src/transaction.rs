@@ -462,4 +462,81 @@ mod fake_db_tests {
         let mut transaction = Transaction::new(&host);
         assert!(!transaction.begin());
     }
+
+    #[test]
+    fn transaction_commit_with_pending_writer() {
+        let fake = FakeDatabase::with_tag("Test");
+        let db: Rc<dyn DatabaseHost> = fake.clone();
+        assert!(db.execute("CREATE TABLE rows (id)"));
+        assert!(db.execute("INSERT INTO rows (id) VALUES (12)"));
+
+        let mut transaction = Transaction::new(&db);
+        assert!(transaction.begin());
+
+        // The RETURNING clause makes the statement return a row, and the
+        // statement stays pending as a writer.
+        let mut update = Statement::from_ref(
+            db.get_unique_statement("UPDATE rows SET id = 2 * id RETURNING id"),
+        );
+        assert!(update.step());
+
+        // The commit fails due to the pending writer.
+        assert!(!transaction.commit());
+
+        assert!(!update.step());
+        assert!(update.succeeded());
+    }
+
+    #[test]
+    fn transaction_commit_with_active_reader() {
+        let fake = FakeDatabase::with_tag("Test");
+        let db: Rc<dyn DatabaseHost> = fake.clone();
+        let other: Rc<dyn DatabaseHost> = fake.open_connection();
+
+        assert!(db.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        assert!(db.execute("INSERT INTO rows(id) VALUES(1)"));
+        assert!(db.execute("INSERT INTO rows(id) VALUES(2)"));
+
+        let mut transaction = Transaction::new(&db);
+        assert!(transaction.begin());
+        assert!(db.execute("INSERT INTO rows(id) VALUES(3)"));
+
+        let mut select = Statement::from_ref(other.get_unique_statement("SELECT * FROM rows"));
+        assert!(select.step());
+
+        // The commit fails while the other connection reads. The transaction
+        // is rolled back.
+        assert!(!transaction.commit());
+
+        // The open statement on the other connection still works.
+        assert!(select.step());
+    }
+
+    #[test]
+    fn transaction_commit_with_active_transaction() {
+        let fake = FakeDatabase::with_tag("Test");
+        let db: Rc<dyn DatabaseHost> = fake.clone();
+        let other_db: Rc<dyn DatabaseHost> = fake.open_connection();
+
+        assert!(db.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        assert!(db.execute("INSERT INTO rows(id) VALUES(1)"));
+        assert!(db.execute("INSERT INTO rows(id) VALUES(2)"));
+
+        let mut transaction = Transaction::new(&db);
+        assert!(transaction.begin());
+
+        let mut other_transaction = Transaction::new(&other_db);
+        assert!(other_transaction.begin());
+        let mut select = Statement::from_ref(other_db.get_unique_statement("SELECT * FROM rows"));
+        assert!(select.step());
+
+        assert!(db.execute("INSERT INTO rows(id) VALUES(3)"));
+
+        // The commit fails while the other connection reads.
+        assert!(!transaction.commit());
+
+        // The statement is still valid.
+        assert!(select.step());
+        assert!(other_transaction.commit());
+    }
 }

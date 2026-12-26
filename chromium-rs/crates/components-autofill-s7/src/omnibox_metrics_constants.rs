@@ -7,8 +7,7 @@
 /// `omnibox::kEnteredKeywordModeHistogram`.
 pub const ENTERED_KEYWORD_MODE_HISTOGRAM: &str = "Omnibox.EnteredKeywordMode2";
 /// `omnibox::kEnteredKeywordModeWithInputHistogram`.
-pub const ENTERED_KEYWORD_MODE_WITH_INPUT_HISTOGRAM: &str =
-    "Omnibox.EnteredKeywordModeWithInput";
+pub const ENTERED_KEYWORD_MODE_WITH_INPUT_HISTOGRAM: &str = "Omnibox.EnteredKeywordModeWithInput";
 /// `omnibox::kAcceptedKeywordSuggestionHistogram`.
 pub const ACCEPTED_KEYWORD_SUGGESTION_HISTOGRAM: &str = "Omnibox.AcceptedKeywordSuggestion";
 /// `omnibox::kKeywordModeUsageByEngineTypeEnteredHistogramName`.

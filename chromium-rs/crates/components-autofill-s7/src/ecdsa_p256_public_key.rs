@@ -15,6 +15,8 @@ use std::fmt;
 /// whether the bytes are a compressed P-256 point.
 pub trait EcP256PointLibrary {
     /// Returns true if `bytes` parse as an EC P-256 point.
+    // The name is the C++ name, which other code looks for.
+    #[allow(clippy::wrong_self_convention)]
     fn from_ec_p256_point(&self, bytes: &[u8]) -> bool;
 }
 

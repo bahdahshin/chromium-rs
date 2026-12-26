@@ -297,6 +297,10 @@ suggestions=[ActorSuggestion(id=1, title=T, details=D), ])"
             ActorFormFillingSelection::new(ActorSuggestionId::default())
         );
         assert!(!ActorSuggestionId::default().is_valid());
-        assert!(ActorFormFillingSelection::new(ActorSuggestionId::from_unsafe_value(3)).selected_suggestion_id.is_valid());
+        assert!(
+            ActorFormFillingSelection::new(ActorSuggestionId::from_unsafe_value(3))
+                .selected_suggestion_id
+                .is_valid()
+        );
     }
 }

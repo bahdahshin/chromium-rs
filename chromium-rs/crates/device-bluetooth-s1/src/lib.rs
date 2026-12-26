@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two C++ tests of the BlueZ
-//! service records and 22 of the GATT descriptors are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -66,9 +66,10 @@
 //! - `device/bluetooth/bluetooth_remote_gatt_descriptor_unittest.cc`: the tests
 //!   run the platform descriptor classes through the `BluetoothTest` fixture of
 //!   `device/bluetooth/test`. See "Tests not ported" for the reasons.
-//! - `device/bluetooth/bluez/bluetooth_service_record_bluez_unittest.cc`: the
-//!   tests run `BluetoothAdapterBlueZ` and `BluetoothDeviceBlueZ`, which no
-//!   crate ports. See "Tests not ported".
+//! - `device/bluetooth/bluez/bluetooth_service_record_bluez_unittest.cc`: both
+//!   tests are ported in [`bluez::service_record`], with a fake record store
+//!   and a fake device in place of `BluetoothAdapterBlueZ` and
+//!   `BluetoothDeviceBlueZ`, which no crate ports. See "Tests not ported".
 //! - The BlueZ and cros_system_api constants that `bluetooth_input_client.cc`
 //!   reads from `third_party/cros_system_api/dbus/service_constants.h`: the
 //!   header is not in the source tree. [`dbus::bluetooth_input_client`] has the
@@ -97,22 +98,23 @@
 //!   `ReadRemoteDescriptor_WritePending`, `WriteRemoteDescriptor_ReadPending`,
 //!   `ReadDuringDisconnect` and `WriteDuringDisconnect`. The other two,
 //!   `ReadRemoteDescriptor_NSString` and `ReadRemoteDescriptor_NSNumber`, are
-//!   compiled only for Apple. The reason for not porting the rest is that each
+//!   compiled only for Apple. The 22 `DISABLED_` tests do not run on Linux or
+//!   ChromeOS, so gtest skips them there. The reason for not porting the
+//!   rest, which would matter if they were enabled, is that each
 //!   test drives the platform descriptor, adapter and device classes through
 //!   the `BluetoothTest` fixture and its fake D-Bus objects. None of these
 //!   classes is ported in any crate, and this crate has only the interface
 //!   `BluetoothRemoteGattDescriptor`, with no logic for the tests to check.
 //! - `BluetoothServiceRecordBlueZTest.CreateAndRemove` and
-//!   `BluetoothServiceRecordBlueZTest.GetServiceRecords`: these run on Linux.
-//!   They call `BluetoothAdapterBlueZ::CreateServiceRecord`,
-//!   `RemoveServiceRecord`, `BluetoothDeviceBlueZ::Connect` and
-//!   `GetServiceRecords`, through the fixture `BluetoothTestBlueZ` and the
-//!   fake D-Bus device client (expected handles `0x1337` and `0xffffffff`,
-//!   class list `"1802"`). The code they run is in `bluetooth_adapter_bluez.cc`
-//!   (2,353 lines), `bluetooth_device_bluez.cc` (1,288 lines),
-//!   `test/bluetooth_test.cc`, `test/bluetooth_test_bluez.cc` and
-//!   `dbus/fake_bluetooth_device_client.cc`. No crate ports those files, so
-//!   these two tests are not ported here.
+//!   `BluetoothServiceRecordBlueZTest.GetServiceRecords` are ported as
+//!   `create_and_remove` and `get_service_records` in
+//!   [`bluez::service_record`]. The Rust tests do not run
+//!   `BluetoothAdapterBlueZ` or `BluetoothDeviceBlueZ`, since no crate ports
+//!   them. They build the records of `CreateFakeServiceRecords()` (handles
+//!   `0x1337` and `0xffffffff`, class list `"1802"`), check them as
+//!   `VerifyRecords()` does, and give out handles from a fake of the record
+//!   store of `FakeBluetoothAdapterClient`. The connection state is a small
+//!   fake device.
 //!
 //! ## Differences from the C++
 //!

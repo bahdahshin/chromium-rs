@@ -1,0 +1,23 @@
+[package]
+name = "components-safe-browsing-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser/db"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+content-public-s4 = { path = "../content-public-s4" }
+crypto-s1 = { path = "../crypto-s1" }
+sql-s1 = { path = "../sql-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

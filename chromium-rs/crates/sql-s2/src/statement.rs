@@ -79,9 +79,10 @@ pub fn time_to_sql_value(time: Time) -> i64 {
 }
 
 /// `GetSqlStatementStringForTracing`. Tracing is not ported; the function is
-/// kept so that its text is available. Chromium is built with
-/// `SQLITE_OMIT_TRACE`, where the C++ returns `sqlite3_sql`, the text without
-/// the bound values, so this returns `sql()` too.
+/// kept so that its text is available. The C++ returns `sqlite3_sql` when
+/// `SQLITE_OMIT_TRACE` is defined, which its comment says is the usual build,
+/// and `sqlite3_expanded_sql` otherwise. This returns `sql()`, the text without
+/// the bound values, which is what the C++ returns with `SQLITE_OMIT_TRACE`.
 pub fn get_sql_statement_string_for_tracing(stmt: &dyn SqliteStatement) -> String {
     stmt.sql()
 }
@@ -563,6 +564,408 @@ mod tests {
             .unwrap_or_default();
         assert_eq!(text, "SELECT value FROM meta WHERE key=?");
         assert!(!text.contains("secret"));
+    }
+
+    /// The `StatementTest` fixture: an open database whose tag is `Test`.
+    fn open_db() -> (
+        std::rc::Rc<crate::fake_database::FakeDatabase>,
+        std::rc::Rc<dyn crate::database::DatabaseHost>,
+    ) {
+        let fake = crate::fake_database::FakeDatabase::with_tag("Test");
+        let host: std::rc::Rc<dyn crate::database::DatabaseHost> = fake.clone();
+        (fake, host)
+    }
+
+    const CREATE_ROWS: &str =
+        "CREATE TABLE rows(a INTEGER PRIMARY KEY NOT NULL, b INTEGER NOT NULL)";
+
+    #[test]
+    fn assign() {
+        let (_fake, db) = open_db();
+        let mut create = Statement::new();
+        assert!(!create.is_valid());
+        create.assign(db.get_unique_statement(CREATE_ROWS));
+        assert!(create.is_valid());
+    }
+
+    #[test]
+    fn run() {
+        let (_fake, db) = open_db();
+        assert!(db.execute(CREATE_ROWS));
+        assert!(db.execute("INSERT INTO rows(a, b) VALUES(3, 12)"));
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT b FROM rows WHERE a=?"));
+        assert!(!select.succeeded());
+
+        // Stepping it won't work since we haven't bound the value.
+        assert!(!select.step());
+
+        // Run fails since this produces output, and Step() should be used.
+        // Sqlite says this is OK, so succeeded is set.
+        select.reset(true);
+        select.bind_int64(0, 3);
+        assert!(!select.run());
+        assert_eq!(db.get_error_code(), 100); // SQLITE_ROW
+        assert!(select.succeeded());
+
+        // Resetting it should put it back to the previous state (not runnable).
+        select.reset(true);
+        assert!(!select.succeeded());
+
+        // Binding and stepping should produce one row.
+        select.bind_int64(0, 3);
+        assert!(select.step());
+        assert!(select.succeeded());
+        assert_eq!(select.column_int64(0), 12);
+        assert!(!select.step());
+        assert!(select.succeeded());
+    }
+
+    #[test]
+    fn database_error_callback_called_on_error() {
+        let (fake, db) = open_db();
+        assert!(db.execute(CREATE_ROWS));
+
+        // `a` is an INTEGER PRIMARY KEY, so it is the rowid and takes only
+        // integers. A text value makes the error callback get SQLITE_MISMATCH.
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO rows(a) VALUES(?)"));
+        assert!(insert.is_valid());
+        insert.bind_string(0, b"not an integer, not suitable as primary key value");
+        assert!(
+            !insert.run(),
+            "Invalid statement should not Run() successfully"
+        );
+        let errors = fake.errors();
+        assert_eq!(
+            errors.last().map(|(code, _)| *code),
+            Some(20), // SQLITE_MISMATCH
+            "Statement::Run() should report errors to the database error callback"
+        );
+    }
+
+    #[test]
+    fn scoped_ignore_error() {
+        // sql::test::ScopedErrorExpecter is in sql/test, which is in no slice.
+        // The check here is the error that Run reports, which the expecter
+        // would count: exactly one SQLITE_MISMATCH.
+        let (fake, db) = open_db();
+        assert!(db.execute(CREATE_ROWS));
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO rows(a) VALUES(?)"));
+        assert!(insert.is_valid());
+        insert.bind_string(0, b"not an integer, not suitable as primary key value");
+        assert!(!insert.run());
+        let codes: Vec<i32> = fake.errors().iter().map(|(code, _)| *code).collect();
+        assert_eq!(codes, [20]); // SQLITE_MISMATCH
+    }
+
+    #[test]
+    fn reset() {
+        let (_fake, db) = open_db();
+        assert!(db.execute(CREATE_ROWS));
+        assert!(db.execute("INSERT INTO rows(a, b) VALUES(3, 12)"));
+        assert!(db.execute("INSERT INTO rows(a, b) VALUES(4, 13)"));
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT b FROM rows WHERE a=?"));
+        select.bind_int64(0, 3);
+        assert!(select.step());
+        assert_eq!(select.column_int64(0), 12);
+        assert!(!select.step());
+
+        select.reset(false);
+        // All rows can be read again.
+        assert!(select.step());
+        assert_eq!(select.column_int64(0), 12);
+        assert!(!select.step());
+
+        select.reset(true);
+        assert!(!select.step());
+    }
+
+    #[test]
+    fn bind_int64() {
+        // `id` makes the rowid explicit. The rows come back in insertion order.
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE ints(id INTEGER PRIMARY KEY, i INTEGER NOT NULL)"));
+        let values: [i64; 14] = [
+            0,
+            1,
+            2,
+            10,
+            101,
+            1002, // small positive values
+            -1,
+            -2,
+            -3,
+            -10,
+            -101,
+            -1002, // small negative values
+            i64::MAX,
+            i64::MIN,
+        ];
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO ints(i) VALUES(?)"));
+        for value in values {
+            insert.bind_int64(0, value);
+            assert!(insert.run());
+            insert.reset(true);
+        }
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT i FROM ints ORDER BY id"));
+        for value in values {
+            assert!(select.step());
+            assert_eq!(select.column_int64(0), value);
+        }
+    }
+
+    #[test]
+    fn bind_int64_from_uint64t() {
+        let (_fake, db) = open_db();
+        assert!(
+            db.execute("CREATE TABLE ints(id INTEGER PRIMARY KEY NOT NULL, i INTEGER NOT NULL)")
+        );
+        let values: [u64; 10] = [
+            0,
+            1,
+            2,
+            10,
+            101,
+            1002,
+            (i64::MAX - 1) as u64,
+            i64::MAX as u64,
+            u64::MAX - 1,
+            u64::MAX,
+        ];
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO ints(i) VALUES(?)"));
+        for value in values {
+            insert.bind_int64(0, value as i64);
+            assert!(insert.run());
+            insert.reset(true);
+        }
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT i FROM ints ORDER BY id"));
+        for value in values {
+            assert!(select.step());
+            let column_value = select.column_int64(0);
+            assert_eq!(value, column_value as u64, "column_value: {column_value}");
+        }
+    }
+
+    #[test]
+    fn bind_blob() {
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE blobs(id INTEGER PRIMARY KEY NOT NULL, b BLOB NOT NULL)"));
+        let values: Vec<Vec<u8>> = vec![vec![], vec![0x01], vec![0x41, 0x42, 0x43, 0x44]];
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO blobs(b) VALUES(?)"));
+        for value in &values {
+            insert.bind_blob(0, value);
+            assert!(insert.run());
+            insert.reset(true);
+        }
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT b FROM blobs ORDER BY id"));
+        for value in &values {
+            assert!(select.step());
+            assert_eq!(&select.column_blob_as_vector(0), value);
+        }
+        assert!(!select.step());
+    }
+
+    #[test]
+    fn bind_blob_string16_overload() {
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE blobs(id INTEGER PRIMARY KEY NOT NULL, b BLOB NOT NULL)"));
+        let values: Vec<Vec<u16>> = vec![
+            vec![],
+            "hello\n".encode_utf16().collect(),
+            "😀🍩🎉".encode_utf16().collect(),
+            vec![
+                0xd800, 0xdc00, 't' as u16, 'e' as u16, 'x' as u16, 't' as u16,
+            ], // surrogate pair with text
+            vec![0xd8ff], // unpaired high surrogate
+            vec![0xdddd], // unpaired low surrogate
+            vec![
+                0xdc00, 0xd800, 't' as u16, 'e' as u16, 'x' as u16, 't' as u16,
+            ], // lone low, then high, then text
+            vec![0xdb23; 1024], // long invalid UTF-16
+        ];
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO blobs(b) VALUES(?)"));
+        for value in &values {
+            insert.bind_blob_utf16(0, value);
+            assert!(insert.run());
+            insert.reset(true);
+        }
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT b FROM blobs ORDER BY id"));
+        for value in &values {
+            assert!(select.step());
+            assert_eq!(select.column_blob_as_string16(0).as_ref(), Some(value));
+        }
+        assert!(!select.step());
+    }
+
+    #[test]
+    fn blob_stress_test() {
+        // Create a table that holds a whole lot of blobs. This could tickle
+        // pointer-stability related bugs in the container that stores blob data
+        // before it's being written.
+        let (_fake, db) = open_db();
+        const MANY: usize = 200;
+        let mut create_table_sql =
+            String::from("CREATE TABLE blobs(id INTEGER PRIMARY KEY NOT NULL ");
+        for i in 0..MANY {
+            create_table_sql.push_str(&format!(", a{i} BLOB NOT NULL"));
+        }
+        create_table_sql.push(')');
+        assert!(db.execute(&create_table_sql));
+
+        let param_markers = vec!["?"; MANY + 1].join(", ");
+        let insert_sql = format!("INSERT INTO blobs VALUES({param_markers})");
+        let insert_id = sql_s1::sql_from_here!();
+        {
+            let mut insert = Statement::from_ref(db.get_cached_statement(insert_id, &insert_sql));
+            // ID row.
+            insert.bind_int64(0, 1);
+            for i in 0..MANY {
+                let value = vec![b'a' + (i % 26) as u8; 100];
+                insert.bind_blob(i as i32 + 1, &value);
+            }
+
+            // Make sure overwriting a blob works as expected.
+            insert.bind_blob(50, b"overwrite");
+            assert!(insert.run());
+        }
+
+        // Verify the blobs read out as expected.
+        {
+            let mut select = Statement::from_ref(db.get_unique_statement("SELECT * FROM blobs"));
+            assert!(select.step());
+            assert_eq!(select.column_blob_as_string(50), b"overwrite");
+            assert_eq!(select.column_blob_as_string(51), vec![b'y'; 100]);
+        }
+
+        // The bindings of an earlier use do not persist into a new one.
+        {
+            let mut insert = Statement::from_ref(db.get_cached_statement(insert_id, &insert_sql));
+            // ID row.
+            insert.bind_int64(0, 2);
+            assert!(!insert.run());
+        }
+    }
+
+    #[test]
+    fn bind_string() {
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE texts(id INTEGER PRIMARY KEY NOT NULL, t TEXT NOT NULL)"));
+        let values: Vec<Vec<u8>> = vec![
+            b"".to_vec(),
+            b"a".to_vec(),
+            b"\x01".to_vec(),
+            b"\x00".to_vec(),
+            b"abcd".to_vec(),
+            b"\x01\x02\x03\x04".to_vec(),
+            b"\x01Test".to_vec(),
+            b"\x00Test".to_vec(),
+        ];
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO texts(t) VALUES(?)"));
+        for value in &values {
+            insert.bind_string(0, value);
+            assert!(insert.run());
+            insert.reset(true);
+        }
+
+        {
+            let mut select =
+                Statement::from_ref(db.get_unique_statement("SELECT t FROM texts ORDER BY id"));
+            for value in &values {
+                assert!(select.step());
+                assert_eq!(&select.column_string(0), value);
+            }
+            assert!(!select.step());
+        }
+
+        {
+            let mut select =
+                Statement::from_ref(db.get_unique_statement("SELECT t FROM texts ORDER BY id"));
+            for value in &values {
+                assert!(select.step());
+                assert_eq!(&select.column_string_view(0), value);
+            }
+            assert!(!select.step());
+        }
+    }
+
+    #[test]
+    fn bind_string_null_data() {
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE texts(id INTEGER PRIMARY KEY NOT NULL, t TEXT NOT NULL)"));
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO texts(t) VALUES(?)"));
+        insert.bind_string(0, &[]);
+        assert!(insert.run());
+
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT t FROM texts ORDER BY id"));
+        assert!(select.step());
+        assert_eq!(select.column_string(0), b"");
+        assert!(!select.step());
+    }
+
+    #[test]
+    fn get_sql_statement_excludes_bound_values() {
+        let (_fake, db) = open_db();
+        assert!(db.execute("CREATE TABLE texts(id INTEGER PRIMARY KEY NOT NULL, t TEXT NOT NULL)"));
+
+        let mut insert =
+            Statement::from_ref(db.get_unique_statement("INSERT INTO texts(t) VALUES(?)"));
+        insert.bind_string(0, b"John Doe");
+        assert!(insert.run());
+
+        // GetSQLStatement must not leak any bound values that may be PII.
+        let sql_statement = insert.get_sql_statement();
+        assert!(sql_statement.contains("INSERT INTO texts(t) VALUES(?)"));
+        assert!(sql_statement.contains("VALUES"));
+        assert!(!sql_statement.contains("Doe"));
+
+        // Sanity check that the name was actually committed.
+        let mut select =
+            Statement::from_ref(db.get_unique_statement("SELECT t FROM texts ORDER BY id"));
+        assert!(select.step());
+        assert_eq!(select.column_string(0), b"John Doe");
+    }
+
+    #[test]
+    fn run_reports_performance_metrics() {
+        let (fake, db) = open_db();
+        assert!(db.execute(CREATE_ROWS));
+        assert!(db.execute("INSERT INTO rows(a, b) VALUES(12, 42)"));
+
+        assert_eq!(fake.histogram_samples("Sql.Statement.Test.VMSteps"), 0);
+        {
+            let mut select =
+                Statement::from_ref(db.get_unique_statement("SELECT b FROM rows WHERE a=?"));
+            select.bind_int64(0, 12);
+            assert!(select.step());
+            assert_eq!(select.column_int64(0), 42);
+        }
+        assert_eq!(fake.histogram_samples("Sql.Statement.Test.VMSteps"), 1);
     }
 
     #[test]

@@ -1,0 +1,127 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/client/client_transfer_cache.h	71	(file)	ClientTransferCache, TransferCacheClient
+gpu/command_buffer/client/client_transfer_cache.h	71	ClientTransferCache::Client::IssueCreateTransferCacheEntry	TransferCacheClient::issue_create_transfer_cache_entry
+gpu/command_buffer/client/client_transfer_cache.h	71	ClientTransferCache::Client::IssueDeleteTransferCacheEntry	TransferCacheClient::issue_delete_transfer_cache_entry
+gpu/command_buffer/client/client_transfer_cache.h	71	ClientTransferCache::Client::IssueUnlockTransferCacheEntry	TransferCacheClient::issue_unlock_transfer_cache_entry
+gpu/command_buffer/client/client_transfer_cache.h	71	ClientTransferCache::Client::cmd_buffer_helper	TransferCacheClient::cmd_buffer_helper
+gpu/command_buffer/client/client_transfer_cache.h	71	ClientTransferCache::Client::command_buffer	TransferCacheClient::command_buffer
+gpu/command_buffer/client/client_transfer_cache.cc	136	(file)	ClientTransferCache
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::ClientTransferCache	ClientTransferCache::new
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::MapEntry	ClientTransferCache::map_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::MapTransferBufferEntry	ClientTransferCache::map_transfer_buffer_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::UnmapAndCreateEntry	ClientTransferCache::unmap_and_create_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::AddTransferCacheEntry	ClientTransferCache::add_transfer_cache_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::StartTransferCacheEntry	ClientTransferCache::start_transfer_cache_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::CreateDiscardableHandle	ClientTransferCache::create_discardable_handle
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::LockEntry	ClientTransferCache::lock_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::UnlockEntries	ClientTransferCache::unlock_entries
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::DeleteEntry	ClientTransferCache::delete_entry
+gpu/command_buffer/client/client_transfer_cache.cc	136	ClientTransferCache::FindDiscardableHandleId	ClientTransferCache::find_discardable_handle_id
+gpu/command_buffer/client/implementation_base.h	105	(file)	ImplementationBase, ImplementationBaseHooks, SyncTokenBytes, ALIGNMENT, STARTING_OFFSET, MAX_SIZE_OF_SIMPLE_RESULT, RESULT_BUCKET_ID
+gpu/command_buffer/client/implementation_base.h	105	ImplementationBase::capabilities	ImplementationBase::capabilities
+gpu/command_buffer/client/implementation_base.h	105	ImplementationBase::GetResultAs	ImplementationBase::get_result_as
+gpu/command_buffer/client/implementation_base.h	105	ImplementationBase::IssueShallowFlush	ImplementationBaseHooks::issue_shallow_flush
+gpu/command_buffer/client/implementation_base.h	105	ImplementationBase::SetGLError	ImplementationBaseHooks::set_gl_error
+gpu/command_buffer/client/implementation_base.cc	345	(file)	ImplementationBase, RelaxedAtomicWriteMemcpyImageRowsSkippingPadding, QueryMappedMemoryAdapter, QueryHelperAdapter
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::ImplementationBase	ImplementationBase::new
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::~ImplementationBase	ImplementationBase::drop
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::FreeUnusedSharedMemory	ImplementationBase::free_unused_shared_memory
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::FreeEverything	ImplementationBase::free_everything
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SetLostContextCallback	ImplementationBase::set_lost_context_callback
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::FlushPendingWork	ImplementationBase::flush_pending_work
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SignalSyncToken	ImplementationBase::signal_sync_token
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::IsSyncTokenSignaled	ImplementationBase::is_sync_token_signaled
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetSyncPointClientId	ImplementationBase::get_sync_point_client_id
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GenSyncToken	ImplementationBase::gen_sync_token
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GenUnverifiedSyncToken	ImplementationBase::gen_unverified_sync_token
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::VerifySyncTokens	ImplementationBase::verify_sync_tokens
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::WaitSyncToken	ImplementationBase::wait_sync_token
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SignalQuery	ImplementationBase::signal_query
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetGpuFence	ImplementationBase::get_gpu_fence
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::OnMemoryDump	ImplementationBase::on_memory_dump
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::Initialize	ImplementationBase::initialize_with_client
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::WaitForCmd	ImplementationBase::wait_for_cmd
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetResultShmId	ImplementationBase::get_result_shm_id
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetBucketContents	ImplementationBase::get_bucket_contents
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SetBucketContents	ImplementationBase::set_bucket_contents
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SetBucketAsCString	ImplementationBase::set_bucket_as_c_string
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetBucketAsString	ImplementationBase::get_bucket_as_string
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::SetBucketAsString	ImplementationBase::set_bucket_as_string
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::GetVerifiedSyncTokenForIPC	ImplementationBase::get_verified_sync_token_for_ipc
+gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::RunIfContextNotLost	run_if_context_not_lost
+gpu/command_buffer/client/implementation_base.cc	345	RelaxedAtomicWriteMemcpyImageRowsSkippingPadding	relaxed_atomic_write_memcpy_image_rows_skipping_padding
+gpu/command_buffer/service/memory_tracking.h	74	(file)	MemoryTracker, MemoryTypeTracker
+gpu/command_buffer/service/memory_tracking.h	74	MemoryTracker::Observer::OnMemoryAllocatedChange	MemoryTrackerObserver::on_memory_allocated_change
+gpu/command_buffer/service/memory_tracking.h	74	MemoryTracker::GUARDED_BY	field mem_tracker_size
+gpu/command_buffer/service/memory_tracking.h	74	MemoryTypeTracker::memory_tracker	MemoryTypeTracker::memory_tracker
+gpu/command_buffer/service/memory_tracking.h	74	MemoryTypeTracker::GUARDED_BY	field mem_represented
+gpu/command_buffer/service/memory_tracking.cc	87	(file)	MemoryTracker, MemoryTypeTracker
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::MemoryTracker	MemoryTracker::new
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::MemoryTracker	MemoryTracker::new_for_testing
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::~MemoryTracker	builtin Drop for MemoryTracker
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::GetTracingTrackName	MemoryTracker::get_tracing_track_name
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::TrackMemoryAllocatedChange	MemoryTracker::track_memory_allocated_change
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::GetSize	MemoryTracker::get_size
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::ClientTracingId	MemoryTracker::client_tracing_id
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::ClientId	MemoryTracker::client_id
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::ContextGroupTracingId	MemoryTracker::context_group_tracing_id
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTypeTracker::MemoryTypeTracker	MemoryTypeTracker::new
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTypeTracker::~MemoryTypeTracker	builtin Drop for MemoryTypeTracker
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTypeTracker::TrackMemAlloc	MemoryTypeTracker::track_mem_alloc
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTypeTracker::TrackMemFree	MemoryTypeTracker::track_mem_free
+gpu/command_buffer/service/memory_tracking.cc	87	MemoryTypeTracker::GetMemRepresented	MemoryTypeTracker::get_mem_represented
+media/filters/decoder_stream_traits.h	133	(file)	AudioDecoderStreamTraits, VideoDecoderStreamTraits, PostDecodeAction
+media/filters/decoder_stream_traits.cc	240	(file)	AudioDecoderStreamTraits, VideoDecoderStreamTraits, PostDecodeAction, MovingAverage, FrameMetadata
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::ToString	AudioDecoderStreamTraits::type_name
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::NeedsBitstreamConversion	AudioDecoderStreamTraits::needs_bitstream_conversion
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::CreateEOSOutput	AudioDecoderStreamTraits::create_eos_output
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetIsPlatformDecoder	AudioDecoderStreamTraits::set_is_platform_decoder
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetIsDecryptingDemuxerStream	AudioDecoderStreamTraits::set_is_decrypting_demuxer_stream
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetEncryptionType	AudioDecoderStreamTraits::set_encryption_type
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::DecoderStreamTraits	AudioDecoderStreamTraits::new
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::GetDecoderConfig	AudioDecoderStreamTraits::get_decoder_config
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::ReportStatistics	AudioDecoderStreamTraits::report_statistics
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::InitializeDecoder	AudioDecoderStreamTraits::initialize_decoder
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecoderInitialized	AudioDecoderStreamTraits::initialize_decoder
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnStreamReset	AudioDecoderStreamTraits::on_stream_reset
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecode	AudioDecoderStreamTraits::on_decode
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecodeDone	AudioDecoderStreamTraits::on_decode_done
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnConfigChanged	AudioDecoderStreamTraits::on_config_changed
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnOutputReady	AudioDecoderStreamTraits::on_output_ready
+media/filters/hls_demuxer_status.h	82	(file)	HlsDemuxerStatusCodes, HlsDemuxerStatusTraits, HlsDemuxerStatus, HlsDemuxerStatusCb, HlsDemuxerStatusCallback, HLS_DEMUXER_STATUS_MAX_VALUE
+media/filters/hls_demuxer_status.h	82	HlsDemuxerStatusTraits::Group	HlsDemuxerStatusTraits::group
+media/filters/hls_demuxer_status.h	82	HlsDemuxerStatusTraits::ReadableCodeName	HlsDemuxerStatusTraits::readable_code_name
+media/filters/hls_data_source_provider.h	98	(file)	UrlDataSegment, ReadResult, ReadCb, StreamId
+media/filters/hls_data_source_provider.h	98	HlsDataSourceProvider::~HlsDataSourceProvider	builtin trait object (no destructor)
+media/filters/hls_data_source_provider.h	98	HlsDataSourceProvider::ReadFromUrl	HlsDataSourceProvider::read_from_url
+media/filters/hls_data_source_provider.h	98	HlsDataSourceProvider::ReadFromExistingStream	HlsDataSourceProvider::read_from_existing_stream
+media/filters/hls_data_source_provider.h	98	HlsDataSourceProvider::AbortPendingReads	HlsDataSourceProvider::abort_pending_reads
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::stream_id	HlsDataSourceStream::stream_id
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::is_manifest	HlsDataSourceStream::is_manifest
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::uri	HlsDataSourceStream::uri
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::read_position	HlsDataSourceStream::read_position
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::buffer_size	HlsDataSourceStream::buffer_size
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::max_read_position	HlsDataSourceStream::max_read_position
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::data	HlsDataSourceStream::data
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::memory_usage	HlsDataSourceStream::memory_usage
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::SecurityInfo	HlsDataSourceStream::security_info
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::SetSecurityInfoForTesting	HlsDataSourceStream::set_security_info_for_testing
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::SetPostRedirectUri	HlsDataSourceStream::set_post_redirect_uri
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::set_would_taint_origin	HlsDataSourceStream::set_would_taint_origin
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::set_requires_range_request	HlsDataSourceStream::set_requires_range_request
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::set_did_redirect	HlsDataSourceStream::set_did_redirect
+media/filters/hls_data_source_provider.h	98	HlsDataSourceStream::set_total_memory_usage	HlsDataSourceStream::set_total_memory_usage
+media/filters/hls_data_source_provider.cc	123	(file)	HlsDataSourceStream
+media/filters/hls_data_source_provider.cc	123	GetTracingTrack	missing tracing only (perfetto track), left out
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::HlsDataSourceStream	HlsDataSourceStream::new
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::~HlsDataSourceStream	builtin Drop for HlsDataSourceStream
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::MergeSecurityMetadata	HlsDataSourceStream::merge_security_metadata
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::PrependInitStream	HlsDataSourceStream::prepend_init_stream
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::TrackOrigin	HlsDataSourceStream::track_origin
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::AsString	HlsDataSourceStream::as_string
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::RequiresInit	HlsDataSourceStream::requires_init
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::GetSegmentInfo	HlsDataSourceStream::get_segment_info
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::CanReadMore	HlsDataSourceStream::can_read_more
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::Clear	HlsDataSourceStream::clear
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::LockStreamForWriting	HlsDataSourceStream::lock_stream_for_writing
+media/filters/hls_data_source_provider.cc	123	HlsDataSourceStream::UnlockStreamPostWrite	HlsDataSourceStream::unlock_stream_post_write

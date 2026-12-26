@@ -374,8 +374,12 @@ impl<C: SecureBoxCrypto> RecoveryKeyStoreCertificate<C> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_certs::{CERT_XML, SIG_XML};
+    use crate::test_certs::{
+        CERT_XML, ENDPOINT1_PUBLIC_KEY, ENDPOINT2_PUBLIC_KEY, ENDPOINT3_PUBLIC_KEY, SIG_XML,
+        VALID_CERTIFICATE_DATE_SECONDS,
+    };
     use components_trusted_vault_s2::securebox::AeadAlgorithm;
+    use net_cert_s2::asn1_util::{extract_spki_from_der_cert, Der};
     use std::cell::RefCell;
 
     /// A node of a document, as libxml's reader returns it.
@@ -940,46 +944,48 @@ mod tests {
         assert_eq!(*unknown.verified.borrow(), None);
     }
 
-    /// The SecureBox crypto of the tests that never reach a key. `Parse`
-    /// returns None before it makes any key in these tests, so each function
-    /// is never called.
-    struct UnreachableCrypto;
+    /// The SecureBox crypto of these tests. A public key is its X9.62
+    /// uncompressed point, so the endpoint keys can be compared with the bytes
+    /// of the C++ test. The point is checked for its length and its leading
+    /// 0x04 only, not for being on the curve. The other functions are never
+    /// reached by these tests, since no test makes a key.
+    struct TestCrypto;
 
-    impl SecureBoxCrypto for UnreachableCrypto {
+    impl SecureBoxCrypto for TestCrypto {
         type PrivateKey = ();
-        type PublicKey = ();
+        type PublicKey = Vec<u8>;
         fn generate_ec_p256() {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not generate a key")
         }
         fn private_key_from_ec_p256_scalar(_scalar: &[u8]) -> Option<()> {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not import a private key")
         }
         fn private_key_is_ec_p256(_key: &()) -> bool {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not use a private key")
         }
         fn private_key_to_ec_p256_scalar(_key: &()) -> [u8; 32] {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not use a private key")
         }
-        fn public_key_from_private_key(_key: &()) {
-            unreachable!("the test does not reach a key")
+        fn public_key_from_private_key(_key: &()) -> Vec<u8> {
+            unreachable!("the test does not use a private key")
         }
-        fn public_key_from_ec_p256_point(_point: &[u8]) -> Option<()> {
-            unreachable!("the test does not reach a key")
+        fn public_key_from_ec_p256_point(point: &[u8]) -> Option<Vec<u8>> {
+            (point.len() == 65 && point.first() == Some(&0x04)).then(|| point.to_vec())
         }
-        fn public_key_is_ec_p256(_key: &()) -> bool {
-            unreachable!("the test does not reach a key")
+        fn public_key_is_ec_p256(key: &Vec<u8>) -> bool {
+            key.len() == 65 && key.first() == Some(&0x04)
         }
-        fn public_key_to_uncompressed_x962_point(_key: &()) -> Vec<u8> {
-            unreachable!("the test does not reach a key")
+        fn public_key_to_uncompressed_x962_point(key: &Vec<u8>) -> Vec<u8> {
+            key.clone()
         }
-        fn ecdh_p256(_public_key: &(), _private_key: &()) -> [u8; 32] {
-            unreachable!("the test does not reach a key")
+        fn ecdh_p256(_public_key: &Vec<u8>, _private_key: &()) -> [u8; 32] {
+            unreachable!("the test does not run a key agreement")
         }
         fn hkdf_sha256_aes128_key(_key_material: &[u8], _salt: &[u8], _info: &[u8]) -> [u8; 16] {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not derive a key")
         }
         fn random_bytes(_length: usize) -> Vec<u8> {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not draw random bytes")
         }
         fn aead_seal(
             _algorithm: AeadAlgorithm,
@@ -988,7 +994,7 @@ mod tests {
             _nonce: &[u8],
             _additional_data: &[u8],
         ) -> Vec<u8> {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not seal")
         }
         fn aead_open(
             _algorithm: AeadAlgorithm,
@@ -997,13 +1003,13 @@ mod tests {
             _nonce: &[u8],
             _additional_data: &[u8],
         ) -> Option<Vec<u8>> {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not open")
         }
         fn hmac_sha256(_key: &[u8], _data: &[u8]) -> [u8; 32] {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not use HMAC")
         }
         fn hmac_sha256_verify(_key: &[u8], _data: &[u8], _mac: &[u8; 32]) -> bool {
-            unreachable!("the test does not reach a key")
+            unreachable!("the test does not use HMAC")
         }
     }
 
@@ -1012,7 +1018,7 @@ mod tests {
     #[test]
     fn parse_bad_sig_xml() {
         let platform = RecordingPlatform::new(PublicKeyType::Rsa, true);
-        assert!(RecoveryKeyStoreCertificate::<UnreachableCrypto>::parse(
+        assert!(RecoveryKeyStoreCertificate::<TestCrypto>::parse(
             &platform,
             &TestXmlParser,
             CERT_XML,
@@ -1031,7 +1037,7 @@ mod tests {
     fn parse_bad_chain() {
         let bad_sig_xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<signature>\n  <intermediates>\n    <cert>intermediate</cert>\n  </intermediates>\n  <certificate>certificate</certificate>\n  <value>signature</value>\n</signature>";
         let platform = RecordingPlatform::new(PublicKeyType::Rsa, true);
-        assert!(RecoveryKeyStoreCertificate::<UnreachableCrypto>::parse(
+        assert!(RecoveryKeyStoreCertificate::<TestCrypto>::parse(
             &platform,
             &TestXmlParser,
             CERT_XML,
@@ -1040,5 +1046,337 @@ mod tests {
         )
         .is_none());
         assert!(platform.built.borrow().is_none());
+    }
+
+    /// A certificate of the fixed test data as the platform keeps it: its DER
+    /// and the DER of its SubjectPublicKeyInfo.
+    #[derive(Clone, Debug, PartialEq)]
+    struct TestCertificate {
+        der: Vec<u8>,
+        spki: Vec<u8>,
+    }
+
+    /// `ecPublicKey` (1.2.840.10045.2.1) without its tag.
+    const OID_EC_PUBLIC_KEY: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01];
+    /// `rsaEncryption` (1.2.840.113549.1.1.1) without its tag.
+    const OID_RSA_ENCRYPTION: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01];
+    /// The `notBefore` of the signing certificate of the test data,
+    /// 2023-09-05 21:51:00 UTC. The endpoints start two seconds earlier, at
+    /// 21:50:58 UTC, which this stand-in does not model.
+    const TEST_CHAIN_NOT_BEFORE: i64 = 1_693_950_660;
+    /// The `notAfter` of the endpoint certificates, 2025-04-09 00:00:00 UTC.
+    const TEST_CHAIN_NOT_AFTER: i64 = 1_744_156_800;
+
+    /// The DER of the certificates of the test data: the signing certificate,
+    /// its two intermediates and the three endpoints.
+    fn test_chain_ders() -> Vec<Vec<u8>> {
+        [
+            get_certificate(),
+            get_intermediate1(),
+            get_intermediate2(),
+            get_endpoint1(),
+            get_endpoint2(),
+            get_endpoint3(),
+        ]
+        .iter()
+        .map(|b64| base64_decode(b64).expect("the test certificate is base64"))
+        .collect()
+    }
+
+    /// The OID of the key algorithm of a SubjectPublicKeyInfo, without its tag.
+    fn spki_algorithm_oid(spki: &[u8]) -> Option<&[u8]> {
+        let mut parser = Der::new(spki);
+        let mut spki_parser = parser.read_sequence()?;
+        let mut algorithm = spki_parser.read_sequence()?;
+        // The tag of an OBJECT IDENTIFIER.
+        algorithm.read_tag(0x06)
+    }
+
+    /// The `CertificatePlatform` of the fixed test data. It answers as
+    /// BoringSSL does for the certificates of the C++ test: the chain of the
+    /// test data is valid from `TEST_CHAIN_NOT_BEFORE` to `TEST_CHAIN_NOT_AFTER`,
+    /// the key types and the SubjectPublicKeyInfo are read from the DER, and
+    /// the signature of the signing certificate is valid for `kCertXml` only.
+    /// Other certificates and data are rejected.
+    struct FixedPlatform;
+
+    impl CertificatePlatform for FixedPlatform {
+        type Certificate = TestCertificate;
+        type TrustStore = ();
+
+        fn new_trust_store(&self) {}
+
+        /// Only the recovery key store root certificate parses as a trust anchor.
+        fn add_trust_anchor(&self, _trust_store: &mut (), der: &[u8]) -> bool {
+            der == crate::root_ca::RECOVERABLE_KEY_STORE_SERVICE_ROOT_CA_CERT
+        }
+
+        fn parse_certificate(&self, der: &[u8]) -> Option<TestCertificate> {
+            let spki = extract_spki_from_der_cert(der)?.to_vec();
+            Some(TestCertificate {
+                der: der.to_vec(),
+                spki,
+            })
+        }
+
+        fn public_key_type(&self, certificate: &TestCertificate) -> PublicKeyType {
+            match spki_algorithm_oid(&certificate.spki) {
+                Some(OID_EC_PUBLIC_KEY) => PublicKeyType::Ecdsa,
+                Some(OID_RSA_ENCRYPTION) => PublicKeyType::Rsa,
+                _ => PublicKeyType::Unknown,
+            }
+        }
+
+        /// The signing certificate of the test data has the digital signature
+        /// key usage, and it is the only certificate that is asked.
+        fn has_digital_signature_key_usage(&self, _certificate: &TestCertificate) -> bool {
+            true
+        }
+
+        fn spki_tlv<'a>(&self, certificate: &'a TestCertificate) -> &'a [u8] {
+            &certificate.spki
+        }
+
+        fn build_path(
+            &self,
+            _trust_store: &(),
+            certificate: &TestCertificate,
+            intermediates: &[TestCertificate],
+            current_time: Time,
+        ) -> bool {
+            let seconds = current_time.to_time_t();
+            let in_validity = (TEST_CHAIN_NOT_BEFORE..=TEST_CHAIN_NOT_AFTER).contains(&seconds);
+            let chain_ders = test_chain_ders();
+            let known = |der: &[u8]| chain_ders.iter().any(|d| d == der);
+            in_validity && known(&certificate.der) && intermediates.iter().all(|i| known(&i.der))
+        }
+
+        /// Valid only for the signature of the signing certificate over
+        /// `kCertXml`, with RSA PKCS#1 SHA-256.
+        fn verify_signature(
+            &self,
+            kind: SignatureKind,
+            signature: &[u8],
+            certificate: &TestCertificate,
+            data: &[u8],
+        ) -> bool {
+            let signer = base64_decode(get_certificate()).expect("the signer is base64");
+            let valid_signature = base64_decode(get_signature()).expect("the signature is base64");
+            kind == SignatureKind::RsaPkcs1Sha256
+                && certificate.der == signer
+                && signature == valid_signature.as_slice()
+                && data == CERT_XML.as_bytes()
+        }
+    }
+
+    /// The date of `kValidCertificateDate` of the C++ test.
+    fn valid_certificate_date() -> Time {
+        Time::from_time_t(VALID_CERTIFICATE_DATE_SECONDS)
+    }
+
+    /// The endpoint public keys of the C++ test, in the order of `kCertXml`.
+    fn expected_endpoint_keys() -> [Vec<u8>; 3] {
+        [
+            ENDPOINT1_PUBLIC_KEY.to_vec(),
+            ENDPOINT2_PUBLIC_KEY.to_vec(),
+            ENDPOINT3_PUBLIC_KEY.to_vec(),
+        ]
+    }
+
+    #[test]
+    fn internals_extract_endpoint_pks() {
+        let cert_xml = parse_recovery_key_store_cert_xml(&TestXmlParser, CERT_XML).expect("parses");
+        let keys: Vec<SecureBoxPublicKey<TestCrypto>> =
+            extract_endpoint_public_keys(&FixedPlatform, &cert_xml, valid_certificate_date());
+        assert_eq!(keys.len(), 3);
+        for (key, expected) in keys.iter().zip(expected_endpoint_keys()) {
+            assert_eq!(key.export_to_bytes(), expected);
+        }
+    }
+
+    #[test]
+    fn internals_extract_endpoint_ignores_bad_certs() {
+        let mut cert_xml =
+            parse_recovery_key_store_cert_xml(&TestXmlParser, CERT_XML).expect("parses");
+        cert_xml.endpoints.push("aabbcc".to_string());
+        let keys: Vec<SecureBoxPublicKey<TestCrypto>> =
+            extract_endpoint_public_keys(&FixedPlatform, &cert_xml, valid_certificate_date());
+        assert_eq!(keys.len(), 3);
+    }
+
+    #[test]
+    fn internals_extract_endpoint_ignores_bad_base64() {
+        let mut cert_xml =
+            parse_recovery_key_store_cert_xml(&TestXmlParser, CERT_XML).expect("parses");
+        cert_xml.endpoints.push("not base 64".to_string());
+        let keys: Vec<SecureBoxPublicKey<TestCrypto>> =
+            extract_endpoint_public_keys(&FixedPlatform, &cert_xml, valid_certificate_date());
+        assert_eq!(keys.len(), 3);
+    }
+
+    #[test]
+    fn parse_success() {
+        let certificate = RecoveryKeyStoreCertificate::<TestCrypto>::parse(
+            &FixedPlatform,
+            &TestXmlParser,
+            CERT_XML,
+            SIG_XML,
+            valid_certificate_date(),
+        )
+        .expect("the test documents parse");
+        let keys = certificate.endpoint_public_keys();
+        assert_eq!(keys.len(), 3);
+        for (key, expected) in keys.iter().zip(expected_endpoint_keys()) {
+            assert_eq!(key.export_to_bytes(), expected);
+        }
+    }
+
+    #[test]
+    fn parse_bad_cert_xml() {
+        // The signature is over kCertXml, so it does not verify this document.
+        assert!(RecoveryKeyStoreCertificate::<TestCrypto>::parse(
+            &FixedPlatform,
+            &TestXmlParser,
+            "not cert xml",
+            SIG_XML,
+            valid_certificate_date(),
+        )
+        .is_none());
+    }
+
+    #[test]
+    fn parse_bad_signature() {
+        let signature_start = SIG_XML
+            .find(get_signature())
+            .expect("the signature is in sig.xml");
+        let mut sig_xml = SIG_XML.to_string();
+        sig_xml.replace_range(signature_start..signature_start + 1, "X");
+        assert!(RecoveryKeyStoreCertificate::<TestCrypto>::parse(
+            &FixedPlatform,
+            &TestXmlParser,
+            CERT_XML,
+            &sig_xml,
+            valid_certificate_date(),
+        )
+        .is_none());
+    }
+
+    /// The intermediates of the test data, in the order of `kCertXml`.
+    fn test_intermediates() -> Vec<String> {
+        vec![
+            get_intermediate1().to_string(),
+            get_intermediate2().to_string(),
+        ]
+    }
+
+    /// C++ `Internals_VerifySignatureChainSuccess`.
+    #[test]
+    fn internals_verify_signature_chain_success() {
+        assert!(verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            valid_certificate_date(),
+        )
+        .is_some());
+    }
+
+    /// C++ `Internals_VerifySignatureChainSkipsNotB64Intermediates`.
+    #[test]
+    fn internals_verify_signature_chain_skips_not_b64_intermediates() {
+        let mut intermediates = vec!["not base 64".to_string()];
+        intermediates.extend(test_intermediates());
+        assert!(verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &intermediates,
+            valid_certificate_date(),
+        )
+        .is_some());
+    }
+
+    /// C++ `Internals_VerifySignatureChainExpired`: 10000 days after the
+    /// validity period of the chain.
+    #[test]
+    fn internals_verify_signature_chain_expired() {
+        let date = Time::from_time_t(VALID_CERTIFICATE_DATE_SECONDS + 10_000 * 86_400);
+        assert!(verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            date,
+        )
+        .is_none());
+    }
+
+    /// C++ `Internals_VerifySignatureChainNotYetValid`: 10000 days before the
+    /// validity period of the chain.
+    #[test]
+    fn internals_verify_signature_chain_not_yet_valid() {
+        let date = Time::from_time_t(VALID_CERTIFICATE_DATE_SECONDS - 10_000 * 86_400);
+        assert!(verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            date,
+        )
+        .is_none());
+    }
+
+    /// C++ `Internals_VerifySignature`.
+    #[test]
+    fn internals_verify_signature() {
+        let certificate = verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            valid_certificate_date(),
+        )
+        .expect("the test chain is valid");
+        assert!(verify_signature(
+            &FixedPlatform,
+            &certificate,
+            CERT_XML,
+            get_signature(),
+        ));
+    }
+
+    /// C++ `Internals_VerifySignatureNotValid`: the first character of the
+    /// signature is changed to 'X'.
+    #[test]
+    fn internals_verify_signature_not_valid() {
+        let certificate = verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            valid_certificate_date(),
+        )
+        .expect("the test chain is valid");
+        let mut invalid_signature = get_signature().to_string();
+        invalid_signature.replace_range(0..1, "X");
+        assert!(!verify_signature(
+            &FixedPlatform,
+            &certificate,
+            CERT_XML,
+            &invalid_signature,
+        ));
+    }
+
+    /// C++ `Internals_VerifySignatureNotBase64`.
+    #[test]
+    fn internals_verify_signature_not_base64() {
+        let certificate = verify_signature_chain(
+            &FixedPlatform,
+            get_certificate(),
+            &test_intermediates(),
+            valid_certificate_date(),
+        )
+        .expect("the test chain is valid");
+        assert!(!verify_signature(
+            &FixedPlatform,
+            &certificate,
+            CERT_XML,
+            "not base 64",
+        ));
     }
 }

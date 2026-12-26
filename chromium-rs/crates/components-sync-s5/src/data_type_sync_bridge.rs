@@ -211,8 +211,9 @@ mod tests {
 
     use chromium_base::time::Time;
     use chromium_base::value::List;
+    use chromium_proto::components::sync::protocol::entity_specifics::EntitySpecifics_SpecificsVariantOneof;
+    use chromium_proto::components::sync::protocol::preference_specifics::PreferenceSpecifics;
     use chromium_proto::components::sync::protocol::unique_position::UniquePosition;
-    use components_sync_base_2::data_type::{add_default_field_value, DataType};
     use components_sync_s1::base::client_tag_hash::ClientTagHash;
     use components_sync_s1::base::deletion_origin::DeletionOrigin;
     use components_sync_s1::base::sync_stop_metadata_fate::SyncStopMetadataFate;
@@ -426,6 +427,17 @@ mod tests {
         }
     }
 
+    /// `specifics.mutable_preference()->set_value("value")`.
+    fn set_preference_value(specifics: &mut EntitySpecifics) {
+        let preference = PreferenceSpecifics {
+            value: Some("value".to_owned()),
+            ..PreferenceSpecifics::default()
+        };
+        specifics.specifics_variant = Some(EntitySpecifics_SpecificsVariantOneof::Preference(
+            preference,
+        ));
+    }
+
     // ResolveConflicts should return kUseRemote unless the remote data is deleted.
     #[test]
     fn default_conflict_resolution() {
@@ -434,7 +446,7 @@ mod tests {
         let mut remote_data = EntityData::new();
 
         // There is no deleted/deleted case because that's not a conflict.
-        add_default_field_value(DataType::Preferences, &mut local_data.specifics);
+        set_preference_value(&mut local_data.specifics);
         assert!(!local_data.is_deleted());
         assert!(remote_data.is_deleted());
         assert_eq!(
@@ -442,7 +454,7 @@ mod tests {
             ConflictResolution::UseLocal
         );
 
-        add_default_field_value(DataType::Preferences, &mut remote_data.specifics);
+        set_preference_value(&mut remote_data.specifics);
         assert!(!local_data.is_deleted());
         assert!(!remote_data.is_deleted());
         assert_eq!(

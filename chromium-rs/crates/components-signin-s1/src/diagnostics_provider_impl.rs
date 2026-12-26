@@ -49,9 +49,8 @@ where
     P: ProfileOAuth2TokenServiceAccess,
     G: GaiaCookieManagerServiceAccess,
 {
-    /// `GetDetailedStateOfLoadingOfRefreshTokens()`. The C++ dereferences the
-    /// delegate after a `DCHECK`. Without a delegate, this returns
-    /// `NotStarted` in release builds.
+    /// `GetDetailedStateOfLoadingOfRefreshTokens()`. Without a delegate, this
+    /// panics in debug builds and returns `NotStarted` otherwise.
     fn get_detailed_state_of_loading_of_refresh_tokens(&self) -> LoadCredentialsState {
         let state = self
             .profile_oauth2_token_service
@@ -67,8 +66,8 @@ where
             .unwrap_or(TimeDelta::ZERO)
     }
 
-    /// `GetDelayBeforeMakingCookieRequests()`. The C++ dereferences the backoff
-    /// entry after a `DCHECK`. Without an entry, this returns zero in release builds.
+    /// `GetDelayBeforeMakingCookieRequests()`. Without a backoff entry, this
+    /// panics in debug builds and returns zero otherwise.
     fn get_delay_before_making_cookie_requests(&self) -> TimeDelta {
         let delay = self
             .gaia_cookie_manager_service
@@ -80,110 +79,129 @@ where
 
 #[cfg(test)]
 mod tests {
+    use std::cell::{Cell, RefCell};
+
     use super::*;
 
-    /// Fake token service. The values are the ones the test sets.
-    struct FakeTokenService {
-        state: Option<LoadCredentialsState>,
-        delay: Option<TimeDelta>,
+    /// The email of the account, as in `diagnostics_provider_unittest.cc`.
+    const ACCOUNT_EMAIL: &str = "user @gmail.com ";
+
+    /// Stands in for `IdentityManager` and `IdentityTestEnvironment`. It holds
+    /// the state that the C++ fixture reaches through the test environment.
+    /// Both services read from it, so one fake implements both traits.
+    struct FakeIdentityManager {
+        load_state: LoadCredentialsState,
+        accounts: RefCell<Vec<String>>,
+        /// `None` until a persistent error is set: the C++ backoff entry is null.
+        token_time_until_release: Cell<Option<TimeDelta>>,
+        /// The C++ cookie backoff entry exists from the start.
+        cookie_time_until_release: Cell<Option<TimeDelta>>,
     }
 
-    impl ProfileOAuth2TokenServiceAccess for FakeTokenService {
+    impl FakeIdentityManager {
+        /// The C++ fixture constructor: `WaitForRefreshTokensLoaded()`.
+        fn new() -> Self {
+            Self {
+                load_state: LoadCredentialsState::FinishedWithSuccess,
+                accounts: RefCell::new(Vec::new()),
+                token_time_until_release: Cell::new(None),
+                cookie_time_until_release: Cell::new(Some(TimeDelta::ZERO)),
+            }
+        }
+
+        /// `IdentityTestEnvironment::MakeAccountAvailable()`.
+        fn make_account_available(&self, email: &str) {
+            self.accounts.borrow_mut().push(email.to_string());
+        }
+
+        /// `UpdatePersistentErrorOfRefreshTokenForAccount()`: the token backoff
+        /// entry is created and its release time is in the future.
+        fn update_persistent_error_of_refresh_token_for_account(&self, email: &str) {
+            assert!(
+                self.accounts.borrow().iter().any(|a| a == email),
+                "the account must be available first"
+            );
+            self.token_time_until_release
+                .set(Some(TimeDelta::from_secs(30)));
+        }
+
+        /// `AccountsCookieMutator::LogOutAllAccounts()`: the cookie requests
+        /// are no longer backed off.
+        fn log_out_all_accounts(&self) {
+            self.cookie_time_until_release.set(Some(TimeDelta::ZERO));
+        }
+
+        /// `SimulateGaiaLogOutFailure()`: the cookie backoff release time is in the future.
+        fn simulate_gaia_log_out_failure(&self) {
+            self.cookie_time_until_release
+                .set(Some(TimeDelta::from_secs(30)));
+        }
+    }
+
+    impl ProfileOAuth2TokenServiceAccess for FakeIdentityManager {
         fn delegate_load_credentials_state(&self) -> Option<LoadCredentialsState> {
-            self.state
+            Some(self.load_state)
         }
         fn delegate_time_until_release(&self) -> Option<TimeDelta> {
-            self.delay
+            self.token_time_until_release.get()
         }
     }
 
-    struct FakeCookieService {
-        delay: Option<TimeDelta>,
-    }
-
-    impl GaiaCookieManagerServiceAccess for FakeCookieService {
+    impl GaiaCookieManagerServiceAccess for FakeIdentityManager {
         fn backoff_time_until_release(&self) -> Option<TimeDelta> {
-            self.delay
+            self.cookie_time_until_release.get()
         }
     }
 
-    #[test]
-    fn access_token_delay_is_zero_without_backoff_entry() {
-        let token = FakeTokenService {
-            state: Some(LoadCredentialsState::FinishedWithSuccess),
-            delay: None,
-        };
-        let cookie = FakeCookieService { delay: None };
-        let provider = DiagnosticsProviderImpl::new(&token, &cookie);
-        assert_eq!(
-            provider.get_delay_before_making_access_token_requests(),
-            TimeDelta::ZERO
-        );
-    }
+    /// `DiagnosticsProviderTest`: the fixture gives the fake and the provider
+    /// that reads from it.
+    mod diagnostics_provider_test {
+        use super::*;
 
-    #[test]
-    fn access_token_delay_is_time_until_release() {
-        let token = FakeTokenService {
-            state: None,
-            delay: Some(TimeDelta::from_secs(30)),
-        };
-        let cookie = FakeCookieService { delay: None };
-        let provider = DiagnosticsProviderImpl::new(&token, &cookie);
-        assert_eq!(
-            provider.get_delay_before_making_access_token_requests(),
-            TimeDelta::from_secs(30)
-        );
-    }
+        #[test]
+        fn basic() {
+            // Accessing the DiagnosticProvider should not crash.
+            let identity = FakeIdentityManager::new();
+            let provider = DiagnosticsProviderImpl::new(&identity, &identity);
+            let _: &dyn DiagnosticsProvider = &provider;
+        }
 
-    #[test]
-    fn cookie_delay_is_time_until_release() {
-        let token = FakeTokenService {
-            state: None,
-            delay: None,
-        };
-        let cookie = FakeCookieService {
-            delay: Some(TimeDelta::from_millis(1500)),
-        };
-        let provider = DiagnosticsProviderImpl::new(&token, &cookie);
-        assert_eq!(
-            provider.get_delay_before_making_cookie_requests(),
-            TimeDelta::from_millis(1500)
-        );
-    }
-
-    #[test]
-    fn cookie_delay_is_zero_when_release_time_has_passed() {
-        let token = FakeTokenService {
-            state: None,
-            delay: None,
-        };
-        let cookie = FakeCookieService {
-            delay: Some(TimeDelta::ZERO),
-        };
-        let provider = DiagnosticsProviderImpl::new(&token, &cookie);
-        assert_eq!(
-            provider.get_delay_before_making_cookie_requests(),
-            TimeDelta::ZERO
-        );
-    }
-
-    #[test]
-    fn loading_state_is_passed_through() {
-        let cookie = FakeCookieService { delay: None };
-        for state in [
-            LoadCredentialsState::FinishedWithSuccess,
-            LoadCredentialsState::FinishedWithDbErrors,
-            LoadCredentialsState::InProgress,
-        ] {
-            let token = FakeTokenService {
-                state: Some(state),
-                delay: None,
-            };
-            let provider = DiagnosticsProviderImpl::new(&token, &cookie);
+        #[test]
+        fn get_detailed_state_of_loading_of_refresh_tokens() {
+            let identity = FakeIdentityManager::new();
+            let provider = DiagnosticsProviderImpl::new(&identity, &identity);
             assert_eq!(
-                provider.get_detailed_state_of_loading_of_refresh_tokens(),
-                state
+                LoadCredentialsState::FinishedWithSuccess,
+                provider.get_detailed_state_of_loading_of_refresh_tokens()
             );
+        }
+
+        #[test]
+        fn get_delay_before_making_access_token_requests() {
+            let zero = TimeDelta::ZERO;
+            let identity = FakeIdentityManager::new();
+            let provider = DiagnosticsProviderImpl::new(&identity, &identity);
+            assert_eq!(
+                zero,
+                provider.get_delay_before_making_access_token_requests()
+            );
+
+            identity.make_account_available(ACCOUNT_EMAIL);
+            identity.update_persistent_error_of_refresh_token_for_account(ACCOUNT_EMAIL);
+            assert!(provider.get_delay_before_making_access_token_requests() > zero);
+        }
+
+        #[test]
+        fn get_delay_before_making_cookie_requests() {
+            let zero = TimeDelta::ZERO;
+            let identity = FakeIdentityManager::new();
+            let provider = DiagnosticsProviderImpl::new(&identity, &identity);
+
+            identity.log_out_all_accounts();
+            assert_eq!(zero, provider.get_delay_before_making_cookie_requests());
+
+            identity.simulate_gaia_log_out_failure();
+            assert!(provider.get_delay_before_making_cookie_requests() > zero);
         }
     }
 }

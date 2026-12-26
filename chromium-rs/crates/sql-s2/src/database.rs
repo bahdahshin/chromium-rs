@@ -106,6 +106,13 @@ pub trait DatabaseHost {
     fn release_cache_memory_if_needed(&self, implicit_change_performed: bool);
     /// `Database::histogram_tag`.
     fn histogram_tag(&self) -> &str;
+    /// `Database::GetErrorCode`: the extended error code of the last call on
+    /// the connection. The default is `SQLITE_ERROR`, which C++ returns when
+    /// the database is not open. An implementation that does not track the
+    /// last code keeps this default.
+    fn get_error_code(&self) -> i32 {
+        1
+    }
     /// `Database::RecordTimingHistogram`: records `elapsed` in the histogram
     /// named `name_prefix` followed by the histogram tag.
     fn record_timing_histogram(&self, name_prefix: &str, elapsed: TimeDelta);

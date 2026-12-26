@@ -5,6 +5,7 @@
 //! Port of `net/base/backoff_entry.h` and `net/base/backoff_entry.cc`: the
 //! randomized exponential back-off for requests to one resource.
 
+use std::rc::Rc;
 use std::sync::OnceLock;
 use std::time::Instant;
 
@@ -38,6 +39,7 @@ pub struct Policy {
 /// `net::BackoffEntry`: the state of the back-off for one resource.
 ///
 /// The policy and the clock are borrowed, and must outlive the entry, as in C++.
+/// [`BackoffEntry::with_shared_clock`] takes a counted clock instead.
 /// Without a clock, the time is read from the system's monotonic clock.
 pub struct BackoffEntry<'a> {
     /// The time after which requests are no longer rejected.
@@ -45,7 +47,14 @@ pub struct BackoffEntry<'a> {
     /// Counts request errors. It is decremented on success.
     failure_count: i32,
     policy: &'a Policy,
-    clock: Option<&'a dyn Clock>,
+    clock: EntryClock<'a>,
+}
+
+/// The clock of an entry.
+enum EntryClock<'a> {
+    System,
+    Borrowed(&'a dyn Clock),
+    Shared(Rc<dyn Clock>),
 }
 
 impl<'a> BackoffEntry<'a> {
@@ -57,6 +66,19 @@ impl<'a> BackoffEntry<'a> {
     /// `BackoffEntry(const Policy* policy, const base::TickClock* clock)`. A
     /// `None` clock uses the system clock, as a null `clock` does in C++.
     pub fn with_clock(policy: &'a Policy, clock: Option<&'a dyn Clock>) -> Self {
+        Self::with_entry_clock(
+            policy,
+            clock.map_or(EntryClock::System, EntryClock::Borrowed),
+        )
+    }
+
+    /// Like [`BackoffEntry::with_clock`], for an entry whose owner cannot lend
+    /// it a clock, for example the clock of a task queue.
+    pub fn with_shared_clock(policy: &'a Policy, clock: Rc<dyn Clock>) -> Self {
+        Self::with_entry_clock(policy, EntryClock::Shared(clock))
+    }
+
+    fn with_entry_clock(policy: &'a Policy, clock: EntryClock<'a>) -> Self {
         let mut entry = Self {
             exponential_backoff_release_time: TimeTicks::default(),
             failure_count: 0,
@@ -181,9 +203,10 @@ impl<'a> BackoffEntry<'a> {
 
     /// `GetTimeTicksNow()`: the clock's time, or the system time without a clock.
     pub fn get_time_ticks_now(&self) -> TimeTicks {
-        match self.clock {
-            Some(clock) => clock.now_ticks(),
-            None => system_time_ticks_now(),
+        match &self.clock {
+            EntryClock::System => system_time_ticks_now(),
+            EntryClock::Borrowed(clock) => clock.now_ticks(),
+            EntryClock::Shared(clock) => clock.now_ticks(),
         }
     }
 

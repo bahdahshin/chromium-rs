@@ -67,7 +67,7 @@ impl RetryEntry {
     /// policy, in which case the request is not retried.
     fn new(retry_policy: &RetryPolicy, queue: TaskQueue) -> Option<Self> {
         let policy = retry_policy.backoff_policy?;
-        let backoff_entry = BackoffEntry::new(policy);
+        let backoff_entry = BackoffEntry::with_shared_clock(policy, Rc::new(queue.clone()));
         let retry_deadline = backoff_entry.get_time_ticks_now() + retry_policy.retry_timeout;
         Some(Self {
             backoff_entry,

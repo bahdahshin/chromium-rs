@@ -1,0 +1,47 @@
+[package]
+name = "components-optimization-guide-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core/hints"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-bookmarks-s1 = { path = "../components-bookmarks-s1" }
+components-content-settings-s1 = { path = "../components-content-settings-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-omnibox-s1 = { path = "../components-omnibox-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+content-settings-core-browser-2 = { path = "../content-settings-core-browser-2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+services-network-s8 = { path = "../services-network-s8" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }

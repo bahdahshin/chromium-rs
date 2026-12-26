@@ -25,11 +25,11 @@ use components_sync_base_2::data_type::DataType;
 pub type IdList = Vec<String>;
 
 /// Stand-in for `DataTypeStoreBase::Record`: the storage ID of a record and its
-/// data.
+/// data. The data is a serialized protocol buffer, so it is bytes, not text.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Record {
     pub id: String,
-    pub data: String,
+    pub data: Vec<u8>,
 }
 
 /// Stand-in for `DataTypeStoreBase::RecordList`.
@@ -88,10 +88,11 @@ pub trait DataTypeStore {
     /// `CreateWriteBatch()`: a batch without metadata changes.
     fn create_write_batch(&mut self) -> Box<dyn WriteBatch>;
 
-    /// `CreateWriteBatch(metadata_change_list)`.
+    /// `CreateWriteBatch(metadata_change_list)`. If it is `None`, an empty
+    /// metadata change list is made, as in C++.
     fn create_write_batch_with_metadata(
         &mut self,
-        metadata_change_list: Box<dyn MetadataChangeList>,
+        metadata_change_list: Option<Box<dyn MetadataChangeList>>,
     ) -> Box<dyn WriteBatch>;
 
     /// `CommitWriteBatch`: writes the batch, then runs `callback`.
@@ -101,10 +102,12 @@ pub trait DataTypeStore {
         callback: CallbackWithResult,
     );
 
-    /// `DeleteAllDataAndMetadata`: removes all data and all metadata.
+    /// `DeleteAllDataAndMetadata`: removes all data and all metadata. If
+    /// `metadata_change_list` is present, it is cleared and its changes are
+    /// dropped.
     fn delete_all_data_and_metadata(
         &mut self,
-        metadata_change_list: Box<dyn MetadataChangeList>,
+        metadata_change_list: Option<Box<dyn MetadataChangeList>>,
         callback: CallbackWithResult,
     );
 }

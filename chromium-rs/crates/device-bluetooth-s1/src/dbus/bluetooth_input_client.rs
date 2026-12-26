@@ -12,7 +12,9 @@
 //! `bluetooth_input::kReconnectModeProperty` and
 //! `bluetooth_object_manager::kBluetoothObjectManagerServicePath` come from
 //! `third_party/cros_system_api/dbus/service_constants.h`, which is not in the
-//! source tree. The values here are the BlueZ names.
+//! source tree. The values here are the names that BlueZ uses for the same
+//! interface and property. The C++ values could not be compared with them, so
+//! they are not checked against that header.
 
 use std::any::Any;
 use std::rc::{Rc, Weak};

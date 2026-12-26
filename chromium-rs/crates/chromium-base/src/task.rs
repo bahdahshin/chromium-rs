@@ -5,12 +5,15 @@
 //! A single-threaded task queue with its own time.
 
 use std::cell::{Cell, RefCell};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 use std::rc::Rc;
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError, Weak};
+use std::time::{Duration, Instant};
 
 use crate::time::{Clock, TestClock, Time, TimeDelta, TimeTicks};
 
 type Task = Box<dyn FnOnce()>;
+type RemoteTask = Box<dyn FnOnce() + Send>;
 
 /// Identifies a posted task, so that it can be cancelled.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -22,6 +25,36 @@ struct Inner {
     next: u64,
 }
 
+/// The tasks that other threads have posted and the queue has not taken yet.
+#[derive(Default)]
+struct Inbox {
+    tasks: Mutex<VecDeque<RemoteTask>>,
+    posted: Condvar,
+}
+
+impl Inbox {
+    fn lock(&self) -> MutexGuard<'_, VecDeque<RemoteTask>> {
+        self.tasks.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// Posts tasks to a [`TaskQueue`] from any thread. The tasks run on the thread
+/// of the queue, the next time that it runs tasks or waits for them.
+#[derive(Clone)]
+pub struct RemotePoster(Weak<Inbox>);
+
+impl RemotePoster {
+    /// Returns false, and drops the task, if the queue is gone.
+    pub fn post(&self, task: impl FnOnce() + Send + 'static) -> bool {
+        let Some(inbox) = self.0.upgrade() else {
+            return false;
+        };
+        inbox.lock().push_back(Box::new(task));
+        inbox.posted.notify_all();
+        true
+    }
+}
+
 /// Runs posted closures in order of time, then of posting. Time only moves in
 /// [`TaskQueue::fast_forward_by`]. Clones share the same queue.
 ///
@@ -31,9 +64,53 @@ struct Inner {
 pub struct TaskQueue {
     clock: TestClock,
     inner: Rc<RefCell<Inner>>,
+    inbox: Arc<Inbox>,
+    /// How many tasks of other threads were moved into the queue.
+    remote_taken: Rc<Cell<u64>>,
 }
 
 impl TaskQueue {
+    /// Gives a handle that other threads can use to post tasks here.
+    pub fn remote_poster(&self) -> RemotePoster {
+        RemotePoster(Arc::downgrade(&self.inbox))
+    }
+
+    /// Runs the tasks that are due, until at least one of them came from a
+    /// [`RemotePoster`]. Waits for that up to `timeout` of real time. Returns
+    /// false if none came.
+    pub fn run_until_remote_task(&self, timeout: Duration) -> bool {
+        let deadline = Instant::now() + timeout;
+        let before = self.remote_taken.get();
+        loop {
+            self.run_until_idle();
+            if self.remote_taken.get() != before {
+                return true;
+            }
+            let mut tasks = self.inbox.lock();
+            while tasks.is_empty() {
+                let left = deadline.saturating_duration_since(Instant::now());
+                if left.is_zero() {
+                    return false;
+                }
+                tasks = self
+                    .inbox
+                    .posted
+                    .wait_timeout(tasks, left)
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .0;
+            }
+        }
+    }
+
+    /// Moves the tasks of other threads into the queue.
+    fn take_remote_tasks(&self) {
+        let tasks = std::mem::take(&mut *self.inbox.lock());
+        for task in tasks {
+            self.remote_taken.set(self.remote_taken.get() + 1);
+            self.post(task);
+        }
+    }
+
     pub fn post(&self, task: impl FnOnce() + 'static) -> TaskId {
         self.post_delayed(TimeDelta::ZERO, task)
     }
@@ -59,6 +136,7 @@ impl TaskQueue {
     }
 
     pub fn pending_count(&self) -> usize {
+        self.take_remote_tasks();
         self.inner.borrow().tasks.len()
     }
 
@@ -82,6 +160,7 @@ impl TaskQueue {
     }
 
     fn pop_due(&self, end: TimeTicks) -> Option<(TaskId, Task)> {
+        self.take_remote_tasks();
         let mut inner = self.inner.borrow_mut();
         let first = inner.tasks.first_entry()?;
         (first.key().0 <= end).then(|| first.remove_entry())
@@ -164,6 +243,43 @@ mod tests {
         });
         queue.fast_forward_by(TimeDelta::from_secs(5));
         assert_eq!(Some(start + TimeDelta::from_secs(2)), *seen.borrow());
+    }
+
+    #[test]
+    fn other_threads_can_post() {
+        let queue = TaskQueue::default();
+        let poster = queue.remote_poster();
+        let owner = std::thread::current().id();
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let thread = std::thread::spawn({
+            let poster = poster.clone();
+            move || {
+                for n in 0..3 {
+                    let sender = sender.clone();
+                    assert!(poster.post(move || {
+                        assert_eq!(owner, std::thread::current().id());
+                        sender.send(n).unwrap_or_else(|_| panic!("open"));
+                    }));
+                }
+            }
+        });
+        assert!(queue.run_until_remote_task(Duration::from_secs(60)));
+        assert!(thread.join().is_ok());
+        queue.run_until_idle();
+        assert_eq!(vec![0, 1, 2], receiver.try_iter().collect::<Vec<_>>());
+        assert!(!queue.run_until_remote_task(Duration::ZERO));
+
+        drop(queue);
+        assert!(!poster.post(|| unreachable!()));
+    }
+
+    #[test]
+    fn remote_task_counts_as_pending() {
+        let queue = TaskQueue::default();
+        assert!(queue.remote_poster().post(|| {}));
+        assert_eq!(1, queue.pending_count());
+        queue.run_until_idle();
+        assert_eq!(0, queue.pending_count());
     }
 
     #[test]

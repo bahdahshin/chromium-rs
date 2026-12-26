@@ -94,7 +94,10 @@ pub fn get_name_for_abbreviation(abbreviation: &str) -> &'static str {
 pub fn get_name_and_abbreviation(value: &str) -> (String, String) {
     let full = get_name_for_abbreviation(value);
     if full.is_empty() {
-        (value.to_owned(), get_abbreviation_for_name(value).to_owned())
+        (
+            value.to_owned(),
+            get_abbreviation_for_name(value).to_owned(),
+        )
     } else {
         (full.to_owned(), value.to_owned())
     }

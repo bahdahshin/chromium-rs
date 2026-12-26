@@ -160,20 +160,93 @@ mod tests {
     use chromium_base::feature::Feature;
     use third_party_api::icu::WordSegment;
 
-    /// A stand-in for ICU. Its transliterator only lowercases the text, so
-    /// that the tests can see which value the cache used. ICU's own rules are
-    /// not in this crate, and no expected value of a test depends on them.
+    /// The characters of `transliterator_unittest.cc`, with the text that
+    /// ICU's default rules (`und-t-und-x0-afill`: decompose, drop the marks,
+    /// lower-case, recompose, Latin-ASCII) give them. Other characters are
+    /// lower-cased.
+    const DEFAULT_RULES_STAND_IN: &[(char, &str)] = &[
+        ('A', "a"),
+        ('B', "b"),
+        ('C', "c"),
+        ('K', "k"),
+        ('Ó', "o"),
+        ('Ä', "a"),
+        ('Ö', "o"),
+        ('Ü', "u"),
+        ('ä', "a"),
+        ('ö', "o"),
+        ('ü', "u"),
+        ('ā', "a"),
+        ('ē', "e"),
+        ('ī', "i"),
+        ('ū', "u"),
+        ('č', "c"),
+        ('ģ', "g"),
+        ('ķ', "k"),
+        ('ļ', "l"),
+        ('ņ', "n"),
+        ('š', "s"),
+        ('ž', "z"),
+        ('ǟ', "a"),
+        ('ḑ', "d"),
+        ('ō', "o"),
+        ('ȯ', "o"),
+        ('ȱ', "o"),
+        ('õ', "o"),
+        ('ȭ', "o"),
+        ('ŗ', "r"),
+        ('ț', "t"),
+        ('ß', "ss"),
+        ('ł', "l"),
+    ];
+
+    /// The characters that `und-t-und-x0-afillde` writes differently: the
+    /// German umlauts, as in DIN 5007-2. The other characters use
+    /// `DEFAULT_RULES_STAND_IN`.
+    const GERMAN_RULES_STAND_IN: &[(char, &str)] = &[
+        ('Ä', "ae"),
+        ('Ö', "oe"),
+        ('Ü', "ue"),
+        ('ä', "ae"),
+        ('ö', "oe"),
+        ('ü', "ue"),
+    ];
+
+    fn lookup(table: &[(char, &'static str)], c: char) -> Option<&'static str> {
+        table.iter().find(|(from, _)| *from == c).map(|(_, to)| *to)
+    }
+
+    /// The stand-in for ICU's rules. It maps the characters of the C++ test
+    /// as ICU does, and lower-cases the others. It does not know the other
+    /// ICU rules, such as `Katakana-Hiragana`, so those only lower-case.
+    fn stand_in(rules: &str, text: &str) -> String {
+        let german_first: &[(char, &'static str)] = if rules == "und-t-und-x0-afillde" {
+            GERMAN_RULES_STAND_IN
+        } else {
+            &[]
+        };
+        text.chars()
+            .map(|c| {
+                lookup(german_first, c)
+                    .or_else(|| lookup(DEFAULT_RULES_STAND_IN, c))
+                    .map_or_else(|| c.to_lowercase().collect(), str::to_owned)
+            })
+            .collect()
+    }
+
+    /// A stand-in for ICU that uses `stand_in` for its transliterators.
     struct FakeIcu {
         created: std::cell::RefCell<Vec<String>>,
         fail: bool,
     }
 
-    struct FakeTransliterator;
+    struct FakeTransliterator {
+        rules: String,
+    }
 
     impl Transliterator for FakeTransliterator {
         fn transliterate(&self, value: &[u16]) -> Vec<u16> {
-            String::from_utf16_lossy(value)
-                .to_lowercase()
+            stand_in(&self.rules, &String::from_utf16_lossy(value))
                 .encode_utf16()
                 .collect()
         }
@@ -206,7 +279,9 @@ mod tests {
             if self.fail {
                 return None;
             }
-            Some(Box::new(FakeTransliterator))
+            Some(Box::new(FakeTransliterator {
+                rules: rules.to_string(),
+            }))
         }
     }
 
@@ -227,43 +302,57 @@ mod tests {
         features
     }
 
-    /// Runs `RemoveDiacriticsAndConvertToLowerCase` on `text` with a new cache
-    /// and returns the ICU rules that the cache created, in order.
-    fn rules_used(country: &str, features: &FeatureList, text: &str) -> Vec<String> {
+    /// Runs `RemoveDiacriticsAndConvertToLowerCase` on `text` with a new cache.
+    fn remove_diacritics(country: &str, features: &FeatureList, text: &str) -> String {
         let mut cache = fake(false);
-        remove_diacritics_and_convert_to_lower_case(
+        let out = remove_diacritics_and_convert_to_lower_case(
             &mut cache,
             features,
             &utf16(text),
             &AddressCountryCode(country.to_string()),
         );
-        cache.factory.created.take()
+        String::from_utf16_lossy(&out)
     }
 
+    /// `TransliteratorTest.RemoveDiacriticsAndConvertToLowerCase`.
     #[test]
-    fn remove_diacritics_uses_the_default_transliteration() {
-        // The C++ test expects ICU's output here ("abc.o"). ICU's rules are not
-        // in this crate, so only the rules that are chosen are checked.
+    fn remove_diacritics_and_convert_to_lower_case_test() {
+        let features = FeatureList::default();
         assert_eq!(
-            rules_used("", &FeatureList::default(), "ABC.Ó"),
-            ["und-t-und-x0-afill"]
+            remove_diacritics("", &features, "āēaa11.īūčģķļņšžKāäǟḑēīļņōȯȱõȭŗšțūžßł"),
+            "aeaa11.iucgklnszkaaadeilnooooorstuzssl"
         );
+        assert_eq!(remove_diacritics("", &features, "ABC.Ó"), "abc.o");
     }
 
+    /// `TransliteratorTest.GermanTransliteration`.
     #[test]
-    fn german_transliteration_needs_the_feature_and_a_german_country() {
-        // The rules are checked, not ICU's output: the C++ expects "a_o_u_ss"
-        // for an empty country, which needs ICU's rules.
+    fn german_transliteration() {
+        let features = feature_on();
+        assert_eq!(remove_diacritics("", &features, "ä_ö_ü_ß"), "a_o_u_ss");
+        assert_eq!(remove_diacritics("DE", &features, "ä_ö_ü_ß"), "ae_oe_ue_ss");
+        assert_eq!(remove_diacritics("DE", &features, "Ä_Ö_Ü_ß"), "ae_oe_ue_ss");
+    }
+
+    /// The German transliteration is chosen only with the feature and a
+    /// German-speaking or Italian country. Checked by the rules that are
+    /// chosen.
+    #[test]
+    fn german_rules_need_the_feature_and_a_german_country() {
+        let rules_used = |country: &str, features: &FeatureList| {
+            let mut cache = fake(false);
+            remove_diacritics_and_convert_to_lower_case(
+                &mut cache,
+                features,
+                &utf16("ä"),
+                &AddressCountryCode(country.to_string()),
+            );
+            cache.factory.created.take()
+        };
+        assert_eq!(rules_used("", &feature_on()), ["und-t-und-x0-afill"]);
+        assert_eq!(rules_used("DE", &feature_on()), ["und-t-und-x0-afillde"]);
         assert_eq!(
-            rules_used("", &feature_on(), "ä_ö_ü_ß"),
-            ["und-t-und-x0-afill"]
-        );
-        assert_eq!(
-            rules_used("DE", &feature_on(), "ä_ö_ü_ß"),
-            ["und-t-und-x0-afillde"]
-        );
-        assert_eq!(
-            rules_used("DE", &FeatureList::default(), "ä_ö_ü_ß"),
+            rules_used("DE", &FeatureList::default()),
             ["und-t-und-x0-afill"]
         );
     }
@@ -312,8 +401,8 @@ mod tests {
 
     #[test]
     fn alternative_names_pick_the_direction() {
-        // The values come from ICU, so only the rules that are chosen are
-        // checked here.
+        // The Katakana rules are not in the stand-in, so only the rules that
+        // are chosen are checked here.
         let mut cache = fake(false);
         transliterate_alternative_name(&mut cache, &utf16("ア"), false);
         transliterate_alternative_name(&mut cache, &utf16("ア"), true);

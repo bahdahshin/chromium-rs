@@ -289,3 +289,310 @@ impl StreamParser for WebCodecsEncodedChunkStreamParser {
         true
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+    use std::collections::VecDeque;
+    use std::rc::Rc;
+    use std::sync::Arc;
+
+    use chromium_base::time::TimeDelta;
+    use media_base_s1::channel_layout::{ChannelLayout, ChannelLayoutConfig};
+    use media_base_s1::sample_format::SampleFormat;
+    use media_base_s2::audio_codecs::AudioCodec;
+    use media_base_s2::encryption_scheme::EncryptionScheme;
+    use media_base_s3::eme_constants::EmeInitDataType;
+    use media_base_s5::stream_parser::MAX_PENDING_BYTES_PER_PARSE;
+
+    /// What the parser did, in the order of the calls.
+    #[derive(Clone, Debug, PartialEq)]
+    enum Event {
+        /// `config_cb_`: the track IDs of the audio and video configs.
+        Config {
+            audio: Vec<TrackId>,
+            video: Vec<TrackId>,
+        },
+        /// `init_cb_`: the detected track counts and the duration.
+        Init {
+            audio: i32,
+            video: i32,
+            duration: TimeDelta,
+        },
+        NewSegment,
+        /// `new_buffers_cb_`: each track ID with the number of buffers.
+        NewBuffers(Vec<(TrackId, usize)>),
+        EndOfSegment,
+    }
+
+    type Events = Rc<RefCell<Vec<Event>>>;
+
+    fn audio_config() -> Box<AudioDecoderConfig> {
+        Box::new(AudioDecoderConfig::new(
+            AudioCodec::Aac,
+            SampleFormat::F32,
+            ChannelLayoutConfig::new(ChannelLayout::Stereo, 2),
+            48000,
+            &[],
+            EncryptionScheme::Unencrypted,
+        ))
+    }
+
+    /// Calls `init` with callbacks that record into `events`. `config_cb`
+    /// returns `accept_config`.
+    fn init_parser(
+        parser: &mut WebCodecsEncodedChunkStreamParser,
+        events: &Events,
+        accept_config: bool,
+    ) {
+        let mut media_log = MediaLog::new();
+        let init_events = Rc::clone(events);
+        let config_events = Rc::clone(events);
+        let buffers_events = Rc::clone(events);
+        let segment_events = Rc::clone(events);
+        let end_events = Rc::clone(events);
+        let encrypted: EncryptedMediaInitDataCb = Box::new(|_: EmeInitDataType, _: &[u8]| {});
+        parser.init(
+            Box::new(move |params: &InitParameters| {
+                init_events.borrow_mut().push(Event::Init {
+                    audio: params.detected_audio_track_count,
+                    video: params.detected_video_track_count,
+                    duration: params.duration,
+                });
+            }),
+            Box::new(move |tracks: Box<MediaTracks>| {
+                config_events.borrow_mut().push(Event::Config {
+                    audio: tracks.get_audio_configs().keys().copied().collect(),
+                    video: tracks.get_video_configs().keys().copied().collect(),
+                });
+                accept_config
+            }),
+            Box::new(move |buffers: &BufferQueueMap<WebCodecsEncodedChunk>| {
+                let counts = buffers
+                    .iter()
+                    .map(|(track_id, queue)| (*track_id, queue.len()))
+                    .collect();
+                buffers_events.borrow_mut().push(Event::NewBuffers(counts));
+                true
+            }),
+            encrypted,
+            Box::new(move || segment_events.borrow_mut().push(Event::NewSegment)),
+            Box::new(move || end_events.borrow_mut().push(Event::EndOfSegment)),
+            &mut media_log,
+        );
+    }
+
+    /// A valid VideoDecoderConfig, as the MediaTracks tests build one.
+    fn video_config() -> Box<VideoDecoderConfig> {
+        use media_base_s2::video_transformation::VideoTransformation;
+        use media_base_s3::video_codecs::{VideoCodec, VideoCodecProfile};
+        use media_base_s4::video_color_space::VideoColorSpace;
+        use media_base_s5::video_decoder_config::AlphaMode;
+        use ui_gfx_s1::geometry::size::Size;
+        use ui_gfx_s2::geometry::rect::Rect;
+
+        let mut config = VideoDecoderConfig::default();
+        config.initialize(
+            VideoCodec::VP9,
+            VideoCodecProfile::Vp9Profile0,
+            AlphaMode::IsOpaque,
+            VideoColorSpace::default(),
+            VideoTransformation::default(),
+            Size::new(320, 240),
+            Rect::from_xywh(0, 0, 320, 240),
+            Size::new(320, 240),
+            &[],
+            EncryptionScheme::Unencrypted,
+        );
+        Box::new(config)
+    }
+
+    /// A chunk for the test queue. `BufferQueue` holds `Arc`s, as in
+    /// `media-base-s5`. The test runs on one thread.
+    #[allow(clippy::arc_with_non_send_sync)]
+    fn chunk(type_: DemuxerStreamType, track_id: TrackId) -> Arc<WebCodecsEncodedChunk> {
+        let buffer = StreamParserBuffer::from_array(vec![0x01], true, type_, track_id);
+        Arc::new(WebCodecsEncodedChunk(buffer))
+    }
+
+    fn queue_of(chunks: Vec<Arc<WebCodecsEncodedChunk>>) -> BufferQueue<WebCodecsEncodedChunk> {
+        chunks.into_iter().collect()
+    }
+
+    #[test]
+    fn init_emits_config_and_runs_init_callback_before_the_buffers() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        init_parser(&mut parser, &events, true);
+        assert_eq!(parser.state, State::WaitingForConfigEmission);
+        assert!(events.borrow().is_empty(), "init emits nothing");
+
+        assert!(parser.process_chunks(VecDeque::new()));
+        assert_eq!(parser.state, State::WaitingForEncodedChunks);
+        assert_eq!(
+            *events.borrow(),
+            [
+                Event::Config {
+                    audio: vec![1],
+                    video: vec![],
+                },
+                Event::Init {
+                    audio: 1,
+                    video: 0,
+                    duration: INFINITE_DURATION,
+                },
+                Event::NewSegment,
+                Event::NewBuffers(vec![(1, 0)]),
+                Event::EndOfSegment,
+            ]
+        );
+    }
+
+    #[test]
+    fn video_config_uses_the_video_track_id() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_video_config(video_config());
+        init_parser(&mut parser, &events, true);
+
+        let queue = queue_of(vec![chunk(DemuxerStreamType::Video, 2)]);
+        assert!(parser.process_chunks(queue));
+        assert_eq!(
+            *events.borrow(),
+            [
+                Event::Config {
+                    audio: vec![],
+                    video: vec![2],
+                },
+                Event::Init {
+                    audio: 0,
+                    video: 1,
+                    duration: INFINITE_DURATION,
+                },
+                Event::NewSegment,
+                Event::NewBuffers(vec![(2, 1)]),
+                Event::EndOfSegment,
+            ]
+        );
+    }
+
+    #[test]
+    fn flush_restarts_config_emission_only_after_chunks() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        init_parser(&mut parser, &events, true);
+
+        // Flush before any chunk leaves the state alone.
+        parser.flush();
+        assert_eq!(parser.state, State::WaitingForConfigEmission);
+
+        assert!(parser.process_chunks(VecDeque::new()));
+        events.borrow_mut().clear();
+
+        // After chunks, flush makes the parser emit the config again. The init
+        // callback has already run, so it does not run again.
+        parser.flush();
+        assert_eq!(parser.state, State::WaitingForConfigEmission);
+        assert!(parser.process_chunks(VecDeque::new()));
+        assert_eq!(
+            *events.borrow(),
+            [
+                Event::Config {
+                    audio: vec![1],
+                    video: vec![],
+                },
+                Event::NewSegment,
+                Event::NewBuffers(vec![(1, 0)]),
+                Event::EndOfSegment,
+            ]
+        );
+    }
+
+    #[test]
+    fn process_chunks_passes_every_buffer_on_the_track() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        init_parser(&mut parser, &events, true);
+
+        let queue = queue_of(vec![
+            chunk(DemuxerStreamType::Audio, 1),
+            chunk(DemuxerStreamType::Audio, 1),
+        ]);
+        assert!(parser.process_chunks(queue));
+        assert!(events.borrow().contains(&Event::NewBuffers(vec![(1, 2)])));
+    }
+
+    #[test]
+    fn wrong_chunk_type_is_an_error_and_stays_one() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        init_parser(&mut parser, &events, true);
+
+        // The config and init run before the chunks are checked. A video chunk
+        // on an audio parser is rejected before any buffer is delivered.
+        let queue = queue_of(vec![chunk(DemuxerStreamType::Video, 2)]);
+        assert!(!parser.process_chunks(queue));
+        assert_eq!(parser.state, State::Error);
+        assert_eq!(
+            *events.borrow(),
+            [
+                Event::Config {
+                    audio: vec![1],
+                    video: vec![],
+                },
+                Event::Init {
+                    audio: 1,
+                    video: 0,
+                    duration: INFINITE_DURATION,
+                },
+            ]
+        );
+
+        // In the error state, every call fails without a callback.
+        events.borrow_mut().clear();
+        assert!(!parser.process_chunks(VecDeque::new()));
+        assert!(events.borrow().is_empty());
+    }
+
+    #[test]
+    fn rejected_config_is_an_error_and_stays_one() {
+        let events: Events = Rc::default();
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        init_parser(&mut parser, &events, false);
+
+        assert!(!parser.process_chunks(VecDeque::new()));
+        assert_eq!(parser.state, State::Error);
+        // The init callback does not run when the config is rejected.
+        assert_eq!(
+            *events.borrow(),
+            [Event::Config {
+                audio: vec![1],
+                video: vec![],
+            }]
+        );
+
+        // The error state returns before the config is emitted again.
+        assert!(!parser.process_chunks(VecDeque::new()));
+        assert_eq!(events.borrow().len(), 1);
+    }
+
+    #[test]
+    fn generate_timestamps_flag_is_false() {
+        let parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        assert!(!parser.get_generate_timestamps_flag());
+    }
+
+    #[test]
+    #[should_panic(expected = "NOTREACHED")]
+    fn append_to_parse_buffer_is_not_reached() {
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        let _ = parser.append_to_parse_buffer(&[0x00]);
+    }
+
+    #[test]
+    #[should_panic(expected = "NOTREACHED")]
+    fn parse_is_not_reached() {
+        let mut parser = WebCodecsEncodedChunkStreamParser::with_audio_config(audio_config());
+        let _ = parser.parse(MAX_PENDING_BYTES_PER_PARSE);
+    }
+}

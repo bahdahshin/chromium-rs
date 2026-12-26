@@ -6,3 +6,4 @@
 
 pub mod ftl_client_uuid_device_id_provider;
 pub mod jingle_data_structures;
+pub mod jingle_message_xml_converter;

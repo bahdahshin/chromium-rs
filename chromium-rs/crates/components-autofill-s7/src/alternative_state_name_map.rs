@@ -189,7 +189,10 @@ impl AlternativeStateNameMap {
             return;
         }
         map.insert(
-            (country_code.clone(), normalized_canonical_state_name.clone()),
+            (
+                country_code.clone(),
+                normalized_canonical_state_name.clone(),
+            ),
             state_entry.clone(),
         );
         let mut reverse = self.localized_state_names_reverse_lookup_map.borrow_mut();
@@ -276,7 +279,8 @@ pub(crate) mod test_util {
         AlternativeStateNameMap::with_instance(|map| {
             for test_state_entry in test_state_entries {
                 let state_entry = populate_state_entry(test_state_entry);
-                let mut alternatives = vec![normalize_and_convert(&test_state_entry.canonical_name)];
+                let mut alternatives =
+                    vec![normalize_and_convert(&test_state_entry.canonical_name)];
                 let canonical = CanonicalStateName::new(alternatives[0].value());
                 for abbr in &test_state_entry.abbreviations {
                     alternatives.push(normalize_and_convert(abbr));
@@ -336,15 +340,29 @@ mod tests {
             AlternativeStateNameMap::canonical_state_name_for("US", "Bavaria"),
             None
         );
-        assert_eq!(AlternativeStateNameMap::canonical_state_name_for("DE", ""), None);
-        assert_eq!(AlternativeStateNameMap::canonical_state_name_for("", ""), None);
+        assert_eq!(
+            AlternativeStateNameMap::canonical_state_name_for("DE", ""),
+            None
+        );
+        assert_eq!(
+            AlternativeStateNameMap::canonical_state_name_for("", ""),
+            None
+        );
     }
 
     #[test]
     fn separate_entry_for_different_countries() {
         clear_alternative_state_name_map_for_testing();
-        populate_alternative_state_name_map_for_testing("DE", "Bavaria", &[TestStateEntry::default()]);
-        populate_alternative_state_name_map_for_testing("US", "Bavaria", &[TestStateEntry::default()]);
+        populate_alternative_state_name_map_for_testing(
+            "DE",
+            "Bavaria",
+            &[TestStateEntry::default()],
+        );
+        populate_alternative_state_name_map_for_testing(
+            "US",
+            "Bavaria",
+            &[TestStateEntry::default()],
+        );
         assert!(AlternativeStateNameMap::canonical_state_name_for("DE", "Bavaria").is_some());
         assert!(AlternativeStateNameMap::canonical_state_name_for("US", "Bavaria").is_some());
     }

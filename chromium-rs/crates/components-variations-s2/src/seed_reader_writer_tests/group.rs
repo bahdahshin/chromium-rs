@@ -734,8 +734,8 @@ fn deferred_read_callbacks_observe_earlier_mutations() {
             );
             assert_eq!(debug.data_bytes(), expected);
             assert_eq!(
-                reader.stored_seed_data_for_testing().unwrap_or_default(),
-                expected
+                reader.stored_seed_data_for_testing(),
+                Some(expected.to_vec())
             );
             drop(reader);
             f.flush_file();
@@ -844,8 +844,8 @@ fn deferred_reads_share_non_blocking_initialization() {
                 // before the remaining initialization callbacks have read it.
                 handle.allow_to_purge_seed_data_from_memory();
                 assert_eq!(
-                    handle.stored_seed_data_for_testing().unwrap_or_default(),
-                    create_variations_seed_with_countries_data()
+                    handle.stored_seed_data_for_testing(),
+                    Some(create_variations_seed_with_countries_data())
                 );
                 debug_setter(result);
             }));
@@ -855,8 +855,8 @@ fn deferred_reads_share_non_blocking_initialization() {
             let read_setter = read.setter();
             reader.read_seed_data(Box::new(move |result| {
                 assert_eq!(
-                    handle.stored_seed_data_for_testing().unwrap_or_default(),
-                    create_variations_seed_with_countries_data()
+                    handle.stored_seed_data_for_testing(),
+                    Some(create_variations_seed_with_countries_data())
                 );
                 read_setter(result);
             }));
@@ -992,8 +992,8 @@ fn deferred_store_preserves_omitted_countries() {
                 StoreSeedResult::Success
             );
             assert_eq!(
-                reader.stored_seed_data_for_testing().unwrap_or_default(),
-                b"replacement"
+                reader.stored_seed_data_for_testing(),
+                Some(b"replacement".to_vec())
             );
             assert_eq!(reader.get_seed_info().signature, "new signature");
             f.timer.fire();
@@ -1067,10 +1067,7 @@ fn deferred_clear_all_skips_read_and_persists_empty_state() {
         let reader = f.deferred_reader(&p);
         reader.set_timer_for_testing(f.timer.clone());
         reader.clear_all_seed_info();
-        assert!(reader
-            .stored_seed_data_for_testing()
-            .unwrap_or_default()
-            .is_empty());
+        assert_eq!(reader.stored_seed_data_for_testing(), Some(Vec::new()));
         assert!(reader.get_seed_info().session_country_code.is_empty());
         assert!(reader.get_seed_info().permanent_country_code.is_empty());
         assert!(reader.get_seed_info().seed_date.is_null());
@@ -1699,8 +1696,8 @@ fn read_seed_data_after_allow_to_purge_seed_data_from_memory() {
             assert_eq!(read.seed_data, seed_data);
             assert_eq!(read.signature, signature);
             assert_eq!(
-                reader.stored_seed_data_for_testing().unwrap_or_default(),
-                seed_data
+                reader.stored_seed_data_for_testing(),
+                Some(seed_data.clone())
             );
         }
 

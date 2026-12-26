@@ -24,12 +24,20 @@ use net_base_s2::net_error_list::{
 use services_network_s4::url_loader_completion_status::from_error_code;
 use services_network_s6::resource_request::ResourceRequest;
 
+use super::scripted_server::head_with_status;
 use super::{SimpleURLLoader, SimpleUrlLoaderEnvironment};
 use crate::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
 
-thread_local! {
-    /// The response code that the test environment reports.
-    static RESPONSE_CODE: Cell<Option<i32>> = const { Cell::new(None) };
+/// The status code of a raw `HTTP/1.x <code> <reason>` status line.
+pub(super) fn status_code_of(headers: &[u8]) -> Option<i32> {
+    let line = headers.split(|&b| b == b'\n').next()?;
+    let text = std::str::from_utf8(line).ok()?;
+    let mut parts = text.split_ascii_whitespace();
+    let version = parts.next()?;
+    if !version.starts_with("HTTP/") {
+        return None;
+    }
+    parts.next()?.parse().ok()
 }
 
 /// Reports the watched pipes as ready again on the queue, when they are armed.
@@ -73,8 +81,8 @@ impl SimpleWatcherFactory for TestWatchers {
     }
 }
 
-struct TestEnvironment {
-    queue: TaskQueue,
+pub(super) struct TestEnvironment {
+    pub(super) queue: TaskQueue,
 }
 
 impl SimpleUrlLoaderEnvironment for TestEnvironment {
@@ -84,13 +92,28 @@ impl SimpleUrlLoaderEnvironment for TestEnvironment {
         })
     }
 
-    fn to_mojom_url_request(&self, _request: &ResourceRequest) -> Option<URLRequest> {
-        // No request is started by these tests, so there is nothing to convert.
-        None
+    fn to_mojom_url_request(&self, request: &ResourceRequest) -> Option<URLRequest> {
+        let mut mojom = URLRequest::default();
+        mojom.method = String::from_utf8(request.method.clone()).ok()?;
+        mojom.url = chromium_mojom::url::mojom::url::Url {
+            url: String::from_utf8(request.url.spec().to_vec()).ok()?,
+        };
+        let mut headers = chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeaders::default();
+        let mut it = net_http_s1::http_request_headers::Iterator::new(&request.headers);
+        while it.get_next() {
+            headers.headers.push(
+                chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeaderKeyValuePair {
+                    key: String::from_utf8(it.name().to_vec()).ok()?,
+                    value: it.value().to_vec(),
+                },
+            );
+        }
+        mojom.headers = headers;
+        Some(mojom)
     }
 
-    fn response_code(&self, _head: &URLResponseHead) -> Option<i32> {
-        RESPONSE_CODE.with(|c| c.get())
+    fn response_code(&self, head: &URLResponseHead) -> Option<i32> {
+        status_code_of(&head.headers.as_ref()?.headers)
     }
 }
 
@@ -100,7 +123,6 @@ fn adopting_loader(queue: &TaskQueue) -> (SimpleURLLoader, Remote<dyn URLLoaderC
     SimpleURLLoader::set_environment(Rc::new(TestEnvironment {
         queue: queue.clone(),
     }));
-    RESPONSE_CODE.with(|c| c.set(Some(200)));
     let (client_remote, client_receiver): (PendingRemote<dyn URLLoaderClient>, _) =
         bindings::pipe::<dyn URLLoaderClient>(queue);
     let (loader_remote, _loader_receiver) = bindings::pipe::<dyn URLLoader>(queue);
@@ -201,7 +223,6 @@ fn allow_partial_results_keeps_the_body_read_so_far() {
 fn http_error_is_a_failure_unless_allowed() {
     let queue = TaskQueue::default();
     let (loader, client) = adopting_loader(&queue);
-    RESPONSE_CODE.with(|c| c.set(Some(404)));
     let result: Rc<RefCell<Option<Option<Vec<u8>>>>> = Rc::new(RefCell::new(None));
     let sink = result.clone();
     loader.download_to_string(
@@ -210,7 +231,13 @@ fn http_error_is_a_failure_unless_allowed() {
         1024,
     );
     let body = body_pipe(b"not found");
-    client.call(move |c| c.on_receive_response(URLResponseHead::default(), Some(body), None));
+    client.call(move |c| {
+        c.on_receive_response(
+            super::scripted_server::head_with_status(404),
+            Some(body),
+            None,
+        )
+    });
     queue.run_until_idle();
 
     assert_eq!(*result.borrow(), Some(None));
@@ -221,7 +248,6 @@ fn http_error_is_a_failure_unless_allowed() {
 fn http_error_body_is_returned_when_allowed() {
     let queue = TaskQueue::default();
     let (loader, client) = adopting_loader(&queue);
-    RESPONSE_CODE.with(|c| c.set(Some(404)));
     loader.set_allow_http_error_results(true);
     let result: Rc<RefCell<Option<Option<Vec<u8>>>>> = Rc::new(RefCell::new(None));
     let sink = result.clone();
@@ -231,7 +257,13 @@ fn http_error_body_is_returned_when_allowed() {
         1024,
     );
     let body = body_pipe(b"not found");
-    client.call(move |c| c.on_receive_response(URLResponseHead::default(), Some(body), None));
+    client.call(move |c| {
+        c.on_receive_response(
+            super::scripted_server::head_with_status(404),
+            Some(body),
+            None,
+        )
+    });
     client.call(|c| c.on_complete(success_status(9)));
     queue.run_until_idle();
 
@@ -398,8 +430,7 @@ fn dropping_the_loader_in_the_final_progress_callback_skips_completion() {
     }
     // An HTTP error fails the request, and the final progress callback runs
     // during that failure.
-    RESPONSE_CODE.with(|c| c.set(Some(404)));
-    client.call(|c| c.on_receive_response(URLResponseHead::default(), None, None));
+    client.call(|c| c.on_receive_response(head_with_status(404), None, None));
     queue.run_until_idle();
 
     // C++ returns after the final progress callback when the loader was

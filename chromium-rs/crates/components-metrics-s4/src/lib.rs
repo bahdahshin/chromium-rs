@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 13 C++ tests of the recovery key
-//! store certificates are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -58,7 +58,7 @@
 //!   `components-metrics-s2` always records `UMA.InitSequence`.
 //! - `RecoveryKeyStoreConnectionImpl` is in
 //!   `components/trusted_vault/recovery_key_store_connection_impl.cc`, which is
-//!   in no slice. Only the interface [`recovery_key_store_connection`] is here.
+//!   in no crate. Only the interface [`recovery_key_store_connection`] is here.
 //! - The `EventStorage` base of `metrics::structured::StorageManager` is not
 //!   ported. The base is in `components-metrics-s3`. This slice has only the
 //!   delegate part of `StorageManager`.
@@ -72,70 +72,34 @@
 //! `components/trusted_vault/recovery_key_store_certificate_unittest.cc` and
 //! `components/trusted_vault/recovery_key_store_connection_unittest.cc`.
 //!
+//! All six TEST of `cloned_install_detector_unittest.cc` are ported, with the
+//! same names in snake case.
+//!
+//! All 33 TEST_F of `recovery_key_store_certificate_unittest.cc` are ported,
+//! with the same names in snake case. Their inputs and expected values are
+//! those of the C++ tests. The platform that answers the BoringSSL questions
+//! is the test-only `FixedPlatform`, which answers as BoringSSL does for the
+//! certificates of the C++ test: the chain of the test data is valid from
+//! 2023-09-05 21:51:00 UTC to 2025-04-09 UTC (the endpoints start two seconds
+//! earlier, which the stand-in does not model), and the signature of the
+//! signing certificate is valid for `kCertXml` only. The key types and the
+//! SubjectPublicKeyInfo are read from the DER. The tests use `TestCrypto`,
+//! whose public key is the X9.62 point. It checks the length and the leading
+//! 0x04 of a point, not that the point is on the curve. Because the verdicts
+//! of the platform are a stand-in, the tests show the logic of this crate
+//! between the XML and the platform answer, not BoringSSL's answer.
+//!
 //! The seven TEST_F of `recovery_key_store_connection_unittest.cc` are not
 //! ported. All of them create `RecoveryKeyStoreConnectionImpl`, which is in
 //! `components/trusted_vault/recovery_key_store_connection_impl.cc`. That file
-//! is in no slice and no crate. It calls `VaultServiceClient` and
-//! `TrustedVaultRequest`, which no crate in the tree has yet
-//! (`TrustedVaultRequest` is planned in `components-trusted-vault-s3`). The
-//! tests also need the network test loader. This slice has only the interface
+//! is in no crate. It calls `VaultServiceClient`, which no crate has, and the
+//! tests use `MockVaultServiceClient` and the network test loader, which are
+//! not ported either. This crate has only the interface
 //! [`recovery_key_store_connection`]. The tests are
 //! `ShouldUpdateRecoveryKeyStoreAndHandleSuccess`,
 //! `ShouldHandleErrorsDuringUpdateRecoveryKeyStore`, `ShouldListVaults`,
 //! `ShouldHandleErrorsDuringListVaults`, `ShouldHandleNetworkErrorDuringFetch`,
 //! `ShouldHandleParseErrorDuringFetchCerts` and `ShouldFetchAndParseCertificates`.
-//!
-//! The 13 TEST_F of `recovery_key_store_certificate_unittest.cc` that are not
-//! ported are named here with the step whose result the test checks. Each of
-//! those steps is decided by BoringSSL or by a signature check, which the crate
-//! takes as the [`CertificatePlatform`] trait. A test platform that answers
-//! those steps with the C++ test's own expected results would only check that
-//! the stand-in returns what the test expects, so none is written. The crate's
-//! logic in these tests is covered by the tests of this crate named in the
-//! paragraph after this list.
-//!
-//! - `Internals_VerifySignatureChainSuccess`: the result of `build_path`.
-//! - `Internals_VerifySignatureChainSkipsNotB64Intermediates`: the result of
-//!   `build_path`. The skipped intermediate is checked by
-//!   `verify_signature_chain_passes_only_valid_intermediates`.
-//! - `Internals_VerifySignatureChainExpired`: the result of `build_path` for
-//!   a time after the validity period. The time is checked by
-//!   `verify_signature_chain_passes_time_to_path_builder`.
-//! - `Internals_VerifySignatureChainNotYetValid`: the result of `build_path`
-//!   for a time before the validity period. The time is checked by the same
-//!   test.
-//! - `Internals_VerifySignature`: the result of the signature check.
-//! - `Internals_VerifySignatureNotValid`: the result of the signature check.
-//! - `Internals_VerifySignatureNotBase64`: its first assertion is the result
-//!   of `build_path`. Its second step, the base64 check, is ported as
-//!   `verify_signature_rejects_not_base64_signature`, which is not the whole
-//!   test.
-//! - `Internals_ExtractEndpointPKs`: the result of `build_path` for each
-//!   endpoint, and the key type and SPKI of the endpoints, which need a DER
-//!   parser.
-//! - `Internals_ExtractEndpointIgnoresBadCerts`: the result of `build_path` for
-//!   the three valid endpoints.
-//! - `Internals_ExtractEndpointIgnoresBadBase64`: the result of `build_path`
-//!   for the three valid endpoints.
-//! - `ParseSuccess`: the chain and the signature check of `sig.xml`.
-//! - `Parse_BadCertXml`: `Parse` checks the chain and the signature of sig.xml
-//!   before it parses cert.xml, so the false result depends on the platform.
-//! - `Parse_BadSignature`: the result of the signature check.
-//!
-//! `Parse_BadSigXml` and `Parse_BadChain` are ported as `parse_bad_sig_xml`
-//! and `parse_bad_chain`. Both fail before the platform is asked for a
-//! verdict. The test-only crypto `UnreachableCrypto` is the `C` parameter
-//! of `Parse`, and none of its functions is called.
-//!
-//! `Internals_VerifySignatureChainCertificateNotB64` is ported with a platform
-//! that accepts nothing. Its result is decided by the base64 check before any
-//! certificate is parsed.
-//!
-//! The extra tests `verify_signature_chain_passes_only_valid_intermediates`,
-//! `verify_signature_chain_passes_time_to_path_builder` and
-//! `verify_signature_passes_kind_and_bytes_to_platform` are not C++ tests.
-//! They use a platform that records its inputs and answers with a fixed
-//! verdict, and they check only the inputs.
 //!
 //! ## Differences from the C++
 //!
@@ -153,6 +117,9 @@
 //! - The libxml reader is the trait [`XmlReader`]. The parse functions take
 //!   an [`XmlParser`] that loads the document. The tests use a small reader
 //!   that handles elements, empty elements and text. It is not an XML parser.
+//! - The XML documents and the base64 strings of the certificate functions are
+//!   `&str`, so the caller must give UTF-8. The C++ takes `std::string_view`,
+//!   which may hold any bytes.
 //! - BoringSSL's X.509 parser, trust store, path builder and signature verifier
 //!   are the trait [`CertificatePlatform`]. `ConstructTrustedCertStore` is
 //!   ported on top of it: it adds the root certificate of `root_ca.rs` as the

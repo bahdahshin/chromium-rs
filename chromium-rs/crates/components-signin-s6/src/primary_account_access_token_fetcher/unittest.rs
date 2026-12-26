@@ -792,8 +792,12 @@ fn should_not_retry_failed_access_token_request() {
     }
 }
 
-/// The start time of the wait is passed to the access token fetcher. The C++
-/// test checks the latency histograms, which `AccessTokenFetcher` records.
+/// `WaitForCredentialsRecordsLatencyOnSuccess`, the part this crate owns: the
+/// start time of the wait is handed to the access token fetcher, which records
+/// the `Signin.AccessTokenFetch.Latency.*` histograms. Those histograms are
+/// recorded by `AccessTokenFetcher::record_latency` in components-signin-s5,
+/// whose tests (`records_end_to_end_and_request_latency`,
+/// `records_refresh_token_wait_latency_on_failure`) check their values.
 #[test]
 fn wait_for_credentials_passes_fetch_start_time_on_success() {
     for consent in CONSENTS {
@@ -821,7 +825,9 @@ fn wait_for_credentials_passes_fetch_start_time_on_success() {
     }
 }
 
-/// The retry does not pass the wait again: the start time is taken once.
+/// `RetryOnRequestCanceledDoesNotDoubleCountWaitTime`, the part this crate owns:
+/// the retry hands over no start time, so the wait is counted once. The
+/// histogram values are checked by components-signin-s5.
 #[test]
 fn retry_on_request_canceled_does_not_double_count_wait_time() {
     for consent in CONSENTS {
@@ -856,7 +862,10 @@ fn retry_on_request_canceled_does_not_double_count_wait_time() {
     }
 }
 
-/// In immediate mode the wait is zero: no fetch start time is passed.
+/// `ImmediateModeRecordsZeroRefreshTokenWait`, the part this crate owns: in
+/// immediate mode the wait is zero, so no fetch start time is passed. The
+/// histogram value is checked by components-signin-s5's
+/// `records_zero_refresh_token_wait_when_no_wait_needed`.
 #[test]
 fn immediate_mode_records_zero_refresh_token_wait() {
     for consent in CONSENTS {

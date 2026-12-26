@@ -3,11 +3,15 @@
 // found in the LICENSE file.
 
 //! Port of `components/feed/core/v2/public/types.h`, with the definitions of
-//! `components/feed/core/v2/public/public_types.cc` that it needs.
+//! `components/feed/core/v2/public/public_types.cc` that it needs (the
+//! `AccountInfo` functions and the display of `NetworkResponseInfo`), and the
+//! debug stream serialization of `components/feed/core/v2/types.cc`.
 
 use std::fmt;
 use std::marker::PhantomData;
 
+use chromium_base::pickle::{Pickle, PickleIterator};
+use chromium_base::strings::{base64_decode, base64_encode};
 use chromium_base::time::{Time, TimeDelta, TimeTicks};
 use components_signin_s5::account_info::CoreAccountInfo;
 use components_update_client_s1::version::Version;
@@ -289,4 +293,111 @@ pub enum TabGroupEnabledState {
     None = 0,
     Replaced = 1,
     Both = 2,
+}
+
+/// `PickleNetworkResponseInfo`.
+fn pickle_network_response_info(value: &NetworkResponseInfo, pickle: &mut Pickle) {
+    pickle.write_int(value.status_code);
+    // `InMilliseconds()` gives an `int64_t`, which is written as `uint64_t`.
+    pickle.write_u64(value.fetch_duration.in_millis() as u64);
+    let since_epoch = TimeDelta::from_micros(
+        value
+            .fetch_time
+            .since_origin()
+            .in_micros()
+            .saturating_sub(Time::UNIX_EPOCH.since_origin().in_micros()),
+    );
+    pickle.write_u64(since_epoch.in_millis() as u64);
+    pickle.write_string(value.bless_nonce.as_bytes());
+    pickle.write_string(value.base_request_url.spec());
+}
+
+/// `UnpickleNetworkResponseInfo`. Returns `None` where the C++ returns false.
+/// A bless nonce that is not UTF-8 is an error here, since the field is a
+/// `String`.
+fn unpickle_network_response_info(
+    iterator: &mut PickleIterator<'_>,
+) -> Option<NetworkResponseInfo> {
+    let status_code = iterator.read_int()?;
+    let fetch_duration_ms = iterator.read_u64()?;
+    let fetch_time_ms = iterator.read_u64()?;
+    let bless_nonce = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    let base_request_url = iterator.read_string()?;
+    let mut value = NetworkResponseInfo {
+        status_code,
+        bless_nonce,
+        ..NetworkResponseInfo::default()
+    };
+    value.fetch_duration = TimeDelta::from_millis(fetch_duration_ms as i64);
+    // `Time + TimeDelta` saturates in C++.
+    value.fetch_time = Time::from_origin(TimeDelta::from_micros(
+        Time::UNIX_EPOCH
+            .since_origin()
+            .in_micros()
+            .saturating_add(TimeDelta::from_millis(fetch_time_ms as i64).in_micros()),
+    ));
+    value.base_request_url = GURL::from_bytes(&url_parse_s1::Url::default(), base_request_url);
+    Some(value)
+}
+
+/// `PickleOptionalNetworkResponseInfo`.
+fn pickle_optional_network_response_info(value: &Option<NetworkResponseInfo>, pickle: &mut Pickle) {
+    match value {
+        Some(info) => {
+            pickle.write_bool(true);
+            pickle_network_response_info(info, pickle);
+        }
+        None => pickle.write_bool(false),
+    }
+}
+
+/// `UnpickleOptionalNetworkResponseInfo`.
+fn unpickle_optional_network_response_info(
+    iterator: &mut PickleIterator<'_>,
+) -> Option<Option<NetworkResponseInfo>> {
+    if iterator.read_bool()? {
+        Some(Some(unpickle_network_response_info(iterator)?))
+    } else {
+        Some(None)
+    }
+}
+
+/// `PickleDebugStreamData`.
+fn pickle_debug_stream_data(value: &DebugStreamData, pickle: &mut Pickle) {
+    pickle.write_int(DEBUG_STREAM_DATA_VERSION);
+    pickle_optional_network_response_info(&value.fetch_info, pickle);
+    pickle_optional_network_response_info(&value.upload_info, pickle);
+    pickle.write_string(value.load_stream_status.as_bytes());
+}
+
+/// `UnpickleDebugStreamData`. The C++ reads the version first, and accepts the
+/// data only when it is the current version.
+fn unpickle_debug_stream_data(iterator: &mut PickleIterator<'_>) -> Option<DebugStreamData> {
+    let version = iterator.read_int()?;
+    if version != DEBUG_STREAM_DATA_VERSION {
+        return None;
+    }
+    let fetch_info = unpickle_optional_network_response_info(iterator)?;
+    let upload_info = unpickle_optional_network_response_info(iterator)?;
+    let load_stream_status = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    Some(DebugStreamData {
+        fetch_info,
+        upload_info,
+        load_stream_status,
+    })
+}
+
+/// `SerializeDebugStreamData`: the pickle, base64-encoded.
+pub fn serialize_debug_stream_data(data: &DebugStreamData) -> String {
+    let mut pickle = Pickle::new();
+    pickle_debug_stream_data(data, &mut pickle);
+    base64_encode(&pickle.as_bytes())
+}
+
+/// `DeserializeDebugStreamData`. Returns `None` when the text is not base64,
+/// or when the pickle is not a current `DebugStreamData`.
+pub fn deserialize_debug_stream_data(base64_encoded: &str) -> Option<DebugStreamData> {
+    let binary_data = base64_decode(base64_encoded)?;
+    let mut iterator = PickleIterator::with_data(&binary_data);
+    unpickle_debug_stream_data(&mut iterator)
 }

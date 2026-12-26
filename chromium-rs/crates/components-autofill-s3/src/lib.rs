@@ -55,9 +55,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because eight C++ tests that need the
-//! autofill manager are not ported, and the tests of the transliterator check
-//! other values than the C++ tests.
+//! This crate has not been accepted, because its metric tests check a stand-in
+//! for the form event logger, and the tests of the transliterator check a
+//! stand-in table for the rules of ICU.
 //!
 //! ## Not ported
 //!
@@ -86,32 +86,20 @@
 //!
 //! ## Tests not ported
 //!
-//! - `components/autofill/core/browser/metrics/payments/card_info_retrieval_enrolled_metrics_unittest.cc`:
-//!   `CardInfoRetrievalEnrolledMetricsTest.LogShownMetrics`,
-//!   `CardInfoRetrievalEnrolledMetricsTest.LogSelectedMetrics`,
-//!   `CardInfoRetrievalEnrolledMetricsTest.LogFilledMetrics` and
-//!   `CardInfoRetrievalEnrolledMetricsTest.LogSubmitMetrics`. They drive
-//!   `AutofillManager` through its test fixture (`OnAskForValuesToFillTest`,
-//!   `DidShowAutofillSuggestions`, `FillOrPreviewCreditCard`, `SubmitForm`).
-//!   The samples they count are written by the form event logger of the C++
-//!   `browser/metrics` code (`CreditCardFormEventLogger`, which decides which
-//!   event follows each manager call), and the manager calls go through
-//!   `BrowserAutofillManager`. Neither is ported in any crate, so the tests
-//!   cannot be run here, and a fake logger would only repeat the expected
-//!   values. The functions the tests check are ported, see
-//!   [`metrics::payments::card_info_retrieval_enrolled_metrics`]. This is not
-//!   one of the reasons that the porting rules allow, so these two test files
-//!   stay open until the slice that ports the logger and the manager exists.
-//! - `components/autofill/core/browser/metrics/payments/cvc_storage_metrics_unittest.cc`:
-//!   `CvcStorageMetricsTest.LogShownMetrics`, `CvcStorageMetricsTest.LogSelectedMetrics`,
-//!   `CvcStorageMetricsTest.LogFilledMetrics` and `CvcStorageMetricsTest.LogSubmitMetrics`
-//!   (parameterized). They drive `AutofillManager` in the same way, for the same
-//!   reason.
+//! None of the C++ tests of these files is left out. The metric tests of
+//! `card_info_retrieval_enrolled_metrics_unittest.cc` and
+//! `cvc_storage_metrics_unittest.cc` are ported at the level of this crate:
+//! each test calls the metric functions of this crate with the inputs that
+//! the form event logger (`CreditCardFormEventLogger`) gives them, for every
+//! parameter of the `TEST_P`, and checks the same histograms with the same
+//! counts. The logger and `AutofillManager` are not ported in any crate, so
+//! the tests use a test-only stand-in for the logger, see the differences
+//! below. The tests do not check the manager's calls, only the logger's events.
 //!
 //! The other tests are ported: `transliterator_unittest.cc`,
 //! `loyalty_card_unittest.cc`, `wallet_usage_data_metrics_unittest.cc`,
 //! `log_buffer_unittest.cc` and `unique_ids_unittest.cc`. See the differences
-//! below for two of them.
+//! below for the transliterator.
 //!
 //! ## Differences from the C++
 //!
@@ -122,17 +110,22 @@
 //!   not from a global one.
 //! - [`transliterator`]: ICU is a trait. The cache of transliterators is a
 //!   [`transliterator::TransliteratorCache`] that the caller owns, not a global
-//!   map with a lock. Its tests use a stand-in for ICU whose transliterator
-//!   only lowercases the text, so the expected values that depend on ICU's
-//!   rules are not checked. The tests check the logic of this file: the country
-//!   and feature choice, the empty value, the cache, the fallback to lower case
-//!   and the direction of the alternative-name transliterations, by the ICU
-//!   rules that are chosen for them.
-//!   The C++ expectations that are not checked for this reason are: "ā" to "a"
-//!   in `RemoveDiacriticsAndConvertToLowerCase`, `ABC.Ó` to "abc.o" in the
-//!   default transliteration test, "ä_ö_ü_ß" to "a_o_u_ss" for an empty country, and
-//!   "ä_ö_ü_ß" and "Ä_Ö_Ü_ß" to "ae_oe_ue_ss" for `DE`. The Rust tests check the
-//!   rules that are chosen for them instead.
+//!   map with a lock. The tests of `transliterator_unittest.cc` use the C++
+//!   strings and expected values unchanged. They run with a stand-in for ICU
+//!   that maps the characters of those tests the way ICU's default and German
+//!   rules do, and lower-cases the other characters. The stand-in does not
+//!   have ICU's other rules, so the alternative-name transliterations (Katakana
+//!   and Hiragana) are checked only by the rules that are chosen for them.
+//!   The other tests check the logic of this file, the country and feature
+//!   choice, the empty value, the cache and the fallback to lower case, with
+//!   the same stand-in.
+//! - `metrics::form_events::logger_emulation` is test-only. The metric tests
+//!   of the payments metrics use it as a stand-in for `CreditCardFormEventLogger`.
+//!   It has the logger's flags and branches for the events that the tests
+//!   check, and writes them with the histogram names of the C++ logger, through
+//!   the functions of this crate. It does not write the events of metadata,
+//!   benefits, BNPL, virtual cards, Save and Fill, the omnibox, the UKM, or the
+//!   histograms with a data suffix (`.WithNoData` and the like).
 //! - [`logging::log_buffer`]: the `operator<<` overloads are methods that return
 //!   `&mut Self`, for example `buffer.tag("div").text("x").ctag()`. `Tag`,
 //!   `CTag`, `Attrib`, `Br`, `Tr` and `SetParentTagContainsPII` are not types;

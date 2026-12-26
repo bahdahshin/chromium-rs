@@ -188,8 +188,9 @@ pub trait Authenticator {
     fn get_next_message(&mut self) -> JingleAuthentication;
 
     /// Returns the auth key received as the result of the authentication
-    /// handshake.
-    fn get_auth_key(&self) -> &str;
+    /// handshake. The key is binary. It is a copy, since the key can belong to an
+    /// authenticator inside this one.
+    fn get_auth_key(&self) -> Vec<u8>;
 
     /// Returns the session policies, or `None` if none are specified. Must be
     /// called in the accepted state.

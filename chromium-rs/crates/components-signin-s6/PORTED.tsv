@@ -25,7 +25,7 @@ components/signin/public/identity_manager/identity_manager.h	485	ToJniTrait<JIde
 components/signin/public/identity_manager/identity_manager.cc	672	(file)	IdentityManager
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IdentityManager	IdentityManager::new
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::~IdentityManager	builtin Drop: the services are dropped with the struct. The Android Java object is not used.
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::Shutdown	IdentityManager::shutdown
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::Shutdown	missing notifies the observers only; the C++ also removes the diagnostics observer from the token service and releases the services, which the port does not do (see lib.rs)
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsBatchOfPrimaryAccountChangesInProgress	other-system Apple
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::StartBatchOfPrimaryAccountChanges	other-system Apple
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AddObserver	IdentityManager::add_observer
@@ -68,8 +68,8 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveDiagnosticsObserver	IdentityManager::remove_diagnostics_observer
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnNetworkInitialized	IdentityManager::on_network_initialized
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::PickAccountIdForAccount	IdentityManager::pick_account_id_for_account
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterLocalStatePrefs	missing registers the prefs of the internal services (PrimaryAccountManager::RegisterPrefs), which have no crate
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterProfilePrefs	missing registers the prefs of the internal services (ProfileOAuth2TokenService, AccountTrackerService and others), which have no crate
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterLocalStatePrefs	identity_manager::register_local_state_prefs
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RegisterProfilePrefs	identity_manager::register_profile_prefs
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetDiagnosticsProvider	IdentityManager::get_diagnostics_provider
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::PrepareForAddingNewAccount	IdentityManager::prepare_for_adding_new_account
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetJavaObject	other-system Android
@@ -79,7 +79,7 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByAccountId	other-system Android
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedAccountInfoByEmailAddress	other-system Android
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsClearPrimaryAccountAllowed	IdentityManager::is_clear_primary_account_allowed
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetWeakPtr	missing the port has no weak factory: the embedder holds the IdentityManager in an Rc and uses Rc::downgrade
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetWeakPtr	IdentityManager::get_weak_ptr
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindExtendedPrimaryAccountInfo	IdentityManager::find_extended_primary_account_info
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountManager	IdentityManager::services
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetTokenService	IdentityManager::services
@@ -121,8 +121,8 @@ components/signin/public/identity_manager/primary_account_access_token_fetcher.c
 components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::ProcessSigninStateChange	process_signin_state_change
 components/signin/public/identity_manager/primary_account_access_token_fetcher.cc	114	PrimaryAccountAccessTokenFetcher::OnAccessTokenFetchComplete	on_access_token_fetch_complete
 components/feed/core/v2/public/types.h	107	(file)	types: the structs, enums and id types of types.h, with the AccountInfo definitions of public_types.cc
-components/feed/core/v2/public/types.h	107	SerializeDebugStreamData	missing defined in types.cc, which is not in this slice; it pickles the DebugStreamData with PickleDebugStreamData and base64-encodes it, and the pickle code is not ported
-components/feed/core/v2/public/types.h	107	DeserializeDebugStreamData	missing defined in types.cc, which is not in this slice; it base64-decodes the string and unpickles it with UnpickleDebugStreamData, and that code is not ported
+components/feed/core/v2/public/types.h	107	SerializeDebugStreamData	types::serialize_debug_stream_data
+components/feed/core/v2/public/types.h	107	DeserializeDebugStreamData	types::deserialize_debug_stream_data
 components/feed/core/v2/public/stream_type.h	27	(file)	stream_type: StreamType
 components/feed/core/v2/public/stream_type.h	27	StreamType::StreamType	StreamType::new
 components/feed/core/v2/public/stream_type.h	27	StreamType::operator<	builtin derived PartialOrd

@@ -386,3 +386,324 @@ mod tests {
         assert!(values.iter().all(|v| *v < NUM_FORM_EVENTS));
     }
 }
+
+/// Test-only stand-in for `CreditCardFormEventLogger`, the logger that calls
+/// the metric functions of this crate for a credit card form.
+///
+/// It has the flags and the branches of the C++ logger for the events that
+/// the metric tests check, and writes them with the same histogram names. The
+/// caller plays the part of the autofill manager: it says which suggestions
+/// were fetched, which card was selected, and whether a fetch completed before
+/// a fill. The events that the C++ logger writes for metadata, benefits, BNPL,
+/// virtual cards, Save and Fill, the omnibox and the UKM are not written here,
+/// because no test of this crate checks them.
+#[cfg(test)]
+pub(crate) mod logger_emulation {
+    use chromium_base::metrics::Histograms;
+
+    use super::*;
+    use crate::metrics::payments::card_info_retrieval_enrolled_metrics::{
+        log_card_info_retrieval_enrolled_form_event_metric, CardInfoRetrievalEnrolledLoggingEvent,
+    };
+
+    /// The record types that the logger tells apart: `CreditCard::RecordType`.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub(crate) enum RecordType {
+        Local,
+        MaskedServer,
+    }
+
+    /// The fields of a `CreditCard` that the logger reads.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub(crate) struct Card {
+        pub(crate) record_type: RecordType,
+        /// `!credit_card.cvc().empty()`.
+        pub(crate) has_cvc: bool,
+        /// `card_info_retrieval_enrollment_state() == kRetrievalEnrolled`.
+        pub(crate) card_info_retrieval_enrolled: bool,
+    }
+
+    /// The histogram of the form events of a form, `Autofill.FormEvents.<name>`.
+    pub(crate) fn form_event_histogram(form_name: &str) -> String {
+        format!("Autofill.FormEvents.{form_name}")
+    }
+
+    /// Checks that each bucket in `expected` has its count. Other buckets may
+    /// exist, as in gmock's `BucketsInclude`. `context` names the parameters
+    /// of the test case.
+    pub(crate) fn assert_buckets_include(
+        histograms: &Histograms,
+        name: &str,
+        expected: &[(i64, usize)],
+        context: &str,
+    ) {
+        for (sample, count) in expected {
+            assert_eq!(
+                histograms.count(name, *sample),
+                *count,
+                "bucket {sample} of {name} ({context})"
+            );
+        }
+    }
+
+    /// Checks that the histogram has exactly the buckets in `expected`, as in
+    /// gmock's `BucketsAre`.
+    pub(crate) fn assert_buckets_are(
+        histograms: &Histograms,
+        name: &str,
+        expected: &[(i64, usize)],
+        context: &str,
+    ) {
+        assert_buckets_include(histograms, name, expected, context);
+        let total: usize = expected.iter().map(|(_, count)| count).sum();
+        assert_eq!(histograms.total(name), total, "total of {name} ({context})");
+    }
+
+    /// The flags of `CreditCardFormEventLogger` and of `FormEventLoggerBase`
+    /// that the emulation uses. Everything starts as `false`.
+    #[derive(Debug, Default)]
+    pub(crate) struct Emulator {
+        histograms: Histograms,
+        form_name: &'static str,
+        has_logged_interacted: bool,
+        has_logged_suggestions_shown: bool,
+        suggestion_contains_card_with_cvc: bool,
+        suggestion_contains_card_info_retrieval_enrolled_card: bool,
+        has_logged_suggestion_for_card_with_cvc_shown: bool,
+        has_logged_suggestion_for_card_with_cvc_selected: bool,
+        has_logged_suggestion_for_card_with_cvc_filled: bool,
+        has_logged_suggestion_for_card_info_retrieval_enrolled_shown: bool,
+        has_logged_suggestion_for_card_info_retrieval_enrolled_selected: bool,
+        has_logged_suggestion_for_card_info_retrieval_enrolled_filled: bool,
+        has_logged_masked_server_card_suggestion_selected: bool,
+        has_logged_local_card_suggestion_selected: bool,
+        has_logged_form_filling_suggestion_filled: bool,
+        logged_suggestion_filled_was_masked_server_card: bool,
+        latest_filled_card_was_masked_server_card: bool,
+        latest_filled_card_was_card_info_retrieval_enrolled: bool,
+        has_logged_will_submit: bool,
+        has_logged_submitted: bool,
+    }
+
+    impl Emulator {
+        /// A logger for a form whose histograms are `Autofill.FormEvents.<form_name>`,
+        /// for example `CreditCard` or `StandaloneCvc`. It writes to `histograms`.
+        pub(crate) fn new(histograms: &Histograms, form_name: &'static str) -> Self {
+            Self {
+                histograms: histograms.clone(),
+                form_name,
+                ..Self::default()
+            }
+        }
+
+        fn log(&self, event: FormEvent) {
+            self.histograms
+                .record(&form_event_histogram(self.form_name), event);
+        }
+
+        fn log_card_info(&self, event: CardInfoRetrievalEnrolledLoggingEvent) {
+            log_card_info_retrieval_enrolled_form_event_metric(&self.histograms, event);
+        }
+
+        /// `FormEventLoggerBase::OnDidInteractWithAutofillableForm`.
+        fn on_did_interact(&mut self) {
+            if !self.has_logged_interacted {
+                self.has_logged_interacted = true;
+                self.log(FORM_EVENT_INTERACTED_ONCE);
+            }
+        }
+
+        /// The user asks for suggestions in a field. The manager interacts with
+        /// the form and fetches the suggestions, which tell whether a card
+        /// has a CVC and whether a card is enrolled in card info retrieval
+        /// (`OnDidFetchSuggestion`).
+        pub(crate) fn on_ask_for_values(
+            &mut self,
+            with_cvc: bool,
+            with_card_info_retrieval_enrolled: bool,
+        ) {
+            self.on_did_interact();
+            self.suggestion_contains_card_with_cvc = with_cvc;
+            self.suggestion_contains_card_info_retrieval_enrolled_card =
+                with_card_info_retrieval_enrolled;
+        }
+
+        /// `OnDidShowSuggestions`, with the base class's part first.
+        pub(crate) fn on_did_show_suggestions(&mut self) {
+            self.log(FORM_EVENT_SUGGESTIONS_SHOWN);
+            if !self.has_logged_suggestions_shown {
+                self.has_logged_suggestions_shown = true;
+                self.log(FORM_EVENT_SUGGESTIONS_SHOWN_ONCE);
+            }
+
+            if self.suggestion_contains_card_with_cvc {
+                self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_SHOWN);
+                if !self.has_logged_suggestion_for_card_with_cvc_shown {
+                    self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_SHOWN_ONCE);
+                }
+                self.has_logged_suggestion_for_card_with_cvc_shown = true;
+            }
+
+            if self.suggestion_contains_card_info_retrieval_enrolled_card {
+                self.log_card_info(CardInfoRetrievalEnrolledLoggingEvent::SuggestionShown);
+                if !self.has_logged_suggestion_for_card_info_retrieval_enrolled_shown {
+                    self.log_card_info(CardInfoRetrievalEnrolledLoggingEvent::SuggestionShownOnce);
+                }
+                self.has_logged_suggestion_for_card_info_retrieval_enrolled_shown = true;
+            }
+        }
+
+        /// `OnDidSelectCardSuggestion`.
+        pub(crate) fn on_did_select_card_suggestion(&mut self, card: Card) {
+            match card.record_type {
+                RecordType::Local => {
+                    self.log(FORM_EVENT_LOCAL_CARD_SUGGESTION_SELECTED);
+                    if !self.has_logged_local_card_suggestion_selected {
+                        self.has_logged_local_card_suggestion_selected = true;
+                        self.log(FORM_EVENT_LOCAL_CARD_SUGGESTION_SELECTED_ONCE);
+                    }
+                }
+                RecordType::MaskedServer => {
+                    self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_SELECTED);
+                    if !self.has_logged_masked_server_card_suggestion_selected {
+                        self.has_logged_masked_server_card_suggestion_selected = true;
+                        self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_SELECTED_ONCE);
+                    }
+                    if card.card_info_retrieval_enrolled {
+                        self.log_card_info(
+                            CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelected,
+                        );
+                        if !self.has_logged_suggestion_for_card_info_retrieval_enrolled_selected {
+                            self.log_card_info(
+                                CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelectedOnce,
+                            );
+                        }
+                        self.has_logged_suggestion_for_card_info_retrieval_enrolled_selected = true;
+                    }
+                }
+            }
+
+            if card.has_cvc {
+                self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_SELECTED);
+                if !self.has_logged_suggestion_for_card_with_cvc_selected {
+                    self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_SELECTED_ONCE);
+                }
+                self.has_logged_suggestion_for_card_with_cvc_selected = true;
+            }
+        }
+
+        /// `OnDidFillFormFillingSuggestion`.
+        pub(crate) fn on_did_fill_form_filling_suggestion(&mut self, card: Card) {
+            self.latest_filled_card_was_masked_server_card = false;
+            self.latest_filled_card_was_card_info_retrieval_enrolled = false;
+            match card.record_type {
+                RecordType::Local => self.log(FORM_EVENT_LOCAL_SUGGESTION_FILLED),
+                RecordType::MaskedServer => {
+                    self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_FILLED);
+                    self.latest_filled_card_was_masked_server_card = true;
+                    if card.card_info_retrieval_enrolled {
+                        self.log_card_info(CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilled);
+                        if !self.has_logged_suggestion_for_card_info_retrieval_enrolled_filled {
+                            self.log_card_info(
+                                CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilledOnce,
+                            );
+                        }
+                        self.has_logged_suggestion_for_card_info_retrieval_enrolled_filled = true;
+                        self.latest_filled_card_was_card_info_retrieval_enrolled = true;
+                    }
+                }
+            }
+
+            if card.has_cvc {
+                self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_FILLED);
+                if !self.has_logged_suggestion_for_card_with_cvc_filled {
+                    self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_FILLED_ONCE);
+                }
+                self.has_logged_suggestion_for_card_with_cvc_filled = true;
+            }
+
+            if !self.has_logged_form_filling_suggestion_filled {
+                self.has_logged_form_filling_suggestion_filled = true;
+                self.logged_suggestion_filled_was_masked_server_card =
+                    card.record_type == RecordType::MaskedServer;
+                match card.record_type {
+                    RecordType::Local => self.log(FORM_EVENT_LOCAL_SUGGESTION_FILLED_ONCE),
+                    RecordType::MaskedServer => {
+                        self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_FILLED_ONCE)
+                    }
+                }
+            }
+        }
+
+        /// The manager's `FillOrPreviewCreditCard` for a suggestion. The card is
+        /// selected first. It is filled when it is known: a local card at once,
+        /// a masked card only if its fetch `fetch_completes`.
+        pub(crate) fn on_fill_or_preview(&mut self, card: Card, fetch_completes: bool) {
+            self.on_did_select_card_suggestion(card);
+            if card.record_type == RecordType::Local || fetch_completes {
+                self.on_did_fill_form_filling_suggestion(card);
+            }
+        }
+
+        /// `FormEventLoggerBase::OnWillSubmitForm` with the logger's
+        /// `LogWillSubmitForm`.
+        fn on_will_submit_form(&mut self) {
+            if !self.has_logged_interacted || self.has_logged_will_submit {
+                return;
+            }
+            self.has_logged_will_submit = true;
+
+            if !self.has_logged_form_filling_suggestion_filled {
+                self.log(FORM_EVENT_NO_SUGGESTION_WILL_SUBMIT_ONCE);
+            } else if self.logged_suggestion_filled_was_masked_server_card {
+                self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_WILL_SUBMIT_ONCE);
+            } else {
+                self.log(FORM_EVENT_LOCAL_SUGGESTION_WILL_SUBMIT_ONCE);
+            }
+            if self.has_logged_suggestion_for_card_with_cvc_filled {
+                self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_WILL_SUBMIT_ONCE);
+            }
+            if self.latest_filled_card_was_card_info_retrieval_enrolled {
+                self.log_card_info(CardInfoRetrievalEnrolledLoggingEvent::SuggestionWillSubmitOnce);
+            }
+
+            if self.has_logged_suggestions_shown {
+                self.log(FORM_EVENT_SUGGESTION_SHOWN_WILL_SUBMIT_ONCE);
+            }
+        }
+
+        /// `FormEventLoggerBase::OnFormSubmitted` with the logger's
+        /// `LogFormSubmitted`.
+        fn on_form_submitted(&mut self) {
+            if !self.has_logged_interacted || self.has_logged_submitted {
+                return;
+            }
+            self.has_logged_submitted = true;
+
+            if !self.has_logged_form_filling_suggestion_filled {
+                self.log(FORM_EVENT_NO_SUGGESTION_SUBMITTED_ONCE);
+            } else if self.logged_suggestion_filled_was_masked_server_card {
+                self.log(FORM_EVENT_MASKED_SERVER_CARD_SUGGESTION_SUBMITTED_ONCE);
+            } else {
+                self.log(FORM_EVENT_LOCAL_SUGGESTION_SUBMITTED_ONCE);
+            }
+            if self.has_logged_suggestion_for_card_with_cvc_filled {
+                self.log(FORM_EVENT_SUGGESTION_FOR_CARD_WITH_CVC_SUBMITTED_ONCE);
+            }
+            if self.latest_filled_card_was_card_info_retrieval_enrolled {
+                self.log_card_info(CardInfoRetrievalEnrolledLoggingEvent::SuggestionSubmittedOnce);
+            }
+
+            if self.has_logged_suggestions_shown {
+                self.log(FORM_EVENT_SUGGESTION_SHOWN_SUBMITTED_ONCE);
+            }
+        }
+
+        /// The manager's `SubmitForm`: the form reports that it will be
+        /// submitted, and then that it was submitted.
+        pub(crate) fn on_submit_form(&mut self) {
+            self.on_will_submit_form();
+            self.on_form_submitted();
+        }
+    }
+}

@@ -13,6 +13,7 @@
 //! | `base::Clock`, `base::SimpleTestClock` | [`time::Clock`], [`time::TestClock`] |
 //! | `SequencedTaskRunner`, `OneShotTimer`, `TaskEnvironment::MOCK_TIME` | [`task::TaskQueue`] |
 //! | `base::RunLoop` | [`task::RunLoop`] |
+//! | `PostTask` from another thread | [`task::RemotePoster`] |
 //! | `base::ObserverList`, `base::RepeatingCallbackList` | [`observers`] |
 //! | `base::Token`, `base::UnguessableToken`, `base::RandInt`, `base::RandDouble` | [`token`] |
 //! | `base::CommandLine` | [`command_line`] |

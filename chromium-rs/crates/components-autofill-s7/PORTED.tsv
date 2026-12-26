@@ -98,7 +98,7 @@ components/web_package/signed_web_bundles/ecdsa_p256_public_key.cc	26	EcdsaP256P
 components/web_package/signed_web_bundles/ed25519_public_key.h	35	(file)	Ed25519PublicKey struct and ED25519_PUBLIC_KEY_LENGTH in ed25519_public_key.rs
 components/web_package/signed_web_bundles/ed25519_public_key.h	35	Ed25519PublicKey::bytes	Ed25519PublicKey::bytes
 components/web_package/signed_web_bundles/ed25519_public_key.h	35	Ed25519PublicKey::Ed25519PublicKey	Ed25519PublicKey::from_default_construct_tag
-components/web_package/signed_web_bundles/ed25519_public_key.cc	34	(file)	constructors in ed25519_public_key.rs; the static_assert is a const
+components/web_package/signed_web_bundles/ed25519_public_key.cc	34	(file)	constructors in ed25519_public_key.rs; the static_assert that kLength equals ED25519_PUBLIC_KEY_LEN is not ported, because curve25519.h is not in the source tree
 components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Create	Ed25519PublicKey::create
 components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Create	Ed25519PublicKey::create_fixed
 components/web_package/signed_web_bundles/ed25519_public_key.cc	34	Ed25519PublicKey::Ed25519PublicKey	builtin struct literal: Ed25519PublicKey { bytes: Some(bytes) }

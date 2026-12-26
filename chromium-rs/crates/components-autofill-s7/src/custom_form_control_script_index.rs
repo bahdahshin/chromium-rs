@@ -82,7 +82,9 @@ fn read_file_to_string_with_max_size(path: &Path, max_size: usize) -> Option<Str
     use std::io::Read;
     // Reads at most one byte past the limit, so that an oversized file is
     // rejected without reading all of it into memory.
-    let limit = u64::try_from(max_size).unwrap_or(u64::MAX).saturating_add(1);
+    let limit = u64::try_from(max_size)
+        .unwrap_or(u64::MAX)
+        .saturating_add(1);
     let file = std::fs::File::open(path).ok()?;
     let mut bytes = Vec::new();
     file.take(limit).read_to_end(&mut bytes).ok()?;
@@ -276,7 +278,10 @@ pub(crate) mod test_support {
 
     impl Re2Regex for LiteralPattern {
         fn partial_match(&self, text: &[u8]) -> bool {
-            self.0.is_empty() || text.windows(self.0.len()).any(|window| window == self.0.as_slice())
+            self.0.is_empty()
+                || text
+                    .windows(self.0.len())
+                    .any(|window| window == self.0.as_slice())
         }
     }
 
@@ -362,20 +367,28 @@ mod tests {
         assert!(index.is_initialized());
         // Subdomain entry matches shop.example.com and its subdomains, not parent.
         assert_eq!(
-            index.find_script(&url("https://shop.example.com/cart")).as_deref(),
+            index
+                .find_script(&url("https://shop.example.com/cart"))
+                .as_deref(),
             Some("subdomain_script")
         );
         assert_eq!(
-            index.find_script(&url("https://us.shop.example.com/cart")).as_deref(),
+            index
+                .find_script(&url("https://us.shop.example.com/cart"))
+                .as_deref(),
             Some("subdomain_script")
         );
         // Matches normalized host, subdomains, custom ports, and path/query filter.
         assert_eq!(
-            index.find_script(&url("https://www.example.com:8443/checkout")).as_deref(),
+            index
+                .find_script(&url("https://www.example.com:8443/checkout"))
+                .as_deref(),
             Some("checkout_script")
         );
         assert_eq!(
-            index.find_script(&url("https://a.b.example.com/shop/checkout")).as_deref(),
+            index
+                .find_script(&url("https://a.b.example.com/shop/checkout"))
+                .as_deref(),
             Some("checkout_script")
         );
         assert_eq!(
@@ -385,17 +398,24 @@ mod tests {
             Some("query_script")
         );
         assert_eq!(
-            index.find_script(&url("https://example.com/signup")).as_deref(),
+            index
+                .find_script(&url("https://example.com/signup"))
+                .as_deref(),
             Some("fallback_script")
         );
         // URL fragment (#...) is excluded from `url_filter` matching.
         assert_eq!(
-            index.find_script(&url("https://example.com/login#/checkout")).as_deref(),
+            index
+                .find_script(&url("https://example.com/login#/checkout"))
+                .as_deref(),
             Some("fallback_script")
         );
         // Non-matching hosts and non-HTTPS schemes return nullopt.
         assert_eq!(index.find_script(&url("http://example.com/checkout")), None);
-        assert_eq!(index.find_script(&url("https://notexample.com/checkout")), None);
+        assert_eq!(
+            index.find_script(&url("https://notexample.com/checkout")),
+            None
+        );
         assert_eq!(index.find_script(&url("file:///checkout")), None);
         assert_eq!(index.find_script(&url("about:blank")), None);
         assert_eq!(index.find_script(&GURL::default()), None);
@@ -515,12 +535,16 @@ mod tests {
         index.initialize_from_directory(&deps, &dir.0);
         assert!(index.is_initialized());
         assert_eq!(
-            index.find_script(&url("https://shop.example.com/buy")).as_deref(),
+            index
+                .find_script(&url("https://shop.example.com/buy"))
+                .as_deref(),
             Some("script_a")
         );
         assert_eq!(index.find_script(&url("https://shop.example.com/")), None);
         assert_eq!(
-            index.find_script(&url("https://nofilter.com/any/page")).as_deref(),
+            index
+                .find_script(&url("https://nofilter.com/any/page"))
+                .as_deref(),
             Some("script_b")
         );
         assert_eq!(
@@ -605,7 +629,10 @@ mod tests {
     fn skips_script_file_larger_than_the_limit() {
         let deps = TestDeps::new();
         let dir = TempDir::new("oversized_script");
-        dir.write("big.js", &"x".repeat(MAX_CUSTOM_FORM_CONTROL_SCRIPT_SIZE_BYTES + 1));
+        dir.write(
+            "big.js",
+            &"x".repeat(MAX_CUSTOM_FORM_CONTROL_SCRIPT_SIZE_BYTES + 1),
+        );
         dir.write("ok.js", "script_ok");
         dir.write(
             "index.json",

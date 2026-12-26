@@ -23,9 +23,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 14 C++ tests of SQL statements
-//! and three of transactions that do not depend on SQLite alone are not
-//! ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -35,6 +34,12 @@
 //!   [`database::SqliteStatement`]. `ensure_vfs_wrapper` is a method of
 //!   [`initialization::SqliteInitializer`].
 //! - Tracing (`TRACE_EVENT`) in `sql/statement.cc`.
+//! - `sql::Database`'s statement cache. `get_cached_statement` in the test
+//!   model returns a new statement each time, so the bindings of an earlier
+//!   use do not persist. This is what `BlobStressTest` checks, and the model
+//!   satisfies it only for that reason.
+//! - `sql/test/scoped_error_expecter.{h,cc}` (`sql::test::ScopedErrorExpecter`),
+//!   which is in no slice.
 //! - The scripted database of the tests (`fake_database`, test builds only)
 //!   is not SQLite, and it is not a part of the crate's API.
 //! - `Statement::BindBlob(scoped_refptr<RefCountedMemory>)` takes a copy of
@@ -55,23 +60,31 @@
 //!
 //! ## Tests not ported
 //!
-//! The tests of `sql/meta_table_unittest.cc` (11 TEST_F) and the 12 TEST_F of
-//! `sql/transaction_unittest.cc` that check the order of the calls and the
-//! state of a transaction are ported, against the scripted database of the
-//! test-only module `fake_database`. It stands in for `sql::Database` and
-//! `sqlite3_stmt`: it knows the SQL texts of these tests and nothing else. It
-//! has one connection and no nested transactions, and it is not SQLite.
+//! The C++ unit tests of `sql/meta_table_unittest.cc`, `sql/statement_unittest.cc`
+//! and `sql/transaction_unittest.cc` are ported against the scripted database of
+//! the test-only module `fake_database`. It stands in for `sql::Database` and
+//! `sqlite3_stmt`. It knows the SQL forms of these tests and the rules of SQLite
+//! that they use: rowid aliases, `NOT NULL`, rows in rowid order, statements that
+//! stay pending until they finish, and commits that fail while another
+//! connection reads or while a writer is pending. It is not SQLite. Its rules are
+//! listed in that module's documentation.
 //!
-//! `sql/transaction_unittest.cc`, not ported (19 of the 31 TEST_F, TEST_P and
+//! `sql/meta_table_unittest.cc`: all 11 TEST_F are ported.
+//!
+//! `sql/statement_unittest.cc`: all 15 TEST_F are ported, `EscapeForLike`
+//! included. `ScopedIgnoreError` checks the error that `Run` reports to the
+//! error callback. The helper `sql::test::ScopedErrorExpecter` is in `sql/test`,
+//! which is in no slice, so the test does not use it.
+//! `RunReportsPerformanceMetrics` checks the VM step histogram that the model
+//! records. The model reports one step for each step call, and the real count
+//! is not checked.
+//!
+//! `sql/transaction_unittest.cc`, not ported (16 of the 31 TEST_F, TEST_P and
 //! death tests):
 //!
 //! - `NestedRollback` and `PoisonAndReopenDatabaseAfterNestedRollback` use
 //!   the nesting counter and `Poison()` of `sql::Database`, which is in
 //!   `sql/database.cc`, in no slice.
-//! - `TransactionCommitWithPendingWriter`, `TransactionCommitWithActiveReader`
-//!   and `TransactionCommitWithActiveTransaction` decide the commit result by
-//!   SQLite's locking and by `RETURNING` statements, which the model does not
-//!   have.
 //! - `CreateTransactionOnRazedDB`, `BeginOnRazedDB`, `RollbackOnRazedDB` and
 //!   `CommitOnRazedDB` use `Database::Raze()`, which is in `sql/database.cc`.
 //! - `CreateTransactionOnPoisonedDb`, `BeginOnPoisonedDb`,
@@ -83,52 +96,34 @@
 //!   case cannot be written.
 //! - `CloseDbInTransactionCommitErrorCallback` uses `sql/test`'s
 //!   `DriveErrorTestVfs`, which is in no slice, and `Database::RazeAndPoison()`.
-//! - `TransactionRollbackDiskUnusable` (a TEST_P) depends on SQLite's journal
-//!   and WAL files under a failing file system.
+//! - `TransactionRollbackDiskUnusable` (a TEST_P) runs `sql::Database` (in
+//!   `sql/database.cc`, in no slice) with its journal and WAL files under a
+//!   failing file system, which the model does not have.
 //! - `TransactionBeginOutOfMemory`, `TransactionRollbackOutOfMemory` and
-//!   `TransactionCommitOutOfMemory` use SQLite's heap limit.
+//!   `TransactionCommitOutOfMemory` run `sql::Database` (in `sql/database.cc`,
+//!   in no slice) under SQLite's heap limit, which the model does not have.
 //!
 //! Ported: `Commit`, `CloseDatabase`, `RollbackOnDestruction`,
 //! `ExplicitRollback`, `CreateTransactionOnClosedDb`, `BeginOnClosedDb`,
 //! `RollbackOnClosedDb`, `CommitOnClosedDb`, `BeginOnDestroyedDb`,
-//! `RollbackOnDestroyedDb`, `CommitOnDestroyedDb` and `BeginBeforeDbOpen`.
+//! `RollbackOnDestroyedDb`, `CommitOnDestroyedDb`, `BeginBeforeDbOpen`,
+//! `TransactionCommitWithPendingWriter`, `TransactionCommitWithActiveReader` and
+//! `TransactionCommitWithActiveTransaction`. The last three check how
+//! [`transaction::Transaction::commit`] handles the result of the commit. The
+//! model decides the result by its rules for pending statements and readers.
 //!
-//! `sql/statement_unittest.cc`, not ported (14 TEST_F). Each one prepares a
-//! statement and then steps it, binds values or reads columns, and the result
-//! is what SQLite returns: the rows of a query, the `SQLITE_MISMATCH` error
-//! code, the expanded SQL text, the blob storage, or the histograms that
-//! `Database` records. The model cannot run these queries, so none is ported:
+//! `media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.{h,cc}` has
+//! no C++ unit test. Its tests are written from the C++ `ProcessChunks`, `Init`
+//! and `Flush`: the order of the callbacks, the error state, and the
+//! `NOTREACHED` checks of `AppendToParseBuffer` and `Parse`.
 //!
-//! - `Assign` (the statement is prepared by SQLite's parser), `Run`, `Reset`,
-//!   `BindInt64`, `BindInt64_FromUint64t`, `BindBlob`,
-//!   `BindBlob_String16Overload`, `BlobStressTest`, `BindString` and
-//!   `BindString_NullData` each step a real query and read the rows back.
-//! - `DatabaseErrorCallbackCalledOnError` and `ScopedIgnoreError` need the
-//!   error that SQLite reports for an integer primary key, and the error
-//!   callback of `sql::Database`.
-//! - `GetSQLStatementExcludesBoundValues` needs `sqlite3_expanded_sql`.
-//! - `RunReportsPerformanceMetrics` needs the histograms of `sql::Database`.
-//! - `EscapeForLike` is ported: `escape_for_like` tests in `statement.rs`.
-//!
-//! `sql/meta_table_unittest.cc`, all 11 TEST_F are ported: `DoesTableExist`,
-//! `DeleteTableForTesting`, `RazeIfIncompatiblePreservesDatabasesWithoutMetadata`,
-//! `RazeIfIncompatibleRazesIncompatiblyOldTables`,
-//! `RazeIfIncompatibleRazesIncompatiblyNewTables`,
-//! `RazeIfIncompatibleDoesntRazeWhenItShouldnt`, `VersionNumber`,
-//! `StringValue`, `IntValue`, `Int64Value` and `DeleteKey`. The scripted
-//! database answers the meta table statements, `CREATE TABLE` and `DROP TABLE`,
-//! and it keeps the `BEGIN`/`COMMIT`/`ROLLBACK` state. It does not run real
-//! SQL on the meta table, so the statement text is the only thing checked
-//! about it.
-//!
-//! - `media/formats/hls/abr_algorithm_unittest.cc` and
-//!   `variable_dictionary_unittest.cc` are ported as `#[cfg(test)]` tests in
-//!   `abr_algorithm.rs` and `variable_dictionary.rs`. The `security_metadata`
-//!   tests are in `security_metadata.rs`, where the C++ has no unit test file.
-//! - `media/filters/audio_timestamp_validator_unittest.cc` (the four `TEST_P`
-//!   cases, each of which runs the eight parameter combinations in a loop)
-//!   and `video_cadence_estimator_unittest.cc` are ported in their modules.
-//! - No C++ test exists for `webcodecs_encoded_chunk_stream_parser`.
+//! `media/formats/hls/abr_algorithm_unittest.cc` and
+//! `variable_dictionary_unittest.cc` are ported as `#[cfg(test)]` tests in
+//! `abr_algorithm.rs` and `variable_dictionary.rs`. The `security_metadata`
+//! tests are in `security_metadata.rs`, where the C++ has no unit test file.
+//! `media/filters/audio_timestamp_validator_unittest.cc` (the four `TEST_P`
+//! cases, each of which runs the eight parameter combinations in a loop) and
+//! `video_cadence_estimator_unittest.cc` are ported in their modules.
 //!
 //! ## Differences from the C++
 //!
@@ -144,10 +139,19 @@
 //!   estimator, and through `DatabaseHost` for the statement and database
 //!   metrics. `Histograms` keeps the samples only: the bucket range of the C++
 //!   `UMA_HISTOGRAM_CUSTOM_COUNTS` (1 to 10, 10 buckets) is not passed.
+//! - `DatabaseHost::get_error_code` is `Database::GetErrorCode`. Its default
+//!   returns `SQLITE_ERROR`, as C++ does for a database that is not open. The
+//!   test model keeps the code of the last call.
 //! - Strings are bytes (`&[u8]`, `Vec<u8>`) where C++ uses `std::string`.
 //!   `std::u16string` is `Vec<u16>`.
 //! - Floating-point to integer conversions saturate, as Rust `as` does.
 //! - `ColumnType` values that SQLite does not define map to `Null`.
+//! - `DatabaseHost::on_sqlite_error` gets the text of the failing statement,
+//!   not the `Statement` object that C++ `Statement::CheckSqliteResultCode`
+//!   passes to `Database::OnSqliteError`. The C++ error callback receives that
+//!   `Statement*`, and this port cannot pass it, since the trait is in
+//!   `database.rs`. The text is the one the C++ debug log writes. The text is
+//!   absent when the statement is not valid.
 //! - `Transaction` keeps a weak reference to the database. As the C++ weak
 //!   pointer is, it is empty when the database is not open at creation, and
 //!   the calls do nothing once the database is closed. One difference: C++

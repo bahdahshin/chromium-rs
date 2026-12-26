@@ -36,7 +36,8 @@ fn is_representable_utc_date(year: i32, month: i32, day: i32) -> bool {
         return false;
     }
     // Days from 1601-01-01 to the start of `year`, as `Time` counts them.
-    let days = days_from_civil(i64::from(year), i64::from(month), i64::from(day)) - days_from_civil(1601, 1, 1);
+    let days = days_from_civil(i64::from(year), i64::from(month), i64::from(day))
+        - days_from_civil(1601, 1, 1);
     days.checked_mul(86_400_000_000).is_some()
 }
 
@@ -198,6 +199,9 @@ mod tests {
     fn days_from_civil_matches_known_dates() {
         assert_eq!(days_from_civil(1970, 1, 1), 0);
         assert_eq!(days_from_civil(1601, 1, 1), -134_774);
-        assert_eq!(days_from_civil(2000, 3, 1) - days_from_civil(2000, 2, 1), 29);
+        assert_eq!(
+            days_from_civil(2000, 3, 1) - days_from_civil(2000, 2, 1),
+            29
+        );
     }
 }

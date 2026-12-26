@@ -33,31 +33,27 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because five C++ tests of weak handles
-//! across threads are not ported, and several of its files were not compared
-//! with the C++.
+//! This crate has not been accepted, because `proto_value_conversions` and its
+//! tests were not fully compared with the C++, and one test,
+//! `UniquePositionToValue`, is not ported.
 //!
 //! ## Not ported
 //!
-//! `PORTED.tsv` has no row that is `missing` or `other-system`. The five
-//! threaded weak handle tests are not ported, see "Tests not ported" below.
+//! `PORTED.tsv` has no row that is `missing` or `other-system`. All 17 tests of
+//! `weak_handle_unittest.cc` are ported, including the five that post from a
+//! second thread.
 //!
 //! ## Tests not ported
 //!
-//! - `components/sync/base/weak_handle_unittest.cc`: `CallThreaded`,
-//!   `CallAfterDestroyThreaded`, `CallAfterInvalidateThreaded`,
-//!   `DeleteOnOtherThread` and `WithDestroyedThread` post the calls from a second
-//!   OS thread. This is a known limit that blocks acceptance: [`weak_handle::WeakHandle`]
-//!   holds an `Rc` and a [`chromium_base::task::TaskQueue`], which is `!Send`
-//!   and has no way to post from another thread, so a handle cannot be used
-//!   from a second thread. The other twelve tests are ported.
 //! - `components/sync/protocol/proto_value_conversions_unittest.cc`: 17 of its 18
 //!   `TEST`s are ported, as `*_test` functions in `proto_value_conversions`, and
 //!   so are the 65 tests that `DEFINE_SPECIFICS_TO_VALUE_TEST` generates. The
 //!   test `UniquePositionToValue` is not ported. It checks the debug string of a
 //!   `UniquePosition`, which is `UniquePosition::ToDebugString` in
-//!   `components/sync/base/unique_position.cc`. That file is in no slice, and it
-//!   needs zlib. Here the caller supplies the string through
+//!   `components/sync/base/unique_position.cc`. That file belongs to
+//!   `components-sync-s7`, which is planned and depends on this crate, so this
+//!   crate cannot call it. `ToDebugString` also decompresses with zlib. Here the
+//!   caller supplies the string through
 //!   [`proto_value_conversions::UniquePositionDebugString`]. The `static_assert`
 //!   that the enum has 64 data types is not a test, and it is not ported.
 //! - `components/sync/nigori/cryptographer_impl_unittest.cc`: 27 of 27 tests are
@@ -86,10 +82,26 @@
 //!   `CommandLine::ForCurrentProcess()` does not exist here. Its test uses a test
 //!   event with a timestamp, in place of `PollGetUpdatesRequestEvent`, whose
 //!   implementation is in no slice.
-//! - `WeakHandle` is single-threaded, see above. `WeakHandle::is_on_owner_thread`
-//!   compares the current thread with the thread that made the handle. The C++
-//!   compares with the current sequence of the owner's task runner. The two agree
-//!   here, because a handle and its queue cannot leave the thread that made them.
+//! - `WeakHandle` keeps its `Weak` reference in a thread-local table of the owner
+//!   thread, keyed by an id. The shared core holds only the id, the owner thread
+//!   and a `RemotePoster`, so a handle is `Send` and `Sync` for every `T`. `call`
+//!   takes a `Send` closure, since it may be posted from another thread. A posted
+//!   call holds the core, so it still runs after every handle is reset, as in
+//!   C++. `WeakHandle::is_on_owner_thread` compares the current thread with the
+//!   thread that made the handle. The C++ compares with the current sequence of
+//!   the owner's task runner. The two agree here, because the owner queue is
+//!   `!Send` and runs only on the thread that made it.
+//! - `persistent_key_value_store::PersistentKeyValueStore` takes its keys and
+//!   values as `&str`, and its results as `String`. The C++ store takes
+//!   `std::string`, which may hold any bytes, and its Android bridge passes
+//!   arbitrary Java byte arrays. Binary values cannot be represented here. Whether
+//!   they must be, and so whether the signatures must become `&[u8]`, is not
+//!   decided yet. No crate calls its `put` or `get` yet. Its `Result` also derives
+//!   `Clone`, which the C++ type does not have. It is kept because removing it
+//!   would change the public API.
+//! - `proto_value_conversions` does not port `AccountValuableMetadataSpecificsToValue`.
+//!   The C++ header declares it, but no `.cc` file defines it, so there is no code to
+//!   port.
 //! - `DataTypeStore` derives from `DataTypeStoreBase`, which is not ported. The
 //!   types of that header are stand-ins in [`data_type_store`].
 //! - `DataTypeSyncBridge` is a trait, with the types of the header that are not

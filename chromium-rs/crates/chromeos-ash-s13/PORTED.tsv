@@ -1,0 +1,163 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/cryptohome/userdataauth_util.h	24	(file)	MountError CryptohomeErrorCode Reply and the traits UserDataAuthReply, DiskUsageReply
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	(file)	impl From<CryptohomeErrorCode> for i64, and UserDataAuthErrorTypes
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	IsEmpty	is_empty
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	ReplyToMountError	reply_to_mount_error
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	ReplyToCryptohomeError	reply_to_cryptohome_error
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	AccountDiskUsageReplyToUsageSize	account_disk_usage_reply_to_usage_size
+chromeos/ash/components/cryptohome/userdataauth_util.cc	186	CryptohomeErrorToMountError	cryptohome_error_to_mount_error
+chromeos/ash/components/kcer/kcer.h	294	(file)	Error, Token, TokenInfo, KeyType, SigningScheme, PublicKey, Cert, PrivateKeyHandle, the callback aliases and trait Kcer
+chromeos/ash/components/kcer/kcer.h	294	PublicKey::GetToken	get_token
+chromeos/ash/components/kcer/kcer.h	294	PublicKey::GetPkcs11Id	get_pkcs11_id
+chromeos/ash/components/kcer/kcer.h	294	PublicKey::GetSpki	get_spki
+chromeos/ash/components/kcer/kcer.h	294	Cert::GetToken	get_token
+chromeos/ash/components/kcer/kcer.h	294	Cert::GetPkcs11Id	get_pkcs11_id
+chromeos/ash/components/kcer/kcer.h	294	Cert::GetNickname	get_nickname
+chromeos/ash/components/kcer/kcer.h	294	Cert::GetX509Cert	get_x509_cert
+chromeos/ash/components/kcer/kcer.h	294	PrivateKeyHandle::GetTokenInternal	get_token_internal
+chromeos/ash/components/kcer/kcer.h	294	PrivateKeyHandle::GetPkcs11IdInternal	get_pkcs11_id_internal
+chromeos/ash/components/kcer/kcer.h	294	PrivateKeyHandle::GetSpkiInternal	get_spki_internal
+chromeos/ash/components/kcer/kcer.h	294	PrivateKeyHandle::SetPkcs11IdInternal	set_pkcs11_id_internal
+chromeos/ash/components/kcer/kcer.h	294	Kcer::AddObserver	Kcer::add_observer
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GenerateRsaKey	Kcer::generate_rsa_key
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GenerateEcKey	Kcer::generate_ec_key
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ImportKey	Kcer::import_key
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ImportCertFromBytes	Kcer::import_cert_from_bytes
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ImportX509Cert	Kcer::import_x509_cert
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ImportPkcs12Cert	Kcer::import_pkcs12_cert
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ExportPkcs12Cert	Kcer::export_pkcs12_cert
+chromeos/ash/components/kcer/kcer.h	294	Kcer::RemoveKeyAndCerts	Kcer::remove_key_and_certs
+chromeos/ash/components/kcer/kcer.h	294	Kcer::RemoveCert	Kcer::remove_cert
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ListKeys	Kcer::list_keys
+chromeos/ash/components/kcer/kcer.h	294	Kcer::ListCerts	Kcer::list_certs
+chromeos/ash/components/kcer/kcer.h	294	Kcer::DoesPrivateKeyExist	Kcer::does_private_key_exist
+chromeos/ash/components/kcer/kcer.h	294	Kcer::Sign	Kcer::sign
+chromeos/ash/components/kcer/kcer.h	294	Kcer::SignRsaPkcs1Raw	Kcer::sign_rsa_pkcs1_raw
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetAvailableTokens	Kcer::get_available_tokens
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetTokenInfo	Kcer::get_token_info
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetKeyInfo	Kcer::get_key_info
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetKeyPermissions	Kcer::get_key_permissions
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetCertProvisioningProfileId	Kcer::get_cert_provisioning_profile_id
+chromeos/ash/components/kcer/kcer.h	294	Kcer::GetBrowserEnterpriseClientCertTag	Kcer::get_browser_enterprise_client_cert_tag
+chromeos/ash/components/kcer/kcer.h	294	Kcer::SetKeyNickname	Kcer::set_key_nickname
+chromeos/ash/components/kcer/kcer.h	294	Kcer::SetKeyPermissions	Kcer::set_key_permissions
+chromeos/ash/components/kcer/kcer.h	294	Kcer::SetCertProvisioningProfileId	Kcer::set_cert_provisioning_profile_id
+chromeos/ash/components/kcer/kcer.h	294	Kcer::SetBrowserEnterpriseClientCertTag	Kcer::set_browser_enterprise_client_cert_tag
+chromeos/ash/components/kcer/kcer.cc	59	(file)	constructors of PublicKey, Cert and PrivateKeyHandle
+chromeos/ash/components/kcer/kcer.cc	59	PublicKey::PublicKey	PublicKey::new
+chromeos/ash/components/kcer/kcer.cc	59	Cert::Cert	Cert::new
+chromeos/ash/components/kcer/kcer.cc	59	PrivateKeyHandle::PrivateKeyHandle	from_public_key
+chromeos/ash/components/kcer/kcer.cc	59	PrivateKeyHandle::PrivateKeyHandle	from_cert
+chromeos/ash/components/kcer/kcer.cc	59	PrivateKeyHandle::PrivateKeyHandle	from_spki
+chromeos/ash/components/kcer/kcer.cc	59	PrivateKeyHandle::PrivateKeyHandle	new_with_token
+chromeos/ash/components/kcer/kcer.cc	59	PrivateKeyHandle::PrivateKeyHandle	with_token
+chromeos/ash/components/kcer/cert_cache.h	36	(file)	CertCache
+chromeos/ash/components/kcer/cert_cache.cc	53	(file)	CertCache, with the byte ordering of its keys
+chromeos/ash/components/kcer/cert_cache.cc	53	CmpAdapter::CmpAdapter	cert_der
+chromeos/ash/components/kcer/cert_cache.cc	53	CmpAdapter::CmpAdapter	cert_der
+chromeos/ash/components/kcer/cert_cache.cc	53	CmpAdapter::operator<	builtin ordering of Vec<u8> keys in BTreeMap
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::CertCache	CertCache::new
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::FindCert	CertCache::find_cert
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::GetAllCerts	CertCache::get_all_certs
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::CertComparator::operator()	builtin ordering of Vec<u8> keys in BTreeMap
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::CertComparator::operator()	builtin ordering of Vec<u8> keys in BTreeMap
+chromeos/ash/components/kcer/cert_cache.cc	53	CertCache::CertComparator::operator()	builtin ordering of Vec<u8> keys in BTreeMap
+chromeos/ash/components/kcer/helpers/key_helper.h	25	(file)	EcKey and PKey traits, EVP_PKEY_RSA and EVP_PKEY_EC
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	(file)	functions of key_helper, with EcKey and PKey traits
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	Sha1ForPkcs11Id	sha1_for_pkcs11_id
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	MakeIdFromPubKeyNss	missing NSS PK11_MakeIDFromPubKey is not in this tree; the PKCS#12 reader takes it as Pkcs12Library::make_id_from_pub_key_nss
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	SECItemToBytes	secitem_to_bytes
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	MakePkcs11IdForEcKey	make_pkcs11_id_for_ec_key
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	GetEcPublicKeyBytes	get_ec_public_key_bytes
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	DerEncodeAsn1OctetString	der_encode_asn1_octet_string
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	GetEcPrivateKeyBytes	get_ec_private_key_bytes
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	GetEcParamsDer	get_ec_params_der
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	IsKeyEcType	is_key_ec_type
+chromeos/ash/components/kcer/helpers/key_helper.cc	117	IsKeyRsaType	is_key_rsa_type
+chromeos/ash/components/kcer/helpers/pkcs12_reader.h	134	(file)	Pkcs12ReaderStatusCode, CertData, KeyData, Pkcs12Library, Pkcs12Reader
+chromeos/ash/components/kcer/helpers/pkcs12_reader.h	134	X509Deleter::operator()	builtin drop of the certificate by ownership
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	(file)	Pkcs12Reader and Pkcs12Library
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	CertData::CertData	builtin struct literal of CertData
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::BignumToBytes	bignum_to_bytes
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::Pkcs12Reader	Pkcs12Reader::new
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetPkcs12KeyAndCerts	Pkcs12Reader::get_pkcs12_key_and_certs
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetDerEncodedCert	Pkcs12Reader::get_der_encoded_cert
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetIssuerNameDer	Pkcs12Reader::get_issuer_name_der
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::FindRawCertsWithSubject	Pkcs12Reader::find_raw_certs_with_subject
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetSubjectNameDer	Pkcs12Reader::get_subject_name_der
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetSerialNumberDer	Pkcs12Reader::get_serial_number_der
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetLabel	Pkcs12Reader::get_label
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::IsCertWithNicknameInSlots	Pkcs12Reader::is_cert_with_nickname_in_slots
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::DoesKeyForCertExist	Pkcs12Reader::does_key_for_cert_exist
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::EnrichKeyData	Pkcs12Reader::enrich_key_data
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::CheckRelation	Pkcs12Reader::check_relation
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::GetCertFromDerData	Pkcs12Reader::get_cert_from_der_data
+chromeos/ash/components/kcer/helpers/pkcs12_reader.cc	328	Pkcs12Reader::IsCertInSlot	Pkcs12Reader::is_cert_in_slot
+chromeos/ash/components/kcer/helpers/pkcs12_validator.h	27	(file)	functions of pkcs12_validator
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	(file)	functions of pkcs12_validator
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	AddUniqueIndex	add_unique_index
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	MakeNicknameUnique	make_nickname_unique
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	GetFirstCertNicknameWithSubject	get_first_cert_nickname_with_subject
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	MakePkcs12CertImportErrorMessage	make_pkcs12_cert_import_error_message
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	ConvertPkcs12ParsingError	convert_pkcs12_parsing_error
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	GetNickname	get_nickname
+chromeos/ash/components/kcer/helpers/pkcs12_validator.cc	223	ValidateAndPrepareCertData	validate_and_prepare_cert_data
+chromeos/ash/components/kcer/kcer_token.h	91	(file)	trait KcerToken
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetWeakPtr	KcerToken::get_weak_ptr
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::InitializeWithoutNss	KcerToken::initialize_without_nss
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::InitializeForNss	KcerToken::initialize_for_nss
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GenerateRsaKey	KcerToken::generate_rsa_key
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GenerateEcKey	KcerToken::generate_ec_key
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ImportKey	KcerToken::import_key
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ImportCertFromBytes	KcerToken::import_cert_from_bytes
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ImportPkcs12Cert	KcerToken::import_pkcs12_cert
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ExportPkcs12Cert	KcerToken::export_pkcs12_cert
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::RemoveKeyAndCerts	KcerToken::remove_key_and_certs
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::RemoveCert	KcerToken::remove_cert
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ListKeys	KcerToken::list_keys
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::ListCerts	KcerToken::list_certs
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::DoesPrivateKeyExist	KcerToken::does_private_key_exist
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::Sign	KcerToken::sign
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::SignRsaPkcs1Raw	KcerToken::sign_rsa_pkcs1_raw
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetTokenInfo	KcerToken::get_token_info
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetKeyInfo	KcerToken::get_key_info
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetKeyPermissions	KcerToken::get_key_permissions
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetCertProvisioningProfileId	KcerToken::get_cert_provisioning_profile_id
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::GetBrowserEnterpriseClientCertTag	KcerToken::get_browser_enterprise_client_cert_tag
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::SetKeyNickname	KcerToken::set_key_nickname
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::SetKeyPermissions	KcerToken::set_key_permissions
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::SetCertProvisioningProfileId	KcerToken::set_cert_provisioning_profile_id
+chromeos/ash/components/kcer/kcer_token.h	91	KcerToken::SetBrowserEnterpriseClientCertTag	KcerToken::set_browser_enterprise_client_cert_tag
+chromeos/ash/components/kcer/kcer_token.cc	16	(file)	trait KcerToken; the factories are missing
+chromeos/ash/components/kcer/kcer_token.cc	16	KcerToken::CreateWithoutNss	missing KcerTokenImpl is not in this tree
+chromeos/ash/components/kcer/kcer_token.cc	16	KcerToken::CreateForNss	missing KcerTokenImplNss is not in this tree
+chromeos/ash/components/kcer/kcer_utils.h	12	(file)	functions of kcer_utils
+chromeos/ash/components/kcer/kcer_utils.cc	63	(file)	functions of kcer_utils
+chromeos/ash/components/kcer/kcer_utils.cc	63	GetSupportedSigningSchemes	get_supported_signing_schemes
+chromeos/ash/components/kcer/kcer_utils.cc	63	ReencodeEcSignatureAsAsn1	reencode_ec_signature_as_asn1
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	(file)	traits AuthFactorEngine and FactorEngineObserver, enum UsageAllowed
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnFactorPresenceChecked	FactorEngineObserver::on_factor_presence_checked
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnFactorAttempt	FactorEngineObserver::on_factor_attempt
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnFactorAttemptResult	FactorEngineObserver::on_factor_attempt_result
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnPolicyChanged	FactorEngineObserver::on_policy_changed
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnLockoutChanged	FactorEngineObserver::on_lockout_changed
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnFactorSpecificRestrictionsChanged	FactorEngineObserver::on_factor_specific_restrictions_changed
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnCriticalError	FactorEngineObserver::on_critical_error
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::FactorEngineObserver::OnFactorCustomSignal	FactorEngineObserver::on_factor_custom_signal
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::GetFactor	AuthFactorEngine::get_factor
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::InitializeCommon	AuthFactorEngine::initialize_common
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::ShutdownCommon	AuthFactorEngine::shutdown_common
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::StartAuthFlow	AuthFactorEngine::start_auth_flow
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::UpdateObserver	AuthFactorEngine::update_observer
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::CleanUp	AuthFactorEngine::clean_up
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::StopAuthFlow	AuthFactorEngine::stop_auth_flow
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::StoreAuthenticationContext	AuthFactorEngine::store_authentication_context
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::SetUsageAllowed	AuthFactorEngine::set_usage_allowed
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::IsDisabledByPolicy	AuthFactorEngine::is_disabled_by_policy
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::IsLockedOut	AuthFactorEngine::is_locked_out
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::IsFactorSpecificRestricted	AuthFactorEngine::is_factor_specific_restricted
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::InitializationTimedOut	AuthFactorEngine::initialization_timed_out
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::ShutdownTimedOut	AuthFactorEngine::shutdown_timed_out
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::StartFlowTimedOut	AuthFactorEngine::start_flow_timed_out
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::StopFlowTimedOut	AuthFactorEngine::stop_flow_timed_out
+chromeos/ash/components/osauth/public/auth_factor_engine.h	53	AuthFactorEngine::OnSuccessfulAuthentiation	AuthFactorEngine::on_successful_authentiation

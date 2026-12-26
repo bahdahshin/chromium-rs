@@ -20,6 +20,7 @@ use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
+use chromium_base::token::{SystemRandom, UnguessableToken};
 use chromium_mojom::bindings::DataPipeConsumer;
 use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
 use net_base_s2::net_error_list::{Error, ERR_FAILED, ERR_FILE_NOT_FOUND, ERR_IO_PENDING, OK};
@@ -69,6 +70,10 @@ pub(crate) struct BodyHandler {
 /// it arrives. A partly downloaded file is deleted if the download fails.
 pub(crate) struct FileWriter {
     path: RefCell<PathBuf>,
+    /// `SaveToFileBodyHandler::path_`: the path that the consumer gets. It is
+    /// set only when the file is done (`OnDone`), so a download that failed
+    /// before its file was made gives an empty path.
+    done_path: RefCell<PathBuf>,
     create_temp_file: bool,
     max_body_size: i64,
     file: RefCell<Option<File>>,
@@ -143,6 +148,7 @@ impl BodyHandler {
     ) -> Rc<Self> {
         let writer = FileWriter {
             path: RefCell::new(file_path.clone().unwrap_or_default()),
+            done_path: RefCell::new(PathBuf::new()),
             create_temp_file: file_path.is_none(),
             max_body_size,
             file: RefCell::new(None),
@@ -292,7 +298,7 @@ impl BodyHandler {
     /// storing the path.
     fn report_file_done(&self, error: Error, total_bytes: i64, path: PathBuf) {
         if let BodyKind::SaveToFile(writer) = &self.kind {
-            *writer.path.borrow_mut() = path;
+            *writer.done_path.borrow_mut() = path;
         }
         if let Some(inner) = self.loader.upgrade() {
             Handle(inner).on_body_handler_done(error, total_bytes);
@@ -392,6 +398,15 @@ impl BodyReaderDelegate for BodyHandler {
     }
 }
 
+impl Drop for FileWriter {
+    /// `~SaveToFileBodyHandler`: a file that is still owned, because the
+    /// download did not finish, is deleted with the loader. A finished file is
+    /// handed to the consumer, and `owns_file` is then false.
+    fn drop(&mut self) {
+        self.delete_file(None);
+    }
+}
+
 impl FileWriter {
     /// `StartWritingOnFileSequence`, up to the point where the body is read: the
     /// file is created, either as a temporary file or at `path`.
@@ -461,31 +476,98 @@ impl FileWriter {
             }
             return;
         }
+        // The finished file goes to the consumer, so it is not deleted later.
         *self.file.borrow_mut() = None;
-        let path = self.path.borrow().clone();
+        self.owns_file.set(false);
+        let path = self.done_path.borrow().clone();
         if let Some(callback) = self.on_done.borrow_mut().take() {
             callback(path);
         }
     }
 }
 
-/// `base::CreateAndOpenTemporaryFileInDir` in the temp directory. The name is
-/// unique for this process.
+/// `base::CreateAndOpenTemporaryFileInDir` in the temp directory, as the POSIX
+/// version does it with `mkstemp`: the name has a random part, which an
+/// attacker cannot guess, and the file is readable and writable by its owner
+/// only (mode 0600). `create_new` refuses to open an existing path, so a file or
+/// symbolic link that is already there is never written.
 fn create_temporary_file() -> Result<(File, PathBuf), Error> {
     let dir = std::env::temp_dir();
-    for attempt in 0..1000u32 {
-        let candidate = dir.join(format!(
-            "simple_url_loader_{}_{}.tmp",
-            std::process::id(),
-            attempt
-        ));
-        if let Ok(file) = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&candidate)
+    for _ in 0..100 {
+        let token = UnguessableToken::create(&SystemRandom);
+        let candidate = dir.join(format!(".simple_url_loader.{token}.tmp"));
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
         {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        if let Ok(file) = options.open(&candidate) {
             return Ok((file, candidate));
         }
     }
     Err(ERR_FAILED)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn writer_at(path: PathBuf) -> FileWriter {
+        FileWriter {
+            path: RefCell::new(path),
+            done_path: RefCell::new(PathBuf::new()),
+            create_temp_file: false,
+            max_body_size: i64::MAX,
+            file: RefCell::new(None),
+            owns_file: Cell::new(false),
+            on_done: RefCell::new(None),
+        }
+    }
+
+    #[test]
+    fn unfinished_download_file_is_deleted_with_the_writer() {
+        let token = UnguessableToken::create(&SystemRandom);
+        let path = std::env::temp_dir().join(format!(".simple_url_loader_test.{token}.tmp"));
+        let writer = writer_at(path.clone());
+        assert_eq!(writer.start_writing(), Ok(()));
+        assert_eq!(writer.write(b"partial"), OK);
+        assert!(path.exists());
+        drop(writer);
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn finished_download_file_is_kept_by_the_writer() {
+        let token = UnguessableToken::create(&SystemRandom);
+        let path = std::env::temp_dir().join(format!(".simple_url_loader_test.{token}.tmp"));
+        let writer = writer_at(path.clone());
+        assert_eq!(writer.start_writing(), Ok(()));
+        assert_eq!(writer.write(b"whole"), OK);
+        // The consumer gets the file: this is what the completion does.
+        writer.close_file();
+        writer.owns_file.set(false);
+        drop(writer);
+        assert_eq!(std::fs::read(&path).ok().as_deref(), Some(&b"whole"[..]));
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn temporary_files_have_random_names_and_are_private() {
+        let (first, first_path) = create_temporary_file().expect("first temp file");
+        let (second, second_path) = create_temporary_file().expect("second temp file");
+        assert_ne!(first_path, second_path);
+        assert!(first_path.starts_with(std::env::temp_dir()));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = first.metadata().expect("metadata").permissions().mode();
+            assert_eq!(mode & 0o777, 0o600);
+        }
+        drop(first);
+        drop(second);
+        let _ = std::fs::remove_file(&first_path);
+        let _ = std::fs::remove_file(&second_path);
+    }
 }

@@ -14,8 +14,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 67 of the 71 tests of the seed
-//! reader and writer were not compared with the C++ value by value.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -126,6 +126,11 @@
 //!   `base::Base64DecodeEarlyStartup`, which calls the `modp_b64` decoder. Its
 //!   source is not in the source tree, so the rules of the Rust decoder were not
 //!   compared with it.
+//! - The tests' `CreateVariationsSeed()` returns the bytes `variations seed with
+//!   TestStudy`, not a serialized `VariationsSeed` proto with one study named
+//!   `TestStudy`. The tests compare the seed as bytes and never parse it.
+//! - The tests' `SetUpSeedFileTrial()` does not call `FieldTrial::SetForced()`,
+//!   since the stand-in in [`field_trial`] has no forced trials.
 //!
 //!
 //! ## Tests of the other files

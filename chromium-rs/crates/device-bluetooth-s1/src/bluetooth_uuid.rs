@@ -247,7 +247,8 @@ impl fmt::Display for BluetoothUuid {
 pub struct BluetoothUuidHash;
 
 impl BluetoothUuidHash {
-    /// Hashes the canonical value, as `std::hash<std::string>` does in C++.
+    /// Hashes the canonical value. The hash values differ from C++'s
+    /// `std::hash<std::string>`, which is not observable from this crate's API.
     pub fn hash_uuid(&self, uuid: &BluetoothUuid) -> u64 {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
         uuid.canonical_value.hash(&mut hasher);

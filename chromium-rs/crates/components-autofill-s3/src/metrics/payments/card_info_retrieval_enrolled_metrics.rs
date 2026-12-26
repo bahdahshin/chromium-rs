@@ -121,4 +121,187 @@ mod tests {
             CardInfoRetrievalEnrolledUnmaskResult::Unknown
         );
     }
+
+    use crate::metrics::form_events::logger_emulation::{
+        assert_buckets_are, assert_buckets_include, Card, Emulator, RecordType,
+    };
+
+    /// The histogram of the events of this file, as the C++ test names it.
+    const HISTOGRAM: &str = "Autofill.FormEvents.CreditCard.CardInfoRetrievalEnrolled";
+
+    /// The card of `CardInfoRetrievalEnrolledMetricsTest::SetUp`: a masked
+    /// server card with a CVC, enrolled in card info retrieval.
+    fn enrolled_card() -> Card {
+        Card {
+            record_type: RecordType::MaskedServer,
+            has_cvc: true,
+            card_info_retrieval_enrolled: true,
+        }
+    }
+
+    /// `CardInfoRetrievalEnrolledMetricsTest.LogShownMetrics`.
+    #[test]
+    fn log_shown_metrics() {
+        let histograms = Histograms::default();
+        let card = enrolled_card();
+        let mut logger = Emulator::new(&histograms, "CreditCard");
+
+        // Simulate activating the autofill popup for the CVC field.
+        logger.on_ask_for_values(card.has_cvc, card.card_info_retrieval_enrolled);
+        logger.on_did_show_suggestions();
+        assert_buckets_are(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionShown as i64,
+                    1,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionShownOnce as i64,
+                    1,
+                ),
+            ],
+            "first show",
+        );
+
+        // Simulate activating the autofill popup for the CVC field again.
+        logger.on_ask_for_values(card.has_cvc, card.card_info_retrieval_enrolled);
+        logger.on_did_show_suggestions();
+        assert_buckets_are(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionShown as i64,
+                    2,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionShownOnce as i64,
+                    1,
+                ),
+            ],
+            "second show",
+        );
+    }
+
+    /// `CardInfoRetrievalEnrolledMetricsTest.LogSelectedMetrics`.
+    #[test]
+    fn log_selected_metrics() {
+        let histograms = Histograms::default();
+        let card = enrolled_card();
+        let mut logger = Emulator::new(&histograms, "CreditCard");
+
+        // Simulate selecting the CVC suggestion. The card is not fetched, so
+        // it is not filled.
+        logger.on_ask_for_values(card.has_cvc, card.card_info_retrieval_enrolled);
+        logger.on_fill_or_preview(card, /*fetch_completes=*/ false);
+        assert_buckets_are(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelected as i64,
+                    1,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelectedOnce as i64,
+                    1,
+                ),
+            ],
+            "first selection",
+        );
+
+        // Simulate selecting the suggestion again.
+        logger.on_fill_or_preview(card, /*fetch_completes=*/ false);
+        assert_buckets_are(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelected as i64,
+                    2,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionSelectedOnce as i64,
+                    1,
+                ),
+            ],
+            "second selection",
+        );
+    }
+
+    /// `CardInfoRetrievalEnrolledMetricsTest.LogFilledMetrics`.
+    #[test]
+    fn log_filled_metrics() {
+        let histograms = Histograms::default();
+        let card = enrolled_card();
+        let mut logger = Emulator::new(&histograms, "CreditCard");
+
+        // Simulate filling the CVC suggestion. The card is fetched, and the
+        // fetch completes.
+        logger.on_ask_for_values(card.has_cvc, card.card_info_retrieval_enrolled);
+        logger.on_fill_or_preview(card, /*fetch_completes=*/ true);
+        assert_buckets_include(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilled as i64,
+                    1,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilledOnce as i64,
+                    1,
+                ),
+            ],
+            "first fill",
+        );
+
+        // Fill the suggestion again.
+        logger.on_fill_or_preview(card, /*fetch_completes=*/ true);
+        assert_buckets_include(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilled as i64,
+                    2,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionFilledOnce as i64,
+                    1,
+                ),
+            ],
+            "second fill",
+        );
+    }
+
+    /// `CardInfoRetrievalEnrolledMetricsTest.LogSubmitMetrics`.
+    #[test]
+    fn log_submit_metrics() {
+        let histograms = Histograms::default();
+        let card = enrolled_card();
+        let mut logger = Emulator::new(&histograms, "CreditCard");
+
+        // Simulate filling and then submitting the card.
+        logger.on_ask_for_values(card.has_cvc, card.card_info_retrieval_enrolled);
+        logger.on_fill_or_preview(card, /*fetch_completes=*/ true);
+        logger.on_submit_form();
+        assert_buckets_include(
+            &histograms,
+            HISTOGRAM,
+            &[
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionWillSubmitOnce as i64,
+                    1,
+                ),
+                (
+                    CardInfoRetrievalEnrolledLoggingEvent::SuggestionSubmittedOnce as i64,
+                    1,
+                ),
+            ],
+            "submit",
+        );
+    }
 }

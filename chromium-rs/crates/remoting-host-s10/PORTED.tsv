@@ -1,0 +1,26 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/dbus_interfaces/org_freedesktop_login1_Manager.h	1081	(file)	org_freedesktop_login1_manager (123 structs as unit structs with constants)
+remoting/host/linux/dbus_interfaces/org_freedesktop_login1_Session.h	373	(file)	org_freedesktop_login1_session (48 structs as unit structs with constants)
+remoting/host/linux/dbus_interfaces/org_freedesktop_portal_Request.h	21	(file)	org_freedesktop_portal_request (Close, Response)
+remoting/host/linux/scoped_portal_request.h	32	(file)	ScopedPortalRequest (struct and its state)
+remoting/host/linux/scoped_portal_request.h	32	ScopedPortalRequest::token	ScopedPortalRequest::token
+remoting/host/linux/scoped_portal_request.cc	78	(file)	ResponseCallback, Close (MethodSpec impl), on_response
+remoting/host/linux/scoped_portal_request.cc	78	ScopedPortalRequest::ScopedPortalRequest	ScopedPortalRequest::new
+remoting/host/linux/scoped_portal_request.cc	78	ScopedPortalRequest::~ScopedPortalRequest	builtin Drop for ScopedPortalRequest
+remoting/host/linux/scoped_portal_request.cc	78	ScopedPortalRequest::Close	ScopedPortalRequest::close
+remoting/host/linux/scoped_portal_request.cc	78	ScopedPortalRequest::OnResponse	on_response
+remoting/host/pin_hash.h	14	(file)	(no constants or types; the functions are below)
+remoting/host/pin_hash.cc	44	(file)	get_shared_secret_hash (private helper for the HMAC on bytes)
+remoting/host/pin_hash.cc	44	ParsePinHashFromConfig	parse_pin_hash_from_config
+remoting/host/pin_hash.cc	44	MakeHostPinHash	make_host_pin_hash
+remoting/host/pin_hash.cc	44	VerifyHostPinHash	verify_host_pin_hash
+remoting/host/terminal_session.h	30	(file)	StartCallback, OutputCallback, ExitCallback, ProcessInfoCallback, TerminalSession, TerminalSessionPlatform
+remoting/host/terminal_session.h	30	TerminalSession::Start	TerminalSession::start
+remoting/host/terminal_session.h	30	TerminalSession::Write	TerminalSession::write
+remoting/host/terminal_session.h	30	TerminalSession::Resize	TerminalSession::resize
+remoting/host/terminal_session.h	30	TerminalSession::Terminate	TerminalSession::terminate
+remoting/host/terminal_session.h	30	TerminalSession::Detach	TerminalSession::detach
+remoting/host/terminal_session.h	30	TerminalSession::~TerminalSession	builtin Drop for the trait object
+remoting/host/terminal_session.h	30	TerminalSession::IsSupported	TerminalSessionPlatform::is_supported
+remoting/host/terminal_session.h	30	TerminalSession::Create	TerminalSessionPlatform::create
+remoting/host/terminal_session.h	30	TerminalSession::GetPersistentTerminalIds	TerminalSessionPlatform::get_persistent_terminal_ids

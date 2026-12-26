@@ -131,7 +131,10 @@ mod tests {
             histograms.samples("Autofill.OmniboxAutofill.ShowChipDecisionPart2"),
             vec![1]
         );
-        assert_eq!(histograms.samples("Autofill.OmniboxAutofill.Events"), vec![8]);
+        assert_eq!(
+            histograms.samples("Autofill.OmniboxAutofill.Events"),
+            vec![8]
+        );
     }
 
     #[test]

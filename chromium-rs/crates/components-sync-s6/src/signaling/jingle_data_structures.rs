@@ -31,6 +31,9 @@ use remoting_signaling_4::signaling_address::SignalingAddress;
 pub trait ContentDescription {
     /// `ContentDescription::Clone()`: a new, independent copy.
     fn clone_description(&self) -> Box<dyn ContentDescription>;
+    /// `ContentDescription::authentication()`: the authentication of the
+    /// `<description>` element.
+    fn authentication(&self) -> &JingleAuthentication;
 }
 
 /// The functions of `jingle_message_xml_converter.h` and
@@ -492,6 +495,10 @@ mod tests {
     impl ContentDescription for TestDescription {
         fn clone_description(&self) -> Box<dyn ContentDescription> {
             Box::new(TestDescription(self.0.clone()))
+        }
+
+        fn authentication(&self) -> &JingleAuthentication {
+            &self.0
         }
     }
 
