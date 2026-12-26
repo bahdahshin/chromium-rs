@@ -1,0 +1,29 @@
+[package]
+name = "components-autofill-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/form_parsing"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-signin-s5 = { path = "../components-signin-s5" }
+net-base-s4 = { path = "../net-base-s4" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+sql-s2 = { path = "../sql-s2" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+url-s1 = { path = "../url-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }

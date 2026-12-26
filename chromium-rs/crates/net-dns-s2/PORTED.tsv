@@ -1,0 +1,94 @@
+# C++ file	lines	function	in Rust
+net/dns/public/dns_over_https_server_config.h	41	(file)	DnsOverHttpsServerConfig Endpoints
+net/dns/public/dns_over_https_server_config.cc	182	(file)	JSON_KEY_TEMPLATE JSON_KEY_ENDPOINTS JSON_KEY_IPS constants
+net/dns/public/dns_over_https_server_config.cc	182	GetHttpsHost	get_https_host
+net/dns/public/dns_over_https_server_config.cc	182	IsValidDohTemplate	is_valid_doh_template
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::DnsOverHttpsServerConfig	DnsOverHttpsServerConfig::new
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::FromString	DnsOverHttpsServerConfig::from_string
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::operator==	builtin PartialEq
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::operator<	builtin PartialOrd
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::server_template	DnsOverHttpsServerConfig::server_template
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::server_template_piece	DnsOverHttpsServerConfig::server_template_piece
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::use_post	DnsOverHttpsServerConfig::use_post
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::endpoints	DnsOverHttpsServerConfig::endpoints
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::IsSimple	DnsOverHttpsServerConfig::is_simple
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::ToValue	DnsOverHttpsServerConfig::to_value
+net/dns/public/dns_over_https_server_config.cc	182	DnsOverHttpsServerConfig::FromValue	DnsOverHttpsServerConfig::from_value
+net/dns/dns_util.h	38	(file)	get_url_from_template_without_parameters get_time_delta_for_connection_type_from_field_trial_or_default create_name_pointer declarations
+net/dns/dns_util.cc	170	(file)	none
+net/dns/dns_util.cc	170	GetDohProviderEntriesFromNameservers	get_doh_provider_entries_from_nameservers
+net/dns/dns_util.cc	170	GetURLFromTemplateWithoutParameters	get_url_from_template_without_parameters
+net/dns/dns_util.cc	170	GetTimeDeltaForConnectionTypeFromFieldTrial	get_time_delta_for_connection_type_from_field_trial
+net/dns/dns_util.cc	170	GetTimeDeltaForConnectionTypeFromFieldTrialOrDefault	get_time_delta_for_connection_type_from_field_trial_or_default
+net/dns/dns_util.cc	170	CreateNamePointer	create_name_pointer
+net/dns/dns_util.cc	170	DnsQueryTypeToQtype	dns_query_type_to_qtype
+net/dns/dns_util.cc	170	AddressFamilyToDnsQueryType	address_family_to_dns_query_type
+net/dns/dns_util.cc	170	GetDohUpgradeServersFromDotHostname	get_doh_upgrade_servers_from_dot_hostname
+net/dns/dns_util.cc	170	GetDohUpgradeServersFromNameservers	get_doh_upgrade_servers_from_nameservers
+net/dns/dns_util.cc	170	GetDohProviderIdForHistogramFromServerConfig	get_doh_provider_id_for_histogram_from_server_config
+net/dns/dns_util.cc	170	GetDohProviderIdForHistogramFromNameserver	get_doh_provider_id_for_histogram_from_nameserver
+net/dns/dns_util.cc	170	SecureDnsModeToString	secure_dns_mode_to_string
+net/dns/dns_hosts.h	46	(file)	DnsHostsKey DnsHosts ParseHostsCommaMode DnsHostsParser DnsHostsFileParser
+net/dns/dns_hosts.h	46	DnsHostsKeyHash::operator()	builtin Hash (std tuple hash in HashMap)
+net/dns/dns_hosts.h	46	DnsHostsParser::ParseHosts	DnsHostsParser::parse_hosts
+net/dns/dns_hosts.cc	161	(file)	HostsParser (private struct) MAX_HOSTS_SIZE
+net/dns/dns_hosts.cc	161	HostsParser::HostsParser	HostsParser::new
+net/dns/dns_hosts.cc	161	HostsParser::Advance	HostsParser::advance
+net/dns/dns_hosts.cc	161	HostsParser::SkipRestOfLine	HostsParser::skip_rest_of_line
+net/dns/dns_hosts.cc	161	HostsParser::token_is_ip	field token_is_ip
+net/dns/dns_hosts.cc	161	HostsParser::token	field token
+net/dns/dns_hosts.cc	161	HostsParser::SkipToken	HostsParser::skip_token
+net/dns/dns_hosts.cc	161	HostsParser::SkipWhitespace	HostsParser::skip_whitespace
+net/dns/dns_hosts.cc	161	ParseHostsWithCommaMode	parse_hosts_with_comma_mode
+net/dns/dns_hosts.cc	161	ParseHostsWithCommaModeForTesting	parse_hosts_with_comma_mode_for_testing
+net/dns/dns_hosts.cc	161	ParseHosts	parse_hosts
+net/dns/dns_hosts.cc	161	DnsHostsFileParser::DnsHostsFileParser	DnsHostsFileParser::new
+net/dns/dns_hosts.cc	161	DnsHostsFileParser::ParseHosts	DnsHostsFileParser::parse_hosts
+net/dns/public/dns_over_https_config.h	37	(file)	DnsOverHttpsConfig
+net/dns/public/dns_over_https_config.h	37	DnsOverHttpsConfig::servers	DnsOverHttpsConfig::servers
+net/dns/public/dns_over_https_config.cc	132	(file)	JSON_KEY_SERVERS WHITESPACE_ASCII constants
+net/dns/public/dns_over_https_config.cc	132	SplitGroup	split_group
+net/dns/public/dns_over_https_config.cc	132	ParseTemplates	parse_templates
+net/dns/public/dns_over_https_config.cc	132	FromValue	from_value
+net/dns/public/dns_over_https_config.cc	132	FromJson	from_json
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::DnsOverHttpsConfig	DnsOverHttpsConfig::new
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::FromTemplates	DnsOverHttpsConfig::from_templates
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::FromTemplatesForTesting	DnsOverHttpsConfig::from_templates_for_testing
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::FromString	DnsOverHttpsConfig::from_string
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::FromStringLax	DnsOverHttpsConfig::from_string_lax
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::ToString	DnsOverHttpsConfig::to_string_form
+net/dns/public/dns_over_https_config.cc	132	DnsOverHttpsConfig::ToValue	DnsOverHttpsConfig::to_value
+net/dns/dns_config.h	49	(file)	DnsConfig DNS_DEFAULT_FALLBACK_PERIOD
+net/dns/dns_config.cc	89	(file)	none
+net/dns/dns_config.cc	89	DnsConfig::DnsConfig	DnsConfig::default
+net/dns/dns_config.cc	89	DnsConfig::DnsConfig	DnsConfig::new
+net/dns/dns_config.cc	89	DnsConfig::Equals	DnsConfig::equals
+net/dns/dns_config.cc	89	DnsConfig::operator==	builtin PartialEq
+net/dns/dns_config.cc	89	DnsConfig::EqualsIgnoreHosts	DnsConfig::equals_ignore_hosts
+net/dns/dns_config.cc	89	DnsConfig::CopyIgnoreHosts	DnsConfig::copy_ignore_hosts
+net/dns/dns_config.cc	89	DnsConfig::ToDict	DnsConfig::to_dict
+net/disk_cache/sql/eviction_candidate_aggregator.h	66	(file)	EvictionCandidateAggregator EvictionCandidate EvictionTarget EvictionTargetQueue EvictionCandidateSelectedCallback ShardId ShardTaskRunner
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	(file)	none
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::EvictionCandidate::EvictionCandidate	builtin struct literal EvictionCandidate
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::EvictionCandidateAggregator	EvictionCandidateAggregator::new
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::OnCandidate	EvictionCandidateAggregator::on_candidate
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::AddCandidates	EvictionCandidateAggregator::add_candidates
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::AggregateCandidatesAndRunCallbacks	EvictionCandidateAggregator::aggregate_candidates_and_run_callbacks
+net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::GetSizeOfShards	EvictionCandidateAggregator::get_size_of_shards
+net/filter/filter_source_stream.h	71	(file)	missing FilterSourceStream class and State enum not ported: Read writes into a shared IOBuffer, which net-base-s4 fills only once; brotli, gzip and zstd streams not ported
+net/filter/filter_source_stream.h	71	FilterSourceStream::FilterData	missing FilterSourceStream not ported (see the (file) row of filter_source_stream.h)
+net/filter/filter_source_stream.h	71	FilterSourceStream::GetTypeAsString	missing FilterSourceStream not ported (see the (file) row of filter_source_stream.h)
+net/filter/filter_source_stream.cc	234	(file)	missing kBufferSize and FilterSourceStream not ported; parse_encoding_type and get_content_encoding_types are ported
+net/filter/filter_source_stream.cc	234	FilterSourceStream::FilterSourceStream	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
+net/filter/filter_source_stream.cc	234	FilterSourceStream::Read	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
+net/filter/filter_source_stream.cc	234	FilterSourceStream::Description	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
+net/filter/filter_source_stream.cc	234	FilterSourceStream::MayHaveMoreBytes	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
+net/filter/filter_source_stream.cc	234	FilterSourceStream::ParseEncodingType	parse_encoding_type
+net/filter/filter_source_stream.cc	234	FilterSourceStream::GetContentEncodingTypes	get_content_encoding_types
+net/filter/filter_source_stream.cc	234	FilterSourceStream::CreateDecodingSourceStream	missing needs FilterSourceStream and the brotli, gzip and zstd source streams, which are not ported
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoLoop	missing FilterSourceStream not ported: DoLoop state machine over the shared IOBuffer
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadData	missing FilterSourceStream not ported: DoReadData state
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadDataComplete	missing FilterSourceStream not ported: DoReadDataComplete state
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoFilterData	missing FilterSourceStream not ported: DoFilterData writes into a shared IOBuffer
+net/filter/filter_source_stream.cc	234	FilterSourceStream::OnIOComplete	missing FilterSourceStream not ported: OnIOComplete callback
+net/filter/filter_source_stream.cc	234	FilterSourceStream::NeedMoreData	missing FilterSourceStream not ported: NeedMoreData hook

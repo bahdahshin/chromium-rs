@@ -20,6 +20,10 @@
 //! - `components/sync/protocol/attachment_metadata.h` and `.cc`:
 //!   [`attachment_metadata`].
 //! - `components/sync/protocol/entity_data.h` and `.cc`: [`entity_data`].
+//! - `components/sync/protocol/proto_value_conversions.h` and `.cc`:
+//!   [`proto_value_conversions`].
+//! - `components/sync/protocol/proto_memory_estimations.h` and `.cc`:
+//!   [`proto_memory_estimations`].
 //! - `components/sync/service/type_status_map_for_debugging.h`:
 //!   [`type_status_map_for_debugging`].
 //! - `components/feed/core/v2/public/persistent_key_value_store.h` and `.cc`:
@@ -30,23 +34,13 @@
 //! ## State
 //!
 //! This crate has not been accepted, because five C++ tests of weak handles
-//! across threads are not ported, `proto_value_conversions` is missing, and
-//! its tests were not compared with the C++.
+//! across threads are not ported, and several of its files were not compared
+//! with the C++.
 //!
 //! ## Not ported
 //!
-//! This crate is not complete. The files below have functions that are missing
-//! in `PORTED.tsv`, and they block acceptance.
-//!
-//! - `components/sync/protocol/proto_value_conversions.h` and `.cc`. They
-//!   convert each sync message to a value. The C++ does this with a visitor
-//!   over the fields listed in `proto_visitors.h`, and with customizations for
-//!   some messages: redaction of secrets, optional fields and the update
-//!   triggers. `chromium-proto` has no field reflection, so the conversions
-//!   have to be written by hand, one per message type. That is not written yet.
-//! - `EntityData::ToDictionaryValue`, `EntityData::EstimateMemoryUsage` and
-//!   `PrintTo` for `EntityData`. They need the conversions above, and the memory
-//!   estimates of `proto_memory_estimations.h`, which no crate has.
+//! `PORTED.tsv` has no row that is `missing` or `other-system`. The five
+//! threaded weak handle tests are not ported, see "Tests not ported" below.
 //!
 //! ## Tests not ported
 //!
@@ -57,10 +51,15 @@
 //!   holds an `Rc` and a [`chromium_base::task::TaskQueue`], which is `!Send`
 //!   and has no way to post from another thread, so a handle cannot be used
 //!   from a second thread. The other twelve tests are ported.
-//! - `components/sync/protocol/proto_value_conversions_unittest.cc`: none of its
-//!   18 `TEST`s is ported, and neither are the 65 `TEST`s that the
-//!   `DEFINE_SPECIFICS_TO_VALUE_TEST` macro generates. They check
-//!   `proto_value_conversions`, which is not ported (see above).
+//! - `components/sync/protocol/proto_value_conversions_unittest.cc`: 17 of its 18
+//!   `TEST`s are ported, as `*_test` functions in `proto_value_conversions`, and
+//!   so are the 65 tests that `DEFINE_SPECIFICS_TO_VALUE_TEST` generates. The
+//!   test `UniquePositionToValue` is not ported. It checks the debug string of a
+//!   `UniquePosition`, which is `UniquePosition::ToDebugString` in
+//!   `components/sync/base/unique_position.cc`. That file is in no slice, and it
+//!   needs zlib. Here the caller supplies the string through
+//!   [`proto_value_conversions::UniquePositionDebugString`]. The `static_assert`
+//!   that the enum has 64 data types is not a test, and it is not ported.
 //! - `components/sync/nigori/cryptographer_impl_unittest.cc`: 27 of 27 tests are
 //!   ported, in [`cryptographer_impl`]. They use the real Nigori keys of
 //!   `components-sync-s3` with the reference primitives. The key pairs and the
@@ -70,6 +69,19 @@
 //!
 //! ## Differences from the C++
 //!
+//! - `proto_value_conversions` takes the debug string of a unique position from a
+//!   [`UniquePositionDebugString`](proto_value_conversions::UniquePositionDebugString)
+//!   argument. The bytes of a `DataTypeContext` are converted with
+//!   `String::from_utf8_lossy`, since `base::Value` only holds UTF-8 strings and
+//!   C++ DCHECKs that case.
+//! - `BookmarkSpecificsData` in the tests uses a fixed creation time in place of
+//!   `base::Time::Now()`, so the expected values are fixed.
+//! - `proto_memory_estimations` uses `size_of` for the sizes of the structs, and
+//!   the capacity of `Vec` for the repeated fields. There is no small-string
+//!   optimization, so the numbers are not those of the C++ on every platform.
+//! - `EntityData::to_dictionary_value` takes a
+//!   [`TimeDebugString`](entity_data::TimeDebugString) for its time fields, see
+//!   [`entity_data`].
 //! - `ProtocolEventBuffer` takes the command line as an argument, since
 //!   `CommandLine::ForCurrentProcess()` does not exist here. Its test uses a test
 //!   event with a timestamp, in place of `PollGetUpdatesRequestEvent`, whose
@@ -108,6 +120,8 @@ pub mod empty_metadata_change_list;
 pub mod entity_data;
 pub mod in_memory_metadata_change_list;
 pub mod persistent_key_value_store;
+pub mod proto_memory_estimations;
+pub mod proto_value_conversions;
 pub mod protocol_event_buffer;
 pub mod sandbox_origin_database_interface;
 pub mod type_status_map_for_debugging;

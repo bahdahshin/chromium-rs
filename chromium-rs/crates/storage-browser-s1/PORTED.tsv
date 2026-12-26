@@ -1,0 +1,86 @@
+# C++ file	lines	function	in Rust
+storage/browser/file_system/file_system_url.h	118	(file)	types and constants of the module file_system_url
+storage/browser/file_system/file_system_url.h	118	LocalRootScope::root_path	LocalRootScope::root_path
+storage/browser/file_system/file_system_url.h	118	LocalRootScope::canonical_root_parent	LocalRootScope::canonical_root_parent
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::TypeImpliesPathIsReal	FileSystemURL::type_implies_path_is_real
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::is_valid	FileSystemURL::is_valid
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::storage_key	FileSystemURL::storage_key
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::origin	FileSystemURL::origin
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::type	FileSystemURL::type_
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::path	FileSystemURL::path
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::virtual_path	FileSystemURL::virtual_path
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::filesystem_id	FileSystemURL::filesystem_id
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::mount_filesystem_id	FileSystemURL::mount_filesystem_id
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::mount_type	FileSystemURL::mount_type
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::mount_option	FileSystemURL::mount_option
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::bucket	FileSystemURL::bucket
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::SetBucket	FileSystemURL::set_bucket
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::local_root_scope	FileSystemURL::local_root_scope
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::SetLocalRootScope	FileSystemURL::set_local_root_scope
+storage/browser/file_system/file_system_url.h	118	FileSystemURL::operator!=	builtin PartialEq::ne (Rust derives != from ==)
+storage/browser/file_system/file_system_url.cc	333	(file)	private helpers and the comparisons of the module file_system_url
+storage/browser/file_system/file_system_url.cc	333	NormalizeAndStrip	normalize_and_strip
+storage/browser/file_system/file_system_url.cc	333	AreComponentsEqual	are_components_equal
+storage/browser/file_system/file_system_url.cc	333	ArePathsEqual	are_paths_equal
+storage/browser/file_system/file_system_url.cc	333	HasRelativeComponent	has_relative_component
+storage/browser/file_system/file_system_url.cc	333	AreSameStorageKey	are_same_storage_key
+storage/browser/file_system/file_system_url.cc	333	LocalRootScope::LocalRootScope	LocalRootScope::new
+storage/browser/file_system/file_system_url.cc	333	LocalRootScope::IsRootedAt	LocalRootScope::is_rooted_at
+storage/browser/file_system/file_system_url.cc	333	LocalRootScope::GetRelativePath	LocalRootScope::get_relative_path
+storage/browser/file_system/file_system_url.cc	333	LocalRootScope::MatchesCanonicalRootParent	LocalRootScope::matches_canonical_root_parent
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::FileSystemURL	FileSystemURL::default
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::CreateSibling	FileSystemURL::create_sibling
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::CreateForTest	FileSystemURL::create_for_test
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::CreateForTest	FileSystemURL::create_for_test_with_key
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::CreateForTest	FileSystemURL::create_for_test_cracked
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::TypeImpliesPathIsReal	FileSystemURL::type_implies_path_is_real
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::FileSystemURL	FileSystemURL::from_gurl
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::FileSystemURL	FileSystemURL::from_virtual_path
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::FileSystemURL	FileSystemURL::from_cracked
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::ToGURL	FileSystemURL::to_gurl
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::DebugString	FileSystemURL::debug_string
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::GetBucket	FileSystemURL::get_bucket
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::IsParent	FileSystemURL::is_parent
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::IsInSameFileSystem	FileSystemURL::is_in_same_file_system
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::operator==	eq
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::operator<=>	cmp
+storage/browser/file_system/file_system_url.cc	333	FileSystemURL::Comparator::operator()	Comparator::compare
+storage/browser/file_system/file_stream_writer.h	48	(file)	types OpenOrCreate and FlushMode of the module file_stream_writer
+storage/browser/file_system/file_stream_writer.h	48	FileStreamWriter::Write	FileStreamWriter::write
+storage/browser/file_system/file_stream_writer.h	48	FileStreamWriter::Cancel	FileStreamWriter::cancel
+storage/browser/file_system/file_stream_writer.h	48	FileStreamWriter::Flush	FileStreamWriter::flush
+storage/browser/file_system/file_stream_writer.h	48	FileStreamWriter::CreateForLocalFile	missing its definition is in file_stream_writer.cc, which is not in the source tree; it creates a file writer with OS file operations
+storage/browser/file_system/mount_points.h	52	(file)	types of the module mount_points
+storage/browser/file_system/mount_points.h	52	MountPoints::MountPointInfo::operator<	cmp
+storage/browser/file_system/mount_points.h	52	MountPoints::RevokeFileSystem	MountPoints::revoke_file_system
+storage/browser/file_system/mount_points.h	52	MountPoints::HandlesFileSystemMountType	MountPoints::handles_file_system_mount_type
+storage/browser/file_system/mount_points.h	52	MountPoints::CrackURL	MountPoints::crack_url
+storage/browser/file_system/mount_points.h	52	MountPoints::CreateCrackedFileSystemURL	MountPoints::create_cracked_file_system_url
+storage/browser/file_system/mount_points.h	52	MountPoints::GetRegisteredPath	MountPoints::get_registered_path
+storage/browser/file_system/mount_points.h	52	MountPoints::CrackVirtualPath	MountPoints::crack_virtual_path
+storage/browser/file_system/mount_points.h	52	MountPoints::CrackFileSystemURL	MountPoints::crack_file_system_url
+storage/browser/file_system/mount_points.cc	7	(file)	module mount_points
+storage/browser/file_system/mount_points.cc	7	MountPoints::MountPointInfo::MountPointInfo	MountPointInfo::new
+storage/common/file_system/file_system_types.h	32	(file)	types and constants of the module file_system_types
+storage/common/file_system/file_system_util.h	71	(file)	declarations of the module file_system_util, ported in its items
+storage/common/file_system/file_system_util.cc	355	(file)	constants and module file_system_util
+storage/common/file_system/file_system_util.cc	355	VirtualPath::BaseName	VirtualPath::base_name
+storage/common/file_system/file_system_util.cc	355	VirtualPath::DirName	VirtualPath::dir_name
+storage/common/file_system/file_system_util.cc	355	VirtualPath::GetComponents	VirtualPath::get_components
+storage/common/file_system/file_system_util.cc	355	VirtualPath::GetComponentsUTF8Unsafe	VirtualPath::get_components_utf8_unsafe
+storage/common/file_system/file_system_util.cc	355	VirtualPath::GetNormalizedFilePath	VirtualPath::get_normalized_file_path
+storage/common/file_system/file_system_util.cc	355	VirtualPath::IsAbsolute	VirtualPath::is_absolute
+storage/common/file_system/file_system_util.cc	355	VirtualPath::IsRootPath	VirtualPath::is_root_path
+storage/common/file_system/file_system_util.cc	355	ParseFileSystemSchemeURL	parse_file_system_scheme_url
+storage/common/file_system/file_system_util.cc	355	GetFileSystemRootURI	get_file_system_root_uri
+storage/common/file_system/file_system_util.cc	355	GetFileSystemName	get_file_system_name
+storage/common/file_system/file_system_util.cc	355	GetFileSystemTypeString	get_file_system_type_string
+storage/common/file_system/file_system_util.cc	355	FilePathToString	file_path_to_string
+storage/common/file_system/file_system_util.cc	355	StringToFilePath	string_to_file_path
+storage/common/file_system/file_system_util.cc	355	GetFileSystemPublicType	get_file_system_public_type
+storage/common/file_system/file_system_util.cc	355	GetIsolatedFileSystemName	get_isolated_file_system_name
+storage/common/file_system/file_system_util.cc	355	CrackIsolatedFileSystemName	crack_isolated_file_system_name
+storage/common/file_system/file_system_util.cc	355	ValidateIsolatedFileSystemId	validate_isolated_file_system_id
+storage/common/file_system/file_system_util.cc	355	GetIsolatedFileSystemRootURIString	get_isolated_file_system_root_uri_string
+storage/common/file_system/file_system_util.cc	355	GetExternalFileSystemRootURIString	get_external_file_system_root_uri_string
+storage/common/file_system/file_system_util.cc	355	NetErrorToFileError	net_error_to_file_error

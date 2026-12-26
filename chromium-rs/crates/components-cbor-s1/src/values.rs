@@ -221,10 +221,21 @@ impl MapValue {
 }
 
 impl Value {
-    /// `Value::InvalidUTF8StringValueForTesting`. It should never be used
-    /// outside of tests, since encoding may yield invalid CBOR data.
+    /// `Value::InvalidUTF8StringValueForTesting` for a `&str`. The argument is
+    /// valid UTF-8, so the value holds bytes that a `&str` can hold. To make an
+    /// invalid string, use [`Value::invalid_utf8_string_value_for_testing_bytes`].
+    /// It should never be used outside of tests, since encoding may yield
+    /// invalid CBOR data.
     pub fn invalid_utf8_string_value_for_testing(in_string: &str) -> Value {
         Value::InvalidUtf8(in_string.as_bytes().to_vec())
+    }
+
+    /// `Value::InvalidUTF8StringValueForTesting` for any bytes, as the C++
+    /// `std::string_view` argument takes them. The bytes may not be valid UTF-8,
+    /// which is the point of the value. It should never be used outside of
+    /// tests, since encoding may yield invalid CBOR data.
+    pub fn invalid_utf8_string_value_for_testing_bytes(in_bytes: &[u8]) -> Value {
+        Value::InvalidUtf8(in_bytes.to_vec())
     }
 
     /// `Value::type`: the major type of the value. Simple values have
@@ -444,6 +455,12 @@ impl Value {
             _ => panic!("Value is not an invalid UTF-8 string"),
         }
     }
+
+    /// `Value::Visit`: calls `visitor` with the view of the stored value. The
+    /// visitor receives a [`ValueView`], which has one variant per stored type.
+    pub fn visit<R>(&self, visitor: impl FnOnce(ValueView<'_>) -> R) -> R {
+        visitor(ValueView::from(self))
+    }
 }
 
 impl From<bool> for Value {
@@ -522,6 +539,14 @@ pub enum ValueView<'a> {
     Map(&'a MapValue),
     /// A text string with invalid UTF-8.
     InvalidUtf8(&'a [u8]),
+}
+
+impl<'a> ValueView<'a> {
+    /// `ValueView::Visit`: calls `visitor` with the view. The C++ visitor gets
+    /// the stored alternative; here the view is that alternative.
+    pub fn visit<R>(self, visitor: impl FnOnce(ValueView<'a>) -> R) -> R {
+        visitor(self)
+    }
 }
 
 impl<'a> From<&'a Value> for ValueView<'a> {
@@ -667,6 +692,21 @@ mod tests {
     fn value_view_from_value() {
         let value = Value::from(-3);
         assert!(matches!(ValueView::from(&value), ValueView::Integer(-3)));
+    }
+
+    #[test]
+    fn visit_passes_the_stored_view() {
+        let value = Value::from(-3);
+        assert!(value.visit(|view| matches!(view, ValueView::Integer(-3))));
+        let text = s("text");
+        assert_eq!(
+            text.visit(|view| match view {
+                ValueView::String(string) => string.len(),
+                _ => 0,
+            }),
+            4
+        );
+        assert!(ValueView::Bool(true).visit(|view| matches!(view, ValueView::Bool(true))));
     }
 
     #[test]

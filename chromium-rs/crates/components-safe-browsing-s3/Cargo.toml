@@ -1,0 +1,26 @@
+[package]
+name = "components-safe-browsing-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-variations-s1 = { path = "../components-variations-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }

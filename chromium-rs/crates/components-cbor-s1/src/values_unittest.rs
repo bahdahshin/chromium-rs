@@ -28,24 +28,29 @@ fn construct_negative() {
     assert_eq!(value.get_integer(), -1);
 }
 
+// `const char*` in C++. A string literal in Rust.
 #[test]
-fn construct_string_from_str() {
+fn construct_string_from_const_char_ptr() {
     let value = Value::from("foobar");
     assert_eq!(value.r#type(), Type::String);
     assert_eq!(value.get_string(), "foobar");
 }
 
+// `const std::string&` in C++ copies the string, and the source is kept. Rust
+// has no `From<&String>`, so the copy is made by `clone`.
 #[test]
-fn construct_string_from_owned_string() {
-    let value = Value::from(String::from("foobar"));
+fn construct_string_from_std_string_const_ref() {
+    let str = String::from("foobar");
+    let value = Value::from(str.clone());
     assert_eq!(value.r#type(), Type::String);
     assert_eq!(value.get_string(), "foobar");
+    assert_eq!(str, "foobar");
 }
 
+// `std::string&&` in C++ moves the string. Rust's `String` is moved.
 #[test]
-fn construct_string_from_string_ref() {
-    let str = String::from("foobar");
-    let value = Value::from(str.as_str());
+fn construct_string_from_std_string_ref_ref() {
+    let value = Value::from(String::from("foobar"));
     assert_eq!(value.r#type(), Type::String);
     assert_eq!(value.get_string(), "foobar");
 }
@@ -368,9 +373,15 @@ fn move_simple_value() {
 fn map_key_ordering_with_invalid_utf8() {
     let mut map = MapValue::new();
     assert!(map.insert(Value::from("\u{e9}"), Value::from(7)));
-    assert!(map.insert(Value::InvalidUtf8(vec![0x80, 0x80]), Value::from(6)));
+    assert!(map.insert(
+        Value::invalid_utf8_string_value_for_testing_bytes(&[0x80, 0x80]),
+        Value::from(6)
+    ));
     assert!(map.insert(Value::from("bb"), Value::from(5)));
-    assert!(map.insert(Value::InvalidUtf8(vec![0xff]), Value::from(4)));
+    assert!(map.insert(
+        Value::invalid_utf8_string_value_for_testing_bytes(&[0xff]),
+        Value::from(4)
+    ));
     assert!(map.insert(Value::from("a"), Value::from(3)));
     assert!(map.insert(Value::ByteString(vec![0xff, 0xff]), Value::from(2)));
     assert!(map.insert(Value::from(1), Value::from(1)));

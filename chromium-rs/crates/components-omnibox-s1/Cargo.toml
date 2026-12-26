@@ -1,0 +1,38 @@
+[package]
+name = "components-omnibox-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/omnibox/browser"
+
+[lints]
+workspace = true
+
+[features]
+# ChromeOS builds (`BUILDFLAG(IS_CHROMEOS)`). Without it, the Linux values are used.
+chromeos = []
+
+[dependencies]
+third-party-api = { path = "../third-party-api" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s4 = { path = "../components-signin-s4" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }

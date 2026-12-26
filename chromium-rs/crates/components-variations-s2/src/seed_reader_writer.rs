@@ -419,10 +419,11 @@ fn get_geo_level1_pref(prefs: &SeedFieldsPrefs, local_state: &PrefService) -> St
     }
 }
 
-/// `base::Base64Decode()` in strict mode: padding is required, and whitespace
-/// and non-zero spare bits are errors. It gives the same result as
-/// `chromium_base::strings::base64_decode`, with a lookup table, since seeds are
-/// up to 50 MB and that function searches the alphabet for each digit.
+/// Decodes standard base64 with a lookup table, since seeds are up to 50 MB.
+/// Padding is required, whitespace is an error, and non-zero spare bits are an
+/// error. The C++ stored seed is decoded with `base::Base64DecodeEarlyStartup`,
+/// which calls the `modp_b64` decoder. Its source is not in the source tree, so
+/// these rules were not compared with it.
 fn decode_base64(text: &str) -> Option<Vec<u8>> {
     const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     const INVALID: u8 = 0xFF;

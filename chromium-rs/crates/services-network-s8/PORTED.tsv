@@ -1,0 +1,89 @@
+# C++ file	lines	function	in Rust
+services/network/cookie_settings.h	168	(file)	CookieSettings, EntryIndex
+services/network/cookie_settings.h	168	CookieSettings::set_block_third_party_cookies	set_block_third_party_cookies
+services/network/cookie_settings.h	168	CookieSettings::set_secure_origin_cookies_allowed_schemes	set_secure_origin_cookies_allowed_schemes
+services/network/cookie_settings.h	168	CookieSettings::set_matching_scheme_cookies_allowed_schemes	set_matching_scheme_cookies_allowed_schemes
+services/network/cookie_settings.h	168	CookieSettings::set_third_party_cookies_allowed_schemes	set_third_party_cookies_allowed_schemes
+services/network/cookie_settings.h	168	CookieSettings::ArePrivateStateTokensAllowed	are_private_state_tokens_allowed
+services/network/cookie_settings.cc	463	(file)	get_content_settings_types and the private helpers
+services/network/cookie_settings.cc	463	ShouldApply3pcdRelatedReasons	should_apply_3pcd_related_reasons
+services/network/cookie_settings.cc	463	IsValidType	is_valid_type
+services/network/cookie_settings.cc	463	GetExemptionReason	get_exemption_reason
+services/network/cookie_settings.cc	463	IsOriginOpaqueHttpOrHttps	is_origin_opaque_http_or_https
+services/network/cookie_settings.cc	463	GetUniformLegacySetting	get_uniform_legacy_setting
+services/network/cookie_settings.cc	463	CookieSettings::IsCookieAllowed	is_cookie_allowed
+services/network/cookie_settings.cc	463	CookieSettings::PrivacySetting	privacy_setting
+services/network/cookie_settings.cc	463	CookieSettings::CookieSettings	new
+services/network/cookie_settings.cc	463	CookieSettings::set_content_settings	set_content_settings
+services/network/cookie_settings.cc	463	CookieSettings::CreateDeleteCookieOnExitPredicate	create_delete_cookie_on_exit_predicate
+services/network/cookie_settings.cc	463	CookieSettings::ShouldIgnoreSameSiteRestrictions	should_ignore_same_site_restrictions
+services/network/cookie_settings.cc	463	CookieSettings::GetCookieAccessSemanticsForDomain	get_cookie_access_semantics_for_domain
+services/network/cookie_settings.cc	463	CookieSettings::GetCookieScopeSemanticsForDomain	get_cookie_scope_semantics_for_domain
+services/network/cookie_settings.cc	463	CookieSettings::GetSettingForLegacyCookieAccess	get_setting_for_legacy_cookie_access
+services/network/cookie_settings.cc	463	CookieSettings::GetSettingForLegacyCookieScope	get_setting_for_legacy_cookie_scope
+services/network/cookie_settings.cc	463	CookieSettings::IsCookieAccessible	is_cookie_accessible
+services/network/cookie_settings.cc	463	CookieSettings::ShouldAlwaysAllowCookies	should_always_allow_cookies
+services/network/cookie_settings.cc	463	CookieSettings::IsPrivacyModeEnabled	is_privacy_mode_enabled
+services/network/cookie_settings.cc	463	CookieSettings::GetCookieSettingWithMetadata	get_cookie_setting_with_metadata
+services/network/cookie_settings.cc	463	CookieSettings::FirstPartyURLForMetadata	first_party_url_for_metadata
+services/network/cookie_settings.cc	463	CookieSettings::AnnotateAndMoveUserBlockedCookies	annotate_and_move_user_blocked_cookies
+services/network/cookie_settings.cc	463	CookieSettings::HasSessionOnlyOrigins	has_session_only_origins
+services/network/cookie_settings.cc	463	CookieSettings::HasSecureOriginException	has_secure_origin_exception
+services/network/cookie_settings.cc	463	CookieSettings::GetHostIndexedContentSettings	get_host_indexed_content_settings
+services/network/cookie_settings.cc	463	CookieSettings::GetContentSetting	get_content_setting
+services/network/cookie_settings.cc	463	CookieSettings::IsThirdPartyCookiesAllowedScheme	is_third_party_cookies_allowed_scheme
+services/network/cookie_settings.cc	463	CookieSettings::ShouldBlockThirdPartyCookies	should_block_third_party_cookies
+services/network/cookie_settings.cc	463	CookieSettings::IsThirdPartyPhaseoutEnabled	is_third_party_phaseout_enabled
+services/network/cookie_settings.cc	463	CookieSettings::AugmentInclusionStatus	augment_inclusion_status
+services/network/cookie_settings.cc	463	CookieSettings::ShouldAlwaysAllowCookiesForTesting	should_always_allow_cookies_for_testing
+services/network/cookie_settings.cc	463	CookieSettings::set_secure_origin_cookies_allowed_origins	set_secure_origin_cookies_allowed_origins
+services/network/public/cpp/network_switches.h	43	(file)	switches module: the constants
+services/network/public/cpp/network_switches.cc	26	(file)	switches module: the constants
+services/network/trust_tokens/suitable_trust_token_origin.h	34	(file)	SuitableTrustTokenOrigin, IsOriginPotentiallyTrustworthy
+services/network/trust_tokens/suitable_trust_token_origin.h	34	SuitableTrustTokenOrigin::origin	origin
+services/network/trust_tokens/suitable_trust_token_origin.h	34	operator<	builtin PartialOrd derive
+services/network/trust_tokens/suitable_trust_token_origin.cc	36	(file)	SuitableTrustTokenOrigin
+services/network/trust_tokens/suitable_trust_token_origin.cc	36	SuitableTrustTokenOrigin::Create	create
+services/network/trust_tokens/suitable_trust_token_origin.cc	36	SuitableTrustTokenOrigin::Create	create
+services/network/trust_tokens/suitable_trust_token_origin.cc	36	SuitableTrustTokenOrigin::Serialize	serialize
+services/network/trust_tokens/suitable_trust_token_origin.cc	36	SuitableTrustTokenOrigin::SuitableTrustTokenOrigin	builtin struct literal in create
+services/metrics/public/cpp/ukm_recorder.h	178	(file)	UkmRecorder, Observer, AppType, set_delegating_recorder
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::Observer::OnStartingShutdown	on_starting_shutdown
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::AddEntry	add_entry
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::RecordWebDXFeatures	record_web_dx_features
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::SetSamplingForTesting	set_sampling_for_testing
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::UpdateSourceURL	update_source_url
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::UpdateAppURL	update_app_url
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::RecordNavigation	record_navigation
+services/metrics/public/cpp/ukm_recorder.h	178	UkmRecorder::MarkSourceForDeletion	mark_source_for_deletion
+services/metrics/public/cpp/ukm_recorder.cc	178	(file)	UKM_FEATURE
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::Get	get
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetNewSourceID	get_new_source_id
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForPaymentAppFromScope	get_source_id_for_payment_app_from_scope
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForWebIdentityFromScope	get_source_id_for_web_identity_from_scope
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForWebIdentityFromScope	get_source_id_for_web_identity_from_scope
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForRedirectUrl	get_source_id_for_redirect_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForRedirectUrl	get_source_id_for_redirect_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForRedirectUrl	get_source_id_for_redirect_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForBtmSite	get_source_id_for_btm_site
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForChromeOSWebsiteURL	get_source_id_for_chromeos_website_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForIwaUrl	get_source_id_for_iwa_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForExtensionUrl	get_source_id_for_extension_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationPermission	get_source_id_for_notification_permission
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationEvent	get_source_id_for_notification_event
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationEvent	get_source_id_for_notification_event
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationEvent	get_source_id_for_notification_event
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationEvent	get_source_id_for_notification_event
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdForNotificationEvent	get_source_id_for_notification_event
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::RecordOtherURL	record_other_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::RecordAppURL	record_app_url
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdFromScopeImpl	get_source_id_from_scope_impl
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::NotifyStartShutdown	notify_start_shutdown
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::AddObserver	add_observer
+services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::RemoveObserver	remove_observer

@@ -10,8 +10,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the C++ tests of `ruleset_dealer`
-//! are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -29,17 +29,21 @@
 //!
 //! ## Not ported
 //!
-//! - `components/cbor/diagnostic_writer.h` and `.cc` (the `operator<<`
-//!   overloads of `Value`, `ValueView` and `Type`). The file is not in this
-//!   slice, and it needs `base::EscapeJSONString`, which no crate provides.
+//! - `components/cbor/diagnostic_writer.h` and `.cc`, which the `operator<<`
+//!   overloads of `Value` and `ValueView` call. The file is planned in
+//!   `components-content-settings-s1`, so it is not ported here. The `operator<<`
+//!   for `Type` is [`values::Type`]'s `Display` impl.
 //! - `components/cbor/rust/wrapper/wrapper.h` and the Rust glue around the
 //!   parser and writer. There is only one implementation here, so the
 //!   `ShouldUseRustParser`, `ShouldUseRustWriter` and `EncodeCBORWithRust`
 //!   switches do not exist.
 //! - The OnCpu and OffCpu parts of the reader duration metric
 //!   (`CanSplitCpuTime`). The standard library has no per-thread CPU clock.
-//! - `components/cbor/fuzz_unittest.cc` (fuzz targets) and
-//!   `diagnostic_writer_unittest.cc`, which depend on the diagnostic writer.
+//! - `components/cbor/fuzz_unittest.cc`, which holds fuzz targets built with
+//!   fuzztest and seeds from a corpus directory of the source tree. It has no
+//!   `TEST` of its own.
+//! - `components/cbor/diagnostic_writer_unittest.cc`, which tests the
+//!   diagnostic writer, a file that is not in this crate.
 //!
 //! ## Tests not ported
 //!
@@ -51,18 +55,27 @@
 //! - `reader_unittest.cc`: `MetricsSplitDurationIntoOnAndOffCpuTime` needs
 //!   per-thread CPU time and the mock elapsed timers, which this port does
 //!   not have.
-//! - `ruleset_dealer_unittest.cc` (10 tests): they build real indexed rulesets
-//!   with `testing::TestRulesetCreator`, which runs `indexed_ruleset.cc`. That
-//!   file is in no crate. The tests that use only the dealer's own logic are
-//!   in [`ruleset_dealer`]'s own tests.
 //! - `style_rule_bloom_filter_unittest.cc` `FalsePositiveRate`: it hashes
-//!   names with `GetStyleRuleHash` from `indexed_ruleset.cc`, which is in no
-//!   crate.
-//! - `bookmark_node_children_view_unittest.cc` (7 tests): they run the view
-//!   over `BookmarkNode` objects, whose implementation `bookmark_node.cc` is in
-//!   no slice. The view is generic over the node type, so the iterator
-//!   behaviour is tested in [`bookmark_node_children_view`] with a plain type
-//!   instead.
+//!   names with `GetStyleRuleHash`, which calls `rapidhash` from
+//!   `third_party/rapidhash/rapidhash.h`. That header is not in the source
+//!   tree, so the hash cannot be computed and the expected rate cannot be
+//!   checked.
+//!
+//! ## Test stand-ins
+//!
+//! - `ruleset_dealer_unittest.cc`: all 10 tests are ported in
+//!   `ruleset_dealer_unittest`. The C++ fixture builds indexed rulesets with
+//!   `testing::TestRulesetCreator`, which runs `indexed_ruleset.cc`, a file in
+//!   no crate. The Rust fixture uses a marker per path suffix instead. The
+//!   dealer never reads the bytes, so the caching and unmapping rules are
+//!   tested as in C++, and the contents are compared as bytes.
+//! - `bookmark_node_children_view_unittest.cc`: all 7 tests are ported in
+//!   [`bookmark_node_children_view`]. `BookmarkNode` is in no slice, so the
+//!   view is run over a test type with an id. The C++ tests compare node
+//!   pointers; the Rust tests compare the ids of the same nodes. Reverse
+//!   iterators have no `==` here, so `rbegin() == crbegin()` is checked by
+//!   comparing the sequences they give, and `rend()` is an empty iterator, as
+//!   described in [`bookmark_node_children_view`].
 //!
 //! ## Differences from the C++
 //!
@@ -82,14 +95,25 @@
 //!   truncation does not happen.
 //! - `NOTREACHED()` is a panic, which matches the C++ fatal behaviour.
 //! - Thread-affinity checks (`SEQUENCE_CHECKER`) are not ported. `RulesetDealer`
-//!   documents that callers must not share it across threads without a lock.
+//!   takes `&mut self` for `get_ruleset`, so the borrow checker allows only one
+//!   caller at a time to change the cached mapping.
 //! - `ValueView` is a public enum with `From` conversions, in place of the
 //!   C++ constructor overloads.
+//! - `RulesetDealer` sets the file offset of each duplicate of the ruleset file
+//!   to 0 before it is mapped or handed out. A duplicate shares the offset of
+//!   the stored file, and the Rust mapping in `components-trusted-vault-s2`
+//!   reads from the current offset, while C++ `mmap` maps the whole file.
+//!   Without the rewind, a second mapping of the same file reads nothing.
+//! - `Value::invalid_utf8_string_value_for_testing` takes a `&str`, so it can
+//!   only make valid UTF-8 bytes. The C++ function takes any bytes, which is
+//!   [`values::Value::invalid_utf8_string_value_for_testing_bytes`].
 //!
 //! ## Modules
 //!
 //! The C++ unit tests are in `reader_unittest`, `writer_unittest` and
 //! `values_unittest`. They are compiled only for tests.
+
+use std::cell::RefCell;
 
 use chromium_base::metrics::Histograms;
 
@@ -104,16 +128,25 @@ pub mod writer;
 #[cfg(test)]
 mod reader_unittest;
 #[cfg(test)]
+mod ruleset_dealer_unittest;
+#[cfg(test)]
 mod values_unittest;
 #[cfg(test)]
 mod writer_unittest;
 
 thread_local! {
-    static UMA_HISTOGRAMS: Histograms = Histograms::default();
+    static UMA_HISTOGRAMS: RefCell<Histograms> = RefCell::new(Histograms::default());
 }
 
 /// The histograms that the reader and the writer record to, for this thread.
 /// They stand in for the global UMA recorder. Clones share the same samples.
 pub fn uma_histograms() -> Histograms {
-    UMA_HISTOGRAMS.with(Histograms::clone)
+    UMA_HISTOGRAMS.with(|histograms| histograms.borrow().clone())
+}
+
+/// Empties the histograms of this thread, so that a test sees only the samples
+/// of its own reads and writes, also when tests share a thread.
+#[cfg(test)]
+pub(crate) fn reset_uma_histograms() {
+    UMA_HISTOGRAMS.with(|histograms| *histograms.borrow_mut() = Histograms::default());
 }

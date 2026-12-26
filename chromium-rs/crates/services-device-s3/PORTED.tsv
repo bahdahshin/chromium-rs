@@ -1,0 +1,113 @@
+# C++ file	lines	function	in Rust
+services/device/usb/usb_descriptors.h	71	(file)	types CombinedInterfaceInfo, UsbDeviceDescriptor, the IndexMap and U16String aliases, and the constants of the descriptor types, as private constants
+services/device/usb/usb_descriptors.cc	554	(file)	the descriptor type and length constants, the UsbInterfaceAssociationDescriptor struct, the DescriptorSlot alias and the helper functions at the top of the file (barrier_closure, new_bytes, descriptor_value, with_first_bytes, at, u16_le)
+services/device/usb/usb_descriptors.cc	554	UsbInterfaceAssociationDescriptor::UsbInterfaceAssociationDescriptor	builtin struct literal
+services/device/usb/usb_descriptors.cc	554	UsbInterfaceAssociationDescriptor::operator<	UsbInterfaceAssociationDescriptor::partial_cmp
+services/device/usb/usb_descriptors.cc	554	ParseInterfaceAssociationDescriptors	parse_interface_association_descriptors
+services/device/usb/usb_descriptors.cc	554	OnDoneReadingConfigDescriptors	on_done_reading_config_descriptors
+services/device/usb/usb_descriptors.cc	554	OnReadConfigDescriptor	on_read_config_descriptor
+services/device/usb/usb_descriptors.cc	554	OnReadConfigDescriptorHeader	on_read_config_descriptor_header
+services/device/usb/usb_descriptors.cc	554	OnReadDeviceDescriptor	on_read_device_descriptor
+services/device/usb/usb_descriptors.cc	554	StoreStringDescriptor	store_string_descriptor
+services/device/usb/usb_descriptors.cc	554	OnReadStringDescriptor	on_read_string_descriptor
+services/device/usb/usb_descriptors.cc	554	ReadStringDescriptor	read_string_descriptor
+services/device/usb/usb_descriptors.cc	554	OnReadLanguageIds	on_read_language_ids
+services/device/usb/usb_descriptors.cc	554	CombinedInterfaceInfo::CombinedInterfaceInfo	CombinedInterfaceInfo::new
+services/device/usb/usb_descriptors.cc	554	CombinedInterfaceInfo::IsValid	CombinedInterfaceInfo::is_valid
+services/device/usb/usb_descriptors.cc	554	UsbDeviceDescriptor::UsbDeviceDescriptor	UsbDeviceDescriptor::new
+services/device/usb/usb_descriptors.cc	554	UsbDeviceDescriptor::Parse	UsbDeviceDescriptor::parse
+services/device/usb/usb_descriptors.cc	554	ReadUsbDescriptors	read_usb_descriptors
+services/device/usb/usb_descriptors.cc	554	ParseUsbStringDescriptor	parse_usb_string_descriptor
+services/device/usb/usb_descriptors.cc	554	ReadUsbStringDescriptors	read_usb_string_descriptors
+services/device/usb/usb_descriptors.cc	554	BuildUsbEndpointInfoPtr	build_usb_endpoint_info_from_descriptor
+services/device/usb/usb_descriptors.cc	554	BuildUsbEndpointInfoPtr	build_usb_endpoint_info
+services/device/usb/usb_descriptors.cc	554	BuildUsbInterfaceInfoPtr	build_usb_interface_info_from_descriptor
+services/device/usb/usb_descriptors.cc	554	BuildUsbInterfaceInfoPtr	build_usb_interface_info
+services/device/usb/usb_descriptors.cc	554	AggregateInterfacesForConfig	aggregate_interfaces_for_config
+services/device/usb/usb_descriptors.cc	554	FindInterfaceInfoFromConfig	find_interface_info_from_config
+services/device/usb/usb_descriptors.cc	554	BuildUsbConfigurationInfoPtr	build_usb_configuration_info_from_descriptor
+services/device/usb/usb_descriptors.cc	554	BuildUsbConfigurationInfoPtr	build_usb_configuration_info
+services/device/usb/usb_descriptors.cc	554	AssignFirstInterfaceNumbers	assign_first_interface_numbers
+services/device/usb/webusb_descriptors.h	34	(file)	the WebUsbPlatformCapabilityDescriptor struct, the WebUSB constants and the callback aliases, which are type annotations in the Rust signatures
+services/device/usb/webusb_descriptors.cc	211	(file)	the USB and WebUSB constants, the WebUSB capability UUID, and the new_bytes, at and u16_le helpers at the bottom of the file
+services/device/usb/webusb_descriptors.cc	211	OnReadLandingPage	on_read_landing_page
+services/device/usb/webusb_descriptors.cc	211	OnReadBosDescriptor	on_read_bos_descriptor
+services/device/usb/webusb_descriptors.cc	211	OnReadBosDescriptorHeader	on_read_bos_descriptor_header
+services/device/usb/webusb_descriptors.cc	211	OnReadWebUsbCapabilityDescriptor	on_read_webusb_capability_descriptor
+services/device/usb/webusb_descriptors.cc	211	WebUsbPlatformCapabilityDescriptor::WebUsbPlatformCapabilityDescriptor	WebUsbPlatformCapabilityDescriptor::new
+services/device/usb/webusb_descriptors.cc	211	WebUsbPlatformCapabilityDescriptor::ParseFromBosDescriptor	WebUsbPlatformCapabilityDescriptor::parse_from_bos_descriptor
+services/device/usb/webusb_descriptors.cc	211	ParseWebUsbUrlDescriptor	parse_webusb_url_descriptor
+services/device/usb/webusb_descriptors.cc	211	ReadWebUsbLandingPage	read_webusb_landing_page
+services/device/usb/webusb_descriptors.cc	211	ReadWebUsbCapabilityDescriptor	read_webusb_capability_descriptor
+services/device/usb/webusb_descriptors.cc	211	ReadWebUsbDescriptors	read_webusb_descriptors
+services/device/usb/usb_device.h	116	(file)	the UsbDevice struct, the UsbDeviceObserver and UsbDeviceBehavior traits, and the OpenCallback alias; the protected and private members are fields or methods of UsbDevice
+services/device/usb/usb_device.h	116	UsbDevice::device_info	field device_info
+services/device/usb/usb_device.h	116	UsbDevice::guid	UsbDevice::guid
+services/device/usb/usb_device.h	116	UsbDevice::bus_number	UsbDevice::bus_number
+services/device/usb/usb_device.h	116	UsbDevice::port_number	UsbDevice::port_number
+services/device/usb/usb_device.h	116	UsbDevice::device_class	UsbDevice::device_class
+services/device/usb/usb_device.h	116	UsbDevice::device_subclass	UsbDevice::device_subclass
+services/device/usb/usb_device.h	116	UsbDevice::device_protocol	UsbDevice::device_protocol
+services/device/usb/usb_device.h	116	UsbDevice::vendor_id	UsbDevice::vendor_id
+services/device/usb/usb_device.h	116	UsbDevice::product_id	UsbDevice::product_id
+services/device/usb/usb_device.h	116	UsbDevice::manufacturer_string	UsbDevice::manufacturer_string
+services/device/usb/usb_device.h	116	UsbDevice::product_string	UsbDevice::product_string
+services/device/usb/usb_device.h	116	UsbDevice::serial_number	UsbDevice::serial_number
+services/device/usb/usb_device.h	116	UsbDevice::webusb_landing_page	UsbDevice::webusb_landing_page
+services/device/usb/usb_device.h	116	UsbDevice::configurations	UsbDevice::configurations
+services/device/usb/usb_device.h	116	UsbDevice::device_state_change_in_progress	field device_state_change_in_progress
+services/device/usb/usb_device.h	116	UsbDevice::set_device_state_change_in_progress	UsbDevice::set_device_state_change_in_progress
+services/device/usb/usb_device.h	116	UsbDevice::Open	UsbDeviceBehavior::open
+services/device/usb/usb_device.h	116	UsbDevice::handles	UsbDevice::handles
+services/device/usb/usb_device.cc	101	(file)	the UsbDevice struct and its impl, and the Debug impl
+services/device/usb/usb_device.cc	101	UsbDevice::Observer::OnDeviceRemoved	UsbDeviceObserver::on_device_removed
+services/device/usb/usb_device.cc	101	UsbDevice::UsbDevice	UsbDevice::new_with_bus_and_port
+services/device/usb/usb_device.cc	101	UsbDevice::UsbDevice	UsbDevice::from_device_info
+services/device/usb/usb_device.cc	101	UsbDevice::UsbDevice	UsbDevice::from_descriptor_fields
+services/device/usb/usb_device.cc	101	UsbDevice::usb_version	UsbDevice::usb_version
+services/device/usb/usb_device.cc	101	UsbDevice::device_version	UsbDevice::device_version
+services/device/usb/usb_device.cc	101	UsbDevice::GetActiveConfiguration	UsbDevice::get_active_configuration
+services/device/usb/usb_device.cc	101	UsbDevice::CheckUsbAccess	UsbDeviceBehavior::check_usb_access
+services/device/usb/usb_device.cc	101	UsbDevice::RequestPermission	UsbDeviceBehavior::request_permission
+services/device/usb/usb_device.cc	101	UsbDevice::permission_granted	UsbDeviceBehavior::permission_granted
+services/device/usb/usb_device.cc	101	UsbDevice::AddObserver	UsbDevice::add_observer
+services/device/usb/usb_device.cc	101	UsbDevice::RemoveObserver	UsbDevice::remove_observer
+services/device/usb/usb_device.cc	101	UsbDevice::ActiveConfigurationChanged	UsbDevice::active_configuration_changed
+services/device/usb/usb_device.cc	101	UsbDevice::NotifyDeviceRemoved	UsbDevice::notify_device_removed
+services/device/usb/usb_device.cc	101	UsbDevice::OnDisconnect	UsbDevice::on_disconnect
+services/device/usb/usb_device.cc	101	UsbDevice::HandleClosed	UsbDevice::handle_closed
+services/webnn/ort/ort_data_type.h	18	(file)	the OnnxTensorElementDataType and OrtHardwareDeviceType types, which the ONNX Runtime header declares, as newtypes with the constants used here
+services/webnn/ort/ort_data_type.cc	92	(file)	the namespace and the imports; the values of the ONNX and ONNX Runtime enums are constants of the newtypes
+services/webnn/ort/ort_data_type.cc	92	WebnnToOnnxDataType	webnn_to_onnx_data_type
+services/webnn/ort/ort_data_type.cc	92	OnnxToWebnnDataType	onnx_to_webnn_data_type
+services/webnn/ort/ort_data_type.cc	92	WebnnToOrtDeviceType	webnn_to_ort_device_type
+services/webnn/ort/ort_data_type.cc	92	OrtToWebnnDeviceType	ort_to_webnn_device_type
+services/webnn/ort/ort_data_type.cc	92	WebnnToOnnxShape	webnn_to_onnx_shape
+services/webnn/ort/ort_data_type.cc	92	OnnxToWebnnShape	onnx_to_webnn_shape
+services/webnn/webnn_constant_operand.h	25	(file)	the class is ported in services-webnn-s2 (its webnn_constant_operand module), which holds the descriptor, byte span and take-data methods
+services/webnn/webnn_constant_operand.h	25	WebNNConstantOperand::descriptor	descriptor
+services/webnn/webnn_constant_operand.h	25	WebNNConstantOperand::ByteSpan	byte_span
+services/webnn/webnn_constant_operand.h	25	WebNNConstantOperand::TakeData	take_data
+services/webnn/webnn_constant_operand.cc	12	(file)	the include and namespace
+services/webnn/webnn_constant_operand.cc	12	WebNNConstantOperand::WebNNConstantOperand	new_checked
+services/webnn/webnn_constant_operand.cc	12	WebNNConstantOperand::SetData	set_data
+services/data_decoder/public/cpp/data_decoder.h	52	(file)	the DataDecoder struct and the ValueOrError, ResultCallback, ValueParseCallback, GzipperCallback and CancellationFlag types, and the idle timeout constant
+services/data_decoder/public/cpp/data_decoder.cc	191	(file)	the idle timeout constant, the in-process service statics, and the imports
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::ValueParseRequest	ValueParseRequest::new
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::remote	field remote
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::callback	field callback
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::BindRemote	ValueParseRequest::bind_remote
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::OnServiceValue	ValueParseRequest::on_service_value
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::OnServiceValueOrError	ValueParseRequest::on_service_value_or_error
+services/data_decoder/public/cpp/data_decoder.cc	191	ValueParseRequest::OnRemoteDisconnected	ValueParseRequest::on_remote_disconnected
+services/data_decoder/public/cpp/data_decoder.cc	191	BindInProcessService	bind_service
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::DataDecoder	DataDecoder::new
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::DataDecoder	DataDecoder::with_idle_timeout
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::~DataDecoder	builtin Drop
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::GetService	DataDecoder::with_service
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::ParseXml	DataDecoder::parse_xml
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::ParseXmlIsolated	parse_xml_isolated
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::Deflate	DataDecoder::deflate
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::Inflate	DataDecoder::inflate
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::GzipCompress	DataDecoder::gzip_compress
+services/data_decoder/public/cpp/data_decoder.cc	191	DataDecoder::GzipUncompress	DataDecoder::gzip_uncompress

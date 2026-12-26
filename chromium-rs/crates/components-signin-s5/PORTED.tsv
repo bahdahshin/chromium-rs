@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+components/signin/public/identity_manager/account_info.h	190	(file)	constants and types: CoreAccountInfo, AccountInfo, AccountInfoBuilder, AccountCapabilitiesApi; see lib.rs
+components/signin/public/identity_manager/account_info.h	190	FromJniTrait<CoreAccountInfo, JCoreAccountInfo>::Convert	other-system Android
+components/signin/public/identity_manager/account_info.h	190	ToJniTrait<JCoreAccountInfo, CoreAccountInfo>::Convert	other-system Android
+components/signin/public/identity_manager/account_info.h	190	FromJniTrait<AccountInfo, JAccountInfo>::Convert	other-system Android
+components/signin/public/identity_manager/account_info.h	190	ToJniTrait<JAccountInfo, AccountInfo>::Convert	other-system Android
+components/signin/public/identity_manager/account_info.cc	453	(file)	constants: NO_PICTURE_URL_FOUND; see lib.rs
+components/signin/public/identity_manager/account_info.cc	453	UpdateField	update_string_field
+components/signin/public/identity_manager/account_info.cc	453	UpdateField	update_field
+components/signin/public/identity_manager/account_info.cc	453	UpdateField	update_gaia_id_field
+components/signin/public/identity_manager/account_info.cc	453	UpdateField	update_field
+components/signin/public/identity_manager/account_info.cc	453	UpdateField	update_field
+components/signin/public/identity_manager/account_info.cc	453	CoreAccountInfo::IsEmpty	CoreAccountInfo::is_empty
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetCoreAccountInfo	AccountInfo::get_core_account_info
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetAccountId	AccountInfo::get_account_id
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetGaiaId	AccountInfo::get_gaia_id
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetEmail	AccountInfo::get_email
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsUnderAdvancedProtection	AccountInfo::is_under_advanced_protection
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetFullName	AccountInfo::get_full_name
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetGivenName	AccountInfo::get_given_name
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetHostedDomain	AccountInfo::get_hosted_domain
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetAvatarUrl	AccountInfo::get_avatar_url
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetLastDownloadedAvatarUrlWithSize	AccountInfo::get_last_downloaded_avatar_url_with_size
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetAvatarImage	AccountInfo::get_avatar_image
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetLastAuthenticationAccessPoint	AccountInfo::get_last_authentication_access_point
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetAccountCapabilities	AccountInfo::get_account_capabilities
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsChildAccount	AccountInfo::is_child_account
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::GetLocale	AccountInfo::get_locale
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsEmpty	AccountInfo::is_empty
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsValid	AccountInfo::is_valid
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::UpdateWith	AccountInfo::update_with
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsManaged	AccountInfo::is_managed_domain
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsMemberOfFlexOrg	AccountInfo::is_member_of_flex_org
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsManaged	AccountInfo::is_managed
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::CanApplyAccountLevelEnterprisePolicies	AccountInfo::can_apply_account_level_enterprise_policies
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::IsEduAccount	AccountInfo::is_edu_account
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::CanHaveEmailAddressDisplayed	AccountInfo::can_have_email_address_displayed
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::Builder	AccountInfoBuilder::new
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::Builder	AccountInfoBuilder::from_core_account_info
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::Builder	AccountInfoBuilder::from_account_info
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::Build	AccountInfoBuilder::build
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetEmail	AccountInfoBuilder::set_email
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetAccountId	AccountInfoBuilder::set_account_id
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetIsUnderAdvancedProtection	AccountInfoBuilder::set_is_under_advanced_protection
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetFullName	AccountInfoBuilder::set_full_name
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetGivenName	AccountInfoBuilder::set_given_name
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetLastDownloadedAvatarUrlWithSize	AccountInfoBuilder::set_last_downloaded_avatar_url_with_size
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetAvatarImage	AccountInfoBuilder::set_avatar_image
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetLocale	AccountInfoBuilder::set_locale
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetHostedDomain	AccountInfoBuilder::set_hosted_domain
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetAvatarUrl	AccountInfoBuilder::set_avatar_url
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetLastAuthenticationAccessPoint	AccountInfoBuilder::set_last_authentication_access_point
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetIsChildAccount	AccountInfoBuilder::set_is_child_account
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::UpdateAccountCapabilitiesWith	AccountInfoBuilder::update_account_capabilities_with
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::SetAccountCapabilities	AccountInfoBuilder::set_account_capabilities
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::CreateWithPossiblyEmptyGaiaId	AccountInfoBuilder::create_with_possibly_empty_gaia_id
+components/signin/public/identity_manager/account_info.cc	453	AccountInfo::Builder::CreateWithPossiblyEmptyGaiaIdAndEmail	AccountInfoBuilder::create_with_possibly_empty_gaia_id_and_email
+components/signin/public/identity_manager/account_info.cc	453	operator==	builtin PartialEq for CoreAccountInfo
+components/signin/public/identity_manager/account_info.cc	453	operator<<	builtin Display for CoreAccountInfo
+components/signin/public/identity_manager/account_info.cc	453	operator<<	builtin Display for AccountInfo
+components/signin/public/identity_manager/account_info.cc	453	ConvertToJavaCoreAccountInfo	other-system Android
+components/signin/public/identity_manager/account_info.cc	453	ConvertToJavaAccountInfo	other-system Android
+components/signin/public/identity_manager/account_info.cc	453	ConvertFromJavaCoreAccountInfo	other-system Android
+components/signin/public/identity_manager/account_info.cc	453	ConvertFromJavaAccountInfo	other-system Android
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	(file)	types: ProfileOAuth2TokenServiceObserver trait; see lib.rs
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnRefreshTokenAvailable	ProfileOAuth2TokenServiceObserver::on_refresh_token_available
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnRefreshTokenRevoked	ProfileOAuth2TokenServiceObserver::on_refresh_token_revoked
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnRefreshTokensLoaded	ProfileOAuth2TokenServiceObserver::on_refresh_tokens_loaded
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnEndBatchChanges	ProfileOAuth2TokenServiceObserver::on_end_batch_changes
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnAuthErrorChanged	ProfileOAuth2TokenServiceObserver::on_auth_error_changed
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnAccountsOnDeviceChanged	other-system Apple
+components/signin/internal/identity_manager/profile_oauth2_token_service_observer.h	23	ProfileOAuth2TokenServiceObserver::OnAccountOnDeviceUpdated	other-system Apple
+components/signin/public/identity_manager/access_token_fetcher.h	93	(file)	types: AccessTokenFetcher, Mode, Source, TokenCallback; see lib.rs
+components/signin/public/identity_manager/access_token_fetcher.cc	243	(file)	types and constants: see lib.rs and the modules
+components/signin/public/identity_manager/access_token_fetcher.cc	243	ErrorToString	error_to_string
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::AccessTokenFetcher	AccessTokenFetcher::new
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::AccessTokenFetcher	AccessTokenFetcher::new_with_url_loader_factory
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::SetFetchStartTime	AccessTokenFetcher::set_fetch_start_time
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::VerifyScopeAccess	AccessTokenFetcher::verify_scope_access
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::IsRefreshTokenAvailable	AccessTokenFetcher::is_refresh_token_available
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::StartAccessTokenRequest	AccessTokenFetcher::start_access_token_request
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::OnRefreshTokenAvailable	AccessTokenFetcher::on_refresh_token_available
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::OnGetTokenSuccess	AccessTokenFetcher::on_get_token_success
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::OnGetTokenFailure	AccessTokenFetcher::on_get_token_failure
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::RecordLatency	AccessTokenFetcher::record_latency
+components/signin/public/identity_manager/access_token_fetcher.cc	243	AccessTokenFetcher::RunCallbackAndMaybeDie	AccessTokenFetcher::run_callback_and_maybe_die
+components/signin/public/base/signin_client.h	99	(file)	types: SigninClient, SignoutDecision, SigninClientState; see lib.rs
+components/signin/public/base/signin_client.h	99	SigninClient::DoFinalInit	SigninClient::do_final_init
+components/signin/public/base/signin_client.h	99	SigninClient::GetPrefs	SigninClient::get_prefs
+components/signin/public/base/signin_client.h	99	SigninClient::GetURLLoaderFactory	SigninClient::get_url_loader_factory
+components/signin/public/base/signin_client.h	99	SigninClient::GetCookieManager	SigninClient::get_cookie_manager
+components/signin/public/base/signin_client.h	99	SigninClient::GetNetworkContext	SigninClient::get_network_context
+components/signin/public/base/signin_client.h	99	SigninClient::set_is_clear_primary_account_allowed_for_testing	SigninClientState::set_is_clear_primary_account_allowed_for_testing
+components/signin/public/base/signin_client.h	99	SigninClient::AreSigninCookiesAllowed	SigninClient::are_signin_cookies_allowed
+components/signin/public/base/signin_client.h	99	SigninClient::AreSigninCookiesDeletedOnExit	SigninClient::are_signin_cookies_deleted_on_exit
+components/signin/public/base/signin_client.h	99	SigninClient::AddContentSettingsObserver	SigninClient::add_content_settings_observer
+components/signin/public/base/signin_client.h	99	SigninClient::RemoveContentSettingsObserver	SigninClient::remove_content_settings_observer
+components/signin/public/base/signin_client.h	99	SigninClient::AreNetworkCallsDelayed	SigninClient::are_network_calls_delayed
+components/signin/public/base/signin_client.h	99	SigninClient::DelayNetworkCall	SigninClient::delay_network_call
+components/signin/public/base/signin_client.h	99	SigninClient::CreateGaiaAuthFetcher	SigninClient::create_gaia_auth_fetcher
+components/signin/public/base/signin_client.h	99	SigninClient::GetClientChannel	SigninClient::get_client_channel
+components/signin/public/base/signin_client.h	99	SigninClient::OnPrimaryAccountChanged	SigninClient::on_primary_account_changed
+components/signin/public/base/signin_client.h	99	SigninClient::GetOAuthConsumerFromId	SigninClient::get_oauth_consumer_from_id
+components/signin/public/base/signin_client.h	99	ScopedObservationTraits<SigninClient, content_settings::Observer>::AddObserver	scoped_observation_add_observer
+components/signin/public/base/signin_client.h	99	ScopedObservationTraits<SigninClient, content_settings::Observer>::RemoveObserver	scoped_observation_remove_observer
+components/signin/public/base/signin_client.cc	29	(file)	no code outside functions
+components/signin/public/base/signin_client.cc	29	SigninClient::PreSignOut	SigninClient::pre_sign_out
+components/signin/public/base/signin_client.cc	29	SigninClient::IsClearPrimaryAccountAllowed	SigninClient::is_clear_primary_account_allowed
+components/signin/public/base/signin_client.cc	29	SigninClient::is_clear_primary_account_allowed_for_testing	SigninClient::is_clear_primary_account_allowed_for_testing
+components/signin/public/base/signin_client.cc	29	SigninClient::CreateBoundSessionOAuthMultiloginDelegate	SigninClient::create_bound_session_oauth_multilogin_delegate
+components/signin/public/base/signin_client.cc	29	SigninClient::GetDeviceBoundSessionManager	SigninClient::get_device_bound_session_manager
+components/signin/public/base/signin_client.cc	29	SigninClient::IsAccountSignedInOnOtherProfile	SigninClient::is_account_signed_in_on_other_profile
+sql/table_management_helpers.h	102	(file)	constants and functions: PLACEHOLDER, see lib.rs
+sql/table_management_helpers.cc	236	(file)	no code outside functions
+sql/table_management_helpers.cc	236	InsertBuilderInternal	insert_builder_internal
+sql/table_management_helpers.cc	236	DeleteBuilderInternal	delete_builder_internal
+sql/table_management_helpers.cc	236	UpdateBuilderInternal	update_builder_internal
+sql/table_management_helpers.cc	236	SelectBuilderInternal	select_builder_internal
+sql/table_management_helpers.cc	236	CreateTable	create_table
+sql/table_management_helpers.cc	236	CreateIndex	create_index
+sql/table_management_helpers.cc	236	InsertBuilder	insert_builder
+sql/table_management_helpers.cc	236	CachedInsertBuilder	cached_insert_builder
+sql/table_management_helpers.cc	236	RenameTable	rename_table
+sql/table_management_helpers.cc	236	AddColumn	add_column
+sql/table_management_helpers.cc	236	DropColumn	drop_column
+sql/table_management_helpers.cc	236	DeleteBuilder	delete_builder
+sql/table_management_helpers.cc	236	CachedDeleteBuilder	cached_delete_builder
+sql/table_management_helpers.cc	236	DeleteAllRows	delete_all_rows
+sql/table_management_helpers.cc	236	DeleteFromTable	delete_from_table
+sql/table_management_helpers.cc	236	DeleteWhereColumnEq	delete_where_column_eq_str
+sql/table_management_helpers.cc	236	DeleteWhereColumnEq	delete_where_column_eq_i64
+sql/table_management_helpers.cc	236	UpdateBuilder	update_builder
+sql/table_management_helpers.cc	236	CachedUpdateBuilder	cached_update_builder
+sql/table_management_helpers.cc	236	SelectBuilder	select_builder
+sql/table_management_helpers.cc	236	CachedSelectBuilder	cached_select_builder

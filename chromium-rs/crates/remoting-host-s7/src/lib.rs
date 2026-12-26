@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 17 C++ tests of the file transfer
-//! are not ported, and five D-Bus headers were not compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -19,16 +19,24 @@
 //!
 //! ## Tests not ported
 //!
-//! Seventeen of the 24 `TEST_F` cases of
-//! `remoting/host/file_transfer/ipc_file_operations_unittest.cc` are not
-//! ported. Each of them runs a complete file transfer, or waits for the
-//! disconnect of the Mojo channel to a desktop session agent. Their fixture
-//! `IpcFileOperationsTest` connects `IpcFileOperations` through a fake
-//! `DesktopSessionAgent` and `SessionFileOperationsHandler` to
-//! `LocalFileOperations`, and sets the file chooser to `FakeFileChooser`.
-//! `LocalFileOperations`, `FakeFileChooser` and `directory_helpers.cc` are in
-//! no slice, and the agent is not ported. The cases not ported are:
-//! `WritesThreeChunks`, `DroppingCancelsRemoteWriter`,
+//! All 24 `TEST_F` cases of `remoting/host/file_transfer/ipc_file_operations_unittest.cc`
+//! are ported. Seven of them do not run a file transfer. They are in
+//! `ipc_file_operations.rs`, with a fake request handler in place of the desktop
+//! session: `ErrorWhenReadChunkCalledBeforeOpen`,
+//! `ErrorWhenWriteChunkCalledBeforeOpen`, `ErrorWhenCloseCalledBeforeOpen`,
+//! `ErrorReturnedByFileReadRequestHandler`, `ErrorReturnedByFileWriteRequestHandler`,
+//! `ErrorWhenUsingExistingFileOperationsAfterFactoryDestroyed` and
+//! `ErrorWhenUsingNewFileOperationsAfterFactoryDestroyed`.
+//!
+//! The other seventeen run a complete file transfer, or wait for the disconnect
+//! of the Mojo channel to the desktop session. They are in
+//! `ipc_file_operations/end_to_end_tests.rs`, with the same inputs and expected
+//! values. As in the C++ fixture, an `IpcFileOperations` talks over a Mojo pipe
+//! to a fake desktop session, which serves the requests with a
+//! `SessionFileOperationsHandler`. The C++ `LocalFileOperations`,
+//! `FakeFileChooser` and `directory_helpers.cc` are in no slice, so the session
+//! uses the test-only stand-in `TestLocalFileOperations`. See the differences
+//! below. The seventeen are `WritesThreeChunks`, `DroppingCancelsRemoteWriter`,
 //! `CancelsWhileOperationPending`, `ReadsThreeChunks`, `ReaderHandlesEof`,
 //! `ReaderHandlesZeroSize`, `ConcurrentReadOperationsSupported`,
 //! `ConcurrentWriteOperationsSupported`,
@@ -41,13 +49,6 @@
 //! `ErrorWhenReadChunkCalledAfterReceiverDisconnect`,
 //! `ErrorWhenWriteChunkCalledAfterReceiverDisconnect` and
 //! `ErrorWhenCloseCalledAfterReceiverDisconnect`.
-//!
-//! The other seven cases are ported in `ipc_file_operations.rs`, with a fake
-//! request handler in place of the desktop session: `ErrorWhenReadChunkCalledBeforeOpen`,
-//! `ErrorWhenWriteChunkCalledBeforeOpen`, `ErrorWhenCloseCalledBeforeOpen`,
-//! `ErrorReturnedByFileReadRequestHandler`, `ErrorReturnedByFileWriteRequestHandler`,
-//! `ErrorWhenUsingExistingFileOperationsAfterFactoryDestroyed` and
-//! `ErrorWhenUsingNewFileOperationsAfterFactoryDestroyed`.
 //!
 //! The 28 tests of `remoting/host/linux/created_session_tracker_unittest.cc`
 //! are ported in `linux/created_session_tracker.rs`.
@@ -70,6 +71,10 @@
 //!   run on the `TaskQueue` that is passed in.
 //! - `SessionFileOperationsHandler::new` takes the `TaskQueue` that the pipes
 //!   run on. The C++ constructor does not, and uses the current sequence.
+//! - The C++ associated remotes and receivers (`AssociatedRemote`,
+//!   `UniqueAssociatedReceiverSet`) are ordinary Mojo pipes here, since
+//!   `chromium-mojom` has no associated endpoints. Their messages are not
+//!   ordered with those of the pipe that carries them.
 //! - If `create_reader` or `create_writer` returns `None`, the handler answers
 //!   with `FileTransfer_Error_Type_UNEXPECTED_ERROR`. The C++ `CreateReader`
 //!   never returns null.
@@ -86,6 +91,8 @@
 //! - `PipewireMouseCursorMonitor` takes the `TaskQueue` that runs the initial
 //!   report, in place of the current sequence. The capturer is the trait
 //!   `PipewireMouseCursorCapturer`, since `remoting-host-s8` is not ported.
+//! - `PipewireMouseCursorMonitor::init` takes ownership of the callback. The C++
+//!   keeps a raw pointer to a callback that the caller owns.
 //! - `PipewireMouseCursorMonitor` takes its callback out while the callback
 //!   runs. A cursor change that the callback itself causes is therefore not
 //!   reported to it. The C++ callback would run again.
@@ -111,6 +118,14 @@
 //!   because this port has no logging.
 //! - The C++ `DCHECK`s on the sequence and the blocking-call annotations are
 //!   left out.
+//! - The end-to-end tests of the file transfer use `TestLocalFileOperations`, a
+//!   stand-in for `LocalFileOperations` that is only in the test module. It
+//!   uses `std::fs` and has no file proxy, no ensure-user check and no file
+//!   chooser dialog. Every file error is `IO_ERROR`. Its `.part` file, its
+//!   unique names (at most 100, as `base::GetUniquePath`) and its move on close
+//!   follow the C++. Dropping an open writer deletes its `.part` file. Closing
+//!   the file does not report errors. The file chooser is a thread-local result,
+//!   which the test sets, in place of `FakeFileChooser`.
 //! - `CurtainModeWayland` and `DesktopResolution` have no C++ unit tests. The
 //!   tests in these files were written from the C++ source.
 

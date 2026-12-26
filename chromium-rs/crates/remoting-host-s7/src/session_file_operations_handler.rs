@@ -299,6 +299,26 @@ fn unexpected_error() -> FileTransfer_Error {
 }
 
 #[cfg(test)]
+impl SessionFileOperationsHandler {
+    /// `file_readers_.size()` in the C++ test fixture.
+    pub(crate) fn reader_count(&self) -> usize {
+        self.file_readers.len()
+    }
+
+    /// `file_writers_.size()` in the C++ test fixture.
+    pub(crate) fn writer_count(&self) -> usize {
+        self.file_writers.len()
+    }
+
+    /// `file_readers_.Clear()` and `file_writers_.Clear()` in the C++ test
+    /// fixture. Closing the pipes runs the disconnect handlers of the remotes.
+    pub(crate) fn clear_receivers(&self) {
+        self.file_readers.clear();
+        self.file_writers.clear();
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use remoting_host_s2::file_transfer::file_operations::{OpenCallback, ReadCallback, State};

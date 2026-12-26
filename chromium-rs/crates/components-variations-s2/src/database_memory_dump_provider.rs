@@ -76,8 +76,8 @@ struct MemoryUsageResult {
 }
 
 impl MemoryUsageResult {
-    /// The sum that is reported as `size`. In C++ this is `int` arithmetic,
-    /// which overflows, so it wraps here.
+    /// The sum that is reported as `size`. The three values are `i32`, and the
+    /// sum wraps on overflow.
     fn total(&self) -> i32 {
         self.cache_size
             .wrapping_add(self.schema_size)

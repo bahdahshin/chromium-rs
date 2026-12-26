@@ -290,7 +290,7 @@ fn test_write_invalid_utf8() {
         ..Config::default()
     };
 
-    let invalid_str = Value::InvalidUtf8(vec![0xff, 0xfe]);
+    let invalid_str = Value::invalid_utf8_string_value_for_testing_bytes(&[0xff, 0xfe]);
     assert_eq!(
         do_write_with_config(&invalid_str, &config),
         Some(vec![0x62, 0xff, 0xfe])
@@ -300,11 +300,14 @@ fn test_write_invalid_utf8() {
     // UTF-8 string keys.
     let map = map_of(vec![
         (s("\u{e9}"), i(6)),
-        (Value::InvalidUtf8(vec![0x80, 0x80]), i(5)),
+        (
+            Value::invalid_utf8_string_value_for_testing_bytes(&[0x80, 0x80]),
+            i(5),
+        ),
         (s("bb"), i(4)),
         (
-            Value::InvalidUtf8(vec![0xff]),
-            Value::InvalidUtf8(vec![0xfe]),
+            Value::invalid_utf8_string_value_for_testing_bytes(&[0xff]),
+            Value::invalid_utf8_string_value_for_testing_bytes(&[0xfe]),
         ),
         (s("a"), i(2)),
         (i(1), s("int_key")),
@@ -397,6 +400,7 @@ fn overly_nested_cbor() {
 
 #[test]
 fn metrics_recorded_on_success() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     let cbor = do_write(&i(1), DEFAULT_MAX_NESTING_DEPTH).expect("cbor");
 
@@ -410,6 +414,7 @@ fn metrics_recorded_on_success() {
 
 #[test]
 fn metrics_recorded_on_failure() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     // Exceeding the nesting limit is the only way `Write()` can fail without
     // hitting a `NOTREACHED()`.
@@ -427,6 +432,7 @@ fn metrics_recorded_on_failure() {
 
 #[test]
 fn metrics_not_recorded_when_writer_is_selected_explicitly() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     // Selecting the writer explicitly opts out of the metrics.
     for use_rust in [Some(true), Some(false)] {
@@ -446,6 +452,6 @@ fn metrics_not_recorded_when_writer_is_selected_explicitly() {
 fn invalid_utf8_without_the_testing_flag_panics() {
     // `NOTREACHED()` in C++: invalid UTF-8 may only be written with
     // `allow_invalid_utf8_for_testing`.
-    let invalid = Value::InvalidUtf8(vec![0xff]);
+    let invalid = Value::invalid_utf8_string_value_for_testing_bytes(&[0xff]);
     let _ = do_write(&invalid, DEFAULT_MAX_NESTING_DEPTH);
 }

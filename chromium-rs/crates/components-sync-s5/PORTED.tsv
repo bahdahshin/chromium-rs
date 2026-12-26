@@ -43,37 +43,37 @@ components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::ToProto	A
 components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::EstimateMemoryUsage	AttachmentMetadata::estimate_memory_usage
 components/sync/protocol/attachment_metadata.cc	88	AttachmentMetadata::AttachmentMetadata	builtin Clone
 components/sync/protocol/attachment_metadata.cc	88	PrintTo	builtin Display (AttachmentMetadata::fmt)
-components/sync/protocol/proto_value_conversions.h	265	(file)	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	(file)	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueVisitor	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitSecret	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitEnum	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueDictImpl	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
-components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitImpl	missing not ported: needs a conversion for each sync message, written from protobuf reflection, which chromium-proto does not provide
+components/sync/protocol/proto_value_conversions.h	265	(file)	ProtoValueConversionOptions, UniquePositionDebugString
+components/sync/protocol/proto_value_conversions.cc	328	(file)	the *_to_value functions, with the IMPLEMENT_PROTO_TO_VALUE and _WITH_OPTIONS macros
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueVisitor	ToValueVisitor::new
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	ToValueVisitor::visit_bytes
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitBytes	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitSecret	ToValueVisitor::visit_secret
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitEnum	ToValueVisitor::visit_enum
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_repeated
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::Visit	ToValueVisitor::visit_entity_specifics
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_get_update_triggers
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_autofill_wallet_specifics
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::value_unique_position
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValueDictImpl	ToValueVisitor::to_value_dict_impl
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_string
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_int64
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_uint64
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_uint32
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_int32
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	ToValueVisitor::to_value_bool
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	to_value_float
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::ToValue	to_value_double
+components/sync/protocol/proto_value_conversions.cc	328	ToValueVisitor::VisitImpl	ToValueVisitor::visit_impl
 components/sync/protocol/entity_data.h	43	(file)	EntityData
 components/sync/protocol/entity_data.h	43	EntityData::is_deleted	EntityData::is_deleted
-components/sync/protocol/entity_data.cc	86	(file)	none
-components/sync/protocol/entity_data.cc	86	EntityData::ToDictionaryValue	missing needs the value conversions of proto_value_conversions, which are not ported
-components/sync/protocol/entity_data.cc	86	EntityData::EstimateMemoryUsage	missing needs the memory estimates of proto_memory_estimations.h, which no crate has
-components/sync/protocol/entity_data.cc	86	PrintTo	missing needs EntitySpecificsToValue from proto_value_conversions, which is not ported
+components/sync/protocol/entity_data.cc	86	(file)	builtin Default for EntityData; the copy and move operations are builtin too
+components/sync/protocol/entity_data.cc	86	EntityData::ToDictionaryValue	EntityData::to_dictionary_value
+components/sync/protocol/entity_data.cc	86	EntityData::EstimateMemoryUsage	EntityData::estimate_memory_usage
+components/sync/protocol/entity_data.cc	86	PrintTo	print_to
 components/sync/model/data_type_sync_bridge.h	72	(file)	DataTypeSyncBridge, CommitAttemptFailedBehavior
 components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::MergeFullSyncData	DataTypeSyncBridge::merge_full_sync_data
 components/sync/model/data_type_sync_bridge.h	72	DataTypeSyncBridge::ApplyIncrementalSyncChanges	DataTypeSyncBridge::apply_incremental_sync_changes

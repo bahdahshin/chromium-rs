@@ -1,0 +1,24 @@
+[package]
+name = "components-content-settings-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/content_settings/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-bookmarks-s1 = { path = "../components-bookmarks-s1" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+url-4 = { path = "../url-4" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

@@ -495,6 +495,9 @@ impl Writer for IpcWriter {
 }
 
 #[cfg(test)]
+mod end_to_end_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::file_transfer_mojom::to_mojom_error;

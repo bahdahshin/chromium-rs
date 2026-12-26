@@ -79,9 +79,11 @@ pub fn time_to_sql_value(time: Time) -> i64 {
 }
 
 /// `GetSqlStatementStringForTracing`. Tracing is not ported; the function is
-/// kept so that its text is available.
+/// kept so that its text is available. Chromium is built with
+/// `SQLITE_OMIT_TRACE`, where the C++ returns `sqlite3_sql`, the text without
+/// the bound values, so this returns `sql()` too.
 pub fn get_sql_statement_string_for_tracing(stmt: &dyn SqliteStatement) -> String {
-    stmt.expanded_sql()
+    stmt.sql()
 }
 
 /// `sql::Statement`: a statement that is bound, run and read.
@@ -546,6 +548,21 @@ mod tests {
         let input: Vec<u16> = "x%_\\".encode_utf16().collect();
         let expected: Vec<u16> = "x\\%\\_\\\\".encode_utf16().collect();
         assert_eq!(escape_for_like_utf16(&input), expected);
+    }
+
+    #[test]
+    fn tracing_text_is_the_sql_without_bound_values() {
+        let fake = crate::fake_database::FakeDatabase::new();
+        let host: std::rc::Rc<dyn crate::database::DatabaseHost> = fake.clone();
+        let mut select =
+            Statement::from_ref(host.get_unique_statement("SELECT value FROM meta WHERE key=?"));
+        select.bind_string(0, b"secret");
+        let text = select
+            .ref_
+            .with_stmt(|stmt| get_sql_statement_string_for_tracing(stmt))
+            .unwrap_or_default();
+        assert_eq!(text, "SELECT value FROM meta WHERE key=?");
+        assert!(!text.contains("secret"));
     }
 
     #[test]

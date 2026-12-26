@@ -361,3 +361,298 @@ impl InitializedMetaTable {
         self.0.delete_key(key)
     }
 }
+
+/// The tests of `sql/meta_table_unittest.cc` that the scripted database of
+/// [`crate::fake_database`] can decide. They run the meta table statements,
+/// the init transaction, and the raze decision of this crate. The tests that
+/// need `sql::Database` itself are named in `lib.rs`.
+#[cfg(test)]
+mod fake_db_tests {
+    use super::*;
+    use crate::fake_database::FakeDatabase;
+
+    fn open() -> (Rc<FakeDatabase>, Rc<dyn DatabaseHost>) {
+        let fake = FakeDatabase::new();
+        let host: Rc<dyn DatabaseHost> = fake.clone();
+        (fake, host)
+    }
+
+    #[test]
+    fn does_table_exist() {
+        let (_fake, host) = open();
+        assert!(!MetaTable::does_table_exist(host.as_ref()));
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+        }
+        assert!(MetaTable::does_table_exist(host.as_ref()));
+    }
+
+    #[test]
+    fn delete_table_for_testing() {
+        let (_fake, host) = open();
+        let mut meta_table = MetaTable::new();
+        assert!(meta_table.init(&host, 1, 1));
+        assert!(MetaTable::delete_table_for_testing(host.as_ref()));
+        assert!(!MetaTable::does_table_exist(host.as_ref()));
+    }
+
+    #[test]
+    fn raze_if_incompatible_preserves_databases_without_metadata() {
+        let (_fake, host) = open();
+        assert!(host.execute("CREATE TABLE data(id INTEGER PRIMARY KEY)"));
+        assert!(host.does_table_exist("data"));
+        // The table should not have been cleared, since the database does not have a
+        // metadata table.
+        assert_eq!(
+            MetaTable::raze_if_incompatible(host.as_ref(), 1, 1),
+            RazeIfIncompatibleResult::Compatible
+        );
+        assert!(host.does_table_exist("data"));
+    }
+
+    #[test]
+    fn raze_if_incompatible_razes_incompatibly_old_tables() {
+        let (_fake, host) = open();
+        let written_version = 1;
+        let compatible_version = 1;
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, written_version, compatible_version));
+            assert!(host.execute("CREATE TABLE data(id INTEGER PRIMARY KEY)"));
+            assert!(host.does_table_exist("data"));
+        }
+        // The least version compatible with the written database is greater
+        // than the current version, so the table is razed.
+        assert_eq!(
+            MetaTable::raze_if_incompatible(
+                host.as_ref(),
+                written_version + 1,
+                written_version + 1
+            ),
+            RazeIfIncompatibleResult::RazedSuccessfully
+        );
+        assert!(!host.does_table_exist("data"));
+    }
+
+    #[test]
+    fn raze_if_incompatible_razes_incompatibly_new_tables() {
+        let (_fake, host) = open();
+        let compatible_version = 2;
+        let written_version = 3;
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, written_version, compatible_version));
+            assert!(host.execute("CREATE TABLE data(id INTEGER PRIMARY KEY)"));
+            assert!(host.does_table_exist("data"));
+        }
+        assert_eq!(
+            MetaTable::raze_if_incompatible(
+                host.as_ref(),
+                MetaTable::NO_LOWEST_SUPPORTED_VERSION,
+                compatible_version - 1
+            ),
+            RazeIfIncompatibleResult::RazedSuccessfully
+        );
+        assert!(!host.does_table_exist("data"));
+    }
+
+    #[test]
+    fn raze_if_incompatible_does_not_raze_when_it_should_not() {
+        let (_fake, host) = open();
+        let version = 2;
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, version, version - 1));
+            assert!(host.execute("CREATE TABLE data(id INTEGER PRIMARY KEY)"));
+            assert!(host.does_table_exist("data"));
+        }
+        assert_eq!(
+            MetaTable::raze_if_incompatible(host.as_ref(), version, version),
+            RazeIfIncompatibleResult::Compatible
+        );
+        assert!(
+            host.does_table_exist("data"),
+            "Table should still exist if the database version is exactly right."
+        );
+        assert_eq!(
+            MetaTable::raze_if_incompatible(host.as_ref(), version - 1, version),
+            RazeIfIncompatibleResult::Compatible
+        );
+        assert!(
+            host.does_table_exist("data"),
+            "... or if the lower bound is less than the actual version"
+        );
+        assert_eq!(
+            MetaTable::raze_if_incompatible(
+                host.as_ref(),
+                MetaTable::NO_LOWEST_SUPPORTED_VERSION,
+                version
+            ),
+            RazeIfIncompatibleResult::Compatible
+        );
+        assert!(
+            host.does_table_exist("data"),
+            "... or if the lower bound is not set"
+        );
+        assert_eq!(
+            MetaTable::raze_if_incompatible(
+                host.as_ref(),
+                MetaTable::NO_LOWEST_SUPPORTED_VERSION,
+                version - 1
+            ),
+            RazeIfIncompatibleResult::Compatible
+        );
+        assert!(
+            host.does_table_exist("data"),
+            "... even if the current version exactly matches the written \
+             database's least compatible version."
+        );
+    }
+
+    #[test]
+    fn version_number() {
+        let (_fake, host) = open();
+        // Compatibility versions one less than the main versions to make sure
+        // the values aren't being crossed with each other.
+        let version_first = 2;
+        let compat_version_first = version_first - 1;
+        let version_second = 4;
+        let compat_version_second = version_second - 1;
+        let version_third = 6;
+        let compat_version_third = version_third - 1;
+        // First Init() sets the version info as expected.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, version_first, compat_version_first));
+            assert_eq!(version_first, meta_table.get_version_number());
+            assert_eq!(
+                compat_version_first,
+                meta_table.get_compatible_version_number()
+            );
+        }
+        // Second Init() does not change the version info.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, version_second, compat_version_second));
+            assert_eq!(version_first, meta_table.get_version_number());
+            assert_eq!(
+                compat_version_first,
+                meta_table.get_compatible_version_number()
+            );
+            assert!(meta_table.set_version_number(version_second));
+            assert!(meta_table.set_compatible_version_number(compat_version_second));
+        }
+        // Version info from Set*() calls is seen.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, version_third, compat_version_third));
+            assert_eq!(version_second, meta_table.get_version_number());
+            assert_eq!(
+                compat_version_second,
+                meta_table.get_compatible_version_number()
+            );
+        }
+    }
+
+    #[test]
+    fn string_value() {
+        let (_fake, host) = open();
+        let key = "String Key";
+        let first_value = b"First Value".to_vec();
+        let second_value = b"Second Value".to_vec();
+        // Initially, the value isn't there until set.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert!(meta_table.get_value::<Vec<u8>>(key).is_none());
+            assert!(meta_table.set_value(key, first_value.clone()));
+            assert_eq!(
+                meta_table.get_value::<Vec<u8>>(key),
+                Some(first_value.clone())
+            );
+        }
+        // Value is persistent across different instances.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<Vec<u8>>(key), Some(first_value));
+            assert!(meta_table.set_value(key, second_value.clone()));
+        }
+        // Existing value was successfully changed.
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<Vec<u8>>(key), Some(second_value));
+        }
+    }
+
+    #[test]
+    fn int_value() {
+        let (_fake, host) = open();
+        let key = "Int Key";
+        let first_value: i32 = 17;
+        let second_value: i32 = 23;
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert!(meta_table.get_value::<i32>(key).is_none());
+            assert!(meta_table.set_value(key, first_value));
+            assert_eq!(meta_table.get_value::<i32>(key), Some(first_value));
+        }
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<i32>(key), Some(first_value));
+            assert!(meta_table.set_value(key, second_value));
+        }
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<i32>(key), Some(second_value));
+        }
+    }
+
+    #[test]
+    fn int64_value() {
+        let (_fake, host) = open();
+        let key = "Int Key";
+        let first_value: i64 = 5_000_000_017;
+        let second_value: i64 = 5_000_000_023;
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert!(meta_table.get_value::<i64>(key).is_none());
+            assert!(meta_table.set_value(key, first_value));
+            assert_eq!(meta_table.get_value::<i64>(key), Some(first_value));
+        }
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<i64>(key), Some(first_value));
+            assert!(meta_table.set_value(key, second_value));
+        }
+        {
+            let mut meta_table = MetaTable::new();
+            assert!(meta_table.init(&host, 1, 1));
+            assert_eq!(meta_table.get_value::<i64>(key), Some(second_value));
+        }
+    }
+
+    #[test]
+    fn delete_key() {
+        let (_fake, host) = open();
+        let key = "String Key";
+        let value = b"String Value".to_vec();
+        let mut meta_table = MetaTable::new();
+        assert!(meta_table.init(&host, 1, 1));
+        // Value isn't present.
+        assert!(meta_table.get_value::<Vec<u8>>(key).is_none());
+        // Now value is present.
+        assert!(meta_table.set_value(key, value.clone()));
+        assert_eq!(meta_table.get_value::<Vec<u8>>(key), Some(value));
+        // After delete value isn't present.
+        assert!(meta_table.delete_key(key));
+        assert!(meta_table.get_value::<Vec<u8>>(key).is_none());
+    }
+}

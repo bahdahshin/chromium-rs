@@ -375,6 +375,8 @@ impl<C: SecureBoxCrypto> RecoveryKeyStoreCertificate<C> {
 mod tests {
     use super::*;
     use crate::test_certs::{CERT_XML, SIG_XML};
+    use components_trusted_vault_s2::securebox::AeadAlgorithm;
+    use std::cell::RefCell;
 
     /// A node of a document, as libxml's reader returns it.
     #[derive(Clone, Debug)]
@@ -761,5 +763,282 @@ mod tests {
             CERT_XML,
             "not base 64"
         ));
+    }
+
+    /// A platform that records what the crate passes to it and answers with
+    /// fixed values. Its verdicts are not BoringSSL's. The tests that use it
+    /// check only the inputs of the crate, which are the logic under test. The
+    /// C++ tests whose result is a BoringSSL verdict are not ported with it.
+    struct RecordingPlatform {
+        /// The key type that `public_key_type` reports.
+        key_type: PublicKeyType,
+        /// The verdict of `build_path` and `verify_signature`.
+        verdict: bool,
+        /// The DER of each certificate that `parse_certificate` was given.
+        parsed: RefCell<Vec<Vec<u8>>>,
+        /// The intermediates and the time given to the last `build_path`.
+        built: RefCell<Option<(Vec<Vec<u8>>, Time)>>,
+        /// The kind, signature and data given to the last `verify_signature`.
+        verified: RefCell<Option<VerifiedCall>>,
+    }
+
+    /// The arguments of one `verify_signature` call: kind, signature and data.
+    type VerifiedCall = (SignatureKind, Vec<u8>, Vec<u8>);
+
+    impl RecordingPlatform {
+        fn new(key_type: PublicKeyType, verdict: bool) -> Self {
+            Self {
+                key_type,
+                verdict,
+                parsed: RefCell::new(Vec::new()),
+                built: RefCell::new(None),
+                verified: RefCell::new(None),
+            }
+        }
+    }
+
+    impl CertificatePlatform for RecordingPlatform {
+        type Certificate = Vec<u8>;
+        type TrustStore = ();
+        fn new_trust_store(&self) {}
+        fn add_trust_anchor(&self, _trust_store: &mut (), _der: &[u8]) -> bool {
+            true
+        }
+        /// Accepts only DER that starts with a SEQUENCE tag, as a certificate
+        /// does. Records each call.
+        fn parse_certificate(&self, der: &[u8]) -> Option<Vec<u8>> {
+            self.parsed.borrow_mut().push(der.to_vec());
+            (der.first() == Some(&0x30)).then(|| der.to_vec())
+        }
+        fn public_key_type(&self, _certificate: &Vec<u8>) -> PublicKeyType {
+            self.key_type
+        }
+        fn has_digital_signature_key_usage(&self, _certificate: &Vec<u8>) -> bool {
+            true
+        }
+        fn spki_tlv<'a>(&self, _certificate: &'a Vec<u8>) -> &'a [u8] {
+            &[]
+        }
+        fn build_path(
+            &self,
+            _store: &(),
+            _certificate: &Vec<u8>,
+            intermediates: &[Vec<u8>],
+            current_time: Time,
+        ) -> bool {
+            *self.built.borrow_mut() = Some((intermediates.to_vec(), current_time));
+            self.verdict
+        }
+        fn verify_signature(
+            &self,
+            kind: SignatureKind,
+            signature: &[u8],
+            _certificate: &Vec<u8>,
+            data: &[u8],
+        ) -> bool {
+            *self.verified.borrow_mut() = Some((kind, signature.to_vec(), data.to_vec()));
+            self.verdict
+        }
+    }
+
+    /// The crate passes the intermediates that have valid base64, in order,
+    /// after the leaf certificate. The C++ test
+    /// `Internals_VerifySignatureChainSkipsNotB64Intermediates` checks the
+    /// result of this, which is a BoringSSL verdict and is not ported.
+    #[test]
+    fn verify_signature_chain_passes_only_valid_intermediates() {
+        let platform = RecordingPlatform::new(PublicKeyType::Rsa, true);
+        let intermediates = vec![
+            "not base 64".to_string(),
+            get_intermediate1().to_string(),
+            get_intermediate2().to_string(),
+        ];
+        let time = Time::from_time_t(1_700_000_000);
+        let certificate =
+            verify_signature_chain(&platform, get_certificate(), &intermediates, time);
+        let leaf = base64_decode(get_certificate()).expect("the leaf is base64");
+        let i1 = base64_decode(get_intermediate1()).expect("intermediate 1 is base64");
+        let i2 = base64_decode(get_intermediate2()).expect("intermediate 2 is base64");
+        assert_eq!(certificate, Some(leaf.clone()));
+        assert_eq!(
+            *platform.parsed.borrow(),
+            vec![leaf, i1.clone(), i2.clone()],
+            "the invalid base64 intermediate is never parsed"
+        );
+        assert_eq!(*platform.built.borrow(), Some((vec![i1, i2], time)));
+    }
+
+    /// The time that the caller gives reaches the path builder unchanged, both
+    /// for a time after and a time before the validity period. The chain is
+    /// rejected when the platform rejects it. The C++ tests
+    /// `Internals_VerifySignatureChainExpired` and
+    /// `Internals_VerifySignatureChainNotYetValid` check the verdict, which is
+    /// BoringSSL's and is not ported.
+    #[test]
+    fn verify_signature_chain_passes_time_to_path_builder() {
+        let platform = RecordingPlatform::new(PublicKeyType::Rsa, false);
+        let intermediates = vec![get_intermediate1().to_string()];
+        let after = Time::from_time_t(1_700_000_000 + 10_000 * 86_400);
+        let before = Time::from_time_t(1_700_000_000 - 10_000 * 86_400);
+        assert_eq!(
+            verify_signature_chain(&platform, get_certificate(), &intermediates, after),
+            None
+        );
+        assert_eq!(platform.built.borrow().as_ref().map(|b| b.1), Some(after));
+        assert_eq!(
+            verify_signature_chain(&platform, get_certificate(), &intermediates, before),
+            None
+        );
+        assert_eq!(platform.built.borrow().as_ref().map(|b| b.1), Some(before));
+    }
+
+    /// The signature kind follows the key type, and the signed bytes are the
+    /// cert.xml bytes and the decoded signature. An unknown key type is
+    /// rejected before the platform is asked. The C++ tests
+    /// `Internals_VerifySignature` and `Internals_VerifySignatureNotValid`
+    /// check the verdict, which is BoringSSL's and is not ported.
+    #[test]
+    fn verify_signature_passes_kind_and_bytes_to_platform() {
+        let signature = base64_decode(get_signature()).expect("the signature is base64");
+        let certificate = vec![0x30];
+
+        let rsa = RecordingPlatform::new(PublicKeyType::Rsa, true);
+        assert!(verify_signature(
+            &rsa,
+            &certificate,
+            CERT_XML,
+            get_signature()
+        ));
+        assert_eq!(
+            *rsa.verified.borrow(),
+            Some((
+                SignatureKind::RsaPkcs1Sha256,
+                signature.clone(),
+                CERT_XML.as_bytes().to_vec()
+            ))
+        );
+
+        let ecdsa = RecordingPlatform::new(PublicKeyType::Ecdsa, true);
+        assert!(verify_signature(
+            &ecdsa,
+            &certificate,
+            CERT_XML,
+            get_signature()
+        ));
+        assert_eq!(
+            ecdsa.verified.borrow().as_ref().map(|v| v.0),
+            Some(SignatureKind::EcdsaSha256)
+        );
+
+        let unknown = RecordingPlatform::new(PublicKeyType::Unknown, true);
+        assert!(!verify_signature(
+            &unknown,
+            &certificate,
+            CERT_XML,
+            get_signature()
+        ));
+        assert_eq!(*unknown.verified.borrow(), None);
+    }
+
+    /// The SecureBox crypto of the tests that never reach a key. `Parse`
+    /// returns None before it makes any key in these tests, so each function
+    /// is never called.
+    struct UnreachableCrypto;
+
+    impl SecureBoxCrypto for UnreachableCrypto {
+        type PrivateKey = ();
+        type PublicKey = ();
+        fn generate_ec_p256() {
+            unreachable!("the test does not reach a key")
+        }
+        fn private_key_from_ec_p256_scalar(_scalar: &[u8]) -> Option<()> {
+            unreachable!("the test does not reach a key")
+        }
+        fn private_key_is_ec_p256(_key: &()) -> bool {
+            unreachable!("the test does not reach a key")
+        }
+        fn private_key_to_ec_p256_scalar(_key: &()) -> [u8; 32] {
+            unreachable!("the test does not reach a key")
+        }
+        fn public_key_from_private_key(_key: &()) {
+            unreachable!("the test does not reach a key")
+        }
+        fn public_key_from_ec_p256_point(_point: &[u8]) -> Option<()> {
+            unreachable!("the test does not reach a key")
+        }
+        fn public_key_is_ec_p256(_key: &()) -> bool {
+            unreachable!("the test does not reach a key")
+        }
+        fn public_key_to_uncompressed_x962_point(_key: &()) -> Vec<u8> {
+            unreachable!("the test does not reach a key")
+        }
+        fn ecdh_p256(_public_key: &(), _private_key: &()) -> [u8; 32] {
+            unreachable!("the test does not reach a key")
+        }
+        fn hkdf_sha256_aes128_key(_key_material: &[u8], _salt: &[u8], _info: &[u8]) -> [u8; 16] {
+            unreachable!("the test does not reach a key")
+        }
+        fn random_bytes(_length: usize) -> Vec<u8> {
+            unreachable!("the test does not reach a key")
+        }
+        fn aead_seal(
+            _algorithm: AeadAlgorithm,
+            _key: &[u8],
+            _plaintext: &[u8],
+            _nonce: &[u8],
+            _additional_data: &[u8],
+        ) -> Vec<u8> {
+            unreachable!("the test does not reach a key")
+        }
+        fn aead_open(
+            _algorithm: AeadAlgorithm,
+            _key: &[u8],
+            _ciphertext: &[u8],
+            _nonce: &[u8],
+            _additional_data: &[u8],
+        ) -> Option<Vec<u8>> {
+            unreachable!("the test does not reach a key")
+        }
+        fn hmac_sha256(_key: &[u8], _data: &[u8]) -> [u8; 32] {
+            unreachable!("the test does not reach a key")
+        }
+        fn hmac_sha256_verify(_key: &[u8], _data: &[u8], _mac: &[u8; 32]) -> bool {
+            unreachable!("the test does not reach a key")
+        }
+    }
+
+    /// C++ `Parse_BadSigXml`. The sig.xml fails to parse, so no certificate is
+    /// parsed and the platform is never asked.
+    #[test]
+    fn parse_bad_sig_xml() {
+        let platform = RecordingPlatform::new(PublicKeyType::Rsa, true);
+        assert!(RecoveryKeyStoreCertificate::<UnreachableCrypto>::parse(
+            &platform,
+            &TestXmlParser,
+            CERT_XML,
+            "not sig xml",
+            Time::from_time_t(1_700_000_000),
+        )
+        .is_none());
+        assert!(platform.parsed.borrow().is_empty());
+        assert!(platform.built.borrow().is_none());
+    }
+
+    /// C++ `Parse_BadChain`. The chain of a sig.xml with one intermediate and
+    /// a leaf that is not valid base64 is not built, so the path builder is
+    /// never called.
+    #[test]
+    fn parse_bad_chain() {
+        let bad_sig_xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<signature>\n  <intermediates>\n    <cert>intermediate</cert>\n  </intermediates>\n  <certificate>certificate</certificate>\n  <value>signature</value>\n</signature>";
+        let platform = RecordingPlatform::new(PublicKeyType::Rsa, true);
+        assert!(RecoveryKeyStoreCertificate::<UnreachableCrypto>::parse(
+            &platform,
+            &TestXmlParser,
+            CERT_XML,
+            bad_sig_xml,
+            Time::from_time_t(1_700_000_000),
+        )
+        .is_none());
+        assert!(platform.built.borrow().is_none());
     }
 }

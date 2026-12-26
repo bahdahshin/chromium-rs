@@ -7,7 +7,7 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 15 C++ tests of the recovery key
+//! This crate has not been accepted, because 13 C++ tests of the recovery key
 //! store certificates are not ported.
 //!
 //! ## C++ files covered
@@ -72,39 +72,70 @@
 //! `components/trusted_vault/recovery_key_store_certificate_unittest.cc` and
 //! `components/trusted_vault/recovery_key_store_connection_unittest.cc`.
 //!
-//! The following tests of `recovery_key_store_connection_unittest.cc` are not
-//! ported: `RecoveryKeyStoreConnectionImplTest` (the two-line names at lines
-//! 158 and 197, `ShouldListVaults`, `ShouldHandleErrorsDuringListVaults`, the
-//! two-line names at lines 301 and 321, and `ShouldFetchAndParseCertificates`).
-//! They run `RecoveryKeyStoreConnectionImpl`, which is in
+//! The seven TEST_F of `recovery_key_store_connection_unittest.cc` are not
+//! ported. All of them create `RecoveryKeyStoreConnectionImpl`, which is in
 //! `components/trusted_vault/recovery_key_store_connection_impl.cc`. That file
-//! is in no slice, and this slice has only the interface.
+//! is in no slice and no crate. It calls `VaultServiceClient` and
+//! `TrustedVaultRequest`, which no crate in the tree has yet
+//! (`TrustedVaultRequest` is planned in `components-trusted-vault-s3`). The
+//! tests also need the network test loader. This slice has only the interface
+//! [`recovery_key_store_connection`]. The tests are
+//! `ShouldUpdateRecoveryKeyStoreAndHandleSuccess`,
+//! `ShouldHandleErrorsDuringUpdateRecoveryKeyStore`, `ShouldListVaults`,
+//! `ShouldHandleErrorsDuringListVaults`, `ShouldHandleNetworkErrorDuringFetch`,
+//! `ShouldHandleParseErrorDuringFetchCerts` and `ShouldFetchAndParseCertificates`.
 //!
-//! The following tests of `recovery_key_store_certificate_unittest.cc` are not
-//! ported. They check real certificate chains and signatures through
-//! BoringSSL's path builder and signature check, which the crate takes as the
-//! [`CertificatePlatform`] trait. No crate in the tree implements that trait,
-//! so the expected results cannot be produced here:
-//! `Internals_VerifySignatureChainSuccess`,
-//! `Internals_VerifySignatureChainSkipsNotB64Intermediates`,
-//! `Internals_VerifySignatureChainExpired`,
-//! `Internals_VerifySignatureChainNotYetValid`,
-//! `Internals_VerifySignature`, `Internals_VerifySignatureNotValid`,
-//! `Internals_VerifySignatureNotBase64`,
-//! `Internals_ExtractEndpointPKs`, `Internals_ExtractEndpointIgnoresBadCerts`,
-//! `Internals_ExtractEndpointIgnoresBadBase64`, `ParseSuccess`,
-//! `Parse_BadCertXml`, `Parse_BadSigXml`, `Parse_BadChain` and
-//! `Parse_BadSignature`.
+//! The 13 TEST_F of `recovery_key_store_certificate_unittest.cc` that are not
+//! ported are named here with the step whose result the test checks. Each of
+//! those steps is decided by BoringSSL or by a signature check, which the crate
+//! takes as the [`CertificatePlatform`] trait. A test platform that answers
+//! those steps with the C++ test's own expected results would only check that
+//! the stand-in returns what the test expects, so none is written. The crate's
+//! logic in these tests is covered by the tests of this crate named in the
+//! paragraph after this list.
+//!
+//! - `Internals_VerifySignatureChainSuccess`: the result of `build_path`.
+//! - `Internals_VerifySignatureChainSkipsNotB64Intermediates`: the result of
+//!   `build_path`. The skipped intermediate is checked by
+//!   `verify_signature_chain_passes_only_valid_intermediates`.
+//! - `Internals_VerifySignatureChainExpired`: the result of `build_path` for
+//!   a time after the validity period. The time is checked by
+//!   `verify_signature_chain_passes_time_to_path_builder`.
+//! - `Internals_VerifySignatureChainNotYetValid`: the result of `build_path`
+//!   for a time before the validity period. The time is checked by the same
+//!   test.
+//! - `Internals_VerifySignature`: the result of the signature check.
+//! - `Internals_VerifySignatureNotValid`: the result of the signature check.
+//! - `Internals_VerifySignatureNotBase64`: its first assertion is the result
+//!   of `build_path`. Its second step, the base64 check, is ported as
+//!   `verify_signature_rejects_not_base64_signature`, which is not the whole
+//!   test.
+//! - `Internals_ExtractEndpointPKs`: the result of `build_path` for each
+//!   endpoint, and the key type and SPKI of the endpoints, which need a DER
+//!   parser.
+//! - `Internals_ExtractEndpointIgnoresBadCerts`: the result of `build_path` for
+//!   the three valid endpoints.
+//! - `Internals_ExtractEndpointIgnoresBadBase64`: the result of `build_path`
+//!   for the three valid endpoints.
+//! - `ParseSuccess`: the chain and the signature check of `sig.xml`.
+//! - `Parse_BadCertXml`: `Parse` checks the chain and the signature of sig.xml
+//!   before it parses cert.xml, so the false result depends on the platform.
+//! - `Parse_BadSignature`: the result of the signature check.
+//!
+//! `Parse_BadSigXml` and `Parse_BadChain` are ported as `parse_bad_sig_xml`
+//! and `parse_bad_chain`. Both fail before the platform is asked for a
+//! verdict. The test-only crypto `UnreachableCrypto` is the `C` parameter
+//! of `Parse`, and none of its functions is called.
 //!
 //! `Internals_VerifySignatureChainCertificateNotB64` is ported with a platform
 //! that accepts nothing. Its result is decided by the base64 check before any
 //! certificate is parsed.
 //!
-//! `Internals_VerifySignatureNotBase64` is ported only for its last step: the
-//! base64 check of the signature. The C++ test first asserts that the chain of
-//! the certificate is valid, which needs the platform, so that assertion is not
-//! made here. The test is named in the list of tests not ported above and is
-//! not counted as ported.
+//! The extra tests `verify_signature_chain_passes_only_valid_intermediates`,
+//! `verify_signature_chain_passes_time_to_path_builder` and
+//! `verify_signature_passes_kind_and_bytes_to_platform` are not C++ tests.
+//! They use a platform that records its inputs and answers with a fixed
+//! verdict, and they check only the inputs.
 //!
 //! ## Differences from the C++
 //!

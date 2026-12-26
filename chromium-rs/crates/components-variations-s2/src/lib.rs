@@ -8,14 +8,14 @@
 //!
 //! All four pairs of files of `components/variations` and `components/safe_browsing`
 //! and the one of `sql` have their functions ported. The unit tests of
-//! `seed_reader_writer_unittest.cc` are ported, all 71 cases, each with the C++
-//! inputs and expected values.
+//! `seed_reader_writer_unittest.cc` are ported as 71 Rust tests, one per case.
+//! Their inputs and expected values were not compared with the C++ one by one.
 //!
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the tests of the seed reader and
-//! writer were not compared with the C++ value by value.
+//! This crate has not been accepted, because 67 of the 71 tests of the seed
+//! reader and writer were not compared with the C++ value by value.
 //!
 //! ## Files covered
 //!
@@ -33,9 +33,14 @@
 //!
 //! ## Not ported
 //!
-//! - The Android and iOS parts of `seed_reader_writer.cc`: the `SeedFiles_V16`
-//!   group and the platform branches that choose it. Only the Linux and
-//!   ChromeOS group, `SeedFilesLaunched`, is ported.
+//! - The Android and iOS parts of `seed_reader_writer.h` and `.cc`: the
+//!   `kSeedFilesGroup` constant (`SeedFiles_V16` on Android and iOS, where the
+//!   Rust has only `SeedFilesLaunched`), and the 50% and 10% probabilities of
+//!   `SetUpSeedFileTrial` on Android and iOS. The Rust has only the Linux and
+//!   ChromeOS values: control 0 and seed files 100.
+//! - The Android gzip branches of `Compress` and `Uncompress` in
+//!   `seed_reader_writer.cc`, which are used only where zstd is not used. Only
+//!   the zstd path is ported.
 //! - zstd and zlib. The workspace has no codec, so [`seed_codec::SeedCodec`] is
 //!   a trait that the caller implements. Without a codec the seed file cannot be
 //!   read or written.
@@ -62,8 +67,9 @@
 //! copy of the shared state, so a callback can drop the handle while the clear
 //! runs, as the C++ callback drops the reader inside `ClearAllSeedInfo()`.
 //!
-//! The cases are in `seed_reader_writer_tests`, one test per C++ case, in these
-//! modules:
+//! The cases are in `seed_reader_writer_tests`. Each Rust test has the name of
+//! one C++ test and runs over the parameter combinations of that C++ test, so
+//! one Rust test can stand for several C++ instances. In these modules:
 //!
 //! - `channels.rs`: the 4 `ExpectedFieldTrialGroup*` cases.
 //! - `group.rs`: the 47 `SeedReaderWriterSeedFilesGroupTest` cases.
@@ -94,7 +100,9 @@
 //!   references, and a flag says whether the handle is alive. The C++ uses weak
 //!   pointers.
 //! - Histograms go to the `chromium_base::metrics::Histograms` the caller
-//!   passes. Timings of the seed reader are the ticks of the file queue. Timings
+//!   passes. Timings of the seed reader (decompression and compression) use
+//!   `Clock::now_ticks` of the file task queue, which is the queue's clock and
+//!   not `base::TimeTicks::Now()` directly; a test clock can replace it. Timings
 //!   of the seed file writer are measured with `std::time::Instant`.
 //! - When zstd output is shorter than the declared size, the rest of the buffer
 //!   is zero, as in C++.
@@ -114,9 +122,10 @@
 //!   when the rename fails and the target is missing. Its name is not the C++
 //!   name.
 //! - The base64 decoding of the stored seed uses a lookup table, and the test
-//!   helpers encode in whole groups. Both give the same results as
-//!   `chromium_base::strings`, but are faster in the unoptimized test build, since
-//!   the seeds in the tests are up to 50 MB.
+//!   helpers encode in whole groups. The stored seed is decoded in C++ by
+//!   `base::Base64DecodeEarlyStartup`, which calls the `modp_b64` decoder. Its
+//!   source is not in the source tree, so the rules of the Rust decoder were not
+//!   compared with it.
 //!
 //!
 //! ## Tests of the other files

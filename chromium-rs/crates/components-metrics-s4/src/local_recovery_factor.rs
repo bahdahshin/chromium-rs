@@ -39,8 +39,8 @@ pub type RegisterCallback =
     Box<dyn FnOnce(SecurityDomainId, TrustedVaultRegistrationStatus, i32, bool)>;
 
 /// `trusted_vault::LocalRecoveryFactor`. Implementations are used on the same
-/// sequence as the `StandaloneTrustedVaultBackend`, so every method takes
-/// `&mut self`.
+/// sequence as the `StandaloneTrustedVaultBackend`. The methods that are not
+/// `const` in C++ take `&mut self`.
 pub trait LocalRecoveryFactor {
     /// Returns the type of this local recovery factor.
     fn get_recovery_factor_type(&self) -> LocalRecoveryFactorType;

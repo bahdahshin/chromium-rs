@@ -12,6 +12,16 @@
 //!
 //! The view borrows the children, so the borrow checker ends it when the
 //! children change. The C++ comment says the same.
+//!
+//! Differences from the C++:
+//! - `rbegin()` is `begin().rev()`, so it yields all the children from the last
+//!   to the first. `rend()` is an empty reverse iterator, not a position of
+//!   the range. Reverse iterators have no `==` in Rust, so the C++ comparisons
+//!   of `rbegin()` with `rend()` are not ported as comparisons.
+//! - `Iter::offset` returns `None` outside the range, where C++ `operator[]`
+//!   on an iterator has no check. A `+=` or `-=` that would move the position
+//!   before the first child leaves the position unchanged.
+//! - The `CHECK` of `operator[]`, `front()` and `back()` is a panic.
 
 use std::cmp::Ordering;
 use std::ops::{Add, AddAssign, Sub, SubAssign};
@@ -36,6 +46,17 @@ impl<N> Clone for Iter<'_, N> {
 }
 
 impl<N> Copy for Iter<'_, N> {}
+
+impl<N> Default for Iter<'_, N> {
+    /// `Iterator()`: an iterator over no children.
+    fn default() -> Self {
+        Self {
+            children: &[],
+            position: 0,
+            end: 0,
+        }
+    }
+}
 
 impl<N> PartialEq for Iter<'_, N> {
     fn eq(&self, other: &Self) -> bool {
@@ -115,6 +136,15 @@ impl<N> Add<isize> for Iter<'_, N> {
     fn add(mut self, n: isize) -> Self {
         self += n;
         self
+    }
+}
+
+impl<'a, N> Add<Iter<'a, N>> for isize {
+    type Output = Iter<'a, N>;
+
+    /// `operator+(n, it)`.
+    fn add(self, it: Iter<'a, N>) -> Iter<'a, N> {
+        it + self
     }
 }
 
@@ -335,5 +365,198 @@ mod tests {
         let children: Vec<Box<u32>> = vec![Box::new(1)];
         let view = BookmarkNodeChildrenView::new(&children);
         let _ = view.get_index(1);
+    }
+
+    /// A stand-in for `BookmarkNode`: the view is generic over the node type,
+    /// and the tests only need an id to tell the nodes apart. The C++ tests
+    /// compare node pointers; these compare the ids of the same nodes.
+    #[derive(Debug, PartialEq)]
+    struct TestNode {
+        id: i64,
+    }
+
+    fn node(id: i64) -> Box<TestNode> {
+        Box::new(TestNode { id })
+    }
+
+    fn ids<'a, I: Iterator<Item = &'a TestNode>>(nodes: I) -> Vec<i64> {
+        nodes.map(|node| node.id).collect()
+    }
+
+    fn panics<R>(f: impl FnOnce() -> R) -> bool {
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).is_err()
+    }
+
+    fn is_copy<T: Copy>() {}
+
+    // `BookmarkNodeChildrenViewTest.DefaultConstructed`.
+    #[test]
+    fn default_constructed() {
+        is_copy::<BookmarkNodeChildrenView<'_, TestNode>>();
+        is_copy::<Iter<'_, TestNode>>();
+
+        let view: BookmarkNodeChildrenView<'_, TestNode> = BookmarkNodeChildrenView::default();
+        assert!(view.empty());
+        assert_eq!(0, view.size());
+        assert!(view.begin() == view.end());
+        assert!(view.cbegin() == view.cend());
+        assert_eq!(0, view.rbegin().count());
+        assert_eq!(0, view.rend().count());
+        assert_eq!(0, view.crbegin().count());
+        assert_eq!(0, view.crend().count());
+        assert_eq!(0, view.begin().count());
+
+        let default_it1: Iter<'_, TestNode> = Iter::default();
+        let default_it2: Iter<'_, TestNode> = Iter::default();
+        assert!(default_it1 == default_it2);
+        assert_eq!(0, default_it1 - default_it2);
+    }
+
+    // `BookmarkNodeChildrenViewTest.EmptyNode`.
+    #[test]
+    fn empty_node() {
+        let children: Vec<Box<TestNode>> = Vec::new();
+
+        let view = BookmarkNodeChildrenView::new(&children);
+        assert!(view.empty());
+        assert_eq!(0, view.size());
+        assert!(view.begin() == view.end());
+        assert_eq!(0, view.begin().count());
+    }
+
+    // `BookmarkNodeChildrenViewTest.ElementAccessAndConstness`.
+    #[test]
+    fn element_access_and_constness() {
+        let children = vec![node(1), node(2), node(3)];
+
+        let view = BookmarkNodeChildrenView::new(&children);
+        let _: &TestNode = view.get_index(0);
+        let _: &TestNode = view.at(0);
+        let _: &TestNode = view.front();
+        let _: &TestNode = view.back();
+        let _: Option<&TestNode> = view.begin().get();
+
+        assert!(!view.empty());
+        assert_eq!(3, view.size());
+        assert_eq!(1, view.front().id);
+        assert_eq!(3, view.back().id);
+        assert_eq!(1, view.get_index(0).id);
+        assert_eq!(2, view.get_index(1).id);
+        assert_eq!(3, view.get_index(2).id);
+        assert_eq!(1, view.at(0).id);
+        assert_eq!(2, view.at(1).id);
+        assert_eq!(3, view.at(2).id);
+    }
+
+    // `BookmarkNodeChildrenViewTest.ForwardAndReverseIteration`.
+    #[test]
+    fn forward_and_reverse_iteration() {
+        let children = vec![node(1), node(2), node(3)];
+
+        let view = BookmarkNodeChildrenView::new(&children);
+        assert_eq!(vec![1, 2, 3], ids(view.begin()));
+
+        assert!(view.begin() == view.cbegin());
+        assert!(view.end() == view.cend());
+        // Reverse iterators have no `==` here, so the sequences they give are
+        // compared instead.
+        assert_eq!(ids(view.rbegin()), ids(view.crbegin()));
+        assert_eq!(ids(view.rend()), ids(view.crend()));
+
+        let reversed = ids(view.rbegin());
+        assert_eq!(vec![3, 2, 1], reversed);
+    }
+
+    // `BookmarkNodeChildrenViewTest.RandomAccessIteratorOperations`.
+    #[test]
+    fn random_access_iterator_operations() {
+        let children = vec![node(1), node(2), node(3)];
+
+        let view = BookmarkNodeChildrenView::new(&children);
+        let copy_view = view;
+        // `Copy` makes the assignment a copy of the view.
+        let assigned_view = view;
+        assert!(copy_view.begin() == assigned_view.begin());
+        assert!(copy_view.end() == assigned_view.end());
+
+        let mut it = view.begin();
+        assert_eq!(1, it.get().expect("first").id);
+        assert_eq!(1, it.offset(0).expect("first").id);
+        assert_eq!(2, it.offset(1).expect("second").id);
+        assert_eq!(3, it.offset(2).expect("third").id);
+
+        // Pre- and post-increment / decrement. `it++` returns the old position.
+        let prev = it;
+        it.next();
+        assert_eq!(1, prev.get().expect("prev").id);
+        assert_eq!(2, it.get().expect("it").id);
+        it.next();
+        assert_eq!(3, it.get().expect("++it").id);
+        let after = it;
+        it -= 1;
+        assert_eq!(3, after.get().expect("after").id);
+        assert_eq!(2, it.get().expect("it").id);
+        it -= 1;
+        assert_eq!(1, it.get().expect("--it").id);
+
+        // Arithmetic and relational operators.
+        assert_eq!(3, (it + 2).get().expect("it + 2").id);
+        assert_eq!(3, (2 + it).get().expect("2 + it").id);
+        it += 2;
+        assert_eq!(3, it.get().expect("it").id);
+        assert_eq!(2, (it - 1).get().expect("it - 1").id);
+        it -= 1;
+        assert_eq!(2, it.get().expect("it").id);
+
+        assert_eq!(3, view.end() - view.begin());
+        assert_eq!(-3, view.begin() - view.end());
+        assert!(view.begin() < it);
+        assert!(view.begin() <= view.begin());
+        assert!(view.end() > it);
+        assert!(view.end() >= view.end());
+        assert!(view.begin() != view.end());
+    }
+
+    // `BookmarkNodeChildrenViewTest.RangesAndBorrowedRange`.
+    #[test]
+    fn ranges_and_borrowed_range() {
+        let children = vec![node(1), node(2), node(3)];
+
+        // The iterator borrows the children, not the view, so it stays valid
+        // after the view it came from is gone. This is the borrowed range.
+        let view_iterator_outlives_view = {
+            let view = BookmarkNodeChildrenView::new(&children);
+            view.begin()
+        };
+        assert_eq!(1, view_iterator_outlives_view.get().expect("first").id);
+
+        // `std::ranges::find` over a temporary view: the iterator found is
+        // usable after the view is gone.
+        let view = BookmarkNodeChildrenView::new(&children);
+        let mut found = view.begin();
+        while found.get().is_some_and(|child| child.id != 2) {
+            found.next();
+        }
+        assert!(found != view.end());
+        assert_eq!(2, found.get().expect("found").id);
+        assert_eq!(1, found - view.begin());
+
+        assert_eq!(vec![3, 2, 1], ids(view.rbegin()));
+    }
+
+    // `BookmarkNodeChildrenViewTest.OutOfBoundsCheckDeath`.
+    #[test]
+    fn out_of_bounds_check_death() {
+        let empty_children: Vec<Box<TestNode>> = Vec::new();
+        let empty_view = BookmarkNodeChildrenView::new(&empty_children);
+        assert!(panics(|| empty_view.front()));
+        assert!(panics(|| empty_view.back()));
+        assert!(panics(|| empty_view.get_index(0)));
+        assert!(panics(|| empty_view.at(0)));
+
+        let children = vec![node(1)];
+        let view = BookmarkNodeChildrenView::new(&children);
+        assert!(panics(|| view.get_index(1)));
+        assert!(panics(|| view.at(1)));
     }
 }

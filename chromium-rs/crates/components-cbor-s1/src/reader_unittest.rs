@@ -908,6 +908,7 @@ fn test_default_max_nesting_level_boundary() {
 
 #[test]
 fn metrics_recorded_on_success() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     let valid_cbor = [0x01]; // Integer 1
     assert!(read(&valid_cbor).is_some());
@@ -919,6 +920,7 @@ fn metrics_recorded_on_success() {
 
 #[test]
 fn metrics_recorded_on_error() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     let invalid_cbor = [0x18]; // Incomplete 1-byte int
     let mut error = DecoderError::CborNoError;
@@ -939,6 +941,7 @@ fn metrics_recorded_on_error() {
 
 #[test]
 fn metrics_not_recorded_when_parser_is_selected_explicitly() {
+    crate::reset_uma_histograms();
     let histograms = uma_histograms();
     let valid_cbor = [0x01]; // Integer 1
 

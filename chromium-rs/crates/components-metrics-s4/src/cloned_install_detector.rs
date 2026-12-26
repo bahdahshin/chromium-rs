@@ -368,6 +368,7 @@ mod tests {
         PersistentPrefStore, PrefReadError, ReadErrorDelegate,
     };
     use components_prefs_s1::pref_registry::{PrefRegistry, RegisteredPrefType};
+    use components_prefs_s1::pref_registry_simple::PrefRegistrySimple;
     use components_prefs_s1::pref_store::PrefStore;
     use components_prefs_s1::writeable_pref_store::WriteablePrefStore;
     use components_prefs_s1::{Dict, Value};
@@ -522,6 +523,40 @@ mod tests {
             Rc::new(TestHasher),
             Rc::new(NoMachineId),
         )
+    }
+
+    /// `ClonedInstallDetector::RegisterPrefs`: registers each pref with the
+    /// type that the C++ registration gives it. The int64 prefs are stored as
+    /// strings with the `Int64` type. The tests above build their own registry
+    /// with the same prefs, because `PrefServiceFactory` needs an
+    /// `Rc<PrefRegistry>`, so this test is the one that calls `register_prefs`.
+    #[test]
+    fn register_prefs_registers_the_cloned_install_prefs() {
+        let registry = PrefRegistrySimple::new();
+        ClonedInstallDetector::register_prefs(&registry);
+        for path in [
+            prefs::METRICS_RESET_IDS,
+            prefs::METRICS_RESET_UKM_CLIENT_ID,
+            prefs::METRICS_MACHINE_ID,
+            prefs::CLONED_RESET_COUNT,
+        ] {
+            assert_eq!(
+                registry.registry().get_registered_pref_type(path),
+                Some(RegisteredPrefType::Other),
+                "{path}"
+            );
+        }
+        for path in [
+            prefs::FIRST_CLONED_RESET_TIMESTAMP,
+            prefs::LAST_CLONED_RESET_TIMESTAMP,
+            prefs::SESSION_START_TIMESTAMP_FOR_LAST_CLONED_DETECTION,
+        ] {
+            assert_eq!(
+                registry.registry().get_registered_pref_type(path),
+                Some(RegisteredPrefType::Int64),
+                "{path}"
+            );
+        }
     }
 
     #[test]

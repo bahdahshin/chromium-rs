@@ -7,12 +7,24 @@
 //! the same mapping to every caller in the process while one is alive.
 //!
 //! The C++ class checks that it is used on one sequence. This port has no
-//! sequence checker, and the class is not `Sync`, so it stays on one thread.
+//! sequence checker. `get_ruleset` takes `&mut self`, so the borrow checker
+//! allows only one caller at a time to change the cached mapping.
 
 use std::fs::File;
+use std::io::{Seek, SeekFrom};
 use std::sync::{Arc, Weak};
 
 use components_trusted_vault_s2::memory_mapped_ruleset::MemoryMappedRuleset;
+
+/// A duplicate of `file` that reads from its start. `try_clone` shares the file
+/// offset with `file`, and the mapping reads from the current offset. The C++
+/// `mmap` maps the whole file, whatever the offset, so the offset is set to 0
+/// first. This also covers a file that was read before by an earlier mapping.
+fn duplicate_from_start(file: &File) -> Option<File> {
+    let mut duplicate = file.try_clone().ok()?;
+    duplicate.seek(SeekFrom::Start(0)).ok()?;
+    Some(duplicate)
+}
 
 /// `RulesetDealer`.
 #[derive(Debug, Default)]
@@ -51,9 +63,7 @@ impl RulesetDealer {
             return Some(strong_ruleset_ref);
         }
 
-        let ruleset = ruleset_file
-            .try_clone()
-            .ok()
+        let ruleset = duplicate_from_start(ruleset_file)
             .and_then(MemoryMappedRuleset::create_and_initialize)?;
         self.weak_cached_ruleset = Arc::downgrade(&ruleset);
         Some(ruleset)
@@ -68,7 +78,7 @@ impl RulesetDealer {
     /// thread. `None` if there is no file or the duplicate fails, which is
     /// the invalid `base::File` of C++.
     pub fn duplicate_ruleset_file(&self) -> Option<File> {
-        self.ruleset_file.as_ref()?.try_clone().ok()
+        duplicate_from_start(self.ruleset_file.as_ref()?)
     }
 }
 

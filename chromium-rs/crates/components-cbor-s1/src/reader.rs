@@ -334,15 +334,17 @@ impl<'a> Reader<'a> {
     }
 
     fn decode_to_simple_value(&mut self, header: &DataItemHeader) -> Option<Value> {
-        debug_assert!(header.additional_info <= 27);
+        // `read_variadic_length_integer` provides this bound (`CHECK_LE`).
+        assert!(header.additional_info <= 27);
         // Floating point numbers.
         if header.additional_info > 24 {
             self.error_code = DecoderError::UnsupportedFloatingPointValue;
             return None;
         }
 
-        // `read_variadic_length_integer` keeps the value in one byte here.
-        debug_assert!(header.value <= 255);
+        // Since `additional_info` is at most 24, `read_variadic_length_integer`
+        // also keeps the value in one byte here (`CHECK_LE`).
+        assert!(header.value <= 255);
         let simple_value = if header.value == SimpleValue::False as u64 {
             Some(Value::Bool(false))
         } else if header.value == SimpleValue::True as u64 {

@@ -263,3 +263,203 @@ mod tests {
         assert_eq!(log_of(&calls), ["begin", "rollback"]);
     }
 }
+
+/// The tests of `sql/transaction_unittest.cc` that the scripted database of
+/// [`crate::fake_database`] can decide: the order of the calls and the state of
+/// this crate's transaction, for one connection with no nesting. The others
+/// need SQLite's locking, `Raze` and poisoning of `sql::Database`, or fault
+/// injection, and are named in `lib.rs`.
+#[cfg(test)]
+mod fake_db_tests {
+    use super::*;
+    use crate::fake_database::FakeDatabase;
+    use crate::statement::Statement;
+
+    fn open() -> (Rc<FakeDatabase>, Rc<dyn DatabaseHost>) {
+        let fake = FakeDatabase::new();
+        let host: Rc<dyn DatabaseHost> = fake.clone();
+        (fake, host)
+    }
+
+    /// `CountFoo` of the C++ test.
+    fn count_foo(host: &Rc<dyn DatabaseHost>) -> i64 {
+        let mut count = Statement::from_ref(host.get_unique_statement("SELECT count(*) FROM foo"));
+        assert!(count.step());
+        count.column_int64(0)
+    }
+
+    #[test]
+    fn commit() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE foo (a, b)"));
+        {
+            let mut transaction = Transaction::new(&host);
+            assert!(!fake.has_active_transactions());
+            assert!(!transaction.is_active_for_testing());
+
+            assert!(transaction.begin());
+            assert!(fake.has_active_transactions());
+            assert!(transaction.is_active_for_testing());
+
+            assert!(host.execute("INSERT INTO foo (a, b) VALUES (1, 2)"));
+            assert_eq!(count_foo(&host), 1, "INSERT did not work as intended");
+
+            assert!(transaction.commit());
+            assert!(!fake.has_active_transactions());
+            assert!(!transaction.is_active_for_testing());
+        }
+        assert!(!fake.has_active_transactions());
+        assert_eq!(count_foo(&host), 1, "Transaction changes not committed");
+        assert_eq!(
+            fake.log(),
+            [
+                "CREATE TABLE foo (a, b)",
+                "BEGIN",
+                "INSERT INTO foo (a, b) VALUES (1, 2)",
+                "COMMIT"
+            ]
+        );
+    }
+
+    #[test]
+    fn close_database() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE foo (a, b)"));
+        {
+            let mut transaction = Transaction::new(&host);
+            assert!(transaction.begin());
+            assert!(transaction.is_active_for_testing());
+            fake.close();
+            assert!(!host.is_open());
+        }
+        // The destructor does not roll back on a closed database.
+        assert_eq!(fake.log(), ["CREATE TABLE foo (a, b)", "BEGIN"]);
+    }
+
+    #[test]
+    fn rollback_on_destruction() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE foo (a, b)"));
+        {
+            let mut transaction = Transaction::new(&host);
+            assert!(!fake.has_active_transactions());
+            assert!(!transaction.is_active_for_testing());
+
+            assert!(transaction.begin());
+            assert!(fake.has_active_transactions());
+            assert!(transaction.is_active_for_testing());
+
+            assert!(host.execute("INSERT INTO foo (a, b) VALUES (1, 2)"));
+            assert_eq!(count_foo(&host), 1, "INSERT did not work as intended");
+        }
+        assert!(!fake.has_active_transactions());
+        assert_eq!(count_foo(&host), 0, "Transaction changes not rolled back");
+    }
+
+    #[test]
+    fn explicit_rollback() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE foo (a, b)"));
+        {
+            let mut transaction = Transaction::new(&host);
+            assert!(transaction.begin());
+            assert!(host.execute("INSERT INTO foo (a, b) VALUES (1, 2)"));
+            assert_eq!(count_foo(&host), 1, "INSERT did not work as intended");
+
+            transaction.rollback();
+            assert!(!fake.has_active_transactions());
+            assert!(!transaction.is_active_for_testing());
+            assert_eq!(count_foo(&host), 0, "Transaction changes not rolled back");
+        }
+        assert!(!fake.has_active_transactions());
+        assert_eq!(count_foo(&host), 0, "Transaction changes not rolled back");
+        // The explicit rollback is the only ROLLBACK, the destructor adds none.
+        assert_eq!(fake.log().iter().filter(|s| *s == "ROLLBACK").count(), 1);
+    }
+
+    #[test]
+    fn create_transaction_on_closed_db() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        fake.close();
+        let mut transaction = Transaction::new(&host);
+        assert!(!transaction.begin());
+        assert!(!transaction.is_active_for_testing());
+    }
+
+    #[test]
+    fn begin_on_closed_db() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        let mut transaction = Transaction::new(&host);
+        fake.close();
+        assert!(!transaction.begin());
+    }
+
+    #[test]
+    fn rollback_on_closed_db() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        let mut transaction = Transaction::new(&host);
+        assert!(transaction.begin());
+        fake.close();
+        transaction.rollback();
+        drop(transaction);
+        assert_eq!(fake.log().iter().filter(|s| *s == "ROLLBACK").count(), 0);
+    }
+
+    #[test]
+    fn commit_on_closed_db() {
+        let (fake, host) = open();
+        assert!(host.execute("CREATE TABLE rows(id INTEGER PRIMARY KEY)"));
+        let mut transaction = Transaction::new(&host);
+        assert!(transaction.begin());
+        fake.close();
+        assert!(!transaction.commit());
+        assert_eq!(fake.log().iter().filter(|s| *s == "COMMIT").count(), 0);
+    }
+
+    #[test]
+    fn begin_on_destroyed_db() {
+        let (fake, host) = open();
+        let mut transaction = Transaction::new(&host);
+        drop(host);
+        drop(fake);
+        assert!(!transaction.begin());
+    }
+
+    #[test]
+    fn rollback_on_destroyed_db() {
+        let (fake, host) = open();
+        let mut transaction = Transaction::new(&host);
+        assert!(transaction.begin());
+        assert!(fake.has_active_transactions());
+        drop(host);
+        drop(fake);
+        // The database is gone, so the rollback returns early.
+        transaction.rollback();
+        assert!(!transaction.is_active_for_testing());
+    }
+
+    #[test]
+    fn commit_on_destroyed_db() {
+        let (fake, host) = open();
+        let mut transaction = Transaction::new(&host);
+        assert!(transaction.begin());
+        assert!(fake.has_active_transactions());
+        drop(host);
+        drop(fake);
+        assert!(!transaction.commit());
+    }
+
+    #[test]
+    fn begin_before_db_open() {
+        // A database that is not open is the same to the transaction as one
+        // that is closed: `Transaction::new` takes no weak pointer.
+        let fake = FakeDatabase::new();
+        fake.close();
+        let host: Rc<dyn DatabaseHost> = fake.clone();
+        let mut transaction = Transaction::new(&host);
+        assert!(!transaction.begin());
+    }
+}

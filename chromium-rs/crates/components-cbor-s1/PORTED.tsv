@@ -14,18 +14,19 @@ components/cbor/values.h	187	Value::is_array	is_array
 components/cbor/values.h	187	Value::is_map	is_map
 components/cbor/values.h	187	Value::is_null	is_null
 components/cbor/values.h	187	Value::is_undefined	is_undefined
-components/cbor/values.h	187	Value::Visit	missing C++ visitor; Rust matches on the enum
+components/cbor/values.h	187	Value::Visit	visit
 components/cbor/values.h	187	ValueView::ValueView	from
 components/cbor/values.h	187	ValueView::ValueView	from
 components/cbor/values.h	187	ValueView::ValueView	from
 components/cbor/values.h	187	ValueView::ValueView	from
 components/cbor/values.h	187	ValueView::ValueView	from
-components/cbor/values.h	187	ValueView::Visit	missing C++ visitor; Rust matches on the enum
+components/cbor/values.h	187	ValueView::Visit	visit
 components/cbor/values.cc	199	(file)	file
 components/cbor/values.cc	199	MajorType	major_type
 components/cbor/values.cc	199	TextString	text_string
 components/cbor/values.cc	199	Value::Less::operator()	call
 components/cbor/values.cc	199	Value::InvalidUTF8StringValueForTesting	invalid_utf8_string_value_for_testing
+components/cbor/values.cc	199	Value::InvalidUTF8StringValueForTesting	invalid_utf8_string_value_for_testing_bytes
 components/cbor/values.cc	199	Value::Value	from
 components/cbor/values.cc	199	Value::Value	builtin
 components/cbor/values.cc	199	Value::Value	builtin
@@ -56,9 +57,9 @@ components/cbor/values.cc	199	Value::GetMap	get_map
 components/cbor/values.cc	199	Value::GetMap	get_map_mut
 components/cbor/values.cc	199	Value::GetInvalidUTF8	get_invalid_utf8
 components/cbor/values.cc	199	operator==	builtin
-components/cbor/values.cc	199	operator<<	missing diagnostic writer (diagnostic_writer.cc) is not in this slice
-components/cbor/values.cc	199	operator<<	missing diagnostic writer (diagnostic_writer.cc) is not in this slice
-components/cbor/values.cc	199	operator<<	missing diagnostic writer (diagnostic_writer.cc) is not in this slice
+components/cbor/values.cc	199	operator<<	missing diagnostic writer (diagnostic_writer.cc) is planned in components-content-settings-s1
+components/cbor/values.cc	199	operator<<	missing diagnostic writer (diagnostic_writer.cc) is planned in components-content-settings-s1
+components/cbor/values.cc	199	operator<<	fmt
 components/cbor/values.cc	199	ValueView::ValueView	from
 components/cbor/values.cc	199	ValueView::ValueView	builtin
 components/cbor/values.cc	199	ValueView::ValueView	builtin

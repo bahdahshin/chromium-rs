@@ -1,0 +1,20 @@
+[package]
+name = "device-fido-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/fido"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-content-settings-s1 = { path = "../components-content-settings-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+device-bluetooth-s3 = { path = "../device-bluetooth-s3" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s5 = { path = "../device-fido-s5" }
