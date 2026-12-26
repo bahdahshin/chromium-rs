@@ -23,6 +23,7 @@
 //! functions below.
 
 use chromium_base::feature::FeatureList;
+use chromium_base::strings::match_pattern;
 use net_base_s1::ip_address::{ip_address_matches_prefix, parse_cidr_block, IPAddress};
 use net_base_s2::host_port_pair::{parse_host_and_port, UrlAuthority};
 use net_base_s2::ip_endpoint::IPEndPoint;
@@ -177,7 +178,7 @@ impl SchemeHostPortMatcherRule for SchemeHostPortMatcherHostnamePatternRule {
         }
         // The host is lower-cased in the pattern, and GURL uses capital letters
         // for percent-escaped characters, so the match is case-sensitive.
-        if match_pattern(&url.get_host(), self.hostname_pattern.as_bytes()) {
+        if match_pattern(url.get_host(), self.hostname_pattern.as_bytes()) {
             SchemeHostPortMatcherResult::Include
         } else {
             SchemeHostPortMatcherResult::NoMatch
@@ -233,7 +234,7 @@ impl SchemeHostPortMatcherRule for SchemeHostPortMatcherIPHostRule {
             // Did not match the scheme expectation.
             return SchemeHostPortMatcherResult::NoMatch;
         }
-        if match_pattern(&url.get_host(), self.ip_host.as_bytes()) {
+        if match_pattern(url.get_host(), self.ip_host.as_bytes()) {
             SchemeHostPortMatcherResult::Include
         } else {
             SchemeHostPortMatcherResult::NoMatch
@@ -385,38 +386,6 @@ fn parse_int32_non_negative(text: &str) -> Option<i32> {
     text.parse::<i32>().ok()
 }
 
-/// `base::MatchPattern`: whether `text` matches `pattern`, where `*` matches any
-/// sequence of bytes and `?` matches one byte. The match is case-sensitive.
-fn match_pattern(text: &[u8], pattern: &[u8]) -> bool {
-    let (mut t, mut p) = (0usize, 0usize);
-    // The last `*` seen, and the text position that it has consumed up to.
-    let mut star: Option<usize> = None;
-    let mut star_text = 0usize;
-    while let Some(&byte) = text.get(t) {
-        match pattern.get(p) {
-            Some(b'*') => {
-                star = Some(p);
-                star_text = t;
-                p += 1;
-            }
-            Some(&c) if c == b'?' || c == byte => {
-                t += 1;
-                p += 1;
-            }
-            _ => match star {
-                Some(star_pos) => {
-                    // Let the last `*` consume one more byte, and try again.
-                    p = star_pos + 1;
-                    star_text += 1;
-                    t = star_text;
-                }
-                None => return false,
-            },
-        }
-    }
-    pattern.get(p..).unwrap_or(&[]).iter().all(|&c| c == b'*')
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -425,11 +394,12 @@ mod tests {
     fn match_pattern_handles_wildcards() {
         assert!(match_pattern(b"", b""));
         assert!(match_pattern(b"", b"*"));
-        assert!(!match_pattern(b"", b"?"));
+        assert!(match_pattern(b"", b"?"));
         assert!(match_pattern(b"a.example.com", b"*.example.com"));
         assert!(match_pattern(b"example.com", b"*example.com"));
         assert!(match_pattern(b"abc", b"a?c"));
-        assert!(!match_pattern(b"ac", b"a?c"));
+        assert!(match_pattern(b"ac", b"a?c"));
+        assert!(!match_pattern(b"abbc", b"a?c"));
         assert!(!match_pattern(b"ABC", b"abc"));
         assert!(match_pattern(b"xaybz", b"*a*b*"));
         assert!(!match_pattern(b"xaybz", b"*a*c*"));

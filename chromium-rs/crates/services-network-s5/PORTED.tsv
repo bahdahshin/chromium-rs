@@ -1,0 +1,162 @@
+# C++ file	lines	function	in Rust
+services/network/pending_callback_chain.h	25	(file)	PendingCallbackChain
+services/network/pending_callback_chain.cc	36	(file)	PendingCallbackChain
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::PendingCallbackChain	PendingCallbackChain::new
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::~PendingCallbackChain	builtin Drop
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::CreateCallback	PendingCallbackChain::create_callback
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::AddResult	PendingCallbackChain::add_result
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::GetResult	PendingCallbackChain::get_result
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::CallbackComplete	PendingCallbackChain::callback_complete
+services/network/pending_callback_chain.cc	36	PendingCallbackChain::SetResult	State::set_result
+services/network/public/cpp/fetch_retry_options.h	27	(file)	FetchRetryOptions
+services/network/public/cpp/fetch_retry_options.cc	11	(file)	FetchRetryOptions
+services/network/public/cpp/http_request_headers_update_params.h	39	(file)	HttpRequestHeadersUpdateParams
+services/network/public/cpp/http_request_headers_update_params.cc	106	(file)	HttpRequestHeadersUpdateParams
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::Apply	HttpRequestHeadersUpdateParams::apply
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::ApplyAndReturnInverse	HttpRequestHeadersUpdateParams::apply_and_return_inverse
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::MergeFrom	HttpRequestHeadersUpdateParams::merge_from
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::MergeFromInChain	HttpRequestHeadersUpdateParams::merge_from_in_chain
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::Inverse	HttpRequestHeadersUpdateParams::inverse
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::SetHeader	HttpRequestHeadersUpdateParams::set_header
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::SetCorsExemptHeader	HttpRequestHeadersUpdateParams::set_cors_exempt_header
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::RemoveHeader	HttpRequestHeadersUpdateParams::remove_header
+services/network/public/cpp/http_request_headers_update_params.cc	106	HttpRequestHeadersUpdateParams::Clear	HttpRequestHeadersUpdateParams::clear
+services/network/public/cpp/optional_trust_token_params.h	43	(file)	OptionalTrustTokenParams
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::has_value	OptionalTrustTokenParams::has_value
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::value	OptionalTrustTokenParams::value
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::value	OptionalTrustTokenParams::value_mut
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::operator->	OptionalTrustTokenParams::value
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::operator->	OptionalTrustTokenParams::value_mut
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::as_ptr	OptionalTrustTokenParams::as_ptr
+services/network/public/cpp/optional_trust_token_params.h	43	OptionalTrustTokenParams::as_ptr	OptionalTrustTokenParams::as_ptr_mut
+services/network/public/cpp/optional_trust_token_params.cc	29	(file)	OptionalTrustTokenParams
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::OptionalTrustTokenParams	OptionalTrustTokenParams::new
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::OptionalTrustTokenParams	OptionalTrustTokenParams::from_nullopt
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::OptionalTrustTokenParams	OptionalTrustTokenParams::from_ptr
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::OptionalTrustTokenParams	OptionalTrustTokenParams::from_params
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::operator=	builtin Clone
+services/network/public/cpp/optional_trust_token_params.cc	29	OptionalTrustTokenParams::operator==	builtin PartialEq
+services/network/public/cpp/permissions_policy/client_hints_permissions_policy_mapping.h	109	(file)	CLIENT_HINT_TO_POLICY_FEATURE_MAP
+services/network/public/cpp/permissions_policy/client_hints_permissions_policy_mapping.h	109	CountUniquePolicyFeatures	count_unique_policy_features
+services/network/public/cpp/permissions_policy/client_hints_permissions_policy_mapping.h	109	MakePolicyFeatureToClientHintMap	make_policy_feature_to_client_hint_map
+services/network/public/cpp/permissions_policy/fenced_frame_permissions_policies.h	10	(file)	FENCED_FRAME_ALLOWED_FEATURES
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.h	45	(file)	PermissionsPolicyFeaturesBitset
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	(file)	PermissionsPolicyFeaturesBitset
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::Add	PermissionsPolicyFeaturesBitset::add
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::Contains	PermissionsPolicyFeaturesBitset::contains
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::Contains	PermissionsPolicyFeaturesBitset::contains_index
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::Serialize	PermissionsPolicyFeaturesBitset::serialize
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::Deserialize	PermissionsPolicyFeaturesBitset::deserialize
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::bitset_size	PermissionsPolicyFeaturesBitset::bitset_size
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::ToInternalIndex	PermissionsPolicyFeaturesBitset::to_internal_index
+services/network/public/cpp/permissions_policy/permissions_policy_features_bitset.cc	66	PermissionsPolicyFeaturesBitset::ToBitmask	PermissionsPolicyFeaturesBitset::to_bitmask
+services/network/public/cpp/session_cookie_delete_predicate.h	10	(file)	DeleteCookiePredicate
+services/network/shared_dictionary/shared_dictionary_disk_cache.h	61	(file)	SharedDictionaryDiskCache
+services/network/shared_dictionary/shared_dictionary_disk_cache.h	61	SharedDictionaryDiskCache::GetWeakPtr	SharedDictionaryDiskCache::get_weak_ptr
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	(file)	SharedDictionaryDiskCache
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	RunTaskAndCallback	run_task_and_callback
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	RunTaksAndEntryResultCallback	run_task_and_entry_result_callback
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::Initialize	SharedDictionaryDiskCache::initialize
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::CreateCacheBackend	SharedDictionaryDiskCache::new
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::OpenOrCreateEntry	SharedDictionaryDiskCache::open_or_create_entry
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::DoomEntry	SharedDictionaryDiskCache::doom_entry
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::ClearAll	SharedDictionaryDiskCache::clear_all
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::CreateIterator	SharedDictionaryDiskCache::create_iterator
+services/network/shared_dictionary/shared_dictionary_disk_cache.cc	170	SharedDictionaryDiskCache::DidCreateBackend	did_create_backend
+services/network/shared_dictionary/shared_dictionary_document_request_metadata_result.h	10	(file)	SharedDictionaryDocumentRequestMetadataResult
+services/network/shared_dictionary/shared_dictionary_storage_result.h	15	(file)	SharedDictionaryStorageResult
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.h	60	(file)	SharedDictionaryWriterOnDisk
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	(file)	SharedDictionaryWriterOnDisk
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::SharedDictionaryWriterOnDisk	SharedDictionaryWriterOnDisk::new
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::~SharedDictionaryWriterOnDisk	Inner::drop
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::Initialize	SharedDictionaryWriterOnDisk::initialize
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::Append	SharedDictionaryWriterOnDisk::Append
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::Finish	SharedDictionaryWriterOnDisk::Finish
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::OnEntry	on_entry
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::WriteData	write_data
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::OnWrittenData	on_written_data
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::OnFailed	fail_inner
+services/network/shared_dictionary/shared_dictionary_writer_on_disk.cc	171	SharedDictionaryWriterOnDisk::MaybeFinish	maybe_finish
+services/network/trust_tokens/trust_token_key_filtering.h	10	(file)	retain_soonest_to_expire_trust_token_keys
+services/network/trust_tokens/trust_token_key_filtering.cc	26	(file)	retain_soonest_to_expire_trust_token_keys
+services/network/trust_tokens/trust_token_key_filtering.cc	26	RetainSoonestToExpireTrustTokenKeys	retain_soonest_to_expire_trust_token_keys
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	(file)	WebBundleChunkedBuffer
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	WebBundleChunkedBuffer::Chunk::start_pos	Chunk::start_pos
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	WebBundleChunkedBuffer::Chunk::end_pos	Chunk::end_pos
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	WebBundleChunkedBuffer::Chunk::size	Chunk::size
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	WebBundleChunkedBuffer::Chunk::begin	Chunk::data
+services/network/web_bundle/web_bundle_chunked_buffer.h	61	WebBundleChunkedBuffer::Chunk::end	Chunk::data
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	(file)	WebBundleChunkedBuffer
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	ChunkedBufferDataSource::ChunkedBufferDataSource	ChunkedBufferDataSource
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	ChunkedBufferDataSource::GetLength	ChunkedBufferDataSource::get_length
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	ChunkedBufferDataSource::MayInspectReadBuffer	ChunkedBufferDataSource::may_inspect_read_buffer
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	ChunkedBufferDataSource::Read	ChunkedBufferDataSource::read
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::Chunk::Chunk	Chunk::new
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::WebBundleChunkedBuffer	WebBundleChunkedBuffer::new
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::Append	WebBundleChunkedBuffer::append
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::ContainsAll	WebBundleChunkedBuffer::contains_all
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::CreateDataSource	WebBundleChunkedBuffer::create_data_source
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::size	WebBundleChunkedBuffer::size
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::FindChunk	WebBundleChunkedBuffer::find_chunk
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::CreatePartialBuffer	WebBundleChunkedBuffer::create_partial_buffer
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::empty	WebBundleChunkedBuffer::is_empty
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::start_pos	WebBundleChunkedBuffer::start_pos
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::end_pos	WebBundleChunkedBuffer::end_pos
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::GetAvailableLength	WebBundleChunkedBuffer::get_available_length
+services/network/web_bundle/web_bundle_chunked_buffer.cc	159	WebBundleChunkedBuffer::ReadData	WebBundleChunkedBuffer::read_data
+services/network/websocket_throttler.h	83	(file)	THROTTLING_PERIOD
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::HasTooManyPendingConnections	WebSocketPerProcessThrottler::has_too_many_pending_connections
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::num_pending_connections	WebSocketPerProcessThrottler::num_pending_connections
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::num_current_succeeded_connections	WebSocketPerProcessThrottler::num_current_succeeded_connections
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::num_previous_succeeded_connections	WebSocketPerProcessThrottler::num_previous_succeeded_connections
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::num_current_failed_connections	WebSocketPerProcessThrottler::num_current_failed_connections
+services/network/websocket_throttler.h	83	WebSocketPerProcessThrottler::num_previous_failed_connections	WebSocketPerProcessThrottler::num_previous_failed_connections
+services/network/websocket_throttler.h	83	WebSocketThrottler::GetSizeForTesting	WebSocketThrottler::get_size_for_testing
+services/network/websocket_throttler.cc	114	(file)	WebSocketThrottler
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::PendingConnection::PendingConnection	PendingConnection::new
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::PendingConnection::PendingConnection	builtin move
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::PendingConnection::~PendingConnection	PendingConnection::drop
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::PendingConnection::OnCompleteHandshake	PendingConnection::on_complete_handshake
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::WebSocketPerProcessThrottler	WebSocketPerProcessThrottler::new
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::~WebSocketPerProcessThrottler	builtin Drop
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::CalculateDelay	WebSocketPerProcessThrottler::calculate_delay
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::IssuePendingConnectionTracker	WebSocketPerProcessThrottler::issue_pending_connection_tracker
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::IsClean	WebSocketPerProcessThrottler::is_clean
+services/network/websocket_throttler.cc	114	WebSocketPerProcessThrottler::Roll	WebSocketPerProcessThrottler::roll
+services/network/websocket_throttler.cc	114	WebSocketThrottler::WebSocketThrottler	WebSocketThrottler::new
+services/network/websocket_throttler.cc	114	WebSocketThrottler::~WebSocketThrottler	builtin Drop
+services/network/websocket_throttler.cc	114	WebSocketThrottler::HasTooManyPendingConnections	WebSocketThrottler::has_too_many_pending_connections
+services/network/websocket_throttler.cc	114	WebSocketThrottler::CalculateDelay	WebSocketThrottler::calculate_delay
+services/network/websocket_throttler.cc	114	WebSocketThrottler::IssuePendingConnectionTracker	WebSocketThrottler::issue_pending_connection_tracker
+services/network/websocket_throttler.cc	114	WebSocketThrottler::OnTimer	WebSocketThrottler::on_timer
+services/video_capture/public/cpp/features.h	10	(file)	other-system Windows
+services/video_capture/public/cpp/features.cc	7	(file)	other-system Windows
+services/cert_verifier/public/cpp/component_data_type.h	21	(file)	ComponentDataType
+services/service_manager/service_process_host.h	22	(file)	ServiceProcessHost
+services/service_manager/service_process_host.h	22	ServiceProcessHost::~ServiceProcessHost	builtin Drop
+services/service_manager/service_process_host.h	22	ServiceProcessHost::Launch	ServiceProcessHost::launch
+services/media_session/public/cpp/features.h	14	(file)	MEDIA_SESSION_SERVICE
+services/media_session/public/cpp/features.cc	27	(file)	MEDIA_SESSION_SERVICE
+services/preferences/tracked/pref_hash_store_transaction.h	42	(file)	PrefHashStoreTransaction
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::~PrefHashStoreTransaction	builtin Drop
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::GetStoreUMASuffix	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::CheckValue	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::StoreHmac	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::CheckSplitValue	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::StoreSplitHmac	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::HasAuthenticator	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::ImportAuthData	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::ClearAuthenticators	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::IsSuperHmacValid	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::StampSuperHmac	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::RecordSuperEncryptedHashResult	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::ClearEncryptedHash	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::StoreEncryptedHash	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::StoreSplitEncryptedHash	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::GetEncryptedHash	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::GetHmac	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/preferences/tracked/pref_hash_store_transaction.h	42	PrefHashStoreTransaction::HasEncryptedHash	missing the trait with this method is in services-preferences-tracked-1, not repeated here
+services/tracing/public/cpp/perfetto/trace_packet_tokenizer.h	36	(file)	TracePacketTokenizer
+services/tracing/public/cpp/perfetto/trace_packet_tokenizer.h	36	TracePacketTokenizer::has_more	TracePacketTokenizer::has_more
+services/tracing/public/cpp/perfetto/trace_packet_tokenizer.cc	64	(file)	TracePacketTokenizer
+services/tracing/public/cpp/perfetto/trace_packet_tokenizer.cc	64	TracePacketTokenizer::Parse	TracePacketTokenizer::parse

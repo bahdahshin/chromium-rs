@@ -1,0 +1,17 @@
+[package]
+name = "remoting-codec-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/codec"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+gpu-command-buffer-s6 = { path = "../gpu-command-buffer-s6" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }

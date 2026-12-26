@@ -1,0 +1,27 @@
+[package]
+name = "components-segmentation-platform-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform/internal/execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-signin-s3 = { path = "../components-signin-s3" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+
+[dev-dependencies]
+chromium-mojom = { path = "../chromium-mojom" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+url-s2 = { path = "../url-s2" }

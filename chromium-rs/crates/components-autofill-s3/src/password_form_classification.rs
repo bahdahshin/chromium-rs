@@ -40,6 +40,11 @@ pub enum PasswordFormType {
     SingleUsernameForm = 5,
 }
 
+/// The name that the C++ gives the enum, `PasswordFormClassification::Type`.
+/// Rust has no nested types in a struct, so this alias lets other crates find
+/// it under that name.
+pub type PasswordFormClassificationType = PasswordFormType;
+
 #[cfg(test)]
 mod tests {
     use super::*;

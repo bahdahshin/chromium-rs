@@ -141,6 +141,89 @@ pub fn trim_ascii_whitespace(text: &str) -> &str {
     text.trim_matches([' ', '\t', '\n', '\r', '\x0B', '\x0C'])
 }
 
+/// `base::MatchPattern` (base/strings/pattern.h). `*` matches any run of
+/// characters, and `?` matches zero or one character. A backslash escapes the
+/// character after it. The match is case sensitive.
+///
+/// Both arguments are UTF-8. An invalid sequence in `string` is one character
+/// that only a wildcard matches, and one in `pattern` matches nothing.
+#[must_use]
+pub fn match_pattern(string: impl AsRef<[u8]>, pattern: impl AsRef<[u8]>) -> bool {
+    let string = pattern_chars(string.as_ref());
+    let pattern = pattern_chars(pattern.as_ref());
+    let (mut string, mut pattern) = (string.as_slice(), pattern.as_slice());
+    loop {
+        // `EatWildcards`: the most characters that the wildcards can skip, or
+        // `None` when there is a `*`, which skips any number.
+        let literal = pattern
+            .iter()
+            .position(|&c| !is_wildcard(c))
+            .unwrap_or(pattern.len());
+        let (wildcards, rest) = pattern.split_at(literal);
+        let max_distance = (!wildcards.contains(&Some('*'))).then_some(literal);
+        match search_for_chars(rest, string, max_distance) {
+            Some(([], _)) => return true,
+            Some(next) => (pattern, string) = next,
+            None => return false,
+        }
+    }
+}
+
+/// The characters of a UTF-8 string, with `None` for an invalid sequence.
+fn pattern_chars(bytes: &[u8]) -> Vec<Option<char>> {
+    let mut chars = Vec::with_capacity(bytes.len());
+    for chunk in bytes.utf8_chunks() {
+        chars.extend(chunk.valid().chars().map(Some));
+        if !chunk.invalid().is_empty() {
+            chars.push(None);
+        }
+    }
+    chars
+}
+
+fn is_wildcard(c: Option<char>) -> bool {
+    matches!(c, Some('*' | '?'))
+}
+
+/// Characters, with `None` for an invalid UTF-8 sequence.
+type PatternChars = [Option<char>];
+
+/// `SearchForChars`: finds the part of `pattern` before its next wildcard in
+/// `string`, at most `max_distance` characters from the start. Returns what is
+/// left of both. The end of the pattern matches only the end of the string.
+fn search_for_chars<'p, 's>(
+    pattern: &'p PatternChars,
+    string: &'s PatternChars,
+    max_distance: Option<usize>,
+) -> Option<(&'p PatternChars, &'s PatternChars)> {
+    let starts = max_distance.map_or(string.len(), |max| max.min(string.len()));
+    'start: for start in 0..=starts {
+        let (mut p, mut s) = (pattern, string.get(start..)?);
+        let mut escape = false;
+        while let Some((&c, p_next)) = p.split_first() {
+            if !escape && is_wildcard(c) {
+                return Some((p, s));
+            }
+            if !escape && c == Some('\\') {
+                escape = true;
+                p = p_next;
+                continue;
+            }
+            escape = false;
+            // At the end of the string a later start cannot match either.
+            let (&found, s_next) = s.split_first()?;
+            if c.is_none() || found != c {
+                continue 'start;
+            }
+            (p, s) = (p_next, s_next);
+        }
+        if s.is_empty() {
+            return Some((p, s));
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -222,5 +305,40 @@ mod tests {
         for bad in ["Zg", "Zg=", "Zh==", "Z===", "====", "Zm9v\n", "Zm=v"] {
             assert_eq!(None, base64_decode(bad), "{bad}");
         }
+    }
+
+    // StringUtilTest.MatchPatternTest of base/strings/pattern_unittest.cc.
+    #[test]
+    fn match_pattern_test() {
+        assert!(match_pattern(b"www.google.com", b"*.com"));
+        assert!(match_pattern(b"www.google.com", b"*"));
+        assert!(!match_pattern(b"www.google.com", b"www*.g*.org"));
+        assert!(match_pattern(b"Hello", b"H?l?o"));
+        assert!(!match_pattern(b"www.google.com", b"http://*)"));
+        assert!(!match_pattern(b"www.msn.com", b"*.COM"));
+        assert!(match_pattern(b"Hello*1234", b"He??o\\*1*"));
+        assert!(!match_pattern(b"", b"*.*"));
+        assert!(match_pattern(b"", b"*"));
+        assert!(match_pattern(b"", b"?"));
+        assert!(match_pattern(b"", b""));
+        assert!(!match_pattern(b"Hello", b""));
+        assert!(match_pattern(b"Hello*", b"Hello*"));
+        assert!(match_pattern(b"abcd", b"*???"));
+        assert!(!match_pattern(b"abcd", b"???"));
+        assert!(match_pattern(b"abcb", b"a*b"));
+        assert!(!match_pattern(b"abcb", b"a?b"));
+        assert!(match_pattern(b"heart: \xe2\x99\xa0", b"*\xe2\x99\xa0"));
+        assert!(match_pattern(b"heart: \xe2\x99\xa0.", b"heart: ?."));
+        assert!(match_pattern(b"hearts: \xe2\x99\xa0\xe2\x99\xa0", b"*"));
+        assert!(match_pattern(b"invalid: \xef\xbf\xbe", b"invalid: ?"));
+        assert!(!match_pattern(b"\xf4\x90\x80\x80", b"\xf4\x90\x80\x80"));
+        assert!(match_pattern(b"www.google.com", b"*.com"));
+        assert!(match_pattern(b"Hello*1234", b"He??o\\*1*"));
+        assert!(match_pattern(
+            b"Hello",
+            b"He********************************o"
+        ));
+        assert!(match_pattern(b"123456789012345678", b"?????????????????*"));
+        assert!(match_pattern(b"aaaaaaaaaaab", b"a*a*a*a*a*a*a*a*a*a*a*b"));
     }
 }

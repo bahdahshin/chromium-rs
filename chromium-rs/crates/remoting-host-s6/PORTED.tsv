@@ -1,0 +1,130 @@
+# C++ file	lines	function	in Rust
+remoting/host/video_memory_utils.h	77	(file)	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.h	77	SharedVideoMemory::region	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.h	77	IpcSharedBufferCore::id	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.h	77	IpcSharedBufferCore::size	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.h	77	IpcSharedBufferCore::memory	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	(file)	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	SharedVideoMemory::Create	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	SharedVideoMemory::~SharedVideoMemory	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	SharedVideoMemory::SharedVideoMemory	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	SharedVideoMemoryFactory::SharedVideoMemoryFactory	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	SharedVideoMemoryFactory::CreateSharedMemory	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	IpcSharedBufferCore::IpcSharedBufferCore	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/video_memory_utils.cc	101	IpcSharedBuffer::IpcSharedBuffer	missing missing the shared video memory is not ported: it needs webrtc shared memory and read-only shared memory regions
+remoting/host/mojo_video_capturer.h	47	(file)	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	(file)	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::MojoVideoCapturer	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::SetDisconnectHandler	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::CreateMojoEndpoints	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::Start	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::SetMaxFrameRate	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::Pause	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::BoostCaptureRate	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::OnFrameCaptureStart	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::OnCaptureResult	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::OnSharedMemoryRegionCreated	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mojo_video_capturer.cc	109	MojoVideoCapturer::OnSharedMemoryRegionReleased	missing missing the mojo video capturer is not ported: it needs the webrtc desktop capturer and the mojom VideoCapturer bindings
+remoting/host/mouse_shape_pump.h	33	(file)	MouseShapePump struct and the MouseCursorData trait, in src/mouse_shape_pump.rs
+remoting/host/mouse_shape_pump.cc	93	(file)	CursorImage and cursor_shape_info, in src/mouse_shape_pump.rs
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::MouseShapePump	MouseShapePump::new
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::~MouseShapePump	builtin Drop
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::SetCursorCaptureInterval	MouseShapePump::set_cursor_capture_interval
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::SetSendCursorPositionToClient	MouseShapePump::set_send_cursor_position_to_client
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::OnMouseCursor	on_mouse_cursor
+remoting/host/mouse_shape_pump.cc	93	MouseShapePump::OnMouseCursorFractionalPosition	on_mouse_cursor_fractional_position
+remoting/host/native_messaging/log_message_handler.h	46	(file)	LogMessageHandler struct and CallerTaskRunner, in src/native_messaging/log_message_handler.rs
+remoting/host/native_messaging/log_message_handler.h	46	LogMessageHandler::set_log_synchronously_if_possible	LogMessageHandler::set_log_synchronously_if_possible
+remoting/host/native_messaging/log_message_handler.cc	101	(file)	LogSeverity and the delivery of messages, in src/native_messaging/log_message_handler.rs; the process-wide logging registration is not ported
+remoting/host/native_messaging/log_message_handler.cc	101	LogMessageHandler::LogMessageHandler	LogMessageHandler::new
+remoting/host/native_messaging/log_message_handler.cc	101	LogMessageHandler::~LogMessageHandler	builtin Drop
+remoting/host/native_messaging/log_message_handler.cc	101	LogMessageHandler::OnLogMessage	LogMessageHandler::on_log_message
+remoting/host/native_messaging/log_message_handler.cc	101	LogMessageHandler::PostLogMessageToCorrectThread	LogMessageHandler::post_log_message_to_correct_thread
+remoting/host/native_messaging/log_message_handler.cc	101	LogMessageHandler::SendLogMessageToClient	send_log_message_to_client
+remoting/host/pairing_registry_delegate_linux.h	33	(file)	PairingRegistryDelegateLinux struct, in src/pairing_registry_delegate_linux.rs
+remoting/host/pairing_registry_delegate_linux.cc	248	(file)	REGISTRY_DIRECTORY and the suffixes, in src/pairing_registry_delegate_linux.rs; logging is not ported
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::PairingRegistryDelegateLinux	PairingRegistryDelegateLinux::new
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::PairingRegistryDelegateLinux	PairingRegistryDelegateLinux::with_registry_path
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::LoadAll	load_all
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::DeleteAll	delete_all
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::Load	load
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::Save	save
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::Delete	delete
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::GetDefaultRegistryPath	get_default_registry_path
+remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinux::SetupMultiProcessPairingRegistry	setup_multi_process_pairing_registry
+remoting/host/pairing_registry_delegate_linux.cc	248	CreatePairingRegistryDelegate	create_pairing_registry_delegate
+remoting/host/security_key/security_key_ipc_constants.h	7	(file)	SECURITY_KEY_CONNECTION_ERROR, in src/security_key/security_key_ipc_constants.rs
+remoting/host/security_key/security_key_ipc_constants.cc	4	(file)	SECURITY_KEY_CONNECTION_ERROR, in src/security_key/security_key_ipc_constants.rs
+remoting/host/setup/daemon_controller.h	117	(file)	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::~Delegate	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetState	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::CheckPermission	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::SetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::UpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::Stop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_privileged	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_multi_process	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	(file)	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DaemonController	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::is_privileged	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::is_multi_process	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetState	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::CheckPermission	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::SetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::UpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::Stop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::~DaemonController	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoSetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoUpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoStop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeCompletionCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConfigCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConsentCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::OnServicingDone	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceOrQueueRequest	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceNextRequest	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.cc	204	DaemonController::Create	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/terminal_error.h	38	(file)	TerminalError struct and Reason enum, in src/terminal_error.rs
+remoting/host/terminal_error.cc	39	(file)	system_error_code_to_string, in src/terminal_error.rs
+remoting/host/terminal_error.cc	39	TerminalError::TerminalError	TerminalError::new
+remoting/host/terminal_error.cc	39	TerminalError::FromSystemError	TerminalError::from_system_error
+remoting/host/terminal_error.cc	39	operator<<	fmt
+remoting/host/webauthn/desktop_session_type_util.h	11	(file)	DesktopSessionType enum, in src/webauthn/desktop_session_type_util.rs
+remoting/host/webauthn/desktop_session_type_util.cc	25	(file)	DesktopSessionType enum, in src/webauthn/desktop_session_type_util.rs
+remoting/host/webauthn/desktop_session_type_util.cc	25	GetDesktopSessionTypeInternal	get_desktop_session_type_internal
+remoting/host/webauthn/desktop_session_type_util.cc	25	GetDesktopSessionType	get_desktop_session_type
+remoting/host/webauthn/remote_webauthn_delegated_state_change_notifier.h	17	(file)	RemoteWebAuthnDelegatedStateChangeNotifier struct, in src/webauthn/remote_webauthn_delegated_state_change_notifier.rs
+remoting/host/webauthn/remote_webauthn_delegated_state_change_notifier.cc	12	(file)	RemoteWebAuthnDelegatedStateChangeNotifier struct, in src/webauthn/remote_webauthn_delegated_state_change_notifier.rs
+remoting/host/webauthn/remote_webauthn_delegated_state_change_notifier.cc	12	RemoteWebAuthnDelegatedStateChangeNotifier:: RemoteWebAuthnDelegatedStateChangeNotifier	RemoteWebAuthnDelegatedStateChangeNotifier::new
+remoting/host/webauthn/remote_webauthn_delegated_state_change_notifier.cc	12	RemoteWebAuthnDelegatedStateChangeNotifier::NotifyStateChange	notify_state_change
+remoting/host/worker_process_launcher.h	71	(file)	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::Delegate::LaunchProcess	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::Delegate::GetRemoteAssociatedInterface	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::Delegate::CloseChannel	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::Delegate::CrashProcess	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::Delegate::KillProcess	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.h	71	WorkerProcessLauncher::stopping	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	(file)	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::Delegate::~Delegate	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::WorkerProcessLauncher	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::~WorkerProcessLauncher	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::Crash	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::GetRemoteAssociatedInterface	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnProcessLaunched	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnProcessExited	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnFatalError	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnChannelConnected	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnChannelError	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::OnAssociatedInterfaceRequest	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::LaunchWorker	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::RecordLaunchResult	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::RecordSuccessfulLaunchForTest	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::SetKillProcessTimeoutForTest	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::SetLaunchResultTimeoutForTest	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process
+remoting/host/worker_process_launcher.cc	153	WorkerProcessLauncher::StopWorker	missing missing the worker process launcher is not ported: it needs the timers and the IPC channel of the worker process

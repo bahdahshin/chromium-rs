@@ -1,0 +1,141 @@
+# C++ file	lines	function	in Rust
+remoting/base/auto_thread.h	61	(file)	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	(file)	none outside functions
+remoting/base/auto_thread.cc	183	CreateComInitializer	other-system Windows
+remoting/base/auto_thread.cc	183	AutoThread::StartupData::StartupData	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::CreateWithPreInitCallback	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::CreateWithType	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::Create	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::CreateWithLoopAndComInitTypes	other-system Windows
+remoting/base/auto_thread.cc	183	AutoThread::AutoThread	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::AutoThread	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::~AutoThread	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::StartWithType	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::SetComInitType	other-system Windows
+remoting/base/auto_thread.cc	183	AutoThread::QuitThread	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::JoinAndDeleteThread	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/auto_thread.cc	183	AutoThread::ThreadMain	missing the thread keeps its task queue, and chromium-base TaskQueue is Rc-based (not Send), so the queue cannot be handed to the caller
+remoting/base/email_utils.h	16	(file)	kDefaultMaxEmailLength as DEFAULT_MAX_EMAIL_LENGTH
+remoting/base/email_utils.cc	108	(file)	kEllipsis as ELLIPSIS
+remoting/base/email_utils.cc	108	SafePrefix	safe_prefix
+remoting/base/email_utils.cc	108	SafeSuffix	safe_suffix
+remoting/base/email_utils.cc	108	TailElide	tail_elide
+remoting/base/email_utils.cc	108	MiddleElide	middle_elide
+remoting/base/email_utils.cc	108	ElideEmail	elide_email
+remoting/base/email_utils.cc	108	FormatEmailForDisplay	missing needs base::CollapseWhitespace and base::i18n::SanitizeUserSuppliedString, which chromium-base does not have
+remoting/base/email_utils.cc	108	FormatEmailForDisplay	missing needs base::CollapseWhitespace and base::i18n::SanitizeUserSuppliedString, which chromium-base does not have
+remoting/base/oauth_client.h	23	(file)	OAuthClient trait; CompletionCallback as FnOnce(String, String); gaia::OAuthClientInfo as associated type ClientInfo
+remoting/base/oauth_client.h	23	OAuthClient::~OAuthClient	builtin trait objects drop as Rust values
+remoting/base/oauth_client.h	23	OAuthClient::GetCredentialsFromAuthCode	OAuthClient::get_credentials_from_auth_code
+remoting/base/perfetto_trace_config.h	29	(file)	PerfettoTraceConfig struct; k*PerfettoBufferSizeKb, k*Perfetto* constants as DEFAULT_/MAX_ constants
+remoting/base/perfetto_trace_config.cc	78	(file)	none outside functions
+remoting/base/perfetto_trace_config.cc	78	PerfettoTraceConfig::IsValid	PerfettoTraceConfig::is_valid
+remoting/base/perfetto_trace_config.cc	78	PerfettoTraceConfig::ToPerfettoConfig	missing builds a perfetto::TraceConfig protocol buffer, and no crate has the Perfetto protocol messages
+remoting/base/perfetto_tracing.h	17	(file)	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	(file)	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	OnPerfettoLogMessage	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	SetProcessTrackDescriptor	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	SetThreadTrackDescriptor	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::GetInstance	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Register	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Unregister	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::OnThreadNameChanged	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::GUARDED_BY	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::GetInstance	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::ScreenTrackRegistry	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::IsRegistered	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::MarkRegistered	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::Reset	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnSetup	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnStop	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	InitPerfettoTracing	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	SetCurrentThreadTrackName	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	GetPerfettoScreenTrack	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	NextPerfettoFrameTraceId	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.cc	256	ResetPerfettoTracingForTesting	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/running_samples.h	27	(file)	builtin sequence checker annotation left out; fields are struct fields
+remoting/base/running_samples.h	27	RunningSamples::GUARDED_BY_CONTEXT	missing thread-safety annotation on data_points_, not code; the sequence checker is left out
+remoting/base/running_samples.cc	38	(file)	none outside functions
+remoting/base/running_samples.cc	38	RunningSamples::RunningSamples	RunningSamples::new
+remoting/base/running_samples.cc	38	RunningSamples::~RunningSamples	builtin Drop (default)
+remoting/base/running_samples.cc	38	RunningSamples::Record	RunningSamples::record
+remoting/base/running_samples.cc	38	RunningSamples::Average	RunningSamples::average
+remoting/base/running_samples.cc	38	RunningSamples::Max	RunningSamples::max
+remoting/base/running_samples.cc	38	RunningSamples::IsEmpty	RunningSamples::is_empty
+remoting/base/session_authz_service_client.h	37	(file)	SessionAuthzServiceClient trait; callback type aliases as Box<dyn FnOnce>
+remoting/base/session_authz_service_client.h	37	SessionAuthzServiceClient::GenerateHostToken	SessionAuthzServiceClient::generate_host_token
+remoting/base/session_authz_service_client.h	37	SessionAuthzServiceClient::VerifySessionToken	SessionAuthzServiceClient::verify_session_token
+remoting/base/session_authz_service_client.h	37	SessionAuthzServiceClient::ReauthorizeHost	SessionAuthzServiceClient::reauthorize_host
+remoting/base/session_authz_service_client.cc	24	(file)	none outside functions; ticks_now helper for base::TimeTicks::Now
+remoting/base/session_authz_service_client.cc	24	SessionAuthzServiceClient::GetReauthRetryPolicy	get_reauth_retry_policy
+remoting/base/session_authz_service_client_factory.h	19	(file)	SessionAuthzServiceClientFactory trait
+remoting/base/session_authz_service_client_factory.h	19	SessionAuthzServiceClientFactory::Create	SessionAuthzServiceClientFactory::create
+remoting/base/session_authz_service_client_factory.h	19	SessionAuthzServiceClientFactory::method	SessionAuthzServiceClientFactory::method
+remoting/base/util.h	22	(file)	DesktopSize and DesktopRect from chromium-mojom
+remoting/base/util.cc	81	(file)	none outside functions
+remoting/base/util.cc	81	RoundToTwosMultiple	round_to_twos_multiple
+remoting/base/util.cc	81	ScaleSizeToFit	scale_size_to_fit
+remoting/base/util.cc	81	AlignRect	align_rect
+remoting/base/util.cc	81	GetRowAlignedRect	get_row_aligned_rect
+remoting/base/util.cc	81	ReplaceLfByCrLf	replace_lf_by_crlf
+remoting/base/util.cc	81	ReplaceCrLfByLf	replace_crlf_by_lf
+remoting/base/util.cc	81	DoesRectContain	does_rect_contain
+remoting/proto/session_authz_service.h	49	(file)	request and response structs (session_authz_service module)
+remoting/proto/session_authz_service.cc	19	(file)	none outside functions; defaulted constructors and operator== are derives
+remoting/client/common/client_status_observer.h	13	(file)	ClientStatusObserver trait with default methods
+remoting/client/common/client_status_observer.h	13	ClientStatusObserver::OnConnectionFailed	ClientStatusObserver::on_connection_failed
+remoting/client/common/client_status_observer.h	13	ClientStatusObserver::OnConnected	ClientStatusObserver::on_connected
+remoting/client/common/client_status_observer.h	13	ClientStatusObserver::OnDisconnected	ClientStatusObserver::on_disconnected
+remoting/client/common/client_status_observer.h	13	ClientStatusObserver::OnClientDestroyed	ClientStatusObserver::on_client_destroyed
+remoting/client/common/logging.h	8	(file)	missing CLIENT_LOG and CLIENT_DLOG are LOG(INFO) and DLOG(INFO); logging is left out of the ports
+remoting/signaling/ftl_support_host_device_id_provider.h	15	(file)	re-exported from remoting-host-s3 (ftl_support_host_device_id_provider)
+remoting/signaling/ftl_support_host_device_id_provider.cc	16	(file)	none outside functions
+remoting/signaling/ftl_support_host_device_id_provider.cc	16	FtlSupportHostDeviceIdProvider::FtlSupportHostDeviceIdProvider	FtlSupportHostDeviceIdProvider::new
+remoting/signaling/ftl_support_host_device_id_provider.cc	16	FtlSupportHostDeviceIdProvider::GetDeviceId	missing the FtlDeviceIdProvider::get_device_id impl is in remoting-host-s3, which this crate re-exports the type from; a second impl here would conflict
+media/filters/h26x_annex_b_bitstream_builder.h	61	(file)	H26xAnnexBBitstreamBuilder struct with the append overloads
+media/filters/h26x_annex_b_bitstream_builder.h	61	H26xAnnexBBitstreamBuilder::AppendBits	H26xAnnexBBitstreamBuilder::append_bits
+media/filters/h26x_annex_b_bitstream_builder.h	61	H26xAnnexBBitstreamBuilder::AppendBits	H26xAnnexBBitstreamBuilder::append_bits_bool
+media/filters/h26x_annex_b_bitstream_builder.cc	162	(file)	DCHECK_FINISHED macro as debug_assert_finished
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::H26xAnnexBBitstreamBuilder	H26xAnnexBBitstreamBuilder::new
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::Reset	H26xAnnexBBitstreamBuilder::reset
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::Grow	H26xAnnexBBitstreamBuilder::grow
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::FlushReg	H26xAnnexBBitstreamBuilder::flush_reg
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::AppendU64	H26xAnnexBBitstreamBuilder::append_u64
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::AppendBool	H26xAnnexBBitstreamBuilder::append_bool
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::AppendSE	H26xAnnexBBitstreamBuilder::append_se
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::AppendUE	H26xAnnexBBitstreamBuilder::append_ue
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::BeginNALU	H26xAnnexBBitstreamBuilder::begin_nalu_h264
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::BeginNALU	H26xAnnexBBitstreamBuilder::begin_nalu_h265
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::FinishNALU	H26xAnnexBBitstreamBuilder::finish_nalu
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::Flush	H26xAnnexBBitstreamBuilder::flush
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::BitsInBuffer	H26xAnnexBBitstreamBuilder::bits_in_buffer
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::BytesInBuffer	H26xAnnexBBitstreamBuilder::bytes_in_buffer
+media/filters/h26x_annex_b_bitstream_builder.cc	162	H26xAnnexBBitstreamBuilder::data	H26xAnnexBBitstreamBuilder::data
+media/filters/symphonia_source_bridge.h	18	(file)	SymphoniaSourceBridge trait; rust::Slice as &mut [u8]
+media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::Read	SymphoniaSourceBridge::read
+media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::Seek	SymphoniaSourceBridge::seek
+media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::GetPosition	SymphoniaSourceBridge::get_position
+media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::GetLength	SymphoniaSourceBridge::get_length
+media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::IsSeekable	SymphoniaSourceBridge::is_seekable
+media/filters/symphonia_data_source_bridge.h	58	(file)	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.h	58	SymphoniaDataSourceBridge::GUARDED_BY_CONTEXT	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	(file)	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Deleter::operator()	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Create	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::SymphoniaDataSourceBridge	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::~SymphoniaDataSourceBridge	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::ReleaseDataSource	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Shutdown	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Read	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Seek	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::GetPosition	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::GetLength	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::IsSeekable	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
+media/formats/mp2t/descriptors.h	31	(file)	Descriptors struct; EncryptionScheme from mp2t-parser
+media/formats/mp2t/descriptors.cc	136	(file)	DESCRIPTOR_TAG_* and CA/FourCC constants
+media/formats/mp2t/descriptors.cc	136	Descriptors::~Descriptors	builtin Drop (default)
+media/formats/mp2t/descriptors.cc	136	Descriptors::Read	Descriptors::read
+media/formats/mp2t/descriptors.cc	136	Descriptors::HasRegistrationDescriptor	Descriptors::has_registration_descriptor
+media/formats/mp2t/descriptors.cc	136	Descriptors::HasCADescriptor	Descriptors::has_ca_descriptor
+media/formats/mp2t/descriptors.cc	136	Descriptors::HasCADescriptorCenc	Descriptors::has_ca_descriptor_cenc
+media/formats/mp2t/descriptors.cc	136	Descriptors::HasPrivateDataIndicator	Descriptors::has_private_data_indicator

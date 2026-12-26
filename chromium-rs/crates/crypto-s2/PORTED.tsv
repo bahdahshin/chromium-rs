@@ -162,6 +162,6 @@ crypto/kem.cc	61	CanUsePrivateKeyForKem	can_use_private_key_for_kem
 crypto/kem.cc	61	CanUsePublicKeyForKem	can_use_public_key_for_kem
 crypto/kem.cc	61	Decapsulate	decapsulate
 crypto/kem.cc	61	Encapsulate	encapsulate
-crypto/scoped_cng_types.h	19	(file)	(file) Windows CNG handle traits: other-system only, see lib.rs
-crypto/scoped_cng_types.h	19	NCryptObjectTraits::InvalidValue	other-system Windows
-crypto/scoped_cng_types.h	19	NCryptObjectTraits::Free	other-system Windows
+crypto/scoped_cng_types.h	19	(file)	missing windows.h is included with no preprocessor condition, so the header is not excluded for Linux; only Windows files include it
+crypto/scoped_cng_types.h	19	NCryptObjectTraits::InvalidValue	missing windows.h is included with no preprocessor condition, so the header is not excluded for Linux; only Windows files include it
+crypto/scoped_cng_types.h	19	NCryptObjectTraits::Free	missing windows.h is included with no preprocessor condition, so the header is not excluded for Linux; only Windows files include it

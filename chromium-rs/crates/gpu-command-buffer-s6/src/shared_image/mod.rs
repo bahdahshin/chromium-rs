@@ -6,3 +6,4 @@
 
 pub mod dawn_shared_texture_cache;
 pub mod end_access_state;
+pub mod shared_memory_image_backing_factory;

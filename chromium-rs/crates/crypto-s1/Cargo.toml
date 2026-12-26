@@ -9,6 +9,10 @@ description = "Rust port of files from Chromium's crypto"
 [lints]
 workspace = true
 
+[features]
+# Slow implementations of the primitives, for the tests of other crates only.
+reference = []
+
 [dependencies]
 chromium-base = { path = "../chromium-base" }
 third-party-api = { path = "../third-party-api" }

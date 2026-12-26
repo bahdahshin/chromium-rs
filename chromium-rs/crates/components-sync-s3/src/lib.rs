@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 15 of 21 C++ tests of the Nigori
-//! encryption are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -53,26 +53,18 @@
 //!   ([`service::sync_engine_factory::SyncEngineFactory`]), `IdentityManager` and
 //!   `NetworkTimeTracker` ([`service::sync_client::SyncClient`]). `TrustedVaultClient`
 //!   is in `components-trusted-vault-s1`, which this crate does not depend on.
-//! - Implementations of `Primitives` and `SecureRandom`. The crate takes them as
-//!   parameters.
+//! - Implementations of `Primitives` and `SecureRandom` for the product. The crate
+//!   takes them as parameters. The tests use `ReferencePrimitives`. Most Nigori
+//!   tests take their random bytes from a counting source. The scrypt salt test
+//!   reads `/dev/urandom`, as the C++ test reads the product's random source.
 //!
 //! ## Tests not ported
 //!
-//! - `components/sync/model/crypto/nigori_unittest.cc`: `GetKeyName`,
-//!   `GetKeyNameIsConstant`, `EncryptDifferentIv`, `DecryptNonAuthenticatedIvGolden`,
-//!   `DecryptNonAuthenticatedIvGoldenWithFeatureEnabled`,
-//!   `DecryptAuthenticatedIvGolden`, `EncryptDecrypt`, `EncryptDecryptEmptyString`,
-//!   `CorruptedIv_FeatureDisabled`, `CorruptedIv_FeatureEnabled`,
-//!   `DecryptNonAuthenticatedIvEncryptedDataWithFeatureEnabled`,
-//!   `CorruptedCiphertext`, `ExportImport`,
-//!   `CreateByDerivationShouldDeriveCorrectKeyUsingPbkdf2` and
-//!   `CreateByDerivationShouldDeriveCorrectKeyUsingScrypt`. Their expected values
-//!   are outputs of AES-CBC, HMAC-SHA256, PBKDF2 and scrypt. This crate takes those
-//!   as [`crypto_s1::primitives::Primitives`], and the tree has no implementation of
-//!   it that a test could use. The port does not write its own cryptography, so these
-//!   tests wait for one. The other six tests of the file are ported, but they use
-//!   a stand-in key derivation, so the real derivation and encryption output is
-//!   not checked by this crate.
+//! None of the C++ unit tests of this crate is left out. The Nigori tests of
+//! `components/sync/model/crypto/nigori_unittest.cc` all run with
+//! [`crypto_s1::reference::ReferencePrimitives`], which the dev-dependency enables.
+//! Its expected values are the C++ values, and the tests compare them with
+//! output that the reference implementation computes.
 //!
 //! ## Differences from the C++
 //!
@@ -94,6 +86,9 @@
 //! - `GaiaIdHash` values of the prefs tests are the Gaia ID bytes, padded to 32
 //!   bytes, since the tests check only that two accounts have different keys.
 //! - The scrypt cost parameter of the tests is a thread-local value.
+//! - `Cryptographer::decrypt` leaves the message unchanged when the decrypted
+//!   bytes do not parse. The C++ `ParseFromString` may leave a partly parsed
+//!   message behind.
 //! - `url_translator` uses the client name "Chromium", the name of a build without
 //!   Google Chrome branding.
 //! - `ExtensionsActivity` uses a `Mutex`, and its counts wrap, as `uint32_t` does.

@@ -6,13 +6,16 @@
 //! and its parent directory are secure. Ports `remoting/base/secure_file_reader.{h,cc}`.
 //!
 //! The checks use `O_NOFOLLOW` and `O_DIRECTORY`, with the Linux values, which
-//! differ between processor architectures. The file is opened relative to the
+//! differ between processor architectures. These values were not compared with
+//! a kernel header in the source tree, including the aarch64 values. The file is
+//! opened relative to the
 //! checked directory through `/proc/self/fd/<fd>/<name>`, since std has no
 //! `openat`. This needs `/proc` to be mounted, and reading fails without it.
 
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read};
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
@@ -140,13 +143,40 @@ fn open_secure_directory(path: &Path, expected_owner_uid: u32) -> Result<Option<
     Ok(Some(directory))
 }
 
-/// The directory that holds `path`, as `base::FilePath::DirName`.
-fn dir_name(path: &Path) -> PathBuf {
-    match path.parent() {
-        Some(parent) if parent.as_os_str().is_empty() => PathBuf::from("."),
-        Some(parent) => parent.to_path_buf(),
-        None => path.to_path_buf(),
+/// Removes the separators at the end of `bytes`, as `FilePath` does. A path that
+/// is only separators keeps one of them.
+fn strip_trailing_separators(bytes: &[u8]) -> &[u8] {
+    let end = bytes
+        .iter()
+        .rposition(|&byte| byte != b'/')
+        .map_or(0, |index| index + 1);
+    if end == 0 && !bytes.is_empty() {
+        &bytes[..1]
+    } else {
+        &bytes[..end]
     }
+}
+
+/// The directory that holds `path`, as `base::FilePath::DirName`. Unlike
+/// `Path::parent`, a `.` at the end is kept, so `a/.` is in `a`.
+fn dir_name(path: &Path) -> PathBuf {
+    let stripped = strip_trailing_separators(path.as_os_str().as_bytes());
+    let Some(separator) = stripped.iter().rposition(|&byte| byte == b'/') else {
+        return PathBuf::from(".");
+    };
+    let directory = strip_trailing_separators(&stripped[..=separator]);
+    PathBuf::from(OsStr::from_bytes(directory))
+}
+
+/// The last component of `path`, as `base::FilePath::BaseName`. Unlike
+/// `Path::file_name`, `.` and `..` are returned as they are.
+fn base_name(path: &Path) -> OsString {
+    let stripped = strip_trailing_separators(path.as_os_str().as_bytes());
+    let name = match stripped.iter().rposition(|&byte| byte == b'/') {
+        Some(separator) if separator + 1 < stripped.len() => &stripped[separator + 1..],
+        _ => stripped,
+    };
+    OsString::from_vec(name.to_vec())
 }
 
 /// Reads the file at `path` after checking that it and its parent directory
@@ -172,15 +202,14 @@ pub fn read_secure_file(
     let Some(directory) = open_secure_directory(&directory_path, expected_owner_uid)? else {
         return Ok(None);
     };
-    let basename: OsString = path.file_name().map(OsString::from).unwrap_or_default();
-
     // Opens the file relative to the checked directory, without following a
     // symbolic link in the last component.
     let directory_link = PathBuf::from(format!("/proc/self/fd/{}", directory.as_raw_fd()));
     // Without `/proc`, the open below would fail as if the file did not exist.
     fs::symlink_metadata(&directory_link)
         .map_err(|error| errno_loggable(remoting_base_s1::from_here!(), "open", path, &error))?;
-    let file_path = directory_link.join(basename);
+    // As `openat`, an absolute name replaces the directory, as in C++.
+    let file_path = directory_link.join(base_name(path));
     let file = match OpenOptions::new()
         .read(true)
         .custom_flags(O_NOFOLLOW | O_NONBLOCK)
@@ -444,6 +473,42 @@ mod tests {
         fixture.create_directory(0o700);
         fs::create_dir_all(&fixture.file).expect("create directory as file");
         assert_error_contains(fixture.read(), "not a regular file");
+    }
+
+    #[test]
+    fn rejects_dot_as_file_name() {
+        // `dir/.` names the directory itself, which is not a regular file.
+        let fixture = Fixture::new();
+        fixture.create_directory(0o700);
+        assert_error_contains(
+            read_secure_file(
+                &fixture.directory.join("."),
+                fixture.current_uid,
+                MAX_SIZE_BYTES,
+            ),
+            "is not a regular file",
+        );
+    }
+
+    #[test]
+    fn dir_name_and_base_name_follow_file_path() {
+        let cases = [
+            ("a/b", "a", "b"),
+            ("a/b/", "a", "b"),
+            ("a/.", "a", "."),
+            ("file", ".", "file"),
+            ("/file", "/", "file"),
+            ("/", "/", "/"),
+            ("", ".", ""),
+        ];
+        for (path, directory, base) in cases {
+            assert_eq!(
+                dir_name(Path::new(path)),
+                PathBuf::from(directory),
+                "{path:?}"
+            );
+            assert_eq!(base_name(Path::new(path)), OsString::from(base), "{path:?}");
+        }
     }
 
     #[test]

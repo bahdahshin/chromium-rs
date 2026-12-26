@@ -1,0 +1,160 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	(file)	trait BabelOrcaSpeechRecognizer and BabelOrcaSpeechRecognizerObserver
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::Observer::OnTranscriptionResult	on_transcription_result
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::Observer::OnLanguageIdentificationEvent	on_language_identification_event
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::Start	start
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::Stop	stop
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::AddObserver	add_observer
+chromeos/ash/components/boca/babelorca/babel_orca_speech_recognizer.h	32	BabelOrcaSpeechRecognizer::RemoveObserver	remove_observer
+chromeos/ash/components/boca/babelorca/pref_names.h	11	(file)	constants CAPTION_BUBBLE_EXPANDED, TRANSLATE_TARGET_LANGUAGE_CODE, TACHYON_CLIENT_UUID
+chromeos/ash/components/boca/babelorca/tachyon_utils.h	7	(file)	no declarations besides get_request_header_template
+chromeos/ash/components/boca/babelorca/tachyon_utils.cc	16	(file)	constants none
+chromeos/ash/components/boca/babelorca/tachyon_utils.cc	16	GetRequestHeaderTemplate	get_request_header_template
+chromeos/ash/components/boca/babelorca/token_data_wrapper.h	15	(file)	struct TokenDataWrapper
+chromeos/ash/components/boca/babelorca/token_data_wrapper.h	15	TokenDataWrapper::TokenDataWrapper	new
+chromeos/ash/components/boca/babelorca/token_fetcher.h	19	(file)	trait TokenFetcher
+chromeos/ash/components/boca/babelorca/token_fetcher.h	19	TokenFetcher::FetchToken	fetch_token
+chromeos/ash/components/boca/babelorca/token_manager.h	19	(file)	trait TokenManager
+chromeos/ash/components/boca/babelorca/token_manager.h	19	TokenManager::GetTokenString	get_token_string
+chromeos/ash/components/boca/babelorca/token_manager.h	19	TokenManager::GetFetchedVersion	get_fetched_version
+chromeos/ash/components/boca/babelorca/token_manager.h	19	TokenManager::ForceFetchToken	force_fetch_token
+chromeos/ash/components/boca/babelorca/token_manager_impl.h	41	(file)	struct TokenManagerImpl
+chromeos/ash/components/boca/babelorca/token_manager_impl.h	41	TokenManagerImpl::GUARDED_BY_CONTEXT	field state
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	(file)	DefaultClock and TokenManagerImpl
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::TokenManagerImpl	new
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::~TokenManagerImpl	builtin Drop
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::GetTokenString	get_token_string
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::GetFetchedVersion	get_fetched_version
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::ForceFetchToken	force_fetch_token
+chromeos/ash/components/boca/babelorca/token_manager_impl.cc	56	TokenManagerImpl::OnTokenFetchCompleted	on_token_fetch_completed
+chromeos/ash/components/boca/boca_window_observer.h	23	(file)	trait BocaWindowObserver
+chromeos/ash/components/boca/boca_window_observer.h	23	BocaWindowObserver::OnTabAdded	on_tab_added
+chromeos/ash/components/boca/boca_window_observer.h	23	BocaWindowObserver::OnTabRemoved	on_tab_removed
+chromeos/ash/components/boca/boca_window_observer.h	23	BocaWindowObserver::OnActiveTabChanged	on_active_tab_changed
+chromeos/ash/components/boca/boca_window_observer.h	23	BocaWindowObserver::OnWindowTrackerCleanedup	on_window_tracker_cleaned_up
+chromeos/ash/components/boca/spotlight/spotlight_notification_constants.h	13	(file)	constants SPOTLIGHT_NOTIFICATION_COUNTDOWN_INTERVAL, SPOTLIGHT_NOTIFICATION_DURATION, SPOTLIGHT_NOTIFIER_ID, SPOTLIGHT_STARTED_NOTIFICATION_ID
+chromeos/ash/components/boca/on_task/notification_constants.h	23	(file)	constants DEFAULT_ON_TASK_NOTIFICATION_COUNTDOWN_DURATION and the other on_task constants
+chromeos/ash/components/boca/on_task/notification_constants.cc	11	(file)	constants
+chromeos/ash/components/boca/on_task/notification_constants.cc	11	GetAllowlistedNotificationIdsForLockedMode	get_allowlisted_notification_ids_for_locked_mode
+chromeos/ash/components/boca/on_task/on_task_extensions_manager.h	15	(file)	trait OnTaskExtensionsManager
+chromeos/ash/components/boca/on_task/on_task_extensions_manager.h	15	OnTaskExtensionsManager::DisableExtensions	disable_extensions
+chromeos/ash/components/boca/on_task/on_task_extensions_manager.h	15	OnTaskExtensionsManager::ReEnableExtensions	re_enable_extensions
+chromeos/ash/components/boca/session_api/json_proto_converters.h	11	(file)	no items
+chromeos/ash/components/boca/session_api/json_proto_converters.cc	23	(file)	no items
+chromeos/ash/components/boca/session_api/json_proto_converters.cc	23	ConvertUserIdentityJsonToProto	convert_user_identity_json_to_proto
+chromeos/ash/components/boca/spotlight/spotlight_audio_stream_consumer.h	31	(file)	no items
+chromeos/ash/components/boca/spotlight/spotlight_audio_stream_consumer.cc	26	(file)	no items
+chromeos/ash/components/boca/spotlight/spotlight_audio_stream_consumer.cc	26	SpotlightAudioStreamConsumer::SpotlightAudioStreamConsumer	new
+chromeos/ash/components/boca/spotlight/spotlight_audio_stream_consumer.cc	26	SpotlightAudioStreamConsumer::ProcessAudioPacket	process_audio_packet
+chromeos/ash/components/boca/spotlight/spotlight_audio_stream_consumer.cc	26	SpotlightAudioStreamConsumer::GetWeakPtr	get_weak_ptr
+chromeos/ash/components/carrier_lock/metrics.h	88	(file)	constants and enums of carrier_lock_metrics
+chromeos/ash/components/cryptohome/auth_factor_input.h	76	(file)	struct Password, Pin, RecoveryCreation, RecoveryAuthentication, SmartCard, Kiosk, LegacyFingerprint, Fingerprint and enum InputVariant
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	(file)	no items
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::RecoveryCreation::RecoveryCreation	new
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::SmartCard::SmartCard	new
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::AuthFactorInput	new
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetType	get_type
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::UsableForCreation	usable_for_creation
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::UsableForAuthentication	usable_for_authentication
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetPasswordInput	get_password_input
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetPinInput	get_pin_input
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetRecoveryCreationInput	get_recovery_creation_input
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetRecoveryAuthenticationInput	get_recovery_authentication_input
+chromeos/ash/components/cryptohome/auth_factor_input.cc	97	AuthFactorInput::GetSmartCardInput	get_smart_card_input
+chromeos/ash/components/cryptohome/auth_factor_conversions.h	29	(file)	missing missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	(file)	missing missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ConvertHashTypeToProto	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ConvertKnowledgeFactorHashInfoToProto	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	PasrePinFactorStatus	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ParsePasswordFactorStatus	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ParsePasswordMetadata	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ParsePinMetadata	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ConvertLockoutPolicyProtoToLockoutPolicy	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ConvertFactorTypeToProto	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	SafeConvertFactorTypeFromProto	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ConvertFactorTypeFromProto	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	ChallengeSignatureAlgorithmToProtoEnum	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	SerializeAuthFactor	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	SerializeAuthInput	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/cryptohome/auth_factor_conversions.cc	405	DeserializeAuthFactor	missing the user_data_auth protocol buffers, which no crate has
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.h	27	(file)	struct FwupdDbusProperties
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	(file)	no items
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::FwupdDbusProperties	new
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::SetPercentage	set_percentage
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::SetStatus	set_status
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::GetStatus	get_status
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::GetPercentage	get_percentage
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::IsPercentageValid	is_percentage_valid
+chromeos/ash/components/dbus/fwupd/fwupd_properties_dbus.cc	38	FwupdDbusProperties::IsStatusValid	is_status_valid
+chromeos/ash/components/demo_mode/utils/dimensions_utils.h	9	(file)	trait Utf8CaseFolder
+chromeos/ash/components/demo_mode/utils/dimensions_utils.cc	20	(file)	ASCII helpers ascii_ispunct and ascii_isspace
+chromeos/ash/components/demo_mode/utils/dimensions_utils.cc	20	CanonicalizeDimension	canonicalize_dimension
+chromeos/ash/components/feature_usage/feature_usage_metrics.h	68	(file)	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.h	68	FeatureUsageMetrics::Delegate::IsEligible	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.h	68	FeatureUsageMetrics::Delegate::IsEnabled	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	(file)	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureToHistogram	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::Delegate::IsAccessible	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::FeatureUsageMetrics	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::FeatureUsageMetrics	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::SetupTimer	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::~FeatureUsageMetrics	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::RecordUsage	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::RecordUsetime	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::StartSuccessfulUsage	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::StopSuccessfulUsage	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::OnSuspend	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::OnResume	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::MaybeReportPeriodicMetrics	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::ReportPeriodicMetrics	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::MaybeReportUseTime	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/feature_usage/feature_usage_metrics.cc	153	FeatureUsageMetrics::Now	missing the power suspend observer and the timer, which no crate has as a trait; see lib.rs
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	(file)	trait BluetoothHidDetectorDelegate and BluetoothHidDetector
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	BluetoothHidDetector::Delegate::OnBluetoothHidStatusChanged	on_bluetooth_hid_status_changed
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	BluetoothHidDetector::SetInputDevicesStatus	set_input_devices_status
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	BluetoothHidDetector::GetBluetoothHidDetectionStatus	get_bluetooth_hid_detection_status
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	BluetoothHidDetector::PerformStartBluetoothHidDetection	perform_start_bluetooth_hid_detection
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.h	67	BluetoothHidDetector::PerformStopBluetoothHidDetection	perform_stop_bluetooth_hid_detection
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	(file)	structs BluetoothHidPairingState, BluetoothHidMetadata, BluetoothHidDetectionStatus
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidPairingState::BluetoothHidPairingState	new
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidPairingState::BluetoothHidPairingState	builtin move constructor
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidPairingState::operator=	builtin move assignment
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidMetadata::BluetoothHidMetadata	new
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidMetadata::BluetoothHidMetadata	builtin move constructor
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidMetadata::operator=	builtin move assignment
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidDetectionStatus::BluetoothHidDetectionStatus	new
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidDetectionStatus::BluetoothHidDetectionStatus	builtin move constructor
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::BluetoothHidDetectionStatus::operator=	builtin move assignment
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::~BluetoothHidDetector	builtin Drop: the DCHECK in the destructor is not ported
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::StartBluetoothHidDetection	start_bluetooth_hid_detection
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::StopBluetoothHidDetection	stop_bluetooth_hid_detection
+chromeos/ash/components/hid_detection/bluetooth_hid_detector.cc	75	BluetoothHidDetector::NotifyBluetoothHidDetectionStatusChanged	notify_bluetooth_hid_detection_status_changed
+chromeos/ash/components/kcer/kcer_notifier_net.h	20	(file)	struct KcerNotifierNet
+chromeos/ash/components/kcer/kcer_notifier_net.cc	16	(file)	no items
+chromeos/ash/components/kcer/kcer_notifier_net.cc	16	KcerNotifierNet::Initialize	initialize
+chromeos/ash/components/kcer/kcer_notifier_net.cc	16	KcerNotifierNet::AddObserver	add_observer
+chromeos/ash/components/kcer/kcer_notifier_net.cc	16	KcerNotifierNet::OnClientCertStoreChanged	on_client_cert_store_changed
+chromeos/ash/components/login/auth/public/auth_session_status.h	15	(file)	enum AuthSessionLevel and type AuthSessionStatus
+chromeos/ash/components/login/auth/public/auth_types.h	13	(file)	newtypes GaiaPassword, SamlPassword, OnlinePassword, LocalPasswordInput, PasswordInput
+chromeos/ash/components/login/auth/public/key.h	34	(file)	enum KeyType and const KEY_TYPE_COUNT
+chromeos/ash/components/login/auth/public/key.cc	65	(file)	struct Key
+chromeos/ash/components/login/auth/public/key.cc	65	Key::Key	new
+chromeos/ash/components/login/auth/public/key.cc	65	Key::Key	builtin Clone
+chromeos/ash/components/login/auth/public/key.cc	65	Key::Key	from_plain_text_password
+chromeos/ash/components/login/auth/public/key.cc	65	Key::GetKeyType	get_key_type
+chromeos/ash/components/login/auth/public/key.cc	65	Key::GetSecret	get_secret
+chromeos/ash/components/login/auth/public/key.cc	65	Key::GetLabel	get_label
+chromeos/ash/components/login/auth/public/key.cc	65	Key::SetLabel	set_label
+chromeos/ash/components/login/auth/public/key.cc	65	Key::ClearSecret	clear_secret
+chromeos/ash/components/login/auth/public/key.cc	65	Key::Transform	transform
+chromeos/ash/components/metrics_reporting/sampler.h	16	(file)	trait Sampler
+chromeos/ash/components/metrics_reporting/sampler.h	16	Sampler::MaybeCollect	maybe_collect
+chromeos/ash/components/metrics_reporting/collector_base.h	30	(file)	trait Collector
+chromeos/ash/components/metrics_reporting/collector_base.h	30	CollectorBase::OnMetricDataCollected	on_metric_data_collected
+chromeos/ash/components/metrics_reporting/collector_base.h	30	CollectorBase::CanCollect	can_collect
+chromeos/ash/components/metrics_reporting/collector_base.cc	29	(file)	function collect
+chromeos/ash/components/metrics_reporting/collector_base.cc	29	CollectorBase::CollectorBase	Collector::sampler
+chromeos/ash/components/metrics_reporting/collector_base.cc	29	CollectorBase::~CollectorBase	builtin Drop
+chromeos/ash/components/metrics_reporting/collector_base.cc	29	CollectorBase::Collect	collect
+chromeos/ash/components/metrics_reporting/collector_base.cc	29	CollectorBase::CheckOnSequence	missing the sequence check, which the crate does not have
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/functions.h	16	(file)	trait MojoLegacySystem

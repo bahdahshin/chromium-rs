@@ -56,7 +56,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because eight C++ tests that need the
-//! autofill manager are not ported.
+//! autofill manager are not ported, and the tests of the transliterator check
+//! other values than the C++ tests.
 //!
 //! ## Not ported
 //!

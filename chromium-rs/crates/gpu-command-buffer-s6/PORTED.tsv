@@ -127,3 +127,13 @@ remoting/base/weighted_samples.cc	18	(file)	WeightedSamples
 remoting/base/weighted_samples.cc	18	WeightedSamples::WeightedSamples	WeightedSamples::new
 remoting/base/weighted_samples.cc	18	WeightedSamples::Record	WeightedSamples::record
 remoting/base/weighted_samples.cc	18	WeightedSamples::WeightedAverage	WeightedSamples::weighted_average
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.h	59	(file)	missing class SharedMemoryImageBackingFactory: its backings (SharedMemoryImageBacking) and base class SharedImageBackingFactory are not ported by any crate
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::IsBufferUsageSupported	is_buffer_usage_supported
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::IsSizeValidForFormat	is_size_valid_for_format
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::CreateGpuMemoryBufferHandle	create_gpu_memory_buffer_handle
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::SharedMemoryImageBackingFactory	missing constructor of the factory class: the class is not ported; its valid usages are in valid_usages
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::~SharedMemoryImageBackingFactory	missing destructor of the factory class: the class is not ported
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::CreateSharedImage	missing CreateSharedImage(handle): it creates a SharedMemoryImageBacking, which no crate ports
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::CreateSharedImage(surface)	missing CreateSharedImage(surface_handle, buffer_usage): it creates a SharedMemoryImageBacking, which no crate ports
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::IsSupported	is_supported
+gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc	160	SharedMemoryImageBackingFactory::GetBackingType	missing GetBackingType: no crate has the SharedImageBackingType enum

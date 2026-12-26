@@ -270,6 +270,10 @@ pub trait GlContextImpl {
     /// contexts have this, so the base class does nothing.
     fn force_release_virtually_current(&self, _context: &GlContext) {}
 
+    /// The work of the destructor of the C++ subclass, which runs before that of
+    /// `GLContext`. The base class has none.
+    fn on_drop(&self, _context: &GlContext) {}
+
     /// The display of an EGL context, or `None` for other contexts.
     fn get_gl_display_egl(&self, _context: &GlContext) -> Option<Rc<dyn GlDisplayEgl>> {
         None
@@ -949,6 +953,7 @@ impl GlContext {
 
 impl Drop for GlContext {
     fn drop(&mut self) {
+        self.imp.on_drop(self);
         self.share_group
             .borrow_mut()
             .remove_context(self.context_id);

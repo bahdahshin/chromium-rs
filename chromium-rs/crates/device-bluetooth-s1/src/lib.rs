@@ -8,8 +8,7 @@
 //! ## State
 //!
 //! This crate has not been accepted, because two C++ tests of the BlueZ
-//! service records and 22 of the GATT descriptors are not ported, and four
-//! headers for Windows were not compared with the C++.
+//! service records and 22 of the GATT descriptors are not ported.
 //!
 //! ## C++ files covered
 //!
@@ -51,12 +50,19 @@
 //! - `media/formats/hls/quirks.h`: [`media::hls_quirks`].
 //! - `media/formats/mp4/rcheck.h`: the macros [`rcheck`] and
 //!   [`rcheck_media_logged`].
+//! - `media/gpu/windows/format_utils.cc`, only
+//!   `GetEncoderOutputColorSpaceFromInputColorSpace`:
+//!   [`media::format_utils`].
 //!
 //! ## Not ported
 //!
 //! - `device/bluetooth/event_utils_winrt.h`, `media/gpu/windows/d3d_com_defs.h`,
-//!   `media/gpu/windows/format_utils.h`, `media/gpu/windows/format_utils.cc`:
-//!   Windows only, not compiled on Linux or ChromeOS.
+//!   `media/gpu/windows/format_utils.h`, and the other functions of
+//!   `media/gpu/windows/format_utils.cc`: they include Windows SDK headers
+//!   (`windows.foundation.h`, `wrl/event.h`, `d3d11.h`, `d3d12.h`, `dxgi.h`
+//!   and others), which are not in the source tree. The DXGI formats are
+//!   values of `dxgi.h`, so they are not typed in from memory. The rows of
+//!   `PORTED.tsv` say what is missing for each function.
 //! - `device/bluetooth/bluetooth_remote_gatt_descriptor_unittest.cc`: the tests
 //!   run the platform descriptor classes through the `BluetoothTest` fixture of
 //!   `device/bluetooth/test`. See "Tests not ported" for the reasons.
@@ -97,13 +103,16 @@
 //!   classes is ported in any crate, and this crate has only the interface
 //!   `BluetoothRemoteGattDescriptor`, with no logic for the tests to check.
 //! - `BluetoothServiceRecordBlueZTest.CreateAndRemove` and
-//!   `BluetoothServiceRecordBlueZTest.GetServiceRecords`: these run on Linux, but
-//!   they call `BluetoothAdapterBlueZ::CreateServiceRecord`,
-//!   `RemoveServiceRecord` and `BluetoothDeviceBlueZ::GetServiceRecords`. Those
-//!   classes, and the fake device client that the tests use for the expected
-//!   values (handles `0x1337` and `0xffffffff`, class list `"1802"`), are not
-//!   ported in any crate. The record in this crate holds only the attribute map,
-//!   so the tests would check code outside it.
+//!   `BluetoothServiceRecordBlueZTest.GetServiceRecords`: these run on Linux.
+//!   They call `BluetoothAdapterBlueZ::CreateServiceRecord`,
+//!   `RemoveServiceRecord`, `BluetoothDeviceBlueZ::Connect` and
+//!   `GetServiceRecords`, through the fixture `BluetoothTestBlueZ` and the
+//!   fake D-Bus device client (expected handles `0x1337` and `0xffffffff`,
+//!   class list `"1802"`). The code they run is in `bluetooth_adapter_bluez.cc`
+//!   (2,353 lines), `bluetooth_device_bluez.cc` (1,288 lines),
+//!   `test/bluetooth_test.cc`, `test/bluetooth_test_bluez.cc` and
+//!   `dbus/fake_bluetooth_device_client.cc`. No crate ports those files, so
+//!   these two tests are not ported here.
 //!
 //! ## Differences from the C++
 //!

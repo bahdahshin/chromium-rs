@@ -119,6 +119,7 @@ impl VariationsSafeSeedStore {
                 codec,
                 histograms,
                 file_task_runner: None,
+                owner_queue: None,
                 startup_read_mode: StartupReadMode::Deferred,
             },
         );

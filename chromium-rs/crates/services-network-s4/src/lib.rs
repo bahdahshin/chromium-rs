@@ -6,9 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the network connection tracker,
-//! the data pipe source stream, the net log proxy and the opener of files for
-//! upload are not ported.
+//! This crate has not been accepted, because 14 of its 35 files, among them
+//! the network connection tracker, were not compared with the C++.
 //!
 //! ## C++ files covered
 //!
@@ -43,37 +42,33 @@
 //!   (module `unencoded_digests`)
 //! - `services/audio/ml_model_manager.h` (module `ml_model_manager`, the
 //!   interfaces only)
+//! - `services/network/file_opener_for_upload.{h,cc}` (module
+//!   `file_opener_for_upload`)
+//! - `services/network/net_log_proxy_sink.{h,cc}` (module `net_log_proxy_sink`)
+//! - `services/network/public/cpp/data_pipe_to_source_stream.{h,cc}` (module
+//!   `data_pipe_to_source_stream`)
+//! - `services/network/public/cpp/network_connection_tracker.{h,cc}` (module
+//!   `network_connection_tracker`)
 //!
 //! ## Not ported
 //!
-//! These C++ files are not ported in this crate yet. Each function has a
-//! `missing` row in `PORTED.tsv` with its reason:
-//!
-//! - `services/network/file_opener_for_upload.{h,cc}`: the
-//!   `OriginatingProcessId` and `base::File` types of the mojom callback do
-//!   not match the crate's stand-ins, and the conversion is not written yet.
-//! - `services/network/net_log_proxy_sink.{h,cc}`: the NetLog capture-mode
-//!   observer must be `Send`, but the mojo bindings of this crate use `Rc`.
-//! - `services/network/public/cpp/data_pipe_to_source_stream.{h,cc}`: the
-//!   `SourceStream::read` contract writes into the caller's `IOBuffer`, which
-//!   the `IOBuffer` trait of `net-base-s4` does not allow. The data pipe
-//!   watcher (`mojo::SimpleWatcher`) and the two-phase reads
-//!   (`BeginReadData`, `EndReadData`) are not in `chromium-mojom`.
-//! - `services/network/public/cpp/network_connection_tracker.{h,cc}`: the
-//!   tracker and its observers work across threads, and this crate's mojo
-//!   bindings run on one thread.
+//! Every C++ file of this slice is ported, and every function has a row in
+//! `PORTED.tsv` that names its Rust item.
 //!
 //! ## Tests not ported
 //!
-//! These C++ tests are not ported yet, and each has a reason:
+//! Every C++ test of this slice is ported:
 //!
-//! - `services/network/net_log_proxy_sink_unittest.cc` (2 tests): the sink is
-//!   not ported, see above.
+//! - `services/network/net_log_proxy_sink_unittest.cc` (2 tests). The sink
+//!   takes the NetLog as an argument, so each test has a NetLog of its own,
+//!   and the posted capture mode updates run when the test pumps them.
 //! - `services/network/public/cpp/data_pipe_to_source_stream_unittest.cc`
-//!   (3 tests, each run with 8 parameters): the stream is not ported, see
-//!   above.
+//!   (3 tests, each run with the 8 parameter sets). The pipe has no two-phase
+//!   reads, so the test consumer stages the bytes; see the differences below.
 //! - `services/network/public/cpp/network_connection_tracker_unittest.cc`
-//!   (6 tests): the tracker is not ported, see above.
+//!   (6 tests). The test uses a fake `NetworkChangeManager` in place of the
+//!   network service, and the mock notifier is the connection type that the
+//!   fake sends.
 //!
 //! The tests of the ported files are ported: request_destination_unittest.cc,
 //! timing_allow_origin_parser_unittest.cc, trust_tokens/types_unittest.cc,
@@ -117,12 +112,51 @@
 //!   trait, and `MlModelManagerImpl` is a trait that its implementation
 //!   supplies.
 
+//! - `FileOpenerForUpload` lives in an `Rc<RefCell<_>>`, since the reply
+//!   callbacks of the client hold a `Weak` to it, as the C++ holds `WeakPtr`s.
+//!   Borrows end before the client or the final callback runs, since a reply
+//!   may come at once. `base::File` is a stand-in with the handle and the
+//!   async flag of the mojom `ReadOnlyFile`. The files that are closed on a
+//!   blocking sequence in C++ are dropped on the calling thread, since a
+//!   handle is a number here.
+//! - `NetLogProxySink` takes the NetLog and a `SequencedTaskRunner` in its
+//!   constructor, in place of `NetLog::Get()` and `GetCurrentDefault()`. The
+//!   NetLog observer is `Send`, so it posts the capture mode updates to the
+//!   runner. The posted task finds the sink in a registry of the thread, since
+//!   it cannot hold the sink. A bad `NetLogSource`, a source type or an event
+//!   type that is not in the enum closes that receiver's pipe, as
+//!   `mojo::ReportBadMessage` does. The C++ logs an event type that is not in
+//!   its list, and this port cannot hold one.
+//! - `DataPipeToSourceStream` has the two-phase read as the
+//!   `DataPipeConsumerHandle` trait, and the watcher as `SimpleWatcher`. The
+//!   owner of the stream calls `on_readable` when the watcher is ready. The
+//!   output is a `WritableIOBuffer`, since the `IOBuffer` of `net-base-s4` is
+//!   read-only. Its `read` and the other methods are inherent: the
+//!   `SourceStream` trait of `net-url-request-s3` takes a read-only buffer, so
+//!   the stream does not implement that trait here.
+//! - `NetworkConnectionTracker` keeps its thread-safe part in
+//!   `NetworkConnectionTrackerState`, which is `Send` and `Sync`. The mojo
+//!   receiver stays with the tracker. `GetConnectionType` takes the caller's
+//!   runner, which the C++ gets from `GetCurrentDefault()`. The callbacks and
+//!   the observers are `Send`, and an observer is called on the runner it was
+//!   added with. A notification to an observer that was removed meanwhile is
+//!   dropped, as `ObserverListThreadSafe` does. The tracker's destructor
+//!   checks that the non-leaky observers are gone.
+//! - The tests of the network connection tracker use a fake
+//!   `NetworkChangeManager` instead of the network service, and pump the
+//!   task queue instead of running a `RunLoop`. The thread-crossing test runs
+//!   a thread of its own.
+
 #![allow(non_upper_case_globals, non_camel_case_types, non_snake_case)]
 
+pub mod data_pipe_to_source_stream;
 pub mod empty_url_loader_client;
+pub mod file_opener_for_upload;
 pub mod integrity_metadata;
 pub mod local_network_access_check_result;
 pub mod ml_model_manager;
+pub mod net_log_proxy_sink;
+pub mod network_connection_tracker;
 pub mod request_destination;
 pub mod shared_dictionary_writer;
 pub mod socket_throttler;

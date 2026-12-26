@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 
 use chromium_base::metrics::Histograms;
-use chromium_base::strings::{base64_decode, base64_encode};
+use chromium_base::strings::base64_encode;
 use chromium_base::task::TaskQueue;
 use chromium_base::time::{Clock, Time, TimeDelta};
 use chromium_base::value::Value;
@@ -207,6 +207,9 @@ pub struct SeedReaderWriterParams<'a> {
     pub histograms: Histograms,
     /// The queue for the file work. `None` makes a new queue.
     pub file_task_runner: Option<TaskQueue>,
+    /// The queue of the owning sequence, where the replies of the file work and
+    /// the callbacks run. `None` uses the file queue, so both run on one queue.
+    pub owner_queue: Option<TaskQueue>,
     pub startup_read_mode: StartupReadMode,
 }
 
@@ -242,6 +245,8 @@ struct Inner {
     local_state: Rc<PrefService>,
     fields_prefs: SeedFieldsPrefs,
     file_task_runner: TaskQueue,
+    /// The queue of the owning sequence. Replies from the file work run here.
+    owner_queue: TaskQueue,
     codec: Rc<dyn SeedCodec>,
     histograms: Histograms,
     /// Null when there is no seed file.
@@ -412,6 +417,56 @@ fn get_geo_level1_pref(prefs: &SeedFieldsPrefs, local_state: &PrefService) -> St
     }
 }
 
+/// `base::Base64Decode()` in strict mode: padding is required, and whitespace
+/// and non-zero spare bits are errors. It gives the same result as
+/// `chromium_base::strings::base64_decode`, with a lookup table, since seeds are
+/// up to 50 MB and that function searches the alphabet for each digit.
+fn decode_base64(text: &str) -> Option<Vec<u8>> {
+    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const INVALID: u8 = 0xFF;
+    let mut table = [INVALID; 256];
+    for (digit, &byte) in ALPHABET.iter().enumerate() {
+        table[usize::from(byte)] = digit as u8;
+    }
+    let bytes = text.as_bytes();
+    if !bytes.len().is_multiple_of(4) {
+        return None;
+    }
+    let body = bytes
+        .strip_suffix(b"==")
+        .or_else(|| bytes.strip_suffix(b"="))
+        .unwrap_or(bytes);
+    let mut out = Vec::with_capacity(body.len() / 4 * 3 + 2);
+    let mut groups = body.chunks_exact(4);
+    for group in &mut groups {
+        let mut word = 0u32;
+        for &byte in group {
+            let digit = table[usize::from(byte)];
+            if digit == INVALID {
+                return None;
+            }
+            word = word << 6 | u32::from(digit);
+        }
+        out.extend_from_slice(&[(word >> 16) as u8, (word >> 8) as u8, word as u8]);
+    }
+    // The remainder has 2 or 3 digits, whose spare bits must be zero.
+    let rest = groups.remainder();
+    let (mut word, mut bits) = (0u32, 0u32);
+    for &byte in rest {
+        let digit = table[usize::from(byte)];
+        if digit == INVALID {
+            return None;
+        }
+        word = word << 6 | u32::from(digit);
+        bits += 6;
+    }
+    while bits >= 8 {
+        bits -= 8;
+        out.push((word >> bits) as u8);
+    }
+    (word & ((1 << bits) - 1) == 0).then_some(out)
+}
+
 /// `DecodeLocalStateSeedData()`: the uncompressed seed from Local State, or
 /// nothing when it is not valid.
 fn decode_local_state_seed_data(stored_seed_data: &str, codec: &dyn SeedCodec) -> Vec<u8> {
@@ -419,7 +474,7 @@ fn decode_local_state_seed_data(stored_seed_data: &str, codec: &dyn SeedCodec) -
     if stored_seed_data == IDENTICAL_TO_SAFE_SEED_SENTINEL || stored_seed_data.is_empty() {
         return stored_seed_data.as_bytes().to_vec();
     }
-    match base64_decode(stored_seed_data) {
+    match decode_base64(stored_seed_data) {
         // An empty seed is not gzip data, but it is still written.
         Some(decoded) if decoded.is_empty() => Vec::new(),
         Some(decoded) => codec.gzip_uncompress(&decoded).unwrap_or_default(),
@@ -592,7 +647,7 @@ fn process_stored_seed_data(
             // which holds it base64 encoded.
             let decoded = std::str::from_utf8(stored_seed_data)
                 .ok()
-                .and_then(base64_decode)
+                .and_then(decode_base64)
                 .ok_or(LoadSeedResult::CorruptBase64);
             let decoded = match decoded {
                 Ok(decoded) => decoded,
@@ -1159,7 +1214,7 @@ impl Inner {
         base64_signature: String,
     ) {
         self.ensure_seed_file_read_sync();
-        let Some(decoded_seed_data) = base64_decode(base64_compressed_data) else {
+        let Some(decoded_seed_data) = decode_base64(base64_compressed_data) else {
             panic!("Failed to decode base64 compressed data");
         };
         let Some(uncompressed_seed_data) = self.codec.gzip_uncompress(&decoded_seed_data) else {
@@ -1286,7 +1341,7 @@ impl Inner {
     /// reader that is alive when it runs.
     fn write_complete_poster(&self) -> Rc<dyn Fn(bool)> {
         let weak = self.self_weak.clone();
-        let queue = self.file_task_runner.clone();
+        let queue = self.owner_queue.clone();
         Rc::new(move |success: bool| {
             let weak = weak.clone();
             queue.post(move || {
@@ -1332,7 +1387,7 @@ impl Inner {
         let histograms = self.histograms.clone();
         let clock = self.file_task_runner.clone();
         let weak = self.self_weak.clone();
-        let reply_queue = self.file_task_runner.clone();
+        let reply_queue = self.owner_queue.clone();
         self.file_task_runner.post(move || {
             let result = read_seed_file_for_initialization(
                 &path,
@@ -1610,7 +1665,7 @@ impl Inner {
         let histograms = self.histograms.clone();
         let clock = self.file_task_runner.clone();
         let weak = self.self_weak.clone();
-        let reply_queue = self.file_task_runner.clone();
+        let reply_queue = self.owner_queue.clone();
         self.file_task_runner.post(move || {
             let result = read_seed_info_from_file(
                 &path,
@@ -1713,6 +1768,9 @@ impl SeedReaderWriter {
     /// does not panic otherwise.
     pub fn new(local_state: Rc<PrefService>, params: SeedReaderWriterParams<'_>) -> Self {
         let file_task_runner = params.file_task_runner.unwrap_or_default();
+        let owner_queue = params
+            .owner_queue
+            .unwrap_or_else(|| file_task_runner.clone());
         // Platforms that are not eligible for the seed file trial pass an empty
         // `seed_file_dir`.
         let seed_writer = (!params.seed_file_dir.as_os_str().is_empty()).then(|| {
@@ -1750,6 +1808,7 @@ impl SeedReaderWriter {
             local_state,
             fields_prefs: params.fields_prefs,
             file_task_runner,
+            owner_queue,
             codec: params.codec,
             histograms: params.histograms,
             seed_writer,
@@ -1952,5 +2011,22 @@ impl SeedReaderWriter {
     /// `ProtoTimeToTime()`.
     pub fn proto_time_to_time(proto_time: i64) -> Time {
         proto_time_to_time(proto_time)
+    }
+
+    /// Runs `ClearAllSeedInfo()` on a copy of the shared state, so that the
+    /// handle in `slot` may be dropped by a callback that the clear runs, as
+    /// the C++ test does. The clear is not run through `slot` itself, which
+    /// stays borrowed by the caller.
+    #[cfg(test)]
+    pub(crate) fn clear_all_seed_info_while_handle_may_drop(
+        slot: &RefCell<Option<SeedReaderWriter>>,
+    ) {
+        let inner = slot
+            .borrow()
+            .as_ref()
+            .map(|handle| Rc::clone(&handle.inner));
+        if let Some(inner) = inner {
+            inner.clear_all_seed_info();
+        }
     }
 }

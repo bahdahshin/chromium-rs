@@ -13,8 +13,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 36 of its 62 C++ tests are not
-//! ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -30,9 +30,11 @@
 //!
 //! ## Tests not ported
 //!
-//! 36 of the 62 C++ tests are not ported. The ported ones are in `src/aead/tests.rs`,
-//! `src/encrypt/tests.rs`, `src/kem/tests.rs`, `src/keypair/tests.rs`,
-//! `src/hpke/tests.rs` and `ecdsa_utils.rs`. The tests of `src/aead`, `src/encrypt`,
+//! 23 of the 62 C++ tests are ported in full. Six more are ported in part, listed
+//! below: three keypair tests and three encrypt tests use a generated or fake key
+//! where the C++ uses a fixed key of `crypto/test_support`. The ported ones are in
+//! `src/aead/tests.rs`, `src/encrypt/tests.rs`, `src/kem/tests.rs`,
+//! `src/keypair/tests.rs`, `src/hpke/tests.rs` and `ecdsa_utils.rs`. The tests of `src/aead`, `src/encrypt`,
 //! `src/kem`, `src/keypair` and `src/hpke` use `test_support::FakeKeyLibrary`, which
 //! is not BoringSSL. Its RSA-OAEP, ML-KEM, HPKE and raw-key functions are stand-ins
 //! that check the sizes, key types and call order of this crate. Their expected
@@ -41,6 +43,24 @@
 //!
 //! The ported HPKE tests check only the failures that this crate makes before the
 //! library's HPKE is reached, and they count the context setups of the stand-in.
+//!
+//! Ported in part, with the substitution:
+//!
+//! - `crypto/encrypt_unittest.cc`: `EncryptTest.RsaOaepSha1`, `TooLargeMessage`
+//!   and `GetSizes` use a generated or fake RSA key of the same size instead of
+//!   the fixed RSA-2048 and RSA-4096 keys of `crypto/test_support`. The sizes and
+//!   the failure results are the C++ values.
+//! - `crypto/keypair_unittest.cc`: `Keypair.PrivateKeyPredicates` checks RSA with a
+//!   generated RSA-2048 key, not `FixedRsa2048PrivateKeyForTesting`.
+//!   `Keypair.PublicKeyPredicates` does not check RSA at all, because its RSA
+//!   assertion uses `FixedRsa2048PublicKeyForTesting`. The other predicates are
+//!   checked as in the C++.
+//! - `Keypair.IsRsa2048OrGreater` is ported, except for its fixed-key assertions:
+//!   `FixedRsa2048PrivateKeyForTesting`, `FixedRsa4096PrivateKeyForTesting`,
+//!   `FixedRsa2048PublicKeyForTesting`, `FixedRsa4096PublicKeyForTesting` and the
+//!   fixed EC P-256, Ed25519 and ML-DSA-44 public keys. Those keys are DER data in
+//!   `crypto/test_support.cc`, and the fake cannot parse them. The predicate itself
+//!   is tested with generated keys, and with the modulus sizes of the C++ test.
 //!
 //! Not ported, with the reason:
 //!
@@ -66,16 +86,21 @@
 //!   wrong-info tests check that the AEAD and the key schedule reject changed input.
 //!   In each case the library decides the result, and this crate passes the input
 //!   on. The roundtrip tests need real X25519 or ML-KEM keys.
-//! - `crypto/keypair_unittest.cc`: eighteen tests (`Keypair.GenerateAndRoundtripPrivateKey`,
+//! - `crypto/keypair_unittest.cc`: fifteen tests not ported (`Keypair.GenerateAndRoundtripPrivateKey`,
 //!   `RoundtripEd25519Key`, `RoundtripX25519Key`, `RoundtripMlkem768Key`,
 //!   `InvalidMlkem768PublicKey`, `RoundtripMldsa44Key`, `RoundtripMldsa65Key`,
 //!   `RoundtripMldsa87Key`, `ExportPublicKey`, `ImportWithTrailingJunkFails`,
-//!   `X962UncompressedForm`, `ImportUncompressed`, `RsaPublicComponents`,
-//!   `IsRsa2048OrGreater`, `RoundtripRSAPrivateKey`, `RoundtripEcP256PrivateKey`,
+//!   `RsaPublicComponents`, `RoundtripRSAPrivateKey`, `RoundtripEcP256PrivateKey`,
 //!   `HardcodedEcP256PrivateKeys` and `HardcodedRSAPrivateKey`). They need real key
 //!   generation, real PKCS#8, SPKI, raw and marshalled encodings, and the fixed keys
 //!   of `crypto/test_support`. The fake has none of these. A fake encoding would
 //!   only test itself, so these tests are not ported.
+//! - `Keypair.X962UncompressedForm` and `Keypair.ImportUncompressed` are ported.
+//!   The fake keeps one uncompressed point per curve, so only that encoding is
+//!   accepted on import. The check of the P-521 import of a P-256 point covers the
+//!   length check. The fake's EC keys of one curve share one point, so the SPKI
+//!   comparison shows only that the import keeps the curve. It does not show that
+//!   the point is the key's own point.
 //!
 //! The tests of `crypto/ecdsa_utils_unittest.cc` are ported in `ecdsa_utils.rs`,
 //! with a fake library that parses and writes the DER signature and knows one

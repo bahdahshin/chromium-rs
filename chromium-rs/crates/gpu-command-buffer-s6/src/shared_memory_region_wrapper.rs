@@ -271,21 +271,14 @@ impl SharedMemoryRegionWrapper {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shared_image::shared_memory_image_backing_factory as factory;
+    use crate::shared_image::shared_memory_image_backing_factory::SharedMemoryRegionCreator;
     use chromium_base::shared_memory::UnsafeSharedMemoryRegion;
     use components_viz_s1::shared_image_format::{MultiPlaneFormat, SinglePlaneFormat};
-    use components_viz_s1::shared_image_format_utils::{
-        shared_memory_row_size_for_shared_image_format, to_closest_sk_color_type, SkColorType,
-    };
-    use gpu_command_buffer_client_s1::shared_image_usage::{
-        SharedImageUsageSet, SHARED_IMAGE_USAGE_CPU_READ, SHARED_IMAGE_USAGE_CPU_WRITE_ONLY,
-        SHARED_IMAGE_USAGE_RASTER_COPY_SOURCE,
-    };
     use std::fs::{File, OpenOptions};
     use std::os::fd::OwnedFd;
     use std::os::unix::fs::FileExt;
     use std::sync::atomic::{AtomicU64, Ordering};
-    use third_party_api::skia::ColorType;
-    use ui_gfx_s5::gpu_memory_buffer_handle::GpuMemoryBufferType;
 
     /// The granularity of mappings on Linux.
     const PAGE_SIZE: usize = 4096;
@@ -334,56 +327,49 @@ mod tests {
         }
     }
 
-    /// A shared memory handle of `size` and `format`, as the factory that is not
-    /// ported makes them: the region holds exactly the bytes of the format, and
-    /// the stride is the row size of the first plane.
+    /// Creates regions as files that are unlinked at once. The descriptor keeps
+    /// the memory. The operating system call of the C++ is written here, since
+    /// the crate has no `unsafe` code.
+    struct TempFileRegionCreator;
+
+    impl SharedMemoryRegionCreator for TempFileRegionCreator {
+        fn create(&self, region_size: usize) -> UnsafeSharedMemoryRegion {
+            static COUNTER: AtomicU64 = AtomicU64::new(0);
+            let index = COUNTER.fetch_add(1, Ordering::Relaxed);
+            let path = std::env::temp_dir().join(format!(
+                "shared-memory-region-wrapper-test-{}-{}",
+                std::process::id(),
+                index
+            ));
+            let file = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(&path)
+                .expect("create the region file");
+            std::fs::remove_file(&path).expect("remove the region file");
+            file.set_len(u64::try_from(region_size).expect("size fits"))
+                .expect("set the region size");
+            UnsafeSharedMemoryRegion::new(
+                OwnedFd::from(file),
+                region_size,
+                Token {
+                    high: 1,
+                    low: index,
+                },
+            )
+        }
+    }
+
+    /// The shared memory handle that the factory makes for `size` and `format`.
+    /// The region has the bytes of the format, and the stride is the row size of
+    /// the first plane.
     fn create_gpu_memory_buffer_handle(
         size: Size,
         format: SharedImageFormat,
     ) -> GpuMemoryBufferHandle {
-        let buffer_size = shared_memory_size_for_shared_image_format(format, size)
-            .expect("the size of the format");
-        create_handle_with_region_size(buffer_size, size, format)
-    }
-
-    /// A handle whose region has `region_size` bytes, with the stride of `format`
-    /// at `size`.
-    fn create_handle_with_region_size(
-        region_size: usize,
-        size: Size,
-        format: SharedImageFormat,
-    ) -> GpuMemoryBufferHandle {
-        static COUNTER: AtomicU64 = AtomicU64::new(0);
-        let path = std::env::temp_dir().join(format!(
-            "shared-memory-region-wrapper-test-{}-{}",
-            std::process::id(),
-            COUNTER.fetch_add(1, Ordering::Relaxed)
-        ));
-        let file = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create_new(true)
-            .open(&path)
-            .expect("create the region file");
-        // The file is unlinked at once. Its descriptor keeps the memory.
-        std::fs::remove_file(&path).expect("remove the region file");
-        file.set_len(u64::try_from(region_size).expect("size fits"))
-            .expect("set the region size");
-        let region = UnsafeSharedMemoryRegion::new(
-            OwnedFd::from(file),
-            region_size,
-            Token {
-                high: 1,
-                low: COUNTER.load(Ordering::Relaxed),
-            },
-        );
-        let mut handle =
-            GpuMemoryBufferHandle::from_shared_memory_region(region).expect("a valid region");
-        handle.stride = u32::try_from(
-            shared_memory_row_size_for_shared_image_format(format, 0, size.width())
-                .expect("a row size"),
-        )
-        .expect("stride fits");
+        let handle = factory::create_gpu_memory_buffer_handle(&TempFileRegionCreator, size, format);
+        assert!(handle.region().is_some(), "the factory makes a region");
         handle
     }
 
@@ -464,7 +450,6 @@ mod tests {
         let size = Size::new(100, 100);
         let format = SinglePlaneFormat::RGBA_8888;
         let mut handle = create_gpu_memory_buffer_handle(size, format);
-        let _ = handle.clone_handle();
         // A handle that is not a shared memory buffer has no region.
         let empty = GpuMemoryBufferHandle::default();
         let mut wrapper = SharedMemoryRegionWrapper::new();
@@ -516,54 +501,5 @@ mod tests {
         assert_eq!(wrapper.get_stride(1), 0);
         let region_guid = handle.region().and_then(|region| region.guid()).copied();
         assert_eq!(Some(wrapper.get_mapping_guid()), region_guid);
-    }
-
-    /// `SharedImageBackingFactory::CanCreateSharedImage` for the shared memory
-    /// factory, with the `IsSupported` check of
-    /// `SharedMemoryImageBackingFactory`. No crate ports that factory yet, so
-    /// its valid usages and its checks are written here, in the C++ order. The
-    /// `thread_safe`, GrContext type and pixel data arguments are not read by
-    /// `IsSupported`, so they are not parameters here.
-    fn shared_memory_factory_can_create_shared_image(
-        usage: SharedImageUsageSet,
-        format: SharedImageFormat,
-        gmb_type: GpuMemoryBufferType,
-    ) -> bool {
-        // The constructor of SharedMemoryImageBackingFactory.
-        let valid_usages = SharedImageUsageSet::from_usages(&[
-            SHARED_IMAGE_USAGE_CPU_WRITE_ONLY,
-            SHARED_IMAGE_USAGE_CPU_READ,
-            SHARED_IMAGE_USAGE_RASTER_COPY_SOURCE,
-        ]);
-        if !valid_usages.has_all(usage) {
-            return false;
-        }
-        if gmb_type != GpuMemoryBufferType::SharedMemoryBuffer {
-            return false;
-        }
-        // The backing wraps the memory in pixmaps of the image size, which needs
-        // a colour type at that size. Packed Y210 has kUnknown_SkColorType, which
-        // `to_closest_sk_color_type` returns as `ColorType::Unknown`.
-        if format.is_single_plane()
-            && to_closest_sk_color_type(format) == Some(SkColorType::Color(ColorType::Unknown))
-        {
-            return false;
-        }
-        true
-    }
-
-    #[test]
-    fn shared_memory_image_backing_factory_y210_unsupported() {
-        let usage = SharedImageUsageSet::from_usages(&[SHARED_IMAGE_USAGE_CPU_WRITE_ONLY]);
-        assert!(shared_memory_factory_can_create_shared_image(
-            usage,
-            SinglePlaneFormat::Y410,
-            GpuMemoryBufferType::SharedMemoryBuffer,
-        ));
-        assert!(!shared_memory_factory_can_create_shared_image(
-            usage,
-            SinglePlaneFormat::Y210,
-            GpuMemoryBufferType::SharedMemoryBuffer,
-        ));
     }
 }

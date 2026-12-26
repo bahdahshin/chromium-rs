@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+services/device/fingerprint/fingerprint.h	13	(file)	Fingerprint
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	(file)	PlatformSensorFusionAlgorithm, PlatformSensorFusionAlgorithmBase, PlatformSensorFusion
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::set_threshold	PlatformSensorFusionAlgorithm::set_threshold
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::threshold	PlatformSensorFusionAlgorithm::threshold
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::set_fusion_sensor	PlatformSensorFusionAlgorithm::set_fusion_sensor
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::source_types	PlatformSensorFusionAlgorithm::source_types
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::fused_type	PlatformSensorFusionAlgorithm::fused_type
+services/device/generic_sensor/platform_sensor_fusion_algorithm.h	41	PlatformSensorFusionAlgorithm::GetFusedDataInternal	PlatformSensorFusionAlgorithm::get_fused_data_internal
+services/device/generic_sensor/platform_sensor_fusion_algorithm.cc	19	(file)	no code outside functions
+services/device/generic_sensor/platform_sensor_fusion_algorithm.cc	19	PlatformSensorFusionAlgorithm::PlatformSensorFusionAlgorithm	PlatformSensorFusionAlgorithmBase::new
+services/device/generic_sensor/platform_sensor_fusion_algorithm.cc	19	PlatformSensorFusionAlgorithm::GetFusedData	PlatformSensorFusionAlgorithm::get_fused_data
+services/device/generic_sensor/platform_sensor_fusion_algorithm.cc	19	PlatformSensorFusionAlgorithm::Reset	PlatformSensorFusionAlgorithm::reset
+services/device/generic_sensor/platform_sensor_fusion_algorithm.cc	19	PlatformSensorFusionAlgorithm::SetFrequency	PlatformSensorFusionAlgorithm::set_frequency
+services/device/geolocation/location_coarsener.h	28	(file)	LocationCoarsener, S2Cells
+services/device/geolocation/location_coarsener.h	28	LocationCoarsener::offset_latitude_meters_for_testing	LocationCoarsener::offset_latitude_meters_for_testing
+services/device/geolocation/location_coarsener.h	28	LocationCoarsener::offset_longitude_meters_for_testing	LocationCoarsener::offset_longitude_meters_for_testing
+services/device/geolocation/location_coarsener.cc	82	(file)	constants MIN_APPROXIMATE_ACCURACY_METERS, OFFSET_UPDATE_INTERVAL, OFFSET_STANDARD_DEVIATION_METERS, METERS_PER_DEGREE_LATITUDE, DEFAULT_S2_CELL_LEVEL; SystemClock
+services/device/geolocation/location_coarsener.cc	82	NextGaussian	next_gaussian
+services/device/geolocation/location_coarsener.cc	82	MetersToLatitudeDegrees	meters_to_latitude_degrees
+services/device/geolocation/location_coarsener.cc	82	MetersToLongitudeDegrees	meters_to_longitude_degrees
+services/device/geolocation/location_coarsener.cc	82	LocationCoarsener::LocationCoarsener	LocationCoarsener::new
+services/device/geolocation/location_coarsener.cc	82	LocationCoarsener::CoarsenPosition	LocationCoarsener::coarsen_position
+services/device/geolocation/location_coarsener.cc	82	LocationCoarsener::SetOffsetMetersForTesting	LocationCoarsener::set_offset_meters_for_testing
+services/device/geolocation/location_coarsener.cc	82	LocationCoarsener::UpdateOffsetsIfNeeded	LocationCoarsener::update_offsets_if_needed
+services/device/public/cpp/bluetooth/bluetooth_utils.h	8	(file)	no code outside functions
+services/device/public/cpp/bluetooth/bluetooth_utils.cc	8	(file)	no code outside functions
+services/device/public/cpp/bluetooth/bluetooth_utils.cc	8	GetSerialPortProfileUUID	get_serial_port_profile_uuid
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.h	19	(file)	PlatformSensorConfiguration
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.h	19	PlatformSensorConfiguration::frequency	PlatformSensorConfiguration::frequency
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.cc	22	(file)	no code outside functions
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.cc	22	PlatformSensorConfiguration::PlatformSensorConfiguration	PlatformSensorConfiguration::new
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.cc	22	PlatformSensorConfiguration::set_frequency	PlatformSensorConfiguration::set_frequency
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.cc	22	PlatformSensorConfiguration::operator==	builtin PartialEq
+services/device/public/cpp/generic_sensor/platform_sensor_configuration.cc	22	PlatformSensorConfiguration::operator>	PlatformSensorConfiguration::greater_than
+services/device/usb/scoped_libusb_device_ref.h	28	(file)	ScopedLibusbDeviceRef, LibusbDeviceOps
+services/device/usb/scoped_libusb_device_ref.h	28	ScopedLibusbDeviceRef::get	ScopedLibusbDeviceRef::get
+services/device/usb/scoped_libusb_device_ref.h	28	ScopedLibusbDeviceRef::GetContext	ScopedLibusbDeviceRef::get_context
+services/device/usb/scoped_libusb_device_ref.cc	50	(file)	no code outside functions
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::ScopedLibusbDeviceRef	ScopedLibusbDeviceRef::new
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::ScopedLibusbDeviceRef	ScopedLibusbDeviceRef::clone
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::operator=	builtin assignment
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::ScopedLibusbDeviceRef	builtin move
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::operator=	builtin assignment
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::~ScopedLibusbDeviceRef	builtin Drop
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::Reset	ScopedLibusbDeviceRef::reset
+services/device/usb/scoped_libusb_device_ref.cc	50	ScopedLibusbDeviceRef::IsValid	ScopedLibusbDeviceRef::is_valid
+services/device/usb/scoped_libusb_device_ref.cc	50	operator==	ScopedLibusbDeviceRef::eq
+services/device/usb/scoped_libusb_device_handle.h	28	(file)	ScopedLibusbDeviceHandle, LibusbDeviceOps
+services/device/usb/scoped_libusb_device_handle.h	28	ScopedLibusbDeviceHandle::get	ScopedLibusbDeviceHandle::get
+services/device/usb/scoped_libusb_device_handle.cc	37	(file)	no code outside functions
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::ScopedLibusbDeviceHandle	ScopedLibusbDeviceHandle::new
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::ScopedLibusbDeviceHandle	builtin move
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::operator=	builtin assignment
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::~ScopedLibusbDeviceHandle	builtin Drop
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::Reset	ScopedLibusbDeviceHandle::reset
+services/device/usb/scoped_libusb_device_handle.cc	37	ScopedLibusbDeviceHandle::IsValid	ScopedLibusbDeviceHandle::is_valid
+services/device/usb/usb_interface_detach_allowlist.h	40	(file)	UsbInterfaceDetachAllowlist, Protocol, Entry
+services/device/usb/usb_interface_detach_allowlist.cc	78	(file)	constants USB_CDC_* and USB_MASS_STORAGE_*
+services/device/usb/usb_interface_detach_allowlist.cc	78	UsbInterfaceDetachAllowlist::UsbInterfaceDetachAllowlist	UsbInterfaceDetachAllowlist::with_default_entries
+services/device/usb/usb_interface_detach_allowlist.cc	78	UsbInterfaceDetachAllowlist::UsbInterfaceDetachAllowlist	UsbInterfaceDetachAllowlist::new
+services/device/usb/usb_interface_detach_allowlist.cc	78	UsbInterfaceDetachAllowlist::Get	UsbInterfaceDetachAllowlist::get
+services/device/usb/usb_interface_detach_allowlist.cc	78	UsbInterfaceDetachAllowlist::CanDetach	UsbInterfaceDetachAllowlist::can_detach
+services/device/usb/usb_interface_detach_allowlist.cc	78	UsbInterfaceDetachAllowlist::Entry::Entry	Entry::new
+services/screen_ai/public/cpp/metrics.h	10	(file)	no code outside functions
+services/screen_ai/public/cpp/metrics.cc	53	(file)	LanguageTagConverter, MetricNameHasher
+services/screen_ai/public/cpp/metrics.cc	53	GetMostDetectedLanguageInOcrData	get_most_detected_language_in_ocr_data
+services/screen_ai/screen_ai_library_wrapper.h	38	(file)	ScreenAILibraryWrapper
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::Load	ScreenAILibraryWrapper::load
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::EnableDebugMode	ScreenAILibraryWrapper::enable_debug_mode
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::GetLibraryVersion	ScreenAILibraryWrapper::get_library_version
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::SetFileContentFunctions	ScreenAILibraryWrapper::set_file_content_functions
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::SetLogger	ScreenAILibraryWrapper::set_logger
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::InitMainContentExtraction	ScreenAILibraryWrapper::init_main_content_extraction
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::ExtractMainContent	ScreenAILibraryWrapper::extract_main_content
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::InitOCR	ScreenAILibraryWrapper::init_ocr
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::SetOCRLightMode	ScreenAILibraryWrapper::set_ocr_light_mode
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::GetMaxImageDimension	ScreenAILibraryWrapper::get_max_image_dimension
+services/screen_ai/screen_ai_library_wrapper.h	38	ScreenAILibraryWrapper::PerformOcr	ScreenAILibraryWrapper::perform_ocr
+services/audio/muteable.h	12	(file)	Muteable
+services/audio/muteable.h	12	Muteable::StartMuting	Muteable::start_muting
+services/audio/muteable.h	12	Muteable::StopMuting	Muteable::stop_muting
+services/audio/snoopable.h	24	(file)	Snoopable, Snooper
+services/audio/snoopable.h	24	Snoopable::Snooper::OnData	Snooper::on_data
+services/audio/snoopable.h	24	Snoopable::GetAudioParameters	Snoopable::get_audio_parameters
+services/audio/snoopable.h	24	Snoopable::StartSnooping	Snoopable::start_snooping
+services/audio/snoopable.h	24	Snoopable::StopSnooping	Snoopable::stop_snooping
+services/audio/loopback_source.h	8	(file)	LoopbackSource
+services/audio/loopback_coordinator.h	93	(file)	Member, Observer, Listener, Matcher, LoopbackCoordinator, LoopbackGroupObserver
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Member::Member	builtin struct literal
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Member::operator<	Member::cmp
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Member::operator<	Member::key
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Member::operator<	Member::key
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Observer::OnMemberAdded	Observer::on_member_added
+services/audio/loopback_coordinator.h	93	LoopbackCoordinator::Observer::OnMemberRemoved	Observer::on_member_removed
+services/audio/loopback_coordinator.h	93	LoopbackGroupObserver::Listener::OnSourceAdded	Listener::on_source_added
+services/audio/loopback_coordinator.h	93	LoopbackGroupObserver::Listener::OnSourceRemoved	Listener::on_source_removed
+services/audio/loopback_coordinator.h	93	LoopbackGroupObserver::Matcher::Match	Matcher::matches
+services/audio/loopback_coordinator.cc	143	(file)	MatchingGroupIdMatcher, ExcludingGroupIdMatcher
+services/audio/loopback_coordinator.cc	143	MatchingGroupIdMatcher::MatchingGroupIdMatcher	builtin struct literal
+services/audio/loopback_coordinator.cc	143	MatchingGroupIdMatcher::Match	MatchingGroupIdMatcher::matches
+services/audio/loopback_coordinator.cc	143	ExcludingGroupIdMatcher::ExcludingGroupIdMatcher	builtin struct literal
+services/audio/loopback_coordinator.cc	143	ExcludingGroupIdMatcher::Match	ExcludingGroupIdMatcher::matches
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::LoopbackCoordinator	LoopbackCoordinator::new
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::~LoopbackCoordinator	LoopbackCoordinator::drop
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::AddMember	LoopbackCoordinator::add_member
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::RemoveMember	LoopbackCoordinator::remove_member
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::AddObserver	LoopbackCoordinator::add_observer
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::RemoveObserver	LoopbackCoordinator::remove_observer
+services/audio/loopback_coordinator.cc	143	LoopbackCoordinator::ForEachMember	LoopbackCoordinator::for_each_member
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::CreateMatchingGroupObserver	LoopbackGroupObserver::create_matching_group_observer
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::CreateExcludingGroupObserver	LoopbackGroupObserver::create_excluding_group_observer
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::LoopbackGroupObserver	LoopbackGroupObserver::new
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::~LoopbackGroupObserver	LoopbackGroupObserver::drop
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::StartObserving	LoopbackGroupObserver::start_observing
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::StopObserving	LoopbackGroupObserver::stop_observing
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::ForEachSource	LoopbackGroupObserver::for_each_source
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::OnMemberAdded	LoopbackGroupObserver::on_member_added
+services/audio/loopback_coordinator.cc	143	LoopbackGroupObserver::OnMemberRemoved	LoopbackGroupObserver::on_member_removed
+services/audio/output_tapper.h	34	(file)	OutputTapper
+services/audio/output_tapper.cc	60	(file)	no code outside functions
+services/audio/output_tapper.cc	60	OutputTapper::OutputTapper	OutputTapper::new
+services/audio/output_tapper.cc	60	OutputTapper::~OutputTapper	OutputTapper::drop
+services/audio/output_tapper.cc	60	OutputTapper::SetOutputDeviceForAec	OutputTapper::set_output_device_for_aec
+services/audio/output_tapper.cc	60	OutputTapper::Start	OutputTapper::start
+services/audio/output_tapper.cc	60	OutputTapper::Stop	OutputTapper::stop
+services/audio/output_tapper.cc	60	OutputTapper::StartListening	OutputTapper::start_listening
+services/audio/realtime_audio_thread.h	17	(file)	RealtimeAudioThread, BaseThread
+services/audio/realtime_audio_thread.cc	15	(file)	no code outside functions
+services/audio/realtime_audio_thread.cc	15	RealtimeAudioThread::RealtimeAudioThread	RealtimeAudioThread::new
+services/audio/realtime_audio_thread.cc	15	RealtimeAudioThread::~RealtimeAudioThread	RealtimeAudioThread::drop
+services/audio/realtime_audio_thread.cc	15	RealtimeAudioThread::GetRealtimePeriod	other-system Apple
+services/on_device_model/ml/chrome_ml_tool_types.h	40	(file)	ToolCall, ToolResponse, ToolDeclaration
+services/on_device_model/ml/chrome_ml_tool_types.cc	22	(file)	no code outside functions; the members are derived traits
+services/on_device_model/ml/chrome_ml_types.h	39	(file)	Token, InputPiece, ModelPerformanceHint, ModelBackendType, MIN_TOP_K, MIN_TEMPERATURE
+services/on_device_model/ml/chrome_ml_api.h	316	(file)	all types of the header: ChromeML* structs, enums, callbacks and ChromeMLAPI
+services/on_device_model/ml/chrome_ml_api.cc	5	(file)	other-system Windows

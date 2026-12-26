@@ -1,34 +1,34 @@
 # C++ file	lines	function	in Rust
-services/network/file_opener_for_upload.h	48	(file)	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	(file)	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	PostCloseFiles	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::FileOpenerForUpload	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::~FileOpenerForUpload	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::Start	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::OnFilesForUploadOpened	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::StartOpeningNextBatch	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::FilesForUploadOpenedDone	missing OriginatingProcessId and base::File of the mojom callback do not match the crate's stand-ins
-services/network/net_log_proxy_sink.h	39	(file)	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	(file)	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	NetLogProxySink::NetLogProxySink	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	NetLogProxySink::~NetLogProxySink	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	NetLogProxySink::AttachSource	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	NetLogProxySink::OnCaptureModeUpdated	missing the NetLog observer must be Send, and the mojo bindings here use Rc
-services/network/net_log_proxy_sink.cc	48	NetLogProxySink::AddEntry	missing the NetLog observer must be Send, and the mojo bindings here use Rc
+services/network/file_opener_for_upload.h	48	(file)	File, SetUpUploadCallback, MAX_FILE_UPLOAD_REQUESTS_PER_BATCH
+services/network/file_opener_for_upload.cc	81	(file)	post_close_files, to_mojom_process_id
+services/network/file_opener_for_upload.cc	81	PostCloseFiles	post_close_files
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::FileOpenerForUpload	FileOpenerForUpload::new
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::~FileOpenerForUpload	builtin Drop (the destructor)
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::Start	FileOpenerForUpload::start
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::OnFilesForUploadOpened	FileOpenerForUpload::on_files_for_upload_opened
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::StartOpeningNextBatch	FileOpenerForUpload::start_opening_next_batch
+services/network/file_opener_for_upload.cc	81	FileOpenerForUpload::FilesForUploadOpenedDone	FileOpenerForUpload::files_for_upload_opened_done
+services/network/net_log_proxy_sink.h	39	(file)	NetLogProxySink, CaptureModeForwarder, SinkEndpoint
+services/network/net_log_proxy_sink.cc	48	(file)	CaptureModeForwarder, SinkEndpoint, on_capture_mode_updated_on_sequence
+services/network/net_log_proxy_sink.cc	48	NetLogProxySink::NetLogProxySink	NetLogProxySink::new
+services/network/net_log_proxy_sink.cc	48	NetLogProxySink::~NetLogProxySink	builtin Drop (the destructor)
+services/network/net_log_proxy_sink.cc	48	NetLogProxySink::AttachSource	NetLogProxySink::attach_source
+services/network/net_log_proxy_sink.cc	48	NetLogProxySink::OnCaptureModeUpdated	CaptureModeForwarder::on_capture_mode_updated
+services/network/net_log_proxy_sink.cc	48	NetLogProxySink::AddEntry	SinkEndpoint::add_entry
 services/network/p2p/socket_throttler.h	20	(file)	(file) trait DataRateLimiter, DataRateLimiterFactory, struct P2PMessageThrottler
 services/network/p2p/socket_throttler.cc	27	(file)	(file)
 services/network/p2p/socket_throttler.cc	27	P2PMessageThrottler::P2PMessageThrottler	P2PMessageThrottler::new
 services/network/p2p/socket_throttler.cc	27	P2PMessageThrottler::~P2PMessageThrottler	builtin Drop (the destructor)
 services/network/p2p/socket_throttler.cc	27	P2PMessageThrottler::SetSendIceBandwidth	P2PMessageThrottler::SetSendIceBandwidth
 services/network/p2p/socket_throttler.cc	27	P2PMessageThrottler::DropNextPacket	P2PMessageThrottler::DropNextPacket
-services/network/public/cpp/data_pipe_to_source_stream.h	37	(file)	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	(file)	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::DataPipeToSourceStream	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::Description	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::MayHaveMoreBytes	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::Read	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::OnReadable	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
-services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::FinishReading	missing needs the mojo SimpleWatcher, two-phase data pipe reads and a writable IOBuffer, which the crate does not have
+services/network/public/cpp/data_pipe_to_source_stream.h	37	(file)	DataPipeConsumerHandle, SimpleWatcher, WritableIOBuffer, DataPipeToSourceStream
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	(file)	MojoResult, DataPipeToSourceStream
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::DataPipeToSourceStream	DataPipeToSourceStream::new
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::Description	DataPipeToSourceStream::description
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::MayHaveMoreBytes	DataPipeToSourceStream::may_have_more_bytes
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::Read	DataPipeToSourceStream::read
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::OnReadable	DataPipeToSourceStream::on_readable
+services/network/public/cpp/data_pipe_to_source_stream.cc	90	DataPipeToSourceStream::FinishReading	DataPipeToSourceStream::finish_reading
 services/network/public/cpp/url_loader_completion_status.h	43	(file)	(file) struct URLLoaderCompletionStatus (mojom type)
 services/network/public/cpp/url_loader_completion_status.cc	45	(file)	(file)
 services/network/public/cpp/url_loader_completion_status.cc	45	URLLoaderCompletionStatus::URLLoaderCompletionStatus	from_error_code
@@ -62,26 +62,26 @@ services/network/public/cpp/local_network_access_check_result.cc	57	(file)	Local
 services/network/public/cpp/local_network_access_check_result.cc	57	LocalNetworkAccessCheckResultToStringPiece	LocalNetworkAccessCheckResultToStringPiece
 services/network/public/cpp/local_network_access_check_result.cc	57	operator<<	builtin Display
 services/network/public/cpp/local_network_access_check_result.cc	57	LocalNetworkAccessCheckResultToCorsError	LocalNetworkAccessCheckResultToCorsError
-services/network/public/cpp/network_connection_tracker.h	93	(file)	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.h	93	NetworkConnectionTracker::NetworkConnectionObserver::OnConnectionChanged	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.h	93	NetworkConnectionTracker::NetworkConnectionObserver::~NetworkConnectionObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.h	93	ScopedObservationTraits< network::NetworkConnectionTracker, network::NetworkConnectionTracker::NetworkConnectionObserver>::AddObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.h	93	ScopedObservationTraits< network::NetworkConnectionTracker, network::NetworkConnectionTracker::NetworkConnectionObserver>::RemoveObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	(file)	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	OnGetConnectionType	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::NetworkConnectionTracker	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::~NetworkConnectionTracker	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::GetConnectionType	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::IsOffline	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::IsConnectionCellular	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::AddNetworkConnectionObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::AddLeakyNetworkConnectionObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::RemoveNetworkConnectionObserver	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::NetworkConnectionTracker	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::OnInitialConnectionType	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::OnNetworkChanged	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::Initialize	missing the tracker works across threads, and the mojo bindings here run on one thread
-services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::HandleNetworkServicePipeBroken	missing the tracker works across threads, and the mojo bindings here run on one thread
+services/network/public/cpp/network_connection_tracker.h	93	(file)	NetworkConnectionObserver, NetworkConnectionTrackerState, BindingCallback, ConnectionTypeCallback, SequencedTaskRunner
+services/network/public/cpp/network_connection_tracker.h	93	NetworkConnectionTracker::NetworkConnectionObserver::OnConnectionChanged	NetworkConnectionObserver::on_connection_changed
+services/network/public/cpp/network_connection_tracker.h	93	NetworkConnectionTracker::NetworkConnectionObserver::~NetworkConnectionObserver	builtin Drop (the destructor)
+services/network/public/cpp/network_connection_tracker.h	93	ScopedObservationTraits< network::NetworkConnectionTracker, network::NetworkConnectionTracker::NetworkConnectionObserver>::AddObserver	NetworkConnectionTrackerState::add_network_connection_observer
+services/network/public/cpp/network_connection_tracker.h	93	ScopedObservationTraits< network::NetworkConnectionTracker, network::NetworkConnectionTracker::NetworkConnectionObserver>::RemoveObserver	NetworkConnectionTrackerState::remove_network_connection_observer
+services/network/public/cpp/network_connection_tracker.cc	147	(file)	ObserverList, from_stored, from_mojom, is_cellular
+services/network/public/cpp/network_connection_tracker.cc	147	OnGetConnectionType	NetworkConnectionTrackerState::get_connection_type
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::NetworkConnectionTracker	NetworkConnectionTracker::new
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::~NetworkConnectionTracker	builtin Drop (the destructor)
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::GetConnectionType	NetworkConnectionTrackerState::get_connection_type
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::IsOffline	NetworkConnectionTrackerState::is_offline
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::IsConnectionCellular	NetworkConnectionTrackerState::is_connection_cellular
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::AddNetworkConnectionObserver	NetworkConnectionTrackerState::add_network_connection_observer
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::AddLeakyNetworkConnectionObserver	NetworkConnectionTrackerState::add_leaky_network_connection_observer
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::RemoveNetworkConnectionObserver	NetworkConnectionTrackerState::remove_network_connection_observer
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::NetworkConnectionTracker	NetworkConnectionTracker::new_unbound
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::OnInitialConnectionType	NetworkConnectionTrackerState::on_initial_connection_type
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::OnNetworkChanged	NetworkConnectionTrackerState::on_network_changed
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::Initialize	initialize
+services/network/public/cpp/network_connection_tracker.cc	147	NetworkConnectionTracker::HandleNetworkServicePipeBroken	handle_network_service_pipe_broken
 services/network/public/cpp/request_destination.h	30	(file)	RequestDestinationSet, EmptyRequestDestinationOption (request_destination.rs)
 services/network/public/cpp/request_destination.cc	132	(file)	DEPRECATED_REQUEST_DESTINATION_VALUES and the string tables; the static_assert on the map size is replaced by the exhaustive match in to_string_map
 services/network/public/cpp/request_destination.cc	132	CountDeprecatedRequestDestinationValues	CountDeprecatedRequestDestinationValues

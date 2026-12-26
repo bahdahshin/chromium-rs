@@ -11,11 +11,18 @@
 //! were put into a stand-in. The AES and scrypt code is slow and is used only
 //! with small inputs.
 //!
+//! The module exists only in the tests of this crate and with the feature
+//! `reference`. Other crates turn the feature on in their `[dev-dependencies]`, and
+//! use [`ReferencePrimitives`] in their tests. Never use it in other code: it is
+//! slow, and does not run in constant time.
+//!
 //! The round constants are not typed in. They are the fractional parts of the
 //! roots of the first primes (FIPS 180-4, section 4.2), and were generated from
 //! those definitions.
 
-use crate::hash::HashKind;
+use crate::hash::{self, HashKind};
+use crate::kdf::ScryptParams;
+use crate::primitives::{HashState, HmacState, Primitives};
 
 /// SHA-256 round constants: the first 32 bits of the fractional parts of the cube
 /// roots of the first 64 primes.
@@ -781,4 +788,126 @@ fn scrypt_ro_mix(block: &[u8], n: usize, r: usize) -> Vec<u8> {
         x = scrypt_block_mix(&x, r);
     }
     x.iter().flat_map(|word| word.to_le_bytes()).collect()
+}
+
+/// [`Primitives`] for tests. Every call is made by the functions of this module.
+pub struct ReferencePrimitives;
+
+/// The hash and MAC states compute the digest with the reference
+/// implementation, so the C++ vectors are checked against real digests.
+struct ReferenceHash {
+    kind: HashKind,
+    data: Vec<u8>,
+}
+
+impl HashState for ReferenceHash {
+    fn update(&mut self, data: &[u8]) {
+        self.data.extend_from_slice(data);
+    }
+    fn finish(&mut self) -> Vec<u8> {
+        digest(Alg::from(self.kind), &self.data)
+    }
+    fn digest_size(&self) -> usize {
+        hash::digest_size_for_hash_kind(self.kind)
+    }
+    fn clone_state(&self) -> Box<dyn HashState> {
+        Box::new(ReferenceHash {
+            kind: self.kind,
+            data: self.data.clone(),
+        })
+    }
+}
+
+struct ReferenceHmac {
+    kind: HashKind,
+    key: Vec<u8>,
+    data: Vec<u8>,
+}
+
+impl HmacState for ReferenceHmac {
+    fn update(&mut self, data: &[u8]) {
+        self.data.extend_from_slice(data);
+    }
+    fn finish(&mut self) -> Vec<u8> {
+        hmac(Alg::from(self.kind), &self.key, &self.data)
+    }
+}
+
+impl Primitives for ReferencePrimitives {
+    fn hash_start(&self, kind: HashKind) -> Box<dyn HashState> {
+        Box::new(ReferenceHash {
+            kind,
+            data: Vec::new(),
+        })
+    }
+
+    fn hmac_start(&self, kind: HashKind, key: &[u8]) -> Box<dyn HmacState> {
+        Box::new(ReferenceHmac {
+            kind,
+            key: key.to_vec(),
+            data: Vec::new(),
+        })
+    }
+
+    fn hkdf(
+        &self,
+        kind: HashKind,
+        secret: &[u8],
+        salt: &[u8],
+        info: &[u8],
+        out: &mut [u8],
+    ) -> bool {
+        let okm = hkdf(Alg::from(kind), secret, salt, info, out.len());
+        out.copy_from_slice(&okm);
+        true
+    }
+
+    fn pbkdf2_hmac_sha1(
+        &self,
+        password: &[u8],
+        salt: &[u8],
+        iterations: u32,
+        out: &mut [u8],
+    ) -> bool {
+        let okm = pbkdf2_hmac_sha1(password, salt, iterations, out.len());
+        out.copy_from_slice(&okm);
+        true
+    }
+
+    fn scrypt(&self, password: &[u8], salt: &[u8], params: &ScryptParams, out: &mut [u8]) -> bool {
+        match scrypt(
+            password,
+            salt,
+            params.cost,
+            params.block_size,
+            params.parallelization,
+            out.len(),
+        ) {
+            Some(bytes) => {
+                out.copy_from_slice(&bytes);
+                true
+            }
+            None => false,
+        }
+    }
+
+    fn aes_cbc_encrypt(&self, key: &[u8], iv: &[u8; 16], plaintext: &[u8]) -> Vec<u8> {
+        aes_cbc_encrypt(key, iv, plaintext).expect("the crate checks the key size")
+    }
+
+    fn aes_cbc_decrypt(&self, key: &[u8], iv: &[u8; 16], ciphertext: &[u8]) -> Option<Vec<u8>> {
+        aes_cbc_decrypt(key, iv, ciphertext)
+    }
+
+    fn aes_ctr(&self, key: &[u8], counter: &[u8; 16], input: &[u8], output: &mut [u8]) -> bool {
+        match aes_ctr(key, counter, input) {
+            Some(bytes) => {
+                output.copy_from_slice(&bytes);
+                true
+            }
+            None => false,
+        }
+    }
+
+    fn clear_errors(&self) {}
 }

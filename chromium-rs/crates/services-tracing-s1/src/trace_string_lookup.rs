@@ -9,6 +9,8 @@
 //! ThreadType`. No crate has the protocol, so [`ThreadType`] has the same names
 //! without the numeric values, which the C++ code does not compare.
 
+use chromium_base::strings::match_pattern;
+
 /// `ThreadType`, with the names of the pbzero enum.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum ThreadType {
@@ -273,40 +275,6 @@ pub fn get_thread_type(thread_name: &[u8]) -> ThreadType {
         .iter()
         .find(|entry| match_pattern(thread_name, entry.name))
         .map_or(ThreadType::Unspecified, |entry| entry.thread_type)
-}
-
-/// `base::MatchPattern` (base/strings/pattern.h), which no crate has. `*` matches
-/// any sequence of bytes, `?` matches one byte, and the match is case sensitive.
-fn match_pattern(string: &[u8], pattern: &[u8]) -> bool {
-    let (mut s, mut p) = (0, 0);
-    // The position in the pattern after the last `*`, and the string position
-    // that it was tried at. The star is retried one byte further on a mismatch.
-    let mut star: Option<(usize, usize)> = None;
-    while s < string.len() {
-        match pattern.get(p) {
-            Some(b'*') => {
-                star = Some((p + 1, s));
-                p += 1;
-            }
-            Some(&byte) if byte == b'?' || Some(&byte) == string.get(s) => {
-                s += 1;
-                p += 1;
-            }
-            _ => match star {
-                Some((star_p, star_s)) => {
-                    star = Some((star_p, star_s + 1));
-                    p = star_p;
-                    s = star_s + 1;
-                }
-                None => return false,
-            },
-        }
-    }
-    pattern
-        .get(p..)
-        .unwrap_or_default()
-        .iter()
-        .all(|&byte| byte == b'*')
 }
 
 #[cfg(test)]

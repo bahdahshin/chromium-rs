@@ -49,6 +49,30 @@ const FAKE_PUBLIC_BYTE: u8 = 0x22;
 /// Counts the encapsulations, so that each one gives a new secret.
 static ENCAPSULATIONS: AtomicU64 = AtomicU64::new(0);
 
+/// The stand-in uncompressed point of an EC key of `bits` bits: 0x04, then the
+/// X and Y coordinates, each the field size of the curve. Every stand-in EC key
+/// has this one point, so only this encoding is accepted on import.
+fn fake_ec_point(bits: usize) -> Option<Vec<u8>> {
+    let field = match bits {
+        256 => 32,
+        384 => 48,
+        521 => 66,
+        _ => return None,
+    };
+    let mut point = vec![0x04];
+    point.extend(vec![FAKE_PUBLIC_BYTE; 2 * field]);
+    Some(point)
+}
+
+/// The key size in bits of a curve, as [`fake_ec_point`] reads it.
+fn curve_bits(curve: Curve) -> usize {
+    match curve {
+        Curve::P256 => 256,
+        Curve::P384 => 384,
+        Curve::P521 => 521,
+    }
+}
+
 impl KeyLibrary for FakeKeyLibrary {
     type Key = FakeKey;
 
@@ -140,16 +164,36 @@ impl KeyLibrary for FakeKeyLibrary {
         None
     }
 
-    fn ec_uncompressed_point_from_bytes(&self, _: Curve, _: &[u8]) -> Option<FakeKey> {
-        None
+    /// The stand-in accepts only the one point that the stand-in keys of the
+    /// curve have. Any other encoding, such as one of another length, is rejected.
+    fn ec_uncompressed_point_from_bytes(&self, curve: Curve, point: &[u8]) -> Option<FakeKey> {
+        let bits = curve_bits(curve);
+        if fake_ec_point(bits)? != point {
+            return None;
+        }
+        Some(FakeKey {
+            id: KeyId::Ec,
+            bits,
+            private: false,
+        })
     }
 
     fn ec_compressed_point_from_bytes(&self, _: Curve, _: &[u8]) -> Option<FakeKey> {
         None
     }
 
-    fn rsa_public_key_from_components(&self, _: &[u8], _: &[u8]) -> Option<FakeKey> {
-        None
+    /// The stand-in RSA public key. Its size is the bit length of the modulus
+    /// without leading zero bytes, as in BoringSSL. A modulus of zero is rejected.
+    /// The exponent is not checked.
+    fn rsa_public_key_from_components(&self, n: &[u8], _e: &[u8]) -> Option<FakeKey> {
+        let first = n.iter().position(|&byte| byte != 0)?;
+        let top = *n.get(first)?;
+        let bits = (n.len() - first - 1) * 8 + usize::try_from(8 - top.leading_zeros()).ok()?;
+        Some(FakeKey {
+            id: KeyId::Rsa,
+            bits,
+            private: false,
+        })
     }
 
     fn copy_public_key(&self, key: &FakeKey) -> Option<FakeKey> {
@@ -163,8 +207,13 @@ impl KeyLibrary for FakeKeyLibrary {
         None
     }
 
-    fn marshal_public_key(&self, _: &FakeKey) -> Option<Vec<u8>> {
-        None
+    /// The stand-in SubjectPublicKeyInfo of an EC key. It depends only on the
+    /// curve, so two keys of one curve have the same bytes.
+    fn marshal_public_key(&self, key: &FakeKey) -> Option<Vec<u8>> {
+        match key.id {
+            KeyId::Ec => Some(format!("EC{}", key.bits).into_bytes()),
+            _ => None,
+        }
     }
 
     fn marshal_rsa_private_key(&self, _: &FakeKey) -> Option<Vec<u8>> {
@@ -179,8 +228,11 @@ impl KeyLibrary for FakeKeyLibrary {
         None
     }
 
-    fn marshal_ec_uncompressed_point(&self, _: &FakeKey) -> Option<Vec<u8>> {
-        None
+    fn marshal_ec_uncompressed_point(&self, key: &FakeKey) -> Option<Vec<u8>> {
+        match key.id {
+            KeyId::Ec => fake_ec_point(key.bits),
+            _ => None,
+        }
     }
 
     /// The stand-in raw X25519 private key: 32 constant bytes. Only the private

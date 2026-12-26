@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because one C++ test of the shared memory
-//! factory checks a copy of its logic, because the factory is not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files
 //!
@@ -18,6 +18,8 @@
 //! - `shared_image/dawn_shared_texture_cache.h` and `.cc`: [`shared_image::dawn_shared_texture_cache`]
 //! - `shared_image/end_access_state.h` and `.cc`: [`shared_image::end_access_state`]
 //! - `shared_memory_region_wrapper.h` and `.cc`: [`shared_memory_region_wrapper`]
+//! - `shared_image/shared_memory_image_backing_factory.h` and `.cc`: the checks
+//!   and the handle creation, in [`shared_image::shared_memory_image_backing_factory`]
 //!
 //! remoting/base:
 //!
@@ -43,10 +45,14 @@
 //!   and does not change the behavior.
 //! - The Windows-only check for `E_OUTOFMEMORY` in
 //!   `AsyncShaderCompilesFailed`. The Rust port never runs on Windows.
-//! - `SharedMemoryImageBackingFactory`, which is in
-//!   `gpu/command_buffer/service/shared_image/shared_memory_image_backing_factory.cc`
-//!   and is not ported by any crate yet. Its `CreateGpuMemoryBufferHandle` is
-//!   replaced by a test helper.
+//! - The class `SharedMemoryImageBackingFactory`: its constructor and
+//!   destructor, its two `CreateSharedImage` methods and `GetBackingType`. The
+//!   two `CreateSharedImage` methods make a `SharedMemoryImageBacking`, and the
+//!   base class `SharedImageBackingFactory` is not ported by any crate. The
+//!   static checks, `CreateGpuMemoryBufferHandle`, and `IsSupported` are
+//!   ported as functions in [`shared_image::shared_memory_image_backing_factory`].
+//!   `SharedImageBackingFactory::CanCreateSharedImage` is ported there too, as
+//!   `can_create_shared_image`, which takes the valid usages as an argument.
 //! - The reply hop of `OAuthTokenGetterProxy` (`ResolveCallback`). The callback
 //!   runs on the calling thread, and the one-argument constructor that takes the
 //!   current sequence's task runner is not ported.
@@ -60,7 +66,10 @@
 //! ## Tests not ported
 //!
 //! - `GraphiteSharedContextTest.ConcurrentAccess` starts threads that use the
-//!   context at once. The port runs on one thread.
+//!   context at once. The context is not `Send`, so the port runs the calls of
+//!   both threads one after the other, in
+//!   `concurrent_access_runs_on_one_thread`. That checks the results, but not
+//!   the concurrency.
 //! - `GraphiteSharedContextTest.AsyncShaderCompilesFailedOutOfMemory` tests the
 //!   Windows-only `E_OUTOFMEMORY` branch, which is not ported.
 //! - The tests of `OAuthTokenGetterProxy` that make their calls on a second
@@ -103,13 +112,31 @@
 //!   assignment drops the old value. The C++ `operator=` checks the same thing,
 //!   but overwrites the old value without that submit, so the Rust port may
 //!   submit once more.
-//! - `SharedMemoryImageBackingFactoryTest.Y210Unsupported` is ported in the test
-//!   module of [`shared_memory_region_wrapper`]. The factory is not ported, so
-//!   that module has a test helper with the factory's valid usages and its
-//!   `IsSupported` check, which uses `to_closest_sk_color_type` from
-//!   `components-viz-s1`. The test checks that helper, not the factory.
+//! - The shared memory region is created by a caller-supplied
+//!   [`shared_image::shared_memory_image_backing_factory::SharedMemoryRegionCreator`],
+//!   since `base::UnsafeSharedMemoryRegion::Create` needs an operating system
+//!   call and this crate has no `unsafe` code. The tests create regions as
+//!   temporary files that are unlinked at once.
+//! - `CreateGpuMemoryBufferHandle` returns an empty handle where the C++ CHECKs
+//!   that the row size exists. The C++ `static_cast<uint32_t>` of the stride
+//!   truncates, and the port does the same.
 //! - Callbacks are `Box<dyn FnOnce>`. A read callback is not run when the
 //!   context is lost, as in C++.
+//! - The Graphite tests run against a fake context, `test_support::FakeContext`
+//!   in `graphite_shared_context`, since no Skia or Dawn is in this tree. The
+//!   fake counts the commands of each recording, and runs the finished procs
+//!   and read callbacks at a submit that waits. The tests check the submit
+//!   policy, the callbacks, and the status handling of the wrapper, not the GPU.
+//! - `DawnSharedTextureCache` is owned by its user. It is not reference counted,
+//!   as the C++ `base::RefCountedThreadSafe` is.
+//! - `ScopedSimdMemoryAlignmentForTesting` sets the alignment for the current
+//!   thread only, and the C++ global is process-wide.
+//! - `PassthroughOAuthTokenGetter` posts its callbacks to the task queue given
+//!   to its constructors. The C++ posts to the current default sequence, and its
+//!   default constructor does not take a queue.
+//! - The `O_DIRECTORY` and `O_NOFOLLOW` values of `secure_file_reader` were not
+//!   compared with a kernel header in the source tree, for any architecture,
+//!   including aarch64.
 
 pub mod capabilities;
 pub mod cpu_utils;

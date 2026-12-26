@@ -11,6 +11,7 @@
 //! `oauth_consumer_id.h`, `signin_pref_names.h` and `.cc`, `access_token_info.h`,
 //! `account_managed_status_finder_outcome.h`, `accounts_in_cookie_jar_info.h` and `.cc`,
 //! `token_binding_info.h` and `.cc`, `load_credentials_state.h`, `diagnostics_provider.h`,
+//! `internal/identity_manager/diagnostics_provider_impl.h` and `.cc`,
 //! `set_accounts_in_cookie_result.h`, `tribool.h` and `.cc`,
 //! `account_capabilities_list.h`, `account_capabilities_constants.h`.
 //!
@@ -46,11 +47,14 @@
 //! - `DiagnosticsProviderTest.Basic`, `GetDetailedStateOfLoadingOfRefreshTokens`,
 //!   `GetDelayBeforeMakingAccessTokenRequests` and `GetDelayBeforeMakingCookieRequests`
 //!   (4 tests in `diagnostics_provider_unittest.cc`). Each test gets the provider with
-//!   `IdentityManager::GetDiagnosticsProvider()` in `IdentityTestEnvironment`. The logic
-//!   they check is `DiagnosticsProviderImpl` in
-//!   `internal/identity_manager/diagnostics_provider_impl.cc`. That file is in no crate
-//!   (it is not in `crates/INDEX.tsv`), and it is outside this slice. This crate holds only
-//!   the `DiagnosticsProvider` trait, so the tests would run no logic of this crate.
+//!   `IdentityManager::GetDiagnosticsProvider()` in `IdentityTestEnvironment`, and uses
+//!   `MakeAccountAvailable`, `UpdatePersistentErrorOfRefreshTokenForAccount` and
+//!   `SimulateGaiaLogOutFailure`. No crate has `IdentityManager` or
+//!   `IdentityTestEnvironment`, so the tests cannot run yet. The logic they check is
+//!   ported in `diagnostics_provider_impl.rs`, with the two services as traits. Its
+//!   `#[cfg(test)]` tests use fake services and check the same behaviour. They are not
+//!   the C++ tests. This is a blocker: the crate cannot be accepted until the identity
+//!   manager and its test environment are ported, and these four tests run against them.
 //! - `ReferringAppTest.FromReferrinugAppInfo` in `credit_card_form_event_unittest.cc`. It is
 //!   compiled only for Android, like `FromReferringAppInfo`.
 //! - The `static_cast<int>(ValueA(42))` line of `TypedIdTest.Value` in `typed_value_unittest.cc`.
@@ -108,6 +112,7 @@ pub mod client_side_detection_enums;
 pub mod consent_level;
 pub mod credit_card_form_event;
 pub mod diagnostics_provider;
+pub mod diagnostics_provider_impl;
 pub mod gaia_id_hash;
 pub mod image_utils;
 pub mod load_credentials_state;

@@ -111,7 +111,7 @@ pub mod secure_util;
 pub mod sha2;
 pub mod subtle_passkey;
 
-#[cfg(test)]
-mod reference;
+#[cfg(any(test, feature = "reference"))]
+pub mod reference;
 #[cfg(test)]
 mod tests;

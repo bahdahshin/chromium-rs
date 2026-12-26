@@ -417,11 +417,21 @@ impl Nigori {
 mod tests {
     use std::cell::Cell;
 
+    use chromium_base::strings::hex_encode;
     use chromium_base::time::{Time, TimeDelta, TimeTicks};
-    use crypto_s1::hash::HashKind;
-    use crypto_s1::primitives::{HashState, HmacState};
+    use crypto_s1::reference::ReferencePrimitives;
 
     use super::*;
+
+    /// Golden value that `DecryptNonAuthenticatedIvGolden` decrypts.
+    const NON_AUTHENTICATED_IV_NIGORI_GOLDEN: &str =
+        "NNYlnzaaLPXWXyzz8J+u4OKgLiKRBPu2GJdjHWk0m3ADZrJhnmer30\
+        Zgiy4Ulxlfh6fmS71k8rop+UvSJdL1k/fcNLJ1C6sY5Z86ijyl1Jo=";
+
+    /// Golden value that `DecryptAuthenticatedIvGolden` decrypts.
+    const AUTHENTICATED_IV_NIGORI_GOLDEN: &str =
+        "WaACU5CT+wnttSXFQmXgVjv4W1AqKdYURasywlvTZwv2RYvrOs3nc507\
+        759fvB1tMi32oOU77PSw1qg3ySF8kdF9VYEknEX+eC8vJni9vaE=";
 
     /// A tick clock that advances by 250 ms on each call to `now_ticks`, as the
     /// C++ `FakeTickClock` does.
@@ -453,7 +463,7 @@ mod tests {
     }
 
     /// A counting random source. It is not random, but the tests only need
-    /// bytes that are not all equal.
+    /// bytes that are not all equal, and that the IV changes between calls.
     #[derive(Default)]
     struct CountingRandom {
         next: Cell<u8>,
@@ -468,125 +478,284 @@ mod tests {
         }
     }
 
-    /// Primitives for the tests whose output is not checked. The key derivation
-    /// returns zeros. The other primitives are not used by the tests that use
-    /// this type, and they panic if they are.
-    struct ZeroKeyDerivation;
-
-    struct UnusedHash;
-
-    impl HashState for UnusedHash {
-        fn update(&mut self, _data: &[u8]) {
-            panic!("the hash is not used by this test");
-        }
-        fn finish(&mut self) -> Vec<u8> {
-            panic!("the hash is not used by this test");
-        }
-        fn digest_size(&self) -> usize {
-            panic!("the hash is not used by this test");
-        }
-        fn clone_state(&self) -> Box<dyn HashState> {
-            panic!("the hash is not used by this test");
-        }
+    /// The feature list with `kSyncNigoriAuthenticateIV` set to `enabled`, as
+    /// `ScopedFeatureList` sets it.
+    fn features_with_authenticate_iv(enabled: bool) -> FeatureList {
+        let mut features = FeatureList::default();
+        features.set_enabled(&SYNC_NIGORI_AUTHENTICATE_IV, enabled);
+        features
     }
 
-    struct UnusedHmac;
-
-    impl HmacState for UnusedHmac {
-        fn update(&mut self, _data: &[u8]) {
-            panic!("the HMAC is not used by this test");
-        }
-        fn finish(&mut self) -> Vec<u8> {
-            panic!("the HMAC is not used by this test");
-        }
+    /// `Nigori::CreateByDerivation` with PBKDF2 and the given password.
+    fn create_pbkdf2_nigori(password: &[u8]) -> Nigori {
+        Nigori::create_by_derivation(
+            NigoriPassKey::for_testing(),
+            &ReferencePrimitives,
+            &Histograms::default(),
+            &FakeTickClock::default(),
+            &KeyDerivationParams::create_for_pbkdf2(),
+            password,
+        )
     }
 
-    impl Primitives for ZeroKeyDerivation {
-        fn hash_start(&self, _kind: HashKind) -> Box<dyn HashState> {
-            Box::new(UnusedHash)
-        }
-        fn hmac_start(&self, _kind: HashKind, _key: &[u8]) -> Box<dyn HmacState> {
-            Box::new(UnusedHmac)
-        }
-        fn hkdf(
-            &self,
-            _kind: HashKind,
-            _secret: &[u8],
-            _salt: &[u8],
-            _info: &[u8],
-            _out: &mut [u8],
-        ) -> bool {
-            panic!("HKDF is not used by this test");
-        }
-        fn pbkdf2_hmac_sha1(
-            &self,
-            _password: &[u8],
-            _salt: &[u8],
-            _iterations: u32,
-            out: &mut [u8],
-        ) -> bool {
-            out.fill(0);
-            true
-        }
-        fn scrypt(
-            &self,
-            _password: &[u8],
-            _salt: &[u8],
-            _params: &kdf::ScryptParams,
-            out: &mut [u8],
-        ) -> bool {
-            out.fill(0);
-            true
-        }
-        fn aes_cbc_encrypt(&self, _key: &[u8], _iv: &[u8; 16], _plaintext: &[u8]) -> Vec<u8> {
-            panic!("AES is not used by this test");
-        }
-        fn aes_cbc_decrypt(
-            &self,
-            _key: &[u8],
-            _iv: &[u8; 16],
-            _ciphertext: &[u8],
-        ) -> Option<Vec<u8>> {
-            panic!("AES is not used by this test");
-        }
-        fn aes_ctr(
-            &self,
-            _key: &[u8],
-            _counter: &[u8; 16],
-            _input: &[u8],
-            _output: &mut [u8],
-        ) -> bool {
-            panic!("AES-CTR is not used by this test");
-        }
-        fn clear_errors(&self) {}
+    /// Decrypts `encrypted` with `nigori`, and returns the plaintext if it succeeds.
+    fn decrypt_to_vec(nigori: &Nigori, encrypted: &str) -> Option<Vec<u8>> {
+        let mut decrypted = Vec::new();
+        nigori
+            .decrypt(&ReferencePrimitives, encrypted, &mut decrypted)
+            .then_some(decrypted)
+    }
+
+    /// Changes the first character of `text` between 'a' and 'b', as the C++
+    /// tests do with `encrypted[index]`.
+    fn flip_char(text: &str, index: usize) -> String {
+        let mut bytes = text.as_bytes().to_vec();
+        bytes[index] = if bytes[index] == b'a' { b'b' } else { b'a' };
+        String::from_utf8(bytes).expect("base64 text is ASCII")
     }
 
     #[test]
-    fn should_fail_to_import_empty() {
-        assert!(Nigori::create_by_import(NigoriPassKey::for_testing(), b"", b"").is_none());
+    fn get_key_name() {
+        let nigori = create_pbkdf2_nigori(b"password");
+
+        let expected = "ibGL7ymU0Si+eYCXGS6SBHPFT+JCYiB6GDOYqj6vIwEi\
+            WJ7RENSHxmIQ8Q3rXd/UnZUmFHYB+jSIbthQADXvrQ==";
+        assert_eq!(expected, nigori.get_key_name(&ReferencePrimitives));
     }
 
     #[test]
-    fn should_fail_to_import_invalid() {
-        assert!(Nigori::create_by_import(NigoriPassKey::for_testing(), b"foo", b"bar").is_none());
+    fn get_key_name_is_constant() {
+        let nigori1 = create_pbkdf2_nigori(b"password");
+        let keyname1 = nigori1.get_key_name(&ReferencePrimitives);
+
+        let nigori2 = create_pbkdf2_nigori(b"password");
+        let keyname2 = nigori2.get_key_name(&ReferencePrimitives);
+
+        assert!(!keyname1.is_empty());
+        assert_eq!(keyname1, keyname2);
     }
 
     #[test]
-    fn generate_scrypt_salt_should_return_salt_of_correct_size() {
-        assert_eq!(
-            32,
-            Nigori::generate_scrypt_salt(&CountingRandom::default()).len()
+    fn encrypt_different_iv() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let plaintext = b"value";
+        assert_ne!(
+            nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext),
+            nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext)
         );
     }
 
-    /// This test uses the counting random source, so it checks only that
-    /// `generate_scrypt_salt` passes the source's bytes through. It does not check
-    /// that the production `SecureRandom` is random.
     #[test]
-    fn generate_scrypt_salt_should_return_nontrivial_salt() {
-        let salt = Nigori::generate_scrypt_salt(&CountingRandom::default());
-        // At least two different bytes, so the salt is not all zeros.
-        assert!(salt.iter().any(|&byte| byte != salt[0]));
+    fn decrypt_non_authenticated_iv_golden() {
+        let nigori = create_pbkdf2_nigori(b"password");
+
+        let plaintext = decrypt_to_vec(&nigori, NON_AUTHENTICATED_IV_NIGORI_GOLDEN)
+            .expect("the golden value decrypts");
+        assert_eq!(plaintext.as_slice(), b"test, test, 1, 2, 3".as_slice());
+    }
+
+    #[test]
+    fn decrypt_non_authenticated_iv_golden_with_feature_enabled() {
+        let features = features_with_authenticate_iv(true);
+        let nigori = Nigori::create_by_derivation(
+            NigoriPassKey::for_testing(),
+            &ReferencePrimitives,
+            &Histograms::default(),
+            &FakeTickClock::default(),
+            &KeyDerivationParams::create_for_pbkdf2(),
+            b"password",
+        );
+        assert!(features.is_enabled(&SYNC_NIGORI_AUTHENTICATE_IV));
+
+        let plaintext = decrypt_to_vec(&nigori, NON_AUTHENTICATED_IV_NIGORI_GOLDEN)
+            .expect("the golden value decrypts");
+        assert_eq!(plaintext.as_slice(), b"test, test, 1, 2, 3".as_slice());
+    }
+
+    #[test]
+    fn decrypt_authenticated_iv_golden() {
+        let features = features_with_authenticate_iv(true);
+        let nigori = create_pbkdf2_nigori(b"password");
+        assert!(features.is_enabled(&SYNC_NIGORI_AUTHENTICATE_IV));
+
+        let plaintext = decrypt_to_vec(&nigori, AUTHENTICATED_IV_NIGORI_GOLDEN)
+            .expect("the golden value decrypts");
+        assert_eq!(plaintext.as_slice(), b"test, test, 1, 2, 3".as_slice());
+    }
+
+    #[test]
+    fn encrypt_decrypt() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let plaintext = b"value";
+        let encrypted = nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext);
+        let decrypted = decrypt_to_vec(&nigori, &encrypted).expect("decrypts");
+        assert_eq!(plaintext.as_slice(), decrypted.as_slice());
+    }
+
+    #[test]
+    fn encrypt_decrypt_empty_string() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let plaintext: &[u8] = b"";
+        let encrypted = nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext);
+        let decrypted = decrypt_to_vec(&nigori, &encrypted).expect("decrypts");
+        assert_eq!(plaintext, decrypted.as_slice());
+    }
+
+    #[test]
+    fn corrupted_iv_feature_disabled() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let plaintext = b"test";
+        let encrypted = nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext);
+
+        // Corrupt the IV by changing one of its byte.
+        let encrypted = flip_char(&encrypted, 0);
+
+        // The MAC covers the ciphertext only, so the corrupted IV is accepted,
+        // and the plaintext differs.
+        let decrypted = decrypt_to_vec(&nigori, &encrypted).expect("decrypts");
+        assert_ne!(plaintext.as_slice(), decrypted.as_slice());
+    }
+
+    #[test]
+    fn corrupted_iv_feature_enabled() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(true);
+        let rng = CountingRandom::default();
+
+        let plaintext = b"test";
+        let encrypted = nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext);
+
+        // Corrupt the IV by changing one of its byte.
+        let encrypted = flip_char(&encrypted, 0);
+
+        // The MAC covers the IV, so the corrupted IV is rejected.
+        assert_eq!(None, decrypt_to_vec(&nigori, &encrypted));
+    }
+
+    #[test]
+    fn decrypt_non_authenticated_iv_encrypted_data_with_feature_enabled() {
+        let rng = CountingRandom::default();
+        let plaintext = b"test";
+
+        // Encrypted with the feature disabled, as clients did before it existed.
+        let encrypted_legacy = create_pbkdf2_nigori(b"password").encrypt(
+            &features_with_authenticate_iv(false),
+            &ReferencePrimitives,
+            &rng,
+            plaintext,
+        );
+
+        // Decrypted with the feature enabled.
+        let nigori = create_pbkdf2_nigori(b"password");
+        assert!(features_with_authenticate_iv(true).is_enabled(&SYNC_NIGORI_AUTHENTICATE_IV));
+        let decrypted = decrypt_to_vec(&nigori, &encrypted_legacy).expect("decrypts");
+        assert_eq!(plaintext.as_slice(), decrypted.as_slice());
+    }
+
+    #[test]
+    fn corrupted_ciphertext() {
+        let nigori = create_pbkdf2_nigori(b"password");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let plaintext = b"test";
+        let encrypted = nigori.encrypt(&features, &ReferencePrimitives, &rng, plaintext);
+
+        // Corrupt the ciphertext by changing one of its bytes. The index is in the
+        // Base64 text, as in the C++ test.
+        let encrypted = flip_char(&encrypted, IV_SIZE + 10);
+
+        assert_eq!(None, decrypt_to_vec(&nigori, &encrypted));
+    }
+
+    #[test]
+    fn export_import() {
+        let nigori1 = create_pbkdf2_nigori(b"password");
+        let (encryption_key, mac_key) = nigori1.export_keys();
+
+        let nigori2 =
+            Nigori::create_by_import(NigoriPassKey::for_testing(), &encryption_key, &mac_key)
+                .expect("the exported keys import");
+        let features = features_with_authenticate_iv(false);
+        let rng = CountingRandom::default();
+
+        let original = b"test";
+
+        let decrypted = decrypt_to_vec(
+            &nigori2,
+            &nigori1.encrypt(&features, &ReferencePrimitives, &rng, original),
+        )
+        .expect("decrypts");
+        assert_eq!(original.as_slice(), decrypted.as_slice());
+
+        let decrypted = decrypt_to_vec(
+            &nigori1,
+            &nigori2.encrypt(&features, &ReferencePrimitives, &rng, original),
+        )
+        .expect("decrypts");
+        assert_eq!(original.as_slice(), decrypted.as_slice());
+
+        let keyname1 = nigori1.get_key_name(&ReferencePrimitives);
+        assert!(!keyname1.is_empty());
+        assert_eq!(keyname1, nigori2.get_key_name(&ReferencePrimitives));
+    }
+
+    #[test]
+    fn create_by_derivation_should_derive_correct_key_using_pbkdf2() {
+        let passphrase = b"hunter2";
+
+        let nigori = create_pbkdf2_nigori(passphrase);
+
+        // These are reference values obtained by running PBKDF2 with Nigori's
+        // parameters and the input values given above.
+        let (encryption_key, mac_key) = nigori.export_keys();
+        assert_eq!(
+            "4596bf346572497d92b2a0e2146d93c1",
+            hex_encode(&encryption_key).to_lowercase()
+        );
+        assert_eq!(
+            "2292ad9db96fe590b22a58db50f6f545",
+            hex_encode(&mac_key).to_lowercase()
+        );
+    }
+
+    #[test]
+    fn create_by_derivation_should_derive_correct_key_using_scrypt() {
+        let salt = b"alpensalz";
+        let passphrase = b"hunter2";
+
+        let nigori = Nigori::create_by_derivation(
+            NigoriPassKey::for_testing(),
+            &ReferencePrimitives,
+            &Histograms::default(),
+            &FakeTickClock::default(),
+            &KeyDerivationParams::create_for_scrypt(salt),
+            passphrase,
+        );
+
+        // These are reference values obtained by running scrypt with Nigori's
+        // parameters and the input values given above.
+        let (encryption_key, mac_key) = nigori.export_keys();
+        assert_eq!(
+            "8aa735e0091339a5e51da3b3dd1b328a",
+            hex_encode(&encryption_key).to_lowercase()
+        );
+        assert_eq!(
+            "a7e73611968dfd2bca5b3382aed451ba",
+            hex_encode(&mac_key).to_lowercase()
+        );
     }
 
     #[test]
@@ -594,7 +763,7 @@ mod tests {
         let fake_tick_clock = FakeTickClock::default();
         let histograms = Histograms::default();
         let _nigori = Nigori::create_by_derivation_for_testing(
-            &ZeroKeyDerivation,
+            &ReferencePrimitives,
             &histograms,
             &fake_tick_clock,
             &KeyDerivationParams::create_for_pbkdf2(),
@@ -613,7 +782,7 @@ mod tests {
         let fake_tick_clock = FakeTickClock::default();
         let histograms = Histograms::default();
         let _nigori = Nigori::create_by_derivation_for_testing(
-            &ZeroKeyDerivation,
+            &ReferencePrimitives,
             &histograms,
             &fake_tick_clock,
             &KeyDerivationParams::create_for_scrypt(b"somesalt"),
@@ -625,5 +794,42 @@ mod tests {
             histograms.samples("Sync.Crypto.NigoriKeyDerivationDuration.Scrypt8192")
         );
         Nigori::set_use_scrypt_cost_parameter_for_testing(false);
+    }
+
+    #[test]
+    fn generate_scrypt_salt_should_return_salt_of_correct_size() {
+        assert_eq!(
+            32,
+            Nigori::generate_scrypt_salt(&CountingRandom::default()).len()
+        );
+    }
+
+    /// The operating system's random bytes, as `base::RandBytes` gives them, read
+    /// from `/dev/urandom`.
+    struct OsRandom;
+
+    impl SecureRandom for OsRandom {
+        fn fill(&self, out: &mut [u8]) {
+            use std::io::Read;
+            let mut source = std::fs::File::open("/dev/urandom").expect("open /dev/urandom");
+            source.read_exact(out).expect("read /dev/urandom");
+        }
+    }
+
+    #[test]
+    fn generate_scrypt_salt_should_return_nontrivial_salt() {
+        let salt = Nigori::generate_scrypt_salt(&OsRandom);
+        // At least two different bytes, so the salt is not all zeros.
+        assert!(salt.iter().any(|&byte| byte != salt[0]));
+    }
+
+    #[test]
+    fn should_fail_to_import_empty() {
+        assert!(Nigori::create_by_import(NigoriPassKey::for_testing(), b"", b"").is_none());
+    }
+
+    #[test]
+    fn should_fail_to_import_invalid() {
+        assert!(Nigori::create_by_import(NigoriPassKey::for_testing(), b"foo", b"bar").is_none());
     }
 }

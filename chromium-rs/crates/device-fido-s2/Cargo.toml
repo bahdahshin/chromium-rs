@@ -1,0 +1,22 @@
+[package]
+name = "device-fido-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/fido/cable"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chromium-base = { path = "../chromium-base" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-fido-s1 = { path = "../device-fido-s1" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

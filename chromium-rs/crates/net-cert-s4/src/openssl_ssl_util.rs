@@ -233,8 +233,14 @@ pub fn open_ssl_put_net_error(queue: &dyn OpenSslErrorQueue, file: &str, line: i
     // Net error codes are negative. Encode them as positive numbers.
     // OpenSSL reserves 12 bits for the reason code. A value outside that range
     // is a bug in the caller (`NOTREACHED` in C++); the value is passed on
-    // as the C++ does.
-    queue.put_error(open_ssl_net_error_lib(queue), -err, file, line);
+    // as the C++ does. `i32::MIN` has no positive negation, so the negation
+    // wraps instead of panicking.
+    queue.put_error(
+        open_ssl_net_error_lib(queue),
+        err.wrapping_neg(),
+        file,
+        line,
+    );
 }
 
 /// `MapOpenSSLError`: converts an OpenSSL error code to a net error, walking the

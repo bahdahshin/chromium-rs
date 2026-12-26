@@ -12,24 +12,27 @@
 //! `Arc<Mutex<_>>`. The inner verifier is a `Box<dyn CertVerifier>` and is kept
 //! in the struct, as in C++.
 //!
-//! Not ported: `Verify` and `OnRequestFinished`. When the inner verifier
-//! completes asynchronously, C++ writes the result into the caller's
-//! `CertVerifyResult` and adds it to the cache from the completion callback.
-//! The `CertVerifier::verify` trait in `net_cert_s1` gives its callback only the
-//! error code, and it does not keep the result storage, so the completed
-//! result cannot be read back to cache it. Without those two functions there is
-//! no `CertVerifier` implementation for this type, so the methods are inherent.
+//! The result of a verification is shared between the caller and the verifier
+//! through [`SharedVerifyResult`], a handle to one `CertVerifyResult`. The
+//! `CertVerifier::verify` method only borrows its output for the call, so an
+//! asynchronous completion can only write the result through a handle that
+//! outlives the call. The C++ keeps a raw pointer to the caller's
+//! `CertVerifyResult` for the same purpose.
 
+use std::cell::RefCell;
 use std::rc::Rc;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
-use chromium_base::time::{Time, TimeDelta};
-use net_base_s2::net_error_list::ERR_FAILED;
+use chromium_base::time::{Clock, Time, TimeDelta, TimeTicks};
+use net_base_s1::url_util::{is_google_host, is_google_host_with_alpn_h3};
+use net_base_s2::net_error_list::{ERR_FAILED, ERR_IO_PENDING};
+use net_base_s3::completion_once_callback::CompletionOnceCallback;
 use net_base_s3::features::{CACHE_CERT_VERIFICATION, CACHE_CERT_VERIFICATION_TTL_SECS};
 use net_cert_s1::cert_verifier::{
-    CertVerifier, Config, Observer, RequestParams, VerifiedCertCallback,
+    CertVerifier, Config, Observer, Request, RequestParams, VerifiedCertCallback,
 };
 use net_cert_s2::cert_database::{self, CertDatabaseObserver};
 use net_cert_s2::cert_verify_result::CertVerifyResult;
@@ -39,6 +42,12 @@ use net_ssl_s1::x509_certificate::X509Certificate;
 
 /// `kMaxCacheEntries`: the maximum number of entries of the cache.
 pub const MAX_CACHE_ENTRIES: usize = 256;
+
+/// The `CertVerifyResult` of one verification, shared between the caller and
+/// the verifier. This is the `VerifyResult` type of [`CachingCertVerifier`],
+/// and the inner verifier must use the same type, so that its asynchronous
+/// result reaches the caller's storage.
+pub type SharedVerifyResult = Rc<RefCell<CertVerifyResult>>;
 
 /// `CachingCertVerifier::CachedResult`: the result of a verification.
 #[derive(Clone, Debug)]
@@ -197,6 +206,93 @@ fn lock(state: &Mutex<State>) -> MutexGuard<'_, State> {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
+/// `base::Clock` for the wall clock and the monotonic clock of the process.
+#[derive(Clone, Copy, Debug, Default)]
+struct SystemClock;
+
+impl Clock for SystemClock {
+    fn now(&self) -> Time {
+        let since_epoch = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|elapsed| elapsed.as_micros())
+            .unwrap_or(0);
+        let micros = i64::try_from(since_epoch).unwrap_or(i64::MAX);
+        Time::UNIX_EPOCH + TimeDelta::from_micros(micros)
+    }
+
+    fn now_ticks(&self) -> TimeTicks {
+        static ORIGIN: OnceLock<Instant> = OnceLock::new();
+        let origin = ORIGIN.get_or_init(Instant::now);
+        let micros = i64::try_from(origin.elapsed().as_micros()).unwrap_or(i64::MAX);
+        TimeTicks::from_origin(TimeDelta::from_micros(micros))
+    }
+}
+
+/// The state of one verification that went to the inner verifier. The
+/// completion callback of the inner verifier holds a copy of it, as the C++
+/// `BindOnce` holds `this` and the parameters.
+#[derive(Clone)]
+struct PendingRequest {
+    state: Arc<Mutex<State>>,
+    histograms: Histograms,
+    clock: Rc<dyn Clock>,
+    config_id: u32,
+    params: RequestParams,
+    start_time: Time,
+    start_ticks: TimeTicks,
+    verify_result: SharedVerifyResult,
+}
+
+impl PendingRequest {
+    /// The histograms of the time of one verification. `prefix` is `Sync` or
+    /// `Async`, as in the C++ names.
+    fn record_verify_time(&self, prefix: &str) {
+        let verify_time = self.clock.now_ticks() - self.start_ticks;
+        let millis = verify_time.in_millis();
+        let hostname = self.params.hostname();
+        self.histograms.record(
+            &format!("Net.CachingCertVerifier.{prefix}.UncachedVerifyTime"),
+            millis,
+        );
+        if is_google_host(hostname) {
+            if is_google_host_with_alpn_h3(hostname) {
+                self.histograms.record(
+                    &format!(
+                        "Net.CachingCertVerifier.{prefix}.UncachedVerifyTime.GoogleWithAlpnH3"
+                    ),
+                    millis,
+                );
+            }
+            self.histograms.record(
+                &format!("Net.CachingCertVerifier.{prefix}.UncachedVerifyTime.Google"),
+                millis,
+            );
+        }
+    }
+
+    /// `AddResultToCache` with the result that the verifier has written into
+    /// the shared storage.
+    fn add_to_cache(&self, error: i32) {
+        let result = self.verify_result.borrow().clone();
+        lock(&self.state).add_result_to_cache(
+            self.config_id,
+            &self.params,
+            self.start_time,
+            &result,
+            error,
+        );
+    }
+
+    /// `CachingCertVerifier::OnRequestFinished`: adds the result to the cache,
+    /// and then runs the caller's callback.
+    fn on_request_finished(self, callback: CompletionOnceCallback, error: i32) {
+        self.record_verify_time("Async");
+        self.add_to_cache(error);
+        // Now chain to the user's callback, which may delete the verifier.
+        callback(error);
+    }
+}
+
 /// The observer of the inner verifier: `CertVerifier::Observer` with
 /// `OnCertVerifierChanged`.
 struct VerifierObserver {
@@ -221,12 +317,12 @@ impl CertDatabaseObserver for DatabaseObserver {
     }
 }
 
-/// `net::CachingCertVerifier`, without the `CertVerifier` trait (see the module
-/// documentation).
+/// `net::CachingCertVerifier`.
 pub struct CachingCertVerifier {
-    verifier: Box<dyn CertVerifier<VerifyResult = CertVerifyResult>>,
+    verifier: Box<dyn CertVerifier<VerifyResult = SharedVerifyResult>>,
     state: Arc<Mutex<State>>,
     histograms: Histograms,
+    clock: Rc<dyn Clock>,
     verifier_observer: Arc<dyn Observer>,
     database_observer: Rc<dyn CertDatabaseObserver>,
 }
@@ -236,11 +332,23 @@ impl CachingCertVerifier {
     ///
     /// `features` is the feature list that the C++ reads from the global one.
     /// `histograms` receives the metrics. The verifier is registered as an
-    /// observer of `verifier` and of the certificate database.
+    /// observer of `verifier` and of the certificate database. The times come
+    /// from the system clocks.
     pub fn new(
-        verifier: Box<dyn CertVerifier<VerifyResult = CertVerifyResult>>,
+        verifier: Box<dyn CertVerifier<VerifyResult = SharedVerifyResult>>,
         features: FeatureList,
         histograms: Histograms,
+    ) -> Self {
+        Self::with_clock(verifier, features, histograms, Rc::new(SystemClock))
+    }
+
+    /// The same as [`CachingCertVerifier::new`], with the clock that gives the
+    /// times of the verifications and of the cache entries.
+    pub fn with_clock(
+        verifier: Box<dyn CertVerifier<VerifyResult = SharedVerifyResult>>,
+        features: FeatureList,
+        histograms: Histograms,
+        clock: Rc<dyn Clock>,
     ) -> Self {
         let state = Arc::new(Mutex::new(State::new(features)));
         let verifier_observer: Arc<dyn Observer> = Arc::new(VerifierObserver {
@@ -255,6 +363,7 @@ impl CachingCertVerifier {
             verifier,
             state,
             histograms,
+            clock,
             verifier_observer,
             database_observer,
         }
@@ -340,6 +449,117 @@ impl CachingCertVerifier {
     }
 }
 
+impl CertVerifier for CachingCertVerifier {
+    type VerifyResult = SharedVerifyResult;
+
+    /// `CachingCertVerifier::Verify`.
+    fn verify(
+        &self,
+        params: &RequestParams,
+        verify_result: &mut SharedVerifyResult,
+        callback: CompletionOnceCallback,
+        out_req: &mut Option<Box<dyn Request>>,
+        net_log: &NetLogWithSource<'_>,
+    ) -> i32 {
+        *out_req = None;
+
+        let now = self.clock.now();
+        let (config_id, cached) = {
+            let mut state = lock(&self.state);
+            state.requests += 1;
+            let cached = state
+                .cache
+                .get(params, &CacheValidityPeriod::new(now))
+                .map(|entry| (entry.error, entry.result.clone()));
+            (state.config_id, cached)
+        };
+        self.histograms.record(
+            "Net.CachingCertVerifier.CacheHit",
+            i64::from(cached.is_some()),
+        );
+        if is_google_host(params.hostname()) {
+            if is_google_host_with_alpn_h3(params.hostname()) {
+                self.histograms.record(
+                    "Net.CachingCertVerifier.CacheHit.GoogleWithAlpnH3",
+                    i64::from(cached.is_some()),
+                );
+            }
+            self.histograms.record(
+                "Net.CachingCertVerifier.CacheHit.Google",
+                i64::from(cached.is_some()),
+            );
+        }
+        if let Some((error, result)) = cached {
+            lock(&self.state).cache_hits += 1;
+            *verify_result.borrow_mut() = result;
+            return error;
+        }
+
+        // Use the monotonic clock to measure the duration of the verification,
+        // and the wall clock for the expiry of the cache entries.
+        let start_time = now;
+        let start_ticks = self.clock.now_ticks();
+        let pending = PendingRequest {
+            state: Arc::clone(&self.state),
+            histograms: self.histograms.clone(),
+            clock: Rc::clone(&self.clock),
+            config_id,
+            params: params.clone(),
+            start_time,
+            start_ticks,
+            verify_result: Rc::clone(verify_result),
+        };
+        // The inner verifier writes into the same storage as the caller, so an
+        // asynchronous completion fills the caller's result.
+        let mut inner_result = Rc::clone(verify_result);
+        let completion = pending.clone();
+        let caching_callback: CompletionOnceCallback =
+            Box::new(move |error| completion.on_request_finished(callback, error));
+        let result = self.verifier.verify(
+            params,
+            &mut inner_result,
+            caching_callback,
+            out_req,
+            net_log,
+        );
+        if result != ERR_IO_PENDING {
+            // Synchronous completion; add directly to cache.
+            pending.record_verify_time("Sync");
+            pending.add_to_cache(result);
+        }
+        result
+    }
+
+    /// `CachingCertVerifier::Verify2QwacBinding`.
+    fn verify_2qwac_binding(
+        &self,
+        binding: &str,
+        hostname: &str,
+        tls_cert: &Arc<dyn X509Certificate>,
+        callback: VerifiedCertCallback,
+        net_log: &NetLogWithSource<'_>,
+    ) {
+        CachingCertVerifier::verify_2qwac_binding(
+            self, binding, hostname, tls_cert, callback, net_log,
+        );
+    }
+
+    /// `CachingCertVerifier::SetConfig`.
+    fn set_config(&self, config: &Config) {
+        CachingCertVerifier::set_config(self, config);
+    }
+
+    /// `CachingCertVerifier::AddObserver`.
+    fn add_observer(&self, observer: &Arc<dyn Observer>) {
+        CachingCertVerifier::add_observer(self, observer);
+    }
+
+    /// `CachingCertVerifier::RemoveObserver`.
+    fn remove_observer(&self, observer: &Arc<dyn Observer>) {
+        CachingCertVerifier::remove_observer(self, observer);
+    }
+}
+
 impl Drop for CachingCertVerifier {
     /// `~CachingCertVerifier`: removes this verifier from the certificate
     /// database and from the inner verifier.
@@ -352,13 +572,16 @@ impl Drop for CachingCertVerifier {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::Cell;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Weak;
 
-    use chromium_base::feature::FeatureList;
-    use chromium_base::metrics::Histograms;
-    use net_base_s3::completion_once_callback::CompletionOnceCallback;
+    use chromium_base::time::TestClock;
+    use net_base_s2::net_error_list::ERR_CERT_AUTHORITY_INVALID;
     use net_cert_s1::cert_verifier::Request;
+    use net_cert_s2::cert_status_flags::CERT_STATUS_AUTHORITY_INVALID;
+    use net_ssl_s1::x509_certificate::{CertPrincipal, CryptoBuffer, SignatureAlgorithm};
+    use third_party_api::crypto::{Digest, HashKind};
 
     /// The inner verifier of `ObserverIsForwarded`. It keeps its observers,
     /// as the C++ `MockCertVerifier` does, and it can tell them that the
@@ -368,12 +591,12 @@ mod tests {
     }
 
     impl CertVerifier for ObserverOnlyVerifier {
-        type VerifyResult = CertVerifyResult;
+        type VerifyResult = SharedVerifyResult;
 
         fn verify(
             &self,
             _params: &RequestParams,
-            _verify_result: &mut CertVerifyResult,
+            _verify_result: &mut SharedVerifyResult,
             _callback: CompletionOnceCallback,
             _out_req: &mut Option<Box<dyn Request>>,
             _net_log: &NetLogWithSource<'_>,
@@ -504,6 +727,439 @@ mod tests {
         assert_eq!(0, lock(&cache_verifier.state).config_id);
         cache_verifier.on_trust_store_changed();
         assert_eq!(1, lock(&cache_verifier.state).config_id);
+    }
+
+    /// A certificate with one buffer. Its bytes are the identity, which is all
+    /// the cache key reads.
+    #[derive(Debug)]
+    struct FakeBuffer(Vec<u8>);
+
+    impl CryptoBuffer for FakeBuffer {
+        fn bytes(&self) -> &[u8] {
+            &self.0
+        }
+    }
+
+    #[derive(Debug)]
+    struct FakeCert {
+        buffer: Arc<dyn CryptoBuffer>,
+        subject: CertPrincipal,
+        issuer: CertPrincipal,
+    }
+
+    impl FakeCert {
+        fn create(bytes: &[u8]) -> Arc<dyn X509Certificate> {
+            Arc::new(Self {
+                buffer: Arc::new(FakeBuffer(bytes.to_vec())),
+                subject: CertPrincipal::default(),
+                issuer: CertPrincipal::default(),
+            })
+        }
+    }
+
+    impl X509Certificate for FakeCert {
+        fn serial_number(&self) -> &[u8] {
+            &[]
+        }
+        fn subject(&self) -> &CertPrincipal {
+            &self.subject
+        }
+        fn issuer(&self) -> &CertPrincipal {
+            &self.issuer
+        }
+        fn valid_start(&self) -> Time {
+            Time::UNIX_EPOCH
+        }
+        fn valid_expiry(&self) -> Time {
+            Time::UNIX_EPOCH
+        }
+        fn signature_algorithm(&self) -> Option<SignatureAlgorithm> {
+            None
+        }
+        fn set_valid_start_for_testing(&mut self, _time: Time) {}
+        fn set_valid_expiry_for_testing(&mut self, _time: Time) {}
+        fn cert_buffer(&self) -> &Arc<dyn CryptoBuffer> {
+            &self.buffer
+        }
+        fn cert_buffers(&self) -> &[Arc<dyn CryptoBuffer>] {
+            std::slice::from_ref(&self.buffer)
+        }
+        fn equals_excluding_chain(&self, other: &dyn X509Certificate) -> bool {
+            self.buffer.bytes() == other.cert_buffer().bytes()
+        }
+        fn equals_including_chain(&self, other: &dyn X509Certificate) -> bool {
+            self.equals_excluding_chain(other)
+        }
+        fn has_expired(&self) -> bool {
+            false
+        }
+        fn verify_name_match(&self, _hostname: &str) -> bool {
+            true
+        }
+    }
+
+    /// The key is the framed input itself. The comparisons of the cache only
+    /// need the key to be injective, which the framing is.
+    #[derive(Debug)]
+    struct IdentityDigest;
+
+    impl Digest for IdentityDigest {
+        fn hash(&self, _kind: HashKind, data: &[u8]) -> Vec<u8> {
+            data.to_vec()
+        }
+        fn hmac(&self, _kind: HashKind, _key: &[u8], _data: &[u8]) -> Vec<u8> {
+            Vec::new()
+        }
+        fn hkdf(
+            &self,
+            _kind: HashKind,
+            _secret: &[u8],
+            _salt: &[u8],
+            _info: &[u8],
+            _len: usize,
+        ) -> Vec<u8> {
+            Vec::new()
+        }
+    }
+
+    fn params(hostname: &str) -> RequestParams {
+        RequestParams::new(
+            &IdentityDigest,
+            FakeCert::create(b"ok-cert"),
+            hostname,
+            0,
+            &[],
+            &[],
+        )
+    }
+
+    /// The state of the inner verifier of the tests below. The test changes it
+    /// and reads it through a shared handle, since the verifier is boxed.
+    #[derive(Default)]
+    struct InnerState {
+        /// The return value of the verifications.
+        rv: Cell<i32>,
+        /// Whether verifications complete later, through the callback.
+        async_mode: Cell<bool>,
+        /// The result that the verifications write.
+        result: RefCell<CertVerifyResult>,
+        /// Verifications that were called.
+        calls: Cell<u32>,
+        /// The storage and the callback of the verification that is pending.
+        pending: RefCell<Option<(SharedVerifyResult, CompletionOnceCallback)>>,
+    }
+
+    impl InnerState {
+        /// Completes the pending verification: the result is written into the
+        /// storage that the verification was given, then the callback runs.
+        fn complete_pending(&self) {
+            let pending = self.pending.borrow_mut().take();
+            if let Some((storage, callback)) = pending {
+                *storage.borrow_mut() = self.result.borrow().clone();
+                callback(self.rv.get());
+            }
+        }
+    }
+
+    /// The inner verifier. It is a `CertVerifier` with the shared result.
+    struct FakeInner {
+        state: Rc<InnerState>,
+    }
+
+    impl CertVerifier for FakeInner {
+        type VerifyResult = SharedVerifyResult;
+
+        fn verify(
+            &self,
+            _params: &RequestParams,
+            verify_result: &mut SharedVerifyResult,
+            callback: CompletionOnceCallback,
+            out_req: &mut Option<Box<dyn Request>>,
+            _net_log: &NetLogWithSource<'_>,
+        ) -> i32 {
+            self.state.calls.set(self.state.calls.get() + 1);
+            *out_req = None;
+            if self.state.async_mode.get() {
+                *self.state.pending.borrow_mut() = Some((Rc::clone(verify_result), callback));
+                return ERR_IO_PENDING;
+            }
+            *verify_result.borrow_mut() = self.state.result.borrow().clone();
+            self.state.rv.get()
+        }
+
+        fn verify_2qwac_binding(
+            &self,
+            _binding: &str,
+            _hostname: &str,
+            _tls_cert: &Arc<dyn X509Certificate>,
+            _callback: VerifiedCertCallback,
+            _net_log: &NetLogWithSource<'_>,
+        ) {
+            unreachable!("these tests do not verify a binding")
+        }
+
+        fn set_config(&self, _config: &Config) {}
+
+        fn add_observer(&self, _observer: &Arc<dyn Observer>) {}
+
+        fn remove_observer(&self, _observer: &Arc<dyn Observer>) {}
+    }
+
+    fn new_verifier(state: &Rc<InnerState>, features: FeatureList) -> CachingCertVerifier {
+        CachingCertVerifier::with_clock(
+            Box::new(FakeInner {
+                state: Rc::clone(state),
+            }),
+            features,
+            Histograms::default(),
+            Rc::new(TestClock::default()),
+        )
+    }
+
+    fn new_verifier_with_clock(state: &Rc<InnerState>, clock: &TestClock) -> CachingCertVerifier {
+        CachingCertVerifier::with_clock(
+            Box::new(FakeInner {
+                state: Rc::clone(state),
+            }),
+            FeatureList::default(),
+            Histograms::default(),
+            Rc::new(clock.clone()),
+        )
+    }
+
+    /// Verifies `params` and returns the return value and the result.
+    fn verify_once(
+        verifier: &CachingCertVerifier,
+        params: &RequestParams,
+        callback: CompletionOnceCallback,
+    ) -> (i32, CertVerifyResult) {
+        let storage: SharedVerifyResult = Rc::new(RefCell::new(CertVerifyResult::default()));
+        let mut handle = Rc::clone(&storage);
+        let mut request = None;
+        let rv = verifier.verify(
+            params,
+            &mut handle,
+            callback,
+            &mut request,
+            &NetLogWithSource::default(),
+        );
+        assert!(request.is_none());
+        let result = storage.borrow().clone();
+        (rv, result)
+    }
+
+    fn noop() -> CompletionOnceCallback {
+        Box::new(|_| {})
+    }
+
+    #[test]
+    fn sync_result_is_cached_and_then_hit() {
+        let state = Rc::new(InnerState::default());
+        state.rv.set(ERR_CERT_AUTHORITY_INVALID);
+        state.result.borrow_mut().cert_status = CERT_STATUS_AUTHORITY_INVALID;
+        let verifier = new_verifier(&state, FeatureList::default());
+        let params = params("www.example.com");
+
+        let (rv, result) = verify_once(&verifier, &params, noop());
+        assert_eq!(ERR_CERT_AUTHORITY_INVALID, rv);
+        assert_eq!(CERT_STATUS_AUTHORITY_INVALID, result.cert_status);
+        assert_eq!(1, verifier.requests());
+        assert_eq!(0, verifier.cache_hits());
+        assert_eq!(1, verifier.get_cache_size());
+
+        let (rv, result) = verify_once(&verifier, &params, noop());
+        assert_eq!(ERR_CERT_AUTHORITY_INVALID, rv);
+        assert_eq!(CERT_STATUS_AUTHORITY_INVALID, result.cert_status);
+        assert_eq!(2, verifier.requests());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(1, verifier.get_cache_size());
+        assert_eq!(1, state.calls.get());
+    }
+
+    #[test]
+    fn async_result_is_written_to_the_caller_and_cached_on_completion() {
+        let state = Rc::new(InnerState::default());
+        state.async_mode.set(true);
+        state.rv.set(ERR_CERT_AUTHORITY_INVALID);
+        state.result.borrow_mut().cert_status = CERT_STATUS_AUTHORITY_INVALID;
+        let verifier = new_verifier(&state, FeatureList::default());
+        let params = params("www.example.com");
+
+        let storage: SharedVerifyResult = Rc::new(RefCell::new(CertVerifyResult::default()));
+        let completed = Rc::new(Cell::new(None));
+        let completed_in_callback = Rc::clone(&completed);
+        let mut handle = Rc::clone(&storage);
+        let mut request = None;
+        let rv = verifier.verify(
+            &params,
+            &mut handle,
+            Box::new(move |error| completed_in_callback.set(Some(error))),
+            &mut request,
+            &NetLogWithSource::default(),
+        );
+        assert_eq!(ERR_IO_PENDING, rv);
+        assert_eq!(None, completed.get());
+        assert_eq!(0, verifier.get_cache_size());
+
+        state.complete_pending();
+        assert_eq!(Some(ERR_CERT_AUTHORITY_INVALID), completed.get());
+        assert_eq!(CERT_STATUS_AUTHORITY_INVALID, storage.borrow().cert_status);
+        assert_eq!(1, verifier.get_cache_size());
+
+        // The next verification is a synchronous cache hit.
+        let (rv, result) = verify_once(&verifier, &params, noop());
+        assert_eq!(ERR_CERT_AUTHORITY_INVALID, rv);
+        assert_eq!(CERT_STATUS_AUTHORITY_INVALID, result.cert_status);
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(1, state.calls.get());
+    }
+
+    #[test]
+    fn config_change_during_async_verification_is_not_cached() {
+        let state = Rc::new(InnerState::default());
+        state.async_mode.set(true);
+        let verifier = new_verifier(&state, FeatureList::default());
+        let params = params("www.example.com");
+
+        let mut handle: SharedVerifyResult = Rc::new(RefCell::new(CertVerifyResult::default()));
+        let mut request = None;
+        let rv = verifier.verify(
+            &params,
+            &mut handle,
+            noop(),
+            &mut request,
+            &NetLogWithSource::default(),
+        );
+        assert_eq!(ERR_IO_PENDING, rv);
+
+        // The configuration changes while the verification is in progress.
+        verifier.set_config(&Config::default());
+        state.complete_pending();
+        assert_eq!(0, verifier.get_cache_size());
+    }
+
+    #[test]
+    fn disabled_feature_does_not_cache() {
+        let state = Rc::new(InnerState::default());
+        let mut features = FeatureList::default();
+        features.set_enabled(&CACHE_CERT_VERIFICATION, false);
+        let verifier = new_verifier(&state, features);
+        let params = params("www.example.com");
+
+        verify_once(&verifier, &params, noop());
+        verify_once(&verifier, &params, noop());
+        assert_eq!(0, verifier.get_cache_size());
+        assert_eq!(0, verifier.cache_hits());
+        assert_eq!(2, state.calls.get());
+    }
+
+    #[test]
+    fn cache_entry_expires_when_the_clock_passes_its_ttl() {
+        let state = Rc::new(InnerState::default());
+        let clock = TestClock::default();
+        let verifier = new_verifier_with_clock(&state, &clock);
+        let params = params("www.example.com");
+
+        verify_once(&verifier, &params, noop());
+        // The default TTL is 1800 seconds.
+        clock.advance(TimeDelta::from_secs(1799));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(1, state.calls.get());
+
+        clock.advance(TimeDelta::from_secs(2));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(2, state.calls.get());
+    }
+
+    #[test]
+    fn cache_entry_ttl_comes_from_the_feature_parameter() {
+        // The CacheEntryTtlRespected case: a TTL of 10 seconds.
+        let state = Rc::new(InnerState::default());
+        let clock = TestClock::default();
+        let mut features = FeatureList::default();
+        features.set_param(
+            &CACHE_CERT_VERIFICATION,
+            "CacheCertVerificationTtlSecs",
+            "10",
+        );
+        let verifier = CachingCertVerifier::with_clock(
+            Box::new(FakeInner {
+                state: Rc::clone(&state),
+            }),
+            features,
+            Histograms::default(),
+            Rc::new(clock.clone()),
+        );
+        let params = params("www.example.com");
+
+        verify_once(&verifier, &params, noop());
+        clock.advance(TimeDelta::from_secs(9));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(1, state.calls.get());
+
+        clock.advance(TimeDelta::from_secs(2));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(2, state.calls.get());
+    }
+
+    #[test]
+    fn cache_entry_max_ttl_is_enforced_through_the_feature_parameter() {
+        // The CacheEntryMaxTtlEnforced case: a TTL of 7200 seconds is clamped
+        // to 30 minutes.
+        let state = Rc::new(InnerState::default());
+        let clock = TestClock::default();
+        let mut features = FeatureList::default();
+        features.set_param(
+            &CACHE_CERT_VERIFICATION,
+            "CacheCertVerificationTtlSecs",
+            "7200",
+        );
+        let verifier = CachingCertVerifier::with_clock(
+            Box::new(FakeInner {
+                state: Rc::clone(&state),
+            }),
+            features,
+            Histograms::default(),
+            Rc::new(clock.clone()),
+        );
+        let params = params("www.example.com");
+
+        verify_once(&verifier, &params, noop());
+        clock.advance(TimeDelta::from_secs(1799));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+
+        clock.advance(TimeDelta::from_secs(2));
+        verify_once(&verifier, &params, noop());
+        assert_eq!(1, verifier.cache_hits());
+        assert_eq!(2, state.calls.get());
+    }
+
+    #[test]
+    fn different_certificates_do_not_share_a_cache_entry() {
+        // The DifferentCACerts case: the key covers the certificate, so a
+        // verification with another certificate is not a hit.
+        let state = Rc::new(InnerState::default());
+        let verifier = new_verifier(&state, FeatureList::default());
+        let first = params("www.example.com");
+        let other = RequestParams::new(
+            &IdentityDigest,
+            FakeCert::create(b"other-cert"),
+            "www.example.com",
+            0,
+            &[],
+            &[],
+        );
+
+        verify_once(&verifier, &first, noop());
+        verify_once(&verifier, &other, noop());
+        assert_eq!(0, verifier.cache_hits());
+        assert_eq!(2, state.calls.get());
+        assert_eq!(2, verifier.get_cache_size());
     }
 
     #[test]

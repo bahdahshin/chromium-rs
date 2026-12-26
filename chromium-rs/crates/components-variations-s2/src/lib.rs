@@ -7,14 +7,16 @@
 //! URLs) and `sql` (the database memory dump provider).
 //!
 //! All four pairs of files of `components/variations` and `components/safe_browsing`
-//! and the one of `sql` have their functions ported. The unit tests are not:
-//! none of the 71 cases of `seed_reader_writer_unittest.cc` is ported one-to-one
-//! yet (listed below), so the crate is not complete.
+//! and the one of `sql` have their functions ported. The unit tests of
+//! `seed_reader_writer_unittest.cc` are ported, all 71 cases, each with the C++
+//! inputs and expected values.
+//!
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most C++ tests of the seed reader
-//! and writer are not ported.
+//! This crate has not been accepted, because the histograms of the file writer
+//! are missing, and the tests of the seed reader and writer were not compared
+//! with the C++ value by value.
 //!
 //! ## Files covered
 //!
@@ -56,69 +58,39 @@
 //!
 //! ## Tests not ported
 //!
-//! Nine Rust tests in `seed_reader_writer_tests.rs` cover the Local State path,
-//! the sentinel, the country and permanent-country prefs, and the size limit and
-//! round trip of the codec. None of them is a one-to-one port of a C++ case, so
-//! all 71 cases of `seed_reader_writer_unittest.cc` are still open:
+//! None. The C++ test `DeferredCallbacksCanDestroyReader` runs in both of its
+//! variants in `group.rs`. With `clear_before_reply` set, the clear runs on a
+//! copy of the shared state, so a callback can drop the handle while the clear
+//! runs, as the C++ callback drops the reader inside `ClearAllSeedInfo()`.
 //!
-//! - `ExpectedFieldTrialGroupAllChannelsTest`: `NoSeedFileDir`, `NoEntropyProvider`
-//! - `ExpectedFieldTrialGroupAssignedTest`: `AssignedGroup`
-//! - `ExpectedFieldTrialGroupUnknownTest`: `NotAssignedGroup`
-//! - `SeedReaderWriterSeedFilesGroupTest` (47): `WriteSeed`, `ClearSeed`,
-//!   `ClearSessionCountryCode`, `UpdateStoredSeedInfoFields`,
-//!   `UpdateStoredSeedInfoFieldsAfterAllowToPurgeSeedDataFromMemory`,
-//!   `ReadSeedFileBasedSeed`, `MigrateSeedFileTimestamps`,
-//!   `MigrateSeedFileTimestampsKeepsMostRecent`, `DeferredReadRunsOnceOnFirstAccess`,
-//!   `DeferredCallbacksCanDestroyReader`, `DeferredRawStorePreservesFileParseError`,
-//!   `DeferredReadCallbacksObserveEarlierMutations`,
-//!   `PendingFileReadObservesStoreOrClear`,
-//!   `DeferredReadsShareNonBlockingInitialization`,
-//!   `DeferredReadCallbackMigratesSeedFileTimestamps`,
-//!   `DeferredReadFallbackUsesCurrentLocalStateMetadata`,
-//!   `DeferredStorePreservesOmittedCountries`,
-//!   `DeferredClearPreservesCountriesAfterInitialization`,
-//!   `DeferredClearAllSkipsReadAndPersistsEmptyState`,
-//!   `ClearAllSkipsPendingReadWithoutRestoringOldSeed`, `ReadEmptySeedFile`,
-//!   `FallbackToLocalState`, `FallbackToLocalStateWithSentinel`,
-//!   `DeferredMissingSeedFileSkipsEmptyMigrationWrite`,
-//!   `ReadMissingSeedFileEmptyLocalState`, `ReadMissingSeedFileEmptyCorruptGzip`,
-//!   `ReadMissingSeedFileEmptyInvalidBase64`, `ReadSeedData`,
-//!   `ReadSeedDataCorruptGzip`, `ReadSeedDataExceedsSizeLimit`,
-//!   `ReadSeedData_LimitSizeSeed`, `ReadSeedDataCallback`,
-//!   `ReadSeedDataCallbackCorruptGzip`, `ReadSeedDataCallbackExceedsSizeLimit`,
-//!   `ReadSeedDataCallback_LimitSizeSeed`, `CommitPendingWrite`,
-//!   `ReadSeedDataAfterAllowToPurgeSeedDataFromMemory`,
-//!   `WriteSeedDataAfterAllowToPurgeSeedDataFromMemory`,
-//!   `EmptySeedIsKeptInMemoryAfterAllowToPurgeSeedDataFromMemory`,
-//!   `SentinelIsKeptInMemoryAfterAllowToPurgeSeedDataFromMemory`,
-//!   `DoNotPurgeSeedDataWhileBackgroundWriteInFlight`,
-//!   `PurgeSeedDataAfterBackgroundSerializeFailure`,
-//!   `RunOrScheduleOnSuccessfulWrite_RunsImmediatelyWhenIdle`,
-//!   `RunOrScheduleOnSuccessfulWrite_DefersUntilInFlightWriteFinishes`,
-//!   `RunOrScheduleOnSuccessfulWrite_WaitsForAllInFlightWrites`,
-//!   `RunOrScheduleOnSuccessfulWrite_WaitsForTimerScheduledWrite`,
-//!   `RunOrScheduleOnSuccessfulWrite_KeepsCallbackAfterFailedSerialization`
-//! - `SeedReaderWriterLocalStateGroupsTest` (17): `DeferredMetadataStoreAndClearUseLocalState`,
-//!   `WriteSeed`, `ClearSeed`, `ClearSessionCountryCode`, `ReadLocalStateBasedSeed`,
-//!   `EmptySeedFilePathIsValid`, `ReadSeedData`, `ReadSeedDataCorruptBase64`,
-//!   `ReadSeedDataCorruptGzip`, `ReadSeedDataExceedsSizeLimit`,
-//!   `ReadSeedData_LimitSizeSeed`, `ReadSeedDataCallback`,
-//!   `ReadSeedDataCallbackCorruptBase64`, `ReadSeedDataCallbackCorruptGzip`,
-//!   `ReadSeedDataCallbackExceedsSizeLimit`, `ReadSeedDataCallback_LimitSizeSeed`,
-//!   `NoSeedFile`
-//! - `SeedReaderWriterAllGroupsTest` (3): `ReadSeedDataEmptySeedData`,
-//!   `ReadSeedDataSentinel`, `NullSeedDatePreservesExistingSeedDate`
+//! The cases are in `seed_reader_writer_tests`, one test per C++ case, in these
+//! modules:
 //!
-//! The seed file cases need [`field_trial`] set up through `EntropyProviders`.
-//! That type needs an `ObsoletePrimitives` implementation, which is not in this
-//! crate's dependencies, so the seed file path cannot be run from here yet. This
-//! is a limit of the crate's dependencies, not a reason to leave a case out.
+//! - `channels.rs`: the 4 `ExpectedFieldTrialGroup*` cases.
+//! - `group.rs`: the 47 `SeedReaderWriterSeedFilesGroupTest` cases.
+//! - `local_state.rs`: the 17 `SeedReaderWriterLocalStateGroupsTest` cases.
+//! - `all_groups.rs`: the 3 `SeedReaderWriterAllGroupsTest` cases.
+//!
+//! The seed file path (`ReadSeedFile`, `ScheduleSeedFileWrite`,
+//! `ProcessSeedFileReadResult`, `MigrateFromLocalStateToSeedFile`) runs in the
+//! tests of `group.rs` against real files in a temporary directory.
+//!
 //!
 //! ## Differences from the C++
 //!
 //! - The zstd and gzip calls go through [`seed_codec::SeedCodec`]. The tests use
-//!   a fake codec that keeps the data and mimics the frame size header. It does
-//!   not check compression.
+//!   a fake codec that keeps the data and checks it with a checksum. A zstd frame
+//!   is `ZS`, the body and the checksum, so its content size is the body length,
+//!   and a damaged frame fails the checksum. It does not compress.
+//! - The C++ uses two sequences: the file task runner and the owning sequence.
+//!   Here they are two [`chromium_base::task::TaskQueue`]s. `SeedReaderWriterParams`
+//!   has an `owner_queue`, which runs the replies of the file work and the
+//!   callbacks. It defaults to the file queue, which is the C++ behavior when one
+//!   sequence is used. The seed file writes run on the file queue, as in C++, and
+//!   their completions run on the owner queue.
+//! - The C++ tests block the file thread with `WaitableEvent`s. Here the file
+//!   queue is not run until the test runs it, so a queued task stands for a blocked
+//!   thread.
 //! - `SeedReaderWriter` is a handle over shared state. Its callbacks hold `Weak`
 //!   references, and a flag says whether the handle is alive. The C++ uses weak
 //!   pointers.
@@ -128,7 +100,13 @@
 //!   is zero, as in C++.
 //! - The C++ seed file writer is created with the histogram suffix
 //!   `VariationsSeedsV2`. [`seed_file_writer`] records no histograms, so that
-//!   suffix is not used.
+//!   suffix is not used. This is a decision for now: the writer's histograms
+//!   (`ImportantFile.*`) are not reported, so they do not appear for the seed file.
+//! - The base64 decoding of the stored seed uses a lookup table, and the test
+//!   helpers encode in whole groups. Both give the same results as
+//!   `chromium_base::strings`, but are faster in the unoptimized test build, since
+//!   the seeds in the tests are up to 50 MB.
+//!
 //!
 //! ## Tests of the other files
 //!

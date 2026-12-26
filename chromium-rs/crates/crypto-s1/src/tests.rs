@@ -10,8 +10,7 @@ use crate::evp::KeyCodec;
 use crate::hash::{self, HashKind};
 use crate::kdf::{Pbkdf2HmacSha1Params, ScryptParams};
 use crate::pem::{PemDecoder, PemToken};
-use crate::primitives::{HashState, HmacState, Primitives};
-use crate::reference;
+use crate::reference::ReferencePrimitives;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -37,130 +36,6 @@ fn panics(f: impl FnOnce()) -> bool {
 /// key, iv or counter, input, output
 type CipherVector = (Vec<u8>, [u8; 16], Vec<u8>, Vec<u8>);
 
-/// The primitives of the tests. Every call is made by the reference
-/// implementation in `reference.rs`.
-struct Fake;
-
-/// The hash and MAC states compute the digest with the reference
-/// implementation, so the C++ vectors are checked against real digests.
-struct FakeHash {
-    kind: HashKind,
-    data: Vec<u8>,
-}
-
-impl HashState for FakeHash {
-    fn update(&mut self, data: &[u8]) {
-        self.data.extend_from_slice(data);
-    }
-    fn finish(&mut self) -> Vec<u8> {
-        reference::digest(reference::Alg::from(self.kind), &self.data)
-    }
-    fn digest_size(&self) -> usize {
-        hash::digest_size_for_hash_kind(self.kind)
-    }
-    fn clone_state(&self) -> Box<dyn HashState> {
-        Box::new(FakeHash {
-            kind: self.kind,
-            data: self.data.clone(),
-        })
-    }
-}
-
-struct FakeHmac {
-    kind: HashKind,
-    key: Vec<u8>,
-    data: Vec<u8>,
-}
-
-impl HmacState for FakeHmac {
-    fn update(&mut self, data: &[u8]) {
-        self.data.extend_from_slice(data);
-    }
-    fn finish(&mut self) -> Vec<u8> {
-        reference::hmac(reference::Alg::from(self.kind), &self.key, &self.data)
-    }
-}
-
-impl Primitives for Fake {
-    fn hash_start(&self, kind: HashKind) -> Box<dyn HashState> {
-        Box::new(FakeHash {
-            kind,
-            data: Vec::new(),
-        })
-    }
-
-    fn hmac_start(&self, kind: HashKind, key: &[u8]) -> Box<dyn HmacState> {
-        Box::new(FakeHmac {
-            kind,
-            key: key.to_vec(),
-            data: Vec::new(),
-        })
-    }
-
-    fn hkdf(
-        &self,
-        kind: HashKind,
-        secret: &[u8],
-        salt: &[u8],
-        info: &[u8],
-        out: &mut [u8],
-    ) -> bool {
-        let okm = reference::hkdf(reference::Alg::from(kind), secret, salt, info, out.len());
-        out.copy_from_slice(&okm);
-        true
-    }
-
-    fn pbkdf2_hmac_sha1(
-        &self,
-        password: &[u8],
-        salt: &[u8],
-        iterations: u32,
-        out: &mut [u8],
-    ) -> bool {
-        let okm = reference::pbkdf2_hmac_sha1(password, salt, iterations, out.len());
-        out.copy_from_slice(&okm);
-        true
-    }
-
-    fn scrypt(&self, password: &[u8], salt: &[u8], params: &ScryptParams, out: &mut [u8]) -> bool {
-        match reference::scrypt(
-            password,
-            salt,
-            params.cost,
-            params.block_size,
-            params.parallelization,
-            out.len(),
-        ) {
-            Some(bytes) => {
-                out.copy_from_slice(&bytes);
-                true
-            }
-            None => false,
-        }
-    }
-
-    fn aes_cbc_encrypt(&self, key: &[u8], iv: &[u8; 16], plaintext: &[u8]) -> Vec<u8> {
-        reference::aes_cbc_encrypt(key, iv, plaintext).expect("the crate checks the key size")
-    }
-
-    fn aes_cbc_decrypt(&self, key: &[u8], iv: &[u8; 16], ciphertext: &[u8]) -> Option<Vec<u8>> {
-        reference::aes_cbc_decrypt(key, iv, ciphertext)
-    }
-
-    fn aes_ctr(&self, key: &[u8], counter: &[u8; 16], input: &[u8], output: &mut [u8]) -> bool {
-        match reference::aes_ctr(key, counter, input) {
-            Some(bytes) => {
-                output.copy_from_slice(&bytes);
-                true
-            }
-            None => false,
-        }
-    }
-
-    fn clear_errors(&self) {}
-}
-
-/// Fills each byte with its index plus one, so the output is not trivial.
 /// The operating system's random bytes, as `base::RandBytes` gives them.
 struct OsRandom;
 
@@ -186,7 +61,7 @@ fn a_repeated(count: usize) -> Vec<u8> {
 
 #[test]
 fn sha256_empty() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(
         crate::sha2::sha256_hash(&fake, &[]).to_vec(),
         hex("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
@@ -196,14 +71,14 @@ fn sha256_empty() {
 #[test]
 fn sha256_test1() {
     let expected = hex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(crate::sha2::sha256_hash(&fake, b"abc").to_vec(), expected);
 }
 
 #[test]
 fn sha256_test1_string() {
     let expected = hex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let hash = crate::sha2::sha256_hash_string(&fake, b"abc");
     assert_eq!(hash.len(), crate::sha2::SHA256_LENGTH);
     assert_eq!(hash, expected);
@@ -213,7 +88,7 @@ fn sha256_test1_string() {
 fn sha256_test2() {
     let input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
     let expected = hex("248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(crate::sha2::sha256_hash(&fake, input).to_vec(), expected);
 }
 
@@ -221,7 +96,7 @@ fn sha256_test2() {
 fn sha256_test3() {
     let input = a_repeated(1_000_000);
     let expected = hex("cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(crate::sha2::sha256_hash(&fake, &input).to_vec(), expected);
 }
 
@@ -231,7 +106,7 @@ fn sha256_test3() {
 fn hash_sha256_fips_short_message() {
     let message = hex("0a27847cdc98bd6f62220b046edd762b");
     let expected = hex("80c25ec1600587e7f28b18b1b18e3cdc89928e39cab3bc25e4d4a4c139bcedc4");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(hash::sha256(&fake, &message).to_vec(), expected);
 }
 
@@ -242,7 +117,7 @@ fn hash_sha384() {
         "3b04f96965ad2fbabd4df25d5d8c95589d069c312ee48539090b2d7b495d2446",
         "c31eb2b8f8ffb3012bdce065323d9f48"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut digest = [0; 48];
     hash::hash_into(&fake, HashKind::Sha384, &message, &mut digest);
     assert_eq!(digest.to_vec(), expected);
@@ -255,14 +130,14 @@ fn hash_sha512() {
         "0d8521f8f2f3900332d1a1a55c60ba81d04d28dfe8c504b6328ae787925fe018",
         "8f2ba91c3a9f0c1653c4bf0ada356455ea36fd31f8e73e3951cad4ebba8c6e04"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(hash::sha512(&fake, &message).to_vec(), expected);
 }
 
 #[test]
 fn hash_wrong_digest_size_dies() {
     let input = [0u8; 16];
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut small = [0u8; 16];
     let mut big = [0u8; 128];
     assert!(panics(|| hash::hash_into(
@@ -293,7 +168,7 @@ fn hash_wrong_digest_size_dies() {
 
 #[test]
 fn hash_use_after_finish_dies() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut hasher = hash::Hasher::new(&fake, HashKind::Sha256);
     hasher.update(&[]);
     let mut result = [0u8; 32];
@@ -305,7 +180,7 @@ fn hash_use_after_finish_dies() {
 #[test]
 fn hash_string_view_hash() {
     let expected = hex("dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     assert_eq!(hash::sha256(&fake, b"Hello, World!").to_vec(), expected);
 }
 
@@ -321,7 +196,7 @@ fn hash_digest_sizes() {
 #[test]
 fn hmac_one_shot_sha256() {
     let expected = hex("773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let result = crate::hmac::sign_sha256(&fake, &key, &data);
     assert_eq!(result.to_vec(), expected);
@@ -337,7 +212,7 @@ fn hmac_one_shot_sha384() {
         "88062608d3e6ad8a0aa2ace014c8a86f0aa635d947ac9febe83ef4e55966144b",
         "2a5ab39dc13814b94e3ab6e101a34f27"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let mut result = [0u8; 48];
     crate::hmac::sign(&fake, HashKind::Sha384, &key, &data, &mut result);
@@ -365,7 +240,7 @@ fn hmac_one_shot_sha512() {
         "fa73b0089d56a284efb0f0756c890be9b1b5dbdd8ee81a3655f83e33b2279d39",
         "bf3e848279a722c806b485a47e67c807b946a337bee8942674278859e13292fb"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let (key, data) = (vec![0xaa; 20], vec![0xdd; 50]);
     let result = crate::hmac::sign_sha512(&fake, &key, &data);
     assert_eq!(result.to_vec(), expected);
@@ -377,7 +252,7 @@ fn hmac_one_shot_sha512() {
 
 #[test]
 fn hmac_one_shot_wrong_length_dies() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let key = [0u8; 32];
     let data = [0u8; 32];
     let mut small = [0u8; 16];
@@ -410,7 +285,7 @@ fn hmac_streaming_sha512() {
         "fa73b0089d56a284efb0f0756c890be9b1b5dbdd8ee81a3655f83e33b2279d39",
         "bf3e848279a722c806b485a47e67c807b946a337bee8942674278859e13292fb"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let key = vec![0xaa; 20];
     let (data1, data2) = (vec![0xdd; 32], vec![0xdd; 18]);
     let mut signer = crate::hmac::HmacSigner::new(&fake, HashKind::Sha512, &key);
@@ -448,7 +323,7 @@ fn test_data(name: &str) -> PathBuf {
 
 #[test]
 fn hash_file_success() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let cases = [
         (
             HashKind::Sha256,
@@ -472,7 +347,7 @@ fn hash_file_success() {
 
 #[test]
 fn hash_file_failure() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut file = DiskFile(std::fs::File::open(test_data("does-not-exist")).ok());
     let mut buffer = [0u8; 64];
     buffer[0] = 1;
@@ -493,7 +368,7 @@ fn kdf_pbkdf2_hmac_sha1_known_answers() {
         (1u32, "0c60c80f961f0e71f3a9b524af6012062fe037a6"),
         (2u32, "ea6c014dc72d6f8ccd1ed92ace1d41f0d8de8957"),
     ];
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     for (iterations, result) in cases {
         let mut key = [0u8; 20];
         crate::kdf::pbkdf2_hmac_sha1(
@@ -514,7 +389,7 @@ fn kdf_scrypt_known_answers() {
         "fdbabe1c9d3472007856e7190d01e9fe7c6ad7cbc8237830e77376634b373162",
         "2eaf30d92e22a3886ff109279d9830dac727afb94a83ee6d8360cbdfa2cc0640"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let params = ScryptParams {
         cost: 1024,
         block_size: 8,
@@ -535,7 +410,7 @@ fn kdf_scrypt_known_answers() {
 
 #[test]
 fn kdf_invalid_scrypt_parameters() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let params = ScryptParams {
         cost: 1023,
         block_size: 8,
@@ -562,7 +437,7 @@ fn kdf_hkdf_sha256_known_answer() {
         "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf",
         "34007208d5b887185865"
     ));
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut out = [0u8; 42];
     crate::kdf::hkdf(&fake, HashKind::Sha256, &secret, &salt, &info, &mut out);
     assert_eq!(out.to_vec(), expected);
@@ -618,7 +493,7 @@ fn cbc_cases() -> Vec<CipherVector> {
 #[test]
 fn aes_cbc_known_answers() {
     let cases = cbc_cases();
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     for (key, iv, plaintext, ciphertext) in &cases {
         let computed = crate::aes_cbc::encrypt(&fake, key, iv, plaintext);
         assert_eq!(&computed, ciphertext);
@@ -631,7 +506,7 @@ fn aes_cbc_known_answers() {
 fn aes_cbc_decrypt_failure() {
     let (key, iv) = (hex(CBC_KEY_128), arr16(CBC_IV));
     let plaintext = hex(CBC_PT_64);
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut ciphertext = crate::aes_cbc::encrypt(&fake, &key, &iv, &plaintext);
     let last = ciphertext.len() - 1;
     ciphertext[last] ^= 0x01;
@@ -640,7 +515,7 @@ fn aes_cbc_decrypt_failure() {
 
 #[test]
 fn aes_cbc_wrong_key_size_dies() {
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let iv = [0u8; 16];
     let data = [0u8; 16];
     assert!(panics(|| {
@@ -671,7 +546,7 @@ fn aes_ctr_known_answers() {
     let (key, counter) = (ctr_key(), ctr_counter());
     let plaintext = hex("0a0b0c0d0e");
     let ciphertext = hex("d707484f58");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let mut out_ct = [0u8; 5];
     crate::aes_ctr::encrypt(&fake, &key, &counter, &plaintext, &mut out_ct);
     let mut out_pt = [0u8; 5];
@@ -685,7 +560,7 @@ fn aes_ctr_in_place_copies_input() {
     let (key, counter) = (ctr_key(), ctr_counter());
     let plaintext = hex("0a0b0c0d0e");
     let ciphertext = hex("d707484f58");
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     // C++ encrypts in place. Rust needs a copy of the input.
     let mut in_place = [0x0a, 0x0b, 0x0c, 0x0d, 0x0e];
     let input = in_place;
@@ -699,7 +574,7 @@ fn aes_ctr_in_place_copies_input() {
 #[test]
 fn aes_ctr_mismatched_buffer_sizes_die() {
     let (key, counter) = (ctr_key(), ctr_counter());
-    let fake = Fake;
+    let fake = ReferencePrimitives;
     let input = [0u8; 5];
     let mut small = [0u8; 4];
     let mut large = [0u8; 6];
@@ -719,8 +594,8 @@ fn aes_ctr_mismatched_buffer_sizes_die() {
 
 // ---- secure_hash_unittest.cc ----
 
-fn secure_hash_fake() -> Fake {
-    Fake
+fn secure_hash_fake() -> ReferencePrimitives {
+    ReferencePrimitives
 }
 
 fn secure_hash_params() -> [(crate::secure_hash::Algorithm, HashKind, usize); 2] {

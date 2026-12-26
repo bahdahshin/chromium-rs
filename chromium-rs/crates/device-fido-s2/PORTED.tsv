@@ -1,0 +1,70 @@
+# C++ file	lines	function	in Rust
+device/fido/cable/fido_ble_uuids.h	19	(file)	ported: fido_ble_uuids.rs
+device/fido/cable/fido_ble_uuids.cc	23	(file)	ported: fido_ble_uuids.rs
+device/fido/enclave/attestation_report.h	64	(file)	ported: enclave_attestation_report.rs
+device/fido/enclave/constants.h	108	(file)	ported: enclave_constants.rs, the declarations
+device/fido/enclave/constants.cc	119	(file)	ported: enclave_constants.rs, the constants and functions
+device/fido/enclave/constants.cc	119	GetEnclaveIdentity	get_enclave_identity
+device/fido/enclave/constants.cc	119	ScopedEnclaveOverride::ScopedEnclaveOverride	ScopedEnclaveOverride::new
+device/fido/enclave/constants.cc	119	ScopedEnclaveOverride::~ScopedEnclaveOverride	ScopedEnclaveOverride::drop
+device/fido/enclave/constants.cc	119	GetRequestError	get_request_error
+device/fido/enclave/metrics.h	23	(file)	ported: enclave_metrics.rs, Event
+device/fido/enclave/metrics.cc	7	(file)	ported: enclave_metrics.rs
+device/fido/enclave/metrics.cc	7	RecordEvent	record_event
+device/fido/filter.h	46	(file)	ported: filter.rs, the declarations
+device/fido/filter.cc	285	(file)	ported: filter.rs
+device/fido/filter.cc	285	IsString	is_string
+device/fido/filter.cc	285	IsNonEmptyString	is_non_empty_string
+device/fido/filter.cc	285	IsListOf	is_list_of
+device/fido/filter.cc	285	GetStringOrListOfStrings	get_string_or_list_of_strings
+device/fido/filter.cc	285	ParseJSON	parse_json
+device/fido/filter.cc	285	OperationToString	operation_to_string
+device/fido/filter.cc	285	IDTypeToString	id_type_to_string
+device/fido/filter.cc	285	GetCurrentFilter	CURRENT_FILTER
+device/fido/filter.cc	285	MaybeParseFilter	maybe_parse_filter
+device/fido/filter.cc	285	MaybeInitialize	maybe_initialize
+device/fido/filter.cc	285	Evaluate	evaluate
+device/fido/filter.cc	285	ScopedFilterForTesting::ScopedFilterForTesting	ScopedFilterForTesting::new
+device/fido/filter.cc	285	ScopedFilterForTesting::ScopedFilterForTesting	ScopedFilterForTesting::new_permitting_invalid_json
+device/fido/filter.cc	285	ScopedFilterForTesting::~ScopedFilterForTesting	ScopedFilterForTesting::drop
+device/fido/filter.cc	285	ParseForTesting	parse_for_testing
+device/fido/public/cose_algorithm_bitfield.h	19	(file)	ported: cose_algorithm_bitfield.rs
+device/fido/public/cose_algorithm_bitfield.cc	38	(file)	ported: cose_algorithm_bitfield.rs
+device/fido/public/cose_algorithm_bitfield.cc	38	CoseAlgorithmToBit	cose_algorithm_to_bit
+device/fido/public/cose_algorithm_bitfield.cc	38	CoseAlgorithmsToBitfield	cose_algorithms_to_bitfield
+device/bluetooth/bluetooth_advertisement.h	118	(file)	ported: bluetooth_advertisement.rs
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::type	advertisement_type
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::service_uuids	service_uuids
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::manufacturer_data	manufacturer_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::solicit_uuids	solicit_uuids
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::service_data	service_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::scan_response_data	scan_response_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_service_uuids	set_service_uuids
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_manufacturer_data	set_manufacturer_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_solicit_uuids	set_solicit_uuids
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_service_data	set_service_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_scan_response_data	set_scan_response_data
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::set_include_tx_power	set_include_tx_power
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Data::pass_value	BluetoothAdvertisementData::pass_value
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Observer::~Observer	builtin Drop
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Observer::AdvertisementReleased	advertisement_released
+device/bluetooth/bluetooth_advertisement.h	118	BluetoothAdvertisement::Unregister	unregister
+device/bluetooth/bluetooth_advertisement.cc	23	(file)	ported: bluetooth_advertisement.rs
+device/bluetooth/bluetooth_advertisement.cc	23	BluetoothAdvertisement::Data::Data	BluetoothAdvertisementData::new
+device/bluetooth/bluetooth_advertisement.cc	23	BluetoothAdvertisement::Data::Data	builtin Default
+device/bluetooth/bluetooth_advertisement.cc	23	BluetoothAdvertisement::AddObserver	add_observer
+device/bluetooth/bluetooth_advertisement.cc	23	BluetoothAdvertisement::RemoveObserver	remove_observer
+device/bluetooth/bluetooth_local_gatt_characteristic.h	34	(file)	ported: bluetooth_local_gatt_characteristic.rs
+device/bluetooth/bluetooth_local_gatt_characteristic.h	34	BluetoothLocalGattCharacteristic::NotifyValueChanged	notify_value_changed
+device/bluetooth/bluetooth_local_gatt_characteristic.h	34	BluetoothLocalGattCharacteristic::GetService	get_service
+device/bluetooth/bluetooth_local_gatt_characteristic.h	34	BluetoothLocalGattCharacteristic::GetDescriptors	get_descriptors
+device/bluetooth/bluez/metrics_recorder.h	60	(file)	ported: bluez_metrics_recorder.rs, the enums
+device/bluetooth/bluez/metrics_recorder.cc	162	(file)	ported: bluez_metrics_recorder.rs
+device/bluetooth/bluez/metrics_recorder.cc	162	ExtractResultFromErrorString	extract_result_from_error_string
+device/bluetooth/bluez/metrics_recorder.cc	162	ExtractFailureReasonFromErrorString	extract_failure_reason_from_error_string
+device/bluetooth/bluez/metrics_recorder.cc	162	RecordConnectToServiceInsecurelyResult	record_connect_to_service_insecurely_result
+device/bluetooth/bluez/metrics_recorder.cc	162	RecordConnectToServiceFailureReason	record_connect_to_service_failure_reason
+device/bluetooth/bluez/metrics_recorder.cc	162	RecordBondedConnectToServiceFailureReason	record_bonded_connect_to_service_failure_reason
+device/bluetooth/dbus/bluetooth_gatt_attribute_helpers.h	12	(file)	ported: bluetooth_gatt_attribute_helpers.rs
+device/bluetooth/dbus/bluetooth_gatt_attribute_helpers.cc	27	(file)	ported: bluetooth_gatt_attribute_helpers.rs
+device/bluetooth/dbus/bluetooth_gatt_attribute_helpers.cc	27	ReadOptions	read_options

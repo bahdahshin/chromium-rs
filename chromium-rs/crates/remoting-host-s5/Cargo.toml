@@ -1,0 +1,25 @@
+[package]
+name = "remoting-host-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host/crash"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s6 = { path = "../remoting-host-s6" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }

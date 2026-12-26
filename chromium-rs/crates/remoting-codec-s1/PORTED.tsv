@@ -1,0 +1,77 @@
+# C++ file	lines	function	in Rust
+remoting/codec/scoped_vpx_codec.h	13	(file)	VpxCodec, ScopedVpxCodec, VPX_CODEC_OK
+remoting/codec/scoped_vpx_codec.cc	13	(file)	VpxCodecDeleter
+remoting/codec/scoped_vpx_codec.cc	13	VpxCodecDeleter::operator()	VpxCodecDeleter::delete
+remoting/codec/utils.h	58	(file)	PARALLEL_YUV_CONVERSION_PIXEL_THRESHOLD, ScopedParallelConversionCpuCapForTesting
+remoting/codec/utils.cc	336	(file)	PARALLEL_CPU_CAP_OVERRIDE, PIXELS_PER_WORKER, MAX_WORKERS, run_strips_in_order
+remoting/codec/utils.cc	336	GetRegionPixelCount	get_region_pixel_count
+remoting/codec/utils.cc	336	GetMaxParallelWorkers	get_max_parallel_workers
+remoting/codec/utils.cc	336	AppendRectStrips	append_rect_strips
+remoting/codec/utils.cc	336	SplitRectIntoStrips	split_rect_into_strips
+remoting/codec/utils.cc	336	SplitRegionIntoStrips	split_region_into_strips
+remoting/codec/utils.cc	336	RunStripsInParallel	run_strips_in_order
+remoting/codec/utils.cc	336	GetBoundingRect	get_bounding_rect
+remoting/codec/utils.cc	336	ConvertDesktopFrameRectToYuv	convert_desktop_frame_rect_to_yuv
+remoting/codec/utils.cc	336	GetRowAlignedRegion	get_row_aligned_region
+remoting/codec/utils.cc	336	ConvertDesktopFrameRegionToYuv	convert_desktop_frame_region_to_yuv
+remoting/codec/utils.cc	336	ConvertDesktopFrameToNv12	convert_desktop_frame_to_nv12
+remoting/codec/utils.cc	336	ConvertYuvToDesktopFrame	convert_yuv_to_desktop_frame
+remoting/codec/utils.cc	336	ScopedParallelConversionCpuCapForTesting:: ScopedParallelConversionCpuCapForTesting	ScopedParallelConversionCpuCapForTesting::new
+remoting/codec/utils.cc	336	ScopedParallelConversionCpuCapForTesting:: ~ScopedParallelConversionCpuCapForTesting	ScopedParallelConversionCpuCapForTesting::drop
+remoting/codec/video_encoder_active_map.h	35	(file)	VideoEncoderActiveMap
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::data	data
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::as_span	as_span
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::width	width
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::height	height
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::active_blocks	active_blocks
+remoting/codec/video_encoder_active_map.h	35	VideoEncoderActiveMap::total_blocks	total_blocks
+remoting/codec/video_encoder_active_map.cc	56	(file)	MACRO_BLOCK_SIZE
+remoting/codec/video_encoder_active_map.cc	56	VideoEncoderActiveMap::Initialize	VideoEncoderActiveMap::initialize
+remoting/codec/video_encoder_active_map.cc	56	VideoEncoderActiveMap::Clear	VideoEncoderActiveMap::clear
+remoting/codec/video_encoder_active_map.cc	56	VideoEncoderActiveMap::SetFull	VideoEncoderActiveMap::set_full
+remoting/codec/video_encoder_active_map.cc	56	VideoEncoderActiveMap::Update	VideoEncoderActiveMap::update
+remoting/codec/webrtc_video_encoder.h	89	(file)	INVALID_SCREEN_ID, MIN_DIMENSION, MIN_QUANTIZER, MAX_QUANTIZER, FrameParams, FrameStats, EncodedFrame, EncodeResult, EncodeCallback, VideoCodecType
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::~WebrtcVideoEncoder	builtin Drop
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::SetLosslessEncode	WebrtcVideoEncoder::set_lossless_encode
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::SetLosslessColor	WebrtcVideoEncoder::set_lossless_color
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::SetUseActiveMap	WebrtcVideoEncoder::set_use_active_map
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::SetEncoderSpeed	WebrtcVideoEncoder::set_encoder_speed
+remoting/codec/webrtc_video_encoder.h	89	WebrtcVideoEncoder::Encode	WebrtcVideoEncoder::encode
+remoting/codec/webrtc_video_encoder.cc	56	(file)	next_perfetto_frame_trace_id
+remoting/codec/webrtc_video_encoder.cc	56	GetEncoderThreadCountImpl	get_encoder_thread_count_impl
+remoting/codec/webrtc_video_encoder.cc	56	WebrtcVideoEncoder::FrameStats::FrameStats	FrameStats::new
+remoting/codec/webrtc_video_encoder.cc	56	WebrtcVideoEncoder::FrameStats::Clone	FrameStats::clone_boxed
+remoting/codec/webrtc_video_encoder.cc	56	WebrtcVideoEncoder::FrameStats::ResetTimestamps	FrameStats::reset_timestamps
+remoting/codec/webrtc_video_encoder.cc	56	WebrtcVideoEncoder::GetEncoderThreadCount	get_encoder_thread_count
+remoting/codec/webrtc_video_encoder.cc	56	WebrtcVideoEncoder::GetEncoderThreadCountForTesting	get_encoder_thread_count_for_testing
+remoting/codec/webrtc_video_encoder_av1.h	60	(file)	MIN_ENCODER_SPEED, MAX_ENCODER_SPEED, DEFAULT_ENCODER_SPEED
+remoting/codec/webrtc_video_encoder_av1.h	60	WebrtcVideoEncoderAV1::last_init_target_bitrate_kbps_for_testing	WebrtcVideoEncoderAv1::last_init_target_bitrate_kbps_for_testing
+remoting/codec/webrtc_video_encoder_av1.h	60	WebrtcVideoEncoderAV1::codec_active_map_enabled_for_testing	WebrtcVideoEncoderAv1::codec_active_map_enabled_for_testing
+remoting/codec/webrtc_video_encoder_av1.cc	409	(file)	ScopedAomCodec, TAIL_CONTROLS, DEFAULT_MINIMUM_BITRATE_KBPS
+remoting/codec/webrtc_video_encoder_av1.cc	409	DestroyAomCodecContext	ScopedAomCodec::destroy
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::WebrtcVideoEncoderAV1	WebrtcVideoEncoderAv1::new
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::SetLosslessColor	WebrtcVideoEncoderAv1::set_lossless_color
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::SetEncoderSpeed	WebrtcVideoEncoderAv1::set_encoder_speed
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::SetUseActiveMap	WebrtcVideoEncoderAv1::set_use_active_map
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::InitializeCodec	WebrtcVideoEncoderAv1::initialize_codec
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::PrepareImage	WebrtcVideoEncoderAv1::prepare_image
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::ConfigureCodecParams	WebrtcVideoEncoderAv1::configure_codec_params
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::UpdateConfig	WebrtcVideoEncoderAv1::update_config
+remoting/codec/webrtc_video_encoder_av1.cc	409	WebrtcVideoEncoderAV1::Encode	WebrtcVideoEncoderAv1::encode
+remoting/codec/webrtc_video_encoder_vpx.h	56	(file)	VP9_MIN_ENCODER_SPEED, VP9_DEFAULT_ENCODER_SPEED, VP9_MAX_ENCODER_SPEED, VP8_DEFAULT_ENCODER_SPEED, WebrtcVideoEncoderVpx
+remoting/codec/webrtc_video_encoder_vpx.cc	397	(file)	VP9_I420_PROFILE_NUMBER, VP9_I444_PROFILE_NUMBER, VP9_AQ_MODE_CYCLIC_REFRESH, size_of
+remoting/codec/webrtc_video_encoder_vpx.cc	397	SetCommonCodecParameters	set_common_codec_parameters
+remoting/codec/webrtc_video_encoder_vpx.cc	397	SetVp8CodecParameters	set_vp8_codec_parameters
+remoting/codec/webrtc_video_encoder_vpx.cc	397	SetVp9CodecParameters	set_vp9_codec_parameters
+remoting/codec/webrtc_video_encoder_vpx.cc	397	SetVp8CodecOptions	set_vp8_codec_options
+remoting/codec/webrtc_video_encoder_vpx.cc	397	SetVp9CodecOptions	set_vp9_codec_options
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::CreateForVP8	create_for_vp8
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::CreateForVP9	create_for_vp9
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::SetLosslessColor	WebrtcVideoEncoderVpx::set_lossless_color
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::SetEncoderSpeed	WebrtcVideoEncoderVpx::set_encoder_speed
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::Encode	WebrtcVideoEncoderVpx::encode
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::WebrtcVideoEncoderVpx	WebrtcVideoEncoderVpx::new
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::Configure	WebrtcVideoEncoderVpx::configure
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::UpdateConfig	WebrtcVideoEncoderVpx::update_config
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::PrepareImage	WebrtcVideoEncoderVpx::prepare_image
+remoting/codec/webrtc_video_encoder_vpx.cc	397	WebrtcVideoEncoderVpx::SetCodecActiveMap	WebrtcVideoEncoderVpx::set_codec_active_map

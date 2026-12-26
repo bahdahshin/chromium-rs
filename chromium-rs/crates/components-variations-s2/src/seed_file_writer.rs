@@ -96,6 +96,7 @@ pub trait SeedDataSerializer {
 
 struct Inner {
     path: PathBuf,
+    queue: TaskQueue,
     commit_interval: TimeDelta,
     timer: RefCell<Rc<dyn OneShotTimer>>,
     serializer: RefCell<Option<Weak<dyn SeedDataSerializer>>>,
@@ -112,9 +113,10 @@ impl SeedFileWriter {
     /// `ImportantFileWriter(path, task_runner, commit_interval)`. The default
     /// timer posts to `queue`.
     pub fn new(path: PathBuf, queue: TaskQueue, commit_interval: TimeDelta) -> Self {
-        let timer: Rc<dyn OneShotTimer> = Rc::new(QueueTimer::new(queue));
+        let timer: Rc<dyn OneShotTimer> = Rc::new(QueueTimer::new(queue.clone()));
         Self(Rc::new(Inner {
             path,
+            queue,
             commit_interval,
             timer: RefCell::new(timer),
             serializer: RefCell::new(None),
@@ -182,7 +184,19 @@ impl SeedFileWriter {
             return;
         };
         let producer = serializer.get_serialized_data_producer_for_background_sequence(self);
-        self.write_now_with_producer(producer);
+        // As in C++, the pending write is cleared and the before-write callback
+        // runs here, but the write itself runs on the file queue, and the
+        // after-write callback runs with its result.
+        let before = self.0.before_next_write.borrow_mut().take();
+        let after = self.0.after_next_write.borrow_mut().take();
+        self.clear_pending_write();
+        if let Some(before) = before {
+            before();
+        }
+        let writer = self.clone();
+        self.0
+            .queue
+            .post(move || writer.write_produced_data(producer, after));
     }
 
     /// `RegisterOnNextWriteCallbacks()`: `before` runs before the next write,
@@ -213,6 +227,12 @@ impl SeedFileWriter {
         if let Some(before) = before {
             before();
         }
+        self.write_produced_data(producer, after);
+    }
+
+    /// Runs `producer` and writes its data, then runs `after` with whether the
+    /// write succeeded. Does nothing if the producer returns no data.
+    fn write_produced_data(&self, producer: DataProducer, after: Option<AfterWrite>) {
         let Some(data) = producer() else {
             return;
         };

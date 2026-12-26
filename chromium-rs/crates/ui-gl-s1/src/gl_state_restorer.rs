@@ -10,6 +10,13 @@
 /// The methods take `&self`, because contexts share one restorer through `Rc`.
 /// Implementations that change state use interior mutability.
 pub trait GlStateRestorer {
+    /// The restorer as its own type, for a downcast. An implementation whose
+    /// `restore_state` casts the previous restorer, as the C++ does, returns
+    /// itself. The default is `None`.
+    fn as_any(&self) -> Option<&dyn std::any::Any> {
+        None
+    }
+
     fn is_initialized(&self) -> bool;
     fn restore_state(&self, prev_state: Option<&dyn GlStateRestorer>);
     fn restore_all_texture_unit_and_sampler_bindings(&self);

@@ -9,8 +9,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the verification in the caching
-//! certificate verifier and eight of its C++ tests are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -29,17 +29,10 @@
 //! - `net/ssl/openssl_ssl_util.h` and `net/ssl/openssl_ssl_util.cc` as
 //!   [`openssl_ssl_util`]
 //! - `net/cert/caching_cert_verifier.h` and `net/cert/caching_cert_verifier.cc`
-//!   as [`caching_cert_verifier`], in part (see below)
+//!   as [`caching_cert_verifier`], except for the eight unit tests named below
 //!
 //! ## Not ported
 //!
-//! - `CachingCertVerifier::Verify` and `CachingCertVerifier::OnRequestFinished`.
-//!   When the inner verifier completes later, the result must go into the
-//!   caller's storage and into the cache. The `CertVerifier::verify` trait in
-//!   `net_cert_s1` does not give the result back on completion. So the
-//!   asynchronous path, and the `CertVerifier` trait implementation that needs
-//!   it, are missing. The synchronous parts are ported, see
-//!   [`caching_cert_verifier`].
 //! - The BoringSSL calls: `SSL_get_cipher_by_value` and the `SSL_CIPHER`
 //!   accessors, the error queue, the `SSL` connection state and the
 //!   `SSL_CREDENTIAL` calls. They are traits, and the caller supplies them:
@@ -62,12 +55,24 @@
 //! ## Tests not ported
 //!
 //! - `caching_cert_verifier_unittest.cc`: `ObserverIsForwarded` is ported in
-//!   [`caching_cert_verifier`]. The other eight tests are not: six TEST_F tests,
-//!   and the TEST_P tests `CacheClearedSyncVerification` and
-//!   `CacheClearedAsyncVerification`. Each one calls
-//!   `CachingCertVerifier::Verify`, which is missing (see above), to fill or
-//!   read the cache. `CacheClearedAsyncVerification` also needs the missing
-//!   `OnRequestFinished` path.
+//!   [`caching_cert_verifier`]. The other eight tests are not: `CacheHit`,
+//!   `CacheHitCTResultsCached`, `DifferentCACerts`, `CacheCertVerificationDisabled`,
+//!   `CacheEntryTtlRespected`, `CacheEntryMaxTtlEnforced`, and the TEST_P tests
+//!   `CacheClearedSyncVerification` and `CacheClearedAsyncVerification`. Their
+//!   inputs are the certificate files `ok_cert.pem`, `salesforce_com_test.pem`,
+//!   `verisign_intermediate_ca_2011.pem` and `verisign_intermediate_ca_2016.pem`,
+//!   which are not in the source tree. The C++ tests read them with
+//!   `ImportCertFromFile`, so the same inputs cannot be made here.
+//!   `CacheHitCTResultsCached` also needs the SCT of `ct::GetX509CertSCT`, which
+//!   depends on the same certificate.
+//!   The tests of [`caching_cert_verifier`] use a fake certificate and a fake
+//!   inner verifier. They are not ports of the C++ tests, and they do not use
+//!   the same inputs. They check a synchronous cache hit, the time to live from
+//!   the feature parameter with its 30-minute limit, a different certificate
+//!   that is not a hit, the disabled feature, and a configuration change during
+//!   an asynchronous verification. They do not check the CT results. The cache
+//!   clearing of the two `TEST_P` tests is checked only by the configuration
+//!   change during an asynchronous verification.
 //! - The `ssl_cipher_suite_names_unittest.cc` tests are ported in
 //!   [`ssl_cipher_suite_names`]. Their cipher table is a test table with the
 //!   properties of the suites that the tests name, since BoringSSL's table is
@@ -94,6 +99,18 @@
 //! - `CachingCertVerifier` registers two separate observer objects, one with
 //!   the inner verifier and one with the certificate database. Both forward to
 //!   the same state. The C++ class is itself the observer.
+//! - `CachingCertVerifier` implements `CertVerifier` with the result type
+//!   [`caching_cert_verifier::SharedVerifyResult`], a shared handle to a
+//!   `CertVerifyResult`. The inner verifier must use the same type. The
+//!   asynchronous completion writes into the caller's handle, since a `&mut`
+//!   borrow cannot be kept after `verify` returns. `new` takes such an inner
+//!   verifier.
+//! - The times come from a [`chromium_base::time::Clock`]. [`caching_cert_verifier::CachingCertVerifier::new`]
+//!   uses the system clocks, and `with_clock` takes another one. The C++ reads
+//!   the global clocks.
+//! - The UMA histograms are recorded with [`chromium_base::metrics::Histograms`],
+//!   as an integer of milliseconds, or 0 or 1 for the cache hits. The C++
+//!   `UMA_HISTOGRAM_CUSTOM_TIMES` bucket layout is not reproduced.
 //! - The `config_id` counter wraps around at `u32::MAX`, as the C++ `uint32_t`.
 //! - `ConfigureSSLCredential` gets the buffers of the OCSP response and of the
 //!   SCT list as bytes, and the trait does the `CRYPTO_BUFFER` allocation.
@@ -102,6 +119,16 @@
 //! - The `SSL_R_*` reasons are named by the caller's
 //!   `SslErrorCodes::classify_ssl_reason`, since BoringSSL's constants are not in
 //!   the tree.
+//! - `EncodeChromeRootStoreMtcCaCertificate` takes no `CRYPTO_BUFFER_POOL`, and
+//!   it returns the DER bytes of the certificate, not a `CRYPTO_BUFFER`. The
+//!   caller's [`chrome_root_store_mtc_ca_certificate::MtcCaCertificateEncoder`]
+//!   does the encoding.
+//! - The BoringSSL values in this crate (`SSL_ERROR_*`, `TLS1_VERSION` to
+//!   `TLS1_3_VERSION`, `ERR_LIB_OFFSET`, `ERR_LIB_MASK`, `ERR_REASON_MASK`, the
+//!   `SSL_SIGN_*` codepoints and the library number of `ERR_LIB_SSL`) were not
+//!   compared with BoringSSL's headers, because those headers are not in the
+//!   source tree. The `SSL_CONNECTION_VERSION_*` values were compared with
+//!   `net/ssl/ssl_connection_status_flags.h`.
 
 pub mod caching_cert_verifier;
 pub mod cert_type;

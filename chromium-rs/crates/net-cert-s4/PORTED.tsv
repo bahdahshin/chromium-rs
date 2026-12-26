@@ -5,7 +5,7 @@ net/cert/caching_cert_verifier.h	94	CachingCertVerifier::requests	CachingCertVer
 net/cert/caching_cert_verifier.cc	167	(file)	MAX_CACHE_ENTRIES
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CachingCertVerifier	CachingCertVerifier::new
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::~CachingCertVerifier	CachingCertVerifier::drop
-net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::Verify	missing needs OnRequestFinished: the result of CertVerifier::verify is not given back on completion
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::Verify	CachingCertVerifier::verify (CertVerifier impl)
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::Verify2QwacBinding	CachingCertVerifier::verify_2qwac_binding
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::SetConfig	CachingCertVerifier::set_config
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::AddObserver	CachingCertVerifier::add_observer
@@ -13,7 +13,7 @@ net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::RemoveObserver	Cachin
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheValidityPeriod::CacheValidityPeriod	CacheValidityPeriod::new
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheValidityPeriod::CacheValidityPeriod	CacheValidityPeriod::new
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::CacheExpirationFunctor::operator()	CacheExpirationFunctor::less
-net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnRequestFinished	missing needs the result after an asynchronous completion, which CertVerifier::verify does not give back
+net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnRequestFinished	PendingRequest::on_request_finished
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::AddResultToCache	CachingCertVerifier::add_result_to_cache
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnCertVerifierChanged	CachingCertVerifier::on_cert_verifier_changed
 net/cert/caching_cert_verifier.cc	167	CachingCertVerifier::OnTrustStoreChanged	CachingCertVerifier::on_trust_store_changed

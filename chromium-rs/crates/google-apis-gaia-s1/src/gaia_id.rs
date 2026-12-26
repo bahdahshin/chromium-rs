@@ -28,6 +28,11 @@ impl GaiaId {
     pub fn as_str(&self) -> &str {
         &self.id
     }
+
+    /// The bytes that the text has allocated, for estimates of memory use.
+    pub fn text_capacity(&self) -> usize {
+        self.id.capacity()
+    }
 }
 
 impl fmt::Display for GaiaId {

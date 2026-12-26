@@ -784,7 +784,9 @@ impl<C: GraphiteContext> GraphiteSharedContext<C> {
             .set(self.peak_pending_commands.get().max(num_pending_commands));
 
         let should_record_metric = (self.should_record_subsampled.as_ref())();
-        let start_time = self.clock.now_ticks();
+        // The start time is read only when it is recorded, as in C++, so that a
+        // clock that counts its reads is not affected.
+        let start_time = should_record_metric.then(|| self.clock.now_ticks());
         if should_record_metric {
             // Recorded before the submit, so that the data is kept even if a long
             // submit gets the process killed.
@@ -828,7 +830,7 @@ impl<C: GraphiteContext> GraphiteSharedContext<C> {
             }
         }
 
-        if should_record_metric {
+        if let Some(start_time) = start_time {
             let submit_duration = self.clock.now_ticks() - start_time;
             let micros = submit_duration.in_micros();
             self.histograms.record(SUBMIT_DURATION_HISTOGRAM, micros);
@@ -1232,6 +1234,7 @@ pub(crate) mod test_support {
         flush_backend_calls: Cell<usize>,
         marked_lost: RefCell<Vec<ContextLostReason>>,
         context_lost_script: RefCell<VecDeque<bool>>,
+        context_lost_calls: Cell<usize>,
         report_progress_calls: Cell<usize>,
         cleanup_script: RefCell<VecDeque<Box<dyn FnOnce()>>>,
         cleanup_calls: Cell<usize>,
@@ -1248,6 +1251,8 @@ pub(crate) mod test_support {
         }
 
         fn is_context_lost(&self) -> bool {
+            self.context_lost_calls
+                .set(self.context_lost_calls.get() + 1);
             self.context_lost_script
                 .borrow_mut()
                 .pop_front()
@@ -1361,6 +1366,26 @@ pub(crate) mod test_support {
         }
     }
 
+    /// `ConcurrentAccess`: the C++ runs the same calls on a second thread and on
+    /// the main thread at once, and only with a thread-safe context. The context
+    /// is not `Send`, so the calls of both threads run here one after the other.
+    #[test]
+    fn concurrent_access_runs_on_one_thread() {
+        let fixture = Fixture::new(true);
+        let run = || {
+            let mut recorder = fixture.make_recorder();
+            for _ in 0..2 {
+                for _ in 0..10 {
+                    fixture.insert_empty_recording(&mut recorder);
+                }
+                fixture.context.submit(SubmitInfo::default());
+            }
+            assert!(!fixture.context.is_device_lost());
+        };
+        run();
+        run();
+    }
+
     #[test]
     fn async_shader_compiles_failed() {
         for is_thread_safe in [false, true] {
@@ -1379,6 +1404,7 @@ pub(crate) mod test_support {
                 recording: &recording,
                 finished_proc: None,
             }));
+            assert_eq!(fixture.delegate.context_lost_calls.get(), 1);
             assert_eq!(fixture.shm_count.increments.get(), 1);
             assert_eq!(fixture.shm_count.decrements.get(), 1);
             assert!(fixture.delegate.marked_lost.borrow().is_empty());
@@ -1402,6 +1428,7 @@ pub(crate) mod test_support {
                 recording: &recording,
                 finished_proc: None,
             }));
+            assert_eq!(fixture.delegate.context_lost_calls.get(), 1);
             // With the context lost, the shader cache is not touched.
             assert_eq!(fixture.shm_count.increments.get(), 0);
             assert_eq!(fixture.shm_count.decrements.get(), 0);
@@ -1420,6 +1447,7 @@ pub(crate) mod test_support {
                 recording: &recording,
                 finished_proc: None,
             }));
+            assert_eq!(fixture.delegate.context_lost_calls.get(), 1);
         }
     }
 
@@ -1620,13 +1648,13 @@ pub(crate) mod test_support {
                 rescale_gamma: RescaleGamma::Src,
                 rescale_mode: RescaleMode::Nearest,
             };
-            fixture.context.run_locked_and_submit_sync(|| {
+            assert!(fixture.context.run_locked_and_submit_sync(|| {
                 fixture.context.async_rescale_and_read_pixels(
                     ReadSource::Surface(&surface),
                     request,
                     Some(callback),
                 );
-            });
+            }));
             assert_eq!(ran.get(), 1);
 
             // When the context is lost, the callback is not invoked.
@@ -1651,13 +1679,13 @@ pub(crate) mod test_support {
                 rescale_gamma: RescaleGamma::Src,
                 rescale_mode: RescaleMode::Nearest,
             };
-            fixture.context.run_locked_and_submit_sync(|| {
+            assert!(fixture.context.run_locked_and_submit_sync(|| {
                 fixture.context.async_rescale_and_read_pixels(
                     ReadSource::Surface(&surface),
                     request,
                     Some(callback),
                 );
-            });
+            }));
             assert_eq!(ran.get(), 1);
         }
     }
@@ -1683,6 +1711,7 @@ pub(crate) mod test_support {
             .push_back(Box::new(move || flag.set(true)));
         fixture.context.submit(SubmitInfo::sync(SyncToCpu::Yes));
         assert!(cleanup_ran.get());
+        assert_eq!(fixture.delegate.cleanup_calls.get(), 1);
     }
 
     #[test]
@@ -1722,6 +1751,7 @@ pub(crate) mod test_support {
             })),
         });
         assert_eq!(order.borrow().as_slice(), ["finished", "cleanup"]);
+        assert_eq!(fixture.delegate.cleanup_calls.get(), 1);
     }
 
     #[test]
