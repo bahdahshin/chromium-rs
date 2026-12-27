@@ -21,16 +21,18 @@
 //! - `net/dns/dns_config.{h,cc}`: [`dns_config`].
 //! - `net/disk_cache/sql/eviction_candidate_aggregator.{h,cc}`:
 //!   [`disk_cache::sql::eviction_candidate_aggregator`].
-//! - `net/filter/filter_source_stream.{h,cc}`: only `ParseEncodingType` and
-//!   `GetContentEncodingTypes`, in [`filter::filter_source_stream`].
+//! - `net/filter/filter_source_stream.{h,cc}`: [`filter::filter_source_stream`],
+//!   with `FilterSourceStream`, its subclass trait `FilterSourceStreamImpl`,
+//!   `ParseEncodingType`, `GetContentEncodingTypes` and
+//!   `CreateDecodingSourceStream`.
 //!
 //! ## Not ported
 //!
-//! - `FilterSourceStream` and `CreateDecodingSourceStream`. The class writes
-//!   decoded bytes into the buffer that a caller passes to `Read`. Here that
-//!   buffer is shared, and `net_base_s4::io_buffer::IOBuffer::fill` stores data
-//!   only once, so a stream cannot write into it in pieces. The brotli, gzip and
-//!   zstd source streams are not ported either.
+//! - The brotli, gzip and zstd source streams, `brotli_source_stream.cc`,
+//!   `gzip_source_stream.cc` and `zstd_source_stream.cc`. They are in no slice.
+//!   `CreateDecodingSourceStream` takes them as the trait
+//!   [`filter::filter_source_stream::DecodingSourceStreamFactory`], which the
+//!   caller supplies.
 //! - `DohProviderEntry::GetList()` and `DohProviderEntry::ConstructForTesting`.
 //!   The list is in `doh_provider_entry.cc`, which is in no slice. Functions
 //!   that need the list take it as a slice.
@@ -53,9 +55,6 @@
 //!   in the host) that the test stand-in for the URI template library does not
 //!   expand, so their results depend on the library. The other eight tests are
 //!   ported.
-//! - `net/filter/filter_source_stream_unittest.cc`, 11 of 12 tests. They run
-//!   `FilterSourceStream` subclasses, which are not ported. The
-//!   `GetContentEncodingTypes` test is ported.
 //!
 //! ## Differences from the C++
 //!
@@ -88,6 +87,26 @@
 //!   saturation, so the total stops at `i64::MAX` instead of overflowing.
 //! - `DnsConfig::operator==` is `PartialEq`, which compares the hosts as
 //!   `Equals` does.
+//! - The C++ subclasses of `FilterSourceStream` are values of the trait
+//!   `FilterSourceStreamImpl`. Its `need_more_data` takes `upstream_end_reached`
+//!   as an argument, since the trait cannot read the state of the stream.
+//! - Buffers are shared (`Rc<dyn IOBuffer>`), and data is written into them
+//!   with `IOBuffer::fill`, which stores data once. Each upstream read gets a new
+//!   input buffer, and each filter writes its output once per `read`. The
+//!   callbacks of pending reads hold a `Weak` reference to the stream state.
+//! - The states `STATE_FILTER_DATA_COMPLETE` and `STATE_DONE` of the C++ state
+//!   machine are never entered, so they are not ported.
+//! - A filter that returns a count above `i32::MAX`, or a read that is started
+//!   with a negative size, panics. The C++ `CHECK`s these.
+//! - `CreateDecodingSourceStream` returns `None` for a `None` or `Unknown` type.
+//!   The C++ calls `NOTREACHED`.
+//! - If a read fails before any input arrives, a later read returns
+//!   `ERR_UNEXPECTED`. The C++ DCHECKs that case.
+//! - The tests use a fake for `MockSourceStream` and a fake for
+//!   `TestCompletionCallback`, written in the test module. Each `Read` in a test
+//!   gets its own output buffer, since a shared buffer can be filled once.
+//!   Otherwise the tests are the C++ tests with the same inputs and expected
+//!   values, in `Sync` and `Async` modes.
 
 pub mod disk_cache;
 pub mod dns_config;

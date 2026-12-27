@@ -16,7 +16,6 @@
 //! `IdentityMutator` that owns them is in `identity_mutator.cc`, which is in no
 //! slice, so the embedder provides them.
 
-use std::cell::Cell;
 use std::rc::{Rc, Weak};
 
 use chromium_base::feature::FeatureList;
@@ -194,6 +193,13 @@ pub trait TokenServiceForIdentityManager: ProfileOAuth2TokenService {
         auth_code: &str,
         callback: Box<dyn FnOnce(Option<BindingKeyRegistrationTokenResult>)>,
     ) -> bool;
+
+    /// `ProfileOAuth2TokenService::RemoveAccessTokenDiagnosticsObserver`, called
+    /// with the identity manager as the observer. The C++ constructor adds the
+    /// identity manager as that observer. This port does not add it: the
+    /// embedder that registered the observer removes it here, when the identity
+    /// manager is shut down.
+    fn remove_access_token_diagnostics_observer(&self);
 }
 
 /// The calls that the identity manager makes on `AccountTrackerService`.
@@ -335,6 +341,19 @@ pub trait IdentityManagerServices {
     fn device_accounts_synchronizer(&self) -> &Self::DeviceAccountsSynchronizer;
 }
 
+/// The ChromeOS-only part of `InitParameters`: the account manager facade, which
+/// `GetAccountManagerFacade` returns. The class `account_manager::AccountManagerFacade`
+/// is in `components/account_manager_core/account_manager_facade.h`, which no
+/// crate has. This port hands out the value that the embedder supplies, and
+/// makes no call on it.
+pub trait ChromeOsServices {
+    /// `account_manager::AccountManagerFacade`.
+    type AccountManagerFacade;
+
+    /// `InitParameters::account_manager_facade`, or null when none was given.
+    fn account_manager_facade(&self) -> Option<&Self::AccountManagerFacade>;
+}
+
 /// The `RegisterPrefs` functions of the internal services that the identity
 /// manager registers. Those services are in `components/signin/internal`, which
 /// is in no slice, so the embedder supplies these functions. The function
@@ -384,7 +403,6 @@ pub struct IdentityManager<S: IdentityManagerServices> {
     clock: Rc<dyn Clock>,
     observer_list: ObserverList<dyn Observer<S::Capabilities>>,
     diagnostics_observation_list: ObserverList<dyn DiagnosticsObserver>,
-    shut_down: Cell<bool>,
 }
 
 impl<S: IdentityManagerServices> IdentityManager<S> {
@@ -398,7 +416,6 @@ impl<S: IdentityManagerServices> IdentityManager<S> {
             clock,
             observer_list: ObserverList::default(),
             diagnostics_observation_list: ObserverList::default(),
-            shut_down: Cell::new(false),
         }
     }
 
@@ -410,22 +427,38 @@ impl<S: IdentityManagerServices> IdentityManager<S> {
         Rc::downgrade(this)
     }
 
-    /// `IdentityManager::Shutdown`. Notifies the observers. The services are
-    /// not released here: they belong to the caller.
-    pub fn shutdown(&self) {
+    /// `IdentityManager::Shutdown`. Notifies the observers, removes the
+    /// identity manager from the token service's diagnostics observers, and
+    /// releases the services.
+    ///
+    /// The C++ method keeps the object alive and resets its services in this
+    /// order: diagnostics provider, identity mutator, account fetcher, cookie
+    /// manager, primary account manager, token service, account tracker. Here
+    /// the services are one value, which is dropped as a whole, in the field
+    /// order of `S`. The method takes `self`, so no accessor can be called
+    /// after the services are released, which the C++ leaves undefined.
+    pub fn shutdown(self) {
         self.observer_list
             .notify(|observer| observer.on_identity_manager_shutdown());
-        self.shut_down.set(true);
-    }
-
-    /// Whether [`IdentityManager::shutdown`] has run.
-    pub fn is_shut_down(&self) -> bool {
-        self.shut_down.get()
+        self.services
+            .token_service()
+            .remove_access_token_diagnostics_observer();
     }
 
     /// The services that this identity manager uses.
     pub fn services(&self) -> &S {
         &self.services
+    }
+
+    /// `IdentityManager::GetAccountManagerFacade`, which is ChromeOS only. The
+    /// C++ returns the raw pointer of `InitParameters`, which may be null.
+    pub fn get_account_manager_facade(
+        &self,
+    ) -> Option<&<S as ChromeOsServices>::AccountManagerFacade>
+    where
+        S: ChromeOsServices,
+    {
+        self.services.account_manager_facade()
     }
 
     /// `IdentityManager::AddObserver`.

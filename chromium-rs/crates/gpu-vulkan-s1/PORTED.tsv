@@ -102,6 +102,12 @@ gpu/vulkan/vulkan_util.cc	324	QueryVkExternalMemoryProperties	query_vk_external_
 gpu/vulkan/vulkan_util.cc	324	QueryVkDrmFormatModifierPropertiesEXT	query_vk_drm_format_modifier_properties_ext
 gpu/vulkan/vulkan_util.cc	324	EmitVkCreateGraphicsPipelinesUMA	missing records a UMA histogram, which is not ported
 gpu/vulkan/vulkan_util.cc	324	EmitVkQueueSubmitUMA	missing records a UMA histogram, which is not ported
+gpu/vulkan/vulkan_util_posix.cc	84	(file)	vulkan_util
+gpu/vulkan/vulkan_util_posix.cc	84	ImportVkSemaphoreHandle	import_vk_semaphore_handle
+gpu/vulkan/vulkan_util_posix.cc	84	GetVkSemaphoreHandle	get_vk_semaphore_handle
+gpu/vulkan/vulkan_util_posix.cc	84	IsVkOpaqueExternalSemaphoreSupported	is_vk_opaque_external_semaphore_supported
+gpu/vulkan/vulkan_util_posix.cc	84	CreateVkOpaqueExternalSemaphore	create_vk_opaque_external_semaphore
+gpu/vulkan/vulkan_util_posix.cc	84	ExportVkOpaqueExternalSemaphore	export_vk_opaque_external_semaphore
 gpu/vulkan/vulkan_memory.h	56	(file)	VulkanMemory
 gpu/vulkan/vulkan_memory.h	56	VulkanMemory::device_queue	missing a memory holds no reference to its device queue; destroy takes the device queue as a parameter
 gpu/vulkan/vulkan_memory.h	56	VulkanMemory::size	size
@@ -154,25 +160,25 @@ gpu/vulkan/vulkan_image.cc	349	VulkanImage::InitializeWithExternalMemory	initial
 gpu/vulkan/vulkan_implementation.h	100	(file)	VulkanImplementation
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::InitializeVulkanInstance	initialize_vulkan_instance
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetVulkanInstance	get_vulkan_instance
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateViewSurface	missing needs VulkanSurface, which is not in this slice
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateViewSurface	create_view_surface
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetPhysicalDevicePresentationSupport	get_physical_device_presentation_support
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetRequiredDeviceExtensions	get_required_device_extensions
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetOptionalDeviceExtensions	get_optional_device_extensions
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateVkFenceForGpuFence	create_vk_fence_for_gpu_fence
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::ExportVkFenceToGpuFence	export_vk_fence_to_gpu_fence
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetExternalSemaphoreHandleType	get_external_semaphore_handle_type
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CanImportGpuMemoryBuffer	missing needs gfx::GpuMemoryBufferType from ui/gfx/geometry, which this crate does not depend on
-gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateImageFromGpuMemoryHandle	missing needs gfx::GpuMemoryBufferHandle, which this crate does not depend on
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CanImportGpuMemoryBuffer	can_import_gpu_memory_buffer
+gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::CreateImageFromGpuMemoryHandle	create_image_from_gpu_memory_handle
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::GetSamplerYcbcrConversionInfo	other-system Android
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::RegisterSysmemBufferCollection	other-system Fuchsia
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::use_swiftshader	use_swiftshader
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::allow_protected_memory	allow_protected_memory
 gpu/vulkan/vulkan_implementation.h	100	VulkanImplementation::force_native	force_native
-gpu/vulkan/vulkan_implementation.cc	66	(file)	missing CreateVulkanDeviceQueue needs the ANGLE branch, and ImportSemaphoreHandle and GetSemaphoreHandle need the POSIX utility file, which are not in this slice
+gpu/vulkan/vulkan_implementation.cc	66	(file)	VulkanImplementation
 gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::VulkanImplementation	new
 gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::~VulkanImplementation	builtin Drop
-gpu/vulkan/vulkan_implementation.cc	66	CreateVulkanDeviceQueue	missing its ANGLE branch needs InitializeFromANGLE, which needs the ANGLE query functions of ui/gl
+gpu/vulkan/vulkan_implementation.cc	66	CreateVulkanDeviceQueue	create_vulkan_device_queue
 gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::CreateExternalSemaphore	create_external_semaphore
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::ImportSemaphoreHandle	missing needs ImportVkSemaphoreHandle from the POSIX utility file, which is not in this slice
-gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::GetSemaphoreHandle	missing needs GetVkSemaphoreHandle from the POSIX utility file, which is not in this slice
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::ImportSemaphoreHandle	import_semaphore_handle
+gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::GetSemaphoreHandle	get_semaphore_handle
 gpu/vulkan/vulkan_implementation.cc	66	VulkanImplementation::IsExternalSemaphoreSupported	is_external_semaphore_supported

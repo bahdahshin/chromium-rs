@@ -6,14 +6,10 @@ gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::unproces
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::current_order_num	SyncPointOrderData::current_order_num
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::IsProcessingOrderNumber	SyncPointOrderData::is_processing_order_number
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::OrderFence::operator>	OrderFence::cmp
-gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::GUARDED_BY	SyncPointOrderData::state
-gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::GUARDED_BY	SyncPointOrderData::state
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::namespace_id	SyncPointClientState::namespace_id
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::command_buffer_id	SyncPointClientState::command_buffer_id
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::sequence_id	SyncPointClientState::sequence_id
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::ReleaseCallback::operator>	ReleaseCallback::cmp
-gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::GUARDED_BY	SyncPointClientState::fence_sync
-gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::GUARDED_BY	SyncPointClientState::fence_sync
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::graph_validation_enabled	SyncPointManager::graph_validation_enabled
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::set_suppress_fatal_log_for_testing	SyncPointManager::set_suppress_fatal_log_for_testing
 gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::suppress_fatal_log_for_testing	SyncPointManager::suppress_fatal_log_for_testing
@@ -56,7 +52,6 @@ gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetSyncPo
 gpu/command_buffer/service/task_graph.h	238	(file)	TaskGraph, Sequence, WaitFence, Task, ConcurrencyTracker, GraphState, FenceSyncReleaseDelegate, ScopedSyncPointClientState, TaskCallback, ReportingCallback, OnceClosure, TaskGraphClock, ValidationRunner, MAX_VALIDATION_DELAY, MIN_VALIDATION_DELAY (types and constants)
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::sync_point_manager	TaskGraph::sync_point_manager
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::graph_validation_enabled	TaskGraph::graph_validation_enabled
-gpu/command_buffer/service/task_graph.h	238	TaskGraph::LOCK_RETURNED	TaskGraph::lock
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::sequence_id	Sequence::sequence_id
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::order_data	Sequence::order_data
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::HasTasks	Sequence::has_tasks
@@ -68,6 +63,7 @@ gpu/command_buffer/service/task_graph.h	238	ScopedSyncPointClientState::ScopedSy
 gpu/command_buffer/service/task_graph.h	238	ScopedSyncPointClientState::ScopedSyncPointClientState	builtin move (Rust moves the struct)
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::WaitFence::operator==	builtin PartialEq for WaitFence
 gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::WaitFence::operator<	builtin Ord for WaitFence
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::lock	TaskGraph::lock
 gpu/command_buffer/service/task_graph.cc	548	(file)	helpers: update_release_count, lock, validate_sequence, sync_token_fence_released, destroy_sync_point_client_state; types and constants of the file
 gpu/command_buffer/service/task_graph.cc	548	UpdateReleaseCount	update_release_count
 gpu/command_buffer/service/task_graph.cc	548	FenceSyncReleaseDelegate::FenceSyncReleaseDelegate	FenceSyncReleaseDelegate::new

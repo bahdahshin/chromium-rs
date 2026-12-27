@@ -2,16 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Port of `components/sync/test/single_type_mock_server.cc`, without the
-//! collaboration parts. The server emulates one data type: it is both the
-//! update source and the commit target of the worker.
+//! Port of `components/sync/test/single_type_mock_server.cc`. The server
+//! emulates one data type: it is both the update source and the commit target
+//! of the worker. For the shared types it also keeps the active collaborations.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use chromium_base::time::{Time, TimeDelta};
 use chromium_proto::components::sync::protocol::data_type_progress_marker::{
     DataTypeContext, DataTypeProgressMarker, GarbageCollectionDirective,
-    GarbageCollectionDirective_Type,
+    GarbageCollectionDirective_CollaborationGarbageCollection, GarbageCollectionDirective_Type,
 };
 use chromium_proto::components::sync::protocol::entity_specifics::EntitySpecifics;
 use chromium_proto::components::sync::protocol::sync::{
@@ -19,9 +19,10 @@ use chromium_proto::components::sync::protocol::sync::{
     CommitResponse_ResponseType,
 };
 use chromium_proto::components::sync::protocol::sync_entity::SyncEntity;
+use components_password_manager_s3::collaboration_metadata::CollaborationMetadata;
 use components_sync_base_2::data_type::{
     add_default_field_value, data_type_to_protocol_root_tag,
-    get_specifics_field_number_from_data_type,
+    get_specifics_field_number_from_data_type, shared_types,
 };
 use components_sync_base_2::DataType;
 use components_sync_s1::base::client_tag_hash::ClientTagHash;
@@ -36,6 +37,9 @@ pub struct SingleTypeMockServer {
     commit_messages: Vec<ClientToServerMessage>,
     committed_items: HashMap<ClientTagHash, SyncEntity>,
     return_gc_directive_version_watermark: bool,
+    /// `active_collaborations_`: used for the shared types only. Sorted, as
+    /// the C++ `std::set`.
+    active_collaborations: BTreeSet<String>,
 }
 
 impl SingleTypeMockServer {
@@ -49,6 +53,7 @@ impl SingleTypeMockServer {
             commit_messages: Vec::new(),
             committed_items: HashMap::new(),
             return_gc_directive_version_watermark: false,
+            active_collaborations: BTreeSet::new(),
         }
     }
 
@@ -97,6 +102,19 @@ impl SingleTypeMockServer {
             name: Some(format!("Name: {}", tag_hash_text(tag_hash))),
             ..Default::default()
         }
+    }
+
+    /// `UpdateFromServer(version_offset, tag_hash, specifics, collaboration_metadata)`.
+    pub fn update_from_server_with_collaboration(
+        &mut self,
+        version_offset: i64,
+        tag_hash: &ClientTagHash,
+        specifics: &EntitySpecifics,
+        collaboration_metadata: &CollaborationMetadata,
+    ) -> SyncEntity {
+        let mut entity = self.update_from_server(version_offset, tag_hash, specifics);
+        entity.collaboration = Some(collaboration_metadata.to_remote_proto());
+        entity
     }
 
     /// `TombstoneFromServer(version_offset, tag_hash)`.
@@ -184,13 +202,24 @@ impl SingleTypeMockServer {
 
     /// `GetProgress()`.
     pub fn progress(&self) -> DataTypeProgressMarker {
-        let gc_directive =
+        let mut gc_directive =
             self.return_gc_directive_version_watermark
                 .then(|| GarbageCollectionDirective {
                     r#type: Some(GarbageCollectionDirective_Type::VERSION_WATERMARK),
                     version_watermark: Some(123),
                     ..Default::default()
                 });
+        if shared_types().has(self.data_type) {
+            // Always provide gc_directive for active collaborations for the
+            // shared types.
+            let collaboration_gc = GarbageCollectionDirective_CollaborationGarbageCollection {
+                active_collaboration_ids: self.active_collaborations.iter().cloned().collect(),
+                ..Default::default()
+            };
+            gc_directive
+                .get_or_insert_with(GarbageCollectionDirective::default)
+                .collaboration_gc = Some(collaboration_gc);
+        }
         DataTypeProgressMarker {
             data_type_id: Some(
                 get_specifics_field_number_from_data_type(self.data_type).unwrap_or(0),
@@ -214,6 +243,21 @@ impl SingleTypeMockServer {
     /// `SetProgressMarkerToken(token)`.
     pub fn set_progress_marker_token(&mut self, token: &str) {
         self.progress_marker_token = token.to_owned();
+    }
+
+    /// `AddCollaboration(collaboration_id)`. Only for the shared types.
+    pub fn add_collaboration(&mut self, collaboration_id: &str) {
+        assert!(
+            shared_types().has(self.data_type),
+            "collaborations are for the shared types only"
+        );
+        self.active_collaborations
+            .insert(collaboration_id.to_owned());
+    }
+
+    /// `RemoveCollaboration(collaboration_id)`.
+    pub fn remove_collaboration(&mut self, collaboration_id: &str) {
+        self.active_collaborations.remove(collaboration_id);
     }
 
     /// `GenerateId(tag_hash)`.

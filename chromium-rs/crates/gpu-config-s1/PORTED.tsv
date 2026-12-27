@@ -1,12 +1,13 @@
 # C++ file	lines	function	in Rust
-gpu/config/gpu_driver_bug_workaround_type.h	16	(file)	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.h	24	(file)	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	(file)	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	IntSetToWorkarounds	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	LowerMax	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	GpuDriverBugWorkarounds::GpuDriverBugWorkarounds	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	GpuDriverBugWorkarounds::ToIntSet	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
-gpu/config/gpu_driver_bug_workarounds.cc	67	GpuDriverBugWorkarounds::Append	missing the workaround list is in gpu_driver_bug_workaround_autogen.h, which no crate has
+gpu/config/gpu_driver_bug_workaround_type.h	16	(file)	the enum is the i32 constants of gpu_driver_bug_workarounds
+gpu/config/gpu_driver_bug_workaround_type.h	16	GpuDriverBugWorkaroundTypeToString	gpu_driver_bug_workaround_type_to_string
+gpu/config/gpu_driver_bug_workarounds.h	47	(file)	GpuDriverBugWorkarounds: the struct, its bool fields and the workaround constants (IDs from gpu_workaround_list.txt; the Skia list is not in the tree, see lib.rs)
+gpu/config/gpu_driver_bug_workarounds.cc	87	(file)	workaround constants, from_int_set, to_int_set, append and lower_max; the IDs come from gpu_workaround_list.txt only, see lib.rs
+gpu/config/gpu_driver_bug_workarounds.cc	87	IntSetToWorkarounds	from_int_set
+gpu/config/gpu_driver_bug_workarounds.cc	87	LowerMax	lower_max
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::GpuDriverBugWorkarounds	from_int_set (vector constructor); Default and Clone derives (default and copy constructors)
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::ToIntSet	to_int_set
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::Append	append
 gpu/config/gpu_feature_type.h	24	(file)	GpuFeatureType, NUMBER_OF_GPU_FEATURE_TYPES
 gpu/config/gpu_switches.h	56	(file)	GPU_* switch name constants in gpu_switches
 gpu/config/gpu_switches.cc	61	(file)	GPU_* switch name constants in gpu_switches
@@ -17,48 +18,48 @@ gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::ApplyToGLContext	GpuFeatureInf
 gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsWorkaroundEnabled	GpuFeatureInfo::is_workaround_enabled
 gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsInitialized	GpuFeatureInfo::is_initialized
 gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsFeatureEnabled	GpuFeatureInfo::is_feature_enabled
-gpu/config/gpu_finch_features.h	204	(file)	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnSkipValidation	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnBackendValidation	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnBackendDebugLabels	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnEnableAutoMap	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteMaxPendingRecordings	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteMaxPendingCommands	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteMaxTimeBetweenSubmits	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteEnableDeferredSubmit	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteEnableMSAAOnNewerIntel	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnDumpWCOnD3DError	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnDisableD3DShaderOptimizations	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteDawnD3D11DelayFlush	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteFlushD3D11TileRasterCommandsToDriver	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteTripleBufferedDCompRootSurface	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.h	204	SkiaGraphiteUseDrawForBuggyDepthClear	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	(file)	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	GetGraphiteParamsInitFlag	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	InitSkiaGraphiteFeatureParams	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsDeviceBlocked	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsShaderDiskCacheEnabled	is_shader_disk_cache_enabled
-gpu/config/gpu_finch_features.cc	588	SkiaGraphiteUsesPersistentCache	skia_graphite_uses_persistent_cache
-gpu/config/gpu_finch_features.cc	588	GetSkiaGraphiteFeatureParams	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	InitSkiaGraphiteDefaultParamsForTesting	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsForceEnableWebGpuInterop	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsUsingThreadSafeMediaForWebView	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	NeedThreadSafeAndroidMedia	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSkiaGraphiteSupportedByDevice	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSkiaGraphiteEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSkiaGraphiteWinIntelEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSkiaGraphiteWinQualcommEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsDrDcEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	ShouldEnableDrDc	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSkiaGraphitePrecompilationEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	EnablePruneOldTransferCacheEntries	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsLegacyIpcDisabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsAndroidSurfaceControlEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsAndroidSandboxedGpuProcessEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	LimitAImageReaderMaxSizeToOne	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IncreaseBufferCountForHighFrameRate	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsSyncPointGraphValidationEnabled	missing rest of gpu_finch_features is not ported in this run
-gpu/config/gpu_finch_features.cc	588	IsGraphiteContextThreadSafe	missing rest of gpu_finch_features is not ported in this run
+gpu/config/gpu_finch_features.h	316	(file)	gpu_finch_features: the features, the parameters, SkiaGraphiteFeatureParams without its Windows fields, and the Skia Graphite accessors
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnSkipValidation	skia_graphite_dawn_skip_validation
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnBackendValidation	skia_graphite_dawn_backend_validation
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnBackendDebugLabels	skia_graphite_dawn_backend_debug_labels
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnEnableAutoMap	skia_graphite_dawn_enable_auto_map
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxPendingRecordings	skia_graphite_max_pending_recordings
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxPendingCommands	skia_graphite_max_pending_commands
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxTimeBetweenSubmits	skia_graphite_max_time_between_submits
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteEnableDeferredSubmit	skia_graphite_enable_deferred_submit
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteEnableMSAAOnNewerIntel	skia_graphite_enable_msaa_on_newer_intel
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnDumpWCOnD3DError	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnDisableD3DShaderOptimizations	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnD3D11DelayFlush	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteFlushD3D11TileRasterCommandsToDriver	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteTripleBufferedDCompRootSurface	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteUseDrawForBuggyDepthClear	other-system Windows
+gpu/config/gpu_finch_features.cc	954	(file)	gpu_finch_features: all features, parameters and functions for Linux and ChromeOS; Android, Apple and Windows parts are other-system
+gpu/config/gpu_finch_features.cc	954	GetGraphiteParamsInitFlag	SkiaGraphiteParamsState::is_initialized
+gpu/config/gpu_finch_features.cc	954	InitSkiaGraphiteFeatureParams	SkiaGraphiteParamsState::init
+gpu/config/gpu_finch_features.cc	954	IsDeviceBlocked	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsShaderDiskCacheEnabled	is_shader_disk_cache_enabled
+gpu/config/gpu_finch_features.cc	954	SkiaGraphiteUsesPersistentCache	skia_graphite_uses_persistent_cache
+gpu/config/gpu_finch_features.cc	954	GetSkiaGraphiteFeatureParams	SkiaGraphiteParamsState::params
+gpu/config/gpu_finch_features.cc	954	InitSkiaGraphiteDefaultParamsForTesting	SkiaGraphiteParamsState::init_default_params_for_testing
+gpu/config/gpu_finch_features.cc	954	IsForceEnableWebGpuInterop	is_force_enable_web_gpu_interop
+gpu/config/gpu_finch_features.cc	954	IsUsingThreadSafeMediaForWebView	is_using_thread_safe_media_for_web_view
+gpu/config/gpu_finch_features.cc	954	NeedThreadSafeAndroidMedia	need_thread_safe_android_media
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteSupportedByDevice	is_skia_graphite_supported_by_device
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteEnabled	is_skia_graphite_enabled
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteWinIntelEnabled	is_skia_graphite_win_intel_enabled
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteWinQualcommEnabled	is_skia_graphite_win_qualcomm_enabled
+gpu/config/gpu_finch_features.cc	954	IsDrDcEnabled	is_dr_dc_enabled
+gpu/config/gpu_finch_features.cc	954	ShouldEnableDrDc	should_enable_dr_dc
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphitePrecompilationEnabled	is_skia_graphite_precompilation_enabled
+gpu/config/gpu_finch_features.cc	954	EnablePruneOldTransferCacheEntries	enable_prune_old_transfer_cache_entries
+gpu/config/gpu_finch_features.cc	954	IsLegacyIpcDisabled	is_legacy_ipc_disabled
+gpu/config/gpu_finch_features.cc	954	IsAndroidSurfaceControlEnabled	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsAndroidSandboxedGpuProcessEnabled	other-system Android
+gpu/config/gpu_finch_features.cc	954	LimitAImageReaderMaxSizeToOne	other-system Android
+gpu/config/gpu_finch_features.cc	954	IncreaseBufferCountForHighFrameRate	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsSyncPointGraphValidationEnabled	is_sync_point_graph_validation_enabled
+gpu/config/gpu_finch_features.cc	954	IsGraphiteContextThreadSafe	is_graphite_context_thread_safe
 gpu/config/gpu_preferences.h	138	(file)	GpuPreferences, GrContextType, SkiaBackendType and other enums, DEFAULT_MAX_PROGRAM_CACHE_MEMORY_BYTES
 gpu/config/gpu_preferences.cc	106	(file)	builtin Clone
 gpu/config/gpu_preferences.cc	106	GetCustomGpuCacheSizeBytesIfExists	get_custom_gpu_cache_size_bytes_if_exists

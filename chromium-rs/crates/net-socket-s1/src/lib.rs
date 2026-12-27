@@ -28,31 +28,38 @@
 //! - `net/socket/stream_socket_handle.h`, `net/socket/stream_socket_handle.cc`
 //! - `net/proxy_resolution/proxy_resolution_service.h`
 //! - `net/proxy_resolution/proxy_resolution_service.cc`
+//! - `net/ssl/ssl_client_auth_cache.h`, `net/ssl/ssl_client_auth_cache.cc`, which
+//!   are in no slice of `INDEX.tsv`. They are ported here, as
+//!   [`ssl_client_auth_cache`], because `SSLClientContext` holds one.
 //!
 //! The files that are fully ported are those with no `missing` row in
 //! `PORTED.tsv`: `connection_attempts.h`, `socket_descriptor.*`,
 //! `socket_tag.*`, `stream_socket.*`, `stream_socket_handle.*`, `socket_performance_watcher*.h`, `diff_serv_code_point.h`,
 //! `datagram_socket.h`, `datagram_client_socket.h`, `socket.*`, `ssl_socket.h`,
-//! `transport_client_socket.*` and `proxy_resolution_service.cc`.
+//! `ssl_client_socket.*`, `transport_client_socket.*` and `proxy_resolution_service.cc`.
 //! `socket_pool_additional_capacity.h` and `socket_pool_additional_capacity.cc`
 //! are ported. The feature flags, the random numbers and the UMA histograms are
 //! supplied by the caller, see that module.
 //!
 //! ## Not ported
 //!
-//! - Most of `ssl_client_socket.{h,cc}`, `SSLClientContext`, and
-//!   `AreCertificatesEqual`. They need `CertVerifier`,
-//!   `TransportSecurityState`, the session cache and the TLS library, and none
-//!   has a crate yet. `SerializeNextProtos` is ported.
+//! - `ClientSocketFactory::CreateTransportClientSocket`, `DefaultClientSocketFactory`
+//!   and `GetDefaultFactory`. They need `TCPClientSocket` (net-socket-s2, only
+//!   planned) and `UDPClientSocket` (no crate). `CreateTransportClientSocket` also
+//!   needs `NetworkQualityEstimator`, which is in `net-nqe-s2`, a crate that
+//!   depends on this one.
+//! - `ClientSocketFactory::CreateSSLClientSocket` is not in the trait: adding a
+//!   required method would break `net-http-s6` (the `NoSockets` test factory) and
+//!   `net-disk-cache-s3` (`FakeSocketFactory`). The work is in
+//!   [`ssl_client_socket::SSLClientContext::create_ssl_client_socket`].
+//! - `SSLClientSocketImpl` (`net/socket/ssl_client_socket_impl.{h,cc}`): no slice
+//!   has it. The context takes it as the closure that
+//!   [`ssl_client_socket::SSLClientContext::create_ssl_client_socket`] calls.
 //! - `ConnectJob`'s `CommonConnectJobParams`, its delegate, and
 //!   `GetResolveErrorInfo`. Their types have no crates yet.
 //! - Most of `ClientSocketPool`: the pool needs `ClientSocketHandle` and
 //!   `ConnectJobFactory`. `GroupId` and `SocketParams` have what they need in
 //!   `net-ssl-s1`, but are not ported.
-//! - `ClientSocketFactory::CreateTransportClientSocket` and
-//!   `CreateSSLClientSocket`, `DefaultClientSocketFactory`, and
-//!   `GetDefaultFactory`. They need the TCP and UDP socket classes, the
-//!   network quality estimator and the SSL client context.
 //! - `ProxyResolutionService::CastToConfiguredProxyResolutionService`, which
 //!   needs `ConfiguredProxyResolutionService`.
 //! - `ConnectJob`'s non-pure virtual methods, `Connect`, `PassSocket`,
@@ -64,12 +71,24 @@
 //!
 //! ## Tests not ported
 //!
+//! - `ssl_client_socket_unittest.cc`: 149 of its 151 TESTs. Ported in
+//!   `ssl_client_socket.rs` are `SSLClientSocket.SerializeNextProtos` and
+//!   `SSLClientSocketMockTimeTest.ClearClientCertificatesInTimeRange`, which only
+//!   runs the context. The others use the fixtures of that file
+//!   (`SSLClientSocketTest` and its subclasses). Those create their sockets with
+//!   `SSLClientSocketImpl`, the class whose `.cc` (`net/socket/ssl_client_socket_impl.cc`)
+//!   is in no slice. This slice has only the interface of that class. The five
+//!   `SSLClientSocketFalseStartTest` TESTs reach their socket through
+//!   `TestFalseStart`, which creates it the same way.
 //! - `client_socket_pool_unittest.cc`, `connect_job_unittest.cc`,
-//!   `socket_pool_additional_capacity_unittest.cc`, `transport_client_socket_unittest.cc`
-//!   and `ssl_client_socket_unittest.cc`. They test the parts that are not
-//!   ported yet, or use real sockets and the test server.
+//!   `socket_pool_additional_capacity_unittest.cc`, `transport_client_socket_unittest.cc`.
+//!   They test the parts that are not ported yet, or use real sockets and the test server.
 //! - `socket_tag_unittest.cc`: the `Compares` test is ported, as a unit test in
 //!   `socket_tag.rs`. The `Apply` test is Android only.
+//! - `net/ssl/ssl_client_auth_cache_unittest.cc`: all five TESTs are ported in
+//!   `ssl_client_auth_cache.rs`. The C++ imports PEM certificates and makes a
+//!   real key, which the cache does not use: the tests use fake certificates and
+//!   keys that are compared by identity.
 //!
 //! ## Differences from the C++
 //!
@@ -101,6 +120,33 @@
 //!   trait for the pure virtual methods. The base struct holds the state.
 //! - `ConnectJob` and `Socket` keep their DNS aliases and state in base structs
 //!   that each implementation holds, because Rust traits have no fields.
+//! - `SSLClientContext` takes its config service, cert verifier, transport
+//!   security state, session cache and SCT delegate as references with a
+//!   lifetime, not as raw pointers. The cert verifier is a type parameter,
+//!   because `CertVerifier` has an associated type.
+//! - `SSLClientContext` does not register itself with the config service, the
+//!   cert verifier or the `CertDatabase` singleton, and so does not unregister
+//!   in its destructor. The owner calls `on_ssl_context_config_changed`,
+//!   `on_cert_verifier_changed`, `on_trust_store_changed` and
+//!   `on_client_cert_store_changed` when those change.
+//! - Times that the C++ reads from `base::Time::Now()` are parameters, because
+//!   `chromium-base` has no system clock: `SSLClientAuthCache::add` and
+//!   `SSLClientContext::set_client_certificate`.
+//! - The session cache is the trait `ssl_client_socket::SSLClientSessionCache`,
+//!   because `net-http-s8` depends on this crate through `net-http-s4`. `NetLogX509CertificateList` is
+//!   a function pointer, for the same reason (`net-cert-s2`). The decoding of
+//!   `SSLInfo::connection_status` is the trait
+//!   `ssl_client_socket::SSLConnectionStatusFlags` (`net-http-s4`).
+//! - The client private key of the cache is `Arc<dyn Any + Send + Sync>`:
+//!   `SSLPrivateKey` is in `net-url-request-s3`, which depends on this crate.
+//! - `SSLClientContext::Observer` is the trait
+//!   `ssl_client_socket::SSLClientContextObserver`, held as `Rc` in an
+//!   `ObserverList`, which keeps a weak reference.
+//! - The UMA histograms with a range (`Net.SSL_Connection_Latency_2`,
+//!   `Net.SSL_Connection_Latency_ServerPadding`) or with an enum maximum
+//!   (`Net.SSLVersion`, `Net.SSL.ECHResult`) are recorded with
+//!   `Histograms::record`, which keeps each sample as it is. The bucket layout
+//!   of the C++ macros is not applied.
 //! - The `LOG` and `DCHECK` calls are left out, or are `debug_assert!`.
 
 pub mod client_socket_factory;
@@ -118,6 +164,7 @@ pub mod socket_performance_watcher;
 pub mod socket_performance_watcher_factory;
 pub mod socket_pool_additional_capacity;
 pub mod socket_tag;
+pub mod ssl_client_auth_cache;
 pub mod ssl_client_socket;
 pub mod ssl_socket;
 pub mod stream_socket;

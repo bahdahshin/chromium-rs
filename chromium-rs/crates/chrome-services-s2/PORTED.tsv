@@ -42,7 +42,6 @@ chrome/services/sharing/nearby/platform/atomic_uint32.cc	12	AtomicUint32::Atomic
 chrome/services/sharing/nearby/platform/atomic_uint32.cc	12	AtomicUint32::Get	AtomicUint32::get
 chrome/services/sharing/nearby/platform/atomic_uint32.cc	12	AtomicUint32::Set	AtomicUint32::set
 chrome/services/sharing/nearby/platform/input_stream_impl.h	60	(file)	(file)
-chrome/services/sharing/nearby/platform/input_stream_impl.h	60	InputStreamImpl::GUARDED_BY	field state
 chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	(file)	(file)
 chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	LogReadResult	log_read_result
 chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	InputStreamImpl::ScopedInFlightRead::ScopedInFlightRead	builtin InFlightRead is a struct literal
@@ -60,7 +59,6 @@ chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	InputStreamImpl
 chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	InputStreamImpl::OnReadFinished	InFlightRead::drop
 chrome/services/sharing/nearby/platform/input_stream_impl.cc	253	InputStreamImpl::DoClose	do_close
 chrome/services/sharing/nearby/platform/output_stream_impl.h	61	(file)	(file)
-chrome/services/sharing/nearby/platform/output_stream_impl.h	61	OutputStreamImpl::GUARDED_BY	field state
 chrome/services/sharing/nearby/platform/output_stream_impl.cc	249	(file)	(file)
 chrome/services/sharing/nearby/platform/output_stream_impl.cc	249	LogWriteResult	log_write_result
 chrome/services/sharing/nearby/platform/output_stream_impl.cc	249	OutputStreamImpl::ScopedInFlightWrite::ScopedInFlightWrite	builtin InFlightWrite is a struct literal

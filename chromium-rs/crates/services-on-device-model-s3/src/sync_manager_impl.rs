@@ -21,6 +21,7 @@ use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
 use chromium_base::command_line::CommandLine;
+use chromium_base::metrics::Histograms;
 use chromium_base::time::{Time, TimeDelta};
 use chromium_proto::components::sync::protocol::nigori_specifics::NigoriSpecifics_TrustedVaultDebugInfo;
 use chromium_proto::components::sync::protocol::sync_enums::SyncEnums_GetUpdatesOrigin;
@@ -37,6 +38,7 @@ use components_sync_s1::engine::sync_credentials::SyncCredentials;
 use components_sync_s10::engine::debug_info_event_listener::DebugInfoEventListener;
 use components_sync_s10::engine::sync_cycle_event::{EventCause, SyncCycleEvent};
 use components_sync_s10::engine::sync_status_tracker::SyncStatusTracker;
+use components_sync_s12::data_type_worker::{DataTypeWorker, PendingInvalidationStatus};
 use components_sync_s2::engine::sync_manager::{SyncFeatureState, SyncManagerObserver};
 use components_sync_s2::engine::sync_protocol_error::SyncProtocolError;
 use components_sync_s2::engine::sync_status::SyncStatus;
@@ -90,13 +92,15 @@ pub trait DataTypeRegistryPort {
     fn initial_sync_ended_types(&self) -> DataTypeSet;
     /// `GetConnectedTypes`.
     fn connected_types(&self) -> DataTypeSet;
-    /// `GetMutableUpdateHandler(type)->RecordRemoteInvalidation`. For a type
-    /// that is not connected, the invalidation is dropped.
+    /// `GetMutableUpdateHandler(type)->RecordRemoteInvalidation`. Returns
+    /// `false` when the type has no update handler, because it is not
+    /// connected. The invalidation is then dropped, and the caller records
+    /// `PendingInvalidationStatus::kDataTypeNotConnected`.
     fn record_remote_invalidation(
         &mut self,
         data_type: DataType,
         invalidation: Box<dyn SyncInvalidation>,
-    );
+    ) -> bool;
     /// `HasUnsyncedItems`.
     fn has_unsynced_items(&self) -> bool;
 }
@@ -246,6 +250,10 @@ pub struct SyncManagerImpl {
     server_connection_listener: Option<Rc<dyn ServerConnectionEventListener>>,
     encryption_listener: Option<Rc<dyn SyncEncryptionObserver>>,
     network_listener: Option<Rc<dyn NetworkConnectionObserverPort>>,
+    /// The histograms of `DataTypeWorker::LogPendingInvalidationStatus`. The
+    /// C++ records into the process-wide UMA system; the port records into
+    /// this handle, which [`SyncManagerImpl::set_histograms`] replaces.
+    histograms: Histograms,
 }
 
 impl Drop for SyncManagerImpl {
@@ -418,8 +426,15 @@ impl SyncManagerImpl {
                 server_connection_listener: None,
                 encryption_listener: None,
                 network_listener: None,
+                histograms: Histograms::default(),
             })
         })
+    }
+
+    /// Replaces the histogram handle that the invalidation statistics are
+    /// recorded into.
+    pub fn set_histograms(&mut self, histograms: Histograms) {
+        self.histograms = histograms;
     }
 
     /// `Init(args)`. The C++ `DCHECK`s are `debug_assert!`s.
@@ -626,7 +641,9 @@ impl SyncManagerImpl {
         self.scheduler = None;
         self.cycle_context = None;
         self.data_type_registry = None;
-        if let Some(handler) = self.sync_encryption_handler.take() {
+        // The handler pointer stays set, as in the C++ code, so that
+        // `GetEncryptionHandler` still returns it after shutdown.
+        if let Some(handler) = self.sync_encryption_handler.clone() {
             let mut handler = handler.borrow_mut();
             if let Some(listener) = self.encryption_listener.take() {
                 handler.remove_observer(&listener);
@@ -733,7 +750,12 @@ impl SyncManagerImpl {
         invalidation: Box<dyn SyncInvalidation>,
     ) {
         if let Some(registry) = self.data_type_registry.as_mut() {
-            registry.record_remote_invalidation(data_type, invalidation);
+            if !registry.record_remote_invalidation(data_type, invalidation) {
+                DataTypeWorker::log_pending_invalidation_status(
+                    &self.histograms,
+                    PendingInvalidationStatus::DataTypeNotConnected,
+                );
+            }
         }
         if let Some(tracker) = self.sync_status_tracker.clone() {
             tracker.borrow_mut().increment_notifications_received();

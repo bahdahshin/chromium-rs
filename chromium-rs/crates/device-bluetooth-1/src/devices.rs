@@ -5,9 +5,10 @@
 //! The devices the adapter knows about, and the removal of devices that have
 //! not been seen for a while.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use chromium_base::time::TimeDelta;
+use device_bluetooth_s1::bluetooth_uuid::BluetoothUuid;
 
 use crate::adapter::BluetoothAdapter;
 use crate::platform::{AdapterDevice, Platform};
@@ -15,6 +16,49 @@ use crate::platform::{AdapterDevice, Platform};
 /// `BluetoothAdapter::timeoutSec`: a device that has not been seen for this
 /// long is removed, unless it is paired, connected or connected over GATT.
 pub const DEVICE_TIMEOUT: TimeDelta = TimeDelta::from_secs(180);
+
+/// `BluetoothDevice::UUIDList`.
+pub type UuidList = Vec<BluetoothUuid>;
+
+/// `BluetoothDevice::ServiceDataMap`: the service data of an advertisement,
+/// keyed by service UUID. The C++ map is unordered, so its order is not part of
+/// the behaviour. `device-bluetooth-s4` has the same type, and cannot be used
+/// here because it depends on this crate.
+pub type ServiceDataMap = BTreeMap<BluetoothUuid, Vec<u8>>;
+
+/// `BluetoothDevice::ManufacturerId`.
+pub type ManufacturerId = u16;
+
+/// `BluetoothDevice::ManufacturerData`.
+pub type ManufacturerData = Vec<u8>;
+
+/// `BluetoothDevice::ManufacturerDataMap`, keyed by manufacturer ID.
+pub type ManufacturerDataMap = BTreeMap<ManufacturerId, ManufacturerData>;
+
+/// `BluetoothDevice::BatteryType`, in the C++ order. The `BatteryInfo` map
+/// of `device-bluetooth-s4` uses the same values.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum BatteryType {
+    /// Used for devices who have a single battery.
+    #[default]
+    Default,
+    /// The left bud on a True Wireless device.
+    LeftBudTrueWireless,
+    /// The right bud on a True Wireless device.
+    RightBudTrueWireless,
+    /// The True Wireless device case.
+    CaseTrueWireless,
+}
+
+/// `BluetoothDevice::AddressType`, in the C++ order. `ConnectDevice` takes it
+/// as an optional value, and an unset option is `None`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum AddressType {
+    #[default]
+    Unknown,
+    Public,
+    Random,
+}
 
 impl<P: Platform> BluetoothAdapter<P> {
     /// `GetDevices()`. The order is not defined, as in C++.

@@ -26,7 +26,9 @@
 //!   `remoting/protocol/webrtc_video_track_source.cc` as
 //!   [`webrtc_video_track_source`]
 //! - `remoting/base/async_file_util.h` and `remoting/base/async_file_util.cc` as
-//!   [`async_file_util`], in part: the blocking work only
+//!   [`async_file_util`]. The thread pool is the trait
+//!   [`async_file_util::TaskRunner`], which [`chromium_base::task::TaskQueue`]
+//!   implements as one thread.
 //! - `remoting/base/scoped_protobuf_http_request.h` and
 //!   `remoting/base/scoped_protobuf_http_request.cc` as
 //!   [`scoped_protobuf_http_request`]
@@ -56,13 +58,6 @@
 //!
 //! ## Not ported
 //!
-//! - `remoting/base/async_file_util.cc`, the functions `WriteFileAsync`,
-//!   `WriteImportantFileAndEnsureParentDirAsync`,
-//!   `WriteFileWithPermissionsAsync`, `ReadFileAsync`, `DeleteFileAsync` and
-//!   `FileExistsAsync`, and `GetFileTaskTraits`. They post work to
-//!   `base::ThreadPool` and call back on the sequence that called them. This
-//!   crate has no thread pool, which is the documented reason. The blocking work
-//!   of each is in [`async_file_util`].
 //! - The Mojo interface `network::mojom::SSLPrivateKey` of
 //!   `ssl_private_key_wrapper.cc` is not used. The method
 //!   [`ssl_private_key_wrapper::SslPrivateKeyWrapper::sign`] takes its place.
@@ -100,9 +95,21 @@
 //!   `Rc<IOBufferWithSize>` here.
 //! - `remoting/base/async_file_util` returns `std::io::Result` where the C++ code
 //!   returns `base::FileErrorOr`. The file contents are bytes, not text.
+//! - `base::ThreadPool::PostTaskAndReplyWithResult` and
+//!   `SequencedTaskRunner::PostTaskAndReplyWithResult` are the trait
+//!   [`async_file_util::TaskRunner`], which takes the pool or runner as a
+//!   parameter, since the C++ code uses the global thread pool. With
+//!   [`chromium_base::task::TaskQueue`], the blocking work runs on the thread of
+//!   that queue, so it blocks the queue while it runs. `base::TaskTraits` is
+//!   [`async_file_util::TaskTraits`], with two priorities.
+//!   `WriteFileWithPermissionsAsync` does not report a failure of the final
+//!   `close()`, because the standard library closes the file without reporting it.
 //! - `write_important_file_and_ensure_parent_dir` does the steps of
 //!   `base::ImportantFileWriter::WriteFileAtomically`, but does not record its
-//!   histograms and does not retry the removal of a failed temporary file.
+//!   histograms, does not register the directory with
+//!   `ImportantFileWriterCleaner`, and does not retry the removal of a failed
+//!   temporary file. The temporary file is named `<file name>.<hex>.tmp` in the
+//!   same directory, not with the `mkstemp` template of the C++ code.
 //! - `security_key_socket_name` reads `XDG_RUNTIME_DIR` through a parameter, and
 //!   the override is per thread.
 //! - `InputGlitchCounter` takes the histograms and a random source as arguments,

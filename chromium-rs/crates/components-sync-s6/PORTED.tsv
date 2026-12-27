@@ -15,96 +15,96 @@ components/sync/nigori/nigori_state.cc	288	NigoriState::Clone	NigoriState::clone
 components/sync/nigori/nigori_state.cc	288	NigoriState::GetEncryptedTypes	NigoriState::get_encrypted_types
 components/sync/nigori/nigori_state.cc	288	NigoriState::NeedsGenerateCrossUserSharingKeyPair	NigoriState::needs_generate_cross_user_sharing_key_pair
 components/sync/nigori/nigori_state.cc	288	NigoriState::NeedsImplicitPassphraseMigration	NigoriState::needs_implicit_passphrase_migration
-components/sync/nigori/pending_local_nigori_commit.h	35	(file)	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	(file)	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	InitNewOrFixCorruptedKeyPair	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	ReplaceCrossUserSharingKeyPair	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::CustomPassphraseSetter	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::TrustedVaultPassphraseSetter	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::KeystoreInitializer	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::CrossUserSharingPublicPrivateKeyInitializer	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::TryApply	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::OnSuccess	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::OnFailure	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForSetCustomPassphrase	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForSetTrustedVaultPassphrase	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForKeystoreInitialization	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForCrossUserSharingPublicPrivateKeyInitializer	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForImplicitPassphraseMigration	missing missing not ported in this pass: needs the NigoriState and the sync engine callbacks of this slice
-components/sync/service/sync_service.h	198	(file)	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetJavaObject	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetUserSettings	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetUserSettings	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetDisableReasons	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::HasDisableReason	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetTransportState	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetUserActionableError	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::IsLocalSyncEnabled	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetAccountInfo	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::HasSyncConsent	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetAuthError	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetAuthErrorTime	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::HasCachedPersistentAuthErrorForMetrics	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetSetupInProgressHandle	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::IsSetupInProgress	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetPreferredDataTypes	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetDataTypesForTransportOnlyMode	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetActiveDataTypes	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetTypesWithPendingDownloadForInitialSync	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetTypesWithUnsyncedData	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetLocalDataDescriptions	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::TriggerLocalDataMigration	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::TriggerLocalDataMigrationForItems	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::AcknowledgeBookmarksLimitExceededError	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::SelectTypeAndMigrateLocalDataItemsWhenActive	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetDownloadStatusFor	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetCurrentDeviceCacheGuidsForAllGaiaIds	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::OnDataTypeRequestsSyncStartup	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::TriggerRefresh	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::DataTypePreconditionChanged	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::SetInvalidationsForSessionsEnabled	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::SetPasskeysLocked	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::SendExplicitPassphraseToPlatformClient	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::AddObserver	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::RemoveObserver	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::HasObserver	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetSyncTokenStatusForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::QueryDetailedSyncStatusForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetLastSyncedTimeForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetLastCycleSnapshotForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetTypeStatusMapForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetEntityCountsForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetSyncServiceUrlForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetLocalSyncBackendFolderForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetUnrecoverableErrorMessageForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetUnrecoverableErrorLocationForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::AddProtocolEventObserver	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::RemoveProtocolEventObserver	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.h	198	SyncService::GetAllNodesForDebugging	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	(file)	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncSetupInProgressHandle::SyncSetupInProgressHandle	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncSetupInProgressHandle::~SyncSetupInProgressHandle	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::HasCompletedSyncCycle	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::IsSyncFeatureEnabled	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::CanSyncFeatureStart	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::IsEngineInitialized	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::IsSyncFeatureActive	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
-components/sync/service/sync_service.cc	61	SyncService::HasUnrecoverableError	missing missing central class not ported in this pass: needs SyncUserSettings, CoreAccountInfo, SyncCycleSnapshot and the other types of its header
+components/sync/nigori/pending_local_nigori_commit.h	35	(file)	PendingLocalNigoriCommit
+components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::TryApply	PendingLocalNigoriCommit::try_apply
+components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::OnSuccess	PendingLocalNigoriCommit::on_success
+components/sync/nigori/pending_local_nigori_commit.h	35	PendingLocalNigoriCommit::OnFailure	PendingLocalNigoriCommit::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	(file)	builtin no code outside functions
+components/sync/nigori/pending_local_nigori_commit.cc	328	InitNewOrFixCorruptedKeyPair	init_new_or_fix_corrupted_key_pair
+components/sync/nigori/pending_local_nigori_commit.cc	328	ReplaceCrossUserSharingKeyPair	replace_cross_user_sharing_key_pair
+components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::CustomPassphraseSetter	for_set_custom_passphrase
+components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::TryApply	CustomPassphraseSetter::try_apply
+components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::OnSuccess	CustomPassphraseSetter::on_success
+components/sync/nigori/pending_local_nigori_commit.cc	328	CustomPassphraseSetter::OnFailure	CustomPassphraseSetter::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::TrustedVaultPassphraseSetter	for_set_trusted_vault_passphrase
+components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::TryApply	TrustedVaultPassphraseSetter::try_apply
+components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::OnSuccess	TrustedVaultPassphraseSetter::on_success
+components/sync/nigori/pending_local_nigori_commit.cc	328	TrustedVaultPassphraseSetter::OnFailure	TrustedVaultPassphraseSetter::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::KeystoreInitializer	for_keystore_initialization
+components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::TryApply	KeystoreInitializer::try_apply
+components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::OnSuccess	KeystoreInitializer::on_success
+components/sync/nigori/pending_local_nigori_commit.cc	328	KeystoreInitializer::OnFailure	KeystoreInitializer::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::CrossUserSharingPublicPrivateKeyInitializer	for_cross_user_sharing_public_private_key_initializer
+components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::TryApply	CrossUserSharingPublicPrivateKeyInitializer::try_apply
+components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::OnSuccess	CrossUserSharingPublicPrivateKeyInitializer::on_success
+components/sync/nigori/pending_local_nigori_commit.cc	328	CrossUserSharingPublicPrivateKeyInitializer::OnFailure	CrossUserSharingPublicPrivateKeyInitializer::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::TryApply	ImplicitPassphraseMigrator::try_apply
+components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::OnSuccess	ImplicitPassphraseMigrator::on_success
+components/sync/nigori/pending_local_nigori_commit.cc	328	ImplicitPassphraseMigrator::OnFailure	ImplicitPassphraseMigrator::on_failure
+components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForSetCustomPassphrase	for_set_custom_passphrase
+components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForSetTrustedVaultPassphrase	for_set_trusted_vault_passphrase
+components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForKeystoreInitialization	for_keystore_initialization
+components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForCrossUserSharingPublicPrivateKeyInitializer	for_cross_user_sharing_public_private_key_initializer
+components/sync/nigori/pending_local_nigori_commit.cc	328	PendingLocalNigoriCommit::ForImplicitPassphraseMigration	for_implicit_passphrase_migration
+components/sync/service/sync_service.h	198	(file)	SyncService, DisableReason, DisableReasonSet, TransportState, UserActionableError, DataTypeDownloadStatus, BookmarksLimitExceededHelpClickedSource, TriggerRefreshSource, SyncSetupInProgressHandle
+components/sync/service/sync_service.h	198	SyncService::GetJavaObject	other-system Android
+components/sync/service/sync_service.h	198	SyncService::GetUserSettings	SyncService::get_user_settings_mut
+components/sync/service/sync_service.h	198	SyncService::GetUserSettings	SyncService::get_user_settings
+components/sync/service/sync_service.h	198	SyncService::GetDisableReasons	SyncService::get_disable_reasons
+components/sync/service/sync_service.h	198	SyncService::HasDisableReason	SyncService::has_disable_reason
+components/sync/service/sync_service.h	198	SyncService::GetTransportState	SyncService::get_transport_state
+components/sync/service/sync_service.h	198	SyncService::GetUserActionableError	SyncService::get_user_actionable_error
+components/sync/service/sync_service.h	198	SyncService::IsLocalSyncEnabled	SyncService::is_local_sync_enabled
+components/sync/service/sync_service.h	198	SyncService::GetAccountInfo	SyncService::get_account_info
+components/sync/service/sync_service.h	198	SyncService::HasSyncConsent	SyncService::has_sync_consent
+components/sync/service/sync_service.h	198	SyncService::GetAuthError	SyncService::get_auth_error
+components/sync/service/sync_service.h	198	SyncService::GetAuthErrorTime	SyncService::get_auth_error_time
+components/sync/service/sync_service.h	198	SyncService::HasCachedPersistentAuthErrorForMetrics	SyncService::has_cached_persistent_auth_error_for_metrics
+components/sync/service/sync_service.h	198	SyncService::GetSetupInProgressHandle	SyncService::get_setup_in_progress_handle
+components/sync/service/sync_service.h	198	SyncService::IsSetupInProgress	SyncService::is_setup_in_progress
+components/sync/service/sync_service.h	198	SyncService::GetPreferredDataTypes	SyncService::get_preferred_data_types
+components/sync/service/sync_service.h	198	SyncService::GetDataTypesForTransportOnlyMode	SyncService::get_data_types_for_transport_only_mode
+components/sync/service/sync_service.h	198	SyncService::GetActiveDataTypes	SyncService::get_active_data_types
+components/sync/service/sync_service.h	198	SyncService::GetTypesWithPendingDownloadForInitialSync	SyncService::get_types_with_pending_download_for_initial_sync
+components/sync/service/sync_service.h	198	SyncService::GetTypesWithUnsyncedData	SyncService::get_types_with_unsynced_data
+components/sync/service/sync_service.h	198	SyncService::GetLocalDataDescriptions	SyncService::get_local_data_descriptions
+components/sync/service/sync_service.h	198	SyncService::TriggerLocalDataMigration	SyncService::trigger_local_data_migration
+components/sync/service/sync_service.h	198	SyncService::TriggerLocalDataMigrationForItems	SyncService::trigger_local_data_migration_for_items
+components/sync/service/sync_service.h	198	SyncService::AcknowledgeBookmarksLimitExceededError	SyncService::acknowledge_bookmarks_limit_exceeded_error
+components/sync/service/sync_service.h	198	SyncService::SelectTypeAndMigrateLocalDataItemsWhenActive	SyncService::select_type_and_migrate_local_data_items_when_active
+components/sync/service/sync_service.h	198	SyncService::GetDownloadStatusFor	SyncService::get_download_status_for
+components/sync/service/sync_service.h	198	SyncService::GetCurrentDeviceCacheGuidsForAllGaiaIds	SyncService::get_current_device_cache_guids_for_all_gaia_ids
+components/sync/service/sync_service.h	198	SyncService::OnDataTypeRequestsSyncStartup	SyncService::on_data_type_requests_sync_startup
+components/sync/service/sync_service.h	198	SyncService::TriggerRefresh	SyncService::trigger_refresh
+components/sync/service/sync_service.h	198	SyncService::DataTypePreconditionChanged	SyncService::data_type_precondition_changed
+components/sync/service/sync_service.h	198	SyncService::SetInvalidationsForSessionsEnabled	other-system Android
+components/sync/service/sync_service.h	198	SyncService::SetPasskeysLocked	SyncService::set_passkeys_locked
+components/sync/service/sync_service.h	198	SyncService::SendExplicitPassphraseToPlatformClient	SyncService::send_explicit_passphrase_to_platform_client
+components/sync/service/sync_service.h	198	SyncService::AddObserver	SyncService::add_observer
+components/sync/service/sync_service.h	198	SyncService::RemoveObserver	SyncService::remove_observer
+components/sync/service/sync_service.h	198	SyncService::HasObserver	SyncService::has_observer
+components/sync/service/sync_service.h	198	SyncService::GetSyncTokenStatusForDebugging	SyncService::get_sync_token_status_for_debugging
+components/sync/service/sync_service.h	198	SyncService::QueryDetailedSyncStatusForDebugging	SyncService::query_detailed_sync_status_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetLastSyncedTimeForDebugging	SyncService::get_last_synced_time_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetLastCycleSnapshotForDebugging	SyncService::get_last_cycle_snapshot_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetTypeStatusMapForDebugging	SyncService::get_type_status_map_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetEntityCountsForDebugging	SyncService::get_entity_counts_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetSyncServiceUrlForDebugging	SyncService::get_sync_service_url_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetLocalSyncBackendFolderForDebugging	SyncService::get_local_sync_backend_folder_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetUnrecoverableErrorMessageForDebugging	SyncService::get_unrecoverable_error_message_for_debugging
+components/sync/service/sync_service.h	198	SyncService::GetUnrecoverableErrorLocationForDebugging	SyncService::get_unrecoverable_error_location_for_debugging
+components/sync/service/sync_service.h	198	SyncService::AddProtocolEventObserver	SyncService::add_protocol_event_observer
+components/sync/service/sync_service.h	198	SyncService::RemoveProtocolEventObserver	SyncService::remove_protocol_event_observer
+components/sync/service/sync_service.h	198	SyncService::GetAllNodesForDebugging	SyncService::get_all_nodes_for_debugging
+components/sync/service/sync_service.cc	61	(file)	builtin no code outside functions
+components/sync/service/sync_service.cc	61	SyncSetupInProgressHandle::SyncSetupInProgressHandle	SyncSetupInProgressHandle::new
+components/sync/service/sync_service.cc	61	SyncSetupInProgressHandle::~SyncSetupInProgressHandle	SyncSetupInProgressHandle::drop
+components/sync/service/sync_service.cc	61	SyncService::HasCompletedSyncCycle	SyncService::has_completed_sync_cycle
+components/sync/service/sync_service.cc	61	SyncService::IsSyncFeatureEnabled	SyncService::is_sync_feature_enabled
+components/sync/service/sync_service.cc	61	SyncService::CanSyncFeatureStart	SyncService::can_sync_feature_start
+components/sync/service/sync_service.cc	61	SyncService::IsEngineInitialized	SyncService::is_engine_initialized
+components/sync/service/sync_service.cc	61	SyncService::IsSyncFeatureActive	SyncService::is_sync_feature_active
+components/sync/service/sync_service.cc	61	SyncService::HasUnrecoverableError	SyncService::has_unrecoverable_error
 remoting/signaling/ftl_client_uuid_device_id_provider.h	15	(file)	FtlClientUuidDeviceIdProvider
 remoting/signaling/ftl_client_uuid_device_id_provider.cc	13	(file)	builtin no code outside functions
 remoting/signaling/ftl_client_uuid_device_id_provider.cc	13	FtlClientUuidDeviceIdProvider::FtlClientUuidDeviceIdProvider	FtlClientUuidDeviceIdProvider::new

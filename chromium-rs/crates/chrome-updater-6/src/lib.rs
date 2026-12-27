@@ -12,6 +12,9 @@
 //!
 //! ## C++ files covered
 //!
+//! - `chrome/updater/update_service.h` and `chrome/updater/update_service.cc`:
+//!   the [`update_service::UpdateService`] trait, its types and enum ranges,
+//!   and the `UpdateState` text and equality functions, in [`update_service`].
 //! - `chrome/updater/tag.h`: the types, `Parse`, `ReadTag`, `ReadTagAndOffset`,
 //!   `GetTagFromTagString`, and the binary tag size constants. The binary
 //!   read and write helpers take a [`tag::BinaryFormat`] in place of the PE,
@@ -33,9 +36,6 @@
 //! - `tag.cc` macOS functions `ReadTagFromApplicationInstanceXattr` and
 //!   `WriteTagStringToApplicationInstanceXattr`. They call `getxattr` and
 //!   `setxattr`, which cannot be tested on this platform.
-//! - `chrome/updater/update_service.cc`: `operator<<` and `operator==` on
-//!   `UpdateState`. They compare versions with `base::Version`, which is not
-//!   in `chromium-base`, and `update_service.h` is not in this slice.
 //! - `chrome/updater/update_service_impl.cc`, `update_service_impl.h`: the
 //!   EULA and OEM checks. They forward to `UpdateServiceImplImpl`, `PersistedData`
 //!   and `Configurator`, none of which is in this slice.
@@ -55,8 +55,10 @@
 //! - `tag_unittest.cc`: the `ExeTagTest`, `MsiTagTest`, `PkgBinaryTest` and
 //!   `PkgTagTest` tests, and the `ExeTagTestExeWriteTagTest` cases. They read
 //!   signed test binaries and need the PE, MSI and PKG readers.
-//! - `update_service_unittest.cc`: not ported, because the file tests
-//!   `update_service_impl` and `UpdateState`, which are not in this slice.
+//! - `update_service_unittest.cc`: `UpdateServiceTest.UpdateServiceState` is
+//!   ported in `update_service::tests`, with the same inputs and expected text.
+//!   Three more tests check the version comparison, the empty text of an
+//!   invalid version, and the enum ranges.
 //!
 //! ## Differences from the C++
 //!
@@ -74,11 +76,25 @@
 //!   string, as in C++.
 //! - `UnescapeURLComponent` is ported only for the rules the parser uses, in
 //!   [`url_unescape`]. The spoofing code point list is copied from base.
+//! - `UpdateService` is a trait. Its callbacks are `Box<dyn FnOnce>` for
+//!   `OnceCallback` and `Rc<dyn Fn>` for `RepeatingCallback`, and they are not
+//!   `Send`. The reference count is the caller's `Rc`.
+//! - `operator<<` and `operator==` on `UpdateState` are
+//!   [`update_service::UpdateStateDisplay`] and [`update_service::update_state_eq`].
+//!   `UpdateState` is a `chromium-mojom` type, so this crate cannot implement
+//!   `Display` or `PartialEq` for it. The derived `PartialEq` of the mojom type
+//!   compares the versions as text and also the installer text, so it is not
+//!   the C++ `operator==`.
+//! - The `EnumTraits` specializations become constants and `checked_cast_to_*`
+//!   functions, because the trait and the enums are both outside this crate.
+//! - `base::FilePath` becomes `std::path::Path`, and `base::Version` is the
+//!   stand-in of `components-update-client-s1`.
 //!
 pub mod parse;
 pub mod query_string;
 pub mod tag;
 pub mod tag_internal;
+pub mod update_service;
 pub mod url_unescape;
 
 #[cfg(test)]

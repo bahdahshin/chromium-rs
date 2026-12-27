@@ -1,0 +1,42 @@
+[package]
+name = "components-autofill-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/data_model/autofill_ai"
+
+[lints]
+workspace = true
+
+[dependencies]
+autofill-core-browser-1 = { path = "../autofill-core-browser-1" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s5 = { path = "../net-base-s5" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -72,23 +72,23 @@ chrome/updater/tag_internal.h	26	(file)	constants in tag_internal.rs
 chrome/updater/update_block_check.cc	14	(file)	missing non-Windows body needs UpdateService::Priority, which is not in this crate
 chrome/updater/update_block_check.cc	14	ShouldBlockUpdateForMeteredNetwork	missing needs UpdateService::Priority, which is not in this crate
 chrome/updater/update_block_check.h	10	(file)	missing declares a function that takes UpdateService::Priority, which is not in this crate
-chrome/updater/update_service.cc	84	(file)	missing operator<< and operator== need base::Version, which is not in chromium-base
-chrome/updater/update_service.cc	84	operator<<	missing needs base::Version, which is not in chromium-base
-chrome/updater/update_service.cc	84	operator==	missing needs base::Version, which is not in chromium-base
-chrome/updater/update_service.h	105	(file)	missing interface needs the UpdateState, RegistrationRequest and Priority types, which are not in this crate
-chrome/updater/update_service.h	105	UpdateService::GetVersion	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::FetchPolicies	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::RegisterApp	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::GetAppStates	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::RunPeriodicTasks	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::CheckForUpdate	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::Update	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::UpdateAll	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::Install	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::CancelInstalls	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::RunInstaller	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::GetUpdaterState	missing pure virtual method of the interface; its types are not in this crate
-chrome/updater/update_service.h	105	UpdateService::GetPoliciesJson	missing pure virtual method of the interface; its types are not in this crate
+chrome/updater/update_service.cc	84	(file)	update_state_eq, UpdateStateDisplay, and the helpers state_name, error_category_name and next_version_text in update_service
+chrome/updater/update_service.cc	84	operator<<	UpdateStateDisplay::fmt
+chrome/updater/update_service.cc	84	operator==	update_state_eq
+chrome/updater/update_service.h	105	(file)	UpdateService trait, the type aliases and update_state module, RpcError, StateUpdateCallback, EnumTraits constants and checked_cast_to_* functions in update_service
+chrome/updater/update_service.h	105	UpdateService::GetVersion	UpdateService::get_version
+chrome/updater/update_service.h	105	UpdateService::FetchPolicies	UpdateService::fetch_policies
+chrome/updater/update_service.h	105	UpdateService::RegisterApp	UpdateService::register_app
+chrome/updater/update_service.h	105	UpdateService::GetAppStates	UpdateService::get_app_states
+chrome/updater/update_service.h	105	UpdateService::RunPeriodicTasks	UpdateService::run_periodic_tasks
+chrome/updater/update_service.h	105	UpdateService::CheckForUpdate	UpdateService::check_for_update
+chrome/updater/update_service.h	105	UpdateService::Update	UpdateService::update
+chrome/updater/update_service.h	105	UpdateService::UpdateAll	UpdateService::update_all
+chrome/updater/update_service.h	105	UpdateService::Install	UpdateService::install
+chrome/updater/update_service.h	105	UpdateService::CancelInstalls	UpdateService::cancel_installs
+chrome/updater/update_service.h	105	UpdateService::RunInstaller	UpdateService::run_installer
+chrome/updater/update_service.h	105	UpdateService::GetUpdaterState	UpdateService::get_updater_state
+chrome/updater/update_service.h	105	UpdateService::GetPoliciesJson	UpdateService::get_policies_json
 chrome/updater/update_service_impl.cc	192	(file)	missing class needs PersistedData, Configurator and UpdateServiceImplImpl, not in this crate
 chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::UpdateServiceImpl	missing needs the update client, the thread pool and UpdateService types, which are not in this crate
 chrome/updater/update_service_impl.cc	192	UpdateServiceImpl::GetVersion	missing needs the update client, the thread pool and UpdateService types, which are not in this crate

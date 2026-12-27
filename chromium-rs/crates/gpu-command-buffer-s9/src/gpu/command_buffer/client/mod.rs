@@ -8,3 +8,4 @@ pub mod client_test_helper;
 pub mod gles2_cmd_helper;
 pub mod gles2_interface;
 pub mod readback_buffer_shadow_tracker;
+pub mod shared_image_interface;

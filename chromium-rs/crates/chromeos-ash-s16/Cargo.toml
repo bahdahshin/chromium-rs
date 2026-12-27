@@ -1,0 +1,34 @@
+[package]
+name = "chromeos-ash-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/boca"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s7 = { path = "../components-optimization-guide-s7" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

@@ -53,6 +53,15 @@ const O_NOFOLLOW: i32 = if cfg!(any(
     0o400000
 };
 
+/// The mode of a named download file, as `base::File::DoInitialize` gives it.
+/// Linux uses 0600 (owner only). On ChromeOS the C++ adds group and other read
+/// access (0644, `S_IRGRP | S_IROTH`); the `chromeos` feature selects that.
+const NAMED_FILE_MODE: u32 = if cfg!(feature = "chromeos") {
+    0o644
+} else {
+    0o600
+};
+
 /// `EEXIST`, the error of a temporary name that is already taken.
 const EEXIST: i32 = 17;
 
@@ -502,15 +511,13 @@ impl FileWriter {
             let path = self.path.borrow().clone();
             // FLAG_WRITE | FLAG_CREATE_ALWAYS | FLAG_NO_FOLLOW. `O_NOFOLLOW` makes
             // the open itself refuse a symbolic link, so there is no window
-            // between a check and the open. The mode is 0600, which is what
-            // `File::DoInitialize` uses on Linux. The ChromeOS build of C++ also
-            // gives group and other read access (0644); that is not done here.
+            // between a check and the open. The mode is `NAMED_FILE_MODE`.
             let file = OpenOptions::new()
                 .write(true)
                 .create(true)
                 .truncate(true)
                 .custom_flags(O_NOFOLLOW)
-                .mode(0o600)
+                .mode(NAMED_FILE_MODE)
                 .open(&path)
                 .map_err(map_open_error)?;
             *self.file.borrow_mut() = Some(file);
@@ -731,6 +738,37 @@ mod tests {
         assert!(path.exists());
         queue.run_until_idle();
         assert!(!path.exists());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn named_files_get_the_mode_of_the_build() {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        let dir = std::env::temp_dir().join(format!("sul-mode-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("temp dir");
+        let path = dir.join("named.bin");
+        let _ = std::fs::remove_file(&path);
+        let file = OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .custom_flags(O_NOFOLLOW)
+            .mode(NAMED_FILE_MODE)
+            .open(&path)
+            .expect("open named file");
+        let mode = file.metadata().expect("metadata").permissions().mode();
+        drop(file);
+        let _ = std::fs::remove_file(&path);
+        let _ = std::fs::remove_dir(&dir);
+        assert_eq!(mode & 0o777, NAMED_FILE_MODE);
+        assert_eq!(
+            NAMED_FILE_MODE,
+            if cfg!(feature = "chromeos") {
+                0o644
+            } else {
+                0o600
+            }
+        );
     }
 
     #[test]

@@ -9,7 +9,10 @@
 //! [`IdentityManagerForPrimaryFetcher`]. Its helpers do what the helpers of the
 //! C++ tests do: `SignIn()`, `SetPrimaryAccount`, `MakeAccountAvailable`,
 //! `WaitForAccessTokenRequestIfNecessaryAndRespondWithToken` and the others.
-//! The tests use the same inputs and expected values as the C++ tests.
+//! The tests use the same expected values as the C++ tests. Accounts are named
+//! by email address: where the C++ test derives another account from the
+//! primary one (`account_id.ToString() + "2"`), the port uses `me2@gmail.com`
+//! and `me3@gmail.com`, which play the same role.
 
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
@@ -48,11 +51,16 @@ fn account_id() -> CoreAccountId {
 }
 
 /// `access_token_info_("access token", base::Time::Now() + base::Hours(1),
-/// "id_token")`. The expiration time is only compared, not checked.
+/// "id_token")`. The expiration time is compared with the results, as the C++
+/// `EXPECT_EQ` does, and the port checks nothing else about it.
 fn access_token_info() -> AccessTokenInfo {
+    // The C++ fixture reads `base::Time::Now()` once, when it is built. The
+    // mock clock of the fixture starts at the same time, and the tests advance
+    // their clocks only after this value is taken.
+    let now = TestClock::default().now();
     AccessTokenInfo::new(
         "access token".to_owned(),
-        chromium_base::time::Time::default(),
+        now + TimeDelta::from_hours(1),
         "id_token".to_owned(),
     )
 }
@@ -129,6 +137,9 @@ struct State {
     refresh_tokens: BTreeSet<CoreAccountId>,
     /// Requests for accounts that have no request in the token service.
     deferred: Vec<PendingRequest>,
+    /// Real requests for accounts without a refresh token. The token service
+    /// fails them with AccountNotFound, when the test runs its loop.
+    real_unauthorized: Vec<u64>,
     next_id: u64,
     /// The fetchers that observe the identity manager.
     fetchers: Vec<Weak<Fetcher>>,
@@ -190,11 +201,15 @@ impl ProfileOAuth2TokenService for RealTokenService {
 
     fn start_request(
         &self,
-        _account_id: &CoreAccountId,
+        account_id: &CoreAccountId,
         _scopes: &ScopeSet,
         _consumer_name: &str,
     ) -> Option<RealRequest> {
-        self.start()
+        let request = self.start()?;
+        if !self.state.borrow().refresh_tokens.contains(account_id) {
+            self.state.borrow_mut().real_unauthorized.push(request.id);
+        }
+        Some(request)
     }
 
     fn start_request_with_context(
@@ -529,6 +544,28 @@ impl Env {
     /// account fail with AccountNotFound. Without a call to this, they never
     /// run, as in the C++ tests that do not run their loop.
     fn run_loop(&self) {
+        if let Some(real) = self.real.as_ref() {
+            let ids = mem::take(&mut self.state.borrow_mut().real_unauthorized);
+            for id in ids {
+                let entry = {
+                    let mut pending = real.token.pending.borrow_mut();
+                    pending
+                        .iter()
+                        .position(|request| request.id == id)
+                        .map(|index| pending.remove(index))
+                };
+                let Some(entry) = entry else {
+                    continue;
+                };
+                let fetcher = entry.cell.borrow_mut().take();
+                drop(entry);
+                if let Some(mut fetcher) = fetcher {
+                    fetcher
+                        .on_get_token_failure(GoogleServiceAuthError::create_account_not_found());
+                }
+            }
+            return;
+        }
         let requests: Vec<PendingRequest> = mem::take(&mut self.state.borrow_mut().deferred);
         for request in requests {
             (request.callback)(
@@ -772,15 +809,16 @@ fn one_shot_calls_back_when_signed_out() {
 #[test]
 fn one_shot_calls_back_when_no_refresh_token() {
     for consent in CONSENTS {
-        let env = Env::new();
+        let env = Env::new_real();
         let results = new_results();
+        // Signed in, but there is no refresh token -> we should get called back.
         env.set_primary_account(ConsentLevel::Sync);
         let _fetcher = env.create_fetcher_with_callback(
             recording_callback(&results),
             Mode::Immediate,
             consent,
         );
-        env.respond_with_error(GoogleServiceAuthError::create_account_not_found());
+        env.run_loop();
         assert_results(
             &results,
             &[(

@@ -387,7 +387,7 @@ fn pickle_network_response_info(value: &NetworkResponseInfo, pickle: &mut Pickle
     pickle.write_u64(value.fetch_duration.in_millis() as u64);
     let since_epoch = value.fetch_time - Time::UNIX_EPOCH;
     pickle.write_u64(since_epoch.in_millis() as u64);
-    pickle.write_string(value.bless_nonce.as_bytes());
+    pickle.write_string(&value.bless_nonce);
     pickle.write_string(value.base_request_url.spec());
 }
 
@@ -398,7 +398,7 @@ fn unpickle_network_response_info(
     let status_code = iterator.read_int()?;
     let fetch_duration_ms = iterator.read_u64()?;
     let fetch_time_ms = iterator.read_u64()?;
-    let bless_nonce = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    let bless_nonce = iterator.read_string()?.to_vec();
     let base_request_url = iterator.read_string()?.to_vec();
     let mut value = NetworkResponseInfo {
         status_code,
@@ -439,7 +439,7 @@ fn pickle_debug_stream_data(value: &DebugStreamData, pickle: &mut Pickle) {
     pickle.write_int(DEBUG_STREAM_DATA_VERSION);
     pickle_optional_network_response_info(&value.fetch_info, pickle);
     pickle_optional_network_response_info(&value.upload_info, pickle);
-    pickle.write_string(value.load_stream_status.as_bytes());
+    pickle.write_string(&value.load_stream_status);
 }
 
 /// `UnpickleDebugStreamData`. Only the current version is accepted.
@@ -450,7 +450,7 @@ fn unpickle_debug_stream_data(iterator: &mut PickleIterator<'_>) -> Option<Debug
     }
     let fetch_info = unpickle_optional_network_response_info(iterator)?;
     let upload_info = unpickle_optional_network_response_info(iterator)?;
-    let load_stream_status = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    let load_stream_status = iterator.read_string()?.to_vec();
     Some(DebugStreamData {
         fetch_info,
         upload_info,

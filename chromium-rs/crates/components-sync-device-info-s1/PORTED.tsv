@@ -92,30 +92,30 @@ components/strike_database/strike_database.cc	217	StrikeDatabase::SetProtoStrike
 components/strike_database/strike_database.cc	217	StrikeDatabase::OnGetProtoStrikes	StrikeDatabase::on_get_proto_strikes
 components/strike_database/strike_database.cc	217	StrikeDatabase::LoadKeys	StrikeDatabase::load_keys
 components/strike_database/strike_database.cc	217	StrikeDatabase::UpdateCache	StrikeDatabase::update_cache
-components/url_pattern/simple_url_pattern_matcher.h	108	(file)	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::protocol	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::username	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::password	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hostname	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::port	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::pathname	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::search	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hash	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	(file)	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	EscapePatternString	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.h	108	(file)	types PatternInit, Component, SimpleUrlPatternMatcher; trait UrlPatternEngine; the liburlpattern, re2 and url_pattern_util parts are its methods
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::protocol	PatternInit::protocol
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::username	PatternInit::username
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::password	PatternInit::password
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hostname	PatternInit::hostname
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::port	PatternInit::port
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::pathname	PatternInit::pathname
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::search	PatternInit::search
+components/url_pattern/simple_url_pattern_matcher.h	108	SimpleUrlPatternMatcher::PatternInit::hash	PatternInit::hash
+components/url_pattern/simple_url_pattern_matcher.cc	352	(file)	consts DEFAULT_OPTIONS, HOSTNAME_OPTIONS, PATHNAME_OPTIONS; enum EncodeKind; struct Options; struct ConstructorStringResult; trait UrlPatternEngine (liburlpattern, RE2 and url_pattern_util as its methods); the defaulted special members (destructors, moves) of PatternInit, Component and SimpleUrlPatternMatcher are derives or Drop
+components/url_pattern/simple_url_pattern_matcher.cc	352	EscapePatternString	escape_pattern_string
 components/url_pattern/simple_url_pattern_matcher.cc	352	IsAbsolutePathname	is_absolute_pathname
-components/url_pattern/simple_url_pattern_matcher.cc	352	ResolveRelativePathnamePattern	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::PatternInit::PatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Create	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Component	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Match	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Create	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	ParseConstructorString	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreatePatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreateFromPatternInit	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::SimpleUrlPatternMatcher	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Match	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
-components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::HostOnlyMatch	missing needs third_party/liburlpattern and re2, which no crate ports; not ported
+components/url_pattern/simple_url_pattern_matcher.cc	352	ResolveRelativePathnamePattern	resolve_relative_pathname_pattern
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::PatternInit::PatternInit	PatternInit::new
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Create	Component::create
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Component	builtin struct literal of Component, made in Component::create
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Component::Match	Component::match_value
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Create	SimpleUrlPatternMatcher::create
+components/url_pattern/simple_url_pattern_matcher.cc	352	ParseConstructorString	parse_constructor_string
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreatePatternInit	SimpleUrlPatternMatcher::create_pattern_init
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::CreateFromPatternInit	SimpleUrlPatternMatcher::create_from_pattern_init
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::SimpleUrlPatternMatcher	SimpleUrlPatternMatcher::new
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::Match	SimpleUrlPatternMatcher::match_url
+components/url_pattern/simple_url_pattern_matcher.cc	352	SimpleUrlPatternMatcher::HostOnlyMatch	SimpleUrlPatternMatcher::host_only_match
 components/webdata/common/web_data_results.h	67	(file)	enum WDResultType (Linux and ChromeOS values), struct WDTypedResult, struct WDResult<T>
 components/webdata/common/web_data_results.h	67	WDTypedResult::GetType	WDTypedResult::get_type
 components/webdata/common/web_data_results.h	67	WDTypedResult::WDTypedResult	WDTypedResult::new

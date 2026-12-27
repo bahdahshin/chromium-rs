@@ -206,3 +206,21 @@ fn content_hash_set_equality_compares_sorted_hashes_only() {
     assert_eq!(a, b);
     assert_ne!(a, ContentHashSet::default());
 }
+
+/// The strings may hold any bytes, as in C++.
+#[test]
+fn debug_stream_data_keeps_bytes_that_are_not_utf8() {
+    let data = super::DebugStreamData {
+        fetch_info: Some(super::NetworkResponseInfo {
+            bless_nonce: vec![0xff, 0x00, 0xfe],
+            ..Default::default()
+        }),
+        upload_info: None,
+        load_stream_status: vec![0x80, 0xc0],
+    };
+    let read = super::deserialize_debug_stream_data(&super::serialize_debug_stream_data(&data));
+    let read = read.expect("the pickle is current");
+    assert_eq!(data.load_stream_status, read.load_stream_status);
+    let nonce = read.fetch_info.map(|info| info.bless_nonce);
+    assert_eq!(Some(vec![0xff, 0x00, 0xfe]), nonce);
+}

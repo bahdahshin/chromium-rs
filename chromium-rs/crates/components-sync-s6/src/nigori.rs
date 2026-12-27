@@ -5,3 +5,5 @@
 //! Port of `components/sync/nigori`.
 
 pub mod nigori_state;
+
+pub mod pending_local_nigori_commit;

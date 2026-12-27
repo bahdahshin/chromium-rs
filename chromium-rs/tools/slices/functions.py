@@ -47,6 +47,12 @@ def functions(text):
                   rb"(\(\w+\))?", b"", text)
     text = re.sub(rb"\b(ABSL_\w+BOUND|GSL_POINTER|GSL_OWNER|STACK_ALLOCATED\(\);?|LIFETIME_BOUND|LOGICALLY_CONST|NOINLINE"
                   rb"|ALWAYS_INLINE|DISABLE_CFI_\w+|NO_SANITIZE\([^)]*\))", b"", text)
+    # A friend of another namespace or class is a function of another file.
+    text = re.sub(rb"\bfriend\s[^;{}()]*::\w+\([^;{}]*\);", b"", text)
+    # Annotations for the checks of locks and sequences.
+    text = re.sub(rb"\b(LOCKS_EXCLUDED|(EXCLUSIVE|SHARED)_LOCKS_REQUIRED|(EXCLUSIVE|SHARED)_LOCK_FUNCTION|UNLOCK_FUNCTION"
+                  rb"|LOCK_RETURNED|(PT_)?GUARDED_BY(_CONTEXT)?|VALID_CONTEXT_REQUIRED|ACQUIRED_(BEFORE|AFTER))\([^()]*(\([^()]*\))?[^()]*\)"
+                  rb"|\bNO_THREAD_SAFETY_ANALYSIS\b", b"", text)
     text = re.sub(rb"\b(class|struct)((?:\s+[A-Z][A-Z0-9_]+(?:\(\w+\))?)+)(\s+(?!final\b)\w+)", rb"\1\3", text)
     parser = Parser(Language(tree_sitter_cpp.language()))
 

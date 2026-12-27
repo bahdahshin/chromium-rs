@@ -136,15 +136,15 @@ media/base/stream_parser_buffer.cc	143	StreamParserBuffer::set_timestamp	StreamP
 media/base/stream_parser_buffer.cc	143	StreamParserBuffer::GetMemoryUsage	StreamParserBuffer::get_memory_usage
 media/base/decoder_status.h	63	(file)	DecoderStatusCodes
 media/base/decoder_status.h	63	DecoderStatusTraits::Group	DecoderStatusTraits::group
-media/base/decoder_status.h	63	ScopedDecodeTrace::track	missing tracing (perfetto) is not ported
+media/base/decoder_status.h	63	ScopedDecodeTrace::track	ScopedDecodeTrace::track
 media/base/decoder_status.cc	86	(file)	decoder_status
 media/base/decoder_status.cc	86	GetDecodeStatusString	decoder_status_to_string
 media/base/decoder_status.cc	86	operator<<	decoder_status_to_string
-media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
-media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
-media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	missing tracing (perfetto) is not ported
-media/base/decoder_status.cc	86	ScopedDecodeTrace::~ScopedDecodeTrace	missing tracing (perfetto) is not ported
-media/base/decoder_status.cc	86	ScopedDecodeTrace::EndTrace	missing tracing (perfetto) is not ported
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	ScopedDecodeTrace::new
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	ScopedDecodeTrace::new_for_buffer
+media/base/decoder_status.cc	86	ScopedDecodeTrace::ScopedDecodeTrace	ScopedDecodeTrace::new_eos
+media/base/decoder_status.cc	86	ScopedDecodeTrace::~ScopedDecodeTrace	Drop::drop
+media/base/decoder_status.cc	86	ScopedDecodeTrace::EndTrace	ScopedDecodeTrace::end_trace
 media/base/audio_decoder.h	37	(file)	AudioDecoder
 media/base/audio_decoder.h	37	AudioDecoder::Initialize	AudioDecoder::initialize
 media/base/audio_decoder.h	37	AudioDecoder::Decode	AudioDecoder::decode

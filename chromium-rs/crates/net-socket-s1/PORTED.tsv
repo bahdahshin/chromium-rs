@@ -64,44 +64,44 @@ net/socket/stream_socket.cc	20	StreamSocket::GetSSLCertRequestInfo	get_ssl_cert_
 net/socket/stream_socket.cc	20	StreamSocket::ConfirmHandshake	confirm_handshake
 net/socket/ssl_socket.h	17	(file)	SSLSocket
 net/socket/ssl_socket.h	17	SSLSocket::ExportKeyingMaterial	export_keying_material
-net/socket/ssl_client_socket.h	123	(file)	missing needs CertVerifier, TransportSecurityState, the session cache, and SCT auditing, which have no crates yet
-net/socket/ssl_client_socket.h	123	SSLClientSocket::GetECHRetryConfigs	missing needs the ECH config types from net/base, which have no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientSocket::GetServerTrustAnchorIDs	missing needs the trust anchor ID types from net/ssl, which have no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigChanged	missing needs SSLClientContext, which is not ported
-net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigForServersChanged	missing needs SSLClientContext, which is not ported
-net/socket/ssl_client_socket.h	123	SSLClientContext::config	missing needs SSLClientContext, which is not ported
-net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_config_service	missing needs SSLConfigService, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::cert_verifier	missing needs CertVerifier, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::transport_security_state	missing needs TransportSecurityState, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_client_session_cache	missing needs SSLClientSessionCache, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::sct_auditing_delegate	missing needs the SCT auditing delegate, which has no crate yet
-net/socket/ssl_client_socket.h	123	SSLClientContext::GetClientCertificateCachedServersForTesting	missing needs the client certificate cache, which has no crate yet
-net/socket/ssl_client_socket.cc	329	(file)	missing needs CertVerifier and the client certificate cache, which have no crates yet
-net/socket/ssl_client_socket.cc	329	AreCertificatesEqual	missing not ported; the X509Certificate trait is in net-ssl-s1 now
-net/socket/ssl_client_socket.cc	329	NetLogClearCachedClientCertParams	missing needs the client certificate cache and its NetLog parameters, which have no crates yet
-net/socket/ssl_client_socket.cc	329	NetLogClearMatchingCachedClientCertParams	missing needs the client certificate cache and its NetLog parameters, which have no crates yet
-net/socket/ssl_client_socket.cc	329	SSLClientSocket::RecordSSLConnectResult	missing needs SSL connect results and the ECH metrics, which are not ported yet
-net/socket/ssl_client_socket.cc	329	SSLClientSocket::SetSSLKeyLogger	missing needs SSLKeyLogger from net/ssl, which has no crate yet
+net/socket/ssl_client_socket.h	123	(file)	SSLClientSocket
+net/socket/ssl_client_socket.h	123	SSLClientSocket::GetECHRetryConfigs	get_ech_retry_configs
+net/socket/ssl_client_socket.h	123	SSLClientSocket::GetServerTrustAnchorIDs	get_server_trust_anchor_ids
+net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigChanged	on_ssl_config_changed
+net/socket/ssl_client_socket.h	123	SSLClientContext::Observer::OnSSLConfigForServersChanged	on_ssl_config_for_servers_changed
+net/socket/ssl_client_socket.h	123	SSLClientContext::config	config
+net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_config_service	ssl_config_service
+net/socket/ssl_client_socket.h	123	SSLClientContext::cert_verifier	cert_verifier
+net/socket/ssl_client_socket.h	123	SSLClientContext::transport_security_state	transport_security_state
+net/socket/ssl_client_socket.h	123	SSLClientContext::ssl_client_session_cache	ssl_client_session_cache
+net/socket/ssl_client_socket.h	123	SSLClientContext::sct_auditing_delegate	sct_auditing_delegate
+net/socket/ssl_client_socket.h	123	SSLClientContext::GetClientCertificateCachedServersForTesting	get_client_certificate_cached_servers_for_testing
+net/socket/ssl_client_socket.cc	329	(file)	record_ssl_connect_result
+net/socket/ssl_client_socket.cc	329	AreCertificatesEqual	are_certificates_equal
+net/socket/ssl_client_socket.cc	329	NetLogClearCachedClientCertParams	log_clear_cached_client_cert
+net/socket/ssl_client_socket.cc	329	NetLogClearMatchingCachedClientCertParams	log_clear_matching_cached_client_cert
+net/socket/ssl_client_socket.cc	329	SSLClientSocket::RecordSSLConnectResult	record_ssl_connect_result
+net/socket/ssl_client_socket.cc	329	SSLClientSocket::SetSSLKeyLogger	set_ssl_key_logger
 net/socket/ssl_client_socket.cc	329	SSLClientSocket::SerializeNextProtos	serialize_next_protos
-net/socket/ssl_client_socket.cc	329	SSLClientContext::SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::~SSLClientContext	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::GetEchMode	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::IsEchEnabled	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::CreateSSLClientSocket	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::GetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::SetClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::AddObserver	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::RemoveObserver	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnSSLContextConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnCertVerifierChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnTrustStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::OnClientCertStoreChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificateIfNeeded	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearMatchingClientCertificate	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificates	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
-net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigForServersChanged	missing needs SSLClientContext dependencies, which have no crates yet (CertVerifier, TransportSecurityState, session cache)
+net/socket/ssl_client_socket.cc	329	SSLClientContext::SSLClientContext	new
+net/socket/ssl_client_socket.cc	329	SSLClientContext::~SSLClientContext	builtin the context registers with nothing, so there is nothing to undo
+net/socket/ssl_client_socket.cc	329	SSLClientContext::GetEchMode	get_ech_mode
+net/socket/ssl_client_socket.cc	329	SSLClientContext::IsEchEnabled	is_ech_enabled
+net/socket/ssl_client_socket.cc	329	SSLClientContext::CreateSSLClientSocket	create_ssl_client_socket
+net/socket/ssl_client_socket.cc	329	SSLClientContext::GetClientCertificate	get_client_certificate
+net/socket/ssl_client_socket.cc	329	SSLClientContext::SetClientCertificate	set_client_certificate
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificate	clear_client_certificate
+net/socket/ssl_client_socket.cc	329	SSLClientContext::AddObserver	add_observer
+net/socket/ssl_client_socket.cc	329	SSLClientContext::RemoveObserver	remove_observer
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnSSLContextConfigChanged	on_ssl_context_config_changed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnCertVerifierChanged	on_cert_verifier_changed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnTrustStoreChanged	on_trust_store_changed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::OnClientCertStoreChanged	on_client_cert_store_changed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificateIfNeeded	clear_client_certificate_if_needed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearMatchingClientCertificate	clear_matching_client_certificate
+net/socket/ssl_client_socket.cc	329	SSLClientContext::ClearClientCertificates	clear_client_certificates
+net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigChanged	notify_ssl_config_changed
+net/socket/ssl_client_socket.cc	329	SSLClientContext::NotifySSLConfigForServersChanged	notify_ssl_config_for_servers_changed
 net/socket/transport_client_socket.h	19	(file)	TransportClientSocket
 net/socket/transport_client_socket.h	19	TransportClientSocket::Bind	bind
 net/socket/transport_client_socket.cc	14	(file)	TransportClientSocket
@@ -109,13 +109,13 @@ net/socket/transport_client_socket.cc	14	TransportClientSocket::SetNoDelay	set_n
 net/socket/transport_client_socket.cc	14	TransportClientSocket::SetKeepAlive	set_keep_alive
 net/socket/client_socket_factory.h	45	(file)	ClientSocketFactory
 net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateDatagramClientSocket	create_datagram_client_socket
-net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateTransportClientSocket	missing needs NetworkQualityEstimator from net/nqe, which has no crate yet
-net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext, which is not ported
-net/socket/client_socket_factory.cc	48	(file)	missing needs the TCP and UDP client sockets, and the SSL factory, from files with no crate yet
+net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateTransportClientSocket	missing needs NetworkQualityEstimator, which is in net-nqe-s2 (it depends on this crate), and TCPClientSocket, which is planned in net-socket-s2
+net/socket/client_socket_factory.h	45	ClientSocketFactory::CreateSSLClientSocket	missing a required trait method would break net-http-s6 (its NoSockets test factory) and net-disk-cache-s3 (its FakeSocketFactory), which implement the trait; SSLClientContext::create_ssl_client_socket is ported
+net/socket/client_socket_factory.cc	48	(file)	missing needs DefaultClientSocketFactory, which needs TCPClientSocket (net-socket-s2, planned) and UDPClientSocket (no crate yet)
 net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateDatagramClientSocket	missing needs UDPClientSocket from net/socket/udp_client_socket.h, which has no crate yet
-net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateTransportClientSocket	missing needs TCPClientSocket from net/socket/tcp_client_socket.h and NetworkQualityEstimator, which have no crate yet
-net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateSSLClientSocket	missing needs SSLClientContext, which is not ported
-net/socket/client_socket_factory.cc	48	ClientSocketFactory::GetDefaultFactory	missing needs DefaultClientSocketFactory, which needs the TCP and UDP client sockets
+net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateTransportClientSocket	missing needs TCPClientSocket (net-socket-s2, planned) and NetworkQualityEstimator (net-nqe-s2, which depends on this crate)
+net/socket/client_socket_factory.cc	48	DefaultClientSocketFactory::CreateSSLClientSocket	missing the class needs the TCP and UDP sockets, which have no crates; its SSL method is SSLClientContext::create_ssl_client_socket, which is ported
+net/socket/client_socket_factory.cc	48	ClientSocketFactory::GetDefaultFactory	missing needs DefaultClientSocketFactory, which needs TCPClientSocket (net-socket-s2, planned) and UDPClientSocket (no crate yet)
 net/socket/connect_job.h	214	(file)	missing needs CommonConnectJobParams and the delegate, whose parameters are types from crates that do not exist yet
 net/socket/connect_job.h	214	ConnectJob::Delegate::OnConnectJobComplete	missing the delegate gets the ConnectJob, and how a job is passed to its delegate is not decided yet
 net/socket/connect_job.h	214	ConnectJob::Delegate::OnNeedsProxyAuth	missing needs HttpResponseInfo and HttpAuthController, which have no crates yet

@@ -116,8 +116,6 @@ net/base/transport_info.cc	66	operator<<	builtin Display
 net/base/port_util.h	41	(file)	port_util
 net/base/port_util.cc	271	(file)	RESTRICTED_PORTS
 net/base/port_util.cc	271	GetExplicitlyAllowedPortsLock	allowed_ports
-net/base/port_util.cc	271	EXCLUSIVE_LOCKS_REQUIRED	allowed_ports
-net/base/port_util.cc	271	EXCLUSIVE_LOCKS_REQUIRED	allowed_ports
 net/base/port_util.cc	271	IsExplicitlyAllowedPort	is_explicitly_allowed_port
 net/base/port_util.cc	271	ParseRestrictedPortsFromFeatureParam	parse_restricted_ports_from_feature_param
 net/base/port_util.cc	271	MayConnectToLocalhost	may_connect_to_localhost
@@ -135,3 +133,5 @@ net/base/port_util.cc	271	IsAllowablePort	is_allowable_port
 net/base/port_util.cc	271	ScopedAllowablePortForTesting::ScopedAllowablePortForTesting	ScopedAllowablePortForTesting::new
 net/base/port_util.cc	271	ScopedAllowablePortForTesting::~ScopedAllowablePortForTesting	builtin Drop
 net/base/port_util.cc	271	ReloadLocalhostRestrictedPortsForTesting	reload_localhost_restricted_ports_for_testing
+net/base/port_util.cc	271	GetExplicitlyAllowedPorts	allowed_ports
+net/base/port_util.cc	271	GetExplicitlyAllowedPortsGeneration	allowed_ports

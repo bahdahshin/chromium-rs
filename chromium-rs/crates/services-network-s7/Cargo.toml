@@ -28,3 +28,8 @@ url-s3 = { path = "../url-s3" }
 
 [dev-dependencies]
 url-parse-s1 = { path = "../url-parse-s1" }
+
+[features]
+# Builds for ChromeOS. C++ `base::File` creates named files with mode 0644 on
+# ChromeOS, and 0600 elsewhere on Linux.
+chromeos = []

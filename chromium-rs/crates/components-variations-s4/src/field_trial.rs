@@ -132,20 +132,136 @@ pub fn build_field_trial_state_string(states: &[State]) -> String {
     result
 }
 
+/// `FieldTrial::Probability`.
+pub type Probability = i32;
+
+/// `FieldTrial::GetGroupBoundaryValue(divisor, entropy_value)`: the value in
+/// `[0, divisor)` that the entropy falls on. A small epsilon makes the
+/// conversion of boundary values consistent, as in C++.
+fn group_boundary_value(divisor: Probability, entropy_value: f64) -> Probability {
+    const EPSILON: f64 = 1e-8;
+    // `static_cast` of a double to an integer truncates. The providers return a
+    // value in [0, 1), so the value is not negative.
+    let result = (f64::from(divisor) * entropy_value + EPSILON) as Probability;
+    result.min(divisor.saturating_sub(1))
+}
+
 /// `base::FieldTrial`: a trial with the group that was chosen for it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FieldTrial {
     /// `trial_name_`.
     trial_name: String,
-    /// `group_name_`: the group chosen for the trial.
+    /// `group_name_`: the group chosen for the trial. Only final when
+    /// `group_chosen` is set.
     group_name: String,
     /// `group_reported_`: whether the trial was activated.
     activated: bool,
     /// `override_type_`.
     override_type: OverrideType,
+    /// `is_low_anonymity_`.
+    is_low_anonymity: bool,
+    /// `divisor_`: the total probability of the groups.
+    divisor: Probability,
+    /// `default_group_name_`.
+    default_group_name: String,
+    /// `random_`: the group boundary of the entropy value.
+    random: Probability,
+    /// `accumulated_group_probability_`.
+    accumulated_group_probability: Probability,
+    /// Whether `group_name` is final: `group_ != kNotFinalized` in C++.
+    group_chosen: bool,
+    /// `forced_`: whether `SetForced()` was called.
+    forced: bool,
 }
 
 impl FieldTrial {
+    /// `FieldTrial(name, total_probability, default_group_name, entropy_value,
+    /// is_low_anonymity, override_type)`: a trial whose group is not chosen yet.
+    fn new_randomized(
+        trial_name: &str,
+        total_probability: Probability,
+        default_group_name: &str,
+        entropy_value: f64,
+        is_low_anonymity: bool,
+    ) -> Self {
+        FieldTrial {
+            trial_name: trial_name.to_owned(),
+            group_name: String::new(),
+            activated: false,
+            override_type: OverrideType::None,
+            is_low_anonymity,
+            divisor: total_probability,
+            default_group_name: default_group_name.to_owned(),
+            random: group_boundary_value(total_probability, entropy_value),
+            accumulated_group_probability: 0,
+            group_chosen: false,
+            forced: false,
+        }
+    }
+
+    /// `FieldTrial::AppendGroup(name, group_probability)`. For a trial whose
+    /// choice is forced, only the name check is kept: the group that was forced
+    /// stays. Otherwise the group that makes the accumulated probability pass the
+    /// random value is chosen, if the choice is not final yet.
+    pub fn append_group(&mut self, name: &str, group_probability: Probability) {
+        if self.forced {
+            return;
+        }
+        self.accumulated_group_probability = self
+            .accumulated_group_probability
+            .saturating_add(group_probability);
+        if !self.group_chosen && self.accumulated_group_probability > self.random {
+            self.group_name = name.to_owned();
+            self.group_chosen = true;
+        }
+    }
+
+    /// `FieldTrial::FinalizeGroupChoice()`: a trial without a chosen group gets
+    /// its default group.
+    pub fn finalize_group_choice(&mut self) {
+        if self.group_chosen {
+            return;
+        }
+        self.accumulated_group_probability = self.divisor;
+        self.group_name = self.default_group_name.clone();
+        self.group_chosen = true;
+    }
+
+    /// `FieldTrial::SetForced()`: finalizes the group choice and fixes it.
+    pub fn set_forced(&mut self) {
+        self.finalize_group_choice();
+        self.forced = true;
+    }
+
+    /// `FieldTrial::GetGroupNameWithoutActivation()`: finalizes the choice, and
+    /// returns the group without activating the trial.
+    pub fn get_group_name_without_activation(&mut self) -> String {
+        self.finalize_group_choice();
+        self.group_name.clone()
+    }
+
+    /// `is_low_anonymity_`.
+    pub fn is_low_anonymity(&self) -> bool {
+        self.is_low_anonymity
+    }
+
+    /// Whether `SetForced()` was called.
+    pub fn is_forced(&self) -> bool {
+        self.forced
+    }
+
+    /// The default group, as given at creation.
+    pub fn default_group_name(&self) -> &str {
+        &self.default_group_name
+    }
+
+    /// The group name as it is now, without finalizing the group choice. It is
+    /// the empty string until the choice is final. The C++ calls
+    /// `GetGroupNameWithoutActivation()`, which finalizes first; this does not.
+    pub fn group_name_internal(&self) -> &str {
+        &self.group_name
+    }
+
     /// `trial_name()`.
     pub fn trial_name(&self) -> &str {
         &self.trial_name
@@ -166,8 +282,10 @@ impl FieldTrial {
         self.override_type != OverrideType::None
     }
 
-    /// `Activate()`: marks the trial as used. The name then has the `*` marker.
+    /// `Activate()`: finalizes the group choice and marks the trial as used.
+    /// The name then has the `*` marker.
     pub fn activate(&mut self) {
+        self.finalize_group_choice();
         self.activated = true;
     }
 
@@ -221,26 +339,95 @@ impl FieldTrialList {
         group_name: &str,
         override_type: OverrideType,
     ) -> Option<&FieldTrial> {
+        self.create_field_trial_with_low_anonymity(name, group_name, false, override_type)
+    }
+
+    /// `FieldTrialList::CreateFieldTrial(name, group_name, is_low_anonymity,
+    /// override_type)`. The trial is created with the forced group, as in C++:
+    /// a total probability of 100 and the group as its default, and it is then
+    /// forced. An existing trial is returned only when its group is the same.
+    pub fn create_field_trial_with_low_anonymity(
+        &mut self,
+        name: &str,
+        group_name: &str,
+        is_low_anonymity: bool,
+        override_type: OverrideType,
+    ) -> Option<&FieldTrial> {
         if name.is_empty() || group_name.is_empty() {
             return None;
         }
         if self
             .registered
             .get(name)
-            .is_some_and(|existing| existing.group_name != group_name)
+            .is_some_and(|existing| existing.group_name_internal() != group_name)
         {
             return None;
         }
-        Some(
-            self.registered
-                .entry(name.to_owned())
-                .or_insert_with(|| FieldTrial {
-                    trial_name: name.to_owned(),
-                    group_name: group_name.to_owned(),
-                    activated: false,
-                    override_type,
-                }),
+        Some(self.registered.entry(name.to_owned()).or_insert_with(|| {
+            let mut trial =
+                FieldTrial::new_randomized(name, 100, group_name, 0.0, is_low_anonymity);
+            trial.override_type = override_type;
+            trial.set_forced();
+            trial
+        }))
+    }
+
+    /// `FieldTrialList::FactoryGetFieldTrial(name, total_probability,
+    /// default_group_name, entropy_provider, randomization_seed,
+    /// is_low_anonymity)`, with the entropy value already taken from the
+    /// provider. An existing trial is returned as it is. Otherwise a trial whose
+    /// group is not chosen yet is registered; the caller appends the groups and
+    /// then calls `set_forced`. Returns `None` for an empty name, which C++
+    /// does not allow.
+    pub fn factory_get_field_trial(
+        &mut self,
+        name: &str,
+        total_probability: Probability,
+        default_group_name: &str,
+        entropy_value: f64,
+        is_low_anonymity: bool,
+    ) -> Option<&mut FieldTrial> {
+        if name.is_empty() {
+            return None;
+        }
+        Some(self.registered.entry(name.to_owned()).or_insert_with(|| {
+            FieldTrial::new_randomized(
+                name,
+                total_probability,
+                default_group_name,
+                entropy_value,
+                is_low_anonymity,
+            )
+        }))
+    }
+
+    /// `FieldTrial::CreateSimulatedFieldTrial(name, total_probability,
+    /// default_group_name, entropy_value)`: a trial that is not registered. The
+    /// caller owns it.
+    pub fn create_simulated_field_trial(
+        name: &str,
+        total_probability: Probability,
+        default_group_name: &str,
+        entropy_value: f64,
+    ) -> FieldTrial {
+        FieldTrial::new_randomized(
+            name,
+            total_probability,
+            default_group_name,
+            entropy_value,
+            false,
         )
+    }
+
+    /// `FieldTrialList::GetActiveFieldTrialGroups` (or the variant that includes
+    /// low anonymity trials): the trials that were activated, with their groups,
+    /// in name order. A low anonymity trial is left out unless asked for.
+    pub fn active_field_trial_groups(&self, include_low_anonymity: bool) -> Vec<(String, String)> {
+        self.registered
+            .values()
+            .filter(|trial| trial.activated && (include_low_anonymity || !trial.is_low_anonymity))
+            .map(|trial| (trial.trial_name.clone(), trial.group_name.clone()))
+            .collect()
     }
 
     /// `FieldTrialList::CreateTrialsFromString(trials_string, override_type)`.

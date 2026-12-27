@@ -75,20 +75,20 @@ net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggrega
 net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::AddCandidates	EvictionCandidateAggregator::add_candidates
 net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::AggregateCandidatesAndRunCallbacks	EvictionCandidateAggregator::aggregate_candidates_and_run_callbacks
 net/disk_cache/sql/eviction_candidate_aggregator.cc	113	EvictionCandidateAggregator::GetSizeOfShards	EvictionCandidateAggregator::get_size_of_shards
-net/filter/filter_source_stream.h	71	(file)	missing FilterSourceStream class and State enum not ported: Read writes into a shared IOBuffer, which net-base-s4 fills only once; brotli, gzip and zstd streams not ported
-net/filter/filter_source_stream.h	71	FilterSourceStream::FilterData	missing FilterSourceStream not ported (see the (file) row of filter_source_stream.h)
-net/filter/filter_source_stream.h	71	FilterSourceStream::GetTypeAsString	missing FilterSourceStream not ported (see the (file) row of filter_source_stream.h)
-net/filter/filter_source_stream.cc	234	(file)	missing kBufferSize and FilterSourceStream not ported; parse_encoding_type and get_content_encoding_types are ported
-net/filter/filter_source_stream.cc	234	FilterSourceStream::FilterSourceStream	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
-net/filter/filter_source_stream.cc	234	FilterSourceStream::Read	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
-net/filter/filter_source_stream.cc	234	FilterSourceStream::Description	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
-net/filter/filter_source_stream.cc	234	FilterSourceStream::MayHaveMoreBytes	missing FilterSourceStream not ported: shared IOBuffer can be filled only once
+net/filter/filter_source_stream.h	71	(file)	FilterSourceStream, FilterSourceStreamImpl and State (without STATE_FILTER_DATA_COMPLETE and STATE_DONE, which are never entered)
+net/filter/filter_source_stream.h	71	FilterSourceStream::FilterData	FilterSourceStreamImpl::filter_data
+net/filter/filter_source_stream.h	71	FilterSourceStream::GetTypeAsString	FilterSourceStreamImpl::get_type_as_string
+net/filter/filter_source_stream.cc	234	(file)	BUFFER_SIZE (kBufferSize), FilterSourceStream, DecodingSourceStreamFactory, create_decoding_source_stream; the encoding names are literals in parse_encoding_type_bytes
+net/filter/filter_source_stream.cc	234	FilterSourceStream::FilterSourceStream	FilterSourceStream::new
+net/filter/filter_source_stream.cc	234	FilterSourceStream::Read	FilterSourceStream::read
+net/filter/filter_source_stream.cc	234	FilterSourceStream::Description	FilterSourceStream::description
+net/filter/filter_source_stream.cc	234	FilterSourceStream::MayHaveMoreBytes	FilterSourceStream::may_have_more_bytes
 net/filter/filter_source_stream.cc	234	FilterSourceStream::ParseEncodingType	parse_encoding_type
 net/filter/filter_source_stream.cc	234	FilterSourceStream::GetContentEncodingTypes	get_content_encoding_types
-net/filter/filter_source_stream.cc	234	FilterSourceStream::CreateDecodingSourceStream	missing needs FilterSourceStream and the brotli, gzip and zstd source streams, which are not ported
-net/filter/filter_source_stream.cc	234	FilterSourceStream::DoLoop	missing FilterSourceStream not ported: DoLoop state machine over the shared IOBuffer
-net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadData	missing FilterSourceStream not ported: DoReadData state
-net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadDataComplete	missing FilterSourceStream not ported: DoReadDataComplete state
-net/filter/filter_source_stream.cc	234	FilterSourceStream::DoFilterData	missing FilterSourceStream not ported: DoFilterData writes into a shared IOBuffer
-net/filter/filter_source_stream.cc	234	FilterSourceStream::OnIOComplete	missing FilterSourceStream not ported: OnIOComplete callback
-net/filter/filter_source_stream.cc	234	FilterSourceStream::NeedMoreData	missing FilterSourceStream not ported: NeedMoreData hook
+net/filter/filter_source_stream.cc	234	FilterSourceStream::CreateDecodingSourceStream	create_decoding_source_stream
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoLoop	StreamState::do_loop
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadData	StreamState::do_read_data
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoReadDataComplete	StreamState::do_read_data_complete
+net/filter/filter_source_stream.cc	234	FilterSourceStream::DoFilterData	StreamState::do_filter_data
+net/filter/filter_source_stream.cc	234	FilterSourceStream::OnIOComplete	FilterSourceStream::on_io_complete
+net/filter/filter_source_stream.cc	234	FilterSourceStream::NeedMoreData	FilterSourceStreamImpl::need_more_data

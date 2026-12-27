@@ -87,3 +87,16 @@ services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::GetSourceIdFromScop
 services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::NotifyStartShutdown	notify_start_shutdown
 services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::AddObserver	add_observer
 services/metrics/public/cpp/ukm_recorder.cc	178	UkmRecorder::RemoveObserver	remove_observer
+services/metrics/public/cpp/ukm_entry_builder.h	18	(file)	the module ukm_entry_builder
+services/metrics/public/cpp/ukm_entry_builder.cc	12	(file)	the module ukm_entry_builder
+services/metrics/public/cpp/ukm_entry_builder.cc	12	UkmEntryBuilder::UkmEntryBuilder	UkmEntryBuilder::new
+services/metrics/public/cpp/ukm_entry_builder.cc	12	UkmEntryBuilder::~UkmEntryBuilder	builtin Drop
+services/metrics/public/cpp/ukm_entry_builder.cc	12	UkmEntryBuilder::SetMetric	UkmEntryBuilder::set_metric
+services/metrics/public/cpp/ukm_entry_builder_base.h	27	(file)	the module ukm_entry_builder_base
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	(file)	the module ukm_entry_builder_base
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::UkmEntryBuilderBase	UkmEntryBuilderBase::new
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::UkmEntryBuilderBase	UkmEntryBuilderBase::from_source_id_obj
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::SetMetricInternal	UkmEntryBuilderBase::set_metric_internal
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::Record	UkmEntryBuilderBase::record
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::GetEntryForTesting	UkmEntryBuilderBase::get_entry_for_testing
+services/metrics/public/cpp/ukm_entry_builder_base.cc	39	UkmEntryBuilderBase::TakeEntry	UkmEntryBuilderBase::take_entry

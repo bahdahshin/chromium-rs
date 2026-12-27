@@ -25,17 +25,24 @@
 //!   and parser that the C++ takes from libjingle.
 //! - `remoting/host/linux/x11_character_injector.h` and `.cc`, ported to
 //!   [`linux::x11_character_injector`]
+//! - `components/sync/nigori/pending_local_nigori_commit.h` and `.cc`, ported to
+//!   [`nigori::pending_local_nigori_commit`]
+//! - `components/sync/service/sync_service.h` and `.cc`, ported to
+//!   [`service::sync_service`]. The types of the header that no crate has are
+//!   ported in [`service::sync_service`] too: `Location` and the data types
+//!   of `components/sync/service/local_data_description.h` are in
+//!   [`service::local_data_description`].
 //!
 //! ## Not ported
 //!
-//! - `components/sync/nigori/pending_local_nigori_commit.h` and `.cc`: not
-//!   ported in this pass.
-//! - `components/sync/service/sync_service.h` and `.cc`: not ported in this
-//!   pass. The header declares the `SyncService` interface, a central class
-//!   whose methods use types from other headers that have no Rust version yet
-//!   (`SyncUserSettings`, `CoreAccountInfo`, `SyncCycleSnapshot`,
-//!   `TypeStatusMapForDebugging` and others). The Android-only
-//!   `GetJavaObject` is not ported either.
+//! - `components/sync/service/sync_service.h`: `SyncService::GetJavaObject`
+//!   and `SyncService::SetInvalidationsForSessionsEnabled` are compiled only
+//!   for Android, and are not ported.
+//! - `components/sync/service/local_data_description.h` and `.cc`: only the
+//!   data types that `SyncService` names are ported, in
+//!   [`service::local_data_description`]. The constructor of
+//!   `LocalDataDescription` from a list of URLs and `GetDomainsDisplayText` are
+//!   in the `.cc` file, which is not in this slice, and are not ported.
 //! - `components/sync/nigori/nigori_state.cc`: the `DCHECK` and `NOTREACHED`
 //!   of the C++ are not logged.
 //! - The proto conversions of the Jingle messages, `JingleMessageToProto` and
@@ -100,6 +107,9 @@
 //!   not `Send`.
 //! - The X11 character injector's tests run on virtual time from the task
 //!   queue, not on the wall clock.
+//! - The commit tests of `nigori::pending_local_nigori_commit` and the tests of
+//!   `service::sync_service` are written from the C++ code. The C++ tree has
+//!   no unit test file for these two files.
 //! - The Nigori state tests use `TestLib` in `nigori::nigori_state::tests`, a
 //!   copy of the test library of `components-sync-s5`, which is private to that
 //!   crate. Its X25519 keys are not X25519 values, and its HPKE seals the
@@ -125,7 +135,37 @@
 //!   `LOG(FATAL)` of the C++ code.
 //! - `TestClock` gives the time that the Nigori tests use in place of
 //!   `base::Time::Now()`. The tests only compare times with each other.
+//! - The pending commits take the key library as `Rc<L>`, the clock as
+//!   `Rc<dyn Clock>` and the random source of the scrypt salt as
+//!   `&dyn SecureRandom`. The C++ code reads `base::Time::Now()`, the global
+//!   `base::FeatureList` and `RandBytes`. The feature list is an argument of
+//!   [`nigori::pending_local_nigori_commit::PendingLocalNigoriCommit::try_apply`].
+//!   The factories are free functions, such as
+//!   [`nigori::pending_local_nigori_commit::for_set_custom_passphrase`], which
+//!   return a `Box` of the trait.
+//! - The commits need `L: 'static`, since the observer list holds
+//!   `dyn Cryptographer`, which is `'static`.
+//! - `on_success` and `on_failure` of the commits take `&mut self`. The done
+//!   callback of the trusted vault commit is a `Box<dyn FnOnce(bool)>` that is
+//!   taken when it runs. The C++ `CHECK(done_cb_)` is an `assert!`, so a second
+//!   result panics, as in C++. The callback cannot be null in this port.
+//! - The `DVLOG` messages of the commits are not logged.
+//! - `SyncService` is the trait [`service::sync_service::SyncService`]. Its
+//!   observers are `Rc<dyn SyncServiceObserver<SyncService = dyn SyncService>>`.
+//!   The two `GetUserSettings` overloads are `get_user_settings` (const) and
+//!   `get_user_settings_mut`.
+//! - `GetTypesWithUnsyncedData` gives a `HashMap`, as `flat_hash_map` does, and
+//!   `GetCurrentDeviceCacheGuidsForAllGaiaIds` a `BTreeSet`, as `flat_set` does.
+//!   The C++ `std::map` is a `BTreeMap`.
+//! - `DisableReasonSet` is a bit set of [`service::sync_service::DisableReason`].
+//! - `IS_CHROMEOS` in [`service::sync_service::IS_CHROMEOS`] is false in this
+//!   port. The check of the ChromeOS dashboard in `CanSyncFeatureStart` runs
+//!   only when it is true.
+//! - `UserActionableError` has the values of the Linux build.
+//! - The `CHECK`s of the commits are `assert!`s, the `DCHECK`s are
+//!   `debug_assert!`s.
 
 pub mod linux;
 pub mod nigori;
+pub mod service;
 pub mod signaling;

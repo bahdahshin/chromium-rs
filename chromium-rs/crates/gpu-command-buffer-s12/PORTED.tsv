@@ -1,28 +1,28 @@
 # C++ file	lines	function	in Rust
-gpu/command_buffer/service/scheduler.h	285	(file)	missing gpu::Scheduler and SchedulerImpl are ported in scheduler.rs; GetTaskRunner and the ScheduleTaskSink link are missing: SchedulerTaskRunner's OnceClosure is not Send, but the task graph needs Send closures
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::LOCKS_EXCLUDED	missing Clang thread-safety annotation; no function to port
+gpu/command_buffer/service/scheduler.h	285	(file)	Scheduler, SchedulerImpl and the Sequence types, in scheduler.rs
 gpu/command_buffer/service/scheduler.h	285	Scheduler::graph_validation_enabled	graph_validation_enabled
 gpu/command_buffer/service/scheduler.h	285	Scheduler::task_graph	task_graph
 gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::task_runner	field task_runner
-gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
 gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::default_priority	field default_priority
-gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
 gpu/command_buffer/service/scheduler.h	285	Scheduler::lock	lock
-gpu/command_buffer/service/scheduler.h	285	Scheduler::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	Scheduler::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
 gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::SchedulingState::RunsBefore	runs_before
-gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation; no function to port
-gpu/command_buffer/service/scheduler.cc	685	(file)	missing GetTaskRunner, GetSchedulerTraceTrack and SchedulingState::WriteIntoTrace are not ported (the GetTaskRunner link needs Send closures; the trace ones are perfetto); the rest is in scheduler.rs
+gpu/command_buffer/service/scheduler.h	285	Scheduler::CreateSequence	Scheduler::create_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::DestroySequence	Scheduler::destroy_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::GetTaskRunner	Scheduler::get_task_runner
+gpu/command_buffer/service/scheduler.h	285	Scheduler::CreateWaitSequence	Scheduler::create_wait_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::DestroyWaitSequence	Scheduler::destroy_wait_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::WaitForSyncTokens	Scheduler::wait_for_sync_tokens
+gpu/command_buffer/service/scheduler.h	285	Scheduler::ShouldYield	Scheduler::should_yield
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::enabled	field enabled
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::current_priority	field priority
+gpu/command_buffer/service/scheduler.h	285	Scheduler::ScheduleTaskLocked	Scheduler::schedule_task_locked
+gpu/command_buffer/service/scheduler.h	285	Scheduler::OnSequenceEnabledChanged	Scheduler::set_enabled
+gpu/command_buffer/service/scheduler.h	285	Scheduler::OnSequencePriorityChanged	Scheduler::set_sequence_priority
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::scheduled	field running_state
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::running	field running_state
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::HasTasksAndEnabled	has_tasks_and_enabled
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::IsRunnable	is_runnable
+gpu/command_buffer/service/scheduler.cc	685	(file)	missing GetSchedulerTraceTrack and SchedulingState::WriteIntoTrace are not ported (perfetto tracing only); the rest is in scheduler.rs
 gpu/command_buffer/service/scheduler.cc	685	GetTaskFlowId	get_task_flow_id
 gpu/command_buffer/service/scheduler.cc	685	GetSchedulerTraceTrack	missing tracing only: the perfetto trace track and flow IDs are not ported
 gpu/command_buffer/service/scheduler.cc	685	RecordSchedulerTimeHistogram	record_scheduler_time_histogram
@@ -72,7 +72,7 @@ gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::DestroyWaitSequence	d
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::WaitForSyncTokens	wait_for_sync_tokens
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetSequence	sequence
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetThreadState	thread
-gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetTaskRunner	missing the ScheduleTaskSink link: SchedulerTaskRunner's OnceClosure is not Send, but the task graph needs Send closures
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetTaskRunner	Scheduler::get_task_runner
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ScheduleTaskLocked	schedule_task_locked
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::OnSequenceEnabledChanged	set_enabled
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ShouldYield	should_yield
@@ -84,11 +84,11 @@ gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::FindNextTask	find_nex
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::RunNextTask	run_next_task
 gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ExecuteSequence	execute_sequence
 gpu/command_buffer/service/scheduler_task_runner.h	31	(file)	SchedulerTaskRunner: the class, in scheduler_task_runner.rs
-gpu/command_buffer/service/scheduler_task_runner.cc	53	(file)	SchedulerTaskRunner: the class, its ScheduleTaskSink and SequencedTaskRunner traits, in scheduler_task_runner.rs
+gpu/command_buffer/service/scheduler_task_runner.cc	53	(file)	SchedulerTaskRunner: the class and its ScheduleTaskSink trait, in scheduler_task_runner.rs
 gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::SchedulerTaskRunner	SchedulerTaskRunner::new
 gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::ShutDown	SchedulerTaskRunner::shut_down
-gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostDelayedTask	SequencedTaskRunner::post_delayed_task
-gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostNonNestableDelayedTask	SequencedTaskRunner::post_non_nestable_delayed_task
-gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::RunsTasksInCurrentSequence	SequencedTaskRunner::runs_tasks_in_current_sequence
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostDelayedTask	SchedulerTaskRunner::post_delayed_task
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostNonNestableDelayedTask	SchedulerTaskRunner::post_non_nestable_delayed_task
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::RunsTasksInCurrentSequence	SchedulerTaskRunner::runs_tasks_in_current_sequence
 gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::RunTask	SchedulerTaskRunner::run_task
 gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::~SchedulerTaskRunner	builtin

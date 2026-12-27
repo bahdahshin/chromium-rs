@@ -77,7 +77,7 @@ impl SecureRandom for CountingRandom {
 }
 
 /// A key of `components-sync-s3`, with its collaborators.
-struct TestNigori {
+pub(crate) struct TestNigori {
     nigori: S3Nigori,
     env: Rc<Env>,
 }
@@ -109,7 +109,7 @@ impl Nigori for TestNigori {
 /// The stand-in X25519 key of [`TestLib`]. Its public part is a fixed transform
 /// of the private part, and a key made from a public value has no private part.
 #[derive(Clone, Debug, PartialEq, Eq)]
-struct FakeKey {
+pub(crate) struct FakeKey {
     private: [u8; 32],
     public: [u8; 32],
 }
@@ -128,14 +128,14 @@ fn fake_public(private: &[u8; 32]) -> [u8; 32] {
 
 /// The HPKE KEM of [`TestLib`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum FakeHpkeKem {
+pub(crate) enum FakeHpkeKem {
     X25519,
     MlKem768,
 }
 
 /// The HPKE AEAD of [`TestLib`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum FakeHpkeAead {
+pub(crate) enum FakeHpkeAead {
     ChaCha20Poly1305,
     Aes128Gcm,
     Aes256Gcm,
@@ -144,7 +144,7 @@ enum FakeHpkeAead {
 /// The library of the tests: the Nigori factory, the key library and the HPKE
 /// library, all of them stand-ins except the Nigori keys.
 #[derive(Default)]
-struct TestLib {
+pub(crate) struct TestLib {
     env: Rc<Env>,
 }
 
@@ -484,7 +484,7 @@ impl HpkeLibrary for TestLib {
     }
 }
 
-fn new_lib() -> Rc<TestLib> {
+pub(crate) fn new_lib() -> Rc<TestLib> {
     Rc::new(TestLib::default())
 }
 

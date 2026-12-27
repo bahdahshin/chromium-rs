@@ -214,6 +214,11 @@ pub struct World {
     /// Whether the token service answers each access token request at once, with
     /// a token, as the C++ `set_auto_post_fetch_response_on_message_loop`.
     pub auto_post_fetch_response: bool,
+    /// How many times `RemoveAccessTokenDiagnosticsObserver` was called on the
+    /// token service.
+    pub diagnostics_observer_removals: usize,
+    /// The access token given to the last `InvalidateAccessToken` call.
+    pub invalidated_access_token: Option<String>,
 }
 
 /// An access token request that waits for its response.
@@ -231,6 +236,24 @@ pub struct PendingTokenRequest {
 
 impl World {
     /// `AccountTrackerService::SeedAccountInfo`: the account id is the Gaia id.
+    /// The account tracker fetched the account again, and its email is now
+    /// `email`, as `SimulateSuccessfulFetchOfAccountInfo` makes it.
+    pub fn replace_account_email(&mut self, account_id: &CoreAccountId, email: &str) {
+        if let Some(gaia_id) = self
+            .accounts
+            .get(account_id)
+            .map(|account| account.get_gaia_id().clone())
+        {
+            let info =
+                components_signin_s5::account_info::AccountInfoBuilder::<TestCapabilities>::new(
+                    &gaia_id, email,
+                )
+                .build(&self.features);
+            self.accounts.insert(account_id.clone(), info);
+        }
+    }
+
+    /// `AccountTrackerService::SeedAccountInfo`: the account of `gaia_id`, with `email`.
     pub fn seed_account(&mut self, gaia_id: &GaiaId, email: &str) -> CoreAccountId {
         let account_id = CoreAccountId::from_gaia_id(gaia_id);
         if !self.accounts.contains_key(&account_id) {
@@ -405,15 +428,14 @@ impl TokenServiceForIdentityManager for FakeTokenService {
         &self,
         account_id: &CoreAccountId,
         scopes: &ScopeSet,
-        _access_token: &str,
+        access_token: &str,
     ) {
-        self.world
-            .borrow_mut()
-            .events
-            .push(Event::AccessTokenRemoved(
-                account_id.clone(),
-                scopes.clone(),
-            ));
+        let mut world = self.world.borrow_mut();
+        world.invalidated_access_token = Some(access_token.to_owned());
+        world.events.push(Event::AccessTokenRemoved(
+            account_id.clone(),
+            scopes.clone(),
+        ));
     }
 
     fn get_wrapped_binding_key(&self, account_id: &CoreAccountId) -> Vec<u8> {
@@ -445,6 +467,10 @@ impl TokenServiceForIdentityManager for FakeTokenService {
         _callback: Box<dyn FnOnce(Option<BindingKeyRegistrationTokenResult>)>,
     ) -> bool {
         false
+    }
+
+    fn remove_access_token_diagnostics_observer(&self) {
+        self.world.borrow_mut().diagnostics_observer_removals += 1;
     }
 }
 
@@ -738,7 +764,19 @@ impl PrimaryAccountManagerForIdentityManager for FakePrimaryAccountManager {
         self.world.borrow().primary_info(consent_level)
     }
 
-    fn update_primary_account_info(&self) {}
+    fn update_primary_account_info(&self) {
+        // `PrimaryAccountManager::UpdatePrimaryAccountInfo` copies the email and
+        // the Gaia ID of the primary account from the account tracker.
+        let mut world = self.world.borrow_mut();
+        let world = &mut *world;
+        let Some(primary) = world.primary.as_mut() else {
+            return;
+        };
+        if let Some(account) = world.accounts.get(&primary.account_id) {
+            primary.email = account.get_email().to_owned();
+            primary.gaia = account.get_gaia_id().clone();
+        }
+    }
 }
 
 /// The signin client. Clearing the primary account is allowed, and the

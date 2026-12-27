@@ -18,15 +18,15 @@ chromeos/ash/components/metrics_reporting/reporting_settings.h	24	ReportingSetti
 chromeos/ash/components/metrics_reporting/reporting_settings.h	24	ReportingSettings::GetInteger	ReportingSettings::get_integer
 chromeos/ash/components/metrics_reporting/reporting_settings.h	24	ReportingSettings::GetList	ReportingSettings::get_list
 chromeos/ash/components/metrics_reporting/reporting_settings.h	24	ReportingSettings::GetReportingEnabled	ReportingSettings::get_reporting_enabled
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	(file)	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	PortLocker::GetPort	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	PortLocker::AssertNoPortsLockedOnCurrentThread	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	SinglePortLocker::port	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	(file)	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::PortLocker	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::~PortLocker	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::AssertNoPortsLockedOnCurrentThread	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	SinglePortLocker::SinglePortLocker	missing not ported in this crate yet
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	(file)	module port_locker
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	PortLocker::GetPort	PortLocker::get_port (and PortLocker::get_port_mut)
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	PortLocker::AssertNoPortsLockedOnCurrentThread	PortLocker::assert_no_ports_locked_on_current_thread
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.h	59	SinglePortLocker::port	SinglePortLocker::port (and SinglePortLocker::port_mut)
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	(file)	module port_locker
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::PortLocker	PortLocker::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::~PortLocker	builtin Drop
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	PortLocker::AssertNoPortsLockedOnCurrentThread	PortLocker::assert_no_ports_locked_on_current_thread
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_locker.cc	50	SinglePortLocker::SinglePortLocker	SinglePortLocker::new
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.h	28	(file)	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.h	28	PlatformChannelServerEndpoint::is_valid	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.h	28	PlatformChannelServerEndpoint::platform_handle	missing not ported in this crate yet
@@ -35,55 +35,55 @@ chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channe
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.cc	18	PlatformChannelServerEndpoint::PlatformChannelServerEndpoint	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.cc	18	PlatformChannelServerEndpoint::reset	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_channel_server_endpoint.cc	18	PlatformChannelServerEndpoint::Clone	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	(file)	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::operator=	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::operator==	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::equals	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::satisfies_any	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::satisfies_all	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::can_satisfy_any	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::readable	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::writable	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::peer_closed	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::peer_remote	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::quota_exceeded	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_readable	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_writable	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_peer_closed	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_peer_remote	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	(file)	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::~ScopedHandleBase	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator=	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::get	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator->	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::From	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::swap	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::release	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::reset	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::is_valid	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator==	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::CloseIfNecessary	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	MakeScopedHandle	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Handle	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Handle	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::~Handle	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::swap	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::is_valid	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::value	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::mutable_value	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::set_value	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Close	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::QuerySignalsState	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Close	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	CloseRaw	missing not ported in this crate yet
-chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	operator<	missing not ported in this crate yet
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	(file)	HandleSignalsState (re-exported from ash-mojo-proxy-mojo-core-core-4); HandleSignalsStateFromMojo
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	HandleSignalsState::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::HandleSignalsState	HandleSignalsStateFromMojo::from_mojo_state
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::operator=	HandleSignalsStateFromMojo::assign_mojo_state
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::operator==	builtin PartialEq
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::equals	HandleSignalsStateQueries::equals
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::satisfies_any	HandleSignalsStateQueries::satisfies_any
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::satisfies_all	HandleSignalsStateQueries::satisfies_all
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::can_satisfy_any	HandleSignalsStateQueries::can_satisfy_any
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::readable	HandleSignalsStateQueries::readable
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::writable	HandleSignalsStateQueries::writable
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::peer_closed	HandleSignalsStateQueries::peer_closed
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::peer_remote	HandleSignalsStateQueries::peer_remote
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::quota_exceeded	HandleSignalsStateQueries::quota_exceeded
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_readable	HandleSignalsStateQueries::never_readable
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_writable	HandleSignalsStateQueries::never_writable
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_peer_closed	HandleSignalsStateQueries::never_peer_closed
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle_signals_state.h	72	HandleSignalsState::never_peer_remote	HandleSignalsStateQueries::never_peer_remote
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	(file)	module handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	ScopedHandleBase::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::~ScopedHandleBase	builtin Drop
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	ScopedHandleBase::from_compatible
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::ScopedHandleBase	builtin move constructor
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator=	builtin move assignment
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::get	ScopedHandleBase::get
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator->	builtin Deref::deref
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::From	ScopedHandleBase::from_compatible
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::swap	ScopedHandleBase::swap
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::release	ScopedHandleBase::release
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::reset	ScopedHandleBase::reset
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::is_valid	ScopedHandleBase::is_valid
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::operator==	builtin PartialEq::eq
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	ScopedHandleBase::CloseIfNecessary	ScopedHandleBase::close_if_necessary
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	MakeScopedHandle	make_scoped_handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Handle	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Handle	Handle::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::~Handle	builtin nothing to drop
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::swap	Handle::swap
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::is_valid	Handle::is_valid
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::value	Handle::value
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::mutable_value	Handle::mutable_value
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::set_value	Handle::set_value
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::Close	Handle::close
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Handle::QuerySignalsState	Handle::query_signals_state
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	Close	close
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	CloseRaw	close_raw
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/handle.h	117	operator<	builtin PartialOrd (derive)
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/message.h	76	(file)	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/message.h	76	MessageHandle::MessageHandle	missing not ported in this crate yet
 chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/message.h	76	MessageHandle::MessageHandle	missing not ported in this crate yet
@@ -169,19 +169,21 @@ chromeos/ash/components/nearby/common/connections_manager/nearby_file_handler.cc
 chromeos/ash/components/nearby/common/connections_manager/nearby_file_handler.cc	71	NearbyFileHandler::ReleaseFilePayloads	missing not ported in this crate yet
 chromeos/ash/components/nearby/common/connections_manager/nearby_file_handler.cc	71	NearbyFileHandler::CreateFile	missing not ported in this crate yet
 chromeos/ash/components/nearby/common/connections_manager/nearby_file_handler.cc	71	NearbyFileHandler::DeleteFilesFromDisk	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	(file)	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthSessionStorage	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthHub	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetCryptohomeCore	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthPolicyConnector	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetLegacyAuthSurfaceRegistry	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthSurfaceRegistry	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::RegisterEngineFactory	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::RegisterEarlyLoginAuthPolicyConnector	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::ReleaseEarlyLoginAuthPolicyConnector	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::SetProfilePrefsAuthPolicyConnector	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetEngineFactories	missing not ported in this crate yet
-chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::Shutdown	missing not ported in this crate yet
+chromeos/ash/components/osauth/public/auth_parts.h	38	(file)	trait AuthParts
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthSessionStorage	AuthParts::get_auth_session_storage
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthHub	AuthParts::get_auth_hub
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetCryptohomeCore	AuthParts::get_cryptohome_core
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthPolicyConnector	AuthParts::get_auth_policy_connector
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetLegacyAuthSurfaceRegistry	AuthParts::get_legacy_auth_surface_registry
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetAuthSurfaceRegistry	AuthParts::get_auth_surface_registry
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::RegisterEngineFactory	AuthParts::register_engine_factory
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::RegisterEarlyLoginAuthPolicyConnector	AuthParts::register_early_login_auth_policy_connector
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::ReleaseEarlyLoginAuthPolicyConnector	AuthParts::release_early_login_auth_policy_connector
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::SetProfilePrefsAuthPolicyConnector	AuthParts::set_profile_prefs_auth_policy_connector
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::GetEngineFactories	AuthParts::get_engine_factories
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::Shutdown	AuthParts::shutdown
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::Create	missing defined in osauth/impl/auth_parts_impl.cc, which makes AuthPartsImpl; that class is in no slice
+chromeos/ash/components/osauth/public/auth_parts.h	38	AuthParts::Get	missing defined in osauth/impl/auth_parts_impl.cc, which returns the global AuthPartsImpl; that class is in no slice
 chromeos/ash/components/phonehub/notification.h	130	(file)	module notification (AppMetadata, Notification, enums)
 chromeos/ash/components/phonehub/notification.h	130	Notification::id	Notification::id
 chromeos/ash/components/phonehub/notification.h	130	Notification::app_metadata	Notification::app_metadata

@@ -1,16 +1,16 @@
 # C++ file	lines	function	in Rust
-components/autofill/core/browser/payments/payments_request_details.h	480	(file)	missing the central class needs autofill_profile.h and payments_window_manager.h, and no crate has them completely; UnmaskRequestDetails needs LanguageTag, which no crate has
-components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_real_pan	missing UnmaskResponseDetails is not ported yet (see the file row)
-components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_dcvv	missing UnmaskResponseDetails is not ported yet (see the file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	(file)	missing the central class needs autofill_profile.h and payments_window_manager.h, and no crate has them completely; UnmaskRequestDetails needs LanguageTag, which no crate has
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::UnmaskDetails	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::UnmaskRequestDetails	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::UnmaskResponseDetails	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::operator=	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeRequestDetails::OptChangeRequestDetails	missing not ported; the central class of this file is not ported (see its file row)
-components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeResponseDetails::OptChangeResponseDetails	missing not ported; the central class of this file is not ported (see its file row)
+components/autofill/core/browser/payments/payments_request_details.h	480	(file)	structs and enums of the file (types in payments_request_details; the other headers they name are described in lib.rs)
+components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_real_pan	UnmaskResponseDetails::with_real_pan
+components/autofill/core/browser/payments/payments_request_details.h	480	UnmaskResponseDetails::with_dcvv	UnmaskResponseDetails::with_dcvv
+components/autofill/core/browser/payments/payments_request_details.cc	379	(file)	derived Clone, Default and PartialEq (builtin defaults and copies)
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::UnmaskDetails	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskDetails::operator=	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::UnmaskRequestDetails	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskRequestDetails::operator=	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::UnmaskResponseDetails	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	UnmaskResponseDetails::operator=	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeRequestDetails::OptChangeRequestDetails	builtin Clone
+components/autofill/core/browser/payments/payments_request_details.cc	379	OptChangeResponseDetails::OptChangeResponseDetails	builtin Clone
 components/autofill/core/common/autocomplete_parsing_util.h	25	(file)	components_autofill_s8::autocomplete_parsing_result::AutocompleteParsingResult (struct, ported in components-autofill-s8)
 components/autofill/core/common/autocomplete_parsing_util.cc	242	(file)	constants kStandardizedAttributes-based lookups and kWellIntended keyword tables (in the functions below)
 components/autofill/core/common/autocomplete_parsing_util.cc	242	IsContactTypeHint	is_contact_type_hint

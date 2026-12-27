@@ -17,19 +17,18 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because about half of its 92 ported C++
-//! tests, `simple_url_loader.h` and three small files were not fully compared
-//! with the C++.
+//! This crate has not been accepted, because most of `simple_url_loader` and
+//! many of its 92 ported C++ tests were not compared with the C++.
 //!
 //! ## Not ported
 //!
-//! - `SetTimeoutTickClockForTest`. chromium-base has no `TickClock`. The
-//!   timeout timer is a task of the `TaskQueue` given to `create`, so it uses
-//!   that queue's clock, and the mock-time tests move that clock instead.
 //! - `CrossOriginRedirectStripsAuthorizationHeader`, in
-//!   `SimpleURLLoaderAuthorizationRedirectTest`. It needs a real loopback
-//!   server (`net::EmbeddedTestServer`) and the network service with its CORS
-//!   factory. The scripted server here does not open sockets.
+//!   `SimpleURLLoaderAuthorizationRedirectTest`. It runs through
+//!   `net::test_server::EmbeddedTestServer` (`net/test/embedded_test_server/`),
+//!   `NetworkContext` (`services/network/network_context.cc`) and
+//!   `CorsURLLoaderFactory` (`services/network/cors/cors_url_loader_factory.cc`).
+//!   None of these files is in `crates/INDEX.tsv`, so the test cannot run
+//!   against this port. The scripted server here does not open sockets.
 //! - The feature lookup of `kSimpleURLLoaderUseReadAndDiscardBodyOption`. The
 //!   caller sets it with `SimpleURLLoader::set_read_and_discard_body_enabled`.
 //! - Converting a `ResourceRequest` to the mojom `URLRequest` and reading a
@@ -57,8 +56,8 @@
 //!
 //! Those 92 tests are the C++ tests minus `CrossOriginRedirectStripsAuthorizationHeader`.
 //! Only the matrix group's basic, redirect, HTTP error, size-limit and net-error
-//! tests have had their inputs and expected values compared with the C++ tests
-//! so far. The other groups are not compared yet.
+//! tests, and the seven timeout tests, have had their inputs and expected values
+//! compared with the C++ tests so far. The other groups are not compared yet.
 //!
 //! `simple_url_loader::tests` (21) has the loader's own tests: the adopted pipe,
 //! the created-from location, the weak pointer, and the task priority of each
@@ -74,6 +73,13 @@
 //!
 //! ## Differences from the C++
 //!
+//! - `SetTimeoutTickClockForTest` takes an `Rc<dyn Clock>` (chromium-base
+//!   `time::Clock`) and is per thread. The timer is posted on the queue with the
+//!   delay that is left on the queue's clock until `timeout` after the hook
+//!   clock's time. With no hook, the delay is the timeout, as C++ `Now()`. The
+//!   mock-time tests set the hook to their queue, so the two clocks are equal
+//!   there. chromium-base's `TaskQueue::post_delayed` has no clock argument, so
+//!   a clock that moves apart from the queue is only approximated.
 //! - Scripted server and response code (accepted difference). The tests use
 //!   [`simple_url_loader::scripted_server`], a scripted `URLLoaderFactory`, not
 //!   the C++ `EmbeddedTestServer` and not a network service. The response code
@@ -123,21 +129,29 @@
 //!   constructor, are not ported.
 //! - The `GetTempDir` failure path of C++ is not modelled, because
 //!   `std::env::temp_dir` always returns a path.
-//! - Named download files are created with mode 0600 on Linux. C++ uses 0644 on
-//!   ChromeOS, which is not done.
+//! - Named download files are created with mode 0600. On ChromeOS (the
+//!   `chromeos` feature of this crate) they get mode 0644, as
+//!   `base::File::DoInitialize` gives them.
 //! - Errors of a download file follow C++. Creating the file maps the errno with
 //!   `base::File::OSErrorToFileError` and `net::FileErrorToNetError`, and the
 //!   temporary file the same way. If that gives `OK`, `net::MapSystemError` is
 //!   used. The errno tables were compared with `base/files/file_posix.cc` and
-//!   `net/base/net_errors_posix.cc`. The Linux errno values of the generic
-//!   numbering are used, as x86-64 and AArch64 have them. The other architectures
-//!   are not checked.
+//!   `net/base/net_errors_posix.cc`. The errno values are those of the generic
+//!   numbering, as x86-64 and AArch64 have them. They were checked against the
+//!   system headers `asm-generic/errno-base.h` and `asm-generic/errno.h`, not the
+//!   source tree. `ENOTSUP` is not in those headers; its value 95 is `EOPNOTSUPP`.
+//!   The other architectures are not checked.
 //! - The open of a named file uses `O_NOFOLLOW` in the open itself, so a link
 //!   cannot be followed between a check and the open. A symbolic link fails the
 //!   download. `O_NOFOLLOW` is 0400000 for the generic numbering, checked against
 //!   `asm-generic/fcntl.h`. The value 0100000 used for ARM and PowerPC was not
 //!   checked.
 //! - Temporary download files get a random name that differs from the C++ one.
+//! - The file work of a download (create, write, delete) runs on the loader's
+//!   queue, when the body is read. C++ runs it on a file sequence.
+//! - A failed write whose errno is 0 is `ERR_FAILED`. C++ maps the errno with
+//!   `net::MapSystemError`, which gives `OK` for 0, so the write would count as
+//!   a success.
 //! - `MAX_BYTES_TO_SNIFF` is `kMaxBytesToSniff` of `net/base/mime_sniffer.h`,
 //!   copied as 1024, because that header is in no crate here.
 //! - No `unsafe` code in this crate.

@@ -4,9 +4,14 @@
 
 //! Port of `net/socket/client_socket_factory.h`.
 //!
-//! Two methods are not here yet. `CreateTransportClientSocket` needs
-//! `NetworkQualityEstimator`, and `CreateSSLClientSocket` needs
-//! `SSLClientContext`. Neither is in a crate yet.
+//! Three items are not here yet. `CreateTransportClientSocket` needs
+//! `TCPClientSocket`, which is planned in `net-socket-s2`, and
+//! `NetworkQualityEstimator`, which is in `net-nqe-s2`, a crate that depends on
+//! this one. `CreateSSLClientSocket` is not in the trait, because adding a
+//! required method would break two implementors. The work it does is
+//! `SSLClientContext::create_ssl_client_socket` in `ssl_client_socket`.
+//! `GetDefaultFactory` needs `DefaultClientSocketFactory`, which needs the same
+//! TCP socket and `UDPClientSocket`, which has no crate.
 
 use net_base_s3::network_handle::NetworkHandle;
 use net_log_s1::net_log::NetLog;

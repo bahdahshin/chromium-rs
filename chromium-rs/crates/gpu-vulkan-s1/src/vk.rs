@@ -602,6 +602,24 @@ pub trait VulkanDriver: Send + Sync {
         memory: VkDeviceMemory,
         handle_type: VkExternalMemoryHandleTypeFlagBits,
     ) -> Option<std::os::fd::OwnedFd>;
+    /// `vkImportSemaphoreFdKHR`. `is_temporary` is
+    /// `VK_SEMAPHORE_IMPORT_TEMPORARY_BIT_KHR`. The driver owns `fd` when the
+    /// call succeeds. When it fails, the driver closes `fd`, as the C++ code does.
+    fn import_semaphore_fd(
+        &self,
+        device: VkDevice,
+        semaphore: VkSemaphore,
+        handle_type: VkExternalSemaphoreHandleTypeFlagBits,
+        is_temporary: bool,
+        fd: std::os::fd::OwnedFd,
+    ) -> VkResult;
+    /// `vkGetSemaphoreFdKHR`. `Err` holds the result of a failed call.
+    fn get_semaphore_fd(
+        &self,
+        device: VkDevice,
+        semaphore: VkSemaphore,
+        handle_type: VkExternalSemaphoreHandleTypeFlagBits,
+    ) -> Result<std::os::fd::OwnedFd, VkResult>;
     /// `vkAllocateMemory`.
     fn allocate_memory(
         &self,

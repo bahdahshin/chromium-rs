@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the processor of the variations
-//! seed and its C++ tests are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported
 //!
@@ -25,6 +25,12 @@
 //! - `components/safe_browsing/core/browser/db/sb_update_protocol_manager.h`
 //!   and `.cc`: complete, in [`sb_update_protocol_manager`]. The C++ has no unit
 //!   test file for it in this slice; the Rust tests are written for this port.
+//! - `components/variations/variations_seed_processor.h` and `.cc`: complete,
+//!   in [`variations_seed_processor`]. The processor takes the `FeatureList`
+//!   and the field trial params as traits, see the differences below. All 61
+//!   TYPED_TEST of `variations_seed_processor_unittest.cc` are ported as
+//!   `#[test]` in [`variations_seed_processor::tests`], each run in a Chrome
+//!   environment and in a WebView environment.
 //! - `components/variations/field_trial_internals_utils.h` and `.cc`: complete,
 //!   in [`field_trial_internals_utils`], with the field trial state strings in
 //!   [`field_trial`]. The 14 TEST_F of `field_trial_internals_utils_unittest.cc`
@@ -34,10 +40,6 @@
 //!
 //! These C++ files have no Rust code in this crate yet:
 //!
-//! - `components/variations/variations_seed_processor.h` and `.cc`. The
-//!   processor is large and depends on the study filtering of
-//!   `components-variations-s3`, which is ported, and on the
-//!   `base::FieldTrialList` emulation of [`field_trial`].
 //! - `components/segmentation_platform/internal/execution/processing/feature_list_query_processor.h`:
 //!   only its `DataType` enum and the callback type are in
 //!   [`feature_list_query_processor`]. The rest of the header is not ported.
@@ -47,13 +49,53 @@
 //! - `components/variations/variations_layers_unittest.cc`: all ported.
 //! - `components/variations/field_trial_internals_utils_unittest.cc`: all 14
 //!   TEST_F ported.
-//! - `components/variations/variations_seed_processor_unittest.cc`: not
-//!   ported, because `variations_seed_processor` is not ported.
+//! - `components/variations/variations_seed_processor_unittest.cc`: all 61
+//!   TYPED_TEST ported, each in two environments. The C++ fixture's process
+//!   globals (the feature list, the field trial list, the variation IDs and the
+//!   field trial params) are a fresh [`variations_seed_processor::tests`]
+//!   `Fixture` per test. The `AllowVariationIdWithForcingFlag` declared in the
+//!   header has no definition in the `.cc` and has no port.
 //! - `components/safe_browsing/core/browser/db/hash_prefix_list_unittest.cc`:
 //!   all ported.
 //!
 //! ## Differences from the C++
 //!
+//! - The processor is a struct, `VariationsSeedProcessor`, over a
+//!   `StickyActivationManager`. The C++ `base::FeatureList` is the trait
+//!   `FeatureListOverrides`, and `base::FieldTrialParamAssociator` is the trait
+//!   `FieldTrialParams`. Both are given to the processor in a `SeedEnvironment`,
+//!   with the field trial list, the command line, the histograms and the
+//!   subsampling decision.
+//! - `EntropyProviderSet` in `variations_layers` is the set of entropy
+//!   providers that `VariationsLayers` and the processor take. The C++ takes
+//!   the `EntropyProviders` class, whose accessors are virtual so that the
+//!   tests can mock them. `EntropyProviders` implements the trait.
+//! - `VariationsSeedProcessor::create_trial_from_study` returns an owned copy of
+//!   the `FieldTrial` after the group is chosen, not a `scoped_refptr`. The
+//!   `PassKey` parameters of the C++ are not in the Rust API.
+//! - The processor tests give the `StickyActivationManager` a local state in
+//!   both environments, where the C++ `ChromeEnvironment` and
+//!   `WebViewEnvironment` pass `nullptr`. Only the two `STICKY_AFTER_QUERY`
+//!   tests have a sticky study, and they use a local state in the C++ too. The
+//!   tests use the fixed reference time of 1800000000 seconds since the Unix
+//!   epoch, where the C++ uses `base::Time::Now()`.
+//! - `AssociateFieldTrialParams` in the C++ fails when the trial is already
+//!   active. The Rust trait does not see the field trial list, so that check is
+//!   not made, and the first association of a trial and group is kept, as the
+//!   `try_emplace` of the C++ does.
+//! - `StudyIsLowAnonymity` marks a trial as low anonymity. `FieldTrialList` has no
+//!   observer list of low anonymity trials: the flag is kept per trial, and
+//!   `active_field_trial_groups(include_low_anonymity)` filters on it.
+//! - `FieldTrial::group_name` and `FieldTrialList::find_full_name` activate the
+//!   trial, as in the C++. Simulated trials are never activated.
+//! - The tests' features are named as `BASE_FEATURE(kName, ...)` names them,
+//!   without the leading `k`: `kDisabled` is "Disabled".
+//! - The tests use the SHA-1 of `crypto-s1`'s reference module, as the other
+//!   ported tests do, and a copy of the in-memory user pref store of
+//!   `components-prefs-s2`'s tests, which is private to that crate. The
+//!   sticky-state checks are made on that local state. The check that
+//!   activating a real trial does not persist it has no observer to fire in the
+//!   port, so it only checks that the pref is still empty.
 //! - `VariationsLayers::new` takes the `Histograms` that record
 //!   `Variations.InvalidLayerReason`, which the C++ records directly.
 //! - The C++ enum values use Rust names: `InvalidLayerReason::InvalidId` for
@@ -107,3 +149,4 @@ pub mod field_trial_internals_utils;
 pub mod hash_prefix_list;
 pub mod sb_update_protocol_manager;
 pub mod variations_layers;
+pub mod variations_seed_processor;

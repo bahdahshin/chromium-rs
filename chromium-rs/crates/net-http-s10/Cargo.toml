@@ -1,0 +1,30 @@
+[package]
+name = "net-http-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/http"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-http-9 = { path = "../net-http-9" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s5 = { path = "../net-http-s5" }
+net-http-s6 = { path = "../net-http-s6" }
+net-http-s8 = { path = "../net-http-s8" }
+net-http-s9 = { path = "../net-http-s9" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s1 = { path = "../net-url-request-s1" }
+printing-s1 = { path = "../printing-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

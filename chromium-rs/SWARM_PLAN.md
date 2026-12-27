@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 waits for a decision.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent, so the work stops for a decision.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-3-last-repair) is in the section on the last repair of stage 3.
+The [current forecast](#stage-4-batch-1) is in the section on batch 1 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -771,7 +771,7 @@ The last 44 agents of stage 3 ported no new slices. They repaired and reviewed 1
 | Lines that count at the end, at this rate | about 786,000 (6.7%) |
 | Agents needed for 10% at this rate, in addition to the 1,900 | about 1,030 |
 
-About 235,000 lines of the candidates have everything they need now. Stage 4 does not start without a new decision.
+About 235,000 lines of the candidates have everything they need now. Stage 4 started after a new decision.
 
 What the check of the results changed:
 
@@ -782,6 +782,87 @@ What the check of the results changed:
 A comparison by hand covered the mDNS client, which reads packets from the local network, the clients for keys in hardware, and the serial port. A script compared all fields that the conversion of sync messages to values visits, about 1,400, with the C++. Apart from the numbers above, the Rust does what the C++ does.
 
 Not everything that reads such data has been compared by hand.
+
+### Stage 4, batch 1
+
+This batch ported classes that other code waits for: 14 new slices, open files in 23 existing crates, and six open slices of stage 3. Small shared classes for metrics came first, without agents.
+
+| | Lines |
+|---|---:|
+| New slices, handled | 22,000 |
+| New slices, fully ported | 15,436 (70.2%) |
+| New slices, fully ported and accepted | 8,199 (37.3%) |
+| Existing crates, additional lines that count | 8,301 |
+| **Additional lines that count** | **16,500** |
+
+Of these, 114 lines were in a pilot crate before.
+
+Six of 14 new slices are accepted. Of the open slices of stage 3, two are accepted now: `components-variations-s4` and `gpu-command-buffer-s12`. Seven of the nine open slices of stage 3 are still open.
+
+**Cost:** 119 agents and 23.8 million tokens, about 200,000 for each.
+
+**The batch counts about 140 lines for each agent**, after about 370 in stage 3. The limit for going on without a new decision is 250. Reasons:
+
+- Shared classes are harder than other code. They need many others, and their test files are long: 199 tests for one class, 285 for another.
+- About 7,200 lines of the new slices are fully ported, but their slices are not accepted. The open slices of stage 3 have about 6,300 more.
+- An error in a shared crate, made before the batch, kept the check script from passing for every slice. It is fixed. Some reviewers spent work on it.
+
+**Code that can start:** about 368,000 lines of the candidates have everything they need now, or need only headers that have a stand-in. Before the batch it was 262,000, counted the same way.
+
+**Forecast**, with about 428,000 lines (3.7%) that count now and 881 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 370 lines, as in stage 3 | about 758,000 | 6.5% |
+| about 140 lines, as in this batch | about 551,000 | 4.7% |
+
+What the check of the results changed:
+
+- The script that lists the C++ functions took annotations for locks for functions, and also functions of other files that a class names as friends. Files that lacked only those rows count now.
+- Two crates no longer built, because a class that they use had changed. They are fixed. In `components-feed-s1`, stored text may now hold any bytes, as in the C++.
+- A script looked for made-up constants. It found none that a C++ header in the source tree contradicts.
+
+A comparison by hand covered the messages for smart cards and security keys, and the lookup of full hashes for Safe Browsing. The Rust does what the C++ does. Not everything that reads such data has been compared by hand. `google-apis-common-s1` treats some encrypted video data differently from the C++, which is one reason why it is not accepted.
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chromeos-ash-s16` | 1,699 | 100% | Accepted |
+| `components-affiliations-s1` | 1,632 | 98% | Accepted |
+| `components-autofill-s13` | 1,718 | 35% | Not accepted: the tables of the entity types are generated from a file that is not in the source tree, so most of `entity_type` and 15 C++ tests are not ported |
+| `components-endpoint-fetcher-s1` | 1,400 | 86% | Accepted |
+| `components-optimization-guide-s9` | 1,694 | 100% | Accepted |
+| `google-apis-common-s1` | 1,390 | 67% | Not accepted: the handling of encrypted video data in `avc` is not ported, three of its C++ tests are weaker than the original, and five files were not compared with the C++ |
+| `gpu-command-buffer-s14` | 1,737 | 100% | Accepted |
+| `media-base-s10` | 1,669 | 64% | Not accepted: the peer-to-peer socket client does not pass on the socket type and option, and 13 C++ tests were not compared |
+| `net-base-s6` | 1,392 | 67% | Not accepted: `filename_util` and `values_util` for D-Bus are not ported |
+| `net-disk-cache-s6` | 1,727 | 100% | Not accepted: its 199 C++ tests are not ported, only 28 tests written for the port check it |
+| `net-http-s10` | 1,649 | 16% | Accepted |
+| `net-socket-s2` | 1,611 | 49% | Not accepted: the sequence-bound helper and 25 C++ tests that use sockets are not ported |
+| `remoting-host-s12` | 1,341 | 24% | Not accepted: four of its larger classes are not ported, and four files were not compared with the C++ |
+| `services-tracing-s2` | 1,341 | 63% | Not accepted: the class that owns the tracing process and two C++ tests are not ported |
+
+| Existing crate | Lines that counted before | Now |
+|---|---:|---:|
+| `chromeos-ash-s7` | 746 | 1,044 |
+| `components-autofill-s12` | 464 | 1,323 |
+| `components-optimization-guide-s2` | 1,279 | 1,729 |
+| `components-safe-browsing-s5` | 627 | 1,224 |
+| `components-services-s1` | 1,315 | 1,366 |
+| `components-sync-device-info-s1` | 1,372 | 1,832 |
+| `components-sync-s6` | 2,120 | 2,544 |
+| `components-user-manager-s1` | 505 | 1,256 |
+| `components-variations-s4` | 0 | 1,677 |
+| `crypto-obsolete-s1` | 577 | 1,054 |
+| `gpu-command-buffer-s12` | 0 | 369 |
+| `gpu-config-s1` | 358 | 465 |
+| `gpu-vulkan-s1` | 890 | 1,022 |
+| `media-base-s6` | 1,197 | 1,346 |
+| `net-dns-s2` | 1,124 | 1,429 |
+| `net-socket-s1` | 895 | 1,347 |
+| `remoting-base-s3` | 793 | 1,093 |
+| `remoting-host-s8` | 497 | 670 |
+| `remoting-protocol-s3` | 1,554 | 1,728 |
+| `services-network-s8` | 1,126 | 1,222 |
 
 ## 5. Rules for each slice
 
@@ -829,6 +910,6 @@ Most of the output will not be compared with the compiled C++, so expect undetec
 
 ## 9. Decisions needed
 
-1. Stage 2 missed its condition. Decided: repair its slices, then go on with stage 3 even if the forecast stays under 10%. Stage 4 needs a new decision.
+1. Stage 2 missed its condition. Decided: repair its slices, then go on with stage 3 even if the forecast stays under 10%. Stage 4 has started by decision, although it cannot reach 10%.
 2. Do files count that lack only code for other systems? The answer so far is no.
 3. Before stage 3: is there a route to retiring the C++, upstream or in a fork?

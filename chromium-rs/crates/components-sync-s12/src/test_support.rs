@@ -26,10 +26,16 @@ use crypto_s1::primitives::{HashState, HmacState};
 
 use crate::data_type_worker::{CommitQueueProxy, WorkerDataTypeProcessor};
 
+pub mod fake_cryptographer;
 pub mod mock_data_type_processor;
+pub mod mock_invalidation;
+pub mod mock_invalidation_tracker;
 pub mod single_type_mock_server;
 
+pub use fake_cryptographer::FakeCryptographer;
 pub use mock_data_type_processor::MockDataTypeProcessor;
+pub use mock_invalidation::MockInvalidation;
+pub use mock_invalidation_tracker::MockInvalidationTracker;
 pub use single_type_mock_server::SingleTypeMockServer;
 
 /// `FakeDataTypeProcessor`: a processor that has no local changes, and stores

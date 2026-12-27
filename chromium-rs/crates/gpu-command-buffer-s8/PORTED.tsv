@@ -52,9 +52,7 @@ gpu/command_buffer/client/implementation_base.cc	345	ImplementationBase::RunIfCo
 gpu/command_buffer/client/implementation_base.cc	345	RelaxedAtomicWriteMemcpyImageRowsSkippingPadding	relaxed_atomic_write_memcpy_image_rows_skipping_padding
 gpu/command_buffer/service/memory_tracking.h	74	(file)	MemoryTracker, MemoryTypeTracker
 gpu/command_buffer/service/memory_tracking.h	74	MemoryTracker::Observer::OnMemoryAllocatedChange	MemoryTrackerObserver::on_memory_allocated_change
-gpu/command_buffer/service/memory_tracking.h	74	MemoryTracker::GUARDED_BY	field mem_tracker_size
 gpu/command_buffer/service/memory_tracking.h	74	MemoryTypeTracker::memory_tracker	MemoryTypeTracker::memory_tracker
-gpu/command_buffer/service/memory_tracking.h	74	MemoryTypeTracker::GUARDED_BY	field mem_represented
 gpu/command_buffer/service/memory_tracking.cc	87	(file)	MemoryTracker, MemoryTypeTracker
 gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::MemoryTracker	MemoryTracker::new
 gpu/command_buffer/service/memory_tracking.cc	87	MemoryTracker::MemoryTracker	MemoryTracker::new_for_testing
@@ -88,6 +86,21 @@ media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecode	AudioDe
 media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecodeDone	AudioDecoderStreamTraits::on_decode_done
 media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnConfigChanged	AudioDecoderStreamTraits::on_config_changed
 media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnOutputReady	AudioDecoderStreamTraits::on_output_ready
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::ToString	AudioDecoderStreamTraits::type_name
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::NeedsBitstreamConversion	DecoderStreamTraits::needs_bitstream_conversion
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::CreateEOSOutput	DecoderStreamTraits::create_eos_output
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetIsPlatformDecoder	DecoderStreamTraits::set_is_platform_decoder
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetIsDecryptingDemuxerStream	DecoderStreamTraits::set_is_decrypting_demuxer_stream
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::SetEncryptionType	DecoderStreamTraits::set_encryption_type
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::DecoderStreamTraits	AudioDecoderStreamTraits::new
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::GetDecoderConfig	DecoderStreamTraits::get_decoder_config
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::ReportStatistics	DecoderStreamTraits::report_statistics
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::InitializeDecoder	DecoderStreamTraits::initialize_decoder
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecoderInitialized	AudioDecoderStreamTraits::initialize_decoder (its callback)
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnStreamReset	DecoderStreamTraits::on_stream_reset
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecode	DecoderStreamTraits::on_decode
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnDecodeDone	DecoderStreamTraits::on_decode_done
+media/filters/decoder_stream_traits.cc	240	DecoderStreamTraits::OnOutputReady	DecoderStreamTraits::on_output_ready
 media/filters/hls_demuxer_status.h	82	(file)	HlsDemuxerStatusCodes, HlsDemuxerStatusTraits, HlsDemuxerStatus, HlsDemuxerStatusCb, HlsDemuxerStatusCallback, HLS_DEMUXER_STATUS_MAX_VALUE
 media/filters/hls_demuxer_status.h	82	HlsDemuxerStatusTraits::Group	HlsDemuxerStatusTraits::group
 media/filters/hls_demuxer_status.h	82	HlsDemuxerStatusTraits::ReadableCodeName	HlsDemuxerStatusTraits::readable_code_name

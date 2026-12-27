@@ -95,6 +95,8 @@ pub struct RecordingObserver {
     /// records them: the accounts of each batch, oldest batch first.
     batch_change_records: RefCell<Vec<Vec<CoreAccountId>>>,
     inside_batch: Cell<bool>,
+    /// How many times `OnIdentityManagerShutdown` was called.
+    shutdowns: Cell<usize>,
 }
 
 impl RecordingObserver {
@@ -170,6 +172,10 @@ impl Observer<TestCapabilities> for RecordingObserver {
 
     fn on_extended_account_info_removed(&self, info: &AccountInfo<TestCapabilities>) {
         self.accounts_removed.borrow_mut().push(info.clone());
+    }
+
+    fn on_identity_manager_shutdown(&self) {
+        self.shutdowns.set(self.shutdowns.get() + 1);
     }
 }
 
@@ -606,6 +612,33 @@ impl Env {
             mutator.set_primary_account(account_id, consent_level, AccessPoint::StartPage, None);
         self.flush();
     }
+}
+
+/// `IdentityManager::Shutdown`, which the C++ tests do not call. The observers
+/// are told, the diagnostics observer is removed from the token service once,
+/// and the identity manager is consumed, so its services are released.
+#[test]
+fn shutdown_notifies_observers_and_removes_diagnostics_observer() {
+    let world: SharedWorld = Rc::new(RefCell::new(World {
+        all_credentials_loaded: true,
+        ..World::default()
+    }));
+    let clock: Rc<dyn chromium_base::time::Clock> = Rc::new(TestClock::default());
+    let im = IdentityManager::new(
+        FakeServices::new(Rc::clone(&world)),
+        FeatureList::default(),
+        clock,
+    );
+    let observer = Rc::new(RecordingObserver::default());
+    let observer_dyn: Rc<dyn Observer<TestCapabilities>> = observer.clone();
+    im.add_observer(&observer_dyn);
+    assert_eq!(observer.shutdowns.get(), 0);
+    assert_eq!(world.borrow().diagnostics_observer_removals, 0);
+
+    im.shutdown();
+
+    assert_eq!(observer.shutdowns.get(), 1);
+    assert_eq!(world.borrow().diagnostics_observer_removals, 1);
 }
 
 /// `TEST_F(IdentityManagerTest, Construct)`.
@@ -1411,6 +1444,12 @@ fn remove_access_token_from_cache() {
     env.set_refresh_token_for_account(&primary_account_id, TokenBindingInfo::default());
 
     env.remove_access_token_from_cache(&primary_account_id, access_token);
+
+    // The token is handed to the token service to be invalidated.
+    assert_eq!(
+        Some(access_token.to_owned()),
+        env.world.borrow().invalidated_access_token
+    );
 
     // RemoveAccessTokenFromCache should lead to OnAccessTokenRemovedFromCache
     // from IdentityManager::DiagnosticsObserver.
@@ -2360,6 +2399,42 @@ fn create_access_token_fetcher_with_custom_url_loader_factory() {
         .expect("a callback");
     assert_eq!(env.primary_account_id(), account_id);
     assert_eq!("sync", consumer);
+
+    // A second fetcher for another account, without a custom factory, uses the
+    // token service's default factory (`None` here). The C++ test cancels the
+    // first request before this; the pending requests are filtered by account
+    // instead, which checks the same factories.
+    env.seed_account(&test_gaia_id2(), TEST_EMAIL2);
+    let account_id2 = env
+        .account_info_by_gaia_id(&test_gaia_id2())
+        .get_account_id()
+        .clone();
+    env.set_refresh_token(&account_id2);
+    let _token_fetcher2 = env.im().create_access_token_fetcher_for_account(
+        &account_id2,
+        OAuthConsumerId::Sync,
+        Box::new(|_, _| {}),
+        Mode::Immediate,
+        Source::Profile,
+    );
+    env.flush();
+
+    let pending2: Vec<_> = env
+        .pending_token_requests()
+        .into_iter()
+        .filter(|request| request.account_id == account_id2)
+        .collect();
+    assert_eq!(1, pending2.len());
+    assert!(pending2[0].url_loader_factory.is_none());
+
+    let (account_id, consumer, _) = env
+        .diagnostics()
+        .requested
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(account_id2, account_id);
+    assert_eq!("sync", consumer);
 }
 
 /// `TEST_F(IdentityManagerTest, ObserveAccessTokenFetch)`.
@@ -2520,6 +2595,35 @@ fn observe_access_token_request_completion_after_revoking_refresh_token() {
     assert_eq!(
         0,
         histograms.total("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, IdentityManagerReflectsUpdatedEmailAddress)`,
+/// which is compiled only for ChromeOS, and is ported as the ChromeOS side of
+/// the code.
+#[test]
+fn identity_manager_reflects_updated_email_address() {
+    let env = Env::new();
+    env.set_primary_account_for_email(TEST_EMAIL, ConsentLevel::Sync);
+    let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
+    assert_eq!(TEST_EMAIL, primary_account_info.email);
+    let gaia_id = primary_account_info.gaia.clone();
+
+    // Simulate the flow wherein the user's email address was updated to the
+    // originally-created non-normalized version.
+    let normalized_email = "m.e@gmail.com";
+    env.world
+        .borrow_mut()
+        .replace_account_email(&primary_account_info.account_id, normalized_email);
+    env.simulate_successful_fetch_of_account_info(&primary_account_info.account_id);
+
+    // Verify that IdentityManager reflects the update.
+    let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
+    assert_eq!(gaia_id, primary_account_info.gaia);
+    assert_eq!(normalized_email, primary_account_info.email);
+    assert_eq!(
+        env.im().get_primary_account_info(ConsentLevel::Signin),
+        primary_account_info
     );
 }
 

@@ -15,9 +15,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because `identity_manager` and three
-//! latency tests of the access token fetcher were not fully compared with the
-//! C++.
+//! This crate has not been accepted, because about a third of the C++ tests of
+//! `identity_manager` were not compared.
 //!
 //! ## Not ported
 //!
@@ -32,12 +31,13 @@
 //!   [`identity_manager::InternalServicePrefs`] trait, in the C++ order. The
 //!   internal services themselves have no crate, so the prefs they register
 //!   are not defined here. These parts are not ported:
-//!   - `GetAccountManagerFacade`: the ChromeOS-only accessor returns
-//!     `account_manager::AccountManagerFacade`, a class of
-//!     `components/account_manager_core/account_manager_facade.h`, which no
-//!     crate has (`INDEX.tsv` does not list it). The port has no accessor for it.
 //!   - The Android JNI functions, and the iOS-only methods, are compiled only
-//!     for other systems.
+//!     for other systems. The iOS methods are the ones marked `IS_IOS` in
+//!     `identity_manager.h`: `IsBatchOfPrimaryAccountChangesInProgress`,
+//!     `StartBatchOfPrimaryAccountChanges`, `HasAccountWithRefreshTokenOnDevice`,
+//!     `GetAccountsOnDevice` and `FindAccountInfoOnDeviceByGaiaId`, and the
+//!     observer methods `OnAccountsOnDeviceChanged` and
+//!     `OnEndBatchOfPrimaryAccountChanges`.
 //!   - The friend functions of the header (`ClearPrimaryAccount`,
 //!     `SetRefreshTokenForAccount`, `MakeAccountAvailable` and the others) are
 //!     defined in `identity_test_utils.cc`, which no crate has. The tests
@@ -69,7 +69,7 @@
 //!   all 26 TEST cases are ported in `primary_account_access_token_fetcher::unittest`,
 //!   with the C++ inputs and expected values. The C++ fixture uses
 //!   `IdentityTestEnvironment`, which is in no slice, so the port uses a fake
-//!   identity manager. The 20 `TEST_P` cases run for both consent levels, and
+//!   identity manager. The 23 `TEST_P` cases run for both consent levels, and
 //!   the 3 `TEST_F` cases that are compiled only for ChromeOS are ported too.
 //!   The three latency cases, `WaitForCredentialsRecordsLatencyOnSuccess`,
 //!   `RetryOnRequestCanceledDoesNotDoubleCountWaitTime` and
@@ -79,14 +79,20 @@
 //!   `signin_metrics`. Each consent level runs on its own thread, since the
 //!   histograms are per thread.
 //! - `components/signin/public/identity_manager/identity_manager_unittest.cc`:
-//!   63 of its 68 `TEST_F` cases are ported in `identity_manager::unittest`,
+//!   64 of its 68 `TEST_F` cases are ported in `identity_manager::unittest`,
 //!   against the fake services of `identity_manager::fake`. The fake services
 //!   queue the events that the real services would send, and the fixture
-//!   flushes them, as the C++ `IdentityTestEnvironment` does. Each ported case
-//!   uses the C++ inputs and expected values.
-//!   The other 5 are compiled only for other platforms, and this port is built
-//!   for Linux:
-//!   - `IdentityManagerReflectsUpdatedEmailAddress`: ChromeOS only.
+//!   flushes them, as the C++ `IdentityTestEnvironment` does. The ported cases
+//!   use the C++ expected values. Some inputs differ: the two cookie-deletion
+//!   cases (`CallbackSentOnAccountsCookieDeletedByUserAction`,
+//!   `OnNetworkInitialized`) do not name the `SAPISID` cookie or the
+//!   `.google.com` domain, because the fake reports the change without a
+//!   cookie, and the binding-key cases do not pass the C++ token strings,
+//!   since the helpers take no token.
+//!   `IdentityManagerReflectsUpdatedEmailAddress` is compiled only for
+//!   ChromeOS, and it is ported as the ChromeOS side of the code. The other 4
+//!   are compiled only for other platforms, and this port is built for Linux
+//!   and ChromeOS:
 //!   - `AccountInfoFetchedWhenRefreshTokenAvailable`: Android only.
 //!   - `BatchOfPrimaryAccountChanges`, `FindAccountInfoOnDeviceByGaiaIdFound`
 //!     and `FindAccountInfoOnDeviceByGaiaIdMissing`: iOS only.
@@ -113,12 +119,26 @@
 //!   identity manager as observers. The port has no such wiring: the embedder
 //!   forwards the events of the services to the `on_*` methods of
 //!   [`identity_manager::IdentityManager`]. [`identity_manager::IdentityManager::shutdown`]
-//!   notifies the observers but does not release the services, since they
-//!   belong to the caller. It also does not remove the diagnostics observer
-//!   from the token service, which the port does not register with.
+//!   takes the identity manager by value. It notifies the observers, removes the
+//!   diagnostics observer from the token service, and drops the services. The C++
+//!   keeps the object alive after `Shutdown()` and resets the services one by one
+//!   in its own order. The port drops them together, in the field order of the
+//!   services type. The C++ constructor adds the identity manager as a diagnostics
+//!   observer of the token service, which the port does not do: the embedder
+//!   registers it, and `shutdown` removes it through
+//!   [`identity_manager::TokenServiceForIdentityManager::remove_access_token_diagnostics_observer`].
 //!   [`primary_account_change_event::PrimaryAccountChangeEvent`] is ported in
 //!   its own module, and the `PrimaryAccountChangeEvent` trait of
 //!   [`identity_manager`] has `to_event` to convert to it.
+//! - `GetAccountManagerFacade` (ChromeOS) is [`identity_manager::IdentityManager::get_account_manager_facade`].
+//!   The facade class has no crate, so it is the associated type of the
+//!   [`identity_manager::ChromeOsServices`] trait, which the embedder implements.
+//!   The port makes no call on the facade.
+//! - `InitParameters` is not a struct here: the services are given as one
+//!   value of the [`identity_manager::IdentityManagerServices`] trait. Its
+//!   default arguments (`Source::kProfile` for the token source of the
+//!   `CreateAccessTokenFetcher*` functions) are not defaults here: the callers
+//!   pass `Source::Profile`.
 //! - `GetDeviceAccountsSynchronizer` and the other mutator accessors return a
 //!   reference to what the services provide. The C++ returns null for some of
 //!   them on Linux (the device accounts synchronizer), and the port cannot
@@ -126,9 +146,11 @@
 //! - [`identity_manager::IdentityManager`] reads
 //!   `kAvoidAutoTriggerListAccountsOnStale` from the `FeatureList` given to
 //!   [`identity_manager::IdentityManager::new`], not from a process-wide list.
-//! - `DeserializeDebugStreamData` returns `None` when the `bless_nonce` or the
-//!   `load_stream_status` bytes are not UTF-8, because those fields are
-//!   `String`. The C++ `std::string` accepts any bytes there.
+//! - `NetworkResponseInfo::bless_nonce` and `DebugStreamData::load_stream_status`
+//!   are `Vec<u8>`, as the C++ `std::string` fields may hold any bytes. The
+//!   `Display` impl of `NetworkResponseInfo` shows bytes that are not UTF-8 as
+//!   U+FFFD, since a `fmt::Formatter` takes text. The C++ stream writes them as
+//!   they are.
 //! - When an account is removed, the C++ calls `AccountFetcherService::DestroyFetchers`
 //!   only on Android. The port does not call it.
 //! - The C++ observers are raw pointers, observed through `ObserverList`. The
@@ -140,6 +162,11 @@
 //! - The C++ `IdentityManager` is observed through `ScopedObservation`. Here the
 //!   embedder forwards the events to [`primary_account_access_token_fetcher::PrimaryAccountAccessTokenFetcher`].
 //! - `base::TimeTicks::Now()` is read from a [`chromium_base::time::Clock`].
+//! - The access token fetcher tests take the expiration time of their token from
+//!   `TestClock::default().now()` plus one hour, where the C++ fixture takes
+//!   `base::Time::Now()` plus one hour. The tests only compare that value with
+//!   the results, and both values come from the same expression, so the results
+//!   do not depend on the clock source.
 //! - `GetFeedConfig()` returns an `Rc<Config>`, not a reference. The config
 //!   lives per thread. `SetUseFeedQueryRequests` and the other setters replace
 //!   the config: an `Rc` returned earlier keeps the old value.

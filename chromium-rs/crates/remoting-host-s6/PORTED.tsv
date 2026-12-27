@@ -55,41 +55,41 @@ remoting/host/pairing_registry_delegate_linux.cc	248	PairingRegistryDelegateLinu
 remoting/host/pairing_registry_delegate_linux.cc	248	CreatePairingRegistryDelegate	create_pairing_registry_delegate
 remoting/host/security_key/security_key_ipc_constants.h	7	(file)	SECURITY_KEY_CONNECTION_ERROR, in src/security_key/security_key_ipc_constants.rs
 remoting/host/security_key/security_key_ipc_constants.cc	4	(file)	SECURITY_KEY_CONNECTION_ERROR, in src/security_key/security_key_ipc_constants.rs
-remoting/host/setup/daemon_controller.h	117	(file)	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::~Delegate	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetState	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::CheckPermission	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::SetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::UpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::Stop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_privileged	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_multi_process	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	(file)	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DaemonController	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::is_privileged	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::is_multi_process	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::GetState	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::GetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::CheckPermission	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::SetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::UpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::Stop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::GetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::~DaemonController	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DoSetConfigAndStart	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DoUpdateConfig	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DoStop	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetUsageStatsConsent	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeCompletionCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConfigCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConsentCallbackAndScheduleNext	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::OnServicingDone	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceOrQueueRequest	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceNextRequest	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
-remoting/host/setup/daemon_controller.cc	204	DaemonController::Create	missing missing the daemon controller is not ported: it needs the background thread and the platform delegate
+remoting/host/setup/daemon_controller.h	117	(file)	missing the declarations of Create and SetHostTypeForSetup are not ported: they need HostType and the Linux platform delegates. The rest of the file (State, AsyncResult, UsageStatsConsent, the callback types, UNPRIVILEGED_CONFIG_KEYS, Delegate) is in setup/daemon_controller.rs, see lib.rs
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::~Delegate	builtin the boxed Delegate is dropped on the delegate queue
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetState	Delegate::get_state
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetConfig	Delegate::get_config
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::CheckPermission	Delegate::check_permission
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::SetConfigAndStart	Delegate::set_config_and_start
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::UpdateConfig	Delegate::update_config
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::Stop	Delegate::stop
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::GetUsageStatsConsent	Delegate::get_usage_stats_consent
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_privileged	Delegate::is_privileged
+remoting/host/setup/daemon_controller.h	117	DaemonController::Delegate::is_multi_process	Delegate::is_multi_process
+remoting/host/setup/daemon_controller.cc	204	(file)	READONLY_CONFIG_KEYS in setup/daemon_controller.rs; kDaemonControllerThreadName is not used, since the delegate runs on a task queue
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DaemonController	DaemonController::new
+remoting/host/setup/daemon_controller.cc	204	DaemonController::is_privileged	DaemonController::is_privileged
+remoting/host/setup/daemon_controller.cc	204	DaemonController::is_multi_process	DaemonController::is_multi_process
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetState	DaemonController::get_state
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetConfig	DaemonController::get_config
+remoting/host/setup/daemon_controller.cc	204	DaemonController::CheckPermission	DaemonController::check_permission
+remoting/host/setup/daemon_controller.cc	204	DaemonController::SetConfigAndStart	DaemonController::set_config_and_start
+remoting/host/setup/daemon_controller.cc	204	DaemonController::UpdateConfig	DaemonController::update_config
+remoting/host/setup/daemon_controller.cc	204	DaemonController::Stop	DaemonController::stop
+remoting/host/setup/daemon_controller.cc	204	DaemonController::GetUsageStatsConsent	DaemonController::get_usage_stats_consent
+remoting/host/setup/daemon_controller.cc	204	DaemonController::~DaemonController	builtin Drop for Inner, which posts the delegate's deletion to the delegate queue
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetConfig	do_get_config
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoSetConfigAndStart	do_set_config_and_start
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoUpdateConfig	do_update_config
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoStop	do_stop
+remoting/host/setup/daemon_controller.cc	204	DaemonController::DoGetUsageStatsConsent	do_get_usage_stats_consent
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeCompletionCallbackAndScheduleNext	invoke_completion_callback_and_schedule_next
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConfigCallbackAndScheduleNext	invoke_config_callback_and_schedule_next
+remoting/host/setup/daemon_controller.cc	204	DaemonController::InvokeConsentCallbackAndScheduleNext	invoke_consent_callback_and_schedule_next
+remoting/host/setup/daemon_controller.cc	204	DaemonController::OnServicingDone	on_servicing_done
+remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceOrQueueRequest	service_or_queue_request
+remoting/host/setup/daemon_controller.cc	204	DaemonController::ServiceNextRequest	service_next_request
+remoting/host/setup/daemon_controller.cc	204	DaemonController::Create	missing Create of the Linux side is in daemon_controller_linux.cc: it needs HostType and the Linux platform delegates, which are not ported. The ChromeOS body in this file is NOTREACHED
 remoting/host/terminal_error.h	38	(file)	TerminalError struct and Reason enum, in src/terminal_error.rs
 remoting/host/terminal_error.cc	39	(file)	system_error_code_to_string, in src/terminal_error.rs
 remoting/host/terminal_error.cc	39	TerminalError::TerminalError	TerminalError::new

@@ -21,21 +21,21 @@ remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapte
 remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::NotifyFormatChanged	WebrtcAudioFifoSinkAdapter::notify_format_changed
 remoting/protocol/webrtc_audio_fifo_sink_adapter.cc	92	WebrtcAudioFifoSinkAdapter::FormatHandshakeCompleteForTesting	WebrtcAudioFifoSinkAdapter::format_handshake_complete_for_testing
 remoting/base/async_file_util.h	41	(file)	async_file_util module
-remoting/base/async_file_util.h	41	WriteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.h	41	WriteImportantFileAndEnsureParentDirAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.h	41	WriteFileWithPermissionsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.h	41	ReadFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.h	41	DeleteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.h	41	FileExistsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.h	41	WriteFileAsync	write_file_async
+remoting/base/async_file_util.h	41	WriteImportantFileAndEnsureParentDirAsync	write_important_file_and_ensure_parent_dir_async
+remoting/base/async_file_util.h	41	WriteFileWithPermissionsAsync	write_file_with_permissions_async
+remoting/base/async_file_util.h	41	ReadFileAsync	read_file_async
+remoting/base/async_file_util.h	41	DeleteFileAsync	delete_file_async
+remoting/base/async_file_util.h	41	FileExistsAsync	file_exists_async
 remoting/base/async_file_util.cc	133	(file)	async_file_util module
-remoting/base/async_file_util.cc	133	GetFileTaskTraits	missing base::TaskTraits belongs to the thread pool, which this crate does not have.
+remoting/base/async_file_util.cc	133	GetFileTaskTraits	get_file_task_traits
 remoting/base/async_file_util.cc	133	ReadFileToString	read_file
-remoting/base/async_file_util.cc	133	WriteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.cc	133	WriteImportantFileAndEnsureParentDirAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.cc	133	WriteFileWithPermissionsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.cc	133	ReadFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.cc	133	DeleteFileAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
-remoting/base/async_file_util.cc	133	FileExistsAsync	missing posts the work to base::ThreadPool and calls back on the caller's sequence; this crate has no thread pool. The blocking work is in async_file_util.
+remoting/base/async_file_util.cc	133	WriteFileAsync	write_file_async
+remoting/base/async_file_util.cc	133	WriteImportantFileAndEnsureParentDirAsync	write_important_file_and_ensure_parent_dir_async
+remoting/base/async_file_util.cc	133	WriteFileWithPermissionsAsync	write_file_with_permissions_async
+remoting/base/async_file_util.cc	133	ReadFileAsync	read_file_async
+remoting/base/async_file_util.cc	133	DeleteFileAsync	delete_file_async
+remoting/base/async_file_util.cc	133	FileExistsAsync	file_exists_async
 remoting/base/scoped_protobuf_http_request.h	16	(file)	ScopedProtobufHttpRequest
 remoting/base/scoped_protobuf_http_request.cc	11	(file)	ScopedProtobufHttpRequest
 remoting/base/scoped_protobuf_http_request.cc	11	ScopedProtobufHttpRequest::ScopedProtobufHttpRequest	ScopedProtobufHttpRequest::new

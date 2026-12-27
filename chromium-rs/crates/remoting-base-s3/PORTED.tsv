@@ -31,30 +31,28 @@ remoting/base/perfetto_trace_config.h	29	(file)	PerfettoTraceConfig struct; k*Pe
 remoting/base/perfetto_trace_config.cc	78	(file)	none outside functions
 remoting/base/perfetto_trace_config.cc	78	PerfettoTraceConfig::IsValid	PerfettoTraceConfig::is_valid
 remoting/base/perfetto_trace_config.cc	78	PerfettoTraceConfig::ToPerfettoConfig	missing builds a perfetto::TraceConfig protocol buffer, and no crate has the Perfetto protocol messages
-remoting/base/perfetto_tracing.h	17	(file)	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	(file)	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	OnPerfettoLogMessage	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	SetProcessTrackDescriptor	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	SetThreadTrackDescriptor	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::GetInstance	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Register	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Unregister	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::OnThreadNameChanged	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::GUARDED_BY	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::GetInstance	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::ScreenTrackRegistry	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::IsRegistered	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::MarkRegistered	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::Reset	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnSetup	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnStop	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	InitPerfettoTracing	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	SetCurrentThreadTrackName	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	GetPerfettoScreenTrack	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	NextPerfettoFrameTraceId	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
-remoting/base/perfetto_tracing.cc	256	ResetPerfettoTracingForTesting	missing uses the Perfetto SDK tracing API (SDK types, thread name observer, screen tracks), which no crate has
+remoting/base/perfetto_tracing.h	17	(file)	REMOTING_TRACE_CATEGORY, REMOTING_VIDEO_TRACE_CATEGORY, REMOTING_DEBUG_TRACE_CATEGORY, REMOTING_SUBCATEGORIES_PATTERN
+remoting/base/perfetto_tracing.cc	256	(file)	TraceSink, TracingInitArgs, Track, ThreadTrack, TrackDescriptor and the other descriptor types; the state is in PerfettoTracing
+remoting/base/perfetto_tracing.cc	256	OnPerfettoLogMessage	on_perfetto_log_message
+remoting/base/perfetto_tracing.cc	256	SetProcessTrackDescriptor	set_process_track_descriptor
+remoting/base/perfetto_tracing.cc	256	SetThreadTrackDescriptor	set_thread_track_descriptor
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::GetInstance	PerfettoTracing::new (the singleton is the field thread_name_observer)
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Register	ThreadNameObserver::register
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::Unregister	ThreadNameObserver::unregister
+remoting/base/perfetto_tracing.cc	256	ThreadNameObserver::OnThreadNameChanged	PerfettoTracing::on_thread_name_changed
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::GetInstance	PerfettoTracing::new (the singleton is the field screen_tracks)
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::ScreenTrackRegistry	ScreenTrackRegistry::new
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::IsRegistered	ScreenTrackRegistry::is_registered
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::MarkRegistered	ScreenTrackRegistry::mark_registered
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::Reset	ScreenTrackRegistry::reset
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnSetup	ScreenTrackRegistry::on_setup
+remoting/base/perfetto_tracing.cc	256	ScreenTrackRegistry::OnStop	ScreenTrackRegistry::on_stop
+remoting/base/perfetto_tracing.cc	256	InitPerfettoTracing	PerfettoTracing::init_perfetto_tracing
+remoting/base/perfetto_tracing.cc	256	SetCurrentThreadTrackName	PerfettoTracing::set_current_thread_track_name
+remoting/base/perfetto_tracing.cc	256	GetPerfettoScreenTrack	PerfettoTracing::get_perfetto_screen_track
+remoting/base/perfetto_tracing.cc	256	NextPerfettoFrameTraceId	PerfettoTracing::next_perfetto_frame_trace_id
+remoting/base/perfetto_tracing.cc	256	ResetPerfettoTracingForTesting	PerfettoTracing::reset_perfetto_tracing_for_testing
 remoting/base/running_samples.h	27	(file)	builtin sequence checker annotation left out; fields are struct fields
-remoting/base/running_samples.h	27	RunningSamples::GUARDED_BY_CONTEXT	missing thread-safety annotation on data_points_, not code; the sequence checker is left out
 remoting/base/running_samples.cc	38	(file)	none outside functions
 remoting/base/running_samples.cc	38	RunningSamples::RunningSamples	RunningSamples::new
 remoting/base/running_samples.cc	38	RunningSamples::~RunningSamples	builtin Drop (default)
@@ -118,7 +116,6 @@ media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::GetPosition	Sy
 media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::GetLength	SymphoniaSourceBridge::get_length
 media/filters/symphonia_source_bridge.h	18	SymphoniaSourceBridge::IsSeekable	SymphoniaSourceBridge::is_seekable
 media/filters/symphonia_data_source_bridge.h	58	(file)	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
-media/filters/symphonia_data_source_bridge.h	58	SymphoniaDataSourceBridge::GUARDED_BY_CONTEXT	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
 media/filters/symphonia_data_source_bridge.cc	190	(file)	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
 media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Deleter::operator()	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace
 media/filters/symphonia_data_source_bridge.cc	190	SymphoniaDataSourceBridge::Create	missing reads a DataSource on a blocking task runner and waits with WaitableEvent::WaitMany, which needs real threads; the cxx and symphonia side is not in the workspace

@@ -306,6 +306,8 @@ impl TokenServiceForIdentityManager for FakeTokenService {
     ) -> bool {
         false
     }
+
+    fn remove_access_token_diagnostics_observer(&self) {}
 }
 
 /// `AccountTrackerService`.

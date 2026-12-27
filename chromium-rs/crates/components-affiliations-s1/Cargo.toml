@@ -1,0 +1,29 @@
+[package]
+name = "components-affiliations-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/affiliations/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+sql-s2 = { path = "../sql-s2" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+sql-s1 = { path = "../sql-s1" }

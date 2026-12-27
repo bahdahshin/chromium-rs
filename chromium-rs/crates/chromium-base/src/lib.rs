@@ -19,6 +19,7 @@
 //! | `base::CommandLine` | [`command_line`] |
 //! | `base::Feature`, `ScopedFeatureList` | [`feature`] |
 //! | `UmaHistogram*`, `HistogramTester` | [`metrics::Histograms`] |
+//! | `HashMetricName`, `HashFieldTrialName` | [`metrics_hashes`] |
 //! | `base::FeatureParam` | [`feature::FeatureParam`], [`feature::EnumFeatureParam`] |
 //! | `base::TimeDeltaFromString` | [`time::time_delta_from_string`] |
 //! | `base::Pickle`, `base::PickleIterator` | [`pickle`] |
@@ -50,6 +51,7 @@ pub mod escape;
 pub mod feature;
 pub mod hash;
 pub mod metrics;
+pub mod metrics_hashes;
 pub mod observers;
 pub mod pickle;
 pub mod shared_memory;

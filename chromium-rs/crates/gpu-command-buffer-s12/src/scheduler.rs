@@ -42,6 +42,8 @@ use gpu_command_buffer_s7::retaining_one_shot_timer_holder::{
     RetainingOneShotTimer, SingleThreadTaskRunner,
 };
 
+use crate::scheduler_task_runner::{ScheduleTaskSink, SchedulerTaskRunner, SendOnceClosure};
+
 /// A runner of one thread's tasks, with the timers that the task graph makes
 /// for validation. It is `base::SingleThreadTaskRunner` as the scheduler uses
 /// it.
@@ -223,6 +225,9 @@ struct SequenceState {
     enabled: bool,
     running_state: RunningState,
     scheduling_state: SchedulingState,
+    /// `scheduler_task_runner_`: made by the first `GetTaskRunner` call, and
+    /// kept so that later calls return the same runner.
+    scheduler_task_runner: Option<Arc<SchedulerTaskRunner>>,
 }
 
 impl SequenceState {
@@ -239,6 +244,7 @@ impl SequenceState {
                 priority: SchedulingPriority::Low,
                 order_num: 0,
             },
+            scheduler_task_runner: None,
         }
     }
 }
@@ -433,6 +439,16 @@ impl Drop for Scheduler {
     }
 }
 
+/// The calls that a [`SchedulerTaskRunner`] makes on the scheduler.
+impl ScheduleTaskSink for Scheduler {
+    /// `Scheduler::ScheduleTask(sequence_id, task_closure)`. The name of the
+    /// inherent `schedule_task` is taken by the `Task` version, so this calls
+    /// [`Scheduler::schedule_task_closure`].
+    fn schedule_task(&self, sequence_id: SequenceId, task: SendOnceClosure) {
+        self.schedule_task_closure(sequence_id, task);
+    }
+}
+
 impl Scheduler {
     /// `Scheduler::Create(sync_point_manager)`. The clock is the system clock,
     /// and no histograms are recorded.
@@ -577,6 +593,25 @@ impl Scheduler {
         }
     }
 
+    /// `GetTaskRunner(sequence_id)`: the runner of the sequence. The first call
+    /// makes it, and later calls return the same runner.
+    ///
+    /// # Panics
+    /// Panics if the sequence does not exist, as the C++ `CHECK` does.
+    pub fn get_task_runner(self: &Arc<Self>, sequence_id: SequenceId) -> Arc<SchedulerTaskRunner> {
+        let mut state = lock(&self.state);
+        let sink: Arc<dyn ScheduleTaskSink> = self.clone();
+        let Some(sequence) = state.sequence_mut(sequence_id) else {
+            panic!("GetTaskRunner of a sequence that does not exist");
+        };
+        if let Some(runner) = &sequence.scheduler_task_runner {
+            return Arc::clone(runner);
+        }
+        let runner = SchedulerTaskRunner::new(&sink, sequence_id);
+        sequence.scheduler_task_runner = Some(Arc::clone(&runner));
+        runner
+    }
+
     /// `ScheduleTask(task)`.
     pub fn schedule_task(&self, task: Task) {
         let (mut graph, mut state) = self.lock_both();
@@ -672,6 +707,22 @@ impl Scheduler {
     /// # Panics
     /// Panics if the sequence does not exist, as the C++ `CHECK` does.
     pub fn destroy_sequence(&self, sequence_id: SequenceId) {
+        // The C++ calls `ShutDown()` on the runner with the lock released, since
+        // the runner takes its own lock. The runner stays in the sequence until
+        // it is removed, so a concurrent `GetTaskRunner` gets it back shut down.
+        let runner = {
+            let state = lock(&self.state);
+            assert!(
+                state.sequence(sequence_id).is_some(),
+                "DestroySequence of a sequence that does not exist"
+            );
+            state
+                .sequence(sequence_id)
+                .and_then(|sequence| sequence.scheduler_task_runner.clone())
+        };
+        if let Some(runner) = runner {
+            runner.shut_down();
+        }
         {
             let (mut graph, mut state) = self.lock_both();
             assert!(

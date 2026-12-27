@@ -3,15 +3,21 @@
 // found in the LICENSE file.
 
 //! `gpu/command_buffer/service/scheduler_task_runner.h` and `.cc`: a
-//! `base::SequencedTaskRunner` that posts its tasks to one sequence of the GPU
+//! sequenced task runner that posts its tasks to one sequence of the GPU
 //! scheduler.
 //!
-//! The calls that the C++ makes on `gpu::Scheduler` are the trait
-//! [`ScheduleTaskSink`]. The scheduler does not implement it yet (see the
-//! crate documentation): its closures must be `Send`, and these are not.
+//! The C++ class is a `base::SequencedTaskRunner` that any thread may post to.
+//! Its tasks are `Send` here, because the scheduler's task graph stores `Send`
+//! closures. So [`SchedulerTaskRunner`] is a type of its own, with
+//! [`SendOnceClosure`] tasks, and it does not implement the trait
+//! [`SequencedTaskRunner`], whose closures are not `Send`.
 //!
-//! The C++ `base::SequencedTaskRunner` is not in `chromium-base`, so the part
-//! that this class implements and calls is the trait [`SequencedTaskRunner`].
+//! The calls that the C++ makes on `gpu::Scheduler` are the trait
+//! [`ScheduleTaskSink`], which `crate::scheduler::Scheduler` implements.
+//!
+//! The C++ `base::SequencedTaskRunner` is not in `chromium-base`, so the
+//! trait [`SequencedTaskRunner`] stays as the interface of the other crates
+//! that post `OnceClosure`s.
 
 use std::cell::Cell;
 use std::panic::Location;
@@ -23,8 +29,13 @@ use gpu_command_buffer_s2::sequence_id::SequenceId;
 /// `base::OnceClosure`: a task that runs at most once.
 pub type OnceClosure = Box<dyn FnOnce()>;
 
+/// A task that may run on another thread: the closure of the scheduler's task
+/// graph.
+pub type SendOnceClosure = Box<dyn FnOnce() + Send>;
+
 /// The part of `base::SequencedTaskRunner` that the C++ `SchedulerTaskRunner`
-/// overrides, and the base class methods that call them.
+/// overrides, and the base class methods that call them. This trait is for
+/// tasks that stay on one thread.
 pub trait SequencedTaskRunner {
     /// `PostDelayedTask`. Returns false if the task was not accepted.
     fn post_delayed_task(
@@ -59,11 +70,12 @@ pub trait SequencedTaskRunner {
 }
 
 /// The calls of `gpu::Scheduler` that the task runner makes:
-/// `Scheduler::ScheduleTask(SequenceId, base::OnceClosure)`.
-pub trait ScheduleTaskSink {
+/// `Scheduler::ScheduleTask(SequenceId, base::OnceClosure)`. The scheduler may
+/// be used from any thread, so the sink is `Send + Sync`.
+pub trait ScheduleTaskSink: Send + Sync {
     /// Schedules `task` on the sequence `sequence_id`. The sequence runs its
     /// tasks in the order they are scheduled.
-    fn schedule_task(&self, sequence_id: SequenceId, task: OnceClosure);
+    fn schedule_task(&self, sequence_id: SequenceId, task: SendOnceClosure);
 }
 
 thread_local! {
@@ -75,7 +87,7 @@ thread_local! {
 
 /// `gpu::SchedulerTaskRunner`: a sequenced task runner for one `SequenceId`
 /// of the GPU scheduler. It does not support delayed tasks, and tasks that it
-/// runs do not support nested run loops.
+/// runs do not support nested run loops. It may be used from any thread.
 pub struct SchedulerTaskRunner {
     /// The scheduler that the tasks go to. `None` after [`Self::shut_down`].
     /// The C++ keeps a raw pointer, which `ShutDown()` must clear before the
@@ -139,7 +151,7 @@ impl SchedulerTaskRunner {
 
     /// Runs `task` if the runner is not shut down. The task runs without the
     /// lock held, so that it may call [`Self::shut_down`] or post a task.
-    fn run_task(runner: Arc<Self>, task: OnceClosure) {
+    fn run_task(runner: Arc<Self>, task: SendOnceClosure) {
         {
             // Handle the case where the sequence was shut down after this task
             // was posted but before it had a chance to run.
@@ -151,26 +163,33 @@ impl SchedulerTaskRunner {
         let _running = RunningGuard::enter(runner.sequence_id);
         task();
     }
-}
 
-impl SequencedTaskRunner for SchedulerTaskRunner {
-    fn post_delayed_task(
+    /// `PostDelayedTask`. Returns false if the runner is shut down, or the
+    /// scheduler is gone.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `delay` is not zero, as the C++ `CHECK` does.
+    pub fn post_delayed_task(
         &self,
         from_here: &Location<'_>,
-        task: OnceClosure,
+        task: SendOnceClosure,
         delay: TimeDelta,
     ) -> bool {
         self.post_non_nestable_delayed_task(from_here, task, delay)
     }
 
+    /// `PostNonNestableDelayedTask`. Returns false if the runner is shut down,
+    /// or the scheduler is gone.
+    ///
     /// # Panics
     ///
     /// Panics if `delay` is not zero, as the C++ `CHECK` does. The check runs
     /// only when the runner still accepts tasks.
-    fn post_non_nestable_delayed_task(
+    pub fn post_non_nestable_delayed_task(
         &self,
         _from_here: &Location<'_>,
-        task: OnceClosure,
+        task: SendOnceClosure,
         delay: TimeDelta,
     ) -> bool {
         let guard = lock(&self.scheduler);
@@ -193,27 +212,39 @@ impl SequencedTaskRunner for SchedulerTaskRunner {
         true
     }
 
-    fn runs_tasks_in_current_sequence(&self) -> bool {
+    /// `base::TaskRunner::PostTask`: a delayed task with no delay.
+    pub fn post_task(&self, from_here: &Location<'_>, task: SendOnceClosure) -> bool {
+        self.post_delayed_task(from_here, task, TimeDelta::ZERO)
+    }
+
+    /// `base::TaskRunner::PostNonNestableTask`: a non-nestable task with no
+    /// delay.
+    pub fn post_non_nestable_task(&self, from_here: &Location<'_>, task: SendOnceClosure) -> bool {
+        self.post_non_nestable_delayed_task(from_here, task, TimeDelta::ZERO)
+    }
+
+    /// `RunsTasksInCurrentSequence`: whether the caller runs inside a task of
+    /// this runner's sequence.
+    pub fn runs_tasks_in_current_sequence(&self) -> bool {
         CURRENT_SEQUENCE_ID.with(|current| current.get()) == Some(self.sequence_id)
     }
 }
 
 #[cfg(test)]
-#[allow(clippy::arc_with_non_send_sync)]
 mod tests {
     use super::*;
-    use std::cell::RefCell;
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
     /// A scheduler that keeps the tasks it is given, so that a test can run
     /// them in order, as the scheduler does.
     #[derive(Default)]
     struct FakeScheduler {
-        scheduled: RefCell<Vec<(SequenceId, OnceClosure)>>,
+        scheduled: Mutex<Vec<(SequenceId, SendOnceClosure)>>,
     }
 
     impl ScheduleTaskSink for FakeScheduler {
-        fn schedule_task(&self, sequence_id: SequenceId, task: OnceClosure) {
-            self.scheduled.borrow_mut().push((sequence_id, task));
+        fn schedule_task(&self, sequence_id: SequenceId, task: SendOnceClosure) {
+            lock(&self.scheduled).push((sequence_id, task));
         }
     }
 
@@ -221,10 +252,10 @@ mod tests {
         /// Removes the first scheduled task, runs it, and returns the sequence
         /// it was scheduled on. Returns `None` if no task is scheduled.
         fn run_next(&self) -> Option<SequenceId> {
-            // The borrow ends before the task runs, so that the task may
+            // The lock ends before the task runs, so that the task may
             // schedule more tasks.
             let (sequence_id, task) = {
-                let mut scheduled = self.scheduled.borrow_mut();
+                let mut scheduled = lock(&self.scheduled);
                 if scheduled.is_empty() {
                     return None;
                 }
@@ -235,7 +266,7 @@ mod tests {
         }
 
         fn count(&self) -> usize {
-            self.scheduled.borrow().len()
+            lock(&self.scheduled).len()
         }
     }
 
@@ -258,15 +289,18 @@ mod tests {
     fn post_task_schedules_on_the_sequence_and_runs_the_task() {
         let scheduler = Arc::new(FakeScheduler::default());
         let (_sink, runner) = make_runner(&scheduler, seq(7));
-        let ran = Arc::new(Cell::new(false));
+        let ran = Arc::new(AtomicBool::new(false));
         let ran_in_task = ran.clone();
 
-        assert!(runner.post_task(Location::caller(), Box::new(move || ran_in_task.set(true)),));
+        assert!(runner.post_task(
+            Location::caller(),
+            Box::new(move || ran_in_task.store(true, Ordering::SeqCst)),
+        ));
 
         assert_eq!(scheduler.count(), 1);
-        assert!(!ran.get());
+        assert!(!ran.load(Ordering::SeqCst));
         assert_eq!(scheduler.run_next(), Some(seq(7)));
-        assert!(ran.get());
+        assert!(ran.load(Ordering::SeqCst));
     }
 
     #[test]
@@ -284,15 +318,18 @@ mod tests {
     fn task_scheduled_before_shut_down_does_not_run() {
         let scheduler = Arc::new(FakeScheduler::default());
         let (_sink, runner) = make_runner(&scheduler, seq(1));
-        let ran = Arc::new(Cell::new(false));
+        let ran = Arc::new(AtomicBool::new(false));
         let ran_in_task = ran.clone();
 
-        assert!(runner.post_task(Location::caller(), Box::new(move || ran_in_task.set(true)),));
+        assert!(runner.post_task(
+            Location::caller(),
+            Box::new(move || ran_in_task.store(true, Ordering::SeqCst)),
+        ));
         runner.shut_down();
 
         // The scheduler still runs the closure, but the runner drops the task.
         assert_eq!(scheduler.run_next(), Some(seq(1)));
-        assert!(!ran.get());
+        assert!(!ran.load(Ordering::SeqCst));
     }
 
     #[test]
@@ -301,13 +338,16 @@ mod tests {
         // queued task still runs when no other reference is left.
         let scheduler = Arc::new(FakeScheduler::default());
         let (_sink, runner) = make_runner(&scheduler, seq(5));
-        let ran = Arc::new(Cell::new(false));
+        let ran = Arc::new(AtomicBool::new(false));
         let ran_in_task = ran.clone();
-        assert!(runner.post_task(Location::caller(), Box::new(move || ran_in_task.set(true))));
+        assert!(runner.post_task(
+            Location::caller(),
+            Box::new(move || ran_in_task.store(true, Ordering::SeqCst)),
+        ));
         drop(runner);
 
         assert_eq!(scheduler.run_next(), Some(seq(5)));
-        assert!(ran.get());
+        assert!(ran.load(Ordering::SeqCst));
     }
 
     #[test]
@@ -346,7 +386,7 @@ mod tests {
         let scheduler = Arc::new(FakeScheduler::default());
         let (_sink, runner) = make_runner(&scheduler, seq(3));
         let (_other_sink, other) = make_runner(&scheduler, seq(4));
-        let observed = Arc::new(RefCell::new(Vec::new()));
+        let observed = Arc::new(Mutex::new(Vec::new()));
 
         assert!(!runner.runs_tasks_in_current_sequence());
 
@@ -356,14 +396,14 @@ mod tests {
         assert!(runner.post_task(
             Location::caller(),
             Box::new(move || {
-                let mut out = observed_in_task.borrow_mut();
+                let mut out = lock(&observed_in_task);
                 out.push(inside_runner.runs_tasks_in_current_sequence());
                 out.push(inside_other.runs_tasks_in_current_sequence());
             }),
         ));
         assert_eq!(scheduler.run_next(), Some(seq(3)));
 
-        assert_eq!(*observed.borrow(), vec![true, false]);
+        assert_eq!(*lock(&observed), vec![true, false]);
         // The flag is reset when the task returns.
         assert!(!runner.runs_tasks_in_current_sequence());
     }
@@ -383,24 +423,26 @@ mod tests {
     fn task_can_post_a_new_task() {
         let scheduler = Arc::new(FakeScheduler::default());
         let (_sink, runner) = make_runner(&scheduler, seq(2));
-        let ran = Arc::new(Cell::new(0));
+        let ran = Arc::new(AtomicUsize::new(0));
         let inside = runner.clone();
         let ran_outer = ran.clone();
         assert!(runner.post_task(
             Location::caller(),
             Box::new(move || {
-                ran_outer.set(ran_outer.get() + 1);
+                ran_outer.fetch_add(1, Ordering::SeqCst);
                 let ran_inner = ran_outer.clone();
                 assert!(inside.post_task(
                     Location::caller(),
-                    Box::new(move || ran_inner.set(ran_inner.get() + 10)),
+                    Box::new(move || {
+                        ran_inner.fetch_add(10, Ordering::SeqCst);
+                    }),
                 ));
             }),
         ));
 
         assert_eq!(scheduler.run_next(), Some(seq(2)));
-        assert_eq!(ran.get(), 1);
+        assert_eq!(ran.load(Ordering::SeqCst), 1);
         assert_eq!(scheduler.run_next(), Some(seq(2)));
-        assert_eq!(ran.get(), 11);
+        assert_eq!(ran.load(Ordering::SeqCst), 11);
     }
 }

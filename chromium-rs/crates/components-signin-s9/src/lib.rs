@@ -21,7 +21,7 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 17 C++ tests of the token service
+//! This crate has not been accepted, because 19 C++ tests of the token service
 //! are not ported, and the service does not register itself with its delegate.
 //!
 //! ## Not ported

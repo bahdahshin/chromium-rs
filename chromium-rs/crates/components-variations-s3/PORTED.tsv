@@ -54,9 +54,6 @@ components/variations/variations_associated_data.cc	206	GroupMapAccessor::HasIDF
 components/variations/variations_associated_data.cc	206	GroupMapAccessor::HasAnyID	GroupMapAccessor::has_any_id
 components/variations/variations_associated_data.cc	206	GroupMapAccessor::ClearAllMapsForTesting	GroupMapAccessor::clear_all_maps_for_testing
 components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetNextTimeWindowEvent	GroupMapAccessor::get_next_time_window_event
-components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
-components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
-components/variations/variations_associated_data.cc	206	GroupMapAccessor::EXCLUSIVE_LOCKS_REQUIRED	missing Clang thread-safety annotation on a GroupMapAccessor method; RefCell borrows at run time take its place, no function to port
 components/variations/variations_associated_data.cc	206	AssociateGoogleVariationID	associate_google_variation_id
 components/variations/variations_associated_data.cc	206	AssociateGoogleVariationID	associate_google_variation_id
 components/variations/variations_associated_data.cc	206	AssociateGoogleVariationIDForTesting	associate_google_variation_id_for_testing
@@ -67,6 +64,9 @@ components/variations/variations_associated_data.cc	206	HasAnyGoogleVariationID	
 components/variations/variations_associated_data.cc	206	GetNextTimeWindowEvent	get_next_time_window_event
 components/variations/variations_associated_data.cc	206	ClearAllVariationIDs	test::clear_all_variation_ids
 components/variations/variations_associated_data.cc	206	ClearAllVariationParams	missing ClearAllVariationParams: clears base::FieldTrialList params, which no crate ports
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::ValidateIDLocked	GroupMapAccessor::validate_id
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetIDLocked	GroupMapAccessor::get_id_locked
+components/variations/variations_associated_data.cc	206	GroupMapAccessor::GetGroupToIDMapLocked	GroupMapAccessor::associate_id (the map is looked up there)
 components/segmentation_platform/internal/data_collection/training_data_cache.h	35	(file)	TrainingDataCache
 components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	(file)	TrainingDataDatabase
 components/segmentation_platform/internal/data_collection/training_data_cache.cc	56	TrainingDataCache::TrainingDataCache	TrainingDataCache::new

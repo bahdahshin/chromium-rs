@@ -75,10 +75,6 @@
 //!   above bit 31 compare as equal.
 //! - `StreamKey` and `StreamPrefix` panic on an unknown stream type, which is the
 //!   `NOTREACHED()` of the C++ code.
-//! - The C++ strings `bless_nonce` and `load_stream_status` of
-//!   `DebugStreamData` may hold any bytes. Their Rust fields are `String` (in
-//!   `components_signin_s6`), so unpickling bytes that are not UTF-8 fails, and
-//!   `deserialize_debug_stream_data` returns `None`. The C++ accepts such bytes.
 //! - The `ActivityLoggingEnabled` histogram is not in the crate. The Rust test
 //!   checks the value that the translator gives to
 //!   [`protocol_translator::ActivityLoggingMetrics`], once for each state, where

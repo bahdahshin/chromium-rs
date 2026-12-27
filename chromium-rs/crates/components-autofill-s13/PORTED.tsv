@@ -1,0 +1,180 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	(file)	missing AttributeTypeName and EntityTypeName values are generated in entity_type_names.h, which is not in the source tree
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::AttributeType	AttributeType::new
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::name	AttributeType::name
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::AbslHashValue	builtin Hash derive
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::data_type	AttributeType::data_type
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::field_type	AttributeType::field_type
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	AttributeType::field_subtypes	AttributeType::field_subtypes
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<AttributeType>::from_underlying	DenseEnum::from_i128
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<AttributeType>::to_underlying	DenseEnum::to_i128
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<AttributeType>::is_valid	missing every value of the enum is valid, so the check is not a function here
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	EntityType::EntityType	EntityType::new
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	EntityType::name	EntityType::name
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	EntityType::AbslHashValue	builtin Hash derive
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<EntityType>::from_underlying	DenseEnum::from_i128
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<EntityType>::to_underlying	DenseEnum::to_i128
+components/autofill/core/browser/data_model/autofill_ai/entity_type.h	315	DenseSetTraits<EntityType>::is_valid	missing every value of the enum is valid, so the check is not a function here
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	(file)	AttributeTypeName
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	AttributeType::storable_field_types	AttributeType::storable_field_types
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	AttributeType::GetNameForI18n	AttributeType::get_name_for_i18n
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	EntityType::ImportOrder	EntityType::import_order
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	EntityType::ListOrder	EntityType::list_order
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	EntityType::GetNameForI18n	EntityType::get_name_for_i18n
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	ToSafeEntityTypeName	to_safe_entity_type_name
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	operator<<	missing needs name_as_string(), which is in the generated entity_type_names.cc
+components/autofill/core/browser/data_model/autofill_ai/entity_type.cc	282	operator<<	missing needs name_as_string(), which is in the generated entity_type_names.cc
+components/autofill/core/browser/autofill_type.h	33	(file)	AutofillType
+components/autofill/core/browser/autofill_type.cc	119	(file)	address_field_types
+components/autofill/core/browser/autofill_type.cc	119	GetUniqueIfAny	get_unique_if_any
+components/autofill/core/browser/autofill_type.cc	119	Normalize	normalize
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::TestConstraints	missing needs EntityType::attributes(), which is in the generated entity_type_names.cc
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::AutofillType	missing the DCHECK on TestConstraints needs EntityType::attributes(); the normalization is in normalize
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::AutofillType	missing the DCHECK on TestConstraints needs EntityType::attributes(); the normalization is in normalize
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetTypes	get_types
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetGroups	get_groups
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetFormTypes	AutofillType::get_form_types
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetAddressType	get_address_type
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetAutofillAiType	missing needs EntityType::attributes(), which is in the generated entity_type_names.cc
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetCreditCardType	get_credit_card_type
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetIdentityCredentialType	get_identity_credential_type
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetLoyaltyCardType	get_loyalty_card_type
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetPasswordManagerType	get_password_manager_type
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetAutofillAiTypes	get_autofill_ai_types
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::GetStaticAutofillAiTypes	get_static_autofill_ai_types
+components/autofill/core/browser/autofill_type.cc	119	AutofillType::ToString	to_string_repr
+components/privacy_sandbox/privacy_sandbox_features.h	10	(file)	PRIVACY_SANDBOX_AD_PRIVACY_UX_DEPRECATION
+components/privacy_sandbox/privacy_sandbox_features.cc	6	(file)	PRIVACY_SANDBOX_AD_PRIVACY_UX_DEPRECATION
+components/enterprise/connectors/core/net_utils.h	8	(file)	NetworkList
+components/enterprise/connectors/core/net_utils.cc	17	(file)	NetworkList
+components/enterprise/connectors/core/net_utils.cc	17	GetLocalIpAddresses	get_local_ip_addresses
+components/metrics/metrics_log_uploader.h	28	(file)	UploadCallback and MetricServiceType
+components/metrics/metrics_log_uploader.h	28	MetricsLogUploader::UploadLog	upload_log
+components/sync_device_info/device_info_tracker.h	29	(file)	DeviceInfoTrackerObserver
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::Observer::OnDeviceInfoChange	on_device_info_change
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::IsSyncing	is_syncing
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::GetChromeDeviceInfo	get_chrome_device_info
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::GetAllDeviceInfo	get_all_device_info
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::GetAllChromeDeviceInfo	get_all_chrome_device_info
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::AddObserver	add_observer
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::RemoveObserver	remove_observer
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::CountActiveDevicesByType	count_active_devices_by_type
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::ForcePulseForTest	force_pulse_for_test
+components/sync_device_info/device_info_tracker.h	29	DeviceInfoTracker::IsRecentLocalCacheGuid	is_recent_local_cache_guid
+components/database_utils/upper_bound_string.h	7	(file)	upper_bound_string
+components/database_utils/upper_bound_string.cc	9	(file)	upper_bound_string
+components/database_utils/upper_bound_string.cc	9	UpperBoundString	upper_bound_string
+components/database_utils/url_converter.h	8	(file)	GurlToDatabaseUrl declaration, see url_converter.cc
+components/database_utils/url_converter.cc	10	(file)	url_converter
+components/database_utils/url_converter.cc	10	GurlToDatabaseUrl	gurl_to_database_url
+components/session_proto_db/session_proto_storage.h	39	(file)	KeyAndValue, ContentEntry, LoadCallback and OperationCallback
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::LoadOneEntry	load_one_entry
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::LoadAllEntries	load_all_entries
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::LoadContentWithPrefix	load_content_with_prefix
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::PerformMaintenance	perform_maintenance
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::InsertContent	insert_content
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::DeleteOneEntry	delete_one_entry
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::UpdateEntries	update_entries
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::DeleteContentWithPrefix	delete_content_with_prefix
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::DeleteAllContent	delete_all_content
+components/session_proto_db/session_proto_storage.h	39	SessionProtoStorage::Destroy	destroy
+components/session_manager/core/session.h	20	(file)	Session
+components/session_manager/core/session.h	20	Session::session_id	Session::session_id
+components/session_manager/core/session.h	20	Session::account_id	Session::account_id
+components/session_manager/core/session.cc	6	(file)	Session
+components/session_manager/core/session.cc	6	Session::Session	Session::new
+components/session_manager/core/session_manager_observer.h	22	(file)	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnSessionStateChanged	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnSessionCreationStarted	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnSessionCreated	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnActiveSessionSwitched	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnUserProfileLoaded	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnUserSessionStarted	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnLoginOrLockScreenVisible	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnUnlockScreenAttempt	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnUserSessionStartUpTaskCompleted	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/session_manager/core/session_manager_observer.h	22	SessionManagerObserver::OnSignOutRequested	missing ported in components-user-manager-s1 (session_manager_observer.rs), not used here
+components/base32/base32.h	17	(file)	Base32EncodePolicy
+components/base32/base32.cc	37	(file)	RustEncodePolicy
+components/base32/base32.cc	37	ToRustEncodePolicy	to_rust_encode_policy
+components/base32/base32.cc	37	Base32Encode	base32_encode
+components/base32/base32.cc	37	Base32Decode	base32_decode
+components/webrtc/net_address_utils.h	17	(file)	WebrtcAddressTypes
+components/webrtc/net_address_utils.cc	46	(file)	SOCKADDR_STORAGE_SIZE
+components/webrtc/net_address_utils.cc	46	IPEndPointToSocketAddress	ip_endpoint_to_socket_address
+components/webrtc/net_address_utils.cc	46	SocketAddressToIPEndPoint	socket_address_to_ip_endpoint
+components/webrtc/net_address_utils.cc	46	NetIPAddressToRtcIPAddress	net_ip_address_to_rtc_ip_address
+components/webrtc/net_address_utils.cc	46	RtcIPAddressToNetIPAddress	rtc_ip_address_to_net_ip_address
+components/network_time/time_tracker/time_tracker.h	27	(file)	TimeTrackerState
+components/network_time/time_tracker/time_tracker.h	27	TimeTracker::GetStateAtCreation	TimeTracker::get_state_at_creation
+components/network_time/time_tracker/time_tracker.cc	38	(file)	MAX_CLOCK_DIVERGENCE
+components/network_time/time_tracker/time_tracker.cc	38	TimeTracker::TimeTracker	TimeTracker::new
+components/network_time/time_tracker/time_tracker.cc	38	TimeTracker::GetTime	TimeTracker::get_time
+components/facilitated_payments/core/features/features.h	30	(file)	Feature and FeatureParam statics for the platforms other than Android
+components/facilitated_payments/core/features/features.cc	38	(file)	Feature and FeatureParam statics for the platforms other than Android
+components/cross_device/logging/logging.h	31	(file)	missing needs CrossDeviceLogBuffer, which is in no slice of this crate
+components/cross_device/logging/logging.h	31	CrossDeviceScopedLogMessage::stream	missing needs CrossDeviceLogBuffer, which is in no slice of this crate
+components/cross_device/logging/logging.cc	21	(file)	missing needs CrossDeviceLogBuffer, which is in no slice of this crate
+components/cross_device/logging/logging.cc	21	CrossDeviceScopedLogMessage::CrossDeviceScopedLogMessage	missing needs CrossDeviceLogBuffer, which is in no slice of this crate
+components/cross_device/logging/logging.cc	21	CrossDeviceScopedLogMessage::~CrossDeviceScopedLogMessage	missing needs CrossDeviceLogBuffer, which is in no slice of this crate
+components/cross_device/nearby/nearby_features.h	15	(file)	ENABLE_NEARBY_BLE_V2
+components/cross_device/nearby/nearby_features.cc	21	(file)	ENABLE_NEARBY_BLE_V2
+components/cross_device/nearby/nearby_features.cc	21	IsNearbyBleV2Enabled	is_nearby_ble_v2_enabled
+components/cross_device/nearby/nearby_features.cc	21	IsNearbyBleV2ExtendedAdvertisingEnabled	is_nearby_ble_v2_extended_advertising_enabled
+components/cross_device/nearby/nearby_features.cc	21	IsNearbyBluetoothClassicScanningEnabled	is_nearby_bluetooth_classic_scanning_enabled
+components/segmentation_platform/public/segmentation_platform_service.h	81	(file)	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::GetSelectedSegment	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::GetClassificationResult	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::GetAnnotatedNumericResult	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::GetCachedSegmentResult	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::GetInputKeysForModel	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::CollectTrainingData	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::CollectTrainingData	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::EnableMetrics	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.h	81	SegmentationPlatformService::IsPlatformInitialized	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.cc	12	(file)	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.cc	12	SegmentationPlatformService::GetServiceProxy	missing needs the segmentation platform result and model types, not ported in this run
+components/segmentation_platform/public/segmentation_platform_service.cc	12	SegmentationPlatformService::GetDatabaseClient	missing needs the segmentation platform result and model types, not ported in this run
+components/crx_file/id_util.h	23	(file)	ID_SIZE
+components/crx_file/id_util.cc	78	(file)	ID_SIZE
+components/crx_file/id_util.cc	78	ConvertHexadecimalToIDAlphabet	convert_hex_byte_to_id_alphabet
+components/crx_file/id_util.cc	78	GenerateId	generate_id
+components/crx_file/id_util.cc	78	GenerateId	generate_id
+components/crx_file/id_util.cc	78	GenerateIdFromHash	generate_id_from_hash
+components/crx_file/id_util.cc	78	GenerateIdFromHex	generate_id_from_hex
+components/crx_file/id_util.cc	78	GenerateIdForPath	generate_id_for_path
+components/crx_file/id_util.cc	78	HashedIdInHex	hashed_id_in_hex
+components/crx_file/id_util.cc	78	HashedIdInHexSha256	hashed_id_in_hex_sha256
+components/crx_file/id_util.cc	78	MaybeNormalizePath	maybe_normalize_path
+components/crx_file/id_util.cc	78	IdIsValid	id_is_valid
+components/saved_tab_groups/public/pref_names.h	53	(file)	K_* pref name constants, other platforms
+components/saved_tab_groups/public/pref_names.cc	52	(file)	K_* pref name constants and the functions below
+components/saved_tab_groups/public/pref_names.cc	52	RegisterProfilePrefs	register_profile_prefs
+components/saved_tab_groups/public/pref_names.cc	52	KeepAccountSettingsPrefsOnlyForUsers	keep_account_settings_prefs_only_for_users
+components/dbus/thread_linux/dbus_thread_linux.h	25	(file)	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	(file)	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::DBusThreadLinux	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::~DBusThreadLinux	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::set_disconnected_callback	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::session_bus	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::system_bus	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::ShutdownBuses	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::CreateBus	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	DBusThreadLinux::OnDisconnected	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	Instance	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	Initialize	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	GetSharedSessionBus	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	GetSharedSystemBus	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	Shutdown	missing needs the dbus library, which is in no slice of this crate
+components/dbus/thread_linux/dbus_thread_linux.cc	88	IsInitializedForTesting	missing needs the dbus library, which is in no slice of this crate
+components/facilitated_payments/core/features/features.h	30	kPixAccountLinkingNativePromptVariant	other-system Android
+components/facilitated_payments/core/features/features.h	30	kVideoUrlOnPrompt	other-system Android
+components/facilitated_payments/core/features/features.h	30	kEwalletPayments	other-system Android
+components/facilitated_payments/core/features/features.cc	38	kPixAccountLinkingNativePromptVariant	other-system Android
+components/facilitated_payments/core/features/features.cc	38	kVideoUrlOnPrompt	other-system Android
+components/facilitated_payments/core/features/features.cc	38	kEwalletPayments	other-system Android
+components/saved_tab_groups/public/pref_names.h	53	kAutoOpenSyncedTabGroups	other-system Android
+components/saved_tab_groups/public/pref_names.h	53	kStopShowingTabGroupConfirmationOnClose	other-system Android
+components/saved_tab_groups/public/pref_names.h	53	kStopShowingTabGroupConfirmationOnUngroup	other-system Android
+components/saved_tab_groups/public/pref_names.h	53	kStopShowingTabGroupConfirmationOnTabRemove	other-system Android
+components/saved_tab_groups/public/pref_names.h	53	kStopShowingTabGroupConfirmationOnTabClose	other-system Android

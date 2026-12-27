@@ -13,26 +13,38 @@
 //!
 //! ## Not ported
 //!
-//! - `db/v5_get_hash_protocol_manager.{h,cc}`: the V5 SearchHashes protocol
-//!   manager (network requests, backoff, WebUI listeners).
+//! - `db/v5_get_hash_protocol_manager.h`: `V5GetHashProtocolManager::GetWeakPtr`.
+//!   The manager is not shared through a `WeakPtr`. See the differences below.
 //! - `db/database_manager.{h,cc}`: `SafeBrowsingDatabaseManager`. It depends on
-//!   `V4GetHashProtocolManager` and `V5GetHashProtocolManager`, which are not
-//!   ported, and on the `Client` callbacks of other components. Its
-//!   `OnCheckNotificationAbuseUrlResult` and cancellation logic are not written.
-//! - `url_checker/url_checker_delegate.h`: not written. Its methods take
-//!   `content::WebContents` (`content-public-s3`),
-//!   `security_interstitials::UnsafeResource` (`components-prefs-s2`) and
-//!   `net::HttpRequestHeaders` (`net-http-s1`).
-//! - `web_ui/web_ui_info_singleton_event_observer.h`: the trait has about 20
-//!   methods over proto messages from several slices, and `base::DictValue`
-//!   events. Not written.
+//!   `V4GetHashProtocolManager`, which no crate has, and on the `Client` type
+//!   with its pass key and weak pointers. `V5GetHashProtocolManager` is ported
+//!   in this crate. The notification-abuse check and its cancellation are not
+//!   written.
 //! - The `HistoryService` that sends the deletion notifications is not in this
 //!   crate. The cache receives them through `HistoryServiceObserver`.
 //!
 //! ## Tests not ported
 //!
-//! - `db/database_manager_unittest.cc`, `db/v5_get_hash_protocol_manager_unittest.cc`:
-//!   their classes are not ported.
+//! - `db/database_manager_unittest.cc`: its class, `SafeBrowsingDatabaseManager`,
+//!   is not ported, because it needs `V4GetHashProtocolManager`, which no crate
+//!   has. The 11 cases are `CheckNotificationAbuseUrlWrongScheme`,
+//!   `CancelNotificationAbuseCheck`,
+//!   `GetNotificationAbuseCheckResponse_Abusive`,
+//!   `GetNotificationAbuseCheckResponse_NotAbusive`,
+//!   `GetNotificationAbuseCheckResponse_NonApiAbuseThreatTypeIgnored`,
+//!   `GetNotificationAbuseCheckResponse_V5_NullManagerReturnsTrue`,
+//!   `CheckNotificationAbuseUrl_V5_DotOnlyHostReturnsTrue`,
+//!   `GetNotificationAbuseCheckResponse_V5_ManagerDestroyedReturnsSafe`,
+//!   `CheckNotificationAbuseUrl_CheckContext_PopulatedWhenListenerActive`,
+//!   `CheckNotificationAbuseUrl_CheckContext_NulloptWhenNoListener` and
+//!   `StopOnUIThreadCancelsPendingNotificationAbuseCheck`. The first four and
+//!   the last one are `TEST_P` cases, which run for both the V4 and the V5
+//!   manager.
+//! - `db/v5_get_hash_protocol_manager_unittest.cc`: all 28 `TEST_F` cases are
+//!   ported in `v5_get_hash_protocol_manager/unittest.rs`, with the same inputs
+//!   and expected values. The C++ `TestURLLoaderFactory` is a fake loader here,
+//!   and the test gives each outcome to the manager. The API key is empty, so
+//!   the expected URLs have no `key` parameter.
 //! - `db/v5_search_hashes_util_unittest.cc`: all 10 C++ `TEST_F` cases are
 //!   ported in the `tests` module of `v5_search_hashes_util.rs`, with the same
 //!   inputs and expected values. `GetResourceUrl` is two Rust tests: one with an
@@ -77,6 +89,43 @@
 //!   bytes. Hash prefixes are `Vec<u8>`.
 //! - `CacheSearchHashesResponse` skips a full hash whose prefix is not in the
 //!   cache. The C++ has `NOTREACHED()` there.
+//! - `web_ui/web_ui_info_singleton_event_observer.h`: [`web_ui_info_singleton_event_observer`].
+//!   The header is two traits: `WebUiInfoSingletonEventObserver` with 20
+//!   methods, and `WebUiInfoSingletonEventObserverDelegate` (the nested
+//!   `Delegate` class) with 4. The five `web_ui::` structs that it
+//!   takes are defined in `safe_browsing_ui_util.h`, which no crate has, so they
+//!   are associated types. The C++ overloads of `Notify...` and
+//!   `SendEventToHandler` have distinct Rust names, and `base::DictValue` is
+//!   `chromium_base::value::Dict`. The C++ `Notify...` methods that take a
+//!   message by non-const pointer (`ClientDownloadRequest*`,
+//!   `ClientDownloadResponse*`, `ClientSafeBrowsingReportRequest*`) take a
+//!   shared reference here, so an implementation cannot change the message and
+//!   a null pointer cannot be passed.
+//! - `V5GetHashProtocolManager` sends its requests through the trait
+//!   [`v5_get_hash_protocol_manager::V5GetHashLoader`], since `SimpleURLLoader`
+//!   is not usable from this crate yet. The owner starts a request with `start`,
+//!   and reports its outcome with `on_url_loader_complete(loader_id, outcome)`.
+//!   C++ binds the callback to a `WeakPtr`. Here an outcome for a loader id that
+//!   is not in flight is ignored, which happens after `shutdown`. `shutdown` and
+//!   `Drop` cancel the loaders, and their callbacks do not run.
+//! - The C++ globals of the manager are parameters: the clock, the histograms,
+//!   `GetSbV5UrlPrefix()` and `google_apis::GetAPIKey()` are in
+//!   `V5GetHashEnvironment`. The UMA histograms are `Histograms`.
+//! - `IsHashDetailRelevantForLocalChecks` does not have the iOS rule, which
+//!   rejects every canary detail. This port is for Linux and ChromeOS.
+//! - The `SbThreatType` of `SbThreatTypeSet` (`components_safe_browsing_s4`) is
+//!   a different Rust type from the `SbThreatType` of `components_prefs_s2`, with
+//!   the same values. The port converts between them.
+//! - `CHECK` is an `assert!` with a `# Panics` note. The `WebUIDelegate` methods
+//!   take `&self`, and the delegate keeps its own state.
+//! - `url_checker/url_checker_delegate.h` is [`url_checker_delegate`]: the
+//!   trait `UrlCheckerDelegate`, with all 13 methods. The C++ WebContents
+//!   getter is a `&dyn Fn() -> Option<W>`, and a null pointer is `None`. The
+//!   `RefCountedThreadSafe` base is left to the caller (`Rc` or `Arc`), and
+//!   the IO-thread rule of the C++ comment is not enforced.
 
+pub mod url_checker_delegate;
+pub mod v5_get_hash_protocol_manager;
 pub mod v5_search_hashes_cache;
 pub mod v5_search_hashes_util;
+pub mod web_ui_info_singleton_event_observer;

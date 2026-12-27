@@ -10,23 +10,34 @@
 //! delegate runs.
 
 use std::cell::RefCell;
+use std::collections::BTreeMap;
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
 use chromium_base::time::{Time, TimeTicks};
+use chromium_mojom::services::network::public::mojom::cookie_setting_overrides::CookieSettingOverrides;
 use chromium_mojom::services::network::public::mojom::site_for_cookies::SiteForCookies;
 use net_base_s2::load_flags::{LOAD_IGNORE_LIMITS, LOAD_NORMAL};
 use net_base_s2::load_timing_info::LoadTimingInfo;
 use net_base_s2::proxy_chain::ProxyChain;
 use net_base_s2::request_priority::{RequestPriority, MAXIMUM_PRIORITY, MINIMUM_PRIORITY};
 use net_base_s3::completion_once_callback::CompletionOnceCallback;
+use net_base_s3::idempotency::Idempotency;
 use net_base_s3::load_states::{LoadState, LoadStateWithParam};
 use net_base_s4::auth::AuthChallengeInfo;
 use net_base_s4::isolation_info::IsolationInfo;
+use net_cookies_s1::canonical_cookie::{CookieAccessResultList, CookieAndLineAccessResultList};
+use net_cookies_s1::cookie_util::StorageAccessStatus;
 use net_cookies_s2::cookie_partition_key::CookiePartitionKey;
+use net_device_bound_sessions_s1::refresh_result::RefreshResult;
+use net_device_bound_sessions_s1::session_key::SessionKey;
+use net_device_bound_sessions_s1::session_service::OnAccessCallback;
+use net_device_bound_sessions_s1::session_usage::SessionUsage;
+use net_extras_s1::device_bound_session_mode::DeviceBoundSessionMode;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
 use net_extras_s1::redirect_info::RedirectInfo;
 use net_extras_s1::referrer_policy::ReferrerPolicy;
+use net_extras_s1::storage_access_status_cache::StorageAccessStatusCache;
 use net_http_s1::http_request_headers::HttpRequestHeaders;
 use net_http_s1::http_response_headers::HttpResponseHeaders;
 use net_http_s1::source_stream_type::{SourceStreamType, SourceStreamTypeSet};
@@ -254,6 +265,24 @@ pub struct URLRequest {
     socket_tag: net_socket_s1::socket_tag::SocketTag,
     /// `accepted_stream_types_`. `None` when the request does not set them.
     accepted_stream_types: Option<SourceStreamTypeSet>,
+    /// `cookie_setting_overrides_`.
+    cookie_setting_overrides: CookieSettingOverrides,
+    /// `maybe_sent_cookies_`.
+    maybe_sent_cookies: CookieAccessResultList,
+    /// `maybe_stored_cookies_`.
+    maybe_stored_cookies: CookieAndLineAccessResultList,
+    /// `idempotency_`.
+    idempotency: Idempotency,
+    /// `storage_access_status_`.
+    storage_access_status: StorageAccessStatusCache<StorageAccessStatus>,
+    /// `device_bound_session_access_callback_`. `None` is the null callback.
+    device_bound_session_access_callback: Option<OnAccessCallback>,
+    /// `device_bound_session_mode_`.
+    device_bound_session_mode: DeviceBoundSessionMode,
+    /// `device_bound_session_usage_`. The sorted map is the `flat_map`.
+    device_bound_session_usage: BTreeMap<SessionKey, SessionUsage>,
+    /// `device_bound_session_deferrals_`.
+    device_bound_session_deferrals: BTreeMap<SessionKey, RefreshResult>,
 }
 
 impl URLRequest {
@@ -319,6 +348,15 @@ impl URLRequest {
             secure_dns_policy: net_ssl_s1::secure_dns_policy::SecureDnsPolicy::Allow,
             socket_tag: Default::default(),
             accepted_stream_types: None,
+            cookie_setting_overrides: CookieSettingOverrides::default(),
+            maybe_sent_cookies: Vec::new(),
+            maybe_stored_cookies: Vec::new(),
+            idempotency: Idempotency::Default,
+            storage_access_status: StorageAccessStatusCache::default(),
+            device_bound_session_access_callback: None,
+            device_bound_session_mode: DeviceBoundSessionMode::Allowed,
+            device_bound_session_usage: BTreeMap::new(),
+            device_bound_session_deferrals: BTreeMap::new(),
         }))
     }
 
@@ -792,6 +830,116 @@ impl URLRequest {
         }
         self.accepted_stream_types = types;
     }
+
+    /// `cookie_setting_overrides()`.
+    pub fn cookie_setting_overrides(&self) -> &CookieSettingOverrides {
+        &self.cookie_setting_overrides
+    }
+
+    /// `cookie_setting_overrides()` for writing: C++ returns a mutable
+    /// reference from the same name.
+    pub fn cookie_setting_overrides_mut(&mut self) -> &mut CookieSettingOverrides {
+        &mut self.cookie_setting_overrides
+    }
+
+    /// `maybe_sent_cookies()`.
+    pub fn maybe_sent_cookies(&self) -> &CookieAccessResultList {
+        &self.maybe_sent_cookies
+    }
+
+    /// `maybe_stored_cookies()`.
+    pub fn maybe_stored_cookies(&self) -> &CookieAndLineAccessResultList {
+        &self.maybe_stored_cookies
+    }
+
+    /// `set_maybe_sent_cookies()`.
+    pub fn set_maybe_sent_cookies(&mut self, cookies: CookieAccessResultList) {
+        self.maybe_sent_cookies = cookies;
+    }
+
+    /// `set_maybe_stored_cookies()`.
+    pub fn set_maybe_stored_cookies(&mut self, cookies: CookieAndLineAccessResultList) {
+        self.maybe_stored_cookies = cookies;
+    }
+
+    /// `SetIdempotency()`.
+    pub fn set_idempotency(&mut self, idempotency: Idempotency) {
+        self.idempotency = idempotency;
+    }
+
+    /// `GetIdempotency()`.
+    pub fn get_idempotency(&self) -> Idempotency {
+        self.idempotency
+    }
+
+    /// `set_storage_access_status()`.
+    pub fn set_storage_access_status(
+        &mut self,
+        status: StorageAccessStatusCache<StorageAccessStatus>,
+    ) {
+        self.storage_access_status = status;
+    }
+
+    /// `reset_storage_access_status()`.
+    pub fn reset_storage_access_status(&mut self) {
+        self.storage_access_status.reset();
+    }
+
+    /// `storage_access_status()`.
+    pub fn storage_access_status(&self) -> StorageAccessStatusCache<StorageAccessStatus> {
+        self.storage_access_status.clone()
+    }
+
+    /// `SetDeviceBoundSessionAccessCallback()`. `None` is the null callback.
+    pub fn set_device_bound_session_access_callback(&mut self, callback: Option<OnAccessCallback>) {
+        self.device_bound_session_access_callback = callback;
+    }
+
+    /// `device_bound_session_access_callback()`: a copy of the callback.
+    pub fn device_bound_session_access_callback(&self) -> Option<OnAccessCallback> {
+        self.device_bound_session_access_callback.clone()
+    }
+
+    /// `device_bound_session_mode()`.
+    pub fn device_bound_session_mode(&self) -> DeviceBoundSessionMode {
+        self.device_bound_session_mode
+    }
+
+    /// `set_device_bound_session_mode()`.
+    pub fn set_device_bound_session_mode(&mut self, mode: DeviceBoundSessionMode) {
+        self.device_bound_session_mode = mode;
+    }
+
+    /// `device_bound_session_usage()`.
+    // A key holds a URL, whose cache does not change the order.
+    #[allow(clippy::mutable_key_type)]
+    pub fn device_bound_session_usage(&self) -> &BTreeMap<SessionKey, SessionUsage> {
+        &self.device_bound_session_usage
+    }
+
+    /// `set_device_bound_session_usage()`: sets the usage of one key, as
+    /// `flat_map::operator[]` does.
+    pub fn set_device_bound_session_usage(&mut self, key: &SessionKey, usage: SessionUsage) {
+        self.device_bound_session_usage.insert(key.clone(), usage);
+    }
+
+    /// `device_bound_session_deferrals()`.
+    // A key holds a URL, whose cache does not change the order.
+    #[allow(clippy::mutable_key_type)]
+    pub fn device_bound_session_deferrals(&self) -> &BTreeMap<SessionKey, RefreshResult> {
+        &self.device_bound_session_deferrals
+    }
+
+    /// `AddDeviceBoundSessionDeferral()`: sets the result of one key, as
+    /// `flat_map::operator[]` does.
+    pub fn add_device_bound_session_deferral(
+        &mut self,
+        deferral: &SessionKey,
+        result: RefreshResult,
+    ) {
+        self.device_bound_session_deferrals
+            .insert(deferral.clone(), result);
+    }
 }
 
 #[cfg(test)]
@@ -837,6 +985,63 @@ mod tests {
         // Setting the same priority again leaves it as it is.
         request.borrow_mut().set_priority(RequestPriority::Highest);
         assert_eq!(request.borrow().priority(), RequestPriority::Highest);
+    }
+
+    #[test]
+    fn data_fields_have_the_defaults_of_the_c_plus_plus_members() {
+        let request = new_request(RequestPriority::Medium);
+        let request = request.borrow();
+        assert_eq!(request.get_idempotency(), Idempotency::Default);
+        assert_eq!(
+            request.device_bound_session_mode(),
+            DeviceBoundSessionMode::Allowed
+        );
+        assert!(request.maybe_sent_cookies().is_empty());
+        assert!(request.maybe_stored_cookies().is_empty());
+        assert!(request.device_bound_session_usage().is_empty());
+        assert!(request.device_bound_session_deferrals().is_empty());
+        assert!(request.device_bound_session_access_callback().is_none());
+        assert!(!request.storage_access_status().is_set());
+    }
+
+    #[test]
+    fn idempotency_and_device_bound_session_mode_are_set() {
+        let request = new_request(RequestPriority::Medium);
+        request
+            .borrow_mut()
+            .set_idempotency(Idempotency::Idempotent);
+        assert_eq!(request.borrow().get_idempotency(), Idempotency::Idempotent);
+        request
+            .borrow_mut()
+            .set_device_bound_session_mode(DeviceBoundSessionMode::Disabled);
+        assert_eq!(
+            request.borrow().device_bound_session_mode(),
+            DeviceBoundSessionMode::Disabled
+        );
+    }
+
+    #[test]
+    fn device_bound_session_maps_keep_one_entry_per_key() {
+        let request = new_request(RequestPriority::Medium);
+        let key = SessionKey {
+            id: net_device_bound_sessions_s1::session_key::Id("session".to_string()),
+            ..Default::default()
+        };
+        let mut request = request.borrow_mut();
+        request.set_device_bound_session_usage(&key, SessionUsage::NoSiteMatchNotInScope);
+        request.set_device_bound_session_usage(&key, SessionUsage::SiteMatchNotInScope);
+        assert_eq!(request.device_bound_session_usage().len(), 1);
+        assert_eq!(
+            request.device_bound_session_usage().get(&key),
+            Some(&SessionUsage::SiteMatchNotInScope)
+        );
+        request.add_device_bound_session_deferral(&key, RefreshResult::ServerError);
+        request.add_device_bound_session_deferral(&key, RefreshResult::Refreshed);
+        assert_eq!(request.device_bound_session_deferrals().len(), 1);
+        assert_eq!(
+            request.device_bound_session_deferrals().get(&key),
+            Some(&RefreshResult::Refreshed)
+        );
     }
 
     #[test]

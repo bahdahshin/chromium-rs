@@ -18,6 +18,7 @@
 //! - `dns_config_change_manager.h` and `.cc`
 //! - `enterprise/encryption/chunked_encryptor.h` and `.cc`
 //! - `enterprise/encryption/encrypted_cache_entry_hasher.h` and `.cc`
+//! - `host_resolver_mdns_listener.h` and `.cc`
 //!
 //! ## State
 //!
@@ -34,9 +35,6 @@
 //!   such notification.
 //! - `disk_cache/mojo_backend_file_operations.h` and `.cc`, and
 //!   `disk_cache/mojo_backend_file_operations_factory.h` and `.cc`.
-//! - `host_resolver_mdns_listener.h` and `.cc`. They need the conversions
-//!   between `net` and `mojom` `IPEndPoint` and `HostPortPair`, which are C++
-//!   typemaps.
 //!
 //! `ResourceRequestBody::SetToReadOnceStream` is declared in
 //! `resource_request_body.h`, but no `.cc` in the C++ tree defines it, so it is
@@ -92,12 +90,22 @@
 //!   constructor argument, since BoringSSL is not ported.
 //! - `devtools_durable_msg_*`: `DevtoolsDurableMessage` is not ported, so the
 //!   accounting delegate takes the message type as a parameter.
+//! - `host_resolver_mdns_listener.h`: the constructor takes `&dyn HostResolver`,
+//!   where C++ takes a pointer that must not be null. The C++ listener is its
+//!   own delegate. Here the listener is given an `Rc` of a small delegate, which
+//!   holds the shared state weakly. `Start` takes a `Box<dyn FnOnce()>` for the
+//!   cancellation callback. The C++ DCHECKs are `debug_assert!`s. If the
+//!   internal listener is missing, `Start` returns
+//!   `ERR_FAILED`. The net-to-mojom conversions of the enums, `IPEndPoint` and
+//!   `HostPortPair` are local to the module. No C++ unit test exists for this
+//!   file, so the tests in the module were written from the C++.
 
 pub mod constants;
 pub mod data_element;
 pub mod devtools_durable_msg_accounting_delegate;
 pub mod devtools_durable_msg_writer;
 pub mod dns_config_change_manager;
+pub mod host_resolver_mdns_listener;
 pub mod network_context_getter;
 pub mod p2p_socket_type;
 pub mod resource_request_body;

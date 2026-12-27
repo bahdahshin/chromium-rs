@@ -5,8 +5,8 @@
 //! - `media/base/bit_reader.h` and `bit_reader.cc`: [`bit_reader`].
 //! - `media/base/container_names.h`: [`container_names`]. The enum and the
 //!   constant. `DetermineContainer` is not here, see below.
-//! - `media/base/decoder_status.h` and `decoder_status.cc`: [`decoder_status`],
-//!   except the tracing code.
+//! - `media/base/decoder_status.h` and `decoder_status.cc`: [`decoder_status`].
+//!   The trace calls of `ScopedDecodeTrace` go to a [`decoder_status::DecodeTraceSink`].
 //! - `media/base/audio_decoder.h` and `audio_decoder.cc`: [`audio_decoder`].
 //! - `media/base/media_log.h` and `media_log.cc`: [`media_log`], except
 //!   `NotifyError`.
@@ -28,16 +28,17 @@
 //! - `media/base/demuxer_memory_limit.h`: the constants, in
 //!   [`demuxer_memory_limit`].
 //!
-//! Five files are not fully ported: `media_serializers.h`, `media_log.h`,
-//! `media_util.cc`, `decoder_status.h` and `decoder_status.cc`. `PORTED.tsv`
-//! names the functions that are missing.
+//! Three files are not fully ported: `media_serializers.h`, `media_log.h` and
+//! `media_util.cc`. `PORTED.tsv` names the functions that are missing.
 //!
 //! ## Not ported
 //!
 //! - `DetermineContainer`, which is declared in `container_names.h` and
 //!   defined in `container_names.cc`. That file is not in this slice.
-//! - `ScopedDecodeTrace`, `MediaTraceIsEnabled` and other tracing code. Tracing
-//!   may be left out.
+//! - `MediaTraceIsEnabled` and the other tracing code of `media_util.h`.
+//!   Tracing may be left out there. `ScopedDecodeTrace` is ported, with its
+//!   trace calls going to a [`decoder_status::DecodeTraceSink`] that the caller
+//!   installs per thread. Without a sink nothing is traced.
 //! - `IsOpenH264SoftwareEncoderEnabled`, which needs the build flag and the
 //!   feature list.
 //! - The debug console output of `LogHelper`.

@@ -484,4 +484,4 @@ impl<L: NigoriFactory + HpkeLibrary> NigoriState<L> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -41,8 +41,8 @@
 //!   and `.cc` as [`on_device_features`]
 //! - `components/optimization_guide/core/model_execution/on_device_model_validator.h`
 //!   and `.cc` as [`on_device_model_validator`]
-//! - `components/optimization_guide/core/model_execution/multimodal_message.h`:
-//!   only the `MultimodalType` enum, as [`multimodal_message`]
+//! - `components/optimization_guide/core/model_execution/multimodal_message.h`
+//!   and `.cc` as [`multimodal_message`]
 //!
 //! ## Not ported
 //!
@@ -50,10 +50,6 @@
 //!   declares protobuf reflection functions, such as `GetProtoValue` and
 //!   `SetProtoField`. Its `.cc` is not in the source tree, and chromium-proto
 //!   has no reflection by field tag. So none of these functions is ported.
-//! - `components/optimization_guide/core/model_execution/multimodal_message.h`
-//!   and `.cc`, except `MultimodalType`. The message overlays use generic
-//!   `MessageLite` reflection, `SkBitmap` and `ml::AudioBuffer`, and the
-//!   descriptor functions above.
 //! - `components/optimization_guide/core/filters/optimization_hints_component_update_listener.h`
 //!   declares the `GetInstance` singleton. It is the thread-local `STATE`.
 //!
@@ -63,10 +59,6 @@
 //!   functions that the header above declares. Their implementation file is
 //!   not in the source tree, so the tests have no C++ behaviour to check the
 //!   port against.
-//! - `multimodal_message_unittest.cc`: each test builds its message through
-//!   `MultimodalMessage`, which reads and writes fields with the descriptor
-//!   functions above, and some tests store `SkBitmap` values. The class is not
-//!   ported, and the descriptor implementation is not in the source tree.
 //! - `filters/optimization_filter_unittest.cc`, test
 //!   `TestMatchesHashedBloomFilter`: it needs a SHA-256 `Primitives`
 //!   implementation, which is BoringSSL and is not in the tree.
@@ -79,6 +71,39 @@
 //! a substring search gives the same result as `RE2::PartialMatch`.
 //!
 //! ## Differences from the C++
+//!
+//! - `multimodal_message_unittest.cc` is ported in `multimodal_message`. Its
+//!   tests run on a stand-in for the `ExampleForTesting` messages, which
+//!   implements [`multimodal_message::MultimodalProto`] with the field tags of
+//!   `example_for_testing.proto`. The stand-in covers the fields the tests use:
+//!   scalars, nested messages, a repeated message and the `Media` message. The
+//!   generated `example_for_testing` module is not in `chromium-proto`. The
+//!   `SetUp` that skips in official builds is not ported, so the tests always
+//!   run. The test helper for `CreateBlackSkBitmap` sets only the size of the
+//!   bitmap. The tests check the width only, as the C++ tests do.
+//! - `MultimodalMessage` is generic over the protobuf type `M` and the audio
+//!   type `A`. The C++ `google::protobuf::MessageLite` and the descriptor
+//!   functions are the trait `MultimodalProto`. Images are
+//!   `third_party_api::skia::Bitmap`. `ml::AudioBuffer` has no port in the
+//!   tree, so its type is `A`.
+//! - The C++ raw references (`raw_ref`, `raw_ptr`) are Rust references with
+//!   lifetimes. A view borrows the message it reads or edits. A child view
+//!   takes its parent by value, so it keeps the borrow of the parent's message.
+//! - `MultimodalMessage::Clone()` is `clone_message`, and `Merge` takes
+//!   `&self`. The default message has no protobuf message, as in C++ its
+//!   pointer is null. `read`, `edit`, `get_type_name` and `build_proto_message`
+//!   panic on it. `clone_message` and `merge` handle it as the C++ does.
+//! - The C++ checks (`CHECK`, `CHECK_EQ`, `CHECK_GE`, `CHECK_GT`) are
+//!   `assert!` or `panic!`, and the methods that they guard have `# Panics`
+//!   notes. A `ProtoField` with no tags panics in the methods that read its
+//!   last tag.
+//! - `get_multimodal_type` returns `MultimodalType::None` for a message that
+//!   has no overlay, since such a message has no media data.
+//! - `RepeatedMultimodalMessageEditView::Add(initial)` is
+//!   `add_with_initial_message`, and `Set` is `set_string`, `set_image` and
+//!   `set_audio`, as Rust has no overloads.
+//! - The `Size()` and `Get(n)` of the repeated views take `usize`, since a
+//!   negative index is not valid.
 //!
 //! - `base::FilePath` is `std::path::PathBuf`. A path that holds a string is
 //!   a `&str` or a `PathBuf`. `FilePathToString` converts a path that is not

@@ -52,7 +52,7 @@ use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::{TaskId, TaskQueue};
-use chromium_base::time::TimeDelta;
+use chromium_base::time::{Clock, TimeDelta};
 use chromium_base::token::{SystemRandom, UnguessableToken};
 use chromium_mojom::bindings::{
     self, DataPipeConsumer, PendingReceiver, PendingRemote, Receiver, Remote,
@@ -96,6 +96,19 @@ thread_local! {
     /// default, as in C++. The caller sets it, since the feature list is not
     /// ported here.
     static READ_AND_DISCARD_BODY_ENABLED: Cell<bool> = const { Cell::new(false) };
+    /// `timeout_tick_clock_`, set by `SetTimeoutTickClockForTest`. `None` means
+    /// the timer uses the clock of the queue, as C++ uses `Now()`.
+    static TIMEOUT_TICK_CLOCK: RefCell<Option<Rc<dyn Clock>>> = const { RefCell::new(None) };
+}
+
+/// The delay of a timeout timer started now. Without a test clock it is
+/// `duration`. With one, the deadline is `duration` after that clock's time,
+/// and the delay is the time left on the queue's clock until then.
+fn timeout_delay(queue: &TaskQueue, duration: TimeDelta) -> TimeDelta {
+    TIMEOUT_TICK_CLOCK.with(|c| match c.borrow().as_ref() {
+        None => duration,
+        Some(clock) => (clock.now_ticks() + duration) - queue.now_ticks(),
+    })
 }
 
 /// Value of `received_body_size` before it is known.
@@ -413,6 +426,16 @@ impl SimpleURLLoader {
     /// thread.
     pub fn set_read_and_discard_body_enabled(enabled: bool) {
         READ_AND_DISCARD_BODY_ENABLED.with(|e| e.set(enabled));
+    }
+
+    /// `SetTimeoutTickClockForTest`: the clock that the timeout timers of this
+    /// thread measure with. `None` uses the clock of the queue, as C++ uses
+    /// `base::TimeTicks::Now()` when no clock is set. A timer started while a
+    /// clock is set fires when that clock has moved by its timeout, which is
+    /// checked against the queue's clock: the delay is the time left on the
+    /// queue.
+    pub fn set_timeout_tick_clock_for_test(clock: Option<Rc<dyn Clock>>) {
+        TIMEOUT_TICK_CLOCK.with(|c| *c.borrow_mut() = clock);
     }
 
     /// `DownloadToString`: accumulates the body in memory, up to `max_body_size`
@@ -938,7 +961,8 @@ impl Handle {
         let duration = inner.timeout_duration;
         if duration != TimeDelta::ZERO {
             let weak = Rc::downgrade(&self.0);
-            let id = inner.queue.post_delayed(duration, move || {
+            let delay = timeout_delay(&inner.queue, duration);
+            let id = inner.queue.post_delayed(delay, move || {
                 if let Some(inner) = weak.upgrade() {
                     Handle(inner).finish_with_result(ERR_TIMED_OUT);
                 }

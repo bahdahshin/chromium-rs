@@ -65,6 +65,7 @@ struct MockProcessorState {
     /// committed.
     pending_deleted_hashes: HashSet<ClientTagHash>,
     disconnect_count: usize,
+    store_invalidations_call_count: usize,
     /// The number of random IDs generated so far. The C++ uses random UUIDs.
     generated_ids: usize,
 }
@@ -100,6 +101,11 @@ impl MockDataTypeProcessor {
         Box::new(MockProcessorForWorker {
             state: Rc::clone(&self.state),
         })
+    }
+
+    /// `GetStoreInvalidationsCallCount()`.
+    pub fn store_invalidations_call_count(&self) -> usize {
+        self.state.borrow().store_invalidations_call_count
     }
 
     /// True once the worker has called `DisconnectSync`. The C++ test passes a
@@ -462,6 +468,6 @@ impl DataTypeProcessor for MockProcessorForWorker {
         &mut self,
         _invalidations_to_store: Vec<DataTypeState_Invalidation>,
     ) {
-        // The C++ mock counts the calls. No test reads the count yet.
+        self.state.borrow_mut().store_invalidations_call_count += 1;
     }
 }

@@ -26,8 +26,13 @@
 //!
 //! - `remoting/host/worker_process_launcher.{h,cc}`: it needs a
 //!   trait for its delegate, which starts the process and opens the IPC channel.
-//! - `remoting/host/setup/daemon_controller.{h,cc}`: it needs a
-//!   trait for the delegate of each platform and the background thread.
+//! - `remoting/host/setup/daemon_controller_linux.cc`: `DaemonController::Create`
+//!   and `DaemonController::SetHostTypeForSetup`. They choose the Linux platform
+//!   delegate from the host type, and the host types and the Linux delegates are
+//!   not ported. The rest of `remoting/host/setup/daemon_controller.{h,cc}` is
+//!   ported in [`setup::daemon_controller`]. The `Create` of the C++ file
+//!   `daemon_controller.cc` is only for ChromeOS, where it is `NOTREACHED`, and
+//!   is not ported either.
 //! - `remoting/host/video_memory_utils.{h,cc}`: it needs a trait for the shared
 //!   memory of webrtc.
 //! - `remoting/host/mojo_video_capturer.{h,cc}`: it needs a trait for the desktop
@@ -92,10 +97,25 @@
 //! - `terminal_error` gives the text of a system error code with the standard
 //!   library, in the form that `logging::SystemErrorCodeToString` has on POSIX:
 //!   the `strerror` message, then the number in parentheses.
+//! - `DaemonController` has no thread of its own. Its delegate runs on a
+//!   [`TaskQueue`](chromium_base::task::TaskQueue) that stands for the background
+//!   thread, which the host runs. The public methods must be called on the
+//!   caller queue. Its callbacks are `Box<dyn FnOnce>`, and the consent is copied
+//!   instead of passed by const reference.
+//! - A result that the delegate reports is always posted to the caller queue, so
+//!   the caller's callback never runs inside the delegate call. The C++ runs it
+//!   at once when the delegate is already on the caller thread, which the port
+//!   cannot tell apart.
+//! - `DaemonController::check_permission` runs the caller's callback after the
+//!   delegate call returns, if the delegate called it during that call. So the
+//!   callback may call the controller.
+//! - The `DCHECK`s that the public methods make on the caller thread are left
+//!   out, since every call of the port is on the caller queue.
 
 pub mod mouse_shape_pump;
 pub mod native_messaging;
 pub mod pairing_registry_delegate_linux;
 pub mod security_key;
+pub mod setup;
 pub mod terminal_error;
 pub mod webauthn;

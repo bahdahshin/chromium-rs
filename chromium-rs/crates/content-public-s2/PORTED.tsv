@@ -1,22 +1,22 @@
 # C++ file	lines	function	in Rust
-content/public/browser/browser_context.h	239	(file)	BrowserContext (trait, partial)
+content/public/browser/browser_context.h	239	(file)	BrowserContext (trait, with associated types for the embedder objects)
 content/public/browser/browser_context.h	239	BrowserContext::CreateZoomLevelDelegate	BrowserContext::create_zoom_level_delegate
 content/public/browser/browser_context.h	239	BrowserContext::GetPath	BrowserContext::get_path
 content/public/browser/browser_context.h	239	BrowserContext::IsOffTheRecord	BrowserContext::is_off_the_record
-content/public/browser/browser_context.h	239	BrowserContext::GetDownloadManagerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetGuestManager	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetSpecialStoragePolicy	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetPlatformNotificationService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetPushMessagingService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetStorageNotificationService	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetSSLHostStateDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetPermissionControllerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetClientHintsControllerDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundFetchDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundSyncController	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::GetBrowsingDataRemoverDelegate	missing embedder delegate or manager of another slice, or defined in browser_context.cc, not in this slice
-content/public/browser/browser_context.h	239	BrowserContext::impl	missing private implementation pointer of the C++ class, not in this port
-content/public/browser/browser_context.h	239	BrowserContext::impl	missing private implementation pointer of the C++ class, not in this port
+content/public/browser/browser_context.h	239	BrowserContext::GetDownloadManagerDelegate	BrowserContext::get_download_manager_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetGuestManager	BrowserContext::get_guest_manager
+content/public/browser/browser_context.h	239	BrowserContext::GetSpecialStoragePolicy	BrowserContext::get_special_storage_policy
+content/public/browser/browser_context.h	239	BrowserContext::GetPlatformNotificationService	BrowserContext::get_platform_notification_service
+content/public/browser/browser_context.h	239	BrowserContext::GetPushMessagingService	BrowserContext::get_push_messaging_service
+content/public/browser/browser_context.h	239	BrowserContext::GetStorageNotificationService	BrowserContext::get_storage_notification_service
+content/public/browser/browser_context.h	239	BrowserContext::GetSSLHostStateDelegate	BrowserContext::get_ssl_host_state_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetPermissionControllerDelegate	BrowserContext::get_permission_controller_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetClientHintsControllerDelegate	BrowserContext::get_client_hints_controller_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundFetchDelegate	BrowserContext::get_background_fetch_delegate
+content/public/browser/browser_context.h	239	BrowserContext::GetBackgroundSyncController	BrowserContext::get_background_sync_controller
+content/public/browser/browser_context.h	239	BrowserContext::GetBrowsingDataRemoverDelegate	BrowserContext::get_browsing_data_remover_delegate
+content/public/browser/browser_context.h	239	BrowserContext::impl	missing no pointer to a private BrowserContextImpl in Rust; the calls the C++ makes on it are the impl_* methods of BrowserContext
+content/public/browser/browser_context.h	239	BrowserContext::impl	missing no pointer to a private BrowserContextImpl in Rust; the calls the C++ makes on it are the impl_* methods of BrowserContext
 content/public/browser/frame_type.h	13	(file)	FrameType
 content/public/browser/global_request_id.h	21	(file)	GlobalRequestID
 content/public/browser/global_request_id.h	21	GlobalRequestID::GlobalRequestID	GlobalRequestID::new

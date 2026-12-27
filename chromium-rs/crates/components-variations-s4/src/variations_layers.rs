@@ -23,6 +23,56 @@ use components_variations_s1::experiment_group_ids::has_google_web_experiment_id
 use components_variations_s3::processed_study::ProcessedStudy;
 
 /// The name of the histogram that records `InvalidLayerReason`.
+/// The entropy providers that the layers and the seed processor read. In C++
+/// `EntropyProviders` is a class with virtual methods, and the test mocks
+/// override them. Here the trait has the reads, and the concrete
+/// `EntropyProviders` of `components-variations-s1` implements it.
+pub trait EntropyProviderSet {
+    /// `low_entropy()`.
+    fn low_entropy(&self) -> &dyn EntropyProvider;
+    /// `default_entropy()`: the high entropy provider when there is one.
+    fn default_entropy(&self) -> &dyn EntropyProvider;
+    /// `limited_entropy()`. Call `has_limited_entropy` first.
+    fn limited_entropy(&self) -> &dyn EntropyProvider;
+    /// `session_entropy()`.
+    fn session_entropy(&self) -> &dyn EntropyProvider;
+    /// `has_limited_entropy()`.
+    fn has_limited_entropy(&self) -> bool;
+    /// `default_entropy_is_high_entropy()`.
+    fn default_entropy_is_high_entropy(&self) -> bool;
+    /// `low_entropy_domain()`.
+    fn low_entropy_domain(&self) -> usize;
+    /// `benchmarking_enabled()`.
+    fn benchmarking_enabled(&self) -> bool;
+}
+
+impl EntropyProviderSet for EntropyProviders<'_> {
+    fn low_entropy(&self) -> &dyn EntropyProvider {
+        EntropyProviders::low_entropy(self)
+    }
+    fn default_entropy(&self) -> &dyn EntropyProvider {
+        EntropyProviders::default_entropy(self)
+    }
+    fn limited_entropy(&self) -> &dyn EntropyProvider {
+        EntropyProviders::limited_entropy(self)
+    }
+    fn session_entropy(&self) -> &dyn EntropyProvider {
+        EntropyProviders::session_entropy(self)
+    }
+    fn has_limited_entropy(&self) -> bool {
+        EntropyProviders::has_limited_entropy(self)
+    }
+    fn default_entropy_is_high_entropy(&self) -> bool {
+        EntropyProviders::default_entropy_is_high_entropy(self)
+    }
+    fn low_entropy_domain(&self) -> usize {
+        EntropyProviders::low_entropy_domain(self)
+    }
+    fn benchmarking_enabled(&self) -> bool {
+        EntropyProviders::benchmarking_enabled(self)
+    }
+}
+
 pub const INVALID_LAYER_REASON_HISTOGRAM: &str = "Variations.InvalidLayerReason";
 
 /// `InvalidLayerReason`. These values are persisted to logs. Entries should not
@@ -163,10 +213,10 @@ fn compute_remainder_entropy(
 
 /// `SelectEntropyProviderForSlot`. The caller must check
 /// `has_limited_entropy()` first for a limited layer.
-fn select_entropy_provider_for_slot<'b>(
-    entropy_providers: &'b EntropyProviders<'_>,
+fn select_entropy_provider_for_slot(
+    entropy_providers: &dyn EntropyProviderSet,
     entropy_mode: Layer_EntropyMode,
-) -> &'b dyn EntropyProvider {
+) -> &dyn EntropyProvider {
     if entropy_mode == Layer_EntropyMode::LIMITED {
         entropy_providers.limited_entropy()
     } else if entropy_mode == Layer_EntropyMode::LOW {
@@ -246,7 +296,7 @@ impl VariationsLayers {
     /// and recorded in `histograms`.
     pub fn new(
         seed: &VariationsSeed,
-        entropy_providers: &EntropyProviders<'_>,
+        entropy_providers: &dyn EntropyProviderSet,
         histograms: &Histograms,
     ) -> Self {
         let mut layers = Self::empty();
@@ -359,7 +409,7 @@ impl VariationsLayers {
     pub fn select_entropy_provider_for_study<'b>(
         &'b self,
         processed_study: &ProcessedStudy<'_>,
-        entropy_providers: &'b EntropyProviders<'_>,
+        entropy_providers: &'b dyn EntropyProviderSet,
     ) -> Option<&'b dyn EntropyProvider> {
         let study = processed_study.study()?;
         if !study.has_consistency()
@@ -406,7 +456,7 @@ impl VariationsLayers {
     /// active for the client's slot.
     fn construct_layer(
         &mut self,
-        entropy_providers: &EntropyProviders<'_>,
+        entropy_providers: &dyn EntropyProviderSet,
         layer_proto: &Layer,
         histograms: &Histograms,
     ) {
@@ -748,7 +798,7 @@ mod tests {
     }
 
     fn assert_selected(
-        providers: &EntropyProviders<'_>,
+        providers: &dyn EntropyProviderSet,
         selected: Option<&dyn EntropyProvider>,
         expected: Expected,
     ) {

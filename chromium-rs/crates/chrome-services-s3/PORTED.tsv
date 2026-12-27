@@ -38,13 +38,11 @@ chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::SetLastMod
 chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::Flush	OutputFile::flush
 chrome/services/sharing/nearby/platform/output_file.cc	33	OutputFile::Close	OutputFile::close
 chrome/services/sharing/nearby/platform/recursive_mutex.h	25	(file)	RecursiveMutex struct
-chrome/services/sharing/nearby/platform/recursive_mutex.h	25	RecursiveMutex::GUARDED_BY	Bookkeeping
 chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	(file)	RecursiveMutex::lock and unlock use debug_assert
 chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	RecursiveMutex::~RecursiveMutex	builtin Drop
-chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	EXCLUSIVE_LOCK_FUNCTION	RecursiveMutex::lock
-chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	UNLOCK_FUNCTION	RecursiveMutex::unlock
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	RecursiveMutex::Lock	RecursiveMutex::lock
+chrome/services/sharing/nearby/platform/recursive_mutex.cc	41	RecursiveMutex::Unlock	RecursiveMutex::unlock
 chrome/services/sharing/nearby/platform/submittable_executor.h	29	(file)	SubmittableExecutor struct, Runnable and TaskRunner trait
-chrome/services/sharing/nearby/platform/submittable_executor.h	29	SubmittableExecutor::GUARDED_BY	State
 chrome/services/sharing/nearby/platform/submittable_executor.cc	55	(file)	Shared (lock_ and the completion signal)
 chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::SubmittableExecutor	SubmittableExecutor::new
 chrome/services/sharing/nearby/platform/submittable_executor.cc	55	SubmittableExecutor::~SubmittableExecutor	builtin Drop

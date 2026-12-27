@@ -12,8 +12,8 @@
 //! is followed by a run of the queue, as in C++ (`RunUntilIdle`).
 //!
 //! The C++ tests use `SimpleURLLoaderMockTimeTest::SetUp` to set the tick clock
-//! of the timer. The queue of this port has its own clock, which only moves when
-//! the test moves it, so the timer runs on it without a setter.
+//! of the timer to the mock clock. `MockTest::new` sets the clock of the queue,
+//! which only moves when the test moves it, and `Drop` clears it again.
 
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -321,6 +321,8 @@ impl MockTest {
         SimpleURLLoader::set_environment(env.clone());
         // The mock time tests do not set the read-and-discard feature.
         SimpleURLLoader::set_read_and_discard_body_enabled(false);
+        // `SimpleURLLoaderMockTimeTest::SetUp`: the timer uses the mock clock.
+        SimpleURLLoader::set_timeout_tick_clock_for_test(Some(Rc::new(queue.clone())));
         let n = NEXT_DIR.fetch_add(1, Ordering::Relaxed);
         let dir = std::env::temp_dir().join(format!(
             "simple-url-loader-mock-time-{}-{n}",
@@ -429,6 +431,8 @@ impl MockTest {
 
 impl Drop for MockTest {
     fn drop(&mut self) {
+        // `SimpleURLLoaderMockTimeTest::TearDown`.
+        SimpleURLLoader::set_timeout_tick_clock_for_test(None);
         let _ = std::fs::remove_dir_all(&self.dir);
     }
 }

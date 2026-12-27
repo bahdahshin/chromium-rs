@@ -251,7 +251,7 @@ impl<'a> DictionaryValueUpdate<'a> {
     /// was removed.
     pub fn remove(&mut self, path: &str) -> bool {
         let (parent, last) = match path.rfind('.') {
-            Some(i) => (Some(&path[..i]), &path[i + 1..]),
+            Some(i) => (path.get(..i), path.get(i + 1..).unwrap_or_default()),
             None => (None, path),
         };
         let removed = match parent {

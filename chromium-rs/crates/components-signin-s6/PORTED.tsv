@@ -10,8 +10,13 @@ components/signin/public/identity_manager/identity_manager.h	485	IdentityManager
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnEndBatchOfRefreshTokenStateChanges	Observer::on_end_batch_of_refresh_token_state_changes
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnExtendedAccountInfoUpdated	Observer::on_extended_account_info_updated
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnExtendedAccountInfoRemoved	Observer::on_extended_account_info_removed
-components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnAccountsOnDeviceChanged	other-system Apple
-components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnEndBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnAccountsOnDeviceChanged	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnEndBatchOfPrimaryAccountChanges	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::IsBatchOfPrimaryAccountChangesInProgress	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS (declared in this header, defined in identity_manager.cc)
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::StartBatchOfPrimaryAccountChanges	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS (declared in this header, defined in identity_manager.cc)
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::HasAccountWithRefreshTokenOnDevice	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS (declared in this header, defined in identity_manager.cc)
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::GetAccountsOnDevice	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS (declared in this header, defined in identity_manager.cc)
+components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::FindAccountInfoOnDeviceByGaiaId	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS (declared in this header, defined in identity_manager.cc)
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::Observer::OnIdentityManagerShutdown	Observer::on_identity_manager_shutdown
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnAccessTokenRequested	DiagnosticsObserver::on_access_token_requested
 components/signin/public/identity_manager/identity_manager.h	485	IdentityManager::DiagnosticsObserver::OnAccessTokenRequestCompleted	DiagnosticsObserver::on_access_token_request_completed
@@ -25,9 +30,9 @@ components/signin/public/identity_manager/identity_manager.h	485	ToJniTrait<JIde
 components/signin/public/identity_manager/identity_manager.cc	672	(file)	IdentityManager
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IdentityManager	IdentityManager::new
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::~IdentityManager	builtin Drop: the services are dropped with the struct. The Android Java object is not used.
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::Shutdown	missing notifies the observers only; the C++ also removes the diagnostics observer from the token service and releases the services, which the port does not do (see lib.rs)
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsBatchOfPrimaryAccountChangesInProgress	other-system Apple
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::StartBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::Shutdown	IdentityManager::shutdown
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::IsBatchOfPrimaryAccountChangesInProgress	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::StartBatchOfPrimaryAccountChanges	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AddObserver	IdentityManager::add_observer
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveObserver	IdentityManager::remove_observer
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetPrimaryAccountInfo	IdentityManager::get_primary_account_info
@@ -41,7 +46,7 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetExtendedAccountInfoForAccountsWithRefreshToken	IdentityManager::get_extended_account_info_for_accounts_with_refresh_token
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasPrimaryAccountWithRefreshToken	IdentityManager::has_primary_account_with_refresh_token
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshToken	IdentityManager::has_account_with_refresh_token
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenOnDevice	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenOnDevice	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AreRefreshTokensLoaded	IdentityManager::are_refresh_tokens_loaded
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::HasAccountWithRefreshTokenInPersistentErrorState	IdentityManager::has_account_with_refresh_token_in_persistent_error_state
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GenerateBindingKeyRegistrationToken	IdentityManager::generate_binding_key_registration_token
@@ -61,8 +66,8 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsMutator	IdentityManager::get_accounts_mutator
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsCookieMutator	IdentityManager::get_accounts_cookie_mutator
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetDeviceAccountsSynchronizer	IdentityManager::get_device_accounts_synchronizer
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsOnDevice	other-system Apple
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindAccountInfoOnDeviceByGaiaId	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountsOnDevice	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::FindAccountInfoOnDeviceByGaiaId	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::SetCapabilityOverride	IdentityManager::set_capability_override
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::AddDiagnosticsObserver	IdentityManager::add_diagnostics_observer
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::RemoveDiagnosticsObserver	IdentityManager::remove_diagnostics_observer
@@ -86,17 +91,17 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountTrackerService	IdentityManager::services
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountFetcherService	IdentityManager::services
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetGaiaCookieManagerService	IdentityManager::services
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountManagerFacade	missing returns the ChromeOS account manager facade, a class of components/account_manager_core/account_manager_facade.h, which no crate has (INDEX.tsv); see lib.rs
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountManagerFacade	IdentityManager::get_account_manager_facade (ChromeOS side, with the ChromeOsServices trait)
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountInfoForAccountWithRefreshToken	IdentityManager::get_account_info_for_account_with_refresh_token
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnPrimaryAccountChanged	IdentityManager::on_primary_account_changed
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchOfPrimaryAccountChanges	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchOfPrimaryAccountChanges	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenAvailable	IdentityManager::on_refresh_token_available
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokenRevoked	IdentityManager::on_refresh_token_revoked
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnRefreshTokensLoaded	IdentityManager::on_refresh_tokens_loaded
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchChanges	IdentityManager::on_end_batch_changes
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAuthErrorChanged	IdentityManager::on_auth_error_changed
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountsOnDeviceChanged	other-system Apple
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountOnDeviceUpdated	other-system Apple
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountsOnDeviceChanged	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccountOnDeviceUpdated	other-system Apple iOS only: BUILDFLAG(IS_IOS) in identity_manager.h and .cc, which is not Linux or ChromeOS
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnGaiaAccountsInCookieUpdated	IdentityManager::on_gaia_accounts_in_cookie_updated
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnGaiaCookieDeletedByUserAction	IdentityManager::on_gaia_cookie_deleted_by_user_action
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnAccessTokenRequested	IdentityManager::on_access_token_requested

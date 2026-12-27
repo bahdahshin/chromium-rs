@@ -53,8 +53,11 @@
 //!   `operator*` is not ported.
 //! - `content/public/browser/navigation_entry.h`, in [`navigation_entry`]: the
 //!   methods whose types are in this port.
-//! - `content/public/browser/browser_context.h`, in [`browser_context`]: the
-//!   pure virtual methods whose types are in this port.
+//! - `content/public/browser/browser_context.h`, in [`browser_context`]: every
+//!   method is in the trait or in the module, except the `impl()` accessor,
+//!   which has no Rust counterpart, and `WriteIntoTrace`. The methods of
+//!   `content/browser/browser_context.cc` that the header declares are in the
+//!   same module.
 //! - `content/public/browser/render_widget_host_view.h`, in
 //!   [`render_widget_host_view`]: the methods whose types are in this port.
 //!
@@ -90,16 +93,27 @@
 //! - `content/public/browser/navigation_entry.h`: `Create`, and the methods
 //!   that use `FaviconStatus`, `SSLStatus`, `PageState`,
 //!   `network::ResourceRequestBody` or `ReplacedNavigationEntryData`.
-//! - `content/public/browser/browser_context.h`: the pure virtual methods that
-//!   return embedder delegates and managers, and the methods that are defined
-//!   in `browser_context.cc`, which is not in this slice.
+//! - `content/public/browser/browser_context.h`: the `impl()` accessor, which
+//!   returns the private `BrowserContextImpl`. Rust has no such pointer: the
+//!   calls that the C++ makes on it are the `impl_*` methods of
+//!   [`browser_context::BrowserContext`].
+//! - `content/public/browser/browser_context.h` and
+//!   `content/browser/browser_context.cc`: `WriteIntoTrace`, which is tracing
+//!   and is left out, and the constructor and destructor, which the
+//!   implementor of the trait does.
 //! - `content/public/browser/render_widget_host_view.h`: the methods that use
 //!   native view, accessibility, pointer and keyboard lock, screen capture and
 //!   text input types, which are not in this port.
 //!
 //! ## Tests not ported
 //!
-//! - None: the C++ directories have no unit tests for these files.
+//! - `content/browser/browser_context_impl_unittest.cc`: `TEST(BrowserContextImplDeathTest,
+//!   ShutdownStoragePartitionsBeforeNotifyWillBeDestroyedIsRejected)` runs the
+//!   class `BrowserContextImpl`, whose implementation file
+//!   `content/browser/browser_context_impl.cc` is in no slice. This slice has
+//!   only the interface of the class.
+//! - Other C++ test files use a `BrowserContext` as a fixture. They test other
+//!   classes, and they are not ported here.
 //!
 //! ## Differences from the C++
 //!
@@ -121,6 +135,25 @@
 //! - `PrerenderHostId` is a 64-bit ID with the invalid value -1.
 //! - `StopFindAction` values are written out, since no Rust version of
 //!   `blink::mojom::StopFindAction` exists.
+//! - `BrowserContext` is a trait. Its embedder objects are associated types,
+//!   and the calls on the private `BrowserContextImpl` are `impl_*` methods.
+//!   Methods that the C++ may return as null return `Option`.
+//! - `BrowserContext::FromUniqueToken` looks the token up among the contexts
+//!   that the caller passes ([`browser_context::from_unique_token`]), and does
+//!   not return a context whose shutdown has started. The C++ uses a
+//!   process-wide registry.
+//! - The three `GetFederatedIdentity...PermissionContext` methods have no
+//!   default body. The C++ default reads the private `BrowserContextImpl`,
+//!   which this trait cannot reach, so the embedder implements them.
+//! - `CreateMemoryBackedBlob` and `CreateTempFileBackedBlob` of the blob
+//!   context call their callback later, on the caller's sequence, as the C++
+//!   posts them: the implementation of the trait does this.
+//! - `BrowserContext::GetWeakPtr` is [`browser_context::get_weak_ptr`], which
+//!   downgrades the `Rc` that owns the context.
+//! - Sizes and buffers: `base::ByteSize` is an `i64` of bytes, the blob data
+//!   of `RefCountedMemory` is `Rc<[u8]>`, and thread checks (`CHECK_CURRENTLY_ON`)
+//!   are left out, as the crate has no threads.
+//! - `GetExtraHeadersForUrl` is compiled only for Android, and is not ported.
 
 #![allow(non_camel_case_types, non_upper_case_globals)]
 

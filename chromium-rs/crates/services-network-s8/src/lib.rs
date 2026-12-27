@@ -14,6 +14,9 @@
 //!   [`trust_tokens::suitable_trust_token_origin`].
 //! - `services/metrics/public/cpp/ukm_recorder.{h,cc}`:
 //!   [`metrics::public::cpp::ukm_recorder`].
+//! - `services/metrics/public/cpp/ukm_entry_builder.{h,cc}` and
+//!   `ukm_entry_builder_base.{h,cc}`: [`metrics::public::cpp::ukm_entry_builder`]
+//!   and [`metrics::public::cpp::ukm_entry_builder_base`].
 //! - `components/content_settings/core/common/cookie_settings_base.{h,cc}`:
 //!   [`components::content_settings::core::common::cookie_settings_base`].
 //! - `components/content_settings/core/common/host_indexed_content_settings.{h,cc}`
@@ -108,6 +111,8 @@ mod cookie_settings_unittest;
 pub mod metrics {
     pub mod public {
         pub mod cpp {
+            pub mod ukm_entry_builder;
+            pub mod ukm_entry_builder_base;
             pub mod ukm_recorder;
         }
     }

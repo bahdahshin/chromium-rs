@@ -23,17 +23,22 @@
 //!
 //! ## Not ported
 //!
-//! - `components/url_pattern/simple_url_pattern_matcher.h` and `.cc`: only
-//!   `IsAbsolutePathname` is ported, in [`simple_url_pattern_matcher`]. The
-//!   matcher itself is built on `third_party/liburlpattern` and `re2`, which no
-//!   crate ports. Those functions are marked `missing` in `PORTED.tsv`.
 //! - `components/url_pattern/url_pattern_util.h` and `.cc` are not in this
-//!   slice.
+//!   slice. Their encoding callbacks and `TreatAsIPv6Hostname` are methods of
+//!   the trait [`simple_url_pattern_matcher::UrlPatternEngine`].
+//! - `third_party/liburlpattern` and `re2` are not ported either. The
+//!   matcher in [`simple_url_pattern_matcher`] is complete, with the pattern
+//!   parser, the regular expressions and the encoding callbacks as methods of
+//!   the same trait. Only the tests have an implementation of it: a small
+//!   engine in `simple_url_pattern_matcher::test_support`, which follows the
+//!   URL Pattern spec for the syntax that the tests use.
 //!
 //! ## Tests not ported
 //!
-//! - `components/url_pattern/simple_url_pattern_matcher_unittest.cc`: needs the
-//!   matcher above.
+//! - `components/url_pattern/simple_url_pattern_matcher_unittest.cc`: the
+//!   tests `Create`, `CreateWithoutBaseUrl` and `HostOnlyMatch` are ported in
+//!   `simple_url_pattern_matcher::tests`, with the same tables, on the test
+//!   engine above.
 //! - `components/webdata/common/web_data_service_base_unittest.cc`
 //!   (`InitFailureCallback`): it opens a real `WebDatabaseService` on an invalid
 //!   path, which is not in this crate. The trait [`web_data_service_base::WebDatabaseServiceApi`]
@@ -75,6 +80,17 @@
 //! - `WDResult::GetValue()` on a non-const result is `WDResult::take_value`,
 //!   which consumes the result.
 //! - `RefCountedDeleteOnSequence` is not ported: the owner drops the value.
+//! - `SimpleUrlPatternMatcher` takes its engine as a parameter of `create`,
+//!   `match_url` and `host_only_match`, since C++ uses the global
+//!   `liburlpattern` and `re2` functions. Its matching compares GURL components
+//!   as UTF-8 text: a component that is not UTF-8 does not match.
+//! - When a pattern has no hostname, the IPv6 check runs on the empty string.
+//! - `CHECK` failures in `create_from_pattern_init` and `Component::match_value`
+//!   are `expect` panics. Both cannot happen, since `create` sets the protocol
+//!   and makes a regexp for every pattern that cannot match directly.
+//! - The `PassKey` constructor of `SimpleUrlPatternMatcher` is the function
+//!   `new`. `Component` has no public constructor: `Component::create` builds
+//!   it, as in C++.
 //! - Keys and strings are `&str` and `String`, so they must be UTF-8. C++ strings
 //!   may hold any bytes; the strike keys and device fields are text in practice.
 

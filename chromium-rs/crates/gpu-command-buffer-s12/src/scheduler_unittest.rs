@@ -1324,3 +1324,47 @@ fn get_task_flow_id() {
         MASK ^ 0xffff_ffff
     );
 }
+
+#[test]
+fn get_task_runner_returns_the_same_runner_and_runs_its_tasks_in_order() {
+    for_each_validation(|validation| {
+        let f = SchedulerFixture::new(validation);
+        let sequence_id = f
+            .scheduler
+            .create_sequence(SchedulingPriority::Normal, Arc::clone(&f.task_runner));
+        let runner = f.scheduler.get_task_runner(sequence_id);
+        let again = f.scheduler.get_task_runner(sequence_id);
+        assert!(Arc::ptr_eq(&runner, &again));
+
+        let order = Arc::new(Mutex::new(Vec::new()));
+        for i in 1..=3 {
+            let order = Arc::clone(&order);
+            assert!(runner.post_task(
+                std::panic::Location::caller(),
+                Box::new(move || lock(&order).push(i)),
+            ));
+        }
+        let quit = Arc::new(AtomicBool::new(false));
+        let quit_in_task = Arc::clone(&quit);
+        assert!(runner.post_task(
+            std::panic::Location::caller(),
+            Box::new(move || quit_in_task.store(true, Ordering::SeqCst)),
+        ));
+        assert!(run_until_quit(&f.env, &quit));
+        assert_eq!(*lock(&order), vec![1, 2, 3]);
+        f.scheduler.destroy_sequence(sequence_id);
+    });
+}
+
+#[test]
+fn destroy_sequence_shuts_down_the_task_runner() {
+    for_each_validation(|validation| {
+        let f = SchedulerFixture::new(validation);
+        let sequence_id = f
+            .scheduler
+            .create_sequence(SchedulingPriority::Normal, Arc::clone(&f.task_runner));
+        let runner = f.scheduler.get_task_runner(sequence_id);
+        f.scheduler.destroy_sequence(sequence_id);
+        assert!(!runner.post_task(std::panic::Location::caller(), Box::new(|| {})));
+    });
+}

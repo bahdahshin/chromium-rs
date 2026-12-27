@@ -8,24 +8,33 @@
 //! (`ChromeMLAPI`, in `services-device-s1`). Each method forwards to one entry
 //! of the table, as the C++ does.
 //!
-//! The C++ loads the library (`ChromeML::Get`, `ChromeML::Create` and
-//! `CreateForTesting(library_name)`), initializes Dawn and collects the GPU
-//! information. Those need the native library and the Dawn and GPU code, which
-//! no crate has, so they are not ported here. The Linux `llguidance` functions
-//! that back the `Constraint*` functions are also not ported.
+//! `ChromeML::Create` loads the library through `ChromeMLHolder::Create`, calls
+//! the Dawn proc table functions, and installs the callback tables. The Dawn
+//! calls are the trait [`DawnProcs`], and the GPU information is the trait
+//! [`GpuInfoCollector`]. `ChromeML::get` keeps one object per thread, as the
+//! holder owns a library that is not `Send`. The crash keys and the `LOG` lines
+//! go through the trait [`callbacks::CrashLog`], which the caller implements.
 
+use std::cell::OnceCell;
+use std::path::Path;
+use std::sync::{Arc, RwLock};
+
+use chromium_base::feature::FeatureList;
 use services_device_s1::chrome_ml_api::{
     ChromeMLAPI, ChromeMLASRAPI, ChromeMLASRStreamOptions, ChromeMLAdaptationDescriptor,
-    ChromeMLAppendOptions, ChromeMLCancel, ChromeMLCapabilities, ChromeMLConstraintFns,
-    ChromeMLExecuteOptions, ChromeMLFatalErrorFn, ChromeMLGenerateOptions,
-    ChromeMLGetProbabilitiesBlockingFn, ChromeMLGetTokenizerParamsV3Fn, ChromeMLMetricsFns,
-    ChromeMLModel, ChromeMLModelDescriptor, ChromeMLPerformanceInfo, ChromeMLScheduleFn,
-    ChromeMLScoreFn, ChromeMLSession, ChromeMLSizeInTokensFn, DawnProcTable, GpuDelegatePrecision,
-    PlatformFile, TfLiteDelegate, WGPUAdapter,
+    ChromeMLAppendOptions, ChromeMLCancel, ChromeMLCapabilities, ChromeMLConstraint,
+    ChromeMLConstraintFns, ChromeMLConstraintMask, ChromeMLExecuteOptions, ChromeMLFatalErrorFn,
+    ChromeMLGenerateOptions, ChromeMLGetProbabilitiesBlockingFn, ChromeMLGetTokenizerParamsV3Fn,
+    ChromeMLMetricsFns, ChromeMLModel, ChromeMLModelDescriptor, ChromeMLPerformanceInfo,
+    ChromeMLScheduleFn, ChromeMLScoreFn, ChromeMLSession, ChromeMLSizeInTokensFn, DawnProcTable,
+    GpuDelegatePrecision, PlatformFile, TfLiteDelegate, WGPUAdapter,
 };
 use services_device_s1::chrome_ml_types::InputPiece;
-use services_device_s2::chrome_ml_holder::ChromeMLHolder;
+use services_device_s2::chrome_ml_holder::{ChromeMLHolder, NativeLibraryLoader};
 use services_on_device_model_s1::chrome_ml_audio_buffer::AudioBuffer;
+
+use crate::chrome_ml_callbacks::{self as callbacks, GpuErrorSink, LlguidanceApi};
+use crate::gpu_blocklist::GpuInfoCollector;
 
 /// `ml::ChromeML`.
 ///
@@ -302,31 +311,508 @@ impl ChromeML {
     }
 }
 
-/// `ChromeML::Get`, `ChromeML::Create` and `ChromeML::CreateForTesting(const
-/// std::optional<std::string>&)` are not ported. They load the native library
-/// (`ChromeMLHolder::Create`), call `dawnProcSetProcs` and the GPU information
-/// collection, and set the crash keys. None of that is in any crate.
+/// The Dawn calls of `ChromeML::Create`: `dawn::native::GetProcs()` and
+/// `dawnProcSetProcs`. Dawn is not in the tree, so the caller supplies them.
+pub trait DawnProcs {
+    /// `dawn::native::GetProcs()`.
+    fn get_procs(&self) -> DawnProcTable;
+    /// `dawnProcSetProcs(procs)`.
+    fn set_procs(&self, procs: &DawnProcTable);
+}
+
+/// The process-wide sinks that the C callbacks reach. The callbacks of the
+/// library have no context argument, so [`ChromeML::create`] installs the sinks
+/// here. The C++ callbacks reach the process-wide UMA recorder and the llguidance
+/// library the same way.
+struct InstalledSinks {
+    gpu_error: Arc<dyn GpuErrorSink + Send + Sync>,
+    llguidance: Arc<dyn LlguidanceApi + Send + Sync>,
+}
+
+static INSTALLED_SINKS: RwLock<Option<InstalledSinks>> = RwLock::new(None);
+
+/// Replaces the installed sinks. A later `create` replaces them again.
+fn install_sinks(
+    gpu_error: Arc<dyn GpuErrorSink + Send + Sync>,
+    llguidance: Arc<dyn LlguidanceApi + Send + Sync>,
+) {
+    let mut installed = match INSTALLED_SINKS.write() {
+        Ok(guard) => guard,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    *installed = Some(InstalledSinks {
+        gpu_error,
+        llguidance,
+    });
+}
+
+/// The GPU error sink, if [`ChromeML::create`] has installed the sinks.
+fn installed_gpu_error_sink() -> Option<Arc<dyn GpuErrorSink + Send + Sync>> {
+    let installed = match INSTALLED_SINKS.read() {
+        Ok(guard) => guard,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    installed.as_ref().map(|sinks| sinks.gpu_error.clone())
+}
+
+/// The installed sinks: `(gpu_error, llguidance)`.
 ///
-/// `FatalGpuErrorFn` and the metrics callbacks `RecordExactLinearHistogram`,
-/// `RecordCustomCountsHistogram` and `RecordMediumTimesHistogram` record to the
-/// process-wide UMA metrics. No crate has such a sink, and the callbacks are
-/// plain function pointers with no context, so they are not ported.
+/// # Panics
 ///
-/// The `Constraint*` functions and `GetConstraintFns` call the `llg_*` library
-/// of llguidance, which is not in any crate.
+/// Panics if no sinks are installed. A callback of the library can only run
+/// after [`ChromeML::create`] has installed them, so this is a bug of the
+/// caller, as a call into an unloaded library would be in C++.
+fn installed_sinks() -> (
+    Arc<dyn GpuErrorSink + Send + Sync>,
+    Arc<dyn LlguidanceApi + Send + Sync>,
+) {
+    let installed = match INSTALLED_SINKS.read() {
+        Ok(guard) => guard,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    match installed.as_ref() {
+        Some(sinks) => (sinks.gpu_error.clone(), sinks.llguidance.clone()),
+        None => panic!("ChromeML callback called before its sinks were installed"),
+    }
+}
+
+/// `FatalGpuErrorFn` as the C callback.
+fn gpu_error_callback(msg: &str) {
+    let (gpu_error, _) = installed_sinks();
+    callbacks::fatal_gpu_error_fn(msg, &*gpu_error);
+}
+
+/// `RecordExactLinearHistogram` as the C callback.
+fn record_exact_linear_callback(name: &str, sample: i32, exclusive_max: i32) {
+    let (gpu_error, _) = installed_sinks();
+    callbacks::record_exact_linear_histogram(&*gpu_error, name, sample, exclusive_max);
+}
+
+/// `RecordCustomCountsHistogram` as the C callback.
+fn record_custom_counts_callback(
+    name: &str,
+    sample: i32,
+    min: i32,
+    exclusive_max: i32,
+    buckets: usize,
+) {
+    let (gpu_error, _) = installed_sinks();
+    callbacks::record_custom_counts_histogram(
+        &*gpu_error,
+        name,
+        sample,
+        min,
+        exclusive_max,
+        buckets,
+    );
+}
+
+/// `RecordMediumTimesHistogram` as the C callback.
+fn record_medium_times_callback(name: &str, milliseconds: i64) {
+    let (gpu_error, _) = installed_sinks();
+    callbacks::record_medium_times_histogram(&*gpu_error, name, milliseconds);
+}
+
+/// `ChromeMLMetricsFns` that `ChromeML::create` installs.
+static METRICS_FNS: ChromeMLMetricsFns = ChromeMLMetricsFns {
+    record_exact_linear_histogram: record_exact_linear_callback,
+    record_custom_counts_histogram: record_custom_counts_callback,
+    record_medium_times_histogram: record_medium_times_callback,
+};
+
+/// `ConstraintDelete` as the C callback.
+fn constraint_delete_callback(constraint: ChromeMLConstraint) {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_delete(&*llguidance, constraint);
+}
+
+/// `ConstraintComputeMask` as the C callback.
+fn constraint_compute_mask_callback(
+    constraint: ChromeMLConstraint,
+    mask: &mut ChromeMLConstraintMask,
+) -> bool {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_compute_mask(&*llguidance, constraint, mask)
+}
+
+/// `ConstraintCommitToken` as the C callback.
+fn constraint_commit_token_callback(constraint: ChromeMLConstraint, token: u32) -> bool {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_commit_token(&*llguidance, constraint, token)
+}
+
+/// `ConstraintIsStopped` as the C callback.
+fn constraint_is_stopped_callback(constraint: ChromeMLConstraint) -> bool {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_is_stopped(&*llguidance, constraint)
+}
+
+/// `ConstraintGetError` as the C callback.
+fn constraint_get_error_callback(constraint: ChromeMLConstraint) -> Option<String> {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_get_error(&*llguidance, constraint)
+}
+
+/// `ConstraintClone` as the C callback.
+fn constraint_clone_callback(constraint: ChromeMLConstraint) -> ChromeMLConstraint {
+    let (_, llguidance) = installed_sinks();
+    callbacks::constraint_clone(&*llguidance, constraint)
+}
+
+/// `GetConstraintFns()`: the table of the `Constraint*` functions. The table is
+/// never null. The C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is not in the
+/// tree, so this port takes it as set.
+pub fn get_constraint_fns() -> &'static ChromeMLConstraintFns {
+    static CONSTRAINT_FNS: ChromeMLConstraintFns = ChromeMLConstraintFns {
+        delete: constraint_delete_callback,
+        compute_mask: constraint_compute_mask_callback,
+        commit_token: constraint_commit_token_callback,
+        is_stopped: constraint_is_stopped_callback,
+        get_error: constraint_get_error_callback,
+        clone: constraint_clone_callback,
+    };
+    &CONSTRAINT_FNS
+}
+
+/// What `ChromeML::create` and `ChromeML::get` take from the process: the
+/// library loader, Dawn, the GPU information, the two sinks, and the inputs of
+/// `ChromeMLHolder::Create`.
+pub struct ChromeMlEnvironment<'a> {
+    /// `base::LoadNativeLibrary`.
+    pub loader: &'a dyn NativeLibraryLoader,
+    /// The Dawn proc table calls.
+    pub dawn: &'a dyn DawnProcs,
+    /// `gpu::CollectBasicGraphicsInfo`.
+    pub gpu_info: &'a dyn GpuInfoCollector,
+    /// The sink of `FatalGpuErrorFn` and of the histogram callbacks.
+    pub gpu_error_sink: Arc<dyn GpuErrorSink + Send + Sync>,
+    /// The llguidance library, for the `Constraint*` callbacks.
+    pub llguidance: Arc<dyn LlguidanceApi + Send + Sync>,
+    /// `DIR_MODULE`.
+    pub module_dir: &'a Path,
+    /// The process feature list.
+    pub features: &'a FeatureList,
+    /// Whether this is a test build, for the library name override.
+    pub is_test_build: bool,
+}
+
+thread_local! {
+    /// The static of `ChromeML::Get`. It is per thread, since the holder owns a
+    /// library that is not `Send`. It lives until the thread ends, as the C++
+    /// `base::NoDestructor` does.
+    static CHROME_ML: OnceCell<Option<&'static ChromeML>> = const { OnceCell::new() };
+}
+
+impl ChromeML {
+    /// `ChromeML::Get()`: the library with the default name, created on first
+    /// use. `None` if it cannot be created, and that result is kept.
+    pub fn get(env: &ChromeMlEnvironment<'_>) -> Option<&'static ChromeML> {
+        CHROME_ML.with(|cell| {
+            *cell
+                .get_or_init(|| ChromeML::create(env, None).map(|chrome_ml| &*Box::leak(chrome_ml)))
+        })
+    }
+
+    /// `ChromeML::CreateForTesting(const std::optional<std::string>&)`.
+    pub fn create_for_testing(
+        env: &ChromeMlEnvironment<'_>,
+        library_name: Option<&str>,
+    ) -> Option<Box<ChromeML>> {
+        ChromeML::create(env, library_name)
+    }
+
+    /// `ChromeML::Create(library_name)`: loads the library, initializes Dawn,
+    /// and installs the callbacks. Returns `None` if the library cannot be
+    /// loaded, or if the Dawn proc tables cannot be initialized.
+    ///
+    /// The GPU crash keys of `gpu::SetKeysForCrashLogging` are set through
+    /// [`callbacks::CrashLog::set_keys_for_gpu_info`].
+    pub fn create(
+        env: &ChromeMlEnvironment<'_>,
+        library_name: Option<&str>,
+    ) -> Option<Box<ChromeML>> {
+        // Log GPU info for crash reports.
+        let gpu_info = env.gpu_info.collect_basic_graphics_info();
+        env.gpu_error_sink.set_keys_for_gpu_info(&*gpu_info);
+
+        let holder = ChromeMLHolder::create(
+            env.loader,
+            env.module_dir,
+            library_name,
+            env.is_test_build,
+            env.features,
+        )?;
+        let chrome_ml = Box::new(ChromeML::from_holder(holder));
+
+        let procs = env.dawn.get_procs();
+        env.dawn.set_procs(&procs);
+        if !chrome_ml.try_init_dawn_procs(&procs) {
+            callbacks::fatal_gpu_error_fn(
+                "Failed to initialize Dawn's proc tables.",
+                &*env.gpu_error_sink,
+            );
+            return None;
+        }
+
+        install_sinks(env.gpu_error_sink.clone(), env.llguidance.clone());
+        chrome_ml.set_fatal_error_fn(gpu_error_callback);
+        chrome_ml.set_metrics_fns(Some(&METRICS_FNS));
+        chrome_ml.set_constraint_fns(Some(get_constraint_fns()));
+        chrome_ml.set_fatal_error_non_gpu_fn(fatal_error_fn);
+        Some(chrome_ml)
+    }
+}
+
+/// `FatalErrorFn`: the non-GPU fatal error callback of the library.
+///
+/// The crash key `ChromeML.error_msg` is set when the sinks are installed. A
+/// call before that only panics.
 pub fn fatal_error_fn(msg: &str) {
-    // The C++ `NOTREACHED() << "ChromeML Error: " << msg`. The crash key
-    // `ChromeML.error_msg` that it sets is not set here.
+    // The C++ `NOTREACHED() << "ChromeML Error: " << msg`.
+    if let Some(sink) = installed_gpu_error_sink() {
+        let mut keys = callbacks::ScopedCrashKeys::new(&*sink);
+        keys.set("ChromeML", "error_msg", msg.as_bytes());
+        panic!("ChromeML Error: {msg}");
+    }
     panic!("ChromeML Error: {msg}");
 }
 
 #[cfg(test)]
 mod tests {
+    use std::sync::Mutex;
+
+    use chromium_base::time::TimeDelta;
+
     use super::*;
 
     #[test]
     #[should_panic(expected = "ChromeML Error: boom")]
     fn fatal_error_fn_panics_with_message() {
         fatal_error_fn("boom");
+    }
+
+    /// Records the calls to the sinks, in order.
+    #[derive(Default)]
+    struct RecordingSink {
+        calls: Mutex<Vec<String>>,
+    }
+
+    impl RecordingSink {
+        fn calls(&self) -> Vec<String> {
+            self.calls
+                .lock()
+                .map(|calls| calls.clone())
+                .unwrap_or_default()
+        }
+
+        fn push(&self, call: String) {
+            if let Ok(mut calls) = self.calls.lock() {
+                calls.push(call);
+            }
+        }
+    }
+
+    impl callbacks::UmaSink for RecordingSink {
+        fn exact_linear(&self, name: &str, sample: i32, exclusive_max: i32) {
+            self.push(format!("exact {name} {sample} {exclusive_max}"));
+        }
+        fn custom_counts(
+            &self,
+            name: &str,
+            sample: i32,
+            min: i32,
+            exclusive_max: i32,
+            buckets: usize,
+        ) {
+            self.push(format!(
+                "custom {name} {sample} {min} {exclusive_max} {buckets}"
+            ));
+        }
+        fn medium_times(&self, name: &str, elapsed: TimeDelta) {
+            self.push(format!("medium {name} {}", elapsed.in_millis()));
+        }
+        fn enumeration(&self, name: &str, value: i32) {
+            self.push(format!("enum {name} {value}"));
+        }
+    }
+
+    impl callbacks::CrashLog for RecordingSink {
+        fn set_crash_key(&self, product: &str, key: &str, value: &[u8]) {
+            self.push(format!("set {product} {key} {}", value.len()));
+        }
+        fn clear_crash_key(&self, product: &str, key: &str) {
+            self.push(format!("clear {product} {key}"));
+        }
+        fn log_error(&self, message: &str) {
+            self.push(format!("log {message}"));
+        }
+        fn set_keys_for_gpu_info(&self, _gpu_info: &dyn crate::gpu_blocklist::GpuInfo) {
+            self.push("gpu keys".to_string());
+        }
+    }
+
+    impl callbacks::GpuErrorSink for RecordingSink {
+        fn dump_without_crashing(&self) {
+            self.push("dump".to_string());
+        }
+        fn terminate_current_process_immediately(&self, exit_code: i32) {
+            self.push(format!("terminate {exit_code}"));
+        }
+    }
+
+    /// Records the calls to llguidance, and answers them.
+    #[derive(Default)]
+    struct FakeLlguidance {
+        calls: Mutex<Vec<String>>,
+    }
+
+    impl FakeLlguidance {
+        fn push(&self, call: String) {
+            if let Ok(mut calls) = self.calls.lock() {
+                calls.push(call);
+            }
+        }
+
+        fn calls(&self) -> Vec<String> {
+            self.calls
+                .lock()
+                .map(|calls| calls.clone())
+                .unwrap_or_default()
+        }
+    }
+
+    impl LlguidanceApi for FakeLlguidance {
+        fn free_constraint(&self, constraint: ChromeMLConstraint) {
+            self.push(format!("free {constraint}"));
+        }
+        fn compute_mask(&self, constraint: ChromeMLConstraint) -> Option<ChromeMLConstraintMask> {
+            self.push(format!("mask {constraint}"));
+            Some(ChromeMLConstraintMask {
+                sample_mask: vec![1, 2],
+                is_stop: true,
+            })
+        }
+        fn commit_token(&self, constraint: ChromeMLConstraint, token: u32) -> i32 {
+            self.push(format!("commit {constraint} {token}"));
+            0
+        }
+        fn is_stopped(&self, constraint: ChromeMLConstraint) -> bool {
+            self.push(format!("stopped {constraint}"));
+            true
+        }
+        fn get_error(&self, constraint: ChromeMLConstraint) -> Option<String> {
+            self.push(format!("error {constraint}"));
+            None
+        }
+        fn clone_constraint(&self, constraint: ChromeMLConstraint) -> ChromeMLConstraint {
+            self.push(format!("clone {constraint}"));
+            constraint + 1
+        }
+    }
+
+    /// A loader that never finds a library.
+    struct MissingLoader;
+
+    impl NativeLibraryLoader for MissingLoader {
+        fn load(
+            &self,
+            _path: &Path,
+        ) -> Option<Box<dyn services_device_s2::chrome_ml_holder::NativeLibrary>> {
+            None
+        }
+    }
+
+    /// The Dawn calls of a test, which do nothing.
+    struct NoDawn;
+
+    impl DawnProcs for NoDawn {
+        fn get_procs(&self) -> DawnProcTable {
+            0
+        }
+        fn set_procs(&self, _procs: &DawnProcTable) {}
+    }
+
+    /// The GPU information of a test: one GPU with no name, and no
+    /// high-performance GPU.
+    #[derive(Default)]
+    struct NoGpuInfo {
+        device: crate::gpu_blocklist::GpuDevice,
+    }
+
+    impl crate::gpu_blocklist::GpuInfo for NoGpuInfo {
+        fn gpu_by_high_performance(&self) -> Option<&crate::gpu_blocklist::GpuDevice> {
+            None
+        }
+
+        fn active_gpu(&self) -> &crate::gpu_blocklist::GpuDevice {
+            &self.device
+        }
+    }
+
+    struct NoGpu;
+
+    impl GpuInfoCollector for NoGpu {
+        fn collect_basic_graphics_info(&self) -> Box<dyn crate::gpu_blocklist::GpuInfo> {
+            Box::new(NoGpuInfo::default())
+        }
+    }
+
+    #[test]
+    fn create_returns_none_when_the_library_is_missing() {
+        let features = FeatureList::default();
+        let sink = Arc::new(RecordingSink::default());
+        let env = ChromeMlEnvironment {
+            loader: &MissingLoader,
+            dawn: &NoDawn,
+            gpu_info: &NoGpu,
+            gpu_error_sink: sink.clone(),
+            llguidance: Arc::new(FakeLlguidance::default()),
+            module_dir: Path::new("/nonexistent"),
+            features: &features,
+            is_test_build: true,
+        };
+        assert!(ChromeML::create(&env, None).is_none());
+        assert!(ChromeML::create_for_testing(&env, Some("missing")).is_none());
+        assert!(ChromeML::get(&env).is_none());
+        // Each `create` first sets the GPU crash keys, as the C++ does before
+        // it loads the library, and then fails without any other call.
+        assert_eq!(sink.calls(), vec!["gpu keys".to_string(); 3]);
+    }
+
+    #[test]
+    fn constraint_table_and_metrics_reach_the_installed_sinks() {
+        let sink = Arc::new(RecordingSink::default());
+        let llguidance = Arc::new(FakeLlguidance::default());
+        install_sinks(sink.clone(), llguidance.clone());
+
+        let table = get_constraint_fns();
+        (table.delete)(7);
+        let mut mask = ChromeMLConstraintMask::default();
+        assert!((table.compute_mask)(7, &mut mask));
+        assert_eq!(mask.sample_mask, vec![1, 2]);
+        assert!(mask.is_stop);
+        assert!((table.commit_token)(7, 3));
+        assert!((table.is_stopped)(7));
+        assert_eq!((table.get_error)(7), None);
+        assert_eq!((table.clone)(7), 8);
+        assert_eq!(
+            llguidance.calls(),
+            vec![
+                "free 7",
+                "mask 7",
+                "commit 7 3",
+                "stopped 7",
+                "error 7",
+                "clone 7",
+            ]
+        );
+
+        (METRICS_FNS.record_exact_linear_histogram)("A", 2, 5);
+        (METRICS_FNS.record_custom_counts_histogram)("B", 1, 0, 10, 4);
+        (METRICS_FNS.record_medium_times_histogram)("C", 250);
+        assert_eq!(
+            sink.calls(),
+            vec!["exact A 2 5", "custom B 1 0 10 4", "medium C 250"]
+        );
     }
 }

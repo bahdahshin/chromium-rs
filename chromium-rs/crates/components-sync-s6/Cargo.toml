@@ -11,9 +11,15 @@ workspace = true
 
 [dependencies]
 chromium-base = { path = "../chromium-base" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s7 = { path = "../components-sync-s7" }
+components-sync-s2 = { path = "../components-sync-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+url-s2 = { path = "../url-s2" }
 chromium-proto = { path = "../chromium-proto" }
 components-password-manager-s3 = { path = "../components-password-manager-s3" }
-components-sync-base-2 = { path = "../components-sync-base-2" }
 components-sync-s1 = { path = "../components-sync-s1" }
 components-sync-s3 = { path = "../components-sync-s3" }
 components-sync-s4 = { path = "../components-sync-s4" }
@@ -21,9 +27,9 @@ components-sync-s5 = { path = "../components-sync-s5" }
 remoting-base-s1 = { path = "../remoting-base-s1" }
 remoting-signaling-4 = { path = "../remoting-signaling-4" }
 crypto-s2 = { path = "../crypto-s2" }
+third-party-api = { path = "../third-party-api" }
 remoting-host-s3 = { path = "../remoting-host-s3" }
 remoting-host-s7 = { path = "../remoting-host-s7" }
 
 [dev-dependencies]
 crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
-third-party-api = { path = "../third-party-api" }

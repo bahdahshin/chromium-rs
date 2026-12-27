@@ -13,14 +13,14 @@ use crate::vk::{
     CrashKey, ExtensionNames, VkAllocateExtension, VkBuffer, VkBufferCreateInfo, VkDevice,
     VkDeviceCreateInfo, VkDeviceMemory, VkDeviceQueueInfo2, VkDeviceSize,
     VkDrmFormatModifierPropertiesEXT, VkExternalMemoryHandleTypeFlagBits,
-    VkExternalMemoryProperties, VkExternalSemaphoreHandleTypeFlags, VkExternalSemaphoreProperties,
-    VkFence, VkFormat, VkImage, VkImageCreateInfo, VkImageSubresource, VkInstance,
-    VkMemoryAllocateInfo, VkMemoryRequirements, VkPhysicalDevice, VkPhysicalDeviceDriverProperties,
-    VkPhysicalDeviceExternalSemaphoreInfo, VkPhysicalDeviceFeatures2,
-    VkPhysicalDeviceImageFormatInfo2, VkPhysicalDeviceMemoryProperties, VkPhysicalDeviceProperties,
-    VkPlaneAspect, VkPresentInfoKHR, VkQueue, VkResult, VkSemaphore, VkSubmitInfo,
-    VkSubresourceLayout, VmaAllocation, VmaAllocationCreateInfo, VmaAllocationInfo, VmaAllocator,
-    VulkanDriver, VK_SUCCESS,
+    VkExternalMemoryProperties, VkExternalSemaphoreHandleTypeFlagBits,
+    VkExternalSemaphoreHandleTypeFlags, VkExternalSemaphoreProperties, VkFence, VkFormat, VkImage,
+    VkImageCreateInfo, VkImageSubresource, VkInstance, VkMemoryAllocateInfo, VkMemoryRequirements,
+    VkPhysicalDevice, VkPhysicalDeviceDriverProperties, VkPhysicalDeviceExternalSemaphoreInfo,
+    VkPhysicalDeviceFeatures2, VkPhysicalDeviceImageFormatInfo2, VkPhysicalDeviceMemoryProperties,
+    VkPhysicalDeviceProperties, VkPlaneAspect, VkPresentInfoKHR, VkQueue, VkResult, VkSemaphore,
+    VkSubmitInfo, VkSubresourceLayout, VmaAllocation, VmaAllocationCreateInfo, VmaAllocationInfo,
+    VmaAllocator, VulkanDriver, VK_ERROR_OUT_OF_HOST_MEMORY, VK_SUCCESS,
 };
 
 /// The state that the fake driver answers from, and what it recorded.
@@ -59,6 +59,10 @@ pub struct FakeState {
     pub wait_for_fence_result: VkResult,
     /// The result of `create_semaphore`.
     pub create_semaphore_result: Result<VkSemaphore, VkResult>,
+    /// The result of `import_semaphore_fd`.
+    pub import_semaphore_fd_result: VkResult,
+    /// The result of `get_semaphore_fd`. Only a success gives a descriptor.
+    pub get_semaphore_fd_result: VkResult,
     /// The result of `create_image`.
     pub create_image_result: Result<VkImage, VkResult>,
     /// The result of `bind_image_memory`.
@@ -101,6 +105,8 @@ impl Default for FakeState {
             fence_status_result: VK_SUCCESS,
             wait_for_fence_result: VK_SUCCESS,
             create_semaphore_result: Ok(0),
+            import_semaphore_fd_result: VK_SUCCESS,
+            get_semaphore_fd_result: VK_SUCCESS,
             create_image_result: Ok(0),
             bind_image_memory_result: VK_SUCCESS,
             memory_requirements: VkMemoryRequirements::default(),
@@ -426,6 +432,40 @@ impl VulkanDriver for FakeDriver {
         std::fs::File::open("/dev/null")
             .ok()
             .map(std::os::fd::OwnedFd::from)
+    }
+
+    fn import_semaphore_fd(
+        &self,
+        device: VkDevice,
+        semaphore: VkSemaphore,
+        handle_type: VkExternalSemaphoreHandleTypeFlagBits,
+        is_temporary: bool,
+        fd: std::os::fd::OwnedFd,
+    ) -> VkResult {
+        self.record(format!(
+            "import_semaphore_fd {device} {semaphore} {handle_type} temporary={is_temporary}"
+        ));
+        // The fake takes the descriptor and closes it when it is dropped here,
+        // on success and on failure alike.
+        drop(fd);
+        self.with_state(|s| s.import_semaphore_fd_result)
+    }
+
+    fn get_semaphore_fd(
+        &self,
+        device: VkDevice,
+        semaphore: VkSemaphore,
+        handle_type: VkExternalSemaphoreHandleTypeFlagBits,
+    ) -> Result<std::os::fd::OwnedFd, VkResult> {
+        self.record(format!(
+            "get_semaphore_fd {device} {semaphore} {handle_type}"
+        ));
+        match self.with_state(|s| s.get_semaphore_fd_result) {
+            VK_SUCCESS => std::fs::File::open("/dev/null")
+                .map(std::os::fd::OwnedFd::from)
+                .map_err(|_| VK_ERROR_OUT_OF_HOST_MEMORY),
+            other => Err(other),
+        }
     }
 
     fn free_memory(&self, device: VkDevice, memory: VkDeviceMemory) {

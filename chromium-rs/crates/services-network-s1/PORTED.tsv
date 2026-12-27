@@ -149,13 +149,13 @@ services/network/enterprise/encryption/encrypted_cache_entry_hasher.h	19	(file)	
 services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	(file)	EncryptedCacheEntryHasher
 services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	EncryptedCacheEntryHasher::EncryptedCacheEntryHasher	EncryptedCacheEntryHasher::new
 services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	EncryptedCacheEntryHasher::GetEntryHashKey	EncryptedCacheEntryHasher::get_entry_hash_key
-services/network/host_resolver_mdns_listener.h	47	(file)	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	(file)	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::HostResolverMdnsListener	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::~HostResolverMdnsListener	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::Start	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnAddressResult	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnTextResult	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnHostnameResult	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnUnhandledResult	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
-services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnConnectionError	missing not ported yet: needs net/mojom conversions of IPEndPoint and HostPortPair, which are C++ typemaps
+services/network/host_resolver_mdns_listener.h	47	(file)	HostResolverMdnsListener (the class; its fields are in Shared)
+services/network/host_resolver_mdns_listener.cc	66	(file)	Shared, ListenerDelegate, update_type_to_mojom, query_type_to_mojom, ip_endpoint_to_mojom and host_port_pair_to_mojom
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::HostResolverMdnsListener	HostResolverMdnsListener::new
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::~HostResolverMdnsListener	HostResolverMdnsListener::drop
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::Start	HostResolverMdnsListener::start
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnAddressResult	ListenerDelegate::on_address_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnTextResult	ListenerDelegate::on_text_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnHostnameResult	ListenerDelegate::on_hostname_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnUnhandledResult	ListenerDelegate::on_unhandled_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnConnectionError	on_connection_error

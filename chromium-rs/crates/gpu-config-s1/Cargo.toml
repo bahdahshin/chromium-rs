@@ -23,3 +23,9 @@ ui-gl-s1 = { path = "../ui-gl-s1" }
 ui-gl-s2 = { path = "../ui-gl-s2" }
 ui-gl-s3 = { path = "../ui-gl-s3" }
 ui-gl-s4 = { path = "../ui-gl-s4" }
+
+[features]
+# ChromeOS build: selects the ChromeOS defaults of gpu_finch_features.
+chromeos = []
+# The build flag USE_WEBGPU_ON_VULKAN_VIA_GL_INTEROP, which is not in the source tree.
+webgpu-on-vulkan-via-gl-interop = []

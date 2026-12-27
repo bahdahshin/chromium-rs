@@ -33,7 +33,7 @@ services/on_device_model/ml/chrome_ml.h	213	ChromeML::ASRCreateStream	ChromeML::
 services/on_device_model/ml/chrome_ml.h	213	ChromeML::ASRAddAudioChunk	ChromeML::asr_add_audio_chunk
 services/on_device_model/ml/chrome_ml.h	213	ChromeML::ASRDestroyStream	ChromeML::asr_destroy_stream
 services/on_device_model/ml/chrome_ml.h	213	ChromeML::ASREndStream	ChromeML::asr_end_stream
-services/on_device_model/ml/chrome_ml.cc	199	(file)	missing the C callback tables and GetConstraintFns, see lib.rs Not ported; module chrome_ml_callbacks has the rest
+services/on_device_model/ml/chrome_ml.cc	199	(file)	chrome_ml_callbacks::CrashLog (the crash keys and LOG lines, set by the caller)
 services/on_device_model/ml/chrome_ml.cc	199	FatalGpuErrorFn	chrome_ml_callbacks::fatal_gpu_error_fn
 services/on_device_model/ml/chrome_ml.cc	199	FatalErrorFn	fatal_error_fn
 services/on_device_model/ml/chrome_ml.cc	199	RecordExactLinearHistogram	chrome_ml_callbacks::record_exact_linear_histogram
@@ -41,8 +41,8 @@ services/on_device_model/ml/chrome_ml.cc	199	RecordCustomCountsHistogram	chrome_
 services/on_device_model/ml/chrome_ml.cc	199	RecordMediumTimesHistogram	chrome_ml_callbacks::record_medium_times_histogram
 services/on_device_model/ml/chrome_ml.cc	199	ChromeML::ChromeML	ChromeML::from_holder
 services/on_device_model/ml/chrome_ml.cc	199	ChromeML::ChromeML	ChromeML::from_api
-services/on_device_model/ml/chrome_ml.cc	199	ChromeML::Get	missing needs the native library or Dawn, see lib.rs Not ported
-services/on_device_model/ml/chrome_ml.cc	199	ChromeML::CreateForTesting	missing needs the native library or Dawn, see lib.rs Not ported
+services/on_device_model/ml/chrome_ml.cc	199	ChromeML::Get	ChromeML::get
+services/on_device_model/ml/chrome_ml.cc	199	ChromeML::CreateForTesting	ChromeML::create_for_testing
 services/on_device_model/ml/chrome_ml.cc	199	ChromeML::CreateForTesting	ChromeML::from_api
 services/on_device_model/ml/chrome_ml.cc	199	ConstraintDelete	chrome_ml_callbacks::constraint_delete
 services/on_device_model/ml/chrome_ml.cc	199	ConstraintComputeMask	chrome_ml_callbacks::constraint_compute_mask
@@ -50,8 +50,8 @@ services/on_device_model/ml/chrome_ml.cc	199	ConstraintCommitToken	chrome_ml_cal
 services/on_device_model/ml/chrome_ml.cc	199	ConstraintIsStopped	chrome_ml_callbacks::constraint_is_stopped
 services/on_device_model/ml/chrome_ml.cc	199	ConstraintGetError	chrome_ml_callbacks::constraint_get_error
 services/on_device_model/ml/chrome_ml.cc	199	ConstraintClone	chrome_ml_callbacks::constraint_clone
-services/on_device_model/ml/chrome_ml.cc	199	ChromeML::Create	missing needs the native library or Dawn, see lib.rs Not ported
-services/on_device_model/ml/chrome_ml.cc	199	GetConstraintFns	missing needs the llguidance library, see lib.rs Not ported
+services/on_device_model/ml/chrome_ml.cc	199	ChromeML::Create	ChromeML::create
+services/on_device_model/ml/chrome_ml.cc	199	GetConstraintFns	get_constraint_fns
 services/on_device_model/ml/gpu_blocklist.h	36	(file)	DeviceInfo, WebGpuBlocklistReason, ALLOW_GPU_FOR_TESTING
 services/on_device_model/ml/gpu_blocklist.cc	136	(file)	GPU_BLOCK_LIST_DEFAULT, ALLOW_GPU_FOR_TESTING, gpu_block_list, CACHE
 services/on_device_model/ml/gpu_blocklist.cc	136	QueryDeviceInfoInternal	query_device_info_internal

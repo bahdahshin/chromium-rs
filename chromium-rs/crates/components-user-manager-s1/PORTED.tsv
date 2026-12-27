@@ -27,81 +27,82 @@ components/user_manager/user_type.h	24	(file)	UserType enum and its discriminant
 components/user_manager/user_type.h	24	operator<<	builtin Display
 components/user_manager/user_type.cc	23	(file)	the strings are in user_type_to_string
 components/user_manager/user_type.cc	23	UserTypeToString	user_type_to_string
-components/user_manager/user.h	182	(file)	not ported: User class; see the crate documentation
-components/user_manager/user.h	182	User::GetType	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::GetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::GetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::display_name	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::using_saml	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::GetAccountLocale	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_index	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::has_image_bytes	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_bytes	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_format	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_is_safe_format	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_url	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_is_stub	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::image_is_loading	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::oauth_token_status	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::force_online_signin	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::is_profile_created	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::CreatePublicAccountUserForTesting	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::CreatePublicAccountUserForTestingWithSAML	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::CreateRegularUserForTesting	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_display_name	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_given_name	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_display_email	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_using_saml	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::user_image	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_oauth_token_status	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_force_online_signin	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_username_hash	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_is_logged_in	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::set_is_active	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.h	182	User::SetProfilePrefs	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	(file)	not ported: User class; see the crate documentation
-components/user_manager/user.cc	303	UMAUserTypeChanged	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	GetUserName	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::TypeHasGaiaAccount	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::TypeIsKiosk	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::User	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetDisplayEmail	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetDisplayName	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetGivenName	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetImage	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetAccountId	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::HasGaiaAccount	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::IsChild	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetAccountName	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CanLock	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::display_email	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::username_hash	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetPath	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::GetDirName	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::is_logged_in	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::is_active	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::has_gaia_account	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::AddProfileCreatedObserver	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetProfileIsCreated	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::is_managed	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::is_affiliated	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::IsAffiliated	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::IsAffiliatedAsync	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::IsDeviceLocalAccount	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::IsKioskType	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateRegularUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateGuestUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateKioskChromeAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateKioskWebAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateKioskIwaUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreatePublicAccountUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::CreateKioskArcvmAppUser	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetAccountLocale	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetImage	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetImageURL	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetType	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetStubImage	missing needs User, which needs PrefService and the profile observers; not ported here
-components/user_manager/user.cc	303	User::SetUserPolicyStatus	missing needs User, which needs PrefService and the profile observers; not ported here
+components/user_manager/user.h	182	(file)	User struct, OAuthTokenStatus, UserList and the StubUserImage trait
+components/user_manager/user.h	182	User::GetType	User::get_type
+components/user_manager/user.h	182	User::GetProfilePrefs	User::get_profile_prefs
+components/user_manager/user.h	182	User::GetProfilePrefs	User::get_profile_prefs
+components/user_manager/user.h	182	User::display_name	User::display_name
+components/user_manager/user.h	182	User::using_saml	User::using_saml
+components/user_manager/user.h	182	User::GetAccountLocale	User::get_account_locale
+components/user_manager/user.h	182	User::image_index	User::image_index
+components/user_manager/user.h	182	User::has_image_bytes	User::has_image_bytes
+components/user_manager/user.h	182	User::image_bytes	User::image_bytes
+components/user_manager/user.h	182	User::image_format	User::image_format
+components/user_manager/user.h	182	User::image_is_safe_format	User::image_is_safe_format
+components/user_manager/user.h	182	User::image_url	User::image_url
+components/user_manager/user.h	182	User::image_is_stub	User::image_is_stub
+components/user_manager/user.h	182	User::image_is_loading	User::image_is_loading
+components/user_manager/user.h	182	User::oauth_token_status	User::oauth_token_status
+components/user_manager/user.h	182	User::force_online_signin	User::force_online_signin
+components/user_manager/user.h	182	User::is_profile_created	User::is_profile_created
+components/user_manager/user.h	182	User::CreatePublicAccountUserForTesting	User::create_public_account_user_for_testing
+components/user_manager/user.h	182	User::CreatePublicAccountUserForTestingWithSAML	User::create_public_account_user_for_testing_with_saml
+components/user_manager/user.h	182	User::CreateRegularUserForTesting	User::create_regular_user_for_testing
+components/user_manager/user.h	182	User::set_display_name	User::set_display_name
+components/user_manager/user.h	182	User::set_given_name	User::set_given_name
+components/user_manager/user.h	182	User::set_display_email	User::set_display_email
+components/user_manager/user.h	182	User::set_using_saml	User::set_using_saml
+components/user_manager/user.h	182	User::user_image	User::user_image
+components/user_manager/user.h	182	User::set_oauth_token_status	User::set_oauth_token_status
+components/user_manager/user.h	182	User::set_force_online_signin	User::set_force_online_signin
+components/user_manager/user.h	182	User::set_username_hash	User::set_username_hash
+components/user_manager/user.h	182	User::set_is_logged_in	User::set_is_logged_in
+components/user_manager/user.h	182	User::set_is_active	User::set_is_active
+components/user_manager/user.h	182	User::SetProfilePrefs	User::set_profile_prefs
+components/user_manager/user.cc	303	(file)	User, its constructors and the private helpers (get_user_name, the histogram in set_type)
+components/user_manager/user.cc	303	UMAUserTypeChanged	User::set_type (records UserManager.UserTypeChanged)
+components/user_manager/user.cc	303	GetUserName	get_user_name
+components/user_manager/user.cc	303	User::TypeHasGaiaAccount	User::type_has_gaia_account
+components/user_manager/user.cc	303	User::TypeIsKiosk	User::type_is_kiosk
+components/user_manager/user.cc	303	User::User	User::new
+components/user_manager/user.cc	303	User::~User	builtin the destructor is the default one; the fields drop by themselves
+components/user_manager/user.cc	303	User::GetDisplayEmail	User::get_display_email
+components/user_manager/user.cc	303	User::GetDisplayName	User::get_display_name
+components/user_manager/user.cc	303	User::GetGivenName	User::get_given_name
+components/user_manager/user.cc	303	User::GetImage	User::get_image
+components/user_manager/user.cc	303	User::GetAccountId	User::get_account_id
+components/user_manager/user.cc	303	User::HasGaiaAccount	User::has_gaia_account_by_type
+components/user_manager/user.cc	303	User::IsChild	User::is_child
+components/user_manager/user.cc	303	User::GetAccountName	User::get_account_name
+components/user_manager/user.cc	303	User::CanLock	User::can_lock
+components/user_manager/user.cc	303	User::display_email	User::display_email
+components/user_manager/user.cc	303	User::username_hash	User::username_hash
+components/user_manager/user.cc	303	User::GetPath	User::get_path
+components/user_manager/user.cc	303	User::GetDirName	User::get_dir_name
+components/user_manager/user.cc	303	User::is_logged_in	User::is_logged_in
+components/user_manager/user.cc	303	User::is_active	User::is_active
+components/user_manager/user.cc	303	User::has_gaia_account	User::has_gaia_account
+components/user_manager/user.cc	303	User::AddProfileCreatedObserver	User::add_profile_created_observer
+components/user_manager/user.cc	303	User::SetProfileIsCreated	User::set_profile_is_created
+components/user_manager/user.cc	303	User::is_managed	User::is_managed
+components/user_manager/user.cc	303	User::is_affiliated	User::is_affiliated
+components/user_manager/user.cc	303	User::IsAffiliated	User::is_affiliated_or_false
+components/user_manager/user.cc	303	User::IsAffiliatedAsync	User::is_affiliated_async
+components/user_manager/user.cc	303	User::IsDeviceLocalAccount	User::is_device_local_account
+components/user_manager/user.cc	303	User::IsKioskType	User::is_kiosk_type
+components/user_manager/user.cc	303	User::CreateRegularUser	User::create_regular_user
+components/user_manager/user.cc	303	User::CreateGuestUser	User::create_guest_user
+components/user_manager/user.cc	303	User::CreateKioskChromeAppUser	User::create_kiosk_chrome_app_user
+components/user_manager/user.cc	303	User::CreateKioskWebAppUser	User::create_kiosk_web_app_user
+components/user_manager/user.cc	303	User::CreateKioskIwaUser	User::create_kiosk_iwa_user
+components/user_manager/user.cc	303	User::CreatePublicAccountUser	User::create_public_account_user
+components/user_manager/user.cc	303	User::CreateKioskArcvmAppUser	User::create_kiosk_arcvm_app_user
+components/user_manager/user.cc	303	User::SetAccountLocale	User::set_account_locale
+components/user_manager/user.cc	303	User::SetImage	User::set_image
+components/user_manager/user.cc	303	User::SetImageURL	User::set_image_url
+components/user_manager/user.cc	303	User::SetType	User::set_type
+components/user_manager/user.cc	303	User::SetStubImage	User::set_stub_image
+components/user_manager/user.cc	303	User::SetUserPolicyStatus	User::set_user_policy_status
 components/user_manager/user_manager.h	250	(file)	not ported: UserManager interface; see the crate documentation
 components/user_manager/user_manager.h	250	UserManager::Observer::LocalStateChanged	missing needs the UserManager interface, which is not ported here
 components/user_manager/user_manager.h	250	UserManager::Observer::OnUserListLoaded	missing needs the UserManager interface, which is not ported here
@@ -273,38 +274,38 @@ components/session_manager/core/session_manager_delegate.h	12	(file)	SessionMana
 components/session_manager/core/session_manager_delegate.h	12	SessionManagerDelegate::RequestSignOut	SessionManagerDelegate::request_sign_out
 components/session_manager/core/session_manager_delegate.h	12	SessionManagerDelegate::RequestRestart	SessionManagerDelegate::request_restart
 components/session_manager/session_manager_types.h	26	(file)	SessionState, SessionId, MAXIMUM_NUMBER_OF_USER_SESSIONS (kMaximumNumberOfUserSessions) and UnlockType
-components/session_manager/core/session_manager.h	88	(file)	not ported: SessionManager; see the crate documentation
-components/session_manager/core/session_manager.h	88	SessionManager::session_state	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.h	88	SessionManager::sessions	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.h	88	SessionManager::login_or_lock_screen_shown_for_test	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.h	88	SessionManager::user_manager	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	(file)	not ported: SessionManager; see the crate documentation
-components/session_manager/core/session_manager.cc	178	SessionManager::SessionManager	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::~SessionManager	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::Get	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::SetSessionState	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::CreateSession	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::SwitchActiveSession	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::RequestSignOut	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::RequestRestart	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::OnUserManagerCreated	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::IsSessionStarted	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionStartUpTaskCompleted	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::SessionStarted	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::HasSessionForAccountId	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::FindSession	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::GetActiveSession	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::GetPrimarySession	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::IsInSecondaryLoginScreen	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::IsScreenLocked	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionBlocked	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::AddObserver	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::RemoveObserver	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUserProfileLoaded	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::NotifyLoginOrLockScreenVisible	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUnlockAttempt	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::HandleUserSessionStartUpTaskCompleted	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::OnUserProfileCreated	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::ActiveUserChanged	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::SetInstance	missing needs UserManager, Session and the session manager observers; not ported here
-components/session_manager/core/session_manager.cc	178	SessionManager::CreateSessionInternal	missing needs UserManager, Session and the session manager observers; not ported here
+components/session_manager/core/session_manager.h	88	(file)	SessionManager struct, the thread-local instance and the seams it uses (UserManager, SessionManagerObserver)
+components/session_manager/core/session_manager.h	88	SessionManager::session_state	SessionManager::session_state
+components/session_manager/core/session_manager.h	88	SessionManager::sessions	SessionManager::sessions
+components/session_manager/core/session_manager.h	88	SessionManager::login_or_lock_screen_shown_for_test	SessionManager::login_or_lock_screen_shown_for_test
+components/session_manager/core/session_manager.h	88	SessionManager::user_manager	SessionManager::user_manager
+components/session_manager/core/session_manager.cc	178	(file)	SessionManager, see the crate documentation
+components/session_manager/core/session_manager.cc	178	SessionManager::SessionManager	SessionManager::new
+components/session_manager/core/session_manager.cc	178	SessionManager::~SessionManager	Drop::drop
+components/session_manager/core/session_manager.cc	178	SessionManager::Get	SessionManager::get
+components/session_manager/core/session_manager.cc	178	SessionManager::SetSessionState	SessionManager::set_session_state
+components/session_manager/core/session_manager.cc	178	SessionManager::CreateSession	SessionManager::create_session
+components/session_manager/core/session_manager.cc	178	SessionManager::SwitchActiveSession	SessionManager::switch_active_session
+components/session_manager/core/session_manager.cc	178	SessionManager::RequestSignOut	SessionManager::request_sign_out
+components/session_manager/core/session_manager.cc	178	SessionManager::RequestRestart	SessionManager::request_restart
+components/session_manager/core/session_manager.cc	178	SessionManager::OnUserManagerCreated	SessionManager::on_user_manager_created
+components/session_manager/core/session_manager.cc	178	SessionManager::IsSessionStarted	SessionManager::is_session_started
+components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionStartUpTaskCompleted	SessionManager::is_user_session_start_up_task_completed
+components/session_manager/core/session_manager.cc	178	SessionManager::SessionStarted	SessionManager::session_started
+components/session_manager/core/session_manager.cc	178	SessionManager::HasSessionForAccountId	SessionManager::has_session_for_account_id
+components/session_manager/core/session_manager.cc	178	SessionManager::FindSession	SessionManager::find_session
+components/session_manager/core/session_manager.cc	178	SessionManager::GetActiveSession	SessionManager::get_active_session
+components/session_manager/core/session_manager.cc	178	SessionManager::GetPrimarySession	SessionManager::get_primary_session
+components/session_manager/core/session_manager.cc	178	SessionManager::IsInSecondaryLoginScreen	SessionManager::is_in_secondary_login_screen
+components/session_manager/core/session_manager.cc	178	SessionManager::IsScreenLocked	SessionManager::is_screen_locked
+components/session_manager/core/session_manager.cc	178	SessionManager::IsUserSessionBlocked	SessionManager::is_user_session_blocked
+components/session_manager/core/session_manager.cc	178	SessionManager::AddObserver	SessionManager::add_observer
+components/session_manager/core/session_manager.cc	178	SessionManager::RemoveObserver	SessionManager::remove_observer
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUserProfileLoaded	SessionManager::notify_user_profile_loaded
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyLoginOrLockScreenVisible	SessionManager::notify_login_or_lock_screen_visible
+components/session_manager/core/session_manager.cc	178	SessionManager::NotifyUnlockAttempt	SessionManager::notify_unlock_attempt
+components/session_manager/core/session_manager.cc	178	SessionManager::HandleUserSessionStartUpTaskCompleted	SessionManager::handle_user_session_start_up_task_completed
+components/session_manager/core/session_manager.cc	178	SessionManager::OnUserProfileCreated	SessionManager::on_user_profile_created
+components/session_manager/core/session_manager.cc	178	SessionManager::ActiveUserChanged	SessionManager::active_user_changed
+components/session_manager/core/session_manager.cc	178	SessionManager::SetInstance	SessionManager::set_instance
+components/session_manager/core/session_manager.cc	178	SessionManager::CreateSessionInternal	SessionManager::create_session_internal

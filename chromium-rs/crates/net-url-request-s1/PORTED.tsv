@@ -13,8 +13,8 @@ net/url_request/url_request.h	485	URLRequest::force_main_frame_for_same_site_coo
 net/url_request/url_request.h	485	URLRequest::set_force_main_frame_for_same_site_cookies	URLRequest::set_force_main_frame_for_same_site_cookies
 net/url_request/url_request.h	485	URLRequest::is_shared_resource	URLRequest::is_shared_resource
 net/url_request/url_request.h	485	URLRequest::set_is_shared_resource	URLRequest::set_is_shared_resource
-net/url_request/url_request.h	485	URLRequest::cookie_setting_overrides	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::cookie_setting_overrides	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.h	485	URLRequest::cookie_setting_overrides	URLRequest::cookie_setting_overrides
+net/url_request/url_request.h	485	URLRequest::cookie_setting_overrides	URLRequest::cookie_setting_overrides_mut
 net/url_request/url_request.h	485	URLRequest::first_party_url_policy	URLRequest::first_party_url_policy
 net/url_request/url_request.h	485	URLRequest::initiator	URLRequest::initiator
 net/url_request/url_request.h	485	URLRequest::method	URLRequest::method
@@ -34,8 +34,8 @@ net/url_request/url_request.h	485	URLRequest::response_info	URLRequest::response
 net/url_request/url_request.h	485	URLRequest::load_flags	URLRequest::load_flags
 net/url_request/url_request.h	485	URLRequest::is_created_from_network_anonymization_key	URLRequest::is_created_from_network_anonymization_key
 net/url_request/url_request.h	485	URLRequest::secure_dns_policy	URLRequest::secure_dns_policy
-net/url_request/url_request.h	485	URLRequest::maybe_sent_cookies	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::maybe_stored_cookies	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.h	485	URLRequest::maybe_sent_cookies	URLRequest::maybe_sent_cookies
+net/url_request/url_request.h	485	URLRequest::maybe_stored_cookies	URLRequest::maybe_stored_cookies
 net/url_request/url_request.h	485	URLRequest::set_per_hop_load_flags	URLRequest::set_per_hop_load_flags
 net/url_request/url_request.h	485	URLRequest::is_pending	URLRequest::is_pending
 net/url_request/url_request.h	485	URLRequest::is_redirecting	URLRequest::is_redirecting
@@ -48,7 +48,7 @@ net/url_request/url_request.h	485	URLRequest::proxy_chain	URLRequest::proxy_chai
 net/url_request/url_request.h	485	URLRequest::traffic_annotation	URLRequest::traffic_annotation
 net/url_request/url_request.h	485	URLRequest::accepted_stream_types	URLRequest::accepted_stream_types
 net/url_request/url_request.h	485	URLRequest::set_accepted_stream_types	URLRequest::set_accepted_stream_types
-net/url_request/url_request.h	485	URLRequest::device_bound_session_access_callback	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.h	485	URLRequest::device_bound_session_access_callback	URLRequest::device_bound_session_access_callback
 net/url_request/url_request.h	485	URLRequest::socket_tag	URLRequest::socket_tag
 net/url_request/url_request.h	485	URLRequest::set_upgrade_if_insecure	URLRequest::set_upgrade_if_insecure
 net/url_request/url_request.h	485	URLRequest::upgrade_if_insecure	URLRequest::upgrade_if_insecure
@@ -62,17 +62,17 @@ net/url_request/url_request.h	485	URLRequest::set_treat_all_redirects_as_safe	UR
 net/url_request/url_request.h	485	URLRequest::treat_all_redirects_as_safe	URLRequest::treat_all_redirects_as_safe
 net/url_request/url_request.h	485	URLRequest::is_for_websockets	URLRequest::is_for_websockets
 net/url_request/url_request.h	485	URLRequest::target_network	URLRequest::target_network
-net/url_request/url_request.h	485	URLRequest::SetIdempotency	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::GetIdempotency	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::set_storage_access_status	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::reset_storage_access_status	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::storage_access_status	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::device_bound_session_mode	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::set_device_bound_session_mode	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::device_bound_session_usage	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::set_device_bound_session_usage	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::device_bound_session_deferrals	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.h	485	URLRequest::AddDeviceBoundSessionDeferral	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.h	485	URLRequest::SetIdempotency	URLRequest::set_idempotency
+net/url_request/url_request.h	485	URLRequest::GetIdempotency	URLRequest::get_idempotency
+net/url_request/url_request.h	485	URLRequest::set_storage_access_status	URLRequest::set_storage_access_status
+net/url_request/url_request.h	485	URLRequest::reset_storage_access_status	URLRequest::reset_storage_access_status
+net/url_request/url_request.h	485	URLRequest::storage_access_status	URLRequest::storage_access_status
+net/url_request/url_request.h	485	URLRequest::device_bound_session_mode	URLRequest::device_bound_session_mode
+net/url_request/url_request.h	485	URLRequest::set_device_bound_session_mode	URLRequest::set_device_bound_session_mode
+net/url_request/url_request.h	485	URLRequest::device_bound_session_usage	URLRequest::device_bound_session_usage
+net/url_request/url_request.h	485	URLRequest::set_device_bound_session_usage	URLRequest::set_device_bound_session_usage
+net/url_request/url_request.h	485	URLRequest::device_bound_session_deferrals	URLRequest::device_bound_session_deferrals
+net/url_request/url_request.h	485	URLRequest::AddDeviceBoundSessionDeferral	URLRequest::add_device_bound_session_deferral
 net/url_request/url_request.h	485	URLRequest::set_is_pending	URLRequest::set_is_pending
 net/url_request/url_request.h	485	URLRequest::status	URLRequest::status
 net/url_request/url_request.cc	1030	(file)	missing the file has types and constants that are only partly ported, see lib.rs
@@ -112,8 +112,8 @@ net/url_request/url_request.cc	1030	URLRequest::GetMimeType	missing lifecycle, n
 net/url_request/url_request.cc	1030	URLRequest::GetCharset	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::GetClientSideContentDecodingTypes	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::GetResponseCode	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.cc	1030	URLRequest::set_maybe_sent_cookies	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.cc	1030	URLRequest::set_maybe_stored_cookies	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.cc	1030	URLRequest::set_maybe_sent_cookies	URLRequest::set_maybe_sent_cookies
+net/url_request/url_request.cc	1030	URLRequest::set_maybe_stored_cookies	URLRequest::set_maybe_stored_cookies
 net/url_request/url_request.cc	1030	URLRequest::SetLoadFlags	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::SetSecureDnsPolicy	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::SetDefaultCookiePolicyToBlock	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
@@ -177,82 +177,82 @@ net/url_request/url_request.cc	1030	URLRequest::SetRequestHeadersCallback	missin
 net/url_request/url_request.cc	1030	URLRequest::SetResponseHeadersCallback	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::SetEarlyResponseHeadersCallback	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::SetIsSharedDictionaryReadAllowedCallback	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request.cc	1030	URLRequest::SetDeviceBoundSessionAccessCallback	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
+net/url_request/url_request.cc	1030	URLRequest::SetDeviceBoundSessionAccessCallback	URLRequest::set_device_bound_session_access_callback
 net/url_request/url_request.cc	1030	URLRequest::set_socket_tag	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::CalculateStorageAccessStatus	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::SetSharedDictionaryGetter	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
 net/url_request/url_request.cc	1030	URLRequest::GetWeakPtr	missing lifecycle, notification or accessor that needs the context, the delegate or the network stack, not written in this pass
-net/url_request/url_request_context.h	283	(file)	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::net_log	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::host_resolver	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::cert_verifier	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::proxy_resolution_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::proxy_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::ssl_config_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::http_auth_handler_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::http_transaction_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::network_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::http_server_properties	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::cookie_store	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::transport_security_state	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::sct_auditing_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::job_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::quic_context	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::dns_platform_attempt_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::url_requests	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::http_user_agent_settings	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::network_quality_estimator	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::reporting_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::network_error_logging_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::device_bound_session_store	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::unexportable_key_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::device_bound_session_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::enable_brotli	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::enable_zstd	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::check_cleartext_permitted	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::require_network_anonymization_key	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::bound_network	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::AssertCalledOnValidThread	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::SetJobFactoryForTesting	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::http_network_session	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::set_enable_brotli	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::set_enable_zstd	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::set_check_cleartext_permitted	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::set_require_network_anonymization_key	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.h	283	URLRequestContext::set_bound_network	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	(file)	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::URLRequestContext	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::~URLRequestContext	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::GetNetworkSessionParams	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::GetNetworkSessionContext	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::CreateRequest	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::CreateRequest	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::AssertNoURLRequests	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_net_log	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_host_resolver	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_cert_verifier	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_proxy_resolution_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_proxy_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_ssl_config_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_http_auth_handler_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_http_network_session	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_http_transaction_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_network_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_http_server_properties	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_cookie_store	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_transport_security_state	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_sct_auditing_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_job_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_quic_context	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_http_user_agent_settings	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_network_quality_estimator	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_client_socket_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_cache_encryption_delegate	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_dns_platform_attempt_factory	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_persistent_reporting_and_nel_store	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_reporting_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_network_error_logging_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_transport_security_persister	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_device_bound_session_service	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_device_bound_session_store	missing missing URLRequestContext is not written in this pass
-net/url_request/url_request_context.cc	251	URLRequestContext::set_unexportable_key_service	missing missing URLRequestContext is not written in this pass
+net/url_request/url_request_context.h	283	(file)	missing partly ported: 11 of about 36 members are held, and the functions below are missing; see lib.rs
+net/url_request/url_request_context.h	283	URLRequestContext::net_log	URLRequestContext::net_log
+net/url_request/url_request_context.h	283	URLRequestContext::host_resolver	URLRequestContext::host_resolver
+net/url_request/url_request_context.h	283	URLRequestContext::cert_verifier	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::proxy_resolution_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::proxy_delegate	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::ssl_config_service	URLRequestContext::ssl_config_service
+net/url_request/url_request_context.h	283	URLRequestContext::http_auth_handler_factory	missing its trait has a lifetime parameter, which is not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::http_transaction_factory	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::network_delegate	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::http_server_properties	URLRequestContext::http_server_properties
+net/url_request/url_request_context.h	283	URLRequestContext::cookie_store	missing its crate net-disk-cache-s2 is not a dependency of this crate yet
+net/url_request/url_request_context.h	283	URLRequestContext::transport_security_state	URLRequestContext::transport_security_state
+net/url_request/url_request_context.h	283	URLRequestContext::sct_auditing_delegate	URLRequestContext::sct_auditing_delegate
+net/url_request/url_request_context.h	283	URLRequestContext::job_factory	missing URLRequestJobFactory has two type parameters, not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::quic_context	URLRequestContext::quic_context
+net/url_request/url_request_context.h	283	URLRequestContext::dns_platform_attempt_factory	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::url_requests	missing needs the registration in URLRequest::new and in its destructor, not written yet
+net/url_request/url_request_context.h	283	URLRequestContext::http_user_agent_settings	URLRequestContext::http_user_agent_settings
+net/url_request/url_request_context.h	283	URLRequestContext::network_quality_estimator	missing the type is in net-nqe-s2, which depends on this crate, so it cannot be held here
+net/url_request/url_request_context.h	283	URLRequestContext::reporting_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::network_error_logging_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::device_bound_session_store	missing SessionStore is generic over its key and session types, not bound here yet
+net/url_request/url_request_context.h	283	URLRequestContext::unexportable_key_service	missing not held yet; its trait was not bound here
+net/url_request/url_request_context.h	283	URLRequestContext::device_bound_session_service	URLRequestContext::device_bound_session_service
+net/url_request/url_request_context.h	283	URLRequestContext::enable_brotli	URLRequestContext::enable_brotli
+net/url_request/url_request_context.h	283	URLRequestContext::enable_zstd	URLRequestContext::enable_zstd
+net/url_request/url_request_context.h	283	URLRequestContext::check_cleartext_permitted	URLRequestContext::check_cleartext_permitted
+net/url_request/url_request_context.h	283	URLRequestContext::require_network_anonymization_key	URLRequestContext::require_network_anonymization_key
+net/url_request/url_request_context.h	283	URLRequestContext::bound_network	URLRequestContext::bound_network
+net/url_request/url_request_context.h	283	URLRequestContext::AssertCalledOnValidThread	missing the context holds non-Send trait objects, so the thread check is by the type; not written
+net/url_request/url_request_context.h	283	URLRequestContext::SetJobFactoryForTesting	missing job_factory is not held yet
+net/url_request/url_request_context.h	283	URLRequestContext::http_network_session	missing HttpNetworkSession has three type parameters, not bound in this struct yet
+net/url_request/url_request_context.h	283	URLRequestContext::set_enable_brotli	URLRequestContext::set_enable_brotli
+net/url_request/url_request_context.h	283	URLRequestContext::set_enable_zstd	URLRequestContext::set_enable_zstd
+net/url_request/url_request_context.h	283	URLRequestContext::set_check_cleartext_permitted	URLRequestContext::set_check_cleartext_permitted
+net/url_request/url_request_context.h	283	URLRequestContext::set_require_network_anonymization_key	URLRequestContext::set_require_network_anonymization_key
+net/url_request/url_request_context.h	283	URLRequestContext::set_bound_network	URLRequestContext::set_bound_network
+net/url_request/url_request_context.cc	251	(file)	missing partly ported: 11 of about 36 members are held, and the functions below are missing; see lib.rs
+net/url_request/url_request_context.cc	251	URLRequestContext::URLRequestContext	URLRequestContext::new
+net/url_request/url_request_context.cc	251	URLRequestContext::~URLRequestContext	missing Drop shuts down the host resolver and the proxy service, but not the network error logging service, the proxy delegate or the request check
+net/url_request/url_request_context.cc	251	URLRequestContext::GetNetworkSessionParams	missing it needs the transaction factory, whose associated Session type is not bound yet
+net/url_request/url_request_context.cc	251	URLRequestContext::GetNetworkSessionContext	missing it needs the transaction factory, whose associated Session type is not bound yet
+net/url_request/url_request_context.cc	251	URLRequestContext::CreateRequest	missing URLRequest::new takes no context, and the context has no request registry yet
+net/url_request/url_request_context.cc	251	URLRequestContext::CreateRequest	missing URLRequest::new takes no context, and the context has no request registry yet
+net/url_request/url_request_context.cc	251	URLRequestContext::AssertNoURLRequests	missing needs the request registry, not written yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_net_log	URLRequestContext::set_net_log
+net/url_request/url_request_context.cc	251	URLRequestContext::set_host_resolver	URLRequestContext::set_host_resolver
+net/url_request/url_request_context.cc	251	URLRequestContext::set_cert_verifier	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_proxy_resolution_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_proxy_delegate	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_ssl_config_service	URLRequestContext::set_ssl_config_service
+net/url_request/url_request_context.cc	251	URLRequestContext::set_http_auth_handler_factory	missing its trait has a lifetime parameter, not bound here yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_http_network_session	missing HttpNetworkSession has three type parameters, not bound here yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_http_transaction_factory	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_network_delegate	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_http_server_properties	URLRequestContext::set_http_server_properties
+net/url_request/url_request_context.cc	251	URLRequestContext::set_cookie_store	missing its crate net-disk-cache-s2 is not a dependency of this crate yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_transport_security_state	URLRequestContext::set_transport_security_state
+net/url_request/url_request_context.cc	251	URLRequestContext::set_sct_auditing_delegate	URLRequestContext::set_sct_auditing_delegate
+net/url_request/url_request_context.cc	251	URLRequestContext::set_job_factory	missing job_factory is not held yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_quic_context	URLRequestContext::set_quic_context
+net/url_request/url_request_context.cc	251	URLRequestContext::set_http_user_agent_settings	URLRequestContext::set_http_user_agent_settings
+net/url_request/url_request_context.cc	251	URLRequestContext::set_network_quality_estimator	missing the type is in net-nqe-s2, which depends on this crate
+net/url_request/url_request_context.cc	251	URLRequestContext::set_client_socket_factory	URLRequestContext::set_client_socket_factory
+net/url_request/url_request_context.cc	251	URLRequestContext::set_cache_encryption_delegate	URLRequestContext::set_cache_encryption_delegate
+net/url_request/url_request_context.cc	251	URLRequestContext::set_dns_platform_attempt_factory	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_persistent_reporting_and_nel_store	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_reporting_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_network_error_logging_service	missing its trait has associated types, which are not bound in this struct yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_transport_security_persister	missing TransportSecurityPersister is generic over its file writer, not bound here yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_device_bound_session_service	URLRequestContext::set_device_bound_session_service
+net/url_request/url_request_context.cc	251	URLRequestContext::set_device_bound_session_store	missing SessionStore is generic over its key and session types, not bound here yet
+net/url_request/url_request_context.cc	251	URLRequestContext::set_unexportable_key_service	missing not held yet; its trait was not bound here

@@ -25,6 +25,8 @@
 //! - `remoting/base/oauth_client.h`: `oauth_client`, as a trait.
 //! - `remoting/base/perfetto_trace_config.h` and `.cc`:
 //!   `perfetto_trace_config`, without `ToPerfettoConfig`.
+//! - `remoting/base/perfetto_tracing.h` and `.cc`: `perfetto_tracing`, with
+//!   the Perfetto SDK calls as the trait `TraceSink`.
 //! - `remoting/base/session_authz_service_client.h` and `.cc`:
 //!   `session_authz_service_client`, as a trait, with the retry policy.
 //! - `remoting/base/session_authz_service_client_factory.h`:
@@ -43,9 +45,6 @@
 //!   built on `Rc`), so a queue made on the new thread cannot be handed back
 //!   to the caller. The Windows COM initialisation is only compiled for
 //!   Windows.
-//! - `remoting/base/perfetto_tracing.h` and `.cc`: they use the Perfetto
-//!   SDK's tracing API, the thread name observer and the screen track
-//!   registry, and no crate has them.
 //! - `remoting/base/perfetto_trace_config.cc`: `ToPerfettoConfig` builds a
 //!   `perfetto::TraceConfig` protocol buffer, which no crate has.
 //! - `remoting/base/email_utils.cc`: `FormatEmailForDisplay`. It needs
@@ -67,13 +66,6 @@
 //! - `auto_thread_unittest.cc`: `AutoThreadTest.StartAndStop`,
 //!   `ProcessTask`, `ThreadDependency`, `ThreadWithComMta` and
 //!   `ThreadWithComSta`. They need `auto_thread`, which is not ported.
-//! - `perfetto_tracing_unittest.cc`: `PerfettoTracingTest.ProcessTrackDescriptorSetsNameAndPidWithoutCmdline`,
-//!   `RegistersChromiumAndWebRtcCategories`, `ThreadNameObserverRecordsNamedThreads`,
-//!   `SetCurrentThreadTrackNamePersistsAcrossSessions`,
-//!   `ScreenTrackDescriptorRegistersParentForCounters`,
-//!   `PerfettoTracingInteroperabilityTest.CoexistsWithBaseTracingEnvironmentInSameShard`
-//!   and `PerfettoFrameTraceIdTest.GeneratesNonZeroProcessPrefixedIds`. They
-//!   need `perfetto_tracing`, which is not ported.
 //! - `symphonia_data_source_bridge_unittest.cc`: all thirteen
 //!   `SymphoniaDataSourceBridgeTest` cases. They need
 //!   `symphonia_data_source_bridge`, which is not ported.
@@ -107,6 +99,23 @@
 //! - `DesktopSize` and `DesktopRect` are the structs of `chromium-mojom`.
 //!   `DesktopRect` stores `right` and `bottom` as the C++ accessors return
 //!   them.
+//! - `perfetto_tracing` takes the Perfetto SDK as the trait `TraceSink`. The
+//!   tests use a fake sink, and they check the descriptors, initialization
+//!   arguments and screen tracks that the crate sends. They do not parse a
+//!   trace file. The tests of `perfetto_tracing_unittest.cc` that check the
+//!   events in a trace (`TRACE_EVENT`, `RegistersChromiumAndWebRtcCategories`,
+//!   and the `base::test::TracingEnvironment` tests) are ported with the
+//!   calls that this crate makes; the events themselves are the SDK's.
+//! - `perfetto_tracing`: the thread name observer and the session observer
+//!   are called by the host (`on_thread_name_changed`, `on_session_setup`,
+//!   `on_session_stop`), since `chromium-base` has no thread name manager
+//!   and no session observer. The `ThreadNameObserver` and
+//!   `ScreenTrackRegistry` singletons are fields of `PerfettoTracing`, and
+//!   their locks are not needed because `PerfettoTracing` has `&mut self`.
+//!   `NextPerfettoFrameTraceId` keeps its counter in `PerfettoTracing`, not in
+//!   a process global. `InitPerfettoTracing` leaves the SDK's platform setup
+//!   to `TraceSink::initialize`. `SetProcessTrackDescriptor` sends no command
+//!   line. The `kRemoting*` constants are `&str`, not `char[]`.
 //! - The `oauth_client` and `session_authz_service_client` callbacks are
 //!   boxed `FnOnce`. `SessionAuthzServiceClientFactory` is not reference
 //!   counted; the caller shares it.
@@ -118,6 +127,7 @@ pub mod ftl_support_host_device_id_provider;
 pub mod h26x_annex_b_bitstream_builder;
 pub mod oauth_client;
 pub mod perfetto_trace_config;
+pub mod perfetto_tracing;
 pub mod running_samples;
 pub mod session_authz_service;
 pub mod session_authz_service_client;

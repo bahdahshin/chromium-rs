@@ -32,7 +32,10 @@
 //! - `gpu/command_buffer/service/command_buffer_service.{h,cc}`:
 //!   [`gpu::command_buffer::service::command_buffer_service`]. Complete, with
 //!   its unit test file.
-//! - `gpu/command_buffer/client/shared_image_interface.{h,cc}`: not ported.
+//! - `gpu/command_buffer/client/shared_image_interface.{h,cc}`:
+//!   [`gpu::command_buffer::client::shared_image_interface`]. Complete for
+//!   Linux and ChromeOS, with no unit test file of its own. The Windows and
+//!   Fuchsia functions are not ported, see below.
 //!
 //! The files `gpu/command_buffer/client/client_test_helper.h` and
 //! `gpu/command_buffer/service/transfer_buffer_manager.h` are in no crate. The
@@ -41,12 +44,23 @@
 //!
 //! ## Not ported
 //!
-//! - `gpu/command_buffer/client/shared_image_interface.{h,cc}`. The header is
-//!   a class with about 25 virtual methods, and it uses the shared image
-//!   types of `ClientSharedImage`, `SharedImageInfo`, mojo pools and GPU
-//!   channel observers. None of these is ported as a trait in this crate. The
-//!   source file has the default bodies of those methods, which call
-//!   `NOTREACHED()`. They are not written here either.
+//! - `gpu/command_buffer/client/shared_image_interface.h` on Windows:
+//!   `UpdateSharedImage` with a `D3DSharedFence`, and the `.cc` for it
+//!   (`NOTIMPLEMENTED_LOG_ONCE`). The `D3DSharedFence` class is Windows only.
+//! - `gpu/command_buffer/client/shared_image_interface.h` on Fuchsia:
+//!   `RegisterSysmemBufferCollection`, which takes zircon handles.
+//! - `gpu/command_buffer/client/shared_image_interface.cc`: the check that the
+//!   format does not prefer an external sampler is compiled only for macOS and
+//!   Windows, so it is not written. The `DLOG` lines are not written either.
+//! - `GpuChannelLostObserver` is declared in `gpu/command_buffer/client/
+//!   shared_image_interface.h` only. Its class is in
+//!   `gpu/ipc/client/gpu_channel_observer.h`, which no crate has, so
+//!   [`gpu::command_buffer::client::shared_image_interface::GpuChannelLostObserver`]
+//!   has only the one pure virtual method of that class.
+//! - The shared memory calls of `CreateSharedMemoryRegionFromSIInfo`
+//!   (`UnsafeSharedMemoryRegion::Create` and `Map`) are the trait
+//!   [`gpu::command_buffer::client::shared_image_interface::SharedMemoryFactory`].
+//!   The base of `chromium-base` has no such function.
 //! - `gpu/command_buffer/client/gles2_cmd_helper.h` includes
 //!   `gles2_cmd_helper_autogen.h`, and `gpu/command_buffer/client/gles2_interface.h`
 //!   includes `gles2_interface_autogen.h`. Neither generated header is in any
@@ -123,6 +137,28 @@
 //!   `DESERIALIZED_BUFFER_OFFSET` is the offset of that array.
 //! - `ChapsPlatform` gives the NSS calls. The `component_build` flag
 //!   replaces `defined(COMPONENT_BUILD)`.
+//! - `SharedImageInterface` is a trait, and its overloads have distinct
+//!   names: the name ends with the parameter that the overload adds, as in
+//!   `create_shared_image_without_pool` or `create_shared_image_from_pixels`.
+//!   The class has no base data of its own in Rust. Each implementation embeds
+//!   a [`gpu::command_buffer::client::shared_image_interface::SharedImageInterfaceBase`], which holds the
+//!   [`gpu::command_buffer::client::shared_image_interface::SharedImageInterfaceHolder`] and is made with `Rc::new_cyclic`.
+//! - `SharedImageInterface::Release` is [`gpu::command_buffer::client::shared_image_interface::release`], which drops an `Rc`. The
+//!   holder keeps a `Weak` reference, and the drop of the base forgets the
+//!   interface, as `OnDestroy` does. The holder has no lock, because the
+//!   objects of this crate are used on one thread.
+//! - A default body that is `NOTREACHED()` in C++ panics here with
+//!   `unreachable!`, and its `# Panics` section says so.
+//! - `CreateSharedMemoryRegionFromSIInfo` returns the mapping and the handle,
+//!   where the C++ has two output parameters. `TerminateBecauseOutOfMemory`
+//!   is a panic.
+//! - The template `VerifySyncTokens` is the provided methods `verify_sync_tokens`
+//!   and `verify_sync_tokens_with` (the second takes a projection). Both have
+//!   `where Self: Sized`, so the trait stays usable as a `dyn` object.
+//! - `ClientSharedImage` of `gpu-command-buffer-client-s1` takes its own
+//!   smaller `SharedImageInterface` trait. This trait is not connected to it:
+//!   no adapter is written, so an image made by this trait cannot yet use
+//!   the client code of that crate.
 
 pub mod crypto;
 pub mod gpu;

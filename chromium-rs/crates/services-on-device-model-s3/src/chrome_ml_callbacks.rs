@@ -6,10 +6,10 @@
 //! the values passed in: the GPU error classifier, the histogram recorders and
 //! the `Constraint*` wrappers.
 //!
-//! The C++ functions record to the process-wide UMA sink, call
-//! `DumpWithoutCrashing` and `TerminateCurrentProcessImmediately`, and call the
-//! `llg_*` library of llguidance. Here those are traits, which the caller
-//! supplies. The crash keys and the `LOG(ERROR)` lines are not ported.
+//! The C++ functions record to the process-wide UMA sink, set crash keys, write
+//! `LOG(ERROR)` lines, call `DumpWithoutCrashing` and
+//! `TerminateCurrentProcessImmediately`, and call the `llg_*` library of
+//! llguidance. Here those are traits, which the caller supplies.
 //!
 //! The C callbacks in `ChromeMLMetricsFns` and `ChromeMLConstraintFns` have no
 //! context, so they cannot be given these traits. Their tables, and
@@ -17,6 +17,61 @@
 
 use chromium_base::time::TimeDelta;
 use services_device_s1::chrome_ml_api::{ChromeMLConstraint, ChromeMLConstraintMask};
+
+use crate::gpu_blocklist::GpuInfo;
+
+/// `SCOPED_CRASH_KEY_STRING1024`: a crash key value is cut to this many bytes.
+pub const CRASH_KEY_STRING_SIZE: usize = 1024;
+
+/// The crash reports and the log of the process.
+pub trait CrashLog {
+    /// Sets the crash key `product`/`key` to `value`. `value` may hold any
+    /// bytes, and it is at most [`CRASH_KEY_STRING_SIZE`] bytes long, since
+    /// [`ScopedCrashKeys::set`] cuts it.
+    fn set_crash_key(&self, product: &str, key: &str, value: &[u8]);
+    /// Clears the crash key `product`/`key`, when its scope ends.
+    fn clear_crash_key(&self, product: &str, key: &str);
+    /// `LOG(ERROR) << message`.
+    fn log_error(&self, message: &str);
+    /// `gpu::SetKeysForCrashLogging(gpu_info)`: sets the GPU crash keys from
+    /// the information. The implementation reads the fields of `gpu::GPUInfo`.
+    fn set_keys_for_gpu_info(&self, gpu_info: &dyn GpuInfo);
+}
+
+/// The crash keys of one scope. The keys that were set are cleared in reverse
+/// order when the value is dropped, as `SCOPED_CRASH_KEY_*` does.
+pub struct ScopedCrashKeys<'a> {
+    log: &'a dyn CrashLog,
+    keys: Vec<(&'static str, &'static str)>,
+}
+
+impl<'a> ScopedCrashKeys<'a> {
+    /// Starts a scope with no keys.
+    pub fn new(log: &'a dyn CrashLog) -> Self {
+        Self {
+            log,
+            keys: Vec::new(),
+        }
+    }
+
+    /// `SCOPED_CRASH_KEY_STRING1024(product, key, value)`. The value is cut to
+    /// [`CRASH_KEY_STRING_SIZE`] bytes.
+    pub fn set(&mut self, product: &'static str, key: &'static str, value: &[u8]) {
+        let value = value
+            .get(..value.len().min(CRASH_KEY_STRING_SIZE))
+            .unwrap_or(&[]);
+        self.log.set_crash_key(product, key, value);
+        self.keys.push((product, key));
+    }
+}
+
+impl Drop for ScopedCrashKeys<'_> {
+    fn drop(&mut self) {
+        for (product, key) in self.keys.iter().rev() {
+            self.log.clear_crash_key(product, key);
+        }
+    }
+}
 
 /// The UMA histograms that the callbacks record to.
 pub trait UmaSink {
@@ -30,9 +85,9 @@ pub trait UmaSink {
     fn enumeration(&self, name: &str, value: i32);
 }
 
-/// What the GPU error callback needs besides the histograms: the calls that end
-/// the process or dump a report.
-pub trait GpuErrorSink: UmaSink {
+/// What the GPU error callback needs besides the histograms: the crash keys,
+/// the log, and the calls that end the process or dump a report.
+pub trait GpuErrorSink: UmaSink + CrashLog {
     /// `base::debug::DumpWithoutCrashing`.
     fn dump_without_crashing(&self);
     /// `base::Process::TerminateCurrentProcessImmediately`.
@@ -50,11 +105,31 @@ pub enum GpuErrorReason {
     DawnProcTableInitFailed = 5,
 }
 
-/// `FatalGpuErrorFn(msg)`: classifies the error message, records the reason,
-/// and then dumps a report or ends the process.
+/// The keys `error_msg2` to `error_msg6` of `FatalGpuErrorFn`, in order.
+const CONTINUED_MESSAGE_KEYS: [&str; 5] = [
+    "error_msg2",
+    "error_msg3",
+    "error_msg4",
+    "error_msg5",
+    "error_msg6",
+];
+
+/// `FatalGpuErrorFn(msg)`: sets the crash keys with the message, classifies it,
+/// records the reason, and then logs, dumps a report or ends the process.
+///
+/// `error_msg` holds the first 1024 bytes. The following keys hold the rest in
+/// blocks of 1024 bytes, from `error_msg2` to `error_msg6`.
 ///
 /// An unknown error panics, as `NOTREACHED()` does in the C++ code.
 pub fn fatal_gpu_error_fn(msg: &str, sink: &dyn GpuErrorSink) {
+    let bytes = msg.as_bytes();
+    let mut keys = ScopedCrashKeys::new(sink);
+    keys.set("ChromeML(GPU)", "error_msg", bytes);
+    for (index, key) in CONTINUED_MESSAGE_KEYS.iter().copied().enumerate() {
+        let start = CRASH_KEY_STRING_SIZE * (index + 1);
+        keys.set("ChromeML(GPU)", key, bytes.get(start..).unwrap_or(&[]));
+    }
+
     let error_reason = classify_gpu_error(msg);
     sink.enumeration("OnDeviceModel.GpuErrorReason", error_reason as i32);
     match error_reason {
@@ -62,10 +137,12 @@ pub fn fatal_gpu_error_fn(msg: &str, sink: &dyn GpuErrorSink) {
             panic!("ChromeML(GPU) Error: {msg}");
         }
         GpuErrorReason::DawnProcTableInitFailed => {
+            sink.log_error("Failed to initialize Dawn's proc tables.");
             // Collect a report, and keep the process running.
             sink.dump_without_crashing();
         }
         _ => {
+            sink.log_error(&format!("Terminating On-Device Model Service: {msg}"));
             sink.terminate_current_process_immediately(0);
         }
     }
@@ -227,6 +304,25 @@ mod tests {
         }
     }
 
+    impl CrashLog for FakeSink {
+        fn set_crash_key(&self, product: &str, key: &str, value: &[u8]) {
+            self.calls
+                .borrow_mut()
+                .push(format!("set {product} {key} {}", value.len()));
+        }
+        fn clear_crash_key(&self, product: &str, key: &str) {
+            self.calls
+                .borrow_mut()
+                .push(format!("clear {product} {key}"));
+        }
+        fn log_error(&self, message: &str) {
+            self.calls.borrow_mut().push(format!("log {message}"));
+        }
+        fn set_keys_for_gpu_info(&self, _gpu_info: &dyn GpuInfo) {
+            self.calls.borrow_mut().push("gpu keys".to_string());
+        }
+    }
+
     impl GpuErrorSink for FakeSink {
         fn dump_without_crashing(&self) {
             self.calls.borrow_mut().push("dump".to_string());
@@ -278,8 +374,21 @@ mod tests {
         assert_eq!(
             *sink.calls.borrow(),
             vec![
+                "set ChromeML(GPU) error_msg 40".to_string(),
+                "set ChromeML(GPU) error_msg2 0".to_string(),
+                "set ChromeML(GPU) error_msg3 0".to_string(),
+                "set ChromeML(GPU) error_msg4 0".to_string(),
+                "set ChromeML(GPU) error_msg5 0".to_string(),
+                "set ChromeML(GPU) error_msg6 0".to_string(),
                 "enum OnDeviceModel.GpuErrorReason 5".to_string(),
-                "dump".to_string()
+                "log Failed to initialize Dawn's proc tables.".to_string(),
+                "dump".to_string(),
+                "clear ChromeML(GPU) error_msg6".to_string(),
+                "clear ChromeML(GPU) error_msg5".to_string(),
+                "clear ChromeML(GPU) error_msg4".to_string(),
+                "clear ChromeML(GPU) error_msg3".to_string(),
+                "clear ChromeML(GPU) error_msg2".to_string(),
+                "clear ChromeML(GPU) error_msg".to_string(),
             ]
         );
     }
@@ -291,10 +400,51 @@ mod tests {
         assert_eq!(
             *sink.calls.borrow(),
             vec![
+                "set ChromeML(GPU) error_msg 20".to_string(),
+                "set ChromeML(GPU) error_msg2 0".to_string(),
+                "set ChromeML(GPU) error_msg3 0".to_string(),
+                "set ChromeML(GPU) error_msg4 0".to_string(),
+                "set ChromeML(GPU) error_msg5 0".to_string(),
+                "set ChromeML(GPU) error_msg6 0".to_string(),
                 "enum OnDeviceModel.GpuErrorReason 2".to_string(),
-                "terminate 0".to_string()
+                "log Terminating On-Device Model Service: VK_ERROR_DEVICE_LOST".to_string(),
+                "terminate 0".to_string(),
+                "clear ChromeML(GPU) error_msg6".to_string(),
+                "clear ChromeML(GPU) error_msg5".to_string(),
+                "clear ChromeML(GPU) error_msg4".to_string(),
+                "clear ChromeML(GPU) error_msg3".to_string(),
+                "clear ChromeML(GPU) error_msg2".to_string(),
+                "clear ChromeML(GPU) error_msg".to_string(),
             ]
         );
+    }
+
+    /// The message is cut into the crash keys in blocks of 1024 bytes, from
+    /// `error_msg` to `error_msg6`, and a key holds at most 1024 bytes.
+    #[test]
+    fn long_message_is_split_over_the_crash_keys() {
+        let sink = FakeSink::default();
+        let msg = format!("Out of memory{}", "a".repeat(2600));
+        let len = msg.len();
+        fatal_gpu_error_fn(&msg, &sink);
+        let calls = sink.calls.borrow();
+        let expected_sizes = [1024, 1024, len - 2048, 0, 0, 0];
+        for (index, size) in expected_sizes.iter().enumerate() {
+            let key = if index == 0 {
+                "error_msg".to_string()
+            } else {
+                format!("error_msg{}", index + 1)
+            };
+            assert_eq!(calls[index], format!("set ChromeML(GPU) {key} {size}"));
+        }
+        assert_eq!(calls[6], "enum OnDeviceModel.GpuErrorReason 4");
+        assert_eq!(
+            calls[7],
+            format!("log Terminating On-Device Model Service: {msg}")
+        );
+        assert_eq!(calls[8], "terminate 0");
+        assert_eq!(calls[9], "clear ChromeML(GPU) error_msg6");
+        assert_eq!(calls.len(), 15);
     }
 
     #[test]

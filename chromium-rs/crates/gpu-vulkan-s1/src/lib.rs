@@ -39,15 +39,13 @@
 //! - `gpu/vulkan/vulkan_image.h`: `set_native_pixmap` and `native_pixmap`. The
 //!   `NativePixmap` trait leaves its overlay type to the implementer, and no
 //!   type is named in this slice.
-//! - `gpu/vulkan/vulkan_implementation.h`: `CreateViewSurface` (needs
-//!   `VulkanSurface`), `CanImportGpuMemoryBuffer` and
-//!   `CreateImageFromGpuMemoryHandle` (need the GPU memory buffer types, which
-//!   this crate does not depend on). `GetSamplerYcbcrConversionInfo` is Android
-//!   only and `RegisterSysmemBufferCollection` is Fuchsia only. The other
-//!   methods are declared in the trait, and the platforms implement them.
-//! - `gpu/vulkan/vulkan_implementation.cc`: `ImportSemaphoreHandle` and
-//!   `GetSemaphoreHandle` need the POSIX utility file, which is not in this
-//!   slice.
+//! - `gpu/vulkan/vulkan_implementation.h`: `GetSamplerYcbcrConversionInfo` is
+//!   Android only and `RegisterSysmemBufferCollection` is Fuchsia only. The
+//!   `VulkanSurface` class is in no crate, so [`vulkan_implementation::VulkanSurface`]
+//!   is a marker trait with none of its methods, which this file does not call.
+//! - `gpu/vulkan/vulkan_implementation.cc`: `CreateVulkanDeviceQueue` takes the
+//!   ANGLE branch (`InitializeFromANGLE`, in `vulkan_device_queue.cc`, is not
+//!   ported) as a closure that the caller supplies.
 //! - `gpu/vulkan/vulkan_instance.h`: the instance is created through the loader.
 //!   It holds what the loader reported and gives it to the device queue.
 //! - `gpu/vulkan/vulkan_ycbcr_info.cc`: `AsValueInto` is tracing.
@@ -85,6 +83,18 @@
 //!   happen in safe Rust.
 //! - The C++ `VulkanYCbCrInfo` constructor is `new_vulkan_ycbcr_info`. The struct is
 //!   the mojom type from `chromium-mojom`.
+//! - `gpu/vulkan/vulkan_util_posix.cc` is ported into `vulkan_util`: the
+//!   semaphore import and export and the opaque helpers. The driver trait has
+//!   `import_semaphore_fd` and `get_semaphore_fd` for its two calls.
+//! - `CreateVulkanDeviceQueue` returns `None` for an implementation that has no
+//!   instance.
+//! - `VulkanDriver::import_semaphore_fd` takes the descriptor by value and
+//!   closes it when the call fails. `is_temporary` replaces
+//!   `VK_SEMAPHORE_IMPORT_TEMPORARY_BIT_KHR`.
+//! - The C++ default arguments are not kept. The caller passes `using_surface`
+//!   to `initialize_vulkan_instance`, the three flags to
+//!   `VulkanImplementationOptions::new`, and `gpu_info`, `heap_memory_limit` and
+//!   `is_thread_safe` to `create_vulkan_device_queue`.
 //! - Logging is left out.
 
 pub mod fake_driver;

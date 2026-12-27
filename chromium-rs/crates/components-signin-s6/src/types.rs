@@ -205,7 +205,7 @@ pub struct NetworkResponseInfo {
     pub status_code: i32,
     pub fetch_duration: TimeDelta,
     pub fetch_time: Time,
-    pub bless_nonce: String,
+    pub bless_nonce: Vec<u8>,
     pub base_request_url: GURL,
     pub response_body_bytes: usize,
     pub encoded_size_bytes: usize,
@@ -226,7 +226,8 @@ impl fmt::Display for NetworkResponseInfo {
             self.status_code,
             self.fetch_duration,
             self.fetch_time,
-            self.bless_nonce,
+            // Bytes that are not UTF-8 are shown as U+FFFD. The C++ stream writes them as they are.
+            String::from_utf8_lossy(&self.bless_nonce),
             self.base_request_url,
             self.response_body_bytes,
             self.account_info,
@@ -261,7 +262,7 @@ pub const DEBUG_STREAM_DATA_VERSION: i32 = 1;
 pub struct DebugStreamData {
     pub fetch_info: Option<NetworkResponseInfo>,
     pub upload_info: Option<NetworkResponseInfo>,
-    pub load_stream_status: String,
+    pub load_stream_status: Vec<u8>,
 }
 
 /// `feed::StreamKind`.
@@ -308,7 +309,7 @@ fn pickle_network_response_info(value: &NetworkResponseInfo, pickle: &mut Pickle
             .saturating_sub(Time::UNIX_EPOCH.since_origin().in_micros()),
     );
     pickle.write_u64(since_epoch.in_millis() as u64);
-    pickle.write_string(value.bless_nonce.as_bytes());
+    pickle.write_string(&value.bless_nonce);
     pickle.write_string(value.base_request_url.spec());
 }
 
@@ -318,15 +319,14 @@ fn clamp_to_i64(value: u64) -> i64 {
 }
 
 /// `UnpickleNetworkResponseInfo`. Returns `None` where the C++ returns false.
-/// A bless nonce that is not UTF-8 is an error here, since the field is a
-/// `String`.
+/// The bless nonce is kept as bytes, as the C++ `std::string` holds it.
 fn unpickle_network_response_info(
     iterator: &mut PickleIterator<'_>,
 ) -> Option<NetworkResponseInfo> {
     let status_code = iterator.read_int()?;
     let fetch_duration_ms = iterator.read_u64()?;
     let fetch_time_ms = iterator.read_u64()?;
-    let bless_nonce = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    let bless_nonce = iterator.read_string()?.to_vec();
     let base_request_url = iterator.read_string()?;
     let mut value = NetworkResponseInfo {
         status_code,
@@ -374,7 +374,7 @@ fn pickle_debug_stream_data(value: &DebugStreamData, pickle: &mut Pickle) {
     pickle.write_int(DEBUG_STREAM_DATA_VERSION);
     pickle_optional_network_response_info(&value.fetch_info, pickle);
     pickle_optional_network_response_info(&value.upload_info, pickle);
-    pickle.write_string(value.load_stream_status.as_bytes());
+    pickle.write_string(&value.load_stream_status);
 }
 
 /// `UnpickleDebugStreamData`. The C++ reads the version first, and accepts the
@@ -386,7 +386,7 @@ fn unpickle_debug_stream_data(iterator: &mut PickleIterator<'_>) -> Option<Debug
     }
     let fetch_info = unpickle_optional_network_response_info(iterator)?;
     let upload_info = unpickle_optional_network_response_info(iterator)?;
-    let load_stream_status = String::from_utf8(iterator.read_string()?.to_vec()).ok()?;
+    let load_stream_status = iterator.read_string()?.to_vec();
     Some(DebugStreamData {
         fetch_info,
         upload_info,
@@ -417,7 +417,7 @@ mod tests {
         NetworkResponseInfo {
             status_code: 200,
             fetch_duration: TimeDelta::from_millis(duration_ms as i64),
-            bless_nonce: "nonce".to_string(),
+            bless_nonce: b"nonce".to_vec(),
             response_body_bytes: 7,
             ..NetworkResponseInfo::default()
         }
@@ -428,13 +428,13 @@ mod tests {
         let data = DebugStreamData {
             fetch_info: Some(info_with_fetch(1500)),
             upload_info: None,
-            load_stream_status: "loaded".to_string(),
+            load_stream_status: b"loaded".to_vec(),
         };
         let text = serialize_debug_stream_data(&data);
         let decoded = deserialize_debug_stream_data(&text);
         assert_eq!(
-            decoded.as_ref().map(|d| d.load_stream_status.as_str()),
-            Some("loaded")
+            decoded.as_ref().map(|d| d.load_stream_status.as_slice()),
+            Some(&b"loaded"[..])
         );
         let decoded = decoded.unwrap_or_default();
         assert_eq!(
@@ -442,6 +442,26 @@ mod tests {
             Some(TimeDelta::from_millis(1500))
         );
         assert_eq!(decoded.upload_info, None);
+    }
+
+    #[test]
+    fn debug_stream_data_keeps_bytes_that_are_not_utf8() {
+        // The C++ strings hold any bytes, so the bytes come back unchanged.
+        let data = DebugStreamData {
+            fetch_info: Some(NetworkResponseInfo {
+                bless_nonce: vec![0xff, 0x00, 0xfe],
+                ..NetworkResponseInfo::default()
+            }),
+            upload_info: None,
+            load_stream_status: vec![0x80, 0xc0],
+        };
+        let text = serialize_debug_stream_data(&data);
+        let decoded = deserialize_debug_stream_data(&text).unwrap_or_default();
+        assert_eq!(decoded.load_stream_status, vec![0x80, 0xc0]);
+        assert_eq!(
+            decoded.fetch_info.map(|info| info.bless_nonce),
+            Some(vec![0xff, 0x00, 0xfe])
+        );
     }
 
     #[test]

@@ -10,6 +10,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use chromium_base::metrics::Histograms;
 use chromium_base::time::{Time, TimeDelta};
 use chromium_proto::components::sync::protocol::nigori_specifics::NigoriSpecifics_TrustedVaultDebugInfo;
 use chromium_proto::components::sync::protocol::sync_enums::SyncEnums_GetUpdatesOrigin;
@@ -22,6 +23,7 @@ use components_sync_s1::engine::configure_reason::ConfigureReason;
 use components_sync_s1::engine::connection_status::ConnectionStatus;
 use components_sync_s1::engine::events::protocol_event::ProtocolEvent;
 use components_sync_s10::engine::sync_cycle_event::SyncCycleEvent;
+use components_sync_s12::data_type_worker::PendingInvalidationStatus;
 use components_sync_s2::engine::sync_manager::{SyncFeatureState, SyncManagerObserver};
 use components_sync_s2::engine::sync_protocol_error::SyncProtocolError;
 use components_sync_s2::engine::sync_status::SyncStatus;
@@ -44,6 +46,7 @@ struct SchedulerCalls {
     start_modes: Vec<Mode>,
     configurations: Vec<(SyncEnums_GetUpdatesOrigin, DataTypeSet)>,
     pending_invalidations: Vec<(DataType, bool)>,
+    invalidation_nudges: Vec<DataType>,
     /// The ready tasks of the configuration cycles that did not run yet.
     ready_tasks: Vec<Box<dyn FnOnce()>>,
 }
@@ -100,7 +103,9 @@ impl SyncScheduler for FakeScheduler {
 
     fn schedule_local_refresh_request(&mut self, _types: DataTypeSet) {}
 
-    fn schedule_invalidation_nudge(&mut self, _data_type: DataType) {}
+    fn schedule_invalidation_nudge(&mut self, data_type: DataType) {
+        self.calls.borrow_mut().invalidation_nudges.push(data_type);
+    }
 
     fn schedule_initial_sync_nudge(&mut self, _data_type: DataType) {}
 
@@ -134,6 +139,23 @@ impl ConnectionManagerPort for FakeConnectionManager {
 
 struct FakeRegistry;
 
+/// An invalidation that nothing handles.
+struct FakeInvalidation;
+
+impl SyncInvalidation for FakeInvalidation {
+    fn is_unknown_version(&self) -> bool {
+        false
+    }
+    fn payload(&self) -> &[u8] {
+        &[]
+    }
+    fn version(&self) -> i64 {
+        1
+    }
+    fn acknowledge(&mut self) {}
+    fn drop_invalidation(&mut self) {}
+}
+
 impl DataTypeRegistryPort for FakeRegistry {
     fn initial_sync_ended_types(&self) -> DataTypeSet {
         DataTypeSet::new()
@@ -145,7 +167,10 @@ impl DataTypeRegistryPort for FakeRegistry {
         &mut self,
         _data_type: DataType,
         _invalidation: Box<dyn SyncInvalidation>,
-    ) {
+    ) -> bool {
+        // No type is connected in this fake, so no handler takes the
+        // invalidation.
+        false
     }
     fn has_unsynced_items(&self) -> bool {
         false
@@ -416,4 +441,45 @@ fn init_notifies_status_twice() {
         fixture.calls.borrow().start_modes,
         vec![Mode::ConfigurationMode]
     );
+}
+
+/// `OnIncomingInvalidation` for a type that is not connected records
+/// `PendingInvalidationStatus::kDataTypeNotConnected`, as the C++ `else`
+/// branch does, and still counts the notification and schedules the nudge.
+#[test]
+fn incoming_invalidation_for_unconnected_type_is_recorded() {
+    let fixture = set_up();
+    let histograms = Histograms::default();
+    fixture
+        .manager
+        .borrow_mut()
+        .set_histograms(histograms.clone());
+
+    let invalidation: Box<dyn SyncInvalidation> = Box::new(FakeInvalidation);
+    fixture
+        .manager
+        .borrow_mut()
+        .on_incoming_invalidation(DataType::Bookmarks, invalidation);
+
+    assert_eq!(
+        histograms.count(
+            "Sync.PendingInvalidationStatus",
+            PendingInvalidationStatus::DataTypeNotConnected as i64
+        ),
+        1
+    );
+    assert_eq!(
+        fixture.calls.borrow().invalidation_nudges,
+        vec![DataType::Bookmarks]
+    );
+}
+
+/// `ShutdownOnSyncThread` keeps the encryption handler pointer, as the C++
+/// code does, so `GetEncryptionHandler` still returns it afterwards.
+#[test]
+fn encryption_handler_is_kept_after_shutdown() {
+    let fixture = set_up();
+    assert!(fixture.manager.borrow().get_encryption_handler().is_some());
+    fixture.manager.borrow_mut().shutdown_on_sync_thread();
+    assert!(fixture.manager.borrow().get_encryption_handler().is_some());
 }

@@ -8,6 +8,7 @@
 //! [`VulkanDriver`]. The UMA samples and the GPU compatibility check are not
 //! ported.
 
+use crate::semaphore_handle::SemaphoreHandle;
 use crate::vk::{
     vk_version_major, vk_version_minor, vk_version_patch, VkImageLayout,
     VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
@@ -29,6 +30,10 @@ use crate::vk::{
     VK_EXTERNAL_SEMAPHORE_FEATURE_IMPORTABLE_BIT, VK_IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT,
     VK_KHR_EXTERNAL_SEMAPHORE_FD_EXTENSION_NAME, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
     VK_SHARING_MODE_EXCLUSIVE, VK_SUCCESS,
+};
+use crate::vk::{
+    VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+    VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT_KHR, VK_NULL_HANDLE,
 };
 use crate::vulkan_device_queue::VulkanDeviceQueue;
 use chromium_mojom::gpu::ipc::common::vulkan_types::VkPhysicalDeviceProperties;
@@ -217,6 +222,89 @@ pub fn is_vk_external_semaphore_handle_type_supported(
         && (features & VK_EXTERNAL_SEMAPHORE_FEATURE_IMPORTABLE_BIT) != 0
 }
 
+/// `ImportVkSemaphoreHandle` (vulkan_util_posix.cc): creates a semaphore and
+/// imports the sync or opaque file descriptor of `handle` into it. Returns
+/// `VK_NULL_HANDLE` on failure. The handle's descriptor is taken in every case
+/// where the import is attempted.
+pub fn import_vk_semaphore_handle(
+    driver: &dyn VulkanDriver,
+    vk_device: VkDevice,
+    mut handle: SemaphoreHandle,
+) -> VkSemaphore {
+    let handle_type = handle.vk_handle_type();
+    if !handle.is_valid()
+        || (handle_type != VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT_KHR
+            && handle_type != VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT)
+    {
+        return VK_NULL_HANDLE;
+    }
+
+    let semaphore = match driver.create_semaphore(vk_device, None) {
+        Ok(semaphore) => semaphore,
+        Err(_) => return VK_NULL_HANDLE,
+    };
+    let Some(fd) = handle.take_handle() else {
+        // Not reached: the handle was checked to be valid above.
+        driver.destroy_semaphore(vk_device, semaphore);
+        return VK_NULL_HANDLE;
+    };
+    let is_sync_fd = handle_type == VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT_KHR;
+    let result = driver.import_semaphore_fd(vk_device, semaphore, handle_type, is_sync_fd, fd);
+    if result != VK_SUCCESS {
+        driver.destroy_semaphore(vk_device, semaphore);
+        return VK_NULL_HANDLE;
+    }
+    semaphore
+}
+
+/// `GetVkSemaphoreHandle` (vulkan_util_posix.cc): exports the file descriptor
+/// of `vk_semaphore`. Returns an empty handle on failure.
+pub fn get_vk_semaphore_handle(
+    driver: &dyn VulkanDriver,
+    vk_device: VkDevice,
+    vk_semaphore: VkSemaphore,
+    handle_type: VkExternalSemaphoreHandleTypeFlagBits,
+) -> SemaphoreHandle {
+    match driver.get_semaphore_fd(vk_device, vk_semaphore, handle_type) {
+        Ok(fd) => SemaphoreHandle::new(handle_type, Some(fd)),
+        Err(_) => SemaphoreHandle::default(),
+    }
+}
+
+/// `IsVkOpaqueExternalSemaphoreSupported` (vulkan_util_posix.cc).
+pub fn is_vk_opaque_external_semaphore_supported(device_queue: &VulkanDeviceQueue) -> bool {
+    is_vk_external_semaphore_handle_type_supported(
+        device_queue,
+        VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+    )
+}
+
+/// `CreateVkOpaqueExternalSemaphore` (vulkan_util_posix.cc).
+pub fn create_vk_opaque_external_semaphore(
+    driver: &dyn VulkanDriver,
+    vk_device: VkDevice,
+) -> VkSemaphore {
+    create_external_vk_semaphore(
+        driver,
+        vk_device,
+        VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+    )
+}
+
+/// `ExportVkOpaqueExternalSemaphore` (vulkan_util_posix.cc).
+pub fn export_vk_opaque_external_semaphore(
+    driver: &dyn VulkanDriver,
+    vk_device: VkDevice,
+    vk_semaphore: VkSemaphore,
+) -> SemaphoreHandle {
+    get_vk_semaphore_handle(
+        driver,
+        vk_device,
+        vk_semaphore,
+        VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+    )
+}
+
 /// `QueryVkExternalMemoryProperties`: the external memory properties of an
 /// image with these parameters. `Err` holds the `VkResult` of the query.
 #[allow(clippy::too_many_arguments)]
@@ -261,7 +349,9 @@ pub fn query_vk_drm_format_modifier_properties_ext(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::vk::vk_make_version;
+    use crate::vk::{
+        vk_make_version, VK_ERROR_DEVICE_LOST, VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_BIT,
+    };
 
     #[test]
     fn version_string_has_three_numbers() {
@@ -344,5 +434,108 @@ mod tests {
             let vk = gl_image_layout_to_vk_image_layout(gl);
             assert_eq!(vk.and_then(vk_image_layout_to_gl_image_layout), Some(gl));
         }
+    }
+
+    fn descriptor() -> std::os::fd::OwnedFd {
+        match std::fs::File::open("/dev/null") {
+            Ok(file) => std::os::fd::OwnedFd::from(file),
+            Err(error) => panic!("cannot open /dev/null: {error}"),
+        }
+    }
+
+    #[test]
+    fn import_of_an_empty_handle_makes_no_calls() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        let semaphore = import_vk_semaphore_handle(&driver, 7, SemaphoreHandle::default());
+        assert_eq!(semaphore, VK_NULL_HANDLE);
+        assert!(driver.calls().is_empty());
+    }
+
+    #[test]
+    fn import_of_another_handle_type_makes_no_calls() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        let handle = SemaphoreHandle::new(
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_BIT,
+            Some(descriptor()),
+        );
+        assert_eq!(
+            import_vk_semaphore_handle(&driver, 7, handle),
+            VK_NULL_HANDLE
+        );
+        assert!(driver.calls().is_empty());
+    }
+
+    #[test]
+    fn import_of_an_opaque_handle_is_not_temporary() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        let handle = SemaphoreHandle::new(
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+            Some(descriptor()),
+        );
+        let semaphore = import_vk_semaphore_handle(&driver, 7, handle);
+        assert_ne!(semaphore, VK_NULL_HANDLE);
+        let calls = driver.calls();
+        assert_eq!(calls.len(), 2, "{calls:?}");
+        assert!(calls[1].ends_with("temporary=false"), "{calls:?}");
+    }
+
+    #[test]
+    fn import_of_a_sync_handle_is_temporary() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        let handle = SemaphoreHandle::new(
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT_KHR,
+            Some(descriptor()),
+        );
+        assert_ne!(
+            import_vk_semaphore_handle(&driver, 7, handle),
+            VK_NULL_HANDLE
+        );
+        let calls = driver.calls();
+        assert!(calls[1].ends_with("temporary=true"), "{calls:?}");
+    }
+
+    #[test]
+    fn failed_import_destroys_the_semaphore() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        driver.with_state(|s| s.import_semaphore_fd_result = VK_ERROR_DEVICE_LOST);
+        let handle = SemaphoreHandle::new(
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+            Some(descriptor()),
+        );
+        assert_eq!(
+            import_vk_semaphore_handle(&driver, 7, handle),
+            VK_NULL_HANDLE
+        );
+        let calls = driver.calls();
+        assert!(
+            calls
+                .last()
+                .is_some_and(|c| c.starts_with("destroy_semaphore")),
+            "{calls:?}"
+        );
+    }
+
+    #[test]
+    fn failed_export_gives_an_empty_handle() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        driver.with_state(|s| s.get_semaphore_fd_result = VK_ERROR_DEVICE_LOST);
+        let handle = get_vk_semaphore_handle(
+            &driver,
+            7,
+            9,
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
+        );
+        assert!(!handle.is_valid());
+    }
+
+    #[test]
+    fn export_gives_a_handle_of_the_requested_type() {
+        let driver = crate::fake_driver::FakeDriver::new();
+        let handle = export_vk_opaque_external_semaphore(&driver, 7, 9);
+        assert!(handle.is_valid());
+        assert_eq!(
+            handle.vk_handle_type(),
+            VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT
+        );
     }
 }
