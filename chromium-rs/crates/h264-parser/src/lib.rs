@@ -13,14 +13,15 @@
 //! - `media/parsers/h264_level_limits.{h,cc}`: the functions in
 //!   [`level_limits`].
 //!
-//! The crate has no dependencies and no `unsafe` code. Input from the stream
+//! The crate has no `unsafe` code. Input from the stream
 //! is never trusted: every value is range-checked, and arithmetic is checked
 //! or wrapped where the C++ wraps.
 //!
 //! # Differences from the C++
 //!
-//! - Encrypted streams are not supported. `SetEncryptedStream`, subsample
-//!   handling and the `GetCurrentSubsamples` helpers are not ported.
+//! - `GetCurrentSubsamples` is `H264Parser::current_subsamples`. It returns
+//!   an empty list when there is no current NAL unit. The encrypted ranges are
+//!   positions in the stream instead of pointers.
 //! - `GetColorSpace` and the mapping from SEI to video color space are not
 //!   ported.
 //! - The `nalu_data` pointer and the encryption fields of the slice header

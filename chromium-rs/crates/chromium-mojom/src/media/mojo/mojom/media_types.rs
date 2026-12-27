@@ -8,41 +8,41 @@ use std::collections::BTreeMap;
 
 use crate::bindings;
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct AudioCodec;
+pub struct AudioCodec(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct AudioCodecProfile;
+pub struct AudioCodecProfile(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct BufferingState;
+pub struct BufferingState(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct BufferingStateChangeReason;
+pub struct BufferingStateChangeReason(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct MediaContentType;
+pub struct MediaContentType(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct OutputDeviceStatus;
+pub struct OutputDeviceStatus(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct SampleFormat;
+pub struct SampleFormat(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoCodec;
+pub struct VideoCodec(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoCodecProfile;
+pub struct VideoCodecProfile(pub i32);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(i32)]
@@ -70,17 +70,17 @@ impl VideoChromaSampling {
     }
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoPixelFormat;
+pub struct VideoPixelFormat(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoDecoderType;
+pub struct VideoDecoderType(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct AudioDecoderType;
+pub struct AudioDecoderType(pub i32);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(i32)]
@@ -106,9 +106,9 @@ impl VideoRotation {
     }
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct FullscreenVideoStatus;
+pub struct FullscreenVideoStatus(pub i32);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(i32)]
@@ -154,21 +154,21 @@ impl VideoProjectionType {
     }
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct WaitingReason;
+pub struct WaitingReason(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct WatchTimeKey;
+pub struct WatchTimeKey(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct MediaContainerName;
+pub struct MediaContainerName(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct MediaStatusState;
+pub struct MediaStatusState(pub i32);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(i32)]
@@ -648,17 +648,17 @@ pub struct VideoAspectRatio {
     pub value: f64,
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoColorSpace_PrimaryID;
+pub struct VideoColorSpace_PrimaryID(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoColorSpace_TransferID;
+pub struct VideoColorSpace_TransferID(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VideoColorSpace_MatrixID;
+pub struct VideoColorSpace_MatrixID(pub i32);
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct VideoColorSpace {

@@ -6,17 +6,17 @@
 
 use crate::bindings;
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct EmeInitDataType;
+pub struct EmeInitDataType(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct CdmSessionType;
+pub struct CdmSessionType(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct CdmMessageType;
+pub struct CdmMessageType(pub i32);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(i32)]
@@ -50,9 +50,9 @@ impl CdmKeyStatus {
     }
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct HdcpVersion;
+pub struct HdcpVersion(pub i32);
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct CdmConfig {
@@ -62,9 +62,9 @@ pub struct CdmConfig {
     pub use_hw_secure_codecs: bool,
 }
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct CdmPromiseResult_Exception;
+pub struct CdmPromiseResult_Exception(pub i32);
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct CdmPromiseResult {

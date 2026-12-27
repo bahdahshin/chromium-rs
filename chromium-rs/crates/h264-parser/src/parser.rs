@@ -12,6 +12,9 @@
 
 use std::collections::BTreeMap;
 
+use media_base_s3::subsample_entry::{encrypted_ranges_to_subsample_entry, SubsampleEntry};
+use media_base_s4::ranges::Ranges;
+
 use crate::bit_reader::H264BitReader;
 use crate::types::{
     nal_unit_type, profile_idc, H264DecRefPicMarking, H264Error, H264ModificationOfPicNum,
@@ -56,6 +59,13 @@ pub struct H264Parser<'a> {
     stream: &'a [u8],
     /// Bit reader positioned in the NAL unit most recently returned.
     br: H264BitReader<'a>,
+    /// Where `stream` starts in the slice that was given to the parser. The
+    /// ranges below use positions in that slice.
+    position: usize,
+    /// The encrypted parts of the stream.
+    encrypted_ranges: Ranges<usize>,
+    /// The NAL unit most recently returned, without its start code.
+    previous_nalu_range: Option<(usize, usize)>,
     active_spses: BTreeMap<i32, H264Sps>,
     active_ppses: BTreeMap<i32, H264Pps>,
 }
@@ -69,11 +79,49 @@ impl<'a> H264Parser<'a> {
     /// Clears the stream. Stored SPSs and PPSs are kept.
     pub fn reset(&mut self) {
         self.stream = &[];
+        self.position = 0;
+        self.encrypted_ranges = Ranges::default();
+        self.previous_nalu_range = None;
     }
 
     /// Sets the stream to parse.
     pub fn set_stream(&mut self, stream: &'a [u8]) {
+        self.set_encrypted_stream(stream, &[]);
+    }
+
+    /// Sets a stream of which `subsamples` says what is encrypted. Start codes
+    /// in encrypted parts are ignored. Subsamples that go past the end of the
+    /// stream are cut off there.
+    pub fn set_encrypted_stream(&mut self, stream: &'a [u8], subsamples: &[SubsampleEntry]) {
+        self.reset();
         self.stream = stream;
+        let mut position = 0usize;
+        for subsample in subsamples {
+            if position >= stream.len() {
+                break;
+            }
+            let start = position
+                .saturating_add(subsample.clear_bytes as usize)
+                .min(stream.len());
+            let end = start
+                .saturating_add(subsample.cypher_bytes as usize)
+                .min(stream.len());
+            self.encrypted_ranges.add(start, end);
+            position = end;
+        }
+    }
+
+    /// The subsamples of the NAL unit most recently returned by
+    /// `advance_to_next_nalu`, without its start code. Empty if there is no
+    /// such NAL unit.
+    pub fn current_subsamples(&self) -> Vec<SubsampleEntry> {
+        let Some((start, end)) = self.previous_nalu_range else {
+            return Vec::new();
+        };
+        let mut nalu_range = Ranges::default();
+        nalu_range.add(start, end);
+        let encrypted = self.encrypted_ranges.intersection_with(&nalu_range);
+        encrypted_ranges_to_subsample_entry(start, end, &encrypted)
     }
 
     /// Finds the next NAL unit and reads its header.
@@ -106,6 +154,8 @@ impl<'a> H264Parser<'a> {
         self.br = br;
         // Move past this NAL unit. The bit reader holds the rest.
         self.stream = rest;
+        let nalu_start = self.position.saturating_add(start_code_size);
+        self.position = self.position.saturating_add(total);
 
         // The forbidden_zero_bit must be 0.
         if bits(&mut self.br, 1)? != 0 {
@@ -115,6 +165,7 @@ impl<'a> H264Parser<'a> {
             u8::try_from(bits(&mut self.br, 2)?).map_err(|_| H264Error::InvalidStream)?;
         let nal_unit_type =
             u8::try_from(bits(&mut self.br, 5)?).map_err(|_| H264Error::InvalidStream)?;
+        self.previous_nalu_range = Some((nalu_start, self.position));
         Ok(H264Nalu {
             data,
             nal_ref_idc,
@@ -125,16 +176,22 @@ impl<'a> H264Parser<'a> {
     /// Moves `self.stream` to the next start code and returns the size of the
     /// NAL unit (including its start code) and the start code size.
     fn locate_nalu(&mut self) -> Option<(usize, usize)> {
-        let (start, start_code_size) = find_start_code(self.stream)?;
+        let (start, start_code_size) =
+            find_start_code_in_clear_ranges(self.stream, self.position, &self.encrypted_ranges)?;
         self.stream = self.stream.get(start..)?;
+        self.position = self.position.saturating_add(start);
         // Stop if there are only bytes left for the start code.
         if self.stream.len() <= start_code_size {
             return None;
         }
         let after_start_code = self.stream.get(start_code_size..)?;
         // If there is no following start code, the NAL unit runs to the end.
-        let body_size =
-            find_start_code(after_start_code).map_or(after_start_code.len(), |(offset, _)| offset);
+        let body_size = find_start_code_in_clear_ranges(
+            after_start_code,
+            self.position.saturating_add(start_code_size),
+            &self.encrypted_ranges,
+        )
+        .map_or(after_start_code.len(), |(offset, _)| offset);
         Some((body_size.checked_add(start_code_size)?, start_code_size))
     }
 
@@ -166,7 +223,11 @@ impl<'a> H264Parser<'a> {
             .active_spses
             .get(&sps_id)
             .ok_or(H264Error::InvalidStream)?;
-        let pps = parse_pps_body(&mut self.br, sps, pps_id, sps_id)?;
+        let encryption = PpsEncryption {
+            encrypted_ranges: &self.encrypted_ranges,
+            nalu_end: self.previous_nalu_range.map(|(_, end)| end),
+        };
+        let pps = parse_pps_body(&mut self.br, sps, pps_id, sps_id, &encryption)?;
         self.active_ppses.insert(pps_id, pps);
         Ok(pps_id)
     }
@@ -304,6 +365,55 @@ pub fn find_start_code(data: &[u8]) -> Option<(usize, usize)> {
             return Some((start, size));
         }
         search_from = one + 1;
+    }
+}
+
+/// Finds the first start code of `data` that is not encrypted. `position` is
+/// where `data` starts in the positions of `encrypted_ranges`.
+///
+/// A start code counts as encrypted if any of its bytes, or the byte after it
+/// with the NAL unit type, is encrypted.
+fn find_start_code_in_clear_ranges(
+    data: &[u8],
+    position: usize,
+    encrypted_ranges: &Ranges<usize>,
+) -> Option<(usize, usize)> {
+    let mut skipped = 0usize;
+    loop {
+        let (offset, start_code_size) = find_start_code(data.get(skipped..)?)?;
+        let offset = skipped.checked_add(offset)?;
+        let start = position.checked_add(offset)?;
+        let end = start.checked_add(start_code_size)?.checked_add(1)?;
+        if !is_encrypted(encrypted_ranges, start, end) {
+            return Some((offset, start_code_size));
+        }
+        skipped = offset.checked_add(1)?;
+    }
+}
+
+/// Whether any byte from `start` to `end` is encrypted.
+fn is_encrypted(encrypted_ranges: &Ranges<usize>, start: usize, end: usize) -> bool {
+    if encrypted_ranges.is_empty() {
+        return false;
+    }
+    let mut range = Ranges::default();
+    range.add(start, end);
+    !encrypted_ranges.intersection_with(&range).is_empty()
+}
+
+/// What `parse_pps_body` needs to know whether the end of a PPS is encrypted.
+struct PpsEncryption<'a> {
+    encrypted_ranges: &'a Ranges<usize>,
+    /// The position after the NAL unit.
+    nalu_end: Option<usize>,
+}
+
+impl PpsEncryption<'_> {
+    /// Whether the next byte to read is encrypted.
+    fn is_next_byte_encrypted(&self, br: &H264BitReader<'_>) -> bool {
+        self.nalu_end
+            .and_then(|end| end.checked_sub(br.num_bits_left() / 8))
+            .is_some_and(|next| is_encrypted(self.encrypted_ranges, next, next.saturating_add(1)))
     }
 }
 
@@ -912,6 +1022,7 @@ fn parse_pps_body(
     sps: &H264Sps,
     pps_id: i32,
     sps_id: i32,
+    encryption: &PpsEncryption<'_>,
 ) -> H264Result<H264Pps> {
     let mut pps = H264Pps {
         pic_parameter_set_id: pps_id,
@@ -941,8 +1052,8 @@ fn parse_pps_body(
     pps.redundant_pic_cnt_present_flag = flag(br)?;
 
     // The FRExt fields are optional. They are present only if RBSP data
-    // remains after the base syntax.
-    if br.has_more_rbsp_data() {
+    // remains after the base syntax. An encrypted remainder is not read.
+    if !encryption.is_next_byte_encrypted(br) && br.has_more_rbsp_data() {
         let is_baseline_or_main = matches!(
             i32::from(sps.profile_idc),
             profile_idc::BASELINE | profile_idc::MAIN

@@ -78,15 +78,18 @@ impl ChromeML {
         (self.api.try_init_dawn_procs)(procs)
     }
 
-    /// `SetMetricsFns(fns)`. The table has no null entries, so it is always
-    /// called. The C++ checks that the library exports the function.
+    /// `SetMetricsFns(fns)`. Does nothing if the library does not have it.
     pub fn set_metrics_fns(&self, fns: Option<&ChromeMLMetricsFns>) {
-        (self.api.set_metrics_fns)(fns);
+        if let Some(function) = self.api.set_metrics_fns {
+            function(fns);
+        }
     }
 
     /// `SetFatalErrorFn(error_fn)`.
     pub fn set_fatal_error_fn(&self, error_fn: ChromeMLFatalErrorFn) {
-        (self.api.set_fatal_error_fn)(error_fn);
+        if let Some(function) = self.api.set_fatal_error_fn {
+            function(error_fn);
+        }
     }
 
     /// `DestroyModel(model)`.
@@ -117,12 +120,16 @@ impl ChromeML {
         file: PlatformFile,
         capabilities: &mut ChromeMLCapabilities,
     ) -> bool {
-        (self.api.get_capabilities)(file, capabilities)
+        self.api
+            .get_capabilities
+            .is_some_and(|function| function(file, capabilities))
     }
 
     /// `SetFatalErrorNonGpuFn(error_fn)`.
     pub fn set_fatal_error_non_gpu_fn(&self, error_fn: ChromeMLFatalErrorFn) {
-        (self.api.set_fatal_error_non_gpu_fn)(error_fn);
+        if let Some(function) = self.api.set_fatal_error_non_gpu_fn {
+            function(error_fn);
+        }
     }
 
     /// `SessionCreateModel(descriptor, context, schedule)`.
@@ -239,7 +246,9 @@ impl ChromeML {
 
     /// `SetConstraintFns(fns)`.
     pub fn set_constraint_fns(&self, fns: Option<&ChromeMLConstraintFns>) {
-        (self.api.set_constraint_fns)(fns);
+        if let Some(function) = self.api.set_constraint_fns {
+            function(fns);
+        }
     }
 
     /// `GetTokenizerParams(model, session, fn)`: the C++ calls the v3 entry.
@@ -252,21 +261,19 @@ impl ChromeML {
         (self.api.get_tokenizer_params_v3)(model, session, fn_)
     }
 
-    /// `HasCreateGpuDelegate()`. The C++ returns `false` when the library does
-    /// not export the entry. The table of this port has no null entries, so
-    /// the answer is `true` for any table.
+    /// `HasCreateGpuDelegate()`: whether the library has the function.
     pub fn has_create_gpu_delegate(&self) -> bool {
-        true
+        self.api.create_gpu_delegate.is_some()
     }
 
-    /// `HasDestroyGpuDelegate()`. See [`Self::has_create_gpu_delegate`].
+    /// `HasDestroyGpuDelegate()`: whether the library has the function.
     pub fn has_destroy_gpu_delegate(&self) -> bool {
-        true
+        self.api.destroy_gpu_delegate.is_some()
     }
 
     /// `CreateGpuDelegate()`.
     pub fn create_gpu_delegate(&self) -> Option<TfLiteDelegate> {
-        (self.api.create_gpu_delegate)()
+        self.api.create_gpu_delegate.and_then(|function| function())
     }
 
     /// `CreateGpuDelegateWithPrecision(precision)`.
@@ -274,12 +281,16 @@ impl ChromeML {
         &self,
         precision: GpuDelegatePrecision,
     ) -> Option<TfLiteDelegate> {
-        (self.api.create_gpu_delegate_with_precision)(precision)
+        self.api
+            .create_gpu_delegate_with_precision
+            .and_then(|function| function(precision))
     }
 
     /// `DestroyGpuDelegate(delegate)`.
     pub fn destroy_gpu_delegate(&self, delegate: TfLiteDelegate) {
-        (self.api.destroy_gpu_delegate)(delegate);
+        if let Some(function) = self.api.destroy_gpu_delegate {
+            function(delegate);
+        }
     }
 
     /// `ASRCreateStream(session, options)`.
@@ -303,7 +314,9 @@ impl ChromeML {
 
     /// `ASREndStream(stream)`.
     pub fn asr_end_stream(&self, stream: usize) {
-        (self.asr_api().end_stream)(stream);
+        if let Some(function) = self.asr_api().end_stream {
+            function(stream);
+        }
     }
 
     fn asr_api(&self) -> &ChromeMLASRAPI {
@@ -585,9 +598,20 @@ mod tests {
 
     use super::*;
 
+    /// Held by each test that uses the installed sinks, which are shared by the
+    /// whole process.
+    static SINKS_IN_USE: Mutex<()> = Mutex::new(());
+
+    fn lock_sinks() -> std::sync::MutexGuard<'static, ()> {
+        SINKS_IN_USE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
     #[test]
     #[should_panic(expected = "ChromeML Error: boom")]
     fn fatal_error_fn_panics_with_message() {
+        let _lock = lock_sinks();
         fatal_error_fn("boom");
     }
 
@@ -759,6 +783,7 @@ mod tests {
 
     #[test]
     fn create_returns_none_when_the_library_is_missing() {
+        let _lock = lock_sinks();
         let features = FeatureList::default();
         let sink = Arc::new(RecordingSink::default());
         let env = ChromeMlEnvironment {
@@ -781,6 +806,7 @@ mod tests {
 
     #[test]
     fn constraint_table_and_metrics_reach_the_installed_sinks() {
+        let _lock = lock_sinks();
         let sink = Arc::new(RecordingSink::default());
         let llguidance = Arc::new(FakeLlguidance::default());
         install_sinks(sink.clone(), llguidance.clone());

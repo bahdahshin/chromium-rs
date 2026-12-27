@@ -244,7 +244,7 @@ class File:
                 continue
             seen[field.numeric_value] = ident(field.mojom_name)
         if not seen:
-            return f"/// Has no values in the mojom file.\n#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]\npub struct {name};\n\n"
+            return f"/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.\n#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]\npub struct {name}(pub i32);\n\n"
         first = seen.get(0, next(iter(seen.values())))
         fallback = enum.default_field and seen[enum.default_field.numeric_value]
         out = ["#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]\n"

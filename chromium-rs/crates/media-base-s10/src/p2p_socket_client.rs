@@ -9,10 +9,6 @@
 //! the state lives in `SharedState`, and a `ClientSink` holds a weak reference
 //! to it as the mojom receiver. That avoids a reference cycle, as the C++
 //! `Unretained` binding does.
-//!
-//! The generated mojom `P2PSocketType` and `P2PSocketOption` are unit structs
-//! with no values, so the socket type and option kind do not reach the network
-//! service. See `lib.rs`.
 
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
@@ -214,8 +210,6 @@ impl P2PSocketClient {
         remote_address: NativeHostAndIpEndPoint,
         delegate: Rc<dyn P2PSocketClientDelegate>,
     ) {
-        // The mojom type drops the value. See the module docs.
-        let _ = socket_type;
         self.shared.borrow_mut().delegate = Some(delegate);
         debug_assert_eq!(self.state(), State::Uninitialized, "Init called twice");
         self.shared.borrow_mut().state = State::Opening;
@@ -236,8 +230,7 @@ impl P2PSocketClient {
             unique_id_hash_code: self.traffic_annotation.unique_id_hash_code as u32,
         };
         self.socket_manager.create_socket(
-            // The generated mojom type carries no value. See the module docs.
-            P2PSocketType,
+            P2PSocketType(socket_type as i32),
             ip_endpoint_to_mojom(local_address),
             P2PPortRange {
                 native: NativeValue::new(port_range),
@@ -287,16 +280,14 @@ impl P2PSocketClient {
         }
     }
 
-    /// `P2PSocketClient::SetOption`. The option kind does not reach the network
-    /// service. See the module docs.
+    /// `P2PSocketClient::SetOption`.
     pub fn set_option(&mut self, option: NativeSocketOption, value: i32) {
         let state = self.state();
         debug_assert!(state == State::Open || state == State::Error);
         if state == State::Open {
             if let Some(socket) = &self.socket {
-                let _ = option;
                 socket.call(move |socket| {
-                    socket.set_option(P2PSocketOption, value);
+                    socket.set_option(P2PSocketOption(option as i32), value);
                 });
             }
         }

@@ -8,9 +8,7 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the peer-to-peer socket client
-//! does not pass on the socket type and option, and 13 C++ tests were not
-//! compared.
+//! This crate has not been accepted, because 13 C++ tests were not compared.
 //!
 //! ## Files ported
 //!
@@ -47,9 +45,6 @@
 //!   `process_buffers`. The checks that lead to a return value are kept, with the
 //!   same return values. The timestamp check of `WarnOnNonMonotonicTimestamps`
 //!   is kept in `AudioDiscardHelper::process_buffers`.
-//! - `P2PSocketClient::Init` and `P2PSocketClient::SetOption`: the socket type
-//!   and the option kind do not reach the network service, because the generated
-//!   mojom `P2PSocketType` and `P2PSocketOption` are unit structs with no values.
 //! - `CdmContext::GetMediaFoundationCdmProxy` (Windows only),
 //!   `CdmContext::GetMediaCryptoContext` (Android only) and
 //!   `CdmContext::GetFuchsiaCdmContext` (Fuchsia only).

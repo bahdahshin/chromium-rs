@@ -713,3 +713,95 @@ fn parse_nalus_collects_units() {
     let types: Vec<u8> = nalus.iter().map(|n| n.nal_unit_type).collect();
     assert_eq!(types, vec![nal_unit_type::SPS, nal_unit_type::PPS]);
 }
+
+/// The NAL unit type and subsamples of every NAL unit in `stream`, as pairs of
+/// clear and encrypted byte counts.
+fn subsamples_of(stream: &[u8], subsamples: &[(u32, u32)]) -> Vec<(u8, Vec<(u32, u32)>)> {
+    let subsamples: Vec<_> = subsamples
+        .iter()
+        .map(|&(clear, cypher)| SubsampleEntry::new(clear, cypher))
+        .collect();
+    let mut parser = H264Parser::new();
+    parser.set_encrypted_stream(stream, &subsamples);
+    let mut result = Vec::new();
+    while let Ok(nalu) = parser.advance_to_next_nalu() {
+        let current = parser.current_subsamples();
+        let current = current.iter().map(|s| (s.clear_bytes, s.cypher_bytes));
+        result.push((nalu.nal_unit_type, current.collect()));
+    }
+    result
+}
+
+/// `H264ParserTest.GetCurrentSubsamplesNormal`. The encrypted part holds bytes
+/// that look like a start code.
+#[test]
+fn get_current_subsamples_normal() {
+    let stream = [
+        0x00, 0x00, 0x01, 0x65, // IDR slice, clear.
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06,
+        0x07, 0x00, 0x01, 0x02, 0x03, // Clear.
+        0x04, 0x05, 0x06, 0x07, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, // Encrypted.
+        0x00, 0x00, 0x01, 0x03, 0x04, 0x05, 0x06, 0x07, // Still encrypted.
+        0x00, 0x00, 0x01, 0x06, // SEI, clear.
+        0xff, 0xfe, 0xfd, 0xee, 0x12, 0x33,
+    ];
+    assert_eq!(
+        subsamples_of(&stream, &[(4, 15), (5, 20), (10, 0)]),
+        vec![(5, vec![(1, 15), (5, 20)]), (6, vec![(7, 0)])]
+    );
+}
+
+/// `H264ParserTest.GetCurrentSubsamplesSubsampleNotStartingAtNaluBoundary`.
+#[test]
+fn get_current_subsamples_subsample_not_starting_at_nalu_boundary() {
+    let stream = [
+        0x00, 0x00, 0x01, 0x65, // IDR slice, clear.
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06,
+        0x07, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, // Encrypted.
+        0xaa, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, // Clear.
+        0x00, 0x00, 0x01, 0x06, // SEI, clear.
+        0xff, 0xfe, 0xfd, 0xee, 0x12, 0x33,
+    ];
+    assert_eq!(
+        subsamples_of(&stream, &[(4, 24), (18, 0)]),
+        vec![(5, vec![(1, 24), (8, 0)]), (6, vec![(7, 0)])]
+    );
+}
+
+/// `H264ParserTest.GetCurrentSubsamplesCypherBytesExceedStream`.
+#[test]
+fn get_current_subsamples_cypher_bytes_exceed_stream() {
+    let stream = [
+        0x00, 0x00, 0x01, 0x65, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19,
+    ];
+    assert_eq!(
+        subsamples_of(&stream, &[(4, u32::MAX)]),
+        vec![(5, vec![(1, 10)])]
+    );
+}
+
+/// `H264ParserTest.GetCurrentSubsamplesClearBytesExceedStream`.
+#[test]
+fn get_current_subsamples_clear_bytes_exceed_stream() {
+    let stream = [0x00, 0x00, 0x01, 0x65, 0x10, 0x11, 0x12, 0x13];
+    assert_eq!(
+        subsamples_of(&stream, &[(u32::MAX, u32::MAX)]),
+        vec![(5, vec![(5, 0)])]
+    );
+}
+
+/// There are no subsamples without a NAL unit, and a new stream forgets the
+/// encryption of the last one.
+#[test]
+fn current_subsamples_without_nalu_and_after_new_stream() {
+    let stream = [0x00, 0x00, 0x01, 0x65, 0x10, 0x11];
+    let mut parser = H264Parser::new();
+    parser.set_encrypted_stream(&stream, &[SubsampleEntry::new(4, 2)]);
+    assert!(parser.current_subsamples().is_empty());
+    assert!(parser.advance_to_next_nalu().is_ok());
+    assert_eq!(parser.current_subsamples(), [SubsampleEntry::new(1, 2)]);
+    parser.set_stream(&stream);
+    assert!(parser.current_subsamples().is_empty());
+    assert!(parser.advance_to_next_nalu().is_ok());
+    assert_eq!(parser.current_subsamples(), [SubsampleEntry::new(3, 0)]);
+}

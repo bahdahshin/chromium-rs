@@ -8,9 +8,9 @@ use std::collections::BTreeMap;
 
 use crate::bindings;
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct ImportItem;
+pub struct ImportItem(pub i32);
 
 /// A native C++ type, whose contents are not in the mojom file. `native` holds the
 /// value that C++ gets from the type mapping.

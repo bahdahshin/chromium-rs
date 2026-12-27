@@ -6,13 +6,13 @@
 
 use crate::bindings;
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct DemuxerStream_Type;
+pub struct DemuxerStream_Type(pub i32);
 
-/// Has no values in the mojom file.
+/// An enum of C++, whose values are not in the mojom file. The number is the C++ value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct DemuxerStream_Status;
+pub struct DemuxerStream_Status(pub i32);
 
 /// `DemuxerStream::Name_`.
 pub const DemuxerStream_NAME: &str = "media.mojom.DemuxerStream";

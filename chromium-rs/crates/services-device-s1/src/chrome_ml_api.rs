@@ -397,22 +397,25 @@ pub struct ChromeMLASRAPI {
     ) -> ChromeMLASRStream,
     pub add_audio_chunk: fn(stream: ChromeMLASRStream, audio_buffer: &mut AudioBuffer),
     pub destroy_stream: fn(stream: ChromeMLASRStream),
-    pub end_stream: fn(stream: ChromeMLASRStream),
+    pub end_stream: Option<fn(stream: ChromeMLASRStream)>,
 }
 
 /// `ChromeMLAPI`: the functions of the on-device model library.
+///
+/// A function is an `Option` where `chrome_ml.h` checks that the library has it.
 #[derive(Clone, Copy, Debug)]
 pub struct ChromeMLAPI {
     pub init_dawn_procs: fn(procs: &DawnProcTable),
     pub try_init_dawn_procs: fn(procs: &DawnProcTable) -> bool,
-    pub set_metrics_fns: fn(fns: Option<&ChromeMLMetricsFns>),
-    pub set_fatal_error_fn: fn(error_fn: ChromeMLFatalErrorFn),
+    pub set_metrics_fns: Option<fn(fns: Option<&ChromeMLMetricsFns>)>,
+    pub set_fatal_error_fn: Option<fn(error_fn: ChromeMLFatalErrorFn)>,
     pub destroy_model: fn(model: ChromeMLModel),
     pub get_estimated_performance: fn(performance_info: &mut ChromeMLPerformanceInfo) -> bool,
     pub query_gpu_adapter:
         fn(adapter_callback_fn: fn(adapter: WGPUAdapter, userdata: usize), userdata: usize) -> bool,
-    pub get_capabilities: fn(file: PlatformFile, capabilities: &mut ChromeMLCapabilities) -> bool,
-    pub set_fatal_error_non_gpu_fn: fn(error_fn: ChromeMLFatalErrorFn),
+    pub get_capabilities:
+        Option<fn(file: PlatformFile, capabilities: &mut ChromeMLCapabilities) -> bool>,
+    pub set_fatal_error_non_gpu_fn: Option<fn(error_fn: ChromeMLFatalErrorFn)>,
     pub session_create_model: fn(
         descriptor: Option<&ChromeMLModelDescriptor<'_>>,
         context: usize,
@@ -454,7 +457,7 @@ pub struct ChromeMLAPI {
     pub create_cancel: fn() -> ChromeMLCancel,
     pub destroy_cancel: fn(cancel: ChromeMLCancel),
     pub cancel_execute_model: fn(cancel: ChromeMLCancel),
-    pub set_constraint_fns: fn(fns: Option<&ChromeMLConstraintFns>),
+    pub set_constraint_fns: Option<fn(fns: Option<&ChromeMLConstraintFns>)>,
     pub get_tokenizer_params: fn(
         model: ChromeMLModel,
         session: ChromeMLSession,
@@ -471,10 +474,10 @@ pub struct ChromeMLAPI {
         session: ChromeMLSession,
         fn_: &ChromeMLGetTokenizerParamsV3Fn,
     ) -> bool,
-    pub create_gpu_delegate: fn() -> Option<TfLiteDelegate>,
+    pub create_gpu_delegate: Option<fn() -> Option<TfLiteDelegate>>,
     pub create_gpu_delegate_with_precision:
-        fn(precision: GpuDelegatePrecision) -> Option<TfLiteDelegate>,
-    pub destroy_gpu_delegate: fn(delegate: TfLiteDelegate),
+        Option<fn(precision: GpuDelegatePrecision) -> Option<TfLiteDelegate>>,
+    pub destroy_gpu_delegate: Option<fn(delegate: TfLiteDelegate)>,
     pub asr_api: ChromeMLASRAPI,
 }
 

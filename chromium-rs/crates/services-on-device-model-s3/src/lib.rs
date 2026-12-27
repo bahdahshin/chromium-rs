@@ -167,11 +167,7 @@
 //!   `FeatureParam`. The cache is a `Mutex` static. The first-pass adapter
 //!   information has `is_cpu_adapter` set to `false`.
 //! - `chrome_ml`: `ChromeML` forwards to a copy of the function table. The
-//!   table of `services-device-s1` has no optional entries, so the C++ checks
-//!   such as `if (api_->SetMetricsFns)` have no counterpart: the calls always
-//!   happen, and `has_create_gpu_delegate` and `has_destroy_gpu_delegate` return
-//!   `true`. The C++ returns `false` when the library does not export the entry.
-//!   A loader must reject a library that lacks an entry. `fatal_error_fn` panics,
+//!   functions that `chrome_ml.h` checks for are optional in the table. `fatal_error_fn` panics,
 //!   as `NOTREACHED()` does, and sets its crash key first when the sinks are
 //!   installed.
 //! - `chrome_ml`: the C callbacks cannot take a context, so `ChromeML::create`
