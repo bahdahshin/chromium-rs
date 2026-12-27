@@ -26,6 +26,12 @@ use crypto_s1::primitives::{HashState, HmacState};
 
 use crate::data_type_worker::{CommitQueueProxy, WorkerDataTypeProcessor};
 
+pub mod mock_data_type_processor;
+pub mod single_type_mock_server;
+
+pub use mock_data_type_processor::MockDataTypeProcessor;
+pub use single_type_mock_server::SingleTypeMockServer;
+
 /// `FakeDataTypeProcessor`: a processor that has no local changes, and stores
 /// nothing.
 #[derive(Debug, Default)]
@@ -81,6 +87,67 @@ impl DataTypeProcessor for FakeDataTypeProcessor {
 pub struct MockNudgeHandler {
     num_initial_nudges: i32,
     pub num_commit_nudges: i32,
+}
+
+impl MockNudgeHandler {
+    /// `GetNumCommitNudges`.
+    pub fn get_num_commit_nudges(&self) -> i32 {
+        self.num_commit_nudges
+    }
+
+    /// `GetNumInitialDownloadNudges`.
+    pub fn get_num_initial_download_nudges(&self) -> i32 {
+        self.num_initial_nudges
+    }
+
+    /// `ClearCounters`.
+    pub fn clear_counters(&mut self) {
+        self.num_initial_nudges = 0;
+        self.num_commit_nudges = 0;
+    }
+}
+
+/// The SHA-1 primitives of the tests, from `crypto_s1::reference`. The client
+/// tag hashes of the tests are computed with it. MD5 and HMAC are not used by
+/// the tests that run with it.
+#[derive(Debug, Default)]
+pub struct ReferenceSha1Primitives;
+
+#[derive(Clone)]
+struct ReferenceSha1 {
+    data: Vec<u8>,
+}
+
+impl HashState for ReferenceSha1 {
+    fn update(&mut self, data: &[u8]) {
+        self.data.extend_from_slice(data);
+    }
+
+    fn finish(&mut self) -> Vec<u8> {
+        crypto_s1::reference::digest(crypto_s1::reference::Alg::Sha1, &self.data)
+    }
+
+    fn digest_size(&self) -> usize {
+        20
+    }
+
+    fn clone_state(&self) -> Box<dyn HashState> {
+        Box::new(self.clone())
+    }
+}
+
+impl ObsoletePrimitives for ReferenceSha1Primitives {
+    fn sha1_start(&self) -> Box<dyn HashState> {
+        Box::new(ReferenceSha1 { data: Vec::new() })
+    }
+
+    fn md5_start(&self) -> Box<dyn HashState> {
+        unreachable!("the tests do not use MD5")
+    }
+
+    fn hmac_sha1_start(&self, _key: &[u8]) -> Box<dyn HmacState> {
+        unreachable!("the tests do not use HMAC")
+    }
 }
 
 impl NudgeHandler for MockNudgeHandler {

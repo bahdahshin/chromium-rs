@@ -868,9 +868,10 @@ impl DeviceManagementService {
                 None => false,
             }
         };
+        // The feature is read only when it is needed, as in the C++ code, so that
+        // a service without scoped jobs does not activate the feature.
         let any_queued = jobs.iter().any(has_queueing_info);
-        let feature_enabled = self.queue_feature_enabled();
-        if jobs.len() >= 2 && any_queued && feature_enabled {
+        if jobs.len() >= 2 && any_queued && self.queue_feature_enabled() {
             let priority_rank = |job: &Weak<RefCell<JobImpl>>| -> i32 {
                 let Some(job) = job.upgrade() else {
                     return i32::MAX;

@@ -52,8 +52,8 @@ net/dns/mdns_client.h	96	MDnsClient::StopListening	stop_listening
 net/dns/mdns_client.h	96	MDnsClient::IsListening	is_listening
 net/dns/mdns_client.cc	59	(file)	TRANSACTION_TIMEOUT
 net/dns/mdns_client.cc	59	Bind	bind
-net/dns/mdns_client.cc	59	MDnsSocketFactory::CreateDefault	missing returns MDnsSocketFactoryImpl, which is not ported (see lib.rs "Not ported")
-net/dns/mdns_client.cc	59	MDnsClient::CreateDefault	missing returns MDnsClientImpl, which is not ported (see lib.rs "Not ported")
+net/dns/mdns_client.cc	59	MDnsSocketFactory::CreateDefault	create_default_socket_factory
+net/dns/mdns_client.cc	59	MDnsClient::CreateDefault	create_default_client
 net/dns/mdns_client.cc	59	GetMDnsInterfacesToBind	get_mdns_interfaces_to_bind
 net/dns/mdns_client.cc	59	CreateAndBindMDnsSocket	create_and_bind_mdns_socket
 net/cert/x509_util_nss.h	70	(file)	UPN_OID, NssLibrary, NssCertificate, NssSlot, CertName, Ava, GeneralName
@@ -120,78 +120,78 @@ net/http/http_auth_controller.cc	472	HttpAuthController::DisableAuthScheme	disab
 net/http/http_auth_controller.cc	472	HttpAuthController::DisableEmbeddedIdentity	disable_embedded_identity
 net/http/http_auth_controller.cc	472	HttpAuthController::OnConnectionClosed	on_connection_closed
 net/http/http_auth_controller.cc	472	HttpAuthController::InvalidateIfServerCertChanged	invalidate_if_server_cert_changed
-net/dns/mdns_client_impl.h	233	(file)	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsSocketFactoryImpl::MDnsSocketFactoryImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsSocketFactoryImpl::MDnsSocketFactoryImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsConnection::Delegate::HandlePacket	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsConnection::Delegate::OnConnectionError	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::cache_for_testing	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::ListenerKey::name_lowercase	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::ListenerKey::type	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsClientImpl::core	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsListenerImpl::delegate	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.h	233	MDnsTransactionImpl::is_active	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	(file)	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	RecordQueryMetric	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsSocketFactoryImpl::CreateSockets	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::SocketHandler	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::Start	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::DoLoop	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::OnDatagramReceived	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::Send	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::SendDone	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::MDnsConnection	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::Init	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::Send	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::PostOnError	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::OnError	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsConnection::OnDatagramReceived	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::Core	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::~Core	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::Init	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::SendQuery	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::HandlePacket	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::NotifyNsecRecord	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::OnConnectionError	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ListenerKey::ListenerKey	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ListenerKey::operator<	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::AlertListeners	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::AddListener	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::RemoveListener	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::CleanupObserverList	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ScheduleCleanup	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::DoCleanup	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::OnRecordRemoved	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::QueryCache	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::MDnsClientImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::MDnsClientImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::~MDnsClientImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::StartListening	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::StopListening	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::IsListening	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::CreateListener	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsClientImpl::CreateTransaction	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::MDnsListenerImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::~MDnsListenerImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::Start	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::SetActiveRefresh	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::GetName	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::GetType	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::HandleRecordUpdate	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::AlertNsecRecord	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::ScheduleNextRefresh	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::DoRefresh	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::MDnsTransactionImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::~MDnsTransactionImpl	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::Start	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::GetName	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::GetType	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::CacheRecordFound	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::TriggerCallback	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::Reset	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnRecordUpdate	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::SignalTransactionOver	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::ServeRecordsFromCache	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::QueryAndListen	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnNsecRecord	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
-net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnCachePurged	missing not ported: see lib.rs "Not ported" (net-dns-14 has the file partly; RecordParsed does not fit the mDNS cache yet)
+net/dns/mdns_client_impl.h	233	(file)	MDnsSocketFactoryImpl, MDnsConnection, MDnsClientImpl, MDnsListenerImpl, MDnsTransactionImpl, OneShotTimer, MDnsConnectionDelegate (in mdns_client_impl.rs)
+net/dns/mdns_client_impl.h	233	MDnsSocketFactoryImpl::MDnsSocketFactoryImpl	MDnsSocketFactoryImpl::new
+net/dns/mdns_client_impl.h	233	MDnsSocketFactoryImpl::MDnsSocketFactoryImpl	MDnsSocketFactoryImpl::new
+net/dns/mdns_client_impl.h	233	MDnsConnection::Delegate::HandlePacket	MDnsConnectionDelegate::handle_packet
+net/dns/mdns_client_impl.h	233	MDnsConnection::Delegate::OnConnectionError	MDnsConnectionDelegate::on_connection_error
+net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::cache_for_testing	Core::cache_for_testing
+net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::ListenerKey::name_lowercase	field name_lowercase
+net/dns/mdns_client_impl.h	233	MDnsClientImpl::Core::ListenerKey::type	field type_
+net/dns/mdns_client_impl.h	233	MDnsClientImpl::core	MDnsClientImpl::core
+net/dns/mdns_client_impl.h	233	MDnsListenerImpl::delegate	MDnsListenerImpl::delegate
+net/dns/mdns_client_impl.h	233	MDnsTransactionImpl::is_active	TransactionState::is_active
+net/dns/mdns_client_impl.cc	624	(file)	MDnsSocketFactoryImpl, MDnsConnection, MDnsClientImpl, MDnsListenerImpl, MDnsTransactionImpl, Core, ListenerKey, ListenerState, TransactionState, TaskQueueTimer, record_query_metric, PRINT_SCAN_SERVICES, LISTENER_REFRESH_RATIO_1/2 (in mdns_client_impl.rs)
+net/dns/mdns_client_impl.cc	624	RecordQueryMetric	record_query_metric
+net/dns/mdns_client_impl.cc	624	MDnsSocketFactoryImpl::CreateSockets	MDnsSocketFactoryImpl::create_sockets
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::SocketHandler	SocketHandler::new
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::Start	SocketHandler::start
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::DoLoop	SocketHandler::do_loop
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::OnDatagramReceived	SocketHandler::on_datagram_received
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::Send	SocketHandler::send
+net/dns/mdns_client_impl.cc	624	MDnsConnection::SocketHandler::SendDone	SocketHandler::send_done
+net/dns/mdns_client_impl.cc	624	MDnsConnection::MDnsConnection	MDnsConnection::new
+net/dns/mdns_client_impl.cc	624	MDnsConnection::Init	MDnsConnection::init
+net/dns/mdns_client_impl.cc	624	MDnsConnection::Send	MDnsConnection::send
+net/dns/mdns_client_impl.cc	624	MDnsConnection::PostOnError	post_on_error
+net/dns/mdns_client_impl.cc	624	MDnsConnection::OnError	ConnectionInner::on_error
+net/dns/mdns_client_impl.cc	624	MDnsConnection::OnDatagramReceived	ConnectionInner::on_datagram_received
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::Core	Core::new
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::~Core	builtin Drop for Core (stops the cleanup timer)
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::Init	Core::init
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::SendQuery	Core::send_query
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::HandlePacket	Core::handle_packet
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::NotifyNsecRecord	Core::notify_nsec_record
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::OnConnectionError	CoreConnectionDelegate::on_connection_error
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ListenerKey::ListenerKey	ListenerKey::new
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ListenerKey::operator<	builtin derive(Ord) on ListenerKey
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::AlertListeners	Core::alert_listeners
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::AddListener	Core::add_listener
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::RemoveListener	Core::remove_listener
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::CleanupObserverList	Core::cleanup_observer_list
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::ScheduleCleanup	Core::schedule_cleanup
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::DoCleanup	Core::do_cleanup
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::OnRecordRemoved	Core::on_record_removed
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::Core::QueryCache	Core::query_cache
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::MDnsClientImpl	MDnsClientImpl::new (with_clock_and_timer for the clock and timer form)
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::MDnsClientImpl	MDnsClientImpl::new (with_clock_and_timer for the clock and timer form)
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::~MDnsClientImpl	builtin Drop for MDnsClientImpl (stops listening)
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::StartListening	MDnsClientImpl::start_listening
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::StopListening	MDnsClientImpl::stop_listening
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::IsListening	MDnsClientImpl::is_listening
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::CreateListener	MDnsClientImpl::create_listener
+net/dns/mdns_client_impl.cc	624	MDnsClientImpl::CreateTransaction	MDnsClientImpl::create_transaction
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::MDnsListenerImpl	MDnsListenerImpl::new
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::~MDnsListenerImpl	builtin Drop for MDnsListenerImpl
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::Start	MDnsListenerImpl::start
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::SetActiveRefresh	MDnsListenerImpl::set_active_refresh
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::GetName	MDnsListenerImpl::get_name
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::GetType	MDnsListenerImpl::get_type
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::HandleRecordUpdate	MDnsListenerImpl::handle_record_update
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::AlertNsecRecord	MDnsListenerImpl::alert_nsec_record
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::ScheduleNextRefresh	ListenerState::schedule_next_refresh
+net/dns/mdns_client_impl.cc	624	MDnsListenerImpl::DoRefresh	ListenerState::do_refresh
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::MDnsTransactionImpl	MDnsTransactionImpl::new
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::~MDnsTransactionImpl	builtin Drop for MDnsTransactionImpl
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::Start	MDnsTransactionImpl::start
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::GetName	MDnsTransactionImpl::get_name
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::GetType	MDnsTransactionImpl::get_type
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::CacheRecordFound	TransactionState::cache_record_found
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::TriggerCallback	TransactionState::trigger_callback
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::Reset	TransactionState::reset
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnRecordUpdate	TransactionState::on_record_update
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::SignalTransactionOver	TransactionState::signal_transaction_over
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::ServeRecordsFromCache	TransactionState::serve_records_from_cache
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::QueryAndListen	TransactionState::query_and_listen
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnNsecRecord	TransactionDelegate::on_nsec_record
+net/dns/mdns_client_impl.cc	624	MDnsTransactionImpl::OnCachePurged	TransactionDelegate::on_cache_purged

@@ -291,6 +291,10 @@ impl<'a, D: UrlFunctions> HttpAuthController<'a, D> {
             self.callback = callback;
             return rv;
         }
+        // C++ runs the completion only for an asynchronous result. Drop any
+        // value that a synchronous completion left behind, so that a later
+        // `complete_generate_auth_token` does not apply it.
+        self.generate_result.set(None);
         self.handle_generate_token_result(cache, rv)
     }
 

@@ -13,7 +13,7 @@
 //! [`super::unittest::Env`], after the borrow of the state is released, as the
 //! C++ observers run after the state changed.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, VecDeque};
 use std::rc::Rc;
 
@@ -499,8 +499,43 @@ impl AccountTrackerForIdentityManager for FakeAccountTracker {
 }
 
 /// `AccountFetcherService`. Its requests go over the network, which the fake
-/// does not have, so it does nothing.
-pub struct FakeAccountFetcher;
+/// does not have, so network fetches are never enabled. The fake does model
+/// `AccountFetcherService::OnRefreshTokenRevoked` while network fetches are
+/// disabled: it stops tracking the account when
+/// `EnableAccountRemovalForTest` was called.
+pub struct FakeAccountFetcher {
+    world: SharedWorld,
+    /// `AccountFetcherService::enable_account_removal_for_test_`.
+    enable_account_removal_for_test: Cell<bool>,
+}
+
+impl FakeAccountFetcher {
+    /// Services that share `world`, with account removal disabled.
+    pub fn new(world: SharedWorld) -> Self {
+        Self {
+            world,
+            enable_account_removal_for_test: Cell::new(false),
+        }
+    }
+
+    /// `AccountFetcherService::EnableAccountRemovalForTest`.
+    pub fn enable_account_removal_for_test(&self) {
+        self.enable_account_removal_for_test.set(true);
+    }
+
+    /// `AccountFetcherService::OnRefreshTokenRevoked`, with network fetches
+    /// disabled: the account stops being tracked, if removal is enabled. The
+    /// `AccountRemoved` event that `StopTrackingAccount` sends is queued.
+    pub fn on_refresh_token_revoked(&self, account_id: &CoreAccountId) {
+        if !self.enable_account_removal_for_test.get() {
+            return;
+        }
+        let mut world = self.world.borrow_mut();
+        if let Some(info) = world.accounts.remove(account_id) {
+            world.events.push(Event::AccountRemoved(info));
+        }
+    }
+}
 
 impl AccountFetcherForIdentityManager for FakeAccountFetcher {
     fn on_network_initialized(&self) {}
@@ -519,10 +554,32 @@ pub struct FakeCookieManager {
     set_accounts_requests: RefCell<VecDeque<PendingSetAccounts>>,
 }
 
+/// `gaia::MultiloginMode` of `google_apis/gaia/gaia_auth_fetcher.h`: whether
+/// Gaia may change the order of the accounts in the cookies. Only the value
+/// that the ported tests use is defined.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MultiloginMode {
+    /// `MULTILOGIN_UPDATE_COOKIE_ACCOUNTS_ORDER`.
+    UpdateCookieAccountsOrder,
+}
+
+/// `gaia::GaiaSource::Type` of `google_apis/gaia/gaia_auth_fetcher.h`: the
+/// "source" parameter of the Gaia calls. Only the value that the ported tests
+/// use is defined, and the suffix of the C++ class is not modelled.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GaiaSource {
+    /// `kChrome`.
+    Chrome,
+}
+
 /// A `SetAccountsInCookie` request that is waiting for its response.
 pub struct PendingSetAccounts {
+    /// The mode of the request.
+    pub mode: MultiloginMode,
     /// The accounts that the request sets in the cookie jar, with their Gaia ids.
     pub accounts: Vec<(CoreAccountId, GaiaId)>,
+    /// The source of the request.
+    pub source: GaiaSource,
     /// The completion callback of the request.
     completion: Box<dyn FnOnce(SetAccountsInCookieResult)>,
 }
@@ -575,19 +632,23 @@ impl FakeCookieManager {
         world.events.push(Event::CookieListUpdated(info, error));
     }
 
-    /// `GaiaCookieManagerService::SetAccountsInCookie`. The request is queued,
-    /// and `completion` runs when [`Self::simulate_oauth_multilogin_finished`]
-    /// finishes the first queued request. The mode and the source of the C++
-    /// request are not modelled, since the fake does not send the request.
+    /// `GaiaCookieManagerService::SetAccountsInCookie`. The request is queued
+    /// with its mode and source, and `completion` runs when
+    /// [`Self::simulate_oauth_multilogin_finished`] finishes the first queued
+    /// request.
     pub fn set_accounts_in_cookie(
         &self,
+        mode: MultiloginMode,
         accounts: Vec<(CoreAccountId, GaiaId)>,
+        source: GaiaSource,
         completion: Box<dyn FnOnce(SetAccountsInCookieResult)>,
     ) {
         self.set_accounts_requests
             .borrow_mut()
             .push_back(PendingSetAccounts {
+                mode,
                 accounts,
+                source,
                 completion,
             });
     }
@@ -598,6 +659,16 @@ impl FakeCookieManager {
             .borrow()
             .iter()
             .map(|request| request.accounts.clone())
+            .collect()
+    }
+
+    /// The mode and the source of each `SetAccountsInCookie` request that is
+    /// waiting, in the order of the requests.
+    pub fn pending_set_accounts_modes_and_sources(&self) -> Vec<(MultiloginMode, GaiaSource)> {
+        self.set_accounts_requests
+            .borrow()
+            .iter()
+            .map(|request| (request.mode, request.source))
             .collect()
     }
 
@@ -885,7 +956,7 @@ impl FakeServices {
             tracker: FakeAccountTracker {
                 world: Rc::clone(&world),
             },
-            fetcher: FakeAccountFetcher,
+            fetcher: FakeAccountFetcher::new(Rc::clone(&world)),
             cookies: FakeCookieManager::new(Rc::clone(&world)),
             pam: FakePrimaryAccountManager {
                 world: Rc::clone(&world),

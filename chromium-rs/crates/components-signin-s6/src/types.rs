@@ -312,6 +312,11 @@ fn pickle_network_response_info(value: &NetworkResponseInfo, pickle: &mut Pickle
     pickle.write_string(value.base_request_url.spec());
 }
 
+/// The clamped conversion of `base::ClampedNumeric<int64_t>(uint64_t)`.
+fn clamp_to_i64(value: u64) -> i64 {
+    i64::try_from(value).unwrap_or(i64::MAX)
+}
+
 /// `UnpickleNetworkResponseInfo`. Returns `None` where the C++ returns false.
 /// A bless nonce that is not UTF-8 is an error here, since the field is a
 /// `String`.
@@ -328,13 +333,15 @@ fn unpickle_network_response_info(
         bless_nonce,
         ..NetworkResponseInfo::default()
     };
-    value.fetch_duration = TimeDelta::from_millis(fetch_duration_ms as i64);
+    // `base::Milliseconds(uint64_t)` clamps a value above `INT64_MAX` to the
+    // maximum, so a damaged value does not wrap to a negative delta.
+    value.fetch_duration = TimeDelta::from_millis(clamp_to_i64(fetch_duration_ms));
     // `Time + TimeDelta` saturates in C++.
     value.fetch_time = Time::from_origin(TimeDelta::from_micros(
         Time::UNIX_EPOCH
             .since_origin()
             .in_micros()
-            .saturating_add(TimeDelta::from_millis(fetch_time_ms as i64).in_micros()),
+            .saturating_add(TimeDelta::from_millis(clamp_to_i64(fetch_time_ms)).in_micros()),
     ));
     value.base_request_url = GURL::from_bytes(&url_parse_s1::Url::default(), base_request_url);
     Some(value)
@@ -400,4 +407,76 @@ pub fn deserialize_debug_stream_data(base64_encoded: &str) -> Option<DebugStream
     let binary_data = base64_decode(base64_encoded)?;
     let mut iterator = PickleIterator::with_data(&binary_data);
     unpickle_debug_stream_data(&mut iterator)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn info_with_fetch(duration_ms: u64) -> NetworkResponseInfo {
+        NetworkResponseInfo {
+            status_code: 200,
+            fetch_duration: TimeDelta::from_millis(duration_ms as i64),
+            bless_nonce: "nonce".to_string(),
+            response_body_bytes: 7,
+            ..NetworkResponseInfo::default()
+        }
+    }
+
+    #[test]
+    fn debug_stream_data_round_trips() {
+        let data = DebugStreamData {
+            fetch_info: Some(info_with_fetch(1500)),
+            upload_info: None,
+            load_stream_status: "loaded".to_string(),
+        };
+        let text = serialize_debug_stream_data(&data);
+        let decoded = deserialize_debug_stream_data(&text);
+        assert_eq!(
+            decoded.as_ref().map(|d| d.load_stream_status.as_str()),
+            Some("loaded")
+        );
+        let decoded = decoded.unwrap_or_default();
+        assert_eq!(
+            decoded.fetch_info.map(|i| i.fetch_duration),
+            Some(TimeDelta::from_millis(1500))
+        );
+        assert_eq!(decoded.upload_info, None);
+    }
+
+    #[test]
+    fn deserialize_rejects_other_version() {
+        let mut pickle = Pickle::new();
+        pickle.write_int(DEBUG_STREAM_DATA_VERSION + 1);
+        pickle.write_bool(false);
+        pickle.write_bool(false);
+        pickle.write_string(b"");
+        let text = base64_encode(&pickle.as_bytes());
+        assert_eq!(deserialize_debug_stream_data(&text), None);
+    }
+
+    #[test]
+    fn deserialize_clamps_damaged_duration() {
+        // A duration above INT64_MAX is clamped to the maximum, as
+        // base::Milliseconds(uint64_t) does, and is not wrapped to a negative value.
+        let mut pickle = Pickle::new();
+        pickle.write_int(DEBUG_STREAM_DATA_VERSION);
+        pickle.write_bool(true);
+        pickle.write_int(200);
+        pickle.write_u64(u64::MAX);
+        pickle.write_u64(0);
+        pickle.write_string(b"");
+        pickle.write_string(b"");
+        pickle.write_bool(false);
+        pickle.write_string(b"");
+        let text = base64_encode(&pickle.as_bytes());
+        let decoded = deserialize_debug_stream_data(&text).and_then(|d| d.fetch_info);
+        let duration = decoded.map(|i| i.fetch_duration);
+        assert_eq!(duration.map(|d| d.is_infinite()), Some(true));
+    }
+
+    #[test]
+    fn deserialize_rejects_bad_base64() {
+        assert_eq!(deserialize_debug_stream_data("not base64!"), None);
+    }
 }

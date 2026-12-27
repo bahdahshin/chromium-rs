@@ -21,16 +21,16 @@ components/variations/variations_layers.cc	305	VariationsLayers::ConstructLayer	
 components/variations/variations_layers.cc	305	VariationsLayers::FindActiveLayer	VariationsLayers::find_active_layer
 components/variations/variations_layers.cc	305	VariationsLayers::GetRemainderEntropy	VariationsLayers::get_remainder_entropy
 components/variations/variations_layers.cc	305	VariationsLayers::GetEntropyMode	VariationsLayers::get_entropy_mode
-components/variations/field_trial_internals_utils.h	46	(file)	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	(file)	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	ContainsExperiment	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	GetExpirationInfo	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	StudyGroupNames::StudyGroupNames	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	GetStudiesAvailableToForce	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	RegisterFieldTrialInternalsPrefs	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	ForceTrialsAtStartup	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	SetTemporaryTrialOverrides	missing not ported yet
-components/variations/field_trial_internals_utils.cc	190	RefreshAndGetFieldTrialOverrides	missing not ported yet
+components/variations/field_trial_internals_utils.h	46	(file)	StudyGroupNames
+components/variations/field_trial_internals_utils.cc	190	(file)	field_trial_internals_utils
+components/variations/field_trial_internals_utils.cc	190	ContainsExperiment	contains_experiment
+components/variations/field_trial_internals_utils.cc	190	GetExpirationInfo	get_expiration_info
+components/variations/field_trial_internals_utils.cc	190	StudyGroupNames::StudyGroupNames	StudyGroupNames::from_study
+components/variations/field_trial_internals_utils.cc	190	GetStudiesAvailableToForce	get_studies_available_to_force
+components/variations/field_trial_internals_utils.cc	190	RegisterFieldTrialInternalsPrefs	register_field_trial_internals_prefs
+components/variations/field_trial_internals_utils.cc	190	ForceTrialsAtStartup	force_trials_at_startup
+components/variations/field_trial_internals_utils.cc	190	SetTemporaryTrialOverrides	set_temporary_trial_overrides
+components/variations/field_trial_internals_utils.cc	190	RefreshAndGetFieldTrialOverrides	refresh_and_get_field_trial_overrides
 components/variations/variations_seed_processor.h	66	(file)	missing not ported yet
 components/variations/variations_seed_processor.cc	408	(file)	missing not ported yet
 components/variations/variations_seed_processor.cc	408	StudyIsLowAnonymity	missing not ported yet
@@ -51,56 +51,56 @@ components/variations/variations_seed_processor.cc	408	VariationsSeedProcessor::
 components/variations/variations_seed_processor.cc	408	VariationsSeedProcessor::CreateTrialsFromSeed	missing not ported yet
 components/variations/variations_seed_processor.cc	408	VariationsSeedProcessor::CreateTrialFromStudy	missing not ported yet
 components/variations/variations_seed_processor.cc	408	VariationsSeedProcessor::CreateTrialFromStudyImpl	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	(file)	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::id	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::bucket_duration	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::prediction_time	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::observation_time	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::segment_id	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::error	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::input_context	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::set_input_context_for_testing	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	(file)	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::FeatureProcessorState	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::FeatureProcessorState	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::SetError	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::GetWeakPtr	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::PopNextProcessor	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::AppendProcessor	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::AppendIndexedTensors	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::OnFinishProcessing	missing not ported yet
-components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::MergeTensors	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.h	55	(file)	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.h	55	operator<<	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	(file)	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	GenerateExtension	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::HashPrefixList	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::~HashPrefixList	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::Clear	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::ClearOnTaskRunner	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::view	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetRawView	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::Append	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::ReadFromDisk	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::WriteToDisk	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::IsValid	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetMatchingHashPrefix	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetPrefixInfo	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetPaths	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetFileInfo	missing not ported yet
-components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetExtensionForTesting	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	(file)	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::ScheduleNextUpdate	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::ResetUpdateErrors	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::GetNextBackOffInterval	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::RecordProtocolSpecificNextUpdateInterval	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	(file)	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	GetTimerStartIntervalSecMin	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	GetTimerStartIntervalSecMax	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::SBUpdateProtocolManager	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::~SBUpdateProtocolManager	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::IsUpdateScheduled	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::GetNextUpdateInterval	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::CollectUpdateInfo	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::RecordNetworkTimeHistograms	missing not ported yet
-components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::last_response_time	missing not ported yet
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	(file)	FeatureProcessorState
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::id	FeatureProcessorState::id
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::bucket_duration	FeatureProcessorState::bucket_duration
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::prediction_time	FeatureProcessorState::prediction_time
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::observation_time	FeatureProcessorState::observation_time
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::segment_id	FeatureProcessorState::segment_id
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::error	FeatureProcessorState::error
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::input_context	FeatureProcessorState::input_context
+components/segmentation_platform/internal/execution/processing/feature_processor_state.h	71	FeatureProcessorState::set_input_context_for_testing	FeatureProcessorState::set_input_context_for_testing
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	(file)	merge
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::FeatureProcessorState	FeatureProcessorState::new
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::FeatureProcessorState	FeatureProcessorState::with_fields
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::SetError	FeatureProcessorState::set_error
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::GetWeakPtr	FeatureProcessorState::get_weak_ptr
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::PopNextProcessor	FeatureProcessorState::pop_next_processor
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::AppendProcessor	FeatureProcessorState::append_processor
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::AppendIndexedTensors	FeatureProcessorState::append_indexed_tensors
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::OnFinishProcessing	FeatureProcessorState::on_finish_processing
+components/segmentation_platform/internal/execution/processing/feature_processor_state.cc	136	FeatureProcessorState::MergeTensors	FeatureProcessorState::merge_tensors
+components/safe_browsing/core/browser/db/hash_prefix_list.h	55	(file)	V5ApplyUpdateResult
+components/safe_browsing/core/browser/db/hash_prefix_list.h	55	operator<<	builtin Display
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	(file)	HashPrefixListWriteSession
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	GenerateExtension	generate_extension
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::HashPrefixList	HashPrefixList::new
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::~HashPrefixList	builtin Drop
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::Clear	HashPrefixList::clear
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::ClearOnTaskRunner	clear_on_task_runner
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::view	HashPrefixList::view
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetRawView	HashPrefixList::get_raw_view
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::Append	HashPrefixList::append
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::ReadFromDisk	HashPrefixList::read_from_disk
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::WriteToDisk	HashPrefixList::write_to_disk
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::IsValid	HashPrefixList::is_valid
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetMatchingHashPrefix	HashPrefixList::get_matching_hash_prefix
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetPrefixInfo	HashPrefixList::get_prefix_info
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetPaths	HashPrefixList::get_paths
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetFileInfo	HashPrefixList::get_file_info
+components/safe_browsing/core/browser/db/hash_prefix_list.cc	165	HashPrefixList::GetExtensionForTesting	HashPrefixList::get_extension_for_testing
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	(file)	SBUpdateProtocolManager
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::ScheduleNextUpdate	UpdateProtocolHooks::schedule_next_update
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::ResetUpdateErrors	UpdateProtocolHooks::reset_update_errors
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::GetNextBackOffInterval	UpdateProtocolHooks::get_next_back_off_interval
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.h	74	SBUpdateProtocolManager::RecordProtocolSpecificNextUpdateInterval	UpdateProtocolHooks::record_protocol_specific_next_update_interval
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	(file)	SB_FAST_INITIAL_LISTS_UPDATE
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	GetTimerStartIntervalSecMin	timer_start_interval_sec_min
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	GetTimerStartIntervalSecMax	timer_start_interval_sec_max
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::SBUpdateProtocolManager	SBUpdateProtocolManager::new
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::~SBUpdateProtocolManager	builtin Drop
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::IsUpdateScheduled	SBUpdateProtocolManager::is_update_scheduled
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::GetNextUpdateInterval	SBUpdateProtocolManager::get_next_update_interval
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::CollectUpdateInfo	SBUpdateProtocolManager::collect_update_info
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::RecordNetworkTimeHistograms	SBUpdateProtocolManager::record_network_time_histograms
+components/safe_browsing/core/browser/db/sb_update_protocol_manager.cc	101	SBUpdateProtocolManager::last_response_time	SBUpdateProtocolManager::last_response_time

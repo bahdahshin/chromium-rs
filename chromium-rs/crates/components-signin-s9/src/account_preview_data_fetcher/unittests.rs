@@ -692,8 +692,6 @@ fn request_priority_medium() {
     let account = fx.identity.make_account_available("user@gmail.com");
 
     let (fetcher, _outcome) = fx.fetcher(account.gaia.clone(), &[]);
-    let callback_free: FetchCompleteCallback = Box::new(|_, _, _| {});
-    drop(callback_free);
     fetcher.start();
 
     assert_eq!(2, fx.requests.num_pending());

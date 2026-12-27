@@ -74,7 +74,8 @@ mod tests {
     use super::*;
 
     /// A test event with a timestamp only. The C++ test uses
-    /// `PollGetUpdatesRequestEvent`, whose implementation is in no slice.
+    /// `PollGetUpdatesRequestEvent` (`components/sync/engine/events/
+    /// poll_get_updates_request_event.cc`), whose implementation is in no slice.
     #[derive(Clone)]
     struct TestEvent {
         timestamp: Time,

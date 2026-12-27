@@ -13,6 +13,7 @@ use chromium_base::task::TaskQueue;
 use chromium_mojom::bindings::{self, DataPipeProducer, PendingRemote, ReceiverSet};
 use chromium_mojom::mojo::public::mojom::base::byte_size::ByteSize;
 use chromium_mojom::services::network::public::mojom::data_pipe_getter::DataPipeGetter;
+use net_base_s2::net_error_list::ERR_FAILED;
 
 use crate::simple_watcher::SimpleWatcher;
 
@@ -135,16 +136,16 @@ impl StringUploadDataPipeGetter {
     ) {
         // A new read closes the body pipe of the previous one.
         self.reset_body_pipe();
+        let Some(environment) = self.environment.clone() else {
+            // Without a watcher factory the body cannot be written, so the read
+            // fails with a network error, and the pipe is closed.
+            callback(Err(ERR_FAILED));
+            return;
+        };
         callback(Ok(ByteSize {
             size: self.upload_string.len() as u64,
         }));
         *self.upload_body_pipe.borrow_mut() = Some(pipe);
-        let environment = self.environment.clone();
-        let Some(environment) = environment else {
-            // Without a watcher factory the body cannot be written. The read
-            // fails, and the request fails with it.
-            return;
-        };
         let weak = Rc::downgrade(self);
         let on_ready: Rc<dyn Fn()> = Rc::new(move || {
             if let Some(getter) = weak.upgrade() {
@@ -173,5 +174,27 @@ impl DataPipeGetter for StringUploadDataPipeGetter {
         if let Some(this) = self.self_weak.borrow().upgrade() {
             self.receiver_set.add(this, receiver);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    /// Without an environment, the read is answered with a failure, not with a
+    /// size that the body would never be written for.
+    #[test]
+    fn read_without_environment_fails_the_read() {
+        let queue = TaskQueue::default();
+        let getter = StringUploadDataPipeGetter::new(b"upload".to_vec(), queue, None);
+        let (producer, _consumer) = bindings::data_pipe(1024);
+        let reply: Rc<RefCell<Option<Result<ByteSize, i32>>>> = Rc::new(RefCell::new(None));
+        let slot = reply.clone();
+        getter.read(
+            producer,
+            Box::new(move |result| *slot.borrow_mut() = Some(result)),
+        );
+        assert_eq!(*reply.borrow(), Some(Err(ERR_FAILED)));
     }
 }

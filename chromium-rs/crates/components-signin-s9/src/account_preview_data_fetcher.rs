@@ -131,6 +131,15 @@ pub enum FetchState {
     CompletedWithPartialResults = 7,
 }
 
+impl FetchState {
+    /// `kMaxValue`.
+    pub const MAX_VALUE: FetchState = FetchState::CompletedWithPartialResults;
+}
+
+/// `kCredentialsMode`, which is `network::mojom::CredentialsMode::kOmit`: the
+/// requests send no credentials. [`PreviewRequests::start_get`] always omits them.
+pub const CREDENTIALS_MODE_IS_OMIT: bool = true;
+
 /// `GetRequestedDataTypes`: the reduced list when both the optimizations and the
 /// reduced types are enabled, otherwise the legacy list.
 pub fn get_requested_data_types(features: &FeatureList) -> &'static [DataType] {
@@ -1005,6 +1014,20 @@ mod tests {
         assert_eq!(get_base_url(Channel::Dev), STAGING_PREVIEW_URL);
         assert_eq!(get_base_url(Channel::Canary), STAGING_PREVIEW_URL);
         assert_eq!(get_base_url(Channel::Unknown), STAGING_PREVIEW_URL);
+    }
+}
+
+#[cfg(test)]
+mod max_value_tests {
+    use super::*;
+
+    #[test]
+    fn fetch_state_max_value_is_the_last_state() {
+        assert_eq!(FetchState::MAX_VALUE as i32, 7);
+        assert_eq!(
+            FetchState::MAX_VALUE,
+            FetchState::CompletedWithPartialResults
+        );
     }
 }
 

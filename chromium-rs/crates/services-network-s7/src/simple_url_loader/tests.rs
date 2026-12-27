@@ -13,20 +13,61 @@ use std::rc::Rc;
 use chromium_base::task::TaskQueue;
 use chromium_base::time::{TimeDelta, TimeTicks};
 use chromium_mojom::bindings::{self, DataPipeProducer, PendingRemote, Remote};
+use chromium_mojom::mojo::public::mojom::base::file_path::FilePath;
 use chromium_mojom::services::network::public::mojom::url_loader::{
     URLLoader, URLLoaderClient, URLLoaderClientEndpoints,
 };
-use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+use chromium_mojom::services::network::public::mojom::url_request::{
+    DataElement as MojomDataElement, DataElementBytes, DataElementDataPipe, DataElementFile,
+    URLRequest, URLRequestBody,
+};
 use chromium_mojom::services::network::public::mojom::url_response_head::URLResponseHead;
 use net_base_s2::net_error_list::{
     ERR_HTTP_RESPONSE_CODE_FAILURE, ERR_INSUFFICIENT_RESOURCES, ERR_TIMED_OUT, ERR_UNEXPECTED, OK,
 };
+use net_base_s2::request_priority::RequestPriority;
+use services_network_s1::data_element::DataElement;
+use services_network_s1::resource_request_body::ResourceRequestBody;
 use services_network_s4::url_loader_completion_status::from_error_code;
 use services_network_s6::resource_request::ResourceRequest;
 
 use super::scripted_server::head_with_status;
-use super::{SimpleURLLoader, SimpleUrlLoaderEnvironment};
+use super::{SimpleURLLoader, SimpleURLLoaderWeakPtr, SimpleUrlLoaderEnvironment, TaskPriority};
 use crate::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
+
+/// The upload body of a request in the form the network service gets it: each
+/// element in order. A file keeps its path, offset and length; a data pipe is
+/// cloned, as the request keeps its own getter. `None` for a chunked pipe, which
+/// no test uses.
+fn mojom_request_body(body: &ResourceRequestBody, queue: &TaskQueue) -> Option<URLRequestBody> {
+    let mut elements = Vec::with_capacity(body.elements().len());
+    for element in body.elements() {
+        let mojom = match element {
+            DataElement::Bytes(bytes) => MojomDataElement::Bytes(DataElementBytes {
+                data: bytes.bytes().to_vec(),
+            }),
+            DataElement::File(file) => MojomDataElement::File(DataElementFile {
+                path: FilePath {
+                    path: file.path().to_str()?.to_string(),
+                },
+                offset: file.offset(),
+                length: file.length(),
+                expected_modification_time: file.expected_modification_time(),
+            }),
+            DataElement::DataPipe(pipe) => MojomDataElement::DataPipe(DataElementDataPipe {
+                data_pipe_getter: pipe.clone_data_pipe_getter(queue)?,
+            }),
+            DataElement::ChunkedDataPipe(_) | DataElement::Invalid => return None,
+        };
+        elements.push(mojom);
+    }
+    Some(URLRequestBody {
+        elements,
+        identifier: u64::try_from(body.identifier()).ok()?,
+        contains_sensitive_info: body.contains_sensitive_info(),
+        allow_http1_for_streaming_upload: body.allow_http1_for_streaming_upload(),
+    })
+}
 
 /// The status code of a raw `HTTP/1.x <code> <reason>` status line.
 pub(super) fn status_code_of(headers: &[u8]) -> Option<i32> {
@@ -109,6 +150,10 @@ impl SimpleUrlLoaderEnvironment for TestEnvironment {
             );
         }
         mojom.headers = headers;
+        mojom.enable_upload_progress = request.enable_upload_progress;
+        if let Some(body) = request.request_body.as_deref() {
+            mojom.request_body = Some(mojom_request_body(body, &self.queue)?);
+        }
         Some(mojom)
     }
 
@@ -437,4 +482,93 @@ fn dropping_the_loader_in_the_final_progress_callback_skips_completion() {
     // deleted, so the completion callback is not run.
     assert!(shared.borrow().is_none());
     assert!(!called.get());
+}
+
+/// A loader made from a request with `priority`, which is not started.
+fn loader_with_priority(queue: &TaskQueue, priority: RequestPriority) -> SimpleURLLoader {
+    let request = ResourceRequest {
+        priority,
+        ..ResourceRequest::default()
+    };
+    SimpleURLLoader::create(queue.clone(), Box::new(request), Default::default())
+}
+
+/// `created_from()` is the line that called `Create`, as C++ keeps its
+/// `base::Location`.
+#[test]
+fn created_from_is_the_place_that_created_the_loader() {
+    let queue = TaskQueue::default();
+    let request = Box::new(ResourceRequest::default());
+    let line = line!() + 1;
+    let loader = SimpleURLLoader::create(queue, request, Default::default());
+    assert_eq!(loader.created_from().line(), line);
+    assert_eq!(loader.created_from().file(), file!());
+}
+
+/// `GetWeakPtr()` reports whether the loader is alive. A copy of the weak
+/// pointer follows the loader too, and a default one is never alive.
+#[test]
+fn weak_pointer_reports_whether_the_loader_is_alive() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Idle);
+    let weak = loader.get_weak_ptr();
+    let copy = weak.clone();
+    assert!(weak.is_alive());
+    assert!(copy.is_alive());
+    drop(loader);
+    assert!(!weak.is_alive());
+    assert!(!copy.is_alive());
+    assert!(!SimpleURLLoaderWeakPtr::default().is_alive());
+}
+
+/// `GetTaskPriority()` for each request priority, as C++ chooses it: medium
+/// and above is user blocking, low is user visible, the rest is best effort.
+#[test]
+fn task_priority_of_throttled_requests_is_best_effort() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Throttled);
+    assert_eq!(loader.get_task_priority(), TaskPriority::BestEffort);
+}
+
+#[test]
+fn task_priority_of_idle_requests_is_best_effort() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Idle);
+    assert_eq!(loader.get_task_priority(), TaskPriority::BestEffort);
+}
+
+#[test]
+fn task_priority_of_lowest_requests_is_best_effort() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Lowest);
+    assert_eq!(loader.get_task_priority(), TaskPriority::BestEffort);
+}
+
+#[test]
+fn task_priority_of_low_requests_is_user_visible() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Low);
+    assert_eq!(loader.get_task_priority(), TaskPriority::UserVisible);
+}
+
+#[test]
+fn task_priority_of_medium_requests_is_user_blocking() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Medium);
+    assert_eq!(loader.get_task_priority(), TaskPriority::UserBlocking);
+}
+
+#[test]
+fn task_priority_of_highest_requests_is_user_blocking() {
+    let queue = TaskQueue::default();
+    let loader = loader_with_priority(&queue, RequestPriority::Highest);
+    assert_eq!(loader.get_task_priority(), TaskPriority::UserBlocking);
+}
+
+/// An adopting loader has no request, so its task priority is best effort.
+#[test]
+fn task_priority_of_an_adopting_loader_is_best_effort() {
+    let queue = TaskQueue::default();
+    let (loader, _client) = adopting_loader(&queue);
+    assert_eq!(loader.get_task_priority(), TaskPriority::BestEffort);
 }

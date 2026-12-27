@@ -24,7 +24,9 @@ use chromium_base::task::TaskQueue;
 use chromium_base::token::{SystemRandom, UnguessableToken};
 use chromium_mojom::bindings::DataPipeConsumer;
 use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
-use net_base_s2::net_error_list::{Error, ERR_FAILED, ERR_FILE_NOT_FOUND, ERR_IO_PENDING, OK};
+use net_base_s2::net_error_list::{
+    Error, ERR_FAILED, ERR_FILE_NOT_FOUND, ERR_IO_PENDING, ERR_UNEXPECTED, OK,
+};
 use net_base_s2::net_errors::file_error_to_net_error;
 use services_network_s3::simple_url_loader_stream_consumer::SimpleURLLoaderStreamConsumer;
 
@@ -36,12 +38,13 @@ use crate::simple_watcher::SimpleWatcherFactory;
 
 use super::file_errors::{map_system_error, os_error_to_file_error};
 
-/// `O_NOFOLLOW` on Linux. ARM, AArch64, PowerPC and PowerPC64 use their own
-/// value, and the other architectures use the generic one of
-/// `asm-generic/fcntl.h`, which x86-64 has. Only these are checked.
+/// `O_NOFOLLOW` on Linux. The generic value of `asm-generic/fcntl.h` is
+/// 0400000; it was compared with the system copy of that header. x86-64 and
+/// AArch64 use the generic header. ARM, PowerPC and PowerPC64 use their own
+/// value, 0100000 as remembered from the kernel's `uapi/asm/fcntl.h`. That
+/// value was not compared with a header, so it is unverified.
 const O_NOFOLLOW: i32 = if cfg!(any(
     target_arch = "arm",
-    target_arch = "aarch64",
     target_arch = "powerpc",
     target_arch = "powerpc64"
 )) {
@@ -66,8 +69,9 @@ pub(crate) enum BodyKind {
     HeadersOnly {
         callback: RefCell<Option<HeadersOnlyCallback>>,
     },
-    /// `SaveToFileBodyHandler`.
-    SaveToFile(FileWriter),
+    /// `SaveToFileBodyHandler`. The `file_writer_` of C++: it is taken out, and
+    /// given to [`FileWriter::destroy`], once the download is finished.
+    SaveToFile(RefCell<Option<Rc<FileWriter>>>),
     /// `DownloadAsStreamBodyHandler`.
     Stream {
         consumer: Rc<RefCell<dyn SimpleURLLoaderStreamConsumer>>,
@@ -180,7 +184,7 @@ impl BodyHandler {
             loader,
             queue,
             want_download_progress,
-            BodyKind::SaveToFile(writer),
+            BodyKind::SaveToFile(RefCell::new(Some(Rc::new(writer)))),
         )
     }
 
@@ -217,24 +221,30 @@ impl BodyHandler {
         let Some(watchers) = watchers else {
             return Err(ERR_FAILED);
         };
-        match &self.kind {
-            BodyKind::SaveToString { body, .. } => {
+        let max = match &self.kind {
+            BodyKind::SaveToString {
+                max_body_size,
+                body,
+                ..
+            } => {
                 *body.borrow_mut() = Some(Vec::new());
+                *max_body_size
             }
-            BodyKind::SaveToFile(writer) => {
-                let path_result = writer.start_writing();
-                if let Err(error) = path_result {
+            BodyKind::SaveToFile(cell) => {
+                // The borrow ends before the file is written, so no callback runs
+                // while the cell is borrowed.
+                let writer = cell.borrow().clone();
+                let Some(writer) = writer else {
+                    return Err(ERR_UNEXPECTED);
+                };
+                if let Err(error) = writer.start_writing() {
                     // The file could not be created, so the consumer is told now.
                     self.report_file_done(error, 0, PathBuf::new());
                     return Ok(());
                 }
+                writer.max_body_size
             }
-            BodyKind::HeadersOnly { .. } | BodyKind::Stream { .. } => {}
-        }
-        let max = match &self.kind {
-            BodyKind::SaveToString { max_body_size, .. } => *max_body_size,
-            BodyKind::SaveToFile(writer) => writer.max_body_size,
-            _ => i64::MAX,
+            BodyKind::HeadersOnly { .. } | BodyKind::Stream { .. } => i64::MAX,
         };
         let delegate: Weak<dyn BodyReaderDelegate> =
             Rc::downgrade(self) as Weak<dyn BodyReaderDelegate>;
@@ -252,21 +262,29 @@ impl BodyHandler {
             BodyKind::SaveToString { body, callback, .. } => {
                 let taken = body.borrow_mut().take();
                 let body = if destroy_results { None } else { taken };
-                if let Some(callback) = callback.borrow_mut().take() {
+                // The borrow ends before the callback runs.
+                let callback = callback.borrow_mut().take();
+                if let Some(callback) = callback {
                     callback(body);
                 }
             }
             BodyKind::HeadersOnly { callback } => {
                 let headers = self.response_headers();
-                if let Some(callback) = callback.borrow_mut().take() {
+                let callback = callback.borrow_mut().take();
+                if let Some(callback) = callback {
                     callback(headers);
                 }
             }
-            BodyKind::SaveToFile(writer) => writer.notify_consumer_of_completion(
-                destroy_results,
-                &self.queue,
-                self.loader.clone(),
-            ),
+            BodyKind::SaveToFile(cell) => {
+                let writer = cell.borrow_mut().take();
+                if let Some(writer) = writer {
+                    writer.notify_consumer_of_completion(
+                        destroy_results,
+                        &self.queue,
+                        self.loader.clone(),
+                    );
+                }
+            }
             BodyKind::Stream { consumer, .. } => {
                 let success = self.net_error() == OK;
                 consumer.borrow_mut().on_complete(success);
@@ -284,23 +302,36 @@ impl BodyHandler {
                 retry_callback();
             }
             BodyKind::HeadersOnly { .. } => retry_callback(),
-            BodyKind::SaveToFile(writer) => writer.delete_file(Some(retry_callback)),
+            BodyKind::SaveToFile(cell) => {
+                let writer = cell.borrow().clone();
+                match writer {
+                    Some(writer) => writer.delete_file(Some(retry_callback)),
+                    None => retry_callback(),
+                }
+            }
             BodyKind::Stream { consumer, .. } => consumer.borrow_mut().on_retry(retry_callback),
         }
     }
 
+    /// `simple_url_loader()`: the loader, while it is alive. The handler keeps
+    /// only a `Weak` to the loader's state, so this is `None` after the loader
+    /// is dropped.
+    pub(crate) fn simple_url_loader(&self) -> Option<Handle> {
+        self.loader.upgrade().map(Handle)
+    }
+
     /// The net error of the loader, for the stream handler.
     fn net_error(&self) -> Error {
-        self.loader
-            .upgrade()
-            .map(|inner| inner.borrow().request_state.net_error)
+        self.simple_url_loader()
+            .map(|loader| loader.0.borrow().request_state.net_error)
             .unwrap_or(ERR_IO_PENDING)
     }
 
     /// The headers of the response, for the headers-only handler.
     fn response_headers(&self) -> Option<HttpResponseHeaders> {
-        self.loader.upgrade().and_then(|inner| {
-            inner
+        self.simple_url_loader().and_then(|loader| {
+            loader
+                .0
                 .borrow()
                 .request_state
                 .response_info
@@ -314,19 +345,22 @@ impl BodyHandler {
         if !self.want_download_progress {
             return;
         }
-        if let Some(inner) = self.loader.upgrade() {
-            Handle(inner).on_body_handler_progress(total_downloaded);
+        if let Some(loader) = self.simple_url_loader() {
+            loader.on_body_handler_progress(total_downloaded);
         }
     }
 
     /// `OnDone` of the file handler: the body is done. Tells the loader, after
     /// storing the path.
     fn report_file_done(&self, error: Error, total_bytes: i64, path: PathBuf) {
-        if let BodyKind::SaveToFile(writer) = &self.kind {
-            *writer.done_path.borrow_mut() = path;
+        if let BodyKind::SaveToFile(cell) = &self.kind {
+            let writer = cell.borrow().clone();
+            if let Some(writer) = writer {
+                *writer.done_path.borrow_mut() = path;
+            }
         }
-        if let Some(inner) = self.loader.upgrade() {
-            Handle(inner).on_body_handler_done(error, total_bytes);
+        if let Some(loader) = self.simple_url_loader() {
+            loader.on_body_handler_done(error, total_bytes);
         }
     }
 
@@ -381,8 +415,12 @@ impl BodyReaderDelegate for BodyHandler {
                 OK
             }
             BodyKind::HeadersOnly { .. } => OK,
-            BodyKind::SaveToFile(writer) => {
-                let error = writer.write(data);
+            BodyKind::SaveToFile(cell) => {
+                let error = cell
+                    .borrow()
+                    .as_ref()
+                    .map(|writer| writer.write(data))
+                    .unwrap_or(ERR_FAILED);
                 if error == OK {
                     self.report_progress(self.reader_total());
                 }
@@ -393,15 +431,12 @@ impl BodyReaderDelegate for BodyHandler {
                 in_recursive_call,
             } => {
                 in_recursive_call.set(true);
-                let weak = self.self_weak.borrow().clone();
                 let resume = self.resume_closure();
                 consumer.borrow_mut().on_data_received(data, resume);
-                // The consumer may have dropped the loader, which drops this
-                // handler. Only report progress if it is still alive.
-                if weak.upgrade().is_some() {
-                    self.report_progress(self.reader_total());
-                    in_recursive_call.set(false);
-                }
+                // The caller keeps this handler alive during the call, so only the
+                // loader can be gone by now. Then `report_progress` does nothing.
+                self.report_progress(self.reader_total());
+                in_recursive_call.set(false);
                 ERR_IO_PENDING
             }
         }
@@ -409,14 +444,20 @@ impl BodyReaderDelegate for BodyHandler {
 
     fn on_done(&self, error: Error, total_bytes: i64) {
         match &self.kind {
-            BodyKind::SaveToFile(writer) => {
-                writer.close_file();
-                let path = writer.path.borrow().clone();
+            BodyKind::SaveToFile(cell) => {
+                let writer = cell.borrow().clone();
+                let path = match writer {
+                    Some(writer) => {
+                        writer.close_file();
+                        writer.path.borrow().clone()
+                    }
+                    None => PathBuf::new(),
+                };
                 self.report_file_done(error, total_bytes, path);
             }
             _ => {
-                if let Some(inner) = self.loader.upgrade() {
-                    Handle(inner).on_body_handler_done(error, total_bytes);
+                if let Some(loader) = self.simple_url_loader() {
+                    loader.on_body_handler_done(error, total_bytes);
                 }
             }
         }
@@ -436,24 +477,34 @@ impl FileWriter {
     /// `StartWritingOnFileSequence`, up to the point where the body is read: the
     /// file is created, either as a temporary file or at `path`.
     fn start_writing(&self) -> Result<(), Error> {
+        // `FileErrorToNetError(file_.error_details())`, then the system error if
+        // that is OK, then `ERR_FILE_NOT_FOUND`. A temporary file gets its error
+        // details from `File::GetLastFileError()`, which is `OSErrorToFileError`
+        // of the errno, as it is for a named file.
+        let map_open_error = |error: std::io::Error| -> Error {
+            let file_error = os_error_to_file_error(errno_of(&error));
+            let net_error = file_error_to_net_error(file_error);
+            if net_error != OK {
+                return net_error;
+            }
+            let system_error = map_system_error(errno_of(&error));
+            if system_error == OK {
+                ERR_FILE_NOT_FOUND
+            } else {
+                system_error
+            }
+        };
         if self.create_temp_file {
-            // The C++ error details of a failed `CreateAndOpenTemporaryFileInDir`
-            // are `FILE_OK`, so only the system error is mapped.
-            let (file, path) = create_temporary_file().map_err(|error| {
-                let net_error = map_system_error(errno_of(&error));
-                if net_error == OK {
-                    ERR_FILE_NOT_FOUND
-                } else {
-                    net_error
-                }
-            })?;
+            let (file, path) = create_temporary_file().map_err(map_open_error)?;
             *self.file.borrow_mut() = Some(file);
             *self.path.borrow_mut() = path;
         } else {
             let path = self.path.borrow().clone();
             // FLAG_WRITE | FLAG_CREATE_ALWAYS | FLAG_NO_FOLLOW. `O_NOFOLLOW` makes
             // the open itself refuse a symbolic link, so there is no window
-            // between a check and the open. The file is 0600, as in C++.
+            // between a check and the open. The mode is 0600, which is what
+            // `File::DoInitialize` uses on Linux. The ChromeOS build of C++ also
+            // gives group and other read access (0644); that is not done here.
             let file = OpenOptions::new()
                 .write(true)
                 .create(true)
@@ -461,12 +512,7 @@ impl FileWriter {
                 .custom_flags(O_NOFOLLOW)
                 .mode(0o600)
                 .open(&path)
-                .map_err(|error| {
-                    // `FileErrorToNetError(file_.error_details())`, then the system error
-                    // if that is OK. The file error is never OK here.
-                    let file_error = os_error_to_file_error(errno_of(&error));
-                    file_error_to_net_error(file_error)
-                })?;
+                .map_err(map_open_error)?;
             *self.file.borrow_mut() = Some(file);
         }
         self.owns_file.set(true);
@@ -514,9 +560,10 @@ impl FileWriter {
     }
 
     /// `NotifyConsumerOfCompletion`: a partly downloaded file is deleted when
-    /// the results are destroyed, otherwise the callback gets the path.
+    /// the results are destroyed, otherwise the callback gets the path. The
+    /// writer is then destroyed with [`FileWriter::destroy`], as in C++.
     fn notify_consumer_of_completion(
-        &self,
+        self: Rc<Self>,
         destroy_results: bool,
         queue: &TaskQueue,
         loader: Weak<RefCell<Inner>>,
@@ -526,7 +573,8 @@ impl FileWriter {
             // C++ calls the consumer from a posted task, after the file is deleted
             // (`InvokeCallbackAsynchronously`). The task is dropped when the loader
             // is gone, as the C++ weak pointer is.
-            if let Some(callback) = self.on_done.borrow_mut().take() {
+            let callback = self.on_done.borrow_mut().take();
+            if let Some(callback) = callback {
                 queue.post(move || {
                     let Some(inner) = loader.upgrade() else {
                         return;
@@ -536,15 +584,29 @@ impl FileWriter {
                     }
                 });
             }
+            FileWriter::destroy(self, queue);
             return;
         }
         // The finished file goes to the consumer, so it is not deleted later.
         *self.file.borrow_mut() = None;
         self.owns_file.set(false);
         let path = self.done_path.borrow().clone();
-        if let Some(callback) = self.on_done.borrow_mut().take() {
+        let callback = self.on_done.borrow_mut().take();
+        // C++ destroys the writer before it calls the consumer.
+        FileWriter::destroy(self, queue);
+        if let Some(callback) = callback {
             callback(path);
         }
+    }
+
+    /// `FileWriter::Destroy`: takes the writer and drops it on `queue`. C++
+    /// moves it to the file sequence with `DeleteSoon`, so the destruction runs
+    /// later, after the work already posted there. The file is not deleted here.
+    /// A partly downloaded file that the writer still owns is deleted when it is
+    /// dropped, as the C++ destructor does. Callers delete the file before they
+    /// destroy the writer, as C++ does.
+    pub(crate) fn destroy(writer: Rc<FileWriter>, queue: &TaskQueue) {
+        queue.post(move || drop(writer));
     }
 }
 
@@ -615,6 +677,60 @@ mod tests {
         drop(writer);
         assert_eq!(std::fs::read(&path).ok().as_deref(), Some(&b"whole"[..]));
         let _ = std::fs::remove_file(&path);
+    }
+
+    /// A path in the temp directory that no other test uses.
+    fn unique_path() -> PathBuf {
+        let token = UnguessableToken::create(&SystemRandom);
+        std::env::temp_dir().join(format!(".simple_url_loader_destroy_test.{token}.tmp"))
+    }
+
+    /// `FileWriter::Destroy` of a finished download: the writer is dropped on the
+    /// queue, and the file the consumer got stays.
+    #[test]
+    fn destroy_keeps_a_finished_download_file() {
+        let path = unique_path();
+        let writer = writer_at(path.clone());
+        assert_eq!(writer.start_writing(), Ok(()));
+        assert_eq!(writer.write(b"whole"), OK);
+        writer.close_file();
+        writer.owns_file.set(false);
+        let queue = TaskQueue::default();
+        FileWriter::destroy(Rc::new(writer), &queue);
+        queue.run_until_idle();
+        assert_eq!(std::fs::read(&path).ok().as_deref(), Some(&b"whole"[..]));
+        let _ = std::fs::remove_file(&path);
+    }
+
+    /// The partial file is deleted first, as C++ does before it destroys the
+    /// writer. Then the destruction leaves no file behind.
+    #[test]
+    fn destroy_after_delete_leaves_no_partial_file() {
+        let path = unique_path();
+        let writer = Rc::new(writer_at(path.clone()));
+        assert_eq!(writer.start_writing(), Ok(()));
+        assert_eq!(writer.write(b"partial"), OK);
+        writer.delete_file(None);
+        assert!(!path.exists());
+        let queue = TaskQueue::default();
+        FileWriter::destroy(writer, &queue);
+        queue.run_until_idle();
+        assert!(!path.exists());
+    }
+
+    /// The destruction happens on the queue, not at the call: a partial file
+    /// that the writer still owns is deleted when the queued drop runs.
+    #[test]
+    fn destroy_drops_the_writer_on_the_queue() {
+        let path = unique_path();
+        let writer = writer_at(path.clone());
+        assert_eq!(writer.start_writing(), Ok(()));
+        assert_eq!(writer.write(b"partial"), OK);
+        let queue = TaskQueue::default();
+        FileWriter::destroy(Rc::new(writer), &queue);
+        assert!(path.exists());
+        queue.run_until_idle();
+        assert!(!path.exists());
     }
 
     #[test]

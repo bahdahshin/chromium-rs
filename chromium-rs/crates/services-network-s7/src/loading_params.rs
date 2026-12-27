@@ -5,8 +5,9 @@
 //! `services/network/public/cpp/loading_params.{h,cc}`.
 //!
 //! `net::kMaxBytesToSniff` is in `net/base/mime_sniffer.h`, which no crate has.
-//! Its value, 1024, is copied here as [`MAX_BYTES_TO_SNIFF`]. It is used only in
-//! a compile-time check.
+//! Its value, 1024, was checked against that header
+//! (`inline constexpr int kMaxBytesToSniff = 1024;`) and is copied here as
+//! [`MAX_BYTES_TO_SNIFF`]. It is used only in a compile-time check.
 //!
 //! `GetDataPipeDefaultAllocationSize` has a C++ default argument. Rust has none,
 //! so callers pass [`DataPipeAllocationSize::default`] where C++ omits the

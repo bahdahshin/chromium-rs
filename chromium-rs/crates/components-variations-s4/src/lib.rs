@@ -7,42 +7,50 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because ten of its twelve files, among
-//! them the processor of the variations seed, are not ported.
+//! This crate has not been accepted, because the processor of the variations
+//! seed and its C++ tests are not ported.
 //!
 //! ## Ported
 //!
 //! - `components/variations/variations_layers.h` and `.cc`: complete, with
 //!   the 26 TEST_F of `variations_layers_unittest.cc` ported as `#[test]` in
 //!   [`variations_layers`].
+//! - `components/segmentation_platform/internal/execution/processing/feature_processor_state.h`
+//!   and `.cc`: complete, in [`feature_processor_state`]. The C++ has no unit
+//!   test file for it in this slice; its `#[test]` functions are written for
+//!   this port.
+//! - `components/safe_browsing/core/browser/db/hash_prefix_list.h` and `.cc`:
+//!   complete, in [`hash_prefix_list`], with all TEST of
+//!   `hash_prefix_list_unittest.cc` ported as `#[test]`.
+//! - `components/safe_browsing/core/browser/db/sb_update_protocol_manager.h`
+//!   and `.cc`: complete, in [`sb_update_protocol_manager`]. The C++ has no unit
+//!   test file for it in this slice; the Rust tests are written for this port.
+//! - `components/variations/field_trial_internals_utils.h` and `.cc`: complete,
+//!   in [`field_trial_internals_utils`], with the field trial state strings in
+//!   [`field_trial`]. The 14 TEST_F of `field_trial_internals_utils_unittest.cc`
+//!   are ported as `#[test]`, with an in-memory user pref store in the tests.
 //!
 //! ## Not ported
 //!
-//! The slice is not finished. These C++ files have no Rust code in this crate
-//! yet:
+//! These C++ files have no Rust code in this crate yet:
 //!
-//! - `components/variations/field_trial_internals_utils.h` and `.cc`. They need
-//!   the `PrefService` time and integer preferences and the field trial state
-//!   string functions, which are not in a crate yet.
-//! - `components/variations/variations_seed_processor.h` and `.cc`.
-//! - `components/segmentation_platform/internal/execution/processing/feature_processor_state.h`
-//!   and `.cc`. The header includes `feature_list_query_processor.h`, which no
-//!   crate has. The weak pointer of the class has no Rust equivalent yet.
-//! - `components/safe_browsing/core/browser/db/hash_prefix_list.h` and `.cc`.
-//!   They need `hash_prefix_container` (components-safe-browsing-s6) and a
-//!   memory-mapped file trait.
-//! - `components/safe_browsing/core/browser/db/sb_update_protocol_manager.h`
-//!   and `.cc`. They need the network URL loader.
+//! - `components/variations/variations_seed_processor.h` and `.cc`. The
+//!   processor is large and depends on the study filtering of
+//!   `components-variations-s3`, which is ported, and on the
+//!   `base::FieldTrialList` emulation of [`field_trial`].
+//! - `components/segmentation_platform/internal/execution/processing/feature_list_query_processor.h`:
+//!   only its `DataType` enum and the callback type are in
+//!   [`feature_list_query_processor`]. The rest of the header is not ported.
 //!
 //! ## Tests not ported
 //!
 //! - `components/variations/variations_layers_unittest.cc`: all ported.
-//! - `components/variations/field_trial_internals_utils_unittest.cc`: not ported,
-//!   because its file is not ported.
-//! - `components/variations/variations_seed_processor_unittest.cc`: not ported,
-//!   because its file is not ported.
-//! - `components/safe_browsing/core/browser/db/hash_prefix_list_unittest.cc`: not
-//!   ported, because its file is not ported.
+//! - `components/variations/field_trial_internals_utils_unittest.cc`: all 14
+//!   TEST_F ported.
+//! - `components/variations/variations_seed_processor_unittest.cc`: not
+//!   ported, because `variations_seed_processor` is not ported.
+//! - `components/safe_browsing/core/browser/db/hash_prefix_list_unittest.cc`:
+//!   all ported.
 //!
 //! ## Differences from the C++
 //!
@@ -69,5 +77,33 @@
 //!   The constructor does not expose the choice, so this part of the check is
 //!   not made through the constructor. The C++ check that no layer selects a
 //!   provider when there are no layers is not repeated.
+//! - `HashPrefixList::clear` called from another sequence takes the file out
+//!   at once, so the view is empty before the release task runs. The C++ keeps
+//!   the file until that task runs. The release is still done on the task
+//!   runner.
+//! - `SBUpdateProtocolManager`: the pure virtual methods of the C++ are
+//!   `UpdateProtocolHooks`, `OneShotTimer` and `SimpleURLLoader` traits, and the
+//!   clock is a `Clock` argument.
+//! - `FieldTrialList` is a value that the caller owns, not a process global.
+//!   Trials are created with their forced group only, and the random draw of
+//!   `FieldTrial` is not made. The string form is the C++ one.
+//! - `ForceTrialsAtStartup` and `SetTemporaryTrialOverrides` take the
+//!   `Clock` and the `TaskQueue` for the eager commit of the prefs.
+//! - `GetStudiesAvailableToForce` takes the Chromium version as an argument,
+//!   since there is no `version_info` crate. A version that is not valid gives
+//!   no studies, as the C++ does.
+//! - `RefreshAndGetFieldTrialOverrides` returns the overrides and the restart
+//!   flag as a pair, not through an out parameter.
+//! - `RegisterFieldTrialInternalsPrefs` registers on a `PrefRegistrySimple`,
+//!   which cannot be shared with a `PrefService`. The tests register the same
+//!   three prefs on the `PrefRegistry` of their service instead: a string with
+//!   the default "", a time of 0 stored as microseconds, and an integer 0. The
+//!   function itself is not called by the tests.
 
+pub mod feature_list_query_processor;
+pub mod feature_processor_state;
+pub mod field_trial;
+pub mod field_trial_internals_utils;
+pub mod hash_prefix_list;
+pub mod sb_update_protocol_manager;
 pub mod variations_layers;

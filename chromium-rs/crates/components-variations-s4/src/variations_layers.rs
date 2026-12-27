@@ -212,6 +212,18 @@ pub struct VariationsLayers {
     active_member_for_layer: BTreeMap<u32, LayerInfo>,
 }
 
+impl components_variations_s3::study_filtering::VariationsLayers for VariationsLayers {
+    /// `IsLayerMemberActive`, for the study filters.
+    fn is_layer_member_active(&self, layer_member_reference: &LayerMemberReference) -> bool {
+        VariationsLayers::is_layer_member_active(self, layer_member_reference)
+    }
+
+    /// `ActiveLayerMemberDependsOnHighEntropy`, for the study filters.
+    fn active_layer_member_depends_on_high_entropy(&self, layer_id: u32) -> bool {
+        VariationsLayers::active_layer_member_depends_on_high_entropy(self, layer_id)
+    }
+}
+
 impl Default for VariationsLayers {
     fn default() -> Self {
         Self::empty()

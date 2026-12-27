@@ -28,14 +28,13 @@ use crate::dictionary_value_update::{DictionaryValueUpdate, UpdateCallback};
 pub trait UserPrefDictStore {
     /// `PrefService::GetMutableUserPref(path, Value::Type::DICT)`: calls `visit`
     /// with the dictionary that is the user value of `path`, and returns what
-    /// `visit` returned, with `true`. If there is no such value and it cannot
-    /// be made, `visit` is called with an empty dictionary instead, and the
-    /// result is returned with `false`. `visit` is always called exactly once.
+    /// `visit` returned. If there is no such dictionary, returns `None`, and
+    /// `visit` is not called.
     fn with_mutable_user_dict<R>(
         &self,
         path: &str,
         visit: impl FnOnce(&mut Dict) -> R,
-    ) -> (R, bool);
+    ) -> Option<R>;
 
     /// `PrefService::ReportUserPrefChanged(path, updated_paths)`.
     fn report_user_pref_changed(&self, path: &str, updated_paths: &BTreeSet<Vec<String>>);
@@ -61,26 +60,17 @@ impl<'a, S: UserPrefDictStore + ?Sized> ScopedDictionaryPrefUpdate<'a, S> {
     }
 
     /// `ScopedDictionaryPrefUpdate::Get`, with `visit` in place of the returned
-    /// object. If the user value is missing and cannot be made, `visit` gets an
-    /// empty dictionary, and nothing is reported. This fallback is a choice of
-    /// this port: the C++ `Get` has no such case.
-    pub fn get<R>(&mut self, visit: impl FnOnce(&mut DictionaryValueUpdate<'_>) -> R) -> R {
-        // The changes go to a scratch set first. They are kept only if the user
-        // value was found, so the empty fallback reports nothing.
-        let scratch = Rc::new(RefCell::new(BTreeSet::new()));
-        let recorded = Rc::clone(&scratch);
+    /// object. Returns `None`, and does not call `visit`, when the pref service
+    /// has no dictionary to give.
+    pub fn get<R>(&mut self, visit: impl FnOnce(&mut DictionaryValueUpdate<'_>) -> R) -> Option<R> {
+        let updated_paths = Rc::clone(&self.updated_paths);
         let report: UpdateCallback = Rc::new(move |changed: Vec<String>| {
-            record_path(&recorded, changed);
+            record_path(&updated_paths, changed);
         });
-        let (result, found) = self.service.with_mutable_user_dict(&self.path, |dict| {
+        self.service.with_mutable_user_dict(&self.path, |dict| {
             let mut update = DictionaryValueUpdate::new(report, dict, Vec::new());
             visit(&mut update)
-        });
-        if found {
-            let changed = std::mem::take(&mut *scratch.borrow_mut());
-            self.updated_paths.borrow_mut().extend(changed);
-        }
-        result
+        })
     }
 }
 
@@ -129,12 +119,9 @@ mod tests {
             &self,
             _path: &str,
             visit: impl FnOnce(&mut Dict) -> R,
-        ) -> (R, bool) {
+        ) -> Option<R> {
             let mut stored = self.dict.borrow_mut();
-            match stored.as_mut() {
-                Some(dict) => (visit(dict), true),
-                None => (visit(&mut Dict::new()), false),
-            }
+            stored.as_mut().map(visit)
         }
 
         fn report_user_pref_changed(&self, path: &str, updated_paths: &BTreeSet<Vec<String>>) {
@@ -186,22 +173,24 @@ mod tests {
         {
             let mut update = ScopedDictionaryPrefUpdate::new(&store, "pref");
             let read = update.get(|d| d.get_integer("missing"));
-            assert_eq!(read, None);
+            assert_eq!(read, Some(None));
         }
         assert!(store.reports.borrow().is_empty());
     }
 
     #[test]
-    fn a_missing_user_value_gets_an_empty_dictionary_and_no_report() {
+    fn a_missing_user_value_gives_none_and_no_report() {
         let store = FakeStore::new(None);
+        let mut called = false;
         {
             let mut update = ScopedDictionaryPrefUpdate::new(&store, "pref");
             let read = update.get(|d| {
+                called = true;
                 d.set_boolean("b", true);
-                d.get_boolean("b")
             });
-            assert_eq!(read, Some(true));
+            assert_eq!(read, None);
         }
+        assert!(!called);
         assert!(store.reports.borrow().is_empty());
         assert!(store.dict.borrow().is_none());
     }

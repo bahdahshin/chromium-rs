@@ -6,8 +6,9 @@
 //! `base::FeatureList` features of the tracing service, and the shared memory
 //! sizes.
 //!
-//! The defaults are those of Linux. The C++ enables `kEnablePerfettoSystemTracing`
-//! by default on ChromeOS and Fuchsia; that default is not used here.
+//! The C++ chooses the default of `kEnablePerfettoSystemTracing` at build time:
+//! it is enabled on ChromeOS and Fuchsia, and disabled elsewhere. Here the
+//! caller says which build it is, with [`enable_perfetto_system_tracing`].
 
 use chromium_base::feature::{Feature, FeatureList, FeatureParam};
 
@@ -35,11 +36,15 @@ pub const TRACING_SERVICE_IN_PROCESS: Feature = Feature {
     enabled_by_default: false,
 };
 
-/// `kEnablePerfettoSystemTracing`. Disabled by default on Linux.
-pub const ENABLE_PERFETTO_SYSTEM_TRACING: Feature = Feature {
-    name: "EnablePerfettoSystemTracing",
-    enabled_by_default: false,
-};
+/// `kEnablePerfettoSystemTracing`, as a build of `chromeos_or_fuchsia` defines
+/// it. The C++ enables it by default on ChromeOS and Fuchsia (the build
+/// condition of `IS_CHROMEOS || IS_FUCHSIA`), and disables it elsewhere.
+pub const fn enable_perfetto_system_tracing(chromeos_or_fuchsia: bool) -> Feature {
+    Feature {
+        name: "EnablePerfettoSystemTracing",
+        enabled_by_default: chromeos_or_fuchsia,
+    }
+}
 
 /// `kEnablePerfettoSystemBackgroundTracing`. Disabled by default.
 pub const ENABLE_PERFETTO_SYSTEM_BACKGROUND_TRACING: Feature = Feature {
@@ -84,14 +89,23 @@ fn is_enabled(features: Option<&FeatureList>, feature: &Feature) -> bool {
 
 /// `tracing::ShouldSetupSystemTracing()`. `features` is the feature list if it
 /// has been set up (`base::FeatureList::GetInstance()`), or `None` before that.
-/// The Android debug build check is not ported.
-pub fn should_setup_system_tracing(features: Option<&FeatureList>) -> bool {
-    is_enabled(features, &ENABLE_PERFETTO_SYSTEM_TRACING)
+/// `system_tracing` is `kEnablePerfettoSystemTracing` for the build, see
+/// [`enable_perfetto_system_tracing`]. The Android debug build check is not
+/// ported.
+pub fn should_setup_system_tracing(
+    features: Option<&FeatureList>,
+    system_tracing: &Feature,
+) -> bool {
+    is_enabled(features, system_tracing)
 }
 
-/// `tracing::SystemBackgroundTracingEnabled()`.
-pub fn system_background_tracing_enabled(features: Option<&FeatureList>) -> bool {
-    should_setup_system_tracing(features)
+/// `tracing::SystemBackgroundTracingEnabled()`. `system_tracing` is as in
+/// [`should_setup_system_tracing`].
+pub fn system_background_tracing_enabled(
+    features: Option<&FeatureList>,
+    system_tracing: &Feature,
+) -> bool {
+    should_setup_system_tracing(features, system_tracing)
         && is_enabled(features, &ENABLE_PERFETTO_SYSTEM_BACKGROUND_TRACING)
 }
 
@@ -137,20 +151,49 @@ mod tests {
 
     #[test]
     fn system_tracing_uses_the_default_without_a_feature_list() {
-        assert!(!should_setup_system_tracing(None));
-        assert!(!system_background_tracing_enabled(None));
+        // Linux: disabled by default.
+        let linux = enable_perfetto_system_tracing(false);
+        assert!(!should_setup_system_tracing(None, &linux));
+        assert!(!system_background_tracing_enabled(None, &linux));
+        // ChromeOS and Fuchsia: enabled by default, and background tracing is
+        // still disabled by default.
+        let chromeos = enable_perfetto_system_tracing(true);
+        assert!(should_setup_system_tracing(None, &chromeos));
+        assert!(!system_background_tracing_enabled(None, &chromeos));
     }
 
     #[test]
     fn system_tracing_follows_the_feature_list_when_it_exists() {
+        let system_tracing = enable_perfetto_system_tracing(false);
         let mut features = FeatureList::default();
-        features.set_enabled(&ENABLE_PERFETTO_SYSTEM_TRACING, true);
-        assert!(should_setup_system_tracing(Some(&features)));
+        features.set_enabled(&system_tracing, true);
+        assert!(should_setup_system_tracing(
+            Some(&features),
+            &system_tracing
+        ));
         // Background tracing also needs the system tracing feature.
-        assert!(!system_background_tracing_enabled(Some(&features)));
+        assert!(!system_background_tracing_enabled(
+            Some(&features),
+            &system_tracing
+        ));
         features.set_enabled(&ENABLE_PERFETTO_SYSTEM_BACKGROUND_TRACING, true);
-        assert!(system_background_tracing_enabled(Some(&features)));
-        features.set_enabled(&ENABLE_PERFETTO_SYSTEM_TRACING, false);
-        assert!(!system_background_tracing_enabled(Some(&features)));
+        assert!(system_background_tracing_enabled(
+            Some(&features),
+            &system_tracing
+        ));
+        features.set_enabled(&system_tracing, false);
+        assert!(!system_background_tracing_enabled(
+            Some(&features),
+            &system_tracing
+        ));
+    }
+
+    #[test]
+    fn system_tracing_override_wins_over_the_build_default() {
+        // A ChromeOS build that has the feature switched off in the list.
+        let chromeos = enable_perfetto_system_tracing(true);
+        let mut features = FeatureList::default();
+        features.set_enabled(&chromeos, false);
+        assert!(!should_setup_system_tracing(Some(&features), &chromeos));
     }
 }

@@ -5,22 +5,25 @@
 //! Port of `net/dns/mdns_client.{h,cc}`: the interfaces of the mDNS client and
 //! the socket setup that it needs.
 //!
-//! `MDnsClientImpl` (`mdns_client_impl.cc`) is not ported, so
-//! [`MDnsClient::create_default`] and [`MDnsSocketFactory::create_default`] are
-//! not ported either. The default UDP socket type is not in any crate, so the
-//! caller supplies the sockets through [`DatagramServerSocket`] and a constructor
-//! closure.
+//! The default factory and client ([`create_default_socket_factory`] and
+//! [`create_default_client`]) take the platform parts that C++ reads itself: the
+//! network interfaces and the UDP socket. Neither is in any crate, so the caller
+//! supplies them.
 
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use chromium_base::task::TaskQueue;
 use chromium_base::time::TimeDelta;
 use net_base_s1::ip_address::IPAddress;
 use net_base_s2::address_family::{get_address_family, AddressFamily};
 use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s2::net_error_list::{ERR_ADDRESS_INVALID, OK};
+use net_base_s4::io_buffer::IOBuffer;
 use net_base_s5::network_interfaces::{HostAddressSelectionPolicy, NetworkInterfaceSource};
 use net_dns_14::record_parsed::RecordParsed;
+
+use crate::mdns_client_impl::{MDnsClientImpl, MDnsSocketFactoryImpl};
 
 pub use net_cert_s2::util::{get_mdns_group_end_point, get_mdns_receive_end_point};
 
@@ -134,15 +137,42 @@ pub trait DatagramServerSocket {
     /// `JoinGroup`: joins the multicast group `group_address`. Returns a net
     /// error code, `OK` on success.
     fn join_group(&mut self, group_address: &IPAddress) -> i32;
+
+    /// `GetLocalAddress`: the address that the socket is bound to.
+    fn get_local_address(&self) -> Result<IPEndPoint, i32>;
+
+    /// `RecvFrom`: reads one datagram into `buffer`, at most `size` bytes. If
+    /// the read completes now, returns the number of bytes and the sender. If
+    /// it is pending, returns `Err(ERR_IO_PENDING)`, and `callback` runs later
+    /// with the result and the sender.
+    fn recv_from(
+        &mut self,
+        buffer: Rc<dyn IOBuffer>,
+        size: usize,
+        callback: Box<dyn FnOnce(i32, IPEndPoint)>,
+    ) -> Result<(usize, IPEndPoint), i32>;
+
+    /// `SendTo`: sends `data` to `address`. Returns the number of bytes sent,
+    /// or a net error code. If the send is pending, returns `ERR_IO_PENDING`,
+    /// and `callback` runs later with the result.
+    fn send_to(&mut self, data: &[u8], address: &IPEndPoint, callback: Box<dyn FnOnce(i32)>)
+        -> i32;
 }
 
 /// Creates the bound datagram sockets that [`MDnsClient`] uses.
 pub trait MDnsSocketFactory {
     /// Appends the sockets to `sockets`.
     fn create_sockets(&mut self, sockets: &mut Vec<Box<dyn DatagramServerSocket>>);
+}
 
-    // `MDnsSocketFactory::CreateDefault` is not ported. It returns
-    // `MDnsSocketFactoryImpl`, which is in `mdns_client_impl.h`.
+/// `MDnsSocketFactory::CreateDefault`: a factory that binds the sockets of
+/// `interfaces` with the sockets from `make_socket`. C++ uses the platform
+/// UDP socket, which is not in any crate, so the caller gives it.
+pub fn create_default_socket_factory(
+    interfaces: Box<dyn NetworkInterfaceSource>,
+    make_socket: Box<dyn Fn(AddressFamily) -> Box<dyn DatagramServerSocket>>,
+) -> Box<dyn MDnsSocketFactory> {
+    Box::new(MDnsSocketFactoryImpl::new(interfaces, make_socket))
 }
 
 /// Listens for Multicast DNS on the local network. Records are read through an
@@ -177,9 +207,12 @@ pub trait MDnsClient {
     fn stop_listening(&mut self);
 
     fn is_listening(&self) -> bool;
+}
 
-    // `MDnsClient::CreateDefault` is not ported. It returns `MDnsClientImpl`,
-    // which is in `mdns_client_impl.h`.
+/// `MDnsClient::CreateDefault`: an [`MDnsClientImpl`] that uses the clock and
+/// the cleanup timer of `tasks`.
+pub fn create_default_client(tasks: TaskQueue) -> Box<dyn MDnsClient> {
+    Box::new(MDnsClientImpl::new(tasks))
 }
 
 /// `(interface index, address family)` pairs.
@@ -223,8 +256,10 @@ fn bind(
 ) -> i32 {
     socket.allow_address_sharing_for_multicast();
     socket.set_multicast_interface(interface_index);
-    // An address family that is neither IPv4 nor IPv6 has no mDNS endpoint. The
-    // C++ endpoint is then invalid, and `Listen` fails with the same error.
+    // An address family that is neither IPv4 nor IPv6 has no mDNS endpoint. This
+    // port returns ERR_ADDRESS_INVALID for it. The C++ result for an invalid
+    // endpoint was not traced through `UDPSocket::Listen`. The factory only
+    // passes IPv4 and IPv6, so this does not happen in practice.
     let Some(receive_endpoint) = get_mdns_receive_end_point(address_family) else {
         return ERR_ADDRESS_INVALID;
     };

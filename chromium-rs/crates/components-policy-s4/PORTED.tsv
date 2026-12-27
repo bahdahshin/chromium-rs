@@ -1,5 +1,5 @@
 # C++ file	lines	function	in Rust
-components/policy/core/common/cloud/device_management_service.h	284	(file)	missing the DeviceManagementService and Job classes, except the constants, enums and JobConfiguration interface; see the rows below
+components/policy/core/common/cloud/device_management_service.h	284	(file)	missing JobConfigurationBase::GetURL has no Rust method (see the row below); the DeviceManagementService, Job and JobImpl classes are in service.rs, and each function has its own row
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetDMServerUrl	Configuration::get_dm_server_url
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetAgentParameter	Configuration::get_agent_parameter
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetPlatformParameter	Configuration::get_platform_parameter
@@ -8,7 +8,7 @@ components/policy/core/common/cloud/device_management_service.h	284	DeviceManage
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetType	JobConfiguration::get_type
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetAuth	JobConfiguration::get_auth
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetQueryParams	JobConfiguration::get_query_params
-components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetUrlLoaderFactory	missing needs SharedURLLoaderFactory, which the configuration does not hold in this crate
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetUrlLoaderFactory	JobConfiguration::get_url_loader_factory
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetPayload	JobConfiguration::get_payload
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetContentType	JobConfiguration::get_content_type
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::IsExpectedResponseMimeType	JobConfiguration::is_expected_response_mime_type
@@ -19,22 +19,22 @@ components/policy/core/common/cloud/device_management_service.h	284	DeviceManage
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetUmaName	JobConfiguration::get_uma_name
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::ShouldRetry	JobConfiguration::should_retry
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::OnBeforeRetry	JobConfiguration::on_before_retry
-components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::OnURLLoadComplete	missing takes the Job and the response of the URL loader, which this crate does not have
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::OnURLLoadComplete	JobConfiguration::on_url_load_complete (the C++ Job argument is not passed; see device_management_service.rs)
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetTimeoutDuration	JobConfiguration::get_timeout_duration
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::configuration	DeviceManagementService::configuration
 components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::network_name_cache	DeviceManagementService::network_name_cache
 components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::set_use_cookies	JobConfigurationBase::set_use_cookies
-components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::GetURL	missing pure virtual with no body in the base; the concrete request passes its URL to JobConfigurationBase::get_resource_request
+components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::GetURL	missing pure virtual with no body in the base; the Rust trait has no get_url, and the concrete request passes its URL to JobConfigurationBase::get_resource_request
 components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::type	JobConfigurationBase::job_type
-components/policy/core/common/cloud/device_management_service.cc	1311	(file)	missing the service, JobImpl, scope queues and the UMA records are not ported
+components/policy/core/common/cloud/device_management_service.cc	1311	(file)	partly ported: the service, JobImpl, scope queues and UMA records are in service.rs; the queue, retry, request-building and failed-request tests are ported, 11 C++ tests are not (see lib.rs)
 components/policy/core/common/cloud/device_management_service.cc	1311	GetConfigRetrySuccessBucket	get_config_retry_success_bucket
 components/policy/core/common/cloud/device_management_service.cc	1311	IsProxyError	is_proxy_error
 components/policy/core/common/cloud/device_management_service.cc	1311	IsConnectionError	is_connection_error
 components/policy/core/common/cloud/device_management_service.cc	1311	FailedWithProxy	failed_with_proxy
 components/policy/core/common/cloud/device_management_service.cc	1311	ResponseCodeToString	response_code_to_string
 components/policy/core/common/cloud/device_management_service.cc	1311	GetQueueSlotTimeout	get_queue_slot_timeout
-components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWaitTime	missing UMA Enterprise.DMServerRequestQueueWaitTime is not recorded in this crate
-components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWatchdogEvicted	missing UMA Enterprise.DMServerRequestQueueWatchdogEvicted is not recorded in this crate
+components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWaitTime	grant_scope_lease_and_start (service.rs)
+components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWatchdogEvicted	release_scope_lease and on_scope_watchdog_timeout (service.rs)
 components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobConfiguration::GetJobTypeAsString	get_job_type_as_string
 components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobConfiguration::GetQueueingInfo	JobConfiguration::get_queueing_info
 components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::JobConfigurationBase	JobConfigurationBase::new

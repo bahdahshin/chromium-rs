@@ -6,9 +6,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 118 of the 121 C++ tests of the
-//! data type worker are not ported, and the worker was not compared with the
-//! C++.
+//! This crate has not been accepted, because 74 of the 121 C++ tests of the
+//! data type worker, most of them about encryption and passwords, are not
+//! ported.
 //!
 //! ## Files covered
 //!
@@ -18,9 +18,9 @@
 //!
 //! ## Not ported
 //!
-//! - `DataTypeRegistry::~DataTypeRegistry` and the registration of the registry
-//!   as an observer of the sync encryption handler. The owner registers the
-//!   [`data_type_registry::DataTypeRegistryObserver`] and removes it.
+//! - `DataTypeRegistry` observes the sync encryption handler through a handle
+//!   that the owner gives, with [`data_type_registry::DataTypeRegistry::observe_encryption_handler`].
+//!   Its `Drop` removes it again, as the C++ destructor does.
 //! - `DataTypeRegistry::keystore_keys_handler` is ported with a handle that the
 //!   owner sets, see [`data_type_registry::DataTypeRegistry::set_keystore_keys_handler`].
 //! - `DLOG` and `DVLOG` messages. They have no effect on the behaviour.
@@ -32,18 +32,52 @@
 //!
 //! ## Tests not ported
 //!
-//! Ported: the two cases of `data_type_registry_unittest.cc`, and the three
-//! `GetLocalChangesRequestTest` cases of `data_type_worker_unittest.cc`.
+//! Ported: the two cases of `data_type_registry_unittest.cc`, with the same
+//! inputs and expected values. The registry also has two tests of its observer
+//! removal, which the C++ does not have.
 //!
-//! Not ported yet, in `data_type_worker_unittest.cc`: the other 118 test cases.
-//! They use the fixtures `DataTypeWorkerTest` (56 cases),
-//! `DataTypeWorkerPasswordsTest` (22), `DataTypeWorkerAckTrackingTest` (7),
-//! `DataTypeWorkerBookmarksTest` (4), `DataTypeWorkerHistoryTest` (2),
-//! `DataTypeWorkerIncomingPasswordSharingInvitationTest` (2),
-//! `DataTypeWorkerSendTabToSelfTest` (5), `DataTypeWorkerSharedTabGroupDataTest` (3)
-//! and the `DataTypeWorkerPopulateUpdateResponseDataTest` cases (17). Those
-//! fixtures need the processor mock, the single-type mock server and the fake
-//! cryptographer of `components/sync/test`, which are not ported yet.
+//! `data_type_worker_unittest.cc` has 121 cases. 47 are ported, with the same
+//! inputs and expected values: the three `GetLocalChangesRequestTest` cases,
+//! 30 of the `DataTypeWorkerTest` fixture, and 14 of the
+//! `DataTypeWorkerPopulateUpdateResponseDataTest` cases. The fixture is
+//! in the test module of `data_type_worker`. That module also has two tests
+//! that the C++ does not have, for nudges that the processor posts during
+//! `connect_sync` and during a failed commit.
+//!
+//! Not ported yet, 74 cases. They are not ported because the work is not done,
+//! not because of a reason that holds for the whole crate:
+//!
+//! - `DataTypeWorkerTest`, 26 cases: 16 need the fake cryptographer that
+//!   encrypts (`FakeCryptographer`, `components/sync/test`), with the keys of
+//!   the `encryption_keys_count_` fixture state. `ShouldLimitContributionByMaxBytesWithEncryptionOverhead`
+//!   and `ShouldEncryptOutgoingPasswordSharingInvitation` also encrypt. The
+//!   `ReceiveUpdates_DuplicateOriginatorClientIdForDistinctOriginatorCacheGuids`
+//!   case has not been ported. The 7 invalidation cases (`LoadPersistedInvalidations`,
+//!   `StoreInvalidationsCallCount`, `HintCoalescing`, `DataTypeStateAfterApplyUpdates`
+//!   and the three `DropHints` cases) need `MockInvalidation` and the
+//!   `StoreInvalidations` call counter of the mock processor.
+//! - `DataTypeWorkerPasswordsTest`, 22 cases, and `DataTypeWorkerBookmarksTest`,
+//!   4 cases: they need the password and bookmark encryption and the fake
+//!   cryptographer.
+//! - `DataTypeWorkerAckTrackingTest`, 7 cases, and `DataTypeWorkerHistoryTest`,
+//!   2 cases: they need the acknowledgement tracking and the history of
+//!   invalidations, which are not in the fixture yet.
+//! - `DataTypeWorkerSendTabToSelfTest`, 5 cases, `DataTypeWorkerIncomingPasswordSharingInvitationTest`,
+//!   2 cases, and `DataTypeWorkerSharedTabGroupDataTest`, 3 cases: they need
+//!   the encryption of the page context and invitations, and the collaboration
+//!   garbage collection of the mock server.
+//! - `DataTypeWorkerPopulateUpdateResponseDataTest`, 3 cases: they decrypt with
+//!   the fake cryptographer.
+//!
+//! The mock processor of the C++ has a deferred mode (`SetSynchronousExecution`,
+//! `RunQueuedTasks`), and call counters (`GetLocalChangesCallCount`,
+//! `GetStoreInvalidationsCallCount`). Neither is ported yet. No ported test uses
+//! them. The mock server has no collaboration support (`AddCollaboration`), and
+//! no GC directive other than the version watermark.
+//!
+//! The fixtures use `NoKeysCryptographer`, the SHA-1 of `crypto_s1::reference`
+//! and `FixedClock`. The C++ uses the fake cryptographer and the mock time of a
+//! task environment.
 //!
 //! ## Differences from the C++
 //!
@@ -75,6 +109,9 @@
 //!   workers. They are read-only through [`data_type_registry::DataTypeRegistry`].
 //! - `SyncCycleContext` borrows its components with lifetimes, and keeps the
 //!   listeners in a `Vec` of mutable references.
+//! - The test mock processor gives new server IDs from a counter (`uuid-N`),
+//!   where the C++ mock uses random UUIDs. The tests only compare IDs with
+//!   each other, so the difference does not change their results.
 
 pub mod cycle;
 pub mod data_type_registry;

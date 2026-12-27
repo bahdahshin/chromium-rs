@@ -68,7 +68,7 @@ components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::has_more
 components/sync/engine/data_type_registry.h	72	(file)	DataTypeRegistry, UpdateHandlerMap, CommitContributorMap
 components/sync/engine/data_type_registry.cc	152	(file)	DataTypeRegistryObserver
 components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::DataTypeRegistry	DataTypeRegistry::new
-components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::~DataTypeRegistry	missing the C++ destructor removes this registry as an observer of the sync encryption handler. The registry does not own or register with the handler: the owner registers DataTypeRegistryObserver and removes it.
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::~DataTypeRegistry	builtin Drop for DataTypeRegistry, which calls stop_observing_encryption_handler
 components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::ConnectDataType	DataTypeConnector::connect_data_type
 components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::DisconnectDataType	DataTypeConnector::disconnect_data_type
 components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetConnectedTypes	DataTypeRegistry::get_connected_types

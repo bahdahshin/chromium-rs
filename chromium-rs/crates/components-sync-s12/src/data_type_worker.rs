@@ -125,7 +125,7 @@ pub enum PendingInvalidationStatus {
     Acknowledged = 0,
     Lost = 1,
     InvalidationsOverflow = 2,
-    // 3 (kSameVersion) is not used.
+    // The C++ enum has no entry with the value 3.
     SameKnownVersion = 4,
     SameUnknownVersion = 5,
     DataTypeNotConnected = 6,
@@ -411,8 +411,7 @@ fn decrypt_message<M: Message>(
     }
 }
 
-/// `CommitQueueProxy`-independent helper: records `status` for `UpdateDropReason`
-/// style logging of the pending invalidations.
+/// `LogNudgedUpdateLatency`.
 fn log_nudged_update_latency(histograms: &Histograms, data_type: DataType, latency: TimeDelta) {
     histograms.record(
         &format!(
@@ -1934,6 +1933,8 @@ impl DataTypeWorker {
         if let Some(processor) = self.data_type_processor.as_mut() {
             processor.on_commit_failed(commit_error);
         }
+        // The processor may have nudged while it was called above.
+        self.process_posted_nudges();
     }
 
     /// `EstimateMemoryUsage`: the estimate of the dynamically allocated memory,

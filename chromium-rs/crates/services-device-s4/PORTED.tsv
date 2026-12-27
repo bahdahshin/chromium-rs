@@ -23,27 +23,27 @@ services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusio
 services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::IsSuspended	PlatformSensorFusion::is_suspended
 services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetSourceReading	PlatformSensorFusion::get_source_reading
 services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::IsSignificantlyDifferent	PlatformSensorFusion::is_significantly_different
-services/device/serial/serial_port_impl.h	66	(file)	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	(file)	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Open	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SerialPortImpl	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::~SerialPortImpl	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OpenPort	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortOpened	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartWriting	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartReading	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Flush	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Drain	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetControlSignals	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SetControlSignals	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ConfigurePort	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetPortInfo	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Close	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToPort	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OnWriteToPortCompleted	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ReadFromPortAndWriteOut	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToOutStream	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
-services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortClosed	missing still to port (mojo watchers and SerialIoHandler calls as traits, with its tests); not an exclusion
+services/device/serial/serial_port_impl.h	66	(file)	serial_port_impl (SerialPortImpl, OpenCallback, the traits DataPipeReader, DataPipeWriter, SimpleWatcher, PortRuntime, and the adapters ConsumerPipe, ProducerPipe)
+services/device/serial/serial_port_impl.cc	260	(file)	serial_port_impl (the whole file; see the functions below)
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Open	SerialPortImpl::open
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SerialPortImpl	SerialPortImpl::create
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::~SerialPortImpl	builtin Drop for SerialPortImpl (closes the handler)
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OpenPort	SerialPortImpl::open_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortOpened	SerialPortImpl::port_opened
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartWriting	SerialPortImpl::start_writing
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartReading	SerialPortImpl::start_reading
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Flush	SerialPortImpl::flush
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Drain	SerialPortImpl::drain
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetControlSignals	SerialPortImpl::get_control_signals
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SetControlSignals	SerialPortImpl::set_control_signals
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ConfigurePort	SerialPortImpl::configure_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetPortInfo	SerialPortImpl::get_port_info
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Close	SerialPortImpl::close
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToPort	SerialPortImpl::write_to_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OnWriteToPortCompleted	SerialPortImpl::on_write_to_port_completed
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ReadFromPortAndWriteOut	SerialPortImpl::read_from_port_and_write_out
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToOutStream	SerialPortImpl::write_to_out_stream
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortClosed	SerialPortImpl::port_closed
 services/network/public/cpp/shared_http_cache_util.h	11	(file)	shared_http_cache_util (declarations)
 services/network/public/cpp/shared_http_cache_util.cc	41	(file)	shared_http_cache_util
 services/network/public/cpp/shared_http_cache_util.cc	41	IsRequestEligibleForSharedHttpCacheWrite	is_request_eligible_for_shared_http_cache_write

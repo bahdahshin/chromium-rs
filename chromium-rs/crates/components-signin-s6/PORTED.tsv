@@ -86,7 +86,7 @@ components/signin/public/identity_manager/identity_manager.cc	672	IdentityManage
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountTrackerService	IdentityManager::services
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountFetcherService	IdentityManager::services
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetGaiaCookieManagerService	IdentityManager::services
-components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountManagerFacade	missing returns the ChromeOS account manager facade, which is in chromeos/ash and not in this slice
+components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountManagerFacade	missing returns the ChromeOS account manager facade, a class of components/account_manager_core/account_manager_facade.h, which no crate has (INDEX.tsv); see lib.rs
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::GetAccountInfoForAccountWithRefreshToken	IdentityManager::get_account_info_for_account_with_refresh_token
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnPrimaryAccountChanged	IdentityManager::on_primary_account_changed
 components/signin/public/identity_manager/identity_manager.cc	672	IdentityManager::OnEndBatchOfPrimaryAccountChanges	other-system Apple

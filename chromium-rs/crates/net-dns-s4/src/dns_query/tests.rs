@@ -22,8 +22,11 @@ fn features_with_structured_errors() -> FeatureList {
     features
 }
 
+/// The feature is off, as `DnsQueryStructuredErrorsDisabledTest` sets it.
 fn features_without_structured_errors() -> FeatureList {
-    FeatureList::default()
+    let mut features = FeatureList::default();
+    features.set_enabled(&USE_STRUCTURED_DNS_ERRORS, false);
+    features
 }
 
 /// Copies `data` into a new buffer, parses it as a query, and returns the query
@@ -142,6 +145,34 @@ fn edns0() {
     assert_eq!(Some(TYPE_A), q1.qtype());
     assert_eq!(query_data, buffer_bytes(&q1));
     assert_eq!(Some(&query_data[12..33]), q1.question());
+}
+
+/// RDATA longer than 65535 bytes: the RDLENGTH field holds the low 16 bits of
+/// the length, as the C++ `WriteU16BigEndian` writes it.
+#[test]
+fn opt_rdata_length_is_cut_to_16_bits() {
+    // Two options of 40000 bytes of data make RDATA of 80008 bytes.
+    let mut opt_rdata = OptRecordRdata::default();
+    let data = vec![0u8; 40_000];
+    for _ in 0..2 {
+        let unknown = UnknownOpt::create_for_testing(255, &data).expect("code 255 is unknown");
+        opt_rdata.add_opt(Opt::Unknown(unknown));
+    }
+    assert_eq!(80_008, opt_rdata.buf().len());
+
+    let query = DnsQuery::new(
+        0,
+        QNAME,
+        TYPE_A,
+        Some(&opt_rdata),
+        PaddingStrategy::None,
+        &features_without_structured_errors(),
+    );
+    // The header and the question take 33 bytes. The OPT record starts with
+    // its root name, TYPE, CLASS and TTL, 9 bytes, so RDLENGTH is at 42.
+    let bytes = buffer_bytes(&query);
+    assert_eq!(&[0x38, 0x88], &bytes[42..44]);
+    assert_eq!(33 + 9 + 2 + 80_008, bytes.len());
 }
 
 #[test]

@@ -165,16 +165,17 @@ pub trait ProfileOAuth2TokenServiceDelegate {
     fn all_bound_tokens_share_same_binding_key(&self) -> bool;
     /// `GetURLLoaderFactory`.
     fn get_url_loader_factory(&self) -> Self::UrlLoaderFactory;
-    /// `CreateAccessTokenFetcher` of the delegate, used by the token manager.
-    /// Its result is taken as the associated type `AccessTokenFetcher`.
-    type AccessTokenFetcher;
+    /// The access token fetcher that the delegate creates, for the consumer `C`
+    /// that gets its result (`OAuth2AccessTokenConsumer*` in the C++ code).
+    type AccessTokenFetcher<C>;
     /// `CreateAccessTokenFetcher`, with the URL loader factory and the consumer.
-    fn create_access_token_fetcher(
+    fn create_access_token_fetcher<C>(
         &self,
         account_id: &CoreAccountId,
         url_loader_factory: Self::UrlLoaderFactory,
+        consumer: C,
         token_binding_challenge: &str,
-    ) -> Self::AccessTokenFetcher;
+    ) -> Self::AccessTokenFetcher<C>;
 }
 
 /// `OAuth2AccessTokenManager`, as the service uses it.
@@ -329,15 +330,17 @@ where
     }
 
     /// `OAuth2AccessTokenManager::Delegate::CreateAccessTokenFetcher`.
-    pub fn create_access_token_fetcher(
+    pub fn create_access_token_fetcher<C>(
         &self,
         account_id: &CoreAccountId,
         url_loader_factory: D::UrlLoaderFactory,
+        consumer: C,
         token_binding_challenge: &str,
-    ) -> D::AccessTokenFetcher {
+    ) -> D::AccessTokenFetcher<C> {
         self.delegate.create_access_token_fetcher(
             account_id,
             url_loader_factory,
+            consumer,
             token_binding_challenge,
         )
     }

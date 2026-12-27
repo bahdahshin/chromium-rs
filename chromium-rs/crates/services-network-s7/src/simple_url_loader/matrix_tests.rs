@@ -91,7 +91,7 @@ pub(super) struct Fixture {
     pub(super) queue: TaskQueue,
     pub(super) factory: Rc<ScriptedFactory>,
     pub(super) dir: std::path::PathBuf,
-    env: Rc<TestEnvironment>,
+    env: Rc<dyn SimpleUrlLoaderEnvironment>,
 }
 
 static NEXT_DIR: AtomicUsize = AtomicUsize::new(0);
@@ -99,10 +99,33 @@ static NEXT_DIR: AtomicUsize = AtomicUsize::new(0);
 impl Fixture {
     /// Sets up the loader for `case`, with `script` as the server.
     pub(super) fn new(case: Case, script: impl Fn(&URLRequest) -> Reply + 'static) -> Self {
+        Self::with_factory(case, ScriptedFactory::new(script))
+    }
+
+    /// Like [`Fixture::new`], for a script that also gets the upload body.
+    pub(super) fn new_with_upload(
+        case: Case,
+        script: impl Fn(&URLRequest, &[u8]) -> Reply + 'static,
+    ) -> Self {
+        Self::with_factory(case, ScriptedFactory::new_with_upload(script))
+    }
+
+    fn with_factory(case: Case, factory: Rc<ScriptedFactory>) -> Self {
         let queue = TaskQueue::default();
-        let env = Rc::new(TestEnvironment {
+        let env: Rc<dyn SimpleUrlLoaderEnvironment> = Rc::new(TestEnvironment {
             queue: queue.clone(),
         });
+        Self::with_env(case, factory, queue, env)
+    }
+
+    /// Sets up the loader for `case`, with `env` as the environment of the
+    /// loader and `queue` as its queue.
+    pub(super) fn with_env(
+        case: Case,
+        factory: Rc<ScriptedFactory>,
+        queue: TaskQueue,
+        env: Rc<dyn SimpleUrlLoaderEnvironment>,
+    ) -> Self {
         SimpleURLLoader::set_environment(env.clone());
         SimpleURLLoader::set_read_and_discard_body_enabled(
             case.read_and_discard != ReadAndDiscard::Disabled,
@@ -113,7 +136,7 @@ impl Fixture {
         std::fs::create_dir_all(&dir).expect("test directory");
         Self {
             queue,
-            factory: ScriptedFactory::new(script),
+            factory,
             dir,
             env,
         }
@@ -141,8 +164,19 @@ impl Fixture {
         case: Case,
         request: ResourceRequest,
     ) -> (Rc<RefCell<Helper>>, Option<Rc<dyn URLLoaderFactory>>) {
-        let original_url = request.url.clone();
         let factory: Rc<dyn URLLoaderFactory> = self.factory.clone();
+        self.helper_with_factory(factory, case, request)
+    }
+
+    /// `CreateHelper` for a request that is served by `factory`: the scripted
+    /// server, or a mock. For an adopting case the factory creates the loader.
+    pub(super) fn helper_with_factory(
+        &self,
+        factory: Rc<dyn URLLoaderFactory>,
+        case: Case,
+        request: ResourceRequest,
+    ) -> (Rc<RefCell<Helper>>, Option<Rc<dyn URLLoaderFactory>>) {
+        let original_url = request.url.clone();
         let loader = if case.adopt {
             let mojom = self
                 .env
@@ -259,6 +293,15 @@ impl Drop for Fixture {
     }
 }
 
+/// A request with `method` for `url`, as `CreateHelperForURL` makes it.
+pub(super) fn request_with_method(url: &str, method: &[u8]) -> ResourceRequest {
+    ResourceRequest {
+        url: url_parse_s1::gurl(url),
+        method: method.to_vec(),
+        ..ResourceRequest::default()
+    }
+}
+
 /// The 200 response of the C++ `/echoheader?foo`: the value of the request
 /// header, or `None` when the request does not have it.
 fn echo_header_reply(request: &URLRequest, header: &str) -> Reply {
@@ -273,7 +316,7 @@ fn echo_header_reply(request: &URLRequest, header: &str) -> Reply {
 }
 
 /// The path of a `https://example.com` URL of these tests.
-fn path_of(url: &str) -> &str {
+pub(super) fn path_of(url: &str) -> &str {
     url.strip_prefix("https://example.com").unwrap_or(url)
 }
 
@@ -281,10 +324,15 @@ fn path_of(url: &str) -> &str {
 /// `/echo`, `/echoheader?<name>`, and `/server-redirect?<url>` and
 /// `/server-redirect-307?<url>`. A redirect to a URL that is not http or https
 /// fails with `ERR_UNKNOWN_URL_SCHEME`, as the URLRequest does.
-fn server_script(request: &URLRequest) -> Reply {
+pub(super) fn server_script(request: &URLRequest) -> Reply {
     let path = path_of(&request.url.url);
     if let Some(target) = path.strip_prefix("/server-redirect-307?") {
-        return redirect_reply(307, "Temporary Redirect", target);
+        // A 307 keeps the method and the body of the request.
+        let mut reply = redirect_reply(307, "Temporary Redirect", target);
+        if let Some(info) = reply.redirect.as_mut() {
+            info.new_method = request.method.clone();
+        }
+        return reply;
     }
     if let Some(target) = path.strip_prefix("/server-redirect?") {
         return redirect_reply(301, "Moved Permanently", target);
@@ -425,12 +473,12 @@ fn empty_response_body() {
 }
 
 /// A body of `n` bytes, each `a`, as the `/response-size?<n>` handler of C++.
-fn a_body(n: usize) -> Vec<u8> {
+pub(super) fn a_body(n: usize) -> Vec<u8> {
     vec![b'a'; n]
 }
 
 /// The reply of `/response-size?<n>`.
-fn response_size_reply(n: usize) -> Reply {
+pub(super) fn response_size_reply(n: usize) -> Reply {
     Reply::ok(200, &a_body(n))
 }
 

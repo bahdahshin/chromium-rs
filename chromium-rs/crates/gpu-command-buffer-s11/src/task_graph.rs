@@ -294,9 +294,48 @@ impl ConcurrencyTracker {
     }
 }
 
+/// The methods that a subclass of `TaskGraph::Sequence` overrides in C++
+/// (`AddTask`, `BeginTask`, `FinishTask`, `ContinueTask` and
+/// `OnFrontTaskUnblocked`), as optional hooks of a [`Sequence`].
+///
+/// A sequence without hooks does exactly what it did before hooks existed. The
+/// hook methods have empty default bodies, so an implementation only writes
+/// the ones it needs.
+///
+/// The first four hooks get the sequence ID only, since the sequence itself is
+/// borrowed by the call. `on_front_task_unblocked` also gets the graph, locked,
+/// because the C++ override calls the scheduler, which reads other sequences.
+/// The graph calls it after the sequence has been released, with the same lock.
+pub trait SequenceHooks: Send + Sync {
+    /// `AddTask` override. Called after the task is queued, with its order
+    /// number.
+    fn add_task(&self, _sequence_id: SequenceId, _order_num: u64) {}
+
+    /// `BeginTask` override. Called before the base work of `begin_task`.
+    fn begin_task(&self, _sequence_id: SequenceId) {}
+
+    /// `FinishTask` override. Called before the base work of `finish_task`.
+    fn finish_task(&self, _sequence_id: SequenceId) {}
+
+    /// `ContinueTask` override. Called before the base work of `continue_task`.
+    fn continue_task(&self, _sequence_id: SequenceId) {}
+
+    /// `OnFrontTaskUnblocked` override. Called with the graph lock held, after
+    /// the sequence has finished its own update.
+    fn on_front_task_unblocked(
+        &self,
+        _graph: &mut GraphState,
+        _sequence_id: SequenceId,
+        _order_num: u64,
+    ) {
+    }
+}
+
 /// `TaskGraph::Sequence`: an ordered list of tasks, with the waits of its
 /// front task.
 pub struct Sequence {
+    /// The overrides of a subclass, if any. See [`SequenceHooks`].
+    hooks: Option<Arc<dyn SequenceHooks>>,
     task_graph: Weak<Mutex<GraphState>>,
     sync_point_manager: Arc<SyncPointManager>,
     clock: Arc<dyn TaskGraphClock>,
@@ -346,6 +385,7 @@ impl Sequence {
         let order_data = sync_point_manager.create_sync_point_order_data();
         let sequence_id = order_data.sequence_id();
         let mut sequence = Self {
+            hooks: None,
             task_graph: Arc::downgrade(&task_graph.state),
             sync_point_manager: Arc::clone(&sync_point_manager),
             clock: Arc::clone(&task_graph.clock),
@@ -396,6 +436,12 @@ impl Sequence {
     /// `order_data()`.
     pub fn order_data(&self) -> &Arc<SyncPointOrderData> {
         &self.order_data
+    }
+
+    /// Sets the overrides of a subclass, replacing any earlier hooks. A
+    /// sequence without hooks keeps the base behaviour.
+    pub fn set_hooks(&mut self, hooks: Arc<dyn SequenceHooks>) {
+        self.hooks = Some(hooks);
     }
 
     /// `lock()`: the mutex that guards the graph (`TaskGraph::lock_`). The
@@ -502,6 +548,9 @@ impl Sequence {
             // The queue just got the first element, update the timer if necessary.
             self.update_validation_timer();
         }
+        if let Some(hooks) = &self.hooks {
+            hooks.add_task(self.sequence_id, order_num);
+        }
         order_num
     }
 
@@ -525,6 +574,9 @@ impl Sequence {
     /// # Panics
     /// Panics if the sequence has no task, as the C++ `DCHECK` says.
     pub fn begin_task(&mut self, concurrency: &mut ConcurrencyTracker) -> (u64, OnceClosure) {
+        if let Some(hooks) = &self.hooks {
+            hooks.begin_task(self.sequence_id);
+        }
         let now = self.clock.now();
         concurrency.update(now);
         concurrency
@@ -559,6 +611,9 @@ impl Sequence {
 
     /// `FinishTask()`: called after running the closure from `begin_task`.
     pub fn finish_task(&mut self, concurrency: &mut ConcurrencyTracker) {
+        if let Some(hooks) = &self.hooks {
+            hooks.finish_task(self.sequence_id);
+        }
         let now = self.clock.now();
         concurrency.update(now);
         let concurrent_time = concurrency
@@ -579,6 +634,9 @@ impl Sequence {
     /// `ContinueTask(task_callback)`. Must be called between `begin_task` and
     /// `finish_task`. The task runs again first, with the same order number.
     pub fn continue_task(&mut self, task_callback: TaskCallback) {
+        if let Some(hooks) = &self.hooks {
+            hooks.continue_task(self.sequence_id);
+        }
         let order_num = self.order_data.current_order_num();
         let now = self.clock.now();
         self.tasks.push_front(Task::new(
@@ -625,19 +683,39 @@ impl Sequence {
     }
 
     /// `RemoveWaitFence(sync_token, order_num, release_sequence_id)`.
+    ///
+    /// This method has no graph, so when the front task becomes unblocked it
+    /// calls the base `on_front_task_unblocked`, and the hook of a sequence
+    /// with hooks does not run. The graph uses
+    /// [`Sequence::remove_wait_fence_for_graph`], which runs the hook.
     pub fn remove_wait_fence(
         &mut self,
         sync_token: &SyncToken,
         order_num: u64,
         release_sequence_id: SequenceId,
     ) {
+        // Without a graph there is no lock to run the hook with, so the
+        // returned hooks are not used here.
+        let _ = self.remove_wait_fence_for_graph(sync_token, order_num, release_sequence_id);
+    }
+
+    /// The part of `RemoveWaitFence` that changes the sequence, with the
+    /// base `on_front_task_unblocked` called when the front task is unblocked
+    /// and the sequence has no hooks. With hooks, returns them so that the
+    /// caller can call their `on_front_task_unblocked` with the locked graph.
+    pub(crate) fn remove_wait_fence_for_graph(
+        &mut self,
+        sync_token: &SyncToken,
+        order_num: u64,
+        release_sequence_id: SequenceId,
+    ) -> Option<Arc<dyn SequenceHooks>> {
         let fence = WaitFence {
             sync_token: *sync_token,
             order_num,
             release_sequence_id,
         };
         if !self.wait_fences.remove(&fence) {
-            return;
+            return None;
         }
         let now = self.clock.now();
         for task in self.tasks.iter_mut() {
@@ -655,8 +733,12 @@ impl Sequence {
             .front()
             .is_some_and(|front| front.order_num == order_num);
         if front_is_this_order && self.is_front_task_unblocked() {
+            if let Some(hooks) = &self.hooks {
+                return Some(Arc::clone(hooks));
+            }
             self.on_front_task_unblocked(order_num);
         }
+        None
     }
 
     /// `IsFrontTaskUnblocked()`: true if the sequence has a task, and the
@@ -669,6 +751,29 @@ impl Sequence {
                 Some(first) => first.order_num > front.order_num,
             },
         }
+    }
+
+    /// The waits of this sequence in order, as `(order_num, release_sequence_id)`.
+    /// This is `wait_fences_` as the scheduler reads it. It is a copy, so the
+    /// caller can use it after the sequence changes.
+    pub fn wait_fences_for_scheduler(&self) -> Vec<(u64, SequenceId)> {
+        self.wait_fences
+            .iter()
+            .map(|fence| (fence.order_num, fence.release_sequence_id))
+            .collect()
+    }
+
+    /// `tasks_.front().order_num`, if the sequence has a task.
+    pub fn front_task_order_num(&self) -> Option<u64> {
+        self.tasks.front().map(|task| task.order_num)
+    }
+
+    /// `(registration, running_ready)` of the front task, if the sequence has
+    /// one. The scheduler records them as histograms.
+    pub fn front_task_times(&self) -> Option<(TimeTicks, TimeTicks)> {
+        self.tasks
+            .front()
+            .map(|task| (task.registration, task.running_ready))
     }
 
     /// `UpdateValidationTimer()`.
@@ -1120,8 +1225,15 @@ fn sync_token_fence_released(
     waiting_sequence_id: SequenceId,
 ) {
     let mut graph = lock(state);
-    if let Some(sequence) = graph.get_sequence(waiting_sequence_id) {
-        sequence.remove_wait_fence(&sync_token, order_num, release_sequence_id);
+    let hooks = graph
+        .get_sequence(waiting_sequence_id)
+        .and_then(|sequence| {
+            sequence.remove_wait_fence_for_graph(&sync_token, order_num, release_sequence_id)
+        });
+    // The override of `OnFrontTaskUnblocked` runs here, with the graph locked
+    // and the sequence no longer borrowed.
+    if let Some(hooks) = hooks {
+        hooks.on_front_task_unblocked(&mut graph, waiting_sequence_id, order_num);
     }
 }
 

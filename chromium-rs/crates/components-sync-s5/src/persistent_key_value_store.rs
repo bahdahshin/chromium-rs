@@ -18,9 +18,11 @@ pub struct Result {
 /// `PersistentKeyValueStore::ResultCallback`.
 pub type ResultCallback = Box<dyn FnOnce(Result)>;
 
-/// `PersistentKeyValueStore`: a generic persistent key-value cache. Its size is
-/// limited by the feed configuration. Once the values exceed that size, the
-/// older keys are evicted. The age of a key is set only by the last `put`.
+/// `PersistentKeyValueStore`: a generic persistent key-value store. This header
+/// does not say how entries are evicted. The implementation, in
+/// `components/feed/core/v2/persistent_key_value_store_impl.h`, eventually
+/// evicts the older keys once the values exceed the feed configuration's
+/// maximum size.
 pub trait PersistentKeyValueStore {
     /// Erases all data in the store.
     fn clear_all(&mut self, callback: ResultCallback);

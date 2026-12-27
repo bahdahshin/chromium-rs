@@ -21,8 +21,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 21 C++ tests of the token service
-//! are not ported, and the service was not compared with the C++.
+//! This crate has not been accepted, because 17 C++ tests of the token service
+//! are not ported, and the service does not register itself with its delegate.
 //!
 //! ## Not ported
 //!
@@ -41,41 +41,47 @@
 //!   manager and of the two requests, and the canned bodies of
 //!   `account_preview_data_test_util.cc`. The clock is the mock time of the
 //!   task queue.
-//! - `profile_oauth2_token_service_unittest.cc`: 4 of the 28 `TEST_F`s are
+//! - `profile_oauth2_token_service_unittest.cc`: 9 of the 28 `TEST_F`s are
 //!   ported in `profile_oauth2_token_service::unittests`: `GetAccounts`,
+//!   `StartRequestForMultiloginDesktop` (its first block),
 //!   `StartRequestForMultiloginDesktopBoundToken`,
-//!   `StartRequestForMultiloginBoundTokenAssertionFails` and
-//!   `GenerateBindingKeyRegistrationToken`. The fixture uses
-//!   `FakeProfileOAuth2TokenServiceDelegate`, which is a fake in this crate
-//!   (`FakeDelegate` in that module), since its base
-//!   class is in no slice. The other 24 are not ported:
-//!   - Access tokens, caching, expiration, retries, cancellation and
-//!     `SameScopesRequestedForDifferentClients` (NoOAuth2RefreshToken,
-//!     FailureShouldNotRetry, SuccessWithoutCaching, SuccessWithCaching,
-//!     SuccessAndExpirationAndFailure, SuccessAndExpirationAndSuccess,
-//!     RequestDeletedBeforeCompletion, RequestDeletedAfterCompletion,
-//!     MultipleRequestsForTheSameScopesWithOneDeleted,
-//!     ClearedRefreshTokenFailsSubsequentRequests,
-//!     ChangedRefreshTokenCancelsInFlightRequests,
-//!     ServiceShutDownBeforeFetchComplete, RetryingConsumer, InvalidateToken,
-//!     SameScopesRequestedForDifferentClients, FixAccountErrorIfPossible): they
-//!     drive `OAuth2AccessTokenManager` and its fetcher, whose `.cc` files are in
-//!     no slice. The access token manager is only the trait
-//!     [`profile_oauth2_token_service::OAuth2AccessTokenManagerForService`] here.
-//!   - `RequestParametersOrderTest` orders `OAuth2AccessTokenManager::RequestParameters`,
-//!     a type of the manager's header, which is in no slice.
-//!   - `StartRequestForMultiloginDesktop`: its first block is in the module
-//!     (`start_request_for_multilogin_desktop_with_refresh_token`), but the other
-//!     two blocks need an access token request through the manager.
+//!   `StartRequestForMultiloginBoundTokenAssertionFails`,
+//!   `GenerateBindingKeyRegistrationToken`, `NotificationOrderOnRefreshTokenAdded`,
+//!   `InvalidateTokensForMultiloginDesktop` and `InvalidateTokensForMultiloginMobile`.
+//!   `NotificationOrderOnRefreshTokenRevoked` is ported as
+//!   `notification_order_on_refresh_token_revoked_observers`, without its
+//!   consumer part. The fixture uses `FakeDelegate`, the fake of the delegate in
+//!   this crate: `ProfileOAuth2TokenServiceDelegate` is a trait here, and the
+//!   fake fires the observer notifications of the C++ base class
+//!   (`profile_oauth2_token_service_delegate.cc`, which is in no slice). The
+//!   service is not registered as an observer of the fake, so the tests call
+//!   `on_refresh_tokens_loaded` by hand.
+//!   The other 19 are not ported. Each one needs `OAuth2AccessTokenManager`
+//!   (`google_apis/gaia/oauth2_access_token_manager.{h,cc}`), which has no
+//!   crate, and whose result the test checks. The service only forwards
+//!   `StartRequest` and the other calls to it, so the expected values are the
+//!   manager's, and a fake manager would prove nothing:
+//!   - `NoOAuth2RefreshToken`, `FailureShouldNotRetry`, `SuccessWithoutCaching`,
+//!     `SuccessWithCaching`, `SuccessAndExpirationAndFailure`,
+//!     `SuccessAndExpirationAndSuccess`, `RequestDeletedBeforeCompletion`,
+//!     `RequestDeletedAfterCompletion`,
+//!     `MultipleRequestsForTheSameScopesWithOneDeleted`,
+//!     `ClearedRefreshTokenFailsSubsequentRequests`,
+//!     `ChangedRefreshTokenCancelsInFlightRequests`,
+//!     `ServiceShutDownBeforeFetchComplete`, `RetryingConsumer`, `InvalidateToken`,
+//!     `SameScopesRequestedForDifferentClients` and `FixAccountErrorIfPossible`
+//!     drive the manager and its access token fetcher through the test URL loader.
+//!   - `RequestParametersOrderTest` orders `OAuth2AccessTokenManager::RequestParameters`.
+//!     That type is declared in `oauth2_access_token_manager.h`, which has no
+//!     crate, and this crate does not use it.
+//!   - `StartRequestForMultiloginDesktop`, second and third blocks: an access
+//!     token request, through the manager, with an immediate error for an
+//!     account with an auth error and for an unknown account.
 //!   - `StartRequestForMultiloginBoundTokenWithAuthError` and
 //!     `StartRequestForMultiloginMobile`: the access token request goes through
 //!     the manager, and the second one also through the network.
-//!   - `NotificationOrderOnRefreshTokenAdded`, `NotificationOrderOnRefreshTokenRevoked`,
-//!     `InvalidateTokensForMultiloginDesktop` and
-//!     `InvalidateTokensForMultiloginMobile`: the observer notifications
-//!     (`OnAuthErrorChanged`, `OnRefreshTokenAvailable`, ...) are fired by
-//!     `ProfileOAuth2TokenServiceDelegate`, in `profile_oauth2_token_service_delegate.cc`,
-//!     which is in no slice. The service does not fire them in this crate.
+//!   - `NotificationOrderOnRefreshTokenRevoked`, consumer part: the ongoing
+//!     request gets `CreateAccountNotFound`, which the manager reports.
 //! - `account_management_type_metrics_recorder_unittest.cc`: its five tests are
 //!   ported in the module as `no_accounts`, `some_accounts_known_synchronously`,
 //!   `some_accounts_known_asynchronously`, `some_accounts_known_sync_and_async`
@@ -107,6 +113,14 @@
 //! - `ProfileOAuth2TokenService::new` does not register the revocation
 //!   notification of the delegate, nor observe it. The caller does both, as the
 //!   module documentation says.
+//! - The fetcher's requests are the trait
+//!   [`account_preview_data_fetcher::PreviewRequests`]. The traffic annotation of
+//!   the C++ `SimpleURLLoader` is not passed to it: the caller's loader must use
+//!   [`account_preview_data_fetcher::get_traffic_annotation`].
+//! - The feature list is passed to `get_requested_data_types`,
+//!   `get_stats_url_for_channel` and `AccountPreviewDataFetcher::new`, where the C++
+//!   reads the global feature list. `REQUESTED_DATA_TYPES` always includes
+//!   `Extensions`; the C++ includes it only when `ENABLE_DICE_SUPPORT` is set.
 
 pub mod account_management_type_metrics_recorder;
 pub mod account_preview_data_fetcher;

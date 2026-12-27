@@ -22,7 +22,9 @@ use components_sync_s1::base::custom_passphrase_bootstrap_token::CustomPassphras
 use components_sync_s1::base::passphrase_enums::PassphraseType;
 use components_sync_s1::engine::cancelation_signal::CancelationSignal;
 use components_sync_s1::engine::data_type_connector::DataTypeConnector;
-use components_sync_s1::engine::sync_encryption_handler::SyncEncryptionHandlerObserver;
+use components_sync_s1::engine::sync_encryption_handler::{
+    SyncEncryptionHandler, SyncEncryptionHandlerObserver, SyncEncryptionHandlerObserverRef,
+};
 use components_sync_s2::engine::update_handler::UpdateHandler;
 use components_sync_s3::engine::cryptographer::Cryptographer;
 use components_sync_s3::engine::keystore_keys_handler::KeystoreKeysHandler;
@@ -39,6 +41,32 @@ pub type UpdateHandlerMap = BTreeMap<DataType, WorkerRef>;
 
 /// `CommitContributorMap`: the commit contributor of each connected type.
 pub type CommitContributorMap = BTreeMap<DataType, WorkerRef>;
+
+/// The sync encryption handler that a [`DataTypeRegistry`] observes, with the
+/// associated types of its observers.
+pub type EncryptionHandler = dyn SyncEncryptionHandler<
+    Verifier = Box<dyn RequiredPassphraseVerifier>,
+    Cryptographer = dyn Cryptographer,
+    KeystoreKeysHandler = dyn KeystoreKeysHandler,
+>;
+
+/// The registration of a [`DataTypeRegistry`] as an observer of the sync
+/// encryption handler. It keeps the observer alive, and remembers the weak
+/// reference that was added, so that it can be removed again by identity.
+struct EncryptionObservation {
+    /// The handler that the observer was added to.
+    handler: Rc<RefCell<EncryptionHandler>>,
+    /// The observer, held here so that the weak reference stays valid.
+    _observer: Rc<
+        dyn SyncEncryptionHandlerObserver<
+            Verifier = Box<dyn RequiredPassphraseVerifier>,
+            Cryptographer = dyn Cryptographer,
+        >,
+    >,
+    /// The reference that was given to `add_observer`.
+    observer_ref:
+        SyncEncryptionHandlerObserverRef<Box<dyn RequiredPassphraseVerifier>, dyn Cryptographer>,
+}
 
 /// `DataTypeRegistry`: the workers of the connected data types, and the maps
 /// from each type to its update handler and commit contributor.
@@ -74,6 +102,9 @@ pub struct DataTypeRegistry {
     /// the handler, which the registry does not own, so the owner sets it with
     /// [`DataTypeRegistry::set_keystore_keys_handler`].
     keystore_keys_handler: Option<Rc<RefCell<dyn KeystoreKeysHandler>>>,
+    /// The sync encryption handler that this registry observes, if the owner
+    /// gave one. Removed again when the registry is dropped.
+    encryption_observation: Option<EncryptionObservation>,
 }
 
 impl DataTypeRegistry {
@@ -109,6 +140,7 @@ impl DataTypeRegistry {
                 encrypted_types: Cell::new(encrypted_types),
                 passphrase_type: Cell::new(passphrase_type),
                 keystore_keys_handler: None,
+                encryption_observation: None,
             })
         })
     }
@@ -175,6 +207,45 @@ impl DataTypeRegistry {
     /// `None` here until the owner sets it.
     pub fn keystore_keys_handler(&self) -> Option<Rc<RefCell<dyn KeystoreKeysHandler>>> {
         self.keystore_keys_handler.clone()
+    }
+
+    /// Makes this registry an observer of `handler`, the sync encryption handler
+    /// of the owner. This is the C++ `AddObserver` that the registry makes in its
+    /// constructor. An earlier handler is stopped first.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `handler` is borrowed when this is called.
+    pub fn observe_encryption_handler(&mut self, handler: Rc<RefCell<EncryptionHandler>>) {
+        self.stop_observing_encryption_handler();
+        let observer: Rc<
+            dyn SyncEncryptionHandlerObserver<
+                Verifier = Box<dyn RequiredPassphraseVerifier>,
+                Cryptographer = dyn Cryptographer,
+            >,
+        > = Rc::new(self.observer());
+        let observer_ref = Rc::downgrade(&observer);
+        handler.borrow_mut().add_observer(observer_ref.clone());
+        self.encryption_observation = Some(EncryptionObservation {
+            handler,
+            _observer: observer,
+            observer_ref,
+        });
+    }
+
+    /// Removes this registry from the observers of the sync encryption handler
+    /// that it observes, if any. This is what the C++ destructor does.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the handler is borrowed when this is called.
+    pub fn stop_observing_encryption_handler(&mut self) {
+        if let Some(observation) = self.encryption_observation.take() {
+            observation
+                .handler
+                .borrow_mut()
+                .remove_observer(&observation.observer_ref);
+        }
     }
 
     /// `GetConnectedDataTypeWorkersForTest`.
@@ -287,6 +358,20 @@ impl DataTypeConnector for DataTypeRegistry {
         // Dropping the last handle of a worker disconnects its processor.
         self.connected_data_type_workers
             .retain(|worker| worker.borrow().get_data_type() != data_type);
+    }
+}
+
+impl Drop for DataTypeRegistry {
+    /// `~DataTypeRegistry`: removes the registry from the observers of the sync
+    /// encryption handler. If the handler is borrowed at this point, the
+    /// registration stays, and its weak reference no longer upgrades, so the
+    /// observer does nothing.
+    fn drop(&mut self) {
+        if let Some(observation) = self.encryption_observation.take() {
+            if let Ok(mut handler) = observation.handler.try_borrow_mut() {
+                handler.remove_observer(&observation.observer_ref);
+            }
+        }
     }
 }
 

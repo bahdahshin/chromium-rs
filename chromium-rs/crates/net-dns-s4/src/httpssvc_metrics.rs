@@ -123,7 +123,7 @@ impl HttpssvcMetrics {
         self.https_resolve_time = Some(https_resolve_time);
     }
 
-    fn build_metric_name(&self, leaf_name: &str) -> String {
+    pub fn build_metric_name(&self, leaf_name: &str) -> String {
         let type_str = "RecordHttps";
         let secure = if self.secure { "Secure" } else { "Insecure" };
         // This part is just a legacy from old experiments but now meaningless.
@@ -139,7 +139,7 @@ impl HttpssvcMetrics {
     }
 
     /// Records all the aggregated metrics.
-    fn record_metrics(&mut self) {
+    pub fn record_metrics(&mut self) {
         debug_assert!(!self.already_recorded);
         self.already_recorded = true;
 

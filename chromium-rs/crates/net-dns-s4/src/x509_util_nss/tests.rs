@@ -4,8 +4,8 @@
 
 //! Tests of `net/cert/x509_util_nss.cc` with a fake NSS library.
 //!
-//! The C++ tests that read PEM files from `net/data` are not ported: that
-//! directory is not in the source tree, and they need a real NSS database.
+//! The C++ tests that need the certificate parser of the NSS library are not
+//! ported.
 
 use std::rc::Rc;
 
@@ -22,12 +22,15 @@ use net_ssl_s1::x509_certificate::{
 
 use super::{
     calculate_fingerprint256, create_cert_certificate_from_bytes,
+    create_cert_certificate_list_from_x509_certificate,
+    create_cert_certificate_list_from_x509_certificate_failing,
     create_x509_certificate_from_cert_certificate,
     create_x509_certificate_from_cert_certificate_with_chain,
-    create_x509_certificate_list_from_cert_certificates, dup_cert_certificate_list,
-    get_cert_name_display_name, get_default_unique_nickname, get_der_encoded, get_pem_encoded,
-    get_upn_subject_alt_names, get_validity_times, is_same_certificate, Ava, AvaTag, CertName,
-    GeneralName, NssCertificate, NssLibrary, NssSlot, Rdn, ScopedCertificate,
+    create_x509_certificate_list_from_cert_certificates, dup_cert_certificate,
+    dup_cert_certificate_list, get_cert_name_display_name, get_default_unique_nickname,
+    get_der_encoded, get_pem_encoded, get_upn_subject_alt_names, get_validity_times,
+    is_same_certificate, is_same_certificate_with_x509, is_same_x509_with_certificate, Ava, AvaTag,
+    CertName, GeneralName, NssCertificate, NssLibrary, NssSlot, Rdn, ScopedCertificate,
     ScopedCertificateList, X509Certificates,
 };
 
@@ -88,6 +91,10 @@ impl NssLibrary for FakeNss {
         true
     }
     fn new_temp_certificate(&self, der: &[u8]) -> Option<ScopedCertificate> {
+        // The bytes of the invalid certificate in the C++ tests.
+        if der == b"invalid" {
+            return None;
+        }
         Some(Rc::new(FakeCert {
             der: der.to_vec(),
             der_subject: Vec::new(),
@@ -152,6 +159,29 @@ fn cert(der: &[u8]) -> FakeCert {
     }
 }
 
+/// A `CRYPTO_BUFFER` that holds DER bytes.
+#[derive(Debug)]
+struct DerBuffer(Vec<u8>);
+
+impl CryptoBuffer for DerBuffer {
+    fn bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+/// `X509Certificate::CreateFromBytes(der)`, through the fake factory of this
+/// file. The factory keeps the bytes and does not parse them, so only the bytes
+/// take part in the comparisons below.
+fn x509_from_der(der: &[u8]) -> Arc<dyn X509Certificate> {
+    FakeX509Factory
+        .create_from_buffer_unsafe_options(
+            Arc::new(DerBuffer(der.to_vec())),
+            Vec::new(),
+            UnsafeCreateOptions::default(),
+        )
+        .expect("the fake factory keeps any buffer")
+}
+
 #[test]
 fn is_same_certificate_compares_the_object_then_the_der() {
     let a = cert(b"one");
@@ -162,13 +192,63 @@ fn is_same_certificate_compares_the_object_then_the_der() {
     assert!(!is_same_certificate(&a, &other));
 }
 
+// Port of `IsSameCertificate`. The C++ test creates the `X509Certificate` objects
+// with `X509Certificate::CreateFromBytes`, which parses them; here they come from
+// the fake factory, which keeps the same bytes.
+#[test]
+fn is_same_certificate_for_nss_and_x509_certificates() {
+    let nss = FakeNss::default();
+    let google_nss = create_cert_certificate_from_bytes(&nss, GOOGLE_DER).expect("parses");
+    let google_nss2 = create_cert_certificate_from_bytes(&nss, GOOGLE_DER).expect("parses");
+    let webkit_nss = create_cert_certificate_from_bytes(&nss, WEBKIT_DER).expect("parses");
+    let google_x509 = x509_from_der(GOOGLE_DER);
+    let webkit_x509 = x509_from_der(WEBKIT_DER);
+
+    assert!(is_same_certificate(&*google_nss, &*google_nss));
+    assert!(is_same_certificate(&*google_nss, &*google_nss2));
+    assert!(is_same_certificate_with_x509(&*google_nss, &*google_x509));
+    assert!(is_same_x509_with_certificate(&*google_x509, &*google_nss));
+
+    assert!(is_same_certificate(&*webkit_nss, &*webkit_nss));
+    assert!(is_same_certificate_with_x509(&*webkit_nss, &*webkit_x509));
+    assert!(is_same_x509_with_certificate(&*webkit_x509, &*webkit_nss));
+
+    assert!(!is_same_certificate(&*google_nss, &*webkit_nss));
+    assert!(!is_same_certificate_with_x509(&*google_nss, &*webkit_x509));
+    assert!(!is_same_x509_with_certificate(&*google_x509, &*webkit_nss));
+}
+
+// Port of `DupCERTCertificate`, without the subject name check (see lib.rs).
+#[test]
+fn dup_cert_certificate_keeps_the_same_object() {
+    let cert: ScopedCertificate =
+        create_cert_certificate_from_bytes(&FakeNss::default(), GOOGLE_DER).expect("parses");
+    let cert2 = dup_cert_certificate(&cert);
+    // Both handles hold the same certificate object.
+    assert!(Rc::ptr_eq(&cert, &cert2));
+
+    // Release the initial handle. The duplicate is still usable.
+    drop(cert);
+    assert_eq!(GOOGLE_DER, cert2.der_cert());
+}
+
+// Port of `DupCERTCertificateList`, without the subject name checks (see lib.rs).
 #[test]
 fn dup_cert_certificate_list_keeps_the_same_certificates() {
-    let first: ScopedCertificate = Rc::new(cert(b"one"));
-    let list: ScopedCertificateList = vec![first.clone()];
-    let dup = dup_cert_certificate_list(&list);
-    assert_eq!(1, dup.len());
-    assert!(Rc::ptr_eq(&first, &dup[0]));
+    let nss = FakeNss::default();
+    let certs: ScopedCertificateList = vec![
+        create_cert_certificate_from_bytes(&nss, GOOGLE_DER).expect("parses"),
+        create_cert_certificate_from_bytes(&nss, WEBKIT_DER).expect("parses"),
+    ];
+    let certs_dup = dup_cert_certificate_list(&certs);
+    assert_eq!(2, certs_dup.len());
+    assert!(Rc::ptr_eq(&certs[0], &certs_dup[0]));
+    assert!(Rc::ptr_eq(&certs[1], &certs_dup[1]));
+
+    // Release the initial handles. The duplicates are still usable.
+    drop(certs);
+    assert_eq!(GOOGLE_DER, certs_dup[0].der_cert());
+    assert_eq!(WEBKIT_DER, certs_dup[1].der_cert());
 }
 
 #[test]
@@ -420,6 +500,7 @@ const WEBKIT_DER: &[u8] = &[
     0xbf, 0xb9, 0x59, 0x37, 0x2e, 0xf4, 0x71, 0xa5, 0x3e, 0xbe, 0xcd, 0x70, 0x83, 0x18, 0xf8, 0x8a,
     0x72, 0x85, 0x45, 0x1f, 0x08, 0x01, 0x6f, 0x37, 0xf5, 0x2b, 0x7b, 0xea, 0xb9, 0x8b, 0xa3, 0xcc,
     0xfd, 0x35, 0x52, 0xdd, 0x66, 0xde, 0x4f, 0x30, 0xc5, 0x73, 0x81, 0xb6, 0xe8, 0x3c, 0xd8, 0x48,
+    0x8a,
 ];
 
 /// The DER encoding of `www.google.com`, from `net/test/test_certificate_data.h`.
@@ -673,4 +754,48 @@ fn pem_encoding_uses_the_der_and_fails_without_der() {
 
 fn cert_buffer_bytes(x509: &dyn X509Certificate) -> &[u8] {
     x509.cert_buffer().bytes()
+}
+
+/// An X.509 certificate with a chain.
+fn x509_with_chain(der: &[u8], chain: &[&[u8]]) -> Arc<dyn X509Certificate> {
+    let buffer = |der: &[u8]| -> Arc<dyn CryptoBuffer> { Arc::new(DerBuffer(der.to_vec())) };
+    FakeX509Factory
+        .create_from_buffer_unsafe_options(
+            buffer(der),
+            chain.iter().map(|der| buffer(der)).collect(),
+            UnsafeCreateOptions::default(),
+        )
+        .expect("the fake factory makes a certificate")
+}
+
+/// `X509UtilNSSTest.CreateCERTCertificateListFromX509Certificate`, with a chain
+/// of three in place of `multi-root-chain1.pem`.
+#[test]
+fn certificate_list_from_x509_has_the_certificate_and_its_chain() {
+    let ders: [&[u8]; 4] = [GOOGLE_DER, WEBKIT_DER, b"second", b"third"];
+    let x509 = x509_with_chain(ders[0], &ders[1..]);
+    assert_eq!(3, x509.intermediate_buffers().len());
+    let certs = create_cert_certificate_list_from_x509_certificate_failing(
+        &FakeNss::default(),
+        x509.as_ref(),
+    );
+    let found: Vec<&[u8]> = certs.iter().map(|cert| cert.der_cert()).collect();
+    assert_eq!(ders.to_vec(), found);
+}
+
+/// `X509UtilTest.CreateCERTCertificateListFromX509CertificateErrors`. The fake
+/// NSS rejects the same bytes.
+#[test]
+fn certificate_list_from_x509_with_an_invalid_intermediate() {
+    let nss = FakeNss::default();
+    let x509 = x509_with_chain(GOOGLE_DER, &[b"invalid", WEBKIT_DER]);
+    assert_eq!(2, x509.intermediate_buffers().len());
+    // An invalid intermediate makes the whole list empty.
+    assert!(
+        create_cert_certificate_list_from_x509_certificate_failing(&nss, x509.as_ref()).is_empty()
+    );
+    // With `kIgnore` it is left out.
+    let certs = create_cert_certificate_list_from_x509_certificate(&nss, x509.as_ref(), false);
+    let found: Vec<&[u8]> = certs.iter().map(|cert| cert.der_cert()).collect();
+    assert_eq!(vec![GOOGLE_DER, WEBKIT_DER], found);
 }

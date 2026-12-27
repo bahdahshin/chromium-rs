@@ -4,10 +4,9 @@
 
 //! Tests of the free functions of `net/dns/mdns_client.cc`.
 //!
-//! The C++ `mdns_client_unittest.cc` drives `MDnsClientImpl`, which is not
-//! ported, and binds real sockets. Those tests are not ported here. The tests
-//! below use fake sockets and a fake network list, with expected values read
-//! from the C++ code.
+//! The tests of `mdns_client_unittest.cc` that drive `MDnsClientImpl` are in
+//! `mdns_client_impl/tests.rs`. The tests below use fake sockets and a fake
+//! network list, with expected values read from the C++ code.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,6 +68,28 @@ impl DatagramServerSocket for FakeSocket {
         record.calls.push("join_group".to_owned());
         record.joined_group = Some(*group_address);
         OK
+    }
+
+    fn get_local_address(&self) -> Result<IPEndPoint, i32> {
+        Err(ERR_FAILED)
+    }
+
+    fn recv_from(
+        &mut self,
+        _buffer: Rc<dyn net_base_s4::io_buffer::IOBuffer>,
+        _size: usize,
+        _callback: Box<dyn FnOnce(i32, IPEndPoint)>,
+    ) -> Result<(usize, IPEndPoint), i32> {
+        Err(net_base_s2::net_error_list::ERR_IO_PENDING)
+    }
+
+    fn send_to(
+        &mut self,
+        data: &[u8],
+        _address: &IPEndPoint,
+        _callback: Box<dyn FnOnce(i32)>,
+    ) -> i32 {
+        i32::try_from(data.len()).unwrap_or(i32::MAX)
     }
 }
 
@@ -203,4 +224,20 @@ fn create_and_bind_returns_none_when_listen_fails() {
         ],
         record.borrow().calls
     );
+}
+
+/// `MDnsSocketTest.CreateSocket`. The C++ test binds a real UDP socket with
+/// `NetLog::Get()`, and it is enabled on Linux (only Fuchsia disables it). The
+/// fake socket here succeeds in each step, which checks the same sequence of
+/// calls without a network.
+#[test]
+fn create_socket() {
+    let record = Rc::new(RefCell::new(Record::default()));
+    let socket = create_and_bind_mdns_socket(AddressFamily::Ipv4, 1, || {
+        Box::new(FakeSocket {
+            record: Rc::clone(&record),
+            listen_result: OK,
+        })
+    });
+    assert!(socket.is_some());
 }

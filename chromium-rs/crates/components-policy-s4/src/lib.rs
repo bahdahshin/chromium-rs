@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because about 50 of the 82 C++ tests of
-//! the device management service are not ported, and the service was not fully
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -27,27 +26,18 @@
 //! The following parts of `device_management_service.{h,cc}` are not in this
 //! crate yet:
 //!
-//! - `DeviceManagementService::RecordQueueWaitTime` and
-//!   `RecordQueueWatchdogEvicted`: the UMA histograms
-//!   `Enterprise.DMServerRequestQueueWaitTime` and
-//!   `Enterprise.DMServerRequestQueueWatchdogEvicted` are not recorded.
 //! - `JobConfigurationBase::GetURL`: a pure virtual in C++. In Rust the concrete
 //!   request passes its URL to [`device_management_service::JobConfigurationBase::get_resource_request`].
-//! - The UMA histograms `Enterprise.DMServerResponseCode` and the queue
-//!   histograms. `Enterprise.DMServerRequestSuccess`,
-//!   `Enterprise.DMServerConfigRetryResult` and
-//!   `Enterprise.DMServerRetryResponseCode` are recorded through
-//!   `chromium_base::metrics::Histograms`.
 //! - The `LOG_POLICY` messages of the C++ code.
 //! - The iOS branch of `GetResourceRequest` (the OAuth token in the header) and
 //!   the iOS branch of the constructor. Only the Linux behaviour is ported.
 //! - The `DMServerJobConfiguration`, `EncryptedReportingJobConfiguration`,
 //!   `CloudPolicyClient` and `mock_device_management_service` classes. They are
 //!   in no slice, so the DM server URL parameters (`retry`, `last_error`,
-//!   `request`), the protobuf payloads and the error-detail branch of
-//!   `MapNetErrorAndResponseToDMStatus` are not available. The test fixture in
-//!   `device_management_service::service_tests` has its own configuration and
-//!   its own copy of the status mapping, without the error-detail branch.
+//!   `request`) and the protobuf payloads are not available. The test fixture in
+//!   `device_management_service::service_tests` has its own configuration and its
+//!   own copy of the status mapping. That copy has the Linux error-detail branch of
+//!   `MapNetErrorAndResponseToDMStatus` for a 410 response (`map_job_status`).
 //! - `FileSystemQuotaUtil` has no implementation in this crate: its
 //!   `FileSystemContext`, `QuotaManagerProxy`, `QuotaReservation`, `BucketLocator`,
 //!   `StorageKey` and `FileError` types are associated types.
@@ -105,29 +95,73 @@
 //! `TestPolicyMap` in place of `PolicyMap`, and its values are integers in
 //! place of `base::Value`. The expected results are the same.
 //!
-//! `device_management_service_unittest.cc`: 82 tests. Ported here, 27 of them:
+//! `device_management_service_unittest.cc`: 82 tests. Ported here, 71 of them,
+//! in whole or in part:
 //! - the seven `DeviceManagementRequestAuthTest` tests, as checks of
-//!   `JobConfigurationBase::get_resource_request`. They are in
+//!   `JobConfigurationBase::get_resource_request`, in
 //!   `device_management_service::tests` under different names
 //!   (`oauth_token_is_a_query_parameter`, `only_dm_token`, `only_enrollment_token`,
 //!   `oauth_and_dm_token`, `oauth_and_enrollment_token`, `oidc_auth_and_id_token`,
 //!   `cannot_use_oauth_token_as_auth_data`);
-//! - twenty tests in `device_management_service::service_tests`: the
-//!   cancellation tests, `RequestWithCookies` and `RequestWithoutCookies`,
-//!   `RetryOnNetworkChanges`, `PolicyFetchRetryImmediately`, `RetryLimit`,
-//!   `CancelDuringRetry`, the proxy tests and the cancellation during a callback.
-//!   `RetryOnProxyError` and `RetryOnNetworkChanges` do not check the `retry` and
-//!   `last_error` URL parameters, which `DMServerJobConfiguration` adds.
+//! - 20 tests in `device_management_service::service_tests` (the cancellation
+//!   tests, `RequestWithCookies`, `RequestWithoutCookies`, `RetryOnNetworkChanges`,
+//!   `PolicyFetchRetryImmediately`, `RetryLimit`, `CancelDuringRetry`, the proxy
+//!   tests and cancellation during a callback). `RetryOnProxyError` and
+//!   `RetryOnNetworkChanges` do not check the `retry` and `last_error` URL
+//!   parameters, which `DMServerJobConfiguration` in `dmserver_job_configurations.cc`
+//!   adds; the test configuration here does not add them;
+//! - 17 queue tests in `device_management_service::service_tests::queue`, the
+//!   last of them `RealtimeEventsBypassQueue`. They use a `QueueConfig` whose
+//!   `get_queueing_info` copies the tables of `DMServerJobConfiguration::GetQueueingInfo`
+//!   (`dmserver_job_configurations.cc`). Protobuf request mutations are omitted,
+//!   since they do not change the queue decision. `RealtimeEventsBypassQueue`
+//!   starts its real-time jobs with the queue's own job type, without the real-time
+//!   URL check and without the parse of the uploaded event IDs, which are in
+//!   `RealtimeReportingJobConfiguration` (no slice);
+//! - 12 tests in `device_management_service::service_tests::retry`: the
+//!   `OidcEnrollmentRequestWithTimeout` timeout, `RetryableHttpStatusRecoversOnRetry`,
+//!   the `RetryableHttpStatus*` and `ConfigDrivenRetry*` backoff tests with a per-job
+//!   retry-code list, and the six `DeviceManagementServiceConfigRetryHistogramTest`
+//!   cases. `RetryableHttpStatusRecoversOnRetry` does not check the protobuf payload
+//!   of its retries, which `RegistrationJobConfiguration` builds in
+//!   `dmserver_job_configurations.cc`. The histogram checks use exact histogram
+//!   names, since `Histograms` cannot list names by prefix. The payload is a fixed
+//!   byte string and the success body is a fixed placeholder;
+//! - `DeviceManagementServiceFailedRequestTest` (8 `TEST_P`) in
+//!   `device_management_service::service_tests::failed_request`, over the whole
+//!   parameter list with the feature on and off. The status of a 410 response
+//!   follows the Linux branch of `MapNetErrorAndResponseToDMStatus`
+//!   (`map_job_status`): the error details of the body are parsed with the
+//!   generated `DeviceManagementResponse`, and `kCbcmRequireErrorDetailForUnenrollment`
+//!   is read from the feature list. The ChromeOS values of the C++ table are not used;
+//! - `DeviceManagementServiceTest` request-building cases, in
+//!   `device_management_service::service_tests::requests`: `RegisterRequest`,
+//!   `CertBasedRegisterRequest`, `BrowserRegistrationRequest`,
+//!   `PolicyAgentRegistrationRequest`, `RenewDmToken`, `OidcEnrollmentRequest` and
+//!   `ApiAuthCodeFetchRequest`. These check the scheme, host, port and path of the
+//!   URL, the upload body, the `Authorization` header and the callbacks. They do not
+//!   check the query string, which `DMServerJobConfiguration::GetURL` builds in
+//!   `dmserver_job_configurations.cc`.
 //!
-//! Not ported, 55 tests:
-//! - the `DeviceManagementServiceQueueTest` cases (the scope queues with a
-//!   `CloudPolicyClient` or `DMServerJobConfiguration`, and the queue wait-time
-//!   histograms);
-//! - the time-manipulation cases, which use the DM server's request parameters;
-//! - `DeviceManagementServiceConfigRetryHistogramTest`, which checks the
-//!   `Enterprise.DMServerConfigRetryResult` samples through the configuration;
-//! - `OidcEnrollmentRequestWithTimeout` and the tests with a DM server URL
-//!   parameter, which need `DMServerJobConfiguration`.
+//! Not ported, 11 tests, with the reason for each:
+//! - `DeviceManagementServiceTest::CriticalRequest` and `RequestWithProfileId`:
+//!   they check only the query string (`critical`, `profileid`), which
+//!   `DMServerJobConfiguration::GetURL` in `dmserver_job_configurations.cc` adds.
+//! - `RegistrationJobOnBeforeRetry`: `PreservesCertRequest`, `SetsTokenReregister`
+//!   and `SetsReregisterAfterHttp200ConnectionDrop` (`DeviceManagementServiceTestWithTimeManipulation`).
+//!   Their expected values are the protobuf payloads that
+//!   `RegistrationJobConfiguration::OnBeforeRetry` sets (`dmserver_job_configurations.cc`).
+//! - Encrypted and realtime reporting (5 tests: `AcceptJsonMimeTypeFromProxyForEncryptedReporting`,
+//!   `AcceptJsonMimeTypeFromProxyForRealtimeReporting`,
+//!   `AcceptProtobufMimeTypeFromProxyForRealtimeReporting`,
+//!   `RetryOnBadResponseFromProxyForEncryptedReporting`,
+//!   `RetryOnJsonMimeTypeFromProxyWhenKillSwitchDisabled`). They run
+//!   `EncryptedReportingJobConfiguration` and `RealtimeReportingJobConfiguration`,
+//!   whose implementation files are in no slice, and their expected values are the
+//!   responses that those classes parse.
+//! - `DoesNotActivateFeatureForEmptyInitOrUnscopedJobs` checks the field-trial
+//!   activation of the feature (`base::FieldTrialList::IsTrialActive`). chromium-base
+//!   has no field trial, so the activation cannot be checked.
 //!
 //! So this crate is not complete. Files that still have unported functions do
 //! not count as ported.

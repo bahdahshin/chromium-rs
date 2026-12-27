@@ -13,10 +13,11 @@
 //! [`DownloadType`], records what the callback or stream consumer got, and
 //! checks the file results as the C++ helper does.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use chromium_base::task::TaskQueue;
 use chromium_base::time::TimeTicks;
 use chromium_mojom::bindings::{self, PendingReceiver, PendingRemote, Receiver, Remote};
 use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeadersUpdateParams;
@@ -27,9 +28,11 @@ use chromium_mojom::services::network::public::mojom::url_loader::{
 };
 use chromium_mojom::services::network::public::mojom::url_loader_completion_status::URLLoaderCompletionStatus;
 use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory;
-use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+use chromium_mojom::services::network::public::mojom::url_request::{
+    DataElement, DataElementFile, URLRequest,
+};
 use chromium_mojom::services::network::public::mojom::url_response_head::URLResponseHead;
-use net_base_s2::net_error_list::OK;
+use net_base_s2::net_error_list::{ERR_FAILED, ERR_FILE_NOT_FOUND, OK};
 use net_extras_s1::redirect_info::RedirectInfo;
 use services_network_s3::simple_url_loader_stream_consumer::SimpleURLLoaderStreamConsumer;
 use services_network_s4::url_loader_completion_status::from_error_code;
@@ -170,8 +173,9 @@ pub(super) fn head_with_status(code: u16) -> URLResponseHead {
     }
 }
 
-/// The script of a scripted server: the reply for each request.
-type Script = Rc<dyn Fn(&URLRequest) -> Reply>;
+/// The script of a scripted server: the reply for each request, given the
+/// request and the bytes of its upload body (empty when it has none).
+type Script = Rc<dyn Fn(&URLRequest, &[u8]) -> Reply>;
 
 /// One request that the scripted server answers. The loader keeps it, and a
 /// redirect continues the same request on the same client.
@@ -182,7 +186,11 @@ struct Connection {
     /// The body pipe of the response, while the server keeps it open.
     body: RefCell<Option<bindings::DataPipeProducer>>,
     /// The request as it was last sent. A redirect changes its URL and headers.
+    /// Its upload body has been read and is in `upload`.
     request: RefCell<Option<URLRequest>>,
+    /// The upload body that was read. A redirect that keeps the body sends it
+    /// again.
+    upload: RefCell<Vec<u8>>,
     /// The URL that the pending redirect goes to, until it is followed.
     redirect_to: RefCell<Option<String>>,
 }
@@ -198,17 +206,126 @@ impl Connection {
 
 /// Answers a request with `script`, and sends the messages of the reply.
 fn answer(
-    script: &dyn Fn(&URLRequest) -> Reply,
+    script: &dyn Fn(&URLRequest, &[u8]) -> Reply,
     requested: &RefCell<Vec<String>>,
     connection: &Connection,
     request: URLRequest,
+    upload: Vec<u8>,
 ) {
-    let reply = script(&request);
+    let reply = script(&request, &upload);
     requested.borrow_mut().push(request.url.url.clone());
     *connection.request.borrow_mut() = Some(request);
+    *connection.upload.borrow_mut() = upload;
     for event in reply.into_events() {
         run_event(connection, event);
     }
+}
+
+/// `OnUploadProgress` for each step of an upload of `total` bytes, as the
+/// network service reports it while the body is sent. The last report is the
+/// whole body.
+fn report_upload_progress(connection: &Connection, total: usize) {
+    let total = total as i64;
+    let mut position = 0;
+    while position < total {
+        position = (position + UPLOAD_PROGRESS_STEP).min(total);
+        let current = position;
+        connection.send(move |c| c.on_upload_progress(current, total, Box::new(|| {})));
+    }
+}
+
+/// The capacity of the pipe that an upload data pipe element is read into. It
+/// holds a whole element, so the getter never waits for a reader.
+const UPLOAD_PIPE_CAPACITY: usize = usize::MAX / 2;
+
+/// The size of one read from an upload data pipe.
+const UPLOAD_READ_CHUNK: usize = 64 * 1024;
+
+/// Reads the upload body of a request, element by element in order, as the
+/// network service does, and calls `done` with its bytes. A file element that
+/// cannot be read fails the request with its error. A data pipe element is read
+/// through its getter, which writes the whole element before its read returns.
+fn read_upload(
+    mut elements: std::vec::IntoIter<DataElement>,
+    mut body: Vec<u8>,
+    done: Box<dyn FnOnce(Result<Vec<u8>, i32>)>,
+) {
+    let Some(element) = elements.next() else {
+        done(Ok(body));
+        return;
+    };
+    match element {
+        DataElement::Bytes(bytes) => {
+            body.extend_from_slice(&bytes.data);
+            read_upload(elements, body, done);
+        }
+        DataElement::File(file) => match read_file_range(&file) {
+            Ok(bytes) => {
+                body.extend_from_slice(&bytes);
+                read_upload(elements, body, done);
+            }
+            Err(error) => done(Err(error)),
+        },
+        DataElement::DataPipe(pipe) => {
+            pipe.data_pipe_getter.bind().call(move |getter| {
+                let (producer, consumer) = bindings::data_pipe(UPLOAD_PIPE_CAPACITY);
+                let failure = Rc::new(Cell::new(None));
+                let on_read = failure.clone();
+                getter.read(
+                    producer,
+                    Box::new(move |result: Result<_, i32>| {
+                        if let Err(error) = result {
+                            on_read.set(Some(error));
+                        }
+                    }),
+                );
+                let mut data = Vec::new();
+                let mut complete = true;
+                loop {
+                    match consumer.read(UPLOAD_READ_CHUNK) {
+                        Ok(chunk) => data.extend(chunk),
+                        Err(bindings::DataPipeError::Closed) => break,
+                        Err(_) => {
+                            // The getter has not finished, so the body is incomplete.
+                            complete = false;
+                            break;
+                        }
+                    }
+                }
+                if let Some(error) = failure.get() {
+                    done(Err(error));
+                } else if !complete {
+                    done(Err(ERR_FAILED));
+                } else {
+                    body.extend(data);
+                    read_upload(elements, body, done);
+                }
+            });
+        }
+        DataElement::ChunkedDataPipe(_) => done(Err(ERR_FAILED)),
+    }
+}
+
+/// The bytes of a file element: `length` bytes from `offset`, or the rest of the
+/// file when `length` is the maximum. A missing file is `ERR_FILE_NOT_FOUND`.
+fn read_file_range(file: &DataElementFile) -> Result<Vec<u8>, i32> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut handle = std::fs::File::open(&file.path.path).map_err(|error| {
+        if error.kind() == std::io::ErrorKind::NotFound {
+            ERR_FILE_NOT_FOUND
+        } else {
+            ERR_FAILED
+        }
+    })?;
+    handle
+        .seek(SeekFrom::Start(file.offset))
+        .map_err(|_| ERR_FAILED)?;
+    let mut bytes = Vec::new();
+    handle
+        .take(file.length)
+        .read_to_end(&mut bytes)
+        .map_err(|_| ERR_FAILED)?;
+    Ok(bytes)
 }
 
 /// Does one message or pipe action of a reply.
@@ -253,8 +370,12 @@ fn run_event(connection: &Connection, event: Event) {
     }
 }
 
-/// The capacity of a scripted body pipe, in bytes.
-const BODY_PIPE_CAPACITY: usize = 4 * 1024 * 1024;
+/// The capacity of a scripted body pipe, in bytes. The whole body is written at
+/// once, so the capacity must not be less than any body of the tests.
+const BODY_PIPE_CAPACITY: usize = usize::MAX / 2;
+
+/// The distance between two upload progress reports, in bytes.
+const UPLOAD_PROGRESS_STEP: i64 = 64 * 1024;
 
 /// The URLLoader that the scripted server exposes. `FollowRedirect` sends the
 /// request on to the redirect URL, with the headers that the client removed.
@@ -285,11 +406,13 @@ impl URLLoader for ScriptedLoader {
                 .iter()
                 .any(|removed| removed.eq_ignore_ascii_case(&header.key))
         });
+        let upload = self.connection.upload.borrow().clone();
         answer(
             self.script.as_ref(),
             &self.requested,
             &self.connection,
             request,
+            upload,
         );
     }
 
@@ -323,6 +446,13 @@ impl ScriptedFactory {
     }
 
     pub(super) fn new(script: impl Fn(&URLRequest) -> Reply + 'static) -> Rc<Self> {
+        Self::new_with_upload(move |request, _| script(request))
+    }
+
+    /// A factory whose script also gets the bytes of the upload body.
+    pub(super) fn new_with_upload(
+        script: impl Fn(&URLRequest, &[u8]) -> Reply + 'static,
+    ) -> Rc<Self> {
         Rc::new(Self {
             script: Rc::new(script),
             requested: Rc::new(RefCell::new(Vec::new())),
@@ -338,7 +468,7 @@ impl URLLoaderFactory for ScriptedFactory {
         loader: PendingReceiver<dyn URLLoader>,
         _request_id: i32,
         _options: u32,
-        request: URLRequest,
+        mut request: URLRequest,
         client: PendingRemote<dyn URLLoaderClient>,
         _traffic_annotation: MutableNetworkTrafficAnnotationTag,
     ) {
@@ -348,10 +478,17 @@ impl URLLoaderFactory for ScriptedFactory {
             drop(client);
             return;
         }
+        let elements = request
+            .request_body
+            .take()
+            .map(|body| body.elements)
+            .unwrap_or_default();
+        let report_progress = request.enable_upload_progress;
         let connection = Rc::new(Connection {
             client: RefCell::new(Some(client.bind())),
             body: RefCell::new(None),
             request: RefCell::new(None),
+            upload: RefCell::new(Vec::new()),
             redirect_to: RefCell::new(None),
         });
         let receiver = loader.bind(Rc::new(ScriptedLoader {
@@ -360,7 +497,25 @@ impl URLLoaderFactory for ScriptedFactory {
             connection: connection.clone(),
         }));
         self.loaders.borrow_mut().push(receiver);
-        answer(self.script.as_ref(), &self.requested, &connection, request);
+        let script = self.script.clone();
+        let requested = self.requested.clone();
+        read_upload(
+            elements.into_iter(),
+            Vec::new(),
+            Box::new(move |upload| match upload {
+                Ok(upload) => {
+                    if report_progress {
+                        report_upload_progress(&connection, upload.len());
+                    }
+                    answer(script.as_ref(), &requested, &connection, request, upload);
+                }
+                Err(error) => {
+                    for event in Reply::failed_before_headers(error).into_events() {
+                        run_event(&connection, event);
+                    }
+                }
+            }),
+        );
     }
 
     fn clone(&self, _factory: PendingReceiver<dyn URLLoaderFactory>) {
@@ -414,6 +569,20 @@ pub(super) struct Helper {
     /// How often the stream consumer was asked to retry
     /// (`download_as_stream_retries`).
     pub(super) stream_retries: usize,
+    /// `set_download_to_stream_capture_resume`: when set, `on_data_received`
+    /// keeps its resume closure instead of running it.
+    pub(super) capture_resume: bool,
+    /// The resume closure that was kept (`captured_stream_resume_`).
+    captured_resume: Option<Box<dyn FnOnce()>>,
+    /// `set_download_to_stream_async_resume`: when set, `on_data_received`
+    /// posts its resume on this queue instead of running it.
+    pub(super) async_resume: Option<TaskQueue>,
+    /// `set_download_to_stream_destroy_on_data_received`: the loader is
+    /// destroyed in `on_data_received`, before the data is read.
+    pub(super) destroy_on_data_received: bool,
+    /// `set_download_to_stream_destroy_on_retry`: the loader is destroyed in
+    /// `on_retry`, instead of starting the retry.
+    pub(super) destroy_on_retry: bool,
 }
 
 impl Helper {
@@ -434,7 +603,17 @@ impl Helper {
             destroy_loader_on_complete: false,
             expect_path_exists_on_error: false,
             stream_retries: 0,
+            capture_resume: false,
+            captured_resume: None,
+            async_resume: None,
+            destroy_on_data_received: false,
+            destroy_on_retry: false,
         }))
+    }
+
+    /// `TakeCapturedStreamResume`.
+    pub(super) fn take_captured_resume(&mut self) -> Option<Box<dyn FnOnce()>> {
+        self.captured_resume.take()
     }
 
     /// `StartSimpleLoader`: starts the loader with `factory`, or with `None`
@@ -568,7 +747,33 @@ pub(super) struct StreamAdapter(pub(super) Rc<RefCell<Helper>>);
 
 impl SimpleURLLoaderStreamConsumer for StreamAdapter {
     fn on_data_received(&mut self, data: &[u8], resume: Box<dyn FnOnce()>) {
-        self.0.borrow_mut().stream_body.extend_from_slice(data);
+        let destroy = self.0.borrow().destroy_on_data_received;
+        if destroy {
+            // The loader goes before the data is read, and the resume is never run.
+            let slot = self.0.borrow().loader.clone();
+            slot.borrow_mut().take();
+            let mut h = self.0.borrow_mut();
+            h.stream_body.extend_from_slice(data);
+            h.done = true;
+            return;
+        }
+        let mut h = self.0.borrow_mut();
+        h.stream_body.extend_from_slice(data);
+        if let Some(queue) = h.async_resume.clone() {
+            drop(h);
+            queue.post(resume);
+            return;
+        }
+        if h.capture_resume {
+            // The earlier closure runs first, as in C++, and is not dropped.
+            let earlier = h.captured_resume.replace(resume);
+            drop(h);
+            if let Some(earlier) = earlier {
+                earlier();
+            }
+            return;
+        }
+        drop(h);
         resume();
     }
 
@@ -595,10 +800,17 @@ impl SimpleURLLoaderStreamConsumer for StreamAdapter {
     }
 
     fn on_retry(&mut self, start_retry: Box<dyn FnOnce()>) {
-        {
+        let destroy = {
             let mut h = self.0.borrow_mut();
             h.stream_body.clear();
             h.stream_retries += 1;
+            h.destroy_on_retry
+        };
+        if destroy {
+            let slot = self.0.borrow().loader.clone();
+            slot.borrow_mut().take();
+            self.0.borrow_mut().done = true;
+            return;
         }
         start_retry();
     }

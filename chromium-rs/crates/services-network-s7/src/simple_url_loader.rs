@@ -21,16 +21,33 @@ pub mod body_reader;
 pub mod environment;
 
 mod body;
+#[cfg(test)]
+mod destroy_tests;
+#[cfg(test)]
+mod event_tests;
 mod file_errors;
 #[cfg(test)]
 mod matrix_tests;
 #[cfg(test)]
+mod mock_loader;
+#[cfg(test)]
+mod progress_tests;
+#[cfg(test)]
+mod retry_tests;
+#[cfg(test)]
 mod scripted_server;
+#[cfg(test)]
+mod stream_tests;
 mod string_upload;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod timeout_tests;
+#[cfg(test)]
+mod upload_tests;
 
 use std::cell::{Cell, RefCell};
+use std::panic::Location;
 use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
@@ -56,6 +73,7 @@ use net_base_s2::net_error_list::{
     Error, ERR_FAILED, ERR_HTTP_RESPONSE_CODE_FAILURE, ERR_IO_PENDING, ERR_NAME_NOT_RESOLVED,
     ERR_NETWORK_CHANGED, ERR_TIMED_OUT, ERR_UNEXPECTED, OK,
 };
+use net_base_s2::request_priority::RequestPriority;
 use net_extras_s1::redirect_info::RedirectInfo;
 use services_network_s1::resource_request_body::ResourceRequestBody;
 use services_network_s3::record_ontransfersizeupdate_utils::{
@@ -82,6 +100,12 @@ thread_local! {
 
 /// Value of `received_body_size` before it is known.
 const RECEIVED_BODY_SIZE_UNKNOWN: i64 = -1;
+
+/// The DCHECK of C++ `AttachStringForUpload` and `AttachFileForUpload`: a body
+/// is not attached to a GET or HEAD request.
+fn upload_method_allowed(method: &[u8]) -> bool {
+    method != b"GET" && method != b"HEAD"
+}
 
 /// Called with the owner token and the path of a file to upload.
 pub type RegisterFileCallback = Rc<dyn Fn(&UnguessableToken, &PathBuf)>;
@@ -160,9 +184,44 @@ impl RequestState {
     }
 }
 
+/// `base::TaskPriority`: the priority of a task, as `GetTaskPriority()` chooses
+/// it from the request priority. C++ runs the file work of a download to a file
+/// on a sequence of this priority. Here that work runs on the loader's queue,
+/// so the value has no effect on the download.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaskPriority {
+    /// `base::TaskPriority::BEST_EFFORT`.
+    BestEffort,
+    /// `base::TaskPriority::USER_VISIBLE`.
+    UserVisible,
+    /// `base::TaskPriority::USER_BLOCKING`.
+    UserBlocking,
+}
+
+/// A weak reference to a [`SimpleURLLoader`]: `WeakPtr<const SimpleURLLoader>`
+/// of `GetWeakPtr()`. The loader is a value that its owner holds, not an `Rc`,
+/// so the reference can only say whether the loader is still alive. It gives no
+/// access to the loader. Calls on the loader go through its owner, which can
+/// check the reference first.
+#[derive(Clone, Debug, Default)]
+pub struct SimpleURLLoaderWeakPtr {
+    alive: Weak<()>,
+}
+
+impl SimpleURLLoaderWeakPtr {
+    /// True while the loader that gave this reference is alive. A default
+    /// reference, which no loader gave, is never alive.
+    pub fn is_alive(&self) -> bool {
+        self.alive.strong_count() > 0
+    }
+}
+
 /// Everything that one loader holds.
 pub(crate) struct Inner {
     queue: TaskQueue,
+
+    /// `created_from_`: the place that called `Create`, as `Location::caller()`.
+    created_from: &'static Location<'static>,
 
     on_redirect_callback: Option<RedirectCallback>,
     on_response_started_callback: Option<OnResponseStartedCallback>,
@@ -225,9 +284,10 @@ pub struct SimpleURLLoader {
 }
 
 impl Inner {
-    fn new(queue: TaskQueue) -> Self {
+    fn new(queue: TaskQueue, created_from: &'static Location<'static>) -> Self {
         Self {
             queue,
+            created_from,
             on_redirect_callback: None,
             on_response_started_callback: None,
             on_upload_progress_callback: None,
@@ -256,10 +316,25 @@ impl Inner {
         }
     }
 
-    /// `GetTaskPriority()` is only used by the file handler in C++, which runs
-    /// on the loader's queue here, so it is not needed.
+    /// The environment of this thread. See [`environment`].
     fn environment(&self) -> Option<Rc<dyn SimpleUrlLoaderEnvironment>> {
         ENVIRONMENT.with(|e| e.borrow().clone())
+    }
+
+    /// `GetTaskPriority()`: chooses the priority from the request priority of
+    /// `resource_request_`. Without a request (an adopted one), it is best
+    /// effort, as in C++.
+    fn task_priority(&self) -> TaskPriority {
+        let Some(request) = self.resource_request.as_ref() else {
+            return TaskPriority::BestEffort;
+        };
+        if request.priority >= RequestPriority::Medium {
+            TaskPriority::UserBlocking
+        } else if request.priority >= RequestPriority::Low {
+            TaskPriority::UserVisible
+        } else {
+            TaskPriority::BestEffort
+        }
     }
 }
 
@@ -285,13 +360,14 @@ impl SimpleURLLoader {
     /// starts with one of the download methods, once.
     ///
     /// `queue` is the sequence of the loader, which C++ takes from the current
-    /// sequence.
+    /// sequence. The place that calls this is kept for [`Self::created_from`].
+    #[track_caller]
     pub fn create(
         queue: TaskQueue,
         resource_request: Box<ResourceRequest>,
         annotation_tag: MutableNetworkTrafficAnnotationTag,
     ) -> Self {
-        let mut inner = Inner::new(queue);
+        let mut inner = Inner::new(queue, Location::caller());
         inner.resource_request = Some(resource_request);
         inner.annotation_tag = Some(annotation_tag);
         let alive = Rc::new(());
@@ -305,12 +381,13 @@ impl SimpleURLLoader {
     /// `SimpleURLLoader::Create(original_url, url_loader_client_endpoints)`: a
     /// loader that adopts a request which is already in progress. The endpoints
     /// must not have been bound. Retries and upload bodies do not apply.
+    #[track_caller]
     pub fn create_adopting(
         queue: TaskQueue,
         original_url: GURL,
         url_loader_client_endpoints: URLLoaderClientEndpoints,
     ) -> Self {
-        let mut inner = Inner::new(queue);
+        let mut inner = Inner::new(queue, Location::caller());
         inner.final_url = original_url;
         inner.url_loader_client_endpoints = Some(url_loader_client_endpoints);
         let alive = Rc::new(());
@@ -657,6 +734,26 @@ impl SimpleURLLoader {
     pub fn get_num_retries(&self) -> i32 {
         self.handle.0.borrow().num_retries
     }
+
+    /// `created_from()`: the place that created the loader, as `Create` took it
+    /// with `base::Location::Current()` in C++.
+    pub fn created_from(&self) -> &'static Location<'static> {
+        self.handle.0.borrow().created_from
+    }
+
+    /// `GetWeakPtr()`: a weak reference that says whether this loader is alive.
+    /// The owner of the loader checks it before it calls the loader.
+    pub fn get_weak_ptr(&self) -> SimpleURLLoaderWeakPtr {
+        SimpleURLLoaderWeakPtr {
+            alive: Rc::downgrade(&self.alive),
+        }
+    }
+
+    /// `GetTaskPriority()`: the priority of the file work for this loader, from
+    /// its request. See [`TaskPriority`].
+    pub fn get_task_priority(&self) -> TaskPriority {
+        self.handle.0.borrow().task_priority()
+    }
 }
 
 impl Drop for SimpleURLLoader {
@@ -832,6 +929,12 @@ impl Handle {
         let mut inner = self.0.borrow_mut();
         inner.client_receiver = Some(receiver);
         inner.url_loader = Some(remote);
+        // `Start()` of the C++ timer stops a timer that is still running. A
+        // retry starts the timer again, so the timer of the failed attempt must
+        // not fire. Dropping the cancelled task only drops a `Weak`.
+        if let Some(stale) = inner.timeout_timer.take() {
+            inner.queue.cancel(stale);
+        }
         let duration = inner.timeout_duration;
         if duration != TimeDelta::ZERO {
             let weak = Rc::downgrade(&self.0);
@@ -864,12 +967,15 @@ impl Handle {
         };
         let retry_handle = self.clone();
         handler.prepare_to_retry(Box::new(move || {
-            retry_handle.start_retry();
+            retry_handle.on_ready_to_start();
         }));
     }
 
-    /// The `StartRequest` that `Retry` posts through the body handler.
-    fn start_retry(&self) {
+    /// `OnReadyToStart`: starts the request again on the factory that was kept
+    /// for the retry. C++ calls it when its factory clone is bound. Here the
+    /// factory is shared, so `Retry` calls it through the body handler, once the
+    /// handler is ready.
+    fn on_ready_to_start(&self) {
         let factory = self.0.borrow().url_loader_factory.clone();
         let Some(factory) = factory else {
             self.finish_with_result(ERR_UNEXPECTED);
@@ -1095,6 +1201,9 @@ impl Handle {
         let queue = self.0.borrow().queue.clone();
         let mut inner = self.0.borrow_mut();
         debug_assert!(inner.resource_request.is_some());
+        if let Some(request) = inner.resource_request.as_ref() {
+            debug_assert!(upload_method_allowed(&request.method));
+        }
         if upload_data.len() > SimpleURLLoader::K_MAX_UPLOAD_STRING_SIZE_TO_COPY {
             // The body is not attached here. A new pipe is made for each try.
             let environment = inner.environment();
@@ -1133,6 +1242,7 @@ impl Handle {
             let Some(request) = inner.resource_request.as_mut() else {
                 return;
             };
+            debug_assert!(upload_method_allowed(&request.method));
             debug_assert!(request.request_body.is_none());
             let mut body = ResourceRequestBody::default();
             body.append_file_range(upload_file_path.clone(), offset, length, Default::default());

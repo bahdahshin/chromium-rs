@@ -5,9 +5,10 @@
 //! Tests of `net/http/http_auth_controller_unittest.cc`, with the mock handler
 //! and mock factory of `net/http/http_auth_handler_mock.{h,cc}`.
 //!
-//! Four of the eight C++ tests are ported. The other four load the certificates
-//! `ok_cert.pem` and `wildcard.pem` from `net/data`, which is not in the source
-//! tree.
+//! All eight C++ tests are ported. The two certificates that four of them load
+//! are in `certs.rs`.
+
+mod certs;
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -23,7 +24,7 @@ use net_base_s4::auth::AuthCredentials;
 use net_base_s4::network_anonymization_key::NetworkAnonymizationKey;
 use net_dns_s1::host_resolver::HostResolver;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
-use net_http_s1::http_request_headers::HttpRequestHeaders;
+use net_http_s1::http_request_headers::{HttpRequestHeaders, AUTHORIZATION};
 use net_http_s1::http_response_headers::HttpResponseHeaders;
 use net_http_s4::http_request_info::HttpRequestInfo;
 use net_http_s7::http_auth::auth::{AuthorizationResult, Scheme, Target};
@@ -119,12 +120,13 @@ impl<'a> HttpAuthHandler<'a> for MockHandler<'a> {
         } else {
             0
         };
-        // The subclass changes the flags after the base `Init`. The properties
-        // were set already, so the handler is not connection based.
+        // The subclass changes the flags after the base `Init`, as its
+        // `set_connection_based(true)` does.
         if let Some(subclass) = self.spec.subclass {
             self.spec.allows_default_credentials = true;
             self.spec.allows_explicit_credentials = false;
             self.spec.connection_based = true;
+            self.base.properties |= IS_CONNECTION_BASED;
             if challenge.auth_scheme() == b"basic" {
                 self.base.auth_scheme = Some(Scheme::Basic);
                 // Reduce the score, so that the scheme ranks below Mock.
@@ -549,6 +551,221 @@ fn no_explicit_credentials_allowed() {
         OK,
         controller.maybe_generate_auth_token(&mut cache, &request, &ssl_info, None, &net_log)
     );
+}
+
+/// What the certificate tests have in common: the request, the headers of the
+/// first and of a later round, the two certificates and the factory.
+struct CertTest {
+    net_log: NetLogWithSource<'static>,
+    cache: HttpAuthCache,
+    request: HttpRequestInfo,
+    initial_headers: HttpResponseHeaders,
+    ssl_info1: SSLInfo,
+    ssl_info2: SSLInfo,
+    factory: MockFactory,
+}
+
+impl CertTest {
+    /// `handlers` mock handlers wait in the factory.
+    fn new(handlers: usize, connection_based: bool) -> Self {
+        let ssl_info = |der| SSLInfo {
+            cert: Some(certs::import_cert(der)),
+            ..SSLInfo::default()
+        };
+        let mut factory = MockFactory::new();
+        factory.do_init_from_challenge = true;
+        for _ in 0..handlers {
+            let spec = MockSpec {
+                connection_based,
+                ..MockSpec::new(false, OK)
+            };
+            factory.add_mock_handler(spec, Target::Server);
+        }
+        Self {
+            net_log: NetLogWithSource::default(),
+            cache: HttpAuthCache::new(false),
+            request: HttpRequestInfo {
+                method: "GET".to_owned(),
+                url: url_parse_s1::gurl("https://example.com"),
+                ..HttpRequestInfo::default()
+            },
+            initial_headers: headers_from_string(
+                "HTTP/1.1 401\r\n\
+                 WWW-Authenticate: Mock\r\n\
+                 \r\n",
+            ),
+            ssl_info1: ssl_info(certs::OK_CERT),
+            ssl_info2: ssl_info(certs::WILDCARD),
+            factory,
+        }
+    }
+
+    /// Makes the controller, handles the first challenge over a connection with
+    /// the first certificate, and sets the credentials.
+    fn start<'a>(
+        deps: &'a Url<'static>,
+        factory: &'a MockFactory,
+        cache: &mut HttpAuthCache,
+        headers: &HttpResponseHeaders,
+        ssl_info: &SSLInfo,
+        net_log: &NetLogWithSource<'a>,
+    ) -> HttpAuthController<'a, Url<'static>> {
+        let mut controller = HttpAuthController::new(
+            deps,
+            Target::Server,
+            url_parse_s1::gurl("https://example.com"),
+            NetworkAnonymizationKey::default(),
+            factory,
+            None,
+            Histograms::default(),
+        );
+        assert_eq!(
+            OK,
+            controller.handle_auth_challenge(cache, headers, ssl_info, false, false, net_log)
+        );
+        assert!(controller.have_auth_handler());
+        controller.reset_auth(
+            cache,
+            &AuthCredentials::from_parts(&utf16("user"), &utf16("pass")),
+        );
+        assert!(controller.have_auth());
+        controller
+    }
+}
+
+/// A later round over a connection with the first or the second certificate.
+/// Returns how many handlers still wait in the factory. A waiting handler is one
+/// in the C++ state `WAIT_FOR_INIT`.
+fn handlers_left_after_second_round(change_certificate: bool) -> usize {
+    let deps = deps();
+    let mut test = CertTest::new(2, true);
+    // A later-round challenge with a token, as a scheme with several rounds
+    // sends after the first token of the client.
+    let continuation_headers = headers_from_string(
+        "HTTP/1.1 401\r\n\
+         WWW-Authenticate: Mock token\r\n\
+         \r\n",
+    );
+    let mut controller = CertTest::start(
+        &deps,
+        &test.factory,
+        &mut test.cache,
+        &test.initial_headers,
+        &test.ssl_info1,
+        &test.net_log,
+    );
+    assert_eq!(
+        OK,
+        controller.maybe_generate_auth_token(
+            &mut test.cache,
+            &test.request,
+            &test.ssl_info1,
+            None,
+            &test.net_log
+        )
+    );
+    let ssl_info = if change_certificate {
+        &test.ssl_info2
+    } else {
+        &test.ssl_info1
+    };
+    assert_eq!(
+        OK,
+        controller.handle_auth_challenge(
+            &mut test.cache,
+            &continuation_headers,
+            ssl_info,
+            false,
+            false,
+            &test.net_log
+        )
+    );
+    assert!(controller.have_auth_handler());
+    let left = test.factory.handlers.borrow().len();
+    left
+}
+
+/// The two certificates differ, which the C++ tests assert first.
+#[test]
+fn the_certificates_differ() {
+    let ok = certs::import_cert(certs::OK_CERT);
+    let wildcard = certs::import_cert(certs::WILDCARD);
+    assert!(!ok.equals_excluding_chain(wildcard.as_ref()));
+}
+
+/// `HttpAuthControllerTest.ConnectionBasedHandlerReusedWhenCertificateUnchanged`.
+#[test]
+fn connection_based_handler_reused_when_certificate_unchanged() {
+    // The first handler goes on, and the second one is never used.
+    assert_eq!(1, handlers_left_after_second_round(false));
+}
+
+/// `HttpAuthControllerTest.ConnectionBasedHandlerDroppedOnCertificateChange`.
+#[test]
+fn connection_based_handler_dropped_on_certificate_change() {
+    // The first handler was dropped, and the second one took its place.
+    assert_eq!(0, handlers_left_after_second_round(true));
+}
+
+/// `HttpAuthControllerTest.`
+/// `ConnectionBasedHandlerDroppedOnCertificateChangeBeforeGenerate`.
+#[test]
+fn connection_based_handler_dropped_on_certificate_change_before_generate() {
+    let deps = deps();
+    let mut test = CertTest::new(1, true);
+    let mut controller = CertTest::start(
+        &deps,
+        &test.factory,
+        &mut test.cache,
+        &test.initial_headers,
+        &test.ssl_info1,
+        &test.net_log,
+    );
+    // The new connection has another certificate, so the handler of the first
+    // connection makes no token.
+    assert_eq!(
+        OK,
+        controller.maybe_generate_auth_token(
+            &mut test.cache,
+            &test.request,
+            &test.ssl_info2,
+            None,
+            &test.net_log
+        )
+    );
+    assert!(!controller.have_auth_handler());
+    assert!(!controller.have_auth());
+}
+
+/// `HttpAuthControllerTest.`
+/// `NonConnectionBasedHandlerKeptOnCertificateChangeBeforeGenerate`.
+#[test]
+fn non_connection_based_handler_kept_on_certificate_change_before_generate() {
+    let deps = deps();
+    let mut test = CertTest::new(1, false);
+    let mut controller = CertTest::start(
+        &deps,
+        &test.factory,
+        &mut test.cache,
+        &test.initial_headers,
+        &test.ssl_info1,
+        &test.net_log,
+    );
+    assert_eq!(
+        OK,
+        controller.maybe_generate_auth_token(
+            &mut test.cache,
+            &test.request,
+            &test.ssl_info2,
+            None,
+            &test.net_log
+        )
+    );
+    assert!(controller.have_auth_handler());
+    assert!(controller.have_auth());
+    let mut request_headers = HttpRequestHeaders::new();
+    controller.add_authorization_header(&mut request_headers);
+    assert!(request_headers.has_header(AUTHORIZATION));
 }
 
 /// `MatchesSchemeHostPort`: the controller matches the scheme, host and port of

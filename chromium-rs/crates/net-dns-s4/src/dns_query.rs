@@ -248,8 +248,9 @@ impl DnsQuery {
 
             // RDATA.
             let rdata = merged.buf();
-            // The length is written as a `uint16_t`, as in C++.
-            let rdlen = u16::try_from(rdata.len()).unwrap_or(u16::MAX);
+            // The length is written as a `uint16_t`, so a longer RDATA is cut to
+            // its low 16 bits, as in C++.
+            let rdlen = (rdata.len() & 0xFFFF) as u16;
             bytes.extend_from_slice(&rdlen.to_be_bytes());
             bytes.extend_from_slice(rdata);
         }

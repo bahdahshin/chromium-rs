@@ -41,8 +41,8 @@ use google_apis_gaia_s1::google_service_auth_error::{
 };
 
 use super::fake::{
-    Event, FakePrimaryMutator, FakeServices, ListAccountsResponse, ListedAccountParams,
-    SharedWorld, TestCapabilities, World,
+    Event, FakePrimaryMutator, FakeServices, GaiaSource, ListAccountsResponse, ListedAccountParams,
+    MultiloginMode, SharedWorld, TestCapabilities, World,
 };
 use super::PrimaryAccountChangeEvent;
 use super::{DiagnosticsObserver, IdentityManager, IdentityManagerServices, Observer};
@@ -316,6 +316,11 @@ impl Env {
                         self.im.on_refresh_token_available(&account_id);
                     }
                     Event::RefreshTokenRevoked(account_id) => {
+                        // The account fetcher observes the token service too.
+                        self.im
+                            .services()
+                            .account_fetcher()
+                            .on_refresh_token_revoked(&account_id);
                         self.im.on_refresh_token_revoked(&account_id);
                     }
                     Event::AuthErrorChanged(account_id, error) => {
@@ -513,6 +518,14 @@ impl Env {
         self.im
             .remove_access_token_from_cache(account_id, OAuthConsumerId::Sync, token);
         self.flush();
+    }
+
+    /// `AccountFetcherService::EnableAccountRemovalForTest`.
+    pub fn enable_account_removal_for_test(&self) {
+        self.im
+            .services()
+            .account_fetcher()
+            .enable_account_removal_for_test();
     }
 
     /// `ProfileOAuth2TokenService::RevokeCredentials` for an account that has
@@ -2156,12 +2169,22 @@ fn callback_sent_on_set_accounts_in_cookie_completed_success() {
     let error_from_completion = Rc::new(Cell::new(None));
     let error_sink = Rc::clone(&error_from_completion);
     env.cookie_manager().set_accounts_in_cookie(
+        MultiloginMode::UpdateCookieAccountsOrder,
         accounts.clone(),
+        GaiaSource::Chrome,
         Box::new(move |error| error_sink.set(Some(error))),
     );
     assert_eq!(
         vec![accounts],
         env.cookie_manager().pending_set_accounts_requests()
+    );
+    assert_eq!(
+        vec![(
+            MultiloginMode::UpdateCookieAccountsOrder,
+            GaiaSource::Chrome
+        )],
+        env.cookie_manager()
+            .pending_set_accounts_modes_and_sources()
     );
 
     env.cookie_manager()
@@ -2186,8 +2209,12 @@ fn callback_sent_on_set_accounts_in_cookie_completed_failure() {
 
     let error_from_completion = Rc::new(Cell::new(None));
     let error_sink = Rc::clone(&error_from_completion);
-    env.cookie_manager()
-        .set_accounts_in_cookie(accounts, Box::new(move |error| error_sink.set(Some(error))));
+    env.cookie_manager().set_accounts_in_cookie(
+        MultiloginMode::UpdateCookieAccountsOrder,
+        accounts,
+        GaiaSource::Chrome,
+        Box::new(move |error| error_sink.set(Some(error))),
+    );
 
     // Sample an erroneous response.
     let error = SetAccountsInCookieResult::PersistentError;
@@ -2632,10 +2659,9 @@ fn primary_account_info_after_signin_and_signout() {
 
 /// `TEST_F(IdentityManagerTest, PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval)`.
 ///
-/// The C++ test also enables the removal of accounts on revoke. The fake
-/// account tracker does not remove accounts on revoke, so the removal is not
-/// modelled. The test checks the primary account that the identity manager
-/// keeps, which the removal does not change.
+/// The account is removed from the account tracker on revoke, since removal
+/// is enabled, and the identity manager still returns the primary account info
+/// it stores.
 #[test]
 fn primary_account_info_after_signin_and_refresh_token_removal() {
     let env = Env::new();
@@ -2644,9 +2670,17 @@ fn primary_account_info_after_signin_and_refresh_token_removal() {
     // First ensure that the user is signed in from the POV of the IdentityManager.
     env.set_primary_account_for_email(TEST_EMAIL, ConsentLevel::Sync);
 
-    // Revoke the primary's account credentials from the token service. The
-    // identity manager still returns the primary account info it stores.
+    env.enable_account_removal_for_test();
+    // Revoke the primary's account credentials from the token service and
+    // check that the returned CoreAccountInfo is still valid since the
+    // identity manager stores it.
     env.revoke_credentials(&env.im().get_primary_account_id(ConsentLevel::Sync));
+    // The account tracker stopped tracking the account.
+    assert!(!env
+        .world
+        .borrow()
+        .accounts
+        .contains_key(&CoreAccountId::from_gaia_id(&test_gaia_id())));
 
     let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
     assert_eq!(test_gaia_id(), primary_account_info.gaia);

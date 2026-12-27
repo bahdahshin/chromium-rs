@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the implementation of the mDNS
-//! client and 36 of its 37 C++ tests are not ported, and six files were not
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -18,9 +17,17 @@
 //! - `net/dns/httpssvc_metrics.h` and `net/dns/httpssvc_metrics.cc`:
 //!   [`httpssvc_metrics`]. The whole file is ported, with its tests.
 //! - `net/dns/mdns_client.h` and `net/dns/mdns_client.cc`: [`mdns_client`], the
-//!   interfaces of the mDNS client, the interface list and the socket binding.
-//!   The two default constructors are not ported, so the file does not count
-//!   (see below).
+//!   interfaces of the mDNS client, the interface list, the socket binding and
+//!   the two default constructors, [`mdns_client::create_default_socket_factory`]
+//!   and [`mdns_client::create_default_client`]. The defaults take the network
+//!   interfaces and the UDP socket constructor from the caller, because no crate
+//!   has them (see "Differences" below).
+//! - `net/dns/mdns_client_impl.h` and `net/dns/mdns_client_impl.cc`:
+//!   [`mdns_client_impl`], the mDNS client with its socket factory, connection,
+//!   listeners and transactions. All classes are ported, and the cache is
+//!   [`mdns_cache`]. The record conversion from net-dns-s3 to `RecordParsed` is in
+//!   [`record_conversion`].
+//! - `net/dns/mdns_cache.{h,cc}`: [`mdns_cache`], the cache of mDNS records.
 //! - `net/cert/x509_util_nss.h` and `net/cert/x509_util_nss.cc`:
 //!   [`x509_util_nss`], the NSS certificate helpers. The whole file is ported,
 //!   with an NSS trait, a trait for the `X509Certificate` constructors that
@@ -31,72 +38,51 @@
 //!
 //! ## Not ported
 //!
-//! - `net/dns/mdns_client_impl.{h,cc}`: `MDnsSocketFactoryImpl`,
-//!   `MDnsConnection`, `MDnsClientImpl`, `MDnsListenerImpl` and
-//!   `MDnsTransactionImpl`. They are not ported. The INDEX lists the files for
-//!   this crate, but this crate has none of them. net-dns-14 has the same files
-//!   partly. Porting them here needs two types that do not fit together:
-//!   net-dns-14's `RecordParsed` reads records through its own
-//!   `DnsRecordParser` trait, which reads one record at a time and does not
-//!   read names inside rdata, and its A, PTR and NSEC rdata are test fakes.
-//!   net-dns-s3 has a `DnsRecordParser` and the real A, PTR and NSEC rdata, but
-//!   they use a different `RecordRdata` trait and a different record type, so
-//!   they do not fit `RecordParsed` either. `net/dns/mdns_cache.{h,cc}` is in
-//!   no crate, and the cache is part of the same port.
-//! - `MDnsSocketFactory::CreateDefault` and `MDnsClient::CreateDefault` in
-//!   `net/dns/mdns_client.cc`. They return `MDnsSocketFactoryImpl` and
-//!   `MDnsClientImpl`, which are not ported (see above). So
-//!   `net/dns/mdns_client.cc` is not complete, and the file does not count.
+//! - `NetLog` and the platform UDP socket. The C++ `CreateDefault` functions
+//!   and `CreateAndBindMDnsSocket` create the platform's `UDPServerSocket`, and
+//!   the mDNS code logs to `NetLog`. Neither is in any crate, so the caller gives
+//!   the socket constructor, and nothing is logged.
 //!
 //! ## Tests not ported
 //!
-//! - `net/dns/mdns_client_unittest.cc`, 37 tests. None of them is ported. 36
-//!   of them drive `MDnsClientImpl` and `MDnsConnection` from
-//!   `net/dns/mdns_client_impl.{h,cc}`, which are not ported (see above). They
-//!   also use `MockMDnsSocketFactory` and `MockMDnsDatagramServerSocket` from
-//!   `net/dns/mock_mdns_socket_factory.{h,cc}`, which no crate has. The 37th,
-//!   `MDnsSocketTest.MAYBE_CreateSocket`, calls `CreateAndBindMDnsSocket` with
-//!   `NetLog::Get()` and the real `UDPServerSocket` from
-//!   `net/socket/udp_server_socket.cc`, which is in no crate. [`mdns_client`]
-//!   tests the socket binding with a fake socket in
-//!   `create_and_bind_sets_up_the_ipv4_socket`. That is not one of the 37 tests.
-//! - `net/cert/x509_util_nss_unittest.cc`, 23 tests. Nine are ported with the
+//! - `net/dns/mdns_client_unittest.cc`, 37 tests, all ported with the same
+//!   packets and expected values: 36 in [`mdns_client_impl`], and
+//!   `MDnsSocketTest.CreateSocket` (`MAYBE_CreateSocket`, enabled on Linux) in
+//!   [`mdns_client`], with a fake socket in place of a real UDP socket and
+//!   `NetLog`. `MDnsTest.RefreshQueryMaxTTL` reads the absolute due time of the
+//!   earlier refresh that a listener scheduled, through a test-only record in
+//!   [`mdns_client_impl`], because the chromium-base `TaskQueue` has no
+//!   accessor for the due time of the next pending task.
+//! - `net/cert/x509_util_nss_unittest.cc`, 23 tests. Thirteen are ported with the
 //!   same inputs and expected values: `DupCERTCertificateList`,
-//!   `DupCERTCertificateList_EmptyList`, `CreateX509CertificateFromCERTCertificate_NoChain`,
+//!   `DupCERTCertificateList_EmptyList`, `IsSameCertificate`,
+//!   `DupCERTCertificate`, `CreateX509CertificateFromCERTCertificate_NoChain`,
 //!   `CreateX509CertificateFromCERTCertificate_EmptyChain`,
 //!   `CreateX509CertificateFromCERTCertificate_WithChain`,
 //!   `CreateX509CertificateListFromCERTCertificates`,
-//!   `CreateX509CertificateListFromCERTCertificates_EmptyList`, `GetDEREncoded`
-//!   and `CalculateFingerprint256`. They use the fake NSS and the fake
-//!   `X509Certificate` factory of [`x509_util_nss`]. The others are not ported:
-//!   - `IsSameCertificate`: it compares NSS certificates with real
-//!     `X509Certificate` objects from `X509Certificate::CreateFromBytes`. The
-//!     class `X509Certificate` is declared in `net/cert/x509_certificate.h`,
-//!     which is partly in net-ssl-s1, and its `.cc` file,
-//!     `net/cert/x509_certificate.cc`, is in no slice. The functions are
-//!     ported, and their own tests are in `x509_util_nss::tests`.
+//!   `CreateX509CertificateListFromCERTCertificates_EmptyList`, `GetDEREncoded`,
+//!   `CalculateFingerprint256`, and, with other certificates,
+//!   `CreateCERTCertificateListFromX509Certificate` and
+//!   `CreateCERTCertificateListFromX509CertificateErrors`. They use the fake NSS and the fake
+//!   `X509Certificate` factory of [`x509_util_nss`]. The fake factory keeps the
+//!   DER bytes and does not parse them. `DupCERTCertificate` and
+//!   `DupCERTCertificateList` check the object identity and the DER bytes, not
+//!   the subject name, which the fake NSS does not parse. `IsSameCertificate`
+//!   uses the factory's certificate in place of `X509Certificate::CreateFromBytes`.
+//!   The others are not ported:
 //!   - `CreateCERTCertificateFromBytes`, `CreateCERTCertificateFromBytesGarbage`,
-//!     `DupCERTCertificate`, `GetValidityTimes` and `GetValidityTimesOptionalArgs`
-//!     check what the NSS library parses: subject names, validity times and
-//!     whether garbage is rejected. The fake NSS does not parse DER. The
-//!     `DupCERTCertificate` test also checks the subject name after a release.
+//!     `GetValidityTimes` and `GetValidityTimesOptionalArgs` check what the NSS
+//!     library parses from DER: subject names, validity times and whether garbage
+//!     is rejected. The fake NSS does not parse DER.
 //!   - `CreateCERTCertificateFromX509Certificate`,
-//!     `CreateCERTCertificateListFromX509Certificate`,
-//!     `CreateCERTCertificateListFromX509CertificateErrors`,
 //!     `CreateCERTCertificateListFromBytes`, `GetDefaultNickname`,
 //!     `GetCERTNameDisplayName_CN`, `GetCERTNameDisplayName_O` and
-//!     `ParseClientSubjectAltNames` read PEM files such as `ok_cert.pem` and
-//!     `multi-root-chain1.pem` from `net/data`. That directory is not in the
-//!     source tree.
-//! - `net/http/http_auth_controller_unittest.cc`, 8 tests. Four are ported with
-//!   the same inputs and expected values: `PermanentErrors`, `Logging`,
-//!   `NoExplicitCredentialsAllowed` and `MatchesSchemeHostPort`, in
-//!   [`http_auth_controller`]. The other four load `ok_cert.pem` or
-//!   `wildcard.pem` from `net/data`, which is not in the source tree:
-//!   `ConnectionBasedHandlerReusedWhenCertificateUnchanged`,
-//!   `ConnectionBasedHandlerDroppedOnCertificateChange`,
-//!   `ConnectionBasedHandlerDroppedOnCertificateChangeBeforeGenerate` and
-//!   `NonConnectionBasedHandlerKeptOnCertificateChangeBeforeGenerate`.
+//!     `ParseClientSubjectAltNames` check the names that the NSS library parses
+//!     from certificate files.
+//! - `net/http/http_auth_controller_unittest.cc`: all 8 tests are ported with the
+//!   same inputs and expected values. `Logging` uses its own `NetLog` instead of
+//!   the global one. The tests of a changed server certificate have the bytes of
+//!   `ok_cert.pem` and `wildcard.pem` in `http_auth_controller/tests/certs.rs`.
 //!
 //! All 23 tests of `dns_query_unittest.cc` and all 6 tests of
 //! `httpssvc_metrics_unittest.cc` are ported with the same inputs and expected
@@ -129,6 +115,36 @@
 //!   `Rc<RefCell<dyn MDnsListenerDelegate>>`. C++ takes a raw pointer that the
 //!   caller keeps alive. Callbacks must not borrow the delegate again while the
 //!   client calls them.
+//! - [`mdns_client_impl`]: the objects share state through `Rc` and `Weak`
+//!   instead of raw pointers and `WeakPtr`. Callbacks run with no `RefCell` borrow
+//!   held, so a listener or transaction callback can start or drop another one.
+//!   The client's core is an `Rc<RefCell<Core>>` that a listener reaches through
+//!   a `Weak`.
+//! - [`mdns_client_impl`]: the cleanup timer is a `OneShotTimer` trait, and the
+//!   clock is a `Clock` trait object. C++ `base::OneShotTimer` and
+//!   `base::Clock` are used the same way. The default timer posts on a
+//!   `TaskQueue`, which is also the default clock.
+//! - [`mdns_client_impl`]: when a cache cleanup removes records, each record is
+//!   still cached while the listeners are told about it, and it is removed after
+//!   that, as in C++. The listeners of a packet are a snapshot: a listener that
+//!   is added while the core tells the others about a packet is not told about
+//!   that packet.
+//! - [`mdns_client_impl`]: a transaction's owner is not borrowed by its callback.
+//!   C++ `WeakPtr` checks are a flag that the owner clears when it is dropped.
+//! - `MDnsTest.TransactionReentrantDeleteFromCache`: the test calls the start
+//!   of the transaction's state, not `MDnsTransaction::start`, because the trait
+//!   method borrows the owner for the whole call. The owner is dropped from its
+//!   own cache callback during the start, and the start returns without a query,
+//!   as in C++.
+//! - `MDnsTest.TransactionReentrantDelete`: the owner drops the transaction in
+//!   the callback that runs from a timer, outside `Start`. This matches C++.
+//! - `MDnsTest.RefreshQueryMaxTTL`: the test-only record holds the absolute due
+//!   time of the earlier of the two refreshes that a listener schedules together,
+//!   `now + min(delay1, delay2)`. That is the time the next pending task runs.
+//! - [`mdns_client_impl`]: `DatagramServerSocket` has `recv_from`, `send_to` and
+//!   `get_local_address`. C++ `RecvFrom` takes an `IOBuffer` and a callback.
+//!   Here a pending read returns `ERR_IO_PENDING` and the callback is a boxed
+//!   `FnOnce`.
 //! - `get_mdns_interfaces_to_bind` takes the `NetworkInterfaceSource` trait of
 //!   net-base-s5, which stands for `GetNetworkList`.
 //! - `create_and_bind_mdns_socket` takes a closure that creates the socket. The
@@ -137,6 +153,13 @@
 //! - `bind` returns `ERR_ADDRESS_INVALID` when an address family is neither
 //!   IPv4 nor IPv6. The C++ endpoint is then invalid, and `Listen` fails. The
 //!   exact error code C++ returns in that case is not checked.
+//! - [`mdns_client_impl`]: `SocketHandler::start` returns `ERR_ADDRESS_INVALID`
+//!   when the socket's family is neither IPv4 nor IPv6. C++ only checks this
+//!   with a `DCHECK`. In a release build it sets an empty multicast endpoint and
+//!   starts the read loop anyway.
+//! - [`mdns_client_impl`]: `send_now` does nothing when no multicast address is
+//!   set, which is the state before `start`. C++ sends to its empty endpoint in
+//!   that state.
 //! - `get_mdns_group_end_point` and `get_mdns_receive_end_point` are re-exported
 //!   from net-cert-s2. They return `Option`, not an invalid endpoint.
 //! - The NSS functions of `x509_util_nss` take an `NssLibrary` trait object. The
@@ -174,6 +197,9 @@
 //!   result. The owner then calls `complete_generate_auth_token` with the cache,
 //!   and that runs the caller's callback. C++ runs the callback from the
 //!   handler's completion, which the cache cannot be reached from in Rust.
+//! - [`http_auth_controller`]: `maybe_generate_auth_token` takes its callback as
+//!   an `Option`. With `None`, nothing runs when the handler finishes, and the
+//!   result is still returned or stored.
 //! - [`http_auth_controller`]: `OnGenerateAuthTokenDone`, `TakeAuthInfo` and the
 //!   other methods take their arguments as Rust values. `TakeAuthInfo` swaps
 //!   with the caller's option, as C++ does. The C++ thread checks have no
@@ -198,5 +224,8 @@
 pub mod dns_query;
 pub mod http_auth_controller;
 pub mod httpssvc_metrics;
+pub mod mdns_cache;
 pub mod mdns_client;
+pub mod mdns_client_impl;
+pub mod record_conversion;
 pub mod x509_util_nss;

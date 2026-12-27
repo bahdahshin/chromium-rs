@@ -15,9 +15,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because `identity_manager` and the inputs
-//! of its ported tests were not fully compared with the C++, and one ported
-//! test leaves out the removal of the account.
+//! This crate has not been accepted, because `identity_manager` and three
+//! latency tests of the access token fetcher were not fully compared with the
+//! C++.
 //!
 //! ## Not ported
 //!
@@ -32,12 +32,18 @@
 //!   [`identity_manager::InternalServicePrefs`] trait, in the C++ order. The
 //!   internal services themselves have no crate, so the prefs they register
 //!   are not defined here. These parts are not ported:
-//!   - `GetAccountManagerFacade`: the ChromeOS account manager facade is in
-//!     `chromeos/ash`, which is not in this slice.
+//!   - `GetAccountManagerFacade`: the ChromeOS-only accessor returns
+//!     `account_manager::AccountManagerFacade`, a class of
+//!     `components/account_manager_core/account_manager_facade.h`, which no
+//!     crate has (`INDEX.tsv` does not list it). The port has no accessor for it.
 //!   - The Android JNI functions, and the iOS-only methods, are compiled only
 //!     for other systems.
-//!   - The friend functions and `FRIEND_TEST_ALL_PREFIXES` declarations of the
-//!     header have no meaning in Rust.
+//!   - The friend functions of the header (`ClearPrimaryAccount`,
+//!     `SetRefreshTokenForAccount`, `MakeAccountAvailable` and the others) are
+//!     defined in `identity_test_utils.cc`, which no crate has. The tests
+//!     reach the same state through the fake services of
+//!     `identity_manager::fake`, in `identity_manager::unittest`.
+//!     `FRIEND_TEST_ALL_PREFIXES` declarations have no meaning in Rust.
 //! - `types.h`: `NetworkResponseInfo`, `NetworkResponse` and `DebugStreamData`
 //!   have the implicit constructors and copy operations of Rust, not the C++
 //!   ones. The `operator<<` of `NetworkResponseInfo` is the `Display` impl in
@@ -85,13 +91,15 @@
 //!   - `BatchOfPrimaryAccountChanges`, `FindAccountInfoOnDeviceByGaiaIdFound`
 //!     and `FindAccountInfoOnDeviceByGaiaIdMissing`: iOS only.
 //!
-//!   Two ported cases do not model everything of their C++ counterparts:
-//!   `PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval` does not model
-//!   account removal on revoke, which `EnableAccountRemovalForTest` controls
-//!   in the C++, since the token service's account removal is not in a slice.
-//!   The cookie tests check the list-accounts and set-accounts requests of the
-//!   fake `GaiaCookieManagerService`, which does not model the `SetAccountsInCookie`
-//!   mode or source.
+//!   `PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval` enables account
+//!   removal on revoke, as the C++ does, and checks that the account tracker
+//!   stopped tracking the account. The fake account fetcher models only the
+//!   revoke path with network fetches disabled, since the fake never enables
+//!   them. The `CallbackSentOnSetAccountsInCookieCompleted_Success` test also
+//!   checks the mode, the source and the accounts of its
+//!   `SetAccountsInCookie` request of the fake `GaiaCookieManagerService`; the
+//!   C++ test checks only the result. The `_Failure` test checks the error
+//!   result only, as the C++ test does.
 //!
 //! ## Differences from the C++
 //!

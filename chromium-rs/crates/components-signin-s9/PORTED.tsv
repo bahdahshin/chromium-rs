@@ -24,7 +24,7 @@ components/signin/core/browser/account_preview_data_fetcher.cc	442	AccountPrevie
 components/signin/internal/identity_manager/profile_oauth2_token_service.h	184	(file)	(file) the constants, enums and types of the file are in their modules, see lib.rs
 components/signin/internal/identity_manager/profile_oauth2_token_service.h	184	ProfileOAuth2TokenService::set_all_credentials_loaded_for_testing	set_all_credentials_loaded_for_testing
 components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	(file)	(file) the constants, enums and types of the file are in their modules, see lib.rs
-components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	ProfileOAuth2TokenService::ProfileOAuth2TokenService	ProfileOAuth2TokenService::new
+components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	ProfileOAuth2TokenService::ProfileOAuth2TokenService	missing the constructor also sets the revocation callback of the delegate and observes it; the caller does both (see lib.rs)
 components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	ProfileOAuth2TokenService::~ProfileOAuth2TokenService	builtin Drop
 components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	ProfileOAuth2TokenService::CreateAccessTokenFetcher	create_access_token_fetcher
 components/signin/internal/identity_manager/profile_oauth2_token_service.cc	368	ProfileOAuth2TokenService::FixAccountErrorIfPossible	fix_account_error_if_possible

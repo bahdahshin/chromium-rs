@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the serial port is not ported,
-//! and ten files were not compared with the C++ by the second reviewer.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -22,6 +22,9 @@
 //! - `services/device/generic_sensor/platform_sensor_fusion.h` and `.cc`:
 //!   [`platform_sensor_fusion`]. Its traits are in [`platform_sensor`].
 //! - `media/formats/hls/media_segment.h` and `.cc`: [`media_segment`].
+//! - `services/device/serial/serial_port_impl.h` and `.cc`:
+//!   [`serial_port_impl`]. Its traits are the watcher and the data pipe ends,
+//!   and the mojo runtime that supplies them.
 //! - Not a C++ file of the slice: `orientation_util`, the linear acceleration
 //!   and the absolute orientation fusion algorithms. They are the classes that
 //!   `platform_sensor_fusion_unittest.cc` uses, and no crate has their `.cc`
@@ -29,11 +32,14 @@
 //!
 //! ## Not ported
 //!
-//! - `services/device/serial/serial_port_impl.h` and `.cc`: still to be ported.
-//!   This is not an exclusion. The class is a mojo service: it watches data
-//!   pipes, and its calls on `SerialIoHandler` are to be taken as traits. Its
-//!   ten tests in `serial_port_impl_unittest.cc` are to be ported with fakes.
-//!   Their rows in `PORTED.tsv` are `missing`, so the files do not count.
+//! - The mojo runtime of `serial_port_impl`: the watcher (`mojo::SimpleWatcher`)
+//!   and the task queue of the receiver's pipes are the trait
+//!   [`serial_port_impl::PortRuntime`]. No runtime is in this crate, so no
+//!   production watcher exists here, and a port can only be opened with one
+//!   that the caller supplies. The pipe ends of `chromium-mojom` are adapted by
+//!   [`serial_port_impl::ConsumerPipe`] and [`serial_port_impl::ProducerPipe`].
+//! - The Windows part of the `SerialPortImpl` destructor, which keeps the
+//!   pipes alive until the overlapped I/O completes (`KeepAliveUntil...`).
 //! - The `TRACE_EVENT`, `DCHECK_IS_ON()` and `DCHECK_CALLED_ON_VALID_SEQUENCE`
 //!   code of the C++ is not ported. The sequence checkers are replaced by the
 //!   single-thread types of Rust.
@@ -42,11 +48,24 @@
 //!
 //! ## Tests not ported
 //!
-//! The tests of `serial_port_impl_unittest.cc` (`SerialPortImplTest`:
-//! `WatcherClosedWhenPortClosed`, `PortClosedWhenWatcherClosed`, `FlushRead`,
-//! `OpenFailure`, `GetControlSignalsFailure`, `SetControlSignalsFailure`,
-//! `FlushWrite`, `Drain`, `Close` and `HandlerDestroyedOnThreadPoolWorker`)
-//! test `SerialPortImpl`, which is not ported.
+//! All ten tests of `serial_port_impl_unittest.cc` (`SerialPortImplTest`) are
+//! ported as `watcher_closed_when_port_closed`, `port_closed_when_watcher_closed`,
+//! `flush_read`, `open_failure`, `get_control_signals_failure`,
+//! `set_control_signals_failure`, `flush_write`, `drain`, `close` and
+//! `handler_destroyed_on_thread_pool_worker`. They use the `chromium-mojom`
+//! data pipes, and fake watchers that the test fires where the C++ watcher
+//! would run its callback. Two points differ:
+//! - `handler_destroyed_on_thread_pool_worker` does not run the handler's
+//!   destruction on a pool worker. This is a documented necessity: the
+//!   `SerialIoHandler` of `services-on-device-model-s2` is built as an `Rc`
+//!   and holds `Rc`s, so it is not `Send`, and the compiler does not allow it
+//!   to move to a worker. The test checks, on the test thread, that the
+//!   handler is released when the port closes and that its file is handed to
+//!   the operating system to close. The thread part is not checked.
+//! - The fake handler does not override `Open`, as the C++ fake does. The
+//!   base-class `Open` runs `ConfigurePortImpl` after the file opens, and the
+//!   fake answers that it succeeded, where the C++ fake fails the test if that
+//!   method is reached.
 //!
 //! All tests of `media_segment_unittest.cc`, `shared_http_cache_util_unittest.cc`,
 //! `pending_trust_token_store_unittest.cc` and `platform_sensor_fusion_unittest.cc`
@@ -56,7 +75,8 @@
 //! unit test file in the C++ source tree. `gpu_task_scheduler` has none either,
 //! so its six tests were written from the C++ `.cc` file: they check the
 //! creation of the sequence, the skipped task after `destroy_sequence`, the
-//! `destroy_sequence` in `Drop`, and the two `CHECK`s.
+//! `destroy_sequence` in `Drop`, the no-op `destroy_sequence` without a
+//! sequence, and the `CHECK` that a task needs a sequence.
 //!
 //! ## Differences from the C++
 //!
@@ -66,10 +86,14 @@
 //!   is queued, and it runs when the running operation returns, before the
 //!   outermost call returns. The C++ runs it at once, in the middle of the
 //!   running operation.
-//! - `tracing_features`: the defaults are those of Linux. On ChromeOS and
-//!   Fuchsia the C++ enables `kEnablePerfettoSystemTracing` by default. The
+//! - `tracing_features`: the C++ chooses the default of
+//!   `kEnablePerfettoSystemTracing` at build time, enabled on ChromeOS and
+//!   Fuchsia. Rust has no such build condition, so the caller gives the build
+//!   to [`tracing_features::enable_perfetto_system_tracing`]. The
 //!   `FeatureList` is passed as an `Option`: `None` is the C++ state where
-//!   `base::FeatureList::GetInstance()` is null.
+//!   `base::FeatureList::GetInstance()` is null. The Android and CastOS
+//!   default of `kTracingServiceInProcess` and of the browser shared memory is
+//!   not used, since those are other systems.
 //! - `gpu_task_scheduler`: `gpu::Scheduler` is the trait `Scheduler`, and the
 //!   owning `base::SingleThreadTaskRunner` is the trait `SingleThreadTaskRunner`.
 //!   The C++ sequence checker is not ported. `get_task_runner` returns a clone
@@ -96,6 +120,16 @@
 //!   fused sensor removes it from its sources, as the C++ destructor does.
 //!   `FakeProvider` keeps the sensors it makes in a typed list, so that the
 //!   tests can reach the methods of `FakeSensor`.
+//! - `serial_port_impl`: the port holds a strong reference to itself, which
+//!   `delete this` stands for. The reference is cleared on close, on a failed
+//!   open, on a bad message and on the disconnect of the receiver or the
+//!   watcher. The receiver's target holds the port weakly, so that there is no
+//!   cycle. The handler is `SerialIoHandler` from `services-on-device-model-s2`,
+//!   and its callbacks hold the port weakly, as the C++ `WeakPtr`s do. The
+//!   optional remotes are `Option`s (see the module). The data pipe ends are
+//!   two-phase through the traits [`serial_port_impl::DataPipeReader`] and
+//!   [`serial_port_impl::DataPipeWriter`]. `ProducerPipe` keeps the bytes that
+//!   the pipe did not take, and writes them before the next buffer.
 //! - `shared_http_cache_util`: reads `ResourceRequest` from `services-network-s6`,
 //!   and its flags from `net-base-s2`.
 
@@ -107,5 +141,6 @@ pub mod orientation_util;
 pub mod pending_trust_token_store;
 pub mod platform_sensor;
 pub mod platform_sensor_fusion;
+pub mod serial_port_impl;
 pub mod shared_http_cache_util;
 pub mod tracing_features;

@@ -6,9 +6,9 @@
 //! `base::SequencedTaskRunner` that posts its tasks to one sequence of the GPU
 //! scheduler.
 //!
-//! `gpu::Scheduler` is not ported in this crate yet (see the crate
-//! documentation), so the calls that the C++ makes on it are the trait
-//! [`ScheduleTaskSink`]. The scheduler implements it.
+//! The calls that the C++ makes on `gpu::Scheduler` are the trait
+//! [`ScheduleTaskSink`]. The scheduler does not implement it yet (see the
+//! crate documentation): its closures must be `Send`, and these are not.
 //!
 //! The C++ `base::SequencedTaskRunner` is not in `chromium-base`, so the part
 //! that this class implements and calls is the trait [`SequencedTaskRunner`].

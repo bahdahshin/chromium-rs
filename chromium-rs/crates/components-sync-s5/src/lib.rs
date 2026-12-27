@@ -33,8 +33,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because `proto_value_conversions` and
-//! some of the tests were not fully compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -110,13 +110,17 @@
 //!   `ArcPlayTermsOfServiceConsent.play_terms_of_service_hash` and
 //!   `AssistantActivityControlConsent.ui_audit_key`. The C++ `base::Value` DCHECKs
 //!   that a string is UTF-8, so for valid UTF-8 the output is the same.
-//! - `proto_visitors.h` has `VISIT_PROTO_FIELDS` blocks for 18 messages that no
-//!   converter in this file reaches, such as `DataTypeState`, `NigoriLocalData`,
-//!   `CryptographerData` and `PersistedEntityData`. None of their fields is
-//!   reported by a converter here, so they are not ported in this file. Every
-//!   other block of `proto_visitors.h` was compared field by field: the same
-//!   fields are reported, and each field is a plain value, base64 `bytes`, a
-//!   secret, an enum name or a repeated field, as the macro says.
+//! - `proto_visitors.h` has 290 `VISIT_PROTO_FIELDS` blocks. 270 of them are
+//!   reached by a converter in this file. The other 20 are for 19 messages that
+//!   no converter here reaches, such as `DataTypeState`, `NigoriLocalData`,
+//!   `CryptographerData` and `PersistedEntityData`, and for
+//!   `google::protobuf::Timestamp`. None of their fields is reported by a
+//!   converter here, so they are not ported in this file. Every block of the 270
+//!   reached messages was compared with the Rust converters by script: the same
+//!   field names are reported with the same kinds (plain value, base64 `bytes`,
+//!   secret, enum name or repeated field, as the macro says), and the Rust
+//!   converter for each scalar field has the Rust type of the field in
+//!   `chromium-proto`.
 //! - `DataTypeStore` derives from `DataTypeStoreBase`, which is not ported. The
 //!   types of that header are stand-ins in [`data_type_store`].
 //! - `DataTypeSyncBridge` is a trait, with the types of the header that are not

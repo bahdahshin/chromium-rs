@@ -21,8 +21,13 @@ use chromium_base::task::TaskQueue;
 use chromium_base::time::TimeDelta;
 use chromium_base::token::TestRandom;
 use chromium_mojom::services::network::public::mojom::fetch_api::CredentialsMode;
+use chromium_proto::components::policy::proto::device_management_backend::{
+    DeviceManagementErrorDetail, DeviceManagementResponse,
+};
+use chromium_proto::wire::Message;
 use components_policy_s1::cloud_policy_constants::DeviceManagementStatus;
 use components_policy_s1::dm_auth::DMAuth;
+use components_policy_s2::features::CBCM_REQUIRE_ERROR_DETAIL_FOR_UNENROLLMENT;
 use net_base_s2::load_flags::LOAD_BYPASS_PROXY;
 use net_base_s2::net_error_list::{
     ERR_NETWORK_CHANGED, ERR_PROXY_CONNECTION_FAILED, ERR_TIMED_OUT, OK,
@@ -65,10 +70,16 @@ impl Configuration for TestServiceConfiguration {
 /// A request that the fake loader has not answered yet.
 struct PendingRequest {
     id: u64,
+    /// The job was cancelled. As in `network::TestURLLoaderFactory`, the entry
+    /// stays in the list until a response for its URL removes it, and it
+    /// never completes.
+    cancelled: bool,
     url: GURL,
     load_flags: i32,
     credentials_mode: CredentialsMode,
     site_for_cookies: SiteForCookies,
+    /// The `Authorization` header, if the request has one.
+    authorization: Option<Vec<u8>>,
     payload: Vec<u8>,
     complete: Box<dyn FnOnce(LoaderResult)>,
 }
@@ -124,6 +135,14 @@ impl FakeUrlLoaderFactory {
             .map(|r| r.site_for_cookies.clone())
     }
 
+    /// `request.headers.GetHeader("Authorization")`.
+    fn authorization_at(&self, index: usize) -> Option<Vec<u8>> {
+        self.pending
+            .borrow()
+            .get(index)
+            .and_then(|r| r.authorization.clone())
+    }
+
     fn payload_at(&self, index: usize) -> Option<Vec<u8>> {
         self.pending.borrow().get(index).map(|r| r.payload.clone())
     }
@@ -148,7 +167,9 @@ impl FakeUrlLoaderFactory {
             completed
         };
         for request in completed {
-            (request.complete)(result.clone());
+            if !request.cancelled {
+                (request.complete)(result.clone());
+            }
         }
     }
 }
@@ -164,10 +185,15 @@ impl SharedUrlLoaderFactory for FakeUrlLoaderFactory {
         let timeout = request.timeout;
         self.pending.borrow_mut().push(PendingRequest {
             id,
+            cancelled: false,
             url: request.resource_request.url.clone(),
             load_flags: request.resource_request.load_flags,
             credentials_mode: request.resource_request.credentials_mode,
             site_for_cookies: request.resource_request.site_for_cookies.clone(),
+            authorization: request
+                .resource_request
+                .headers
+                .get_header(b"Authorization"),
             payload: request.payload,
             complete: on_complete,
         });
@@ -180,10 +206,13 @@ impl SharedUrlLoaderFactory for FakeUrlLoaderFactory {
                 }
             });
         }
-        // Cancelling removes the request, as destroying the loader does.
+        // Cancelling marks the request, as destroying the loader does. The
+        // entry stays in the list, as in `TestURLLoaderFactory`.
         LoaderHandle::new(move || {
             if let Some(factory) = weak.upgrade() {
-                factory.pending.borrow_mut().retain(|r| r.id != id);
+                if let Some(entry) = factory.pending.borrow_mut().iter_mut().find(|r| r.id == id) {
+                    entry.cancelled = true;
+                }
             }
         })
     }
@@ -195,8 +224,9 @@ impl FakeUrlLoaderFactory {
         let request = {
             let mut pending = self.pending.borrow_mut();
             match pending.iter().position(|r| r.id == id) {
-                Some(index) => pending.remove(index),
-                None => return,
+                // A cancelled request keeps its entry and never completes.
+                Some(index) if !pending[index].cancelled => pending.remove(index),
+                _ => return,
             }
         };
         (request.complete)(LoaderResult {
@@ -226,10 +256,45 @@ enum Event {
     },
 }
 
-/// `MapNetErrorAndResponseToDMStatus` of `DMServerJobConfiguration`, for the
-/// status codes that the tests use. The `kDeviceNotFound` branch that reads the
-/// error details of the response is not ported: it needs the protobuf of the
-/// response, which is not part of this test helper.
+/// `MapNetErrorAndResponseToDMStatus` of `DMServerJobConfiguration` for the
+/// `kDeviceNotFound` response code, as on Linux (not ChromeOS). The response
+/// body is read for its error details, and `require_error_detail` is the value
+/// of `kCbcmRequireErrorDetailForUnenrollment`. Other codes use
+/// [`map_net_error_and_response_to_dm_status`].
+fn map_job_status(
+    net_error: i32,
+    response_code: i32,
+    response_body: &[u8],
+    require_error_detail: bool,
+) -> DeviceManagementStatus {
+    if net_error != OK || response_code != DeviceManagementService::DEVICE_NOT_FOUND {
+        return map_net_error_and_response_to_dm_status(net_error, response_code);
+    }
+    // The error details of the body decide the status, if the body parses.
+    if let Ok(response) = DeviceManagementResponse::decode(response_body) {
+        if response
+            .error_detail
+            .contains(&DeviceManagementErrorDetail::CBCM_DELETION_POLICY_PREFERENCE_DELETE_TOKEN)
+        {
+            return DeviceManagementStatus::DmStatusServiceDeviceNeedsReset;
+        }
+        if response.error_detail.contains(
+            &DeviceManagementErrorDetail::CBCM_DELETION_POLICY_PREFERENCE_INVALIDATE_TOKEN,
+        ) {
+            return DeviceManagementStatus::DmStatusServiceDeviceNotFound;
+        }
+    }
+    if require_error_detail {
+        DeviceManagementStatus::DmStatusHttpStatusError
+    } else {
+        DeviceManagementStatus::DmStatusServiceDeviceNotFound
+    }
+}
+
+/// `MapNetErrorAndResponseToDMStatus` of `DMServerJobConfiguration`, without
+/// the error details of a `kDeviceNotFound` response: that code maps to
+/// `DmStatusServiceDeviceNotFound` here. [`map_job_status`] adds the error
+/// details.
 fn map_net_error_and_response_to_dm_status(
     net_error: i32,
     response_code: i32,
@@ -296,6 +361,12 @@ struct TestConfig {
     payload: Vec<u8>,
     should_retry_response: RetryMethod,
     timeout: Option<TimeDelta>,
+    /// The HTTP status codes that the configuration retries
+    /// (`DMServerJobConfiguration::retryable_http_status_codes_`). `None`
+    /// uses `should_retry_response` for every response.
+    retryable_codes: Option<Vec<i32>>,
+    /// `kCbcmRequireErrorDetailForUnenrollment`, read when the response arrives.
+    require_error_detail: bool,
     events: Rc<RefCell<Vec<Event>>>,
     /// Runs inside the completion callback, after the event is recorded. The
     /// tests use it to drop the job in its own callback.
@@ -342,7 +413,12 @@ impl JobConfiguration for TestConfig {
             response_code,
             body: response_body.to_vec(),
         });
-        self.should_retry_response
+        match &self.retryable_codes {
+            // `DMServerJobConfiguration::ShouldRetry`.
+            Some(codes) if codes.contains(&response_code) => RetryMethod::RetryWithDelay,
+            Some(_) => RetryMethod::NoRetry,
+            None => self.should_retry_response,
+        }
     }
     fn on_before_retry(&mut self, response_code: i32, response_body: &[u8]) {
         self.events.borrow_mut().push(Event::JobRetry {
@@ -357,7 +433,12 @@ impl JobConfiguration for TestConfig {
         self.loader.clone()
     }
     fn on_url_load_complete(&mut self, net_error: i32, response_code: i32, response_body: &[u8]) {
-        let status = map_net_error_and_response_to_dm_status(net_error, response_code);
+        let status = map_job_status(
+            net_error,
+            response_code,
+            response_body,
+            self.require_error_detail,
+        );
         self.events.borrow_mut().push(Event::JobDone {
             status,
             net_error,
@@ -384,6 +465,8 @@ struct Fixture {
     last_job_type: String,
     /// How many samples of the request histogram were checked so far.
     checked_samples: usize,
+    /// Whether `kCbcmRequireErrorDetailForUnenrollment` is on in `features`.
+    require_error_detail: bool,
 }
 
 impl Fixture {
@@ -398,6 +481,7 @@ impl Fixture {
     fn with_features(features: FeatureList, initialize: bool) -> Self {
         let queue = TaskQueue::default();
         let histograms = Histograms::default();
+        let require_error_detail = features.is_enabled(&CBCM_REQUIRE_ERROR_DETAIL_FOR_UNENROLLMENT);
         let loader = FakeUrlLoaderFactory::new(queue.clone());
         let service = DeviceManagementService::new(
             Box::new(TestServiceConfiguration),
@@ -420,6 +504,7 @@ impl Fixture {
             expected_retry_count: 0,
             last_job_type: String::new(),
             checked_samples: 0,
+            require_error_detail,
         }
     }
 
@@ -460,6 +545,8 @@ impl Fixture {
             payload: payload.to_vec(),
             should_retry_response: method,
             timeout: (timeout.in_micros() != 0).then_some(timeout),
+            retryable_codes: None,
+            require_error_detail: self.require_error_detail,
             events: self.events.clone(),
             on_done: self.on_done.clone(),
         };
@@ -918,7 +1005,9 @@ fn cancel_during_retry() {
     // is made.
     drop(request_job);
     fixture.queue.run_until_idle();
-    assert_eq!(fixture.loader.pending_count(), 0);
+    // The retry request was started during the response, and it is cancelled
+    // now. Its entry stays in the list, as in `TestURLLoaderFactory`.
+    assert_eq!(fixture.loader.pending_count(), 1);
     assert_eq!(
         fixture.take_events(),
         vec![Event::JobRetry {
@@ -1070,3 +1159,15 @@ fn request_without_cookies() {
     assert_eq!(fixture.take_events().len(), 2);
     drop(job);
 }
+
+/// The `DeviceManagementServiceFailedRequestTest` cases.
+mod failed_request;
+
+/// The request-building cases of `DeviceManagementServiceTest`.
+mod requests;
+
+/// The `DeviceManagementServiceQueueTest` cases.
+mod queue;
+
+/// The retry cases of the time manipulation and the histogram tests.
+mod retry;
