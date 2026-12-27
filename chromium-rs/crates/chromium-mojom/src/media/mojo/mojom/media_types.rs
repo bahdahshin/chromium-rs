@@ -596,9 +596,11 @@ impl AutoPipReason {
     }
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct MediaLogRecord {
+    pub native: bindings::NativeValue,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
@@ -700,9 +702,11 @@ pub struct VideoDecoderConfig {
     pub spatial_format: VideoSpatialFormat,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct SubsampleEntry {
+    pub native: bindings::NativeValue,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]

@@ -1,0 +1,31 @@
+[package]
+name = "services-on-device-model-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/on_device_model/ml"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s10 = { path = "../components-sync-s10" }
+components-sync-s12 = { path = "../components-sync-s12" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s7 = { path = "../components-sync-s7" }
+services-device-s1 = { path = "../services-device-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+services-network-s4 = { path = "../services-network-s4" }
+services-webnn-s1 = { path = "../services-webnn-s1" }

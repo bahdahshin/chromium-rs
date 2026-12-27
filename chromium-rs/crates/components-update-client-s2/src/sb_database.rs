@@ -114,16 +114,28 @@ thread_local! {
         const { RefCell::new(None) };
 }
 
+/// `GetDatabaseFactory`: the factory slot of the database, which `f` reads or
+/// changes. The slot is empty unless a test registered a factory.
+fn get_database_factory<R>(f: impl FnOnce(&mut Option<Box<dyn SbDatabaseFactory>>) -> R) -> R {
+    DATABASE_FACTORY.with(|slot| f(&mut slot.borrow_mut()))
+}
+
+/// `GetStoreFactory`: the factory slot of the stores, which `f` reads or
+/// changes. The slot is empty unless a test registered a factory.
+fn get_store_factory<R>(f: impl FnOnce(&mut Option<Box<dyn SbStoreFactory>>) -> R) -> R {
+    STORE_FACTORY.with(|slot| f(&mut slot.borrow_mut()))
+}
+
 /// `SBDatabase::RegisterDatabaseFactoryForTest`. Only for tests. `None` restores
 /// the default factory.
 pub fn register_database_factory_for_test(factory: Option<Box<dyn SbDatabaseFactory>>) {
-    DATABASE_FACTORY.with(|slot| *slot.borrow_mut() = factory);
+    get_database_factory(|slot| *slot = factory);
 }
 
 /// `SBDatabase::RegisterStoreFactoryForTest`. Only for tests. `None` restores
 /// the V4 and V5 factories of `env`.
 pub fn register_store_factory_for_test(factory: Option<Box<dyn SbStoreFactory>>) {
-    STORE_FACTORY.with(|slot| *slot.borrow_mut() = factory);
+    get_store_factory(|slot| *slot = factory);
 }
 
 /// `GetMetricName`: the prefix, then `V5` or `V4`, then the suffix.
@@ -226,9 +238,8 @@ fn live(weak: &Weak<RefCell<SbDatabase>>) -> Option<Rc<RefCell<SbDatabase>>> {
 /// `SBDatabase::CreateStore`: the store for `list_info`. A store factory that
 /// a test registered is used first. Otherwise the V5 or the V4 factory is used.
 fn create_store(env: &SbDatabaseEnv, base_path: &Path, list_info: &ListInfo) -> SbStorePtr {
-    let from_test = STORE_FACTORY.with(|slot| {
-        slot.borrow()
-            .as_ref()
+    let from_test = get_store_factory(|slot| {
+        slot.as_ref()
             .map(|factory| factory.create_store(env.db_task_runner.clone(), base_path, list_info))
     });
     if let Some(store) = from_test {
@@ -274,9 +285,8 @@ fn create_on_task_runner(
         store_map.entry(*list_info.list_id()).or_insert(store);
     }
 
-    let factory_db = DATABASE_FACTORY.with(|slot| {
-        slot.borrow()
-            .as_ref()
+    let factory_db = get_database_factory(|slot| {
+        slot.as_ref()
             .map(|factory| factory.create(&env, std::mem::take(&mut store_map)))
     });
     let sb_database = match factory_db {
@@ -561,10 +571,7 @@ impl SbDatabase {
             drop(db);
             let weak_reply = weak;
             reply.post_task(Box::new(move || {
-                // `OnChecksumVerified` is bound to the weak pointer.
-                if live(&weak_reply).is_some() {
-                    db_ready_for_updates_callback(stores_to_reset);
-                }
+                on_checksum_verified(&weak_reply, db_ready_for_updates_callback, stores_to_reset);
             }));
         }));
     }
@@ -691,13 +698,27 @@ impl SbDatabase {
     }
 }
 
+/// `OnChecksumVerified`: runs on the callback sequence, and passes the stores to
+/// reset to the callback. The C++ binds it to the weak pointer of the database,
+/// so it does nothing once the database has been stopped or dropped.
+fn on_checksum_verified(
+    weak: &Weak<RefCell<SbDatabase>>,
+    db_ready_for_updates_callback: DatabaseReadyForUpdatesCallback,
+    stores_to_reset: Vec<ListIdentifier>,
+) {
+    if live(weak).is_some() {
+        db_ready_for_updates_callback(stores_to_reset);
+    }
+}
+
 /// `UpdatedStoreReady`: runs on the callback sequence, once a store update has
 /// been applied. The new store replaces the old one, and the files that the
-/// store no longer uses are deleted on the database sequence.
+/// store no longer uses are deleted on the database sequence. After a failed
+/// update there is no new store, and the old one stays.
 fn on_updated_store_ready(
     weak: Weak<RefCell<SbDatabase>>,
     identifier: ListIdentifier,
-    new_store: SbStorePtr,
+    new_store: Option<SbStorePtr>,
 ) {
     let Some(db) = live(&weak) else {
         return;
@@ -715,14 +736,14 @@ fn on_updated_store_ready(
             guard.pending_store_updates > 0,
             "a store became ready without an update"
         );
-        match guard.store_map.get_mut(&identifier) {
-            Some(slot) => {
+        match (guard.store_map.get_mut(&identifier), new_store) {
+            (Some(slot), Some(new_store)) => {
                 let old_store = std::mem::replace(slot, new_store);
                 let paths_in_use: BTreeSet<PathBuf> = slot.get_paths_in_use().into_iter().collect();
                 let store_path = slot.store_path().to_path_buf();
                 Some((old_store, store_path, paths_in_use))
             }
-            None => None,
+            _ => None,
         }
     };
 

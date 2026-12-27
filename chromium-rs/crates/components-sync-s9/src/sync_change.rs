@@ -280,7 +280,6 @@ mod tests {
         );
         // A move in C++ is a copy in Rust, so the original stays usable.
         let other = original.clone();
-        drop(original);
         assert_eq!(change_type, other.change_type());
         assert_eq!(
             ClientTagHash::from_unhashed(&primitives, DataType::Preferences, tag.as_bytes()),
@@ -293,6 +292,26 @@ mod tests {
         assert_eq!(
             Some(pref_name),
             other
+                .sync_data()
+                .get_specifics()
+                .map(|s| s.preference().name())
+        );
+        // The original instance remains valid and unmodified.
+        assert_eq!(change_type, original.change_type());
+        assert_eq!(
+            ClientTagHash::from_unhashed(&primitives, DataType::Preferences, tag.as_bytes()),
+            original
+                .sync_data()
+                .get_client_tag_hash()
+                .unwrap_or_default()
+        );
+        assert_eq!(
+            Some(DataType::Preferences),
+            original.sync_data().get_data_type()
+        );
+        assert_eq!(
+            Some(pref_name),
+            original
                 .sync_data()
                 .get_specifics()
                 .map(|s| s.preference().name())

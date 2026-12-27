@@ -433,8 +433,11 @@ impl<'a, D: UrlFunctions> HttpAuthController<'a, D> {
                     &self.net_log,
                     self.host_resolver,
                 );
-                if best.is_some() {
-                    self.handler = best;
+                // A handler without a scheme cannot be disabled, so it would be
+                // chosen again and the loop would not end. C++ handlers always
+                // have a scheme, so such a handler is not used.
+                if let Some(best) = best.filter(|handler| handler.auth_scheme().is_some()) {
+                    self.handler = Some(best);
                     self.handler_server_cert = ssl_info.cert.clone();
                     self.histogram_auth_event(AuthEvent::Start);
                 }
@@ -768,23 +771,23 @@ impl<'a, D: UrlFunctions> HttpAuthController<'a, D> {
             return false;
         };
         let realm = handler.state().realm.clone();
-        let Some(scheme) = handler.auth_scheme() else {
-            return false;
-        };
-
-        // The cache entry for the realm comes next.
-        if let Some(entry) = cache.lookup(
-            &self.auth_scheme_host_port,
-            self.target,
-            &realm,
-            scheme,
-            &self.network_anonymization_key,
-        ) {
-            let credentials = entry.credentials().clone();
-            self.identity.source = IdentitySource::RealmLookup;
-            self.identity.invalid = false;
-            self.identity.credentials = credentials;
-            return true;
+        // The cache is keyed by scheme, so a handler without a scheme (not
+        // possible in C++) has no entry. The default credentials step still runs.
+        if let Some(scheme) = handler.auth_scheme() {
+            // The cache entry for the realm comes next.
+            if let Some(entry) = cache.lookup(
+                &self.auth_scheme_host_port,
+                self.target,
+                &realm,
+                scheme,
+                &self.network_anonymization_key,
+            ) {
+                let credentials = entry.credentials().clone();
+                self.identity.source = IdentitySource::RealmLookup;
+                self.identity.invalid = false;
+                self.identity.credentials = credentials;
+                return true;
+            }
         }
 
         // Default credentials (single sign-on) are tried once, and only after the
@@ -808,13 +811,13 @@ impl<'a, D: UrlFunctions> HttpAuthController<'a, D> {
         let Some(handler) = self.handler.as_ref() else {
             return;
         };
-        let Some(scheme) = handler.auth_scheme() else {
-            return;
-        };
+        // C++ always fills the info. A handler without a scheme (not possible in
+        // C++) gets an empty scheme string.
+        let scheme = handler.auth_scheme().map_or("", scheme_to_string);
         self.auth_info = Some(AuthChallengeInfo {
             is_proxy: self.target == Target::Proxy,
             challenger: self.auth_scheme_host_port.clone(),
-            scheme: scheme_to_string(scheme).to_owned(),
+            scheme: scheme.to_owned(),
             realm: handler.state().realm.clone(),
             path: self.auth_path.clone(),
             challenge: String::from_utf8_lossy(&handler.state().auth_challenge).into_owned(),

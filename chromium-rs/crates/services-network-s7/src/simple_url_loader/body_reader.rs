@@ -69,8 +69,10 @@ impl BodyReader {
     pub fn start(self: &Rc<Self>, pipe: DataPipeConsumer, watchers: &dyn SimpleWatcherFactory) {
         let weak = Rc::downgrade(self);
         let on_ready: Rc<dyn Fn()> = Rc::new(move || {
+            // The upgraded Rc is moved into `read_data`, so no strong reference
+            // is held here while the reader runs.
             if let Some(reader) = weak.upgrade() {
-                reader.clone().read_data();
+                reader.read_data();
             }
         });
         let watcher = watchers.watch_consumer(&pipe, on_ready);
@@ -98,8 +100,16 @@ impl BodyReader {
     /// `ReadData()`. The delegate is called with no borrow of `state` held,
     /// since it may call back into this reader.
     fn read_data(self: Rc<Self>) {
-        let this = self;
+        // The loop keeps only a `Weak` between steps. A strong reference held
+        // across the delegate call would stop the reader from noticing that its
+        // owner dropped it during that call, as C++ notices through its weak
+        // pointer.
+        let mut weak_self = Rc::downgrade(&self);
+        drop(self);
         loop {
+            let Some(this) = weak_self.upgrade() else {
+                return;
+            };
             let pending = this.state.borrow().pending_error;
             if pending != OK {
                 this.close_pipe();
@@ -168,14 +178,16 @@ impl BodyReader {
                 return;
             };
             let slice = body.get(..copy_size as usize).unwrap_or(&[]);
+            weak_self = Rc::downgrade(&this);
+            drop(this);
             let error = delegate.on_data_read(slice);
             drop(delegate);
 
-            // The owner may have dropped the reader during the call. Only this
-            // function's Rc is left then.
-            if Rc::strong_count(&this) == 1 {
+            // The owner may have dropped the reader during the call. Then C++
+            // returns at once, because its weak pointer is gone.
+            let Some(this) = weak_self.upgrade() else {
                 return;
-            }
+            };
 
             // Wait for `resume` on ERR_IO_PENDING.
             if error == net_base_s2::net_error_list::ERR_IO_PENDING {
@@ -192,5 +204,114 @@ impl BodyReader {
         let mut state = self.state.borrow_mut();
         state.handle_watcher = None;
         state.body_data_pipe = None;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chromium_mojom::bindings::{self, DataPipeProducer};
+
+    /// The `on_ready` callback that the watcher was given, kept for the test.
+    type ReadySlot = Rc<RefCell<Option<Rc<dyn Fn()>>>>;
+
+    struct NoopWatcher;
+
+    impl SimpleWatcher for NoopWatcher {
+        fn arm_or_notify(&self) {}
+    }
+
+    struct SlotWatchers {
+        ready: ReadySlot,
+    }
+
+    impl SimpleWatcherFactory for SlotWatchers {
+        fn watch_consumer(
+            &self,
+            _pipe: &DataPipeConsumer,
+            on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            *self.ready.borrow_mut() = Some(on_ready);
+            Box::new(NoopWatcher)
+        }
+
+        fn watch_producer(
+            &self,
+            _pipe: &DataPipeProducer,
+            _on_ready: Rc<dyn Fn()>,
+        ) -> Box<dyn SimpleWatcher> {
+            Box::new(NoopWatcher)
+        }
+    }
+
+    /// Records the calls. The first data call drops the reader's owner.
+    #[derive(Default)]
+    struct Recorder {
+        calls: RefCell<Vec<String>>,
+        owner: RefCell<Option<Rc<BodyReader>>>,
+    }
+
+    impl BodyReaderDelegate for Recorder {
+        fn on_data_read(&self, data: &[u8]) -> Error {
+            self.calls.borrow_mut().push(format!("data:{}", data.len()));
+            let owner = self.owner.borrow_mut().take();
+            drop(owner);
+            OK
+        }
+
+        fn on_done(&self, error: Error, total_bytes: i64) {
+            self.calls
+                .borrow_mut()
+                .push(format!("done:{error}:{total_bytes}"));
+        }
+    }
+
+    /// C++ returns at once when its weak pointer to the reader is gone, so the
+    /// delegate gets no more calls, not even the close of the pipe.
+    #[test]
+    fn owner_dropping_reader_during_data_call_stops_reading() {
+        let (producer, consumer) = bindings::data_pipe(1024);
+        let ready: ReadySlot = Rc::new(RefCell::new(None));
+        let watchers = SlotWatchers {
+            ready: ready.clone(),
+        };
+        let delegate = Rc::new(Recorder::default());
+        let as_delegate: Rc<dyn BodyReaderDelegate> = delegate.clone();
+        let weak: Weak<dyn BodyReaderDelegate> = Rc::downgrade(&as_delegate);
+        let reader = BodyReader::new(weak, 1024);
+        reader.start(consumer, &watchers);
+        assert!(producer.write(b"abc").is_ok());
+        // The pipe closes after the data, before the watcher reports it.
+        drop(producer);
+        *delegate.owner.borrow_mut() = Some(reader);
+        let on_ready = ready.borrow().clone().expect("the reader watches its pipe");
+        on_ready();
+        assert_eq!(*delegate.calls.borrow(), vec!["data:3".to_string()]);
+        assert!(delegate.owner.borrow().is_none());
+    }
+
+    /// The normal path: the data and then the close reach the delegate.
+    #[test]
+    fn data_then_close_is_reported() {
+        let (producer, consumer) = bindings::data_pipe(1024);
+        let ready: ReadySlot = Rc::new(RefCell::new(None));
+        let watchers = SlotWatchers {
+            ready: ready.clone(),
+        };
+        let delegate = Rc::new(Recorder::default());
+        let as_delegate: Rc<dyn BodyReaderDelegate> = delegate.clone();
+        let weak: Weak<dyn BodyReaderDelegate> = Rc::downgrade(&as_delegate);
+        let reader = BodyReader::new(weak, 1024);
+        reader.start(consumer, &watchers);
+        assert!(producer.write(b"abc").is_ok());
+        drop(producer);
+        // The owner is kept, so the reader goes on to the close.
+        let _keep = reader.clone();
+        let on_ready = ready.borrow().clone().expect("the reader watches its pipe");
+        on_ready();
+        assert_eq!(
+            *delegate.calls.borrow(),
+            vec!["data:3".to_string(), "done:0:3".to_string()]
+        );
     }
 }

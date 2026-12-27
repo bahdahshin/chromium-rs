@@ -1,0 +1,26 @@
+[package]
+name = "remoting-host-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host/file_transfer"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s7 = { path = "../remoting-host-s7" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }

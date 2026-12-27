@@ -276,6 +276,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "chromeos-ash-s14"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s12",
+ "chromeos-ash-s2",
+ "chromium-base",
+ "net-base-s2",
+ "net-http-s1",
+ "net-log-s1",
+]
+
+[[package]]
+name = "chromeos-ash-s15"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s1",
+ "chromeos-ash-s10",
+ "chromeos-ash-s12",
+ "chromeos-ash-s13",
+ "chromeos-ash-s14",
+ "chromeos-components-s1",
+ "chromium-base",
+ "chromium-proto",
+ "components-viz-s1",
+ "content-public-s1",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "crypto-s2",
+]
+
+[[package]]
 name = "chromeos-ash-s2"
 version = "0.1.0"
 dependencies = [
@@ -687,6 +718,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-bookmarks-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-bookmarks-s1",
+ "components-cbor-s1",
+ "components-history-s1",
+ "components-optimization-guide-s4",
+ "components-update-client-s1",
+ "components-zucchini-s2",
+ "crypto-s1",
+ "ui-base-s2",
+ "ui-gfx-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-cbor-s1"
 version = "0.1.0"
 dependencies = [
@@ -920,6 +969,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-metrics-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-segmentation-platform-s5",
+ "components-sync-base-2",
+ "components-sync-s2",
+ "components-variations-s1",
+ "components-variations-s2",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "sql-s1",
+ "sql-s2",
+ "url-s2",
+]
+
+[[package]]
 name = "components-omnibox-s1"
 version = "0.1.0"
 dependencies = [
@@ -942,6 +1009,24 @@ dependencies = [
  "components-update-client-s1",
  "google-apis-gaia-s1",
  "third-party-api",
+ "url-s2",
+]
+
+[[package]]
+name = "components-omnibox-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-omnibox-s1",
+ "components-optimization-guide-s1",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-regional-capabilities-s1",
+ "components-sync-s3",
+ "components-url-formatter-s2",
+ "net-base-s1",
+ "third-party-api",
+ "url-parse-s1",
  "url-s2",
 ]
 
@@ -1093,6 +1178,32 @@ dependencies = [
  "third-party-api",
  "url-parse-s1",
  "url-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "components-optimization-guide-s8"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-autofill-s7",
+ "components-cbor-s1",
+ "components-history-s1",
+ "components-omnibox-s1",
+ "components-optimization-guide-s1",
+ "components-optimization-guide-s2",
+ "components-optimization-guide-s4",
+ "components-optimization-guide-s6",
+ "components-optimization-guide-s7",
+ "components-policy-s3",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-segmentation-platform-s6",
+ "components-trusted-vault-s2",
+ "components-update-client-s1",
+ "crypto-s1",
+ "url-parse-s1",
  "url-s2",
 ]
 
@@ -1278,6 +1389,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-password-manager-s8"
+version = "0.1.0"
+dependencies = [
+ "autofill-core-browser-1",
+ "chromium-base",
+ "chromium-mojom",
+ "components-autofill-s3",
+ "components-autofill-s4",
+ "components-autofill-s6",
+ "components-autofill-s8",
+ "components-autofill-s9",
+ "components-feature-engagement-s1",
+ "components-password-manager-s1",
+ "components-password-manager-s4",
+ "components-password-manager-s5",
+ "components-password-manager-s6",
+ "components-password-manager-s7",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-regional-capabilities-s1",
+ "components-safe-browsing-s3",
+ "components-signin-s1",
+ "components-signin-s5",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "components-sync-s2",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "google-apis-gaia-s1",
+ "net-base-s1",
+ "services-metrics-s1",
+ "third-party-api",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "components-policy-s1"
 version = "0.1.0"
 dependencies = [
@@ -1306,6 +1457,29 @@ dependencies = [
  "components-policy-s1",
  "components-policy-s2",
  "components-prefs-s1",
+]
+
+[[package]]
+name = "components-policy-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-policy-s1",
+ "components-policy-s2",
+ "components-zucchini-s1",
+ "net-base-s1",
+ "net-base-s2",
+ "net-cookies-s2",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s1",
+ "services-network-s6",
+ "services-network-s7",
+ "storage-browser-s1",
+ "url-parse-s1",
+ "url-s2",
 ]
 
 [[package]]
@@ -1477,6 +1651,33 @@ dependencies = [
  "content-public-s4",
  "crypto-s1",
  "sql-s1",
+]
+
+[[package]]
+name = "components-search-engines-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-autofill-s1",
+ "components-autofill-s10",
+ "components-autofill-s11",
+ "components-autofill-s3",
+ "components-autofill-s4",
+ "components-autofill-s9",
+ "components-bookmarks-s2",
+ "components-feature-engagement-s1",
+ "components-leveldb-proto-s2",
+ "components-policy-s2",
+ "components-regional-capabilities-s1",
+ "components-signin-s5",
+ "components-sync-base-2",
+ "components-sync-device-info-s1",
+ "crypto-s1",
+ "third-party-api",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -1720,6 +1921,48 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-signin-s9"
+version = "0.1.0"
+dependencies = [
+ "autofill-core-browser-1",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-autofill-s3",
+ "components-autofill-s6",
+ "components-autofill-s8",
+ "components-autofill-s9",
+ "components-history-s2",
+ "components-metrics-s2",
+ "components-password-manager-s1",
+ "components-password-manager-s4",
+ "components-password-manager-s5",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-signin-s1",
+ "components-signin-s2",
+ "components-signin-s3",
+ "components-signin-s5",
+ "components-signin-s6",
+ "components-signin-s7",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "components-variations-s2",
+ "crypto-obsolete-s1",
+ "google-apis-gaia-s1",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s1",
+ "services-network-s6",
+ "services-network-s7",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-subresource-filter-s1"
 version = "0.1.0"
 dependencies = [
@@ -1768,6 +2011,60 @@ dependencies = [
  "components-services-s1",
  "components-signin-s1",
  "components-sync-base-2",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+]
+
+[[package]]
+name = "components-sync-s10"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-password-manager-s3",
+ "components-policy-s1",
+ "components-policy-s2",
+ "components-policy-s3",
+ "components-policy-s4",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "components-sync-s11",
+ "components-sync-s2",
+ "components-sync-s3",
+ "components-sync-s4",
+ "components-sync-s5",
+ "components-sync-s7",
+ "google-apis-gaia-s1",
+ "third-party-api",
+]
+
+[[package]]
+name = "components-sync-s11"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-sync-base-2",
+ "components-sync-s5",
+ "components-sync-s8",
+]
+
+[[package]]
+name = "components-sync-s12"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-autofill-s6",
+ "components-password-manager-s3",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "components-sync-s10",
+ "components-sync-s2",
+ "components-sync-s3",
+ "components-sync-s4",
+ "components-sync-s5",
+ "components-sync-s7",
  "crypto-obsolete-s1",
  "crypto-s1",
 ]
@@ -1927,6 +2224,7 @@ dependencies = [
  "remoting-host-s9",
  "remoting-protocol-s2",
  "remoting-protocol-s4",
+ "url-parse-s1",
  "url-s2",
 ]
 
@@ -2025,6 +2323,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-url-formatter-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-regional-capabilities-s1",
+ "components-signin-s1",
+ "components-sync-s3",
+ "net-base-s1",
+ "third-party-api",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-url-matcher-s1"
 version = "0.1.0"
 dependencies = [
@@ -2106,6 +2420,32 @@ dependencies = [
  "components-variations-s1",
  "crypto-obsolete-s1",
  "crypto-s1",
+]
+
+[[package]]
+name = "components-variations-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-feature-engagement-s1",
+ "components-history-s1",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-safe-browsing-s1",
+ "components-safe-browsing-s2",
+ "components-safe-browsing-s4",
+ "components-safe-browsing-s6",
+ "components-segmentation-platform-s1",
+ "components-segmentation-platform-s3",
+ "components-segmentation-platform-s5",
+ "components-segmentation-platform-s6",
+ "components-signin-s1",
+ "components-variations-s1",
+ "components-variations-s3",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "services-network-s1",
 ]
 
 [[package]]
@@ -2366,6 +2706,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "device-bluetooth-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "dbus-s1",
+ "device-bluetooth-s1",
+ "device-bluetooth-s3",
+ "device-bluetooth-s4",
+]
+
+[[package]]
 name = "device-fido-cable-3"
 version = "0.1.0"
 dependencies = [
@@ -2513,6 +2864,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "device-fido-s9"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-cbor-s1",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "crypto-s2",
+ "device-bluetooth-s3",
+ "device-fido-s1",
+ "device-fido-s4",
+ "device-fido-s5",
+ "device-fido-s6",
+ "device-fido-s7",
+ "device-fido-s8",
+ "net-cert-s3",
+ "third-party-api",
+]
+
+[[package]]
 name = "google-apis-gaia-s1"
 version = "0.1.0"
 dependencies = [
@@ -2557,6 +2928,73 @@ dependencies = [
  "gpu-command-buffer-client-s1",
  "third-party-api",
  "ui-gfx-s2",
+]
+
+[[package]]
+name = "gpu-command-buffer-s10"
+version = "0.1.0"
+dependencies = [
+ "chrome-services-s2",
+ "chromium-base",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "gpu-command-buffer-s1",
+ "gpu-command-buffer-s3",
+ "gpu-command-buffer-s4",
+ "gpu-command-buffer-s5",
+ "gpu-command-buffer-s9",
+ "ui-gl-s1",
+]
+
+[[package]]
+name = "gpu-command-buffer-s11"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-safe-browsing-s3",
+ "components-safe-browsing-s6",
+ "components-services-s1",
+ "gpu-command-buffer-client-s1",
+ "gpu-command-buffer-s1",
+ "gpu-command-buffer-s2",
+ "gpu-command-buffer-s3",
+ "gpu-command-buffer-s7",
+ "gpu-config-s1",
+]
+
+[[package]]
+name = "gpu-command-buffer-s12"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "gpu-command-buffer-client-s1",
+ "gpu-command-buffer-s11",
+ "gpu-command-buffer-s2",
+ "gpu-command-buffer-s3",
+ "gpu-config-s1",
+]
+
+[[package]]
+name = "gpu-command-buffer-s13"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "gpu-command-buffer-s3",
+ "gpu-config-s1",
+ "gpu-vulkan-s1",
+ "net-base-s4",
+ "net-disk-cache-s1",
+ "net-disk-cache-s2",
+ "net-disk-cache-s5",
+ "net-http-s1",
+ "net-http-s4",
+ "third-party-api",
+ "ui-gfx-s1",
+ "ui-gfx-s3",
+ "ui-gl-s1",
 ]
 
 [[package]]
@@ -2678,6 +3116,34 @@ dependencies = [
  "url-parse-s1",
  "url-s2",
  "url-s3",
+]
+
+[[package]]
+name = "gpu-command-buffer-s9"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "crypto-s1",
+ "gpu-command-buffer-client-s1",
+ "gpu-command-buffer-s1",
+ "gpu-command-buffer-s2",
+ "gpu-command-buffer-s3",
+ "gpu-command-buffer-s8",
+ "gpu-config-s1",
+ "gpu-vulkan-s1",
+ "media-base-s9",
+ "media-formats-s2",
+ "net-disk-cache-s3",
+ "sql-s2",
+ "third-party-api",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+ "ui-gfx-s5",
+ "ui-gl-s1",
+ "ui-gl-s2",
 ]
 
 [[package]]
@@ -2903,6 +3369,20 @@ dependencies = [
  "media-parsers-s1",
  "sql-s2",
  "webm-parser",
+]
+
+[[package]]
+name = "media-formats-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "device-bluetooth-s1",
+ "gpu-command-buffer-s9",
+ "media-base-s8",
+ "media-base-s9",
+ "media-formats-s2",
+ "net-disk-cache-s3",
+ "sql-s2",
 ]
 
 [[package]]
@@ -3200,6 +3680,26 @@ dependencies = [
  "net-http-s1",
  "net-ssl-s1",
  "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "net-cert-s6"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "crypto-s1",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-cert-s2",
+ "net-cookies-s1",
+ "net-cookies-s2",
+ "net-disk-cache-s2",
+ "net-disk-cache-s3",
+ "net-http-s1",
+ "net-log-s1",
  "url-s2",
 ]
 
@@ -4100,6 +4600,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "remoting-host-s11"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "google-apis-gaia-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "remoting-base-s1",
+ "remoting-base-s2",
+ "remoting-base-s4",
+ "remoting-host-s2",
+ "remoting-host-s4",
+ "remoting-host-s7",
+ "remoting-host-s9",
+ "remoting-protocol-s4",
+]
+
+[[package]]
 name = "remoting-host-s2"
 version = "0.1.0"
 dependencies = [
@@ -4391,6 +4911,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "services-device-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "crypto-s1",
+ "gpu-command-buffer-client-s1",
+ "gpu-command-buffer-s12",
+ "gpu-command-buffer-s2",
+ "gpu-command-buffer-s3",
+ "media-base-s9",
+ "media-formats-s2",
+ "media-formats-s3",
+ "net-base-s2",
+ "net-http-s1",
+ "services-device-s1",
+ "services-device-s2",
+ "services-network-s6",
+ "services-network-s9",
+ "services-on-device-model-s1",
+ "services-on-device-model-s2",
+ "services-webnn-s1",
+ "sql-s2",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "services-metrics-s1"
 version = "0.1.0"
 dependencies = [
@@ -4567,6 +5117,7 @@ dependencies = [
  "components-crash-s1",
  "net-base-s1",
  "net-base-s2",
+ "net-extras-s1",
  "net-http-s1",
  "net-log-s1",
  "services-network-s1",
@@ -4655,6 +5206,31 @@ dependencies = [
  "services-tracing-s1",
  "services-webnn-s1",
  "storage-browser-s1",
+]
+
+[[package]]
+name = "services-on-device-model-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-crash-s1",
+ "components-prefs-s2",
+ "components-signin-s1",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "components-sync-s10",
+ "components-sync-s12",
+ "components-sync-s2",
+ "components-sync-s3",
+ "components-sync-s4",
+ "components-sync-s5",
+ "components-sync-s7",
+ "services-device-s1",
+ "services-device-s2",
+ "services-network-s4",
+ "services-webnn-s1",
 ]
 
 [[package]]

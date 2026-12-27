@@ -15,9 +15,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 31 of the 68 C++ tests of
-//! `IdentityManager` and three of the access token fetcher are not ported, and
-//! the others were only partly compared with the C++.
+//! This crate has not been accepted, because `identity_manager` and the inputs
+//! of its ported tests were not fully compared with the C++, and one ported
+//! test leaves out the removal of the account.
 //!
 //! ## Not ported
 //!
@@ -42,7 +42,7 @@
 //!   have the implicit constructors and copy operations of Rust, not the C++
 //!   ones. The `operator<<` of `NetworkResponseInfo` is the `Display` impl in
 //!   [`types`]. `SerializeDebugStreamData` and `DeserializeDebugStreamData` are
-//!   are ported as [`types::serialize_debug_stream_data`] and
+//!   ported as [`types::serialize_debug_stream_data`] and
 //!   [`types::deserialize_debug_stream_data`]. They are defined in
 //!   `components/feed/core/v2/types.cc`, which is not in this slice; the port
 //!   follows that file's base64 and pickle layout.
@@ -60,79 +60,57 @@
 //! - `components/feed/core/v2/public/stream_type_unittest.cc`: both tests are
 //!   ported in [`stream_type`].
 //! - `components/signin/public/identity_manager/primary_account_access_token_fetcher_unittest.cc`:
-//!   23 of its 26 TEST cases are ported in `primary_account_access_token_fetcher::unittest`,
+//!   all 26 TEST cases are ported in `primary_account_access_token_fetcher::unittest`,
 //!   with the C++ inputs and expected values. The C++ fixture uses
 //!   `IdentityTestEnvironment`, which is in no slice, so the port uses a fake
-//!   identity manager. The 20 `TEST_P` cases are ported for both consent
-//!   levels, and the 3 `TEST_F` cases that are compiled only for ChromeOS are
-//!   ported too.
-//!   Not ported: `WaitForCredentialsRecordsLatencyOnSuccess`,
+//!   identity manager. The 20 `TEST_P` cases run for both consent levels, and
+//!   the 3 `TEST_F` cases that are compiled only for ChromeOS are ported too.
+//!   The three latency cases, `WaitForCredentialsRecordsLatencyOnSuccess`,
 //!   `RetryOnRequestCanceledDoesNotDoubleCountWaitTime` and
-//!   `ImmediateModeRecordsZeroRefreshTokenWait`. They check the
-//!   `Signin.AccessTokenFetch.Latency.*` histograms that `AccessTokenFetcher`
-//!   records in `components-signin-s5`, and the fake does not run that
-//!   fetcher. The tests `wait_for_credentials_passes_fetch_start_time_on_success`,
-//!   `retry_on_request_canceled_does_not_double_count_wait_time` and
-//!   `immediate_mode_records_zero_refresh_token_wait` check the fetch start time
-//!   that this fetcher passes to the token fetcher. They are not ports of the
-//!   three tests above.
+//!   `ImmediateModeRecordsZeroRefreshTokenWait`, use the real
+//!   `AccessTokenFetcher` of `components-signin-s5`, driven by a fake token
+//!   service, and check the `Signin.AccessTokenFetch.Latency.*` histograms of
+//!   `signin_metrics`. Each consent level runs on its own thread, since the
+//!   histograms are per thread.
 //! - `components/signin/public/identity_manager/identity_manager_unittest.cc`:
-//!   37 of its 68 `TEST_F` cases are ported in `identity_manager::unittest`,
+//!   63 of its 68 `TEST_F` cases are ported in `identity_manager::unittest`,
 //!   against the fake services of `identity_manager::fake`. The fake services
 //!   queue the events that the real services would send, and the fixture
-//!   flushes them, as the C++ `IdentityTestEnvironment` does.
-//!   The other 31 are not ported, each for the reason below.
-//!   - `PrimaryAccountInfoAfterSignin`, `PrimaryAccountInfoAfterSigninAndSignout`
-//!     and `HasPrimaryAccount`: they call `PrimaryAccountChangeEvent::GetEventTypeFor`
-//!     and `GetPreviousState`. The `PrimaryAccountChangeEvent` trait of this port
-//!     does not have them, and `primary_account_change_event.cc` has no crate.
-//!   - `PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval`: it uses
-//!     `EnableAccountRemovalForTest` and the revoke internals of the token
-//!     service, which are not in a slice.
-//!   - `CreateAccessTokenFetcherWithCustomURLLoaderFactory`,
-//!     `ObserveAccessTokenFetch`, `ObserveAccessTokenRequestCompletionWithoutRefreshToken`,
-//!     `ObserveAccessTokenRequestCompletionWithRefreshToken` and
-//!     `ObserveAccessTokenRequestCompletionAfterRevokingRefreshToken`: the
-//!     diagnostics they check come from `OAuth2AccessTokenManager`
-//!     (`google_apis/gaia/oauth2_access_token_manager.cc`), which has no crate.
-//!   - `IdentityManagerReflectsUpdatedEmailAddress`: ChromeOS only, and it
-//!     depends on the account info HTTP fetch of `AccountFetcherService`, which
-//!     has no crate.
-//!   - `CallbackSentOnSecondaryAccountRefreshTokenUpdateWithValidTokenWhenNoPrimaryAccount`,
-//!     `...WithInvalidTokenWhenNoPrimaryAccount` and
-//!     `...RemovalWhenNoPrimaryAccount`: they use `WithCookie(true)`, which
-//!     needs `GaiaCookieManagerService`, which has no crate.
-//!   - `CallbackSentOnUpdateToAccountsInCookieWithNoAccounts`,
-//!     `...WithOneAccount`, `...WithTwoAccounts`,
-//!     `CallbackSentOnUpdateToSignOutAccountsInCookie`,
-//!     `CallbackSentOnUpdateToAccountsInCookieWithStaleAccounts`,
-//!     `GetAccountsInCookieJarWithNoAccounts`, `...WithOneAccount`,
-//!     `...WithTwoAccounts`, `CallbackSentOnSetAccountsInCookieCompleted_Success`,
-//!     `CallbackSentOnSetAccountsInCookieCompleted_Failure` and
-//!     `CallbackSentOnAccountsCookieDeletedByUserAction`: the cookie list comes
-//!     from `GaiaCookieManagerService::ListAccounts` over HTTP, and the setting
-//!     of the cookie is `SetAccountsInCookie`. Neither service has a crate.
-//!   - `OnNetworkInitialized`: it needs the `services/network` cookie manager
-//!     and the `GaiaCookieManagerService` listener, which have no crate.
-//!   - `BatchChangeObserversAreNotifiedOnCredentialsUpdate`: it needs the
-//!     batch update of `ProfileOAuth2TokenService`, which is not in a slice,
-//!     and the `TestIdentityManagerObserver`, which has no crate.
-//!   - `ObserveOnAccountUpdated`: it needs the HTTP account info fetch of
-//!     `AccountFetcherService`, which has no crate.
+//!   flushes them, as the C++ `IdentityTestEnvironment` does. Each ported case
+//!   uses the C++ inputs and expected values.
+//!   The other 5 are compiled only for other platforms, and this port is built
+//!   for Linux:
+//!   - `IdentityManagerReflectsUpdatedEmailAddress`: ChromeOS only.
+//!   - `AccountInfoFetchedWhenRefreshTokenAvailable`: Android only.
 //!   - `BatchOfPrimaryAccountChanges`, `FindAccountInfoOnDeviceByGaiaIdFound`
-//!     and `FindAccountInfoOnDeviceByGaiaIdMissing`: they are compiled only for
-//!     iOS (`IS_IOS`), and this port is built for Linux.
-//!   - `AccountInfoFetchedWhenRefreshTokenAvailable`: it is compiled only for
-//!     Android (`IS_ANDROID`).
+//!     and `FindAccountInfoOnDeviceByGaiaIdMissing`: iOS only.
+//!
+//!   Two ported cases do not model everything of their C++ counterparts:
+//!   `PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval` does not model
+//!   account removal on revoke, which `EnableAccountRemovalForTest` controls
+//!   in the C++, since the token service's account removal is not in a slice.
+//!   The cookie tests check the list-accounts and set-accounts requests of the
+//!   fake `GaiaCookieManagerService`, which does not model the `SetAccountsInCookie`
+//!   mode or source.
 //!
 //! ## Differences from the C++
 //!
 //! - The C++ `IdentityManager` takes its services as `InitParameters` and owns
 //!   them. The port takes an [`identity_manager::IdentityManagerServices`]
-//!   value. [`identity_manager::IdentityManager::shutdown`] notifies the
-//!   observers but does not release the services, since they belong to the
-//!   caller. It also does not remove the diagnostics observer from the token
-//!   service, which the port does not register with.
+//!   value. [`identity_manager::IdentityManager::services`] replaces the C++
+//!   getters `GetPrimaryAccountManager`, `GetTokenService`,
+//!   `GetAccountTrackerService`, `GetAccountFetcherService` and
+//!   `GetGaiaCookieManagerService`: each one is an accessor of the value that
+//!   `services` returns. The C++ constructor connects the services to the
+//!   identity manager as observers. The port has no such wiring: the embedder
+//!   forwards the events of the services to the `on_*` methods of
+//!   [`identity_manager::IdentityManager`]. [`identity_manager::IdentityManager::shutdown`]
+//!   notifies the observers but does not release the services, since they
+//!   belong to the caller. It also does not remove the diagnostics observer
+//!   from the token service, which the port does not register with.
+//!   [`primary_account_change_event::PrimaryAccountChangeEvent`] is ported in
+//!   its own module, and the `PrimaryAccountChangeEvent` trait of
+//!   [`identity_manager`] has `to_event` to convert to it.
 //! - `GetDeviceAccountsSynchronizer` and the other mutator accessors return a
 //!   reference to what the services provide. The C++ returns null for some of
 //!   them on Linux (the device accounts synchronizer), and the port cannot
@@ -181,5 +159,6 @@ pub mod config;
 pub mod feed_api;
 pub mod identity_manager;
 pub mod primary_account_access_token_fetcher;
+pub mod primary_account_change_event;
 pub mod stream_type;
 pub mod types;

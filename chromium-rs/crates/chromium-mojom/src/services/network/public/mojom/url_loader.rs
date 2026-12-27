@@ -6,9 +6,11 @@
 
 use crate::bindings;
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct URLRequestRedirectInfo {
+    pub native: bindings::NativeValue,
 }
 
 #[derive(Debug)]

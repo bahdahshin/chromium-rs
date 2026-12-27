@@ -1,0 +1,91 @@
+# C++ file	lines	function	in Rust
+net/cert/crl_set.h	77	(file)	CrlSetResult, CrlList, CompactEntry, MAX_INLINE_SERIAL_LENGTH and CompactSerials in crl_set.rs
+net/cert/crl_set.h	77	CRLSet::CompactSerials::size	CompactSerials::size
+net/cert/crl_set.cc	445	(file)	constants kCurrentFileVersion and the record size limit in crl_set.rs; the trace event is left out; the blocklist is cert_verify_proc_blocklist.rs
+net/cert/crl_set.cc	445	ReadHeader	read_header
+net/cert/crl_set.cc	445	ReadCRL	read_crl
+net/cert/crl_set.cc	445	CopyHashListFromHeader	copy_hash_list_from_header
+net/cert/crl_set.cc	445	CopyHashToHashesMapFromHeader	copy_hash_to_hashes_map_from_header
+net/cert/crl_set.cc	445	CRLSet::Parse	CrlSet::parse
+net/cert/crl_set.cc	445	CRLSet::CheckSPKI	CrlSet::check_spki
+net/cert/crl_set.cc	445	CRLSet::CheckSubject	CrlSet::check_subject
+net/cert/crl_set.cc	445	CRLSet::CheckSerial	CrlSet::check_serial
+net/cert/crl_set.cc	445	CRLSet::IsKnownInterceptionKey	CrlSet::is_known_interception_key
+net/cert/crl_set.cc	445	CRLSet::IsExpired	CrlSet::is_expired
+net/cert/crl_set.cc	445	CRLSet::sequence	CrlSet::sequence
+net/cert/crl_set.cc	445	CRLSet::CrlsForTesting	CrlSet::crls_for_testing
+net/cert/crl_set.cc	445	CRLSet::NumSerialsForTesting	CrlSet::num_serials_for_testing
+net/cert/crl_set.cc	445	CRLSet::CompactSerials::CompactSerials	CompactSerials::new (the default constructor is the derived Default)
+net/cert/crl_set.cc	445	CRLSet::CompactSerials::MakeEntry	CompactSerials::make_entry
+net/cert/crl_set.cc	445	CRLSet::CompactSerials::Contains	CompactSerials::contains
+net/cert/crl_set.cc	445	CRLSet::BuiltinCRLSet	CrlSet::builtin_crl_set
+net/cert/crl_set.cc	445	CRLSet::EmptyCRLSetForTesting	CrlSet::empty_crl_set_for_testing
+net/cert/crl_set.cc	445	CRLSet::ExpiredCRLSetForTesting	CrlSet::expired_crl_set_for_testing
+net/cert/crl_set.cc	445	CRLSet::ForTesting	CrlSet::for_testing
+net/cert/internal/revocation_checker.h	38	(file)	RevocationPolicy, OcspVerifyResult, RevocationCertError, the update ages max_revocation_leaf_update_age and max_revocation_intermediate_update_age in revocation_checker.rs
+net/cert/internal/revocation_checker.cc	257	(file)	constants in revocation_checker.rs; the logging is left out
+net/cert/internal/revocation_checker.cc	257	MarkCertificateRevoked	mark_certificate_revoked
+net/cert/internal/revocation_checker.cc	257	CheckCertRevocation	check_cert_revocation
+net/cert/internal/revocation_checker.cc	257	CheckValidatedChainRevocation	check_validated_chain_revocation
+net/cert/internal/revocation_checker.cc	257	CheckChainRevocationUsingCRLSet	check_chain_revocation_using_crl_set
+net/websockets/websocket_inflater.h	81	(file)	WebSocketInflater constants and the zlib traits ZlibStream and ZlibBackend in websocket_inflater.rs
+net/websockets/websocket_inflater.h	81	WebSocketInflater::CurrentOutputSize	WebSocketInflater::current_output_size
+net/websockets/websocket_inflater.h	81	WebSocketInflater::zlib_error	WebSocketInflater::zlib_error
+net/websockets/websocket_inflater.h	81	WebSocketInflater::decompression_time	WebSocketInflater::decompression_time
+net/websockets/websocket_inflater.h	81	WebSocketInflater::decompressed_bytes	WebSocketInflater::decompressed_bytes
+net/websockets/websocket_inflater.h	81	WebSocketInflater::InputQueue::IsEmpty	InputQueue::is_empty
+net/websockets/websocket_inflater.cc	268	(file)	constants in websocket_inflater.rs; the DEFLATE tail block in WebSocketInflater::finish
+net/websockets/websocket_inflater.cc	268	ShrinkableIOBufferWithSize::ShrinkableIOBufferWithSize	builtin IOBufferWithSize::new (the size is known when get_output builds the buffer)
+net/websockets/websocket_inflater.cc	268	ShrinkableIOBufferWithSize::Shrink	WebSocketInflater::get_output (the output is built with its final size)
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::WebSocketInflater	WebSocketInflater::new
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::WebSocketInflater	WebSocketInflater::with_capacities
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::Initialize	WebSocketInflater::initialize
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::~WebSocketInflater	builtin Drop (the ZlibStream drops its zlib state)
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::AddBytes	WebSocketInflater::add_bytes
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::Finish	WebSocketInflater::finish
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::GetOutput	WebSocketInflater::get_output
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InflateWithFlush	WebSocketInflater::inflate_with_flush
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::Inflate	WebSocketInflater::inflate
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InflateChokedInput	WebSocketInflater::inflate_choked_input
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::Decompress	WebSocketInflater::decompress
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::CheckResult	WebSocketInflater::check_result
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::OutputBuffer	OutputBuffer::new
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::Size	OutputBuffer::size
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::GetTail	OutputBuffer::get_tail
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::Read	OutputBuffer::read
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::AdvanceHead	OutputBuffer::advance_head
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::OutputBuffer::AdvanceTail	OutputBuffer::advance_tail
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InputQueue::InputQueue	InputQueue::new
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InputQueue::Top	InputQueue::top
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InputQueue::Push	InputQueue::push
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InputQueue::Consume	InputQueue::consume
+net/websockets/websocket_inflater.cc	268	WebSocketInflater::InputQueue::TakeAndPushToLastBuffer	InputQueue::take_and_push_to_last_buffer
+net/cookies/cookie_monster_change_dispatcher.h	89	(file)	CookieChangeCallbackList, DispatchContext (the CookieMonster services) and Subscription in cookie_monster_change_dispatcher.rs
+net/cookies/cookie_monster_change_dispatcher.h	89	CookieMonsterChangeDispatcher::Subscription::domain_key	Subscription::domain_key
+net/cookies/cookie_monster_change_dispatcher.h	89	CookieMonsterChangeDispatcher::Subscription::name_key	Subscription::name_key
+net/cookies/cookie_monster_change_dispatcher.cc	212	(file)	constants kGlobalDomainKey and kGlobalNameKey as GLOBAL_KEY
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::Subscription::Subscription	CookieMonsterChangeDispatcher::make_subscription
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::Subscription::~Subscription	builtin Drop for Subscription
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::Subscription::DispatchChange	SubscriptionCore::dispatch_change
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::Subscription::DoDispatchChange	SubscriptionCore::do_dispatch_change
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::CookieMonsterChangeDispatcher	CookieMonsterChangeDispatcher::new
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::~CookieMonsterChangeDispatcher	builtin Drop
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::DomainKey	CookieMonsterChangeDispatcher::domain_key
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::DomainKey	CookieMonsterChangeDispatcher::domain_key_for_url
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::NameKey	name_key
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::AddCallbackForCookie	add_callback_for_cookie
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::AddCallbackForUrl	add_callback_for_url
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::AddCallbackForAllChanges	add_callback_for_all_changes
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::DispatchChange	CookieMonsterChangeDispatcher::dispatch_change
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::DispatchChangeToDomainKey	CookieMonsterChangeDispatcher::dispatch_change_to_domain_key
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::DispatchChangeToNameKey	CookieMonsterChangeDispatcher::dispatch_change_to_name_key
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::LinkSubscription	CookieMonsterChangeDispatcher::link_subscription
+net/cookies/cookie_monster_change_dispatcher.cc	212	CookieMonsterChangeDispatcher::UnlinkSubscription	unlink_subscription
+net/cookies/cookie_monster_netlog_params.h	33	(file)	declarations only; the six functions are the rows of the .cc file
+net/cookies/cookie_monster_netlog_params.cc	91	(file)	no constants
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterConstructorParams	net_log_cookie_monster_constructor_params
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterCookieAdded	net_log_cookie_monster_cookie_added
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterCookieDeleted	net_log_cookie_monster_cookie_deleted
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterCookieRejectedSecure	net_log_cookie_monster_cookie_rejected_secure
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterCookieRejectedHttponly	net_log_cookie_monster_cookie_rejected_httponly
+net/cookies/cookie_monster_netlog_params.cc	91	NetLogCookieMonsterCookiePreservedSkippedSecure	net_log_cookie_monster_cookie_preserved_skipped_secure

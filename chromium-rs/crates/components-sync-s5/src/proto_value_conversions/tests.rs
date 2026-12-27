@@ -3,7 +3,8 @@
 // found in the LICENSE file.
 
 //! Ports of the tests of `proto_value_conversions_unittest.cc`. The test of
-//! `UniquePositionToValue` is not ported, see the crate documentation.
+//! `UniquePositionToValue` is in `components-sync-s7/tests/`, see the crate
+//! documentation.
 
 use super::*;
 use chromium_base::strings::base64_encode;

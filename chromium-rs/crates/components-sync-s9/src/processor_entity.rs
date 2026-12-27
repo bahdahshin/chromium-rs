@@ -4,9 +4,9 @@
 
 //! `components/sync/model/processor_entity.h` and `.cc`.
 //!
-//! `ProcessorEntityMetadata` is in a header that no crate has. The part that
-//! this class uses is the trait [`ProcessorEntityMetadata`], which the caller
-//! implements. `ProcessorEntity` is generic over it.
+//! The metadata of the entity is a [`ProcessorEntityMetadata`]. The SHA-1 of
+//! the specifics needs an [`ObsoletePrimitives`], which the caller passes to
+//! the methods that hash.
 
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -24,106 +24,28 @@ use components_sync_s5::entity_data::EntityData;
 use components_sync_s7::engine::commit_and_get_updates_types::{
     CommitRequestData, CommitResponseData, UpdateResponseData, UNCOMMITTED_VERSION,
 };
+use crypto_obsolete_s1::primitives::ObsoletePrimitives;
 use url_s2::gurl::GURL;
 
-/// The part of `ProcessorEntityMetadata` that [`ProcessorEntity`] uses. Its
-/// methods have the behaviour of the C++ methods of the same names, which the
-/// implementation of the caller must keep.
-pub trait ProcessorEntityMetadata: Sized {
-    /// `ProcessorEntityMetadata::CreateNew`.
-    fn create_new(client_tag_hash: &ClientTagHash, server_id: &str, creation_time: Time) -> Self;
-
-    /// `ProcessorEntityMetadata::FromProto`. Returns `None` if the metadata is
-    /// invalid.
-    fn from_proto(metadata: EntityMetadata) -> Option<Self>;
-
-    /// `proto()`.
-    fn proto(&self) -> &EntityMetadata;
-
-    /// `GetClientTagHash`.
-    fn get_client_tag_hash(&self) -> ClientTagHash;
-
-    /// `MatchesData`.
-    fn matches_data(&self, data: &EntityData) -> bool;
-
-    /// `MatchesOwnBaseData`.
-    fn matches_own_base_data(&self) -> bool;
-
-    /// `MatchesBaseData`.
-    fn matches_base_data(&self, data: &EntityData) -> bool;
-
-    /// `IsUnsynced`.
-    fn is_unsynced(&self) -> bool;
-
-    /// `IsUnsyncedLocalCreation`.
-    fn is_unsynced_local_creation(&self) -> bool;
-
-    /// `IsVersionAlreadyKnown`.
-    fn is_version_already_known(&self, update_version: i64) -> bool;
-
-    /// `RecordIgnoredRemoteUpdate`.
-    fn record_ignored_remote_update(&mut self, update: &UpdateResponseData);
-
-    /// `RecordAcceptedRemoteUpdate`.
-    fn record_accepted_remote_update(
-        &mut self,
-        update: &UpdateResponseData,
-        trimmed_specifics: EntitySpecifics,
-        unique_position: Option<UniquePosition>,
-    );
-
-    /// `RecordForcedRemoteUpdate`.
-    fn record_forced_remote_update(
-        &mut self,
-        update: &UpdateResponseData,
-        trimmed_specifics: EntitySpecifics,
-        unique_position: Option<UniquePosition>,
-    );
-
-    /// `OverrideServerMetadata`.
-    fn override_server_metadata(&mut self, server_id: &str, server_version: i64);
-
-    /// `RecordLocalUpdate`.
-    fn record_local_update(
-        &mut self,
-        data: &EntityData,
-        trimmed_specifics: EntitySpecifics,
-        unique_position: Option<UniquePosition>,
-    );
-
-    /// `RecordLocalDeletion`.
-    fn record_local_deletion(&mut self, origin: &DeletionOrigin);
-
-    /// `RecordCommitResponse`.
-    fn record_commit_response(&mut self, data: &CommitResponseData);
-
-    /// `IncrementSequenceNumber`.
-    fn increment_sequence_number(&mut self);
-
-    /// `EstimateMemoryUsage`.
-    fn estimate_memory_usage(&self) -> usize;
-
-    /// `HasPendingAttachmentUpload`.
-    fn has_pending_attachment_upload(&self) -> bool;
-
-    /// `RecordAttachmentUploadQueued`.
-    fn record_attachment_upload_queued(&mut self, file_path: &Path);
-
-    /// `RecordAttachmentUploadResumeUrlReceived`.
-    fn record_attachment_upload_resume_url_received(&mut self, upload_url: &GURL);
-
-    /// `RecordAttachmentUploadCompleted`.
-    fn record_attachment_upload_completed(&mut self, temporary_blob_id: &str);
-
-    /// `RecordPendingAttachmentUploadCleared`.
-    fn record_pending_attachment_upload_cleared(&mut self);
-}
+use crate::processor_entity_metadata::ProcessorEntityMetadata;
 
 /// `base::GetDeleteFileCallback` on the background thread of the C++ thread
 /// pool. The caller supplies the deletion, since no thread pool exists here.
 pub trait AttachmentFileDeleter {
     /// Deletes the file at `file_path`, some time after this call.
     fn delete_file_async(&self, file_path: &Path);
+}
+
+/// The estimate of a string from its capacity, as `EstimateMemoryUsage` of a
+/// `std::string` gives it when the string is not stored inline. The C++ returns
+/// 0 for a short string that uses the short string optimisation. Rust has no
+/// such case, so every non-empty capacity counts here.
+fn string_usage(capacity: usize) -> usize {
+    if capacity == 0 {
+        0
+    } else {
+        capacity.saturating_add(1)
+    }
 }
 
 /// `ProcessorEntity::DeleteAttachmentFileAsync`.
@@ -136,24 +58,14 @@ pub fn delete_attachment_file_async(deleter: &dyn AttachmentFileDeleter, file_pa
     deleter.delete_file_async(file_path);
 }
 
-/// The estimate of a string from its capacity, as `EstimateMemoryUsage` of a
-/// `std::string` gives it.
-fn string_usage(capacity: usize) -> usize {
-    if capacity == 0 {
-        0
-    } else {
-        capacity.saturating_add(1)
-    }
-}
-
 /// `ProcessorEntity`: the state of one entity for the processor of its type.
 /// It keeps the metadata, and the data of a local change until the commit is
 /// acknowledged.
-pub struct ProcessorEntity<M: ProcessorEntityMetadata> {
+pub struct ProcessorEntity {
     /// `storage_key_`.
     storage_key: String,
     /// `metadata_`: the serializable sync metadata.
-    metadata: M,
+    metadata: ProcessorEntityMetadata,
     /// `commit_data_`: data that exists for items being committed only. It is
     /// moved away when the commit request is sent.
     commit_data: Option<Box<EntityData>>,
@@ -165,7 +77,7 @@ pub struct ProcessorEntity<M: ProcessorEntityMetadata> {
     deleter: Rc<dyn AttachmentFileDeleter>,
 }
 
-impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
+impl ProcessorEntity {
     /// `ProcessorEntity::CreateNew`: an item that was created locally or that
     /// was received from the server as new.
     pub fn create_new(
@@ -177,7 +89,7 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     ) -> Box<Self> {
         Box::new(Self::new(
             storage_key,
-            M::create_new(client_tag_hash, server_id, creation_time),
+            ProcessorEntityMetadata::create_new(client_tag_hash, server_id, creation_time),
             deleter,
         ))
     }
@@ -194,12 +106,16 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
         deleter: Rc<dyn AttachmentFileDeleter>,
     ) -> Option<Box<Self>> {
         debug_assert!(!storage_key.is_empty());
-        let entity_metadata = M::from_proto(metadata)?;
-        Some(Box::new(Self::new(storage_key, entity_metadata, deleter)))
+        let entity_metadata = ProcessorEntityMetadata::from_proto(metadata)?;
+        Some(Box::new(Self::new(storage_key, *entity_metadata, deleter)))
     }
 
     /// `ProcessorEntity::ProcessorEntity`.
-    fn new(storage_key: &str, metadata: M, deleter: Rc<dyn AttachmentFileDeleter>) -> Self {
+    fn new(
+        storage_key: &str,
+        metadata: ProcessorEntityMetadata,
+        deleter: Rc<dyn AttachmentFileDeleter>,
+    ) -> Self {
         let commit_requested_sequence_number = metadata.proto().acked_sequence_number();
         Self {
             storage_key: storage_key.to_owned(),
@@ -272,8 +188,8 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     }
 
     /// `MatchesData`.
-    pub fn matches_data(&self, data: &EntityData) -> bool {
-        self.metadata.matches_data(data)
+    pub fn matches_data(&self, primitives: &dyn ObsoletePrimitives, data: &EntityData) -> bool {
+        self.metadata.matches_data(primitives, data)
     }
 
     /// `MatchesOwnBaseData`.
@@ -282,8 +198,12 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     }
 
     /// `MatchesBaseData`.
-    pub fn matches_base_data(&self, data: &EntityData) -> bool {
-        self.metadata.matches_base_data(data)
+    pub fn matches_base_data(
+        &self,
+        primitives: &dyn ObsoletePrimitives,
+        data: &EntityData,
+    ) -> bool {
+        self.metadata.matches_base_data(primitives, data)
     }
 
     /// `IsUnsynced`.
@@ -351,14 +271,19 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     /// Panics if the entity is unsynced or has a pending attachment upload.
     pub fn record_accepted_remote_update(
         &mut self,
+        primitives: &dyn ObsoletePrimitives,
         update: &UpdateResponseData,
         trimmed_specifics: EntitySpecifics,
         unique_position: Option<UniquePosition>,
     ) {
         assert!(!self.is_unsynced());
         assert!(!self.has_pending_attachment_upload());
-        self.metadata
-            .record_accepted_remote_update(update, trimmed_specifics, unique_position);
+        self.metadata.record_accepted_remote_update(
+            primitives,
+            update,
+            trimmed_specifics,
+            unique_position,
+        );
         self.update_commit_data_and_sequence_after_remote_update();
     }
 
@@ -370,6 +295,7 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     /// Panics if the entity is not unsynced.
     pub fn record_forced_remote_update(
         &mut self,
+        primitives: &dyn ObsoletePrimitives,
         update: &UpdateResponseData,
         trimmed_specifics: EntitySpecifics,
         unique_position: Option<UniquePosition>,
@@ -377,8 +303,12 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
         assert!(self.is_unsynced());
         self.clear_pending_attachment_upload();
         self.commit_data = None;
-        self.metadata
-            .record_forced_remote_update(update, trimmed_specifics, unique_position);
+        self.metadata.record_forced_remote_update(
+            primitives,
+            update,
+            trimmed_specifics,
+            unique_position,
+        );
         self.update_commit_data_and_sequence_after_remote_update();
     }
 
@@ -394,6 +324,7 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     /// `RecordLocalUpdate`: applies a local change to the item.
     pub fn record_local_update(
         &mut self,
+        primitives: &dyn ObsoletePrimitives,
         data: Box<EntityData>,
         trimmed_specifics: EntitySpecifics,
         unique_position: Option<UniquePosition>,
@@ -402,16 +333,22 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
         // A pending attachment upload is carried over across local specifics
         // updates, unless `record_attachment_upload_queued` replaces it.
         self.metadata
-            .record_local_update(&data, trimmed_specifics, unique_position);
+            .record_local_update(primitives, &data, trimmed_specifics, unique_position);
         self.set_commit_data(data);
     }
 
     /// `RecordLocalDeletion`. Returns true if the server might know the entity,
-    /// so that a tombstone must be sent.
-    pub fn record_local_deletion(&mut self, origin: &DeletionOrigin) -> bool {
+    /// so that a tombstone must be sent. `chromium_version` is the value of
+    /// `version_info::GetVersionNumber()`.
+    pub fn record_local_deletion(
+        &mut self,
+        origin: &DeletionOrigin,
+        chromium_version: &str,
+    ) -> bool {
         self.clear_pending_attachment_upload();
         self.commit_data = None;
-        self.metadata.record_local_deletion(origin);
+        self.metadata
+            .record_local_deletion(origin, chromium_version);
         // Note (crbug.com/41329567): this check does not send a tombstone in some
         // cases where it should. The legacy behaviour is kept.
         self.metadata().server_version() != UNCOMMITTED_VERSION
@@ -514,13 +451,14 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
     }
 
     /// `EstimateMemoryUsage`: an estimate of the dynamically allocated memory.
+    /// The `unique_ptr` of the commit data counts the size of its `EntityData`,
+    /// as the C++ estimate does.
     pub fn estimate_memory_usage(&self) -> usize {
         let mut memory_usage = self.metadata.estimate_memory_usage();
         memory_usage += string_usage(self.storage_key.capacity());
-        memory_usage += self
-            .commit_data
-            .as_ref()
-            .map_or(0, |data| data.estimate_memory_usage());
+        memory_usage += self.commit_data.as_ref().map_or(0, |data| {
+            std::mem::size_of::<EntityData>().saturating_add(data.estimate_memory_usage())
+        });
         memory_usage
     }
 
@@ -640,3 +578,6 @@ impl<M: ProcessorEntityMetadata> ProcessorEntity<M> {
         PathBuf::from(file_path)
     }
 }
+
+#[cfg(test)]
+mod tests;

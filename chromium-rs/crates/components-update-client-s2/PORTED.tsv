@@ -57,8 +57,8 @@ components/update_client/protocol_handler.cc	13	ProtocolHandlerFactoryJSON::Crea
 components/safe_browsing/core/browser/db/sb_database.h	122	(file)	sb_database
 components/safe_browsing/core/browser/db/sb_database.cc	443	(file)	sb_database
 components/safe_browsing/core/browser/db/sb_database.cc	443	GetMetricName	get_metric_name
-components/safe_browsing/core/browser/db/sb_database.cc	443	GetDatabaseFactory	missing the factory is read inline in create_on_task_runner, not in a separate function
-components/safe_browsing/core/browser/db/sb_database.cc	443	GetStoreFactory	missing the factory is read inline in create_store, not in a separate function
+components/safe_browsing/core/browser/db/sb_database.cc	443	GetDatabaseFactory	get_database_factory
+components/safe_browsing/core/browser/db/sb_database.cc	443	GetStoreFactory	get_store_factory
 components/safe_browsing/core/browser/db/sb_database.cc	443	VerifyChecksums	verify_checksums
 components/safe_browsing/core/browser/db/sb_database.cc	443	RecordCheckStoresTimeTaken	record_check_stores_time_taken
 components/safe_browsing/core/browser/db/sb_database.cc	443	CheckStores	check_stores
@@ -81,7 +81,7 @@ components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::AreAllSt
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::GetStoresMatchingFullHash	SbDatabase::get_stores_matching_full_hash
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::ResetStores	SbDatabase::reset_stores
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::VerifyChecksum	SbDatabase::verify_checksum
-components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::OnChecksumVerified	missing the reply closure in SbDatabase::verify_checksum does this check inline
+components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::OnChecksumVerified	on_checksum_verified
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::IsStoreAvailable	SbDatabase::is_store_available
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::GetStoreSizeInBytes	SbDatabase::get_store_size_in_bytes
 components/safe_browsing/core/browser/db/sb_database.cc	443	SBDatabase::RecordFileSizeHistograms	SbDatabase::record_file_size_histograms

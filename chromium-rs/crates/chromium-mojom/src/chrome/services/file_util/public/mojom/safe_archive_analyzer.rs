@@ -12,9 +12,11 @@ pub struct ObfuscatedFileUtilHeaderData {
     pub nonce_prefix: [u8; 7],
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct SafeArchiveAnalyzerResults {
+    pub native: bindings::NativeValue,
 }
 
 /// `SafeArchiveAnalyzer::Name_`.

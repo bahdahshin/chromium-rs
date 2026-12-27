@@ -11,7 +11,7 @@
 //! The network side is [`super::scripted_server`], which answers with what the
 //! C++ `EmbeddedTestServer` answers for the same URL.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -23,12 +23,16 @@ use chromium_mojom::services::network::public::mojom::url_loader::{
 };
 use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory;
 use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+use chromium_mojom::services::network::public::mojom::url_response_head::URLResponseHead;
 use net_base_s2::net_error_list::{
-    ERR_CONTENT_DECODING_FAILED, ERR_CONTENT_LENGTH_MISMATCH, ERR_EMPTY_RESPONSE, ERR_FAILED,
-    ERR_HTTP_RESPONSE_CODE_FAILURE, ERR_INSUFFICIENT_RESOURCES, OK,
+    ERR_ACCESS_DENIED, ERR_CONTENT_DECODING_FAILED, ERR_CONTENT_LENGTH_MISMATCH,
+    ERR_EMPTY_RESPONSE, ERR_FAILED, ERR_HTTP_RESPONSE_CODE_FAILURE, ERR_INSUFFICIENT_RESOURCES,
+    ERR_NAME_NOT_RESOLVED, ERR_UNKNOWN_URL_SCHEME, OK,
 };
+use net_extras_s1::redirect_info::RedirectInfo;
 use services_network_s4::url_loader_completion_status::from_error_code;
 use services_network_s6::resource_request::ResourceRequest;
+use url_s2::gurl::GURL;
 
 use super::scripted_server::{DownloadType, Helper, Reply, ScriptedFactory, ALL_DOWNLOAD_TYPES};
 use super::tests::{status_code_of, TestEnvironment};
@@ -255,7 +259,8 @@ impl Drop for Fixture {
     }
 }
 
-/// The 200 response of the C++ `/echoheader?foo` (the header value is echoed).
+/// The 200 response of the C++ `/echoheader?foo`: the value of the request
+/// header, or `None` when the request does not have it.
 fn echo_header_reply(request: &URLRequest, header: &str) -> Reply {
     let value = request
         .headers
@@ -263,8 +268,56 @@ fn echo_header_reply(request: &URLRequest, header: &str) -> Reply {
         .iter()
         .find(|h| h.key.eq_ignore_ascii_case(header))
         .map(|h| h.value.clone())
-        .unwrap_or_default();
+        .unwrap_or_else(|| b"None".to_vec());
     Reply::ok(200, &value)
+}
+
+/// The path of a `https://example.com` URL of these tests.
+fn path_of(url: &str) -> &str {
+    url.strip_prefix("https://example.com").unwrap_or(url)
+}
+
+/// The script of the C++ `EmbeddedTestServer` for the URLs of these tests:
+/// `/echo`, `/echoheader?<name>`, and `/server-redirect?<url>` and
+/// `/server-redirect-307?<url>`. A redirect to a URL that is not http or https
+/// fails with `ERR_UNKNOWN_URL_SCHEME`, as the URLRequest does.
+fn server_script(request: &URLRequest) -> Reply {
+    let path = path_of(&request.url.url);
+    if let Some(target) = path.strip_prefix("/server-redirect-307?") {
+        return redirect_reply(307, "Temporary Redirect", target);
+    }
+    if let Some(target) = path.strip_prefix("/server-redirect?") {
+        return redirect_reply(301, "Moved Permanently", target);
+    }
+    if let Some(name) = path.strip_prefix("/echoheader?") {
+        return echo_header_reply(request, name);
+    }
+    if path == "/echo" {
+        return Reply::ok(200, b"Echo");
+    }
+    Reply::failed_before_headers(ERR_FAILED)
+}
+
+fn redirect_reply(code: u16, reason: &str, target: &str) -> Reply {
+    let url = url_parse_s1::gurl(target);
+    if url.scheme_is_http_or_https() {
+        Reply::redirect(code, reason, &url)
+    } else {
+        Reply::failed_before_headers(ERR_UNKNOWN_URL_SCHEME)
+    }
+}
+
+/// The value of header `name` in a raw response head, as `GetNormalizedHeader`
+/// returns it: the value is trimmed, and the name is compared without case.
+fn raw_header_value(head: &URLResponseHead, name: &str) -> Option<String> {
+    let raw = &head.headers.as_ref()?.headers;
+    raw.split(|&b| b == b'\n').find_map(|line| {
+        let line = std::str::from_utf8(line).ok()?.trim_end_matches('\r');
+        let (key, value) = line.split_once(':')?;
+        key.trim()
+            .eq_ignore_ascii_case(name)
+            .then(|| value.trim().to_string())
+    })
 }
 
 #[test]
@@ -557,6 +610,8 @@ fn invalid_gzip_reply() -> Reply {
         body: Vec::new(),
         status: from_error_code(ERR_CONTENT_DECODING_FAILED, TimeTicks::default()),
         silent: false,
+        redirect: None,
+        events: None,
     }
 }
 
@@ -901,4 +956,676 @@ fn download_to_symlink_fails() {
         b"sensitive data".to_vec(),
         std::fs::read(&target).expect("target")
     );
+}
+
+/// `kExpectedResponse` of `simple_url_loader_unittest.cc`.
+const EXPECTED_RESPONSE: &[u8] = b"Expected Response";
+
+const REDIRECT_TO_ECHO: &str = "https://example.com/server-redirect?https://example.com/echo";
+
+/// Starts the loader of `case` for `url`, with the server of these tests.
+fn redirect_fixture(
+    case: Case,
+    url: &str,
+) -> (
+    Fixture,
+    Rc<RefCell<Helper>>,
+    Option<Rc<dyn URLLoaderFactory>>,
+) {
+    let fx = Fixture::new(case, server_script);
+    let (helper, factory) = fx.helper(case, url);
+    (fx, helper, factory)
+}
+
+/// The URL before a redirect and the `RedirectInfo` that the redirect callback
+/// got, with the response code of its head, one entry per redirect.
+type RedirectLog = Rc<RefCell<Vec<(String, String, Option<i32>)>>>;
+
+fn logging_callback(
+    log: &RedirectLog,
+    remove: &'static [&'static str],
+) -> crate::simple_url_loader::RedirectCallback {
+    let log = log.clone();
+    Rc::new(
+        move |url_before: &GURL,
+              info: &RedirectInfo,
+              head: &URLResponseHead,
+              removed: &mut Vec<String>| {
+            log.borrow_mut().push((
+                String::from_utf8_lossy(url_before.spec()).into_owned(),
+                String::from_utf8_lossy(info.new_url.spec()).into_owned(),
+                head.headers
+                    .as_ref()
+                    .and_then(|h| status_code_of(&h.headers)),
+            ));
+            removed.extend(remove.iter().map(|r| r.to_string()));
+        },
+    )
+}
+
+/// `Redirect`: redirects are followed.
+#[test]
+fn redirect() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(case, REDIRECT_TO_ECHO);
+        fx.run(&helper, factory);
+
+        assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+        assert_eq!(
+            Some(OK),
+            Fixture::completion_error_code(&helper),
+            "{case:?}"
+        );
+        assert_eq!(Some(200), Fixture::response_code(&helper), "{case:?}");
+        if !case.is_headers_only() {
+            assert_eq!(
+                Some(b"Echo".to_vec()),
+                helper.borrow().response_body,
+                "{case:?}"
+            );
+        }
+    });
+}
+
+/// `RedirectFile`: a redirect to a file URL fails.
+#[test]
+fn redirect_file() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(
+            case,
+            "https://example.com/server-redirect?file:///etc/passwd",
+        );
+        fx.run(&helper, factory);
+
+        assert_eq!(
+            ERR_UNKNOWN_URL_SCHEME,
+            Fixture::net_error(&helper),
+            "{case:?}"
+        );
+        assert_eq!(
+            Some(ERR_UNKNOWN_URL_SCHEME),
+            Fixture::completion_error_code(&helper),
+            "{case:?}"
+        );
+        assert_eq!(None, Fixture::response_code(&helper), "{case:?}");
+    });
+}
+
+/// `RedirectData`: a redirect to a data URL fails.
+#[test]
+fn redirect_data() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(
+            case,
+            "https://example.com/server-redirect?data:text/plain;charset=utf-8;base64,Zm9v",
+        );
+        fx.run(&helper, factory);
+
+        assert_eq!(
+            ERR_UNKNOWN_URL_SCHEME,
+            Fixture::net_error(&helper),
+            "{case:?}"
+        );
+        assert_eq!(
+            Some(ERR_UNKNOWN_URL_SCHEME),
+            Fixture::completion_error_code(&helper),
+            "{case:?}"
+        );
+        assert_eq!(None, Fixture::response_code(&helper), "{case:?}");
+    });
+}
+
+/// `OnRedirectCallback`: the callback is invoked on a redirect.
+#[test]
+fn on_redirect_callback() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(case, REDIRECT_TO_ECHO);
+        let log = RedirectLog::default();
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_redirect_callback(logging_callback(&log, &[]));
+        fx.run(&helper, factory);
+
+        if !case.is_headers_only() {
+            assert_eq!(
+                Some(b"Echo".to_vec()),
+                helper.borrow().response_body,
+                "{case:?}"
+            );
+        }
+        assert_eq!(
+            vec![(
+                "https://example.com/server-redirect?https://example.com/echo".to_string(),
+                "https://example.com/echo".to_string(),
+                Some(301),
+            ),],
+            *log.borrow(),
+            "{case:?}"
+        );
+    });
+}
+
+/// `OnRedirectCallbackTwoRedirects`: the callback is invoked on each redirect.
+#[test]
+fn on_redirect_callback_two_redirects() {
+    for_each_case(true, |case| {
+        let initial = format!("https://example.com/server-redirect?{REDIRECT_TO_ECHO}");
+        let (fx, helper, factory) = redirect_fixture(case, &initial);
+        let log = RedirectLog::default();
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_redirect_callback(logging_callback(&log, &[]));
+        fx.run(&helper, factory);
+
+        if !case.is_headers_only() {
+            assert_eq!(
+                Some(b"Echo".to_vec()),
+                helper.borrow().response_body,
+                "{case:?}"
+            );
+        }
+        let urls: Vec<String> = log
+            .borrow()
+            .iter()
+            .map(|(before, _, _)| before.clone())
+            .collect();
+        assert_eq!(
+            vec![initial, REDIRECT_TO_ECHO.to_string()],
+            urls,
+            "{case:?}"
+        );
+    });
+}
+
+/// `DeleteInOnRedirectCallback`: the loader is destroyed in the callback, and
+/// nothing more happens.
+#[test]
+fn delete_in_on_redirect_callback() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(case, REDIRECT_TO_ECHO);
+        let slot = helper.borrow().loader.clone();
+        let ran = Rc::new(Cell::new(false));
+        let ran_in_callback = ran.clone();
+        let callback_slot = slot.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_redirect_callback(Rc::new(
+                move |url_before: &GURL,
+                      info: &RedirectInfo,
+                      _head: &URLResponseHead,
+                      _removed: &mut Vec<String>| {
+                    // The loader is destroyed, then the parameters must still be usable.
+                    callback_slot.borrow_mut().take();
+                    assert!(!url_before.spec().is_empty());
+                    assert!(!info.new_url.spec().is_empty());
+                    ran_in_callback.set(true);
+                },
+            ));
+        fx.start(&helper, factory);
+        fx.wait();
+
+        assert!(ran.get(), "{case:?}");
+        assert!(slot.borrow().is_none(), "{case:?}");
+        assert_eq!(None, helper.borrow().response_body, "{case:?}");
+    });
+}
+
+/// `OnRedirectCallbackReturnsExistingToBeRemovedHeaders`: a header that the
+/// callback removes is not sent to the redirect target.
+#[test]
+fn on_redirect_callback_returns_existing_to_be_removed_headers() {
+    for_each_case(true, |case| {
+        let mut request = ResourceRequest {
+            url: url_parse_s1::gurl(
+                "https://example.com/server-redirect?https://example.com/echoheader?foo",
+            ),
+            method: b"GET".to_vec(),
+            ..ResourceRequest::default()
+        };
+        request.headers.set_header(b"foo", EXPECTED_RESPONSE);
+        let fx = Fixture::new(case, server_script);
+        let (helper, factory) = fx.helper_with_request(case, request);
+        let log = RedirectLog::default();
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_redirect_callback(logging_callback(&log, &["foo"]));
+        fx.run(&helper, factory);
+
+        assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+        if !case.is_headers_only() {
+            assert_eq!(
+                Some(b"None".to_vec()),
+                helper.borrow().response_body,
+                "{case:?}"
+            );
+        }
+        assert_eq!(1, log.borrow().len(), "{case:?}");
+    });
+}
+
+/// `OnRedirectCallbackReturnsNonExistingToBeRemovedHeaders`: removing a header
+/// that the request does not have leaves the others.
+#[test]
+fn on_redirect_callback_returns_non_existing_to_be_removed_headers() {
+    for_each_case(true, |case| {
+        let mut request = ResourceRequest {
+            url: url_parse_s1::gurl(
+                "https://example.com/server-redirect?https://example.com/echoheader?foo",
+            ),
+            method: b"GET".to_vec(),
+            ..ResourceRequest::default()
+        };
+        request.headers.set_header(b"foo", EXPECTED_RESPONSE);
+        let fx = Fixture::new(case, server_script);
+        let (helper, factory) = fx.helper_with_request(case, request);
+        let log = RedirectLog::default();
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_redirect_callback(logging_callback(&log, &["bar"]));
+        fx.run(&helper, factory);
+
+        assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+        if !case.is_headers_only() {
+            assert_eq!(
+                Some(EXPECTED_RESPONSE.to_vec()),
+                helper.borrow().response_body,
+                "{case:?}"
+            );
+        }
+        assert_eq!(1, log.borrow().len(), "{case:?}");
+    });
+}
+
+/// `GetFinalURLAfterRedirect`: the final URL is the URL of the redirect target.
+#[test]
+fn get_final_url_after_redirect() {
+    for_each_case(true, |case| {
+        let (fx, helper, factory) = redirect_fixture(case, REDIRECT_TO_ECHO);
+        fx.run(&helper, factory);
+
+        assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+        assert_eq!(
+            Some(OK),
+            Fixture::completion_error_code(&helper),
+            "{case:?}"
+        );
+        let slot = helper.borrow().loader.clone();
+        let final_url = slot.borrow().as_ref().unwrap().get_final_url();
+        assert_eq!(
+            b"https://example.com/echo".as_slice(),
+            final_url.spec(),
+            "{case:?}"
+        );
+    });
+}
+
+/// The final URL and the `foo` header that `OnResponseStartedCallback` got.
+type SeenResponse = (String, Option<String>);
+
+/// `OnResponseStartedCallback`: the callback gets the final URL, and the head of
+/// the response that the redirect target sent.
+#[test]
+fn on_response_started_callback() {
+    for_each_case(true, |case| {
+        // The URL is canonical: GURL escapes the space of the query.
+        let target = "https://example.com/set-header?foo:%20bar";
+        let initial = format!("https://example.com/server-redirect?{target}");
+        let fx = Fixture::new(case, |request| {
+            if path_of(&request.url.url) == "/set-header?foo:%20bar" {
+                let mut reply = Reply::ok(200, b"");
+                reply.head = Some(b"HTTP/1.1 200 OK\r\nfoo: bar\r\n\r\n".to_vec());
+                reply
+            } else {
+                server_script(request)
+            }
+        });
+        let (helper, factory) = fx.helper(case, &initial);
+        let seen: Rc<RefCell<Option<SeenResponse>>> = Rc::new(RefCell::new(None));
+        let seen_in_callback = seen.clone();
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_on_response_started_callback(Box::new(
+                move |final_url: &GURL, head: &URLResponseHead| {
+                    *seen_in_callback.borrow_mut() = Some((
+                        String::from_utf8_lossy(final_url.spec()).into_owned(),
+                        raw_header_value(head, "foo"),
+                    ));
+                },
+            ));
+        fx.run(&helper, factory);
+
+        assert_eq!(
+            Some((target.to_string(), Some("bar".to_string()))),
+            seen.borrow().clone(),
+            "{case:?}"
+        );
+    });
+}
+
+/// `RetryOn5xx`: a 5xx response is retried when the retry mode says so, up to
+/// the number of retries.
+#[test]
+fn retry_on_5xx() {
+    struct TestCase {
+        max_retries: i32,
+        retry_mode: i32,
+        num_5xx: usize,
+        expect_success: bool,
+        expected_num_requests: usize,
+    }
+    let cases = [
+        TestCase {
+            max_retries: 0,
+            retry_mode: SimpleURLLoader::RETRY_NEVER,
+            num_5xx: 1,
+            expect_success: false,
+            expected_num_requests: 1,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_NETWORK_CHANGE,
+            num_5xx: 1,
+            expect_success: false,
+            expected_num_requests: 1,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_5XX,
+            num_5xx: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_5XX | SimpleURLLoader::RETRY_ON_NETWORK_CHANGE,
+            num_5xx: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 2,
+            retry_mode: SimpleURLLoader::RETRY_ON_5XX,
+            num_5xx: 2,
+            expect_success: true,
+            expected_num_requests: 3,
+        },
+        TestCase {
+            max_retries: 2,
+            retry_mode: SimpleURLLoader::RETRY_ON_5XX,
+            num_5xx: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_5XX,
+            num_5xx: 2,
+            expect_success: false,
+            expected_num_requests: 2,
+        },
+    ];
+    for_each_case(false, |case| {
+        for test in &cases {
+            let served = Rc::new(Cell::new(0usize));
+            let counter = served.clone();
+            let num_5xx = test.num_5xx;
+            let fx = Fixture::new(case, move |_| {
+                let n = counter.get();
+                counter.set(n + 1);
+                if n < num_5xx {
+                    Reply::ok(501, b"")
+                } else {
+                    Reply::ok(200, b"x")
+                }
+            });
+            let (helper, factory) = fx.helper(case, "foo://bar/initial");
+            let slot = helper.borrow().loader.clone();
+            slot.borrow()
+                .as_ref()
+                .unwrap()
+                .set_retry_options(test.max_retries, test.retry_mode);
+            fx.run(&helper, factory);
+
+            if test.expect_success {
+                assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+                assert_eq!(
+                    Some(OK),
+                    Fixture::completion_error_code(&helper),
+                    "{case:?}"
+                );
+                assert_eq!(Some(200), Fixture::response_code(&helper), "{case:?}");
+                if !case.is_headers_only() {
+                    assert_eq!(
+                        1,
+                        helper.borrow().response_body.as_ref().map_or(0, Vec::len),
+                        "{case:?}"
+                    );
+                }
+            } else {
+                assert_eq!(Some(501), Fixture::response_code(&helper), "{case:?}");
+                assert_eq!(None, helper.borrow().response_body, "{case:?}");
+            }
+            assert_eq!(
+                test.expected_num_requests,
+                fx.factory.requested.borrow().len(),
+                "{case:?}"
+            );
+            assert!(
+                fx.factory
+                    .requested
+                    .borrow()
+                    .iter()
+                    .all(|url| url == "foo://bar/initial"),
+                "{case:?}"
+            );
+            if case.download_type == DownloadType::AsStream {
+                assert_eq!(
+                    test.expected_num_requests - 1,
+                    helper.borrow().stream_retries,
+                    "{case:?}"
+                );
+            }
+            assert_eq!(
+                (test.expected_num_requests - 1) as i32,
+                slot.borrow().as_ref().unwrap().get_num_retries(),
+                "{case:?}"
+            );
+        }
+    });
+}
+
+/// `RetryOnNameNotResolved`: a resolution error is retried when the retry mode
+/// says so, up to the number of retries.
+#[test]
+fn retry_on_name_not_resolved() {
+    struct TestCase {
+        max_retries: i32,
+        retry_mode: i32,
+        num_errors: usize,
+        expect_success: bool,
+        expected_num_requests: usize,
+    }
+    let cases = [
+        TestCase {
+            max_retries: 0,
+            retry_mode: SimpleURLLoader::RETRY_NEVER,
+            num_errors: 1,
+            expect_success: false,
+            expected_num_requests: 1,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_NETWORK_CHANGE,
+            num_errors: 1,
+            expect_success: false,
+            expected_num_requests: 1,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_NAME_NOT_RESOLVED,
+            num_errors: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_NAME_NOT_RESOLVED
+                | SimpleURLLoader::RETRY_ON_NETWORK_CHANGE,
+            num_errors: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 2,
+            retry_mode: SimpleURLLoader::RETRY_ON_NAME_NOT_RESOLVED,
+            num_errors: 2,
+            expect_success: true,
+            expected_num_requests: 3,
+        },
+        TestCase {
+            max_retries: 2,
+            retry_mode: SimpleURLLoader::RETRY_ON_NAME_NOT_RESOLVED,
+            num_errors: 1,
+            expect_success: true,
+            expected_num_requests: 2,
+        },
+        TestCase {
+            max_retries: 1,
+            retry_mode: SimpleURLLoader::RETRY_ON_NAME_NOT_RESOLVED,
+            num_errors: 2,
+            expect_success: false,
+            expected_num_requests: 2,
+        },
+    ];
+    for_each_case(false, |case| {
+        for test in &cases {
+            let served = Rc::new(Cell::new(0usize));
+            let counter = served.clone();
+            let num_errors = test.num_errors;
+            let fx = Fixture::new(case, move |_| {
+                let n = counter.get();
+                counter.set(n + 1);
+                if n < num_errors {
+                    Reply::failed_before_headers(ERR_NAME_NOT_RESOLVED)
+                } else {
+                    Reply::ok(200, b"x")
+                }
+            });
+            let (helper, factory) = fx.helper(case, "foo://bar/initial");
+            let slot = helper.borrow().loader.clone();
+            slot.borrow()
+                .as_ref()
+                .unwrap()
+                .set_retry_options(test.max_retries, test.retry_mode);
+            fx.run(&helper, factory);
+
+            if test.expect_success {
+                assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
+                assert_eq!(
+                    Some(OK),
+                    Fixture::completion_error_code(&helper),
+                    "{case:?}"
+                );
+                assert_eq!(Some(200), Fixture::response_code(&helper), "{case:?}");
+                if !case.is_headers_only() {
+                    assert_eq!(
+                        1,
+                        helper.borrow().response_body.as_ref().map_or(0, Vec::len),
+                        "{case:?}"
+                    );
+                }
+            } else {
+                assert_eq!(
+                    ERR_NAME_NOT_RESOLVED,
+                    Fixture::net_error(&helper),
+                    "{case:?}"
+                );
+                assert_eq!(
+                    Some(ERR_NAME_NOT_RESOLVED),
+                    Fixture::completion_error_code(&helper),
+                    "{case:?}"
+                );
+            }
+            assert_eq!(
+                test.expected_num_requests,
+                fx.factory.requested.borrow().len(),
+                "{case:?}"
+            );
+            assert!(
+                fx.factory
+                    .requested
+                    .borrow()
+                    .iter()
+                    .all(|url| url == "foo://bar/initial"),
+                "{case:?}"
+            );
+            if case.download_type == DownloadType::AsStream {
+                assert_eq!(
+                    test.expected_num_requests - 1,
+                    helper.borrow().stream_retries,
+                    "{case:?}"
+                );
+            }
+            assert_eq!(
+                (test.expected_num_requests - 1) as i32,
+                slot.borrow().as_ref().unwrap().get_num_retries(),
+                "{case:?}"
+            );
+        }
+    });
+}
+
+/// `NoRetryOn4xx`: with retries on 5xx enabled, a 4xx response is not retried.
+#[test]
+fn no_retry_on_4xx() {
+    for_each_case(false, |case| {
+        let fx = Fixture::new(case, |_| Reply::ok(401, b""));
+        let (helper, factory) = fx.helper(case, "foo://bar/");
+        let slot = helper.borrow().loader.clone();
+        slot.borrow()
+            .as_ref()
+            .unwrap()
+            .set_retry_options(1, SimpleURLLoader::RETRY_ON_5XX);
+        fx.run(&helper, factory);
+
+        assert_eq!(Some(401), Fixture::response_code(&helper), "{case:?}");
+        assert_eq!(None, helper.borrow().response_body, "{case:?}");
+        assert_eq!(1, fx.factory.requested.borrow().len(), "{case:?}");
+        if case.download_type == DownloadType::AsStream {
+            assert_eq!(0, helper.borrow().stream_retries, "{case:?}");
+        }
+    });
+}
+
+/// `FileCreateError`: a download to a path that cannot be created fails with
+/// the error of the file. The directory at the path stays.
+#[test]
+fn file_create_error() {
+    let case = file_case();
+    let fx = Fixture::new(case, |_| Reply::ok(200, b"Echo"));
+    std::fs::create_dir(fx.dir.join("foo")).expect("test directory");
+    let (helper, factory) = fx.helper(case, "https://example.com/echo");
+    helper.borrow_mut().expect_path_exists_on_error = true;
+    fx.run(&helper, factory);
+
+    assert_eq!(ERR_ACCESS_DENIED, Fixture::net_error(&helper));
+    assert_eq!(None, Fixture::completion_error_code(&helper));
+    let slot = helper.borrow().loader.clone();
+    assert!(slot
+        .borrow()
+        .as_ref()
+        .unwrap()
+        .with_response_info(|i| i.is_some()));
+    assert_eq!(None, helper.borrow().response_body);
 }

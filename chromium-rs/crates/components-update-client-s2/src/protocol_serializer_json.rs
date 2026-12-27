@@ -445,8 +445,51 @@ mod tests {
             .clone()
     }
 
-    fn string_at<'a>(request: &'a Value, path: &str) -> Option<&'a str> {
-        request.find_path(path).and_then(Value::as_str)
+    /// A dictionary with the given entries.
+    fn dict(entries: Vec<(&str, Value)>) -> Dict {
+        entries
+            .into_iter()
+            .map(|(key, value)| (key.to_string(), value))
+            .collect()
+    }
+
+    /// Takes the `request` node out of the serialized text. The values that depend on
+    /// the machine or on the run are checked for their type, as the regular
+    /// expressions of the C++ test do, and then removed: the request ID, the OS
+    /// name and architecture, the hardware, and the OS architecture and version.
+    fn take_request_without_machine_values(text: &str) -> Dict {
+        let mut request = parse_request(text);
+        for key in ["requestid", "@os", "arch"] {
+            let value = request.remove(key);
+            assert!(
+                value
+                    .as_ref()
+                    .and_then(Value::as_str)
+                    .is_some_and(|s| !s.is_empty()),
+                "{key}: {value:?}"
+            );
+        }
+        let Some(Value::Dict(hw)) = request.remove("hw") else {
+            panic!("no hw node: {text}");
+        };
+        assert!(hw.get("physmemory").and_then(Value::as_int).is_some());
+        for key in ["avx", "sse", "sse2", "sse3", "sse41", "sse42", "ssse3"] {
+            assert!(matches!(hw.get(key), Some(Value::Bool(_))), "{key}");
+        }
+        let Some(Value::Dict(os)) = request.get_mut("os") else {
+            panic!("no os node: {text}");
+        };
+        for key in ["arch", "version"] {
+            let value = os.remove(key);
+            assert!(
+                value
+                    .as_ref()
+                    .and_then(Value::as_str)
+                    .is_some_and(|s| !s.is_empty()),
+                "{key}: {value:?}"
+            );
+        }
+        request
     }
 
     #[test]
@@ -511,127 +554,90 @@ mod tests {
             vec![app],
         );
         let text = ProtocolSerializerJson::new(false).serialize(&request);
-        let root = Value::from_json(&text).expect("valid JSON");
+        let actual = take_request_without_machine_values(&text);
 
-        assert_eq!(string_at(&root, "request.@updater"), Some("prod_id"));
-        assert_eq!(
-            string_at(&root, "request.acceptformat"),
-            Some("crx3,download,puff,run,xz,zucc")
-        );
-        assert_eq!(string_at(&root, "request.dlpref"), Some("cacheable"));
-        assert_eq!(string_at(&root, "request.extra"), Some("params"));
-        assert_eq!(
-            root.find_path("request.ismachine"),
-            Some(&Value::Bool(false))
-        );
-        assert_eq!(string_at(&root, "request.dedup"), Some("cr"));
-        assert_eq!(string_at(&root, "request.protocol"), Some("4.0"));
-        assert_eq!(string_at(&root, "request.prodchannel"), Some("channel"));
-        assert_eq!(string_at(&root, "request.prodversion"), Some("1.0"));
-        assert_eq!(string_at(&root, "request.updaterchannel"), Some("channel"));
-        assert_eq!(string_at(&root, "request.updaterversion"), Some("1.0"));
-        assert_eq!(string_at(&root, "request.sessionid"), Some(SESSION_ID));
-        assert_eq!(string_at(&root, "request.os.platform"), Some("OS"));
-        assert_eq!(
-            string_at(&root, "request.os.deviceformfactor"),
-            Some("form_factor")
-        );
-        assert!(root
-            .find_path("request.hw.physmemory")
-            .is_some_and(|v| v.as_int().is_some()));
-        // No updater state was provided, so no `updaters` node.
-        assert!(root.find_path("request.updaters").is_none());
-
-        let apps = root
-            .find_path("request.apps")
-            .and_then(Value::as_list)
-            .expect("apps");
-        assert_eq!(apps.len(), 1);
-        let app_value = &apps[0];
-        assert_eq!(string_at(app_value, "appid"), Some("id1"));
-        assert_eq!(string_at(app_value, "version"), Some("1.0"));
-        assert_eq!(string_at(app_value, "ap"), Some("ap1"));
-        assert_eq!(string_at(app_value, "brand"), Some("BRND"));
-        assert_eq!(string_at(app_value, "lang"), Some("lang"));
-        assert_eq!(string_at(app_value, "iid"), Some("ins_id"));
-        assert_eq!(string_at(app_value, "installsource"), Some("source1"));
-        assert_eq!(string_at(app_value, "installedby"), Some("location1"));
-        assert_eq!(string_at(app_value, "release_channel"), Some("test"));
-        assert_eq!(string_at(app_value, "cohort"), Some("c1"));
-        assert_eq!(string_at(app_value, "cohorthint"), Some("ch1"));
-        assert_eq!(string_at(app_value, "cohortname"), Some("cn1"));
-        assert_eq!(string_at(app_value, "attr1"), Some("1"));
-        assert_eq!(string_at(app_value, "attr2"), Some("2"));
-        assert_eq!(app_value.find_path("installdate"), Some(&Value::Int(-1)));
-        assert_eq!(app_value.find_path("enabled"), Some(&Value::Bool(false)));
-        assert_eq!(
-            app_value.find_path("disabled"),
-            Some(&Value::List(vec![
-                Value::Dict(
-                    [("reason".to_string(), Value::Int(0))]
-                        .into_iter()
-                        .collect()
-                ),
-                Value::Dict(
-                    [("reason".to_string(), Value::Int(1))]
-                        .into_iter()
-                        .collect()
-                ),
-            ]))
-        );
-        assert_eq!(
-            app_value.find_path("data"),
-            Some(&Value::List(vec![Value::Dict(
-                [
-                    (
-                        "index".to_string(),
-                        Value::from("foobar_install_data_index")
-                    ),
-                    ("name".to_string(), Value::from("install")),
-                ]
-                .into_iter()
-                .collect()
-            )]))
-        );
-        assert_eq!(
-            app_value.find_path("updatecheck"),
-            Some(&Value::Dict(
-                [
-                    ("rollback_allowed".to_string(), Value::Bool(true)),
-                    ("targetversionprefix".to_string(), Value::from("33.12")),
-                    ("updatedisabled".to_string(), Value::Bool(true)),
-                ]
-                .into_iter()
-                .collect()
-            ))
-        );
-        assert_eq!(
-            app_value.find_path("events"),
-            Some(&Value::List(vec![
-                Value::Dict(
-                    [
-                        ("a".to_string(), Value::Int(1)),
-                        ("b".to_string(), Value::from("2"))
-                    ]
-                    .into_iter()
-                    .collect()
-                ),
-                Value::Dict([("error".to_string(), Value::Int(0))].into_iter().collect()),
-            ]))
-        );
-        // Only the roll call is set, since the app is not active.
-        assert_eq!(
-            app_value.find_path("ping"),
-            Some(&Value::Dict(
-                [
-                    ("ping_freshness".to_string(), Value::from(PING_FRESHNESS)),
-                    ("rd".to_string(), Value::Int(1234)),
-                ]
-                .into_iter()
-                .collect()
-            ))
-        );
-        assert!(app_value.find_path("cached_items").is_none());
+        // The whole request, as the regular expression of the C++ test matches it.
+        let app = dict(vec![
+            ("ap", Value::from("ap1")),
+            ("appid", Value::from("id1")),
+            ("attr1", Value::from("1")),
+            ("attr2", Value::from("2")),
+            ("brand", Value::from("BRND")),
+            ("cohort", Value::from("c1")),
+            ("cohorthint", Value::from("ch1")),
+            ("cohortname", Value::from("cn1")),
+            (
+                "data",
+                Value::List(vec![Value::Dict(dict(vec![
+                    ("index", Value::from("foobar_install_data_index")),
+                    ("name", Value::from("install")),
+                ]))]),
+            ),
+            (
+                "disabled",
+                Value::List(vec![
+                    Value::Dict(dict(vec![("reason", Value::Int(0))])),
+                    Value::Dict(dict(vec![("reason", Value::Int(1))])),
+                ]),
+            ),
+            ("enabled", Value::Bool(false)),
+            (
+                "events",
+                Value::List(vec![
+                    Value::Dict(dict(vec![("a", Value::Int(1)), ("b", Value::from("2"))])),
+                    Value::Dict(dict(vec![("error", Value::Int(0))])),
+                ]),
+            ),
+            ("iid", Value::from("ins_id")),
+            ("installdate", Value::Int(-1)),
+            ("installedby", Value::from("location1")),
+            ("installsource", Value::from("source1")),
+            ("lang", Value::from("lang")),
+            // Only the roll call is set, since the app is not active.
+            (
+                "ping",
+                Value::Dict(dict(vec![
+                    ("ping_freshness", Value::from(PING_FRESHNESS)),
+                    ("rd", Value::Int(1234)),
+                ])),
+            ),
+            ("release_channel", Value::from("test")),
+            (
+                "updatecheck",
+                Value::Dict(dict(vec![
+                    ("rollback_allowed", Value::Bool(true)),
+                    ("targetversionprefix", Value::from("33.12")),
+                    ("updatedisabled", Value::Bool(true)),
+                ])),
+            ),
+            ("version", Value::from("1.0")),
+        ]);
+        let expected = dict(vec![
+            ("protocol", Value::from("4.0")),
+            ("ismachine", Value::Bool(false)),
+            ("dedup", Value::from("cr")),
+            (
+                "acceptformat",
+                Value::from("crx3,download,puff,run,xz,zucc"),
+            ),
+            ("extra", Value::from("params")),
+            ("sessionid", Value::from(SESSION_ID)),
+            ("@updater", Value::from("prod_id")),
+            ("prodversion", Value::from("1.0")),
+            ("updaterversion", Value::from("1.0")),
+            ("dlpref", Value::from("cacheable")),
+            ("prodchannel", Value::from("channel")),
+            ("updaterchannel", Value::from("channel")),
+            (
+                "os",
+                Value::Dict(dict(vec![
+                    ("platform", Value::from("OS")),
+                    ("deviceformfactor", Value::from("form_factor")),
+                ])),
+            ),
+            ("apps", Value::List(vec![Value::Dict(app)])),
+        ]);
+        assert_eq!(actual, expected);
     }
 
     #[test]
@@ -791,33 +797,55 @@ mod tests {
             &updater_state,
             Vec::new(),
         );
-        let text = ProtocolSerializerJson::default().serialize(&request);
-        let root = parse_request(&text);
-        assert_eq!(root.get("domainjoined"), Some(&Value::Bool(true)));
-        assert_eq!(root.get("ismachine"), Some(&Value::Bool(true)));
         // Without `GOOGLE_CHROME_BRANDING`, the `updaters` node is not sent.
-        assert!(!root.contains_key("updaters"));
+        let text = ProtocolSerializerJson::default().serialize(&request);
+        let actual = take_request_without_machine_values(&text);
+        let expected = dict(vec![
+            ("protocol", Value::from("4.0")),
+            ("ismachine", Value::Bool(true)),
+            ("dedup", Value::from("cr")),
+            (
+                "acceptformat",
+                Value::from("crx3,download,puff,run,xz,zucc"),
+            ),
+            ("extra", Value::from("params")),
+            ("sessionid", Value::from(SESSION_ID)),
+            ("@updater", Value::from("prod_id")),
+            ("prodversion", Value::from("1.0")),
+            ("updaterversion", Value::from("1.0")),
+            ("dlpref", Value::from("cacheable")),
+            ("domainjoined", Value::Bool(true)),
+            ("prodchannel", Value::from("channel")),
+            ("updaterchannel", Value::from("channel")),
+            (
+                "os",
+                Value::Dict(dict(vec![
+                    ("platform", Value::from("OS")),
+                    ("deviceformfactor", Value::from("form_factor")),
+                ])),
+            ),
+        ]);
+        assert_eq!(actual, expected);
 
+        // With `GOOGLE_CHROME_BRANDING`, the `updaters` node is sent.
         let text = ProtocolSerializerJson::default()
             .with_google_chrome_branding(true)
             .serialize(&request);
-        let root = parse_request(&text);
+        let mut actual = take_request_without_machine_values(&text);
+        let updaters = actual.remove("updaters");
         assert_eq!(
-            root.get("updaters"),
-            Some(&Value::Dict(
-                [
-                    ("autoupdatecheckenabled".to_string(), Value::Bool(false)),
-                    ("ismachine".to_string(), Value::Bool(true)),
-                    ("lastchecked".to_string(), Value::Int(2)),
-                    ("laststarted".to_string(), Value::Int(1)),
-                    ("name".to_string(), Value::from("Omaha")),
-                    ("updatepolicy".to_string(), Value::Int(-1)),
-                    ("version".to_string(), Value::from("1.2.3.4")),
-                ]
-                .into_iter()
-                .collect()
-            ))
+            updaters,
+            Some(Value::Dict(dict(vec![
+                ("autoupdatecheckenabled", Value::Bool(false)),
+                ("ismachine", Value::Bool(true)),
+                ("lastchecked", Value::Int(2)),
+                ("laststarted", Value::Int(1)),
+                ("name", Value::from("Omaha")),
+                ("updatepolicy", Value::Int(-1)),
+                ("version", Value::from("1.2.3.4")),
+            ])))
         );
+        assert_eq!(actual, expected);
     }
 
     #[test]

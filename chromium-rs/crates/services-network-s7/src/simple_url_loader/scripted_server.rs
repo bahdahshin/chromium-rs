@@ -19,16 +19,21 @@ use std::rc::Rc;
 
 use chromium_base::time::TimeTicks;
 use chromium_mojom::bindings::{self, PendingReceiver, PendingRemote, Receiver, Remote};
+use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeadersUpdateParams;
 use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
 use chromium_mojom::services::network::public::mojom::mutable_network_traffic_annotation_tag::MutableNetworkTrafficAnnotationTag;
-use chromium_mojom::services::network::public::mojom::url_loader::{URLLoader, URLLoaderClient};
+use chromium_mojom::services::network::public::mojom::url_loader::{
+    URLLoader, URLLoaderClient, URLRequestRedirectInfo,
+};
 use chromium_mojom::services::network::public::mojom::url_loader_completion_status::URLLoaderCompletionStatus;
 use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory;
 use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
 use chromium_mojom::services::network::public::mojom::url_response_head::URLResponseHead;
 use net_base_s2::net_error_list::OK;
+use net_extras_s1::redirect_info::RedirectInfo;
 use services_network_s3::simple_url_loader_stream_consumer::SimpleURLLoaderStreamConsumer;
 use services_network_s4::url_loader_completion_status::from_error_code;
+use url_s2::gurl::GURL;
 
 use super::SimpleURLLoader;
 
@@ -45,6 +50,30 @@ pub(super) struct Reply {
     /// When true the server never answers: no message is sent at all, so the
     /// request stays in progress until the connection is dropped.
     pub silent: bool,
+    /// When set, the reply is a redirect: `OnReceiveRedirect` is sent with this
+    /// `net::RedirectInfo` and `head`, and the request waits for
+    /// `FollowRedirect`. The body and the completion status are not sent.
+    pub redirect: Option<RedirectInfo>,
+    /// When set, the reply is this sequence of messages, in order, instead of
+    /// the reply described by the fields above. It is for tests that close pipes
+    /// or send messages out of order.
+    pub events: Option<Vec<Event>>,
+}
+
+/// One message of a scripted reply, or one pipe action, in the order that the
+/// test sends them.
+#[derive(Clone, Debug)]
+pub(super) enum Event {
+    /// `OnReceiveResponse` with `head`, and a body pipe when `body` is set.
+    Response { head: Vec<u8>, body: bool },
+    /// `OnReceiveRedirect` with `info` and the response head `head`.
+    Redirect { info: RedirectInfo, head: Vec<u8> },
+    /// Writes `data` to the body pipe.
+    BodyData(Vec<u8>),
+    /// Closes the body pipe, which completes the body.
+    BodyClosed,
+    /// `OnComplete` with `status`.
+    Complete(URLLoaderCompletionStatus),
 }
 
 impl Reply {
@@ -62,6 +91,8 @@ impl Reply {
             body: body.to_vec(),
             status,
             silent: false,
+            redirect: None,
+            events: None,
         }
     }
 
@@ -73,6 +104,8 @@ impl Reply {
             body: Vec::new(),
             status: from_error_code(error, TimeTicks::default()),
             silent: false,
+            redirect: None,
+            events: None,
         }
     }
 
@@ -82,6 +115,48 @@ impl Reply {
             silent: true,
             ..Self::default()
         }
+    }
+
+    /// A redirect with status `code` to `new_url`, as the C++ test server's
+    /// `/server-redirect` sends it: a `Location` header and no body.
+    pub(super) fn redirect(code: u16, reason: &str, new_url: &GURL) -> Self {
+        let location = String::from_utf8_lossy(new_url.spec());
+        let head = format!("HTTP/1.1 {code} {reason}\r\nLocation: {location}\r\n\r\n");
+        let info = RedirectInfo {
+            status_code: i32::from(code),
+            new_method: String::from("GET"),
+            new_url: new_url.clone(),
+            ..RedirectInfo::default()
+        };
+        Self {
+            head: Some(head.into_bytes()),
+            redirect: Some(info),
+            ..Self::default()
+        }
+    }
+
+    /// The messages of this reply, in order.
+    fn into_events(self) -> Vec<Event> {
+        if let Some(events) = self.events {
+            return events;
+        }
+        if self.silent {
+            return Vec::new();
+        }
+        if let Some(info) = self.redirect {
+            return vec![Event::Redirect {
+                info,
+                head: self.head.unwrap_or_default(),
+            }];
+        }
+        let mut events = Vec::new();
+        if let Some(head) = self.head {
+            events.push(Event::Response { head, body: true });
+            events.push(Event::BodyData(self.body));
+            events.push(Event::BodyClosed);
+        }
+        events.push(Event::Complete(self.status));
+        events
     }
 }
 
@@ -95,15 +170,145 @@ pub(super) fn head_with_status(code: u16) -> URLResponseHead {
     }
 }
 
+/// The script of a scripted server: the reply for each request.
+type Script = Rc<dyn Fn(&URLRequest) -> Reply>;
+
+/// One request that the scripted server answers. The loader keeps it, and a
+/// redirect continues the same request on the same client.
+struct Connection {
+    /// The client that gets the messages of the request. Taken when the test
+    /// closes the client pipe.
+    client: RefCell<Option<Remote<dyn URLLoaderClient>>>,
+    /// The body pipe of the response, while the server keeps it open.
+    body: RefCell<Option<bindings::DataPipeProducer>>,
+    /// The request as it was last sent. A redirect changes its URL and headers.
+    request: RefCell<Option<URLRequest>>,
+    /// The URL that the pending redirect goes to, until it is followed.
+    redirect_to: RefCell<Option<String>>,
+}
+
+impl Connection {
+    /// Posts `call` to the client, unless the client pipe is closed.
+    fn send(&self, call: impl FnOnce(&(dyn URLLoaderClient + 'static)) + 'static) {
+        if let Some(client) = self.client.borrow().as_ref() {
+            client.call(call);
+        }
+    }
+}
+
+/// Answers a request with `script`, and sends the messages of the reply.
+fn answer(
+    script: &dyn Fn(&URLRequest) -> Reply,
+    requested: &RefCell<Vec<String>>,
+    connection: &Connection,
+    request: URLRequest,
+) {
+    let reply = script(&request);
+    requested.borrow_mut().push(request.url.url.clone());
+    *connection.request.borrow_mut() = Some(request);
+    for event in reply.into_events() {
+        run_event(connection, event);
+    }
+}
+
+/// Does one message or pipe action of a reply.
+fn run_event(connection: &Connection, event: Event) {
+    match event {
+        Event::Response { head, body } => {
+            let consumer = body.then(|| {
+                // The body pipe holds the whole body, as the scripted body is
+                // written in one piece before the test reads it.
+                let (producer, consumer) = bindings::data_pipe(BODY_PIPE_CAPACITY);
+                *connection.body.borrow_mut() = Some(producer);
+                consumer
+            });
+            let head = URLResponseHead {
+                headers: Some(HttpResponseHeaders { headers: head }),
+                ..URLResponseHead::default()
+            };
+            connection.send(move |c| c.on_receive_response(head, consumer, None));
+        }
+        Event::Redirect { info, head } => {
+            *connection.redirect_to.borrow_mut() =
+                Some(String::from_utf8_lossy(info.new_url.spec()).into_owned());
+            let head = URLResponseHead {
+                headers: Some(HttpResponseHeaders { headers: head }),
+                ..URLResponseHead::default()
+            };
+            let redirect = URLRequestRedirectInfo {
+                native: bindings::NativeValue::new(info),
+            };
+            connection.send(move |c| c.on_receive_redirect(redirect, head));
+        }
+        Event::BodyData(data) => {
+            if let Some(producer) = connection.body.borrow().as_ref() {
+                let written = producer.write(&data);
+                debug_assert_eq!(written.ok(), Some(data.len()));
+            }
+        }
+        Event::BodyClosed => {
+            connection.body.borrow_mut().take();
+        }
+        Event::Complete(status) => connection.send(move |c| c.on_complete(status)),
+    }
+}
+
+/// The capacity of a scripted body pipe, in bytes.
+const BODY_PIPE_CAPACITY: usize = 4 * 1024 * 1024;
+
+/// The URLLoader that the scripted server exposes. `FollowRedirect` sends the
+/// request on to the redirect URL, with the headers that the client removed.
+struct ScriptedLoader {
+    script: Script,
+    requested: Rc<RefCell<Vec<String>>>,
+    connection: Rc<Connection>,
+}
+
+impl URLLoader for ScriptedLoader {
+    fn follow_redirect(
+        &self,
+        headers_update_params: HttpRequestHeadersUpdateParams,
+        _new_url: Option<chromium_mojom::url::mojom::url::Url>,
+    ) {
+        // C++ follows the URL of the redirect it stored, not a URL passed here.
+        let Some(to) = self.connection.redirect_to.borrow_mut().take() else {
+            return;
+        };
+        let Some(mut request) = self.connection.request.borrow_mut().take() else {
+            return;
+        };
+        request.url = chromium_mojom::url::mojom::url::Url { url: to };
+        // The `modified_headers` of the update are not applied: no test needs them.
+        request.headers.headers.retain(|header| {
+            !headers_update_params
+                .removed_headers
+                .iter()
+                .any(|removed| removed.eq_ignore_ascii_case(&header.key))
+        });
+        answer(
+            self.script.as_ref(),
+            &self.requested,
+            &self.connection,
+            request,
+        );
+    }
+
+    fn set_priority(
+        &self,
+        _priority: chromium_mojom::services::network::public::mojom::request_priority::RequestPriority,
+        _intra_priority_value: i32,
+    ) {
+    }
+}
+
 /// Serves each request with the reply that `script` gives for it.
 pub(super) struct ScriptedFactory {
-    script: Box<dyn Fn(&URLRequest) -> Reply>,
-    /// The URLs that were requested, in order.
-    pub(super) requested: RefCell<Vec<String>>,
-    /// Keeps the loader pipes open until the connections are dropped.
+    script: Script,
+    /// The URLs that were requested, in order. A redirect adds its URL.
+    pub(super) requested: Rc<RefCell<Vec<String>>>,
+    /// Keeps the loader pipes open until the connections are dropped. Each
+    /// receiver keeps its connection, which holds the client end.
     loaders: RefCell<Vec<Receiver<dyn URLLoader>>>,
-    /// The client ends, kept open for the same reason.
-    clients: RefCell<Vec<Remote<dyn URLLoaderClient>>>,
     /// When set, the factory is disconnected: a request gets no pipes at all,
     /// as with a network context that went away (`DisconnectedURLLoader`).
     pub(super) disconnected: std::cell::Cell<bool>,
@@ -115,37 +320,15 @@ impl ScriptedFactory {
     /// `DestroyServiceBeforeResponseStarts`.
     pub(super) fn drop_connections(&self) {
         self.loaders.borrow_mut().clear();
-        self.clients.borrow_mut().clear();
     }
 
     pub(super) fn new(script: impl Fn(&URLRequest) -> Reply + 'static) -> Rc<Self> {
         Rc::new(Self {
-            script: Box::new(script),
-            requested: RefCell::new(Vec::new()),
+            script: Rc::new(script),
+            requested: Rc::new(RefCell::new(Vec::new())),
             loaders: RefCell::new(Vec::new()),
-            clients: RefCell::new(Vec::new()),
             disconnected: std::cell::Cell::new(false),
         })
-    }
-}
-
-/// The URLLoader that the scripted server exposes. The tests do not follow
-/// redirects or change priorities, so it has nothing to do.
-struct ScriptedLoader;
-
-impl URLLoader for ScriptedLoader {
-    fn follow_redirect(
-        &self,
-        _headers_update_params: chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeadersUpdateParams,
-        _new_url: Option<chromium_mojom::url::mojom::url::Url>,
-    ) {
-    }
-
-    fn set_priority(
-        &self,
-        _priority: chromium_mojom::services::network::public::mojom::request_priority::RequestPriority,
-        _intra_priority_value: i32,
-    ) {
     }
 }
 
@@ -165,39 +348,19 @@ impl URLLoaderFactory for ScriptedFactory {
             drop(client);
             return;
         }
-        let reply = (self.script)(&request);
-        self.requested.borrow_mut().push(request.url.url.clone());
-        self.loaders
-            .borrow_mut()
-            .push(loader.bind(Rc::new(ScriptedLoader)));
-
-        let client: Remote<dyn URLLoaderClient> = client.bind();
-        if reply.silent {
-            self.clients.borrow_mut().push(client);
-            return;
-        }
-        let body = if reply.head.is_some() {
-            let capacity = reply.body.len().max(1);
-            let (producer, consumer) = bindings::data_pipe(capacity);
-            let written = producer.write(&reply.body);
-            debug_assert_eq!(written.ok(), Some(reply.body.len()));
-            drop(producer);
-            Some(consumer)
-        } else {
-            None
-        };
-        if let Some(head_bytes) = reply.head {
-            let head = URLResponseHead {
-                headers: Some(HttpResponseHeaders {
-                    headers: head_bytes,
-                }),
-                ..URLResponseHead::default()
-            };
-            client.call(move |c| c.on_receive_response(head, body, None));
-        }
-        let status = reply.status;
-        client.call(move |c| c.on_complete(status));
-        self.clients.borrow_mut().push(client);
+        let connection = Rc::new(Connection {
+            client: RefCell::new(Some(client.bind())),
+            body: RefCell::new(None),
+            request: RefCell::new(None),
+            redirect_to: RefCell::new(None),
+        });
+        let receiver = loader.bind(Rc::new(ScriptedLoader {
+            script: self.script.clone(),
+            requested: self.requested.clone(),
+            connection: connection.clone(),
+        }));
+        self.loaders.borrow_mut().push(receiver);
+        answer(self.script.as_ref(), &self.requested, &connection, request);
     }
 
     fn clone(&self, _factory: PendingReceiver<dyn URLLoaderFactory>) {
@@ -248,6 +411,9 @@ pub(super) struct Helper {
     pub(super) destroy_loader_on_complete: bool,
     /// `set_expect_path_exists_on_error`: a file may exist after an error.
     pub(super) expect_path_exists_on_error: bool,
+    /// How often the stream consumer was asked to retry
+    /// (`download_as_stream_retries`).
+    pub(super) stream_retries: usize,
 }
 
 impl Helper {
@@ -267,6 +433,7 @@ impl Helper {
             allow_http_error_results: false,
             destroy_loader_on_complete: false,
             expect_path_exists_on_error: false,
+            stream_retries: 0,
         }))
     }
 
@@ -428,7 +595,11 @@ impl SimpleURLLoaderStreamConsumer for StreamAdapter {
     }
 
     fn on_retry(&mut self, start_retry: Box<dyn FnOnce()>) {
-        self.0.borrow_mut().stream_body.clear();
+        {
+            let mut h = self.0.borrow_mut();
+            h.stream_body.clear();
+            h.stream_retries += 1;
+        }
         start_retry();
     }
 }

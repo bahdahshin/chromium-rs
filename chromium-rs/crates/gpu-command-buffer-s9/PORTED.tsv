@@ -1,0 +1,154 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/common/gles2_cmd_format.h	238	(file)	missing the cmds namespace and QuerySync of gles2_cmd_format_autogen.h, which no crate has; the constants and wire structs are in gles2_cmd_format
+gpu/command_buffer/common/gles2_cmd_format.h	238	DisjointValueSync::Reset	reset
+gpu/command_buffer/common/gles2_cmd_format.h	238	DisjointValueSync::SetDisjointCount	set_disjoint_count
+gpu/command_buffer/common/gles2_cmd_format.h	238	DisjointValueSync::GetDisjointCount	get_disjoint_count
+gpu/command_buffer/common/gles2_cmd_format.cc	17	(file)	GetCommandName missing; the other code is in gles2_cmd_format
+gpu/command_buffer/common/gles2_cmd_format.cc	17	GetCommandName	missing needs GLES2_COMMAND_LIST from gles2_cmd_ids_autogen.h, which no crate has
+gpu/command_buffer/client/buffer_tracker.h	86	(file)	BufferTracker and Buffer in client::buffer_tracker
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::Buffer	builtin Buffer::new
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::id	Buffer::id
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::size	Buffer::size
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::shm_id	Buffer::shm_id
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::shm_offset	Buffer::shm_offset
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::address	Buffer::address
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::set_mapped	Buffer::set_mapped
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::mapped	Buffer::mapped
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::set_last_usage_token	Buffer::set_last_usage_token
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::last_usage_token	Buffer::last_usage_token
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::set_last_async_upload_token	Buffer::set_last_async_upload_token
+gpu/command_buffer/client/buffer_tracker.h	86	BufferTracker::Buffer::last_async_upload_token	Buffer::last_async_upload_token
+gpu/command_buffer/client/buffer_tracker.cc	74	(file)	BufferTracker in client::buffer_tracker
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::BufferTracker	BufferTracker::new
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::~BufferTracker	builtin Drop for BufferTracker
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::CreateBuffer	BufferTracker::create_buffer
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::GetBuffer	BufferTracker::get_buffer
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::RemoveBuffer	BufferTracker::remove_buffer
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::FreePendingToken	BufferTracker::free_pending_token
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::Unmanage	BufferTracker::unmanage
+gpu/command_buffer/client/buffer_tracker.cc	74	BufferTracker::Free	BufferTracker::free
+gpu/command_buffer/client/gles2_cmd_helper.h	19	(file)	missing the auto-generated GLES2 commands in gles2_cmd_helper_autogen.h, which no crate has; the class is the type alias GLES2CmdHelper of CommandBufferHelper
+gpu/command_buffer/client/gles2_cmd_helper.cc	9	(file)	type alias in client::gles2_cmd_helper
+gpu/command_buffer/client/gles2_cmd_helper.cc	9	GLES2CmdHelper::GLES2CmdHelper	builtin CommandBufferHelper::new through the type alias
+gpu/command_buffer/client/gles2_interface.h	73	(file)	missing the auto-generated GL entry points in gles2_interface_autogen.h, which no crate has
+gpu/command_buffer/client/gles2_interface.h	73	GLES2Interface::FreeSharedMemory	free_shared_memory
+gpu/command_buffer/client/gles2_interface.cc	46	(file)	trait GLES2Interface in client::gles2_interface
+gpu/command_buffer/client/gles2_interface.cc	46	GLES2Interface::CanCopySharedImageDirectlyToGLTexture	can_copy_shared_image_directly_to_gl_texture
+gpu/command_buffer/client/gles2_interface.cc	46	GLES2Interface::CopySharedImageToGLTextureViaTextureCopy	copy_shared_image_to_gl_texture_via_texture_copy
+gpu/command_buffer/client/gles2_interface.cc	46	GLES2Interface::CopySharedImageDirectlyToGLTexture	copy_shared_image_directly_to_gl_texture
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	(file)	client::readback_buffer_shadow_tracker
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::Buffer::id	Buffer::id
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::Buffer::size	Buffer::size
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::Buffer::AsWeakPtr	Buffer::as_weak_ptr
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::GetBuffer	get_buffer
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::RemoveBuffer	remove_buffer
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::GetUnfencedBufferList	get_unfenced_buffer_list
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::buffer_shadow_serial	buffer_shadow_serial
+gpu/command_buffer/client/readback_buffer_shadow_tracker.h	78	ReadbackBufferShadowTracker::IncrementSerial	increment_serial
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	(file)	client::readback_buffer_shadow_tracker
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::Buffer	builtin Buffer::new
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::~Buffer	builtin Drop for Buffer
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::Alloc	Buffer::alloc
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::Free	Buffer::free
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::MapReadbackShm	Buffer::map_readback_shm
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::UnmapReadbackShm	Buffer::unmap_readback_shm
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::Buffer::UpdateSerialTo	Buffer::update_serial_to
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::ReadbackBufferShadowTracker	builtin ReadbackBufferShadowTracker::new
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::~ReadbackBufferShadowTracker	builtin Drop, the map drops its buffers
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::GetOrCreateBuffer	ReadbackBufferShadowTracker::get_or_create_buffer
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::OnBufferWrite	on_buffer_write
+gpu/command_buffer/client/readback_buffer_shadow_tracker.cc	107	ReadbackBufferShadowTracker::TakeUnfencedBufferList	take_unfenced_buffer_list
+gpu/command_buffer/client/shared_image_interface.h	209	(file)	missing the shared image interface, see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImageForMLTensor	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CreateSharedImageForSoftwareCompositor	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::UpdateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::UpdateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::DestroySharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::ImportSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::RegisterSysmemBufferCollection	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::GenUnverifiedSyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::GenVerifiedSyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::VerifySyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::CanVerifySyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::VerifyFlush	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::VerifySyncTokens	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::WaitSyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.h	209	SharedImageInterface::GetCapabilities	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	(file)	missing the shared image interface, see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CreateSharedMemoryRegionFromSIInfo	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::GetCpuSIUsage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::SharedImageInterface	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CreateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::NotifyMailboxAdded	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CopyToGpuMemoryBuffer	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CopyToGpuMemoryBufferAsync	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CopyNativeGmbToSharedMemoryAsync	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::Release	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::UpdateSharedImage	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::CreateSharedImagePool	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::DestroySharedImagePool	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::IsLost	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::AddGpuChannelLostObserver	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::RemoveGpuChannelLostObserver	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterface::SignalSyncToken	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterfaceHolder::SharedImageInterfaceHolder	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterfaceHolder::Get	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/client/shared_image_interface.cc	167	SharedImageInterfaceHolder::OnDestroy	missing the SharedImageInterface traits of shared_image_interface.h are not ported in this crate (ClientSharedImage, SharedImageInfo, GpuChannelLostObserver, mojo pools); see lib.rs
+gpu/command_buffer/service/command_buffer_service.h	85	(file)	trait CommandBufferServiceBase, CommandBufferServiceClient, struct CommandBufferService in service::command_buffer_service
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::GetState	get_state
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::SetReleaseCount	set_release_count
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::GetTransferBuffer	get_transfer_buffer
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::SetToken	set_token
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::SetParseError	set_parse_error
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceBase::SetContextLostReason	set_context_lost_reason
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceClient::OnCommandBatchProcessed	on_command_batch_processed
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferServiceClient::OnParseError	on_parse_error
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferService::scheduled	scheduled
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferService::put_offset	put_offset
+gpu/command_buffer/service/command_buffer_service.h	85	CommandBufferService::SetGetOffsetForTest	set_get_offset_for_test
+gpu/command_buffer/service/command_buffer_service.cc	329	(file)	service::command_buffer_service
+gpu/command_buffer/service/command_buffer_service.cc	329	AppleGpuMemoryDumpProvider::AppleGpuMemoryDumpProvider	other-system Apple
+gpu/command_buffer/service/command_buffer_service.cc	329	AppleGpuMemoryDumpProvider::OnMemoryDump	other-system Apple
+gpu/command_buffer/service/command_buffer_service.cc	329	GetCommandBufferSliceSize	missing the feature kIncreasedCmdBufferParseSlice is in no crate; command_buffer_slice_size takes its state as a parameter, and the C++ static cache is not written
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::CommandBufferService	CommandBufferService::new
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::UpdateState	update_state
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::Flush	CommandBufferService::flush
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetGetBuffer	set_get_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetSharedStateBuffer	set_shared_state_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::GetState	get_state
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetReleaseCount	set_release_count
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::CreateTransferBuffer	create_transfer_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::DestroyTransferBuffer	destroy_transfer_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::GetTransferBuffer	get_transfer_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::RegisterTransferBuffer	register_transfer_buffer
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::CreateTransferBufferWithId	create_transfer_buffer_with_id
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetToken	set_token
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetParseError	set_parse_error
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetContextLostReason	set_context_lost_reason
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::SetScheduled	set_scheduled
+gpu/command_buffer/service/command_buffer_service.cc	329	CommandBufferService::GetSharedMemoryBytesAllocated	get_shared_memory_bytes_allocated
+crypto/chaps_support.h	13	(file)	crypto::chaps_support; the NSS and dlopen calls are the trait ChapsPlatform
+crypto/chaps_support.cc	69	(file)	crypto::chaps_support
+crypto/chaps_support.cc	69	ScopedChapsLoadFixup::ScopedChapsLoadFixup	with_chaps_load_fixup
+crypto/chaps_support.cc	69	ScopedChapsLoadFixup::~ScopedChapsLoadFixup	with_chaps_load_fixup
+crypto/chaps_support.cc	69	LoadChaps	load_chaps
+crypto/chaps_support.cc	69	GetChapsSlot	get_chaps_slot
+crypto/chaps_support.cc	69	IsChapsModule	is_chaps_module
+crypto/chaps_support.cc	69	IsSlotProvidedByChaps	is_slot_provided_by_chaps
+media/formats/hls/items.h	44	(file)	media::hls::items
+media/formats/hls/items.h	44	TagItem::CreateUnknown	TagItem::create_unknown
+media/formats/hls/items.h	44	TagItem::CreateEmpty	TagItem::create_empty
+media/formats/hls/items.h	44	TagItem::Create	TagItem::create
+media/formats/hls/items.h	44	TagItem::GetName	TagItem::get_name
+media/formats/hls/items.h	44	TagItem::GetLineNumber	TagItem::get_line_number
+media/formats/hls/items.h	44	TagItem::GetContent	TagItem::get_content
+media/formats/hls/items.h	44	TagItem::TagItem	builtin TagItem struct literal in the create functions
+media/formats/hls/items.cc	44	(file)	media::hls::items
+media/formats/hls/items.cc	44	GetTagItem	get_tag_item
+media/formats/hls/items.cc	44	GetNextLineItem	get_next_line_item

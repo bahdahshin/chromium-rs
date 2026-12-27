@@ -7,9 +7,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 36 C++ tests of the mDNS client
-//! are not ported, and `http_auth_controller` differs from the C++ for a
-//! handler without a scheme.
+//! This crate has not been accepted, because the implementation of the mDNS
+//! client and 36 of its 37 C++ tests are not ported, and six files were not
+//! compared with the C++.
 //!
 //! ## C++ files covered
 //!
@@ -31,20 +31,35 @@
 //!
 //! ## Not ported
 //!
+//! - `net/dns/mdns_client_impl.{h,cc}`: `MDnsSocketFactoryImpl`,
+//!   `MDnsConnection`, `MDnsClientImpl`, `MDnsListenerImpl` and
+//!   `MDnsTransactionImpl`. They are not ported. The INDEX lists the files for
+//!   this crate, but this crate has none of them. net-dns-14 has the same files
+//!   partly. Porting them here needs two types that do not fit together:
+//!   net-dns-14's `RecordParsed` reads records through its own
+//!   `DnsRecordParser` trait, which reads one record at a time and does not
+//!   read names inside rdata, and its A, PTR and NSEC rdata are test fakes.
+//!   net-dns-s3 has a `DnsRecordParser` and the real A, PTR and NSEC rdata, but
+//!   they use a different `RecordRdata` trait and a different record type, so
+//!   they do not fit `RecordParsed` either. `net/dns/mdns_cache.{h,cc}` is in
+//!   no crate, and the cache is part of the same port.
 //! - `MDnsSocketFactory::CreateDefault` and `MDnsClient::CreateDefault` in
 //!   `net/dns/mdns_client.cc`. They return `MDnsSocketFactoryImpl` and
-//!   `MDnsClientImpl`, from `net/dns/mdns_client_impl.h` and
-//!   `net/dns/mdns_client_impl.cc`. net-dns-14 has only part of that file, and no
-//!   crate has `MDnsClientImpl`, so these two functions are missing.
+//!   `MDnsClientImpl`, which are not ported (see above). So
+//!   `net/dns/mdns_client.cc` is not complete, and the file does not count.
 //!
 //! ## Tests not ported
 //!
-//! - `net/dns/mdns_client_unittest.cc`, 37 tests. 36 of them drive
-//!   `MDnsClientImpl` and `MDnsConnection` from `net/dns/mdns_client_impl.{h,cc}`,
-//!   which no crate has in full. The 37th, `MDnsSocketTest.MAYBE_CreateSocket`,
-//!   calls `CreateAndBindMDnsSocket` with the real `UDPServerSocket`, which no
-//!   crate has. [`mdns_client`] tests the same binding with a fake socket in
-//!   `create_and_bind_sets_up_the_ipv4_socket`.
+//! - `net/dns/mdns_client_unittest.cc`, 37 tests. None of them is ported. 36
+//!   of them drive `MDnsClientImpl` and `MDnsConnection` from
+//!   `net/dns/mdns_client_impl.{h,cc}`, which are not ported (see above). They
+//!   also use `MockMDnsSocketFactory` and `MockMDnsDatagramServerSocket` from
+//!   `net/dns/mock_mdns_socket_factory.{h,cc}`, which no crate has. The 37th,
+//!   `MDnsSocketTest.MAYBE_CreateSocket`, calls `CreateAndBindMDnsSocket` with
+//!   `NetLog::Get()` and the real `UDPServerSocket` from
+//!   `net/socket/udp_server_socket.cc`, which is in no crate. [`mdns_client`]
+//!   tests the socket binding with a fake socket in
+//!   `create_and_bind_sets_up_the_ipv4_socket`. That is not one of the 37 tests.
 //! - `net/cert/x509_util_nss_unittest.cc`, 23 tests. Nine are ported with the
 //!   same inputs and expected values: `DupCERTCertificateList`,
 //!   `DupCERTCertificateList_EmptyList`, `CreateX509CertificateFromCERTCertificate_NoChain`,
@@ -55,9 +70,11 @@
 //!   and `CalculateFingerprint256`. They use the fake NSS and the fake
 //!   `X509Certificate` factory of [`x509_util_nss`]. The others are not ported:
 //!   - `IsSameCertificate`: it compares NSS certificates with real
-//!     `X509Certificate` objects from `X509Certificate::CreateFromBytes`, which
-//!     net-ssl-s1 does not have. The functions are ported, and their own tests
-//!     are in `x509_util_nss::tests`.
+//!     `X509Certificate` objects from `X509Certificate::CreateFromBytes`. The
+//!     class `X509Certificate` is declared in `net/cert/x509_certificate.h`,
+//!     which is partly in net-ssl-s1, and its `.cc` file,
+//!     `net/cert/x509_certificate.cc`, is in no slice. The functions are
+//!     ported, and their own tests are in `x509_util_nss::tests`.
 //!   - `CreateCERTCertificateFromBytes`, `CreateCERTCertificateFromBytesGarbage`,
 //!     `DupCERTCertificate`, `GetValidityTimes` and `GetValidityTimesOptionalArgs`
 //!     check what the NSS library parses: subject names, validity times and
@@ -165,6 +182,12 @@
 //!   challenge text that is not UTF-8, is handled as follows. A missing scheme
 //!   makes the histogram and the stale-challenge update do nothing. The challenge
 //!   text in `AuthChallengeInfo` is read with replacement characters.
+//! - [`http_auth_controller`]: C++ handlers always have a scheme, so a handler
+//!   whose `auth_scheme()` is `None` is a case of this port only. The challenge
+//!   info is still filled, with an empty `scheme` string. The cache lookup is
+//!   skipped, since the cache is keyed by scheme, and the default credentials
+//!   step still runs. The handler loop does not choose such a handler, because
+//!   it could not be disabled and the loop would choose it again.
 //!
 //! [`dns_query`]: crate::dns_query
 //! [`http_auth_controller`]: crate::http_auth_controller

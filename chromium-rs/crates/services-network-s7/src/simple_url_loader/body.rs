@@ -16,6 +16,7 @@
 use std::cell::{Cell, RefCell};
 use std::fs::{File, OpenOptions};
 use std::io::Write;
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
@@ -24,6 +25,7 @@ use chromium_base::token::{SystemRandom, UnguessableToken};
 use chromium_mojom::bindings::DataPipeConsumer;
 use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
 use net_base_s2::net_error_list::{Error, ERR_FAILED, ERR_FILE_NOT_FOUND, ERR_IO_PENDING, OK};
+use net_base_s2::net_errors::file_error_to_net_error;
 use services_network_s3::simple_url_loader_stream_consumer::SimpleURLLoaderStreamConsumer;
 
 use super::body_reader::{BodyReader, BodyReaderDelegate};
@@ -31,6 +33,25 @@ use super::{
     BodyAsStringCallback, DownloadToFileCompleteCallback, Handle, HeadersOnlyCallback, Inner,
 };
 use crate::simple_watcher::SimpleWatcherFactory;
+
+use super::file_errors::{map_system_error, os_error_to_file_error};
+
+/// `O_NOFOLLOW` on Linux. ARM, AArch64, PowerPC and PowerPC64 use their own
+/// value, and the other architectures use the generic one of
+/// `asm-generic/fcntl.h`, which x86-64 has. Only these are checked.
+const O_NOFOLLOW: i32 = if cfg!(any(
+    target_arch = "arm",
+    target_arch = "aarch64",
+    target_arch = "powerpc",
+    target_arch = "powerpc64"
+)) {
+    0o100000
+} else {
+    0o400000
+};
+
+/// `EEXIST`, the error of a temporary name that is already taken.
+const EEXIST: i32 = 17;
 
 /// The handler-specific state. The `RefCell`s are borrowed only briefly, and
 /// never while a callback runs.
@@ -241,7 +262,11 @@ impl BodyHandler {
                     callback(headers);
                 }
             }
-            BodyKind::SaveToFile(writer) => writer.notify_consumer_of_completion(destroy_results),
+            BodyKind::SaveToFile(writer) => writer.notify_consumer_of_completion(
+                destroy_results,
+                &self.queue,
+                self.loader.clone(),
+            ),
             BodyKind::Stream { consumer, .. } => {
                 let success = self.net_error() == OK;
                 consumer.borrow_mut().on_complete(success);
@@ -412,31 +437,44 @@ impl FileWriter {
     /// file is created, either as a temporary file or at `path`.
     fn start_writing(&self) -> Result<(), Error> {
         if self.create_temp_file {
-            let (file, path) = create_temporary_file()?;
+            // The C++ error details of a failed `CreateAndOpenTemporaryFileInDir`
+            // are `FILE_OK`, so only the system error is mapped.
+            let (file, path) = create_temporary_file().map_err(|error| {
+                let net_error = map_system_error(errno_of(&error));
+                if net_error == OK {
+                    ERR_FILE_NOT_FOUND
+                } else {
+                    net_error
+                }
+            })?;
             *self.file.borrow_mut() = Some(file);
             *self.path.borrow_mut() = path;
         } else {
             let path = self.path.borrow().clone();
-            // FLAG_NO_FOLLOW: a symbolic link at the path is not followed.
-            if let Ok(meta) = std::fs::symlink_metadata(&path) {
-                if meta.file_type().is_symlink() {
-                    return Err(ERR_FILE_NOT_FOUND);
-                }
-            }
-            // FLAG_CREATE_ALWAYS.
+            // FLAG_WRITE | FLAG_CREATE_ALWAYS | FLAG_NO_FOLLOW. `O_NOFOLLOW` makes
+            // the open itself refuse a symbolic link, so there is no window
+            // between a check and the open. The file is 0600, as in C++.
             let file = OpenOptions::new()
                 .write(true)
                 .create(true)
                 .truncate(true)
+                .custom_flags(O_NOFOLLOW)
+                .mode(0o600)
                 .open(&path)
-                .map_err(|_| ERR_FILE_NOT_FOUND)?;
+                .map_err(|error| {
+                    // `FileErrorToNetError(file_.error_details())`, then the system error
+                    // if that is OK. The file error is never OK here.
+                    let file_error = os_error_to_file_error(errno_of(&error));
+                    file_error_to_net_error(file_error)
+                })?;
             *self.file.borrow_mut() = Some(file);
         }
         self.owns_file.set(true);
         Ok(())
     }
 
-    /// `OnDataRead`: writes `data` to the file.
+    /// `OnDataRead`: writes `data` to the file. A failed write is the system
+    /// error, as `MapSystemError(GetLastSystemErrorCode())`.
     fn write(&self, data: &[u8]) -> Error {
         let mut file = self.file.borrow_mut();
         let Some(file) = file.as_mut() else {
@@ -444,7 +482,16 @@ impl FileWriter {
         };
         match file.write_all(data) {
             Ok(()) => OK,
-            Err(_) => ERR_FAILED,
+            Err(error) => {
+                // C++ returns OK when the errno is 0. That would report a failed
+                // write as a success, so ERR_FAILED is used instead.
+                let net_error = map_system_error(errno_of(&error));
+                if net_error == OK {
+                    ERR_FAILED
+                } else {
+                    net_error
+                }
+            }
         }
     }
 
@@ -468,11 +515,26 @@ impl FileWriter {
 
     /// `NotifyConsumerOfCompletion`: a partly downloaded file is deleted when
     /// the results are destroyed, otherwise the callback gets the path.
-    fn notify_consumer_of_completion(&self, destroy_results: bool) {
+    fn notify_consumer_of_completion(
+        &self,
+        destroy_results: bool,
+        queue: &TaskQueue,
+        loader: Weak<RefCell<Inner>>,
+    ) {
         if destroy_results {
             self.delete_file(None);
+            // C++ calls the consumer from a posted task, after the file is deleted
+            // (`InvokeCallbackAsynchronously`). The task is dropped when the loader
+            // is gone, as the C++ weak pointer is.
             if let Some(callback) = self.on_done.borrow_mut().take() {
-                callback(PathBuf::new());
+                queue.post(move || {
+                    let Some(inner) = loader.upgrade() else {
+                        return;
+                    };
+                    if !Handle(inner).is_dropped() {
+                        callback(PathBuf::new());
+                    }
+                });
             }
             return;
         }
@@ -491,23 +553,25 @@ impl FileWriter {
 /// attacker cannot guess, and the file is readable and writable by its owner
 /// only (mode 0600). `create_new` refuses to open an existing path, so a file or
 /// symbolic link that is already there is never written.
-fn create_temporary_file() -> Result<(File, PathBuf), Error> {
+fn create_temporary_file() -> std::io::Result<(File, PathBuf)> {
     let dir = std::env::temp_dir();
+    let mut last_error = std::io::Error::from_raw_os_error(EEXIST);
     for _ in 0..100 {
         let token = UnguessableToken::create(&SystemRandom);
         let candidate = dir.join(format!(".simple_url_loader.{token}.tmp"));
         let mut options = OpenOptions::new();
-        options.write(true).create_new(true);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options.mode(0o600);
-        }
-        if let Ok(file) = options.open(&candidate) {
-            return Ok((file, candidate));
+        options.write(true).create_new(true).mode(0o600);
+        match options.open(&candidate) {
+            Ok(file) => return Ok((file, candidate)),
+            Err(error) => last_error = error,
         }
     }
-    Err(ERR_FAILED)
+    Err(last_error)
+}
+
+/// The errno of an I/O error, or 0 when it has none. `GetLastSystemErrorCode`.
+fn errno_of(error: &std::io::Error) -> i32 {
+    error.raw_os_error().unwrap_or(0)
 }
 
 #[cfg(test)]

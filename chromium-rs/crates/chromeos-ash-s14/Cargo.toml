@@ -1,0 +1,20 @@
+[package]
+name = "chromeos-ash-s14"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/boca/babelorca"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromium-base = { path = "../chromium-base" }
+net-base-s2 = { path = "../net-base-s2" }
+
+[dev-dependencies]
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }

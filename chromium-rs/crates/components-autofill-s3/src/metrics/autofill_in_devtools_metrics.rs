@@ -59,14 +59,22 @@ pub fn on_devtools_test_addresses_accepted(histograms: &Histograms, country: &[u
         "Autofill.TestAddressesEvent",
         AutofillInDevtoolsTestAddressesEvents::TestAddressesSuggestionSelected as i64,
     );
-    let country = match String::from_utf16_lossy(country).as_str() {
-        "United States" => AutofillInDevtoolsAvailableTestAddressesCountries::UnitedStated,
-        "Brazil" => AutofillInDevtoolsAvailableTestAddressesCountries::Brazil,
-        "Japan" => AutofillInDevtoolsAvailableTestAddressesCountries::Japan,
-        "Mexico" => AutofillInDevtoolsAvailableTestAddressesCountries::Mexico,
-        "India" => AutofillInDevtoolsAvailableTestAddressesCountries::India,
-        "Germany" => AutofillInDevtoolsAvailableTestAddressesCountries::Germany,
-        _ => return,
+    // The comparison is on the UTF-16 units, as in the C++, so no unit is lost.
+    let is = |name: &str| country.iter().copied().eq(name.encode_utf16());
+    let country = if is("United States") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::UnitedStated
+    } else if is("Brazil") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::Brazil
+    } else if is("Japan") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::Japan
+    } else if is("Mexico") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::Mexico
+    } else if is("India") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::India
+    } else if is("Germany") {
+        AutofillInDevtoolsAvailableTestAddressesCountries::Germany
+    } else {
+        return;
     };
     histograms.record("Autofill.TestAddressSelected", country as i64);
 }

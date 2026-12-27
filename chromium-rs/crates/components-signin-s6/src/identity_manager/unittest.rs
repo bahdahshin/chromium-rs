@@ -18,16 +18,20 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use chromium_base::feature::FeatureList;
-use chromium_base::time::TestClock;
+use chromium_base::time::{TestClock, Time};
 use components_signin_s1::consent_level::ConsentLevel;
 use components_signin_s1::oauth_consumer_id::OAuthConsumerId;
+use components_signin_s1::set_accounts_in_cookie_result::SetAccountsInCookieResult;
 use components_signin_s1::token_binding_info::TokenBindingInfo;
 use components_signin_s2::primary_account_mutator::PrimaryAccountMutator;
+use components_signin_s2::signin_metrics;
 use components_signin_s2::signin_metrics::{
     AccessPoint, ProfileSignout, SourceForRefreshTokenOperation,
 };
-use components_signin_s3::signin_switches::ENABLE_MTLS_TOKEN_BINDING;
-use components_signin_s5::access_token_fetcher::{Mode, ScopeSet, Source};
+use components_signin_s3::signin_switches::{
+    AVOID_AUTO_TRIGGER_LIST_ACCOUNTS_ON_STALE, ENABLE_MTLS_TOKEN_BINDING,
+};
+use components_signin_s5::access_token_fetcher::{Mode, ScopeSet, Source, TokenResponse};
 use components_signin_s5::account_info::{AccountInfo, CoreAccountInfo};
 use google_apis_gaia_s1::core_account_id::CoreAccountId;
 use google_apis_gaia_s1::gaia_constants::CHROME_SYNC_OAUTH2_SCOPE;
@@ -36,8 +40,15 @@ use google_apis_gaia_s1::google_service_auth_error::{
     GoogleServiceAuthError, InvalidGaiaCredentialsReason,
 };
 
-use super::fake::{Event, FakePrimaryMutator, FakeServices, SharedWorld, TestCapabilities, World};
-use super::{DiagnosticsObserver, IdentityManager, Observer};
+use super::fake::{
+    Event, FakePrimaryMutator, FakeServices, ListAccountsResponse, ListedAccountParams,
+    SharedWorld, TestCapabilities, World,
+};
+use super::PrimaryAccountChangeEvent;
+use super::{DiagnosticsObserver, IdentityManager, IdentityManagerServices, Observer};
+use crate::primary_account_change_event::PrimaryAccountChangeEvent as ChangeEvent;
+use crate::primary_account_change_event::Type as ChangeType;
+use components_signin_s1::accounts_in_cookie_jar_info::AccountsInCookieJarInfo;
 
 /// `kTestGaiaId`.
 fn test_gaia_id() -> GaiaId {
@@ -75,19 +86,71 @@ pub struct RecordingObserver {
     error_state: RefCell<Vec<(CoreAccountInfo, GoogleServiceAuthError)>>,
     tokens_loaded: Cell<usize>,
     accounts_removed: RefCell<Vec<AccountInfo<TestCapabilities>>>,
+    accounts_in_cookie: RefCell<Vec<(AccountsInCookieJarInfo, GoogleServiceAuthError)>>,
+    cookie_deleted_by_user: Cell<usize>,
+    accounts_updated: RefCell<Vec<AccountInfo<TestCapabilities>>>,
+    /// The last `OnPrimaryAccountChanged` event, as a copy.
+    last_primary_event: RefCell<Option<ChangeEvent>>,
+    /// The batches of refresh token changes, as `TestIdentityManagerObserver`
+    /// records them: the accounts of each batch, oldest batch first.
+    batch_change_records: RefCell<Vec<Vec<CoreAccountId>>>,
+    inside_batch: Cell<bool>,
+}
+
+impl RecordingObserver {
+    /// Records the account of a refresh token change in the current batch,
+    /// which starts with the first change.
+    fn record_batch_change(&self, account_id: &CoreAccountId) {
+        if !self.inside_batch.get() {
+            self.inside_batch.set(true);
+            self.batch_change_records.borrow_mut().push(Vec::new());
+        }
+        if let Some(batch) = self.batch_change_records.borrow_mut().last_mut() {
+            batch.push(account_id.clone());
+        }
+    }
 }
 
 impl Observer<TestCapabilities> for RecordingObserver {
+    fn on_accounts_in_cookie_updated(
+        &self,
+        accounts_in_cookie_jar_info: &AccountsInCookieJarInfo,
+        error: &GoogleServiceAuthError,
+    ) {
+        self.accounts_in_cookie
+            .borrow_mut()
+            .push((accounts_in_cookie_jar_info.clone(), error.clone()));
+    }
+
+    fn on_accounts_cookie_deleted_by_user_action(&self) {
+        self.cookie_deleted_by_user
+            .set(self.cookie_deleted_by_user.get() + 1);
+    }
+
     fn on_refresh_token_updated_for_account(&self, account_info: &CoreAccountInfo) {
+        self.record_batch_change(&account_info.account_id);
         self.refresh_token_updated
             .borrow_mut()
             .push(account_info.clone());
     }
 
     fn on_refresh_token_removed_for_account(&self, account_id: &CoreAccountId) {
+        self.record_batch_change(account_id);
         self.refresh_token_removed
             .borrow_mut()
             .push(account_id.clone());
+    }
+
+    fn on_end_batch_of_refresh_token_state_changes(&self) {
+        self.inside_batch.set(false);
+    }
+
+    fn on_primary_account_changed(&self, event_details: &dyn PrimaryAccountChangeEvent) {
+        *self.last_primary_event.borrow_mut() = Some(event_details.to_event());
+    }
+
+    fn on_extended_account_info_updated(&self, info: &AccountInfo<TestCapabilities>) {
+        self.accounts_updated.borrow_mut().push(info.clone());
     }
 
     fn on_error_state_of_refresh_token_updated_for_account(
@@ -114,9 +177,40 @@ impl Observer<TestCapabilities> for RecordingObserver {
 #[derive(Default)]
 pub struct RecordingDiagnostics {
     removed_from_cache: RefCell<Vec<(CoreAccountId, ScopeSet)>>,
+    /// The last `OnAccessTokenRequested`: the account, the consumer and the scopes.
+    requested: RefCell<Option<(CoreAccountId, String, ScopeSet)>>,
+    /// The last `OnAccessTokenRequestCompleted`: the account, the consumer, the
+    /// scopes and the error.
+    request_completed: RefCell<Option<(CoreAccountId, String, ScopeSet, GoogleServiceAuthError)>>,
 }
 
 impl DiagnosticsObserver for RecordingDiagnostics {
+    fn on_access_token_requested(
+        &self,
+        account_id: &CoreAccountId,
+        consumer_id: &str,
+        scopes: &ScopeSet,
+    ) {
+        *self.requested.borrow_mut() =
+            Some((account_id.clone(), consumer_id.to_owned(), scopes.clone()));
+    }
+
+    fn on_access_token_request_completed(
+        &self,
+        account_id: &CoreAccountId,
+        consumer_id: &str,
+        scopes: &ScopeSet,
+        error: &GoogleServiceAuthError,
+        _expiration_time: Time,
+    ) {
+        *self.request_completed.borrow_mut() = Some((
+            account_id.clone(),
+            consumer_id.to_owned(),
+            scopes.clone(),
+            error.clone(),
+        ));
+    }
+
     fn on_access_token_removed_from_cache(&self, account_id: &CoreAccountId, scopes: &ScopeSet) {
         self.removed_from_cache
             .borrow_mut()
@@ -132,6 +226,8 @@ pub struct Env {
     observer: Rc<RecordingObserver>,
     diagnostics: Rc<RecordingDiagnostics>,
     primary_account_id: CoreAccountId,
+    /// Whether `kAvoidAutoTriggerListAccountsOnStale` is enabled.
+    avoid_auto_trigger: bool,
 }
 
 impl Env {
@@ -154,9 +250,11 @@ impl Env {
             account_id
         };
         let clock: Rc<dyn chromium_base::time::Clock> = Rc::new(TestClock::default());
+        let features = FeatureList::default();
+        let avoid_auto_trigger = features.is_enabled(&AVOID_AUTO_TRIGGER_LIST_ACCOUNTS_ON_STALE);
         let im = Rc::new(IdentityManager::new(
             FakeServices::new(Rc::clone(&world)),
-            FeatureList::default(),
+            features,
             clock,
         ));
         let observer = Rc::new(RecordingObserver::default());
@@ -171,6 +269,7 @@ impl Env {
             observer,
             diagnostics,
             primary_account_id: primary,
+            avoid_auto_trigger,
         }
     }
 
@@ -231,6 +330,33 @@ impl Env {
                     Event::AccessTokenRemoved(account_id, scopes) => {
                         self.im.on_access_token_removed(&account_id, &scopes);
                     }
+                    Event::AccountUpdated(info) => self.im.on_account_updated(&info),
+                    Event::EndBatchChanges => self.im.on_end_batch_changes(),
+                    Event::AccessTokenRequested(account_id, consumer, scopes) => {
+                        self.im
+                            .on_access_token_requested(&account_id, &consumer, &scopes);
+                    }
+                    Event::AccessTokenRequestCompleted(
+                        account_id,
+                        consumer,
+                        scopes,
+                        error,
+                        expiry,
+                    ) => {
+                        self.im.on_fetch_access_token_complete(
+                            &account_id,
+                            &consumer,
+                            &scopes,
+                            &error,
+                            expiry,
+                        );
+                    }
+                    Event::CookieListUpdated(info, error) => {
+                        // The cache takes the accounts before the observers run.
+                        self.world.borrow_mut().cookie_cache = Some(info.clone());
+                        self.im.on_gaia_accounts_in_cookie_updated(&info, &error);
+                    }
+                    Event::CookieDeletedByUser => self.im.on_gaia_cookie_deleted_by_user_action(),
                 }
             }
         }
@@ -267,6 +393,7 @@ impl Env {
             world
                 .events
                 .push(Event::RefreshTokenAvailable(account_id.clone()));
+            world.events.push(Event::EndBatchChanges);
         }
         self.flush();
     }
@@ -304,6 +431,22 @@ impl Env {
             world
                 .events
                 .push(Event::RefreshTokenRevoked(account_id.clone()));
+            // The token service cancels the requests of the account, and the
+            // diagnostics are told that they failed.
+            let pending = std::mem::take(&mut world.pending_token_requests);
+            for request in pending {
+                if &request.account_id == account_id {
+                    world.events.push(Event::AccessTokenRequestCompleted(
+                        request.account_id,
+                        request.consumer_name,
+                        request.scopes,
+                        GoogleServiceAuthError::create_account_not_found(),
+                        Time::default(),
+                    ));
+                } else {
+                    world.pending_token_requests.push(request);
+                }
+            }
         }
         self.flush();
     }
@@ -398,6 +541,19 @@ impl Env {
         self.world.borrow_mut().all_credentials_loaded = loaded;
     }
 
+    /// The account tracker has the account fetched, as after
+    /// `SimulateSuccessfulFetchOfAccountInfo`: the observers are told about the
+    /// updated account. The fake keeps the seeded fields of the account, which
+    /// the tests here do not check.
+    pub fn simulate_successful_fetch_of_account_info(&self, account_id: &CoreAccountId) {
+        {
+            let mut world = self.world.borrow_mut();
+            let info = world.account_info(account_id);
+            world.events.push(Event::AccountUpdated(info));
+        }
+        self.flush();
+    }
+
     /// `AccountTrackerService::RemoveAccount`.
     pub fn remove_account(&self, account_id: &CoreAccountId) {
         {
@@ -418,6 +574,13 @@ impl Env {
     /// kSync, kStartPage)`, for an account whose info is seeded.
     pub fn set_primary_account_with_mutator(&self, account_id: &CoreAccountId) {
         self.set_primary_with_mutator(account_id, ConsentLevel::Sync);
+    }
+
+    /// `SetPrimaryAccount(identity_manager, email, consent_level)`: the account
+    /// of `email` is the primary account, and the observers are told.
+    fn set_primary_account_for_email(&self, email: &str, consent_level: ConsentLevel) {
+        let account_id = self.make_account_available_without_token(email);
+        self.set_primary_with_mutator(&account_id, consent_level);
     }
 
     /// `PrimaryAccountMutator::SetPrimaryAccount` with the access point of the
@@ -1631,4 +1794,903 @@ fn test_pick_account_id_for_account() {
         env.im()
             .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL)
     );
+}
+
+/// The parameters of one account of a list-accounts response, as the
+/// `SetListAccountsResponseWithParams` helper of the C++ tests takes them.
+fn listed(email: &str, gaia_id: GaiaId, signed_out: bool) -> ListedAccountParams {
+    ListedAccountParams {
+        email: email.to_owned(),
+        gaia_id,
+        valid: true,
+        signed_out,
+        verified: true,
+    }
+}
+
+impl Env {
+    /// `SetListAccountsResponseWithParams`: the response of the Gaia service to
+    /// the next list-accounts requests.
+    fn set_list_accounts_response(&self, response: ListAccountsResponse) {
+        self.world.borrow_mut().list_accounts_response = Some(response);
+    }
+
+    /// The cookie manager of the identity manager.
+    fn cookie_manager(&self) -> &super::fake::FakeCookieManager {
+        self.im.services().cookie_manager()
+    }
+
+    /// The accounts-in-cookie-jar updates that the observer got, oldest first.
+    fn accounts_in_cookie_updates(&self) -> Vec<(AccountsInCookieJarInfo, GoogleServiceAuthError)> {
+        self.observer.accounts_in_cookie.borrow().clone()
+    }
+
+    /// The access token requests that wait for their response.
+    fn pending_token_requests(&self) -> Vec<super::fake::PendingTokenRequest> {
+        self.world.borrow().pending_token_requests.clone()
+    }
+
+    /// `ProfileOAuth2TokenService` answers each access token request at once.
+    fn set_auto_post_fetch_response(&self, enabled: bool) {
+        self.world.borrow_mut().auto_post_fetch_response = enabled;
+    }
+
+    /// The info of the last accounts-in-cookie update that the observer got.
+    /// This is `AccountsInfoFromAccountsInCookieUpdatedCallback`.
+    fn last_accounts_in_cookie_info(&self) -> AccountsInCookieJarInfo {
+        self.accounts_in_cookie_updates()
+            .last()
+            .map(|(info, _)| info.clone())
+            .expect("a callback was sent")
+    }
+
+    /// `MakeAccountAvailable` with `WithGaiaId(gaia_id)`, `WithCookie(true)`
+    /// and the default refresh token, which is generated.
+    fn make_account_available_with_cookie(
+        &self,
+        email: &str,
+        gaia_id: &GaiaId,
+    ) -> AccountInfo<TestCapabilities> {
+        let account_id = self.seed_account(gaia_id, email);
+        self.set_refresh_token(&account_id);
+        // `AddCookieAccount`: the cookie jar lists the account, and the
+        // observers are told.
+        self.set_list_accounts_response(ListAccountsResponse::Accounts(vec![listed(
+            email,
+            gaia_id.clone(),
+            false,
+        )]));
+        self.cookie_manager().trigger_list_accounts();
+        self.flush();
+        self.world.borrow().account_info(&account_id)
+    }
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnUpdateToAccountsInCookieWithNoAccounts)`.
+#[test]
+fn callback_sent_on_update_to_accounts_in_cookie_with_no_accounts() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(Vec::new()));
+    env.cookie_manager().trigger_list_accounts();
+    env.flush();
+
+    let info = env.last_accounts_in_cookie_info();
+    assert!(info.are_accounts_fresh());
+    assert!(info.get_potentially_invalid_signed_in_accounts().is_empty());
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnUpdateToAccountsInCookieWithOneAccount)`.
+#[test]
+fn callback_sent_on_update_to_accounts_in_cookie_with_one_account() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(vec![listed(
+        TEST_EMAIL,
+        test_gaia_id(),
+        false,
+    )]));
+    env.cookie_manager().trigger_list_accounts();
+    env.flush();
+
+    let info = env.last_accounts_in_cookie_info();
+    assert!(info.are_accounts_fresh());
+    assert_eq!(1, info.get_potentially_invalid_signed_in_accounts().len());
+    assert!(info.get_signed_out_accounts().is_empty());
+
+    let listed_account = &info.get_potentially_invalid_signed_in_accounts()[0];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL),
+        listed_account.id
+    );
+    assert_eq!(test_gaia_id(), listed_account.gaia_id);
+    assert_eq!(TEST_EMAIL, listed_account.email);
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnUpdateToAccountsInCookieWithTwoAccounts)`.
+#[test]
+fn callback_sent_on_update_to_accounts_in_cookie_with_two_accounts() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(vec![
+        listed(TEST_EMAIL, test_gaia_id(), false),
+        listed(TEST_EMAIL2, test_gaia_id2(), false),
+    ]));
+    env.cookie_manager().trigger_list_accounts();
+    env.flush();
+
+    let info = env.last_accounts_in_cookie_info();
+    assert!(info.are_accounts_fresh());
+    assert_eq!(2, info.get_potentially_invalid_signed_in_accounts().len());
+    assert!(info.get_signed_out_accounts().is_empty());
+
+    // Both accounts are present, in the order of the response.
+    let listed_account1 = &info.get_potentially_invalid_signed_in_accounts()[0];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL),
+        listed_account1.id
+    );
+    assert_eq!(test_gaia_id(), listed_account1.gaia_id);
+    assert_eq!(TEST_EMAIL, listed_account1.email);
+
+    let account_info2 = &info.get_potentially_invalid_signed_in_accounts()[1];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id2(), TEST_EMAIL2),
+        account_info2.id
+    );
+    assert_eq!(test_gaia_id2(), account_info2.gaia_id);
+    assert_eq!(TEST_EMAIL2, account_info2.email);
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnUpdateToAccountsInCookieWithStaleAccounts)`.
+#[test]
+fn callback_sent_on_update_to_accounts_in_cookie_with_stale_accounts() {
+    let env = Env::new();
+    // The list request gets a permanent Gaia error.
+    env.set_list_accounts_response(ListAccountsResponse::Unexpected);
+    env.cookie_manager().trigger_list_accounts();
+    env.flush();
+
+    let info = env.last_accounts_in_cookie_info();
+    assert!(!info.are_accounts_fresh());
+    assert!(info.get_potentially_invalid_signed_in_accounts().is_empty());
+    assert!(info.get_signed_out_accounts().is_empty());
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnUpdateToSignOutAccountsInCookie)`.
+#[test]
+fn callback_sent_on_update_to_sign_out_accounts_in_cookie() {
+    let signed_out_status_set = [(false, false), (true, false), (false, true), (true, true)];
+    let env = Env::new();
+    for (account_1, account_2) in signed_out_status_set {
+        env.set_list_accounts_response(ListAccountsResponse::Accounts(vec![
+            listed(TEST_EMAIL, test_gaia_id(), account_1),
+            listed(TEST_EMAIL2, test_gaia_id2(), account_2),
+        ]));
+        env.cookie_manager().trigger_list_accounts();
+        env.flush();
+
+        let info = env.last_accounts_in_cookie_info();
+        let accounts_signed_out = usize::from(account_1) + usize::from(account_2);
+        assert!(info.are_accounts_fresh());
+        assert_eq!(
+            2 - accounts_signed_out,
+            info.get_potentially_invalid_signed_in_accounts().len()
+        );
+        assert_eq!(accounts_signed_out, info.get_signed_out_accounts().len());
+
+        // The accounts are listed in the order of the response, the signed out
+        // ones in the signed out list and the others in the signed in list.
+        let mut i = 0;
+        let mut j = 0;
+        let listed_account1 = if account_1 {
+            i += 1;
+            info.get_signed_out_accounts()[i - 1].clone()
+        } else {
+            j += 1;
+            info.get_potentially_invalid_signed_in_accounts()[j - 1].clone()
+        };
+        if !account_1 {
+            assert_eq!(
+                env.im()
+                    .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL),
+                listed_account1.id
+            );
+        }
+        assert_eq!(test_gaia_id(), listed_account1.gaia_id);
+        assert_eq!(TEST_EMAIL, listed_account1.email);
+
+        let listed_account2 = if account_2 {
+            i += 1;
+            info.get_signed_out_accounts()[i - 1].clone()
+        } else {
+            j += 1;
+            info.get_potentially_invalid_signed_in_accounts()[j - 1].clone()
+        };
+        if !account_2 {
+            assert_eq!(
+                env.im()
+                    .pick_account_id_for_account(&test_gaia_id2(), TEST_EMAIL2),
+                listed_account2.id
+            );
+        }
+        assert_eq!(test_gaia_id2(), listed_account2.gaia_id);
+        assert_eq!(TEST_EMAIL2, listed_account2.email);
+    }
+}
+
+/// `TEST_F(IdentityManagerTest, GetAccountsInCookieJarWithNoAccounts)`.
+#[test]
+fn get_accounts_in_cookie_jar_with_no_accounts() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(Vec::new()));
+
+    // The first call returns no accounts. Without `kAvoidAutoTriggerListAccountsOnStale`
+    // it also triggers an update, which tells the observers.
+    let accounts_in_cookie_jar = env.im().get_accounts_in_cookie_jar();
+    assert!(!accounts_in_cookie_jar.are_accounts_fresh());
+    assert!(accounts_in_cookie_jar
+        .get_potentially_invalid_signed_in_accounts()
+        .is_empty());
+    assert!(accounts_in_cookie_jar.get_signed_out_accounts().is_empty());
+
+    if env.avoid_auto_trigger {
+        env.im()
+            .get_accounts_cookie_mutator()
+            .trigger_cookie_jar_update();
+    }
+    env.flush();
+
+    // The state of the accounts now reflects the update.
+    let updated = env.im().get_accounts_in_cookie_jar();
+    assert!(updated.are_accounts_fresh());
+    assert!(updated
+        .get_potentially_invalid_signed_in_accounts()
+        .is_empty());
+    assert!(updated.get_signed_out_accounts().is_empty());
+}
+
+/// `TEST_F(IdentityManagerTest, GetAccountsInCookieJarWithOneAccount)`.
+#[test]
+fn get_accounts_in_cookie_jar_with_one_account() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(vec![listed(
+        TEST_EMAIL,
+        test_gaia_id(),
+        false,
+    )]));
+
+    let accounts_in_cookie_jar = env.im().get_accounts_in_cookie_jar();
+    assert!(!accounts_in_cookie_jar.are_accounts_fresh());
+    assert!(accounts_in_cookie_jar
+        .get_potentially_invalid_signed_in_accounts()
+        .is_empty());
+    assert!(accounts_in_cookie_jar.get_signed_out_accounts().is_empty());
+
+    if env.avoid_auto_trigger {
+        env.im()
+            .get_accounts_cookie_mutator()
+            .trigger_cookie_jar_update();
+    }
+    env.flush();
+
+    let updated = env.im().get_accounts_in_cookie_jar();
+    assert!(updated.are_accounts_fresh());
+    assert_eq!(
+        1,
+        updated.get_potentially_invalid_signed_in_accounts().len()
+    );
+    assert!(updated.get_signed_out_accounts().is_empty());
+
+    let listed_account = &updated.get_potentially_invalid_signed_in_accounts()[0];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL),
+        listed_account.id
+    );
+    assert_eq!(test_gaia_id(), listed_account.gaia_id);
+    assert_eq!(TEST_EMAIL, listed_account.email);
+}
+
+/// `TEST_F(IdentityManagerTest, GetAccountsInCookieJarWithTwoAccounts)`.
+#[test]
+fn get_accounts_in_cookie_jar_with_two_accounts() {
+    let env = Env::new();
+    env.set_list_accounts_response(ListAccountsResponse::Accounts(vec![
+        listed(TEST_EMAIL, test_gaia_id(), false),
+        listed(TEST_EMAIL2, test_gaia_id2(), false),
+    ]));
+
+    let accounts_in_cookie_jar = env.im().get_accounts_in_cookie_jar();
+    assert!(!accounts_in_cookie_jar.are_accounts_fresh());
+    assert!(accounts_in_cookie_jar
+        .get_potentially_invalid_signed_in_accounts()
+        .is_empty());
+    assert!(accounts_in_cookie_jar.get_signed_out_accounts().is_empty());
+
+    if env.avoid_auto_trigger {
+        env.im()
+            .get_accounts_cookie_mutator()
+            .trigger_cookie_jar_update();
+    }
+    env.flush();
+
+    let updated = env.im().get_accounts_in_cookie_jar();
+    assert!(updated.are_accounts_fresh());
+    assert_eq!(
+        2,
+        updated.get_potentially_invalid_signed_in_accounts().len()
+    );
+    assert!(updated.get_signed_out_accounts().is_empty());
+
+    let listed_account1 = &updated.get_potentially_invalid_signed_in_accounts()[0];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id(), TEST_EMAIL),
+        listed_account1.id
+    );
+    assert_eq!(test_gaia_id(), listed_account1.gaia_id);
+    assert_eq!(TEST_EMAIL, listed_account1.email);
+
+    let listed_account2 = &updated.get_potentially_invalid_signed_in_accounts()[1];
+    assert_eq!(
+        env.im()
+            .pick_account_id_for_account(&test_gaia_id2(), TEST_EMAIL2),
+        listed_account2.id
+    );
+    assert_eq!(test_gaia_id2(), listed_account2.gaia_id);
+    assert_eq!(TEST_EMAIL2, listed_account2.email);
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnSetAccountsInCookieCompleted_Success)`.
+#[test]
+fn callback_sent_on_set_accounts_in_cookie_completed_success() {
+    let env = Env::new();
+    let test_account_id = CoreAccountId::from_gaia_id(&test_gaia_id());
+    let test_account_id2 = CoreAccountId::from_gaia_id(&test_gaia_id2());
+    let accounts = vec![
+        (test_account_id.clone(), test_gaia_id()),
+        (test_account_id2.clone(), test_gaia_id2()),
+    ];
+
+    let error_from_completion = Rc::new(Cell::new(None));
+    let error_sink = Rc::clone(&error_from_completion);
+    env.cookie_manager().set_accounts_in_cookie(
+        accounts.clone(),
+        Box::new(move |error| error_sink.set(Some(error))),
+    );
+    assert_eq!(
+        vec![accounts],
+        env.cookie_manager().pending_set_accounts_requests()
+    );
+
+    env.cookie_manager()
+        .simulate_oauth_multilogin_finished(SetAccountsInCookieResult::Success);
+
+    assert_eq!(
+        Some(SetAccountsInCookieResult::Success),
+        error_from_completion.get()
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnSetAccountsInCookieCompleted_Failure)`.
+#[test]
+fn callback_sent_on_set_accounts_in_cookie_completed_failure() {
+    let env = Env::new();
+    let test_account_id = CoreAccountId::from_gaia_id(&test_gaia_id());
+    let test_account_id2 = CoreAccountId::from_gaia_id(&test_gaia_id2());
+    let accounts = vec![
+        (test_account_id, test_gaia_id()),
+        (test_account_id2, test_gaia_id2()),
+    ];
+
+    let error_from_completion = Rc::new(Cell::new(None));
+    let error_sink = Rc::clone(&error_from_completion);
+    env.cookie_manager()
+        .set_accounts_in_cookie(accounts, Box::new(move |error| error_sink.set(Some(error))));
+
+    // Sample an erroneous response.
+    let error = SetAccountsInCookieResult::PersistentError;
+    env.cookie_manager()
+        .simulate_oauth_multilogin_finished(error);
+
+    assert_eq!(Some(error), error_from_completion.get());
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnAccountsCookieDeletedByUserAction)`.
+#[test]
+fn callback_sent_on_accounts_cookie_deleted_by_user_action() {
+    let env = Env::new();
+    env.cookie_manager().simulate_cookie_deleted_by_user();
+    env.flush();
+
+    assert_eq!(1, env.observer().cookie_deleted_by_user.get());
+}
+
+/// `TEST_F(IdentityManagerTest, OnNetworkInitialized)`.
+#[test]
+fn on_network_initialized() {
+    let env = Env::new();
+    env.im().on_network_initialized();
+
+    // The cookie listener is set up, so a change of the cookie that the user
+    // deleted reaches the identity manager.
+    env.cookie_manager()
+        .dispatch_cookie_change_through_listener();
+    env.flush();
+
+    assert_eq!(1, env.observer().cookie_deleted_by_user.get());
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnSecondaryAccountRefreshTokenUpdateWithValidTokenWhenNoPrimaryAccount)`.
+#[test]
+fn callback_sent_on_secondary_account_refresh_token_update_with_valid_token_when_no_primary_account(
+) {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    // Add an unconsented primary account, incl. proper cookies.
+    let expected = env.make_account_available_with_cookie(TEST_EMAIL2, &test_gaia_id2());
+    assert_eq!(TEST_EMAIL2, expected.get_email());
+
+    let account_info = env
+        .observer()
+        .refresh_token_updated
+        .borrow()
+        .last()
+        .cloned()
+        .expect("a callback");
+    assert_eq!(expected.get_account_id(), &account_info.account_id);
+    assert_eq!(expected.get_gaia_id(), &account_info.gaia);
+    assert_eq!(expected.get_email(), account_info.email);
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnSecondaryAccountRefreshTokenUpdateWithInvalidTokenWhenNoPrimaryAccount)`.
+#[test]
+fn callback_sent_on_secondary_account_refresh_token_update_with_invalid_token_when_no_primary_account(
+) {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    // Add an unconsented primary account, incl. proper cookies.
+    let expected = env.make_account_available_with_cookie(TEST_EMAIL2, &test_gaia_id2());
+    assert_eq!(TEST_EMAIL2, expected.get_email());
+
+    env.set_invalid_refresh_token_for_account(expected.get_account_id());
+
+    let account_info = env
+        .observer()
+        .refresh_token_updated
+        .borrow()
+        .last()
+        .cloned()
+        .expect("a callback");
+    assert_eq!(expected.get_account_id(), &account_info.account_id);
+    assert_eq!(expected.get_gaia_id(), &account_info.gaia);
+    assert_eq!(expected.get_email(), account_info.email);
+}
+
+/// `TEST_F(IdentityManagerTest, CallbackSentOnSecondaryAccountRefreshTokenRemovalWhenNoPrimaryAccount)`.
+#[test]
+fn callback_sent_on_secondary_account_refresh_token_removal_when_no_primary_account() {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    // Add an unconsented primary account, incl. proper cookies.
+    let expected = env.make_account_available_with_cookie(TEST_EMAIL2, &test_gaia_id2());
+    assert_eq!(TEST_EMAIL2, expected.get_email());
+
+    env.remove_refresh_token_for_account(expected.get_account_id());
+
+    assert_eq!(
+        expected.get_account_id(),
+        env.observer()
+            .refresh_token_removed
+            .borrow()
+            .last()
+            .expect("a callback")
+    );
+}
+
+/// The scopes of the sync consumer, `{kChromeSyncOAuth2Scope}`.
+fn sync_scopes() -> ScopeSet {
+    [CHROME_SYNC_OAUTH2_SCOPE.to_owned()].into_iter().collect()
+}
+
+/// `TEST_F(IdentityManagerTest, CreateAccessTokenFetcherWithCustomURLLoaderFactory)`.
+#[test]
+fn create_access_token_fetcher_with_custom_url_loader_factory() {
+    let env = Env::new();
+    env.set_refresh_token_for_primary_account();
+
+    // The URL loader factory of the caller is the one of the pending request.
+    let url_loader_factory = Rc::new(());
+    let _token_fetcher = env
+        .im()
+        .create_access_token_fetcher_for_account_with_url_loader_factory(
+            &env.primary_account_id(),
+            OAuthConsumerId::Sync,
+            Rc::clone(&url_loader_factory),
+            Box::new(|_, _| {}),
+            Mode::Immediate,
+        );
+    env.flush();
+
+    let pending = env.pending_token_requests();
+    assert_eq!(1, pending.len());
+    let pending_factory = pending[0]
+        .url_loader_factory
+        .as_ref()
+        .expect("the request has a URL loader factory");
+    assert!(Rc::ptr_eq(pending_factory, &url_loader_factory));
+
+    // The account ID and the consumer's name match the data passed as well.
+    let (account_id, consumer, _) = env
+        .diagnostics()
+        .requested
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(env.primary_account_id(), account_id);
+    assert_eq!("sync", consumer);
+}
+
+/// `TEST_F(IdentityManagerTest, ObserveAccessTokenFetch)`.
+#[test]
+fn observe_access_token_fetch() {
+    let env = Env::new();
+    env.set_refresh_token_for_primary_account();
+
+    let _token_fetcher = env.im().create_access_token_fetcher_for_account(
+        &env.primary_account_id(),
+        OAuthConsumerId::Sync,
+        Box::new(|_, _| {}),
+        Mode::Immediate,
+        Source::Profile,
+    );
+    env.flush();
+
+    let (account_id, consumer, scopes) = env
+        .diagnostics()
+        .requested
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(env.primary_account_id(), account_id);
+    assert_eq!("sync", consumer);
+    assert_eq!(sync_scopes(), scopes);
+}
+
+/// `TEST_F(IdentityManagerTest, ObserveAccessTokenRequestCompletionWithoutRefreshToken)`.
+#[test]
+fn observe_access_token_request_completion_without_refresh_token() {
+    let env = Env::new();
+
+    // The account has no refresh token.
+    let _token_fetcher = env.im().create_access_token_fetcher_for_account(
+        &env.primary_account_id(),
+        OAuthConsumerId::Sync,
+        Box::new(|_, _| {}),
+        Mode::Immediate,
+        Source::Profile,
+    );
+    env.flush();
+
+    let (_, _, _, error) = env
+        .diagnostics()
+        .request_completed
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(GoogleServiceAuthError::create_account_not_found(), error);
+}
+
+/// `TEST_F(IdentityManagerTest, ObserveAccessTokenRequestCompletionWithRefreshToken)`.
+#[test]
+fn observe_access_token_request_completion_with_refresh_token() {
+    let env = Env::new();
+    env.set_refresh_token_for_primary_account();
+    // The token service answers the request with a token.
+    env.set_auto_post_fetch_response(true);
+
+    let mut token_fetcher = env.im().create_access_token_fetcher_for_account(
+        &env.primary_account_id(),
+        OAuthConsumerId::Sync,
+        Box::new(|_, _| {}),
+        Mode::Immediate,
+        Source::Profile,
+    );
+    env.flush();
+
+    // The consumer gets the token from the token service.
+    token_fetcher.on_get_token_success(TokenResponse {
+        access_token: "access_token".to_owned(),
+        ..TokenResponse::default()
+    });
+
+    let (account_id, consumer, scopes, error) = env
+        .diagnostics()
+        .request_completed
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(env.primary_account_id(), account_id);
+    assert_eq!("sync", consumer);
+    assert_eq!(sync_scopes(), scopes);
+    assert_eq!(GoogleServiceAuthError::auth_error_none(), error);
+
+    let histograms = signin_metrics::histograms();
+    assert_eq!(
+        vec![0],
+        histograms.samples("Signin.AccessTokenFetch.Success")
+    );
+    assert_eq!(
+        1,
+        histograms.total("Signin.AccessTokenFetch.Latency.Request.Success")
+    );
+    assert_eq!(
+        1,
+        histograms.total("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+    );
+    assert_eq!(
+        0,
+        histograms.total("Signin.AccessTokenFetch.Latency.Request.Failure")
+    );
+    assert_eq!(
+        0,
+        histograms.total("Signin.AccessTokenFetch.Latency.EndToEnd.Failure")
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, ObserveAccessTokenRequestCompletionAfterRevokingRefreshToken)`.
+#[test]
+fn observe_access_token_request_completion_after_revoking_refresh_token() {
+    let env = Env::new();
+    let account_id2 = env.seed_account(&test_gaia_id2(), TEST_EMAIL2);
+    env.set_refresh_token(&account_id2);
+
+    // This starts a request for an access token, which is pending.
+    let mut token_fetcher = env.im().create_access_token_fetcher_for_account(
+        &account_id2,
+        OAuthConsumerId::Sync,
+        Box::new(|_, _| {}),
+        Mode::Immediate,
+        Source::Profile,
+    );
+    env.flush();
+
+    // Revoking the refresh token cancels the request.
+    env.remove_refresh_token_for_account(&account_id2);
+
+    // The token service fails the request for the consumer.
+    token_fetcher.on_get_token_failure(GoogleServiceAuthError::create_account_not_found());
+
+    let (_, _, _, error) = env
+        .diagnostics()
+        .request_completed
+        .borrow()
+        .clone()
+        .expect("a callback");
+    assert_eq!(GoogleServiceAuthError::create_account_not_found(), error);
+
+    let histograms = signin_metrics::histograms();
+    assert_eq!(
+        vec![0],
+        histograms.samples("Signin.AccessTokenFetch.Failure.AccountNotFound")
+    );
+    assert_eq!(
+        1,
+        histograms.total("Signin.AccessTokenFetch.Latency.Request.Failure")
+    );
+    assert_eq!(
+        1,
+        histograms.total("Signin.AccessTokenFetch.Latency.EndToEnd.Failure")
+    );
+    assert_eq!(
+        0,
+        histograms.total("Signin.AccessTokenFetch.Latency.Request.Success")
+    );
+    assert_eq!(
+        0,
+        histograms.total("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, ObserveOnAccountUpdated)`.
+#[test]
+fn observe_on_account_updated() {
+    let env = Env::new();
+    let account_info = env.make_account_available(TEST_EMAIL3);
+
+    env.simulate_successful_fetch_of_account_info(account_info.get_account_id());
+
+    let updated = env
+        .observer()
+        .accounts_updated
+        .borrow()
+        .last()
+        .cloned()
+        .expect("a callback");
+    assert_eq!(account_info.get_account_id(), updated.get_account_id());
+    assert_eq!(account_info.get_email(), updated.get_email());
+}
+
+/// `TEST_F(IdentityManagerTest, BatchChangeObserversAreNotifiedOnCredentialsUpdate)`.
+#[test]
+fn batch_change_observers_are_notified_on_credentials_update() {
+    let env = Env::new();
+    let primary = env.primary_account_id();
+    env.seed_account(&test_gaia_id(), TEST_EMAIL);
+    env.set_primary_account_with_mutator(&primary);
+    env.set_refresh_token(&primary);
+
+    let records = env.observer().batch_change_records.borrow().clone();
+    assert_eq!(1, records.len());
+    assert_eq!(1, records[0].len());
+    assert_eq!(primary, records[0][0]);
+}
+
+/// The last primary account change that the observer got.
+fn last_primary_event(env: &Env) -> ChangeEvent {
+    env.observer()
+        .last_primary_event
+        .borrow()
+        .clone()
+        .expect("a callback")
+}
+
+/// `TEST_F(IdentityManagerTest, PrimaryAccountInfoAfterSignin)`.
+#[test]
+fn primary_account_info_after_signin() {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    env.set_primary_account_for_email(TEST_EMAIL, ConsentLevel::Sync);
+    let event = last_primary_event(&env);
+    assert_eq!(
+        ChangeType::Set,
+        event.get_event_type_for(ConsentLevel::Sync)
+    );
+    assert_eq!(
+        ChangeType::Set,
+        event.get_event_type_for(ConsentLevel::Signin)
+    );
+
+    let primary_account_from_set_callback = &event.get_current_state().primary_account;
+    assert_eq!(&test_gaia_id(), &primary_account_from_set_callback.gaia);
+    assert_eq!(TEST_EMAIL, primary_account_from_set_callback.email);
+
+    let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
+    assert_eq!(test_gaia_id(), primary_account_info.gaia);
+    assert_eq!(TEST_EMAIL, primary_account_info.email);
+
+    // The primary account is by definition also the unconsented primary account.
+    assert_eq!(
+        primary_account_info,
+        env.im().get_primary_account_info(ConsentLevel::Signin)
+    );
+
+    let primary_account_id = env.im().get_primary_account_id(ConsentLevel::Sync);
+    assert_eq!(
+        primary_account_id,
+        CoreAccountId::from_gaia_id(&test_gaia_id())
+    );
+    assert_eq!(primary_account_id, primary_account_info.account_id);
+    assert_eq!(
+        primary_account_id,
+        env.im().get_primary_account_id(ConsentLevel::Signin)
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, PrimaryAccountInfoAfterSigninAndSignout)`.
+#[test]
+fn primary_account_info_after_signin_and_signout() {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    // First ensure that the user is signed in from the POV of the IdentityManager.
+    env.set_primary_account_for_email(TEST_EMAIL, ConsentLevel::Sync);
+
+    // Sign the user out and check that the IdentityManager responds.
+    env.clear_primary_account();
+    let event = last_primary_event(&env);
+    assert_eq!(
+        ChangeType::Cleared,
+        event.get_event_type_for(ConsentLevel::Sync)
+    );
+    assert_eq!(
+        ChangeType::Cleared,
+        event.get_event_type_for(ConsentLevel::Signin)
+    );
+
+    let primary_account_from_cleared_callback = &event.get_previous_state().primary_account;
+    assert_eq!(&test_gaia_id(), &primary_account_from_cleared_callback.gaia);
+    assert_eq!(TEST_EMAIL, primary_account_from_cleared_callback.email);
+
+    // After the sign-out, there is no unconsented primary account.
+    assert!(env
+        .im()
+        .get_primary_account_info(ConsentLevel::Signin)
+        .is_empty());
+
+    let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
+    assert!(primary_account_info.gaia.empty());
+    assert_eq!("", primary_account_info.email);
+    assert_eq!(
+        primary_account_info,
+        env.im().get_primary_account_info(ConsentLevel::Signin)
+    );
+
+    let primary_account_id = env.im().get_primary_account_id(ConsentLevel::Sync);
+    assert!(primary_account_id.empty());
+    assert_eq!(primary_account_id, primary_account_info.account_id);
+    assert_eq!(
+        primary_account_id,
+        env.im().get_primary_account_id(ConsentLevel::Signin)
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, PrimaryAccountInfoAfterSigninAndRefreshTokenRemoval)`.
+///
+/// The C++ test also enables the removal of accounts on revoke. The fake
+/// account tracker does not remove accounts on revoke, so the removal is not
+/// modelled. The test checks the primary account that the identity manager
+/// keeps, which the removal does not change.
+#[test]
+fn primary_account_info_after_signin_and_refresh_token_removal() {
+    let env = Env::new();
+    env.clear_primary_account();
+
+    // First ensure that the user is signed in from the POV of the IdentityManager.
+    env.set_primary_account_for_email(TEST_EMAIL, ConsentLevel::Sync);
+
+    // Revoke the primary's account credentials from the token service. The
+    // identity manager still returns the primary account info it stores.
+    env.revoke_credentials(&env.im().get_primary_account_id(ConsentLevel::Sync));
+
+    let primary_account_info = env.im().get_primary_account_info(ConsentLevel::Sync);
+    assert_eq!(test_gaia_id(), primary_account_info.gaia);
+    assert_eq!(TEST_EMAIL, primary_account_info.email);
+    assert_eq!(
+        CoreAccountId::from_gaia_id(&test_gaia_id()),
+        primary_account_info.account_id
+    );
+    assert_eq!(
+        primary_account_info,
+        env.im().get_primary_account_info(ConsentLevel::Signin)
+    );
+
+    let primary_account_id = env.im().get_primary_account_id(ConsentLevel::Sync);
+    assert_eq!(
+        primary_account_id,
+        CoreAccountId::from_gaia_id(&test_gaia_id())
+    );
+    assert_eq!(
+        primary_account_id,
+        env.im().get_primary_account_id(ConsentLevel::Signin)
+    );
+}
+
+/// `TEST_F(IdentityManagerTest, HasPrimaryAccount)`.
+#[test]
+fn has_primary_account() {
+    let env = Env::new();
+    assert!(env.im().has_primary_account(ConsentLevel::Sync));
+    assert!(env.im().has_primary_account(ConsentLevel::Signin));
+
+    // Removing the account from the AccountTrackerService should not cause
+    // IdentityManager to think that there is no longer a primary account.
+    env.remove_account(&env.im().get_primary_account_id(ConsentLevel::Sync));
+    assert!(env.im().has_primary_account(ConsentLevel::Sync));
+    assert!(env.im().has_primary_account(ConsentLevel::Signin));
+
+    // Signing out should cause IdentityManager to recognize that there is no
+    // longer a primary account.
+    env.clear_primary_account();
+    assert!(!env.im().has_primary_account(ConsentLevel::Sync));
+    assert!(!env.im().has_primary_account(ConsentLevel::Signin));
+    assert!(!last_primary_event(&env)
+        .get_previous_state()
+        .primary_account
+        .is_empty());
 }

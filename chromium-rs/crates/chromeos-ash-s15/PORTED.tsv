@@ -1,0 +1,61 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/kcer/kcer_token_utils.h	131	(file)	pkcs11 constants, Attribute, AttributeList, add_attribute, SlotId, ObjectHandle, is_session_error, HighLevelChapsClient, RsaBignums, KeyLibrary, ImportKeyTask, ImportAllCertsTask, KcerTokenUtils
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	(file)	FORCE_SOFTWARE_ATTRIBUTE and the Bind helper as bind_error
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	Bind	bind_error
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	MakeRsaSpki	make_rsa_spki
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	MakeEcSpki	make_ec_spki
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	MakePkcs11Id	make_pkcs11_id
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	MakeRsaPublicKey	make_rsa_public_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	MakeEcPublicKey	make_ec_public_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::KcerTokenUtils	KcerTokenUtils::new
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::Initialize	KcerTokenUtils::initialize
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::FindPrivateKey	KcerTokenUtils::find_private_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportCert	KcerTokenUtils::import_cert
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportKeyTask::ImportKeyTask	ImportKeyTask::new
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportKey	KcerTokenUtils::import_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportRsaKey	KcerTokenUtils::import_rsa_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportRsaKeyWithExistingKey	KcerTokenUtils::import_rsa_key_with_existing_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::DidImportRsaPrivateKey	KcerTokenUtils::did_import_rsa_private_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportEcKey	KcerTokenUtils::import_ec_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportEcKeyWithExistingKey	KcerTokenUtils::import_ec_key_with_existing_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::DidImportEcPrivateKey	KcerTokenUtils::did_import_ec_private_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::DidImportKey	KcerTokenUtils::did_import_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportPkcs12	KcerTokenUtils::import_pkcs12
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportPkc12DidImportKey	KcerTokenUtils::import_pkc12_did_import_key
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportAllCertsTask::ImportAllCertsTask	ImportAllCertsTask::new
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportAllCerts	KcerTokenUtils::import_all_certs
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportAllCertsImpl	KcerTokenUtils::import_all_certs_impl
+chromeos/ash/components/kcer/kcer_token_utils.cc	593	KcerTokenUtils::ImportAllCertsDidImportOneCert	KcerTokenUtils::import_all_certs_did_import_one_cert
+chromeos/ash/components/network/onc/onc_translation_tables.h	65	(file)	missing missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed; FieldTranslationEntry and StringTranslationEntry are ported
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	(file)	missing the tables need missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed; onc_constants is ported from components/onc/onc_constants.h
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	GetFieldTranslationTable	missing missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	GetEapInnerTranslationTableForShillOuter	missing missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	GetEapInnerTranslationTableForOncOuter	missing missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	GetPathToNestedShillDictionary	missing missing the Shill names are in shill dbus-constants.h, which is not in the source tree, so the values were not guessed
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	GetShillPropertyName	get_shill_property_name
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	TranslateStringToShill	translate_string_to_shill
+chromeos/ash/components/network/onc/onc_translation_tables.cc	435	TranslateStringToONC	translate_string_to_onc
+chromeos/ash/components/osauth/impl/auth_hub_common.h	16	(file)	AuthEnginesMap and the trait AuthHubConnector
+chromeos/ash/components/osauth/impl/auth_hub_common.h	16	AuthHubConnector::GetEngine	AuthHubConnector::get_engine
+chromeos/ash/components/osauth/public/string_utils.h	14	(file)	declarations of write_auth_purpose, write_ash_auth_factor and write_auth_hub_mode
+chromeos/ash/components/osauth/public/string_utils.cc	46	(file)	auth_purpose_name, ash_auth_factor_name and auth_hub_mode_name
+chromeos/ash/components/osauth/public/string_utils.cc	46	operator<<	write_auth_purpose
+chromeos/ash/components/osauth/public/string_utils.cc	46	operator<<	write_ash_auth_factor
+chromeos/ash/components/osauth/public/string_utils.cc	46	operator<<	write_auth_hub_mode
+chromeos/ash/components/system/statistics_provider.h	100	(file)	constants copied by script, the enums VpdStatus, FlagValue and LoadingState, and the trait StatisticsProvider
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::StartLoadingMachineStatistics	start_loading_machine_statistics
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::ScheduleOnMachineStatisticsLoaded	schedule_on_machine_statistics_loaded
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::GetMachineStatistic	get_machine_statistic
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::GetMachineFlag	get_machine_flag
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::Shutdown	shutdown
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::IsRunningOnVm	is_running_on_vm
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::IsCrosDebugMode	is_cros_debug_mode
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::GetVpdStatus	get_vpd_status
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::GetLoadingState	get_loading_state
+chromeos/ash/components/system/statistics_provider.h	100	StatisticsProvider::GetUpdatedHardwareClass	get_updated_hardware_class
+chromeos/ash/components/system/statistics_provider.cc	55	(file)	kMachineInfoSerialNumberKeys and the thread-local test provider
+chromeos/ash/components/system/statistics_provider.cc	55	StatisticsProviderSingleton::GetInstance	missing missing the singleton is StatisticsProviderImpl from statistics_provider_impl.h, which is not in this slice
+chromeos/ash/components/system/statistics_provider.cc	55	StatisticsProvider::FlagValueToBool	flag_value_to_bool
+chromeos/ash/components/system/statistics_provider.cc	55	StatisticsProvider::GetMachineID	StatisticsProvider::get_machine_id
+chromeos/ash/components/system/statistics_provider.cc	55	StatisticsProvider::GetInstance	get_instance
+chromeos/ash/components/system/statistics_provider.cc	55	StatisticsProvider::SetTestProvider	set_test_provider

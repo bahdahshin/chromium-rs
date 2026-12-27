@@ -2,26 +2,36 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Ports of the tests of `components/safe_browsing/core/browser/db/sb_database_unittest.cc`
-//! that do not run a real store.
+//! Ports of the tests of `components/safe_browsing/core/browser/db/sb_database_unittest.cc`.
 //!
-//! The C++ `FakeV4Store` and `FakeV5Store` derive from the real stores and
-//! override only `GetMatchingHashPrefix` and `HasValidData`. [`FakeStore`] does
-//! the same with the [`SbStore`] trait, and the real store is not used. The
-//! other tests of the C++ file apply updates, verify checksums or read files
-//! through the real stores, which no crate has, so they are not ported.
+//! The C++ fakes derive from the real V4 and V5 stores, and override only
+//! `GetMatchingHashPrefix` and `HasValidData`. [`FakeStore`] does the same with
+//! the [`SbStore`] trait. The real stores are not in any slice, so an update is
+//! applied by [`FakeStore::applied_copy`] instead of the real `ApplyUpdate`. It
+//! writes the store file and an active hash file with the writer of
+//! `components-safe-browsing-s6`, so that the cleanup of the database runs on
+//! real files.
+//!
+//! Each parameterized run is on its own thread, so that the histograms it
+//! records start empty.
 
 use super::*;
 use chromium_base::feature::FeatureList;
 use chromium_base::task::TaskQueue;
 use chromium_base::time::TestClock;
 use chromium_proto::components::safe_browsing::core::browser::db::safebrowsing::{
-    PlatformType, ThreatEntryType, ThreatType,
+    FetchThreatListUpdatesResponse_ListUpdateResponse_ResponseType, PlatformType, RawHashes,
+    ThreatEntrySet, ThreatEntryType, ThreatType,
+};
+use chromium_proto::components::safe_browsing::core::common::proto::safebrowsingv5::{
+    HashList, HashList_CompressedAdditionsOneof, RiceDeltaEncoded32Bit,
 };
 use components_safe_browsing_s2::features::LOCAL_LISTS_USE_S_BV5;
 use components_safe_browsing_s4::sb_protocol_manager_util::{
-    HashPrefixStr, ListInfo, SbThreatType,
+    HashPrefixStr, ListInfo, ListUpdateResponse, SbThreatType,
 };
+use components_safe_browsing_s6::hash_prefix_container::{get_path, BufferedFileWriter};
+use components_safe_browsing_s6::histograms::histograms;
 use components_safe_browsing_s6::sb_store::{
     SbStore, SbStoreBase, SbStoreDeleter, SbUpdateResponse,
 };
@@ -37,8 +47,92 @@ type MatchControl = Rc<RefCell<HashMap<PathBuf, bool>>>;
 /// data. The C++ fakes override the same two methods of the real store.
 struct FakeStore {
     base: SbStoreBase,
+    /// The state of the update that made the store. `GetStoreState()` in C++.
+    state: String,
+    /// The number of updates that made this store. It names the hash file.
+    generation: u32,
+    /// The active hash prefix file, if an update wrote one.
+    hash_path: Option<PathBuf>,
     matches: MatchControl,
     default_matches: bool,
+    metric_prefix: &'static str,
+}
+
+impl FakeStore {
+    /// The store that an update of `response` makes, with its files written.
+    /// `None` if the response is not valid, or if a file cannot be written.
+    fn applied_copy(&self, response: &SbUpdateResponse) -> Option<FakeStore> {
+        let (state, prefixes) = update_contents(response)?;
+        let generation = self.generation + 1;
+        let extension = format!("hash{generation}");
+        // The store file has no contents in this fake, and the hash file has
+        // the prefixes of the update.
+        if !write_prefix_file(&self.base.store_path, "", &[]) {
+            return None;
+        }
+        let hash_path = get_path(&self.base.store_path, &extension);
+        if !write_prefix_file(&self.base.store_path, &extension, &prefixes) {
+            return None;
+        }
+        Some(FakeStore {
+            base: SbStoreBase::new(
+                self.base.task_runner.clone(),
+                &self.base.store_path,
+                self.base.file_size,
+            ),
+            state,
+            generation,
+            hash_path: Some(hash_path),
+            matches: self.matches.clone(),
+            default_matches: self.default_matches,
+            metric_prefix: self.metric_prefix,
+        })
+    }
+}
+
+/// Writes `prefixes` to the file of `store_path` with `extension`, with the
+/// writer of the store. Returns whether the file was written.
+fn write_prefix_file(store_path: &Path, extension: &str, prefixes: &[u8]) -> bool {
+    let mut writer = BufferedFileWriter::new(store_path, 4, 4096, extension, "SafeBrowsing.Fake");
+    writer.write(prefixes);
+    writer.finish()
+}
+
+/// The state and the hash prefixes of an update, or `None` if the update is not
+/// valid. A V4 update is valid when it is a full or a partial update. A V5
+/// update is not valid when its additions claim entries that have no encoded
+/// data, which the decoder rejects. The C++ fakes run the real update, which is
+/// not in any slice.
+///
+/// The state is read as text. The states of the tests are ASCII.
+fn update_contents(response: &SbUpdateResponse) -> Option<(String, Vec<u8>)> {
+    if let Some(v4) = &response.v4_response {
+        let valid_type = matches!(
+            v4.response_type(),
+            FetchThreatListUpdatesResponse_ListUpdateResponse_ResponseType::FULL_UPDATE
+                | FetchThreatListUpdatesResponse_ListUpdateResponse_ResponseType::PARTIAL_UPDATE
+        );
+        if !valid_type {
+            return None;
+        }
+        let mut prefixes = Vec::new();
+        for addition in &v4.additions {
+            prefixes.extend_from_slice(addition.raw_hashes().raw_hashes());
+        }
+        let state = String::from_utf8_lossy(v4.new_client_state()).into_owned();
+        return Some((state, prefixes));
+    }
+    let v5 = response.v5_response.as_deref()?;
+    let mut prefixes = Vec::new();
+    if v5.has_additions_four_bytes() {
+        let additions = v5.additions_four_bytes();
+        if additions.entries_count > 0 && additions.encoded_data.is_empty() {
+            return None;
+        }
+        prefixes.extend_from_slice(&additions.first_value.to_be_bytes());
+    }
+    let state = String::from_utf8_lossy(&v5.version).into_owned();
+    Some((state, prefixes))
 }
 
 impl SbStore for FakeStore {
@@ -55,23 +149,35 @@ impl SbStore for FakeStore {
     }
 
     fn get_paths_in_use(&self) -> Vec<PathBuf> {
-        vec![self.base.store_path.clone()]
+        let mut paths = vec![self.base.store_path.clone()];
+        paths.extend(self.hash_path.iter().cloned());
+        paths
     }
 
-    fn reset(&mut self) {}
+    fn reset(&mut self) {
+        self.state.clear();
+    }
 
     fn verify_checksum(&mut self) -> bool {
         true
     }
 
-    /// Not used by the ported tests. The update is dropped with its callback,
-    /// so the database never gets this store's update.
+    /// Applies the update, and passes the new store on `runner`, as the real
+    /// store does. Nothing is passed when the update is not valid, so the
+    /// database keeps the old store.
     fn apply_update(
         &mut self,
-        _response: Box<SbUpdateResponse>,
-        _runner: Rc<dyn SequencedTaskRunner>,
-        _callback: UpdatedStoreReadyCallback,
+        response: Box<SbUpdateResponse>,
+        runner: Rc<dyn SequencedTaskRunner>,
+        callback: UpdatedStoreReadyCallback,
     ) {
+        let new_store = self.applied_copy(&response).map(|copy| {
+            SbStorePtr::new(
+                Box::new(copy),
+                SbStoreDeleter::new(self.base.task_runner.clone()),
+            )
+        });
+        runner.post_task(Box::new(move || callback(new_store)));
     }
 
     fn get_matching_hash_prefix(&mut self, full_hash: &[u8]) -> HashPrefixStr {
@@ -89,11 +195,11 @@ impl SbStore for FakeStore {
     }
 
     fn get_store_state(&self) -> &str {
-        ""
+        &self.state
     }
 
     fn get_metric_prefix(&self) -> String {
-        "SafeBrowsing.V4Store".to_string()
+        self.metric_prefix.to_string()
     }
 }
 
@@ -101,6 +207,7 @@ impl SbStore for FakeStore {
 struct FakeStoreFactory {
     matches: MatchControl,
     default_matches: bool,
+    use_v5: bool,
 }
 
 impl SbStoreFactory for FakeStoreFactory {
@@ -113,8 +220,16 @@ impl SbStoreFactory for FakeStoreFactory {
         let store_path = base_path.join(list_info.filename());
         let store = FakeStore {
             base: SbStoreBase::new(db_task_runner.clone(), &store_path, 0),
+            state: String::new(),
+            generation: 0,
+            hash_path: None,
             matches: self.matches.clone(),
             default_matches: self.default_matches,
+            metric_prefix: if self.use_v5 {
+                "SafeBrowsing.V5Store"
+            } else {
+                "SafeBrowsing.V4Store"
+            },
         };
         SbStorePtr::new(Box::new(store), SbStoreDeleter::new(db_task_runner))
     }
@@ -126,6 +241,19 @@ struct TempDir(PathBuf);
 impl Drop for TempDir {
     fn drop(&mut self) {
         components_zucchini_s2::utils::delete_path_recursively(&self.0);
+    }
+}
+
+/// Sets a flag when it is dropped, to see when a callback is destroyed.
+struct DropFlag(Rc<Cell<bool>>);
+
+impl DropFlag {
+    fn touch(&self) {}
+}
+
+impl Drop for DropFlag {
+    fn drop(&mut self) {
+        self.0.set(true);
     }
 }
 
@@ -143,8 +271,13 @@ struct Harness {
 
 impl Harness {
     fn new(use_v5: bool, delete_unused_stores: bool) -> Self {
-        let temp_path = components_zucchini_s2::utils::create_temp_directory("sb_database_test")
-            .unwrap_or_default();
+        // No factory of an earlier test is left in place.
+        register_store_factory_for_test(None);
+        let Some(temp_path) =
+            components_zucchini_s2::utils::create_temp_directory("sb_database_test")
+        else {
+            panic!("no temporary directory for the database");
+        };
         let mut features = FeatureList::default();
         features.set_enabled(&LOCAL_LISTS_USE_S_BV5, use_v5);
         features.set_enabled(&SAFE_BROWSING_DELETE_UNUSED_STORES, delete_unused_stores);
@@ -165,9 +298,12 @@ impl Harness {
         register_store_factory_for_test(Some(Box::new(FakeStoreFactory {
             matches: self.matches.clone(),
             default_matches: hash_prefix_matches,
+            use_v5: self.use_v5,
         })));
     }
 
+    /// The database environment. Without a registered factory, the stores come
+    /// from these fakes, which take the place of the default V4 and V5 factories.
     fn env(&self) -> SbDatabaseEnv {
         SbDatabaseEnv {
             db_task_runner: Rc::new(self.db_queue.clone()),
@@ -177,10 +313,12 @@ impl Harness {
             v4_store_factory: Rc::new(FakeStoreFactory {
                 matches: self.matches.clone(),
                 default_matches: false,
+                use_v5: false,
             }),
             v5_store_factory: Rc::new(FakeStoreFactory {
                 matches: self.matches.clone(),
                 default_matches: false,
+                use_v5: true,
             }),
         }
     }
@@ -307,10 +445,14 @@ impl Drop for Harness {
 }
 
 /// Runs `body` with the V4 and then the V5 stores, as the parameterized C++
-/// tests do.
-fn for_each_store_version(mut body: impl FnMut(bool)) {
-    body(false);
-    body(true);
+/// tests do. Each run is on its own thread, so its histograms start empty.
+fn for_each_store_version(body: fn(bool)) {
+    for use_v5 in [false, true] {
+        let result = std::thread::spawn(move || body(use_v5)).join();
+        if let Err(panic) = result {
+            std::panic::resume_unwind(panic);
+        }
+    }
 }
 
 fn all_identifiers(identifiers: &[ListIdentifier]) -> StoresToCheck {
@@ -337,6 +479,210 @@ fn lookup_anything(
     h.run_all();
     let result = slot.borrow_mut().take();
     result
+}
+
+/// The state and the paths in use of each store, by identifier. A store that
+/// an update replaced has other paths in use.
+type Snapshot = HashMap<ListIdentifier, (String, Vec<PathBuf>)>;
+
+fn snapshot(db: &Rc<RefCell<SbDatabase>>) -> Snapshot {
+    db.borrow()
+        .store_map
+        .iter()
+        .map(|(id, store)| {
+            (
+                *id,
+                (store.get_store_state().to_owned(), store.get_paths_in_use()),
+            )
+        })
+        .collect()
+}
+
+/// `CreateFakeUpdateResponseMap` and `CreateUpdateResponseMapWithPrefix`: a
+/// response for each identifier and state. `prefix` is the single 4-byte hash
+/// prefix of each response. Without it, a valid response has no hashes and an
+/// invalid one has a V5 addition that has no encoded data.
+fn update_responses(
+    use_v5: bool,
+    states: &[(ListIdentifier, String)],
+    prefix: Option<[u8; 4]>,
+    valid: bool,
+) -> SbUpdateResponseMap {
+    let mut update_map = SbUpdateResponseMap::new();
+    for (identifier, state) in states {
+        let sb_response = if use_v5 {
+            let additions = match (prefix, valid) {
+                (Some(prefix), _) => Some(RiceDeltaEncoded32Bit {
+                    first_value: u32::from_be_bytes(prefix),
+                    rice_parameter: 3,
+                    ..Default::default()
+                }),
+                (None, false) => Some(RiceDeltaEncoded32Bit {
+                    rice_parameter: 3,
+                    entries_count: 1,
+                    ..Default::default()
+                }),
+                (None, true) => None,
+            };
+            let v5 = HashList {
+                version: state.as_bytes().to_vec(),
+                compressed_additions: additions
+                    .map(HashList_CompressedAdditionsOneof::AdditionsFourBytes),
+                ..Default::default()
+            };
+            SbUpdateResponse {
+                v4_response: None,
+                v5_response: Some(Box::new(v5)),
+            }
+        } else {
+            let additions = prefix.map_or_else(Vec::new, |prefix| {
+                vec![ThreatEntrySet {
+                    raw_hashes: Some(RawHashes {
+                        prefix_size: Some(4),
+                        raw_hashes: Some(prefix.to_vec()),
+                        unknown_fields: Vec::new(),
+                    }),
+                    ..Default::default()
+                }]
+            });
+            let response_type = if valid {
+                FetchThreatListUpdatesResponse_ListUpdateResponse_ResponseType::FULL_UPDATE
+            } else {
+                FetchThreatListUpdatesResponse_ListUpdateResponse_ResponseType::RESPONSE_TYPE_UNSPECIFIED
+            };
+            let lur = ListUpdateResponse {
+                platform_type: Some(identifier.platform_type()),
+                threat_entry_type: Some(identifier.threat_entry_type()),
+                threat_type: Some(identifier.threat_type()),
+                response_type: Some(response_type),
+                additions,
+                new_client_state: Some(state.as_bytes().to_vec()),
+                ..Default::default()
+            };
+            SbUpdateResponse {
+                v4_response: Some(Box::new(lur)),
+                v5_response: None,
+            }
+        };
+        update_map.insert(*identifier, Box::new(sb_response));
+    }
+    update_map
+}
+
+/// A callback for `ApplyUpdate`, and the flag that it sets when it runs.
+fn flag_callback() -> (Rc<Cell<bool>>, DatabaseUpdatedCallback) {
+    let flag = Rc::new(Cell::new(false));
+    let inner = flag.clone();
+    (flag, Rc::new(move || inner.set(true)))
+}
+
+/// `VerifyExpectedStoresState`: every store has the expected state, in the
+/// database and in the state map. A store is new when `expect_new_stores` is
+/// true, which shows as other paths in use. Otherwise it is the same store.
+fn verify_expected_stores_state(
+    db: &Rc<RefCell<SbDatabase>>,
+    expected: &[(ListIdentifier, String)],
+    before: &Snapshot,
+    expect_new_stores: bool,
+) {
+    let state_map = db.borrow().get_store_state_map();
+    let now = snapshot(db);
+    assert_eq!(expected.len(), state_map.len());
+    assert_eq!(expected.len(), now.len());
+    for (identifier, state) in expected {
+        assert_eq!(
+            state_map.get(identifier).map(Vec::as_slice),
+            Some(state.as_bytes())
+        );
+        let (current_state, current_paths) = &now[identifier];
+        assert_eq!(current_state, state);
+        let (_, before_paths) = &before[identifier];
+        if expect_new_stores {
+            assert_ne!(before_paths, current_paths);
+        } else {
+            assert_eq!(before_paths, current_paths);
+        }
+    }
+}
+
+/// `RunStartupInactiveStoreFilesCleanupTest`: creates the database over files
+/// on disk, and checks which files and histograms the startup cleanup leaves.
+fn run_startup_inactive_store_files_cleanup(
+    use_v5: bool,
+    delete_unused_stores: bool,
+    create_unused_files: bool,
+    expect_unused_files_deleted: bool,
+    expect_time_recorded: bool,
+    expected_cleanup_needed_sample: Option<bool>,
+) {
+    let h = Harness::new(use_v5, delete_unused_stores);
+    h.register_factory(true);
+    let (list_infos, identifiers, paths) = h.setup_list_infos();
+
+    assert!(fs::create_dir_all(&h.database_dirname).is_ok());
+    // Active store files should always exist.
+    for path in &paths {
+        assert!(fs::write(path, b"active_store").is_ok());
+    }
+
+    let deprecated_store = h.database_dirname.join("CertCsdDownloadAllowlist.store");
+    let deprecated_store_hash = h.database_dirname.join("CertCsdDownloadAllowlist.store.0");
+    let ip_malware_store = h.database_dirname.join("IpMalware.store");
+    let stale_hash = paths[0].with_extension("store.old_ext");
+    let non_store_file = h.database_dirname.join("unrelated_file.txt");
+    if create_unused_files {
+        assert!(fs::write(&deprecated_store, b"deprecated").is_ok());
+        assert!(fs::write(&deprecated_store_hash, b"deprecated_hash").is_ok());
+        assert!(fs::write(&ip_malware_store, b"ip_malware").is_ok());
+        assert!(fs::write(&stale_hash, b"stale_hash").is_ok());
+        assert!(fs::write(&non_store_file, b"unrelated").is_ok());
+    }
+
+    let _db = h.create_database(&list_infos, &identifiers, &paths);
+
+    // Active store files should always exist.
+    for path in &paths {
+        assert!(path.exists());
+    }
+
+    if create_unused_files {
+        // Unrelated non-store file should never be touched by cleanup.
+        assert!(non_store_file.exists());
+        for unused in [
+            &deprecated_store,
+            &deprecated_store_hash,
+            &ip_malware_store,
+            &stale_hash,
+        ] {
+            assert_eq!(unused.exists(), !expect_unused_files_deleted);
+        }
+    }
+
+    let sink = histograms();
+    assert_eq!(
+        sink.total("SafeBrowsing.UnusedStoresCleanup.Time"),
+        usize::from(expect_time_recorded)
+    );
+    match expected_cleanup_needed_sample {
+        Some(needed) => assert_eq!(
+            sink.samples("SafeBrowsing.UnusedStoresCleanup.Needed"),
+            vec![i64::from(needed)]
+        ),
+        None => assert_eq!(sink.total("SafeBrowsing.UnusedStoresCleanup.Needed"), 0),
+    }
+
+    let cleaned = "SafeBrowsing.UnusedStoresCleanup.FileCount.Cleaned";
+    let delete_failed = "SafeBrowsing.UnusedStoresCleanup.FileCount.DeleteFailed";
+    let remaining = "SafeBrowsing.UnusedStoresCleanup.FileCount.ActiveRemaining";
+    if expect_unused_files_deleted {
+        assert_eq!(sink.samples(cleaned), vec![4]);
+        assert_eq!(sink.samples(delete_failed), vec![0]);
+        assert_eq!(sink.samples(remaining), vec![paths.len() as i64]);
+    } else {
+        assert_eq!(sink.total(cleaned), 0);
+        assert_eq!(sink.total(delete_failed), 0);
+        assert_eq!(sink.total(remaining), 0);
+    }
 }
 
 #[test]
@@ -606,5 +952,406 @@ fn verify_checksum_cancelled() {
         drop(db);
         h.run_all();
         assert!(!called.get());
+    });
+}
+
+/// `TestApplyUpdateWithNewStates`: an update with new states replaces the stores.
+#[test]
+fn test_apply_update_with_new_states() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let before = snapshot(&db);
+        let expected: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, format!("{}_fake", before[id].0)))
+            .collect();
+
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &expected, None, true);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        verify_expected_stores_state(&db, &expected, &before, true);
+    });
+}
+
+/// `CleanupExtraFilesAfterUpdate`: after a store update, the hash file of the
+/// old store is deleted, and the new store file and hash file are kept.
+#[test]
+fn cleanup_extra_files_after_update() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        // Apply an initial update with hash prefixes to create initial hash files.
+        let states_1: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, "version_1".to_owned()))
+            .collect();
+        let (flag_1, callback_1) = flag_callback();
+        let responses_1 = update_responses(use_v5, &states_1, Some(*b"abcd"), true);
+        db.borrow_mut().apply_update(responses_1, callback_1);
+        h.run_all();
+        assert!(flag_1.get());
+
+        // Verify that each store has a store file and an active hash file on disk.
+        let mut stores_files = Vec::new();
+        let first = snapshot(&db);
+        for (identifier, store_path) in identifiers.iter().zip(&paths) {
+            let (_, in_use) = &first[identifier];
+            assert_eq!(in_use.len(), 2);
+            assert_eq!(&in_use[0], store_path);
+            assert!(store_path.exists());
+            assert!(in_use[1].exists());
+            stores_files.push((store_path.clone(), in_use[1].clone()));
+        }
+
+        // Apply a second update with different hash prefixes.
+        let states_2: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, "version_2".to_owned()))
+            .collect();
+        let (flag_2, callback_2) = flag_callback();
+        let responses_2 = update_responses(use_v5, &states_2, Some(*b"wxyz"), true);
+        db.borrow_mut().apply_update(responses_2, callback_2);
+        h.run_all();
+        assert!(flag_2.get());
+
+        // Verify that for each store, the old hash file is deleted, and the new store
+        // and hash file exist.
+        let second = snapshot(&db);
+        for (identifier, (store_path, old_hash_file)) in identifiers.iter().zip(&stores_files) {
+            let (_, new_paths) = &second[identifier];
+            assert_eq!(new_paths.len(), 2);
+            assert_eq!(&new_paths[0], store_path);
+            let new_hash_file = &new_paths[1];
+            assert_ne!(old_hash_file, new_hash_file);
+            assert!(!old_hash_file.exists());
+            assert!(new_hash_file.exists());
+            assert!(store_path.exists());
+        }
+    });
+}
+
+/// `TestApplyUpdateWithNoNewState`: an update with the states the stores have
+/// changes no store.
+#[test]
+fn test_apply_update_with_no_new_state() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let before = snapshot(&db);
+        let expected: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, before[id].0.clone()))
+            .collect();
+
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &expected, None, true);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        verify_expected_stores_state(&db, &expected, &before, false);
+    });
+}
+
+/// `TestApplyUpdateWithEmptyUpdate`: an update with no responses changes no store.
+#[test]
+fn test_apply_update_with_empty_update() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let before = snapshot(&db);
+        let expected: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, before[id].0.clone()))
+            .collect();
+
+        let (flag, callback) = flag_callback();
+        db.borrow_mut()
+            .apply_update(update_responses(use_v5, &[], None, true), callback);
+        h.run_all();
+        assert!(flag.get());
+
+        verify_expected_stores_state(&db, &expected, &before, false);
+    });
+}
+
+/// `TestApplyUpdateWithInvalidUpdate`: an invalid update leaves the stores as
+/// they are.
+#[test]
+fn test_apply_update_with_invalid_update() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let before = snapshot(&db);
+        let expected: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, before[id].0.clone()))
+            .collect();
+
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &expected, None, false);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        verify_expected_stores_state(&db, &expected, &before, false);
+    });
+}
+
+/// A store update that fails gives no new store, and the database keeps the old
+/// store. The state and the paths of the stores do not change, and the update
+/// still finishes.
+#[test]
+fn failed_store_update_keeps_old_store() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let before = snapshot(&db);
+        // The states differ, so each store gets an update, and the update fails.
+        let expected: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, "version_1".to_owned()))
+            .collect();
+
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &expected, None, false);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        let old_states: Vec<(ListIdentifier, String)> = identifiers
+            .iter()
+            .map(|id| (*id, before[id].0.clone()))
+            .collect();
+        verify_expected_stores_state(&db, &old_states, &before, false);
+    });
+}
+
+/// `UsingWeakPtrDropsCallback`: the callback of an update is dropped with the
+/// database, and is not called. In C++ the database is destroyed on its sequence
+/// after the update is posted. Here it is destroyed at once, so the callback is
+/// dropped then, and the posted update finds no database.
+#[test]
+fn using_weak_ptr_drops_callback() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        h.register_factory(true);
+        let (list_infos, identifiers, paths) = h.setup_list_infos();
+        let db = h.create_database(&list_infos, &identifiers, &paths);
+
+        let dropped = Rc::new(Cell::new(false));
+        let called = Rc::new(Cell::new(false));
+        let guard = DropFlag(dropped.clone());
+        let flag = called.clone();
+        let callback: DatabaseUpdatedCallback = Rc::new(move || {
+            guard.touch();
+            flag.set(true);
+        });
+
+        let states = vec![(identifiers[1], "new_state".to_owned())];
+        let responses = update_responses(use_v5, &states, None, true);
+        db.borrow_mut().apply_update(responses, callback);
+
+        // Destroy the database before its update runs.
+        drop(db);
+        h.run_all();
+        assert!(dropped.get());
+        assert!(!called.get());
+    });
+}
+
+/// `TestRecordFileSizeHistograms`: the database records the size of its stores,
+/// with the names of the V4 or V5 store.
+#[test]
+fn test_record_file_size_histograms() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        let features = h.features.clone();
+        let (malware, soceng, malware_name, soceng_name) = if use_v5 {
+            (
+                ListIdentifier::new_v5(&features, SbThreatType::UrlMalware),
+                ListIdentifier::new_v5(&features, SbThreatType::UrlPhishing),
+                "UrlMalware_v5.store",
+                "UrlSoceng_v5.store",
+            )
+        } else {
+            (
+                ListIdentifier::new_v4(
+                    &features,
+                    PlatformType::WINDOWS_PLATFORM,
+                    ThreatEntryType::URL,
+                    ThreatType::MALWARE_THREAT,
+                ),
+                ListIdentifier::new_v4(
+                    &features,
+                    PlatformType::WINDOWS_PLATFORM,
+                    ThreatEntryType::URL,
+                    ThreatType::SOCIAL_ENGINEERING,
+                ),
+                "UrlMalware.store",
+                "UrlSoceng.store",
+            )
+        };
+        let list_infos: ListInfos = vec![
+            ListInfo::new(
+                &features,
+                true,
+                "UrlMalware",
+                malware,
+                SbThreatType::UrlMalware,
+            ),
+            ListInfo::new(
+                &features,
+                true,
+                "UrlSoceng",
+                soceng,
+                SbThreatType::UrlPhishing,
+            ),
+        ];
+        let paths = vec![
+            h.database_dirname.join(malware_name),
+            h.database_dirname.join(soceng_name),
+        ];
+        let db = h.create_database(&list_infos, &[malware, soceng], &paths);
+
+        // Record and verify histograms.
+        db.borrow().record_file_size_histograms();
+        let (prefix, malware_suffix, soceng_suffix) = if use_v5 {
+            ("SafeBrowsing.V5Database", "UrlMalware_v5", "UrlSoceng_v5")
+        } else {
+            ("SafeBrowsing.V4Database", "UrlMalware", "UrlSoceng")
+        };
+        let sink = histograms();
+        for name in [
+            format!("{prefix}.Size"),
+            format!("{prefix}.SizeLinear"),
+            format!("{prefix}.Size.{malware_suffix}"),
+            format!("{prefix}.Size.{soceng_suffix}"),
+        ] {
+            assert_eq!(sink.samples(&name), vec![0], "{name}");
+        }
+    });
+}
+
+/// `TestRecordDatabaseUpdateLatency`: the update latency is recorded after each
+/// update that has a previous one. It is recorded from the store update when a
+/// store changes, and from the update itself when none does.
+#[test]
+fn test_record_database_update_latency() {
+    for_each_store_version(|use_v5| {
+        let h = Harness::new(use_v5, true);
+        let malware = if use_v5 {
+            ListIdentifier::new_v5(&h.features, SbThreatType::UrlMalware)
+        } else {
+            ListIdentifier::new_v4(
+                &h.features,
+                PlatformType::WINDOWS_PLATFORM,
+                ThreatEntryType::URL,
+                ThreatType::MALWARE_THREAT,
+            )
+        };
+        let list_infos: ListInfos = vec![ListInfo::new(
+            &h.features,
+            true,
+            "UrlMalware",
+            malware,
+            SbThreatType::UrlMalware,
+        )];
+        let file_name = if use_v5 {
+            "UrlMalware_v5.store"
+        } else {
+            "UrlMalware.store"
+        };
+        let paths = vec![h.database_dirname.join(file_name)];
+        let db = h.create_database(&list_infos, &[malware], &paths);
+
+        let latency_metric = if use_v5 {
+            "SafeBrowsing.V5Database.UpdateLatency"
+        } else {
+            "SafeBrowsing.V4Database.UpdateLatency"
+        };
+        let sink = histograms();
+
+        // First update to set last_update_ and version to "version_1".
+        let states = |state: &str| vec![(malware, state.to_owned())];
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &states("version_1"), None, true);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        // Histogram should not be logged yet.
+        assert_eq!(sink.total(latency_metric), 0);
+
+        // Second update to "version_2" should log the histogram. Logged from
+        // `UpdatedStoreReady`.
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &states("version_2"), None, true);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        // Histogram should be logged now.
+        assert_eq!(sink.total(latency_metric), 1);
+
+        // Third update to "version_2" (no change) should log the histogram again.
+        // Logged from `ApplyUpdate`.
+        let (flag, callback) = flag_callback();
+        let responses = update_responses(use_v5, &states("version_2"), None, true);
+        db.borrow_mut().apply_update(responses, callback);
+        h.run_all();
+        assert!(flag.get());
+
+        // Histogram should be logged again (total 2).
+        assert_eq!(sink.total(latency_metric), 2);
+    });
+}
+
+/// `DeleteUnusedStoreFilesOnStartup`: the unused store files are deleted when the
+/// database starts, and the cleanup is recorded.
+#[test]
+fn delete_unused_store_files_on_startup() {
+    for_each_store_version(|use_v5| {
+        run_startup_inactive_store_files_cleanup(use_v5, true, true, true, true, Some(true));
+    });
+}
+
+/// `DeleteUnusedStoreFilesOnStartup_NoUnusedFiles`: without unused files nothing
+/// is deleted, and the cleanup is recorded as not needed.
+#[test]
+fn delete_unused_store_files_on_startup_no_unused_files() {
+    for_each_store_version(|use_v5| {
+        run_startup_inactive_store_files_cleanup(use_v5, true, false, false, true, Some(false));
+    });
+}
+
+/// `UnusedStoreFilesNotDeletedWhenFeatureDisabled`: with the feature off, the
+/// unused files stay, and no cleanup is recorded.
+#[test]
+fn unused_store_files_not_deleted_when_feature_disabled() {
+    for_each_store_version(|use_v5| {
+        run_startup_inactive_store_files_cleanup(use_v5, false, true, false, false, None);
     });
 }

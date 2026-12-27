@@ -283,10 +283,12 @@ class File:
         out = "".join(self.const(c, name[1] + "_") for c in struct.constants)
         out += "".join(self.enum(e) for e in struct.enums)
         if struct.native_only:
-            out += "/// A native C++ type, whose contents are not in the mojom file.\n"
+            out += "/// A native C++ type, whose contents are not in the mojom file. `native` holds the\n/// value that C++ gets from the type mapping.\n"
         out += self.derives(name, has_default and not custom) + f"pub struct {rust} {{\n"
         for field in struct.fields:
             out += f"    pub {ident(field.mojom_name)}: {self.rust(field.kind, name)},\n"
+        if struct.native_only:
+            out += "    pub native: bindings::NativeValue,\n"
         out += "}\n"
         if has_default and custom:
             out += f"impl Default for {rust} {{\n    fn default() -> Self {{\n        Self {{\n"

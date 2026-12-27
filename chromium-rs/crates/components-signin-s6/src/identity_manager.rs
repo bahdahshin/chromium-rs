@@ -45,6 +45,8 @@ mod fake;
 #[cfg(test)]
 mod unittest;
 
+use crate::primary_account_change_event::PrimaryAccountChangeEvent as ChangeEvent;
+
 /// The part of `PrimaryAccountChangeEvent` that the identity manager reads.
 pub trait PrimaryAccountChangeEvent {
     /// `event.GetCurrentState().primary_account.account_id`.
@@ -52,6 +54,11 @@ pub trait PrimaryAccountChangeEvent {
 
     /// `event.GetCurrentState().consent_level`.
     fn current_consent_level(&self) -> ConsentLevel;
+
+    /// A copy of the event, as `TestIdentityManagerObserver` keeps it. The
+    /// observers of the C++ get the event by reference, so this is the value
+    /// that the event has when the callback runs.
+    fn to_event(&self) -> ChangeEvent;
 }
 
 /// `IdentityManager::Observer`. Every method does nothing by default. The

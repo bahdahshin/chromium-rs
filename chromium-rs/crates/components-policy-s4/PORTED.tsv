@@ -1,0 +1,117 @@
+# C++ file	lines	function	in Rust
+components/policy/core/common/cloud/device_management_service.h	284	(file)	missing the DeviceManagementService and Job classes, except the constants, enums and JobConfiguration interface; see the rows below
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetDMServerUrl	Configuration::get_dm_server_url
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetAgentParameter	Configuration::get_agent_parameter
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetPlatformParameter	Configuration::get_platform_parameter
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetRealtimeReportingServerUrl	Configuration::get_realtime_reporting_server_url
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::Configuration::GetEncryptedReportingServerUrl	Configuration::get_encrypted_reporting_server_url
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetType	JobConfiguration::get_type
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetAuth	JobConfiguration::get_auth
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetQueryParams	JobConfiguration::get_query_params
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetUrlLoaderFactory	missing needs SharedURLLoaderFactory, which the configuration does not hold in this crate
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetPayload	JobConfiguration::get_payload
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetContentType	JobConfiguration::get_content_type
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::IsExpectedResponseMimeType	JobConfiguration::is_expected_response_mime_type
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::AreCookiesUsed	JobConfiguration::are_cookies_used
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetTrafficAnnotationTag	JobConfiguration::get_traffic_annotation_tag
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetResourceRequest	JobConfiguration::get_resource_request
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::ShouldRecordUma	JobConfiguration::should_record_uma
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetUmaName	JobConfiguration::get_uma_name
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::ShouldRetry	JobConfiguration::should_retry
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::OnBeforeRetry	JobConfiguration::on_before_retry
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::OnURLLoadComplete	missing takes the Job and the response of the URL loader, which this crate does not have
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::JobConfiguration::GetTimeoutDuration	JobConfiguration::get_timeout_duration
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::configuration	DeviceManagementService::configuration
+components/policy/core/common/cloud/device_management_service.h	284	DeviceManagementService::network_name_cache	DeviceManagementService::network_name_cache
+components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::set_use_cookies	JobConfigurationBase::set_use_cookies
+components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::GetURL	missing pure virtual with no body in the base; the concrete request passes its URL to JobConfigurationBase::get_resource_request
+components/policy/core/common/cloud/device_management_service.h	284	JobConfigurationBase::type	JobConfigurationBase::job_type
+components/policy/core/common/cloud/device_management_service.cc	1311	(file)	missing the service, JobImpl, scope queues and the UMA records are not ported
+components/policy/core/common/cloud/device_management_service.cc	1311	GetConfigRetrySuccessBucket	get_config_retry_success_bucket
+components/policy/core/common/cloud/device_management_service.cc	1311	IsProxyError	is_proxy_error
+components/policy/core/common/cloud/device_management_service.cc	1311	IsConnectionError	is_connection_error
+components/policy/core/common/cloud/device_management_service.cc	1311	FailedWithProxy	failed_with_proxy
+components/policy/core/common/cloud/device_management_service.cc	1311	ResponseCodeToString	response_code_to_string
+components/policy/core/common/cloud/device_management_service.cc	1311	GetQueueSlotTimeout	get_queue_slot_timeout
+components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWaitTime	missing UMA Enterprise.DMServerRequestQueueWaitTime is not recorded in this crate
+components/policy/core/common/cloud/device_management_service.cc	1311	RecordQueueWatchdogEvicted	missing UMA Enterprise.DMServerRequestQueueWatchdogEvicted is not recorded in this crate
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobConfiguration::GetJobTypeAsString	get_job_type_as_string
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobConfiguration::GetQueueingInfo	JobConfiguration::get_queueing_info
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::JobConfigurationBase	JobConfigurationBase::new
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetType	JobConfigurationBase::get_type
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetQueryParams	JobConfigurationBase::get_query_params
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::AddParameter	JobConfigurationBase::add_parameter
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetAuth	JobConfigurationBase::get_auth
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetContentType	JobConfigurationBase::get_content_type
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::IsExpectedResponseMimeType	JobConfigurationBase::is_expected_response_mime_type
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::AreCookiesUsed	JobConfigurationBase::are_cookies_used
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetUrlLoaderFactory	JobConfiguration::get_url_loader_factory
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetTrafficAnnotationTag	JobConfigurationBase::get_traffic_annotation_tag
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetResourceRequest	JobConfigurationBase::get_resource_request
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::ShouldRecordUma	JobConfigurationBase::should_record_uma
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::ShouldRetry	JobConfiguration::should_retry
+components/policy/core/common/cloud/device_management_service.cc	1311	JobConfigurationBase::GetTimeoutDuration	JobConfigurationBase::get_timeout_duration
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::JobImpl	JobImpl (constructed in DeviceManagementService::new_job)
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::GetWeakPtr	field weak_self
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::GetQueueingInfo	JobConfiguration::get_queueing_info
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::GetJobType	JobConfigurationBase::get_type
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::SetActiveLease	field active_lease
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::ClearActiveLease	JobImpl::release_lease_if_held
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::SetPendingQueueScope	field pending_queue_scope
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::ClearPendingQueueScope	field pending_queue_scope
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::total_retries	JobRetryState::total_retries
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::~JobImpl	JobImpl::drop
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::ReleaseLeaseIfHeld	JobImpl::release_lease_if_held
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::OnRetryTimerFired	JobImpl::on_retry_timer_fired
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::CreateUrlLoader	JobImpl::start
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::OnURLLoaderComplete	JobImpl::on_url_loader_complete
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::OnURLLoaderCompleteInternal	JobImpl::on_url_loader_complete_internal
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::HandleResponseData	JobImpl::handle_response_data
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::ShouldRetry	JobImpl::should_retry
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::RecordConfigRetryResultUma	JobImpl::record_config_retry_result
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::GetRetryDelay	get_retry_delay
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobForTesting::JobForTesting	JobForTesting (constructed by JobForTesting::for_job)
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobForTesting::IsActive	JobForTesting::is_active
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobForTesting::Deactivate	JobForTesting::deactivate
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobForTesting::GetConfigurationForTesting	JobForTesting::with_configuration_for_testing
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobForTesting::SetResponseForTesting	JobForTesting::set_response_for_testing
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::CreateJobForTesting	DeviceManagementService::create_job_for_testing
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::GetTaskRunnerForTesting	DeviceManagementService::get_task_runner_for_testing
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::CreateJob	DeviceManagementService::create_job
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::ScheduleInitialization	DeviceManagementService::schedule_initialization
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::Initialize	DeviceManagementService::initialize
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::Shutdown	DeviceManagementService::shutdown
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::SetNetworkNameCache	DeviceManagementService::set_network_name_cache
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::DeviceManagementService	DeviceManagementService::new
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::JobImpl::Start	JobImpl::start
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::SetRetryDelayForTesting	DeviceManagementService::set_retry_delay_for_testing
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::AddJob	DeviceManagementService::add_job
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::GetWeakPtr	ServiceLink (DeviceManagementService::link)
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::StartQueuedJobs	DeviceManagementService::start_queued_jobs
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::EnqueueOrStartJob	DeviceManagementService::enqueue_or_start_job
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::OnJobRetryReady	DeviceManagementService::on_job_retry_ready
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::GrantScopeLeaseAndStart	DeviceManagementService::grant_scope_lease_and_start
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::ReleaseScopeLease	DeviceManagementService::release_scope_lease
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::RemovePendingQueuedJob	DeviceManagementService::remove_pending_queued_job
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::OnScopeWatchdogTimeout	DeviceManagementService::on_scope_watchdog_timeout
+components/policy/core/common/cloud/device_management_service.cc	1311	DeviceManagementService::PumpScopeQueue	DeviceManagementService::pump_scope_queue
+components/policy/core/common/policy_bundle.h	33	(file)	PolicyBundle
+components/policy/core/common/policy_bundle.h	33	PolicyBundle::begin	PolicyBundle::iter
+components/policy/core/common/policy_bundle.h	33	PolicyBundle::end	PolicyBundle::iter
+components/policy/core/common/policy_bundle.h	33	PolicyBundle::begin	PolicyBundle::iter_mut
+components/policy/core/common/policy_bundle.h	33	PolicyBundle::end	PolicyBundle::iter_mut
+components/policy/core/common/policy_bundle.cc	79	(file)	builtin Default and Clone of PolicyBundle
+components/policy/core/common/policy_bundle.cc	79	GetEmptyPolicyMap	PolicyBundle::get
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::Get	PolicyBundle::get_mut
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::Get	PolicyBundle::get
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::Clone	PolicyBundle::clone_bundle
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::MergeFrom	PolicyBundle::merge_from
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::Equals	PolicyBundle::equals
+components/policy/core/common/policy_bundle.cc	79	PolicyBundle::Clear	PolicyBundle::clear
+storage/browser/file_system/file_system_quota_util.h	41	(file)	FileSystemQuotaUtil
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::DeleteCachedDefaultBucket	FileSystemQuotaUtil::delete_cached_default_bucket
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::DeleteBucketDataOnFileTaskRunner	FileSystemQuotaUtil::delete_bucket_data_on_file_task_runner
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::PerformStorageCleanupOnFileTaskRunner	FileSystemQuotaUtil::perform_storage_cleanup_on_file_task_runner
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::GetDefaultStorageKeysOnFileTaskRunner	FileSystemQuotaUtil::get_default_storage_keys_on_file_task_runner
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::GetBucketUsageOnFileTaskRunner	FileSystemQuotaUtil::get_bucket_usage_on_file_task_runner
+storage/browser/file_system/file_system_quota_util.h	41	FileSystemQuotaUtil::CreateQuotaReservationOnFileTaskRunner	FileSystemQuotaUtil::create_quota_reservation_on_file_task_runner

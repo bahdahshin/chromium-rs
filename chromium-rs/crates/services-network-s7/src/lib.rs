@@ -17,29 +17,24 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 67 of the 93 C++ tests of the
-//! simple URL loader and its handling of redirects are not ported.
+//! This crate has not been accepted, because 53 of the 93 C++ tests of the
+//! simple URL loader, among them those of file uploads and timeouts, are not
+//! ported.
 //!
 //! ## Not ported
 //!
-//! - Redirects. `OnReceiveRedirect` fails the request with `ERR_UNEXPECTED`. The
-//!   mojom `URLRequestRedirectInfo` is an empty placeholder in the Rust
-//!   bindings, so the new URL and the headers to remove cannot be read, and
-//!   `FollowRedirect` cannot be sent. The `OnRedirectCallback` is stored, but it
-//!   is never called.
 //! - `base::Location` (`created_from`). It is only used for tracing.
 //! - `WeakPtr` (`GetWeakPtr`). Callers do not hold a loader through a shared
 //!   pointer, so none is handed out.
 //! - Off-sequence file I/O. `SaveToFileBodyHandler` runs its file work on the
 //!   loader's queue, not on a file sequence. `GetTaskPriority` and the
 //!   priority argument are therefore not needed.
-//! - `net::FileErrorToNetError` and `net::MapSystemError`. Every failure to
-//!   create the download file is reported as `ERR_FILE_NOT_FOUND`, not the
-//!   specific error.
 //! - `OnReadyToStart`. A Rust `URLLoaderFactory` is an `Rc`, so the factory
 //!   clone that starts the request in C++ is not needed.
 //! - `SetTimeoutTickClockForTest`. The timeout runs on the clock of the
 //!   `TaskQueue` given to `create`.
+//! - `FileWriter::Destroy`. The writer is dropped on the loader's queue, not
+//!   posted to a file sequence.
 //! - Converting a `ResourceRequest` to the mojom `URLRequest`, and reading a
 //!   response code from the mojom head. Neither conversion exists in any crate
 //!   here, so both come from [`simple_url_loader::SimpleUrlLoaderEnvironment`],
@@ -50,27 +45,38 @@
 //!
 //! ## Tests ported
 //!
-//! `simple_url_loader::matrix_tests` ports 26 of the 93 tests of
+//! `simple_url_loader::matrix_tests` ports 40 of the 93 tests of
 //! `simple_url_loader_unittest.cc`. Each runs for every parameter set that the
 //! C++ `INSTANTIATE_TEST_SUITE_P` gives it: the five download types, the three
 //! read-and-discard settings, and, for `SimpleURLLoaderTest`, whether the
-//! request is adopted (`adopt`). The network side is
-//! `simple_url_loader::scripted_server`, a `URLLoaderFactory` that answers each
-//! URL with the messages the C++ `EmbeddedTestServer` makes for that URL:
-//! `OnReceiveResponse` with a body pipe, the body bytes, then `OnComplete`.
-//! Ported: `BasicRequest`, `GzipBody`, `HttpErrorStatusCodeResponse`,
-//! `HttpErrorStatusCodeResponseAllowed`, `EmptyResponseBody`,
-//! `BigResponseBody`, `ResponseBodyWithSize*` (four), `BigResponseBodyWithSize*`
-//! (four), `NetErrorBeforeHeaders`, `NetErrorBeforeHeadersWithPartialResults`,
-//! `NetErrorAfterHeaders`, `NetErrorAfterHeadersWithPartialResults`,
-//! `TruncatedBody`, `TruncatedBodyWithPartialResults`,
-//! `DestroyServiceBeforeResponseStarts`, `GetFinalURL`,
-//! `DestroyLoaderInOnComplete`, `DisconnectedURLLoader`, and the file tests
-//! `OverwriteFile` and `DownloadToSymlinkFails`.
+//! request is adopted (`adopt`). The `NoAdoptInProgressLoadTest` tests run
+//! without adoption. The `TEST_F` fixtures run once, for a file download.
+//! The network side is `simple_url_loader::scripted_server`, a
+//! `URLLoaderFactory` that answers each URL with the messages the C++
+//! `EmbeddedTestServer` makes for that URL. A reply can be a redirect, a
+//! sequence of messages, or a closed pipe.
+//!
+//! Ported: `BasicRequest`, `GzipBody`, `Redirect`, `RedirectFile`,
+//! `RedirectData`, `OnRedirectCallback`, `OnRedirectCallbackTwoRedirects`,
+//! `DeleteInOnRedirectCallback`, `OnRedirectCallbackReturnsExistingToBeRemovedHeaders`,
+//! `OnRedirectCallbackReturnsNonExistingToBeRemovedHeaders`,
+//! `GetFinalURLAfterRedirect`, `OnResponseStartedCallback`,
+//! `HttpErrorStatusCodeResponse`, `HttpErrorStatusCodeResponseAllowed`,
+//! `EmptyResponseBody`, `BigResponseBody`, `ResponseBodyWithSize*` (four),
+//! `BigResponseBodyWithSize*` (four), `NetErrorBeforeHeaders`,
+//! `NetErrorBeforeHeadersWithPartialResults`, `NetErrorAfterHeaders`,
+//! `NetErrorAfterHeadersWithPartialResults`, `TruncatedBody`,
+//! `TruncatedBodyWithPartialResults`, `DestroyServiceBeforeResponseStarts`,
+//! `GetFinalURL`, `DestroyLoaderInOnComplete`, `DisconnectedURLLoader`,
+//! `RetryOn5xx`, `RetryOnNameNotResolved`, `NoRetryOn4xx`, and the file tests
+//! `OverwriteFile`, `FileCreateError` and `DownloadToSymlinkFails`.
 //!
 //! `GzipBody` reports an encoded length of 20 bytes, which the script sets. It
 //! is not the length of a gzip stream of the body. The loader does not decode
 //! bodies, so the check only needs the encoded length to be smaller.
+//!
+//! `OnRedirectCallback` and the other redirect tests check the response code of
+//! the redirect head, which the scripted server gives as raw status line bytes.
 //!
 //! The tests of `initiator_lock_compatibility_unittest.cc` are ported in
 //! `initiator_lock_compatibility::tests`. `loading_params` has no C++ unit test.
@@ -79,51 +85,50 @@
 //!
 //! ## Tests not ported
 //!
-//! 67 tests of `simple_url_loader_unittest.cc` are not ported yet, so this
-//! crate is not complete.
+//! 53 tests of `simple_url_loader_unittest.cc` are not ported yet. None of them
+//! is excluded for a reason that is true under rule 13: each is still to be
+//! ported, and the crate is not complete while they are open. The groups, with
+//! what each needs:
 //!
-//! Sixteen need a redirect. The loader's redirect handling is not ported (see
-//! "Not ported"), and the redirect message cannot carry its data here:
-//! `URLRequestRedirectInfo` is an empty struct in the Rust bindings, because
-//! the mojom source declares it with no fields and its contents come from a
-//! C++ typemap. Named in `missing_from_dependencies` for the reviewer:
-//! `chromium_mojom::services::network::public::mojom::url_loader::URLRequestRedirectInfo`.
-//! `Redirect`, `RedirectFile`, `RedirectData`, `OnRedirectCallback`,
-//! `OnRedirectCallbackTwoRedirects`, `DeleteInOnRedirectCallback`,
-//! `OnRedirectCallbackReturnsExistingToBeRemovedHeaders`,
-//! `OnRedirectCallbackReturnsNonExistingToBeRemovedHeaders`,
-//! `UploadShortStringWithRedirect`, `UploadLongStringWithRedirect`,
-//! `RetryAfterRedirect`, `RedirectAfterReceivedResponse`,
-//! `GetFinalURLAfterRedirect`, `OnResponseStartedCallback` (its server URL
-//! redirects), `TimeoutAfterRedirectTriggered`,
-//! `CrossOriginRedirectStripsAuthorizationHeader`.
-//!
-//! The other 51 are not ported yet: `FileCreateError` needs
-//! `net::FileErrorToNetError` (see "Not ported"). Also
-//! `DeleteInOnResponseStartedCallback`, `DeleteLoaderDuringRequestDestroysFile`, `OnDataReceivedCompletesAsync`,
-//! `OnDataReceivedDestruction`, `OnRetryCompletesAsync`, `OnRetryDestruction`,
-//! `ResponseCompleteBeforeReceivedResponse`, `ResponseCompleteAfterReceivedResponse`,
-//! `CloseClientPipeBeforeBodyStarts`, `CloseClientPipeOrder`,
-//! `ErrorAndCloseClientPipeBeforeBodyStarts`, `SuccessAndCloseClientPipeBeforeBodyComplete`,
-//! `SuccessAndCloseClientPipeAfterBodyComplete`, `DoubleReceivedResponse`,
-//! `DoubleBodyBufferReceived`, `UnexpectedMessageAfterBodyStarts`,
-//! `UnexpectedMessageAfterBodyStarts2`, `UnexpectedMessageAfterBodyComplete`,
-//! `MoreDataThanExpected`, `DownloadProgressCallbackIncremental`,
-//! `OnDownloadProgressCallback`, `DeleteInDownloadProgressCallback`,
-//! `DeleteInDownloadProgressCallback2`, `OnUploadProgressCallback`,
-//! `DeleteInOnUploadProgressCallback`, `RetryOn5xx`, `RetryOnNameNotResolved`,
-//! `NoRetryOn4xx`, `RetryOnNetworkChange`, `RetryWithUnboundFactory`,
-//! `TimeoutTriggered`, `StreamResumeAfterTimeout`, `TimeoutNotTriggered`,
-//! `TimeNotSetAndTimeAdvanced`, `TimeoutAfterRetryNotTriggered`,
-//! `TimeoutAfterRetryTriggered`, and the upload tests `UploadShortString`,
-//! `UploadLongString`, `UploadEmptyString`, `UploadShortStringWithRetry`,
-//! `UploadLongStringWithRetry`, `UploadFile`, `UploadFileRange`,
-//! `UploadFileWithPut`, `UploadFileWithRetry`, `UploadNonexistentFile`,
-//! `UploadFileCanceledBeforeLoaderStarted`, `UploadFileCanceledWithRetry`,
-//! `UploadLongStringStartReadTwice`, `UploadLongStringReadPartOfUploadBodyBeforeRestartBodyRead`.
-//!
-//! Each of these is still to be ported in this crate. None is excluded for a
-//! reason that is true under rule 13 yet.
+//! - Uploads (14): `UploadShortString`, `UploadLongString`, `UploadEmptyString`,
+//!   `UploadShortStringWithRetry`, `UploadLongStringWithRetry`, `UploadFile`,
+//!   `UploadFileRange`, `UploadFileWithPut`, `UploadFileWithRetry`,
+//!   `UploadNonexistentFile`, `UploadFileCanceledBeforeLoaderStarted`,
+//!   `UploadFileCanceledWithRetry`, `UploadLongStringStartReadTwice`,
+//!   `UploadLongStringReadPartOfUploadBodyBeforeRestartBodyRead`. The scripted
+//!   server does not read the upload body yet, and the file uploads need
+//!   `FileUploadEventCallbacks`.
+//! - Redirect with an upload (2): `UploadShortStringWithRedirect`,
+//!   `UploadLongStringWithRedirect`. They need the upload body of the first
+//!   request again after a 307 redirect.
+//! - Event sequences (14): `ResponseCompleteBeforeReceivedResponse`,
+//!   `ResponseCompleteAfterReceivedResponse`, `CloseClientPipeBeforeBodyStarts`,
+//!   `CloseClientPipeOrder`, `ErrorAndCloseClientPipeBeforeBodyStarts`,
+//!   `SuccessAndCloseClientPipeBeforeBodyComplete`,
+//!   `SuccessAndCloseClientPipeAfterBodyComplete`, `DoubleReceivedResponse`,
+//!   `RedirectAfterReceivedResponse`, `DoubleBodyBufferReceived`,
+//!   `UnexpectedMessageAfterBodyStarts`, `UnexpectedMessageAfterBodyStarts2`,
+//!   `UnexpectedMessageAfterBodyComplete`, `MoreDataThanExpected`. The scripted
+//!   replies can send these messages in order, but a client pipe closed by the
+//!   test is not modelled yet.
+//! - Progress callbacks (6): `DownloadProgressCallbackIncremental`,
+//!   `OnDownloadProgressCallback`, `DeleteInDownloadProgressCallback`,
+//!   `DeleteInDownloadProgressCallback2`, `OnUploadProgressCallback`,
+//!   `DeleteInOnUploadProgressCallback`. The first needs a body sent in several
+//!   parts.
+//! - Retries (3): `RetryOnNetworkChange`, `RetryWithUnboundFactory`,
+//!   `RetryAfterRedirect`.
+//! - Stream consumer (4): `OnDataReceivedCompletesAsync`,
+//!   `OnDataReceivedDestruction`, `OnRetryCompletesAsync`, `OnRetryDestruction`.
+//! - Timeouts on a mock clock (7): `TimeoutTriggered`, `StreamResumeAfterTimeout`,
+//!   `TimeoutNotTriggered`, `TimeNotSetAndTimeAdvanced`,
+//!   `TimeoutAfterRedirectTriggered`, `TimeoutAfterRetryNotTriggered`,
+//!   `TimeoutAfterRetryTriggered`. They advance the mock clock of the queue.
+//! - Other (3): `DeleteInOnResponseStartedCallback`,
+//!   `DeleteLoaderDuringRequestDestroysFile` (a body pipe that the server keeps
+//!   open never completes, and the test harness' watcher re-arms it at once, so
+//!   the queue never becomes idle), and `CrossOriginRedirectStripsAuthorizationHeader`
+//!   (it uses another fixture, `SimpleURLLoaderAuthorizationRedirectTest`).
 //!
 //! ## Differences from the C++
 //!
@@ -140,23 +145,40 @@
 //!   [`simple_watcher::SimpleWatcherFactory`], because Rust data pipes have no
 //!   readiness watch.
 //! - The file work for `SaveToFile` runs synchronously on the loader's queue.
-//! - When a download to a file is destroyed, its consumer is told at once with an
-//!   empty path. C++ tells it from a posted task, after the file is deleted.
-//! - `FileWriter` refuses a symlink at the download path with a check of
-//!   `std::fs::symlink_metadata`, in place of the `FLAG_NO_FOLLOW` open flag. The
-//!   check is not atomic: a link made between the check and the open is followed.
-//! - A partly downloaded file is deleted when its writer is dropped, as the C++
-//!   destructor of `SaveToFileBodyHandler` does. A finished file is kept.
+//! - When a download to a file is destroyed, its consumer is told from a posted
+//!   task, after the partial file is deleted, as C++ does. The task does nothing
+//!   if the loader has been dropped by then.
+//! - `OnReceiveRedirect` follows the redirect by default, as C++ does. The
+//!   `net::RedirectInfo` is read from the mojom `URLRequestRedirectInfo`'s
+//!   native value. A message without it fails the request with `ERR_UNEXPECTED`.
+//!   `set_redirect_callback` takes the C++ callback with the redirect info.
+//!   `set_on_redirect_callback` keeps the older signature, without the info.
+//! - A response with headers whose status line cannot be read has response
+//!   code -1, as C++ `HttpResponseHeaders::response_code()` gives. The response
+//!   code of the head comes from the caller's environment. Without headers, the
+//!   code is 200, as in C++.
+//! - Errors of a download file follow C++. Creating the file maps the errno with
+//!   `base::File::OSErrorToFileError` and `net::FileErrorToNetError`, and a
+//!   temporary file with `net::MapSystemError`. The Linux errno values of the
+//!   generic numbering are used, as x86-64 and AArch64 have them. The other
+//!   architectures are not checked. A failed write maps the errno too. An errno
+//!   of 0 becomes `ERR_FAILED`, where C++ would report success.
+//! - `FLAG_NO_FOLLOW` is `O_NOFOLLOW` in the open itself, with the value of the
+//!   target architecture, so no link can be followed between a check and the
+//!   open. There is no separate metadata check: the atomic open makes it
+//!   unnecessary. A symbolic link gives `ERR_FAILED`, as in C++.
 //! - Temporary download files have a random name and mode 0600 on Unix, as the
 //!   `mkstemp` version in C++ makes them. The name is not the C++ one.
-//! - A failed write to a download file is reported as `ERR_FAILED`. C++ maps the
-//!   system error instead.
+//! - A partly downloaded file is deleted when its writer is dropped, as the C++
+//!   destructor of `SaveToFileBodyHandler` does. A finished file is kept.
 //! - The `DataPipeAllocationSize` values in [`loading_params`] are the same as
 //!   C++, but `MAX_BYTES_TO_SNIFF` is copied from `net/base/mime_sniffer.h`,
 //!   which no crate here has.
 //! - The tests' network side is [`simple_url_loader::scripted_server`], a
 //!   scripted `URLLoaderFactory`, not the C++ `EmbeddedTestServer` and not a
 //!   network service. Only the messages the C++ server produces are scripted.
+//!   A redirect to a URL that is not http or https fails with
+//!   `ERR_UNKNOWN_URL_SCHEME`, as the URLRequest does.
 //! - No `unsafe` code, and no outside dependencies beyond the path crates.
 
 pub mod initiator_lock_compatibility;

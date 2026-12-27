@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/sync_point_manager.h	221	(file)	ReleaseCause, SyncPointOrderData, SyncPointClientState, SyncPointManager, FenceSyncHistograms (types and constants)
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::sequence_id	SyncPointOrderData::sequence_id
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::processed_order_num	SyncPointOrderData::processed_order_num
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::unprocessed_order_num	SyncPointOrderData::unprocessed_order_num
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::current_order_num	SyncPointOrderData::current_order_num
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::IsProcessingOrderNumber	SyncPointOrderData::is_processing_order_number
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::OrderFence::operator>	OrderFence::cmp
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::GUARDED_BY	SyncPointOrderData::state
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointOrderData::GUARDED_BY	SyncPointOrderData::state
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::namespace_id	SyncPointClientState::namespace_id
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::command_buffer_id	SyncPointClientState::command_buffer_id
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::sequence_id	SyncPointClientState::sequence_id
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::ReleaseCallback::operator>	ReleaseCallback::cmp
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::GUARDED_BY	SyncPointClientState::fence_sync
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointClientState::GUARDED_BY	SyncPointClientState::fence_sync
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::graph_validation_enabled	SyncPointManager::graph_validation_enabled
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::set_suppress_fatal_log_for_testing	SyncPointManager::set_suppress_fatal_log_for_testing
+gpu/command_buffer/service/sync_point_manager.h	221	SyncPointManager::suppress_fatal_log_for_testing	SyncPointManager::suppress_fatal_log_for_testing
+gpu/command_buffer/service/sync_point_manager.cc	437	(file)	NoHistograms, FenceSyncHistograms, namespace_index, lock (file helpers)
+gpu/command_buffer/service/sync_point_manager.cc	437	GenerateCallbackId	generate_callback_id
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::OrderFence::OrderFence	builtin OrderFence struct fields
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::SyncPointOrderData	SyncPointOrderData::new
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::~SyncPointOrderData	builtin Drop
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::Destroy	SyncPointOrderData::destroy
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::GenerateUnprocessedOrderNumber	SyncPointOrderData::generate_unprocessed_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::BeginProcessingOrderNumber	SyncPointOrderData::begin_processing_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::PauseProcessingOrderNumber	SyncPointOrderData::pause_processing_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::FinishProcessingOrderNumber	SyncPointOrderData::finish_processing_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointOrderData::ValidateReleaseOrderNumber	SyncPointOrderData::validate_release_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::ReleaseCallback::ReleaseCallback	builtin ReleaseCallback struct fields
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::SyncPointClientState	SyncPointClientState::new
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::~SyncPointClientState	builtin Drop
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::Destroy	SyncPointClientState::destroy
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::DestroyAndReturnCallbacks	SyncPointClientState::destroy_and_return_callbacks
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::IsFenceSyncReleased	SyncPointClientState::is_fence_sync_released
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::WaitForRelease	SyncPointClientState::wait_for_release
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::EnsureFenceSyncReleased	SyncPointClientState::ensure_fence_sync_released
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointClientState::EnsureWaitReleased	SyncPointClientState::ensure_wait_released
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::SyncPointManager	SyncPointManager::new
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::~SyncPointManager	builtin Drop
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::CreateSyncPointOrderData	SyncPointManager::create_sync_point_order_data
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::RemoveSyncPointOrderData	SyncPointManager::remove_sync_point_order_data
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::CreateSyncPointClientState	SyncPointManager::create_sync_point_client_state
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::DestroySyncPointClientState	SyncPointManager::destroy_sync_point_client_state
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::EnsureFenceSyncReleased	SyncPointManager::ensure_fence_sync_released
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::IsSyncTokenReleased	SyncPointManager::is_sync_token_released
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetSyncTokenReleaseSequenceId	SyncPointManager::get_sync_token_release_sequence_id
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetSyncTokenReleaseSequenceIdInternal	SyncPointManager::get_sync_token_release_sequence_id_internal
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetProcessedOrderNum	SyncPointManager::get_processed_order_num
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetUnprocessedOrderNum	SyncPointManager::get_unprocessed_order_num
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::Wait	SyncPointManager::wait
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GenerateOrderNumber	SyncPointManager::generate_order_number
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetSyncPointClientState	SyncPointManager::get_sync_point_client_state
+gpu/command_buffer/service/sync_point_manager.cc	437	SyncPointManager::GetSyncPointOrderData	SyncPointManager::get_sync_point_order_data
+gpu/command_buffer/service/task_graph.h	238	(file)	TaskGraph, Sequence, WaitFence, Task, ConcurrencyTracker, GraphState, FenceSyncReleaseDelegate, ScopedSyncPointClientState, TaskCallback, ReportingCallback, OnceClosure, TaskGraphClock, ValidationRunner, MAX_VALIDATION_DELAY, MIN_VALIDATION_DELAY (types and constants)
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::sync_point_manager	TaskGraph::sync_point_manager
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::graph_validation_enabled	TaskGraph::graph_validation_enabled
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::LOCK_RETURNED	TaskGraph::lock
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::sequence_id	Sequence::sequence_id
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::order_data	Sequence::order_data
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::HasTasks	Sequence::has_tasks
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::current_task_release	Sequence::current_task_release
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::OnFrontTaskUnblocked	Sequence::on_front_task_unblocked
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::lock	Sequence::lock
+gpu/command_buffer/service/task_graph.h	238	ScopedSyncPointClientState::operator bool	ScopedSyncPointClientState::is_valid
+gpu/command_buffer/service/task_graph.h	238	ScopedSyncPointClientState::ScopedSyncPointClientState	ScopedSyncPointClientState::invalid
+gpu/command_buffer/service/task_graph.h	238	ScopedSyncPointClientState::ScopedSyncPointClientState	builtin move (Rust moves the struct)
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::WaitFence::operator==	builtin PartialEq for WaitFence
+gpu/command_buffer/service/task_graph.h	238	TaskGraph::Sequence::WaitFence::operator<	builtin Ord for WaitFence
+gpu/command_buffer/service/task_graph.cc	548	(file)	helpers: update_release_count, lock, validate_sequence, sync_token_fence_released, destroy_sync_point_client_state; types and constants of the file
+gpu/command_buffer/service/task_graph.cc	548	UpdateReleaseCount	update_release_count
+gpu/command_buffer/service/task_graph.cc	548	FenceSyncReleaseDelegate::FenceSyncReleaseDelegate	FenceSyncReleaseDelegate::new
+gpu/command_buffer/service/task_graph.cc	548	FenceSyncReleaseDelegate::Release	FenceSyncReleaseDelegate::release
+gpu/command_buffer/service/task_graph.cc	548	FenceSyncReleaseDelegate::Release	FenceSyncReleaseDelegate::release_up_to
+gpu/command_buffer/service/task_graph.cc	548	FenceSyncReleaseDelegate::Reset	FenceSyncReleaseDelegate::reset
+gpu/command_buffer/service/task_graph.cc	548	ScopedSyncPointClientState::ScopedSyncPointClientState	builtin struct literal in Sequence::create_sync_point_client_state
+gpu/command_buffer/service/task_graph.cc	548	ScopedSyncPointClientState::~ScopedSyncPointClientState	builtin Drop for ScopedSyncPointClientState
+gpu/command_buffer/service/task_graph.cc	548	ScopedSyncPointClientState::ScopedSyncPointClientState	builtin move (Rust moves the struct)
+gpu/command_buffer/service/task_graph.cc	548	ScopedSyncPointClientState::operator=	builtin move assignment (drops the old state, see lib.rs)
+gpu/command_buffer/service/task_graph.cc	548	ScopedSyncPointClientState::Reset	ScopedSyncPointClientState::reset
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::Task::Task	builtin move constructor for Task
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::Task::~Task	builtin Drop for Task (report callback checked in Sequence::destroy)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::WaitFence::WaitFence	builtin struct literal for WaitFence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::Sequence	Sequence::new
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::~Sequence	builtin Drop; the locked part is in TaskGraph::destroy_sequence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::CreateSyncPointClientState	Sequence::create_sync_point_client_state
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::AddTask	Sequence::add_task (TaskCallback)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::AddTask	Sequence::add_task_closure (OnceClosure)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::BeginTask	Sequence::begin_task
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::FinishTask	Sequence::finish_task
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::ContinueTask	Sequence::continue_task (TaskCallback)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::ContinueTask	Sequence::continue_task_closure (OnceClosure)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::SetLastTaskFirstDependencyTimeIfNeeded	Sequence::set_last_task_first_dependency_time_if_needed
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::FrontTaskWaitingDependencyDelta	Sequence::front_task_waiting_dependency_delta
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::RemoveWaitFence	Sequence::remove_wait_fence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::IsFrontTaskUnblocked	Sequence::is_front_task_unblocked
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::Destroy	Sequence::destroy
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::TakeSyncPointClientState	Sequence::take_sync_point_client_state
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::UpdateValidationTimer	Sequence::update_validation_timer
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::GetTaskWaitFences	Sequence::get_task_wait_fences
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::FindReleaseTask	Sequence::find_release_task
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::Sequence::CreateTaskClosure	Sequence::begin_task (the closure that binds the delegate)
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::TaskGraph	TaskGraph::new
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::~TaskGraph	builtin Drop for TaskGraph
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::AddSequence	TaskGraph::add_sequence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::CreateSyncPointClientState	TaskGraph::create_sync_point_client_state
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::DestroySequence	TaskGraph::destroy_sequence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::GetSequence	GraphState::get_sequence
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::SyncTokenFenceReleased	sync_token_fence_released
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::UpdateConcurrencyMetrics	ConcurrencyTracker::update
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::DestroySyncPointClientState	destroy_sync_point_client_state
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::ValidateSequenceTaskFenceDeps	TaskGraph::validate_sequence_task_fence_deps
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::ValidateTaskFenceDeps	GraphState::validate_task_fence_deps
+gpu/command_buffer/service/task_graph.cc	548	TaskGraph::GetSequenceValidateState	GraphState::get_sequence_validate_state
+content/browser/indexed_db/instance/backing_store.h	170	(file)	Types, Database, Transaction, Cursor, BackingStore, RecordIdentifier, BlobWriteCallback, Value (types and interface)
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Database::GetMetadata	Database::get_metadata
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Database::GetDataLossInfo	Database::get_data_loss_info
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Database::GetObjectStoreLockIdKey	Database::get_object_store_lock_id_key
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Database::CreateTransaction	Database::create_transaction
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Database::DeleteDatabase	Database::delete_database
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::Begin	Transaction::begin
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::CommitPhaseOne	Transaction::commit_phase_one
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::CommitPhaseTwo	Transaction::commit_phase_two
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::Rollback	Transaction::rollback
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::SetDatabaseVersion	Transaction::set_database_version
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::CreateObjectStore	Transaction::create_object_store
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::DeleteObjectStore	Transaction::delete_object_store
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::RenameObjectStore	Transaction::rename_object_store
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::ClearObjectStore	Transaction::clear_object_store
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::CreateIndex	Transaction::create_index
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::DeleteIndex	Transaction::delete_index
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::RenameIndex	Transaction::rename_index
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::GetRecord	Transaction::get_record
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::PutRecord	Transaction::put_record
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::DeleteRange	Transaction::delete_range
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::GetKeyGeneratorCurrentNumber	Transaction::get_key_generator_current_number
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::MaybeUpdateKeyGeneratorCurrentNumber	Transaction::maybe_update_key_generator_current_number
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::KeyExistsInObjectStore	Transaction::key_exists_in_object_store
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::PutIndexDataForRecord	Transaction::put_index_data_for_record
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::GetFirstPrimaryKeyForIndexKey	Transaction::get_first_primary_key_for_index_key
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::GetObjectStoreKeyCount	Transaction::get_object_store_key_count
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::GetIndexKeyCount	Transaction::get_index_key_count
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::OpenObjectStoreKeyCursor	Transaction::open_object_store_key_cursor
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::OpenObjectStoreCursor	Transaction::open_object_store_cursor
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::OpenIndexKeyCursor	Transaction::open_index_key_cursor
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::OpenIndexCursor	Transaction::open_index_cursor
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Transaction::BuildMojoValue	Transaction::build_mojo_value
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::GetKey	Cursor::get_key
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::GetPrimaryKey	Cursor::get_primary_key
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::TakeKey	Cursor::take_key
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::GetValue	Cursor::get_value
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::Continue	Cursor::continue_cursor
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::Continue	Cursor::continue_to
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::Advance	Cursor::advance
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::SavePosition	Cursor::save_position
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::Cursor::TryResetToLastSavedPosition	Cursor::try_reset_to_last_saved_position
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::CanOpportunisticallyClose	BackingStore::can_opportunistically_close
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::OnForceClosing	BackingStore::on_force_closing
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::SignalWhenDestructionComplete	BackingStore::signal_when_destruction_complete
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::StartPreCloseTasks	BackingStore::start_pre_close_tasks
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::StopPreCloseTasks	BackingStore::stop_pre_close_tasks
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::RunIdleTasks	BackingStore::run_idle_tasks
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::EstimateSize	BackingStore::estimate_size
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::DatabaseExists	BackingStore::database_exists
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::GetDatabaseNamesAndVersions	BackingStore::get_database_names_and_versions
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::CreateOrOpenDatabase	BackingStore::create_or_open_database
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::GetIdentifierForMemoryDump	BackingStore::get_identifier_for_memory_dump
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::ReportMemoryUsage	BackingStore::report_memory_usage
+content/browser/indexed_db/instance/backing_store.h	170	BackingStore::FlushForTesting	BackingStore::flush_for_testing

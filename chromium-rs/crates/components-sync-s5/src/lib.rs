@@ -33,9 +33,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because `proto_value_conversions` and its
-//! tests were not fully compared with the C++, and one test,
-//! `UniquePositionToValue`, is not ported.
+//! This crate has not been accepted, because `proto_value_conversions` and
+//! some of the tests were not fully compared with the C++.
 //!
 //! ## Not ported
 //!
@@ -45,17 +44,16 @@
 //!
 //! ## Tests not ported
 //!
-//! - `components/sync/protocol/proto_value_conversions_unittest.cc`: 17 of its 18
-//!   `TEST`s are ported, as `*_test` functions in `proto_value_conversions`, and
-//!   so are the 65 tests that `DEFINE_SPECIFICS_TO_VALUE_TEST` generates. The
-//!   test `UniquePositionToValue` is not ported. It checks the debug string of a
-//!   `UniquePosition`, which is `UniquePosition::ToDebugString` in
-//!   `components/sync/base/unique_position.cc`. That file belongs to
-//!   `components-sync-s7`, which is planned and depends on this crate, so this
-//!   crate cannot call it. `ToDebugString` also decompresses with zlib. Here the
-//!   caller supplies the string through
-//!   [`proto_value_conversions::UniquePositionDebugString`]. The `static_assert`
-//!   that the enum has 64 data types is not a test, and it is not ported.
+//! - `components/sync/protocol/proto_value_conversions_unittest.cc`: all 18
+//!   `TEST`s are ported. 17 are `*_test` functions in `proto_value_conversions`,
+//!   and the 65 tests that `DEFINE_SPECIFICS_TO_VALUE_TEST` generates are there
+//!   too. `UniquePositionToValue` is in
+//!   `components-sync-s7/tests/unique_position_to_value.rs`, not in this crate.
+//!   It needs `UniquePosition::to_debug_string`, which is in `components-sync-s7`,
+//!   and `components-sync-s7` depends on this crate, so the test cannot be a
+//!   test of this crate without a dependency cycle. Its expected value is
+//!   computed with the calls that the C++ test uses. The `static_assert` that
+//!   the enum has 64 data types is not a test, and it is not ported.
 //! - `components/sync/nigori/cryptographer_impl_unittest.cc`: 27 of 27 tests are
 //!   ported, in [`cryptographer_impl`]. They use the real Nigori keys of
 //!   `components-sync-s3` with the reference primitives. The key pairs and the
@@ -67,9 +65,8 @@
 //!
 //! - `proto_value_conversions` takes the debug string of a unique position from a
 //!   [`UniquePositionDebugString`](proto_value_conversions::UniquePositionDebugString)
-//!   argument. The bytes of a `DataTypeContext` are converted with
-//!   `String::from_utf8_lossy`, since `base::Value` only holds UTF-8 strings and
-//!   C++ DCHECKs that case.
+//!   argument. The raw bytes of four fields are converted with
+//!   `String::from_utf8_lossy`, see below.
 //! - `BookmarkSpecificsData` in the tests uses a fixed creation time in place of
 //!   `base::Time::Now()`, so the expected values are fixed.
 //! - `proto_memory_estimations` uses `size_of` for the sizes of the structs, and
@@ -92,16 +89,34 @@
 //!   the owner's task runner. The two agree here, because the owner queue is
 //!   `!Send` and runs only on the thread that made it.
 //! - `persistent_key_value_store::PersistentKeyValueStore` takes its keys and
-//!   values as `&str`, and its results as `String`. The C++ store takes
-//!   `std::string`, which may hold any bytes, and its Android bridge passes
-//!   arbitrary Java byte arrays. Binary values cannot be represented here. Whether
-//!   they must be, and so whether the signatures must become `&[u8]`, is not
-//!   decided yet. No crate calls its `put` or `get` yet. Its `Result` also derives
-//!   `Clone`, which the C++ type does not have. It is kept because removing it
-//!   would change the public API.
+//!   values as `&[u8]`, and returns a value as `Vec<u8>`, since the C++
+//!   `std::string` may hold any bytes and the Android bridge passes arbitrary
+//!   byte arrays. No crate calls its `put` or `get` yet, and the only crate that
+//!   names the trait, `components-signin-s6`, names only the type. Its `Result`
+//!   also derives `Clone`, which the C++ type does not have. It is kept because
+//!   removing it would change the public API.
 //! - `proto_value_conversions` does not port `AccountValuableMetadataSpecificsToValue`.
 //!   The C++ header declares it, but no `.cc` file defines it, so there is no code to
-//!   port.
+//!   port. The header also declares `WebAuthnCredentialSpecificsToValue`, with a
+//!   capital `A`, which no `.cc` file defines. The `.cc` defines
+//!   `WebauthnCredentialSpecificsToValue`, which is ported as
+//!   `webauthn_credential_specifics_to_value`.
+//! - Four fields are `bytes` in the protos but are reported as plain `VISIT`
+//!   fields by `proto_visitors.h`, so C++ stores their raw bytes in a
+//!   `base::Value` string. `base::Value` here holds only UTF-8 `String`s, so these
+//!   are converted with `String::from_utf8_lossy`, which replaces bytes that are
+//!   not UTF-8 with U+FFFD. The fields are `DataTypeContext.context`,
+//!   `PasswordReuseLookup.verdict_token`,
+//!   `ArcPlayTermsOfServiceConsent.play_terms_of_service_hash` and
+//!   `AssistantActivityControlConsent.ui_audit_key`. The C++ `base::Value` DCHECKs
+//!   that a string is UTF-8, so for valid UTF-8 the output is the same.
+//! - `proto_visitors.h` has `VISIT_PROTO_FIELDS` blocks for 18 messages that no
+//!   converter in this file reaches, such as `DataTypeState`, `NigoriLocalData`,
+//!   `CryptographerData` and `PersistedEntityData`. None of their fields is
+//!   reported by a converter here, so they are not ported in this file. Every
+//!   other block of `proto_visitors.h` was compared field by field: the same
+//!   fields are reported, and each field is a plain value, base64 `bytes`, a
+//!   secret, an enum name or a repeated field, as the macro says.
 //! - `DataTypeStore` derives from `DataTypeStoreBase`, which is not ported. The
 //!   types of that header are stand-ins in [`data_type_store`].
 //! - `DataTypeSyncBridge` is a trait, with the types of the header that are not

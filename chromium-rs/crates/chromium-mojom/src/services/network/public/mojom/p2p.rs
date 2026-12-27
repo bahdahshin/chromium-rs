@@ -38,24 +38,32 @@ impl EcnMarking {
     }
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct P2PHostAndIPEndPoint {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct P2PPacketInfo {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct P2PPortRange {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct P2PSendPacketMetrics {
+    pub native: bindings::NativeValue,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]

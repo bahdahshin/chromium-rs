@@ -55,9 +55,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because its metric tests check a stand-in
-//! for the form event logger, and the tests of the transliterator check a
-//! stand-in table for the rules of ICU.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -133,7 +132,9 @@
 //!   [`logging::log_buffer::LogTableRowBuffer::cell`], which takes a closure.
 //!   A `LogBuffer` built with `with_active(false)` ignores everything, and
 //!   `retrieve_result` gives `None` for it. Numbers are written with
-//!   `to_string()`, so floats use Rust's shortest form.
+//!   `to_string()`, so floats use Rust's shortest form. `number` takes any
+//!   `Display` value, so a `bool` is written as `true` or `false`, where the
+//!   C++ template writes `1` or `0`.
 //! - [`logging::log_macros::log_af`] takes a closure. The closure does not run
 //!   when the logger is not active, so the values it writes are not computed.
 //! - [`unique_ids`]: an empty `UnguessableToken` is `None`. `FillId::create`

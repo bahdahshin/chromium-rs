@@ -49,6 +49,9 @@ use components_signin_s6::identity_manager::{
     PrimaryAccountManagerForIdentityManager, SigninClientForIdentityManager,
     TokenServiceForIdentityManager,
 };
+use components_signin_s6::primary_account_change_event::{
+    EventSource, PrimaryAccountChangeEvent as ChangeEvent, State as PrimaryState,
+};
 
 /// The capabilities of the fake accounts. None is known.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -78,22 +81,38 @@ pub struct TokenRecord {
     pub error: GoogleServiceAuthError,
 }
 
-/// The primary account change of the fake `PrimaryAccountManager`.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// The primary account change of the fake `PrimaryAccountManager`: the port
+/// of the `PrimaryAccountChangeEvent` that the C++ manager sends.
+#[derive(Clone, Debug, PartialEq)]
 pub struct FakePrimaryEvent {
-    /// The primary account after the change. Empty after a clear.
-    pub account_id: CoreAccountId,
-    /// The consent level that the change is for.
-    pub consent_level: ConsentLevel,
+    event: ChangeEvent,
 }
 
 impl PrimaryAccountChangeEvent for FakePrimaryEvent {
     fn current_primary_account_id(&self) -> CoreAccountId {
-        self.account_id.clone()
+        self.event
+            .get_current_state()
+            .primary_account
+            .account_id
+            .clone()
     }
     fn current_consent_level(&self) -> ConsentLevel {
-        self.consent_level
+        self.event.get_current_state().consent_level
     }
+    fn to_event(&self) -> ChangeEvent {
+        self.event.clone()
+    }
+}
+
+/// The state of the fake primary account before a change: the primary account,
+/// with the consent level of the sync flag.
+fn previous_primary_state(world: &World) -> PrimaryState {
+    let consent_level = if world.sync_consent {
+        ConsentLevel::Sync
+    } else {
+        ConsentLevel::Signin
+    };
+    PrimaryState::new(world.primary.clone().unwrap_or_default(), consent_level)
 }
 
 /// A notification that the fake services owe to the identity manager.
@@ -452,7 +471,7 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         &mut self,
         account_id: &CoreAccountId,
         consent_level: ConsentLevel,
-        _access_point: AccessPoint,
+        access_point: AccessPoint,
         _prefs_committed_callback: Option<Box<dyn FnOnce()>>,
     ) -> PrimaryAccountError {
         let mut world = self.world.borrow_mut();
@@ -466,12 +485,17 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         if consent_level == ConsentLevel::Sync && world.sync_consent {
             return PrimaryAccountError::SyncConsentAlreadySet;
         }
-        world.primary = Some(info);
+        let previous = previous_primary_state(&world);
+        world.primary = Some(info.clone());
         world.sync_consent = consent_level == ConsentLevel::Sync;
-        world.events.push(Event::PrimaryChanged(FakePrimaryEvent {
-            account_id: account_id.clone(),
-            consent_level,
-        }));
+        let event = ChangeEvent::new(
+            previous,
+            PrimaryState::new(info, consent_level),
+            EventSource::AccessPoint(access_point),
+        );
+        world
+            .events
+            .push(Event::PrimaryChanged(FakePrimaryEvent { event }));
         PrimaryAccountError::NoError
     }
 
@@ -479,31 +503,41 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         panic!("the identity manager tests do not revoke sync consent");
     }
 
-    fn clear_primary_account(&mut self, _source_metric: ProfileSignout) -> bool {
+    fn clear_primary_account(&mut self, source_metric: ProfileSignout) -> bool {
         let mut world = self.world.borrow_mut();
         if world.primary.is_none() {
             return false;
         }
+        let previous = previous_primary_state(&world);
         world.primary = None;
         world.sync_consent = false;
-        world.events.push(Event::PrimaryChanged(FakePrimaryEvent {
-            account_id: CoreAccountId::default(),
-            consent_level: ConsentLevel::Sync,
-        }));
+        let event = ChangeEvent::new(
+            previous,
+            PrimaryState::new(CoreAccountInfo::default(), ConsentLevel::Signin),
+            EventSource::ProfileSignout(source_metric),
+        );
+        world
+            .events
+            .push(Event::PrimaryChanged(FakePrimaryEvent { event }));
         true
     }
 
-    fn remove_primary_account_but_keep_tokens(&mut self, _source_metric: ProfileSignout) -> bool {
+    fn remove_primary_account_but_keep_tokens(&mut self, source_metric: ProfileSignout) -> bool {
         let mut world = self.world.borrow_mut();
         if world.primary.is_none() {
             return false;
         }
+        let previous = previous_primary_state(&world);
         world.primary = None;
         world.sync_consent = false;
-        world.events.push(Event::PrimaryChanged(FakePrimaryEvent {
-            account_id: CoreAccountId::default(),
-            consent_level: ConsentLevel::Sync,
-        }));
+        let event = ChangeEvent::new(
+            previous,
+            PrimaryState::new(CoreAccountInfo::default(), ConsentLevel::Signin),
+            EventSource::ProfileSignout(source_metric),
+        );
+        world
+            .events
+            .push(Event::PrimaryChanged(FakePrimaryEvent { event }));
         true
     }
 }

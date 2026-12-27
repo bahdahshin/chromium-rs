@@ -1,0 +1,17 @@
+[package]
+name = "components-sync-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s8 = { path = "../components-sync-s8" }

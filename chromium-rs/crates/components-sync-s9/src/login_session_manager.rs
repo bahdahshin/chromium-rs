@@ -141,6 +141,11 @@ fn on_get_session_path_result(
     callback: GetSessionInfoCallback,
     result: Result<(ObjectPath,), Loggable>,
 ) {
+    // The C++ binds a WeakPtr to the manager, which is checked before the method
+    // runs. When the manager is gone, the callback is dropped without running.
+    let Some(shared) = shared.upgrade() else {
+        return;
+    };
     let (session_path,) = match result {
         Ok(reply) => reply,
         Err(error) => {
@@ -148,9 +153,7 @@ fn on_get_session_path_result(
             return;
         }
     };
-    if let Some(shared) = shared.upgrade() {
-        get_session_info_by_path(&shared, &session_path, callback);
-    }
+    get_session_info_by_path(&shared, &session_path, callback);
 }
 
 /// `OnGetSessionPropertiesResult`.
@@ -318,6 +321,10 @@ fn on_list_sessions_result(
     callback: ListSessionsCallback,
     result: Result<(Vec<SessionTuple>,), Loggable>,
 ) {
+    // As in `on_get_session_path_result`, nothing runs once the manager is gone.
+    let Some(shared) = shared.upgrade() else {
+        return;
+    };
     let (sessions,) = match result {
         Ok(reply) => reply,
         Err(error) => {
@@ -334,9 +341,6 @@ fn on_list_sessions_result(
         callback(Ok(Vec::new()));
         return;
     }
-    let Some(shared) = shared.upgrade() else {
-        return;
-    };
     // The C++ BarrierCallback: the reply is given when all the lookups finished.
     // The failures are logged there, and skipped.
     let barrier = Rc::new(std::cell::RefCell::new(BarrierState {

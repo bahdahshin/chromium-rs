@@ -21,6 +21,7 @@ pub mod body_reader;
 pub mod environment;
 
 mod body;
+mod file_errors;
 #[cfg(test)]
 mod matrix_tests;
 #[cfg(test)]
@@ -40,6 +41,7 @@ use chromium_mojom::bindings::{
     self, DataPipeConsumer, PendingReceiver, PendingRemote, Receiver, Remote,
 };
 use chromium_mojom::services::network::public::mojom::early_hints::EarlyHints;
+use chromium_mojom::services::network::public::mojom::http_request_headers::HttpRequestHeadersUpdateParams;
 use chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders;
 use chromium_mojom::services::network::public::mojom::mutable_network_traffic_annotation_tag::MutableNetworkTrafficAnnotationTag;
 use chromium_mojom::services::network::public::mojom::url_loader::{
@@ -54,6 +56,7 @@ use net_base_s2::net_error_list::{
     Error, ERR_FAILED, ERR_HTTP_RESPONSE_CODE_FAILURE, ERR_IO_PENDING, ERR_NAME_NOT_RESOLVED,
     ERR_NETWORK_CHANGED, ERR_TIMED_OUT, ERR_UNEXPECTED, OK,
 };
+use net_extras_s1::redirect_info::RedirectInfo;
 use services_network_s1::resource_request_body::ResourceRequestBody;
 use services_network_s3::record_ontransfersizeupdate_utils::{
     record_on_transfer_size_updated_uma, OnTransferSizeUpdatedFrom,
@@ -117,10 +120,16 @@ pub type UploadProgressCallback = Rc<dyn Fn(u64, u64)>;
 /// `SimpleURLLoader::DownloadProgressCallback`.
 pub type DownloadProgressCallback = Rc<dyn Fn(u64)>;
 
-/// `SimpleURLLoader::OnRedirectCallback`. It gets the URL before the redirect,
-/// the response head, and the headers to remove. The redirect info itself is
-/// not ported, see the crate documentation.
+/// `SimpleURLLoader::OnRedirectCallback` without the redirect info: the URL
+/// before the redirect, the response head, and the headers to remove. Set with
+/// [`SimpleURLLoader::set_on_redirect_callback`], which ignores the redirect
+/// info. Use [`RedirectCallback`] to get it.
 pub type OnRedirectCallback = Rc<dyn Fn(&GURL, &URLResponseHead, &mut Vec<String>)>;
+
+/// `SimpleURLLoader::OnRedirectCallback` of C++: the URL before the redirect,
+/// the `net::RedirectInfo` of the redirect, the response head, and the headers
+/// to remove from the redirected request.
+pub type RedirectCallback = Rc<dyn Fn(&GURL, &RedirectInfo, &URLResponseHead, &mut Vec<String>)>;
 
 /// The state of one attempt at a request. A new one is made for each retry.
 #[derive(Default)]
@@ -155,7 +164,7 @@ impl RequestState {
 pub(crate) struct Inner {
     queue: TaskQueue,
 
-    on_redirect_callback: Option<OnRedirectCallback>,
+    on_redirect_callback: Option<RedirectCallback>,
     on_response_started_callback: Option<OnResponseStartedCallback>,
     on_upload_progress_callback: Option<UploadProgressCallback>,
     on_download_progress_callback: Option<DownloadProgressCallback>,
@@ -474,8 +483,23 @@ impl SimpleURLLoader {
         self.handle.start(url_loader_factory, handler);
     }
 
-    /// `SetOnRedirectCallback`. Must be called before the request starts.
+    /// `SetOnRedirectCallback`. Must be called before the request starts. The
+    /// callback does not get the redirect info; use
+    /// [`Self::set_redirect_callback`] for that.
     pub fn set_on_redirect_callback(&self, callback: OnRedirectCallback) {
+        self.set_redirect_callback(Rc::new(
+            move |url_before_redirect: &GURL,
+                  _redirect_info: &RedirectInfo,
+                  response_head: &URLResponseHead,
+                  to_be_removed_headers: &mut Vec<String>| {
+                callback(url_before_redirect, response_head, to_be_removed_headers);
+            },
+        ));
+    }
+
+    /// `SetOnRedirectCallback` with the redirect info, as C++ passes it. Must be
+    /// called before the request starts.
+    pub fn set_redirect_callback(&self, callback: RedirectCallback) {
         let mut inner = self.handle.0.borrow_mut();
         debug_assert!(inner.body_handler.is_none());
         inner.on_redirect_callback = Some(callback);
@@ -1145,13 +1169,18 @@ impl Handle {
             return;
         }
 
-        // A 200 is assumed unless the headers say otherwise. No headers means
-        // this was not an HTTP response, as for a file URL.
+        // No headers means this was not an HTTP response, as for a file URL, and
+        // then 200 is assumed. With headers, a status line that cannot be read
+        // gives -1, as `HttpResponseHeaders::response_code()` does in C++.
         let environment = self.0.borrow().environment();
-        let response_code = environment
-            .as_ref()
-            .and_then(|e| e.response_code(&head))
-            .unwrap_or(200);
+        let response_code = if head.headers.is_some() {
+            environment
+                .as_ref()
+                .and_then(|e| e.response_code(&head))
+                .unwrap_or(-1)
+        } else {
+            200
+        };
 
         // A 5xx response is retried when that is enabled.
         let (remaining, mode) = {
@@ -1223,6 +1252,44 @@ impl Handle {
         }
     }
 
+    /// `OnReceiveRedirect`. The redirect follows by default: the URLLoader gets
+    /// `FollowRedirect`, with the headers that the callback removes.
+    fn on_receive_redirect(&self, redirect_info: URLRequestRedirectInfo, head: URLResponseHead) {
+        if self.0.borrow().request_state.response_info.is_some() {
+            // The headers were already received, so the URLLoader broke the
+            // API contract.
+            self.finish_with_result(ERR_UNEXPECTED);
+            return;
+        }
+        // The `net::RedirectInfo` travels as a native value. Without it the
+        // message is a bad message, as in C++.
+        let Some(info) = redirect_info.native.get::<RedirectInfo>().cloned() else {
+            self.finish_with_result(ERR_UNEXPECTED);
+            return;
+        };
+
+        let mut removed_headers = Vec::new();
+        let callback = self.0.borrow().on_redirect_callback.clone();
+        if let Some(callback) = callback {
+            let url_before_redirect = self.0.borrow().final_url.clone();
+            callback(&url_before_redirect, &info, &head, &mut removed_headers);
+            // The callback may have dropped the loader. Then nothing more runs.
+            if self.is_dropped() {
+                return;
+            }
+        }
+
+        let mut inner = self.0.borrow_mut();
+        inner.final_url = info.new_url.clone();
+        let params = HttpRequestHeadersUpdateParams {
+            removed_headers,
+            ..HttpRequestHeadersUpdateParams::default()
+        };
+        if let Some(url_loader) = inner.url_loader.as_ref() {
+            url_loader.call(move |loader| loader.follow_redirect(params, None));
+        }
+    }
+
     /// `OnComplete`: the URLLoader reported completion.
     fn on_complete(&self, status: URLLoaderCompletionStatus) {
         {
@@ -1260,12 +1327,9 @@ impl URLLoaderClient for ClientTarget {
         }
     }
 
-    fn on_receive_redirect(&self, _redirect_info: URLRequestRedirectInfo, _head: URLResponseHead) {
-        // Not ported: the mojom `URLRequestRedirectInfo` is an empty placeholder
-        // in the Rust bindings, so the new URL and the headers to remove cannot
-        // be read. See the crate documentation.
+    fn on_receive_redirect(&self, redirect_info: URLRequestRedirectInfo, head: URLResponseHead) {
         if let Some(inner) = self.loader.upgrade() {
-            Handle(inner).finish_with_result(ERR_UNEXPECTED);
+            Handle(inner).on_receive_redirect(redirect_info, head);
         }
     }
 

@@ -12,39 +12,53 @@ use crate::bindings;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ImportItem;
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct ImportedBookmarkEntry {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct ImporterAutofillFormDataEntry {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct SearchEngineInfo {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct ImporterURLRow {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct SourceProfile {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct FaviconUsageDataList {
+    pub native: bindings::NativeValue,
 }
 
-/// A native C++ type, whose contents are not in the mojom file.
+/// A native C++ type, whose contents are not in the mojom file. `native` holds the
+/// value that C++ gets from the type mapping.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct ImporterIE7PasswordInfo {
+    pub native: bindings::NativeValue,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]

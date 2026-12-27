@@ -11,18 +11,24 @@
 //! `WaitForAccessTokenRequestIfNecessaryAndRespondWithToken` and the others.
 //! The tests use the same inputs and expected values as the C++ tests.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::mem;
 use std::rc::{Rc, Weak};
 
+use chromium_base::feature::FeatureList;
 use chromium_base::time::{Clock, TestClock, TimeDelta, TimeTicks};
 use components_signin_s1::access_token_info::AccessTokenInfo;
 use components_signin_s1::consent_level::ConsentLevel;
 use components_signin_s1::oauth_consumer_id::OAuthConsumerId;
-use components_signin_s5::access_token_fetcher::Mode as AccessTokenMode;
+use components_signin_s2::signin_metrics;
+use components_signin_s5::access_token_fetcher::{
+    AccessTokenFetcher, Mode as AccessTokenMode, OAuthConsumer, PrimaryAccountManager,
+    ProfileOAuth2TokenService, ScopeSet, Source, TokenResponse,
+};
 use components_signin_s5::account_info::CoreAccountInfo;
 use google_apis_gaia_s1::core_account_id::CoreAccountId;
+use google_apis_gaia_s1::gaia_constants::CHROME_SYNC_OAUTH2_SCOPE;
 use google_apis_gaia_s1::google_service_auth_error::GoogleServiceAuthError;
 
 use super::*;
@@ -128,9 +134,160 @@ struct State {
     fetchers: Vec<Weak<Fetcher>>,
 }
 
+/// The real `AccessTokenFetcher` of components-signin-s5 holds `'static`
+/// references to its token service and primary account manager. The fixture
+/// leaks them, one set per test, since they are small and a test is short.
+type RealFetcher = AccessTokenFetcher<'static, RealTokenService, RealPrimaryAccountManager>;
+
+/// The cell that holds a real fetcher. The fixture takes the fetcher out of
+/// the cell to answer its request, so that the callbacks run without a borrow.
+type RealFetcherCell = Rc<RefCell<Option<RealFetcher>>>;
+
+/// A request of the real fetchers that waits for an answer.
+struct RealPending {
+    id: u64,
+    cell: RealFetcherCell,
+}
+
+/// The token service of the real fetchers, the fake of `ProfileOAuth2TokenService`.
+/// A request waits until the fixture answers it.
+struct RealTokenService {
+    state: Rc<RefCell<State>>,
+    pending: Rc<RefCell<Vec<RealPending>>>,
+    /// The cell of the fetcher that is being created: its request is the next one.
+    staging: Rc<RefCell<Option<RealFetcherCell>>>,
+    next_id: Rc<Cell<u64>>,
+}
+
+/// A request of [`RealTokenService`]. Dropping it removes it from the pending
+/// requests, which cancels it, as the C++ request is canceled when it is dropped.
+struct RealRequest {
+    id: u64,
+    pending: Rc<RefCell<Vec<RealPending>>>,
+}
+
+impl Drop for RealRequest {
+    fn drop(&mut self) {
+        // The removed request is dropped outside the borrow.
+        let removed = {
+            let mut pending = self.pending.borrow_mut();
+            pending
+                .iter()
+                .position(|request| request.id == self.id)
+                .map(|index| pending.remove(index))
+        };
+        drop(removed);
+    }
+}
+
+impl ProfileOAuth2TokenService for RealTokenService {
+    type Request = RealRequest;
+    type UrlLoaderFactory = ();
+
+    fn refresh_token_is_available(&self, account_id: &CoreAccountId) -> bool {
+        self.state.borrow().refresh_tokens.contains(account_id)
+    }
+
+    fn start_request(
+        &self,
+        _account_id: &CoreAccountId,
+        _scopes: &ScopeSet,
+        _consumer_name: &str,
+    ) -> Option<RealRequest> {
+        self.start()
+    }
+
+    fn start_request_with_context(
+        &self,
+        _account_id: &CoreAccountId,
+        _url_loader_factory: &Rc<()>,
+        _scopes: &ScopeSet,
+        _consumer_name: &str,
+    ) -> Option<RealRequest> {
+        self.start()
+    }
+}
+
+impl RealTokenService {
+    /// Queues the request of the fetcher that is being created.
+    fn start(&self) -> Option<RealRequest> {
+        let cell = self.staging.borrow_mut().take()?;
+        let id = self.next_id.get();
+        self.next_id.set(id + 1);
+        self.pending.borrow_mut().push(RealPending { id, cell });
+        Some(RealRequest {
+            id,
+            pending: Rc::clone(&self.pending),
+        })
+    }
+}
+
+/// `PrimaryAccountManager` of the real fetchers, over the state of the fixture.
+struct RealPrimaryAccountManager {
+    state: Rc<RefCell<State>>,
+}
+
+impl PrimaryAccountManager for RealPrimaryAccountManager {
+    fn has_primary_account(&self, consent_level: ConsentLevel) -> bool {
+        let state = self.state.borrow();
+        match consent_level {
+            ConsentLevel::Signin => state.primary_signin.is_some(),
+            ConsentLevel::Sync => state.primary_sync.is_some(),
+        }
+    }
+}
+
+/// The consumer of the real fetchers: the sync consumer and its scope.
+struct RealConsumer {
+    name: &'static str,
+    scopes: ScopeSet,
+}
+
+impl OAuthConsumer for RealConsumer {
+    fn get_name(&self) -> &str {
+        self.name
+    }
+
+    fn get_scopes(&self) -> &ScopeSet {
+        &self.scopes
+    }
+}
+
+/// The parts that the real fetchers use.
+struct RealWorld {
+    token: &'static RealTokenService,
+    primary_account_manager: &'static RealPrimaryAccountManager,
+    consumer: &'static RealConsumer,
+    features: FeatureList,
+}
+
+/// The handle of a real fetcher. Dropping it cancels the fetcher.
+struct RealHandle {
+    cell: RealFetcherCell,
+}
+
+impl AccessTokenFetcherHandle for RealHandle {
+    fn set_fetch_start_time(&mut self, fetch_start_time: TimeTicks) {
+        if let Some(fetcher) = self.cell.borrow_mut().as_mut() {
+            fetcher.set_fetch_start_time(fetch_start_time);
+        }
+    }
+}
+
+impl Drop for RealHandle {
+    fn drop(&mut self) {
+        // Taken out of the cell first, so that the fetcher is dropped without
+        // a borrow of the cell.
+        let fetcher = self.cell.borrow_mut().take();
+        drop(fetcher);
+    }
+}
+
 /// The fake identity manager with the helpers of `IdentityTestEnvironment`.
 pub struct Env {
-    state: RefCell<State>,
+    state: Rc<RefCell<State>>,
+    /// The real fetchers, when the fixture uses them.
+    real: Option<RealWorld>,
     /// The requests of the token service that are waiting for an answer.
     pending: Rc<RefCell<Vec<PendingRequest>>>,
     /// The fetch start times that the fetchers passed to their requests.
@@ -141,7 +298,40 @@ pub struct Env {
 impl Env {
     fn new() -> Rc<Self> {
         Rc::new(Self {
-            state: RefCell::new(State::default()),
+            state: Rc::new(RefCell::new(State::default())),
+            real: None,
+            pending: Rc::new(RefCell::new(Vec::new())),
+            start_times: Rc::new(RefCell::new(Vec::new())),
+            clock: TestClock::default(),
+        })
+    }
+
+    /// A fixture whose access token fetchers are the real `AccessTokenFetcher`
+    /// of components-signin-s5, driven by a fake token service.
+    fn new_real() -> Rc<Self> {
+        let state = Rc::new(RefCell::new(State::default()));
+        let token: &'static RealTokenService = Box::leak(Box::new(RealTokenService {
+            state: Rc::clone(&state),
+            pending: Rc::new(RefCell::new(Vec::new())),
+            staging: Rc::new(RefCell::new(None)),
+            next_id: Rc::new(Cell::new(0)),
+        }));
+        let primary_account_manager: &'static RealPrimaryAccountManager =
+            Box::leak(Box::new(RealPrimaryAccountManager {
+                state: Rc::clone(&state),
+            }));
+        let consumer: &'static RealConsumer = Box::leak(Box::new(RealConsumer {
+            name: "sync",
+            scopes: [CHROME_SYNC_OAUTH2_SCOPE.to_owned()].into_iter().collect(),
+        }));
+        Rc::new(Self {
+            state,
+            real: Some(RealWorld {
+                token,
+                primary_account_manager,
+                consumer,
+                features: FeatureList::default(),
+            }),
             pending: Rc::new(RefCell::new(Vec::new())),
             start_times: Rc::new(RefCell::new(Vec::new())),
             clock: TestClock::default(),
@@ -274,13 +464,47 @@ impl Env {
     /// `WaitForAccessTokenRequestIfNecessaryAndRespondWithToken`: answers the
     /// oldest request with the token.
     fn respond_with_token(&self, info: AccessTokenInfo) {
+        if self.real.is_some() {
+            self.respond_real(Ok(TokenResponse {
+                access_token: info.token,
+                expiration_time: info.expiration_time,
+                id_token: info.id_token,
+            }));
+            return;
+        }
         let request = self.take_oldest_request();
         (request.callback)(GoogleServiceAuthError::auth_error_none(), info);
+    }
+
+    /// Answers the oldest real request. The fetcher is taken out of its cell
+    /// first, so that its callbacks can start a new fetcher.
+    fn respond_real(&self, response: Result<TokenResponse, GoogleServiceAuthError>) {
+        let Some(real) = self.real.as_ref() else {
+            return;
+        };
+        let entry = {
+            let mut pending = real.token.pending.borrow_mut();
+            assert!(!pending.is_empty(), "no access token request is pending");
+            pending.remove(0)
+        };
+        let fetcher = entry.cell.borrow_mut().take();
+        drop(entry);
+        let Some(mut fetcher) = fetcher else {
+            return;
+        };
+        match response {
+            Ok(token_response) => fetcher.on_get_token_success(token_response),
+            Err(error) => fetcher.on_get_token_failure(error),
+        }
     }
 
     /// `WaitForAccessTokenRequestIfNecessaryAndRespondWithError`: answers the
     /// oldest request with the error.
     fn respond_with_error(&self, error: GoogleServiceAuthError) {
+        if self.real.is_some() {
+            self.respond_real(Err(error));
+            return;
+        }
         let request = self.take_oldest_request();
         (request.callback)(error, AccessTokenInfo::default());
     }
@@ -352,10 +576,31 @@ impl IdentityManagerForPrimaryFetcher for Env {
     fn create_access_token_fetcher_for_account(
         &self,
         account_id: &CoreAccountId,
-        _oauth_consumer_id: OAuthConsumerId,
+        oauth_consumer_id: OAuthConsumerId,
         callback: TokenCallback,
-        _mode: AccessTokenMode,
+        mode: AccessTokenMode,
     ) -> Box<dyn AccessTokenFetcherHandle> {
+        if let Some(real) = self.real.as_ref() {
+            // The real fetcher starts its request when it is created, and the
+            // request is queued with the cell that holds the fetcher.
+            let cell: RealFetcherCell = Rc::new(RefCell::new(None));
+            *real.token.staging.borrow_mut() = Some(Rc::clone(&cell));
+            let fetcher = AccessTokenFetcher::new(
+                account_id,
+                oauth_consumer_id,
+                real.consumer,
+                real.token,
+                real.primary_account_manager,
+                callback,
+                mode,
+                Source::Profile,
+                &real.features,
+                Rc::new(self.clock()),
+            );
+            *real.token.staging.borrow_mut() = None;
+            *cell.borrow_mut() = Some(fetcher);
+            return Box::new(RealHandle { cell });
+        }
         let id = {
             let mut state = self.state.borrow_mut();
             state.next_id += 1;
@@ -945,4 +1190,162 @@ fn should_wait_for_unconsented_account_login() {
             access_token_info(),
         )],
     );
+}
+
+/// Runs `body` for each consent on a new thread. The `Signin.AccessTokenFetch`
+/// histograms are per thread, so each run starts with none, as each `TEST_P`
+/// instance of the C++ tests has its own `base::HistogramTester`.
+fn for_each_consent_on_fresh_thread(body: fn(ConsentLevel)) {
+    for consent in CONSENTS {
+        std::thread::spawn(move || body(consent))
+            .join()
+            .expect("the test body passed");
+    }
+}
+
+/// The samples of a histogram, in milliseconds.
+fn samples(name: &str) -> Vec<i64> {
+    signin_metrics::histograms().samples(name)
+}
+
+/// `TEST_P(PrimaryAccountAccessTokenFetcherTest, WaitForCredentialsRecordsLatencyOnSuccess)`,
+/// with the real `AccessTokenFetcher` of components-signin-s5.
+#[test]
+fn latency_wait_for_credentials_on_success() {
+    for_each_consent_on_fresh_thread(|consent| {
+        let env = Env::new_real();
+        let clock = env.clock();
+        let results = new_results();
+
+        let fetcher = env.create_fetcher(Mode::WaitUntilAvailable, consent);
+        // Time before Start() should not be counted.
+        clock.advance(TimeDelta::from_millis(500));
+        fetcher.start(recording_callback(&results));
+
+        // Time waiting for sign-in and for the refresh token should both be counted.
+        clock.advance(TimeDelta::from_millis(200));
+        env.set_primary_account(ConsentLevel::Sync);
+        clock.advance(TimeDelta::from_millis(150));
+        env.set_refresh_token_for_primary_account();
+        clock.advance(TimeDelta::from_millis(100));
+        env.respond_with_token(access_token_info());
+
+        assert_results(
+            &results,
+            &[(
+                GoogleServiceAuthError::auth_error_none(),
+                access_token_info(),
+            )],
+        );
+        let total_wait_delay = 200 + 150;
+        assert_eq!(
+            vec![total_wait_delay],
+            samples("Signin.AccessTokenFetch.Latency.RefreshTokenWait.Success")
+        );
+        assert_eq!(
+            vec![100],
+            samples("Signin.AccessTokenFetch.Latency.Request.Success")
+        );
+        assert_eq!(
+            vec![total_wait_delay + 100],
+            samples("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+        );
+    });
+}
+
+/// `TEST_P(PrimaryAccountAccessTokenFetcherTest, RetryOnRequestCanceledDoesNotDoubleCountWaitTime)`,
+/// with the real `AccessTokenFetcher` of components-signin-s5.
+#[test]
+fn latency_retry_on_request_canceled_does_not_double_count_wait_time() {
+    for_each_consent_on_fresh_thread(|consent| {
+        let env = Env::new_real();
+        let clock = env.clock();
+        let results = new_results();
+
+        env.set_primary_account(ConsentLevel::Sync);
+        let _fetcher = env.create_fetcher_with_callback(
+            recording_callback(&results),
+            Mode::WaitUntilAvailable,
+            consent,
+        );
+        clock.advance(TimeDelta::from_millis(200));
+        env.set_refresh_token_for_primary_account();
+        clock.advance(TimeDelta::from_millis(50));
+        env.respond_with_error(GoogleServiceAuthError::create_request_canceled());
+        clock.advance(TimeDelta::from_millis(100));
+        env.respond_with_token(access_token_info());
+
+        assert_results(
+            &results,
+            &[(
+                GoogleServiceAuthError::auth_error_none(),
+                access_token_info(),
+            )],
+        );
+        assert_eq!(
+            vec![200],
+            samples("Signin.AccessTokenFetch.Latency.RefreshTokenWait.Failure")
+        );
+        assert_eq!(
+            vec![50],
+            samples("Signin.AccessTokenFetch.Latency.Request.Failure")
+        );
+        assert_eq!(
+            vec![250],
+            samples("Signin.AccessTokenFetch.Latency.EndToEnd.Failure")
+        );
+
+        assert_eq!(
+            vec![0],
+            samples("Signin.AccessTokenFetch.Latency.RefreshTokenWait.Success")
+        );
+        assert_eq!(
+            vec![100],
+            samples("Signin.AccessTokenFetch.Latency.Request.Success")
+        );
+        assert_eq!(
+            vec![100],
+            samples("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+        );
+    });
+}
+
+/// `TEST_P(PrimaryAccountAccessTokenFetcherTest, ImmediateModeRecordsZeroRefreshTokenWait)`,
+/// with the real `AccessTokenFetcher` of components-signin-s5.
+#[test]
+fn latency_immediate_mode_records_zero_refresh_token_wait() {
+    for_each_consent_on_fresh_thread(|consent| {
+        let env = Env::new_real();
+        let clock = env.clock();
+        let results = new_results();
+
+        env.sign_in();
+        let _fetcher = env.create_fetcher_with_callback(
+            recording_callback(&results),
+            Mode::Immediate,
+            consent,
+        );
+        clock.advance(TimeDelta::from_millis(100));
+        env.respond_with_token(access_token_info());
+
+        assert_results(
+            &results,
+            &[(
+                GoogleServiceAuthError::auth_error_none(),
+                access_token_info(),
+            )],
+        );
+        assert_eq!(
+            vec![0],
+            samples("Signin.AccessTokenFetch.Latency.RefreshTokenWait.Success")
+        );
+        assert_eq!(
+            vec![100],
+            samples("Signin.AccessTokenFetch.Latency.Request.Success")
+        );
+        assert_eq!(
+            vec![100],
+            samples("Signin.AccessTokenFetch.Latency.EndToEnd.Success")
+        );
+    });
 }

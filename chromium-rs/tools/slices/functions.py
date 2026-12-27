@@ -21,7 +21,8 @@ porter then writes one of these:
                        not ported
   missing why          not ported
 
-A file counts as ported when no function is missing or other-system. `check` also
+A file counts as ported when every row is filled in and no function is missing or
+other-system. `check` also
 says how many lines would count without the other-system rows. Its first row, with the
 function `(file)`, says what became of code outside functions, such as constants
 and types. `list` needs the tree-sitter and tree-sitter-cpp packages.
@@ -128,6 +129,7 @@ def check(crate):
         where = f"{file}: {name}"
         if not words:
             problems.append(f"{where}: not filled in")
+            missing[file] += 1
         elif words[0] == "missing":
             missing[file] += 1
             if len(words) < 2:

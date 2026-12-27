@@ -14,16 +14,17 @@
 //! C++ observers run after the state changed.
 
 use std::cell::RefCell;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 use std::rc::Rc;
 
 use chromium_base::feature::FeatureList;
-use chromium_base::time::TimeDelta;
+use chromium_base::time::{Time, TimeDelta};
 use components_signin_s1::accounts_in_cookie_jar_info::AccountsInCookieJarInfo;
 use components_signin_s1::binding_key_registration_token_result::BindingKeyRegistrationTokenResult;
 use components_signin_s1::consent_level::ConsentLevel;
 use components_signin_s1::diagnostics_provider::DiagnosticsProvider;
 use components_signin_s1::load_credentials_state::LoadCredentialsState;
+use components_signin_s1::set_accounts_in_cookie_result::SetAccountsInCookieResult;
 use components_signin_s1::token_binding_info::TokenBindingInfo;
 use components_signin_s1::tribool::Tribool;
 use components_signin_s2::accounts_mutator::AccountsMutator;
@@ -38,6 +39,7 @@ use components_signin_s5::access_token_fetcher::{
 use components_signin_s5::account_info::{AccountCapabilitiesApi, AccountInfo, CoreAccountInfo};
 use crypto_obsolete_s1::sign::SignatureKind;
 use google_apis_gaia_s1::core_account_id::CoreAccountId;
+use google_apis_gaia_s1::gaia_auth_util::ListedAccount;
 use google_apis_gaia_s1::gaia_constants::CHROME_SYNC_OAUTH2_SCOPE;
 use google_apis_gaia_s1::gaia_id::GaiaId;
 use google_apis_gaia_s1::google_service_auth_error::GoogleServiceAuthError;
@@ -47,6 +49,9 @@ use super::{
     GaiaCookieManagerForIdentityManager, IdentityManagerServices, PrimaryAccountChangeEvent,
     PrimaryAccountManagerForIdentityManager, SigninClientForIdentityManager,
     TokenServiceForIdentityManager,
+};
+use crate::primary_account_change_event::{
+    EventSource, PrimaryAccountChangeEvent as ChangeEvent, State as PrimaryState,
 };
 
 /// The capabilities of the fake accounts. None is known.
@@ -77,22 +82,38 @@ pub struct TokenRecord {
     pub error: GoogleServiceAuthError,
 }
 
-/// The primary account change of the fake `PrimaryAccountManager`.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// The primary account change of the fake `PrimaryAccountManager`: the port
+/// of the `PrimaryAccountChangeEvent` that the C++ manager sends.
+#[derive(Clone, Debug, PartialEq)]
 pub struct FakePrimaryEvent {
-    /// The primary account after the change. Empty after a clear.
-    pub account_id: CoreAccountId,
-    /// The consent level that the change is for.
-    pub consent_level: ConsentLevel,
+    event: ChangeEvent,
 }
 
 impl PrimaryAccountChangeEvent for FakePrimaryEvent {
     fn current_primary_account_id(&self) -> CoreAccountId {
-        self.account_id.clone()
+        self.event
+            .get_current_state()
+            .primary_account
+            .account_id
+            .clone()
     }
     fn current_consent_level(&self) -> ConsentLevel {
-        self.consent_level
+        self.event.get_current_state().consent_level
     }
+    fn to_event(&self) -> ChangeEvent {
+        self.event.clone()
+    }
+}
+
+/// The state of the fake primary account before a change: the primary account,
+/// with the consent level of the sync flag.
+fn previous_primary_state(world: &World) -> PrimaryState {
+    let consent_level = if world.sync_consent {
+        ConsentLevel::Sync
+    } else {
+        ConsentLevel::Signin
+    };
+    PrimaryState::new(world.primary.clone().unwrap_or_default(), consent_level)
 }
 
 /// A notification that the fake services owe to the identity manager.
@@ -111,6 +132,56 @@ pub enum Event {
     AccountRemoved(AccountInfo<TestCapabilities>),
     /// `OAuth2AccessTokenManager::Diagnostics::OnAccessTokenRemoved`.
     AccessTokenRemoved(CoreAccountId, ScopeSet),
+    /// `OAuth2AccessTokenManager::Diagnostics::OnAccessTokenRequested`, with the
+    /// account, the consumer name and the scopes of the request.
+    AccessTokenRequested(CoreAccountId, String, ScopeSet),
+    /// `OAuth2AccessTokenManager::Diagnostics::OnAccessTokenRequestCompleted`,
+    /// with the account, the consumer name, the scopes, the error and the
+    /// expiration time of the token.
+    AccessTokenRequestCompleted(
+        CoreAccountId,
+        String,
+        ScopeSet,
+        GoogleServiceAuthError,
+        Time,
+    ),
+    /// `IdentityManager::OnAccountUpdated`: the account tracker has an updated
+    /// account.
+    AccountUpdated(AccountInfo<TestCapabilities>),
+    /// `ProfileOAuth2TokenService::Observer::OnEndBatchChanges`: the end of the
+    /// batch of refresh token changes.
+    EndBatchChanges,
+    /// `GaiaCookieManagerService::Observer::OnGaiaAccountsInCookieUpdated`, with
+    /// the accounts that the list request returned and its error. The cache of
+    /// the cookie manager takes the accounts when the event is delivered.
+    CookieListUpdated(AccountsInCookieJarInfo, GoogleServiceAuthError),
+    /// `GaiaCookieManagerService::Observer::OnCookieChange` for the cookie that
+    /// the user deleted, which is `OnGaiaCookieDeletedByUserAction`.
+    CookieDeletedByUser,
+}
+
+/// The response of the fake Gaia service to a list-accounts request.
+#[derive(Clone, Debug)]
+pub enum ListAccountsResponse {
+    /// The service lists these accounts.
+    Accounts(Vec<ListedAccountParams>),
+    /// The response cannot be parsed, even after the retry.
+    Unexpected,
+}
+
+/// The parameters of one listed account, as the Gaia test helpers take them.
+#[derive(Clone, Debug)]
+pub struct ListedAccountParams {
+    /// The email of the account.
+    pub email: String,
+    /// The Gaia id of the account.
+    pub gaia_id: GaiaId,
+    /// Whether the session of the account is valid.
+    pub valid: bool,
+    /// Whether the account is signed out.
+    pub signed_out: bool,
+    /// Whether the account is verified.
+    pub verified: bool,
 }
 
 /// The state of the fake services.
@@ -130,6 +201,32 @@ pub struct World {
     pub features: FeatureList,
     /// Notifications that were not delivered yet.
     pub events: Vec<Event>,
+    /// The response of the Gaia service to a list-accounts request.
+    pub list_accounts_response: Option<ListAccountsResponse>,
+    /// The accounts of the cookie cache of `GaiaCookieManagerService`. Empty
+    /// and not fresh until the first list-accounts response is delivered.
+    pub cookie_cache: Option<AccountsInCookieJarInfo>,
+    /// Whether `GaiaCookieManagerService::InitCookieListener` was called.
+    pub cookie_listener_initialized: bool,
+    /// The access token requests that are waiting for a response, in the order
+    /// of the requests.
+    pub pending_token_requests: Vec<PendingTokenRequest>,
+    /// Whether the token service answers each access token request at once, with
+    /// a token, as the C++ `set_auto_post_fetch_response_on_message_loop`.
+    pub auto_post_fetch_response: bool,
+}
+
+/// An access token request that waits for its response.
+#[derive(Clone, Debug)]
+pub struct PendingTokenRequest {
+    /// The account of the request.
+    pub account_id: CoreAccountId,
+    /// The scopes of the request.
+    pub scopes: ScopeSet,
+    /// The name of the consumer.
+    pub consumer_name: String,
+    /// The URL loader factory of the request, if the consumer gave one.
+    pub url_loader_factory: Option<Rc<()>>,
 }
 
 impl World {
@@ -206,6 +303,53 @@ pub struct FakeTokenService {
 /// so a request is never completed. Dropping it cancels nothing.
 pub struct FakeRequest;
 
+impl FakeTokenService {
+    /// `OAuth2AccessTokenManager::StartRequest`. The diagnostics are told first.
+    /// With a refresh token, the request waits for its response, or is answered
+    /// at once when `auto_post_fetch_response` is set. Without one, the request
+    /// fails with `CreateAccountNotFound`.
+    fn start(
+        &self,
+        account_id: &CoreAccountId,
+        scopes: &ScopeSet,
+        consumer_name: &str,
+        url_loader_factory: Option<Rc<()>>,
+    ) -> Option<FakeRequest> {
+        let mut world = self.world.borrow_mut();
+        world.events.push(Event::AccessTokenRequested(
+            account_id.clone(),
+            consumer_name.to_owned(),
+            scopes.clone(),
+        ));
+        if !world.tokens.contains_key(account_id) {
+            world.events.push(Event::AccessTokenRequestCompleted(
+                account_id.clone(),
+                consumer_name.to_owned(),
+                scopes.clone(),
+                GoogleServiceAuthError::create_account_not_found(),
+                Time::default(),
+            ));
+            return Some(FakeRequest);
+        }
+        world.pending_token_requests.push(PendingTokenRequest {
+            account_id: account_id.clone(),
+            scopes: scopes.clone(),
+            consumer_name: consumer_name.to_owned(),
+            url_loader_factory,
+        });
+        if world.auto_post_fetch_response {
+            world.events.push(Event::AccessTokenRequestCompleted(
+                account_id.clone(),
+                consumer_name.to_owned(),
+                scopes.clone(),
+                GoogleServiceAuthError::auth_error_none(),
+                Time::default(),
+            ));
+        }
+        Some(FakeRequest)
+    }
+}
+
 impl ProfileOAuth2TokenService for FakeTokenService {
     type Request = FakeRequest;
     type UrlLoaderFactory = ();
@@ -216,21 +360,26 @@ impl ProfileOAuth2TokenService for FakeTokenService {
 
     fn start_request(
         &self,
-        _account_id: &CoreAccountId,
-        _scopes: &ScopeSet,
-        _consumer_name: &str,
+        account_id: &CoreAccountId,
+        scopes: &ScopeSet,
+        consumer_name: &str,
     ) -> Option<FakeRequest> {
-        Some(FakeRequest)
+        self.start(account_id, scopes, consumer_name, None)
     }
 
     fn start_request_with_context(
         &self,
-        _account_id: &CoreAccountId,
-        _url_loader_factory: &Rc<()>,
-        _scopes: &ScopeSet,
-        _consumer_name: &str,
+        account_id: &CoreAccountId,
+        url_loader_factory: &Rc<()>,
+        scopes: &ScopeSet,
+        consumer_name: &str,
     ) -> Option<FakeRequest> {
-        Some(FakeRequest)
+        self.start(
+            account_id,
+            scopes,
+            consumer_name,
+            Some(Rc::clone(url_loader_factory)),
+        )
     }
 }
 
@@ -361,19 +510,144 @@ impl AccountFetcherForIdentityManager for FakeAccountFetcher {
     fn prepare_for_fetching_account_capabilities(&self) {}
 }
 
-/// `GaiaCookieManagerService`. The cookie jar is not fetched, so it is empty
-/// and not fresh.
-pub struct FakeCookieManager;
+/// `GaiaCookieManagerService`. The list-accounts requests are answered by the
+/// event queue, from [`ListAccountsResponse`].
+pub struct FakeCookieManager {
+    world: SharedWorld,
+    /// The `SetAccountsInCookie` requests that were not finished yet, in the
+    /// order of the requests.
+    set_accounts_requests: RefCell<VecDeque<PendingSetAccounts>>,
+}
+
+/// A `SetAccountsInCookie` request that is waiting for its response.
+pub struct PendingSetAccounts {
+    /// The accounts that the request sets in the cookie jar, with their Gaia ids.
+    pub accounts: Vec<(CoreAccountId, GaiaId)>,
+    /// The completion callback of the request.
+    completion: Box<dyn FnOnce(SetAccountsInCookieResult)>,
+}
+
+impl FakeCookieManager {
+    fn new(world: SharedWorld) -> Self {
+        Self {
+            world,
+            set_accounts_requests: RefCell::new(VecDeque::new()),
+        }
+    }
+
+    /// `GaiaCookieManagerService::ListAccounts` and `TriggerListAccounts`: the
+    /// request is answered by the event queue, and the cache takes the accounts
+    /// when the event is delivered.
+    pub fn trigger_list_accounts(&self) {
+        let mut world = self.world.borrow_mut();
+        let response = world
+            .list_accounts_response
+            .clone()
+            .unwrap_or(ListAccountsResponse::Accounts(Vec::new()));
+        let (info, error) = match response {
+            ListAccountsResponse::Accounts(params) => {
+                let accounts: Vec<ListedAccount> = params
+                    .iter()
+                    .map(|param| {
+                        let id = CoreAccountId::from_gaia_id(&param.gaia_id);
+                        ListedAccount {
+                            id,
+                            email: param.email.clone(),
+                            gaia_id: param.gaia_id.clone(),
+                            raw_email: param.email.clone(),
+                            valid: param.valid,
+                            signed_out: param.signed_out,
+                            verified: param.verified,
+                            ..ListedAccount::default()
+                        }
+                    })
+                    .collect();
+                (
+                    AccountsInCookieJarInfo::new(true, &accounts),
+                    GoogleServiceAuthError::auth_error_none(),
+                )
+            }
+            ListAccountsResponse::Unexpected => (
+                AccountsInCookieJarInfo::new(false, &[]),
+                GoogleServiceAuthError::from_unexpected_service_response("-"),
+            ),
+        };
+        world.events.push(Event::CookieListUpdated(info, error));
+    }
+
+    /// `GaiaCookieManagerService::SetAccountsInCookie`. The request is queued,
+    /// and `completion` runs when [`Self::simulate_oauth_multilogin_finished`]
+    /// finishes the first queued request. The mode and the source of the C++
+    /// request are not modelled, since the fake does not send the request.
+    pub fn set_accounts_in_cookie(
+        &self,
+        accounts: Vec<(CoreAccountId, GaiaId)>,
+        completion: Box<dyn FnOnce(SetAccountsInCookieResult)>,
+    ) {
+        self.set_accounts_requests
+            .borrow_mut()
+            .push_back(PendingSetAccounts {
+                accounts,
+                completion,
+            });
+    }
+
+    /// The accounts of each `SetAccountsInCookie` request that is waiting.
+    pub fn pending_set_accounts_requests(&self) -> Vec<Vec<(CoreAccountId, GaiaId)>> {
+        self.set_accounts_requests
+            .borrow()
+            .iter()
+            .map(|request| request.accounts.clone())
+            .collect()
+    }
+
+    /// `SimulateOAuthMultiloginFinished`: finishes the first queued
+    /// `SetAccountsInCookie` request with `result`.
+    pub fn simulate_oauth_multilogin_finished(&self, result: SetAccountsInCookieResult) {
+        // The queue is not borrowed while the completion runs, since it may
+        // queue another request.
+        let request = self.set_accounts_requests.borrow_mut().pop_front();
+        if let Some(request) = request {
+            (request.completion)(result);
+        }
+    }
+
+    /// `SimulateCookieDeletedByUser`: the cookie change is handed to the cookie
+    /// manager, which tells the identity manager.
+    pub fn simulate_cookie_deleted_by_user(&self) {
+        self.world
+            .borrow_mut()
+            .events
+            .push(Event::CookieDeletedByUser);
+    }
+
+    /// A cookie change that arrives through the cookie listener. The listener
+    /// must be initialized, as in the C++ `OnNetworkInitialized`: without it,
+    /// no change reaches the identity manager.
+    pub fn dispatch_cookie_change_through_listener(&self) {
+        let mut world = self.world.borrow_mut();
+        if world.cookie_listener_initialized {
+            world.events.push(Event::CookieDeletedByUser);
+        }
+    }
+}
 
 impl GaiaCookieManagerForIdentityManager for FakeCookieManager {
-    fn init_cookie_listener(&self) {}
+    fn init_cookie_listener(&self) {
+        self.world.borrow_mut().cookie_listener_initialized = true;
+    }
 
     fn list_accounts(&self) -> AccountsInCookieJarInfo {
-        AccountsInCookieJarInfo::new(false, &[])
+        self.trigger_list_accounts();
+        self.get_cached_list_accounts()
     }
 
     fn get_cached_list_accounts(&self) -> AccountsInCookieJarInfo {
-        AccountsInCookieJarInfo::new(false, &[])
+        self.world
+            .borrow()
+            .cookie_cache
+            .clone()
+            .unwrap_or_else(|| AccountsInCookieJarInfo::new(false, &[]))
     }
 }
 
@@ -459,7 +733,7 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         &mut self,
         account_id: &CoreAccountId,
         consent_level: ConsentLevel,
-        _access_point: AccessPoint,
+        access_point: AccessPoint,
         _prefs_committed_callback: Option<Box<dyn FnOnce()>>,
     ) -> PrimaryAccountError {
         let mut world = self.world.borrow_mut();
@@ -473,12 +747,17 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         if consent_level == ConsentLevel::Sync && world.sync_consent {
             return PrimaryAccountError::SyncConsentAlreadySet;
         }
-        world.primary = Some(info);
+        let previous = previous_primary_state(&world);
+        world.primary = Some(info.clone());
         world.sync_consent = consent_level == ConsentLevel::Sync;
-        world.events.push(Event::PrimaryChanged(FakePrimaryEvent {
-            account_id: account_id.clone(),
-            consent_level,
-        }));
+        let event = ChangeEvent::new(
+            previous,
+            PrimaryState::new(info, consent_level),
+            EventSource::AccessPoint(access_point),
+        );
+        world
+            .events
+            .push(Event::PrimaryChanged(FakePrimaryEvent { event }));
         PrimaryAccountError::NoError
     }
 
@@ -486,17 +765,22 @@ impl PrimaryAccountMutator for FakePrimaryMutator {
         panic!("the identity manager tests do not revoke sync consent");
     }
 
-    fn clear_primary_account(&mut self, _source_metric: ProfileSignout) -> bool {
+    fn clear_primary_account(&mut self, source_metric: ProfileSignout) -> bool {
         let mut world = self.world.borrow_mut();
         if world.primary.is_none() {
             return false;
         }
+        let previous = previous_primary_state(&world);
         world.primary = None;
         world.sync_consent = false;
-        world.events.push(Event::PrimaryChanged(FakePrimaryEvent {
-            account_id: CoreAccountId::default(),
-            consent_level: ConsentLevel::Sync,
-        }));
+        let event = ChangeEvent::new(
+            previous,
+            PrimaryState::new(CoreAccountInfo::default(), ConsentLevel::Signin),
+            EventSource::ProfileSignout(source_metric),
+        );
+        world
+            .events
+            .push(Event::PrimaryChanged(FakePrimaryEvent { event }));
         true
     }
 
@@ -562,7 +846,16 @@ impl AccountsMutator for FakeAccountsMutator {
 }
 
 /// `AccountsCookieMutator`, which the identity manager only hands out.
-pub struct FakeAccountsCookieMutator;
+pub struct FakeAccountsCookieMutator {
+    world: SharedWorld,
+}
+
+impl FakeAccountsCookieMutator {
+    /// `AccountsCookieMutator::TriggerCookieJarUpdate`: a list-accounts request.
+    pub fn trigger_cookie_jar_update(&self) {
+        FakeCookieManager::new(Rc::clone(&self.world)).trigger_list_accounts();
+    }
+}
 
 /// `DeviceAccountsSynchronizer`, which the identity manager only hands out.
 pub struct FakeDeviceAccountsSynchronizer;
@@ -593,7 +886,7 @@ impl FakeServices {
                 world: Rc::clone(&world),
             },
             fetcher: FakeAccountFetcher,
-            cookies: FakeCookieManager,
+            cookies: FakeCookieManager::new(Rc::clone(&world)),
             pam: FakePrimaryAccountManager {
                 world: Rc::clone(&world),
             },
@@ -602,8 +895,12 @@ impl FakeServices {
             primary_mutator: FakePrimaryMutator {
                 world: Rc::clone(&world),
             },
-            accounts_mutator: FakeAccountsMutator { world },
-            accounts_cookie_mutator: FakeAccountsCookieMutator,
+            accounts_mutator: FakeAccountsMutator {
+                world: Rc::clone(&world),
+            },
+            accounts_cookie_mutator: FakeAccountsCookieMutator {
+                world: Rc::clone(&world),
+            },
             device_synchronizer: FakeDeviceAccountsSynchronizer,
         }
     }

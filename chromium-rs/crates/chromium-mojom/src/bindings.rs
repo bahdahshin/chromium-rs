@@ -15,7 +15,9 @@
 //! Difference from the C++: a reply callback runs as soon as the implementation
 //! calls it. In C++ the reply is a message too, and arrives later.
 
+use std::any::Any;
 use std::cell::{Cell, RefCell};
+use std::cmp::Ordering;
 use std::collections::{BTreeMap, VecDeque};
 use std::fmt;
 use std::rc::Rc;
@@ -340,6 +342,64 @@ pub enum DataPipeError {
     Closed,
 }
 
+/// The value of a `[Native]` struct, for example a `net::RedirectInfo` in a
+/// `URLRequestRedirectInfo`.
+///
+/// This crate cannot name the C++ types, because their crates depend on this
+/// one. The sender stores the value with [`NativeValue::new`], and the receiver
+/// reads it with [`NativeValue::get`]. Copies share the value, and two are equal
+/// if they share it. A default one is empty.
+#[derive(Clone, Default)]
+pub struct NativeValue(Option<Rc<dyn Any>>);
+
+impl NativeValue {
+    /// Stores `value`.
+    pub fn new<T: 'static>(value: T) -> Self {
+        Self(Some(Rc::new(value)))
+    }
+
+    /// The value, or `None` if it is empty or has another type.
+    pub fn get<T: 'static>(&self) -> Option<&T> {
+        self.0.as_deref()?.downcast_ref()
+    }
+
+    fn address(&self) -> usize {
+        self.0
+            .as_ref()
+            .map_or(0, |value| Rc::as_ptr(value).cast::<()>().addr())
+    }
+}
+
+impl fmt::Debug for NativeValue {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(if self.0.is_some() {
+            "NativeValue(..)"
+        } else {
+            "NativeValue(None)"
+        })
+    }
+}
+
+impl PartialEq for NativeValue {
+    fn eq(&self, other: &Self) -> bool {
+        self.address() == other.address()
+    }
+}
+
+impl Eq for NativeValue {}
+
+impl PartialOrd for NativeValue {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for NativeValue {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.address().cmp(&other.address())
+    }
+}
+
 /// `mojo::ScopedDataPipeProducerHandle`.
 pub struct DataPipeProducer(Rc<DataPipe>);
 /// `mojo::ScopedDataPipeConsumerHandle`.
@@ -522,5 +582,18 @@ mod tests {
         let (producer, consumer) = data_pipe(4);
         drop(consumer);
         assert_eq!(Err(DataPipeError::Closed), producer.write(b"a"));
+    }
+
+    #[test]
+    fn native_value_keeps_its_type() {
+        let value = NativeValue::new("a".to_owned());
+        assert_eq!(Some("a"), value.get::<String>().map(String::as_str));
+        assert_eq!(None, value.get::<u8>());
+        assert_eq!(value, value.clone());
+        assert_ne!(value, NativeValue::new("a".to_owned()));
+        assert_eq!(NativeValue::default(), NativeValue::default());
+        assert_eq!(None, NativeValue::default().get::<String>());
+        // Empty values have no address of their own, and are still different.
+        assert_ne!(NativeValue::new(()), NativeValue::default());
     }
 }

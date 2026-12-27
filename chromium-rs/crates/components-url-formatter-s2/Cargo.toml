@@ -1,0 +1,24 @@
+[package]
+name = "components-url-formatter-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/url_formatter"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-s3 = { path = "../components-sync-s3" }
+net-base-s1 = { path = "../net-base-s1" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+third-party-api = { path = "../third-party-api" }

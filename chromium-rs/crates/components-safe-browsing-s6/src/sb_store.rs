@@ -449,8 +449,9 @@ pub struct SbUpdateResponse {
 /// `SBUpdateResponseMap`: the responses by list.
 pub type SbUpdateResponseMap = std::collections::HashMap<ListIdentifier, Box<SbUpdateResponse>>;
 
-/// `UpdatedStoreReadyCallback`: receives the updated store.
-pub type UpdatedStoreReadyCallback = Box<dyn FnOnce(SbStorePtr)>;
+/// `UpdatedStoreReadyCallback`: receives the updated store, or `None` if the
+/// update failed.
+pub type UpdatedStoreReadyCallback = Box<dyn FnOnce(Option<SbStorePtr>)>;
 
 /// `SBStoreDeleter`: deletes a store on its task runner.
 pub struct SbStoreDeleter {

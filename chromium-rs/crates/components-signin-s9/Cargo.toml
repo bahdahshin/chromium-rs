@@ -1,0 +1,48 @@
+[package]
+name = "components-signin-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/signin/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+autofill-core-browser-1 = { path = "../autofill-core-browser-1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+components-variations-s2 = { path = "../components-variations-s2" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-history-s2 = { path = "../components-history-s2" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-password-manager-s5 = { path = "../components-password-manager-s5" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-signin-s3 = { path = "../components-signin-s3" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-signin-s7 = { path = "../components-signin-s7" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }

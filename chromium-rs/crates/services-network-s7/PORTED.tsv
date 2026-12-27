@@ -87,11 +87,11 @@ services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::Fil
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::DeleteFile	FileWriter::delete_file
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::Destroy	missing FileWriter::Destroy posts the delete to the file sequence; here the writer is dropped on the loader queue
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::~FileWriter	builtin Drop of FileWriter
-services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::StartWritingOnFileSequence	missing the file error is not mapped with net::FileErrorToNetError or net::MapSystemError; every failure to create the file is ERR_FILE_NOT_FOUND
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::StartWritingOnFileSequence	FileWriter::start_writing
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::OnDataRead	FileWriter::write
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::OnDone	FileWriter::close_file
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::FileWriter::DeleteFileOnFileSequence	FileWriter::delete_file
-services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::InvokeCallbackAsynchronously	missing the callback is called directly after the file is deleted, not from a posted task
+services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::InvokeCallbackAsynchronously	FileWriter::notify_consumer_of_completion
 services/network/public/cpp/simple_url_loader.cc	1419	SaveToFileBodyHandler::OnDone	BodyHandler::report_file_done
 services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::DownloadAsStreamBodyHandler	BodyHandler::download_as_stream
 services/network/public/cpp/simple_url_loader.cc	1419	DownloadAsStreamBodyHandler::OnStartLoadingResponseBody	BodyHandler::on_start_loading_response_body
@@ -143,13 +143,13 @@ services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::Dispa
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::FinishWithResult	Handle::finish_with_result
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::Start	Handle::start
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReadyToStart	missing starts a request once the factory clone is ready; a Rust factory is an Rc and needs no clone
-services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::StartRequest	Handle::start_request
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::StartRequest	Handle::start_request (needs SimpleUrlLoaderEnvironment: the request conversion; without it ERR_FAILED)
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::AdoptRequest	Handle::adopt_request
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::SetPipesAndStartTimeoutTimer	Handle::set_pipes_and_start_timeout_timer
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::Retry	Handle::retry
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveEarlyHints	ClientTarget::on_receive_early_hints
-services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveResponse	Handle::on_receive_response
-services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveRedirect	missing the mojom URLRequestRedirectInfo is an empty placeholder in the Rust bindings, so the new URL and the headers to remove cannot be read and FollowRedirect cannot be sent
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveResponse	Handle::on_receive_response (needs SimpleUrlLoaderEnvironment for the response code; without headers it is 200)
+services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnReceiveRedirect	Handle::on_receive_redirect
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnTransferSizeUpdated	ClientTarget::on_transfer_size_updated
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnUploadProgress	ClientTarget::on_upload_progress
 services/network/public/cpp/simple_url_loader.cc	1419	SimpleURLLoaderImpl::OnComplete	Handle::on_complete
