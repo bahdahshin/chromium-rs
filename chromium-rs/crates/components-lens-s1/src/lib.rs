@@ -69,7 +69,7 @@
 //!   string: `NET_LOG(EVENT) << x` is `network_log!(Event, "{}", x)`.
 //! - `Initialize()` returns `false` when the log is already initialized, where
 //!   C++ `CHECK`s. `GetCountByLevelForTesting()` returns 0 when it is not
-//!   initialized, where C++ dereferences null.
+//!   initialized.
 //! - `SystemErrorCodeToString()` takes the text from the standard library
 //!   (`strerror` on Linux) and drops the ` (os error N)` suffix that it adds.
 //! - `ScopedDeviceLogIfSlow` reads the clock once, so the message and the

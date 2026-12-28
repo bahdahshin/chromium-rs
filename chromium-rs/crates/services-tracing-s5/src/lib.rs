@@ -15,8 +15,8 @@
 //!
 //! ## State
 //!
-//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
-//! not count as ported.
+//! This crate has not been accepted, because the consumer host is not ported,
+//! with its 16 C++ tests.
 //!
 //! ## Not ported
 //!
@@ -25,26 +25,36 @@
 //!   service classes, which are not ported yet. Every row in `PORTED.tsv` is
 //!   `missing`.
 //! - `services/tracing/public/cpp/background_tracing/tracing_scenario.{h,cc}`:
-//!   the background tracing scenarios and their trigger and session handling.
-//!   This is not ported yet, and every row in `PORTED.tsv` is `missing`.
+//!   the background tracing scenarios, with their nested scenarios, rules and
+//!   session handling. It is [`tracing_scenario`]. Perfetto's `TracingSession`
+//!   is the trait [`tracing_scenario::TracingSession`], the scenario protos are
+//!   the plain structs [`tracing_scenario::ScenarioConfig`] and
+//!   [`tracing_scenario::NestedScenarioConfig`], and the process services are the
+//!   trait [`tracing_scenario::ScenarioHost`]. Trace events and the
+//!   `TRACE_EVENT_BEGIN` and `TRACE_EVENT_END` calls are not ported.
 //!
 //! This crate is not complete. A file with a `missing` row in `PORTED.tsv` does
 //! not count as ported.
 //!
 //! ## Tests not ported
 //!
-//! Neither of these files has been ported yet, so none of their tests is
-//! ported. Their tests are the `TEST`, `TEST_F` and `TEST_P` cases at the start of
-//! a line of:
+//! The `consumer_host` tests are not ported, since `consumer_host` is not
+//! ported. They are the 16 cases of
+//! `services/tracing/perfetto/consumer_host_unittest.cc`.
 //!
-//! - `services/tracing/perfetto/consumer_host_unittest.cc`: 16 cases.
-//! - `services/tracing/public/cpp/background_tracing/tracing_scenario_unittest.cc`:
-//!   30 cases.
+//! Of the 30 `TEST_F` cases of
+//! `services/tracing/public/cpp/background_tracing/tracing_scenario_unittest.cc`,
+//! 27 are ported in `tracing_scenario_tests.rs`. Three are not:
+//! `TracingScenarioSystemBackendTest` `StartStop`,
+//! `SystemConsumerNotAllowedByCallback` and `ScenarioConfigWithoutSystemBackend`.
+//! They need the Perfetto system service over sockets, with `MockSystemService`,
+//! `MockProducer` and the consumer connection factory of
+//! `PerfettoTracedProcess`, which no crate here provides. The system backend
+//! choice is ported, and `FeatureNotEnabled_1` and `FeatureNotEnabled_2` test it.
 //!
-//! The reason is the same for all 46: the classes they test are in the
-//! `## Not ported` list above. The tests of `configuration.cc` and
-//! `chrome_config_mojom_traits.cc` are written by hand from the C++ code, since
-//! these files have no unit test file of their own.
+//! The tests of `configuration.cc` and `chrome_config_mojom_traits.cc` are
+//! written by hand from the C++ code, since these files have no unit test file
+//! of their own.
 //!
 //! ## Differences from the C++
 //!
@@ -64,3 +74,7 @@
 pub mod barcode_detection_provider_impl;
 pub mod chrome_config_mojom_traits;
 pub mod configuration;
+pub mod tracing_scenario;
+
+#[cfg(test)]
+mod tracing_scenario_tests;

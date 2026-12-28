@@ -8,6 +8,8 @@
 //! - `components/metrics/serialization/metric_sample.{h,cc}`: [`metric_sample`].
 //! - `components/metrics/structured/mojom/event_mojom_traits.{h,cc}`:
 //!   [`event_mojom_traits`].
+//! - `components/leveldb_proto/internal/proto_database_selector.{h,cc}`:
+//!   [`proto_database_selector`].
 //!
 //! ## State
 //!
@@ -16,17 +18,23 @@
 //!
 //! ## Not ported
 //!
-//! - `components/leveldb_proto/internal/proto_database_selector.{h,cc}`: the
-//!   `ProtoDatabaseSelector` class is not ported, so these 31 functions are
-//!   `missing` in `PORTED.tsv`. Its state machine chooses between a unique and a
-//!   shared database, and migrates the data between them. The C++ shared client
-//!   derives from `UniqueProtoDatabase`, but `components-leveldb-proto-s2` has
-//!   it as a separate type. `components-leveldb-proto-s1`'s
-//!   `MigrationDelegate::do_migration` takes a `UniqueProtoDatabase` on both
-//!   sides, so the migration of a shared client would have to be written again
-//!   in this crate. That is not done in this crate yet. The
-//!   `ProtoDatabaseInitState` enum and `record_init_state` are already ported in
-//!   `components-leveldb-proto-s2`. The file has no unit test in this slice.
+//! - The production wiring of [`proto_database_selector::ProtoDatabaseSelector`].
+//!   The selector takes the shared database through the traits
+//!   [`proto_database_selector::SharedDatabaseProvider`],
+//!   [`proto_database_selector::SharedDatabase`] and
+//!   [`proto_database_selector::SharedClient`], since no crate joins them. The
+//!   missing accessor is `get_client_async` on the `SharedProtoDatabase` trait of
+//!   `components-segmentation-platform-s6`, which the provider gives: that trait
+//!   has only `shutdown` and `set_delete_obsolete_delay_for_testing`. The
+//!   `SharedProtoDatabase` of `components-leveldb-proto-s2` returns its stripped
+//!   client, not the full client of
+//!   `components-optimization-guide-s14`, whose `update_client_init_metadata`
+//!   takes `&mut self` and so cannot implement [`proto_database_selector::SharedClient`]
+//!   as it is.
+//! - The C++ `MigrationDelegate` is not used by the selector. Its copy is
+//!   `proto_database_selector::do_migration` (private), because
+//!   `components-leveldb-proto-s1`'s `MigrationDelegate` takes a
+//!   `UniqueProtoDatabase` on both sides and a shared client is not one.
 //!
 //! ## Tests not ported
 //!
@@ -48,6 +56,11 @@
 //! module were written from `event_mojom_traits.cc` and
 //! `base/strings/string_number_conversions.cc`.
 //!
+//! `proto_database_selector.cc` has no unit test file in the source tree, so
+//! the ten tests in `proto_database_selector/tests.rs` are written from the C++
+//! code. They use fakes for the shared client, the shared database and its
+//! provider, and real unique databases on the in-memory environment.
+//!
 //! ## Differences from the C++
 //!
 //! - The C++ `ToString` overloads for the protobuf rules are
@@ -67,9 +80,28 @@
 //!   `long_value` keeps the value that `base::StringToInt64` writes even when
 //!   the text is not a whole number. `base::Value(double)` stores 0.0 for NaN
 //!   and the infinities when a double is read.
+//! - `ProtoDatabaseSelector` is held by an `Rc`, and its callbacks hold clones
+//!   of it, as the C++ `this` does. Its databases are `Rc<dyn SelectedDatabase>`,
+//!   and a unique database that is still initializing is an
+//!   `Rc<RefCell<UniqueProtoDatabase>>`. The C++ `unique_ptr` moves become `Rc`
+//!   clones.
+//! - `ProtoDatabaseSelector::new` takes the `DbContext` and the `Histograms` that
+//!   C++ reads from globals. `RecordInitState` is the associated function
+//!   `ProtoDatabaseSelector::record_init_state`, which records into the given
+//!   histograms.
+//! - `InitWithDatabase` always makes a new unique database and replaces the one in
+//!   use. The C++ code reuses it when it is set.
+//! - `AddTransaction` takes the oldest pending task out of the queue before it
+//!   runs it. The C++ code runs it while it is still queued.
+//! - A migration status that the C++ switch does not name is an error, with the
+//!   state `BothUniqueAndSharedFailedOpen`. The C++ code has no case for it.
+//! - A migration whose load reports success without any entries is a failure.
+//!   The C++ code has no branch for it.
+//! - The C++ `DCHECK`s are `debug_assert!`s.
 //! - Rule `UrlRule` equality compares the fields that the C++ `operator==`
 //!   compares. It does not compare the anchors, as in C++.
 
 pub mod event_mojom_traits;
 pub mod metric_sample;
+pub mod proto_database_selector;
 pub mod rule;

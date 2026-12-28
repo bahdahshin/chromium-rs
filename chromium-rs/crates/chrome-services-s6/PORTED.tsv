@@ -68,30 +68,30 @@ chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::Advertiseme
 chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::IsScanning	Inner::is_scanning
 chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StopScanning	BleMedium::stop_all_scanning
 chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::GetDiscoveredBlePeripheral	Inner::get_discovered_ble_peripheral
-chrome/services/sharing/nearby/platform/wifi_lan_medium.h	151	(file)	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	(file)	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	LongServiceType	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	ShortServiceType	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::WifiLanMedium	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::~WifiLanMedium	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::IsNetworkConnected	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoConnect	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnConnect	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ListenForService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoListenForService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkStateList	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkProperties	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnTcpServerSocketCreated	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnFirewallHoleCreated	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartDiscovery	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopDiscovery	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceFound	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceLost	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::GetDynamicPortRange	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartAdvertising	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopAdvertising	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishConnectAttempt	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishListenAttempt	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Shutdown	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.h	151	(file)	WifiLanMedium, DiscoveredServiceCallback, NsdServiceInfo, CancellationFlag (structs); ConnectResult, ListenResult (enums); TcpSocketFactory, FirewallHoleFactory, CrosNetworkConfig, MdnsManager (traits); the class declares the members of the Rust struct
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	(file)	CONNECT_TIMEOUT, BACKLOG, SERVICE_TYPE_SUFFIX, CONNECT_RESULT_HISTOGRAM, LISTEN_RESULT_HISTOGRAM; kTrafficAnnotation is not passed to the socket factory (see lib.rs)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	LongServiceType	long_service_type
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	ShortServiceType	short_service_type
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::WifiLanMedium	WifiLanMedium::new
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::~WifiLanMedium	WifiLanMedium::drop
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::IsNetworkConnected	WifiLanMedium::is_network_connected
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	WifiLanMedium::connect_to_service
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	WifiLanMedium::connect_to_service_at
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoConnect	WifiLanMedium::do_connect
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnConnect	WifiLanMedium::on_connect
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ListenForService	WifiLanMedium::listen_for_service
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoListenForService	WifiLanMedium::do_listen_for_service (port and the first network)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkStateList	WifiLanMedium::do_listen_for_service (the empty-list check of step 1)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkProperties	WifiLanMedium::do_listen_for_service (steps 2 and 3, with local_ipv4_address)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnTcpServerSocketCreated	WifiLanMedium::do_listen_for_service (server socket and endpoint check)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnFirewallHoleCreated	WifiLanMedium::do_listen_for_service (firewall hole)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartDiscovery	WifiLanMedium::start_discovery
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopDiscovery	WifiLanMedium::stop_discovery
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceFound	on_service_found (called by MdnsObserverTarget::service_found)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceLost	on_service_lost (called by MdnsObserverTarget::service_lost)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::GetDynamicPortRange	WifiLanMedium::get_dynamic_port_range
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartAdvertising	WifiLanMedium::start_advertising
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopAdvertising	WifiLanMedium::stop_advertising
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishConnectAttempt	WifiLanMedium::finish_connect_attempt
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishListenAttempt	WifiLanMedium::finish_listen_attempt
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Shutdown	WifiLanMedium::drop (Shutdown runs from the destructor)

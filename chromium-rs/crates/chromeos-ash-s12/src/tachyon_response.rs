@@ -25,7 +25,7 @@ pub enum Status {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TachyonResponse {
     status: Status,
-    response_body: String,
+    response_body: Vec<u8>,
     error_message: String,
 }
 
@@ -41,7 +41,7 @@ impl TachyonResponse {
     pub fn from_status(status: Status) -> Self {
         Self {
             status,
-            response_body: String::new(),
+            response_body: Vec::new(),
             error_message: String::new(),
         }
     }
@@ -59,7 +59,7 @@ impl TachyonResponse {
         };
         Self {
             status,
-            response_body: String::new(),
+            response_body: Vec::new(),
             error_message: error_message.to_owned(),
         }
     }
@@ -72,7 +72,7 @@ impl TachyonResponse {
     pub fn from_net_result(
         net_error: i32,
         http_status_code: Option<i32>,
-        response_body: Option<String>,
+        response_body: Option<Vec<u8>>,
     ) -> Self {
         let mut response = Self::from_status(Status::Ok);
         if net_error != OK && net_error != ERR_HTTP_RESPONSE_CODE_FAILURE {
@@ -106,8 +106,9 @@ impl TachyonResponse {
         self.status
     }
 
-    /// `response_body()`. Empty when there is no response body.
-    pub fn response_body(&self) -> &str {
+    /// `response_body()`. Empty when there is no response body. The C++ body is a
+    /// `std::string` that can hold any bytes, such as an encoded proto message.
+    pub fn response_body(&self) -> &[u8] {
         &self.response_body
     }
 
@@ -126,7 +127,7 @@ mod tests {
     struct TestCase {
         net_error: i32,
         http_status_code: Option<i32>,
-        response_body: &'static str,
+        response_body: &'static [u8],
         expected_status: Status,
     }
 
@@ -172,31 +173,31 @@ mod tests {
             TestCase {
                 net_error: ERR_TOO_MANY_RETRIES,
                 http_status_code: None,
-                response_body: "",
+                response_body: b"",
                 expected_status: Status::NetworkError,
             },
             TestCase {
                 net_error: OK,
                 http_status_code: None,
-                response_body: "",
+                response_body: b"",
                 expected_status: Status::InternalError,
             },
             TestCase {
                 net_error: ERR_HTTP_RESPONSE_CODE_FAILURE,
                 http_status_code: Some(HttpStatusCode::HTTP_UNAUTHORIZED.0),
-                response_body: "",
+                response_body: b"",
                 expected_status: Status::AuthError,
             },
             TestCase {
                 net_error: ERR_HTTP_RESPONSE_CODE_FAILURE,
                 http_status_code: Some(HttpStatusCode::HTTP_PRECONDITION_FAILED.0),
-                response_body: "",
+                response_body: b"",
                 expected_status: Status::HttpError,
             },
             TestCase {
                 net_error: ERR_HTTP_RESPONSE_CODE_FAILURE,
                 http_status_code: Some(HttpStatusCode::HTTP_OK.0),
-                response_body: "response",
+                response_body: b"response",
                 expected_status: Status::Ok,
             },
         ];
@@ -216,9 +217,9 @@ mod tests {
     #[test]
     fn non_2xx_codes_are_http_errors() {
         // The C++ range is [200, 300). 299 is OK and 300 is an error.
-        let ok = TachyonResponse::from_net_result(OK, Some(299), Some("b".to_owned()));
+        let ok = TachyonResponse::from_net_result(OK, Some(299), Some(b"b".to_vec()));
         assert_eq!(ok.status(), Status::Ok);
-        let redirect = TachyonResponse::from_net_result(OK, Some(300), Some("b".to_owned()));
+        let redirect = TachyonResponse::from_net_result(OK, Some(300), Some(b"b".to_vec()));
         assert_eq!(redirect.status(), Status::HttpError);
         assert!(redirect.response_body().is_empty());
     }

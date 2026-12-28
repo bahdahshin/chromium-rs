@@ -9,7 +9,7 @@
 //! one to one. See the crate documentation for the one value that differs.
 
 use chromium_mojom::services::network::public::mojom::alternate_protocol_usage::AlternateProtocolUsage as MojomAlternateProtocolUsage;
-use net_http_s4::alternate_protocol_usage::AlternateProtocolUsage;
+use net_http_s4::alternate_protocol_usage::{AlternateProtocolUsage, ALTERNATE_PROTOCOL_USAGE_MAX};
 
 /// `EnumTraits<network::mojom::AlternateProtocolUsage, net::AlternateProtocolUsage>::ToMojom`.
 pub fn to_mojom(input: AlternateProtocolUsage) -> MojomAlternateProtocolUsage {
@@ -32,12 +32,13 @@ pub fn to_mojom(input: AlternateProtocolUsage) -> MojomAlternateProtocolUsage {
     }
 }
 
-/// `EnumTraits<network::mojom::AlternateProtocolUsage, net::AlternateProtocolUsage>::FromMojom`.
+/// `EnumTraits<network::mojom::AlternateProtocolUsage, net::AlternateProtocolUsage>::FromMojom`
+/// for the values that `net::AlternateProtocolUsage` has.
 ///
-/// The C++ maps `kMaxValue` to `ALTERNATE_PROTOCOL_USAGE_MAX`, which is 8. That
-/// value is not a usage, and `kMaxValue` has the same number as
-/// `kUnspecifiedReason` (7). This port has no value 8, so both map to
-/// `UnspecifiedReason`. See the crate documentation.
+/// `kMaxValue` and `kUnspecifiedReason` are the same number (7), and the C++
+/// switch maps it to `ALTERNATE_PROTOCOL_USAGE_MAX`. This function cannot
+/// return that value, so it maps 7 to `UnspecifiedReason`. Use
+/// [`from_mojom_value`] where the value 8 must come out as in C++.
 pub fn from_mojom(input: MojomAlternateProtocolUsage) -> AlternateProtocolUsage {
     match input {
         MojomAlternateProtocolUsage::kNoRace => AlternateProtocolUsage::NoRace,
@@ -54,6 +55,18 @@ pub fn from_mojom(input: MojomAlternateProtocolUsage) -> AlternateProtocolUsage 
         MojomAlternateProtocolUsage::kUnspecifiedReason => {
             AlternateProtocolUsage::UnspecifiedReason
         }
+    }
+}
+
+/// `EnumTraits::FromMojom` with the C++ result for every mojom value.
+///
+/// The C++ `case kMaxValue` returns `ALTERNATE_PROTOCOL_USAGE_MAX` (8), and
+/// `kMaxValue` is the same number as `kUnspecifiedReason` (7), so 7 gives 8.
+/// The other values give their `net::AlternateProtocolUsage` numbers.
+pub fn from_mojom_value(input: MojomAlternateProtocolUsage) -> i32 {
+    match input {
+        MojomAlternateProtocolUsage::kUnspecifiedReason => ALTERNATE_PROTOCOL_USAGE_MAX,
+        other => from_mojom(other) as i32,
     }
 }
 
@@ -78,6 +91,20 @@ mod tests {
         assert_eq!(
             to_mojom(AlternateProtocolUsage::UnspecifiedReason),
             MojomAlternateProtocolUsage::kUnspecifiedReason
+        );
+    }
+
+    #[test]
+    fn from_mojom_value_matches_cpp_switch() {
+        assert_eq!(from_mojom_value(MojomAlternateProtocolUsage::kNoRace), 0);
+        assert_eq!(
+            from_mojom_value(MojomAlternateProtocolUsage::kDnsAlpnH3JobWonRace),
+            6
+        );
+        // C++ `case kMaxValue` is the same number as kUnspecifiedReason.
+        assert_eq!(
+            from_mojom_value(MojomAlternateProtocolUsage::kUnspecifiedReason),
+            8
         );
     }
 

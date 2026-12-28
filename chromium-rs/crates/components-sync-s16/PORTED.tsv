@@ -16,7 +16,7 @@ components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::
 components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnKeystoreKeysRequired	EncryptionObserverProxy::on_keystore_keys_required
 components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnKeystoreKeysAccepted	EncryptionObserverProxy::on_keystore_keys_accepted
 components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnEncryptedTypesChanged	EncryptionObserverProxy::on_encrypted_types_changed
-components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnCryptographerStateChanged	missing the proxy forwards a null cryptographer, which the Rust trait cannot pass; the observer does nothing with it
+components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnCryptographerStateChanged	EncryptionObserverProxy::on_cryptographer_state_changed (posts a task that does nothing; no cryptographer is passed)
 components/sync/service/sync_service_crypto.cc	758	SyncEncryptionObserverProxy::OnPassphraseTypeChanged	EncryptionObserverProxy::on_passphrase_type_changed
 components/sync/service/sync_service_crypto.cc	758	SyncServiceCrypto::SyncServiceCrypto	SyncServiceCrypto::new
 components/sync/service/sync_service_crypto.cc	758	SyncServiceCrypto::SetEncryptor	SyncServiceCrypto::set_encryptor

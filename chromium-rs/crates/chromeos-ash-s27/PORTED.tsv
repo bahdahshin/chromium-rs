@@ -32,24 +32,24 @@ chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVect
 chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorSpecificRestrictionsChanged	AuthHubVectorLifecycle::on_factor_specific_restrictions_changed
 chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorCustomSignal	AuthHubVectorLifecycle::on_factor_custom_signal
 chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnCriticalError	Shared::on_critical_error
-chromeos/ash/components/platform_keys/platform_keys.h	117	(file)	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	(file)	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectOnWorkerThread	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToString	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToKeystoreError	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusFromKeystoreError	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	KeystoreErrorToString	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	GetSubjectPublicKeyInfo	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	VerifyRSAPublicExponent	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKey	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyBySpki	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectCertificates	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyAndAlgorithm	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	CheckKeyTypeAndAlgorithm	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	GetKeyTypeForAlgorithm	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoAlgorithmDictionary	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoRSAAlgorithmDictionary	missing not written yet, see lib.rs
-chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoEcdsaAlgorithmDictionary	missing not written yet, see lib.rs
+chromeos/ash/components/platform_keys/platform_keys.h	117	(file)	enums, structs and the traits CertificateBackend, PublicKeyBackend and KeyKind, with the calls of net and BoringSSL that the functions need
+chromeos/ash/components/platform_keys/platform_keys.cc	427	(file)	the keystore constants of chromeos-ash-s21 (kWebCrypto*) and the types used; no constants of its own
+chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectOnWorkerThread	intersect_on_worker_thread
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToString	status_to_string
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToKeystoreError	status_to_keystore_error
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusFromKeystoreError	status_from_keystore_error
+chromeos/ash/components/platform_keys/platform_keys.cc	427	KeystoreErrorToString	keystore_error_to_string
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetSubjectPublicKeyInfo	get_subject_public_key_info
+chromeos/ash/components/platform_keys/platform_keys.cc	427	VerifyRSAPublicExponent	verify_rsa_public_exponent
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKey	get_public_key
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyBySpki	get_public_key_by_spki
+chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectCertificates	intersect_certificates
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyAndAlgorithm	get_public_key_and_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	CheckKeyTypeAndAlgorithm	check_key_type_and_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetKeyTypeForAlgorithm	get_key_type_for_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoAlgorithmDictionary	build_web_crypto_algorithm_dictionary
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoRSAAlgorithmDictionary	build_web_crypto_rsa_algorithm_dictionary
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoEcdsaAlgorithmDictionary	build_web_crypto_ecdsa_algorithm_dictionary
 chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.h	18	(file)	ChromeOsImage trait (SysInfo::CrashIfChromeOSNonTestImage); the COMPONENT_EXPORT is dropped
 chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	(file)	ChromeOsImage trait; command line passed in instead of the process command line
 chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	GetDeviceBlockDevModePolicyValue	get_device_block_dev_mode_policy_value_from_fetch_response

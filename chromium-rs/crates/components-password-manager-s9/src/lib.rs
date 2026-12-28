@@ -24,32 +24,32 @@
 //! - `components/commerce/core/commerce_heuristics_data.{h,cc}` as
 //!   [`commerce_heuristics_data`].
 //! - `components/commerce/core/flag_descriptions.{h,cc}` as [`flag_descriptions`].
+//! - `actor_login/internal/actor_login_metrics_helper.{h,cc}` as
+//!   [`actor_login_metrics_helper`].
+//! - `generation/password_requirements_spec_fetcher_impl.{h,cc}` as
+//!   [`password_requirements_spec_fetcher_impl`].
+//! - `password_session_durations_metrics_recorder.{h,cc}` as
+//!   [`password_session_durations_metrics_recorder`].
 //!
 //! ## Not ported
 //!
-//! - `actor_login/internal/actor_login_metrics_helper.{h,cc}`: not written yet.
-//!   Its dependencies are in the tree: the UKM entry builder
-//!   (`services-network-s8`) and the actor_login metrics enums
-//!   (`components-optimization-guide-s11`).
-//! - `generation/password_requirements_spec_fetcher_impl.{h,cc}`: not written
-//!   yet. Its dependencies are in the tree: `network::SimpleURLLoader`
-//!   (`services-network-s7`), `SharedURLLoaderFactory` (`services-network-s1`)
-//!   and the fetcher interface (`components-password-manager-s2`).
-//! - `password_session_durations_metrics_recorder.{h,cc}`: not written yet. The
-//!   recorder observes
-//!   a `SyncService`, and reads its state with a `SyncService` trait. The two
-//!   traits in the tree differ (`components-sync-s6` has the observer calls,
-//!   `components-password-manager-s8` the state query), and no type has both.
-//!   `base::UmaHistogramLongTimes` is not in `chromium-base`.
+//! - Nothing in the files of this crate is missing.
 //!
 //! ## Tests not ported
 //!
-//! - The unit tests of the three files above. The C++ test files of this crate
-//!   are ported: `sensitive_token_store_unittest.cc` (5 tests),
-//!   `field_info_manager_unittest.cc` (8 tests),
+//! - The C++ test files of this crate are ported: `sensitive_token_store_unittest.cc`
+//!   (5 tests), `field_info_manager_unittest.cc` (8 tests),
 //!   `leak_detection_request_utils_unittest.cc` (6 tests),
-//!   `commerce_heuristics_data_unittest.cc` (23 tests) and
-//!   `csv_password_parser_mojom_traits_unittest.cc` (4 tests).
+//!   `commerce_heuristics_data_unittest.cc` (23 tests),
+//!   `csv_password_parser_mojom_traits_unittest.cc` (4 tests) and
+//!   `generation/password_requirements_spec_fetcher_unittest.cc` (6 tests:
+//!   `FetchData`, `FetchDataInterleaved`, `FetchDataWithoutURLLoaderFactory`,
+//!   and the three `StopDispatchingBatchedCallbacksWhenDestroyedOn...` tests).
+//! - No C++ unit test exists for `password_session_durations_metrics_recorder`
+//!   or for `actor_login_metrics_helper`. The Rust test modules of the helper
+//!   check its histogram samples. The Rust tests of the recorder use a fake
+//!   sync service, and check the samples of the states and the durations. The
+//!   durations come from the process clock, so those tests check ranges.
 //! - No `flag_descriptions` test exists in C++. The Rust test there checks the
 //!   constants against the `.cc` file.
 //!
@@ -98,10 +98,52 @@
 //!   than one prefix matches. The result is `Leaked`, as in C++.
 //! - `LeakDetectionInitiator` is the enum of `components-password-manager-s7`.
 //! - `CommerceHeuristicsData::get_instance` is not reachable from other threads.
+//! - The fetcher takes what C++ reads from globals or from the constructor
+//!   arguments of the network stack: the URL loader (`Option<Rc<dyn
+//!   SpecDownloader>>`, `None` for no loader), the MD5 primitives
+//!   ([`ObsoletePrimitives`](crypto_obsolete_s1::primitives::ObsoletePrimitives)),
+//!   the public suffix list (`Rc<dyn SuffixSet>`) and the `TaskQueue` that runs
+//!   the timeout. The download is a `SpecDownloader` trait, so that the tests
+//!   use a fake of the network. The fetcher does not use `SimpleURLLoader` of
+//!   `services-network-s7`. The request is sent without credentials, and the body is
+//!   read without a size limit, as in C++. An HTTP error gives no body, as
+//!   `SimpleURLLoader` does. `ResultCode` is kept, but it is not seen by the
+//!   callbacks, as in C++, where `TriggerCallback` does not record it. The
+//!   `VLOG` messages and `start_of_request` are not ported: C++ never reads
+//!   that time.
+//! - The fetcher's `DCHECK(origin.is_valid())` is not ported, so an invalid
+//!   origin gives `ErrorInvalidOrigin` in release and debug builds alike.
+//! - The tests of the fetcher compute MD5 with a reference function of the
+//!   test module, since the reference MD5 of `crypto-obsolete-s1` is only in
+//!   that crate's tests. The expected prefixes in the tests
+//!   are the ones of the C++ comments (`echo ... | md5sum`). The punycode
+//!   host of the `Test punycoding` case goes through a test-only IDNA, since
+//!   `url-parse-s1` has no ICU; it is RFC 3492.
+//! - The recorder observes a sync service through the trait
+//!   [`SyncServiceObservation`](password_session_durations_metrics_recorder::SyncServiceObservation),
+//!   which holds the `AddObserver` and `RemoveObserver` calls. It reads the
+//!   state through `components-password-manager-s8`. The histograms are a
+//!   [`Histograms`](chromium_base::metrics::Histograms) sink, given in ms as
+//!   `UmaHistogramLongTimes` gives them: the 1 ms to 1 h buckets are applied by
+//!   the histogram backend. The enum of the metrics suffix is the one of
+//!   `components-password-manager-s5`; the state is converted to it.
+//!   `OnSyncShutdown` panics, as its `NOTREACHED()` does.
+//! - The helper takes a [`Clock`](chromium_base::time::Clock) for
+//!   `TimeTicks::Now()`, and a `Histograms` sink. The UKM entry is built with
+//!   the event name `Actor.Login`, and the metric names are the setter names
+//!   of `ukm_builders.h` without `Set`, since the generated header is not in
+//!   the tree. Boolean metrics are recorded as 1. The `Histograms` sink takes
+//!   the raw sample, so the buckets of `UmaHistogramExactLinear` for
+//!   `NumAccountsShown` (exclusive maximum 4) are not modelled. The time of
+//!   `OnAccountChosen` is not stored, as C++ never reads it. The `CHECK` in
+//!   `OnGetCredentialsCompleted` is a panic.
 
+pub mod actor_login_metrics_helper;
 pub mod commerce_heuristics_data;
 pub mod csv_password_parser_mojom_traits;
 pub mod field_info_manager;
 pub mod flag_descriptions;
 pub mod leak_detection_request_utils;
+pub mod password_requirements_spec_fetcher_impl;
+pub mod password_session_durations_metrics_recorder;
 pub mod sensitive_token_store;

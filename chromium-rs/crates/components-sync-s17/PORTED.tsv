@@ -1,0 +1,126 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/sync_scheduler_impl.h	139	(file)	SyncSchedulerImpl, ConfigurationParams, RespectGlobalBackoff, PollAdjustType (module sync_scheduler_impl)
+components/sync/engine/sync_scheduler_impl.cc	693	(file)	sync_scheduler_impl
+components/sync/engine/sync_scheduler_impl.cc	693	IsConfigRelatedUpdateOriginValue	is_config_related_update_origin_value
+components/sync/engine/sync_scheduler_impl.cc	693	ShouldRequestEarlyExit	should_request_early_exit
+components/sync/engine/sync_scheduler_impl.cc	693	IsActionableProtocolError	is_actionable_protocol_error
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::SyncSchedulerImpl	SyncSchedulerImpl::new
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::~SyncSchedulerImpl	builtin Drop (calls stop)
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnCredentialsUpdated	SyncScheduler::on_credentials_updated
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnConnectionStatusChange	SyncScheduler::on_connection_status_change
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnServerConnectionErrorFixed	SyncSchedulerImpl::on_server_connection_error_fixed
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::Start	SyncScheduler::start
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::GetEnabledAndUnblockedTypes	Inner::get_enabled_and_unblocked_types
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::SetHasPendingInvalidations	SyncScheduler::set_has_pending_invalidations
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::SendInitialSnapshot	Inner::send_initial_snapshot
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleConfiguration	SyncScheduler::schedule_configuration
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::CanRunJobNow	Inner::can_run_job_now
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::CanRunNudgeJobNow	Inner::can_run_nudge_job_now
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleLocalNudge	SyncScheduler::schedule_local_nudge
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleLocalRefreshRequest	SyncScheduler::schedule_local_refresh_request
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleInvalidationNudge	SyncScheduler::schedule_invalidation_nudge
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleInitialSyncNudge	SyncScheduler::schedule_initial_sync_nudge
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ScheduleNudgeImpl	Inner::schedule_nudge_impl
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::GetModeString	get_mode_string
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ForceShortNudgeDelayForTest	SyncSchedulerImpl::force_short_nudge_delay_for_test
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ConfigurationParams::ConfigurationParams	builtin (struct literal in schedule_configuration)
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::DoNudgeSyncCycleJob	Inner::do_nudge_sync_cycle_job
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::DoConfigurationSyncCycleJob	Inner::do_configuration_sync_cycle_job
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::HandleSuccess	Inner::handle_success
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::HandleFailure	Inner::handle_failure
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::DoPollSyncCycleJob	Inner::do_poll_sync_cycle_job
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::GetPollInterval	Inner::get_poll_interval
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::AdjustPolling	Inner::adjust_polling
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::RestartWaiting	Inner::restart_waiting
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::Stop	SyncScheduler::stop
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::TrySyncCycleJob	Inner::try_sync_cycle_job
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnAccessTokenFetched	Inner::on_access_token_fetched
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::TrySyncCycleJobImpl	Inner::try_sync_cycle_job_impl
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::PollTimerCallback	Inner::poll_timer_callback
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::Unthrottle	Inner::unthrottle
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnTypesUnblocked	Inner::on_types_unblocked
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::PerformDelayedNudge	Inner::perform_delayed_nudge
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::ExponentialBackoffRetry	Inner::exponential_backoff_retry
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::NotifyRetryTime	Inner::notify_retry_time
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::NotifyBlockedTypesChanged	Inner::notify_blocked_types_changed
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::IsGlobalThrottle	SyncSchedulerImpl::is_global_throttle
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::IsGlobalBackoff	SyncSchedulerImpl::is_global_backoff
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnThrottled	Delegate::on_throttled
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnTypesThrottled	Delegate::on_types_throttled
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnTypesBackedOff	Delegate::on_types_backed_off
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::IsAnyThrottleOrBackoff	Delegate::is_any_throttle_or_backoff
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnReceivedPollIntervalUpdate	Delegate::on_received_poll_interval_update
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnReceivedCustomNudgeDelays	Delegate::on_received_custom_nudge_delays
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnSyncProtocolError	Delegate::on_sync_protocol_error
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnReceivedMigrationRequest	Delegate::on_received_migration_request
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::OnReceivedQuotaParamsForExtensionTypes	Delegate::on_received_quota_params_for_extension_types
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::SetNotificationsEnabled	SyncScheduler::set_notifications_enabled
+components/sync/engine/sync_scheduler_impl.cc	693	SyncSchedulerImpl::IsEarlierThanCurrentPendingJob	Inner::is_earlier_than_current_pending_job
+components/sync/engine/events/commit_response_event.h	31	(file)	CommitResponseEvent
+components/sync/engine/events/commit_response_event.cc	30	(file)	CommitResponseEvent
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::CommitResponseEvent	CommitResponseEvent::new
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::Clone	ProtocolEvent::clone_event
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::GetTimestamp	ProtocolEvent::timestamp
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::GetType	ProtocolEvent::event_type
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::GetDetails	ProtocolEvent::details
+components/sync/engine/events/commit_response_event.cc	30	CommitResponseEvent::GetProtoMessage	ProtocolEvent::proto_message
+components/sync/engine/events/configure_get_updates_request_event.h	35	(file)	ConfigureGetUpdatesRequestEvent
+components/sync/engine/events/configure_get_updates_request_event.cc	33	(file)	ConfigureGetUpdatesRequestEvent
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::ConfigureGetUpdatesRequestEvent	ConfigureGetUpdatesRequestEvent::new
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::Clone	ProtocolEvent::clone_event
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::GetTimestamp	ProtocolEvent::timestamp
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::GetType	ProtocolEvent::event_type
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::GetDetails	ProtocolEvent::details
+components/sync/engine/events/configure_get_updates_request_event.cc	33	ConfigureGetUpdatesRequestEvent::GetProtoMessage	ProtocolEvent::proto_message
+components/sync/engine/events/poll_get_updates_request_event.h	29	(file)	PollGetUpdatesRequestEvent
+components/sync/engine/events/poll_get_updates_request_event.cc	29	(file)	PollGetUpdatesRequestEvent
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::PollGetUpdatesRequestEvent	PollGetUpdatesRequestEvent::new
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::Clone	ProtocolEvent::clone_event
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::GetTimestamp	ProtocolEvent::timestamp
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::GetType	ProtocolEvent::event_type
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::GetDetails	ProtocolEvent::details
+components/sync/engine/events/poll_get_updates_request_event.cc	29	PollGetUpdatesRequestEvent::GetProtoMessage	ProtocolEvent::proto_message
+components/sync/service/history_sync_session_durations_metrics_recorder.h	47	(file)	HistorySyncSessionDurationsMetricsRecorder
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	(file)	HistorySyncSessionDurationsMetricsRecorder
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	SubtractInactiveTime	subtract_inactive_time
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	LogDuration	log_duration
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder:: HistorySyncSessionDurationsMetricsRecorder	HistorySyncSessionDurationsMetricsRecorder::new
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder:: ~HistorySyncSessionDurationsMetricsRecorder	Drop::drop
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::OnSessionStarted	HistorySyncSessionDurationsMetricsRecorder::on_session_started
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::OnSessionEnded	HistorySyncSessionDurationsMetricsRecorder::on_session_ended
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::OnStateChanged	SyncServiceObserver::on_state_changed
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::OnSyncShutdown	SyncServiceObserver::on_sync_shutdown
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::DetermineHistorySyncStatus	HistorySyncSessionDurationsMetricsRecorder::determine_history_sync_status
+components/sync/service/history_sync_session_durations_metrics_recorder.cc	122	HistorySyncSessionDurationsMetricsRecorder::LogHistorySyncDuration	HistorySyncSessionDurationsMetricsRecorder::log_history_sync_duration
+components/feed/core/v2/operation_token.h	28	(file)	OperationToken and Operation
+components/feed/core/v2/operation_token.cc	22	(file)	OperationToken and Operation
+components/feed/core/v2/operation_token.cc	22	OperationToken::OperationToken	builtin Clone, and the struct literal in Operation::token
+components/feed/core/v2/operation_token.cc	22	OperationToken::MakeInvalid	OperationToken::make_invalid
+components/feed/core/v2/operation_token.cc	22	OperationToken::Operation::Reset	Operation::reset
+components/feed/core/v2/operation_token.cc	22	OperationToken::Operation::Token	Operation::token
+components/feed/core/v2/request_throttler.h	18	(file)	RequestThrottler, LocalTimeZone, UtcTimeZone
+components/feed/core/v2/request_throttler.cc	60	(file)	RequestThrottler
+components/feed/core/v2/request_throttler.cc	60	GetMaxRequestsPerDay	get_max_requests_per_day
+components/feed/core/v2/request_throttler.cc	60	DaysSinceOrigin	days_since_origin
+components/feed/core/v2/request_throttler.cc	60	RequestThrottler::RequestThrottler	RequestThrottler::new
+components/feed/core/v2/request_throttler.cc	60	RequestThrottler::RequestQuota	RequestThrottler::request_quota
+components/feed/core/v2/request_throttler.cc	60	RequestThrottler::ResetCountersIfDayChanged	RequestThrottler::reset_counters_if_day_changed
+components/sync/engine/net/sync_server_connection_manager.h	32	(file)	SyncServerConnectionManager, SyncPostBufferTransport, PostProviderFactory, AbortHandle
+components/sync/engine/net/sync_server_connection_manager.cc	114	(file)	sync_server_connection_manager
+components/sync/engine/net/sync_server_connection_manager.cc	114	Connection::Connection	Connection (private struct; built by PostProviderFactory::create)
+components/sync/engine/net/sync_server_connection_manager.cc	114	Connection::~Connection	Drop::drop (UnregisterOnDrop, Connection)
+components/sync/engine/net/sync_server_connection_manager.cc	114	Connection::PostRequestAndDownloadResponse	Connection::post_request_and_download_response
+components/sync/engine/net/sync_server_connection_manager.cc	114	Connection::OnCancelationSignalReceived	Connection::on_cancelation_signal_received
+components/sync/engine/net/sync_server_connection_manager.cc	114	SyncServerConnectionManager::SyncServerConnectionManager	SyncServerConnectionManager::new / new_with_environment
+components/sync/engine/net/sync_server_connection_manager.cc	114	SyncServerConnectionManager::~SyncServerConnectionManager	drop (the base ServerConnectionManager drops; the Rust type has no own Drop)
+components/sync/engine/net/sync_server_connection_manager.cc	114	SyncServerConnectionManager::PostBuffer	SyncPostBufferTransport::post_buffer (also SyncServerConnectionManager::post_buffer_with_access_token)
+components/sync/engine/engine_components_factory_impl.h	59	(file)	EngineComponentsFactoryImpl, ConnectionEnvironment, ContextArgs, SyncCycleContextFactory
+components/sync/engine/engine_components_factory_impl.cc	116	(file)	engine_components_factory_impl
+components/sync/engine/engine_components_factory_impl.cc	116	StripTrailingSlash	strip_trailing_slash (returns empty input unchanged; see lib.rs)
+components/sync/engine/engine_components_factory_impl.cc	116	MakeConnectionURL	make_connection_url
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::CreateForServerSync	EngineComponentsFactoryImpl::create_for_server_sync
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::CreateForLocalSync	EngineComponentsFactoryImpl::create_for_local_sync
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::EngineComponentsFactoryImpl	EngineComponentsFactoryImpl::new
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::BuildScheduler	EngineComponentsFactoryImpl::build_scheduler
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::BuildContext	EngineComponentsFactoryImpl::build_context
+components/sync/engine/engine_components_factory_impl.cc	116	EngineComponentsFactoryImpl::BuildConnectionManager	EngineComponentsFactoryImpl::build_connection_manager

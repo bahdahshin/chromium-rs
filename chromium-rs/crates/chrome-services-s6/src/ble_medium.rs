@@ -11,8 +11,8 @@
 //!
 //! The Rust `BleMedium` is a handle to shared state. The observer and the
 //! disconnect handlers keep only a `Weak` reference to that state, so there is
-//! no reference cycle. Callbacks into Nearby run after the state is no longer
-//! borrowed, so they may call back into the medium.
+//! no reference cycle. The state is not borrowed while the adapter or a Nearby
+//! callback runs, so either may call back into the medium.
 
 use std::cell::RefCell;
 use std::collections::btree_map::Entry;
@@ -239,17 +239,24 @@ impl BleMedium {
 
         let service_uuid = BluetoothUuid::new(fast_advertisement_service_uuid);
 
-        let mut guard = self.shared.borrow_mut();
-        let inner: &mut Inner = &mut guard;
-        let Some(remote) = inner.adapter.register_advertisement(
+        // The adapter is called with no borrow of the state held: an event that
+        // the adapter sends during a call may call back into the medium.
+        let (adapter, histograms) = {
+            let inner = self.shared.borrow();
+            (Rc::clone(&inner.adapter), inner.histograms.clone())
+        };
+        let Some(remote) = adapter.register_advertisement(
             &service_uuid,
             advertisement.clone(),
             /*use_scan_response=*/ true,
             /*connectable=*/ false,
         ) else {
-            log_start_advertising_result(&inner.histograms, false);
+            log_start_advertising_result(&histograms, false);
             return false;
         };
+
+        let mut guard = self.shared.borrow_mut();
+        let inner: &mut Inner = &mut guard;
 
         inner
             .registered_service_id_to_fast_advertisement_service_uuid_map
@@ -284,27 +291,33 @@ impl BleMedium {
 
     /// `StopAdvertising`.
     pub fn stop_advertising(&self, service_id: &str) -> bool {
-        let mut guard = self.shared.borrow_mut();
-        let inner: &mut Inner = &mut guard;
+        let (advertisement, histograms) = {
+            let mut guard = self.shared.borrow_mut();
+            let inner: &mut Inner = &mut guard;
+            let histograms = inner.histograms.clone();
 
-        let Some(service_uuid) = inner
-            .registered_service_id_to_fast_advertisement_service_uuid_map
-            .remove(service_id)
-        else {
-            log_stop_advertising_result(&inner.histograms, true);
-            return true;
+            let Some(service_uuid) = inner
+                .registered_service_id_to_fast_advertisement_service_uuid_map
+                .remove(service_id)
+            else {
+                log_stop_advertising_result(&histograms, true);
+                return true;
+            };
+
+            let Some(advertisement) = inner.registered_advertisements_map.remove(&service_uuid)
+            else {
+                log_stop_advertising_result(&histograms, true);
+                return true;
+            };
+            (advertisement, histograms)
         };
 
-        let Some(advertisement) = inner.registered_advertisements_map.remove(&service_uuid) else {
-            log_stop_advertising_result(&inner.histograms, true);
-            return true;
-        };
-
+        // The adapter is called with no borrow of the state held.
         let success = advertisement.unregister();
         // Erasing the remote closes its pipe.
         drop(advertisement);
 
-        log_stop_advertising_result(&inner.histograms, success);
+        log_stop_advertising_result(&histograms, success);
         success
     }
 
@@ -317,52 +330,64 @@ impl BleMedium {
     ) -> bool {
         let service_uuid = BluetoothUuid::new(fast_advertisement_service_uuid);
 
-        let mut guard = self.shared.borrow_mut();
-        let inner: &mut Inner = &mut guard;
+        let (adapter, histograms, starts_discovery) = {
+            let mut guard = self.shared.borrow_mut();
+            let inner: &mut Inner = &mut guard;
 
-        // The ID-to-UUID map should always be in sync with the callbacks map.
-        debug_assert_eq!(
-            inner
-                .discovered_peripheral_callbacks_map
-                .contains_key(&service_uuid),
-            inner
-                .discovery_service_id_to_fast_advertisement_service_uuid_map
-                .contains_key(service_id)
-        );
+            // The ID-to-UUID map should always be in sync with the callbacks map.
+            debug_assert_eq!(
+                inner
+                    .discovered_peripheral_callbacks_map
+                    .contains_key(&service_uuid),
+                inner
+                    .discovery_service_id_to_fast_advertisement_service_uuid_map
+                    .contains_key(service_id)
+            );
 
-        if inner.is_scanning()
-            && inner
-                .discovered_peripheral_callbacks_map
-                .contains_key(&service_uuid)
-        {
-            log_start_scanning_result(&inner.histograms, true);
-            return true;
-        }
+            if inner.is_scanning()
+                && inner
+                    .discovered_peripheral_callbacks_map
+                    .contains_key(&service_uuid)
+            {
+                log_start_scanning_result(&inner.histograms, true);
+                return true;
+            }
 
-        // The ID-to-UUID map should always be in sync with the callbacks map.
-        debug_assert_eq!(
-            inner.discovered_peripheral_callbacks_map.is_empty(),
-            inner
-                .discovery_service_id_to_fast_advertisement_service_uuid_map
-                .is_empty()
-        );
+            // The ID-to-UUID map should always be in sync with the callbacks map.
+            debug_assert_eq!(
+                inner.discovered_peripheral_callbacks_map.is_empty(),
+                inner
+                    .discovery_service_id_to_fast_advertisement_service_uuid_map
+                    .is_empty()
+            );
 
-        // Discovery starts only if no other discovery request is active.
-        if inner.discovered_peripheral_callbacks_map.is_empty() {
-            inner.discovered_ble_peripherals_map.clear();
+            (
+                Rc::clone(&inner.adapter),
+                inner.histograms.clone(),
+                // Discovery starts only if no other discovery request is active.
+                inner.discovered_peripheral_callbacks_map.is_empty(),
+            )
+        };
 
+        if starts_discovery {
+            self.shared
+                .borrow_mut()
+                .discovered_ble_peripherals_map
+                .clear();
+
+            // The adapter is called with no borrow of the state held.
             let observer: Rc<dyn AdapterObserver> = Rc::new(AdapterObserverTarget {
                 medium: Rc::downgrade(&self.shared),
             });
-            if !inner.adapter.add_observer(&observer) {
-                log_start_scanning_result(&inner.histograms, false);
+            if !adapter.add_observer(&observer) {
+                log_start_scanning_result(&histograms, false);
                 return false;
             }
-            inner.adapter_observer = Some(observer);
+            self.shared.borrow_mut().adapter_observer = Some(observer);
 
-            let Some(session) = inner.adapter.start_discovery_session(SCAN_CLIENT_NAME) else {
-                inner.adapter_observer = None;
-                log_start_scanning_result(&inner.histograms, false);
+            let Some(session) = adapter.start_discovery_session(SCAN_CLIENT_NAME) else {
+                self.shared.borrow_mut().adapter_observer = None;
+                log_start_scanning_result(&histograms, false);
                 return false;
             };
 
@@ -372,8 +397,11 @@ impl BleMedium {
                     BleMedium { shared }.discovering_changed(false);
                 }
             }));
-            inner.discovery_session = Some(session);
+            self.shared.borrow_mut().discovery_session = Some(session);
         }
+
+        let mut guard = self.shared.borrow_mut();
+        let inner: &mut Inner = &mut guard;
 
         // A different callback is passed on each call, so each one is kept
         // and associated with its service UUID. `insert` does not replace.
@@ -393,45 +421,51 @@ impl BleMedium {
 
     /// `StopScanning(service_id)`.
     pub fn stop_scanning(&self, service_id: &str) -> bool {
-        let mut guard = self.shared.borrow_mut();
-        let inner: &mut Inner = &mut guard;
+        let (session, histograms) = {
+            let mut guard = self.shared.borrow_mut();
+            let inner: &mut Inner = &mut guard;
 
-        if let Some(service_uuid) = inner
-            .discovery_service_id_to_fast_advertisement_service_uuid_map
-            .remove(service_id)
-        {
-            debug_assert!(inner
-                .discovered_peripheral_callbacks_map
-                .contains_key(&service_uuid));
-            inner
-                .discovered_peripheral_callbacks_map
-                .remove(&service_uuid);
-            inner.update_all_id_to_uuid_maps();
-        }
-
-        // The ID-to-UUID map should always be in sync with the callbacks map.
-        debug_assert_eq!(
-            inner.discovered_peripheral_callbacks_map.is_empty(),
-            inner
+            if let Some(service_uuid) = inner
                 .discovery_service_id_to_fast_advertisement_service_uuid_map
-                .is_empty()
-        );
+                .remove(service_id)
+            {
+                debug_assert!(inner
+                    .discovered_peripheral_callbacks_map
+                    .contains_key(&service_uuid));
+                inner
+                    .discovered_peripheral_callbacks_map
+                    .remove(&service_uuid);
+                inner.update_all_id_to_uuid_maps();
+            }
 
-        if !inner.discovered_peripheral_callbacks_map.is_empty() {
-            log_stop_scanning_result(&inner.histograms, true);
-            return true;
-        }
+            // The ID-to-UUID map should always be in sync with the callbacks map.
+            debug_assert_eq!(
+                inner.discovered_peripheral_callbacks_map.is_empty(),
+                inner
+                    .discovery_service_id_to_fast_advertisement_service_uuid_map
+                    .is_empty()
+            );
+
+            if !inner.discovered_peripheral_callbacks_map.is_empty() {
+                log_stop_scanning_result(&inner.histograms, true);
+                return true;
+            }
+
+            // The session is taken out, so that the state is not borrowed while
+            // the session is called.
+            (inner.discovery_session.take(), inner.histograms.clone())
+        };
 
         // A failed call and a call that reports failure both give false.
         let mut stop_discovery_success = true;
-        if let Some(session) = &inner.discovery_session {
+        if let Some(session) = &session {
             stop_discovery_success = session.stop().unwrap_or(false);
         }
 
-        inner.adapter_observer = None;
-        inner.discovery_session = None;
+        self.shared.borrow_mut().adapter_observer = None;
+        drop(session);
 
-        log_stop_scanning_result(&inner.histograms, stop_discovery_success);
+        log_stop_scanning_result(&histograms, stop_discovery_success);
         stop_discovery_success
     }
 
@@ -720,6 +754,8 @@ mod tests {
         discovery_session_destroyed_count: usize,
         /// The `use_scan_response` and `connectable` of each registration.
         registration_flags: Vec<(bool, bool)>,
+        /// Whether the session sends a `DiscoveringChanged(false)` event during `Stop`.
+        observer_event_on_stop: bool,
     }
 
     struct FakeAdvertisement {
@@ -758,6 +794,18 @@ mod tests {
 
     impl DiscoverySessionSync for FakeDiscoverySession {
         fn stop(&self) -> Option<bool> {
+            let observers: Vec<Rc<dyn AdapterObserver>> = {
+                let state = self.state.borrow();
+                if !state.observer_event_on_stop {
+                    return Some(true);
+                }
+                state.observers.iter().filter_map(Weak::upgrade).collect()
+            };
+            // The event is sent while the call is in progress, as the adapter
+            // does, and the observer may call back into the medium.
+            for observer in observers {
+                observer.discovering_changed(false);
+            }
             Some(true)
         }
 
@@ -1210,6 +1258,16 @@ mod tests {
             .medium
             .connect(&ble_peripheral, SERVICE_ID_1, None)
             .is_none());
+    }
+
+    #[test]
+    fn adapter_event_during_stop_may_call_back_into_the_medium() {
+        let mut f = Fixture::new();
+        f.start_scanning(SERVICE_ID_1, FAST_ADVERTISEMENT_SERVICE_ID_1);
+        f.fake.borrow_mut().observer_event_on_stop = true;
+        assert!(f.medium.stop_scanning(SERVICE_ID_1));
+        assert!(!f.discovery_session_active());
+        f.scanning_service_ids.clear();
     }
 
     #[test]

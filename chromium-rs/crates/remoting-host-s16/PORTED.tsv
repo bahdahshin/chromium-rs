@@ -27,7 +27,7 @@ remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::SetVideoLayout	De
 remoting/host/disconnect_window_base.h	72	(file)	DISCONNECT_CLICKED_REASON, DISCONNECT_HOTKEY_REASON, DISCONNECT_DELETED_REASON, TOGGLE_COOLDOWN, MAX_REPOSITION_ATTEMPTS, SESSION_TEARDOWN_TIMEOUT, WindowAnchor, DisconnectWindowBase, DisconnectSessionControl
 remoting/host/disconnect_window_base.cc	144	(file)	disconnect_window_base module (g_current_anchor is CURRENT_ANCHOR, a thread_local)
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::~DisconnectWindowBase	builtin Drop of Shared (stops both timers)
-remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::Start	missing HostWindow::start is ported, but FormatEmailForDisplay skips base::CollapseWhitespace and base::i18n::SanitizeUserSuppliedString (ICU bidi classes, no crate has them)
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::Start	missing HostWindow::start records the session, the JID and the email, and formats the email with the collapse, the elision and the terminator of FormatEmailForDisplay; the locale step of base::i18n::SanitizeUserSuppliedString (AdjustStringForLocaleDirection) is missing: it needs IsRTL and the ICU bidi classes, which no crate has, and neither new() nor start() can take them
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session_with_error
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSessionAndAwaitTeardown	DisconnectWindowBase::disconnect_session_and_await_teardown
@@ -60,42 +60,43 @@ remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::OnOp
 remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::DoClose	do_close
 remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::OnCloseResult	on_close_result
 remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::SetState	set_state
-remoting/host/linux/clipboard_gnome.h	50	(file)	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	(file)	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::ClipboardGnome	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::Start	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::InjectClipboardEvent	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionOwnerChanged	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionTransfer	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionRead	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionReadReply	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataRead	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionWrite	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionWriteReply	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataWritten	missing not ported yet: needs the Clipboard trait, GDBus signal subscriptions and fd string reader/writer flow (see lib.rs)
-remoting/host/linux/clipboard_portal.h	75	(file)	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	(file)	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::ClientProxy	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::~ClientProxy	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::Start	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::InjectClipboardEvent	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::DeliverHostClipboardEvent	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CreateClientProxy	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClipboardPortal	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::~ClipboardPortal	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SetClientProxy	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::InjectClipboardEvent	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::GetWeakPtr	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionOwnerChanged	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionTransfer	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CancelPendingRead	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionRead	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionReadReply	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataRead	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWrite	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionWriteReply	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataWritten	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
-remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWriteDone	missing not ported yet: needs the XDG portal clipboard flow, GDBusFdList and portal_utils (see lib.rs)
+remoting/host/linux/clipboard_gnome.h	50	(file)	ClipboardGnome, ClipboardEnvironment (read_handle_reply stands for the h mapping of GDBusFdList::Handle, which gvariant_ref does not have yet)
+remoting/host/linux/clipboard_gnome.cc	180	(file)	clipboard_gnome module: REMOTE_DESKTOP_BUS_NAME (kRemoteDesktopBusName); kMimeTypeTextUtf8 and kTextMimeTypes are remoting-base-s1 constants; the method and signal specs are local marker types
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::ClipboardGnome	ClipboardGnome::new
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::~ClipboardGnome	builtin Drop (the State drops the signal subscriptions, the reader and the writer)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::Start	ClipboardGnome::start (Clipboard trait)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::InjectClipboardEvent	ClipboardGnome::inject_clipboard_event (Clipboard trait)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionOwnerChanged	ClipboardGnome::on_selection_owner_changed
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionTransfer	ClipboardGnome::on_selection_transfer
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionRead	ClipboardGnome::selection_read
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionReadReply	ClipboardGnome::on_selection_read_reply
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataRead	ClipboardGnome::on_selection_data_read
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionWrite	ClipboardGnome::selection_write
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionWriteReply	ClipboardGnome::on_selection_write_reply
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataWritten	ClipboardGnome::on_selection_data_written
+remoting/host/linux/clipboard_portal.h	75	(file)	ClipboardPortal (ClientProxy is private; ClipboardEnvironment is shared with clipboard_gnome)
+remoting/host/linux/clipboard_portal.cc	293	(file)	clipboard_portal module: the ClientProxy struct; kPortalBusName and kPortalObjectPath are K_PORTAL_BUS_NAME and K_PORTAL_OBJECT_PATH of portal_utils
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::ClientProxy	builtin struct literal in ClipboardPortal::create_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::~ClientProxy	builtin Drop (the stub is dropped with the slot, so the portal weak pointer fails)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::Start	ClientProxy::start (Clipboard trait)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::InjectClipboardEvent	ClientProxy::inject_clipboard_event (Clipboard trait)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::DeliverHostClipboardEvent	ClientProxy::deliver_host_clipboard_event
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CreateClientProxy	ClipboardPortal::create_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClipboardPortal	ClipboardPortal::new
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::~ClipboardPortal	builtin Drop (reports each open transfer as failed, then the State is dropped)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SetClientProxy	ClipboardPortal::set_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::InjectClipboardEvent	ClipboardPortal::inject_clipboard_event
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::GetWeakPtr	ClipboardPortal::get_weak_ptr
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionOwnerChanged	ClipboardPortal::on_selection_owner_changed
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionTransfer	ClipboardPortal::on_selection_transfer
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CancelPendingRead	ClipboardPortal::cancel_pending_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionRead	ClipboardPortal::selection_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionReadReply	ClipboardPortal::on_selection_read_reply
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataRead	ClipboardPortal::on_selection_data_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWrite	ClipboardPortal::selection_write
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionWriteReply	ClipboardPortal::on_selection_write_reply
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataWritten	ClipboardPortal::on_selection_data_written
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWriteDone	ClipboardPortal::selection_write_done
 remoting/host/linux/gnome_desktop_display_info_monitor.h	37	(file)	GnomeDesktopDisplayInfoMonitor
 remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	(file)	linux::gnome_desktop_display_info_monitor module
 remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::GnomeDesktopDisplayInfoMonitor	GnomeDesktopDisplayInfoMonitor::new

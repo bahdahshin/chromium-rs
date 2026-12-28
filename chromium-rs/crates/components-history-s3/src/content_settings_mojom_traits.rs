@@ -9,22 +9,25 @@
 //! static members. `to_mojom` is the serialization, built from the getters,
 //! and `from_mojom` is the C++ `Read`.
 //!
-//! Ported: `PatternParts`, `ContentSetting` and `RuleMetaData`.
-//!
-//! Not ported yet: `ContentSettingsPattern`, `ContentSettingPatternSource` and
-//! `RendererContentSettingRules`. Their traits read and write the private
-//! `parts_` and `is_valid_` of `ContentSettingsPattern`, and `ContentSettingsPattern`
-//! has no accessor for them, no public constructor from its parts, and no
-//! `PartialEq`. See `lib.rs`.
+//! Ported: `PatternParts`, `ContentSettingsPattern`, `ContentSetting`,
+//! `RuleMetaData`, `ContentSettingPatternSource` and
+//! `RendererContentSettingRules`. `ContentSettingsPattern` is read and built
+//! through its public `parts()`, `is_valid()` and `from_parts()`.
 
 use chromium_base::time::{Time, TimeDelta};
+use chromium_base::value::Value;
 use chromium_mojom::components::content_settings::core::common::content_settings as mojom;
+use chromium_mojom::components::content_settings::core::common::content_settings_enums::ProviderType;
 use chromium_mojom::components::content_settings::core::common::content_settings_enums::{
     SessionModel, TpcdMetadataCohort, TpcdMetadataRuleSource,
 };
 use components_bookmarks_s1::content_settings_metadata::RuleMetaData;
-use components_content_settings_s1::content_settings::ContentSetting;
-use components_content_settings_s1::content_settings_pattern::PatternParts;
+use components_content_settings_s1::content_settings::{
+    ContentSetting, ContentSettingPatternSource, RendererContentSettingRules,
+};
+use components_content_settings_s1::content_settings_pattern::{
+    ContentSettingsPattern, PatternParts,
+};
 
 /// `StructTraits<content_settings::mojom::PatternPartsDataView,
 /// ContentSettingsPattern::PatternParts>`.
@@ -219,6 +222,138 @@ impl RuleMetaDataTraits {
     }
 }
 
+/// `StructTraits<content_settings::mojom::ContentSettingsPatternDataView,
+/// ContentSettingsPattern>`.
+pub struct ContentSettingsPatternTraits;
+
+impl ContentSettingsPatternTraits {
+    /// `StructTraits::parts`.
+    pub fn parts(r: &ContentSettingsPattern) -> &PatternParts {
+        r.parts()
+    }
+
+    /// `StructTraits::is_valid`.
+    pub fn is_valid(r: &ContentSettingsPattern) -> bool {
+        r.is_valid()
+    }
+
+    /// The serialization: the getters of the C++ traits.
+    pub fn to_mojom(r: &ContentSettingsPattern) -> mojom::ContentSettingsPattern {
+        mojom::ContentSettingsPattern {
+            parts: PatternPartsTraits::to_mojom(Self::parts(r)),
+            is_valid: Self::is_valid(r),
+        }
+    }
+
+    /// `StructTraits::Read`. Always succeeds here, like
+    /// `PatternPartsTraits::from_mojom`.
+    pub fn from_mojom(data: mojom::ContentSettingsPattern) -> ContentSettingsPattern {
+        ContentSettingsPattern::from_parts(
+            PatternPartsTraits::from_mojom(data.parts),
+            data.is_valid,
+        )
+    }
+}
+
+/// `StructTraits<content_settings::mojom::ContentSettingPatternSourceDataView,
+/// ContentSettingPatternSource>`.
+pub struct ContentSettingPatternSourceTraits;
+
+impl ContentSettingPatternSourceTraits {
+    /// `StructTraits::primary_pattern`.
+    pub fn primary_pattern(r: &ContentSettingPatternSource) -> &ContentSettingsPattern {
+        &r.primary_pattern
+    }
+
+    /// `StructTraits::secondary_pattern`.
+    pub fn secondary_pattern(r: &ContentSettingPatternSource) -> &ContentSettingsPattern {
+        &r.secondary_pattern
+    }
+
+    /// `StructTraits::setting_value`.
+    pub fn setting_value(r: &ContentSettingPatternSource) -> &Value {
+        &r.setting_value
+    }
+
+    /// `StructTraits::metadata`.
+    pub fn metadata(r: &ContentSettingPatternSource) -> &RuleMetaData {
+        &r.metadata
+    }
+
+    /// `StructTraits::source`.
+    pub fn source(r: &ContentSettingPatternSource) -> ProviderType {
+        r.source
+    }
+
+    /// `StructTraits::incognito`.
+    pub fn incognito(r: &ContentSettingPatternSource) -> bool {
+        r.incognito
+    }
+
+    /// The serialization: the getters of the C++ traits.
+    pub fn to_mojom(r: &ContentSettingPatternSource) -> mojom::ContentSettingPatternSource {
+        mojom::ContentSettingPatternSource {
+            primary_pattern: ContentSettingsPatternTraits::to_mojom(Self::primary_pattern(r)),
+            secondary_pattern: ContentSettingsPatternTraits::to_mojom(Self::secondary_pattern(r)),
+            setting_value: Self::setting_value(r).clone(),
+            metadata: RuleMetaDataTraits::to_mojom(Self::metadata(r)),
+            source: Self::source(r),
+            incognito: Self::incognito(r),
+        }
+    }
+
+    /// `StructTraits::Read`. Returns `None` where the C++ returns false: when
+    /// the metadata is not valid.
+    pub fn from_mojom(
+        data: mojom::ContentSettingPatternSource,
+    ) -> Option<ContentSettingPatternSource> {
+        Some(ContentSettingPatternSource {
+            primary_pattern: ContentSettingsPatternTraits::from_mojom(data.primary_pattern),
+            secondary_pattern: ContentSettingsPatternTraits::from_mojom(data.secondary_pattern),
+            setting_value: data.setting_value,
+            metadata: RuleMetaDataTraits::from_mojom(data.metadata)?,
+            source: data.source,
+            incognito: data.incognito,
+        })
+    }
+}
+
+/// `StructTraits<content_settings::mojom::RendererContentSettingRulesDataView,
+/// RendererContentSettingRules>`.
+pub struct RendererContentSettingRulesTraits;
+
+impl RendererContentSettingRulesTraits {
+    /// `StructTraits::mixed_content_rules`.
+    pub fn mixed_content_rules(r: &RendererContentSettingRules) -> &[ContentSettingPatternSource] {
+        &r.mixed_content_rules
+    }
+
+    /// The serialization: the getters of the C++ traits.
+    pub fn to_mojom(r: &RendererContentSettingRules) -> mojom::RendererContentSettingRules {
+        mojom::RendererContentSettingRules {
+            mixed_content_rules: Self::mixed_content_rules(r)
+                .iter()
+                .map(ContentSettingPatternSourceTraits::to_mojom)
+                .collect(),
+        }
+    }
+
+    /// `StructTraits::Read`. Returns `None` where the C++ returns false: when
+    /// one of the rules is not valid.
+    pub fn from_mojom(
+        data: mojom::RendererContentSettingRules,
+    ) -> Option<RendererContentSettingRules> {
+        let mixed_content_rules = data
+            .mixed_content_rules
+            .into_iter()
+            .map(ContentSettingPatternSourceTraits::from_mojom)
+            .collect::<Option<Vec<_>>>()?;
+        Some(RendererContentSettingRules {
+            mixed_content_rules,
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use chromium_mojom::components::content_settings::core::common::content_settings_enums::{
@@ -278,6 +413,58 @@ mod tests {
         original.set_tpcd_metadata_cohort(TpcdMetadataCohort::GRACE_PERIOD_FORCED_OFF);
         original.set_autorevocation_bypassed_by_user(true);
         let round_tripped = RuleMetaDataTraits::from_mojom(RuleMetaDataTraits::to_mojom(&original));
+        assert_eq!(Some(original), round_tripped);
+    }
+
+    /// `Roundtrips_ContentSettingsPattern`.
+    #[test]
+    fn roundtrips_content_settings_pattern() {
+        let original = ContentSettingsPattern::from_string("https://example.com:*");
+        let round_tripped = ContentSettingsPatternTraits::from_mojom(
+            ContentSettingsPatternTraits::to_mojom(&original),
+        );
+        assert_eq!(original, round_tripped);
+    }
+
+    /// `Roundtrips_ContentSettingPatternSource`.
+    #[test]
+    fn roundtrips_content_setting_pattern_source() {
+        let mut metadata = RuleMetaData::default();
+        metadata.set_expiration_and_lifetime(
+            Time::UNIX_EPOCH + TimeDelta::from_secs(234),
+            TimeDelta::from_days(2),
+        );
+        let original = ContentSettingPatternSource {
+            primary_pattern: ContentSettingsPattern::from_string("https://example.com:*"),
+            secondary_pattern: ContentSettingsPattern::from_string("https://foo.com:*"),
+            setting_value: Value::from(123),
+            metadata,
+            source: ProviderType::kNone,
+            incognito: true,
+        };
+        let round_tripped = ContentSettingPatternSourceTraits::from_mojom(
+            ContentSettingPatternSourceTraits::to_mojom(&original),
+        );
+        assert_eq!(Some(original), round_tripped);
+    }
+
+    /// `Roundtrips_RendererContentSettingRules`.
+    #[test]
+    fn roundtrips_renderer_content_setting_rules() {
+        let source = ContentSettingPatternSource {
+            primary_pattern: ContentSettingsPattern::from_string("https://mixed-content.com:*"),
+            secondary_pattern: ContentSettingsPattern::new(),
+            setting_value: Value::default(),
+            metadata: RuleMetaData::default(),
+            source: ProviderType::default(),
+            incognito: false,
+        };
+        let original = RendererContentSettingRules {
+            mixed_content_rules: vec![source],
+        };
+        let round_tripped = RendererContentSettingRulesTraits::from_mojom(
+            RendererContentSettingRulesTraits::to_mojom(&original),
+        );
         assert_eq!(Some(original), round_tripped);
     }
 }

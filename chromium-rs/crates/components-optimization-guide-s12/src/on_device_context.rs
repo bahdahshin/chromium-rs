@@ -242,6 +242,28 @@ impl<M: MultimodalProto> CreateSubstitutions for ViewSubstitutions<'_, M> {
     }
 }
 
+/// `OnDeviceOptions::adapter->ConstructInputString(request, want_input_context)`:
+/// the substitution result of `request`, or `None` when the adapter cannot
+/// make it. The result has the input and `should_ignore_input_context`.
+pub fn construct_substitution_result<M: MultimodalProto>(
+    opts: &OnDeviceOptions,
+    request: MultimodalMessageReadView<'_, M, AudioBuffer>,
+    want_input_context: bool,
+) -> Option<SubstitutionResult> {
+    let adapter = opts.adapter.as_ref()?;
+    let type_name = request.get_type_name();
+    let substitutions = ViewSubstitutions {
+        view: request,
+        bitmap_to_mojom: &*opts.bitmap_to_mojom,
+    };
+    let rendered = adapter.construct_input_string(
+        &RequestType(type_name),
+        want_input_context,
+        &substitutions,
+    )?;
+    rendered.0
+}
+
 /// The mojom `Capabilities` of a session. The mojom struct has no flag for
 /// tool use, so that flag is not passed.
 fn to_mojom_capabilities(capabilities: &Capabilities) -> MojomCapabilities {

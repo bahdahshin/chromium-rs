@@ -12,27 +12,30 @@
 //! - `chrome/services/sharing/nearby/decoder/nearby_decoder.{h,cc}`: [`nearby_decoder`].
 //! - `chrome/services/sharing/nearby/platform/ble_peripheral.{h,cc}`: [`ble_peripheral`].
 //! - `chrome/services/sharing/nearby/platform/ble_medium.{h,cc}`: [`ble_medium`].
+//! - `chrome/services/sharing/nearby/platform/wifi_lan_medium.{h,cc}`: [`wifi_lan_medium`].
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the Wi-Fi LAN medium is not
-//! ported, with its 24 C++ tests.
+//! This crate has not been accepted, because two C++ tests of the Wi-Fi LAN
+//! medium are not ported, and the others have not been compared with the C++.
 //!
 //! ## Not ported
 //!
-//! - `chrome/services/sharing/nearby/platform/wifi_lan_medium.{h,cc}`: not
-//!   ported yet. It is the one open part of this crate. Its functions are
-//!   `missing` in PORTED.tsv, with the reason that it is not ported yet. That
-//!   class needs traits for the TCP socket factory, CrosNetworkConfig, the
-//!   firewall hole factory and the mDNS manager, plus the blocking calls on a
-//!   sequenced task runner that the C++ uses.
 //! - `chrome/services/sharing/nearby/decoder/nearby_decoder_decode_*_fuzzer.cc`:
 //!   fuzzer entry points, which are not part of the service.
 //!
 //! ## Tests not ported
 //!
-//! - `chrome/services/sharing/nearby/platform/wifi_lan_medium_unittest.cc`: not
-//!   ported yet. It tests `wifi_lan_medium`, which is not ported yet.
+//! - `chrome/services/sharing/nearby/platform/wifi_lan_medium_unittest.cc`:
+//!   `WifiLanMediumTest.Connect_DestroyWhileWaiting` and
+//!   `WifiLanMediumTest.Listen_DestroyWhileWaiting` are not ported. Each starts
+//!   three calls that block on their own threads, and destroys the medium
+//!   while they wait, to check that every waiting call returns null. The port
+//!   runs each call on the calling thread, and returns its result before any
+//!   other code can run. The mojo handles that a second thread would need, such
+//!   as `DataPipeConsumer`, are `Rc`-based in this tree and cannot be moved to
+//!   another thread. So no call can be waiting when the medium is destroyed.
+//!   The other 22 tests of that file are ported in `wifi_lan_medium::tests`.
 //!
 //! Every other TEST and TEST_P of the ported test files is ported, including
 //! `AdvertisementDecoderDeviceTypeTest`, whose four parameters run in one test.
@@ -92,6 +95,36 @@
 //!   as the C++ destructor does.
 //! - `ble_medium`: the histograms are recorded in a `Histograms` that the caller
 //!   passes, instead of `base::UmaHistogram*`.
+//! - `wifi_lan_medium`: each blocking call returns its result at once. The
+//!   C++ waits on a background sequence, and the mojo handles of this tree
+//!   cannot leave one thread. The steps of the callback chains run in the C++
+//!   order. `ConnectToService()` and `ListenForService()` are the calls that
+//!   the C++ tests run on several threads: here the tests run them one after
+//!   another, with the same inputs and expected values.
+//! - `wifi_lan_medium`: the mojo interfaces `TcpSocketFactory`,
+//!   `FirewallHoleFactory`, `CrosNetworkConfig` and `MdnsManager` are traits
+//!   with the calls that the class makes. `CrosNetworkConfig` returns the
+//!   fields that the class reads (`NetworkStateSummary`, `ManagedPropertiesSummary`),
+//!   since the full mojom structs have no `Default`. The network filter is the
+//!   mojom `NetworkFilter`.
+//! - `wifi_lan_medium`: a result of `net::OK` from `CreateTCPConnectedSocket()`
+//!   or `CreateTCPServerSocket()` without a socket is a failure of the attempt.
+//!   The port does not go on with missing values.
+//! - `wifi_lan_medium`: `api::NsdServiceInfo` and `api::CancellationFlag` are
+//!   not in the source tree. `NsdServiceInfo` keeps the IP address and the TXT
+//!   values as bytes, as the C++ strings are. `CancellationFlag` is a `Cell`.
+//! - `wifi_lan_medium`: the traffic annotation is not passed to the socket
+//!   factory. It only labels the traffic for the network service.
+//! - `wifi_lan_medium`: the callbacks of a discovery session are shared
+//!   (`Rc`), so the table is not borrowed while a callback runs, and a
+//!   callback may call back into the medium.
+//! - `wifi_lan_medium`: the `int` port of `ConnectToService()` is truncated to
+//!   16 bits, as the C++ implicit conversion does.
+//! - `wifi_lan_medium`: the mdns observer holds a `Weak` reference to the table
+//!   of discovery sessions, so the manager does not keep the medium alive.
+//! - `wifi_lan_medium`: `Drop` clears the discovery sessions and finishes the
+//!   pending calls as canceled. The remotes are released when the fields are
+//!   dropped, after that. In this port no call is pending at that point.
 
 pub mod advertisement_decoder;
 pub mod ble_medium;
@@ -99,3 +132,4 @@ pub mod ble_peripheral;
 pub mod nearby_decoder;
 pub mod overview_response_parser;
 pub mod single_file_tar_reader;
+pub mod wifi_lan_medium;

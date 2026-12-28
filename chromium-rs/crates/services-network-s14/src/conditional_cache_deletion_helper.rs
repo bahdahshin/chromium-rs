@@ -37,6 +37,10 @@ struct State {
     completion_callback: Option<Box<dyn FnOnce()>>,
     /// `iterator_`. Taken out while an open call is in progress.
     iterator: Option<Box<dyn BackendIterator>>,
+    /// The result of an `open_next_entry` callback that ran before the call
+    /// returned. The loop in `iterate_over_entries` takes it as its next step,
+    /// instead of recursing as the C++ does.
+    deferred: Option<EntryResult>,
     /// `previous_entry_`: the entry from the last step, closed in the next step.
     previous_entry: Option<Box<dyn Entry>>,
     post: PostTask,
@@ -96,6 +100,7 @@ impl ConditionalCacheDeletionHelper {
                 completion_callback: Some(completion_callback),
                 iterator: Some(cache.create_iterator()),
                 previous_entry: None,
+                deferred: None,
                 post,
             })),
         };
@@ -145,20 +150,35 @@ fn iterate_over_entries(state: &Rc<RefCell<State>>, mut result: EntryResult) {
         state.borrow_mut().previous_entry = entry;
         // The iterator is taken out of the state while it runs, so that a callback
         // that runs at once does not find the state borrowed.
-        // The iterator is None only when `open_next_entry` has called its callback
-        // synchronously, which the disk cache contract does not do. In that case
-        // this step stops here, and the iteration does not complete.
+        // The iterator is always there at this point: the callback below does not
+        // start a nested walk while the iterator is taken out.
         let Some(mut iterator) = state.borrow_mut().iterator.take() else {
             return;
         };
         let weak: Weak<RefCell<State>> = Rc::downgrade(state);
-        result = iterator.open_next_entry(Box::new(move |next: EntryResult| {
-            if let Some(state) = weak.upgrade() {
+        let returned = iterator.open_next_entry(Box::new(move |next: EntryResult| {
+            let Some(state) = weak.upgrade() else {
+                // The helper is gone. `next` is dropped here, which closes its entry.
+                return;
+            };
+            let iterator_is_out = state.borrow().iterator.is_none();
+            if iterator_is_out {
+                // The callback ran before `open_next_entry` returned. Hand the
+                // result to the loop below, which goes on with it, so that the
+                // walk completes as it does in C++.
+                state.borrow_mut().deferred = Some(next);
+            } else {
                 iterate_over_entries(&state, next);
             }
-            // Otherwise `next` is dropped here, which closes its entry.
         }));
-        state.borrow_mut().iterator = Some(iterator);
+        // A synchronous callback has the result for this step. Otherwise the
+        // iterator returned it.
+        let deferred = {
+            let mut s = state.borrow_mut();
+            s.iterator = Some(iterator);
+            s.deferred.take()
+        };
+        result = deferred.unwrap_or(returned);
     }
 }
 
@@ -560,5 +580,150 @@ mod tests {
             task();
         }
         assert!(*done.borrow());
+    }
+
+    /// Answers each step by calling the callback before `open_next_entry`
+    /// returns, and returns `ERR_IO_PENDING`, as the disk cache may do.
+    struct SyncCallbackIterator {
+        pending: VecDeque<(Vec<u8>, Time)>,
+        log: Rc<RefCell<Log>>,
+    }
+
+    impl BackendIterator for SyncCallbackIterator {
+        fn open_next_entry(&mut self, callback: EntryResultCallback) -> EntryResult {
+            let next = match self.pending.pop_front() {
+                Some((key, last_used)) => EntryResult::make_opened(Box::new(FakeEntry {
+                    key,
+                    last_used,
+                    log: self.log.clone(),
+                })),
+                None => EntryResult::make_error(ERR_FAILED),
+            };
+            callback(next);
+            EntryResult::make_error(ERR_IO_PENDING)
+        }
+    }
+
+    #[test]
+    fn synchronous_callbacks_walk_every_entry_and_complete() {
+        let log = Rc::new(RefCell::new(Log::default()));
+        let mut backend = SyncCallbackBackend {
+            entries: vec![
+                (key("https://a.com/one"), Time::from_time_t(100)),
+                (key("https://a.com/two"), Time::from_time_t(150)),
+                (key("https://a.com/three"), Time::from_time_t(200)),
+            ],
+            log: log.clone(),
+        };
+        let done = Rc::new(RefCell::new(false));
+        let d = done.clone();
+        let (post, queue) = queue_poster();
+        let _helper = ConditionalCacheDeletionHelper::create_and_start(
+            &mut backend,
+            matcher_for_host("a.com"),
+            Time::from_time_t(0),
+            Time::from_time_t(0),
+            Box::new(move || *d.borrow_mut() = true),
+            post,
+        );
+        // All three entries are walked in the one call, with no recursion.
+        assert_eq!(log.borrow().doomed.len(), 3);
+        assert_eq!(log.borrow().closed.len(), 3);
+        assert!(!*done.borrow());
+        let tasks: Vec<_> = queue.borrow_mut().drain(..).collect();
+        assert_eq!(tasks.len(), 1);
+        for task in tasks {
+            task();
+        }
+        assert!(*done.borrow());
+    }
+
+    /// A backend whose iterator calls back synchronously.
+    struct SyncCallbackBackend {
+        entries: Vec<(Vec<u8>, Time)>,
+        log: Rc<RefCell<Log>>,
+    }
+
+    impl Backend for SyncCallbackBackend {
+        fn get_cache_type(&self) -> net_base_s4::cache_type::CacheType {
+            net_base_s4::cache_type::CacheType::DiskCache
+        }
+        fn get_entry_count(
+            &self,
+            _callback: net_http_s4::disk_cache::GetEntryCountCallback,
+        ) -> Result<i32, net_base_s2::net_error_list::Error> {
+            Err(ERR_NOT_IMPLEMENTED)
+        }
+        fn open_or_create_entry(
+            &mut self,
+            _k: &[u8],
+            _p: net_base_s2::request_priority::RequestPriority,
+            _c: EntryResultCallback,
+        ) -> EntryResult {
+            EntryResult::make_error(ERR_NOT_IMPLEMENTED)
+        }
+        fn open_entry(
+            &mut self,
+            _k: &[u8],
+            _p: net_base_s2::request_priority::RequestPriority,
+            _c: EntryResultCallback,
+        ) -> EntryResult {
+            EntryResult::make_error(ERR_NOT_IMPLEMENTED)
+        }
+        fn create_entry(
+            &mut self,
+            _k: &[u8],
+            _p: net_base_s2::request_priority::RequestPriority,
+            _c: EntryResultCallback,
+        ) -> EntryResult {
+            EntryResult::make_error(ERR_NOT_IMPLEMENTED)
+        }
+        fn doom_entry(
+            &mut self,
+            _k: &[u8],
+            _p: net_base_s2::request_priority::RequestPriority,
+            _c: CompletionOnceCallback,
+        ) -> net_base_s2::net_error_list::Error {
+            ERR_NOT_IMPLEMENTED
+        }
+        fn doom_all_entries(
+            &mut self,
+            _c: CompletionOnceCallback,
+        ) -> net_base_s2::net_error_list::Error {
+            ERR_NOT_IMPLEMENTED
+        }
+        fn doom_entries_between(
+            &mut self,
+            _a: Time,
+            _b: Time,
+            _c: CompletionOnceCallback,
+        ) -> net_base_s2::net_error_list::Error {
+            ERR_NOT_IMPLEMENTED
+        }
+        fn doom_entries_since(
+            &mut self,
+            _a: Time,
+            _c: CompletionOnceCallback,
+        ) -> net_base_s2::net_error_list::Error {
+            ERR_NOT_IMPLEMENTED
+        }
+        fn calculate_size_of_all_entries(&mut self, _c: Box<dyn FnOnce(i64)>) -> i64 {
+            0
+        }
+        fn create_iterator(&mut self) -> Box<dyn BackendIterator> {
+            Box::new(SyncCallbackIterator {
+                pending: self.entries.iter().cloned().collect(),
+                log: self.log.clone(),
+            })
+        }
+        fn get_stats(&mut self, _stats: &mut Vec<(Vec<u8>, Vec<u8>)>) {}
+        fn on_external_cache_hit(&mut self, _key: &[u8]) {}
+        fn max_file_size(&self) -> i64 {
+            0
+        }
+        fn set_max_bytes(&mut self, _max_bytes: i64) {}
+        fn get_max_bytes_for_testing(&self) -> i64 {
+            0
+        }
     }
 }

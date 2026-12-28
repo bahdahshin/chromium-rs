@@ -40,55 +40,58 @@ device/bluetooth/bluetooth_socket_net.cc	260	BluetoothSocketNet::OnSocketWriteCo
 device/bluetooth/bluetooth_socket_net.cc	260	BluetoothSocketNet::PostReceiveCompletion	BluetoothSocketNet::post_receive_completion
 device/bluetooth/bluetooth_socket_net.cc	260	BluetoothSocketNet::PostReceiveErrorCompletion	BluetoothSocketNet::receive
 device/bluetooth/bluetooth_socket_net.cc	260	BluetoothSocketNet::PostSendCompletion	BluetoothSocketNet::send
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	(file)	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::~Observer	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterAdded	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterRemoved	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterPropertyChanged	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::AddObserver	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveObserver	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::GetAdapters	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::GetProperties	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StartDiscovery	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StopDiscovery	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveDevice	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::SetDiscoveryFilter	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::CreateServiceRecord	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveServiceRecord	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::ConnectDevice	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	(file)	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	WriteNumberAttribute	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	WriteAttribute	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	ErrorResponseToError	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	OnResponseAdapter	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::DiscoveryFilter::CopyFrom	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Error::Error	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Properties::Properties	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::~BluetoothAdapterClientImpl	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::AddObserver	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveObserver	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::GetAdapters	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::CreateProperties	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::GetProperties	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::StartDiscovery	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::StopDiscovery	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveDevice	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::SetDiscoveryFilter	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::CreateServiceRecord	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveServiceRecord	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ConnectDevice	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::Init	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ObjectAdded	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ObjectRemoved	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnPropertyChanged	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnMethodResponse	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnError	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnResponse	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnCreateServiceRecordResponse	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnConnectDeviceResponse	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Create	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::StartDiscovery	missing not ported yet
-device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::StopDiscovery	missing not ported yet
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	(file)	BluetoothAdapterClient, BluetoothAdapterClientObserver, AddressType, DiscoveryFilter, Error, Properties, ResponseCallback, ServiceRecordCallback, ConnectDeviceCallback, ErrorCallback, OnceClosure, NO_RESPONSE_ERROR, UNKNOWN_ADAPTER_ERROR
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::~Observer	builtin Drop
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterAdded	BluetoothAdapterClientObserver::adapter_added
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterRemoved	BluetoothAdapterClientObserver::adapter_removed
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::Observer::AdapterPropertyChanged	BluetoothAdapterClientObserver::adapter_property_changed
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::AddObserver	BluetoothAdapterClient::add_observer
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveObserver	BluetoothAdapterClient::remove_observer
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::GetAdapters	BluetoothAdapterClient::get_adapters
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::GetProperties	BluetoothAdapterClient::get_properties
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StartDiscovery	BluetoothAdapterClient::start_discovery
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StartDiscovery	BluetoothAdapterClient::start_discovery_with_closure
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StopDiscovery	BluetoothAdapterClient::stop_discovery
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::StopDiscovery	BluetoothAdapterClient::stop_discovery_with_closure
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveDevice	BluetoothAdapterClient::remove_device
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::SetDiscoveryFilter	BluetoothAdapterClient::set_discovery_filter
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::CreateServiceRecord	BluetoothAdapterClient::create_service_record
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::RemoveServiceRecord	BluetoothAdapterClient::remove_service_record
+device/bluetooth/dbus/bluetooth_adapter_client.h	120	BluetoothAdapterClient::ConnectDevice	BluetoothAdapterClient::connect_device
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	(file)	BLUEZ_ADDRESS_TYPE_PUBLIC, BLUEZ_ADDRESS_TYPE_RANDOM, BLUEZ_AUTO_TRANSPORT, property and parameter names, BLUETOOTH_ADAPTER_INTERFACE, BLUETOOTH_OBJECT_MANAGER_SERVICE_PATH, new_registered, on_response_adapter, error_response_to_error, create
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	WriteNumberAttribute	write_number_attribute
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	WriteAttribute	write_attribute
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	ErrorResponseToError	error_response_to_error
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	OnResponseAdapter	on_response_adapter
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::DiscoveryFilter::CopyFrom	DiscoveryFilter::copy_from
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Error::Error	Error::new
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Properties::Properties	Properties::new
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::~BluetoothAdapterClientImpl	builtin Drop
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::AddObserver	BluetoothAdapterClientImpl::add_observer
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveObserver	BluetoothAdapterClientImpl::remove_observer
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::GetAdapters	BluetoothAdapterClientImpl::get_adapters
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::CreateProperties	BluetoothAdapterClientImpl::create_properties
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::GetProperties	BluetoothAdapterClientImpl::get_properties
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::StartDiscovery	BluetoothAdapterClientImpl::start_discovery
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::StopDiscovery	BluetoothAdapterClientImpl::stop_discovery
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveDevice	BluetoothAdapterClientImpl::remove_device
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::SetDiscoveryFilter	BluetoothAdapterClientImpl::set_discovery_filter
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::CreateServiceRecord	BluetoothAdapterClientImpl::create_service_record
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::RemoveServiceRecord	BluetoothAdapterClientImpl::remove_service_record
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ConnectDevice	BluetoothAdapterClientImpl::connect_device
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::Init	BluetoothAdapterClientImpl::init
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ObjectAdded	BluetoothAdapterClientImpl::object_added
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::ObjectRemoved	BluetoothAdapterClientImpl::object_removed
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnPropertyChanged	BluetoothAdapterClientImpl::on_property_changed
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnMethodResponse	BluetoothAdapterClientImpl::on_method_reply
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnError	run_error_callback
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnResponse	BluetoothAdapterClientImpl::on_response_reply
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnCreateServiceRecordResponse	BluetoothAdapterClientImpl::on_create_service_record_reply
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClientImpl::OnConnectDeviceResponse	BluetoothAdapterClientImpl::on_connect_device_reply
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::Create	create
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::StartDiscovery	on_response_adapter
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::StartDiscovery	BluetoothAdapterClient::start_discovery_with_closure
+device/bluetooth/dbus/bluetooth_adapter_client.cc	517	BluetoothAdapterClient::StopDiscovery	BluetoothAdapterClient::stop_discovery_with_closure
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.h	62	(file)	properties, permissions
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	(file)	properties, permissions
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	StructTraits::broadcast	properties::broadcast
@@ -113,29 +116,27 @@ device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	StructTrai
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	StructTraits::read_encrypted_authenticated	permissions::read_encrypted_authenticated
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	StructTraits::write_encrypted_authenticated	permissions::write_encrypted_authenticated
 device/bluetooth/public/mojom/gatt_characteristic_mojom_traits.cc	168	StructTraits:: Read	permissions::from_mojom
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.h	84	(file)	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	(file)	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::SqliteBlobToDataPipe	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::~SqliteBlobToDataPipe	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::Start	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::OnDataPipeSignaled	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::ReadMore	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::OnComplete	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Clone	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::AsDataPipeGetter	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadRange	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadAll	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::GetMetadata	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::GetInternalUUID	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Clone	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Read	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Read	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::DoReadBlob	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ActiveBlobStreamer	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReleaseDatabaseResources	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::BindRegistryBlob	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::AddReceiver	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::OnMojoDisconnect	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ClampReadLength	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadBlobBytes	missing not ported yet
-content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::BlobReadComplete	missing not ported yet
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.h	84	(file)	ActiveBlobStreamer, the Blob, DataPipeGetter and BlobDataItemReader implementations, and BlobEndpoint
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	(file)	SqliteBlobToDataPipe, MAX_READ_CHUNK, WRITABLE_POLL_INTERVAL, generate_random_v4_uuid, disconnect_handler, WeakBlob, WeakDataPipeGetter, WeakBlobDataItemReader
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::SqliteBlobToDataPipe	SqliteBlobToDataPipe::new
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::~SqliteBlobToDataPipe	builtin Drop
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::Start	SqliteBlobToDataPipe::start
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::OnDataPipeSignaled	SqliteBlobToDataPipe::arm_poll
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::ReadMore	SqliteBlobToDataPipe::read_more
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::SqliteBlobToDataPipe::OnComplete	SqliteBlobToDataPipe::on_complete
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Clone	ActiveBlobStreamer::clone
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::AsDataPipeGetter	ActiveBlobStreamer::as_data_pipe_getter
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadRange	ActiveBlobStreamer::read_range
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadAll	ActiveBlobStreamer::read_all
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::GetMetadata	ActiveBlobStreamer::get_metadata
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::GetInternalUUID	ActiveBlobStreamer::get_internal_uuid
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::Read	ActiveBlobStreamer::read
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::DoReadBlob	ActiveBlobStreamer::do_read_blob
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ActiveBlobStreamer	ActiveBlobStreamer::new
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReleaseDatabaseResources	ActiveBlobStreamer::release_database_resources
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::BindRegistryBlob	ActiveBlobStreamer::bind_registry_blob
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::AddReceiver	ActiveBlobStreamer::add_receiver
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::OnMojoDisconnect	ActiveBlobStreamer::on_mojo_disconnect
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ClampReadLength	ActiveBlobStreamer::clamp_read_length
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::ReadBlobBytes	ActiveBlobStreamer::read_blob_bytes
+content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc	302	ActiveBlobStreamer::BlobReadComplete	ActiveBlobStreamer::blob_read_complete

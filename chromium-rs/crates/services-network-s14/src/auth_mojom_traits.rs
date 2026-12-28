@@ -60,6 +60,36 @@ pub fn read_auth_credentials(data: &mojom::AuthCredentials) -> Option<AuthCreden
     Some(AuthCredentials::from_parts(&username, &password))
 }
 
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::is_proxy`.
+pub fn is_proxy(auth_challenge_info: &AuthChallengeInfo) -> bool {
+    auth_challenge_info.is_proxy
+}
+
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::challenger`.
+pub fn challenger(auth_challenge_info: &AuthChallengeInfo) -> &SchemeHostPort {
+    &auth_challenge_info.challenger
+}
+
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::scheme`.
+pub fn scheme(auth_challenge_info: &AuthChallengeInfo) -> &str {
+    &auth_challenge_info.scheme
+}
+
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::realm`.
+pub fn realm(auth_challenge_info: &AuthChallengeInfo) -> &str {
+    &auth_challenge_info.realm
+}
+
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::challenge`.
+pub fn challenge(auth_challenge_info: &AuthChallengeInfo) -> &str {
+    &auth_challenge_info.challenge
+}
+
+/// `StructTraits<AuthChallengeInfoDataView, net::AuthChallengeInfo>::path`.
+pub fn path(auth_challenge_info: &AuthChallengeInfo) -> &str {
+    &auth_challenge_info.path
+}
+
 /// `StructTraits<AuthCredentialsDataView, net::AuthCredentials>::username`: the
 /// username of the credentials, as UTF-16 units.
 pub fn username(auth_credentials: &AuthCredentials) -> &[u16] {
@@ -136,5 +166,31 @@ mod tests {
             &"p\u{1F600}".encode_utf16().collect::<Vec<_>>(),
         );
         assert_eq!(out, expected);
+    }
+
+    #[test]
+    fn getters_return_the_challenge_fields() {
+        let info =
+            read_auth_challenge_info(&NoIdna, &challenge("https", "example.com", 443)).unwrap();
+        assert!(super::is_proxy(&info));
+        assert_eq!(super::challenger(&info).host(), b"example.com");
+        assert_eq!(super::scheme(&info), "basic");
+        assert_eq!(super::realm(&info), "realm");
+        assert_eq!(super::challenge(&info), "Basic realm=\"realm\"");
+        assert_eq!(super::path(&info), "/path");
+    }
+
+    #[test]
+    fn credential_getters_return_utf16_units() {
+        let data = mojom::AuthCredentials {
+            username: "ab".to_string(),
+            password: "c".to_string(),
+        };
+        let out = read_auth_credentials(&data).unwrap();
+        assert_eq!(
+            super::username(&out),
+            &[u16::from(b'a'), u16::from(b'b')][..]
+        );
+        assert_eq!(super::password(&out), &[u16::from(b'c')][..]);
     }
 }

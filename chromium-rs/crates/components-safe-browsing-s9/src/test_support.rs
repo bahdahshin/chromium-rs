@@ -120,3 +120,17 @@ pub fn make_prefs(setup: impl FnOnce(&PrefRegistry)) -> Rc<PrefService> {
     factory.set_user_prefs(Some(Rc::new(MemoryPrefStore::default())));
     factory.create(registry)
 }
+
+/// As [`make_prefs`], with a managed store that the test fills in, so that
+/// the prefs become managed. Returns the managed store too.
+pub fn make_prefs_with_managed(
+    setup: impl FnOnce(&PrefRegistry),
+) -> (Rc<PrefService>, Rc<MemoryPrefStore>) {
+    let registry = Rc::new(PrefRegistry::new());
+    setup(&registry);
+    let managed = Rc::new(MemoryPrefStore::default());
+    let mut factory = PrefServiceFactory::default();
+    factory.set_user_prefs(Some(Rc::new(MemoryPrefStore::default())));
+    factory.set_managed_prefs(Some(managed.clone()));
+    (factory.create(registry), managed)
+}

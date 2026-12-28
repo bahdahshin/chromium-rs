@@ -1,0 +1,110 @@
+# C++ file	lines	function	in Rust
+chrome/services/file_util/single_file_tar_file_extractor.h	18	(file)	SingleFileTarFileExtractor
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	(file)	TAR_BUFFER_SIZE, ExtractorFile, StdFile, read_tar_file, extract_inner
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	TarExtractorInner::TarExtractorInner	builtin struct literal (the arguments of extract_inner)
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	TarExtractorInner::Extract	extract_inner
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	TarExtractorInner::CloseFiles	ExtractorFile::close
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	TarExtractorInner::ReadTarFile	read_tar_file
+chrome/services/file_util/single_file_tar_file_extractor.cc	80	SingleFileTarFileExtractor::Extract	SingleFileTarFileExtractor::extract
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.h	25	(file)	PrefetchMode, PrefetchModeScheduler
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	(file)	PrefetchMode
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::PrefetchModeScheduler	PrefetchModeScheduler::new
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::~PrefetchModeScheduler	builtin nothing to release
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::UpdateMode	PrefetchModeScheduler::update_mode
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::Reset	PrefetchModeScheduler::reset
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::GetPrefetchMode	PrefetchModeScheduler::get_prefetch_mode
+chrome/services/readaloud/prefetch/prefetch_mode_scheduler.cc	40	PrefetchModeScheduler::GetTargetPrefetchDuration	PrefetchModeScheduler::get_target_prefetch_duration
+chrome/services/readaloud/prefetch/prefetch_manager.h	93	(file)	CachedCompressedSegment, SynthesisResultStatus, PrefetchManager
+chrome/services/readaloud/prefetch/prefetch_manager.h	93	PrefetchManager::GetWeakPtr	PrefetchManager::get_weak_ptr
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	(file)	MAX_PREFETCH_LOOKAHEAD
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	CachedCompressedSegment::CachedCompressedSegment	CachedCompressedSegment::new (the defaulted copy and move operations are builtin)
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::PrefetchManager	PrefetchManager::new
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::ResetSession	PrefetchManager::reset_session
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::CancelInflightRequests	PrefetchManager::cancel_inflight_requests
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::SetRequestSynthesisCallback	PrefetchManager::set_request_synthesis_callback
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::SchedulePrefetch	PrefetchManager::schedule_prefetch
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::OnSynthesisResponse	PrefetchManager::on_synthesis_response
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::UpdatePrefetchMode	PrefetchManager::update_prefetch_mode
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetPrefetchMode	PrefetchManager::get_prefetch_mode
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetTargetPrefetchDuration	PrefetchManager::get_target_prefetch_duration
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::HasCachedSegment	PrefetchManager::has_cached_segment
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetCachedSegment	PrefetchManager::get_cached_segment
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::InsertCachedSegment	PrefetchManager::insert_cached_segment
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::ClearCache	PrefetchManager::clear_cache
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetTimelineChunkCount	PrefetchManager::get_timeline_chunk_count
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetCurrentSequenceId	PrefetchManager::get_current_sequence_id
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetInflightRequestCount	PrefetchManager::get_inflight_request_count
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::MaybeIssueSynthesisRequest	PrefetchManager::maybe_issue_synthesis_request
+chrome/services/readaloud/prefetch/prefetch_manager.cc	194	PrefetchManager::GetRequiredPrefetchChunks	PrefetchManager::get_required_prefetch_chunks
+chrome/services/readaloud/synthesis_response_parser.h	42	(file)	SynthesisParseError, HighlightingTimingError, ParsedSynthesisResult, TimingBounds
+chrome/services/readaloud/synthesis_response_parser.cc	101	(file)	PARSE_ERROR_HISTOGRAM, TIMING_ERROR_HISTOGRAM, character_offset
+chrome/services/readaloud/synthesis_response_parser.cc	101	CalculateMonotonicTimingBounds	calculate_monotonic_timing_bounds
+chrome/services/readaloud/synthesis_response_parser.cc	101	ExtractWordTimingsAndRecordErrors	extract_word_timings_and_record_errors
+chrome/services/readaloud/synthesis_response_parser.cc	101	ParseAndValidateSynthesisResponse	parse_and_validate_synthesis_response
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.h	49	(file)	WifiDirectServerSocketError, TcpServerSocketRemote, FirewallHoleRemote, WifiDirectServerSocket
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	(file)	ACCEPT_RESULT_HISTOGRAM, ACCEPT_ERROR_HISTOGRAM
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::WifiDirectServerSocket	WifiDirectServerSocket::new
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::~WifiDirectServerSocket	builtin Drop for WifiDirectServerSocket
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::GetIPAddress	WifiDirectServerSocket::get_ip_address
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::GetPort	WifiDirectServerSocket::get_port
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::Accept	WifiDirectServerSocket::accept
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::Close	WifiDirectServerSocket::close
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::DoAccept	WifiDirectServerSocket::do_accept
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::OnAccept	WifiDirectServerSocket::do_accept (the OnAccept step)
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::CloseSocket	WifiDirectServerSocket::close_socket
+chrome/services/sharing/nearby/platform/wifi_direct_server_socket.cc	146	WifiDirectServerSocket::OnFirewallHoleDisconnect	WifiDirectServerSocket::on_firewall_hole_disconnect
+chrome/services/sharing/nearby/platform/wifi_direct_medium.h	109	(file)	WifiDirectServiceError, CancellationFlag, WifiDirectCredentials, WifiDirectConnectionRemote, WifiDirectManagerRemote, FirewallHoleFactoryRemote, WifiDirectNetwork, WifiDirectMedium
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	(file)	CONNECT_TO_SERVICE, LISTEN_FOR_SERVICE
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::WifiDirectMedium	WifiDirectMedium::new
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::IsInterfaceValid	WifiDirectMedium::is_interface_valid
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::StartWifiDirect	WifiDirectMedium::start_wifi_direct
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::StopWifiDirect	WifiDirectMedium::stop_wifi_direct
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::ConnectWifiDirect	WifiDirectMedium::connect_wifi_direct
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::DisconnectWifiDirect	WifiDirectMedium::disconnect_wifi_direct
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::ConnectToService	WifiDirectMedium::connect_to_service
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::ListenForService	WifiDirectMedium::listen_for_service
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::GetDynamicPortRange	WifiDirectMedium::get_dynamic_port_range
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::GetCapabilities	WifiDirectMedium::is_interface_valid (the GetCapabilities step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnCapabilities	WifiDirectMedium::is_interface_valid (the OnCapabilities step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::CreateGroup	WifiDirectMedium::start_wifi_direct (the CreateGroup step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnGroupCreated	WifiDirectMedium::start_wifi_direct (the OnGroupCreated step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnProperties	WifiDirectMedium::on_properties
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::ConnectGroup	WifiDirectMedium::connect_wifi_direct (the ConnectGroup step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnGroupConnected	WifiDirectMedium::connect_wifi_direct (the OnGroupConnected step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::AssociateSocket	WifiDirectMedium::associate_socket
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnSocketAssociated	WifiDirectMedium::associate_socket (the OnSocketAssociated step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::CreateAndListenToSocket	WifiDirectMedium::create_and_listen_to_socket
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::CreateAndConnectSocket	WifiDirectMedium::create_and_connect_socket
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnSocketConnected	WifiDirectMedium::create_and_connect_socket (the OnSocketConnected step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OpenFirewallHole	WifiDirectMedium::listen_for_service (the OpenFirewallHole step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnFirewallHoleCreated	WifiDirectMedium::listen_for_service (the OnFirewallHoleCreated step)
+chrome/services/sharing/nearby/platform/wifi_direct_medium.cc	444	WifiDirectMedium::OnDisconnect	WifiDirectMedium::on_disconnect
+base/json/string_escape.h	18	(file)	escape_json_string, get_quoted_json_string, escape_bytes_as_invalid_json_string
+base/json/string_escape.cc	129	(file)	REPLACEMENT_CODE_POINT, append_u16_escape, read_utf8_character, read_utf16_character
+base/json/string_escape.cc	129	EscapeSpecialCodePoint	escape_special_code_point
+base/json/string_escape.cc	129	EscapeJSONStringImpl	escape_json_string_impl
+base/json/string_escape.cc	129	EscapeJSONString	escape_json_string
+base/json/string_escape.cc	129	EscapeJSONString	escape_json_string_utf16
+base/json/string_escape.cc	129	GetQuotedJSONString	get_quoted_json_string
+base/json/string_escape.cc	129	GetQuotedJSONString	get_quoted_json_string_utf16
+base/json/string_escape.cc	129	EscapeBytesAsInvalidJSONString	escape_bytes_as_invalid_json_string
+chrome/updater/app/app_wakeall.h	8	(file)	AppWakeAll, make_app_wake_all
+chrome/updater/app/app_wakeall.cc	70	(file)	WAKE_TIMEOUT, POLL_INTERVAL, InstallDirectoryFn
+chrome/updater/app/app_wakeall.cc	70	AppWakeAll::FirstTaskRun	AppWakeAll::first_task_run (with wake_all and wait_with_timeout)
+chrome/updater/app/app_wakeall.cc	70	MakeAppWakeAll	make_app_wake_all
+chrome/updater/update_service_impl_inactive.h	8	(file)	make_inactive_update_service
+chrome/updater/update_service_impl_inactive.cc	130	(file)	UpdateServiceImplInactive, RESULT_INACTIVE
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::GetVersion	UpdateServiceImplInactive::get_version
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::FetchPolicies	UpdateServiceImplInactive::fetch_policies
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::RegisterApp	UpdateServiceImplInactive::register_app
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::GetAppStates	UpdateServiceImplInactive::get_app_states
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::RunPeriodicTasks	UpdateServiceImplInactive::run_periodic_tasks
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::CheckForUpdate	UpdateServiceImplInactive::check_for_update
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::Update	UpdateServiceImplInactive::update
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::UpdateAll	UpdateServiceImplInactive::update_all
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::Install	UpdateServiceImplInactive::install
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::CancelInstalls	UpdateServiceImplInactive::cancel_installs
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::RunInstaller	UpdateServiceImplInactive::run_installer
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::GetUpdaterState	UpdateServiceImplInactive::get_updater_state
+chrome/updater/update_service_impl_inactive.cc	130	UpdateServiceImplInactive::GetPoliciesJson	UpdateServiceImplInactive::get_policies_json
+chrome/updater/update_service_impl_inactive.cc	130	MakeInactiveUpdateService	make_inactive_update_service

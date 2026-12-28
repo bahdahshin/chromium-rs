@@ -1,0 +1,30 @@
+[package]
+name = "remoting-protocol-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-sync-s6 = { path = "../components-sync-s6" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s11 = { path = "../remoting-host-s11" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+
+[dev-dependencies]
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }

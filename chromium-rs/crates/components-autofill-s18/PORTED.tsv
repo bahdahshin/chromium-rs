@@ -1,0 +1,134 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/form_parsing/parse_frontier.h	74	(file)	ParseStateKey, ParseState, ParseFrontierResult (the C++ Result) and ParseFrontier in parse_frontier.rs
+components/autofill/core/browser/form_parsing/parse_frontier.h	74	ParseFrontier::empty	ParseFrontier::empty
+components/autofill/core/browser/form_parsing/parse_frontier.h	74	ParseFrontier::states	ParseFrontier::states
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	(file)	SCORE_EPSILON constant; Result special members are Rust derives
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	IsClassificationPlausible	is_classification_plausible
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	IsScoreStrictlyGreater	is_score_strictly_greater
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	DeduplicateStatesInDfsOrder	deduplicate_states_in_dfs_order
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::ParseFrontier	ParseFrontier::new
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::MaybeUpdateBest	ParseFrontier::maybe_update_best
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::AdvanceWithSkip	ParseFrontier::advance_with_skip
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::AddAssignmentTransition	ParseFrontier::add_assignment_transition
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::FinishStep	ParseFrontier::finish_step
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::BuildBestClassification	ParseFrontier::build_best_classification
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::IsBetterThanBest	ParseFrontier::is_better_than_best
+components/autofill/core/browser/form_parsing/parse_frontier.cc	188	ParseFrontier::ReconstructAssignments	ParseFrontier::reconstruct_assignments
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.h	22	(file)	FormDataProtoConversionReason enum
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	(file)	utf16_to_utf8 helper (base::UTF16ToUTF8); the rest is imports
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	ToGlobalIdProto	to_global_id_proto (with form_global_id_proto and field_global_id_proto)
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	PopulateExtensionAPISpecificFormLevelMetadata	populate_extension_api_specific_form_level_metadata
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	PopulateExtensionAPISpecificFieldLevelMetadata	populate_extension_api_specific_field_level_metadata
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	ToFormControlTypeProto	to_form_control_type_proto
+components/autofill/core/browser/form_processing/optimization_guide_proto_util.cc	112	ToFormDataProto	to_form_data_proto (takes the ObsoletePrimitives for the signatures)
+components/autofill/core/browser/metrics/payments/wallet_reminder_notice_metrics.h	32	(file)	WalletReminderNoticeInteraction and WalletReminderNoticeShowResult enums with MAX_VALUE
+components/autofill/core/browser/metrics/payments/wallet_reminder_notice_metrics.cc	41	(file)	none; the histogram names are in the functions
+components/autofill/core/browser/metrics/payments/wallet_reminder_notice_metrics.cc	41	GetFlowTypeSuffix	flow_type_suffix (panics on Unknown, as NOTREACHED)
+components/autofill/core/browser/metrics/payments/wallet_reminder_notice_metrics.cc	41	LogWalletReminderNoticeInteraction	log_wallet_reminder_notice_interaction
+components/autofill/core/browser/metrics/payments/wallet_reminder_notice_metrics.cc	41	LogWalletReminderNoticeShowResult	log_wallet_reminder_notice_show_result
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.h	39	(file)	CreateBnplPaymentInstrumentRequest struct and the instrument_id_for_testing accessor in create_bnpl_payment_instrument_request.rs
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	(file)	create_bnpl_payment_instrument_request.rs (the URL path constant and the callback alias)
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::CreateBnplPaymentInstrumentRequest	CreateBnplPaymentInstrumentRequest::new
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/create_card_request.h	40	(file)	CreateCardRequest struct in create_card_request.rs (the cardholder name is not sent, see module docs)
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	(file)	create_card_request.rs (the URL path and body format constants)
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::CreateCardRequest	CreateCardRequest::new
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestContent	missing cardholder_name is not written: CreditCard::name_on_card is pub(crate) in components-autofill-s10, and CreditCardDeps is not available here (see module docs)
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetHistogramName	get_histogram_name
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetTimeout	get_timeout
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetInstrumentIdForTesting	instrument_id_for_testing
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.h	38	(file)	GetBnplPaymentInstrumentForFetchingVcnRequest struct, with response_details()
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	(file)	URL path and body format constants in get_bnpl_payment_instrument_for_fetching_vcn_request.rs
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest:: GetBnplPaymentInstrumentForFetchingVcnRequest	GetBnplPaymentInstrumentForFetchingVcnRequest::new
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/get_bnpl_payment_instrument_for_fetching_vcn_request.cc	109	GetBnplPaymentInstrumentForFetchingVcnRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.h	33	(file)	GetDataForAgentRequest struct and GetDataForAgentCallback alias
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	(file)	get_data_for_agent_request.rs (URL path constant)
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	CreateResponseDetails	create_response_details
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	ParsePaymentToken	parse_payment_token
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	ParseAgenticPaymentCredentials	parse_agentic_payment_credentials
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::GetDataForAgentRequest	GetDataForAgentRequest::new
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.cc	103	GetDataForAgentRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.h	38	(file)	GetDetailsForEnrollmentRequest struct, with response_details()
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	(file)	URL path and channel constants in get_details_for_enrollment_request.rs
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::GetDetailsForEnrollmentRequest	GetDetailsForEnrollmentRequest::new
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/get_details_for_enrollment_request.cc	110	GetDetailsForEnrollmentRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.h	37	(file)	UnmaskIbanRequest struct in unmask_iban_request.rs
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.h	37	UnmaskIbanRequest::value_for_testing	UnmaskIbanRequest::value_for_testing
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	(file)	URL path and body format constants in unmask_iban_request.rs
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::UnmaskIbanRequest	UnmaskIbanRequest::new
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/unmask_iban_request.cc	75	UnmaskIbanRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.h	37	(file)	UpdateBnplPaymentInstrumentRequest struct in update_bnpl_payment_instrument_request.rs (the test_api friend is not needed)
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	(file)	URL path constant in update_bnpl_payment_instrument_request.rs
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::UpdateBnplPaymentInstrumentRequest	UpdateBnplPaymentInstrumentRequest::new
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/update_bnpl_payment_instrument_request.cc	69	UpdateBnplPaymentInstrumentRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.h	33	(file)	UploadIbanRequest struct in upload_iban_request.rs
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	(file)	URL path and body format constants in upload_iban_request.rs
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::UploadIbanRequest	UploadIbanRequest::new
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::GetRequestUrlPath	get_request_url_path
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::GetRequestContentType	get_request_content_type
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::GetRequestContent	get_request_content
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::ParseResponse	parse_response
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::IsResponseComplete	is_response_complete
+components/autofill/core/browser/payments/payments_requests/upload_iban_request.cc	82	UploadIbanRequest::RespondToDelegate	respond_to_delegate
+components/autofill/core/common/autofill_data_validation.h	23	(file)	none; the constants are in components_autofill_s3::autofill_constants
+components/autofill/core/common/autofill_data_validation.cc	72	(file)	none
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidString	is_valid_string
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidString16	is_valid_string16
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidGURL	is_valid_gurl
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidOption	is_valid_option
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidFormFieldData	is_valid_form_field_data
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidFormFields	is_valid_form_fields
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidFormData	is_valid_form_data
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidPasswordFormFillData	is_valid_password_form_fill_data
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidOptionVector	is_valid_option_vector
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidString16Vector	is_valid_string16_vector
+components/autofill/core/common/autofill_data_validation.cc	72	IsValidFormDataVector	is_valid_form_data_vector
+url/mojom/origin_mojom_traits.h	30	(file)	OriginData (the fields that Read() reads)
+url/mojom/origin_mojom_traits.h	30	StructTraits<url::mojom::OriginDataView, url::Origin>::scheme	scheme
+url/mojom/origin_mojom_traits.h	30	StructTraits<url::mojom::OriginDataView, url::Origin>::host	host
+url/mojom/origin_mojom_traits.h	30	StructTraits<url::mojom::OriginDataView, url::Origin>::port	port
+url/mojom/origin_mojom_traits.h	30	StructTraits<url::mojom::OriginDataView, url::Origin>::nonce_if_opaque	nonce_if_opaque
+url/mojom/origin_mojom_traits.cc	23	(file)	none
+url/mojom/origin_mojom_traits.cc	23	StructTraits::Read	read
+components/trusted_vault/gpm_pin_recovery_factor_impl.h	25	(file)	GpmPinRecoveryFactorImpl struct
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	(file)	none
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	GpmPinRecoveryFactorImpl::GpmPinRecoveryFactorImpl	GpmPinRecoveryFactorImpl::new (takes the key storage only, see its docs)
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	GpmPinRecoveryFactorImpl::FetchPinState	GpmPinRecoveryFactorImpl::fetch_pin_state (posted to current_default_task_queue)
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	GpmPinRecoveryFactorImpl::UploadPin	GpmPinRecoveryFactorImpl::upload_pin (posted to current_default_task_queue)
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	GpmPinRecoveryFactorImpl::RecordFailedAttempt	GpmPinRecoveryFactorImpl::record_failed_attempt
+components/trusted_vault/gpm_pin_recovery_factor_impl.cc	35	GpmPinRecoveryFactorImpl::ResetFailedAttempts	GpmPinRecoveryFactorImpl::reset_failed_attempts

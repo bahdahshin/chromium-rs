@@ -1,0 +1,32 @@
+[package]
+name = "chrome-services-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/file_util"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chrome-services-s2 = { path = "../chrome-services-s2" }
+chrome-services-s3 = { path = "../chrome-services-s3" }
+chrome-services-s6 = { path = "../chrome-services-s6" }
+chrome-updater-6 = { path = "../chrome-updater-6" }
+chrome-updater-s1 = { path = "../chrome-updater-s1" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+device-bluetooth-s4 = { path = "../device-bluetooth-s4" }
+media-base-s10 = { path = "../media-base-s10" }
+media-base-s5 = { path = "../media-base-s5" }
+net-base-s2 = { path = "../net-base-s2" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+net-base-s1 = { path = "../net-base-s1" }

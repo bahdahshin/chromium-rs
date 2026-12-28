@@ -33,3 +33,7 @@ device-fido-s6 = { path = "../device-fido-s6" }
 device-fido-s7 = { path = "../device-fido-s7" }
 device-fido-s9 = { path = "../device-fido-s9" }
 services-device-s3 = { path = "../services-device-s3" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

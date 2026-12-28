@@ -7,7 +7,7 @@
 //! The C++ calls the Win32 file API directly. Here those calls go through the
 //! [`FileSystem`] trait, and the logic of the conductor is ported on top of it.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::Duration;
 
 use crate::file_system::{FileSystem, FsError, FILE_ATTRIBUTE_READONLY, INVALID_FILE_ATTRIBUTES};
@@ -183,9 +183,14 @@ pub struct FileConductor<FS: FileSystem> {
     cleanup_paths: Vec<PathBuf>,
 }
 
-/// The last component of `path`, as `FilePath::BaseName()`.
+/// The last component of `path`, as `FilePath::BaseName()`. A path that ends
+/// in `..` keeps the `..`, as in C++, where `file_name()` would give nothing.
 fn base_name(path: &Path) -> PathBuf {
-    path.file_name().map(PathBuf::from).unwrap_or_default()
+    match path.components().next_back() {
+        Some(Component::Normal(name)) => PathBuf::from(name),
+        Some(Component::ParentDir) => PathBuf::from(".."),
+        _ => PathBuf::new(),
+    }
 }
 
 impl<FS: FileSystem> FileConductor<FS> {
@@ -568,5 +573,21 @@ impl<FS: FileSystem> Drop for FileConductor<FS> {
         while let Some(path) = self.cleanup_paths.pop() {
             Self::cleanup(&self.fs, &path);
         }
+    }
+}
+
+#[cfg(test)]
+mod base_name_tests {
+    use super::*;
+
+    #[test]
+    fn base_name_is_the_last_component_as_in_cpp() {
+        assert_eq!(
+            base_name(Path::new("/a/b/file.txt")),
+            PathBuf::from("file.txt")
+        );
+        assert_eq!(base_name(Path::new("/a/dir")), PathBuf::from("dir"));
+        assert_eq!(base_name(Path::new("/")), PathBuf::new());
+        assert_eq!(base_name(Path::new("/a/..")), PathBuf::from(".."));
     }
 }

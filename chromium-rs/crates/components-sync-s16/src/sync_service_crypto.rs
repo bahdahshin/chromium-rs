@@ -19,13 +19,15 @@
 //!
 //! The trusted vault client is different. Its `RefCell` is borrowed mutably for
 //! the whole of each call to the client (`can_enroll`, `enroll`, `fetch_keys`,
-//! and the others), because the client's methods take `&mut self`. So a client
-//! must not notify its observers synchronously from inside one of those calls:
-//! the observers call back into this object, which borrows the client again and
-//! would panic. The notifications must come from outside a call, as the fake
-//! client in the tests does.
+//! and the others), because the client's methods take `&mut self`. A client may
+//! run a callback, or notify its observers, before the call returns. Such a
+//! callback does not continue inside the call: its continuation is queued and
+//! runs when the call has returned, so it can call the client again without a
+//! borrow conflict. A client must call its observers outside of its own calls,
+//! because an observer calls back into the client.
 
 use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
 use std::rc::{Rc, Weak};
 
 use chromium_base::metrics::Histograms;
@@ -246,6 +248,11 @@ pub struct SyncServiceCrypto<E: CryptoSyncEngine + 'static> {
     /// Incremented by `reset`. Callbacks made in an earlier epoch do nothing.
     epoch: Cell<u64>,
     initial_trusted_vault_recoverability_logged_to_uma: Cell<bool>,
+    /// The continuations of client callbacks, which wait until the client call
+    /// in progress has returned (see [`SyncServiceCrypto::call_client`]).
+    deferred: RefCell<VecDeque<Box<dyn FnOnce()>>>,
+    /// The number of calls to the trusted vault client in progress.
+    client_calls_in_progress: Cell<u32>,
 }
 
 /// Returns true for the required user actions that allow trusted vault
@@ -279,6 +286,8 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
             state: RefCell::new(State::default()),
             epoch: Cell::new(0),
             initial_trusted_vault_recoverability_logged_to_uma: Cell::new(false),
+            deferred: RefCell::new(VecDeque::new()),
+            client_calls_in_progress: Cell::new(0),
         });
         let observer: Rc<dyn TrustedVaultClientObserver> = this.clone();
         trusted_vault_client.borrow_mut().add_observer(&observer);
@@ -330,9 +339,7 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
     pub fn stop_observing_trusted_vault_client(&self) {
         if let Some(this) = self.self_weak.upgrade() {
             let observer: Rc<dyn TrustedVaultClientObserver> = this;
-            self.trusted_vault_client
-                .borrow_mut()
-                .remove_observer(&observer);
+            self.call_client(|client| client.remove_observer(&observer));
         }
     }
 
@@ -396,14 +403,18 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
             state.ongoing_can_enroll_callbacks = Some(vec![callback]);
         }
         let done = self.guard();
-        self.trusted_vault_client.borrow_mut().can_enroll(
-            &account_info,
-            Box::new(move |can_enroll: bool| {
-                if let Some(this) = done() {
-                    this.on_can_enroll_completed(can_enroll);
-                }
-            }),
-        );
+        self.call_client(|client| {
+            client.can_enroll(
+                &account_info,
+                Box::new(move |can_enroll: bool| {
+                    if let Some(this) = done() {
+                        SyncServiceCrypto::defer(this, move |this| {
+                            this.on_can_enroll_completed(can_enroll);
+                        });
+                    }
+                }),
+            );
+        });
     }
 
     /// `EnrollInTrustedVault`. The engine must be set.
@@ -435,14 +446,19 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
         // `enroll()` will fail and callers must fall back to the web enrollment
         // flow.
         let done = self.guard();
-        self.trusted_vault_client.borrow_mut().enroll(
-            &account_info,
-            Box::new(move |new_shared_key: &[u8], new_version: i32| {
-                if let Some(this) = done() {
-                    this.on_trusted_vault_client_enrolled(new_shared_key, new_version);
-                }
-            }),
-        );
+        self.call_client(|client| {
+            client.enroll(
+                &account_info,
+                Box::new(move |new_shared_key: &[u8], new_version: i32| {
+                    if let Some(this) = done() {
+                        let new_shared_key = new_shared_key.to_vec();
+                        SyncServiceCrypto::defer(this, move |this| {
+                            this.on_trusted_vault_client_enrolled(&new_shared_key, new_version);
+                        });
+                    }
+                }),
+            );
+        });
     }
 
     /// `SetEncryptionPassphrase`. The engine must be set, and the passphrase
@@ -587,6 +603,49 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
         }
     }
 
+    /// Calls the trusted vault client. The client is borrowed for the call only.
+    /// The continuations that the client's callbacks queued during the call run
+    /// after it has returned.
+    fn call_client(
+        &self,
+        call: impl FnOnce(&mut dyn TrustedVaultClient<AccountInfo = CoreAccountInfo>),
+    ) {
+        self.client_calls_in_progress
+            .set(self.client_calls_in_progress.get() + 1);
+        {
+            let mut client = self.trusted_vault_client.borrow_mut();
+            call(&mut *client);
+        }
+        self.client_calls_in_progress
+            .set(self.client_calls_in_progress.get() - 1);
+        self.run_deferred_if_idle();
+    }
+
+    /// Queues `continuation` to run on `this`. It runs now, unless a client call
+    /// is in progress, in which case it runs when that call returns.
+    fn defer(this: Rc<Self>, continuation: impl FnOnce(&Self) + 'static) {
+        let owner = Rc::clone(&this);
+        let queued: Box<dyn FnOnce()> = Box::new(move || continuation(&owner));
+        this.deferred.borrow_mut().push_back(queued);
+        this.run_deferred_if_idle();
+    }
+
+    /// Runs the queued continuations, in order, unless a client call is in
+    /// progress.
+    fn run_deferred_if_idle(&self) {
+        if self.client_calls_in_progress.get() != 0 {
+            return;
+        }
+        loop {
+            // The queue is not borrowed while a continuation runs.
+            let next = self.deferred.borrow_mut().pop_front();
+            match next {
+                Some(continuation) => continuation(),
+                None => break,
+            }
+        }
+    }
+
     /// `UpdateRequiredUserActionAndNotify`.
     fn update_required_user_action_and_notify(&self, new_action: RequiredUserAction) {
         debug_assert!(new_action != RequiredUserAction::UnknownDuringInitialization);
@@ -621,16 +680,20 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
             | RequiredUserAction::TrustedVaultRecoverabilityDegraded => {}
         }
         let done = self.guard();
-        self.trusted_vault_client
-            .borrow_mut()
-            .get_is_recoverability_degraded(
+        self.call_client(|client| {
+            client.get_is_recoverability_degraded(
                 &account_info,
                 Box::new(move |is_recoverability_degraded: bool| {
                     if let Some(this) = done() {
-                        this.get_is_recoverability_degraded_completed(is_recoverability_degraded);
+                        SyncServiceCrypto::defer(this, move |this| {
+                            this.get_is_recoverability_degraded_completed(
+                                is_recoverability_degraded,
+                            );
+                        });
                     }
                 }),
             );
+        });
     }
 
     /// `GetIsRecoverabilityDegradedCompleted`.
@@ -703,18 +766,23 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
         };
 
         let done = self.guard();
-        self.trusted_vault_client.borrow_mut().fetch_keys(
-            &account_info,
-            Box::new(move |keys: &[TrustedVaultKeyAndVersion]| {
-                if let Some(this) = done() {
-                    this.trusted_vault_keys_fetched_from_client(
-                        is_second_fetch_attempt,
-                        trigger,
-                        keys.to_vec(),
-                    );
-                }
-            }),
-        );
+        self.call_client(|client| {
+            client.fetch_keys(
+                &account_info,
+                Box::new(move |keys: &[TrustedVaultKeyAndVersion]| {
+                    if let Some(this) = done() {
+                        let keys = keys.to_vec();
+                        SyncServiceCrypto::defer(this, move |this| {
+                            this.trusted_vault_keys_fetched_from_client(
+                                is_second_fetch_attempt,
+                                trigger,
+                                keys,
+                            );
+                        });
+                    }
+                }),
+            );
+        });
     }
 
     /// `TrustedVaultKeysFetchedFromClient`.
@@ -791,20 +859,22 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
         // insufficient.
         let account_info = self.state.borrow().account_info.clone();
         let done = self.guard();
-        self.trusted_vault_client
-            .borrow_mut()
-            .mark_local_keys_as_stale(
+        self.call_client(|client| {
+            client.mark_local_keys_as_stale(
                 &account_info,
                 Box::new(move |result: bool| {
                     if let Some(this) = done() {
-                        this.trusted_vault_keys_marked_as_stale(
-                            is_second_fetch_attempt,
-                            trigger,
-                            result,
-                        );
+                        SyncServiceCrypto::defer(this, move |this| {
+                            this.trusted_vault_keys_marked_as_stale(
+                                is_second_fetch_attempt,
+                                trigger,
+                                result,
+                            );
+                        });
                     }
                 }),
             );
+        });
     }
 
     /// `TrustedVaultKeysMarkedAsStale`.
@@ -1019,10 +1089,9 @@ impl<E: CryptoSyncEngine + 'static> SyncServiceCrypto<E> {
 /// `SyncEncryptionObserverProxy`: posts the calls of the encryption handler to
 /// the task queue of the owning [`SyncServiceCrypto`].
 ///
-/// The C++ proxy also forwards `OnCryptographerStateChanged` with a null
-/// cryptographer. The Rust trait takes a reference, which cannot be null, so
-/// this call is not forwarded. [`SyncServiceCrypto`] does nothing with that
-/// call.
+/// The C++ proxy posts `OnCryptographerStateChanged` with a null cryptographer.
+/// The Rust trait takes a reference, which cannot be null, so only the post is
+/// kept. [`SyncServiceCrypto`] does nothing with that call.
 pub struct EncryptionObserverProxy<E: CryptoSyncEngine + 'static> {
     observer: Weak<SyncServiceCrypto<E>>,
     task_queue: Rc<TaskQueue>,
@@ -1101,6 +1170,10 @@ impl<E: CryptoSyncEngine + 'static> SyncEncryptionHandlerObserver for Encryption
         _cryptographer: &Self::Cryptographer,
         _has_pending_keys: bool,
     ) {
+        // The C++ posts this call with a null cryptographer, and the target
+        // does nothing with it. Only the post is kept, so the queue sees the
+        // same task.
+        self.task_queue.post(|| {});
     }
 
     fn on_passphrase_type_changed(&self, passphrase_type: PassphraseType, passphrase_time: Time) {
@@ -1321,3 +1394,9 @@ impl<E: CryptoSyncEngine + 'static> TrustedVaultClientObserver for SyncServiceCr
         self.refresh_is_recoverability_degraded();
     }
 }
+
+#[cfg(test)]
+mod test_support;
+
+#[cfg(test)]
+mod tests;

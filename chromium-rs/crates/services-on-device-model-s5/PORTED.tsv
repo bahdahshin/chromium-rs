@@ -1,82 +1,82 @@
 # C++ file	lines	function	in Rust
-services/on_device_model/ml/on_device_model_executor.h	159	(file)	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.h	159	OnDeviceModelExecutor::GetConstraintFactory	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	(file)	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	GetAudioCpuNumThreads	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	CreateWeakCallbackFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ConvertCallbackToFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	CalculateTokensPerSecond	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	GetModelResponsePrefix	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::Responder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::~Responder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::perfetto_id	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::GetCancelFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::ParseToolCalls	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::CreateOutputFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::AsWeakPtr	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnError	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::RecordFirstToken	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnChunk	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnComplete	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::Cancel	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::TakeElapsedSinceLastReport	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AsrStreamResponder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::~AsrStreamResponder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AddAudioChunk	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::EndStream	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::CreateOutputFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AsWeakPtr	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnCreateDone	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::Cancel	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnStreamEnded	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnOutput	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::ContextHolder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::~ContextHolder	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::perfetto_id	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::GetCancelFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::CreateContextSavedFn	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::CreateAppendFailedCallback	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::AsWeakPtr	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnComplete	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnAppendFailed	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnDisconnect	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::BatchScorer	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::Start	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::ScoreNextToken	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::OnScoreCallbackDropped	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::OnTokenScored	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::BackendImpl	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::BackendImpl	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::CanCreate	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::GetCapabilities	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::CreateWithResult	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::GetDeviceAndPerformanceInfo	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::SessionImpl	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Append	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Generate	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::SizeInTokens	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Score	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::ScoreTokens	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::GetProbabilitiesBlocking	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrStream	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrAddAudioChunk	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrEndStream	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Hint	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Clone	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::ReplaceSession	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::CloneAccessor	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::RemoveContext	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::RemoveBatchScorer	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	DestroyModel	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::OnDeviceModelExecutor	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::~OnDeviceModelExecutor	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::CreateWithResult	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::CreateSession	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::LoadAdaptation	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::UnloadAdaptation	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::LoadPostProcessor	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::Init	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
-services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::Schedule	missing not ported yet; it needs SessionAccessor and ConstraintFactory of services-on-device-model-s4
+services/on_device_model/ml/on_device_model_executor.h	159	(file)	types of the header: BackendImpl, SessionImpl and OnDeviceModelExecutor in on_device_model_executor.rs and on_device_model_executor/session.rs; the forward-declared Responder, AsrStreamResponder, ContextHolder and BatchScorer are in session.rs; the QueryDeviceInfoFn alias
+services/on_device_model/ml/on_device_model_executor.h	159	OnDeviceModelExecutor::GetConstraintFactory	OnDeviceModelExecutor::get_constraint_factory
+services/on_device_model/ml/on_device_model_executor.cc	1028	(file)	constants and feature params (RESERVE_TOKENS_FOR_SAFETY, MAX_AUDIO_CPU_NUM_THREADS, PREFER_TEXTURE_WEIGHTS, ENABLE_HOST_MAPPED_POINTER, USE_LOW_POWER, ALLOW_FP16, USE_GPU_IR_MODEL), the schedule registry SCHEDULE_TARGETS, the types of the Init and the file conversions
+services/on_device_model/ml/on_device_model_executor.cc	1028	GetAudioCpuNumThreads	get_audio_cpu_num_threads
+services/on_device_model/ml/on_device_model_executor.cc	1028	CreateWeakCallbackFn	post_to
+services/on_device_model/ml/on_device_model_executor.cc	1028	ConvertCallbackToFn	convert_callback_to_fn
+services/on_device_model/ml/on_device_model_executor.cc	1028	CalculateTokensPerSecond	calculate_tokens_per_second
+services/on_device_model/ml/on_device_model_executor.cc	1028	GetModelResponsePrefix	get_model_response_prefix
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::Responder	Responder::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::~Responder	builtin Drop: cancels the generation and runs the completion callback
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::perfetto_id	Responder::perfetto_id
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::GetCancelFn	field cancel
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::ParseToolCalls	parse_tool_calls
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::CreateOutputFn	Responder::create_output_fn
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::AsWeakPtr	WeakFactory::get
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnError	Responder::on_error
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::RecordFirstToken	Responder::record_first_token
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnChunk	Responder::on_chunk
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::OnComplete	Responder::on_complete
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::Cancel	Responder::cancel
+services/on_device_model/ml/on_device_model_executor.cc	1028	Responder::TakeElapsedSinceLastReport	Responder::take_elapsed_since_last_report
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AsrStreamResponder	AsrStreamResponder::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::~AsrStreamResponder	builtin Drop: the session is dropped, which cancels the stream
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AddAudioChunk	AsrStreamResponder::add_audio_chunk
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::EndStream	AsrStreamResponder::end_stream
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::CreateOutputFn	AsrStreamResponder::create_output_fn
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::AsWeakPtr	WeakFactory::get
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnCreateDone	AsrStreamResponder::on_create_done
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::Cancel	AsrStreamResponder::cancel
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnStreamEnded	AsrStreamResponder::on_stream_ended
+services/on_device_model/ml/on_device_model_executor.cc	1028	AsrStreamResponder::OnOutput	AsrStreamResponder::on_output
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::ContextHolder	ContextHolder::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::~ContextHolder	builtin Drop: cancels the request and runs the completion callback
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::perfetto_id	ContextHolder::perfetto_id
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::GetCancelFn	field cancel
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::CreateContextSavedFn	ContextHolder::create_context_saved_fn
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::CreateAppendFailedCallback	ContextHolder::create_append_failed_callback
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::AsWeakPtr	WeakFactory::get
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnComplete	ContextHolder::handle_complete
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnAppendFailed	ContextHolder::handle_append_failed
+services/on_device_model/ml/on_device_model_executor.cc	1028	ContextHolder::OnDisconnect	ContextHolder::disconnect
+services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::BatchScorer	BatchScorer::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::Start	BatchScorer::start
+services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::ScoreNextToken	BatchScorer::score_next_token
+services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::OnScoreCallbackDropped	BatchScorer::on_score_callback_dropped
+services/on_device_model/ml/on_device_model_executor.cc	1028	BatchScorer::OnTokenScored	BatchScorer::on_token_scored
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::BackendImpl	BackendImpl::new_with_default_query
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::BackendImpl	BackendImpl::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::CanCreate	BackendImpl::can_create
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::GetCapabilities	BackendImpl::get_capabilities
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::CreateWithResult	BackendImpl::create_with_result
+services/on_device_model/ml/on_device_model_executor.cc	1028	BackendImpl::GetDeviceAndPerformanceInfo	BackendImpl::get_device_and_performance_info
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::SessionImpl	SessionImpl::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Append	SessionImpl::append
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Generate	SessionImpl::generate
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::SizeInTokens	SessionImpl::size_in_tokens
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Score	SessionImpl::score
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::ScoreTokens	SessionImpl::score_tokens
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::GetProbabilitiesBlocking	SessionImpl::get_probabilities_blocking
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrStream	SessionImpl::asr_stream
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrAddAudioChunk	SessionImpl::asr_add_audio_chunk
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::AsrEndStream	SessionImpl::asr_end_stream
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Hint	SessionImpl::hint
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::Clone	SessionImpl::clone_session
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::ReplaceSession	SessionImpl::replace_session
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::CloneAccessor	clone_accessor
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::RemoveContext	remove_context
+services/on_device_model/ml/on_device_model_executor.cc	1028	SessionImpl::RemoveBatchScorer	remove_batch_scorer
+services/on_device_model/ml/on_device_model_executor.cc	1028	DestroyModel	destroy_model
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::OnDeviceModelExecutor	OnDeviceModelExecutor::new
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::~OnDeviceModelExecutor	builtin Drop: destroys the post-processor, then the model, on the model task runner
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::CreateWithResult	OnDeviceModelExecutor::create_with_result
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::CreateSession	OnDeviceModelExecutor::create_session
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::LoadAdaptation	OnDeviceModelExecutor::load_adaptation
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::UnloadAdaptation	OnDeviceModelExecutor::unload_adaptation
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::LoadPostProcessor	OnDeviceModelExecutor::load_post_processor
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::Init	OnDeviceModelExecutor::init
+services/on_device_model/ml/on_device_model_executor.cc	1028	OnDeviceModelExecutor::Schedule	schedule
 services/resource_coordinator/public/cpp/memory_instrumentation/global_memory_dump.h	67	(file)	const AggregatedMetrics::INVALID
 services/resource_coordinator/public/cpp/memory_instrumentation/global_memory_dump.h	67	GlobalMemoryDump::ProcessDump::pid	ProcessDump::pid
 services/resource_coordinator/public/cpp/memory_instrumentation/global_memory_dump.h	67	GlobalMemoryDump::ProcessDump::process_type	ProcessDump::process_type

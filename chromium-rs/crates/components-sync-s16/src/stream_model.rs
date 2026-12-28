@@ -497,9 +497,8 @@ impl StreamModel {
     }
 
     /// Sends `update` to the store observer, if there is one that is alive.
-    ///
-    /// The C++ `Update()` calls `store_observer_->OnStoreChange()` without a
-    /// null check. Here, that call is skipped when no observer is set.
+    /// When no store observer is set, or it was dropped, the update is not
+    /// sent.
     fn notify_store_change(&self, update: StoreUpdate) {
         if let Some(observer) = self.store_observer.as_ref().and_then(Weak::upgrade) {
             observer.on_store_change(update);

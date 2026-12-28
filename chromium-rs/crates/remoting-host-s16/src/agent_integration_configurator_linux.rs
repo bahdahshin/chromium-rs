@@ -8,7 +8,7 @@
 //! posts the reply back. This port runs the command on the calling thread and
 //! calls the callback before returning. `access(X_OK)` is approximated by the
 //! execute bits of the file's metadata, since the standard library has no
-//! `access` call.
+//! `access` call: see `is_executable` and the crate documentation.
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -49,7 +49,10 @@ fn get_binary_path(binary_dir: Option<&Path>) -> Option<PathBuf> {
     Some(dir.join(BINARY_NAME))
 }
 
-/// Whether the file at `path` has any execute bit set.
+/// Whether the file at `path` has any execute bit set. This is not the same
+/// check as `access(X_OK)`, which also depends on the owner and group of the
+/// file and on the user that runs the process. A directory without any
+/// execute bit is refused here, although root may get `access` for it.
 fn is_executable(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     match std::fs::metadata(path) {

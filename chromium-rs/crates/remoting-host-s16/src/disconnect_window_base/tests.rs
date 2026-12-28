@@ -306,3 +306,51 @@ fn displacement_tracking_and_loop_guard() {
     assert!(!window.should_reposition_on_displacement(-1, -1));
     assert!(window.should_reposition_on_displacement(0, 0));
 }
+
+// The collapse and the terminator belong to `FormatEmailForDisplay`, which has
+// no C++ unit test in this file. The expected values follow the C++
+// `CollapseWhitespaceT` and `EnsureTerminatedDirectionalFormatting` by hand.
+
+fn utf16(text: &str) -> Vec<u16> {
+    text.encode_utf16().collect()
+}
+
+#[test]
+fn collapse_whitespace_reduces_runs_and_trims_the_ends() {
+    assert_eq!(
+        super::collapse_whitespace(&utf16("  a \t b  "), true),
+        utf16("a b")
+    );
+    // The ideographic space is whitespace too.
+    assert_eq!(
+        super::collapse_whitespace(&utf16("a\u{3000}b"), true),
+        utf16("a b")
+    );
+    assert_eq!(super::collapse_whitespace(&utf16("   "), true), utf16(""));
+}
+
+#[test]
+fn collapse_whitespace_eliminates_runs_with_line_breaks_only_when_asked() {
+    // With the trim, the run "\r\n" is eliminated and the letters join.
+    assert_eq!(
+        super::collapse_whitespace(&utf16("x\r\ny"), true),
+        utf16("xy")
+    );
+    // Without it, the run becomes one space.
+    assert_eq!(
+        super::collapse_whitespace(&utf16("x\r\ny"), false),
+        utf16("x y")
+    );
+}
+
+#[test]
+fn ensure_terminated_directional_formatting_closes_open_marks() {
+    let mut open = utf16("\u{202A}a");
+    super::ensure_terminated_directional_formatting(&mut open);
+    assert_eq!(open, utf16("\u{202A}a\u{202C}"));
+
+    // A pop-directional mark without an open mark is not counted.
+    let mut closed = utf16("\u{202E}\u{202C}\u{202C}");
+    super::ensure_terminated_directional_formatting(&mut closed);
+    assert_eq!(closed, utf16("\u{202E}\u{202C}\u{202C}"));
+}

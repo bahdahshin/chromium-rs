@@ -1,0 +1,134 @@
+# C++ file	lines	function	in Rust
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.h	19	(file)	OrientationEulerAnglesFusionAlgorithmUsingQuaternion
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	(file)	compute_rotation_matrix_from_quaternion (module-level helpers)
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	ComputeRotationMatrixFromQuaternion	compute_rotation_matrix_from_quaternion
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	ComputeEulerAnglesFromQuaternion	compute_euler_angles_from_quaternion
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	GetEulerAngleFusedType	get_euler_angle_fused_type
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	GetQuaternionSourceType	get_quaternion_source_type
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	OrientationEulerAnglesFusionAlgorithmUsingQuaternion:: OrientationEulerAnglesFusionAlgorithmUsingQuaternion	OrientationEulerAnglesFusionAlgorithmUsingQuaternion::new
+services/device/generic_sensor/orientation_euler_angles_fusion_algorithm_using_quaternion.cc	75	OrientationEulerAnglesFusionAlgorithmUsingQuaternion::GetFusedDataInternal	PlatformSensorFusionAlgorithm::get_fused_data_internal
+services/device/hid/hid_connection.h	79	(file)	PlatformHidConnection
+services/device/hid/hid_connection.h	79	HidConnection::Client::OnInputReport	HidConnectionClient::on_input_report
+services/device/hid/hid_connection.h	79	HidConnection::device_info	HidConnection::device_info
+services/device/hid/hid_connection.h	79	HidConnection::closed	HidConnection::closed
+services/device/hid/hid_connection.h	79	HidConnection::PlatformClose	PlatformHidConnection::platform_close
+services/device/hid/hid_connection.h	79	HidConnection::PlatformWrite	PlatformHidConnection::platform_write
+services/device/hid/hid_connection.h	79	HidConnection::PlatformGetFeatureReport	PlatformHidConnection::platform_get_feature_report
+services/device/hid/hid_connection.h	79	HidConnection::PlatformSendFeatureReport	PlatformHidConnection::platform_send_feature_report
+services/device/hid/hid_connection.cc	245	(file)	NULL_REPORT_ID
+services/device/hid/hid_connection.cc	245	HasAlwaysProtectedCollection	has_always_protected_collection
+services/device/hid/hid_connection.cc	245	HidConnection::HidConnection	HidConnection::new
+services/device/hid/hid_connection.cc	245	HidConnection::~HidConnection	builtin Drop
+services/device/hid/hid_connection.cc	245	HidConnection::SetClient	HidConnection::set_client
+services/device/hid/hid_connection.cc	245	HidConnection::Close	HidConnection::close
+services/device/hid/hid_connection.cc	245	HidConnection::Read	HidConnection::read
+services/device/hid/hid_connection.cc	245	HidConnection::Write	HidConnection::write
+services/device/hid/hid_connection.cc	245	HidConnection::GetFeatureReport	HidConnection::get_feature_report
+services/device/hid/hid_connection.cc	245	HidConnection::SendFeatureReport	HidConnection::send_feature_report
+services/device/hid/hid_connection.cc	245	HidConnection::IsReportProtected	HidConnection::is_report_protected
+services/device/hid/hid_connection.cc	245	HidConnection::ProcessInputReport	HidConnection::process_input_report
+services/device/hid/hid_connection.cc	245	HidConnection::ProcessReadQueue	HidConnection::process_read_queue
+services/device/hid/hid_connection.cc	245	HidConnection::HasAlwaysProtectedCollectionFor	HidConnection::has_always_protected_collection_for
+services/device/hid/hid_connection_impl.h	55	(file)	HidConnectionImpl
+services/device/hid/hid_connection_impl.cc	123	(file)	payload_after_report_id
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::Create	HidConnectionImpl::create
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::HidConnectionImpl	HidConnectionImpl::create
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::~HidConnectionImpl	builtin Drop
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::OnInputReport	HidConnectionClient::on_input_report
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::Read	HidConnectionImpl::read
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::OnRead	HidConnectionImpl::on_read
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::Write	HidConnectionImpl::write
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::OnWrite	HidConnectionImpl::write
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::GetFeatureReport	HidConnectionImpl::get_feature_report
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::OnGetFeatureReport	HidConnectionImpl::on_get_feature_report
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::SendFeatureReport	HidConnectionImpl::send_feature_report
+services/device/hid/hid_connection_impl.cc	123	HidConnectionImpl::OnSendFeatureReport	HidConnectionImpl::send_feature_report
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.h	35	(file)	SensorMojomTraits
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.h	35	StructTraits<device::mojom::SensorConfigurationDataView, device::PlatformSensorConfiguration>::frequency	SensorMojomTraits::configuration_frequency
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.h	35	StructTraits<device::mojom::SensorReadingRawDataView, device::SensorReading>::timestamp	SensorMojomTraits::reading_timestamp
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.h	35	StructTraits<device::mojom::SensorReadingRawDataView, device::SensorReading>::values	SensorMojomTraits::reading_values
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.cc	33	(file)	MAX_ALLOWED_FREQUENCY
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.cc	33	StructTraits:: Read	SensorMojomTraits::read_configuration
+services/device/public/cpp/generic_sensor/sensor_mojom_traits.cc	33	StructTraits::Read	SensorMojomTraits::read_reading
+services/webnn/public/cpp/ml_number.h	47	(file)	MLNumber
+services/webnn/public/cpp/ml_number.cc	119	(file)	BaseType
+services/webnn/public/cpp/ml_number.cc	119	CastTo	MLNumber::cast_int
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::FromFloat64	MLNumber::from_float64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::FromInt64	MLNumber::from_int64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::FromUint64	MLNumber::from_uint64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::Infinity	MLNumber::infinity
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::NegativeInfinity	MLNumber::negative_infinity
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::MLNumber	builtin Default
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::MLNumber	MLNumber::from_float64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::MLNumber	MLNumber::from_int64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::MLNumber	MLNumber::from_uint64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::IsGreaterThan	MLNumber::is_greater_than
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsFloat16	MLNumber::as_float16
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsFloat32	MLNumber::as_float32
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsFloat64	MLNumber::as_float64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsInt8	MLNumber::as_int8
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsUint8	MLNumber::as_uint8
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsInt32	MLNumber::as_int32
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsUint32	MLNumber::as_uint32
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsInt64	MLNumber::as_int64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::AsUint64	MLNumber::as_uint64
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::GetBaseType	MLNumber::base_type
+services/webnn/public/cpp/ml_number.cc	119	MLNumber::IsNaN	MLNumber::is_nan
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	(file)	EpDeviceInfoTraits
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::ep_name	EpDeviceInfoTraits::to_mojom
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::device_type	EpDeviceInfoTraits::to_mojom
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::device_id	EpDeviceInfoTraits::to_mojom
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::vendor_id	EpDeviceInfoTraits::to_mojom
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::target_architecture	EpDeviceInfoTraits::to_mojom
+services/webnn/public/mojom/ep_device_info_mojom_traits.h	46	StructTraits<webnn::mojom::EpDeviceInfoDataView, webnn::EpDeviceInfo>::Read	EpDeviceInfoTraits::from_mojom
+services/webnn/public/mojom/number_mojom_traits.h	47	(file)	NumberTraits
+services/webnn/public/mojom/number_mojom_traits.h	47	UnionTraits<webnn::mojom::NumberDataView, webnn::MLNumber>::GetTag	NumberTraits::to_mojom
+services/webnn/public/mojom/number_mojom_traits.h	47	UnionTraits<webnn::mojom::NumberDataView, webnn::MLNumber>::floating_point	NumberTraits::to_mojom
+services/webnn/public/mojom/number_mojom_traits.h	47	UnionTraits<webnn::mojom::NumberDataView, webnn::MLNumber>::signed_integer	NumberTraits::to_mojom
+services/webnn/public/mojom/number_mojom_traits.h	47	UnionTraits<webnn::mojom::NumberDataView, webnn::MLNumber>::unsigned_integer	NumberTraits::to_mojom
+services/webnn/public/mojom/number_mojom_traits.h	47	UnionTraits<webnn::mojom::NumberDataView, webnn::MLNumber>::Read	NumberTraits::from_mojom
+services/webnn/public/mojom/operand_descriptor_mojom_traits.h	33	(file)	OperandDescriptorTraits
+services/webnn/public/mojom/operand_descriptor_mojom_traits.h	33	StructTraits<webnn::mojom::OperandDescriptorDataView, webnn::OperandDescriptor>::shape	OperandDescriptorTraits::shape
+services/webnn/public/mojom/operand_descriptor_mojom_traits.h	33	StructTraits<webnn::mojom::OperandDescriptorDataView, webnn::OperandDescriptor>::pending_permutation	OperandDescriptorTraits::pending_permutation
+services/webnn/public/mojom/operand_descriptor_mojom_traits.cc	85	(file)	OperandDescriptorTraits
+services/webnn/public/mojom/operand_descriptor_mojom_traits.cc	85	StructTraits:: data_type	OperandDescriptorTraits::data_type
+services/webnn/public/mojom/operand_descriptor_mojom_traits.cc	85	StructTraits:: Read	OperandDescriptorTraits::read
+services/webnn/public/mojom/operand_descriptor_mojom_traits.cc	85	EnumTraits::ToMojom	OperandDescriptorTraits::to_mojom_data_type
+services/webnn/public/mojom/operand_descriptor_mojom_traits.cc	85	EnumTraits::FromMojom	OperandDescriptorTraits::from_mojom_data_type
+device/fido/hid/fido_hid_device.h	109	(file)	FidoHidDevice (header types); REPORT_ID and WINK_CAPABILITY (constants)
+device/fido/hid/fido_hid_device.cc	496	(file)	FidoHidDevice; REPORT_ID and WINK_CAPABILITY
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::FidoHidDevice	FidoHidDevice::new
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::DeviceTransact	FidoDevice::device_transact
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::Cancel	FidoDevice::cancel
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::Transition	FidoHidDevice::transition
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::PendingTransaction::PendingTransaction	PendingTransaction
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::Connect	FidoHidDevice::connect
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnConnect	FidoHidDevice::on_connect
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnInitWriteComplete	FidoHidDevice::on_init_write_complete
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::ParseInitReply	FidoHidDevice::parse_init_reply
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnPotentialInitReply	FidoHidDevice::on_potential_init_reply
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::WriteMessage	FidoHidDevice::write_message
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::PacketWritten	FidoHidDevice::packet_written
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::ReadMessage	FidoHidDevice::read_message
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnRead	FidoHidDevice::on_read
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnReadContinuation	FidoHidDevice::on_read_continuation
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::MessageReceived	FidoHidDevice::message_received
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::RetryAfterChannelBusy	FidoHidDevice::retry_after_channel_busy
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::TryWink	FidoDevice::try_wink
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::ArmTimeout	FidoHidDevice::arm_timeout
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::OnTimeout	FidoHidDevice::on_timeout
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::WriteCancelComplete	write_cancel_complete
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::WriteCancel	FidoHidDevice::write_cancel
+device/fido/hid/fido_hid_device.cc	496	VidPidToString	vid_pid_to_string
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::GetDisplayName	FidoDevice::get_display_name
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::GetId	FidoDevice::get_id
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::DeviceTransport	FidoDevice::device_transport
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::DiscoverSupportedProtocolAndDeviceInfo	FidoDevice::discover_supported_protocol_and_device_info
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::GetIdForDevice	FidoHidDevice::get_id_for_device
+device/fido/hid/fido_hid_device.cc	496	FidoHidDevice::GetWeakPtr	FidoDevice::get_weak_ptr
+device/bluetooth/floss/floss_bluetooth_telephony_client.h	46	(file)	FlossBluetoothTelephonyClient
+device/bluetooth/floss/floss_bluetooth_telephony_client.h	46	FlossBluetoothTelephonyClient::CallBluetoothTelephonyMethod	FlossBluetoothTelephonyClient::set_phone_ops_enabled
+device/bluetooth/floss/floss_bluetooth_telephony_client.cc	34	(file)	FlossBluetoothTelephonyClient
+device/bluetooth/floss/floss_bluetooth_telephony_client.cc	34	FlossBluetoothTelephonyClient::Create	FlossBluetoothTelephonyClient::create
+device/bluetooth/floss/floss_bluetooth_telephony_client.cc	34	FlossBluetoothTelephonyClient::SetPhoneOpsEnabled	FlossBluetoothTelephonyClient::set_phone_ops_enabled
+device/bluetooth/floss/floss_bluetooth_telephony_client.cc	34	FlossBluetoothTelephonyClient::Init	FlossDBusClientInit::init

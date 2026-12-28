@@ -16,6 +16,8 @@
 //! - `chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.{h,cc}`
 //! - `chromeos/ash/components/policy/weekly_time/checked_util.{h,cc}`
 //! - `chromeos/ash/components/scanning/scanner.{h,cc}`
+//! - `chromeos/ash/components/platform_keys/platform_keys.{h,cc}`, in
+//!   [`platform_keys`]
 //!
 //! ## State
 //!
@@ -23,9 +25,6 @@
 //! not count as ported.
 //!
 //! ## Not ported
-//!
-//! - `chromeos/ash/components/platform_keys/platform_keys.{h,cc}`: not written
-//!   yet. Its rows in `PORTED.tsv` are `missing`.
 //!
 //! The lifecycle class has no definition of `OnFactorInitialized`, although its
 //! header declares it. The source tree has no body for it, so there is nothing
@@ -37,6 +36,10 @@
 //! of `auth_hub_vector_lifecycle_unittest.cc` are in
 //! `auth_hub_vector_lifecycle_tests.rs`, with recording fakes for the engines
 //! and the owner.
+//!
+//! `platform_keys` has no C++ unit test. Its tests in
+//! `platform_keys_tests.rs` take their expected values from the C++ source, and
+//! they use a fake parser and fake keys.
 //!
 //! The other C++ unit tests are ported. Some C++ tests that check one class in
 //! several cases are one Rust test with the same cases, for example the
@@ -89,6 +92,20 @@
 //! - The auth hub lifecycle owns its engines and runs each engine's callbacks
 //!   in the call that reports them, after that call returns. The module
 //!   documentation of [`auth_hub_vector_lifecycle`] gives the reasons.
+//! - `platform_keys`: BoringSSL and the X.509 parser of `net` are the traits
+//!   [`platform_keys::CertificateBackend`] and [`platform_keys::PublicKeyBackend`].
+//!   The keys use [`crypto_s1::evp::KeyCodec`], as `crypto::evp` does. The
+//!   `NID_X9_62_prime256v1` curve check is a `bool` from the backend.
+//! - `platform_keys::IntersectCertificates` compares DER bytes, where the C++
+//!   compares SHA-256 fingerprints. Both give the same intersection, except
+//!   for a SHA-256 collision. It runs on a new thread and replies through a
+//!   [`chromium_base::task::RemotePoster`], not on the thread pool.
+//! - `platform_keys`: the `LOG` and `OpenSSLErrStackTracer` calls are not
+//!   ported. `base::Value` has no binary type, so the dictionaries use
+//!   `chromeos_ash_s21::keystore_service_util::KeystoreDict`.
+//! - `platform_keys`: `static_cast<int>` of the key size wraps as the C++ cast
+//!   does. `StatusFromKeystoreError` and `KeystoreErrorToString` panic where
+//!   the C++ `NOTREACHED` ends the process.
 
 pub mod auth_hub_vector_lifecycle;
 #[cfg(test)]
@@ -98,6 +115,9 @@ pub mod dev_mode_policy_util;
 pub mod device_local_account_type;
 pub mod local_auth_factors_complexity;
 pub mod local_time;
+pub mod platform_keys;
+#[cfg(test)]
+mod platform_keys_tests;
 pub mod scanner;
 pub mod weekly_time_checked;
 pub mod weekly_time_interval_checked;

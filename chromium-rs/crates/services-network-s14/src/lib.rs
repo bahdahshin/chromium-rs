@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the mDNS responder and the
-//! content decoding interceptor are not ported, with 46 of their C++ tests.
+//! This crate has not been accepted, because the content decoding interceptor
+//! is not ported, with its 14 C++ tests.
 //!
 //! ## Files ported
 //!
@@ -15,6 +15,8 @@
 //!   [`conditional_cache_deletion_helper`].
 //! - `services/network/disk_cache/mojo_shared_http_cache_client_remote.{h,cc}`:
 //!   [`disk_cache::mojo_shared_http_cache_client_remote`].
+//! - `services/network/mdns_responder.{h,cc}`: [`mdns_responder`]. The `.cc`
+//!   is split into `mdns_responder/mod.rs`, `helper.rs` and `socket_handler.rs`.
 //! - `services/network/public/cpp/alternate_protocol_usage_mojom_traits.{h,cc}`:
 //!   [`alternate_protocol_usage_mojom_traits`].
 //! - `services/network/public/cpp/auth_mojom_traits.{h,cc}`: [`auth_mojom_traits`].
@@ -23,23 +25,34 @@
 //!
 //! ## Not ported
 //!
-//! - `services/network/mdns_responder.{h,cc}`: not started.
-//! - `services/network/public/cpp/content_decoding_interceptor.{h,cc}`: not started.
+//! - `services/network/public/cpp/content_decoding_interceptor.{h,cc}`: not
+//!   ported in this slice.
 //!
 //! ## Tests not ported
 //!
-//! - `services/network/mdns_responder_unittest.cc`: all 32 `TEST` cases, because
-//!   `mdns_responder` is not ported.
 //! - `services/network/public/cpp/content_decoding_interceptor_unittest.cc`: all
-//!   14 `TEST` cases, because `content_decoding_interceptor` is not ported.
+//!   14 `TEST` cases, because `content_decoding_interceptor` is not ported. Its
+//!   fixtures (`services/test/data/decoder/google.{txt,br,zst,gz,gz.br}`) are not
+//!   in this checkout, so the inputs cannot be reproduced here.
 //!
-//! The tests of the files that are ported are in their modules. There are two
-//! in `mojo_shared_http_cache_client_remote_unittest.cc`, and they are ported.
+//! The tests of the files that are ported are in their modules. The 32 `TEST`
+//! cases of `mdns_responder_unittest.cc` are in `mdns_responder/tests.rs`, with
+//! the byte-exact `CreateMdnsResponseTest` cases. The fake socket factory there
+//! is a port of `net::MockMDnsSocketFactory`, with gmock expectations written as
+//! a small `Expectation` list. There are two tests in
+//! `mojo_shared_http_cache_client_remote_unittest.cc`, and they are ported.
 //! `conditional_cache_deletion_helper` has no C++ test. Its tests here are
 //! written from the C++ source.
 //!
 //! ## Differences from the C++
 //!
+//! - `mdns_responder`: names are `String`, so a wire name that is not UTF-8
+//!   never matches a name of this responder. The timers and the tick clock are
+//!   one `TaskQueue`, and `set_tick_clock_for_testing` replaces it. C++
+//!   `base::Time::Now()` is the queue's clock. The name generator is
+//!   `RandomUuidNameGenerator`, using `SystemRandom`. The manager does not have
+//!   a default platform socket factory, so the caller passes one. A mojom IP
+//!   address of the wrong size closes the pipe.
 //! - `conditional_cache_deletion_helper`: the completion task is posted with a
 //!   `PostTask` that the caller passes. C++ uses the current default task runner.
 //!   A cache key that is not UTF-8 gives an invalid URL, because `GURL` in Rust
@@ -53,9 +66,10 @@
 //!   the conversion from `sqlite_vfs::PendingFileSet`, which the C++ mojom type
 //!   map does, is up to the caller.
 //! - `alternate_protocol_usage_mojom_traits`: `from_mojom` maps the mojom
-//!   `kUnspecifiedReason` to `UnspecifiedReason` (7). C++ maps it to
-//!   `ALTERNATE_PROTOCOL_USAGE_MAX` (8), because `kMaxValue` has the same number
-//!   and that is the `case` that matches. Rust cannot hold 8 in this enum.
+//!   `kUnspecifiedReason` to `UnspecifiedReason` (7). The C++ switch gives
+//!   `ALTERNATE_PROTOCOL_USAGE_MAX` (8) for that value. `from_mojom_value`
+//!   returns the C++ number 8 as an `i32`, for callers that need it. Rust cannot
+//!   hold 8 in the enum.
 //! - `auth_mojom_traits`: the `Read` functions return `Option` instead of `bool`
 //!   and take an `Idna` for the `SchemeHostPort` constructor. The credentials
 //!   are read from the mojom `String` into UTF-16 units, which never fails.
@@ -66,3 +80,4 @@ pub mod alternate_protocol_usage_mojom_traits;
 pub mod auth_mojom_traits;
 pub mod conditional_cache_deletion_helper;
 pub mod disk_cache;
+pub mod mdns_responder;

@@ -131,9 +131,6 @@
 //!   `TestInterface` is the trait [`attestation_client::TestInterface`], which the
 //!   real client does not implement. The 80 second timeout of `GetCertificate` is
 //!   kept.
-//! - The response body of [`tachyon_client::handle_response`] is a `String`, as
-//!   `TachyonResponse` keeps it. The C++ body is a `std::string` that can hold any
-//!   bytes, so the caller must decode the body before it is passed in.
 //! - The C++ `VLOG` and `LOG` messages are not ported, because this crate has no
 //!   logging. No key or PIN is written to a log or an error message.
 

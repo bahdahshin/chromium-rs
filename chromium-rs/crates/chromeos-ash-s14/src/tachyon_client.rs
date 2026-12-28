@@ -54,7 +54,7 @@ pub fn handle_response<L: UrlLoaderResponse>(
     url_loader: L,
     request_data: Box<RequestDataWrapper<TachyonResponse>>,
     auth_failure_cb: AuthFailureCallback,
-    response_body: Option<String>,
+    response_body: Option<Vec<u8>>,
 ) {
     let response = TachyonResponse::from_net_result(
         url_loader.net_error(),
@@ -169,13 +169,13 @@ mod tests {
             loader,
             wrapper(None, got.clone()),
             Box::new(move |_| *auth_flag.borrow_mut() = true),
-            Some("{}".to_owned()),
+            Some(b"{}".to_vec()),
         );
         assert!(!*auth_called.borrow());
         let response = got.borrow_mut().take();
         let response = response.unwrap_or_else(|| panic!("response_cb not run"));
         assert_eq!(response.status(), Status::Ok);
-        assert_eq!(response.response_body(), "{}");
+        assert_eq!(response.response_body(), b"{}");
     }
 
     #[test]

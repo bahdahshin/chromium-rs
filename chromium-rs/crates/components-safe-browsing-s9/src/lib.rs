@@ -8,45 +8,41 @@
 //!   in [`trigger_throttler`]
 //! - `components/safe_browsing/core/browser/safe_browsing_hats_delegate.{h,cc}`,
 //!   in [`safe_browsing_hats_delegate`]
+//! - `components/safe_browsing/core/browser/metrics_collector/safe_browsing_metrics_collector.{h,cc}`,
+//!   in [`safe_browsing_metrics_collector`]
+//! - `components/safe_browsing/core/browser/db/v4_update_protocol_manager.{h,cc}`,
+//!   in [`v4_update_protocol_manager`]
 //! - `components/history/core/browser/visited_link_database.{h,cc}`, in
 //!   [`visited_link_database`]
 //!
 //! ## State
 //!
-//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
-//! not count as ported.
+//! This crate has not been accepted, because two C++ tests of the visited link
+//! database are not ported, and 40 tests have not been compared with the C++.
 //!
 //! ## Not ported
 //!
-//! - `components/safe_browsing/core/browser/db/v4_update_protocol_manager.{h,cc}`:
-//!   the whole file. It derives from `SBUpdateProtocolManager` and issues its
-//!   requests with `network::SimpleURLLoader`, whose asynchronous download is
-//!   not part of this crate. Every function of the file is `missing` in
-//!   `PORTED.tsv`, and its 8 tests are not ported.
-//! - `components/safe_browsing/core/browser/metrics_collector/safe_browsing_metrics_collector.{h,cc}`:
-//!   the whole file. It stores its events in local state through the pref
-//!   service, records histograms and schedules its logging with timers. None
-//!   of that is ported yet. Its 40 tests are not ported.
 //! - `VisitedLinkDatabase::VisitedLinkTableContainsAutoincrement`: declared in
 //!   the header, and defined in no file of the source tree. It is `missing`.
-//! - The `VLOG` and `DVLOG` messages of `visited_link_database.cc`, and the
-//!   `UMA` histograms of the other files. Logging is not ported.
+//! - The `VLOG` and `DVLOG` messages of `visited_link_database.cc`. Logging is
+//!   not ported.
 //!
 //! ## Tests not ported
 //!
 //! - `visited_link_database_unittest.cc`: `AddVisitedLink` and `UpdateVisitedLink`.
 //!   They run SQL against a real SQLite file, and read back the ids that
 //!   SQLite assigns with AUTOINCREMENT. No SQL engine is in the source tree:
-//!   `sql-s2` has the `DatabaseHost` trait and a scripted fake that cannot
-//!   execute SQL, and that fake is private to its own tests. The tests also
+//!   `sql-s2` has the `DatabaseHost` trait, and a fake for its own tests in a
+//!   private test module. That fake models only the SQL forms of those tests.
+//!   This crate has no fake of its own for these statements. The tests also
 //!   create the URL row with `URLDatabase` of `components-history-s3`, which
 //!   this crate does not depend on.
-//! - `v4_update_protocol_manager_unittest.cc`: all 8 tests, see above.
-//! - `safe_browsing_metrics_collector_unittest.cc`: all 40 tests, see above.
 //!
-//! The tests of `trigger_throttler_unittest.cc` and
-//! `safe_browsing_hats_delegate_unittest.cc` are all ported, with the same
-//! inputs and expected values. The Finch tests use a `FeatureList` that is
+//! The tests of `trigger_throttler_unittest.cc`,
+//! `safe_browsing_hats_delegate_unittest.cc`,
+//! `safe_browsing_metrics_collector_unittest.cc` (40 tests) and
+//! `v4_update_protocol_manager_unittest.cc` (8 tests) are all ported, with the
+//! same inputs and expected values. The Finch tests use a `FeatureList` that is
 //! passed to the constructor, instead of the global feature state.
 //!
 //! ## Differences from the C++
@@ -69,9 +65,39 @@
 //!   conversions need are an associated type, `Deps`.
 //! - Visited link rows are read as bytes and turned into `GURL` with
 //!   `GURL::from_bytes`, so text that is not UTF-8 keeps its bytes.
+//! - The C++ `base::OneShotTimer`s of the metrics collector and of
+//!   `V4UpdateProtocolManager` are deadlines on the tick clock. The host runs
+//!   them with `run_logging_timer_if_due` and `run_update_timer_if_due`, and
+//!   `run_timeout_if_due` runs the request timeout. The C++ task runner is not
+//!   needed.
+//! - The network request of `V4UpdateProtocolManager` is the
+//!   `UpdateRequestFactory` and `UpdateRequest` traits, because
+//!   `network::SimpleURLLoader` is not part of this crate. The host passes the
+//!   response body to `on_url_loader_complete`.
+//! - The update callback of `V4UpdateProtocolManager` cannot call back into the
+//!   manager, because the manager is borrowed while the callback runs. The host
+//!   schedules the next update after the callback returns.
+//! - `SafeBrowsingMetricsCollector` keeps its state in `Rc<RefCell<..>>`, and
+//!   its pref observer holds a `Weak` handle, so that the observer does not keep
+//!   the collector alive. The C++ uses raw pointers for this.
+//! - `SafeBrowsingMetricsCollector` takes a `Histograms` handle. The handle
+//!   shares its samples when it is cloned, so the test fixture can read them.
+//! - The two C++ overloads of `GetLatestEventTimestamp` are
+//!   `get_latest_event_timestamp` and `get_latest_event_timestamp_with_filter`.
+//! - `RemoveOldEventsFromPref` skips a state or event entry whose value is not
+//!   a dictionary or a list. The C++ `GetDict()` and `GetList()` check that the
+//!   value has that type.
+//! - The histograms keep the raw samples. The bucket bounds of the C++ macros,
+//!   such as the 1 second to 24 hour range of
+//!   `SafeBrowsing.V4Update.NextUpdateInterval`, are not applied.
+//! - `V4UpdateProtocolManager::handle_timeout` does nothing when no request is
+//!   in flight. The C++ `HandleTimeout` does not check this. The C++ timer is
+//!   stopped when a request completes, so the case does not occur there either.
 
 pub mod safe_browsing_hats_delegate;
+pub mod safe_browsing_metrics_collector;
 pub mod trigger_throttler;
+pub mod v4_update_protocol_manager;
 pub mod visited_link_database;
 
 #[cfg(test)]

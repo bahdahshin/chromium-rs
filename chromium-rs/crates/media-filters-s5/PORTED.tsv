@@ -1,0 +1,73 @@
+# C++ file	lines	function	in Rust
+media/filters/decrypting_audio_decoder.h	75	(file)	DecryptingAudioDecoder struct and the OutputCb, SharedDecryptor, SharedCdmContext types (inherent methods, see lib.rs)
+media/filters/decrypting_audio_decoder.cc	287	(file)	DECODER_NAME-like constants, State and Inner types
+media/filters/decrypting_audio_decoder.cc	287	IsOutOfSync	is_out_of_sync
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::DecryptingAudioDecoder	DecryptingAudioDecoder::new
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::SupportsDecryption	DecryptingAudioDecoder::supports_decryption
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::GetDecoderType	DecryptingAudioDecoder::get_decoder_type
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::Initialize	DecryptingAudioDecoder::initialize
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::Decode	DecryptingAudioDecoder::decode
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::Reset	DecryptingAudioDecoder::reset
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::~DecryptingAudioDecoder	DecryptingAudioDecoder::drop
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::InitializeDecoder	initialize_decoder
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::FinishInitialization	finish_initialization
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::DecodePendingBuffer	decode_pending_buffer
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::DeliverFrame	deliver_frame
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::OnCdmContextEvent	on_cdm_context_event
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::DoReset	do_reset
+media/filters/decrypting_audio_decoder.cc	287	DecryptingAudioDecoder::ProcessDecodedFrames	process_decoded_frames
+media/filters/decrypting_video_decoder.h	79	(file)	DecryptingVideoDecoder struct (inherent methods, see lib.rs)
+media/filters/decrypting_video_decoder.h	79	DecryptingVideoDecoder::HasClearLead	DecryptingVideoDecoder::has_clear_lead
+media/filters/decrypting_video_decoder.cc	308	(file)	DECODER_NAME, State and Inner types
+media/filters/decrypting_video_decoder.cc	308	GetTracingTrack	missing tracing only: the perfetto track is not ported, the TRACE_EVENT calls are left out
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::DecryptingVideoDecoder	DecryptingVideoDecoder::new
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::GetDecoderType	DecryptingVideoDecoder::get_decoder_type
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::Initialize	DecryptingVideoDecoder::initialize
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::SupportsDecryption	DecryptingVideoDecoder::supports_decryption
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::Decode	DecryptingVideoDecoder::decode
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::Reset	DecryptingVideoDecoder::reset
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::~DecryptingVideoDecoder	DecryptingVideoDecoder::drop
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::FinishInitialization	finish_initialization
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::DecodePendingBuffer	decode_pending_buffer
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::DeliverFrame	deliver_frame
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::OnCdmContextEvent	on_cdm_context_event
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::DoReset	do_reset
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::CompletePendingDecode	complete_pending_decode
+media/filters/decrypting_video_decoder.cc	308	DecryptingVideoDecoder::CompleteWaitingForDecryptionKey	complete_waiting_for_decryption_key
+media/filters/iamf_audio_decoder.h	79	(file)	IamfAudioDecoder struct, ExecutionMode, the library traits and their types (see lib.rs)
+media/filters/iamf_audio_decoder.h	79	IamfAudioDecoder::BindCallbackIfNeeded	IamfAudioDecoder::bind_status
+media/filters/iamf_audio_decoder.cc	434	(file)	OUTPUT_SAMPLE_FORMAT, IamfMixMode, IamfHistogram, IamfStatus, library traits (IamfDecoderInterface, IamfDecoderFactory), ExecutionMode, DecoderState
+media/filters/iamf_audio_decoder.cc	434	ToDecoderStatus	to_decoder_status
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::IamfAudioDecoder	IamfAudioDecoder::new
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::~IamfAudioDecoder	IamfAudioDecoder::drop
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::GetDecoderType	IamfAudioDecoder::get_decoder_type
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::Initialize	IamfAudioDecoder::initialize
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::Decode	IamfAudioDecoder::decode
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::DecodeBuffer	IamfAudioDecoder::decode_buffer
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::Reset	IamfAudioDecoder::reset
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::IamfDecode	IamfAudioDecoder::iamf_decode
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::DrainTemporalUnits	IamfAudioDecoder::drain_temporal_units
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::ConfigureDecoder	IamfAudioDecoder::configure_decoder
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::VerifyStreamParameters	IamfAudioDecoder::verify_stream_parameters
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::ConvertIamfLayout	convert_iamf_layout
+media/filters/iamf_audio_decoder.cc	434	IamfAudioDecoder::ConvertMediaLayoutToIamfLayout	convert_media_layout_to_iamf_layout
+media/formats/webm/webm_audio_client.h	34	(file)	WebMAudioClient struct
+media/formats/webm/webm_audio_client.cc	100	(file)	NANOSECONDS_PER_SECOND, log_error
+media/formats/webm/webm_audio_client.cc	100	WebMAudioClient::WebMAudioClient	WebMAudioClient::new
+media/formats/webm/webm_audio_client.cc	100	WebMAudioClient::Reset	WebMAudioClient::reset
+media/formats/webm/webm_audio_client.cc	100	WebMAudioClient::InitializeConfig	WebMAudioClient::initialize_config
+media/formats/webm/webm_audio_client.cc	100	WebMAudioClient::OnUInt	WebMAudioClient::on_uint
+media/formats/webm/webm_audio_client.cc	100	WebMAudioClient::OnFloat	WebMAudioClient::on_float
+media/formats/webm/webm_projection_parser.h	35	(file)	WebMProjectionParser struct
+media/formats/webm/webm_projection_parser.cc	182	(file)	log_error, the ID and projection type constants
+media/formats/webm/webm_projection_parser.cc	182	IsValidAngle	is_valid_angle
+media/formats/webm/webm_projection_parser.cc	182	IsValidProjectionType	is_valid_projection_type
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::WebMProjectionParser	WebMProjectionParser::new
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::Reset	WebMProjectionParser::reset
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::OnUInt	WebMProjectionParser::on_uint
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::OnBinary	WebMProjectionParser::on_binary
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::OnFloat	WebMProjectionParser::on_float
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::OnListEnd	WebMProjectionParser::on_list_end
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::Validate	WebMProjectionParser::validate
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::GetVideoTransformation	WebMProjectionParser::get_video_transformation
+media/formats/webm/webm_projection_parser.cc	182	WebMProjectionParser::GetProjectionType	WebMProjectionParser::get_projection_type

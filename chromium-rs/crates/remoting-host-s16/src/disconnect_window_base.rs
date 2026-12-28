@@ -157,13 +157,106 @@ fn on_session_teardown_timeout(shared: &Rc<Shared>, on_teardown_timeout: Box<dyn
     on_teardown_timeout();
 }
 
+/// `base::IsUnicodeWhitespace` for a UTF-16 unit: the whitespace of
+/// `strings/whitespace_constants.h`.
+fn is_unicode_whitespace(unit: u16) -> bool {
+    matches!(
+        unit,
+        0x09..=0x0D
+            | 0x20
+            | 0x0085
+            | 0x00A0
+            | 0x1680
+            | 0x2000..=0x200A
+            | 0x2028
+            | 0x2029
+            | 0x202F
+            | 0x205F
+            | 0x3000
+    )
+}
+
+/// `base::CollapseWhitespace`: reduces each run of whitespace to one space,
+/// removes the whitespace at the ends, and removes runs that contain a line
+/// break, if `trim_sequences_with_line_breaks` is set.
+fn collapse_whitespace(text: &[u16], trim_sequences_with_line_breaks: bool) -> Vec<u16> {
+    const SPACE: u16 = 0x20;
+    const LINE_FEED: u16 = 0x0A;
+    const CARRIAGE_RETURN: u16 = 0x0D;
+
+    let mut result: Vec<u16> = Vec::with_capacity(text.len());
+    // Pretend that a trimmed run of whitespace is open, so that the leading
+    // whitespace is trimmed.
+    let mut in_whitespace = true;
+    let mut already_trimmed = true;
+    for &unit in text {
+        if is_unicode_whitespace(unit) {
+            if !in_whitespace {
+                // Reduce all whitespace sequences to a single space.
+                in_whitespace = true;
+                result.push(SPACE);
+            }
+            if trim_sequences_with_line_breaks
+                && !already_trimmed
+                && (unit == LINE_FEED || unit == CARRIAGE_RETURN)
+            {
+                // A run that contains CR or LF is eliminated entirely.
+                already_trimmed = true;
+                result.pop();
+            }
+        } else {
+            // Other characters are copied across.
+            in_whitespace = false;
+            already_trimmed = false;
+            result.push(unit);
+        }
+    }
+    if in_whitespace && !already_trimmed {
+        // Trailing whitespace is eliminated.
+        result.pop();
+    }
+    result
+}
+
+/// `EnsureTerminatedDirectionalFormatting`: appends a pop-directional mark for
+/// each embedding or override mark that is not yet closed.
+fn ensure_terminated_directional_formatting(text: &mut Vec<u16>) {
+    const LEFT_TO_RIGHT_EMBEDDING_MARK: u16 = 0x202A;
+    const RIGHT_TO_LEFT_EMBEDDING_MARK: u16 = 0x202B;
+    const POP_DIRECTIONAL_FORMATTING: u16 = 0x202C;
+    const LEFT_TO_RIGHT_OVERRIDE: u16 = 0x202D;
+    const RIGHT_TO_LEFT_OVERRIDE: u16 = 0x202E;
+
+    let mut count = 0usize;
+    for &unit in text.iter() {
+        if matches!(
+            unit,
+            LEFT_TO_RIGHT_EMBEDDING_MARK
+                | RIGHT_TO_LEFT_EMBEDDING_MARK
+                | LEFT_TO_RIGHT_OVERRIDE
+                | RIGHT_TO_LEFT_OVERRIDE
+        ) {
+            count += 1;
+        } else if unit == POP_DIRECTIONAL_FORMATTING && count > 0 {
+            count -= 1;
+        }
+    }
+    for _ in 0..count {
+        text.push(POP_DIRECTIONAL_FORMATTING);
+    }
+}
+
 /// `FormatEmailForDisplay` for an email address, with the default maximum
-/// length. The C++ also collapses whitespace and sanitizes the string with
-/// `base::i18n::SanitizeUserSuppliedString`, which this port does not do yet
-/// (see lib.rs).
+/// length: the whitespace is collapsed, the email is elided, and the
+/// directional formatting is terminated. The last step of
+/// `base::i18n::SanitizeUserSuppliedString`, the locale direction, is not
+/// ported (see lib.rs).
 fn format_email_for_display(email: &str) -> Vec<u16> {
     let units: Vec<u16> = email.encode_utf16().collect();
-    elide_email(&units, DEFAULT_MAX_EMAIL_LENGTH)
+    let collapsed = collapse_whitespace(&units, true);
+    let mut result = elide_email(&collapsed, DEFAULT_MAX_EMAIL_LENGTH);
+    ensure_terminated_directional_formatting(&mut result);
+    result
 }
 
 /// The base of the platform disconnect windows.

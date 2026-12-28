@@ -5,7 +5,8 @@
 //! Port of Chromium's `device/bluetooth/bluetooth_gatt_connection.h` and `.cc`,
 //! `device/bluetooth/device.h` and `.cc`, and
 //! `device/bluetooth/dbus/bluetooth_profile_manager_client.h` and `.cc`, with
-//! the unit tests of `device/bluetooth/device_unittest.cc`.
+//! the unit tests of `device/bluetooth/device_unittest.cc`. It also ports
+//! `device/fido/enclave/enclave_authenticator.h` and `.cc`.
 //!
 //! ## State
 //!
@@ -21,26 +22,31 @@
 //!   `chromium-mojom`.
 //! - `device/bluetooth/dbus/bluetooth_profile_manager_client.h` and `.cc`:
 //!   [`dbus::bluetooth_profile_manager_client`]. All functions are ported.
+//! - `device/fido/enclave/enclave_authenticator.h` and `.cc`:
+//!   [`enclave_authenticator`]. All functions with a definition in the `.cc`
+//!   are ported. See "Differences from the C++" for the trait that the
+//!   enclave protocol is.
 //!
 //! ## Not ported
 //!
-//! - `device/fido/enclave/enclave_authenticator.h` and `.cc`. The class is
-//!   `EnclaveAuthenticator`, a `FidoAuthenticator` that makes and checks
-//!   credentials through an enclave. It depends on the CTAP request and
-//!   response types, the large blob code, the network context factory, the
-//!   sync protocol messages, and the enclave transact and protocol utilities
-//!   of `device-fido-s12`. Its rows in `PORTED.tsv`
-//!   are `missing`. It is not in this crate's public API.
 //! - `device/bluetooth/dbus/bluetooth_profile_manager_client.cc`, the
 //!   `BluezDBusClient` `Init` and the metrics of `bluetooth_metrics_helper` are
 //!   ported, but the constants of `third_party/cros_system_api/dbus/service_constants.h`
 //!   are not. See "Differences from the C++".
 //! - Logging (`DVLOG`, `LOG`) is not ported.
+//! - `FIDO_LOG` (logging) of `enclave_authenticator.cc` is not ported. The
+//!   `CHECK`s of that file are `assert!`s with `# Panics` notes.
+//! - `EnclaveAuthenticator::SetOauthToken` is declared in the header, but
+//!   `enclave_authenticator.cc` has no definition of it, so it is not ported.
 //! - The virtual methods `BluetoothGattConnection::IsConnected` and
 //!   `Disconnect` are inherent methods here. The subclasses that the C++
 //!   platforms add for Android and Apple are not in this slice.
 //!
 //! ## Tests not ported
+//!
+//! `device/fido/enclave/enclave_authenticator.cc` has no unit test file in the
+//! source tree. The tests of `enclave_authenticator::tests` are the port's own,
+//! and their expected values are read from the C++ code.
 //!
 //! `device/bluetooth/device_unittest.cc` has five `TEST_F`s in the fixture
 //! `BluetoothInterfaceDeviceTest`, and all five are ported in the module `device::tests`:
@@ -107,8 +113,29 @@
 //!   the device. The adapter argument is not used by the C++ code.
 //! - `DeviceInfo.name_for_display` converts UTF-16 with replacement characters
 //!   (`String::from_utf16_lossy`), as `base::UTF16ToUTF8` does.
+//! - [`enclave_authenticator::EnclaveAuthenticator`] is not a
+//!   `FidoAuthenticator` trait object. The trait's `get_weak_ptr` takes
+//!   `&mut self` and returns a `Weak` of the trait object, which needs the
+//!   object in an `Rc` that the caller does not hold. Its methods are inherent
+//!   methods with the C++ names in Rust style, and the shared state
+//!   [`enclave_authenticator::EnclaveAuthenticatorCore`] is in an `Rc`, so the
+//!   callbacks hold `Weak` references, as the C++ `WeakPtr`s do.
+//! - The enclave protocol is the trait [`enclave_authenticator::EnclaveProtocol`],
+//!   with the calls that the class makes: `Transact`, the command builders and
+//!   the response parsers of `device-fido-s12`. The key library, the hash
+//!   primitives and the random source that those functions take are inside
+//!   the implementation of the trait.
+//! - The C++ globals of the file are values of [`enclave_authenticator::EnclaveDeps`]:
+//!   the DEFLATE implementation, the data decoder service (made on first use),
+//!   the feature list, the enclave identity (`GetEnclaveIdentity()`, called
+//!   for each transaction), and the UMA histograms. `RandomId` takes the random
+//!   source as an argument.
+//! - `EnclaveAuthenticator::PendingGetAssertionRequest` and
+//!   `PendingMakeCredentialRequest` keep their callback in an `Option`, so that
+//!   a second completion fails a `CHECK` as the C++ null callback does.
 
 pub mod adapter_view;
 pub mod bluetooth_gatt_connection;
 pub mod dbus;
 pub mod device;
+pub mod enclave_authenticator;

@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, and [batch 4](#stage-4-batch-4), with 297.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, and [batch 5](#stage-4-batch-5), with 251.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-4) is in the section on batch 4 of stage 4.
+The [current forecast](#stage-4-batch-5) is in the section on batch 5 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1092,6 +1092,63 @@ About 223,000 lines can start now. About 118,000 of them are ordinary code that 
 | `services-tracing-s5` | 1,740 | 8% | Accepted |
 | `services-tracing-s6` | 1,173 | 2% | Accepted |
 | `storage-browser-s3` | 1,487 | 82% | Accepted |
+
+### Stage 4, batch 5
+
+This batch ported 22 new slices of ordinary code, and 15 of them are accepted. It also ported skipped files in 14 accepted slices, and repaired eight slices that were not accepted. In eight of the 14 and three of the eight, everything is ported and accepted now.
+
+| | Lines |
+|---|---:|
+| New slices, handled | 33,987 |
+| New slices, fully ported | 32,443 |
+| New slices, fully ported and accepted | 21,496 |
+| Repairs, more lines that count | 11,279 |
+| Slices that are no longer accepted | -1,385 |
+| **Lines that count** | **31,390** |
+
+**Cost:** 125 agents and 27.5 million tokens, about 220,000 for each. That is 251 lines that count for each agent. In batch 4 it was 297.
+
+**The reviews are stricter now.** A slice is rejected if a class is left out without a true reason, or if its code or tests have not been compared with the C++. Five slices that were accepted before are not accepted any more for that reason, and their 1,385 lines do not count until they are repaired. About 23,600 lines are fully ported in the 17 slices of this batch that are not accepted. Most of them lack tests or a comparison, not code. The next batch starts with them.
+
+What the check of the results changed:
+
+- **`media-filters-s2`** is back at its accepted version. The tests of its new decoder stream were not finished, so that work goes on in the next batch.
+- **`chromeos-ash-s12`**: the body of a response is kept as bytes now. It was text before, so an encoded message could have been lost.
+- **`chromeos-ash-s30`**: the placeholders of a URL template follow the C++ in the case of an invalid placeholder and of several `$` in a row.
+
+A comparison by hand also covered the UDP sockets of the network service, the projection data of WebM files, the response of the speech synthesis, the messages for isolation keys, the subscription to a topic, and the key service for private lookups of Safe Browsing. No other difference was found that is not documented. Not everything that reads network or stored data has been compared by hand.
+
+**Forecast**, with about 579,000 lines (4.9%) that count now and 450 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 250 lines, as in this batch | about 692,000 | 5.9% |
+| about 300 lines, as in stage 4 so far | about 715,000 | 6.1% |
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chrome-services-s7` | 1,704 | 100% | Accepted |
+| `chromeos-ash-s29` | 1,746 | 100% | Accepted |
+| `chromeos-ash-s30` | 1,750 | 100% | Accepted |
+| `chromeos-ash-s31` | 1,644 | 100% | Accepted |
+| `components-autofill-s18` | 1,741 | 91% | Not accepted: the request for a new card leaves out the name of the cardholder, and most files have not been compared with the C++ |
+| `components-optimization-guide-s15` | 1,617 | 60% | Not accepted: the model fetcher and the page handler are not ported, with their C++ tests, and the features controller has not been compared with the C++ |
+| `components-password-manager-s10` | 1,745 | 100% | Not accepted: six files and their tests have not been compared with the C++ |
+| `components-safe-browsing-s11` | 1,604 | 100% | Not accepted: the values in the 99 tests of the V4 store have not been compared with the C++ |
+| `components-safe-browsing-s12` | 1,355 | 100% | Accepted |
+| `components-signin-s10` | 1,676 | 100% | Not accepted: 48 C++ tests of the account tracker are not ported |
+| `components-signin-s11` | 1,010 | 100% | Accepted |
+| `components-sync-s17` | 1,637 | 100% | Not accepted: 55 C++ tests of the sync scheduler are not ported |
+| `components-sync-s18` | 1,287 | 100% | Accepted |
+| `components-update-client-s3` | 1,494 | 100% | Accepted |
+| `media-filters-s5` | 1,613 | 81% | Accepted |
+| `net-dns-s6` | 1,112 | 100% | Accepted |
+| `remoting-host-s18` | 1,736 | 99% | Accepted |
+| `remoting-protocol-s5` | 1,197 | 100% | Accepted |
+| `remoting-signaling-s1` | 1,130 | 100% | Accepted |
+| `services-device-s7` | 1,726 | 100% | Not accepted: 21 C++ tests of the FIDO HID device and the Floss telephony client are not ported, and four classes have not been compared with the C++ |
+| `services-network-s17` | 1,742 | 92% | Accepted |
+| `services-network-s18` | 1,721 | 85% | Accepted |
 
 ## 5. Rules for each slice
 

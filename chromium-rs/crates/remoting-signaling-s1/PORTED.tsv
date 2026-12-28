@@ -1,0 +1,64 @@
+# C++ file	lines	function	in Rust
+remoting/signaling/jingle_message_proto_converter.h	17	(file)	jingle_message_to_proto, jingle_message_from_proto, jingle_message_reply_to_proto, jingle_message_reply_from_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	(file)	FTL_RESOURCE_PREFIX (remoting-signaling-4)
+remoting/signaling/jingle_message_proto_converter.cc	608	AuthMethodToProto	auth_method_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	ProtoToAuthMethod	proto_to_auth_method
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleAuthenticationToProto	jingle_authentication_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleAuthenticationFromProto	jingle_authentication_from_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	SdpTypeToProto	sdp_type_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	ProtoToSdpType	proto_to_sdp_type
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleTransportInfoToProto	jingle_transport_info_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleTransportInfoFromProto	jingle_transport_info_from_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	SignalingAddressToJabberId	signaling_address_to_jabber_id
+remoting/signaling/jingle_message_proto_converter.cc	608	JabberIdToSignalingAddress	jabber_id_to_signaling_address
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleTerminateReasonToProto	jingle_terminate_reason_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	ProtoTerminateReasonToJingle	proto_terminate_reason_to_jingle
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleMessageToProto	jingle_message_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleMessageFromProto	jingle_message_from_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleMessageReplyToProto	jingle_message_reply_to_proto
+remoting/signaling/jingle_message_proto_converter.cc	608	JingleMessageReplyFromProto	jingle_message_reply_from_proto
+remoting/base/crash/crashpad_database_linux.h	10	(file)	thread_count_from_proc_task_link_count_for_testing
+remoting/base/crash/crashpad_database_linux.cc	86	(file)	CrashpadPathEnvironment, StdEnvironment
+remoting/base/crash/crashpad_database_linux.cc	86	GetUnifiedCrashpadDatabasePath	get_unified_crashpad_database_path
+remoting/base/crash/crashpad_database_linux.cc	86	ThreadCountFromProcTaskLinkCount	thread_count_from_proc_task_link_count
+remoting/base/crash/crashpad_database_linux.cc	86	SetSupplementaryGroups	set_supplementary_groups
+remoting/base/crash/crashpad_database_linux.cc	86	GetCurrentProcessThreadCount	get_current_process_thread_count
+remoting/base/crash/crashpad_database_linux.cc	86	ThreadCountFromProcTaskLinkCountForTesting	thread_count_from_proc_task_link_count_for_testing
+remoting/base/crash/crashpad_database_linux.cc	86	RewritePlatformAncestorPath	rewrite_platform_ancestor_path
+remoting/base/crash/crashpad_database_linux.cc	86	ResolveCrashpadDatabasePath	resolve_crashpad_database_path
+remoting/base/oauth_token_manager.h	55	(file)	Credentials, OAuthTokenManager, ManagerShared (ScopeKey is Vec<String>)
+remoting/base/oauth_token_manager.cc	284	(file)	MAX_RETRIES, TOKEN_UPDATE_TIME_BEFORE_EXPIRY, RESPONSE_TIMEOUT_DURATION, ScopeState, ScopedTokenGetter
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::Credentials::Credentials	Credentials::new
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::ScopeState	ScopeState::new
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::~ScopeState	builtin Drop
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::CallWithToken	ScopeState::call_with_token
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::InvalidateCache	ScopeState::invalidate_cache
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::OnRefreshTokenResponse	ScopeState::on_refresh_token_response
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::OnGetUserEmailResponse	ScopeState::on_get_user_email_response
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::OnOAuthError	ScopeState::on_oauth_error
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::OnNetworkError	ScopeState::on_network_error
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::RefreshAccessToken	ScopeState::refresh_access_token
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::IsResponsePending	ScopeState::is_response_pending
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::OnResponseTimeout	ScopeState::on_response_timeout
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopeState::NotifyTokenCallbacks	ScopeState::notify_token_callbacks
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::ScopedTokenGetter	OAuthTokenManager::new_scoped_token_getter
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::~ScopedTokenGetter	builtin Drop
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::CallWithToken	ScopedTokenGetter::call_with_token
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::InvalidateCache	ScopedTokenGetter::invalidate_cache
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::GetWeakPtr	OAuthTokenManager::create_shared_token_getter
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::ScopedTokenGetter::OnTokenReceived	ScopedTokenGetter::on_token_received
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::OAuthTokenManager	OAuthTokenManager::new
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::~OAuthTokenManager	builtin Drop
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::CreateTokenGetter	OAuthTokenManager::create_token_getter
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::CanonicalizeScopes	canonicalize_scopes
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::GetOrCreateScopeState	ManagerShared::get_or_create_scope_state
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::CallWithToken	ManagerShared::call_with_token
+remoting/base/oauth_token_manager.cc	284	OAuthTokenManager::InvalidateCache	ManagerShared::invalidate_cache
+remoting/base/rate_counter.h	32	(file)	RateCounter, DefaultTickClock
+remoting/base/rate_counter.cc	38	(file)	DefaultTickClock
+remoting/base/rate_counter.cc	38	RateCounter::RateCounter	RateCounter::new
+remoting/base/rate_counter.cc	38	RateCounter::RateCounter	RateCounter::with_tick_clock
+remoting/base/rate_counter.cc	38	RateCounter::~RateCounter	builtin Drop
+remoting/base/rate_counter.cc	38	RateCounter::Record	RateCounter::record
+remoting/base/rate_counter.cc	38	RateCounter::Rate	RateCounter::rate
+remoting/base/rate_counter.cc	38	RateCounter::EvictOldDataPoints	RateCounter::evict_old_data_points

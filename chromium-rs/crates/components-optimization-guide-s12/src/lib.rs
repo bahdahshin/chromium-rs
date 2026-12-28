@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the on-device execution and the
-//! session class are not ported, with 55 of their C++ tests.
+//! This crate has not been accepted, because the 55 C++ tests of the session
+//! class are not ported.
 //!
 //! ## C++ files covered
 //!
@@ -17,13 +17,13 @@
 //!   `.cc`: [`substitution`].
 //! - `components/optimization_guide/core/model_execution/on_device_context.h`
 //!   and `.cc`: [`on_device_context`].
+//! - `components/optimization_guide/core/model_execution/on_device_execution.h`
+//!   and `.cc`: [`on_device_execution`].
+//! - `components/optimization_guide/core/model_execution/session_impl.h` and
+//!   `.cc`: [`session_impl`].
 //!
 //! ## Not ported
 //!
-//! - `components/optimization_guide/core/model_execution/on_device_execution.h`
-//!   and `.cc`: not ported yet.
-//! - `components/optimization_guide/core/model_execution/session_impl.h` and
-//!   `.cc`: not ported yet.
 //! - `DumpWithoutCrashing()` of `base::debug`: it only reports an unexpected
 //!   condition to crash reporting. The Rust code gives the same result without
 //!   the report.
@@ -43,7 +43,12 @@
 //!   is a test of this crate, not a port of a C++ test. It reads the field
 //!   of the `base::test::TestMessage`.
 //! - `components/optimization_guide/core/model_execution/session_impl_unittest.cc`:
-//!   not ported yet, with `session_impl`.
+//!   none of its 55 `TEST_F`s is ported yet. Each one builds its session through
+//!   `SessionImplTest`, which starts it with the broker (`FakeManifestBroker`,
+//!   `ScenarioBuilder`, `ModelBrokerState::StartSession`) and runs it against the
+//!   fake on-device service of `services/on_device_model/public/cpp/test_support`.
+//!   Those helpers are in the source tree, and no crate of this port has them.
+//!   The tests are: `ScoreBeforeContext`, `ScorePresentAfterContext`, `ScoreAfterExecute`, `TokenLimits`, `TokenLimitsCapped`, `ExecutionDisconnectUnknown`, `ExecutionDisconnectInvalidConstraint`, `ExecutionDisconnectContextWindowExceeded`, `ReturnsErrorOnServiceDisconnect`, `CancelsExecuteOnAddContext`, `CancelsExecuteOnExecute`, `AddContextDisconnectExecute`, `AddContextExecuteDisconnect`, `AddContextMultipleSessions`, `LogsInputContextTokensProcessed`, `FailsOnGpuBlockedService`, `AddContextInvalidConfig`, `ExecuteInvalidConfig`, `FailOnDisconnectWhileWaitingForExecute`, `DestroySessionWhileWaitingForResponse`, `DetectsRepeatsAndCancelsResponse`, `ExcusedFeaturesIgnoreRepeats`, `DetectsRepeatsAcrossResponses`, `IgnoresNonRepeatingText`, `WithholdsTrailingNewlinesAcrossResponses`, `WithholdsTrailingNewlinesNoTrailingNewlines`, `UsesSessionTopKAndTemperature`, `ExampleProtoSessionImplTest::ImageExecutionSuccess`, `ExampleProtoSessionImplTest::KeepInputOnExtension`, `ExampleProtoSessionImplTest::OmitEmptyInputs`, `CloneUsesSessionTopKAndTemperature`, `ScoreAfterClone`, `AddContextAndClone`, `CloneBeforeAddContext`, `CancelAddContextAndClone`, `CloneAddContextDisconnectExecute`, `Priority`, `PriorityClone`, `SetInputCallback`, `SetInputCallbackCancelled`, `SetInputCallbackError`, `SetInputCallbackDestroysSession`, `SetInputCallbackDestroysSessionUsingServer`, `SetInputCallbackDestroysSessionInvalidRequest`, `SetInputCallbackDestroysSessionEmptyInputContext`, `SetInputCallbackDestroysSessionServiceDisconnect`, `TokenCounts`, `InputSizeInTokensEmptyInputSkipsService`, `InputSizeInTokensWithEmptyInputContext`, `InputSizeInTokensCountsContextAndExecutionInSingleCall`, `ResponseConstraintOnExecute`, `ResponseConstraintConfigJson`, `ResponseConstraintConfigRegex`, `BaseModelCompletionAndExecuteResultHistograms`, `UnknownBaseModelEmitsUnknownSuffixedExecuteResult`.
 //!
 //! ## Differences from the C++
 //!
@@ -76,7 +81,41 @@
 //!   `GetOrCreateSession()` returns `mojo::Remote<Session>&`. The Rust version
 //!   keeps the session in the context and does not return a handle to it. The
 //!   session is reached through the context's own methods.
+//! - [`on_device_execution::OnDeviceExecution`] and [`session_impl::SessionImpl`]
+//!   are generic over the request type `M`, since the request is read through
+//!   the generic [`components_optimization_guide_s2::multimodal_message`] types.
+//! - `SessionImpl` has the methods of `OnDeviceSession` as inherent methods. The
+//!   trait of `components-optimization-guide-s3` cannot be implemented here: its
+//!   `MultimodalMessage` and `MultimodalMessageReadView` are marker traits with no
+//!   methods, so a request could not be read through `dyn`.
+//! - The `StreamingResponder` disconnect of `chromium-mojom` carries no custom
+//!   reason. The Rust version reports `GenerateError::kUnknown`, which is what C++
+//!   reports for a disconnect without a reason. The reason is passed in when the
+//!   binding gives one.
+//! - `mojo::ReportBadMessage()` is not in `chromium-mojom`. The Rust version
+//!   closes the responder pipe, as the bad message does in C++.
+//! - The callbacks that C++ wraps with `WrapCallbackWithDefaultInvokeIfNotRun` run
+//!   when they are dropped unrun, with their default value. The Rust session does not
+//!   post them to the current task.
+//! - The execution id is a random version 4 UUID from `chromium_base::token::Random`,
+//!   not `base::Uuid`.
+//! - The second `SessionImpl` constructor, and `Clone()`, make a session with its
+//!   own histograms, which C++ records in the global UMA. The clones of one session
+//!   share its histograms.
+//! - The timer of the session is [`session_impl`]'s system clock, not
+//!   `base::TimeTicks::Now()`.
+//! - `SessionImpl::get_on_device_feature_metadata` returns `None` without
+//!   an adapter.
+//! - The feature names in logs are the Debug names of the mojom enum, not
+//!   `base::ToString()`.
+//! - `OnDeviceExecution` passes the adapter's `ParseResponse` only the type name
+//!   of the request, since the adapter trait of `components-optimization-guide-s9`
+//!   takes no other part of the request. C++ passes the whole `MultimodalMessage`.
+//! - The output string of a logged response is `String::from_utf8_lossy` of the
+//!   streamed text. The text of each chunk is UTF-8, so nothing is replaced.
 
 pub mod on_device_context;
+pub mod on_device_execution;
 pub mod prediction_model_component_configs;
+pub mod session_impl;
 pub mod substitution;

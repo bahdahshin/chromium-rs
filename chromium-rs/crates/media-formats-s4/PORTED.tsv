@@ -34,44 +34,48 @@ media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnNewBuffer	EsAdapter
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ProcessPendingBuffers	EsAdapterVideo::process_pending_buffers
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::GetNextFramePts	EsAdapterVideo::get_next_frame_pts
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ReplaceDiscardedFrames	EsAdapterVideo::replace_discarded_frames
-media/formats/mp2t/es_parser_h264.h	54	(file)	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	(file)	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	missing not written in this run: a pure helper over Ranges of media-base-s4, not needed for the set_decrypt_config blocker, see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	missing not written in this run: a pure helper over Ranges of media-base-s4, not needed for the set_decrypt_config blocker, see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	(file)	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::track_num	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::ready_buffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::default_duration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_start_time	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_ended	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	(file)	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::WebMClusterParser	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Reset	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Parse	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::GetBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::TryGetEncodedAudioDuration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::ReadOpusDuration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnListStart	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnListEnd	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnUInt	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::ParseBlock	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnBinary	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnBlock	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::Track	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::GetReadyUpperBound	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ExtractReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::AddBuffer	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ApplyDurationEstimateIfNeeded	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ClearReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::Reset	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::QueueBuffer	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::GetDurationEstimate	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
-media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::UpdateReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.h	54	(file)	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	(file)	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	missing the function is not written yet; it is a pure helper over Ranges of media-base-s4 and needs no trait (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	missing the function is not written yet; it is a pure helper over Ranges of media-base-s4 and needs no trait (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/webm/webm_cluster_parser.h	135	(file)	constants, Track, WebMClusterParser and the trait WebMStreamBuffer are in webm_cluster_parser
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::track_num	Track::track_num
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::ready_buffers	Track::ready_buffers
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::default_duration	Track::default_duration
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_start_time	WebMClusterParser::cluster_start_time
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_ended	WebMClusterParser::cluster_ended
+media/formats/webm/webm_cluster_parser.cc	796	(file)	constants are in webm_cluster_parser (kMaxDurationErrorLogs and the other limits, kOpusFrameDurationsMu)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::WebMClusterParser	WebMClusterParser::new
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::~WebMClusterParser	builtin Drop (no resources to release)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Reset	WebMClusterParser::reset
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Parse	WebMClusterParser::parse
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::GetBuffers	WebMClusterParser::get_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::TryGetEncodedAudioDuration	WebMClusterParser::try_get_encoded_audio_duration
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::ReadOpusDuration	WebMClusterParser::read_opus_duration
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnListStart	WebMClusterParser::on_list_start
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnListEnd	WebMClusterParser::on_list_end
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnUInt	WebMClusterParser::on_uint
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnBinary	WebMClusterParser::on_binary
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::ParseBlock	WebMClusterParser::parse_block
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnBlock	WebMClusterParser::on_block
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::UpdateReadyBuffers	WebMClusterParser::update_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Track	Track::new
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Track	Track::clone
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::~Track	builtin Drop (no resources to release)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::GetReadyUpperBound	Track::get_ready_upper_bound
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ExtractReadyBuffers	Track::extract_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::AddBuffer	Track::add_buffer
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ApplyDurationEstimateIfNeeded	Track::apply_duration_estimate_if_needed
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ClearReadyBuffers	Track::clear_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Reset	Track::reset
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::QueueBuffer	Track::queue_buffer
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::GetDurationEstimate	Track::get_duration_estimate
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::default_duration	Track::default_duration

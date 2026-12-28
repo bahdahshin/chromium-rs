@@ -6,40 +6,34 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the two Linux clipboards and a
-//! part of the disconnect window are not ported, and two test files have not
-//! been compared with the C++ in full.
+//! This crate has not been accepted, because the text direction of the
+//! disconnect window is not ported, and the two Linux clipboards have not been
+//! compared with the C++.
 //!
 //! ## C++ files covered
 //!
 //! - `remoting/host/action_message_handler.{h,cc}`
 //! - `remoting/host/agent_integration_configurator_linux.{h,cc}`
 //! - `remoting/host/desktop_resizer_proxy.{h,cc}`
-//! - `remoting/host/disconnect_window_base.{h,cc}`, except that the email
-//!   formatting of `DisconnectWindowBase::Start` is partly missing (see below)
+//! - `remoting/host/disconnect_window_base.{h,cc}`, except that the locale step
+//!   of the email formatting in `DisconnectWindowBase::Start` is missing (see
+//!   below)
 //! - `remoting/host/file_transfer/buffered_file_writer.{h,cc}`
+//! - `remoting/host/linux/clipboard_gnome.{h,cc}`
+//! - `remoting/host/linux/clipboard_portal.{h,cc}`
 //! - `remoting/host/linux/gnome_desktop_display_info_monitor.{h,cc}`
 //! - `remoting/host/linux/screen_saver_inhibitor.{h,cc}`
 //! - `remoting/host/persistent_display_layout_manager.{h,cc}`
 //!
 //! ## Not ported
 //!
-//! - `remoting/host/linux/clipboard_gnome.{h,cc}`: not ported yet. The
-//!   `ClipboardGnome` class is missing. Its dependencies, the `Clipboard`
-//!   trait (`remoting-host-s2`), `portal_utils` (`remoting-host-s9`) and
-//!   `GDBusFdList` (`remoting-host-s15`), are in the tree.
-//! - `remoting/host/linux/clipboard_portal.{h,cc}`: not ported yet. The
-//!   `ClipboardPortal` class and its `ClientProxy` are missing. The same
-//!   dependencies as `clipboard_gnome` are in the tree.
 //! - `DisconnectWindowBase::Start` (`remoting/host/disconnect_window_base.cc`):
-//!   the `HostWindow::start` method records the session, the JID and the
-//!   email, but the email is not formatted as the C++
-//!   `FormatEmailForDisplay` does. That function also calls
-//!   `base::CollapseWhitespace` and `base::i18n::SanitizeUserSuppliedString`,
-//!   which are not ported. The sanitizer needs the ICU bidi character
-//!   classes, and no crate of the tree has them. The `formatted_email` method
-//!   returns the email elided to 36 UTF-16 units, without the whitespace
-//!   collapse and the sanitizing.
+//!   the email is recorded, formatted and collapsed as `FormatEmailForDisplay`
+//!   does, and the terminator of `base::i18n::SanitizeUserSuppliedString` is
+//!   added. The last step of that function, `AdjustStringForLocaleDirection`,
+//!   is missing. It needs `IsRTL()` of the locale and the ICU bidi classes
+//!   (strong right-to-left characters), and no crate of the tree has them.
+//!   `new()` and `start()` cannot take them without changing their signatures.
 //!
 //! ## Tests not ported
 //!
@@ -47,7 +41,7 @@
 //! `agent_integration_configurator_linux_unittest.cc`,
 //! `disconnect_window_base_unittest.cc` and
 //! `file_transfer/buffered_file_writer_unittest.cc` are ported in the
-//! `tests.rs` modules.
+//! `tests.rs` modules. The clipboard classes have no C++ unit tests.
 //!
 //! ## Differences from the C++
 //!
@@ -55,7 +49,11 @@
 //!   thread in the agent integration configurator, and before the call returns.
 //!   The callback is then called before the call returns.
 //! - `access(X_OK)` in the agent integration configurator is approximated by
-//!   the execute bits in the file's metadata.
+//!   the execute bits in the file's metadata: the binary counts as supported
+//!   if any execute bit is set. `access` also checks the owner, group and
+//!   other bits against the user that runs the process, and root may get
+//!   `access` for a directory without any execute bit. The port refuses such
+//!   a directory, so the two can differ.
 //! - The persistent display layout manager runs its file I/O on the given
 //!   `TaskQueue`, and its write delay is a delayed task of that queue.
 //! - The file writer of `BufferedFileWriter` must run each callback after the
@@ -82,6 +80,17 @@
 //! - Log lines go to standard error. There is no `HOST_LOG` macro.
 //! - Threading checks (`SEQUENCE_CHECKER`) are not ported: the objects are
 //!   used on one thread.
+//! - `ClipboardGnome` and `ClipboardPortal` take a `ClipboardEnvironment`. It
+//!   watches the file descriptors of the transfers, as the C++ does with the
+//!   current sequence's `FileDescriptorWatcher`, and it reads the `h` of a
+//!   D-Bus reply, which `gvariant_ref` does not have yet. The caller supplies
+//!   it. The D-Bus callbacks keep a weak pointer to the state, and a callback
+//!   that runs after the clipboard is dropped does nothing.
+//! - The client stub of each clipboard is taken out of its slot while it runs,
+//!   so that the stub can use the clipboard again.
+//! - `ClipboardPortal::inject_clipboard_event` is called on the shared state by
+//!   the client proxies, which hold a weak pointer. The reads of the portal are
+//!   cancelled with a counter, as the C++ invalidates its read weak pointers.
 
 pub mod action_message_handler;
 pub mod agent_integration_configurator_linux;
