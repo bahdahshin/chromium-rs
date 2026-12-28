@@ -1,0 +1,113 @@
+# C++ file	lines	function	in Rust
+services/tracing/perfetto/producer_host.h	73	(file)	InitializationResult, ProducerHost
+services/tracing/perfetto/producer_host.cc	133	(file)	builtin no code outside functions
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::ProducerHost	ProducerHost::new
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::~ProducerHost	ProducerHost::drop
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::Initialize	ProducerHost::initialize
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::OnConnect	Producer::on_connect
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::OnDisconnect	Producer::on_disconnect
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::OnTracingSetup	Producer::on_tracing_setup
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::SetupDataSource	Producer::setup_data_source
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::StartDataSource	Producer::start_data_source
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::StopDataSource	Producer::stop_data_source
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::Flush	Producer::flush
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::ClearIncrementalState	Producer::clear_incremental_state
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::CommitData	ProducerHost::commit_data
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::RegisterDataSource	ProducerHost::register_data_source
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::OnInitialDataSourcesRegistered	ProducerHost::on_initial_data_sources_registered
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::UpdateDataSource	ProducerHost::update_data_source
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::RegisterTraceWriter	ProducerHost::register_trace_writer
+services/tracing/perfetto/producer_host.cc	133	ProducerHost::UnregisterTraceWriter	ProducerHost::unregister_trace_writer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.h	53	(file)	PerfettoTracingBackend, ConsumerConnectionFactory
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	(file)	ERROR_TRACING_FAILED, ConnectConsumerArgs, ConnectProducerArgs, ProducerEndpointHandle, ConsumerEndpointHandle, ObservableEventTypes, MojoDataPipes, BackendDependencies, WeakPtr, WeakPtrFactory
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::ProducerEndpoint	ProducerEndpoint::new
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::~ProducerEndpoint	ProducerEndpoint::drop
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::GetWeakPtr	ProducerEndpoint::get_weak_ptr
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::DetachFromSequence	ProducerEndpoint::detach_from_sequence
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::Disconnect	ProducerEndpoint::disconnect
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::is_connected	ProducerEndpoint::is_connected
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::RegisterDataSource	ProducerEndpoint::register_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::UpdateDataSource	ProducerEndpoint::update_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::UnregisterDataSource	ProducerEndpoint::unregister_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::RegisterTraceWriter	ProducerEndpoint::register_trace_writer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::UnregisterTraceWriter	ProducerEndpoint::unregister_trace_writer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::CommitData	ProducerEndpoint::commit_data
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::shared_memory	ProducerEndpoint::shared_memory
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::shared_buffer_page_size_kb	ProducerEndpoint::shared_buffer_page_size_kb
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::CreateTraceWriter	ProducerEndpoint::create_trace_writer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::MaybeSharedMemoryArbiter	ProducerEndpoint::maybe_shared_memory_arbiter
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::IsShmemProvidedByProducer	ProducerEndpoint::is_shmem_provided_by_producer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::NotifyFlushComplete	ProducerEndpoint::notify_flush_complete
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::NotifyDataSourceStarted	ProducerEndpoint::notify_data_source_started
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::NotifyDataSourceStopped	ProducerEndpoint::notify_data_source_stopped
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::ActivateTriggers	ProducerEndpoint::activate_triggers
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::Sync	ProducerEndpoint::sync
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::OnTracingStart	ProducerEndpoint::handle_on_tracing_start
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::SetupDataSource	ProducerEndpoint::handle_setup_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::StartDataSource	ProducerEndpoint::handle_start_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::StopDataSource	ProducerEndpoint::handle_stop_data_source
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::Flush	ProducerEndpoint::handle_flush
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::ClearIncrementalState	ProducerEndpoint::handle_clear_incremental_state
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::BindConnection	ProducerEndpoint::bind_connection
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::ReportBadMessage	ProducerEndpoint::report_bad_message
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ProducerEndpoint::OnMojoDisconnect	ProducerEndpoint::on_mojo_disconnect
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::ConsumerEndpoint	ConsumerEndpoint::new
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::~ConsumerEndpoint	ConsumerEndpointHandle::drop
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::GetWeakPtr	ConsumerEndpoint::get_weak_ptr
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::EnableTracing	ConsumerEndpointHandle::enable_tracing
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::ChangeTraceConfig	ConsumerEndpointHandle::change_trace_config
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::StartTracing	ConsumerEndpointHandle::start_tracing
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::DisableTracing	ConsumerEndpointHandle::disable_tracing
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::Flush	ConsumerEndpointHandle::flush
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::ReadBuffers	ConsumerEndpointHandle::read_buffers
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::FreeBuffers	ConsumerEndpointHandle::free_buffers
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::Detach	ConsumerEndpointHandle::detach
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::Attach	ConsumerEndpointHandle::attach
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::GetTraceStats	ConsumerEndpointHandle::get_trace_stats
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::ObserveEvents	ConsumerEndpointHandle::observe_events
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::QueryServiceState	ConsumerEndpointHandle::query_service_state
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::QueryCapabilities	ConsumerEndpointHandle::query_capabilities
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::SaveTraceForBugreport	ConsumerEndpointHandle::save_trace_for_bugreport
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::CloneSession	ConsumerEndpointHandle::clone_session
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnTracingEnabled	ConsumerEndpoint::handle_on_tracing_enabled
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnTracingDisabled	ConsumerEndpoint::handle_on_tracing_disabled
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnDataAvailable	ConsumerEndpoint::handle_on_data_available
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnDataComplete	ConsumerEndpoint::handle_on_data_complete
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::BindConnection	ConsumerEndpoint::bind_connection
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnTracingFailed	ConsumerEndpoint::on_tracing_failed
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::OnReadBuffersComplete	ConsumerEndpoint::on_read_buffers_complete
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	ConsumerEndpoint::MaybeFinishTraceData	ConsumerEndpoint::maybe_finish_trace_data
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::PerfettoTracingBackend	PerfettoTracingBackend::new
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::ConnectConsumer	PerfettoTracingBackend::connect_consumer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::ConnectProducer	PerfettoTracingBackend::connect_producer
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::SetConsumerConnectionFactory	PerfettoTracingBackend::set_consumer_connection_factory
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::OnProducerConnected	PerfettoTracingBackend::on_producer_connected
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::DetachFromMuxerSequence	PerfettoTracingBackend::detach_from_muxer_sequence
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::BindProducerConnectionIfNecessary	PerfettoTracingBackend::bind_producer_connection_if_necessary
+services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc	829	PerfettoTracingBackend::CreateConsumerConnection	PerfettoTracingBackend::create_consumer_connection
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	(file)	SystemTraceWriter, TraceType, MAX_BATCH_SIZE_BYTES, TraceContext, TraceDataSource, ChromeEvent, TracePacketFields
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	GetString	get_string
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	GetString	get_string
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	SystemTraceWriter::SystemTraceWriter	SystemTraceWriter::new
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	SystemTraceWriter::WriteData	SystemTraceWriter::write_data
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	SystemTraceWriter::Flush	SystemTraceWriter::flush
+services/tracing/public/cpp/perfetto/system_trace_writer.h	126	SystemTraceWriter::WriteNextBatch	SystemTraceWriter::write_next_batch
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	(file)	ChunksToMove, Patch, ChunkToPatch, CommitDataRequest
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToMoveDataView, perfetto::CommitDataRequest::ChunksToMove>::page	field page
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToMoveDataView, perfetto::CommitDataRequest::ChunksToMove>::chunk	field chunk
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToMoveDataView, perfetto::CommitDataRequest::ChunksToMove>::target_buffer	field target_buffer
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunkPatchDataView, perfetto::CommitDataRequest::ChunkToPatch::Patch>::offset	field offset
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunkPatchDataView, perfetto::CommitDataRequest::ChunkToPatch::Patch>::data	field data
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToPatchDataView, perfetto::CommitDataRequest::ChunkToPatch>::target_buffer	field target_buffer
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToPatchDataView, perfetto::CommitDataRequest::ChunkToPatch>::writer_id	field writer_id
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToPatchDataView, perfetto::CommitDataRequest::ChunkToPatch>::chunk_id	field chunk_id
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToPatchDataView, perfetto::CommitDataRequest::ChunkToPatch>::patches	field patches
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::ChunksToPatchDataView, perfetto::CommitDataRequest::ChunkToPatch>::has_more_patches	field has_more_patches
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::CommitDataRequestDataView, perfetto::CommitDataRequest>::chunks_to_move	field chunks_to_move
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::CommitDataRequestDataView, perfetto::CommitDataRequest>::chunks_to_patch	field chunks_to_patch
+services/tracing/public/mojom/commit_data_request_mojom_traits.h	92	StructTraits<tracing::mojom::CommitDataRequestDataView, perfetto::CommitDataRequest>::flush_request_id	field flush_request_id
+services/tracing/public/mojom/commit_data_request_mojom_traits.cc	61	(file)	builtin no code outside functions
+services/tracing/public/mojom/commit_data_request_mojom_traits.cc	61	StructTraits:: Read	ChunksToMove::from_mojom
+services/tracing/public/mojom/commit_data_request_mojom_traits.cc	61	StructTraits:: Read	Patch::from_mojom
+services/tracing/public/mojom/commit_data_request_mojom_traits.cc	61	StructTraits:: Read	ChunkToPatch::from_mojom
+services/tracing/public/mojom/commit_data_request_mojom_traits.cc	61	StructTraits:: Read	CommitDataRequest::from_mojom

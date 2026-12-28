@@ -1,0 +1,88 @@
+# C++ file	lines	function	in Rust
+components/leveldb_proto/internal/proto_database_selector.h	174	(file)	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.h	174	ProtoDatabaseSelector::db_for_testing	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	(file)	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	RunInitCallbackOnTaskRunner	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::RecordInitState	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::ProtoDatabaseSelector	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::~ProtoDatabaseSelector	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::InitWithDatabase	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::InitUniqueOrShared	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnInitUniqueDB	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnInitSharedDB	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnGetSharedDBClient	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::DeleteOldDataAndMigrate	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::MaybeDoMigrationOnDeletingOld	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnMigrationTransferComplete	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnMigrationCleanupComplete	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::AddTransaction	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::UpdateEntries	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::UpdateEntriesWithRemoveFilter	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadEntries	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadEntriesWithFilter	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadKeysAndEntries	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadKeysAndEntriesWithFilter	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadKeysAndEntriesInRange	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadKeysAndEntriesWhile	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::LoadKeys	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::GetEntry	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::Destroy	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::RemoveKeysForTesting	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::InvokeInitUniqueDbMissingSharedCleared	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/leveldb_proto/internal/proto_database_selector.cc	527	ProtoDatabaseSelector::OnInitDone	missing class not ported: the shared client is a separate type here, and components-leveldb-proto-s1 MigrationDelegate::do_migration takes a UniqueProtoDatabase on both sides, so the migration needs its own code in this crate (see lib.rs).
+components/subresource_filter/tools/rule_parser/rule.h	60	(file)	types: TriState, UrlRule, StyleRule, TypeMask re-export, UrlPatternType and AnchorType re-exports
+components/subresource_filter/tools/rule_parser/rule.cc	361	(file)	constants and helpers: url_pattern_index enums via chromium-proto, canonicalize_domain_list, url_rule_to_string, style_rule_to_string
+components/subresource_filter/tools/rule_parser/rule.cc	361	GetUrlPatternType	get_url_pattern_type
+components/subresource_filter/tools/rule_parser/rule.cc	361	DomainListJoin	domain_list_join
+components/subresource_filter/tools/rule_parser/rule.cc	361	UrlRule::operator==	UrlRule::eq
+components/subresource_filter/tools/rule_parser/rule.cc	361	UrlRule::ToProtobuf	UrlRule::to_protobuf
+components/subresource_filter/tools/rule_parser/rule.cc	361	UrlRule::Canonicalize	UrlRule::canonicalize
+components/subresource_filter/tools/rule_parser/rule.cc	361	StyleRule::ToProtobuf	StyleRule::to_protobuf
+components/subresource_filter/tools/rule_parser/rule.cc	361	StyleRule::Canonicalize	StyleRule::canonicalize
+components/subresource_filter/tools/rule_parser/rule.cc	361	UrlRule::CanonicalizeUrlPattern	UrlRule::canonicalize_url_pattern
+components/subresource_filter/tools/rule_parser/rule.cc	361	CanonicalizeDomainList	canonicalize_domain_list
+components/subresource_filter/tools/rule_parser/rule.cc	361	ToString	url_rule_to_string
+components/subresource_filter/tools/rule_parser/rule.cc	361	ToString	style_rule_to_string
+components/subresource_filter/tools/rule_parser/rule.cc	361	operator<<	UrlRule::fmt
+components/subresource_filter/tools/rule_parser/rule.cc	361	operator<<	StyleRule::fmt
+components/subresource_filter/tools/rule_parser/rule.cc	361	GetAnchorsIfSupported	get_anchors_if_supported
+components/metrics/serialization/metric_sample.h	77	(file)	enum SampleType; struct MetricSample
+components/metrics/serialization/metric_sample.h	77	MetricSample::type	MetricSample::sample_type
+components/metrics/serialization/metric_sample.h	77	MetricSample::name	MetricSample::name
+components/metrics/serialization/metric_sample.h	77	MetricSample::num_samples	MetricSample::num_samples
+components/metrics/serialization/metric_sample.cc	214	(file)	constructors and static builders of MetricSample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::MetricSample	MetricSample::new
+components/metrics/serialization/metric_sample.cc	214	MetricSample::~MetricSample	builtin Drop: no work in the C++ destructor
+components/metrics/serialization/metric_sample.cc	214	MetricSample::IsValid	MetricSample::is_valid
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ToString	MetricSample::to_serialized
+components/metrics/serialization/metric_sample.cc	214	MetricSample::sample	MetricSample::sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::min	MetricSample::min
+components/metrics/serialization/metric_sample.cc	214	MetricSample::max	MetricSample::max
+components/metrics/serialization/metric_sample.cc	214	MetricSample::bucket_count	MetricSample::bucket_count
+components/metrics/serialization/metric_sample.cc	214	MetricSample::CrashSample	MetricSample::crash_sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ParseCrash	MetricSample::parse_crash
+components/metrics/serialization/metric_sample.cc	214	MetricSample::HistogramSample	MetricSample::histogram_sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ParseHistogram	MetricSample::parse_histogram
+components/metrics/serialization/metric_sample.cc	214	MetricSample::SparseHistogramSample	MetricSample::sparse_histogram_sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ParseSparseHistogram	MetricSample::parse_sparse_histogram
+components/metrics/serialization/metric_sample.cc	214	MetricSample::LinearHistogramSample	MetricSample::linear_histogram_sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ParseLinearHistogram	MetricSample::parse_linear_histogram
+components/metrics/serialization/metric_sample.cc	214	MetricSample::UserActionSample	MetricSample::user_action_sample
+components/metrics/serialization/metric_sample.cc	214	MetricSample::ParseUserAction	MetricSample::parse_user_action
+components/metrics/serialization/metric_sample.cc	214	MetricSample::IsEqual	MetricSample::is_equal
+components/metrics/structured/mojom/event_mojom_traits.h	70	(file)	enum MetricValueTag (the mojom Tag)
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::hmac_value	hmac_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::long_value	long_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::int_value	int_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::double_value	double_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::raw_str_value	raw_str_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	UnionTraits<metrics::structured::mojom::MetricValueDataView, metrics::structured::Event::MetricValue>::bool_value	bool_value
+components/metrics/structured/mojom/event_mojom_traits.h	70	StructTraits<metrics::structured::mojom::EventDataView, metrics::structured::Event>::project_name	project_name
+components/metrics/structured/mojom/event_mojom_traits.h	70	StructTraits<metrics::structured::mojom::EventDataView, metrics::structured::Event>::event_name	event_name
+components/metrics/structured/mojom/event_mojom_traits.h	70	StructTraits<metrics::structured::mojom::EventDataView, metrics::structured::Event>::metrics	metrics
+components/metrics/structured/mojom/event_mojom_traits.h	70	StructTraits<metrics::structured::mojom::EventDataView, metrics::structured::Event>::is_event_sequence	is_event_sequence
+components/metrics/structured/mojom/event_mojom_traits.cc	101	(file)	string_to_int64_partial, double_to_value, to_mojom_event, to_mojom_metric_value
+components/metrics/structured/mojom/event_mojom_traits.cc	101	UnionTraits:: GetTag	metric_value_tag
+components/metrics/structured/mojom/event_mojom_traits.cc	101	UnionTraits:: Read	read_metric_value
+components/metrics/structured/mojom/event_mojom_traits.cc	101	StructTraits::system_uptime	system_uptime
+components/metrics/structured/mojom/event_mojom_traits.cc	101	StructTraits:: Read	read_event

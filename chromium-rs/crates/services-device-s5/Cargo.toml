@@ -1,0 +1,18 @@
+[package]
+name = "services-device-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device/hid"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+services-device-s2 = { path = "../services-device-s2" }

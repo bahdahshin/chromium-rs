@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then batch 2 begins.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-repair-round) is in the section on the repair round of stage 4.
+The [current forecast](#stage-4-batch-2) is in the section on batch 2 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -899,6 +899,65 @@ What the check of the results changed:
 |---|---:|---:|
 | about 370 lines, as in stage 3 | about 757,000 | 6.5% |
 | about 180 lines, as in stage 4 so far | about 588,000 | 5.0% |
+
+### Stage 4, batch 2
+
+This batch ported 28 new slices, mostly ordinary code that had everything it needs. All 28 are accepted, four of them after a repair.
+
+| | Lines |
+|---|---:|
+| Handled | 45,076 |
+| **Fully ported and accepted, so they count** | **37,892** (84.1%) |
+
+**Cost:** 65 agents and 15.8 million tokens, about 243,000 for each. That is 583 lines that count for each agent, after 140 in batch 1 and 340 in the repair round. Few slices needed a second pass, so the batch used 65 agents instead of the 95 planned.
+
+What the check of the results changed:
+
+- **`components-policy-s5`**, which checks signed policy from the server, had been accepted with two errors. A payload that cannot be read gave the wrong status, and the switch that replaces the verification key worked outside of tests. Both are fixed.
+- 56 of the 57 C++ tests of that class were left out. 54 of them are ported now, with a fake signature scheme. The other two need a Chrome OS release file.
+
+A comparison by hand also covered the tunnel to a phone used as a security key, the reader and writer of tags in signed installers, and the headers for shared dictionaries. The Rust does what the C++ does. Not everything that reads network or stored data has been compared by hand.
+
+**Forecast**, with about 476,000 lines (4.1%) that count now and 789 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 580 lines, as in this batch | about 936,000 | 8.0% |
+| about 370 lines, as in stage 3 | about 771,000 | 6.6% |
+| about 300 lines, as in stage 4 so far | about 713,000 | 6.1% |
+
+The first row is unlikely to hold to the end. About 327,000 lines can start now, and the code that is left gets harder.
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chrome-services-s4` | 1,313 | 66% | Accepted |
+| `chrome-updater-s2` | 1,667 | 100% | Accepted |
+| `chromeos-ash-s17` | 1,722 | 100% | Accepted |
+| `chromeos-ash-s18` | 1,702 | 100% | Accepted |
+| `chromeos-ash-s19` | 1,719 | 100% | Accepted |
+| `components-autofill-s14` | 1,613 | 100% | Accepted |
+| `components-leveldb-proto-s3` | 1,584 | 56% | Accepted |
+| `components-omnibox-s3` | 1,488 | 100% | Accepted |
+| `components-optimization-guide-s10` | 1,654 | 83% | Accepted |
+| `components-optimization-guide-s11` | 1,619 | 100% | Accepted |
+| `components-policy-s5` | 1,725 | 100% | Accepted |
+| `components-safe-browsing-s7` | 1,100 | 87% | Accepted |
+| `device-bluetooth-s6` | 1,747 | 41% | Accepted |
+| `device-bluetooth-s7` | 1,576 | 60% | Accepted |
+| `device-fido-s10` | 1,416 | 100% | Accepted |
+| `media-filters-s1` | 1,721 | 17% | Accepted |
+| `media-filters-s2` | 1,744 | 40% | Accepted |
+| `remoting-base-s5` | 1,726 | 83% | Accepted |
+| `remoting-host-s13` | 1,735 | 100% | Accepted |
+| `remoting-host-s14` | 1,743 | 100% | Accepted |
+| `services-device-s5` | 1,725 | 100% | Accepted |
+| `services-network-s10` | 1,735 | 100% | Accepted |
+| `services-network-s11` | 1,657 | 100% | Accepted |
+| `services-on-device-model-s4` | 1,615 | 100% | Accepted |
+| `services-on-device-model-s5` | 1,704 | 30% | Accepted |
+| `services-on-device-model-s6` | 1,228 | 100% | Accepted |
+| `services-tracing-s3` | 1,367 | 100% | Accepted |
+| `services-webnn-s3` | 1,731 | 100% | Accepted |
 
 ## 5. Rules for each slice
 

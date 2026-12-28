@@ -1,0 +1,28 @@
+[package]
+name = "components-optimization-guide-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core/model_execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-on-device-model-s2 = { path = "../services-on-device-model-s2" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

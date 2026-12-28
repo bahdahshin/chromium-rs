@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+chrome/updater/certificate_tag.h	21	(file)	BinaryInterface (trait), create_pe_binary, create_msi_binary
+chrome/updater/certificate_tag.h	21	BinaryInterface::tag	tag
+chrome/updater/certificate_tag.h	21	BinaryInterface::SetTag	set_tag
+chrome/updater/certificate_tag.cc	769	(file)	TAG_OID, SectorFormat, MSIHeader, MSIDirEntry, SignedDataDir, ParseTagResult, the format constants; the CBS and CBB calls are in certificate_tag_asn1
+chrome/updater/certificate_tag.cc	769	ParseTagImpl	parse_tag_impl
+chrome/updater/certificate_tag.cc	769	CBSFromSpan	Cbs::new
+chrome/updater/certificate_tag.cc	769	SpanFromCBS	Cbs::as_span
+chrome/updater/certificate_tag.cc	769	PEBinary::Parse	PEBinary::parse
+chrome/updater/certificate_tag.cc	769	PEBinary::tag	tag
+chrome/updater/certificate_tag.cc	769	AddName	add_name
+chrome/updater/certificate_tag.cc	769	CopyASN1	copy_asn1
+chrome/updater/certificate_tag.cc	769	SetTagImpl	set_tag_impl
+chrome/updater/certificate_tag.cc	769	PEBinary::SetTag	set_tag
+chrome/updater/certificate_tag.cc	769	PEBinary::ParseTag	PEBinary::parse_tag
+chrome/updater/certificate_tag.cc	769	NewSectorFormat	new_sector_format
+chrome/updater/certificate_tag.cc	769	IsLastInSector	is_last_in_sector
+chrome/updater/certificate_tag.cc	769	MSIBinary::ReadStream	MSIBinary::read_stream
+chrome/updater/certificate_tag.cc	769	MSIBinary::PopulateFatEntries	MSIBinary::populate_fat_entries
+chrome/updater/certificate_tag.cc	769	MSIBinary::PopulateDifatEntries	MSIBinary::populate_difat_entries
+chrome/updater/certificate_tag.cc	769	MSIBinary::SignedDataDirFromSector	MSIBinary::signed_data_dir_from_sector
+chrome/updater/certificate_tag.cc	769	MSIBinary::PopulateSignatureDirEntry	MSIBinary::populate_signature_dir_entry
+chrome/updater/certificate_tag.cc	769	MSIBinary::PopulateSignedData	MSIBinary::populate_signed_data
+chrome/updater/certificate_tag.cc	769	MSIBinary::AssignDifatEntry	MSIBinary::assign_difat_entry
+chrome/updater/certificate_tag.cc	769	MSIBinary::EnsureFreeDifatEntry	MSIBinary::ensure_free_difat_entry
+chrome/updater/certificate_tag.cc	769	MSIBinary::FirstFreeFatEntry	MSIBinary::first_free_fat_entry
+chrome/updater/certificate_tag.cc	769	MSIBinary::FirstFreeFatEntry	MSIBinary::first_free_fat
+chrome/updater/certificate_tag.cc	769	MSIBinary::EnsureFreeFatEntries	MSIBinary::ensure_free_fat_entries
+chrome/updater/certificate_tag.cc	769	MSIBinary::Parse	MSIBinary::parse
+chrome/updater/certificate_tag.cc	769	MSIBinary::BuildBinary	MSIBinary::build_binary
+chrome/updater/certificate_tag.cc	769	MSIBinary::SetTag	MSIBinary::set_tag
+chrome/updater/certificate_tag.cc	769	MSIBinary::ParseTag	MSIBinary::parse_tag
+chrome/updater/certificate_tag.cc	769	MSIBinary::tag	MSIBinary::tag
+chrome/updater/certificate_tag.cc	769	CreatePEBinary	create_pe_binary
+chrome/updater/certificate_tag.cc	769	CreateMSIBinary	create_msi_binary
+chrome/updater/ipc/update_service_proxy_impl.h	92	(file)	UpdateServiceProxyImpl (trait), ProxyCallback, SharedUpdateServiceProxyImpl
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::GetVersion	get_version
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::FetchPolicies	fetch_policies
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::RegisterApp	register_app
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::GetAppStates	get_app_states
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::RunPeriodicTasks	run_periodic_tasks
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::CheckForUpdate	check_for_update
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::Update	update
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::UpdateAll	update_all
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::Install	install
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::CancelInstalls	cancel_installs
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::RunInstaller	run_installer
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::GetUpdaterState	get_updater_state
+chrome/updater/ipc/update_service_proxy_impl.h	92	UpdateServiceProxyImpl::GetPoliciesJson	get_policies_json
+chrome/updater/ipc/update_service_proxy.h	74	(file)	UpdateServiceProxy (struct, implements UpdateService)
+chrome/updater/ipc/update_service_proxy.cc	203	(file)	can_retry, RepeatingCall, call_done, start (private helpers)
+chrome/updater/ipc/update_service_proxy.cc	203	CanRetry	can_retry
+chrome/updater/ipc/update_service_proxy.cc	203	CallDone	call_done
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::UpdateServiceProxy	UpdateServiceProxy::new
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::GetVersion	get_version
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::FetchPolicies	fetch_policies
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::RegisterApp	register_app
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::GetAppStates	get_app_states
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::RunPeriodicTasks	run_periodic_tasks
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::CheckForUpdate	check_for_update
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::Update	update
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::UpdateAll	update_all
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::Install	install
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::CancelInstalls	cancel_installs
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::RunInstaller	run_installer
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::GetUpdaterState	get_updater_state
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::GetPoliciesJson	get_policies_json
+chrome/updater/ipc/update_service_proxy.cc	203	UpdateServiceProxy::~UpdateServiceProxy	builtin Drop
+chrome/updater/ping_persisted_data.h	8	(file)	no constants or types; the declaration is create_ping_persisted_data
+chrome/updater/ping_persisted_data.cc	210	(file)	PingPersistedData (private struct, implements PersistedData); CreatePingPersistedData
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::~PingPersistedData	builtin Drop
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetProductVersion	get_product_version
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetProductVersion	set_product_version
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetMaxPreviousProductVersion	get_max_previous_product_version
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetMaxPreviousProductVersion	set_max_previous_product_version
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetFingerprint	get_fingerprint
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetFingerprint	set_fingerprint
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetDateLastActive	get_date_last_active
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetDaysSinceLastActive	get_days_since_last_active
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetDateLastActive	set_date_last_active
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetDateLastRollCall	get_date_last_roll_call
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetDaysSinceLastRollCall	get_days_since_last_roll_call
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetDateLastRollCall	set_date_last_roll_call
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetCohort	get_cohort
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetCohort	set_cohort
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetCohortName	get_cohort_name
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetCohortName	set_cohort_name
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetCohortHint	get_cohort_hint
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetCohortHint	set_cohort_hint
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetPingFreshness	get_ping_freshness
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetPingFreshnessWriteTime	get_ping_freshness_write_time
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::RotatePingFreshness	rotate_ping_freshness
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetDateLastData	set_date_last_data
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetInstallDate	get_install_date
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetInstallDate	set_install_date
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetInstallId	get_install_id
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetInstallId	set_install_id
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetActiveBits	get_active_bits
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::GetThrottleUpdatesUntil	get_throttle_updates_until
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetLastUpdateCheckError	set_last_update_check_error
+chrome/updater/ping_persisted_data.cc	210	PingPersistedData::SetThrottleUpdatesUntil	set_throttle_updates_until
+chrome/updater/ping_persisted_data.cc	210	CreatePingPersistedData	create_ping_persisted_data
+gpu/command_buffer/service/memory_cache.h	74	(file)	MemoryCacheEntry, MemoryCache, MEMORY_ALLOCATOR_DUMP_* constants, ProcessMemoryDump (trait)
+gpu/command_buffer/service/memory_cache.h	74	MemoryCache::ForEach	MemoryCache::for_each
+gpu/command_buffer/service/memory_cache.cc	157	(file)	MemoryCacheEntry, MemoryCache, MEMORY_ALLOCATOR_DUMP_* constants, ProcessMemoryDump (trait)
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::MemoryCacheEntry	MemoryCacheEntry::new
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::MemoryCacheEntry	MemoryCacheEntry::from_heap
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::Key	MemoryCacheEntry::key
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::TotalSize	MemoryCacheEntry::total_size
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::DataSize	MemoryCacheEntry::data_size
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::ReadData	MemoryCacheEntry::read_data
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCacheEntry::Data	MemoryCacheEntry::data
+gpu/command_buffer/service/memory_cache.cc	157	operator<	builtin BTreeMap key order (Box<[u8]> Ord)
+gpu/command_buffer/service/memory_cache.cc	157	operator<	builtin BTreeMap key order (Box<[u8]> Ord)
+gpu/command_buffer/service/memory_cache.cc	157	operator<	builtin BTreeMap key order (Box<[u8]> Ord)
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::MemoryCache	MemoryCache::new
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::Find	MemoryCache::find
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::Store	MemoryCache::store
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::Store	MemoryCache::store_heap
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::OnUpdateMemoryLimit	MemoryCache::on_update_memory_limit
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::OnReleaseMemory	MemoryCache::on_release_memory
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::OnMemoryDump	MemoryCache::on_memory_dump
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::EvictEntry	evict_key
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::EvictEntry	evict_head
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::InsertEntry	insert_entry
+gpu/command_buffer/service/memory_cache.cc	157	MemoryCache::CanFitMemoryCacheEntry	MemoryCache::can_fit_memory_cache_entry
+gpu/command_buffer/service/ref_counted_lock.h	41	(file)	RefCountedLock (struct), RefCountedLockHelperDrDc (struct)
+gpu/command_buffer/service/ref_counted_lock.h	41	RefCountedLockHelperDrDc::GetDrDcLockPtr	RefCountedLockHelperDrDc::get_dr_dc_lock_ptr
+gpu/command_buffer/service/ref_counted_lock.h	41	RefCountedLockHelperDrDc::GetDrDcLock	RefCountedLockHelperDrDc::get_dr_dc_lock
+gpu/command_buffer/service/ref_counted_lock.h	41	RefCountedLockHelperDrDc::AssertAcquiredDrDcLock	RefCountedLockHelperDrDc::assert_acquired_dr_dc_lock
+gpu/command_buffer/service/ref_counted_lock.h	41	RefCountedLockHelperDrDc::GetScopedDrDcLock	RefCountedLockHelperDrDc::get_scoped_dr_dc_lock
+gpu/command_buffer/service/ref_counted_lock.cc	18	(file)	RefCountedLock, RefCountedLockHelperDrDc
+gpu/command_buffer/service/ref_counted_lock.cc	18	RefCountedLock::GetDrDcLockPtr	RefCountedLock::get_dr_dc_lock_ptr
+gpu/command_buffer/service/ref_counted_lock.cc	18	RefCountedLock::AssertAcquired	RefCountedLock::assert_acquired
+gpu/command_buffer/service/ref_counted_lock.cc	18	RefCountedLockHelperDrDc::RefCountedLockHelperDrDc	RefCountedLockHelperDrDc::new

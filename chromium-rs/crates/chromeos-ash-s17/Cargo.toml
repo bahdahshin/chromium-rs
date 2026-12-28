@@ -1,0 +1,29 @@
+[package]
+name = "chromeos-ash-s17"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/chaps_util"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s14 = { path = "../chromeos-ash-s14" }
+storage-browser-s1 = { path = "../storage-browser-s1" }
+net-base-s6 = { path = "../net-base-s6" }
+ash-local-search-service-1 = { path = "../ash-local-search-service-1" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-dbus-s1 = { path = "../chromeos-dbus-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-lens-s1 = { path = "../components-lens-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }

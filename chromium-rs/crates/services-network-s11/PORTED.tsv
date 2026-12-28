@@ -1,0 +1,116 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	(file)	module load_timing_internal_info_mojom_traits: EnumTraits, StructTraits
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::QuicConnectionReuseDetailsDataView, net::QuicConnectionReuseDetails>::establishment_reason	establishment_reason
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::QuicConnectionReuseDetailsDataView, net::QuicConnectionReuseDetails>::non_reuse_reason	non_reuse_reason
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::DohResolutionDetailsDataView, net::DohResolutionDetails>::session_source	session_source_of_doh
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::DohResolutionDetailsDataView, net::DohResolutionDetails>::connection_info	connection_info
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::ResolutionDetailsDataView, net::ResolutionDetails>::source	source
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::ResolutionDetailsDataView, net::ResolutionDetails>::task_completion_delay	task_completion_delay
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::ResolutionDetailsDataView, net::ResolutionDetails>::secure_dns_attempted	secure_dns_attempted
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::ResolutionDetailsDataView, net::ResolutionDetails>::doh_details	doh_details
+services/network/public/cpp/load_timing_internal_info_mojom_traits.h	162	StructTraits<network::mojom::LoadTimingInternalInfoDataView, net::LoadTimingInternalInfo>::accept_ch_frame_received	accept_ch_frame_received
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	(file)	module load_timing_internal_info_mojom_traits
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: Read	StructTraits::read (QuicConnectionReuseDetails)
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: max_stream_limit_pending_delay	max_stream_limit_pending_delay
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: create_stream_delay	create_stream_delay
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: connected_callback_delay	connected_callback_delay
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: initialize_stream_delay	initialize_stream_delay
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: session_source	session_source
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: advertised_alt_svc_state	advertised_alt_svc_state
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: http_network_session_quic_enabled	http_network_session_quic_enabled
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: quic_connection_reuse_details	quic_connection_reuse_details
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: session_creation_initiator	session_creation_initiator
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: Read	StructTraits::read (ResolutionDetails)
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::ToMojom	next_proto_to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::FromMojom	next_proto_from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits::ToMojom	EnumTraits::to_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	EnumTraits:: FromMojom	EnumTraits::from_mojom
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: Read	StructTraits::read (DohResolutionDetails)
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: resolution_details	resolution_details
+services/network/public/cpp/load_timing_internal_info_mojom_traits.cc	478	StructTraits:: Read	StructTraits::read (LoadTimingInternalInfo)
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	(file)	module signed_certificate_timestamp_mojom_traits
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::DigitallySignedDataView, net::ct::DigitallySigned>::signature_scheme	digitally_signed_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::DigitallySignedDataView, net::ct::DigitallySigned>::signature	digitally_signed_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::IsNull	sct_is_null
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::SetToNull	sct_set_to_null
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::version	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::log_id	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::timestamp	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::extensions	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::signature	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::origin	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.h	90	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>::log_description	sct_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	(file)	module signed_certificate_timestamp_mojom_traits
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	StructTraits:: Read	digitally_signed_from_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	EnumTraits:: ToMojom	sct_version_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	EnumTraits:: FromMojom	sct_version_from_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	EnumTraits:: ToMojom	sct_origin_to_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	EnumTraits:: FromMojom	sct_origin_from_mojom
+services/network/public/cpp/signed_certificate_timestamp_mojom_traits.cc	95	StructTraits<network::mojom::SignedCertificateTimestampDataView, scoped_refptr<net::ct::SignedCertificateTimestamp>>:: Read	sct_from_mojom
+services/network/shared_dictionary/shared_dictionary_storage.h	160	(file)	module shared_dictionary_storage: DictionaryInfo, SharedDictionaryStorage
+services/network/shared_dictionary/shared_dictionary_storage.h	160	SharedDictionaryStorage::GetDictionarySync	SharedDictionaryStorage::get_dictionary_sync
+services/network/shared_dictionary/shared_dictionary_storage.h	160	SharedDictionaryStorage::GetDictionary	SharedDictionaryStorage::get_dictionary
+services/network/shared_dictionary/shared_dictionary_storage.h	160	SharedDictionaryStorage::isolation_key	SharedDictionaryStorage::isolation_key
+services/network/shared_dictionary/shared_dictionary_storage.h	160	SharedDictionaryStorage::CreateWriter	SharedDictionaryStorage::create_writer
+services/network/shared_dictionary/shared_dictionary_storage.h	160	SharedDictionaryStorage::UpdateLastFetchTimeIfAlreadyRegistered	SharedDictionaryStorage::update_last_fetch_time_if_already_registered
+services/network/shared_dictionary/shared_dictionary_storage.h	160	GetMatchingDictionaryFromDictionaryInfoMap	get_matching_dictionary_from_dictionary_info_map
+services/network/shared_dictionary/shared_dictionary_storage.h	160	FindRegisteredInDictionaryInfoMap	find_registered_in_dictionary_info_map
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	(file)	module shared_dictionary_storage
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	DictionaryHeaderInfo::DictionaryHeaderInfo	DictionaryHeaderInfo::new
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	GetIfItem	get_if_item
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	GetIfInnerList	get_if_inner_list
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	CalculateExpiration	calculate_expiration
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	ParseDictionaryHeaderInfo	parse_dictionary_header_info
+services/network/shared_dictionary/shared_dictionary_storage.cc	235	SharedDictionaryStorage::MaybeCreateWriter	maybe_create_writer
+base/json/json_value_converter.h	383	(file)	module json_value_converter: JsonValueConverter, FieldConverter and the converters
+base/json/json_value_converter.h	383	FieldConverterBase::FieldConverterBase	FieldConverter::new
+base/json/json_value_converter.h	383	FieldConverterBase::ConvertField	FieldConverterBase::convert_field
+base/json/json_value_converter.h	383	FieldConverterBase::field_path	FieldConverterBase::field_path
+base/json/json_value_converter.h	383	ValueConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	FieldConverter::FieldConverter	FieldConverter::new
+base/json/json_value_converter.h	383	FieldConverter::ConvertField	FieldConverterBase::convert_field
+base/json/json_value_converter.h	383	ValueFieldConverter::ValueFieldConverter	ValueFieldConverter::new
+base/json/json_value_converter.h	383	ValueFieldConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	CustomFieldConverter::CustomFieldConverter	CustomFieldConverter::new
+base/json/json_value_converter.h	383	CustomFieldConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	NestedValueConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	RepeatedValueConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	RepeatedMessageConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	RepeatedCustomValueConverter::RepeatedCustomValueConverter	RepeatedCustomValueConverter::new
+base/json/json_value_converter.h	383	RepeatedCustomValueConverter::Convert	ValueConverter::convert
+base/json/json_value_converter.h	383	JSONValueConverter::JSONValueConverter	JsonValueConverter::new
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterIntField	JsonValueConverter::register_int_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterStringField	JsonValueConverter::register_string_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterStringField	JsonValueConverter::register_u16string_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterBoolField	JsonValueConverter::register_bool_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterDoubleField	JsonValueConverter::register_double_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterNestedField	JsonValueConverter::register_nested_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterCustomField	JsonValueConverter::register_custom_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterCustomValueField	JsonValueConverter::register_custom_value_field
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedInt	JsonValueConverter::register_repeated_int
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedString	JsonValueConverter::register_repeated_string
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedString	JsonValueConverter::register_repeated_u16string
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedDouble	JsonValueConverter::register_repeated_double
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedBool	JsonValueConverter::register_repeated_bool
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedCustomValue	JsonValueConverter::register_repeated_custom_value
+base/json/json_value_converter.h	383	JSONValueConverter::RegisterRepeatedMessage	JsonValueConverter::register_repeated_message
+base/json/json_value_converter.h	383	JSONValueConverter::Convert	JsonValueConverter::convert
+base/json/json_value_converter.h	383	JSONValueConverter::Convert	JsonValueConverter::convert_dict
+base/json/json_value_converter.cc	54	(file)	module json_value_converter
+base/json/json_value_converter.cc	54	BasicValueConverter::Convert	BasicValue::convert_basic
+base/json/json_value_converter.cc	54	BasicValueConverter::Convert	BasicValue::convert_basic
+base/json/json_value_converter.cc	54	BasicValueConverter::Convert	BasicValue::convert_basic
+base/json/json_value_converter.cc	54	BasicValueConverter::Convert	BasicValue::convert_basic
+base/json/json_value_converter.cc	54	BasicValueConverter::Convert	BasicValue::convert_basic

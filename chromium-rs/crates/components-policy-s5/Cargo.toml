@@ -1,0 +1,31 @@
+[package]
+name = "components-policy-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/policy/core/common/cloud"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+components-history-s1 = { path = "../components-history-s1" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-policy-s1 = { path = "../components-policy-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-sync-s10 = { path = "../components-sync-s10" }
+components-sync-s7 = { path = "../components-sync-s7" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }

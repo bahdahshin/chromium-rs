@@ -1,0 +1,23 @@
+[package]
+name = "chrome-updater-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/updater"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-6 = { path = "../chrome-updater-6" }
+chromium-mojom = { path = "../chromium-mojom" }
+chrome-updater-s1 = { path = "../chrome-updater-s1" }
+chromium-base = { path = "../chromium-base" }
+components-leveldb-proto-s1 = { path = "../components-leveldb-proto-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+gpu-command-buffer-s14 = { path = "../gpu-command-buffer-s14" }
+gpu-config-s1 = { path = "../gpu-config-s1" }

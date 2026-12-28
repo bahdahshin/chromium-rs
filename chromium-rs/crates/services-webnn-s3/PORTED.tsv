@@ -1,0 +1,178 @@
+# C++ file	lines	function	in Rust
+services/webnn/public/cpp/data_type_limits.h	153	(file)	DataTypeLimits
+services/webnn/public/cpp/data_type_limits.h	153	DataTypeLimits::output	DataTypeLimits::output
+services/webnn/public/cpp/data_type_limits.h	153	operator==	builtin PartialEq
+services/webnn/public/cpp/data_type_limits.cc	35	(file)	remove_data_type_from_set
+services/webnn/public/cpp/data_type_limits.cc	35	RemoveDataTypeFromField	RemoveDataTypeFromField::remove_data_type_from_field
+services/webnn/public/cpp/data_type_limits.cc	35	RemoveDataTypeFromField	RemoveDataTypeFromField::remove_data_type_from_field
+services/webnn/public/cpp/data_type_limits.cc	35	DataTypeLimits::DataTypeLimits	builtin Default
+services/webnn/public/cpp/data_type_limits.cc	35	DataTypeLimits::DataTypeLimits	DataTypeLimits::new
+services/webnn/public/cpp/data_type_limits.cc	35	DataTypeLimits::RemoveDataType	DataTypeLimits::remove_data_type
+services/webnn/public/cpp/webnn_errors.h	149	(file)	ops
+services/webnn/public/cpp/webnn_errors.cc	155	(file)	INPUT_PARAM
+services/webnn/public/cpp/webnn_errors.cc	155	SupportedDataTypesString	supported_data_types_string
+services/webnn/public/cpp/webnn_errors.cc	155	SupportedRanksString	supported_ranks_string
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedTensorsError	not_supported_tensors_error
+services/webnn/public/cpp/webnn_errors.cc	155	DataTypeToString	data_type_to_string
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedArgumentTypeError	not_supported_argument_type_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedArgumentError	not_supported_argument_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedConstantError	not_supported_constant_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedInputArgumentTypeError	not_supported_input_argument_type_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedInputArgumentError	not_supported_input_argument_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedInputError	not_supported_input_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedOpOutputRankError	not_supported_op_output_rank_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedOpOutputTypeError	not_supported_op_output_type_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedOutputError	not_supported_output_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedMLTensorTypeError	not_supported_ml_tensor_type_error
+services/webnn/public/cpp/webnn_errors.cc	155	NotSupportedTensorSizeError	not_supported_tensor_size_error
+services/webnn/public/cpp/webnn_errors.cc	155	GetErrorLabelPrefix	get_error_label_prefix
+services/webnn/public/cpp/webnn_errors.cc	155	ErrorWithLabel	error_with_label
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	(file)	DataTypeLimitsDataView
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::input	DataTypeLimitsTraits::input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::constant	DataTypeLimitsTraits::constant
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::arg_min_max_input	DataTypeLimitsTraits::arg_min_max_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::arg_min_max_output	DataTypeLimitsTraits::arg_min_max_output
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::batch_normalization_input	DataTypeLimitsTraits::batch_normalization_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::batch_normalization_mean	DataTypeLimitsTraits::batch_normalization_mean
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::cast_input	DataTypeLimitsTraits::cast_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::clamp_input	DataTypeLimitsTraits::clamp_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::concat_inputs	DataTypeLimitsTraits::concat_inputs
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::conv2d_input	DataTypeLimitsTraits::conv2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::conv2d_bias	DataTypeLimitsTraits::conv2d_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::conv_transpose2d_input	DataTypeLimitsTraits::conv_transpose2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::conv_transpose2d_bias	DataTypeLimitsTraits::conv_transpose2d_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::cumulative_sum_input	DataTypeLimitsTraits::cumulative_sum_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::dequantize_linear_input	DataTypeLimitsTraits::dequantize_linear_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::dequantize_linear_scale	DataTypeLimitsTraits::dequantize_linear_scale
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::add_input	DataTypeLimitsTraits::add_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::sub_input	DataTypeLimitsTraits::sub_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::mul_input	DataTypeLimitsTraits::mul_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::div_input	DataTypeLimitsTraits::div_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::max_input	DataTypeLimitsTraits::max_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::min_input	DataTypeLimitsTraits::min_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::pow_input	DataTypeLimitsTraits::pow_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::equal_input	DataTypeLimitsTraits::equal_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::greater_input	DataTypeLimitsTraits::greater_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::greater_or_equal_input	DataTypeLimitsTraits::greater_or_equal_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lesser_input	DataTypeLimitsTraits::lesser_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lesser_or_equal_input	DataTypeLimitsTraits::lesser_or_equal_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::not_equal_input	DataTypeLimitsTraits::not_equal_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::logical_and_input	DataTypeLimitsTraits::logical_and_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::logical_or_input	DataTypeLimitsTraits::logical_or_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::logical_xor_input	DataTypeLimitsTraits::logical_xor_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::logical_not_input	DataTypeLimitsTraits::logical_not_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::is_nan_input	DataTypeLimitsTraits::is_nan_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::is_infinite_input	DataTypeLimitsTraits::is_infinite_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::logical_output	DataTypeLimitsTraits::logical_output
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::abs_input	DataTypeLimitsTraits::abs_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::ceil_input	DataTypeLimitsTraits::ceil_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::cos_input	DataTypeLimitsTraits::cos_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::erf_input	DataTypeLimitsTraits::erf_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::exp_input	DataTypeLimitsTraits::exp_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::floor_input	DataTypeLimitsTraits::floor_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::identity_input	DataTypeLimitsTraits::identity_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::log_input	DataTypeLimitsTraits::log_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::neg_input	DataTypeLimitsTraits::neg_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reciprocal_input	DataTypeLimitsTraits::reciprocal_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::round_even_input	DataTypeLimitsTraits::round_even_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::sign_input	DataTypeLimitsTraits::sign_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::sin_input	DataTypeLimitsTraits::sin_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::sqrt_input	DataTypeLimitsTraits::sqrt_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::tan_input	DataTypeLimitsTraits::tan_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::elu_input	DataTypeLimitsTraits::elu_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::expand_input	DataTypeLimitsTraits::expand_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_input	DataTypeLimitsTraits::gather_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_indices	DataTypeLimitsTraits::gather_indices
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_elements_input	DataTypeLimitsTraits::gather_elements_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_elements_indices	DataTypeLimitsTraits::gather_elements_indices
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_nd_input	DataTypeLimitsTraits::gather_nd_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gather_nd_indices	DataTypeLimitsTraits::gather_nd_indices
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gelu_input	DataTypeLimitsTraits::gelu_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gemm_a	DataTypeLimitsTraits::gemm_a
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gemm_c	DataTypeLimitsTraits::gemm_c
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gru_input	DataTypeLimitsTraits::gru_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gru_bias	DataTypeLimitsTraits::gru_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gru_output_sequence	DataTypeLimitsTraits::gru_output_sequence
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gru_cell_input	DataTypeLimitsTraits::gru_cell_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::gru_cell_bias	DataTypeLimitsTraits::gru_cell_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::hard_sigmoid_input	DataTypeLimitsTraits::hard_sigmoid_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::hard_swish_input	DataTypeLimitsTraits::hard_swish_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::instance_normalization_input	DataTypeLimitsTraits::instance_normalization_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::instance_normalization_scale	DataTypeLimitsTraits::instance_normalization_scale
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::layer_normalization_input	DataTypeLimitsTraits::layer_normalization_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::leaky_relu_input	DataTypeLimitsTraits::leaky_relu_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::linear_input	DataTypeLimitsTraits::linear_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lstm_input	DataTypeLimitsTraits::lstm_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lstm_bias	DataTypeLimitsTraits::lstm_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lstm_output_sequence	DataTypeLimitsTraits::lstm_output_sequence
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lstm_cell_input	DataTypeLimitsTraits::lstm_cell_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::lstm_cell_bias	DataTypeLimitsTraits::lstm_cell_bias
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::matmul_input	DataTypeLimitsTraits::matmul_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::pad_input	DataTypeLimitsTraits::pad_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::average_pool2d_input	DataTypeLimitsTraits::average_pool2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::l2_pool2d_input	DataTypeLimitsTraits::l2_pool2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::max_pool2d_input	DataTypeLimitsTraits::max_pool2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::prelu_input	DataTypeLimitsTraits::prelu_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::quantize_linear_input	DataTypeLimitsTraits::quantize_linear_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::quantize_linear_zero_point	DataTypeLimitsTraits::quantize_linear_zero_point
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_l1_input	DataTypeLimitsTraits::reduce_l1_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_l2_input	DataTypeLimitsTraits::reduce_l2_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_log_sum_input	DataTypeLimitsTraits::reduce_log_sum_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_log_sum_exp_input	DataTypeLimitsTraits::reduce_log_sum_exp_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_max_input	DataTypeLimitsTraits::reduce_max_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_mean_input	DataTypeLimitsTraits::reduce_mean_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_min_input	DataTypeLimitsTraits::reduce_min_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_product_input	DataTypeLimitsTraits::reduce_product_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_sum_input	DataTypeLimitsTraits::reduce_sum_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reduce_sum_square_input	DataTypeLimitsTraits::reduce_sum_square_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::relu_input	DataTypeLimitsTraits::relu_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::resample2d_input	DataTypeLimitsTraits::resample2d_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reshape_input	DataTypeLimitsTraits::reshape_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::reverse_input	DataTypeLimitsTraits::reverse_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::scatter_elements_input	DataTypeLimitsTraits::scatter_elements_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::scatter_elements_indices	DataTypeLimitsTraits::scatter_elements_indices
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::scatter_nd_input	DataTypeLimitsTraits::scatter_nd_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::scatter_nd_indices	DataTypeLimitsTraits::scatter_nd_indices
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::scatter_nd_updates	DataTypeLimitsTraits::scatter_nd_updates
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::sigmoid_input	DataTypeLimitsTraits::sigmoid_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::slice_input	DataTypeLimitsTraits::slice_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::softmax_input	DataTypeLimitsTraits::softmax_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::softplus_input	DataTypeLimitsTraits::softplus_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::softsign_input	DataTypeLimitsTraits::softsign_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::split_input	DataTypeLimitsTraits::split_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::tanh_input	DataTypeLimitsTraits::tanh_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::tile_input	DataTypeLimitsTraits::tile_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::transpose_input	DataTypeLimitsTraits::transpose_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::triangular_input	DataTypeLimitsTraits::triangular_input
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::where_condition	DataTypeLimitsTraits::where_condition
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::where_value	DataTypeLimitsTraits::where_value
+services/webnn/public/mojom/data_type_limits_mojom_traits.h	605	StructTraits<webnn::mojom::DataTypeLimitsDataView, webnn::DataTypeLimits>::Read	read_data_type_limits
+net/dns/public/doh_provider_entry.h	59	(file)	DohProviderEntry (struct in net-dns-s2)
+net/dns/public/doh_provider_entry.cc	410	(file)	get_list
+net/dns/public/doh_provider_entry.cc	410	ParseIPs	parse_ips
+net/dns/public/doh_provider_entry.cc	410	ParseValidDohTemplate	parse_valid_doh_template
+net/dns/public/doh_provider_entry.cc	410	DohProviderEntry::GetList	get_list
+net/dns/public/doh_provider_entry.cc	410	DohProviderEntry::ConstructForTesting	construct_for_testing
+net/dns/public/doh_provider_entry.cc	410	DohProviderEntry::DohProviderEntry	construct
+net/cert/merkle_consistency_proof.h	21	(file)	MerkleConsistencyProof
+net/cert/merkle_consistency_proof.cc	14	(file)	MerkleConsistencyProof
+net/cert/merkle_consistency_proof.cc	14	MerkleConsistencyProof::MerkleConsistencyProof	MerkleConsistencyProof::new
+net/disk_cache/sql/entry_db_handle.h	55	(file)	State
+net/disk_cache/sql/entry_db_handle.h	55	EntryDbHandle::IsInitialState	EntryDbHandle::is_initial_state
+net/disk_cache/sql/entry_db_handle.h	55	EntryDbHandle::IsCreatingState	EntryDbHandle::is_creating_state
+net/disk_cache/sql/entry_db_handle.cc	75	(file)	EntryDbHandle
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::EntryDbHandle	EntryDbHandle::new
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::EntryDbHandle	EntryDbHandle::with_res_id
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::~EntryDbHandle	builtin Drop
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::MarkAsCreating	EntryDbHandle::mark_as_creating
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::MarkAsCreated	EntryDbHandle::mark_as_created
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::MarkAsErrorOccurred	EntryDbHandle::mark_as_error_occurred
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::set_shared_cache_resource_id	EntryDbHandle::set_shared_cache_resource_id
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::shared_cache_resource_id	EntryDbHandle::shared_cache_resource_id
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::SetSharedCacheHandle	EntryDbHandle::set_shared_cache_handle
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::SetSharedCacheBlobHandle	EntryDbHandle::set_shared_cache_blob_handle
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::GetResId	EntryDbHandle::res_id
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::GetError	EntryDbHandle::error
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::IsFinished	EntryDbHandle::is_finished
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::MarkAsDoomed	EntryDbHandle::mark_as_doomed
+net/disk_cache/sql/entry_db_handle.cc	75	EntryDbHandle::doomed	EntryDbHandle::doomed

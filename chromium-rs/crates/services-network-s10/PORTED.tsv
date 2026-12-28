@@ -1,0 +1,150 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/connection_allowlist.h	56	(file)	module connection_allowlist: types and structs
+services/network/public/cpp/connection_allowlist.cc	65	(file)	module connection_allowlist: types and structs
+services/network/public/cpp/connection_allowlist.cc	65	ConnectionAllowlistMatchesUrl	connection_allowlist_matches_url
+services/network/public/cpp/connection_allowlist.cc	65	ConnectionAllowlistSubsumes	connection_allowlist_subsumes
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	(file)	module connection_allowlist_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::allowlist	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::reporting_endpoint	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::issues	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::redirect_behavior	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::webrtc_behavior	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::match_response_origin	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistDataView, network::ConnectionAllowlist>::serialized_value	connection_allowlist_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistsDataView, network::ConnectionAllowlists>::response_url	connection_allowlists_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistsDataView, network::ConnectionAllowlists>::enforced	connection_allowlists_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistsDataView, network::ConnectionAllowlists>::report_only	connection_allowlists_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.h	88	StructTraits<network::mojom::ConnectionAllowlistsDataView, network::ConnectionAllowlists>::reporting_source	connection_allowlists_to_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.cc	57	(file)	module connection_allowlist_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/connection_allowlist_mojom_traits.cc	57	MojomToNativeRedirectBehavior	redirect_behavior_from_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.cc	57	MojomToNativeWebRtcBehavior	webrtc_behavior_from_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.cc	57	StructTraits:: Read	connection_allowlist_from_mojom
+services/network/public/cpp/connection_allowlist_mojom_traits.cc	57	StructTraits:: Read	connection_allowlists_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	(file)	module cookie_manager_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits< network::mojom::CookieSameSiteContextMetadataDataView, net::CookieOptions::SameSiteCookieContext::ContextMetadata>::cross_site_redirect_downgrade	context_metadata_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits< network::mojom::CookieSameSiteContextMetadataDataView, net::CookieOptions::SameSiteCookieContext::ContextMetadata>::redirect_type_bug_1221316	context_metadata_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieSameSiteContextDataView, net::CookieOptions::SameSiteCookieContext>::context	same_site_cookie_context_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieSameSiteContextDataView, net::CookieOptions::SameSiteCookieContext>::schemeful_context	same_site_cookie_context_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieSameSiteContextDataView, net::CookieOptions::SameSiteCookieContext>::metadata	same_site_cookie_context_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieSameSiteContextDataView, net::CookieOptions::SameSiteCookieContext>::schemeful_metadata	same_site_cookie_context_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieOptionsDataView, net::CookieOptions>::exclude_httponly	cookie_options_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieOptionsDataView, net::CookieOptions>::same_site_cookie_context	cookie_options_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieOptionsDataView, net::CookieOptions>::update_access_time	cookie_options_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieOptionsDataView, net::CookieOptions>::return_excluded_cookies	cookie_options_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookiePartitionKeyDataView, net::CookiePartitionKey>::site	cookie_partition_key_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookiePartitionKeyDataView, net::CookiePartitionKey>::nonce	cookie_partition_key_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookiePartitionKeyDataView, net::CookiePartitionKey>::ancestor_chain_bit	cookie_partition_key_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookiePartitionKeyCollectionDataView, net::CookiePartitionKeyCollection>::contains_all_partitions	cookie_partition_key_collection_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::name	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::value	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::domain	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::path	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::creation	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::expiry	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::last_access	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::last_update	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::secure	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::httponly	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::site_restrictions	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::priority	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::source_scheme	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::partition_key	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::source_port	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CanonicalCookieDataView, net::CanonicalCookie>::source_type	canonical_cookie_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAndLineWithAccessResultDataView, net::CookieAndLineWithAccessResult>::cookie	cookie_and_line_with_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAndLineWithAccessResultDataView, net::CookieAndLineWithAccessResult>::cookie_string	cookie_and_line_with_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAndLineWithAccessResultDataView, net::CookieAndLineWithAccessResult>::access_result	cookie_and_line_with_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAccessResultDataView, net::CookieAccessResult>::effective_same_site	cookie_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAccessResultDataView, net::CookieAccessResult>::status	cookie_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAccessResultDataView, net::CookieAccessResult>::access_semantics	cookie_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAccessResultDataView, net::CookieAccessResult>::scope_semantics	cookie_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieAccessResultDataView, net::CookieAccessResult>::is_allowed_to_access_secure_cookies	cookie_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieWithAccessResultDataView, net::CookieWithAccessResult>::cookie	cookie_with_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieWithAccessResultDataView, net::CookieWithAccessResult>::access_result	cookie_with_access_result_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieChangeInfoDataView, net::CookieChangeInfo>::cookie	cookie_change_info_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieChangeInfoDataView, net::CookieChangeInfo>::access_result	cookie_change_info_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.h	337	StructTraits<network::mojom::CookieChangeInfoDataView, net::CookieChangeInfo>::cause	cookie_change_info_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	(file)	module cookie_manager_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_source_type_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::FromMojom	cookie_source_type_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_priority_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::FromMojom	cookie_priority_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_same_site_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::FromMojom	cookie_same_site_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_effective_same_site_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	cookie_effective_same_site_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_source_scheme_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	cookie_source_scheme_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_access_semantics_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	cookie_access_semantics_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_scope_semantics_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	cookie_scope_semantics_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: ToMojom	context_type_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	context_type_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: ToMojom	context_downgrade_type_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	context_downgrade_type_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: ToMojom	context_redirect_type_bug_1221316_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	context_redirect_type_bug_1221316_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: ToMojom	http_method_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::FromMojom	http_method_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits::ToMojom	cookie_change_cause_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	cookie_change_cause_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	context_metadata_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	same_site_cookie_context_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	cookie_options_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: FromMojom	ancestor_chain_bit_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	EnumTraits:: ToMojom	ancestor_chain_bit_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	cookie_partition_key_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: keys	cookie_partition_key_collection_to_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	cookie_partition_key_collection_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits::Read	canonical_cookie_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	cookie_and_line_with_access_result_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits::Read	cookie_access_result_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits:: Read	cookie_with_access_result_from_mojom
+services/network/public/cpp/cookie_manager_mojom_traits.cc	784	StructTraits::Read	cookie_change_info_from_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	(file)	module load_timing_info_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::domain_lookup_start	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::domain_lookup_end	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::connect_start	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::connect_end	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::ssl_start	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoConnectTimingDataView, net::LoadTimingInfo::ConnectTiming>::ssl_end	connect_timing_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::socket_reused	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::socket_log_id	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::request_start_time	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::request_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::proxy_resolve_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::proxy_resolve_end	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::connect_timing	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::send_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::send_end	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::receive_headers_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::receive_headers_end	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::receive_non_informational_headers_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::first_early_hints_time	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::push_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::push_end	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_start_time	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_ready_time	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_fetch_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_router_evaluation_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_cache_lookup_start	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.h	118	StructTraits<network::mojom::LoadTimingInfoDataView, net::LoadTimingInfo>::service_worker_respond_with_settled	load_timing_info_to_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.cc	43	(file)	module load_timing_info_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/load_timing_info_mojom_traits.cc	43	StructTraits:: Read	connect_timing_from_mojom
+services/network/public/cpp/load_timing_info_mojom_traits.cc	43	StructTraits:: Read	load_timing_info_from_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	(file)	module network_interface_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::name	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::friendly_name	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::interface_index	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::type	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::address	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::prefix_length	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::ip_address_attributes	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.h	64	StructTraits<network::mojom::NetworkInterfaceDataView, net::NetworkInterface>::mac_address	network_interface_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.cc	123	(file)	module network_interface_mojom_traits: conversions (to_mojom and from_mojom)
+services/network/public/cpp/network_interface_mojom_traits.cc	123	StructTraits::Read	network_interface_from_mojom
+services/network/public/cpp/network_interface_mojom_traits.cc	123	EnumTraits:: ToMojom	connection_type_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.cc	123	EnumTraits:: FromMojom	connection_type_from_mojom
+services/network/public/cpp/network_interface_mojom_traits.cc	123	EnumTraits:: ToMojom	connection_cost_to_mojom
+services/network/public/cpp/network_interface_mojom_traits.cc	123	EnumTraits:: FromMojom	connection_cost_from_mojom

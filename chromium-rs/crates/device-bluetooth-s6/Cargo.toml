@@ -1,0 +1,37 @@
+[package]
+name = "device-bluetooth-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/bluetooth"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+net-base-s3 = { path = "../net-base-s3" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+content-public-s4 = { path = "../content-public-s4" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+dbus-s3 = { path = "../dbus-s3" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-bluetooth-s2 = { path = "../device-bluetooth-s2" }
+device-fido-s2 = { path = "../device-fido-s2" }
+device-fido-s3 = { path = "../device-fido-s3" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s6 = { path = "../net-base-s6" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+printing-s1 = { path = "../printing-s1" }
+services-network-s9 = { path = "../services-network-s9" }
+sql-s1 = { path = "../sql-s1" }

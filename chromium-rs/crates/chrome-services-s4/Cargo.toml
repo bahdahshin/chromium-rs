@@ -1,0 +1,20 @@
+[package]
+name = "chrome-services-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/file_util"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chrome-updater-6 = { path = "../chrome-updater-6" }
+chrome-updater-s2 = { path = "../chrome-updater-s2" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+media-base-s6 = { path = "../media-base-s6" }
+services-data-decoder-s1 = { path = "../services-data-decoder-s1" }
