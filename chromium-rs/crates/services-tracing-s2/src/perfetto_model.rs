@@ -82,6 +82,10 @@ pub struct TrackEventConfig {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct HistogramSample {
     pub histogram_name: String,
+    /// Samples below this value are left out.
+    pub min_value: Option<u64>,
+    /// Samples above this value are left out.
+    pub max_value: Option<u64>,
 }
 
 /// `perfetto::protos::gen::ChromiumHistogramSamplesConfig`.

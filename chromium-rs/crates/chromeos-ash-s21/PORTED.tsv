@@ -1,0 +1,146 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/login/auth/public/authentication_error.h	41	(file)	Origin, AuthenticationError (types)
+chromeos/ash/components/login/auth/public/authentication_error.h	41	AuthenticationError::get_origin	get_origin
+chromeos/ash/components/login/auth/public/authentication_error.h	41	AuthenticationError::get_resolved_failure	get_resolved_failure
+chromeos/ash/components/login/auth/public/authentication_error.h	41	AuthenticationError::get_cryptohome_recovery_server_error	get_cryptohome_recovery_server_error
+chromeos/ash/components/login/auth/public/authentication_error.h	41	AuthenticationError::get_cryptohome_code	get_cryptohome_code
+chromeos/ash/components/login/auth/public/authentication_error.h	41	AuthenticationError::get_cryptohome_error	get_cryptohome_error
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	(file)	no code outside functions
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	AuthenticationError::AuthenticationError	AuthenticationError::from_cryptohome_error
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	AuthenticationError::AuthenticationError	AuthenticationError::from_failure_reason
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	AuthenticationError::AuthenticationError	AuthenticationError::from_auth_failure
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	AuthenticationError::ResolveToFailure	resolve_to_failure
+chromeos/ash/components/login/auth/public/authentication_error.cc	40	AuthenticationError::ToDebugString	to_debug_string
+chromeos/ash/components/metrics_reporting/metric_default_utils.h	71	(file)	constants of the header (TimeDelta, usize and bool defaults)
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	(file)	no code outside functions
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	GetDefaultRate	get_default_rate
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	GetDefaultReportUploadFrequency	get_default_report_upload_frequency
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	GetDefaultKioskHeartbeatUploadFrequency	get_default_kiosk_heartbeat_upload_frequency
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	GetDefaultCollectionRate	get_default_collection_rate
+chromeos/ash/components/metrics_reporting/metric_default_utils.cc	29	GetDefaultEventCheckingRate	get_default_event_checking_rate
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	(file)	DataPipeProducerHandle, DataPipeConsumerHandle, ScopedDataPipe* aliases, create_data_pipe_with_capacity
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::DataPipeProducerHandle	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::DataPipeProducerHandle	DataPipeProducerHandle::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::WriteData	DataPipeProducerHandle::write_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::WriteAllData	DataPipeProducerHandle::write_all_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::BeginWriteData	missing chromeos-ash-s1 MojoDataPipeSystem::begin_write_data returns only the size, not the buffer, so the buffer cannot be handed out
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeProducerHandle::EndWriteData	DataPipeProducerHandle::end_write_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::DataPipeConsumerHandle	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::DataPipeConsumerHandle	DataPipeConsumerHandle::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::ReadData	DataPipeConsumerHandle::read_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::DiscardData	DataPipeConsumerHandle::discard_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::BeginReadData	missing chromeos-ash-s1 MojoDataPipeSystem::begin_read_data returns only the size, not the buffer, so the buffer cannot be handed out
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	DataPipeConsumerHandle::EndReadData	DataPipeConsumerHandle::end_read_data
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	CreateDataPipe	create_data_pipe
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/data_pipe.h	145	CreateDataPipe	create_data_pipe_with_capacity
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.h	27	(file)	TriggerContext (in mojo_wait.rs)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.h	27	Wait	wait
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	(file)	no code outside functions
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::TriggerContext	TriggerContext::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::event	field signal
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::wait_result	TriggerContext::wait_result
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::wait_state	TriggerContext::wait_state
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::context_value	register (the id of the context in the registry)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::OnNotification	on_notification
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::~TriggerContext	builtin Drop
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	TriggerContext::Notify	TriggerContext::notify
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	Wait	wait
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/wait.cc	149	WaitMany	wait_many
+chromeos/ash/components/network/hermes_metrics_util.h	23	(file)	no code outside functions
+chromeos/ash/components/network/hermes_metrics_util.cc	49	(file)	no code outside functions
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogInstallViaQrCodeResult	log_install_via_qr_code_result
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogInstallPendingProfileResult	log_install_pending_profile_result
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogEnableProfileResult	log_enable_profile_result
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogDisableProfileResult	log_disable_profile_result
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogUninstallProfileResult	log_uninstall_profile_result
+chromeos/ash/components/network/hermes_metrics_util.cc	49	LogRefreshInstalledProfilesLatency	log_refresh_installed_profiles_latency
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	(file)	AuthFactorState, AuthFactorStateSet, FactorsStatusMap (types)
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::InitializeUi	AuthFactorStatusConsumer::initialize_ui
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnFactorListChanged	AuthFactorStatusConsumer::on_factor_list_changed
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnFactorStatusesChanged	AuthFactorStatusConsumer::on_factor_statuses_changed
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnFactorCustomSignal	AuthFactorStatusConsumer::on_factor_custom_signal
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnFactorAuthFailure	AuthFactorStatusConsumer::on_factor_auth_failure
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnFactorAuthSuccess	AuthFactorStatusConsumer::on_factor_auth_success
+chromeos/ash/components/osauth/public/auth_factor_status_consumer.h	40	AuthFactorStatusConsumer::OnEndAuthentication	AuthFactorStatusConsumer::on_end_authentication
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.h	84	(file)	AuthHubAttemptHandler, Owner (types)
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.h	84	AuthHubAttemptHandler::Owner::UpdateFactorUiCache	Owner::update_factor_ui_cache
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.h	84	AuthHubAttemptHandler::Owner::OnAuthenticationSuccess	Owner::on_authentication_success
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.h	84	AuthHubAttemptHandler::Owner::OnFactorAttemptFailed	Owner::on_factor_attempt_failed
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	(file)	FactorAttemptState, State (private types)
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::AuthHubAttemptHandler	AuthHubAttemptHandler::new
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::GetConnector	AuthHubAttemptHandler::get_connector
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::SetConsumer	AuthHubAttemptHandler::set_consumer
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::HasOngoingAttempt	AuthHubAttemptHandler::has_ongoing_attempt
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::PrepareForShutdown	AuthHubAttemptHandler::prepare_for_shutdown
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorsChecked	AuthHubAttemptHandler::on_factors_checked
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::PropagateStatusUpdates	State::propagate_status_updates
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::PropagateEnginesEnabledStatus	State::propagate_engines_enabled_status
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorPresenceChecked	AuthHubAttemptHandler::on_factor_presence_checked
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorAttempt	AuthHubAttemptHandler::on_factor_attempt
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::UpdateAllFactorStates	State::update_all_factor_states
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorAttemptResult	AuthHubAttemptHandler::on_factor_attempt_result
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnPolicyChanged	AuthHubAttemptHandler::on_policy_changed
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnLockoutChanged	AuthHubAttemptHandler::on_lockout_changed
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorSpecificRestrictionsChanged	AuthHubAttemptHandler::on_factor_specific_restrictions_changed
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnCriticalError	AuthHubAttemptHandler::on_critical_error
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::OnFactorCustomSignal	AuthHubAttemptHandler::on_factor_custom_signal
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::FillAllStatusValues	fill_all_status_values
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::CalculateFactorState	calculate_factor_state
+chromeos/ash/components/osauth/impl/auth_hub_attempt_handler.cc	238	AuthHubAttemptHandler::GetEngine	AuthHubAttemptHandler::get_engine
+chromeos/ash/components/phonehub/feature_status_provider.h	32	(file)	FeatureStatusObserver, FeatureStatusProvider (traits)
+chromeos/ash/components/phonehub/feature_status_provider.h	32	FeatureStatusProvider::Observer::OnFeatureStatusChanged	FeatureStatusObserver::on_feature_status_changed
+chromeos/ash/components/phonehub/feature_status_provider.h	32	FeatureStatusProvider::Observer::OnEligiblePhoneHubHostFound	FeatureStatusObserver::on_eligible_phone_hub_host_found
+chromeos/ash/components/phonehub/feature_status_provider.h	32	FeatureStatusProvider::GetStatus	FeatureStatusProvider::get_status
+chromeos/ash/components/phonehub/feature_status_provider.cc	21	(file)	FeatureStatusProviderBase (struct)
+chromeos/ash/components/phonehub/feature_status_provider.cc	21	FeatureStatusProvider::AddObserver	FeatureStatusProvider::add_observer
+chromeos/ash/components/phonehub/feature_status_provider.cc	21	FeatureStatusProvider::RemoveObserver	FeatureStatusProvider::remove_observer
+chromeos/ash/components/phonehub/feature_status_provider.cc	21	FeatureStatusProvider::NotifyStatusChanged	FeatureStatusProvider::notify_status_changed
+chromeos/ash/components/phonehub/feature_status_provider.cc	21	FeatureStatusProvider::NotifyEligibleDevicesFound	FeatureStatusProvider::notify_eligible_devices_found
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.h	66	(file)	ConnectionFlowState (enum)
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	(file)	PhoneHubUiReadinessRecorder (struct)
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::PhoneHubUiReadinessRecorder	PhoneHubUiReadinessRecorder::new
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::OnFeatureStatusChanged	PhoneHubUiReadinessRecorder::on_feature_status_changed
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::OnConnectionStatusChanged	PhoneHubUiReadinessRecorder::on_connection_status_changed
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::RecordCrosStateMessageSent	PhoneHubUiReadinessRecorder::record_cros_state_message_sent
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::RecordPhoneStatusSnapShotReceived	PhoneHubUiReadinessRecorder::record_phone_status_snap_shot_received
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::RecordPhoneHubUiConnected	PhoneHubUiReadinessRecorder::record_phone_hub_ui_connected
+chromeos/ash/components/phonehub/phone_hub_ui_readiness_recorder.cc	117	PhoneHubUiReadinessRecorder::OnDisconnected	PhoneHubUiReadinessRecorder::on_disconnected
+chromeos/ash/components/platform_keys/keystore_service_util.h	35	(file)	WEB_CRYPTO_* constants, KeystoreDict, KeystoreDictValue (types)
+chromeos/ash/components/platform_keys/keystore_service_util.cc	135	(file)	no code outside functions
+chromeos/ash/components/platform_keys/keystore_service_util.cc	135	MakeDictionaryFromKeystoreAlgorithm	make_dictionary_from_keystore_algorithm
+chromeos/ash/components/platform_keys/keystore_service_util.cc	135	MakeKeystoreAlgorithmFromDictionary	make_keystore_algorithm_from_dictionary
+chromeos/ash/components/report/utils/network_utils.h	25	(file)	FRESNEL_BASE_URL and the timeout constants (in network_utils.rs)
+chromeos/ash/components/report/utils/network_utils.cc	41	(file)	no code outside functions
+chromeos/ash/components/report/utils/network_utils.cc	41	GetAPIKey	get_api_key
+chromeos/ash/components/report/utils/network_utils.cc	41	GetOprfRequestURL	get_oprf_request_url
+chromeos/ash/components/report/utils/network_utils.cc	41	GetQueryRequestURL	get_query_request_url
+chromeos/ash/components/report/utils/network_utils.cc	41	GetImportRequestURL	get_import_request_url
+chromeos/ash/components/report/utils/network_utils.cc	41	GetOprfRequestTimeout	get_oprf_request_timeout
+chromeos/ash/components/report/utils/network_utils.cc	41	GetQueryRequestTimeout	get_query_request_timeout
+chromeos/ash/components/report/utils/network_utils.cc	41	GetImportRequestTimeout	get_import_request_timeout
+chromeos/ash/components/report/utils/network_utils.cc	41	GetMaxFresnelResponseSizeBytes	get_max_fresnel_response_size_bytes
+chromeos/ash/components/report/utils/network_utils.cc	41	GenerateResourceRequest	generate_resource_request
+chromeos/ash/components/settings/timezone_settings_helper.h	13	(file)	IcuTimeZone (trait)
+chromeos/ash/components/settings/timezone_settings_helper.cc	27	(file)	no code outside functions
+chromeos/ash/components/settings/timezone_settings_helper.cc	27	GetKnownTimezoneOrNull	get_known_timezone_or_null
+chromeos/ash/components/tether/connect_tethering_operation.h	113	(file)	HostResponseErrorCode, ConnectTetheringObserver, ConnectTetheringOperationFactory (types); SETUP_*_RESPONSE_TIMEOUT_SECONDS constants
+chromeos/ash/components/tether/connect_tethering_operation.h	113	ConnectTetheringOperation::Factory::CreateInstance	ConnectTetheringOperationFactory::create_instance
+chromeos/ash/components/tether/connect_tethering_operation.h	113	ConnectTetheringOperation::Observer::OnConnectTetheringRequestSent	ConnectTetheringObserver::on_connect_tethering_request_sent
+chromeos/ash/components/tether/connect_tethering_operation.h	113	ConnectTetheringOperation::Observer::OnSuccessfulConnectTetheringResponse	ConnectTetheringObserver::on_successful_connect_tethering_response
+chromeos/ash/components/tether/connect_tethering_operation.h	113	ConnectTetheringOperation::Observer::OnConnectTetheringFailure	ConnectTetheringObserver::on_connect_tethering_failure
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	(file)	no code outside functions
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::Factory::Create	OperationFactory::create
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::Factory::SetFactoryForTesting	OperationFactory::set_factory_for_testing
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::ConnectTetheringOperation	ConnectTetheringOperation::new
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::AddObserver	ConnectTetheringOperation::add_observer
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::RemoveObserver	ConnectTetheringOperation::remove_observer
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::OnDeviceAuthenticated	ConnectHooks::on_device_authenticated
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::OnMessageReceived	ConnectHooks::on_message_received
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::OnOperationFinished	ConnectHooks::on_operation_finished
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::GetMessageTypeForConnection	ConnectHooks::message_type_for_connection
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::NotifyConnectTetheringRequestSent	notify_connect_tethering_request_sent
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::NotifyObserversOfSuccessfulResponse	notify_observers_of_successful_response
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::NotifyObserversOfConnectionFailure	notify_observers_of_connection_failure
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::GetMessageTimeoutSeconds	ConnectTetheringOperation::get_message_timeout_seconds
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::ConnectTetheringResponseCodeToHostResponseErrorCode	response_code_to_host_response_error_code
+chromeos/ash/components/tether/connect_tethering_operation.cc	174	ConnectTetheringOperation::SetClockForTest	ConnectTetheringOperation::set_clock_for_test

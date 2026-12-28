@@ -1,0 +1,113 @@
+# C++ file	lines	function	in Rust
+printing/backend/cups_helper.h	40	(file)	missing kDestinationsFilterMask: its CUPS_PRINTER_FAX, CUPS_PRINTER_SCANNER and CUPS_PRINTER_DISCOVERED values are not in the tree. Ported: K_CUPS_TIMEOUT_MS, the HttpConnectionCUPS wrapper, the PPD types and the traits PpdLibrary, PpdFile and CupsHttp
+printing/backend/cups_helper.cc	795	(file)	CUPS_TIMEOUT_MS, DEFAULT_MAX_COPIES, the attribute and option names, RESOLUTIONS, SIZE_EPSILON_UM and DEFAULT_IPP_SERVER_PORT
+printing/backend/cups_helper.cc	795	GetCopiesMax	get_copies_max
+printing/backend/cups_helper.cc	795	GetDuplexSettings	get_duplex_settings
+printing/backend/cups_helper.cc	795	ParseResolutionString	parse_resolution_string (with scan_int and scan_literal for sscanf)
+printing/backend/cups_helper.cc	795	GetResolutionSettings	get_resolution_settings
+printing/backend/cups_helper.cc	795	GetBasicColorModelSettings	get_basic_color_model_settings
+printing/backend/cups_helper.cc	795	GetPrintOutModeColorSettings	get_print_out_mode_color_settings
+printing/backend/cups_helper.cc	795	GetColorModeSettings	get_color_mode_settings
+printing/backend/cups_helper.cc	795	GetBrotherColorSettings	get_brother_color_settings
+printing/backend/cups_helper.cc	795	GetHPColorSettings	get_hp_color_settings
+printing/backend/cups_helper.cc	795	GetHPColorModeSettings	get_hp_color_mode_settings
+printing/backend/cups_helper.cc	795	GetHpPjlColorAsGrayModeSettings	get_hp_pjl_color_as_gray_mode_settings
+printing/backend/cups_helper.cc	795	GetCanonCNColorModeSettings	get_canon_cn_color_mode_settings
+printing/backend/cups_helper.cc	795	GetCanonCNIJGrayscaleSettings	get_canon_cnij_grayscale_settings
+printing/backend/cups_helper.cc	795	GetEpsonInkSettings	get_epson_ink_settings
+printing/backend/cups_helper.cc	795	GetKonicaMinoltaSelectColorSettings	get_konica_minolta_select_color_settings
+printing/backend/cups_helper.cc	795	GetLexmarkBLWSettings	get_lexmark_blw_settings
+printing/backend/cups_helper.cc	795	GetOkiSettings	get_oki_settings
+printing/backend/cups_helper.cc	795	GetSharpARCModeSettings	get_sharp_arc_mode_settings
+printing/backend/cups_helper.cc	795	GetXeroxColorSettings	get_xerox_color_settings
+printing/backend/cups_helper.cc	795	GetXeroxOutputColorSettings	get_xerox_output_color_settings
+printing/backend/cups_helper.cc	795	GetProcessColorModelSettings	get_process_color_model_settings
+printing/backend/cups_helper.cc	795	GetColorModelSettings	get_color_model_settings
+printing/backend/cups_helper.cc	795	HttpConnectionCUPS::HttpConnectionCUPS	HttpConnectionCUPS::new
+printing/backend/cups_helper.cc	795	HttpConnectionCUPS::http	HttpConnectionCUPS::http
+printing/backend/cups_helper.cc	795	ParsePpdCapabilities	parse_ppd_capabilities
+printing/backend/cups_helper.cc	795	HttpConnect2	http_connect2 (the Linux branch)
+printing/backend/mojom/print_backend_mojom_traits.h	237	(file)	Ported: PrinterBasicInfoTraits, PaperMarginsTraits, PaperTraits, MediaTypeTraits, AdvancedCapabilityTypeTraits, AdvancedCapabilityValueTraits, AdvancedCapabilityTraits and PrinterSemanticCapsAndDefaultsTraits in print_backend_mojom_traits.rs; the ChromeOS-only fields are always present in the Rust mojom structs
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterBasicInfoDataView, printing::PrinterBasicInfo>::printer_name	PrinterBasicInfoTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterBasicInfoDataView, printing::PrinterBasicInfo>::display_name	PrinterBasicInfoTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterBasicInfoDataView, printing::PrinterBasicInfo>::printer_description	PrinterBasicInfoTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterBasicInfoDataView, printing::PrinterBasicInfo>::options	PrinterBasicInfoTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperMarginsDataView, printing::PaperMargins>::top_margin_um	PaperMarginsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperMarginsDataView, printing::PaperMargins>::right_margin_um	PaperMarginsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperMarginsDataView, printing::PaperMargins>::bottom_margin_um	PaperMarginsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperMarginsDataView, printing::PaperMargins>::left_margin_um	PaperMarginsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::display_name	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::vendor_id	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::size_um	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::printable_area_um	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::max_height_um	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::has_borderless_variant	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PaperDataView, printing::PrinterSemanticCapsAndDefaults::Paper>::supported_margins_um	PaperTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::MediaTypeDataView, printing::PrinterSemanticCapsAndDefaults::MediaType>::display_name	MediaTypeTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::MediaTypeDataView, printing::PrinterSemanticCapsAndDefaults::MediaType>::vendor_id	MediaTypeTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityValueDataView, ::printing::AdvancedCapabilityValue>::name	AdvancedCapabilityValueTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityValueDataView, ::printing::AdvancedCapabilityValue>::display_name	AdvancedCapabilityValueTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityDataView, ::printing::AdvancedCapability>::name	AdvancedCapabilityTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityDataView, ::printing::AdvancedCapability>::display_name	AdvancedCapabilityTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityDataView, ::printing::AdvancedCapability>::type	AdvancedCapabilityTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityDataView, ::printing::AdvancedCapability>::default_value	AdvancedCapabilityTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::AdvancedCapabilityDataView, ::printing::AdvancedCapability>::values	AdvancedCapabilityTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::collate_capable	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::collate_default	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::copies_max	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::duplex_modes	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::duplex_default	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::color_changeable	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::color_default	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::color_model	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::bw_model	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::papers	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::user_defined_papers	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::default_paper	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::media_types	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::default_media_type	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::dpis	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::default_dpi	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::pin_supported	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::advanced_capabilities	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::print_scaling_types	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.h	237	StructTraits<printing::mojom::PrinterSemanticCapsAndDefaultsDataView, printing::PrinterSemanticCapsAndDefaults>::print_scaling_type_default	PrinterSemanticCapsAndDefaultsTraits::write
+printing/backend/mojom/print_backend_mojom_traits.cc	255	(file)	Ported: the Less key functions as same_paper_key and same_advanced_capability_key, has_duplicate_items, the Read functions and the enum traits in print_backend_mojom_traits.rs
+printing/backend/mojom/print_backend_mojom_traits.cc	255	LessPaper::operator()	same_paper_key
+printing/backend/mojom/print_backend_mojom_traits.cc	255	LessAdvancedCapability::operator()	same_advanced_capability_key
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits::Read	PaperMarginsTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	HasDuplicateItems	has_duplicate_items
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	PrinterBasicInfoTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	PaperTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	MediaTypeTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	EnumTraits:: ToMojom	AdvancedCapabilityTypeTraits::to_mojom
+printing/backend/mojom/print_backend_mojom_traits.cc	255	EnumTraits:: FromMojom	AdvancedCapabilityTypeTraits::from_mojom
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	AdvancedCapabilityValueTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	AdvancedCapabilityTraits::read
+printing/backend/mojom/print_backend_mojom_traits.cc	255	StructTraits:: Read	PrinterSemanticCapsAndDefaultsTraits::read
+base/json/json_string_value_serializer.h	41	(file)	ValueSerializer and ValueDeserializer traits; the class declarations
+base/json/json_string_value_serializer.h	41	JSONStringValueSerializer::set_pretty_print	JsonStringValueSerializer::set_pretty_print
+base/json/json_string_value_serializer.h	41	JSONStringValueSerializer::pretty_print	JsonStringValueSerializer::pretty_print
+base/json/json_string_value_serializer.cc	50	(file)	ERROR_CODE_INVALID_FORMAT and JSON_PARSE_CHROMIUM_EXTENSIONS
+base/json/json_string_value_serializer.cc	50	JSONStringValueSerializer::JSONStringValueSerializer	JsonStringValueSerializer::new
+base/json/json_string_value_serializer.cc	50	JSONStringValueSerializer::Serialize	JsonStringValueSerializer::serialize (ValueSerializer)
+base/json/json_string_value_serializer.cc	50	JSONStringValueSerializer::SerializeAndOmitBinaryValues	JsonStringValueSerializer::serialize_and_omit_binary_values
+base/json/json_string_value_serializer.cc	50	JSONStringValueSerializer::SerializeInternal	JsonStringValueSerializer::serialize_internal
+base/json/json_string_value_serializer.cc	50	JSONStringValueDeserializer::JSONStringValueDeserializer	JsonStringValueDeserializer::new
+base/json/json_string_value_serializer.cc	50	JSONStringValueDeserializer::Deserialize	JsonStringValueDeserializer::deserialize (ValueDeserializer)
+base/json/json_writer.h	66	(file)	ABSOLUTE_MAX_DEPTH and the OPTIONS_ constants; the class JSONWriter is the functions write and write_with_options
+base/json/json_writer.cc	202	(file)	PRETTY_PRINT_LINE_ENDING; the functions write, write_with_options, write_json and write_json_with_options
+base/json/json_writer.cc	202	JSONWriter::Write	write
+base/json/json_writer.cc	202	JSONWriter::WriteWithOptions	write_with_options
+base/json/json_writer.cc	202	JSONWriter::JSONWriter	builtin struct literal in write_with_options
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build (Null)
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build (Bool)
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build (Int)
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build_double
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build_string
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	missing chromium_base::value::Value has no binary type, so the Binary overload cannot be reached
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build_dict
+base/json/json_writer.cc	202	JSONWriter::BuildJSONString	JsonWriter::build_list
+base/json/json_writer.cc	202	JSONWriter::IndentLine	JsonWriter::indent_line
+base/json/json_writer.cc	202	WriteJson	write_json
+base/json/json_writer.cc	202	WriteJsonWithOptions	write_json_with_options

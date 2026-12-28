@@ -434,6 +434,20 @@ impl DataPipeProducer {
         queue.extend(data.iter().take(len));
         Ok(len)
     }
+    /// Writes all of `data` or nothing, as `MOJO_WRITE_DATA_FLAG_ALL_OR_NONE`
+    /// does. Returns `false`, for `MOJO_RESULT_OUT_OF_RANGE`, if it does not
+    /// fit.
+    pub fn write_all_or_none(&self, data: &[u8]) -> Result<bool, DataPipeError> {
+        if !self.0.consumer_open.get() {
+            return Err(DataPipeError::Closed);
+        }
+        let mut queue = self.0.data.borrow_mut();
+        if data.len() > self.0.capacity - queue.len() {
+            return Ok(false);
+        }
+        queue.extend(data);
+        Ok(true)
+    }
 }
 
 impl DataPipeConsumer {

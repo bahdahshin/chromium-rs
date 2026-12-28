@@ -1,0 +1,40 @@
+[package]
+name = "chromeos-ash-s21"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/login/auth/public"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+net-http-s1 = { path = "../net-http-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s11 = { path = "../chromeos-ash-s11" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s15 = { path = "../chromeos-ash-s15" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s17 = { path = "../chromeos-ash-s17" }
+chromeos-ash-s18 = { path = "../chromeos-ash-s18" }
+chromeos-ash-s19 = { path = "../chromeos-ash-s19" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s6 = { path = "../net-base-s6" }
+services-network-s6 = { path = "../services-network-s6" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-user-manager-s1 = { path = "../components-user-manager-s1" }

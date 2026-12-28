@@ -1,0 +1,64 @@
+# C++ file	lines	function	in Rust
+media/filters/offloading_video_decoder.h	51	(file)	types OffloadState, OffloadableVideoDecoder (trait), OffloadingVideoDecoder (struct, state only)
+media/filters/offloading_video_decoder.h	51	OffloadableVideoDecoder::~OffloadableVideoDecoder	builtin Drop
+media/filters/offloading_video_decoder.h	51	OffloadableVideoDecoder::Detach	OffloadableVideoDecoder::detach
+media/filters/offloading_video_decoder.cc	140	(file)	types CancellationHelper (struct), OffloadingVideoDecoder (struct)
+media/filters/offloading_video_decoder.cc	140	CancellationHelper::CancellationHelper	CancellationHelper::new
+media/filters/offloading_video_decoder.cc	140	CancellationHelper::Cancel	CancellationHelper::cancel
+media/filters/offloading_video_decoder.cc	140	CancellationHelper::Decode	CancellationHelper::decode
+media/filters/offloading_video_decoder.cc	140	CancellationHelper::Reset	CancellationHelper::reset
+media/filters/offloading_video_decoder.cc	140	CancellationHelper::decoder	CancellationHelper::decoder
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::OffloadingVideoDecoder	OffloadingVideoDecoder::new
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::~OffloadingVideoDecoder	missing needs the wrapped decoder on another thread: its callbacks and frames are Rc-based and cannot be posted to the media thread; the chromium-base task queue is single-threaded (the DeleteSoon of the helper)
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::GetDecoderType	OffloadingVideoDecoder::get_decoder_type
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::Initialize	missing needs the wrapped decoder on another thread: its callbacks and frames are Rc-based and cannot be posted to the media thread; the chromium-base task queue is single-threaded
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::Decode	missing needs the wrapped decoder on another thread: its callbacks and frames are Rc-based and cannot be posted to the media thread; the chromium-base task queue is single-threaded
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::Reset	missing needs the wrapped decoder on another thread: its callbacks and frames are Rc-based and cannot be posted to the media thread; the chromium-base task queue is single-threaded
+media/filters/offloading_video_decoder.cc	140	OffloadingVideoDecoder::GetMaxDecodeRequests	missing needs the wrapped decoder on another thread: its callbacks and frames are Rc-based and cannot be posted to the media thread; the chromium-base task queue is single-threaded (the count is 2 only when offloading)
+media/filters/davxd_video_decoder_base.h	150	(file)	types DavXdPicture (trait), DavXdCodec (trait), DavXdVideoDecoder (struct), DavXdVideoDecoderBase (struct), ItuT35Payload
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::GetSupportedCodec	DavXdCodec::get_supported_codec
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::OpenDecoder	DavXdCodec::open_decoder
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::CloseCodec	DavXdCodec::close_codec
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::FlushCodec	DavXdCodec::flush_codec
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::DecodeBuffer	DavXdCodec::decode_buffer
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::AllocateCustomPicture	allocate_custom_picture
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::ReleaseCustomPicture	release_custom_picture
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::OutputDecodedPicture	DavXdVideoDecoderBase::output_decoded_picture
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::SetErrorStatus	DavXdVideoDecoderBase::set_error_status
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::media_log	DavXdVideoDecoderBase::media_log
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::frame_pool	DavXdVideoDecoderBase::frame_pool
+media/filters/davxd_video_decoder_base.h	150	DavXdVideoDecoderBase::config	DavXdVideoDecoderBase::config
+media/filters/davxd_video_decoder_base.cc	422	(file)	types FrameBufferData (struct), RefCountedUV16Data (struct), PictureLayout (struct)
+media/filters/davxd_video_decoder_base.cc	422	GetDecoderThreadCounts	get_decoder_thread_counts
+media/filters/davxd_video_decoder_base.cc	422	ToVideoPixelFormat	to_video_pixel_format
+media/filters/davxd_video_decoder_base.cc	422	FrameBufferData::FrameBufferData	FrameBufferData::new
+media/filters/davxd_video_decoder_base.cc	422	FrameBufferData::~FrameBufferData	FrameBufferData::drop
+media/filters/davxd_video_decoder_base.cc	422	RefCountedUV16Data::RefCountedUV16Data	RefCountedUV16Data::new
+media/filters/davxd_video_decoder_base.cc	422	RefCountedUV16Data::AsSpan	RefCountedUV16Data::as_span
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::ReleaseDecoderBuffer	release_decoder_buffer
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::LogDecoderMessage	decoder_log_text (the DLOG is left out)
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::AllocatePictureBuffer	allocate_picture_buffer
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::ReleasePictureBuffer	release_picture_buffer
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::DavXdVideoDecoderBase	DavXdVideoDecoderBase::new
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::~DavXdVideoDecoderBase	DavXdVideoDecoderBase::drop
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::Initialize	DavXdVideoDecoder::initialize
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::Decode	DavXdVideoDecoder::decode
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::Reset	DavXdVideoDecoder::reset
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::Detach	DavXdVideoDecoder::detach
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::CloseDecoder	DavXdVideoDecoder::close_decoder
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::RecordBufferMetadata	DavXdVideoDecoderBase::record_buffer_metadata
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::OutputPicture	DavXdVideoDecoderBase::output_picture
+media/filters/davxd_video_decoder_base.cc	422	DavXdVideoDecoderBase::BindImageToVideoFrame	DavXdVideoDecoderBase::bind_image_to_video_frame
+media/gpu/h264_ratectrl_rtc.h	41	(file)	types H264FrameParamsRTC, H264RateCtrlRTC, H264RateCtrlRTC::FrameDropDecision as FrameDropDecision, alias H264RateControlConfigRTC
+media/gpu/h264_ratectrl_rtc.cc	229	(file)	constants and anonymous functions are in the module above
+media/gpu/h264_ratectrl_rtc.cc	229	CheckRateControlConfig	check_rate_control_config
+media/gpu/h264_ratectrl_rtc.cc	229	CreateRateControlConfigLogMessage	create_rate_control_config_log_message
+media/gpu/h264_ratectrl_rtc.cc	229	CreateBufferFullnessLogMessage	create_buffer_fullness_log_message
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::H264RateCtrlRTC	H264RateCtrlRTC::new
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::Create	H264RateCtrlRTC::create
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::UpdateRateControl	H264RateCtrlRTC::update_rate_control
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::ComputeQP	H264RateCtrlRTC::compute_qp
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::GetQP	H264RateCtrlRTC::get_qp
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::GetLoopfilterLevel	H264RateCtrlRTC::get_loopfilter_level
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::PostEncodeUpdate	H264RateCtrlRTC::post_encode_update
+media/gpu/h264_ratectrl_rtc.cc	229	H264RateCtrlRTC::GetBufferFullness	H264RateCtrlRTC::get_buffer_fullness

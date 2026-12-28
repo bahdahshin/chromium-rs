@@ -1,0 +1,84 @@
+# C++ file	lines	function	in Rust
+device/bluetooth/bluetooth_gatt_connection.h	30	(file)	BluetoothGattConnection
+device/bluetooth/bluetooth_gatt_connection.cc	37	(file)	BluetoothGattConnection
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::BluetoothGattConnection	BluetoothGattConnection::new
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::~BluetoothGattConnection	builtin Drop
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::GetDeviceAddress	BluetoothGattConnection::get_device_address
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::IsConnected	BluetoothGattConnection::is_connected
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::Disconnect	BluetoothGattConnection::disconnect
+device/bluetooth/bluetooth_gatt_connection.cc	37	BluetoothGattConnection::InvalidateConnectionReference	Registered::invalidate_connection_reference
+device/bluetooth/dbus/bluetooth_profile_manager_client.h	54	(file)	BluetoothProfileManagerClient
+device/bluetooth/dbus/bluetooth_profile_manager_client.h	54	BluetoothProfileManagerClient::RegisterProfile	BluetoothProfileManagerClient::register_profile
+device/bluetooth/dbus/bluetooth_profile_manager_client.h	54	BluetoothProfileManagerClient::UnregisterProfile	BluetoothProfileManagerClient::unregister_profile
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	(file)	ProfileRole, Options, NO_RESPONSE_ERROR and the interface constants
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	CloneOption	clone_option
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClient::Options::Clone	Options::clone
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClient::Options::operator==	builtin PartialEq
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::BluetoothProfileManagerClientImpl	BluetoothProfileManagerClientImpl::new
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::RegisterProfile	BluetoothProfileManagerClientImpl::register_profile
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::UnregisterProfile	BluetoothProfileManagerClientImpl::unregister_profile
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::Init	BluetoothProfileManagerClientImpl::init
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::OnRegisterProfile	BluetoothProfileManagerClientImpl::finish_method
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::OnUnregisterProfile	BluetoothProfileManagerClientImpl::finish_method
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClientImpl::OnError	BluetoothProfileManagerClientImpl::on_error
+device/bluetooth/dbus/bluetooth_profile_manager_client.cc	238	BluetoothProfileManagerClient::Create	create
+device/bluetooth/device.h	90	(file)	Device
+device/bluetooth/device.cc	318	(file)	Device, RemoteGattDevice, AdapterObserver and the callback types
+device/bluetooth/device.cc	318	Device::~Device	builtin Drop
+device/bluetooth/device.cc	318	Device::Create	Device::create
+device/bluetooth/device.cc	318	Device::ConstructDeviceInfoStruct	Device::construct_device_info_struct
+device/bluetooth/device.cc	318	Device::DeviceChanged	Device::device_changed
+device/bluetooth/device.cc	318	Device::GattServicesDiscovered	Device::gatt_services_discovered
+device/bluetooth/device.cc	318	Device::Disconnect	Device::disconnect
+device/bluetooth/device.cc	318	Device::GetInfo	Device::get_info
+device/bluetooth/device.cc	318	Device::GetServices	Device::get_services
+device/bluetooth/device.cc	318	Device::GetCharacteristics	Device::get_characteristics
+device/bluetooth/device.cc	318	Device::ReadValueForCharacteristic	Device::read_value_for_characteristic
+device/bluetooth/device.cc	318	Device::WriteValueForCharacteristic	Device::write_value_for_characteristic
+device/bluetooth/device.cc	318	Device::GetDescriptors	Device::get_descriptors
+device/bluetooth/device.cc	318	Device::ReadValueForDescriptor	Device::read_value_for_descriptor
+device/bluetooth/device.cc	318	Device::WriteValueForDescriptor	Device::write_value_for_descriptor
+device/bluetooth/device.cc	318	Device::Device	Device::create
+device/bluetooth/device.cc	318	Device::GetServicesImpl	Device::get_services_impl
+device/bluetooth/device.cc	318	Device::ConstructServiceInfoStruct	Device::construct_service_info_struct
+device/bluetooth/device.cc	318	Device::OnReadRemoteCharacteristic	on_read_remote_characteristic
+device/bluetooth/device.cc	318	Device::OnWriteRemoteCharacteristic	Device::split_write_callback
+device/bluetooth/device.cc	318	Device::OnWriteRemoteCharacteristicError	Device::split_write_callback
+device/bluetooth/device.cc	318	Device::OnReadRemoteDescriptor	on_read_remote_descriptor
+device/bluetooth/device.cc	318	Device::OnWriteRemoteDescriptor	Device::split_write_callback
+device/bluetooth/device.cc	318	Device::OnWriteRemoteDescriptorError	Device::split_write_callback
+device/bluetooth/device.cc	318	Device::GetAddress	Device::get_address
+device/fido/enclave/enclave_authenticator.h	124	(file)	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	(file)	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	RecordRequestResult	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticatorOptions	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	RandomId	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveErrorToEnclaveRequestResult	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveErrorToGetAssertionStatus	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveErrorToMakeCredentialStatus	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	SelectDeviceKeyForMake	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::PendingGetAssertionRequest::PendingGetAssertionRequest	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::PendingMakeCredentialRequest:: PendingMakeCredentialRequest	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::EnclaveAuthenticator	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::InitializeAuthenticator	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::MakeCredential	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::DispatchMakeCredentialWithNewUVKey	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::GetAssertion	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::OnHaveReencodedLargeBlob	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::DispatchGetAssertion	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::DispatchGetAssertionWithNewUVKey	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::ProcessMakeCredentialResponse	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::ProcessGetAssertionResponse	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::ReturnGetAssertionSuccess	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::OnHaveInflatedLargeBlobForGetAssertion	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::CompleteRequestWithError	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::CompleteMakeCredentialRequest	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::CompleteGetAssertionRequest	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::ProcessErrorResponse	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::Cancel	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::GetType	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::GetId	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::Options	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::AuthenticatorTransport	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::data_decoder	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages
+device/fido/enclave/enclave_authenticator.cc	604	EnclaveAuthenticator::GetWeakPtr	missing the enclave authenticator is not ported in this pass; it needs the FidoAuthenticator base, the CTAP request types, the enclave transact and protocol utilities of device-fido-s12 (planned), and the sync protocol messages

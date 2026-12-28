@@ -1,0 +1,195 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.h	39	(file)	GetUnmaskDetailsRequest, UnmaskDetailsCallback
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	(file)	GET_UNMASK_DETAILS_REQUEST_PATH, and the request body of get_request_content
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::GetUnmaskDetailsRequest	GetUnmaskDetailsRequest::new
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::GetRequestUrlPath	GetUnmaskDetailsRequest::get_request_url_path
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::GetRequestContentType	GetUnmaskDetailsRequest::get_request_content_type
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::GetRequestContent	GetUnmaskDetailsRequest::get_request_content
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::ParseResponse	GetUnmaskDetailsRequest::parse_response
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::IsResponseComplete	GetUnmaskDetailsRequest::is_response_complete
+components/autofill/core/browser/payments/payments_requests/get_unmask_details_request.cc	111	GetUnmaskDetailsRequest::RespondToDelegate	GetUnmaskDetailsRequest::respond_to_delegate
+components/autofill/core/browser/payments/payments_requests/opt_change_request.h	38	(file)	OptChangeRequest, OptChangeCallback
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	(file)	OPT_CHANGE_REQUEST_PATH, and the request body of get_request_content
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::OptChangeRequest	OptChangeRequest::new
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::GetRequestUrlPath	OptChangeRequest::get_request_url_path
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::GetRequestContentType	OptChangeRequest::get_request_content_type
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::GetRequestContent	OptChangeRequest::get_request_content
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::ParseResponse	OptChangeRequest::parse_response
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::IsResponseComplete	OptChangeRequest::is_response_complete
+components/autofill/core/browser/payments/payments_requests/opt_change_request.cc	102	OptChangeRequest::RespondToDelegate	OptChangeRequest::respond_to_delegate
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	(file)	the traits as functions named <type>_to_mojom; no constants
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FrameTokenDataView, autofill::FrameToken>::token	frame_token_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FrameTokenDataView, autofill::FrameToken>::is_local	frame_token_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FrameTokenWithPredecessorDataView, autofill::FrameTokenWithPredecessor>::token	frame_token_with_predecessor_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FrameTokenWithPredecessorDataView, autofill::FrameTokenWithPredecessor>::predecessor	frame_token_with_predecessor_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormRendererIdDataView, autofill::FormRendererId>::id	form_renderer_id_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FieldRendererIdDataView, autofill::FieldRendererId>::id	field_renderer_id_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FillIdDataView, autofill::FillId>::id	fill_id_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::SelectOptionDataView, autofill::SelectOption>::value	select_option_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::SelectOptionDataView, autofill::SelectOption>::text	select_option_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::section	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::mode	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::field_type	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::webauthn	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::webidentity	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::AutocompleteParsingResultDataView, autofill::AutocompleteParsingResult>::email_verification_token	autocomplete_parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::EmailVerificationParamsDataView, autofill::EmailVerificationParams>::nonce	email_verification_params_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::EmailVerificationParamsDataView, autofill::EmailVerificationParams>::accepted_algs	email_verification_params_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::label	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::name	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::id_attribute	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::name_attribute	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::value	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::selected_option_text	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::selected_text	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::form_control_type	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::autocomplete_attribute	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::parsed_autocomplete	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::pattern	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::placeholder	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::placeholder_attribute	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::css_classes	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::aria_label	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::aria_description	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::nonce	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::renderer_id	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::host_form_id	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::properties_mask	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::form_control_ax_id	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::max_length	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::is_autofilled_according_to_renderer	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::is_focusable	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::is_visible	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::should_autocomplete	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::role	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::text_direction	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::is_enabled	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::is_readonly	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::user_input	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::allows_writing_suggestions	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::options	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::label_source	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::bounds	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::datalist_options	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataDataView, autofill::FormFieldData>::force_override	form_field_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::value	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::selected_option_text	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::renderer_id	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::host_form_id	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::is_autofilled	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldData_FillDataDataView, autofill::FormFieldData::FillData>::force_override	fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ButtonTitleInfoDataView, autofill::ButtonTitleInfo>::title	button_title_info_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ButtonTitleInfoDataView, autofill::ButtonTitleInfo>::type	button_title_info_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::id_attribute	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::name_attribute	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::name	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::button_titles	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::action	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::is_action_empty	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::renderer_id	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::child_frames	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::submission_event	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::fields	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::username_predictions	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::is_gaia_with_skip_save_password_form	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataDataView, autofill::FormData>::likely_contains_captcha	form_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::host_form_signature	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::host_form_structural_signature	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::signature	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::heuristic_type	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::pwm_ml_type	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::server_type	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::html_type	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::overall_type	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::attribute_types	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::format_string	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::parseable_name	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::section	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::rank	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::rank_in_signature_group	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::rank_in_host_form	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::rank_in_host_form_signature_group	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormFieldDataPredictionsDataView, autofill::FormFieldDataPredictions>::did_trigger_javascript_autofill	form_field_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataPredictionsDataView, autofill::FormDataPredictions>::data	form_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataPredictionsDataView, autofill::FormDataPredictions>::signature	form_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataPredictionsDataView, autofill::FormDataPredictions>::alternative_signature	form_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataPredictionsDataView, autofill::FormDataPredictions>::structural_form_signature	form_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::FormDataPredictionsDataView, autofill::FormDataPredictions>::fields	form_data_predictions_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordAndMetadataDataView, autofill::PasswordAndMetadata>::password_value	password_and_metadata_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordAndMetadataDataView, autofill::PasswordAndMetadata>::realm	password_and_metadata_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordAndMetadataDataView, autofill::PasswordAndMetadata>::uses_account_store	password_and_metadata_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::form_renderer_id	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::url	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::username_element_renderer_id	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::password_element_renderer_id	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::preferred_login	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::additional_logins	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::wait_for_username	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::suggestion_banned_fields	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormFillDataDataView, autofill::PasswordFormFillData>::has_omitted_credentials	password_form_fill_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormGenerationDataDataView, autofill::PasswordFormGenerationData>::new_password_renderer_id	password_form_generation_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordFormGenerationDataDataView, autofill::PasswordFormGenerationData>::confirmation_password_renderer_id	password_form_generation_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::bounds	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::max_length	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::generation_element	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::generation_element_id	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::is_generation_element_password_type	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::text_direction	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::form_data	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordGenerationUIDataDataView, autofill::password_generation::PasswordGenerationUIData>::generation_rejected	password_generation_ui_data_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::element_id	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::trigger_source	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::text_direction	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::typed_username	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::show_webauthn_credentials	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::show_identity_credentials	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::TriggeringFieldDataView, autofill::TriggeringField>::bounds	triggering_field_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordSuggestionRequestDataView, autofill::PasswordSuggestionRequest>::field	password_suggestion_request_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordSuggestionRequestDataView, autofill::PasswordSuggestionRequest>::form_data	password_suggestion_request_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordSuggestionRequestDataView, autofill::PasswordSuggestionRequest>::username_field_id	password_suggestion_request_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::PasswordSuggestionRequestDataView, autofill::PasswordSuggestionRequest>::password_field_id	password_suggestion_request_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ParsingResultDataView, autofill::ParsingResult>::username_renderer_id	parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ParsingResultDataView, autofill::ParsingResult>::password_renderer_id	parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ParsingResultDataView, autofill::ParsingResult>::new_password_renderer_id	parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.h	628	StructTraits<autofill::mojom::ParsingResultDataView, autofill::ParsingResult>::confirm_password_renderer_id	parsing_result_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	(file)	the Read functions, named <type>_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	frame_token_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	frame_token_with_predecessor_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	form_renderer_id_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	field_renderer_id_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits::Read	fill_id_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits::Read	select_option_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	autocomplete_parsing_result_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	email_verification_params_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits::Read	form_field_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	fill_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	button_title_info_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits::Read	form_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	form_field_data_predictions_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	form_data_predictions_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: username_value	password_and_metadata_to_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	password_and_metadata_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	password_form_fill_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	password_form_generation_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	password_generation_ui_data_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	triggering_field_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits:: Read	password_suggestion_request_from_mojom
+components/autofill/core/common/mojom/autofill_types_mojom_traits.cc	585	StructTraits::Read	parsing_result_from_mojom
+components/password_manager/core/browser/password_manager_metrics_recorder.h	55	(file)	ProvisionalSaveFailure, FormManagerAvailable, PageLevelUserAction, MAX_FAILURE_VALUE
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	(file)	the UKM event and metric names, and the UMA histogram name
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::PasswordManagerMetricsRecorder	PasswordManagerMetricsRecorder::new
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::~PasswordManagerMetricsRecorder	builtin Drop
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::RecordUserModifiedPasswordField	PasswordManagerMetricsRecorder::record_user_modified_password_field
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::RecordProvisionalSaveFailure	PasswordManagerMetricsRecorder::record_provisional_save_failure
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::RecordFormManagerAvailable	PasswordManagerMetricsRecorder::record_form_manager_available
+components/password_manager/core/browser/password_manager_metrics_recorder.cc	42	PasswordManagerMetricsRecorder::RecordPageLevelUserAction	PasswordManagerMetricsRecorder::record_page_level_user_action
+components/omnibox/browser/suggest_inventory_fallback_prompts.h	88	(file)	StringId, SuggestFallbackPrompt, BRAINSTORM_PROMPTS, HELP_ME_LEARN_PROMPTS, WRITE_OR_EDIT_PROMPTS
+components/omnibox/common/zero_suggest_cache_service_interface.h	35	(file)	CacheEntry, CacheEntrySuggestResult, Observer and ZeroSuggestCacheServiceInterface
+components/omnibox/common/zero_suggest_cache_service_interface.h	35	ZeroSuggestCacheServiceInterface::GetSuggestResults	ZeroSuggestCacheServiceInterface::get_suggest_results
+components/omnibox/common/zero_suggest_cache_service_interface.h	35	ZeroSuggestCacheServiceInterface::Observer::OnZeroSuggestResponseUpdated	Observer::on_zero_suggest_response_updated
+components/omnibox/common/zero_suggest_cache_service_interface.h	35	ZeroSuggestCacheServiceInterface::AddObserver	ZeroSuggestCacheServiceInterface::add_observer
+components/omnibox/common/zero_suggest_cache_service_interface.h	35	ZeroSuggestCacheServiceInterface::RemoveObserver	ZeroSuggestCacheServiceInterface::remove_observer
+components/omnibox/common/zero_suggest_cache_service_interface.cc	22	(file)	the constructors and the memory estimate
+components/omnibox/common/zero_suggest_cache_service_interface.cc	22	CacheEntry::CacheEntry	CacheEntry::new
+components/omnibox/common/zero_suggest_cache_service_interface.cc	22	CacheEntry::EstimateMemoryUsage	CacheEntry::estimate_memory_usage
+components/omnibox/common/zero_suggest_cache_service_interface.cc	22	ZeroSuggestCacheServiceInterface::CacheEntrySuggestResult:: CacheEntrySuggestResult	CacheEntrySuggestResult::new

@@ -1,0 +1,76 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/dbus_interfaces/org_chromium_TestInterface.h	101	(file)	constants and types: unit structs with MethodSpec, PropertySpec and SignalSpec impls
+remoting/host/linux/dbus_interfaces/org_freedesktop_ScreenSaver.h	109	(file)	constants and types: unit structs with MethodSpec, PropertySpec and SignalSpec impls
+remoting/host/linux/gdbus_fd_list.h	59	(file)	constants and types: GDBusFdList, Handle and SparseFdList
+remoting/host/linux/gdbus_fd_list.h	59	gvariant::Mapping<GDBusFdList::Handle>::From	missing GVariantRef has no constructor for a GVariant of type h
+remoting/host/linux/gdbus_fd_list.h	59	gvariant::Mapping<GDBusFdList::Handle>::Into	missing GVariantRef has no value for a GVariant of type h
+remoting/host/linux/gdbus_fd_list.cc	130	(file)	constants and types: see the Differences section of the crate documentation
+remoting/host/linux/gdbus_fd_list.cc	130	CloseFds	GDBusFdList
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::~GDBusFdList	builtin Drop of the OwnedFd values
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::GDBusFdList	builtin Default
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::operator=	builtin move assignment
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::Insert	insert
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::InsertDup	insert_dup
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::Get	get
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::MakeSparse	make_sparse
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::IntoGUnixFDList	into_gunix_fd_list
+remoting/host/linux/gdbus_fd_list.cc	130	GDBusFdList::StealFromGUnixFDList	steal_from_gunix_fd_list
+remoting/host/linux/gdbus_fd_list.cc	130	SparseFdList::~SparseFdList	builtin Drop of the OwnedFd values
+remoting/host/linux/gdbus_fd_list.cc	130	SparseFdList::operator=	builtin move assignment
+remoting/host/linux/gdbus_fd_list.cc	130	SparseFdList::Get	get
+remoting/host/linux/gdbus_fd_list.cc	130	SparseFdList::Extract	extract
+remoting/host/linux/gdbus_fd_list.cc	130	SparseFdList::SparseFdList	builtin Default
+remoting/host/linux/gnome_capture_stream_manager.h	126	(file)	constants and types: GnomeCaptureStreamManager, StreamRequestKind and StreamInfo
+remoting/host/linux/gnome_capture_stream_manager.cc	435	(file)	constants and types: SCREEN_CAST_BUS_NAME, CURSOR_MODE_METADATA and the D-Bus specs
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::AddStreamRequest::AddStreamRequest	builtin struct literal of AddStreamRequest
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::AddStreamRequest::AddStreamRequest	builtin struct literal of AddStreamRequest
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::AddObserver	add_observer
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::Init	init
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::GetStream	get_stream
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::AddVirtualStream	add_virtual_stream
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::RemoveVirtualStream	remove_virtual_stream
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::RemoveStream	remove_stream
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::GetActiveStreams	get_active_streams
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::GetWeakPtr	get_weak_ptr
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::RemoveObserver	add_observer
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::CheckAddStreamResultAndContinue	check_add_stream_result_and_continue
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::MaybeAddStreamForCurrentRequest	maybe_add_stream_for_current_request
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::MaybeAddMonitorStreams	maybe_add_monitor_streams
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::RemoveInvalidStreams	remove_invalid_streams
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::RunCurrentAddStreamCallback	run_current_add_stream_callback
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnAddStreamError	on_add_stream_error
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnStreamCreated	on_stream_created
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnStreamParameters	on_stream_parameters
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnStreamStarted	on_stream_started
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnStreamStopped	on_stream_stopped
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnPipeWireStreamAdded	on_pipewire_stream_added
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::OnGnomeDisplayConfigChanged	on_gnome_display_config_changed
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::AssociatePendingStream	associate_pending_stream
+remoting/host/linux/gnome_capture_stream_manager.cc	435	GnomeCaptureStreamManager::SetUseDamageRegion	set_use_damage_region
+remoting/host/webauthn/remote_webauthn_message_handler.h	92	(file)	constants and types: RemoteWebAuthnMessageHandler, State, Hooks and the mojo targets
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	(file)	constants and types: see the Differences section of the crate documentation
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	FindAndRunCallback	find_and_run_callback
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	ProtobufErrorToMojoError	protobuf_error_to_mojo_error
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	CreateMojoAbortError	create_mojo_abort_error
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::RemoteWebAuthnMessageHandler	new
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::~RemoteWebAuthnMessageHandler	builtin Drop
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnConnected	on_connected
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnIncomingMessage	on_incoming_message
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnDisconnecting	on_disconnecting
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler:: IsUserVerifyingPlatformAuthenticatorAvailable	is_user_verifying_platform_authenticator_available
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::Create	create
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::Get	get
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::Cancel	cancel
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::AddReceiver	add_receiver
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::ClearReceivers	clear_receivers
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::NotifyWebAuthnStateChange	notify_web_authn_state_change
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::GetWeakPtr	get_weak_ptr
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnReceiverDisconnected	missing only logs a VLOG line of the receiver ID, and logging is not ported
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnIsUvpaaResponse	on_is_uvpaa_response
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnCreateResponse	on_create_response
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnGetResponse	on_get_response
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnCancelResponse	on_cancel_response
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::AssignNextMessageId	assign_next_message_id
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::AddRequestCanceller	add_request_canceller
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::RemoveRequestCancellerByMessageId	remove_request_canceller_by_message_id
+remoting/host/webauthn/remote_webauthn_message_handler.cc	297	RemoteWebAuthnMessageHandler::OnRequestCancellerDisconnected	on_request_canceller_disconnected

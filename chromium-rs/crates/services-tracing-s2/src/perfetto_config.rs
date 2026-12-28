@@ -242,9 +242,10 @@ pub fn add_data_source_configs_for_os(
             histograms: Vec::new(),
         };
         for histogram_name in stripped_config.histogram_names() {
-            histogram_config
-                .histograms
-                .push(HistogramSample { histogram_name });
+            histogram_config.histograms.push(HistogramSample {
+                histogram_name,
+                ..HistogramSample::default()
+            });
         }
         let mut data_source = new_data_source(HISTOGRAM_SAMPLE_SOURCE_NAME, "", options);
         data_source.config.chromium_histogram_samples_raw =

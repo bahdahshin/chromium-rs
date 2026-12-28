@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+services/network/devtools_durable_msg.h	48	(file)	module devtools_durable_msg: DevtoolsDurableMessage
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::is_complete	DevtoolsDurableMessage::is_complete
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::request_id	DevtoolsDurableMessage::request_id
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::size	DevtoolsDurableMessage::size
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::GetWeakPtr	DevtoolsDurableMessage::get_weak_ptr
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::set_client_decoding_types	DevtoolsDurableMessage::set_client_decoding_types
+services/network/devtools_durable_msg.h	48	DevtoolsDurableMessage::get_client_decoding_types_for_testing	DevtoolsDurableMessage::get_client_decoding_types_for_testing
+services/network/devtools_durable_msg.cc	83	(file)	module devtools_durable_msg: DurableMessageEncodedSourceStream and DevtoolsDurableMessage
+services/network/devtools_durable_msg.cc	83	DurableMessageEncodedSourceStream::DurableMessageEncodedSourceStream	DurableMessageEncodedSourceStream::new
+services/network/devtools_durable_msg.cc	83	DurableMessageEncodedSourceStream::Read	DurableMessageEncodedSourceStream::read
+services/network/devtools_durable_msg.cc	83	DurableMessageEncodedSourceStream::Description	DurableMessageEncodedSourceStream::description
+services/network/devtools_durable_msg.cc	83	DurableMessageEncodedSourceStream::MayHaveMoreBytes	DurableMessageEncodedSourceStream::may_have_more_bytes
+services/network/devtools_durable_msg.cc	83	DevtoolsDurableMessage::DevtoolsDurableMessage	DevtoolsDurableMessage::new
+services/network/devtools_durable_msg.cc	83	DevtoolsDurableMessage::~DevtoolsDurableMessage	builtin Drop for DevtoolsDurableMessage
+services/network/devtools_durable_msg.cc	83	DevtoolsDurableMessage::AddBytes	DevtoolsDurableMessage::add_bytes
+services/network/devtools_durable_msg.cc	83	DevtoolsDurableMessage::Retrieve	DevtoolsDurableMessage::retrieve
+services/network/devtools_durable_msg.cc	83	DevtoolsDurableMessage::MarkComplete	DevtoolsDurableMessage::mark_complete
+services/network/public/cpp/basic_data_buffer_factory.h	57	(file)	module basic_data_buffer_factory: types and trait impls
+services/network/public/cpp/basic_data_buffer_factory.cc	62	(file)	module basic_data_buffer_factory: types and trait impls
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::BasicDataBuffer	BasicDataBuffer::from_slice
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::BasicDataBuffer	BasicDataBuffer::with_size
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::data	DataBuffer::data
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::data	DataBuffer::data_mut
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::Shrink	DataBuffer::shrink
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBuffer::GetClassIdentifier	DataBuffer::class_identifier
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferList::BasicDataBufferList	builtin Default
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferList::Append	DataBufferList::append
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferList::size	DataBufferList::size
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferList::Get	DataBufferList::get
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferList::GetClassIdentifier	DataBufferList::class_identifier
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferFactory::CreateDataBuffer	DataBufferFactory::create_data_buffer
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferFactory::AllocateDataBuffer	DataBufferFactory::allocate_data_buffer
+services/network/public/cpp/basic_data_buffer_factory.cc	62	BasicDataBufferFactory::CreateDataBufferList	DataBufferFactory::create_data_buffer_list
+services/network/public/cpp/connection_allowlist_parser.h	43	(file)	module connection_allowlist_parser: the parse, check and report functions
+services/network/public/cpp/connection_allowlist_parser.cc	190	(file)	module connection_allowlist_parser: constants and the helpers in the anonymous namespace
+services/network/public/cpp/connection_allowlist_parser.cc	190	ParsePattern	parse_pattern
+services/network/public/cpp/connection_allowlist_parser.cc	190	ParseConnectionAllowlistsFromHeaders	parse_connection_allowlists_from_headers
+services/network/public/cpp/connection_allowlist_parser.cc	190	ParseConnectionAllowlist	parse_connection_allowlist
+services/network/public/cpp/connection_allowlist_parser.cc	190	ParseAllowConnectionAllowlistFromHeader	parse_allow_connection_allowlist_from_header
+services/network/public/cpp/connection_allowlist_parser.cc	190	AllowsBlanketEnforcementOfRequiredConnectionAllowlist	allows_blanket_enforcement_of_required_connection_allowlist
+services/network/public/cpp/connection_allowlist_parser.cc	190	ReportConnectionAllowlistIssuesToDevtools	report_connection_allowlist_issues_to_devtools
+services/network/public/cpp/ct_policy_status_mojom_traits.h	26	(file)	module ct_policy_status_mojom_traits: CtPolicyComplianceTraits and CtRequirementsStatusTraits
+services/network/public/cpp/ct_policy_status_mojom_traits.cc	85	(file)	module ct_policy_status_mojom_traits: CtPolicyComplianceTraits and CtRequirementsStatusTraits
+services/network/public/cpp/ct_policy_status_mojom_traits.cc	85	EnumTraits::ToMojom	CtPolicyComplianceTraits::to_mojom
+services/network/public/cpp/ct_policy_status_mojom_traits.cc	85	EnumTraits:: FromMojom	CtPolicyComplianceTraits::from_mojom
+services/network/public/cpp/ct_policy_status_mojom_traits.cc	85	EnumTraits::ToMojom	CtRequirementsStatusTraits::to_mojom
+services/network/public/cpp/ct_policy_status_mojom_traits.cc	85	EnumTraits:: FromMojom	CtRequirementsStatusTraits::from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	(file)	module host_resolver_mojom_traits: the conversions of the DNS config types
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsOverHttpsServerConfigDataView, net::DnsOverHttpsServerConfig>::server_template	dns_over_https_server_config_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsOverHttpsServerConfigDataView, net::DnsOverHttpsServerConfig>::endpoints	dns_over_https_server_config_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsOverHttpsConfigDataView, net::DnsOverHttpsConfig>::servers	dns_over_https_config_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::nameservers	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::search	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::ndots	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::fallback_period	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::attempts	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::dns_over_https_config	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::fallback_doh_nameservers	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.h	148	StructTraits<network::mojom::DnsConfigOverridesDataView, net::DnsConfigOverrides>::clear_hosts	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	(file)	module host_resolver_mojom_traits: the conversions of the DNS config types and enums
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	ToTristate	to_tristate
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	FromTristate	from_tristate
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	ToOptionalSecureDnsMode	to_optional_secure_dns_mode
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	FromOptionalSecureDnsMode	from_optional_secure_dns_mode
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: Read	dns_over_https_server_config_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: Read	dns_over_https_config_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: append_to_multi_label_name	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits::rotate	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: use_local_ipv6	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: secure_dns_mode	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits:: allow_dns_over_https_upgrade	dns_config_overrides_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	StructTraits::Read	dns_config_overrides_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	dns_query_type_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	dns_query_type_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	host_resolver_source_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	host_resolver_source_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	mdns_listener_update_type_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	mdns_listener_update_type_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	secure_dns_mode_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	secure_dns_mode_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	insecure_dns_mode_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	insecure_dns_mode_from_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::ToMojom	secure_dns_policy_to_mojom
+services/network/public/cpp/host_resolver_mojom_traits.cc	337	EnumTraits::FromMojom	secure_dns_policy_from_mojom
+services/network/public/cpp/mole/mole_configuration.h	124	(file)	module mole_configuration: moderator configuration types and parsers
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::credential_type	MoleCredentialKey::credential_type
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::ciphersuite	MoleCredentialKey::ciphersuite
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::public_key	MoleCredentialKey::public_key
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::credential_context	MoleCredentialKey::credential_context
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::balance_width	MoleCredentialKey::balance_width
+services/network/public/cpp/mole/mole_configuration.h	124	MoleCredentialKey::issuance	MoleCredentialKey::issuance
+services/network/public/cpp/mole/mole_configuration.h	124	MoleModeratorConfiguration::moderator_origin	MoleModeratorConfiguration::moderator_origin
+services/network/public/cpp/mole/mole_configuration.h	124	MoleModeratorConfiguration::issue_url	MoleModeratorConfiguration::issue_url
+services/network/public/cpp/mole/mole_configuration.h	124	MoleModeratorConfiguration::present_url	MoleModeratorConfiguration::present_url
+services/network/public/cpp/mole/mole_configuration.h	124	MoleModeratorConfiguration::finalize_url	MoleModeratorConfiguration::finalize_url
+services/network/public/cpp/mole/mole_configuration.h	124	MoleModeratorConfiguration::credential_keys	MoleModeratorConfiguration::credential_keys
+services/network/public/cpp/mole/mole_configuration.h	124	MoleConfigurationBundle::moderators	MoleConfigurationBundle::moderators
+services/network/public/cpp/mole/mole_configuration.cc	281	(file)	module mole_configuration: moderator configuration types and parsers
+services/network/public/cpp/mole/mole_configuration.cc	281	IsValidCiphersuite	is_valid_ciphersuite
+services/network/public/cpp/mole/mole_configuration.cc	281	HasControlOrWhitespace	has_control_or_whitespace
+services/network/public/cpp/mole/mole_configuration.cc	281	IsValidCredentialKeyFields	is_valid_credential_key_fields
+services/network/public/cpp/mole/mole_configuration.cc	281	IsValidModeratorFields	is_valid_moderator_fields
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleCredentialKey::Create	MoleCredentialKey::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleCredentialKey::MoleCredentialKey	MoleCredentialKey::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleModeratorConfiguration::Create	MoleModeratorConfiguration::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleModeratorConfiguration::MoleModeratorConfiguration	MoleModeratorConfiguration::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleModeratorConfiguration::FindIssuanceKey	MoleModeratorConfiguration::find_issuance_key
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleConfigurationBundle::Create	MoleConfigurationBundle::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleConfigurationBundle::MoleConfigurationBundle	MoleConfigurationBundle::create
+services/network/public/cpp/mole/mole_configuration.cc	281	MoleConfigurationBundle::FindModerator	MoleConfigurationBundle::find_moderator
+services/network/public/cpp/mole/mole_configuration.cc	281	IsAllowedMoleOrigin	is_allowed_mole_origin
+services/network/public/cpp/mole/mole_configuration.cc	281	ParseAllowedMoleOrigin	parse_allowed_mole_origin
+services/network/public/cpp/mole/mole_configuration.cc	281	IsAllowedMoleUrl	is_allowed_mole_url
+services/network/public/cpp/mole/mole_configuration.cc	281	ParseAllowedMoleUrl	parse_allowed_mole_url
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	(file)	module reporting_api_report_mojom_traits: status and report conversions
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::id	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::url	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::group	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::type	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::timestamp	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::depth	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::attempts	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::body	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiReportDataView, net::ReportingReport>::status	report_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.cc	61	(file)	module reporting_api_report_mojom_traits: status and report conversions
+services/network/public/cpp/reporting_api_report_mojom_traits.cc	61	EnumTraits::ToMojom	status_to_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.cc	61	EnumTraits:: FromMojom	status_from_mojom
+services/network/public/cpp/reporting_api_report_mojom_traits.cc	61	StructTraits::Read	report_from_mojom
+services/network/public/cpp/url_request_param_mojom_traits.h	25	(file)	module url_request_param_mojom_traits: RequestPriorityTraits and URLRequestReferrerPolicyTraits
+services/network/public/cpp/url_request_param_mojom_traits.cc	105	(file)	module url_request_param_mojom_traits: RequestPriorityTraits and URLRequestReferrerPolicyTraits
+services/network/public/cpp/url_request_param_mojom_traits.cc	105	EnumTraits::ToMojom	RequestPriorityTraits::to_mojom
+services/network/public/cpp/url_request_param_mojom_traits.cc	105	EnumTraits::FromMojom	RequestPriorityTraits::from_mojom
+services/network/public/cpp/url_request_param_mojom_traits.cc	105	EnumTraits::ToMojom	URLRequestReferrerPolicyTraits::to_mojom
+services/network/public/cpp/url_request_param_mojom_traits.cc	105	EnumTraits:: FromMojom	URLRequestReferrerPolicyTraits::from_mojom

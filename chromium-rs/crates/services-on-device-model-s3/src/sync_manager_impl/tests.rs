@@ -189,8 +189,8 @@ impl CycleContextPort for FakeContext {
     fn birthday(&self) -> String {
         String::new()
     }
-    fn bag_of_chips(&self) -> String {
-        String::new()
+    fn bag_of_chips(&self) -> Vec<u8> {
+        Vec::new()
     }
     fn set_cookie_jar_mismatch(&mut self, _cookie_jar_mismatch: bool) {}
     fn set_active_devices_invalidation_info(
@@ -227,7 +227,7 @@ impl EngineComponentsPort for FakeComponents {
         _listeners: Vec<Rc<RefCell<dyn SyncEngineEventListener<SyncCycleEvent = SyncCycleEvent>>>>,
         cache_guid: &str,
         _birthday: &str,
-        _bag_of_chips: &str,
+        _bag_of_chips: &[u8],
         _poll_interval: TimeDelta,
         _account_email: &str,
     ) -> Box<dyn CycleContextPort> {
@@ -350,7 +350,7 @@ fn set_up() -> Fixture {
         poll_interval: TimeDelta::from_minutes(60),
         cache_guid: "fake_cache_guid".to_string(),
         birthday: String::new(),
-        bag_of_chips: String::new(),
+        bag_of_chips: Vec::new(),
         account_email: String::new(),
     };
     manager.borrow_mut().init(args);

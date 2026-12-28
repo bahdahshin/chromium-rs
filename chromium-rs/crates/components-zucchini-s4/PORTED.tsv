@@ -1,0 +1,95 @@
+# C++ file	lines	function	in Rust
+components/zucchini/reloc_elf.h	74	(file)	SectionDimensionsElf, RelocReaderElf and RelocWriterElf (types)
+components/zucchini/reloc_elf.h	74	SectionDimensionsElf::SectionDimensionsElf	SectionDimensionsElf::new
+components/zucchini/reloc_elf.h	74	SectionDimensionsElf::SectionDimensionsElf	SectionDimensionsElf::from_elf32_shdr
+components/zucchini/reloc_elf.cc	159	(file)	SectionDimensionsElf, RelocReaderElf and RelocWriterElf (types, anonymous namespace)
+components/zucchini/reloc_elf.cc	159	SectionStart	section_start
+components/zucchini/reloc_elf.cc	159	SectionDimensionsElf::SortsBefore	SectionDimensionsElf::sorts_before
+components/zucchini/reloc_elf.cc	159	SectionDimensionsElf::ResolveOverlaps	SectionDimensionsElf::resolve_overlaps
+components/zucchini/reloc_elf.cc	159	RelocReaderElf::RelocReaderElf	RelocReaderElf::new
+components/zucchini/reloc_elf.cc	159	RelocReaderElf::GetRelocationTarget	RelocReaderElf::get_relocation_target_elf32
+components/zucchini/reloc_elf.cc	159	RelocReaderElf::GetRelocationTarget	RelocReaderElf::get_relocation_target_elf64
+components/zucchini/reloc_elf.cc	159	RelocReaderElf::GetNext	RelocReaderElf::get_next
+components/zucchini/reloc_elf.cc	159	RelocWriterElf::RelocWriterElf	RelocWriterElf::new
+components/zucchini/reloc_elf.cc	159	RelocWriterElf::PutNext	RelocWriterElf::put_next
+components/zucchini/disassembler_elf.h	249	(file)	ElfShdr, ElfTraits, ElfIntelTraits, ElfArmTraits, DisassemblerElfIntel, DisassemblerElfArm, ElfCore (types)
+components/zucchini/disassembler_elf.h	249	IsTargetOffsetInElfSectionList	is_target_offset_in_elf_section_list
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::MakeReferenceGroups	missing missing ReferenceGroup factories are static closures that cannot reach the parsed state; see lib.rs
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::translator	ElfCore::translator
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::has_parsed_section_headers_for_testing	DisassemblerElfIntel::has_parsed_section_headers_for_testing
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::has_parsed_abs32_for_testing	DisassemblerElfIntel::has_parsed_abs32_for_testing
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::has_parsed_rel32_for_testing	DisassemblerElfIntel::has_parsed_rel32_for_testing
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::supported_architecture	ElfTraits::supported_architecture
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::supported_relocation_type	ElfTraits::supported_relocation_type
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::ParseExecSection	DisassemblerElfIntel::parse_exec_section
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::PostProcessRel32	DisassemblerElfIntel::post_process_rel32
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::has_parsed_section_headers	ElfCore
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::exec_headers	ElfCore
+components/zucchini/disassembler_elf.h	249	DisassemblerElf::abs32_locations	ElfCore
+components/zucchini/disassembler_elf.h	249	DisassemblerElfArm::MakeRel32Finder	ElfArmTraits::make_rel32_finder
+components/zucchini/disassembler_elf.cc	616	(file)	ElfCore, DisassemblerElfIntel, DisassemblerElfArm and the ELF traits (types)
+components/zucchini/disassembler_elf.cc	616	JudgeSection	judge_section
+components/zucchini/disassembler_elf.cc	616	IsRelocSection	is_reloc_section
+components/zucchini/disassembler_elf.cc	616	IsExecSection	is_exec_section
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::QuickDetect	quick_detect
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::GetExeType	DisassemblerElfIntel::exe_type
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::GetExeTypeString	DisassemblerElfIntel::exe_type_string
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::DisassemblerElf	ElfCore::new
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::Parse	ElfCore::parse
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::MakeReadRelocs	ElfCore::make_read_relocs
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::MakeWriteRelocs	ElfCore::make_write_relocs
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::ParseHeader	ElfCore::parse_header
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::ParseAndStoreInterestingSectionHeaders	ElfCore::parse_and_store_interesting_section_headers
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::ParseAndStoreAbs32	ElfCore::parse_and_store_abs32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElf::ParseAndStoreRel32	DisassemblerElfIntel::parse_and_store_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::MakeReferenceGroups	missing missing ReferenceGroup factories are static closures that cannot reach the parsed state; see lib.rs
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::ParseExecSection	DisassemblerElfIntel::parse_exec_section
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::PostProcessRel32	DisassemblerElfIntel::post_process_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::MakeReadAbs32	DisassemblerElfIntel::make_read_abs32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::MakeWriteAbs32	DisassemblerElfIntel::make_write_abs32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::MakeReadRel32	DisassemblerElfIntel::make_read_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfIntel::MakeWriteRel32	DisassemblerElfIntel::make_write_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::IsTargetOffsetInExecSection	DisassemblerElfArm::is_target_offset_in_exec_section
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::ParseExecSection	DisassemblerElfArm::parse_exec_section
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::PostProcessRel32	DisassemblerElfArm::post_process_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::MakeReadAbs32	DisassemblerElfArm::make_read_abs32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::MakeWriteAbs32	DisassemblerElfArm::make_write_abs32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::MakeReadRel32	DisassemblerElfArm::make_read_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::MakeWriteRel32	DisassemblerElfArm::make_write_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfArm::MakeMixRel32	DisassemblerElfArm::make_mix_rel32
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfAArch32::MakeReferenceGroups	missing missing ReferenceGroup factories are static closures that cannot reach the parsed state; see lib.rs
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfAArch32::MakeRel32Finder	ElfArmTraits::make_rel32_finder
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfAArch32::IsExecSectionThumb2	is_exec_section_thumb2
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfAArch64::MakeReferenceGroups	missing missing ReferenceGroup factories are static closures that cannot reach the parsed state; see lib.rs
+components/zucchini/disassembler_elf.cc	616	DisassemblerElfAArch64::MakeRel32Finder	ElfArmTraits::make_rel32_finder
+components/zucchini/reloc_win32.h	79	(file)	RelocUnitWin32, RelocRvaReaderWin32, RelocReaderWin32 and RelocWriterWin32 (types)
+components/zucchini/reloc_win32.cc	172	(file)	RelocUnitWin32, RelocRvaReaderWin32, RelocReaderWin32 and RelocWriterWin32 (types)
+components/zucchini/reloc_win32.cc	172	RelocUnitWin32::RelocUnitWin32	RelocUnitWin32::new
+components/zucchini/reloc_win32.cc	172	RelocRvaReaderWin32::FindRelocBlocks	RelocRvaReaderWin32::find_reloc_blocks
+components/zucchini/reloc_win32.cc	172	RelocRvaReaderWin32::RelocRvaReaderWin32	RelocRvaReaderWin32::new
+components/zucchini/reloc_win32.cc	172	RelocRvaReaderWin32::GetNext	RelocRvaReaderWin32::get_next
+components/zucchini/reloc_win32.cc	172	RelocRvaReaderWin32::LoadRelocBlock	RelocRvaReaderWin32::load_reloc_block
+components/zucchini/reloc_win32.cc	172	RelocReaderWin32::RelocReaderWin32	RelocReaderWin32::new
+components/zucchini/reloc_win32.cc	172	RelocReaderWin32::GetNext	RelocReaderWin32::get_next
+components/zucchini/reloc_win32.cc	172	RelocWriterWin32::RelocWriterWin32	RelocWriterWin32::new
+components/zucchini/reloc_win32.cc	172	RelocWriterWin32::PutNext	RelocWriterWin32::put_next
+components/zucchini/disassembler_win32.h	86	(file)	Win32Traits, Win32X86Traits, Win32X64Traits, ReferenceType and DisassemblerWin32 (types)
+components/zucchini/disassembler_win32.cc	306	(file)	Win32Traits, Win32X86Traits, Win32X64Traits and DisassemblerWin32 (types)
+components/zucchini/disassembler_win32.cc	306	ReadWin32Header	read_win32_header
+components/zucchini/disassembler_win32.cc	306	IsWin32CodeSection	is_win32_code_section
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::QuickDetect	DisassemblerWin32::quick_detect
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::DisassemblerWin32	DisassemblerWin32::new
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::GetExeType	DisassemblerWin32::exe_type
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::GetExeTypeString	DisassemblerWin32::exe_type_string
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeReferenceGroups	missing ReferenceGroup factories are static closures that cannot reach the parsed state; see lib.rs
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeReadRelocs	DisassemblerWin32::make_read_relocs
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeReadAbs32	DisassemblerWin32::make_read_abs32
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeReadRel32	DisassemblerWin32::make_read_rel32
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeWriteRelocs	DisassemblerWin32::make_write_relocs
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeWriteAbs32	DisassemblerWin32::make_write_abs32
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::MakeWriteRel32	DisassemblerWin32::make_write_rel32
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::Parse	DisassemblerWin32::parse
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::ParseHeader	DisassemblerWin32::parse_header
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::ParseAndStoreRelocBlocks	DisassemblerWin32::parse_and_store_reloc_blocks
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::ParseAndStoreAbs32	DisassemblerWin32::parse_and_store_abs32
+components/zucchini/disassembler_win32.cc	306	DisassemblerWin32::ParseAndStoreRel32	DisassemblerWin32::parse_and_store_rel32

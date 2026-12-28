@@ -1,0 +1,84 @@
+# C++ file	lines	function	in Rust
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	(file)	PdfRenderSettingsModeTraits, PdfRenderSettingsTraits
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	EnumTraits<printing::mojom::PdfRenderSettings_Mode, printing::PdfRenderSettings::Mode>::ToMojom	PdfRenderSettingsModeTraits::to_mojom
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	EnumTraits<printing::mojom::PdfRenderSettings_Mode, printing::PdfRenderSettings::Mode>::FromMojom	PdfRenderSettingsModeTraits::from_mojom
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::area	PdfRenderSettingsTraits::area
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::offsets	PdfRenderSettingsTraits::offsets
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::dpi	PdfRenderSettingsTraits::dpi
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::autorotate	PdfRenderSettingsTraits::autorotate
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::use_color	PdfRenderSettingsTraits::use_color
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.h	83	StructTraits<printing::mojom::PdfRenderSettingsDataView, printing::PdfRenderSettings>::mode	PdfRenderSettingsTraits::mode
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.cc	13	(file)	rect_from_mojom, point_from_mojom, size_from_mojom
+chrome/services/printing/public/mojom/pdf_render_settings_mojom_traits.cc	13	StructTraits:: Read	PdfRenderSettingsTraits::read
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	(file)	PwgRasterTransformTypeTraits, PwgRasterDuplexModeTraits, PwgRasterSettingsTraits
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	EnumTraits<printing::mojom::PwgRasterSettings_TransformType, printing::PwgRasterTransformType>::ToMojom	PwgRasterTransformTypeTraits::to_mojom
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	EnumTraits<printing::mojom::PwgRasterSettings_TransformType, printing::PwgRasterTransformType>::FromMojom	PwgRasterTransformTypeTraits::from_mojom
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	EnumTraits<printing::mojom::PwgRasterSettings_DuplexMode, printing::mojom::DuplexMode>::ToMojom	PwgRasterDuplexModeTraits::to_mojom
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	EnumTraits<printing::mojom::PwgRasterSettings_DuplexMode, printing::mojom::DuplexMode>::FromMojom	PwgRasterDuplexModeTraits::from_mojom
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	StructTraits<printing::mojom::PwgRasterSettingsDataView, printing::PwgRasterSettings>::rotate_all_pages	PwgRasterSettingsTraits::rotate_all_pages
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	StructTraits<printing::mojom::PwgRasterSettingsDataView, printing::PwgRasterSettings>::reverse_page_order	PwgRasterSettingsTraits::reverse_page_order
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	StructTraits<printing::mojom::PwgRasterSettingsDataView, printing::PwgRasterSettings>::use_color	PwgRasterSettingsTraits::use_color
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	StructTraits<printing::mojom::PwgRasterSettingsDataView, printing::PwgRasterSettings>::odd_page_transform	PwgRasterSettingsTraits::odd_page_transform
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.h	104	StructTraits<printing::mojom::PwgRasterSettingsDataView, printing::PwgRasterSettings>::duplex_mode	PwgRasterSettingsTraits::duplex_mode
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.cc	13	(file)	none
+chrome/services/printing/public/mojom/pdf_to_pwg_raster_converter_mojom_traits.cc	13	StructTraits:: Read	PwgRasterSettingsTraits::read
+chrome/services/sharing/public/cpp/advertisement.h	53	(file)	Advertisement, SALT_SIZE, METADATA_ENCRYPTION_KEY_HASH_BYTE_SIZE
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::version	Advertisement::version
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::salt	Advertisement::salt
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::encrypted_metadata_key	Advertisement::encrypted_metadata_key
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::device_type	Advertisement::device_type
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::device_name	Advertisement::device_name
+chrome/services/sharing/public/cpp/advertisement.h	53	Advertisement::HasDeviceName	Advertisement::has_device_name
+chrome/services/sharing/public/cpp/advertisement.cc	74	(file)	MINIMUM_SIZE, VERSION_BITMASK, DEVICE_TYPE_BITMASK
+chrome/services/sharing/public/cpp/advertisement.cc	74	ConvertVersion	convert_version
+chrome/services/sharing/public/cpp/advertisement.cc	74	ConvertDeviceType	convert_device_type
+chrome/services/sharing/public/cpp/advertisement.cc	74	ConvertHasDeviceName	convert_has_device_name
+chrome/services/sharing/public/cpp/advertisement.cc	74	Advertisement::NewInstance	Advertisement::new_instance
+chrome/services/sharing/public/cpp/advertisement.cc	74	Advertisement::ToEndpointInfo	Advertisement::to_endpoint_info
+chrome/services/sharing/public/cpp/advertisement.cc	74	Advertisement::Advertisement	Advertisement::new
+chrome/services/sharing/webrtc/p2p_async_address_resolver.h	39	(file)	DoneCallback, P2PAsyncAddressResolver, State (enum)
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	(file)	to_address_family_or_panic, address_family_to_mojom, is_valid_address_length, ip_address_from_mojom
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	P2PAsyncAddressResolver::P2PAsyncAddressResolver	P2PAsyncAddressResolver::new
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	P2PAsyncAddressResolver::~P2PAsyncAddressResolver	builtin Drop (checks the state)
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	P2PAsyncAddressResolver::Start	P2PAsyncAddressResolver::start
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	P2PAsyncAddressResolver::Cancel	P2PAsyncAddressResolver::cancel
+chrome/services/sharing/webrtc/p2p_async_address_resolver.cc	47	P2PAsyncAddressResolver::OnResponse	P2PAsyncAddressResolver::on_response_inner
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.h	42	(file)	WebrtcSocketTypes, AsyncPacketSocket, AsyncPacketSocketListener, PacketSocketFactory, AsyncDnsResolverInterface, IpcPacketSocketFactory
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	(file)	SocketOption, PacketSocketState, PacketSocketTcpOptions, Shared, Inner, DelegateAdapter, DnsState, P2P_SOCKET_OPT_MAX, MAXIMUM_IN_FLIGHT_BYTES
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IsTcpClientSocket	is_tcp_client_socket
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	JingleSocketOptionToP2PSocketOption	jingle_socket_option_to_p2p_socket_option
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::InFlightPacketRecord::InFlightPacketRecord	builtin struct literal (InFlightPacketRecord)
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::result	AsyncDnsAddressResolverImpl::result
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::IpcPacketSocket	IpcPacketSocket::new
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::~IpcPacketSocket	IpcPacketSocket::drop
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::IncrementDiscardCounters	IpcPacketSocket::increment_discard_counters
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::Init	IpcPacketSocket::init
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::InitAcceptedTcp	IpcPacketSocket::init_accepted_tcp
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::GetLocalAddress	IpcPacketSocket::get_local_address
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::GetRemoteAddress	IpcPacketSocket::get_remote_address
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::Send	IpcPacketSocket::send
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::SendTo	IpcPacketSocket::send_to
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::Close	IpcPacketSocket::close
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::GetState	IpcPacketSocket::get_state
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::GetOption	IpcPacketSocket::get_option
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::SetOption	IpcPacketSocket::set_option
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::DoSetOption	IpcPacketSocket::do_set_option
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::GetError	IpcPacketSocket::get_error
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::SetError	IpcPacketSocket::set_error
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::OnOpen	IpcPacketSocket::on_open
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::OnSendComplete	IpcPacketSocket::on_send_complete
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::OnError	IpcPacketSocket::on_error
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocket::OnDataReceived	IpcPacketSocket::on_data_received
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::AsyncDnsAddressResolverImpl	AsyncDnsAddressResolverImpl::new
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::~AsyncDnsAddressResolverImpl	AsyncDnsAddressResolverImpl::drop
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::Start	AsyncDnsAddressResolverImpl::start
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::Start	AsyncDnsAddressResolverImpl::start_with_family
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::GetResolvedAddress	AsyncDnsAddressResolverImpl::get_resolved_address
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::GetError	AsyncDnsAddressResolverImpl::get_error
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	AsyncDnsAddressResolverImpl::OnAddressResolved	AsyncDnsAddressResolverImpl::on_address_resolved
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocketFactory::IpcPacketSocketFactory	IpcPacketSocketFactory::new
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocketFactory::CreateUdpSocket	IpcPacketSocketFactory::create_udp_socket
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocketFactory::CreateServerTcpSocket	IpcPacketSocketFactory::create_server_tcp_socket
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocketFactory::CreateClientTcpSocket	IpcPacketSocketFactory::create_client_tcp_socket
+chrome/services/sharing/webrtc/ipc_packet_socket_factory.cc	548	IpcPacketSocketFactory::CreateAsyncDnsResolver	IpcPacketSocketFactory::create_async_dns_resolver
+chrome/services/speech/soda/soda_async_impl.h	32	(file)	RecognitionResultHandler, SerializedSodaEventHandler, SodaConfig, SerializedSodaConfig, RecognitionContext, SodaAsyncLibrary

@@ -69,7 +69,7 @@ pub trait EngineComponentsFactory {
         data_type_registry: &mut Self::DataTypeRegistry,
         cache_guid: &str,
         store_birthday: &str,
-        bag_of_chips: &str,
+        bag_of_chips: &[u8],
         poll_interval: TimeDelta,
         account_email: &str,
         sync_access_token_fetcher: &mut Self::AccessTokenFetcher,

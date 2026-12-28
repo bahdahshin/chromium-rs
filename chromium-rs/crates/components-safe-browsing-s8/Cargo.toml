@@ -1,0 +1,45 @@
+[package]
+name = "components-safe-browsing-s8"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser/db"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-bookmarks-s2 = { path = "../components-bookmarks-s2" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-policy-s1 = { path = "../components-policy-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-policy-s4 = { path = "../components-policy-s4" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-safe-browsing-s6 = { path = "../components-safe-browsing-s6" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

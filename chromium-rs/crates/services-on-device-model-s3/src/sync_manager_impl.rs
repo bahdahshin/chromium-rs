@@ -76,7 +76,7 @@ pub trait CycleContextPort {
     /// `birthday()`.
     fn birthday(&self) -> String;
     /// `bag_of_chips()`.
-    fn bag_of_chips(&self) -> String;
+    fn bag_of_chips(&self) -> Vec<u8>;
     /// `set_cookie_jar_mismatch`.
     fn set_cookie_jar_mismatch(&mut self, cookie_jar_mismatch: bool);
     /// `set_active_devices_invalidation_info`.
@@ -190,7 +190,7 @@ pub trait EngineComponentsPort {
         listeners: Vec<Rc<RefCell<dyn SyncEngineEventListener<SyncCycleEvent = SyncCycleEvent>>>>,
         cache_guid: &str,
         birthday: &str,
-        bag_of_chips: &str,
+        bag_of_chips: &[u8],
         poll_interval: TimeDelta,
         account_email: &str,
     ) -> Box<dyn CycleContextPort>;
@@ -219,7 +219,7 @@ pub struct InitArgs<'a> {
     /// Must not be empty.
     pub cache_guid: String,
     pub birthday: String,
-    pub bag_of_chips: String,
+    pub bag_of_chips: Vec<u8>,
     pub account_email: String,
 }
 
@@ -822,7 +822,7 @@ impl SyncManagerImpl {
     }
 
     /// `bag_of_chips`. Empty before `init`.
-    pub fn bag_of_chips(&self) -> String {
+    pub fn bag_of_chips(&self) -> Vec<u8> {
         debug_assert!(self.initialized);
         self.cycle_context
             .as_ref()

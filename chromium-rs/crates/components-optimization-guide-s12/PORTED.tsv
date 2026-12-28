@@ -1,0 +1,115 @@
+# C++ file	lines	function	in Rust
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	(file)	constants PREDICTION_MODEL_COMPONENT_DELIVERY, PREDICTION_MODEL_TARGETS; PredictionModelComponentConfig
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::component_name	PredictionModelComponentConfig::component_name
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::public_key_sha256	PredictionModelComponentConfig::public_key_sha256
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::component_id	PredictionModelComponentConfig::component_id
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	(file)	constants and the table CONFIGS with its public key hashes; GEOLOCATION_/NOTIFICATION_/CLIENT_SIDE_PHISHING_ key arrays
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	PredictionModelComponentConfig::PredictionModelComponentConfig	PredictionModelComponentConfig::new
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	FindConfigEntry	find_config_entry
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	ParseOptimizationTarget	parse_optimization_target
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	IsTargetEnabledForComponentDelivery	is_target_enabled_for_component_delivery
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	GetPredictionModelComponentConfig	get_prediction_model_component_config
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	GetPredictionModelTargets	get_prediction_model_targets
+components/optimization_guide/core/model_execution/substitution.h	25	(file)	types SubstitutionResult, functions on_device_input_to_string and create_substitutions
+components/optimization_guide/core/model_execution/substitution.cc	411	(file)	enums ConditionResult, Error; struct ResolutionContext; InputBuilder, as in the C++ anonymous namespace
+components/optimization_guide/core/model_execution/substitution.cc	411	AsResult	as_result
+components/optimization_guide/core/model_execution/substitution.cc	411	EvaluateCondition	evaluate_condition
+components/optimization_guide/core/model_execution/substitution.cc	411	AndConditions	and_conditions
+components/optimization_guide/core/model_execution/substitution.cc	411	OrConditions	or_conditions
+components/optimization_guide/core/model_execution/substitution.cc	411	DoConditionsApply	do_conditions_apply
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::InputBuilder	InputBuilder::new
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::result	InputBuilder::result
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::AddToken	InputBuilder::add_token
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::AddString	InputBuilder::add_string
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveProtoField	InputBuilder::resolve_proto_field
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveRangeExpr	InputBuilder::resolve_range_expr
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveIndexExpr	InputBuilder::resolve_index_expr
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveControlToken	InputBuilder::resolve_control_token
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveMediaField	InputBuilder::resolve_media_field
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveStringArg	InputBuilder::resolve_string_arg
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveSubstitution	InputBuilder::resolve_substitution
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveSubstitutedString	InputBuilder::resolve_substituted_string
+components/optimization_guide/core/model_execution/substitution.cc	411	PlaceholderForToken	placeholder_for_token
+components/optimization_guide/core/model_execution/substitution.cc	411	WriteJsonForDisplay	write_json_for_display
+components/optimization_guide/core/model_execution/substitution.cc	411	OnDeviceInputPieceToString	on_device_input_piece_to_string
+components/optimization_guide/core/model_execution/substitution.cc	411	OnDeviceInputToString	on_device_input_to_string
+components/optimization_guide/core/model_execution/substitution.cc	411	SubstitutionResult::ToString	SubstitutionResult::to_string_for_display
+components/optimization_guide/core/model_execution/substitution.cc	411	CreateSubstitutions	create_substitutions
+components/optimization_guide/core/model_execution/on_device_context.h	71	(file)	OnDeviceOptions, OnDeviceOptionsClient, OnDeviceContext, SetInputCallback, BitmapToMojom (types of on_device_context); the UMA name is built in OnDeviceContext::on_complete
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::~Client	builtin Drop of the Box<dyn OnDeviceOptionsClient>
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::Clone	OnDeviceOptionsClient::clone_client
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::ShouldUse	OnDeviceOptionsClient::should_use
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::StartSession	OnDeviceOptionsClient::start_session
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::OnResponseCompleted	OnDeviceOptionsClient::on_response_completed
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceContext::opts	OnDeviceContext::opts
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceContext::CanUse	OnDeviceContext::can_use
+components/optimization_guide/core/model_execution/on_device_context.cc	225	(file)	(file) constants and helpers: match_bitmap, match_audio, match_piece, is_prefix, get_suffix (in on_device_context); to_mojom_capabilities
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_bitmap
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_audio
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_piece
+components/optimization_guide/core/model_execution/on_device_context.cc	225	IsPrefix	is_prefix
+components/optimization_guide/core/model_execution/on_device_context.cc	225	GetSuffix	get_suffix
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceOptions::OnDeviceOptions	OnDeviceOptions::new
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceOptions::ShouldUse	OnDeviceOptions::should_use
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnDeviceContext	OnDeviceContext::new
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::SetInput	OnDeviceContext::set_input
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::GetOrCreateSession	OnDeviceContext::get_or_create_session
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::CloneSession	OnDeviceContext::clone_session
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::Clone	OnDeviceContext::clone_context
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::SetPriority	OnDeviceContext::set_priority
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::Append	OnDeviceContext::append
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnDisconnect	OnDeviceContext::on_disconnect
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnComplete	OnDeviceContext::on_complete
+components/optimization_guide/core/model_execution/on_device_execution.h	83	(file)	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	(file)	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRequest	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRawResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRepeatedResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogResponseHasRepeats	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	GenerateExecutionId	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	IsRepetitionTrackedFeature	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnDeviceExecution	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::~OnDeviceExecution	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedRequest	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cancel	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::BeginExecution	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnToolCalls	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponderDisconnect	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MaybeParseResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnParsedResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::CancelPendingResponse	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendPartialResponseCallback	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendSuccessCompletionCallback	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cleanup	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::AddExecutionDuration	missing not ported yet: needs OnDeviceContext, the telemetry logger, the repetition checker, the response parser and the StreamingResponder and ContextClient mojo callbacks
+components/optimization_guide/core/model_execution/session_impl.h	84	(file)	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	(file)	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionCreation	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionTermination	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::~SessionImpl	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetTokenLimits	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetInput	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContext	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContextImpl	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Score	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModel	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModelWithResponseConstraint	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::OnDeviceExecutionTerminated	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ShouldUseOnDeviceModel	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::DestroyOnDeviceState	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokens	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetExecutionInputSizeInTokens	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetInputSizeInTokens	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetOnDeviceFeatureMetadata	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSamplingParams	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetCapabilities	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetBaseModel	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Clone	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetPriority	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokensForInput	missing not ported yet: needs OnDeviceContext, OnDeviceExecution and the OnDeviceSession trait

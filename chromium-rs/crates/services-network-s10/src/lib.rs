@@ -22,9 +22,6 @@
 //!
 //! ## Not ported
 //!
-//! - `services/network/public/cpp/connection_allowlist_parser.{h,cc}` is in no
-//!   slice. The tests of `connection_allowlist_unittest.cc` that parse a
-//!   header are not ported for that reason.
 //! - `services/network/public/cpp/cookie_manager_shared_mojom_traits.{h,cc}`
 //!   is in no crate. Only its `CookieInclusionStatus` part is ported, in
 //!   [`cookie_manager_shared_mojom_traits`], because the cookie traits call it.
@@ -37,23 +34,8 @@
 //!
 //! ## Tests not ported
 //!
-//! - `connection_allowlist_unittest.cc`: `ConnectionAllowlistParserTest.NoHeaders`,
-//!   `EmptyHeaders`, `MalformedHeader`, `ValidAllowlists`,
-//!   `ValidReportToEndpoint`, `RedirectsParam`, `WebRtcParam`, `MultipleLists`,
-//!   `ParseConnectionAllowlistSingleValue`,
-//!   `ParseConnectionAllowlistDeferResponseOrigin`,
-//!   `ParseAllowConnectionAllowlistFrom` and `AllowsBlanketEnforcement` call
-//!   the header parser, `ConnectionAllowlistParser`. Its implementation,
-//!   `connection_allowlist_parser.cc`, is in no slice.
-//! - `connection_allowlist_unittest.cc`: `ConnectionAllowlistParserTest.IsAllowlisted`
-//!   checks URL patterns such as `https://*.b.example/*`. The pattern parser
-//!   is `liburlpattern`, which is not ported. The engine is a parameter of
-//!   [`connection_allowlist_matches_url`], and the only engine in the tree is
-//!   test helpers of `components-sync-device-info-s1` and `services-network-s11`,
-//!   which are not public.
-//!   The test is not ported for that reason. The fuzz test
-//!   `ConnectionAllowlistFuzz.FuzzConnectionAllowlistParser` is a fuzz test of
-//!   the parser, not a unit test.
+//! - `connection_allowlist_unittest.cc`: the tests that parse a header or
+//!   match a URL are in `services-network-s12`, with the header parser.
 //! - `cookie_manager_mojom_traits_unittest.cc`: all 20 tests are ported in
 //!   `cookie_manager_mojom_traits_tests`. A round trip is `to_mojom` and then
 //!   `from_mojom`, with no Mojo message bytes.

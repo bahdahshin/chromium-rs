@@ -1,0 +1,24 @@
+[package]
+name = "services-network-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-on-device-model-s5 = { path = "../services-on-device-model-s5" }
+services-tracing-s1 = { path = "../services-tracing-s1" }
+services-tracing-s2 = { path = "../services-tracing-s2" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+components-crash-s1 = { path = "../components-crash-s1" }
+http-util = { path = "../http-util" }

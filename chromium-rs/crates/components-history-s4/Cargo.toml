@@ -1,0 +1,37 @@
+[package]
+name = "components-history-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/history/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-leveldb-proto-s3 = { path = "../components-leveldb-proto-s3" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+http-util = { path = "../http-util" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-variations-s2 = { path = "../components-variations-s2" }
+url-s1 = { path = "../url-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }

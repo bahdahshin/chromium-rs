@@ -123,7 +123,7 @@ impl<'c, 'a, 'd, T: PostBufferTransport> SyncCycle<'c, 'a, 'd, T> {
         let has_unsynced_items = registry.borrow().has_unsynced_items();
         SyncCycleSnapshot::with_values(
             self.context.birthday().to_owned(),
-            self.context.bag_of_chips().as_bytes().to_vec(),
+            self.context.bag_of_chips().to_vec(),
             self.status_controller.model_neutral_state().clone(),
             download_progress_markers,
             self.delegate.is_any_throttle_or_backoff(),

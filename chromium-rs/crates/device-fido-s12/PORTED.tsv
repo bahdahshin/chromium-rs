@@ -1,0 +1,66 @@
+# C++ file	lines	function	in Rust
+device/fido/enclave/enclave_protocol_utils.h	80	(file)	ErrorResponse
+device/fido/enclave/enclave_protocol_utils.cc	675	(file)	module constants (kAaguid, key names, command names)
+device/fido/enclave/enclave_protocol_utils.cc	675	cborFindMap	cbor_find_map
+device/fido/enclave/enclave_protocol_utils.cc	675	cborFindBytestring	cbor_find_bytestring
+device/fido/enclave/enclave_protocol_utils.cc	675	toCbor	to_cbor
+device/fido/enclave/enclave_protocol_utils.cc	675	ToString	client_key_type_str
+device/fido/enclave/enclave_protocol_utils.cc	675	ReadAuthenticatorData	read_authenticator_data
+device/fido/enclave/enclave_protocol_utils.cc	675	AuthenticatorGetAssertionResponseFromValue	authenticator_get_assertion_response_from_value
+device/fido/enclave/enclave_protocol_utils.cc	675	ParsePrfResponse	parse_prf_response
+device/fido/enclave/enclave_protocol_utils.cc	675	ErrorResponse::ErrorResponse	ErrorResponse::from_error
+device/fido/enclave/enclave_protocol_utils.cc	675	ErrorResponse::ErrorResponse	ErrorResponse::from_code
+device/fido/enclave/enclave_protocol_utils.cc	675	ErrorResponse::ErrorResponse	ErrorResponse::from_indexed_error
+device/fido/enclave/enclave_protocol_utils.cc	675	ParseGetAssertionResponse	parse_get_assertion_response
+device/fido/enclave/enclave_protocol_utils.cc	675	ParseMakeCredentialResponse	parse_make_credential_response
+device/fido/enclave/enclave_protocol_utils.cc	675	BuildGetAssertionCommand	build_get_assertion_command
+device/fido/enclave/enclave_protocol_utils.cc	675	BuildMakeCredentialCommand	build_make_credential_command
+device/fido/enclave/enclave_protocol_utils.cc	675	BuildAddUVKeyCommand	build_add_uv_key_command
+device/fido/enclave/enclave_protocol_utils.cc	675	BuildCommandRequestBody	build_command_request_body
+device/fido/enclave/enclave_protocol_utils.cc	675	RedactEnclaveRequest	redact_enclave_request
+device/fido/enclave/enclave_protocol_utils.cc	675	RedactEnclaveResponse	redact_enclave_response
+device/fido/enclave/transact.h	64	(file)	EnclaveTransactionResult, TransactError, EnclaveTransactionTypeForUMA, EnclaveTransaction
+device/fido/enclave/transact.cc	290	(file)	transaction_type_to_suffix and the Transaction state
+device/fido/enclave/transact.cc	290	TransactionTypeToSuffix	transaction_type_to_suffix
+device/fido/enclave/transact.cc	290	Transaction::Transaction	builtin struct literal in transact
+device/fido/enclave/transact.cc	290	Transaction::set_client	field client
+device/fido/enclave/transact.cc	290	Transaction::RecordTransactionResult	Transaction::record_transaction_result
+device/fido/enclave/transact.cc	290	Transaction::RecordMetrics	Transaction::record_metrics
+device/fido/enclave/transact.cc	290	Transaction::StartInternal	Transaction::start_internal
+device/fido/enclave/transact.cc	290	Transaction::Start	Transaction::start
+device/fido/enclave/transact.cc	290	Transaction::OnData	Transaction::on_data
+device/fido/enclave/transact.cc	290	Transaction::GetWeakPtr	field weak_self
+device/fido/enclave/transact.cc	290	Transaction::OnTransactionComplete	Transaction::finish
+device/fido/enclave/transact.cc	290	Transaction::RequestReady	Transaction::request_ready
+device/fido/enclave/transact.cc	290	Transaction::CompleteHandshake	Transaction::complete_handshake
+device/fido/enclave/transact.cc	290	Transact	transact
+device/fido/u2f_register_operation.h	44	(file)	U2fRegisterOperation
+device/fido/u2f_register_operation.cc	161	(file)	(no module-level code)
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::U2fRegisterOperation	U2fRegisterOperation::new
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::Start	U2fRegisterOperation::start
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::Cancel	U2fRegisterOperation::cancel
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::WinkAndTrySign	U2fRegisterOperation::wink_and_try_sign
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::TrySign	U2fRegisterOperation::try_sign
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::OnCheckForExcludedKeyHandle	U2fRegisterOperation::on_check_for_excluded_key_handle
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::WinkAndTryRegistration	U2fRegisterOperation::wink_and_try_registration
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::TryRegistration	U2fRegisterOperation::try_registration
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::OnRegisterResponseReceived	U2fRegisterOperation::on_register_response_received
+device/fido/u2f_register_operation.cc	161	U2fRegisterOperation::excluded_key_handle	U2fRegisterOperation::excluded_key_handle
+device/fido/make_credential_task.h	71	(file)	MakeCredentialTask, MakeCredentialEnv
+device/fido/make_credential_task.cc	350	(file)	MakeCredentialTaskCallback
+device/fido/make_credential_task.cc	350	CtapDeviceShouldUseU2fBecauseClientPinIsSet	ctap_device_should_use_u2f_because_client_pin_is_set
+device/fido/make_credential_task.cc	350	ConvertCTAPResponse	convert_ctap_response
+device/fido/make_credential_task.cc	350	RedactCtapMakeCredentialResponse	redact_ctap_make_credential_response
+device/fido/make_credential_task.cc	350	MakeCredentialTask::MakeCredentialTask	MakeCredentialTask::new
+device/fido/make_credential_task.cc	350	MakeCredentialTask::GetTouchRequest	MakeCredentialTask::get_touch_request
+device/fido/make_credential_task.cc	350	MakeCredentialTask::WillUseCTAP2	MakeCredentialTask::will_use_ctap2
+device/fido/make_credential_task.cc	350	MakeCredentialTask::Cancel	MakeCredentialTask::cancel
+device/fido/make_credential_task.cc	350	MakeCredentialTask::StartTask	MakeCredentialTask::start_task
+device/fido/make_credential_task.cc	350	MakeCredentialTask::NextSilentRequest	MakeCredentialTask::next_silent_request
+device/fido/make_credential_task.cc	350	MakeCredentialTask::MakeCredential	MakeCredentialTask::make_credential
+device/fido/make_credential_task.cc	350	MakeCredentialTask::HandleResponseToSilentSignRequest	MakeCredentialTask::handle_response_to_silent_sign_request
+device/fido/make_credential_task.cc	350	MakeCredentialTask::HandleResponseToDummyTouch	MakeCredentialTask::finish_dummy_touch
+device/fido/make_credential_task.cc	350	MakeCredentialTask::MaybeSetPRFParameters	MakeCredentialTask::maybe_set_prf_parameters
+device/fido/make_credential_task.cc	350	MakeCredentialTask::U2fRegister	MakeCredentialTask::u2f_register
+device/fido/make_credential_task.cc	350	MakeCredentialTask::MaybeRevertU2fFallback	MakeCredentialTask::maybe_revert_u2f_fallback
+device/fido/make_credential_task.cc	350	FilterAndBatchCredentialDescriptors	filter_and_batch_credential_descriptors

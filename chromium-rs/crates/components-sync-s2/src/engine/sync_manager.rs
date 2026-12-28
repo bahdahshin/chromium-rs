@@ -93,7 +93,7 @@ where
     /// The initial authoritative values, usually read from prefs.
     pub cache_guid: String,
     pub birthday: String,
-    pub bag_of_chips: String,
+    pub bag_of_chips: Vec<u8>,
     pub account_email: String,
 }
 
@@ -113,7 +113,7 @@ where
             poll_interval: TimeDelta::from_micros(0),
             cache_guid: String::new(),
             birthday: String::new(),
-            bag_of_chips: String::new(),
+            bag_of_chips: Vec::new(),
             account_email: String::new(),
         }
     }
@@ -211,7 +211,7 @@ pub trait SyncManager {
 
     /// The bag of chips of the database that is open. Requires that the sync
     /// manager is initialized.
-    fn bag_of_chips(&mut self) -> String;
+    fn bag_of_chips(&mut self) -> Vec<u8>;
 
     /// Whether there are remaining unsynced items.
     fn has_unsynced_items_for_test(&mut self) -> bool;

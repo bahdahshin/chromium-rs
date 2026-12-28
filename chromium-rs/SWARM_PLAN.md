@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, and [batch 3](#stage-4-batch-3), with 383.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-2) is in the section on batch 2 of stage 4.
+The [current forecast](#stage-4-batch-3) is in the section on batch 3 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -958,6 +958,71 @@ The first row is unlikely to hold to the end. About 327,000 lines can start now,
 | `services-on-device-model-s6` | 1,228 | 100% | Accepted |
 | `services-tracing-s3` | 1,367 | 100% | Accepted |
 | `services-webnn-s3` | 1,731 | 100% | Accepted |
+
+### Stage 4, batch 3
+
+This batch ported 31 new slices of ordinary code. 28 are accepted. The other three lack larger classes and the C++ tests of those classes, and stay open for a later repair.
+
+| | Lines | Share |
+|---|---:|---:|
+| Handled | 46,979 | 100% |
+| Fully ported | 38,733 | 82.4% |
+| **Fully ported and accepted, so they count** | **36,428** | **77.5%** |
+
+**Cost:** 95 agents and 20.8 million tokens, about 219,000 for each. That is 383 lines that count for each agent. In batch 2 it was 583. More slices needed a repair and a second review this time.
+
+What the check of the results changed:
+
+- **`components-sync-s13`**: the sync client did not save the "bag of chips", a value that the server sends and expects back. Four older crates kept it as text, although it can hold any bytes. It is saved now, and kept as bytes.
+- **`services-network-s13`**: when the start of a synthetic response did not fit into the pipe, part of it was written. It is all or nothing now. Trace samples also lacked the exact value when all values of a bucket are equal.
+- **`services-network-s12`**: 15 C++ tests of the parser for connection allowlists were missing.
+- **`device-fido-s11`**: the check of the certificate from the passkey enclave accepted a signature field with padding bits that are not zero.
+- **`storage-browser-s2`**: the database options stated a value for reusing logs that the C++ leaves to the library.
+
+A comparison by hand also covered the Safe Browsing lookup of full hashes, the messages to and from the passkey enclave, the attestation of that enclave, the commands for older security keys, the gzip header reader, and the directory database of sandboxed files. No other difference was found that is not documented. Not everything that reads network or stored data has been compared by hand.
+
+**Forecast**, with about 512,000 lines (4.4%) that count now and 694 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 380 lines, as in this batch | about 778,000 | 6.6% |
+| about 330 lines, as in stage 4 so far | about 739,000 | 6.3% |
+
+About 280,000 lines can start now. About 150,000 of them are ordinary code that needs nothing else and nothing from other systems.
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chrome-services-s5` | 1,048 | 100% | Accepted |
+| `chrome-updater-s3` | 1,667 | 95% | Accepted |
+| `chromeos-ash-s20` | 1,741 | 100% | Accepted |
+| `chromeos-ash-s21` | 1,735 | 92% | Accepted |
+| `chromeos-ash-s22` | 1,173 | 100% | Accepted |
+| `chromeos-ash-s23` | 1,650 | 100% | Accepted |
+| `components-autofill-s15` | 1,722 | 100% | Accepted |
+| `components-autofill-s16` | 1,745 | 100% | Accepted |
+| `components-feed-s2` | 1,650 | 100% | Accepted |
+| `components-feed-s3` | 1,023 | 100% | Accepted |
+| `components-history-s3` | 1,551 | 10% | Not accepted: the URL database, the mojom traits of the content settings and the external metrics are not ported, with 33 of their C++ tests |
+| `components-history-s4` | 1,264 | 100% | Accepted |
+| `components-optimization-guide-s12` | 1,734 | 52% | Not accepted: the on-device execution and the session class are not ported, with 55 of their C++ tests |
+| `components-optimization-guide-s13` | 1,533 | 81% | Not accepted: the last check of three C++ tests needs the session class of `components-optimization-guide-s12` |
+| `components-safe-browsing-s8` | 1,677 | 100% | Accepted |
+| `components-segmentation-platform-s7` | 1,646 | 100% | Accepted |
+| `components-sync-s13` | 1,691 | 100% | Accepted |
+| `components-zucchini-s3` | 1,718 | 100% | Accepted |
+| `components-zucchini-s4` | 1,741 | 33% | Accepted |
+| `device-bluetooth-s8` | 1,495 | 51% | Accepted |
+| `device-bluetooth-s9` | 1,058 | 100% | Accepted |
+| `device-fido-s11` | 1,740 | 44% | Accepted |
+| `device-fido-s12` | 1,735 | 100% | Accepted |
+| `gpu-command-buffer-s15` | 1,648 | 35% | Accepted |
+| `media-filters-s3` | 1,033 | 86% | Accepted |
+| `printing-backend-s1` | 1,686 | 86% | Accepted |
+| `remoting-base-s6` | 1,360 | 62% | Accepted |
+| `remoting-host-s15` | 1,349 | 74% | Accepted |
+| `services-network-s12` | 1,730 | 100% | Accepted |
+| `services-network-s13` | 1,576 | 80% | Accepted |
+| `storage-browser-s2` | 860 | 100% | Accepted |
 
 ## 5. Rules for each slice
 

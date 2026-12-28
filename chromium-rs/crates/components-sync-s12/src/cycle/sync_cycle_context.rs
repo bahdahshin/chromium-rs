@@ -43,7 +43,7 @@ pub struct SyncCycleContext<'a, T: PostBufferTransport> {
     notifications_enabled: bool,
     cache_guid: String,
     birthday: String,
-    bag_of_chips: String,
+    bag_of_chips: Vec<u8>,
     /// The server limits the number of items per commit.
     max_commit_batch_size: i32,
     /// The server limits the total `EntitySpecifics` bytes per commit.
@@ -76,7 +76,7 @@ impl<'a, T: PostBufferTransport> SyncCycleContext<'a, T> {
         data_type_registry: Rc<RefCell<DataTypeRegistry>>,
         cache_guid: &str,
         birthday: &str,
-        bag_of_chips: &str,
+        bag_of_chips: &[u8],
         poll_interval: TimeDelta,
         account_email: &str,
         sync_access_token_fetcher: &'a mut dyn SyncAccessTokenFetcher,
@@ -149,13 +149,13 @@ impl<'a, T: PostBufferTransport> SyncCycleContext<'a, T> {
         &self.birthday
     }
 
-    /// `set_bag_of_chips`.
-    pub fn set_bag_of_chips(&mut self, bag_of_chips: &str) {
+    /// `set_bag_of_chips`: a serialized `sync_pb::ChipBag`.
+    pub fn set_bag_of_chips(&mut self, bag_of_chips: &[u8]) {
         self.bag_of_chips = bag_of_chips.to_owned();
     }
 
     /// `bag_of_chips()`.
-    pub fn bag_of_chips(&self) -> &str {
+    pub fn bag_of_chips(&self) -> &[u8] {
         &self.bag_of_chips
     }
 

@@ -1,0 +1,95 @@
+components/autofill/core/browser/crowdsourcing/randomized_encoder.h	81	(file)	consts FORM_ID..FIELD_SELECT_OPTION_VALUE and URL_KEYED_ANONYMIZED_DATA_COLLECTION_ENABLED
+components/autofill/core/browser/crowdsourcing/randomized_encoder.h	81	RandomizedEncoder::encoding_type	RandomizedEncoder::encoding_type
+components/autofill/core/browser/crowdsourcing/randomized_encoder.h	81	RandomizedEncoder::AnonymousUrlCollectionIsEnabled	RandomizedEncoder::anonymous_url_collection_is_enabled
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	(file)	consts MAX_CHUNKS, ENCODED_CHUNK_LENGTH_IN_BYTES, ENCODING_INFO table; struct EncodingInfo
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	GetBit	get_bit
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	SetBit	set_bit
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	GetPseudoRandomBits	get_pseudo_random_bits
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	GetEncodingType	get_encoding_type
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	GetEncodingSeed	get_encoding_seed
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::Create	RandomizedEncoder::create
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::RandomizedEncoder	RandomizedEncoder::new
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::encoding_info	RandomizedEncoder::encoding_info
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::Encode	RandomizedEncoder::encode
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::EncodeForTesting	RandomizedEncoder::encode_for_testing
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::GetCoins	RandomizedEncoder::get_coins
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::GetNoise	RandomizedEncoder::get_noise
+components/autofill/core/browser/crowdsourcing/randomized_encoder.cc	217	RandomizedEncoder::GetChunkCount	RandomizedEncoder::get_chunk_count
+components/autofill/core/browser/foundations/form_forest.h	83	(file)	structs FormForest and FormForest::FrameData; trait DriverSet
+components/autofill/core/browser/foundations/form_forest.h	83	FormForest::FrameData::CompareByFrameToken::operator()	builtin BTreeMap key order of LocalFrameToken
+components/autofill/core/browser/foundations/form_forest.h	83	FormForest::FrameData::CompareByFrameToken::operator()	builtin BTreeMap key order of LocalFrameToken
+components/autofill/core/browser/foundations/form_forest.h	83	FormForest::FrameData::CompareByFrameToken::operator()	builtin BTreeMap key order of LocalFrameToken
+components/autofill/core/browser/foundations/form_forest.h	83	FormForest::UpdateTreeOfRendererForm	FormForest::update_tree_of_renderer_form
+components/autofill/core/browser/foundations/form_forest.h	83	FormForest::frame_datas	FormForest::frame_datas
+components/autofill/core/browser/foundations/form_forest.cc	301	(file)	FormForest::propagate_fields holds the traversal; FrameAndForm, Node and helpers
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::FrameData::FrameData	FrameData::new
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetOrCreateFrameData	FormForest::get_or_create_frame_data
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetFrameData	FormForest::get_frame_data_mut
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetFormData	FormForest::get_form_data
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetRoot	FormForest::get_root
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::EraseReferencesTo	FormForest::erase_references_to
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::EraseForms	FormForest::erase_forms
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::EraseFormsOfFrame	FormForest::erase_forms_of_frame
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::UpdateTreeOfRendererForm	FormForest::update_tree_of_renderer_form
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetBrowserForm	FormForest::get_browser_form
+components/autofill/core/browser/foundations/form_forest.cc	301	FormForest::GetRendererFormsOfBrowserFields	FormForest::get_renderer_forms_of_browser_fields
+components/autofill/core/browser/foundations/autofill_driver_router.h	211	(file)	AutofillDriverRouter struct, RendererFormHandler alias
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	(file)	is_sensitive_field_type helper; Default, Drop impls
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	ForEachFrame	AutofillDriverRouter::for_each_frame
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::~AutofillDriverRouter	builtin Drop for AutofillDriverRouter
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::DriverOfFrame	AutofillDriverRouter::driver_of_frame
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::UnregisterDriver	AutofillDriverRouter::unregister_driver
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::IsSafeToFill	AutofillDriverRouter::is_safe_to_fill
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::TriggerFormExtractionExcept	AutofillDriverRouter::trigger_form_extraction_except
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::FormsSeen	AutofillDriverRouter::forms_seen
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::FormSubmitted	AutofillDriverRouter::form_submitted
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::CaretMovedInFormField	AutofillDriverRouter::caret_moved_in_form_field
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::TextFieldValueChanged	AutofillDriverRouter::text_field_value_changed
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::SelectControlSelectionChanged	AutofillDriverRouter::select_control_selection_changed
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::AskForValuesToFill	AutofillDriverRouter::ask_for_values_to_fill
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::HidePopup	AutofillDriverRouter::hide_popup
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::SuppressAutomaticRefills	AutofillDriverRouter::suppress_automatic_refills
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::RequestRefill	AutofillDriverRouter::request_refill
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::FocusOnNonFormField	AutofillDriverRouter::focus_on_non_form_field
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::FocusOnFormField	AutofillDriverRouter::focus_on_form_field
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::DidAutofillForm	AutofillDriverRouter::did_autofill_form
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::DidEndTextFieldEditing	AutofillDriverRouter::did_end_text_field_editing
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::FormWithEmailVerificationTokenSubmitted	AutofillDriverRouter::form_with_email_verification_token_submitted
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::DidDetectJavaScriptAutofill	AutofillDriverRouter::did_detect_java_script_autofill
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::SelectFieldOptionsDidChange	AutofillDriverRouter::select_field_options_did_change
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::JavaScriptChangedAutofilledValue	AutofillDriverRouter::java_script_changed_autofilled_value
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ApplyFormAction	AutofillDriverRouter::apply_form_action
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ApplyFieldAction	AutofillDriverRouter::apply_field_action
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ExtractFormWithField	AutofillDriverRouter::extract_form_with_field
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ObserveFieldVisibility	AutofillDriverRouter::observe_field_visibility
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::SendTypePredictionsToRenderer	AutofillDriverRouter::send_type_predictions_to_renderer
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ScrollFieldIntoView	AutofillDriverRouter::scroll_field_into_view
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::RendererShouldAcceptDataListSuggestion	AutofillDriverRouter::renderer_should_accept_data_list_suggestion
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::RendererShouldClearPreviewedForm	AutofillDriverRouter::renderer_should_clear_previewed_form
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::RendererShouldTriggerSuggestions	AutofillDriverRouter::renderer_should_trigger_suggestions
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::GetEmailVerificationParams	AutofillDriverRouter::get_email_verification_params
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::SendEmailVerificationToken	AutofillDriverRouter::send_email_verification_token
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::ExposeDomNodeIdsInAllFrames	AutofillDriverRouter::expose_dom_node_ids_in_all_frames
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::RendererShouldSetSuggestionAvailability	AutofillDriverRouter::renderer_should_set_suggestion_availability
+components/autofill/core/browser/foundations/autofill_driver_router.cc	573	AutofillDriverRouter::GetRendererForms	AutofillDriverRouter::get_renderer_forms
+components/autofill/core/browser/metrics/payments/payments_window_metrics.h	32	(file)	enums Vcn3dsFlowEvent and PaymentsWindowUserConsentDialogResult
+components/autofill/core/browser/metrics/payments/payments_window_metrics.cc	29	(file)	histogram names as consts
+components/autofill/core/browser/metrics/payments/payments_window_metrics.cc	29	LogVcn3dsFlowEvent	log_vcn_3ds_flow_event
+components/autofill/core/browser/metrics/payments/payments_window_metrics.cc	29	LogPaymentsWindowUserConsentDialogResult	log_payments_window_user_consent_dialog_result
+components/autofill/core/browser/metrics/payments/payments_window_metrics.cc	29	LogPaymentsWindowUserConsentDialogShown	log_payments_window_user_consent_dialog_shown
+components/autofill/core/browser/metrics/payments/payments_window_metrics.cc	29	LogVcn3dsAuthLatency	log_vcn_3ds_auth_latency
+components/autofill/core/browser/payments/bnpl_strategy.h	66	(file)	enums of BnplStrategy; trait BnplStrategy
+components/autofill/core/browser/payments/bnpl_strategy.h	66	BnplStrategy::ShouldRemoveExistingUiOnServerReturn	BnplStrategy::should_remove_existing_ui_on_server_return
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	(file)	the trait defaults (NOTREACHED bodies) are in trait BnplStrategy
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnSuggestionsShown	BnplStrategy::get_next_action_on_suggestions_shown
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnUserDecisionToUseBnpl	BnplStrategy::get_next_action_on_user_decision_to_use_bnpl
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnUserDecisionToUseBnplAgain	BnplStrategy::get_next_action_on_user_decision_to_use_bnpl_again
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnAmountExtractionReturned	BnplStrategy::get_next_action_on_amount_extraction_returned
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetBeforeViewSwitchAction	BnplStrategy::get_before_view_switch_action
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnAiBasedAmountExtractionReturned	BnplStrategy::get_next_action_on_ai_based_amount_extraction_returned
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetNextActionOnUserDecisionToUseSavedCards	BnplStrategy::get_next_action_on_user_decision_to_use_saved_cards
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::GetUiDismissalAction	BnplStrategy::get_ui_dismissal_action
+components/autofill/core/browser/payments/bnpl_strategy.cc	41	BnplStrategy::ShouldRemoveExistingUiOnServerReturn	BnplStrategy::should_remove_existing_ui_on_server_return (required method: no default body)
+components/commerce/core/commerce_utils.h	9	(file)	module commerce_utils
+components/commerce/core/commerce_utils.cc	79	(file)	module commerce_utils
+components/commerce/core/commerce_utils.cc	79	OptGuideResultToProductInfo	opt_guide_result_to_product_info
