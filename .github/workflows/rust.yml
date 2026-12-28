@@ -15,11 +15,15 @@ concurrency:
 env:
   # Pinned so that new Clippy lints do not fail unrelated changes.
   RUSTUP_TOOLCHAIN: 1.97.0
+  # Debug information and incremental files of all crates fill the runner's disk.
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
 
 jobs:
   crates:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: chromium-rs/crates
