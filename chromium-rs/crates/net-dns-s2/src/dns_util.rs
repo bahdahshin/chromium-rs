@@ -9,6 +9,7 @@
 //! feature is enabled take the `features` list, as `base::FeatureList` is not
 //! global here.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::ptr;
 
 use chromium_base::feature::FeatureList;
@@ -72,7 +73,7 @@ fn get_time_delta_for_connection_type_from_field_trial(
     if group.is_empty() {
         return None;
     }
-    let group_parts: Vec<&str> = group.split(':').map(str::trim).collect();
+    let group_parts: Vec<&str> = group.split(':').map(trim_ascii_whitespace).collect();
     let type_index = connection_type as i32;
     if type_index < 0 {
         return None;

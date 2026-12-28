@@ -1,0 +1,97 @@
+# C++ file	lines	function	in Rust
+chrome/services/file_util/single_file_tar_reader.h	25	(file)	SingleFileTarReader (struct)
+chrome/services/file_util/single_file_tar_reader.h	25	SingleFileTarReader::tar_content_size	SingleFileTarReader::tar_content_size
+chrome/services/file_util/single_file_tar_reader.h	25	SingleFileTarReader::bytes_processed	SingleFileTarReader::bytes_processed
+chrome/services/file_util/single_file_tar_reader.cc	63	(file)	HEADER_SIZE, FILE_SIZE_FIELD_OFFSET, FILE_SIZE_FIELD_LENGTH
+chrome/services/file_util/single_file_tar_reader.cc	63	SingleFileTarReader::ExtractChunk	SingleFileTarReader::extract_chunk
+chrome/services/file_util/single_file_tar_reader.cc	63	SingleFileTarReader::IsComplete	SingleFileTarReader::is_complete
+chrome/services/file_util/single_file_tar_reader.cc	63	SingleFileTarReader::ReadOctalNumber	read_octal_number
+chrome/services/readaloud/overview_response_parser.h	26	(file)	OverviewParseStatus, ParsedOverviewResult
+chrome/services/readaloud/overview_response_parser.cc	87	(file)	HOST_ROLE
+chrome/services/readaloud/overview_response_parser.cc	87	SpeakerForRole	speaker_for_role
+chrome/services/readaloud/overview_response_parser.cc	87	AppendSegment	append_segment
+chrome/services/readaloud/overview_response_parser.cc	87	ParseAndValidateOverviewResponse	parse_and_validate_overview_response
+chrome/services/sharing/nearby/decoder/advertisement_decoder.h	17	(file)	module (AdvertisementDecoder has no state)
+chrome/services/sharing/nearby/decoder/advertisement_decoder.cc	83	(file)	MAX_SUPPORTED_ADVERTISEMENT_PARSED_VERSION_NUMBER, bitmasks, MINIMUM_SIZE
+chrome/services/sharing/nearby/decoder/advertisement_decoder.cc	83	ParseVersion	parse_version
+chrome/services/sharing/nearby/decoder/advertisement_decoder.cc	83	ParseDeviceType	parse_device_type
+chrome/services/sharing/nearby/decoder/advertisement_decoder.cc	83	ParseHasDeviceName	parse_has_device_name
+chrome/services/sharing/nearby/decoder/advertisement_decoder.cc	83	AdvertisementDecoder::FromEndpointInfo	from_endpoint_info
+chrome/services/sharing/nearby/decoder/nearby_decoder.h	24	(file)	NearbySharingDecoder (struct)
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	(file)	module (no constants)
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	ConvertFileMetadataType	convert_file_metadata_type
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetFileMetadata	get_file_metadata
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	ConvertTextMetadataType	convert_text_metadata_type
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetTextMetadata	get_text_metadata
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	ConvertSecurityType	convert_security_type
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetWifiMetadata	get_wifi_metadata
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetIntroductionFrame	get_introduction_frame
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	ConvertConnectionResponseStatus	convert_connection_response_status
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetConnectionResponseFrame	get_connection_response_frame
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetPairedKeyEncryptionFrame	get_paired_key_encryption_frame
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	ConvertPairedKeyStatus	convert_paired_key_status
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetPairedKeyResultFrame	get_paired_key_result_frame
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	GetCertificateInfoFrame	get_certificate_info_frame
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	NearbySharingDecoder::NearbySharingDecoder	NearbySharingDecoder::new
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	NearbySharingDecoder::DecodeAdvertisement	NearbySharingDecoder::decode_advertisement
+chrome/services/sharing/nearby/decoder/nearby_decoder.cc	290	NearbySharingDecoder::DecodeFrame	NearbySharingDecoder::decode_frame
+chrome/services/sharing/nearby/platform/ble_peripheral.h	30	(file)	BlePeripheral (struct), ApiBlePeripheral (trait)
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	(file)	ByteArray
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	BlePeripheral::BlePeripheral	BlePeripheral::new
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	BlePeripheral::GetName	BlePeripheral::get_name
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	BlePeripheral::GetAdvertisementBytes	BlePeripheral::get_advertisement_bytes
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	BlePeripheral::UpdateDeviceInfo	BlePeripheral::update_device_info
+chrome/services/sharing/nearby/platform/ble_peripheral.cc	40	BlePeripheral::UpdateIdToUuidMap	BlePeripheral::update_id_to_uuid_map
+chrome/services/sharing/nearby/platform/ble_medium.h	63	(file)	AdapterSync, AdvertisementSync, DiscoverySessionSync, ApiBleSocket, CancellationFlag (traits), DiscoveredPeripheralCallback, BleMedium (structs)
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	(file)	SCAN_CLIENT_NAME; log_start_advertising_result, log_stop_advertising_result, log_start_scanning_result, log_stop_scanning_result
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	LogStartAdvertisingResult	log_start_advertising_result
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	LogStopAdvertisingResult	log_stop_advertising_result
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	LogStartScanningResult	log_start_scanning_result
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	LogStopScanningResult	log_stop_scanning_result
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::BleMedium	BleMedium::new
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::~BleMedium	Inner::drop
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StartAdvertising	BleMedium::start_advertising
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StopAdvertising	BleMedium::stop_advertising
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StartScanning	BleMedium::start_scanning
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StopScanning	BleMedium::stop_scanning
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StartAcceptingConnections	BleMedium::start_accepting_connections
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StopAcceptingConnections	BleMedium::stop_accepting_connections
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::Connect	BleMedium::connect
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::PresentChanged	BleMedium::present_changed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::PoweredChanged	BleMedium::powered_changed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::DiscoverableChanged	AdapterObserverTarget::discoverable_changed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::DiscoveringChanged	BleMedium::discovering_changed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::DeviceAdded	BleMedium::device_added
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::DeviceChanged	AdapterObserverTarget::device_changed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::DeviceRemoved	BleMedium::device_removed
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::AdvertisementReleased	Inner::advertisement_released
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::IsScanning	Inner::is_scanning
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::StopScanning	BleMedium::stop_all_scanning
+chrome/services/sharing/nearby/platform/ble_medium.cc	271	BleMedium::GetDiscoveredBlePeripheral	Inner::get_discovered_ble_peripheral
+chrome/services/sharing/nearby/platform/wifi_lan_medium.h	151	(file)	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	(file)	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	LongServiceType	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	ShortServiceType	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::WifiLanMedium	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::~WifiLanMedium	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::IsNetworkConnected	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoConnect	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnConnect	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ListenForService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoListenForService	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkStateList	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkProperties	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnTcpServerSocketCreated	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnFirewallHoleCreated	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartDiscovery	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopDiscovery	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceFound	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceLost	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::GetDynamicPortRange	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartAdvertising	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopAdvertising	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishConnectAttempt	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishListenAttempt	missing not ported yet: the Wi-Fi LAN medium was not finished in this run
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Shutdown	missing not ported yet: the Wi-Fi LAN medium was not finished in this run

@@ -23,6 +23,7 @@
 //! they are generic over `C`, the type of `webrtc::Candidate`, like the data
 //! structures of [`super::jingle_data_structures`].
 
+use chromium_base::strings::trim_ascii_whitespace;
 use chromium_base::strings::{base64_decode, base64_encode, string_to_int};
 use remoting_base_s1::authentication_method::{
     authentication_method_to_string, parse_authentication_method_string, AuthenticationMethod,
@@ -602,7 +603,7 @@ fn collapse_whitespace_ascii(text: &str) -> String {
 /// `base::SplitString(text, sep, TRIM_WHITESPACE, SPLIT_WANT_NONEMPTY)`.
 fn split_nonempty(text: &str, separator: char) -> Vec<String> {
     text.split(separator)
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .filter(|piece| !piece.is_empty())
         .map(str::to_string)
         .collect()

@@ -18,6 +18,7 @@
 //! The Linux branch of `GetChromeUserContextClientType` is the one ported. The
 //! other branches are for other systems.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use chromium_base::time::TimeDelta;
 use chromium_base::value::{Dict, List, Value};
 use components_autofill_s3::payments::client_behavior_constants::ClientBehaviorConstants;
@@ -385,11 +386,11 @@ pub fn parse_supported_card_bin_ranges_string(
 ) -> Vec<(i32, i32)> {
     let mut supported_card_bin_ranges = Vec::new();
     for range_string in supported_card_bin_ranges_string.split(',') {
-        let range_string = range_string.trim();
+        let range_string = trim_ascii_whitespace(range_string);
         if range_string.is_empty() {
             continue;
         }
-        let range: Vec<&str> = range_string.split('-').map(str::trim).collect();
+        let range: Vec<&str> = range_string.split('-').map(trim_ascii_whitespace).collect();
         if range.len() > 2 {
             continue;
         }

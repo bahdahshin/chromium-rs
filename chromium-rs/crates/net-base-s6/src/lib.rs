@@ -119,8 +119,6 @@
 //! - An allowlist pattern that the registry lookup cannot answer for is
 //!   rejected. The C++ `.value()` would CHECK-fail.
 //! - The LOG(ERROR) lines are left out.
-//! - The C++ `base::TrimWhitespace` is replaced by Rust `str::trim`, which
-//!   trims the Unicode White_Space set.
 //! - `values_util`: `Value` has no binary type, so the `BlobStorage` cases of
 //!   the C++ visitors have no counterpart. `base::ValueView` is `&Value`, and
 //!   the C++ `base::Value()` of an error, or of no type, is `Value::Null`.

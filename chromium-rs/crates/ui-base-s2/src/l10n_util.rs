@@ -9,6 +9,7 @@
 //! the methods of [`L10nServices`], which the caller implements. The logic
 //! around them is ported here as the C++ has it.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::env;
 use std::os::unix::ffi::OsStrExt;
 
@@ -169,7 +170,7 @@ fn get_candidates<S: L10nServices>(services: &S) -> Vec<S::Tag> {
             let Ok(candidate) = std::str::from_utf8(piece) else {
                 continue;
             };
-            let candidate = candidate.trim();
+            let candidate = trim_ascii_whitespace(candidate);
             if candidate.is_empty() {
                 continue;
             }

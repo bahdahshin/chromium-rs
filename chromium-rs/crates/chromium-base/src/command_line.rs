@@ -4,6 +4,7 @@
 
 //! `base::CommandLine`, for Linux.
 
+use crate::strings::trim_ascii_whitespace;
 use std::collections::BTreeMap;
 
 /// The program, switches such as `--name=value`, and other arguments.
@@ -19,12 +20,12 @@ impl CommandLine {
     pub fn from_argv<'a>(argv: impl IntoIterator<Item = &'a str>) -> Self {
         let mut argv = argv.into_iter();
         let mut line = Self {
-            program: argv.next().unwrap_or_default().trim().to_owned(),
+            program: trim_ascii_whitespace(argv.next().unwrap_or_default()).to_owned(),
             ..Self::default()
         };
         let mut parse_switches = true;
         for item in argv {
-            let item = item.trim();
+            let item = trim_ascii_whitespace(item);
             // Only the first "--" has a meaning. Later ones are arguments.
             if parse_switches && item == "--" {
                 parse_switches = false;

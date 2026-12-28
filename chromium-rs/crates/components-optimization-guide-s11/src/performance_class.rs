@@ -19,6 +19,7 @@
 //! which the event loop calls, and the delayed evaluation of
 //! `ScheduleEvaluation` is posted to a [`TaskQueue`].
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::cell::RefCell;
 use std::fmt;
 use std::rc::{Rc, Weak};
@@ -283,7 +284,7 @@ pub fn is_performance_class_compatible(
     let wanted = (performance_class as i32).to_string();
     perf_classes_string
         .split(',')
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .filter(|entry| !entry.is_empty())
         .any(|entry| entry == wanted)
 }

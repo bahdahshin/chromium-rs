@@ -1,0 +1,77 @@
+# C++ file	lines	function	in Rust
+media/formats/dts/dts_util.h	18	(file)	constants and the public API are in dts_util
+media/formats/dts/dts_util.cc	182	(file)	constants and kDTS tables are in dts_util
+media/formats/dts/dts_util.cc	182	ParseHeader	parse_header
+media/formats/dts/dts_util.cc	182	MatchSyncWord	match_sync_word
+media/formats/dts/dts_util.cc	182	FindNextSyncWord	find_next_sync_word
+media/formats/dts/dts_util.cc	182	ParseTotalSampleCount	parse_total_sample_count
+media/formats/dts/dts_util.cc	182	WrapDTSWithIEC61937	wrap_dts_with_iec61937
+media/formats/dts/dts_util.cc	182	GetDTSSamplesPerFrame	get_dts_samples_per_frame
+media/formats/ac3/ac3_util.h	16	(file)	Ac3Util is in ac3_util
+media/formats/ac3/ac3_util.cc	144	(file)	constants and tables are in ac3_util
+media/formats/ac3/ac3_util.cc	144	Ac3Header::eac3_frame_size_code	Ac3Header::eac3_frame_size_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::sample_rate_code	Ac3Header::sample_rate_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::eac3_number_of_audio_block_code	Ac3Header::eac3_number_of_audio_block_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::ac3_frame_size_code	Ac3Header::ac3_frame_size_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::had_parsing_error	Ac3Header::had_parsing_error
+media/formats/ac3/ac3_util.cc	144	Ac3Header::Ac3Header	Ac3Header::new
+media/formats/ac3/ac3_util.cc	144	FindNextSyncWord	find_next_sync_word
+media/formats/ac3/ac3_util.cc	144	ParseEac3SyncFrameSampleCount	parse_eac3_sync_frame_sample_count
+media/formats/ac3/ac3_util.cc	144	ParseEac3SyncFrameSize	parse_eac3_sync_frame_size
+media/formats/ac3/ac3_util.cc	144	GetAc3SyncFrameSampleCount	get_ac3_sync_frame_sample_count
+media/formats/ac3/ac3_util.cc	144	ParseAc3SyncFrameSize	parse_ac3_sync_frame_size
+media/formats/ac3/ac3_util.cc	144	ParseTotalSampleCount	parse_total_sample_count
+media/formats/ac3/ac3_util.cc	144	Ac3Util::ParseTotalAc3SampleCount	Ac3Util::parse_total_ac3_sample_count
+media/formats/ac3/ac3_util.cc	144	Ac3Util::ParseTotalEac3SampleCount	Ac3Util::parse_total_eac3_sample_count
+media/formats/mp2t/es_adapter_video.h	52	(file)	types and the StreamParserBufferLike trait are in es_adapter_video
+media/formats/mp2t/es_adapter_video.cc	159	(file)	constants are in es_adapter_video
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::EsAdapterVideo	EsAdapterVideo::new
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::~EsAdapterVideo	builtin Drop (no resources to release)
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::Flush	EsAdapterVideo::flush
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::Reset	EsAdapterVideo::reset
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnConfigChanged	EsAdapterVideo::on_config_changed
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnNewBuffer	EsAdapterVideo::on_new_buffer
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ProcessPendingBuffers	EsAdapterVideo::process_pending_buffers
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::GetNextFramePts	EsAdapterVideo::get_next_frame_pts
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ReplaceDiscardedFrames	EsAdapterVideo::replace_discarded_frames
+media/formats/mp2t/es_parser_h264.h	54	(file)	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	(file)	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	missing not written in this run: a pure helper over Ranges of media-base-s4, not needed for the set_decrypt_config blocker, see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	missing not written in this run: a pure helper over Ranges of media-base-s4, not needed for the set_decrypt_config blocker, see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	missing not written in this run: needs StreamParserBuffer::set_decrypt_config (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	(file)	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::track_num	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::ready_buffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::default_duration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_start_time	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_ended	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	(file)	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::WebMClusterParser	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Reset	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Parse	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::GetBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::TryGetEncodedAudioDuration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::ReadOpusDuration	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnListStart	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnListEnd	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnUInt	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::ParseBlock	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnBinary	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::OnBlock	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::Track	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::GetReadyUpperBound	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ExtractReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::AddBuffer	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ApplyDurationEstimateIfNeeded	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::ClearReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::Reset	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::QueueBuffer	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::Track::GetDurationEstimate	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs
+media/formats/webm/webm_cluster_parser.cc	600	WebMClusterParser::UpdateReadyBuffers	missing not written in this run: needs StreamParserBuffer::set_duration (media-base-s6 has no public setter), see lib.rs

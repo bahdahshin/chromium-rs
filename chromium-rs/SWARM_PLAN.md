@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, and [batch 3](#stage-4-batch-3), with 383.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, and [batch 4](#stage-4-batch-4), with 297.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-3) is in the section on batch 3 of stage 4.
+The [current forecast](#stage-4-batch-4) is in the section on batch 4 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1023,6 +1023,75 @@ About 280,000 lines can start now. About 150,000 of them are ordinary code that 
 | `services-network-s12` | 1,730 | 100% | Accepted |
 | `services-network-s13` | 1,576 | 80% | Accepted |
 | `storage-browser-s2` | 860 | 100% | Accepted |
+
+### Stage 4, batch 4
+
+This batch ported 35 new slices of ordinary code. 29 are accepted. The other six lack larger classes or C++ tests, and stay open for a later repair. Three older slices were also repaired. None of them is complete yet.
+
+| | Lines | Share |
+|---|---:|---:|
+| Handled | 54,981 | 100% |
+| Fully ported | 39,873 | 72.5% |
+| **Fully ported and accepted, so they count** | **35,317** | **64.2%** |
+
+**Cost:** 119 agents and 24.6 million tokens, about 207,000 for each. That is 297 lines that count for each agent. In batch 3 it was 383. About 4,600 lines are fully ported in the six slices that are not accepted, and do not count.
+
+**Agents skipped whole files.** In 34 crates of all stages, about 22,700 lines are marked as missing only because an agent stopped early ("not written yet"). Reviewers accepted that, since the files do not count. From batch 5 on it is a reason to reject a slice, and the largest of these files are ported in repairs.
+
+What the check of the results changed:
+
+- **Trimmed whitespace**: 18 crates trimmed all Unicode whitespace where the C++ trims only the six ASCII characters. 16 of these crates are from earlier batches. They now share one function of `chromium-base`.
+- **`components-safe-browsing-s10`**: two C++ tests of the ping manager were missing.
+- **`components-sync-s15`**: a table of the web database can be cast back to its own type now, which was the last missing function of this slice.
+
+A comparison by hand also covered the stream parser of the remoting services, DNS over TCP, the bookmark file, the opener policy header, the messages for security keys, the recovery key store, the subresource filter rules, the check for leaked passwords, the messages for certificates and proxies, and the frames of nearby sharing. No other difference was found that is not documented. Not everything that reads network or stored data has been compared by hand.
+
+**Forecast**, with about 547,000 lines (4.7%) that count now and 575 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 300 lines, as in this batch | about 718,000 | 6.1% |
+| about 320 lines, as in stage 4 so far | about 730,000 | 6.2% |
+
+About 223,000 lines can start now. About 118,000 of them are ordinary code that needs nothing else and nothing from other systems.
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chrome-services-s6` | 1,705 | 60% | Not accepted: the Wi-Fi LAN medium is not ported, with its 24 C++ tests |
+| `chromeos-ash-s24` | 1,713 | 100% | Accepted |
+| `chromeos-ash-s25` | 1,721 | 100% | Accepted |
+| `chromeos-ash-s26` | 1,747 | 95% | Accepted |
+| `chromeos-ash-s27` | 1,721 | 68% | Accepted |
+| `chromeos-ash-s28` | 1,725 | 16% | Accepted |
+| `components-autofill-s17` | 1,715 | 100% | Accepted |
+| `components-metrics-s6` | 1,302 | 100% | Accepted |
+| `components-optimization-guide-s14` | 1,645 | 100% | Accepted |
+| `components-password-manager-s9` | 1,569 | 64% | Accepted |
+| `components-safe-browsing-s10` | 1,474 | 91% | Accepted |
+| `components-safe-browsing-s9` | 1,449 | 30% | Accepted |
+| `components-segmentation-platform-s8` | 1,738 | 96% | Accepted |
+| `components-segmentation-platform-s9` | 1,607 | 100% | Accepted |
+| `components-sync-s14` | 1,587 | 100% | Accepted |
+| `components-sync-s15` | 1,672 | 97% | Accepted |
+| `components-sync-s16` | 1,536 | 51% | Not accepted: 43 C++ tests of the sync service crypto class are not ported |
+| `components-trusted-vault-s4` | 1,641 | 100% | Accepted |
+| `device-bluetooth-s10` | 1,749 | 100% | Accepted |
+| `device-bluetooth-s11` | 1,683 | 52% | Not accepted: the Floss manager client and the out-of-process unzipper are not ported, with 10 of their C++ tests |
+| `device-fido-s13` | 1,259 | 100% | Accepted |
+| `gpu-command-buffer-s16` | 1,188 | 73% | Accepted |
+| `media-filters-s4` | 1,683 | 100% | Accepted |
+| `media-formats-s4` | 1,744 | 33% | Not accepted: the WebM cluster parser and the H.264 stream parser are not ported, with 29 of their C++ tests |
+| `net-dns-s5` | 1,105 | 68% | Accepted |
+| `remoting-base-s7` | 1,237 | 62% | Accepted |
+| `remoting-host-s16` | 1,703 | 56% | Not accepted: the two Linux clipboards and a part of the disconnect window are not ported, and two test files have not been compared with the C++ in full |
+| `remoting-host-s17` | 1,616 | 100% | Accepted |
+| `services-device-s6` | 1,692 | 57% | Accepted |
+| `services-network-s14` | 1,711 | 21% | Not accepted: the mDNS responder and the content decoding interceptor are not ported, with 46 of their C++ tests |
+| `services-network-s15` | 1,741 | 100% | Accepted |
+| `services-network-s16` | 1,203 | 36% | Accepted |
+| `services-tracing-s5` | 1,740 | 8% | Accepted |
+| `services-tracing-s6` | 1,173 | 2% | Accepted |
+| `storage-browser-s3` | 1,487 | 82% | Accepted |
 
 ## 5. Rules for each slice
 

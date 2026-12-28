@@ -18,6 +18,7 @@
 
 use chromium_base::command_line::CommandLine;
 use chromium_base::strings::match_pattern;
+use chromium_base::strings::trim_ascii_whitespace;
 use net_base_s1::ip_address::IPAddress;
 use net_base_s1::registry_controlled_domain::{
     permissive_get_host_registry, PrivateRegistryFilter, SuffixSet, UnknownRegistryFilter,
@@ -237,7 +238,7 @@ fn parse_secure_origin_allowlist<D: TrustworthyDeps>(
     }
     let origins: Vec<String> = origins_str
         .split(',')
-        .map(|origin| origin.trim().to_string())
+        .map(|origin| trim_ascii_whitespace(origin).to_string())
         .collect();
     canonicalize_allowlist(deps, &origins, rejected_patterns)
 }

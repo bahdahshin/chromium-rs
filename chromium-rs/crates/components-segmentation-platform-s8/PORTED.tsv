@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+components/segmentation_platform/embedder/default_model/database_api_clients.h	32	(file)	types: DatabaseApiClients and DATABASE_API_CLIENTS_KEY/DATABASE_API_CLIENTS_UMA_NAME in embedder::default_model::database_api_clients
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	(file)	constants and types: CustomEvent, TEST_METRIC_NAMES, REGISTERED_CUSTOM_EVENTS, SEGMENT_ID, MODEL_VERSION in embedder::default_model::database_api_clients
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	AddCustomEvent	add_custom_event
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::GetConfig	DatabaseApiClients::get_config
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::AddSumGroupQuery	DatabaseApiClients::add_sum_group_query
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::AddSumQuery	DatabaseApiClients::add_sum_query
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::DatabaseApiClients	DatabaseApiClients::new
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::GetModelConfig	DatabaseApiClients::get_model_config
+components/segmentation_platform/embedder/default_model/database_api_clients.cc	137	DatabaseApiClients::ExecuteModelWithInput	DatabaseApiClients::execute_model_with_input
+components/segmentation_platform/embedder/default_model/device_switcher_model.h	52	(file)	types: DeviceSwitcherModel, Label, Feature, LABEL_COUNT and FEATURE_COUNT in embedder::default_model::device_switcher_model
+components/segmentation_platform/embedder/default_model/device_switcher_model.cc	107	(file)	constants: label and feature constants, DEVICE_SWITCHER_LABELS and DEVICE_SWITCHER_FEATURES in embedder::default_model::device_switcher_model
+components/segmentation_platform/embedder/default_model/device_switcher_model.cc	107	DeviceSwitcherModel::GetConfig	DeviceSwitcherModel::get_config
+components/segmentation_platform/embedder/default_model/device_switcher_model.cc	107	DeviceSwitcherModel::DeviceSwitcherModel	DeviceSwitcherModel::new
+components/segmentation_platform/embedder/default_model/device_switcher_model.cc	107	DeviceSwitcherModel::GetModelConfig	DeviceSwitcherModel::get_model_config
+components/segmentation_platform/embedder/default_model/device_switcher_model.cc	107	DeviceSwitcherModel::ExecuteModelWithInput	DeviceSwitcherModel::execute_model_with_input
+components/segmentation_platform/embedder/default_model/feed_user_segment.h	32	(file)	types: FeedUserSegment and Feature in embedder::default_model::feed_user_segment
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	(file)	constants: FEED_USER_FEATURES, MODEL_VERSION and the segment constants in embedder::default_model::feed_user_segment
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	GetFeedUserSegmentDefautlModel	get_feed_user_segment_default_model
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	FeedUserSegment::GetConfig	FeedUserSegment::get_config
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	FeedUserSegment::FeedUserSegment	FeedUserSegment::new
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	FeedUserSegment::GetModelConfig	FeedUserSegment::get_model_config
+components/segmentation_platform/embedder/default_model/feed_user_segment.cc	115	FeedUserSegment::ExecuteModelWithInput	FeedUserSegment::execute_model_with_input
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.h	27	(file)	types: MostVisitedTilesUser and Feature in embedder::default_model::most_visited_tiles_user
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.cc	85	(file)	constants: SEGMENTATION_PLATFORM_MOST_VISITED_TILES_USER (the feature), MvtUserBin, FEATURES in embedder::default_model::most_visited_tiles_user
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.cc	85	MostVisitedTilesUser::GetConfig	MostVisitedTilesUser::get_config
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.cc	85	MostVisitedTilesUser::MostVisitedTilesUser	MostVisitedTilesUser::new
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.cc	85	MostVisitedTilesUser::GetModelConfig	MostVisitedTilesUser::get_model_config
+components/segmentation_platform/embedder/default_model/most_visited_tiles_user.cc	85	MostVisitedTilesUser::ExecuteModelWithInput	MostVisitedTilesUser::execute_model_with_input
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.h	30	(file)	types: PasswordManagerUserModel and Feature in embedder::default_model::password_manager_user_segment
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.cc	139	(file)	constants: enum value tables and FEATURES in embedder::default_model::password_manager_user_segment
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.cc	139	PasswordManagerUserModel::GetConfig	PasswordManagerUserModel::get_config
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.cc	139	PasswordManagerUserModel::PasswordManagerUserModel	PasswordManagerUserModel::new
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.cc	139	PasswordManagerUserModel::GetModelConfig	PasswordManagerUserModel::get_model_config
+components/segmentation_platform/embedder/default_model/password_manager_user_segment.cc	139	PasswordManagerUserModel::ExecuteModelWithInput	PasswordManagerUserModel::execute_model_with_input
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.h	19	(file)	types: TabletProductivityUserModel in embedder::default_model::tablet_productivity_user_model
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.cc	154	(file)	constants: UMA_FEATURES, MODEL_VERSION, DEFAULT_TTL_IN_DAYS in embedder::default_model::tablet_productivity_user_model
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.cc	154	TabletProductivityUserModel::GetConfig	TabletProductivityUserModel::get_config
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.cc	154	TabletProductivityUserModel::TabletProductivityUserModel	TabletProductivityUserModel::new
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.cc	154	TabletProductivityUserModel::GetModelConfig	TabletProductivityUserModel::get_model_config
+components/segmentation_platform/embedder/default_model/tablet_productivity_user_model.cc	154	TabletProductivityUserModel::ExecuteModelWithInput	TabletProductivityUserModel::execute_model_with_input
+components/segmentation_platform/embedder/home_modules/tips_manager/signal_constants.h	40	(file)	constants: LENS_USED and the other signal constants, PROFILE_SIGNAL_NAMES, LOCAL_SIGNAL_NAMES in embedder::home_modules::tips_manager::signal_constants
+components/segmentation_platform/internal/database/signal_database_impl.h	86	(file)	types: SignalDatabaseImpl in internal::database::signal_database_impl
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	(file)	types and helper functions: SignalDatabaseImpl, Shared, SignalProtoDb in internal::database::signal_database_impl
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	FilterKeyBasedOnRange	filter_key_based_on_range
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	GetSamplesIteratorController	get_samples_iterator_controller
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::SignalDatabaseImpl	SignalDatabaseImpl::new
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::Initialize	SignalDatabaseImpl::initialize
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::WriteSample	SignalDatabaseImpl::write_sample
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::GetSamples	SignalDatabaseImpl::get_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	IterateOverAllSamples	iterate_over_all_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::OnGetSamples	on_get_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::GetAllSamples	SignalDatabaseImpl::get_all_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::OnGetAllSamples	on_get_all_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::DeleteSamples	SignalDatabaseImpl::delete_samples
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::OnGetSamplesForDeletion	on_get_samples_for_deletion
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::CompactSamplesForDay	SignalDatabaseImpl::compact_samples_for_day
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::OnGetSamplesForCompaction	on_get_samples_for_compaction
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::OnDatabaseInitialized	on_database_initialized
+components/segmentation_platform/internal/database/signal_database_impl.cc	325	SignalDatabaseImpl::CleanupStaleCachedEntries	SignalDatabaseImpl::cleanup_stale_cached_entries
+components/segmentation_platform/internal/database/signal_sample_view.h	65	(file)	types: SignalSampleView and Query in internal::database::signal_sample_view
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Iterator::operator*	SignalSampleView::iter (Iterator::Item)
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Iterator::operator->	builtin iterator item access
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Iterator::operator++	SignalSampleView::indices (Iterator::next)
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Iterator::operator==	builtin Iterator::eq
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Iterator::current	SignalSampleView::indices
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::begin	SignalSampleView::indices
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::end	missing the Rust iterator ends by itself, so there is no end index
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::Last	SignalSampleView::last
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::empty	SignalSampleView::is_empty
+components/segmentation_platform/internal/database/signal_sample_view.h	65	SignalSampleView::EndIndex	missing the Rust iterator ends by itself, so there is no end index
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	(file)	constants and helpers in internal::database::signal_sample_view
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::Query::IsFeatureMatching	Query::is_feature_matching
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::Query::Query	Query::new
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::Iterator::Iterator	builtin Iterator::new
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::SignalSampleView	SignalSampleView::new
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::FindNext	SignalSampleView::find_next
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::FindPrev	SignalSampleView::find_prev
+components/segmentation_platform/internal/database/signal_sample_view.cc	68	SignalSampleView::size	SignalSampleView::size
+components/segmentation_platform/internal/dummy_ukm_data_manager.h	27	(file)	types: DummyUkmDataManager and NoUkmDatabase in internal::dummy_ukm_data_manager
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	(file)	types: DummyUkmDataManager in internal::dummy_ukm_data_manager
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::Initialize	DummyUkmDataManager::initialize
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::BeginShutdown	DummyUkmDataManager::begin_shutdown
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::StartObservation	DummyUkmDataManager::start_observation
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::IsUkmEngineEnabled	DummyUkmDataManager::is_ukm_engine_enabled
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::StartObservingUkm	DummyUkmDataManager::start_observing_ukm
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::PauseOrResumeObservation	DummyUkmDataManager::pause_or_resume_observation
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::GetOrCreateUrlHandler	DummyUkmDataManager::get_or_create_url_handler
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::GetUkmDatabase	DummyUkmDataManager::get_ukm_database
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::HasUkmDatabase	DummyUkmDataManager::has_ukm_database
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::OnEntryAdded	DummyUkmDataManager::on_entry_added
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::OnUkmSourceUpdated	DummyUkmDataManager::on_ukm_source_updated
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::AddRef	DummyUkmDataManager::add_ref
+components/segmentation_platform/internal/dummy_ukm_data_manager.cc	29	DummyUkmDataManager::RemoveRef	DummyUkmDataManager::remove_ref
+components/cbor/rust/wrapper/functions.h	28	(file)	types: MapBuilder in cbor::rust::wrapper::functions
+components/cbor/rust/wrapper/functions.cc	48	(file)	types and helpers in cbor::rust::wrapper::functions
+components/cbor/rust/wrapper/functions.cc	48	MapBuilder::InsertInt	MapBuilder::insert_int
+components/cbor/rust/wrapper/functions.cc	48	MapBuilder::InsertBytestring	MapBuilder::insert_bytestring
+components/cbor/rust/wrapper/functions.cc	48	MapBuilder::InsertString	MapBuilder::insert_string
+components/cbor/rust/wrapper/functions.cc	48	MapBuilder::FinishInto	MapBuilder::finish_into
+components/cbor/rust/wrapper/functions.cc	48	set_int	set_int
+components/cbor/rust/wrapper/functions.cc	48	set_bool	set_bool
+components/cbor/rust/wrapper/functions.cc	48	set_null	set_null
+components/cbor/rust/wrapper/functions.cc	48	set_undefined	set_undefined
+components/cbor/rust/wrapper/functions.cc	48	set_bytestring	set_bytestring
+components/cbor/rust/wrapper/functions.cc	48	set_string	set_string
+components/cbor/rust/wrapper/functions.cc	48	set_invalid_utf8	set_invalid_utf8
+components/cbor/rust/wrapper/functions.cc	48	init_array	init_array
+components/cbor/rust/wrapper/functions.cc	48	array_append	array_append
+components/content_settings/core/browser/single_value_wildcard_rule_iterator.h	20	(file)	types: SingleValueWildcardRuleIterator in content_settings::single_value_wildcard_rule_iterator
+components/content_settings/core/browser/single_value_wildcard_rule_iterator.cc	22	(file)	constants and helpers in content_settings::single_value_wildcard_rule_iterator
+components/content_settings/core/browser/single_value_wildcard_rule_iterator.cc	22	SingleValueWildcardRuleIterator::SingleValueWildcardRuleIterator	SingleValueWildcardRuleIterator::new
+components/content_settings/core/browser/single_value_wildcard_rule_iterator.cc	22	SingleValueWildcardRuleIterator::HasNext	SingleValueWildcardRuleIterator::has_next
+components/content_settings/core/browser/single_value_wildcard_rule_iterator.cc	22	SingleValueWildcardRuleIterator::Next	SingleValueWildcardRuleIterator::next
+components/content_settings/core/browser/user_modifiable_provider.h	37	(file)	types: UserModifiableProvider in content_settings::user_modifiable_provider
+components/content_settings/core/browser/user_modifiable_provider.h	37	UserModifiableProvider::UpdateLastUsedTime	UserModifiableProvider::update_last_used_time
+components/content_settings/core/browser/user_modifiable_provider.h	37	UserModifiableProvider::UpdateLastVisitTime	UserModifiableProvider::update_last_visit_time
+components/content_settings/core/browser/user_modifiable_provider.h	37	UserModifiableProvider::SetAutorevocationBypassedByUser	UserModifiableProvider::set_autorevocation_bypassed_by_user
+components/content_settings/core/browser/user_modifiable_provider.h	37	UserModifiableProvider::RenewContentSetting	UserModifiableProvider::renew_content_setting
+components/content_settings/core/browser/user_modifiable_provider.h	37	UserModifiableProvider::SetClockForTesting	UserModifiableProvider::set_clock_for_testing
+components/content_settings/core/browser/user_modifiable_provider.cc	14	(file)	constants and helpers in content_settings::user_modifiable_provider
+components/content_settings/core/browser/user_modifiable_provider.cc	14	UserModifiableProvider::ExpireWebsiteSetting	UserModifiableProvider::expire_website_setting
+components/content_settings/core/browser/user_modifiable_provider.cc	14	UserModifiableProvider::EnsureUpdatedSettings	UserModifiableProvider::ensure_updated_settings

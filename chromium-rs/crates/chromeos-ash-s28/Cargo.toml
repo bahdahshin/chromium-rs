@@ -1,0 +1,29 @@
+[package]
+name = "chromeos-ash-s28"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/report/device_metrics/churn"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s21 = { path = "../chromeos-ash-s21" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-public-s1 = { path = "../content-public-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }

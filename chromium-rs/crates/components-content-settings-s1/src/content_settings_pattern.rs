@@ -743,11 +743,19 @@ impl ContentSettingsPattern {
         Self::from_parts(PatternParts::default(), false)
     }
 
-    fn from_parts(parts: PatternParts, valid: bool) -> Self {
+    /// `ContentSettingsPattern(PatternParts, bool)`. Private in the C++, where
+    /// the parser and the mojom traits are friends. Other code uses
+    /// [`Self::from_string`] or a builder.
+    pub fn from_parts(parts: PatternParts, valid: bool) -> Self {
         ContentSettingsPattern {
             parts,
             is_valid: valid,
         }
+    }
+
+    /// The parts of the pattern, for the mojom traits.
+    pub fn parts(&self) -> &PatternParts {
+        &self.parts
     }
 
     /// True if this is a valid pattern.

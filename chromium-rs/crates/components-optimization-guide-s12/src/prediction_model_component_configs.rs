@@ -10,6 +10,7 @@
 //! [`FeatureList`] to read.
 
 use chromium_base::feature::{Feature, FeatureList, FeatureParam};
+use chromium_base::strings::trim_ascii_whitespace;
 use chromium_proto::components::optimization_guide::proto::models::OptimizationTarget;
 use chromium_proto::wire::EnumType;
 use components_autofill_s13::id_util::{generate_id_from_hash, ID_SIZE};
@@ -181,7 +182,7 @@ pub fn get_prediction_model_targets(features: &FeatureList) -> Vec<OptimizationT
     // pieces are trimmed, and the pieces that are empty afterwards are dropped.
     let parsed_targets: Vec<OptimizationTarget> = targets_param
         .split(',')
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .filter(|piece| !piece.is_empty())
         .filter_map(parse_optimization_target)
         .collect();

@@ -61,11 +61,6 @@
 //!   builder must be given by the caller.
 //! - `PaymentsRequest::ClientType` is the Linux value. `GetChromeUserContextClientType`
 //!   is the Linux branch of the C++ preprocessor chain.
-//! - The trimming of the bin range parser uses the Unicode White_Space property
-//!   of `str::trim`.
-//! - `FromWebDatabase` gives the table as `&mut dyn WebDatabaseTable`, since a
-//!   trait object cannot be cast back to its type. The table's own methods are
-//!   on [`autofill_sync_metadata_table::AutofillSyncMetadataTable`].
 //! - Without a database, the methods of the table return false.
 //! - C++ `while (s.Step())` ignores a statement error, and so does the port.
 //!   `GetDataTypeState` reads only the first row, as the C++ does.

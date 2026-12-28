@@ -16,6 +16,7 @@
 //! - The `ParsedMetadata` template takes the trait [`ProtoTypeName`] instead of
 //!   `std::is_convertible_v<T*, MessageLite*>`.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use chromium_proto::components::optimization_guide::proto::common_types::Any;
 use chromium_proto::components::optimization_guide::proto::loading_predictor_metadata::LoadingPredictorMetadata;
 use chromium_proto::wire::Message;
@@ -36,7 +37,7 @@ impl ProtoTypeName for LoadingPredictorMetadata {
 /// with `TRIM_WHITESPACE` and `SPLIT_WANT_NONEMPTY` gives it.
 fn last_name_part(name: &str) -> Option<&str> {
     name.split(['.', '/'])
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .rfind(|part| !part.is_empty())
 }
 

@@ -12,6 +12,7 @@
 //!
 //! Tracing (`TRACE_EVENT_*`) is not ported.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::cell::RefCell;
 use std::fs::OpenOptions;
 use std::io::Write;
@@ -87,12 +88,12 @@ fn lsb_release_is_chromeos(lsb_release: &str) -> bool {
         let Some((key, value)) = line.split_once('=') else {
             continue;
         };
-        let key = key.trim();
+        let key = trim_ascii_whitespace(key);
         if key.is_empty() {
             continue;
         }
         if key == LSB_RELEASE_NAME_KEY {
-            release_name = Some(value.trim());
+            release_name = Some(trim_ascii_whitespace(value));
         }
     }
     release_name.is_some_and(|name| CHROMEOS_RELEASE_NAMES.contains(&name))

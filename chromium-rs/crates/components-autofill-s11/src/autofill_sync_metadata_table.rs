@@ -17,7 +17,7 @@
 //! `commit`, with a rollback when a step fails: the destructor of the C++
 //! transaction does that rollback.
 
-use std::any::TypeId;
+use std::any::{Any, TypeId};
 
 use chromium_proto::components::sync::protocol::data_type_state::DataTypeState;
 use chromium_proto::components::sync::protocol::entity_metadata::EntityMetadata;
@@ -98,16 +98,17 @@ pub fn supports_metadata_for_data_type(data_type: DataType) -> bool {
 
 /// `AutofillSyncMetadataTable::FromWebDatabase`: the table of `db`.
 ///
-/// C++ casts the table to `AutofillSyncMetadataTable*`. A `WebDatabaseTable`
-/// has no way to be cast back to its type, so this gives the trait object.
-/// The methods of this table are then called through the trait, which is
-/// the `SyncMetadataStore` of [`AutofillSyncMetadataTable`] on the same
-/// connection.
+/// C++ casts the table to its type without a check. The type key is the
+/// `TypeId` of the struct, so the cast here cannot fail for the found table.
 ///
 /// # Panics
 /// If `db` has no table of this type, as the C++ `GetTable` does.
-pub fn from_web_database(db: &mut WebDatabase) -> &mut dyn WebDatabaseTable {
-    db.get_table(get_key())
+pub fn from_web_database(db: &mut WebDatabase) -> &mut AutofillSyncMetadataTable {
+    let table: &mut dyn Any = db.get_table(get_key());
+    match table.downcast_mut() {
+        Some(table) => table,
+        None => panic!("the type key belongs to another table"),
+    }
 }
 
 /// `AutofillSyncMetadataTable`: the sync metadata of the Autofill data types,
@@ -416,6 +417,7 @@ mod tests {
     use components_sync_base_2::DataTypeSet;
 
     use super::*;
+    use components_sync_device_info_s1::web_database::{WebDatabaseOptions, WebSqlConnection};
 
     /// The database of the tests. It is not SQLite: it keeps the two tables of
     /// this file, and it runs only the statements of this file, with their
@@ -832,5 +834,100 @@ mod tests {
         assert!(!update_compatible_version);
         assert!(db.state.borrow().metadata.is_empty());
         assert!(db.state.borrow().states.is_empty());
+    }
+
+    /// Not a C++ test. The connection is only opened by `Init`, which this test
+    /// does not call.
+    #[test]
+    fn from_web_database_gives_the_added_table() {
+        struct Connection(ModelDatabase);
+        impl Database for Connection {
+            fn is_open(&self) -> bool {
+                self.0.is_open()
+            }
+            fn execute(&self, sql: &str) -> bool {
+                self.0.execute(sql)
+            }
+            fn is_valid(&self, sql: &str) -> bool {
+                self.0.is_valid(sql)
+            }
+            fn run(&self, sql: &str, parameters: &[Value]) -> bool {
+                self.0.run(sql, parameters)
+            }
+            fn query(
+                &self,
+                sql: &str,
+                parameters: &[Value],
+                row: &mut dyn FnMut(&[Value]) -> bool,
+            ) -> bool {
+                self.0.query(sql, parameters, row)
+            }
+            fn does_table_exist(&self, name: &str) -> bool {
+                self.0.does_table_exist(name)
+            }
+            fn does_column_exist(&self, table: &str, column: &str) -> bool {
+                self.0.does_column_exist(table, column)
+            }
+            fn last_change_count(&self) -> i64 {
+                self.0.last_change_count()
+            }
+            fn begin_transaction(&self) -> bool {
+                self.0.begin_transaction()
+            }
+            fn commit_transaction(&self) -> bool {
+                self.0.commit_transaction()
+            }
+            fn rollback_transaction(&self) {
+                self.0.rollback_transaction()
+            }
+            fn raze_and_poison(&self) -> bool {
+                self.0.raze_and_poison()
+            }
+            fn close(&self) {
+                self.0.close()
+            }
+            fn version_number(&self) -> i32 {
+                self.0.version_number()
+            }
+            fn set_version_number(&self, version: i32) -> bool {
+                self.0.set_version_number(version)
+            }
+            fn compatible_version_number(&self) -> i32 {
+                self.0.compatible_version_number()
+            }
+            fn set_compatible_version_number(&self, version: i32) -> bool {
+                self.0.set_compatible_version_number(version)
+            }
+        }
+        impl WebSqlConnection for Connection {
+            fn set_error_callback(&self, _callback: Rc<dyn Fn(i32)>) {}
+            fn open(&self, _path: &std::path::Path) -> bool {
+                true
+            }
+            fn open_in_memory(&self) -> bool {
+                true
+            }
+            fn raze_if_incompatible(&self, _lowest: i32, _current: i32) -> bool {
+                true
+            }
+            fn meta_table_init(&self, _version: i32, _compatible: i32) -> bool {
+                true
+            }
+            fn get_diagnostic_info(&self, _error: i32, _statement: Option<&str>) -> String {
+                String::new()
+            }
+            fn has_active_transactions(&self) -> bool {
+                false
+            }
+        }
+        let mut db = WebDatabase::new(
+            Rc::new(Connection(ModelDatabase::default())),
+            WebDatabaseOptions::default(),
+            chromium_base::metrics::Histograms::default(),
+        );
+        let added = Box::new(AutofillSyncMetadataTable::new());
+        let address: *const AutofillSyncMetadataTable = &*added;
+        db.add_table(added);
+        assert!(std::ptr::eq(address, from_web_database(&mut db)));
     }
 }

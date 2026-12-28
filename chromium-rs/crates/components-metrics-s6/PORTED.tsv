@@ -1,0 +1,109 @@
+# C++ file	lines	function	in Rust
+components/metrics/daily_event.h	48	(file)	IntervalType and DailyEventObserver (types and trait)
+components/metrics/daily_event.h	48	DailyEvent::Observer::OnDailyEvent	DailyEventObserver::on_daily_event
+components/metrics/daily_event.cc	85	(file)	CallbackObserver struct and the pref and histogram names (code below)
+components/metrics/daily_event.cc	85	CallbackObserver::CallbackObserver	builtin struct literal in add_observer_closure
+components/metrics/daily_event.cc	85	CallbackObserver::OnDailyEvent	on_daily_event
+components/metrics/daily_event.cc	85	RecordIntervalTypeHistogram	record_interval_type
+components/metrics/daily_event.cc	85	DailyEvent::DailyEvent	DailyEvent::new
+components/metrics/daily_event.cc	85	DailyEvent::RegisterPref	DailyEvent::register_pref
+components/metrics/daily_event.cc	85	DailyEvent::AddObserver	DailyEvent::add_observer
+components/metrics/daily_event.cc	85	DailyEvent::AddObserverClosure	DailyEvent::add_observer_closure
+components/metrics/daily_event.cc	85	DailyEvent::CheckInterval	DailyEvent::check_interval
+components/metrics/daily_event.cc	85	DailyEvent::OnInterval	DailyEvent::on_interval
+components/metrics/environment_recorder.h	29	(file)	EnvironmentRecorder struct
+components/metrics/environment_recorder.cc	94	(file)	pref names and the SHA-1 helper constants (code below)
+components/metrics/environment_recorder.cc	94	Sha1AsHexForSystemProfile	sha1_as_hex_for_system_profile
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::EnvironmentRecorder	EnvironmentRecorder::new
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::SerializeAndRecordEnvironmentToPrefs	EnvironmentRecorder::serialize_and_record_environment_to_prefs
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::RecordGpuInfoToPrefsIfNeeded	EnvironmentRecorder::record_gpu_info_to_prefs_if_needed
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::LoadEnvironmentFromPrefs	EnvironmentRecorder::load_environment_from_prefs
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::ClearEnvironmentFromPrefs	EnvironmentRecorder::clear_environment_from_prefs
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::GetLastBuildtime	EnvironmentRecorder::get_last_buildtime
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::GetLastVersion	EnvironmentRecorder::get_last_version
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::SetBuildtimeAndVersion	EnvironmentRecorder::set_buildtime_and_version
+components/metrics/environment_recorder.cc	94	EnvironmentRecorder::RegisterPrefs	EnvironmentRecorder::register_prefs
+components/metrics/early_metrics_guard.h	23	(file)	EarlyMetricsGuard struct
+components/metrics/early_metrics_guard.cc	43	(file)	the active guard in a thread_local (code below)
+components/metrics/early_metrics_guard.cc	43	EarlyMetricsGuard::EarlyMetricsGuard	EarlyMetricsGuard::new
+components/metrics/early_metrics_guard.cc	43	EarlyMetricsGuard::~EarlyMetricsGuard	builtin Drop for EarlyMetricsGuard
+components/metrics/early_metrics_guard.cc	43	EarlyMetricsGuard::IsEarlyMetricsRecordingActive	EarlyMetricsGuard::is_early_metrics_recording_active
+components/metrics/early_metrics_guard.cc	43	EarlyMetricsGuard::GetCachedSystemProfile	EarlyMetricsGuard::get_cached_system_profile
+components/metrics/early_metrics_guard.cc	43	EarlyMetricsGuard::GetOrLoadCachedSystemProfile	get_or_load_cached_system_profile
+components/metrics/expired_histograms_checker.h	23	(file)	RecordHistogramChecker trait
+components/metrics/expired_histograms_checker.cc	33	(file)	constants and the allowlist separator (code below)
+components/metrics/expired_histograms_checker.cc	33	ExpiredHistogramsChecker::ExpiredHistogramsChecker	ExpiredHistogramsChecker::new
+components/metrics/expired_histograms_checker.cc	33	ExpiredHistogramsChecker::ShouldRecord	ExpiredHistogramsChecker::should_record
+components/metrics/expired_histograms_checker.cc	33	ExpiredHistogramsChecker::InitAllowlist	ExpiredHistogramsChecker::init_allowlist
+components/metrics/serialization/serialization_utils.h	21	(file)	SerializationUtils functions, declared as free functions (code below)
+components/metrics/serialization/serialization_utils.cc	207	(file)	constants MAX_MESSAGES_PER_READ and MESSAGE_MAX_LENGTH
+components/metrics/serialization/serialization_utils.cc	207	ReadMessage	read_message
+components/metrics/serialization/serialization_utils.cc	207	ReadAndTruncateOrDeleteMetricsFromFile	read_and_truncate_or_delete_metrics_from_file
+components/metrics/serialization/serialization_utils.cc	207	SerializationUtils::ParseSample	parse_sample
+components/metrics/serialization/serialization_utils.cc	207	SerializationUtils::ReadAndTruncateMetricsFromFile	read_and_truncate_metrics_from_file
+components/metrics/serialization/serialization_utils.cc	207	SerializationUtils::ReadAndDeleteMetricsFromFile	read_and_delete_metrics_from_file
+components/metrics/serialization/serialization_utils.cc	207	SerializationUtils::WriteMetricToFile	write_metric_to_file
+components/metrics/structured/flushed_map.h	49	(file)	FlushedMap struct and FlushedKey users (code below)
+components/metrics/structured/flushed_map.h	49	FlushedMap::keys	FlushedMap::keys
+components/metrics/structured/flushed_map.h	49	FlushedMap::resource_info	FlushedMap::resource_info
+components/metrics/structured/flushed_map.h	49	FlushedMap::IsInitialized	FlushedMap::is_initialized
+components/metrics/structured/flushed_map.h	49	FlushedMap::empty	FlushedMap::empty
+components/metrics/structured/flushed_map.cc	182	(file)	constants and the state struct (code below)
+components/metrics/structured/flushed_map.cc	182	DeleteFilesOnBackgroundThread	delete_files_on_background_thread
+components/metrics/structured/flushed_map.cc	182	BuildKeysFromDirOnBackgroundThread	build_keys_from_dir
+components/metrics/structured/flushed_map.cc	182	FlushedMap::FlushedMap	FlushedMap::new
+components/metrics/structured/flushed_map.cc	182	FlushedMap::Purge	FlushedMap::purge
+components/metrics/structured/flushed_map.cc	182	FlushedMap::Flush	FlushedMap::flush
+components/metrics/structured/flushed_map.cc	182	FlushedMap::ReadKey	FlushedMap::read_key
+components/metrics/structured/flushed_map.cc	182	FlushedMap::DeleteKey	FlushedMap::delete_key
+components/metrics/structured/flushed_map.cc	182	FlushedMap::DeleteKeys	FlushedMap::delete_keys
+components/metrics/structured/flushed_map.cc	182	FlushedMap::GenerateFilePath	FlushedMap::generate_file_path
+components/metrics/structured/flushed_map.cc	182	FlushedMap::OnKeysLoaded	on_keys_loaded
+components/metrics/structured/flushed_map.cc	182	FlushedMap::OnFlushed	on_flushed
+components/metrics/structured/lib/histogram_util.h	24	(file)	StructuredMetricsError enum
+components/metrics/structured/lib/histogram_util.cc	7	(file)	no constants (code below)
+components/metrics/structured/lib/histogram_util.cc	7	LogInternalError	log_internal_error
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	(file)	RuleInputStream and RuleOutputStream traits, and the Create functions
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleInputStream::FetchNextRule	RuleInputStream::fetch_next_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleInputStream::GetUrlRule	RuleInputStream::get_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleInputStream::GetStyleRule	RuleInputStream::get_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleOutputStream::PutUrlRule	RuleOutputStream::put_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleOutputStream::PutStyleRule	RuleOutputStream::put_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.h	40	RuleOutputStream::Finish	RuleOutputStream::finish
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	(file)	the Create functions, RulesetFormat use, and the helper classes (code below)
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ReadStreamToString	read_stream_to_bytes
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	IsTrivialParseError	is_trivial_parse_error
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStreamImpl::ProtobufRuleInputStreamImpl	RulesCursor::new
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStreamImpl::FetchNextRule	RulesCursor::fetch_next_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStreamImpl::GetUrlRule	RulesCursor::get_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStreamImpl::GetStyleRule	RulesCursor::get_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleInputStream::FilterListRuleInputStream	builtin struct literal in create_rule_input_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleInputStream::FetchNextRule	FilterListRuleInputStream::fetch_next_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleInputStream::GetUrlRule	FilterListRuleInputStream::get_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleInputStream::GetStyleRule	FilterListRuleInputStream::get_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleOutputStream::FilterListRuleOutputStream	builtin struct literal in create_rule_output_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleOutputStream::PutUrlRule	FilterListRuleOutputStream::put_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleOutputStream::PutStyleRule	FilterListRuleOutputStream::put_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	FilterListRuleOutputStream::Finish	FilterListRuleOutputStream::finish
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStream::ProtobufRuleInputStream	builtin struct literal in create_rule_input_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStream::FetchNextRule	ProtobufRuleInputStream::fetch_next_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStream::GetUrlRule	ProtobufRuleInputStream::get_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleInputStream::GetStyleRule	ProtobufRuleInputStream::get_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleOutputStream::ProtobufRuleOutputStream	builtin struct literal in create_rule_output_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleOutputStream::PutUrlRule	ProtobufRuleOutputStream::put_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleOutputStream::PutStyleRule	ProtobufRuleOutputStream::put_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	ProtobufRuleOutputStream::Finish	ProtobufRuleOutputStream::finish
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleInputStream::UnindexedRulesetRuleInputStream	builtin struct literal in create_rule_input_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleInputStream::FetchNextRule	UnindexedRulesetRuleInputStream::fetch_next_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleInputStream::GetUrlRule	UnindexedRulesetRuleInputStream::get_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleInputStream::GetStyleRule	UnindexedRulesetRuleInputStream::get_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleInputStream::ReadNextChunk	UnindexedRulesetRuleInputStream::read_next_chunk
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleOutputStream::UnindexedRulesetRuleOutputStream	builtin struct literal in create_rule_output_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleOutputStream::PutUrlRule	UnindexedRulesetRuleOutputStream::put_url_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleOutputStream::PutStyleRule	UnindexedRulesetRuleOutputStream::put_style_rule
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	UnindexedRulesetRuleOutputStream::Finish	UnindexedRulesetRuleOutputStream::finish
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	RuleInputStream::Create	create_rule_input_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	RuleOutputStream::Create	create_rule_output_stream
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	TransferRules	transfer_rules
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	DeleteUrlRuleOrAmend	delete_url_rule_or_amend
+components/subresource_filter/tools/ruleset_converter/rule_stream.cc	394	DeleteStyleRuleOrAmend	delete_style_rule_or_amend

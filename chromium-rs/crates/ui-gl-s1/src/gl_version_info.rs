@@ -10,6 +10,7 @@
 //! start with "OpenGL ES " returns an error from [`GlVersionInfo::new`]
 //! instead of ending the process. The `DCHECK`s are not ported.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use ui_gfx_s1::extension_set::ExtensionSet;
 
 /// The version string does not start with "OpenGL ES ". C++ ends the process
@@ -68,7 +69,7 @@ const ES_PREFIX: &str = "OpenGL ES ";
 /// the empty ones. This is `base::SplitStringPiece` with those options.
 fn split_pieces(s: &str) -> Vec<&str> {
     s.split([' ', '-', '(', ')', '@'])
-        .map(|piece| piece.trim())
+        .map(trim_ascii_whitespace)
         .filter(|piece| !piece.is_empty())
         .collect()
 }
@@ -76,7 +77,7 @@ fn split_pieces(s: &str) -> Vec<&str> {
 /// Splits `s` at `sep`, trims the pieces and drops the empty ones.
 fn split_trimmed(s: &str, sep: char) -> Vec<&str> {
     s.split(sep)
-        .map(|piece| piece.trim())
+        .map(trim_ascii_whitespace)
         .filter(|piece| !piece.is_empty())
         .collect()
 }

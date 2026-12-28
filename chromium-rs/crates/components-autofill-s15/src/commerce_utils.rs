@@ -9,6 +9,7 @@
 //! [`parsed_price_tracking_data`], because the orphan rule of Rust does not let
 //! this crate implement the `ProtoTypeName` trait for `PriceTrackingData`.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use chromium_proto::components::commerce::core::proto::price_tracking::{
     BuyableProduct, PriceTrackingData,
 };
@@ -24,7 +25,7 @@ const PRICE_TRACKING_DATA_TYPE_NAME: &str = "commerce.PriceTrackingData";
 /// `base::SplitString` with `TRIM_WHITESPACE` and `SPLIT_WANT_NONEMPTY` gives it.
 fn last_name_part(name: &str) -> Option<&str> {
     name.split(['.', '/'])
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .rfind(|part| !part.is_empty())
 }
 

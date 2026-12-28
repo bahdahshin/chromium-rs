@@ -10,6 +10,7 @@
 //! and the function lookup) is per thread here, so that tests on several
 //! threads do not share it.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::rc::Rc;
@@ -599,7 +600,7 @@ pub(crate) fn split_extension_list(s: &str) -> Vec<&str> {
     if s.is_empty() {
         return Vec::new();
     }
-    s.split(' ').map(str::trim).collect()
+    s.split(' ').map(trim_ascii_whitespace).collect()
 }
 
 /// `FilterGLExtensionList`: the extensions of `extensions` (a space separated

@@ -72,6 +72,10 @@
 //!   `SubstitutionResult::ToString()`.
 //! - An input piece of the unknown type panics, as the C++ `NOTREACHED()` ends
 //!   the process.
+//! - `OnDeviceContext::get_or_create_session` returns `()`. The C++
+//!   `GetOrCreateSession()` returns `mojo::Remote<Session>&`. The Rust version
+//!   keeps the session in the context and does not return a handle to it. The
+//!   session is reached through the context's own methods.
 
 pub mod on_device_context;
 pub mod prediction_model_component_configs;

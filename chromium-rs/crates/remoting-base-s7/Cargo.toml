@@ -1,0 +1,30 @@
+[package]
+name = "remoting-base-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

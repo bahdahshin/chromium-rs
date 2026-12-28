@@ -1,0 +1,26 @@
+[package]
+name = "components-metrics-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/metrics"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s4 = { path = "../components-history-s4" }
+components-leveldb-proto-s3 = { path = "../components-leveldb-proto-s3" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+components-metrics-s4 = { path = "../components-metrics-s4" }
+components-metrics-s5 = { path = "../components-metrics-s5" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-subresource-filter-s1 = { path = "../components-subresource-filter-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+media/filters/audio_clock.h	46	(file)	struct AudioClock and struct AudioData in audio_clock.rs
+media/filters/audio_clock.h	46	AudioClock::front_timestamp	AudioClock::front_timestamp
+media/filters/audio_clock.h	46	AudioClock::back_timestamp	AudioClock::back_timestamp
+media/filters/audio_clock.cc	132	(file)	constants and types of audio_clock.cc in audio_clock.rs
+media/filters/audio_clock.cc	132	AudioClock::AudioClock	AudioClock::new
+media/filters/audio_clock.cc	132	AudioClock::WroteAudio	AudioClock::wrote_audio
+media/filters/audio_clock.cc	132	AudioClock::CompensateForSuspendedWrites	AudioClock::compensate_for_suspended_writes
+media/filters/audio_clock.cc	132	AudioClock::TimeUntilPlayback	AudioClock::time_until_playback
+media/filters/audio_clock.cc	132	AudioClock::ContiguousAudioDataBufferedForTesting	AudioClock::contiguous_audio_data_buffered_for_testing
+media/filters/audio_clock.cc	132	AudioClock::AudioData::AudioData	builtin struct literal of AudioData, whose fields are public
+media/filters/audio_clock.cc	132	AudioClock::PushBufferedAudioData	AudioClock::push_buffered_audio_data
+media/filters/audio_clock.cc	132	AudioClock::PopBufferedAudioData	AudioClock::pop_buffered_audio_data
+media/filters/audio_clock.cc	132	AudioClock::ComputeBufferedMediaDurationMicros	AudioClock::compute_buffered_media_duration_micros
+media/filters/file_data_source.h	38	(file)	struct FileDataSource in file_data_source.rs
+media/filters/file_data_source.h	38	FileDataSource::force_read_errors_for_testing	FileDataSource::force_read_errors_for_testing
+media/filters/file_data_source.h	38	FileDataSource::force_streaming_for_testing	FileDataSource::force_streaming_for_testing
+media/filters/file_data_source.h	38	FileDataSource::bytes_read_for_testing	FileDataSource::bytes_read_for_testing
+media/filters/file_data_source.h	38	FileDataSource::reset_bytes_read_for_testing	FileDataSource::reset_bytes_read_for_testing
+media/filters/file_data_source.cc	54	(file)	constants and types of file_data_source.cc in file_data_source.rs
+media/filters/file_data_source.cc	54	FileDataSource::FileDataSource	FileDataSource::new
+media/filters/file_data_source.cc	54	FileDataSource::Initialize	FileDataSource::initialize_path
+media/filters/file_data_source.cc	54	FileDataSource::Initialize	FileDataSource::initialize_file
+media/filters/file_data_source.cc	54	FileDataSource::Stop	FileDataSource::stop
+media/filters/file_data_source.cc	54	FileDataSource::Abort	FileDataSource::abort
+media/filters/file_data_source.cc	54	FileDataSource::Read	FileDataSource::read
+media/filters/file_data_source.cc	54	FileDataSource::GetSize	FileDataSource::get_size
+media/filters/file_data_source.cc	54	FileDataSource::IsStreaming	FileDataSource::is_streaming
+media/filters/file_data_source.cc	54	FileDataSource::SetBitrate	FileDataSource::set_bitrate
+media/filters/file_data_source.cc	54	FileDataSource::PassedTimingAllowOriginCheck	FileDataSource::passed_timing_allow_origin_check
+media/filters/file_data_source.cc	54	FileDataSource::WouldTaintOrigin	FileDataSource::would_taint_origin
+media/filters/opus_audio_decoder.h	64	(file)	types ExecutionMode and OpusAudioDecoder, traits OpusLibrary and OpusMultistream in opus_audio_decoder.rs
+media/filters/opus_audio_decoder.h	64	OpusAudioDecoder::BindCallbackIfNeeded	OpusAudioDecoder::complete
+media/filters/opus_audio_decoder.cc	355	(file)	constants and helper types of opus_audio_decoder.cc in opus_audio_decoder.rs; OPUS_OK is not compared with a header
+media/filters/opus_audio_decoder.cc	355	OpusMSDecoderDeleter::operator()	builtin Drop of the Box<dyn OpusMultistream>, which the libopus implementation owns
+media/filters/opus_audio_decoder.cc	355	RemapOpusChannelLayout	remap_opus_channel_layout
+media/filters/opus_audio_decoder.cc	355	ParseOpusExtraData	parse_opus_extra_data
+media/filters/opus_audio_decoder.cc	355	BuildOpusChannelMapping	build_opus_channel_mapping
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::OpusAudioDecoder	OpusAudioDecoder::new
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::GetDecoderType	OpusAudioDecoder::get_decoder_type
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::Initialize	OpusAudioDecoder::initialize
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::Decode	OpusAudioDecoder::decode
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::Reset	OpusAudioDecoder::reset
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::~OpusAudioDecoder	builtin Drop impl, which resets the libopus state
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::ConfigureDecoder	OpusAudioDecoder::configure_decoder
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::ResetTimestampState	OpusAudioDecoder::reset_timestamp_state
+media/filters/opus_audio_decoder.cc	355	OpusAudioDecoder::DecodeBuffer	OpusAudioDecoder::decode_buffer
+media/filters/passthrough_dts_audio_decoder.h	43	(file)	struct PassthroughDTSAudioDecoder in passthrough_dts_audio_decoder.rs
+media/filters/passthrough_dts_audio_decoder.cc	86	(file)	constants and types of passthrough_dts_audio_decoder.cc in passthrough_dts_audio_decoder.rs
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::PassthroughDTSAudioDecoder	PassthroughDTSAudioDecoder::new
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::~PassthroughDTSAudioDecoder	builtin Drop, the members are dropped
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::GetDecoderType	PassthroughDTSAudioDecoder::get_decoder_type
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::Initialize	PassthroughDTSAudioDecoder::initialize
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::Decode	PassthroughDTSAudioDecoder::decode
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::Reset	PassthroughDTSAudioDecoder::reset
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::ProcessBuffer	PassthroughDTSAudioDecoder::process_buffer
+media/filters/passthrough_dts_audio_decoder.cc	86	PassthroughDTSAudioDecoder::EncapsulateFrame	PassthroughDTSAudioDecoder::encapsulate_frame
+media/filters/pipeline_controller.h	112	(file)	enum State, the callback types, and struct PipelineController in pipeline_controller.rs
+media/filters/pipeline_controller.cc	328	(file)	constants and types of pipeline_controller.cc in pipeline_controller.rs
+media/filters/pipeline_controller.cc	328	PipelineController::PipelineController	PipelineController::new
+media/filters/pipeline_controller.cc	328	PipelineController::~PipelineController	builtin destructor: the C++ only checks the thread, and the Rust type is not Send
+media/filters/pipeline_controller.cc	328	PipelineController::Start	PipelineController::start
+media/filters/pipeline_controller.cc	328	PipelineController::Seek	PipelineController::seek
+media/filters/pipeline_controller.cc	328	PipelineController::Suspend	PipelineController::suspend
+media/filters/pipeline_controller.cc	328	PipelineController::Resume	PipelineController::resume
+media/filters/pipeline_controller.cc	328	PipelineController::OnDecoderStateLost	PipelineController::on_decoder_state_lost
+media/filters/pipeline_controller.cc	328	PipelineController::IsStable	PipelineController::is_stable
+media/filters/pipeline_controller.cc	328	PipelineController::IsPendingSeek	PipelineController::is_pending_seek
+media/filters/pipeline_controller.cc	328	PipelineController::IsSuspended	PipelineController::is_suspended
+media/filters/pipeline_controller.cc	328	PipelineController::IsPipelineSuspended	PipelineController::is_pipeline_suspended
+media/filters/pipeline_controller.cc	328	PipelineController::OnPipelineStatus	on_pipeline_status
+media/filters/pipeline_controller.cc	328	PipelineController::Dispatch	dispatch
+media/filters/pipeline_controller.cc	328	PipelineController::Stop	PipelineController::stop
+media/filters/pipeline_controller.cc	328	PipelineController::IsPipelineRunning	PipelineController::is_pipeline_running
+media/filters/pipeline_controller.cc	328	PipelineController::GetPlaybackRate	PipelineController::get_playback_rate
+media/filters/pipeline_controller.cc	328	PipelineController::SetPlaybackRate	PipelineController::set_playback_rate
+media/filters/pipeline_controller.cc	328	PipelineController::GetVolume	PipelineController::get_volume
+media/filters/pipeline_controller.cc	328	PipelineController::SetVolume	PipelineController::set_volume
+media/filters/pipeline_controller.cc	328	PipelineController::SetLatencyHint	PipelineController::set_latency_hint
+media/filters/pipeline_controller.cc	328	PipelineController::SetPreservesPitch	PipelineController::set_preserves_pitch
+media/filters/pipeline_controller.cc	328	PipelineController::SetWasPlayedWithUserActivationAndHighMediaEngagement	PipelineController::set_was_played_with_user_activation_and_high_media_engagement
+media/filters/pipeline_controller.cc	328	PipelineController::GetMediaTime	PipelineController::get_media_time
+media/filters/pipeline_controller.cc	328	PipelineController::GetBufferedTimeRanges	PipelineController::get_buffered_time_ranges
+media/filters/pipeline_controller.cc	328	PipelineController::GetMediaDuration	PipelineController::get_media_duration
+media/filters/pipeline_controller.cc	328	PipelineController::DidLoadingProgress	PipelineController::did_loading_progress
+media/filters/pipeline_controller.cc	328	PipelineController::GetStatistics	PipelineController::get_statistics
+media/filters/pipeline_controller.cc	328	PipelineController::SetCdm	PipelineController::set_cdm
+media/filters/pipeline_controller.cc	328	PipelineController::OnEnabledAudioTracksChanged	PipelineController::on_enabled_audio_tracks_changed
+media/filters/pipeline_controller.cc	328	PipelineController::OnSelectedVideoTrackChanged	PipelineController::on_selected_video_track_changed
+media/filters/pipeline_controller.cc	328	PipelineController::OnExternalVideoFrameRequest	PipelineController::on_external_video_frame_request
+media/filters/pipeline_controller.cc	328	PipelineController::FireOnTrackChangeCompleteForTesting	PipelineController::fire_on_track_change_complete_for_testing
+media/filters/pipeline_controller.cc	328	PipelineController::SetRenderMutedAudio	PipelineController::set_render_muted_audio
+media/filters/pipeline_controller.cc	328	PipelineController::OnTrackChangeComplete	on_track_change_complete
+media/filters/symphonia_demuxer_stream.h	86	(file)	struct SymphoniaDemuxerStream in symphonia_demuxer_stream.rs
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::track_id	SymphoniaDemuxerStream::track_id
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::media_track_id	SymphoniaDemuxerStream::media_track_id
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::duration	SymphoniaDemuxerStream::duration
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::is_enabled	SymphoniaDemuxerStream::is_enabled
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::estimated_duration	SymphoniaDemuxerStream::estimated_duration
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::set_liveness	SymphoniaDemuxerStream::set_liveness
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::set_supports_config_changes	SymphoniaDemuxerStream::set_supports_config_changes
+media/filters/symphonia_demuxer_stream.h	86	SymphoniaDemuxerStream::has_pending_read	SymphoniaDemuxerStream::has_pending_read
+media/filters/symphonia_demuxer_stream.cc	209	(file)	constants and the private struct PendingConfigSegment in symphonia_demuxer_stream.rs
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::PendingConfigSegment::PendingConfigSegment	PendingConfigSegment::new
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SymphoniaDemuxerStream	SymphoniaDemuxerStream::new
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::type	SymphoniaDemuxerStream::stream_type
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::liveness	SymphoniaDemuxerStream::liveness
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::Read	SymphoniaDemuxerStream::read
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::EnableBitstreamConverter	SymphoniaDemuxerStream::enable_bitstream_converter
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SupportsConfigChanges	SymphoniaDemuxerStream::supports_config_changes
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::audio_decoder_config	SymphoniaDemuxerStream::audio_decoder_config
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::video_decoder_config	SymphoniaDemuxerStream::video_decoder_config
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::ChangeConfig	SymphoniaDemuxerStream::change_config
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SetEnabled	SymphoniaDemuxerStream::set_enabled
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::EnqueueBuffer	SymphoniaDemuxerStream::enqueue_buffer
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::UpdateEstimatedDuration	SymphoniaDemuxerStream::update_estimated_duration
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SetEndOfStream	SymphoniaDemuxerStream::set_end_of_stream
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::FlushBuffers	SymphoniaDemuxerStream::flush_buffers
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::Stop	SymphoniaDemuxerStream::stop
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::Abort	SymphoniaDemuxerStream::abort
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::HasAvailableCapacity	SymphoniaDemuxerStream::has_available_capacity
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::GetMemoryUsage	SymphoniaDemuxerStream::get_memory_usage
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SatisfyPendingRead	SymphoniaDemuxerStream::satisfy_pending_read
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::SatisfyPendingReadWithEndOfStream	SymphoniaDemuxerStream::satisfy_pending_read_with_end_of_stream
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::DropQueuedPackets	SymphoniaDemuxerStream::drop_queued_packets
+media/filters/symphonia_demuxer_stream.cc	209	SymphoniaDemuxerStream::TotalQueuedPackets	SymphoniaDemuxerStream::total_queued_packets
+media/gpu/vp8_picture.h	22	(file)	struct VP8Picture in vp8_picture.rs
+media/gpu/vp8_picture.cc	11	(file)	no constants in vp8_picture.cc; struct VP8Picture in vp8_picture.rs
+media/gpu/vp8_picture.cc	11	VP8Picture::VP8Picture	VP8Picture::new
+media/gpu/vp8_picture.cc	11	VP8Picture::AsV4L2VP8Picture	VP8Picture::as_v4l2_vp8_picture
+media/gpu/vp8_picture.cc	11	VP8Picture::AsVaapiVP8Picture	VP8Picture::as_vaapi_vp8_picture
+media/gpu/vp8_reference_frame_vector.h	24	(file)	enum Vp8RefType and struct Vp8ReferenceFrameVector in vp8_reference_frame_vector.rs
+media/gpu/vp8_reference_frame_vector.cc	73	(file)	constant NUM_VP8_REFERENCE_BUFFERS in vp8_reference_frame_vector.rs
+media/gpu/vp8_reference_frame_vector.cc	73	Vp8ReferenceFrameVector::Vp8ReferenceFrameVector	Vp8ReferenceFrameVector::new
+media/gpu/vp8_reference_frame_vector.cc	73	Vp8ReferenceFrameVector::~Vp8ReferenceFrameVector	builtin Drop, the Rc slots are dropped
+media/gpu/vp8_reference_frame_vector.cc	73	Vp8ReferenceFrameVector::Refresh	Vp8ReferenceFrameVector::refresh
+media/gpu/vp8_reference_frame_vector.cc	73	Vp8ReferenceFrameVector::Clear	Vp8ReferenceFrameVector::clear
+media/gpu/vp8_reference_frame_vector.cc	73	Vp8ReferenceFrameVector::GetFrame	Vp8ReferenceFrameVector::get_frame

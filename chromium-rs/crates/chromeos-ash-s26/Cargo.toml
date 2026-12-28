@@ -1,0 +1,45 @@
+[package]
+name = "chromeos-ash-s26"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/login/auth/recovery"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s15 = { path = "../chromeos-ash-s15" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s18 = { path = "../chromeos-ash-s18" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s25 = { path = "../chromeos-ash-s25" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+crypto-s1 = { path = "../crypto-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

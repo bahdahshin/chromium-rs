@@ -15,6 +15,7 @@
 //! The C++ `ScopedConfigForTesting<T>::Get()` returns a mutable reference. Here
 //! [`ScopedConfigForTesting::update`] changes the cached value instead.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::any::{Any, TypeId};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -1261,7 +1262,7 @@ impl Config for SuggestPathClientConfig {
         // Split on commas, trim the whitespace, and drop what is empty.
         let allowed_clients = param_value
             .split(',')
-            .map(str::trim)
+            .map(trim_ascii_whitespace)
             .filter(|client| !client.is_empty())
             .map(str::to_owned)
             .collect();

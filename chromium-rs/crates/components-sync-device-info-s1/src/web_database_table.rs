@@ -10,7 +10,7 @@
 //! here, because the [`Database`] trait has its version number methods.
 
 use components_services_s1::os_crypt_async::common::encryptor::Encryptor;
-use std::any::TypeId;
+use std::any::{Any, TypeId};
 use std::rc::Rc;
 use std::sync::Arc;
 use third_party_api::sql::Database;
@@ -69,7 +69,11 @@ impl WebDatabaseTableBase {
 
 /// `WebDatabaseTable`: a table of the web database. Each table is a type that
 /// holds a [`WebDatabaseTableBase`].
-pub trait WebDatabaseTable {
+///
+/// A `&mut dyn WebDatabaseTable` can be turned into a `&mut dyn Any`, and from
+/// there back into the type of the table, as `FromWebDatabase` of each C++
+/// table does with a cast.
+pub trait WebDatabaseTable: Any {
     /// `GetTypeKey()`.
     fn get_type_key(&self) -> TypeKey;
 

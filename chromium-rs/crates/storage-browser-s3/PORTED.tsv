@@ -1,0 +1,120 @@
+# C++ file	lines	function	in Rust
+storage/browser/file_system/copy_or_move_hook_delegate_composite.h	44	(file)	CopyOrMoveHookDelegateComposite, Parent
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	(file)	barrier, Barrier helpers and the status and error reductions
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	StatusReduction	status_reduction
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	ErrorReduction	error_reduction
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CreateBarrier	create_barrier
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CreateErrorBarrier	create_error_barrier
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CreateStatusCallback	create_status_callback
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CreateErrorCallback	create_error_callback
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::CreateOrAdd	CopyOrMoveHookDelegateComposite::create_or_add
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::CopyOrMoveHookDelegateComposite	CopyOrMoveHookDelegateComposite::new
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnBeginProcessFile	CopyOrMoveHookDelegateComposite::on_begin_process_file
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnBeginProcessDirectory	CopyOrMoveHookDelegateComposite::on_begin_process_directory
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnProgress	CopyOrMoveHookDelegateComposite::on_progress
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnError	CopyOrMoveHookDelegateComposite::on_error
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnEndCopy	CopyOrMoveHookDelegateComposite::on_end_copy
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnEndMove	CopyOrMoveHookDelegateComposite::on_end_move
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::OnEndRemoveSource	CopyOrMoveHookDelegateComposite::on_end_remove_source
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::CopyOrMoveHookDelegateComposite	CopyOrMoveHookDelegateComposite::from_parent
+storage/browser/file_system/copy_or_move_hook_delegate_composite.cc	165	CopyOrMoveHookDelegateComposite::Add	CopyOrMoveHookDelegateComposite::add
+storage/browser/file_system/sandbox_origin_database.h	57	(file)	SandboxOriginDatabase, RecoveryOption, InitOption, RepairableEnv
+storage/browser/file_system/sandbox_origin_database.cc	328	(file)	ORIGIN_DATABASE_NAME, ORIGIN_KEY_PREFIX, LAST_PATH_KEY, MINIMUM_REPORT_INTERVAL_HOURS, INIT_STATUS_HISTOGRAM, REPAIR_HISTOGRAM, InitSandboxOriginStatus, SandboxOriginRepairResult, parse_leveldb_int, delete_path_recursively, create_directory, string_to_file_path
+storage/browser/file_system/sandbox_origin_database.cc	328	OriginToOriginKey	origin_to_origin_key
+storage/browser/file_system/sandbox_origin_database.cc	328	LastPathKey	LAST_PATH_KEY
+storage/browser/file_system/sandbox_origin_database.cc	328	IndicatesCorruption	indicates_corruption
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::SandboxOriginDatabase	SandboxOriginDatabase::new
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::Init	SandboxOriginDatabase::init
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::RepairDatabase	SandboxOriginDatabase::repair_database
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::HandleError	SandboxOriginDatabase::handle_error
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::ReportInitStatus	SandboxOriginDatabase::report_init_status
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::HasOriginPath	SandboxOriginDatabase::has_origin_path
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::GetPathForOrigin	SandboxOriginDatabase::get_path_for_origin
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::RemovePathForOrigin	SandboxOriginDatabase::remove_path_for_origin
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::ListAllOrigins	SandboxOriginDatabase::list_all_origins
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::DropDatabase	SandboxOriginDatabase::drop_database
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::RewriteDatabase	SandboxOriginDatabase::rewrite_database
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::GetDatabasePath	SandboxOriginDatabase::get_database_path
+storage/browser/file_system/sandbox_origin_database.cc	328	SandboxOriginDatabase::GetLastPathNumber	SandboxOriginDatabase::get_last_path_number
+storage/browser/quota/storage_policy_observer.h	55	(file)	StoragePolicyObserver, ApplyPolicyUpdatesCallback
+storage/browser/quota/storage_policy_observer.cc	120	(file)	IoThreadObserver, OriginState, Entry, Core, mojom_origin, gurl_from_bytes
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserverIOThread::StoragePolicyObserverIOThread	builtin IoThreadObserver struct literal in StoragePolicyObserver::new
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserverIOThread::~StoragePolicyObserverIOThread	StoragePolicyObserver::drop (removal from the policy)
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserverIOThread::OnPolicyChanged	IoThreadObserver::on_policy_changed
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::StoragePolicyObserver	StoragePolicyObserver::new
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::~StoragePolicyObserver	StoragePolicyObserver::drop
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::StartTrackingOrigin	StoragePolicyObserver::start_tracking_origin
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::StartTrackingOrigins	StoragePolicyObserver::start_tracking_origins
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::StopTrackingOrigin	StoragePolicyObserver::stop_tracking_origin
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::OnPolicyChanged	StoragePolicyObserver::on_policy_changed
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::ShouldPurgeOnShutdownForTesting	StoragePolicyObserver::should_purge_on_shutdown_for_testing
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::ShouldPurgeOnShutdown	Core::should_purge_on_shutdown
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::OnPolicyChangedForOrigins	Core::on_policy_changed_for_origins
+storage/browser/quota/storage_policy_observer.cc	120	StoragePolicyObserver::AddPolicyUpdate	Core::add_policy_update
+remoting/protocol/display_size.h	34	(file)	DisplaySize
+remoting/protocol/display_size.h	34	DisplaySize::DisplaySize	builtin derived Default of DisplaySize
+remoting/protocol/display_size.h	34	DisplaySize::DisplaySize	DisplaySize::new
+remoting/protocol/display_size.h	34	DisplaySize::FromPixels	DisplaySize::from_pixels
+remoting/protocol/display_size.cc	32	(file)	DisplaySize derives PartialEq and Eq
+remoting/protocol/display_size.cc	32	DisplaySize::IsEmpty	DisplaySize::is_empty
+remoting/protocol/display_size.cc	32	DisplaySize::WidthAsPixels	DisplaySize::width_as_pixels
+remoting/protocol/display_size.cc	32	DisplaySize::WidthAsDips	DisplaySize::width_as_dips
+remoting/protocol/display_size.cc	32	DisplaySize::HeightAsPixels	DisplaySize::height_as_pixels
+remoting/protocol/display_size.cc	32	DisplaySize::HeightAsDips	DisplaySize::height_as_dips
+remoting/protocol/display_size.cc	32	DisplaySize::GetDpi	DisplaySize::get_dpi
+remoting/protocol/display_size.cc	32	DisplaySize::GetScalingFactor	DisplaySize::get_scaling_factor
+remoting/protocol/display_size.cc	32	operator<<	DisplaySize::fmt
+remoting/protocol/pairing_client_authenticator.h	33	(file)	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	(file)	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::PairingClientAuthenticator	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::Start	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::StartPaired	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::state	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::CreateSpakeAuthenticatorWithPin	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/pairing_client_authenticator.cc	58	PairingClientAuthenticator::OnPinFetched	missing needs PairingAuthenticatorBase::set_spake2_authenticator (pub(crate) in remoting-protocol-s4) and an asynchronous CreateSpakeAuthenticatorWithPin (the base's factory is synchronous)
+remoting/protocol/negotiating_client_authenticator.h	40	(file)	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	(file)	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::NegotiatingClientAuthenticator	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::ProcessMessage	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::GetNextMessage	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::CreateAuthenticatorForCurrentMethod	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::CreateSharedSecretAuthenticator	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/negotiating_client_authenticator.cc	138	NegotiatingClientAuthenticator::is_paired	missing needs PairingClientAuthenticator for the PAIRED method, which is blocked as above
+remoting/protocol/validating_authenticator.h	55	(file)	ValidationResult, ResultCallback, ValidationCallback, ValidatingAuthenticator
+remoting/protocol/validating_authenticator.cc	140	(file)	with_current, process_message_in_slot, ChildCall, update_state, on_validate_complete, notify_state_change_after_accepted
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::ValidatingAuthenticator	ValidatingAuthenticator::new
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::credentials_type	ValidatingAuthenticator::credentials_type
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::implementing_authenticator	ValidatingAuthenticator::implementing_authenticator
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::state	ValidatingAuthenticator::state
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::started	ValidatingAuthenticator::started
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::rejection_reason	ValidatingAuthenticator::rejection_reason
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::rejection_details	ValidatingAuthenticator::rejection_details
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::GetAuthKey	ValidatingAuthenticator::get_auth_key
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::GetSessionPolicies	ValidatingAuthenticator::get_session_policies
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::ProcessMessage	ValidatingAuthenticator::process_message
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::GetNextMessage	ValidatingAuthenticator::get_next_message
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::OnValidateComplete	on_validate_complete
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::UpdateState	update_state
+remoting/protocol/validating_authenticator.cc	140	ValidatingAuthenticator::NotifyStateChangeAfterAccepted	ValidatingAuthenticator::notify_state_change_after_accepted
+remoting/protocol/webrtc_audio_source_adapter.h	35	(file)	SourceState, AudioObserver, ObserverInterface, AudioSourceInterface, WebrtcAudioSourceAdapter
+remoting/protocol/webrtc_audio_source_adapter.cc	153	(file)	SinkList, Core, samples_per_frame, CHANNELS, BYTES_PER_SAMPLE, AUDIO_FRAME_DURATION_MICROS
+remoting/protocol/webrtc_audio_source_adapter.cc	153	NotifyAudioSinks	SinkList::notify
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::Core	builtin Core struct literal in WebrtcAudioSourceAdapter::new
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::~Core	builtin Core dropped with its last Rc
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::Start	Core::start
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::Pause	Core::pause
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::AddSink	SinkList::add
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::RemoveSink	SinkList::remove
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Core::OnAudioPacket	Core::on_audio_packet
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::WebrtcAudioSourceAdapter	WebrtcAudioSourceAdapter::new
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::~WebrtcAudioSourceAdapter	WebrtcAudioSourceAdapter::drop
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Start	WebrtcAudioSourceAdapter::start
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::Pause	WebrtcAudioSourceAdapter::pause
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::state	WebrtcAudioSourceAdapter::state
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::remote	WebrtcAudioSourceAdapter::remote
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::RegisterAudioObserver	WebrtcAudioSourceAdapter::register_audio_observer
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::UnregisterAudioObserver	WebrtcAudioSourceAdapter::unregister_audio_observer
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::AddSink	WebrtcAudioSourceAdapter::add_sink
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::RemoveSink	WebrtcAudioSourceAdapter::remove_sink
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::RegisterObserver	WebrtcAudioSourceAdapter::register_observer
+remoting/protocol/webrtc_audio_source_adapter.cc	153	WebrtcAudioSourceAdapter::UnregisterObserver	WebrtcAudioSourceAdapter::unregister_observer

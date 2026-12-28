@@ -5,6 +5,7 @@
 //! The parts of `base::SysInfo` that these files use: the values of
 //! `/etc/lsb-release` and whether the system is Chrome OS.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::cell::RefCell;
 
 thread_local! {
@@ -37,11 +38,11 @@ pub fn parse_lsb_release(lsb_release: &str) -> Vec<(String, String)> {
         let Some((key, value)) = line.split_once('=') else {
             continue;
         };
-        let key = key.trim();
+        let key = trim_ascii_whitespace(key);
         if key.is_empty() {
             continue;
         }
-        let value = value.trim().to_string();
+        let value = trim_ascii_whitespace(value).to_string();
         match pairs.iter_mut().find(|(existing, _)| existing == key) {
             Some(entry) => entry.1 = value,
             None => pairs.push((key.to_string(), value)),

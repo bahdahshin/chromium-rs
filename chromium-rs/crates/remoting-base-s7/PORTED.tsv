@@ -1,0 +1,69 @@
+# C++ file	lines	function	in Rust
+remoting/base/compute_engine_service_client.h	50	(file)	module compute_engine_service_client: ComputeEngineServiceClient, ResponseCallback
+remoting/base/compute_engine_service_client.cc	224	(file)	module compute_engine_service_client: the traffic annotation functions and the metadata URL format
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::ComputeEngineServiceClient	ComputeEngineServiceClient::new
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::GetInstanceIdentityToken	ComputeEngineServiceClient::get_instance_identity_token
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::GetServiceAccountAccessToken	ComputeEngineServiceClient::get_service_account_access_token
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::GetServiceAccountScopes	ComputeEngineServiceClient::get_service_account_scopes
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::CancelPendingRequests	ComputeEngineServiceClient::cancel_pending_requests
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::ExecuteRequest	execute_request
+remoting/base/compute_engine_service_client.cc	224	ComputeEngineServiceClient::OnRequestComplete	on_request_complete
+remoting/base/gaia_oauth_client.h	53	(file)	module gaia_oauth_client: GaiaOAuthClient, CompletionCallback
+remoting/base/gaia_oauth_client.cc	75	(file)	module gaia_oauth_client: MAX_GAIA_RETRIES, State, DelegateAdapter
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::GaiaOAuthClient	GaiaOAuthClient::new
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::GetCredentialsFromAuthCode	get_credentials_from_auth_code
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::OnGetTokensResponse	on_get_tokens_response
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::OnRefreshTokenResponse	on_refresh_token_response
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::SendResponse	send_response
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::OnGetUserEmailResponse	on_get_user_email_response
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::OnOAuthError	on_oauth_error
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::OnNetworkError	on_network_error
+remoting/base/gaia_oauth_client.cc	75	GaiaOAuthClient::Request::Request	builtin struct literal Request
+remoting/base/leaky_bucket.h	24	(file)	module leaky_bucket: LeakyBucket, UNLIMITED_DEPTH
+remoting/base/leaky_bucket.h	24	LeakyBucket::rate	rate
+remoting/base/leaky_bucket.cc	41	(file)	module leaky_bucket: ticks_now, MICROSECONDS_PER_SECOND
+remoting/base/leaky_bucket.cc	41	LeakyBucket::LeakyBucket	LeakyBucket::new
+remoting/base/leaky_bucket.cc	41	LeakyBucket::RefillOrSpill	refill_or_spill
+remoting/base/leaky_bucket.cc	41	LeakyBucket::GetEmptyTime	get_empty_time
+remoting/base/leaky_bucket.cc	41	LeakyBucket::UpdateRate	update_rate
+remoting/base/leaky_bucket.cc	41	LeakyBucket::UpdateLevel	update_level
+remoting/base/perfetto_trace_merger.h	20	(file)	DEFAULT_MAX_MERGED_PERFETTO_TRACE_BYTES, PerfettoTraceMergeOptions
+remoting/base/perfetto_trace_merger.cc	379	(file)	module perfetto_trace_merger: constants TRACE_PACKET_FIELD_NUMBER, MAX_SEQUENCES_PER_TRACE, GzipCompressor
+remoting/base/perfetto_trace_merger.cc	379	FieldSubspan	missing needs protozero::ProtoDecoder and the field numbers of ClockSnapshot and TracePacket, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	AppendVarInt	append_var_int
+remoting/base/perfetto_trace_merger.cc	379	AppendVarIntField	append_var_int_field
+remoting/base/perfetto_trace_merger.cc	379	AppendTracePacket	append_trace_packet
+remoting/base/perfetto_trace_merger.cc	379	RewritePacketSequenceId	missing needs protozero::ProtoDecoder and the field number of TracePacket.trusted_packet_sequence_id, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	EmitPacket	missing calls RewritePacketSequenceId, which needs the protozero decoder and field numbers not in the tree
+remoting/base/perfetto_trace_merger.cc	379	SequenceAllocState::Remap	remap
+remoting/base/perfetto_trace_merger.cc	379	IsValidKnownPacketFieldWireType	missing needs the field numbers of TracePacket, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	ShouldDropPacketField	missing needs the field numbers of TracePacket, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	ClassifyClockSnapshot	missing needs protozero::ProtoDecoder and the field numbers of ClockSnapshot, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	MergePerfettoTraces	missing needs protozero::ProtoDecoder and the field numbers of Trace, TracePacket and ClockSnapshot, which are not in the tree
+remoting/base/perfetto_trace_merger.cc	379	GzipCompressPerfettoTrace	gzip_compress_perfetto_trace
+remoting/base/protobuf_http_stream_parser.h	43	(file)	module protobuf_http_stream_parser: ProtobufHttpStreamParser, MessageCallback, StreamClosedCallback
+remoting/base/protobuf_http_stream_parser.cc	135	(file)	module protobuf_http_stream_parser: MESSAGES_FIELD_NUMBER, STATUS_FIELD_NUMBER, Input
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::ProtobufHttpStreamParser	ProtobufHttpStreamParser::new
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::Append	ProtobufHttpStreamParser::append
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::HasPendingData	ProtobufHttpStreamParser::has_pending_data
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::ParseStreamIfAvailable	parse_stream_if_available
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::ParseOneField	parse_one_field
+remoting/base/protobuf_http_stream_parser.cc	135	ProtobufHttpStreamParser::ValidateWireType	invalid_wire_type_status
+remoting/base/protobuf_http_stream_request.h	64	(file)	module protobuf_http_stream_request: ProtobufHttpStreamRequest, MessageCallbackOf, STREAM_READY_TIMEOUT_DURATION
+remoting/base/protobuf_http_stream_request.h	64	ProtobufHttpStreamRequest::SetMessageCallback	ProtobufHttpStreamRequest::set_message_callback
+remoting/base/protobuf_http_stream_request.cc	89	(file)	module protobuf_http_stream_request: STREAM_READY_TIMEOUT_DURATION
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::ProtobufHttpStreamRequest	ProtobufHttpStreamRequest::new
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::SetStreamReadyCallback	ProtobufHttpStreamRequest::set_stream_ready_callback
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::SetStreamClosedCallback	ProtobufHttpStreamRequest::set_stream_closed_callback
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnMessage	ProtobufHttpStreamRequest::on_message
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnStreamClosed	missing needs ProtobufHttpRequestBase::invalidator, which remoting-host-s9 keeps pub(crate); see the module documentation
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnAuthFailed	ProtobufHttpStreamRequest::on_auth_failed
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::StartRequestInternal	missing needs ProtobufHttpRequestBase::url_loader, which remoting-host-s9 keeps pub(crate), and ProtobufUrlLoader::download_as_stream, which the trait does not have
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::GetRequestTimeoutDuration	ProtobufHttpStreamRequest::get_request_timeout_duration
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnDataReceived	ProtobufHttpStreamRequest::on_data_received
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnComplete	missing needs the URL loader status (ProtobufHttpRequestBase::url_loader, pub(crate)) and OnStreamClosed, which needs the invalidator
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnRetry	ProtobufHttpStreamRequest::on_retry
+remoting/base/protobuf_http_stream_request.cc	89	ProtobufHttpStreamRequest::OnStreamReadyTimeout	missing calls OnStreamClosed, which needs the invalidator (pub(crate) in remoting-host-s9)
+remoting/base/task_util.h	40	(file)	module task_util: SequenceBoundClient
+remoting/base/task_util.h	40	WrapCallbackToCurrentSequence	wrap_callback_to_current_sequence
+remoting/base/task_util.h	40	PostWithCallback	post_with_callback

@@ -8,6 +8,7 @@
 //! through global state. Here these are passed in, as [`SyntheticResponseEnv`],
 //! so that tests do not share them.
 
+use chromium_base::strings::trim_ascii_whitespace;
 use std::collections::BTreeMap;
 
 use chromium_base::feature::FeatureList;
@@ -76,7 +77,7 @@ fn get_ignored_headers_for_synthetic_response(features: &FeatureList) -> Vec<Str
     SERVICE_WORKER_SYNTHETIC_RESPONSE_IGNORED_HEADERS
         .get_string(features)
         .split(',')
-        .map(str::trim)
+        .map(trim_ascii_whitespace)
         .filter(|name| !name.is_empty())
         .map(str::to_owned)
         .collect()
