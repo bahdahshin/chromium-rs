@@ -7,7 +7,8 @@
 //!
 //! C++ files covered:
 //! - `remoting/host/audio_injector.h`, and `audio_injector.cc` except `IsSupported` and `Create`.
-//! - `remoting/host/chromoting_host_services_client.cc`: `ParseAgentStatusArgs` and the agent state parsing only.
+//! - `remoting/host/chromoting_host_services_client.{h,cc}`, except the two default constructors, the
+//!   server-name constructors and `ConnectToServer`.
 //! - `remoting/host/keyboard_layout_monitor.{h,cc}`, except `KeyboardLayoutMonitor::Create`.
 //! - `remoting/protocol/input_event_tracker.{h,cc}`.
 //! - `remoting/protocol/transport_context.h`, and `transport_context.cc` except `ForTests`.
@@ -15,21 +16,20 @@
 //! - `remoting/signaling/message_channel_strategy.h`.
 //! - `remoting/signaling/registration_manager.h`.
 //!
-//! The C++ files `remoting/host/chromoting_host_services_client.h`,
-//! `remoting/host/input_pipeline.{h,cc}`, `remoting/protocol/jingle_session_manager.{h,cc}`
+//! The C++ files `remoting/host/input_pipeline.{h,cc}`, `remoting/protocol/jingle_session_manager.{h,cc}`
 //! and `remoting/protocol/webrtc_video_encoder_factory.{h,cc}` are not ported.
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because four of its larger classes are
-//! not ported, and four files were not compared with the C++.
+//! This crate has not been accepted, because `InputPipeline`,
+//! `JingleSessionManager` and `WebrtcVideoEncoderFactory` are not ported, and
+//! five files were not compared with the C++.
 //!
 //! ## Not ported
-//! - `ChromotingHostServicesClient` (`chromoting_host_services_client.{h,cc}`), except the parsing. The
-//!   connection to the `ChromotingHostServices` server can use `connect_to_server_by_name` of
-//!   `components-affiliations-s1`, but the class is not written. `GetSessionServices` must return the
-//!   bound `ChromotingSessionServices` object, and the mojo `Remote` of `chromium-mojom` does not expose
-//!   the bound object.
+//! - `ChromotingHostServicesClient::ChromotingHostServicesClient()` and the two constructors that take server
+//!   names, and `ConnectToServer`. They need the named IPC connection: `mojo::IncomingInvitation::Accept`
+//!   and the endpoint of `named_mojo_ipc_server` are in no crate. The class itself is ported with the
+//!   constructor that takes the environment and the connect callback, as the tests use it.
 //! - `AudioInjector::IsSupported` and `AudioInjector::Create` (Linux: `PipewireAudioInjector`, in no crate).
 //! - `KeyboardLayoutMonitor::Create`, which is defined in the platform files.
 //! - `InputPipeline`: `RemoteInputFilter` and `FractionalInputFilter` are in no crate.
@@ -42,13 +42,13 @@
 //!   them as associated types.
 //!
 //! ## Tests not ported
-//! - `chromoting_host_services_client_unittest.cc`: `ServerNotRunning_GetSessionServicesReturnsNull`,
-//!   `NotInRemoteDesktopSession_GetSessionServicesReturnsNull`,
+//! - `chromoting_host_services_client_unittest.cc`: the five connection tests are ported, with the
+//!   fake server as a `ReceiverSet`: `ServerNotRunning_GetSessionServicesReturnsNull`,
+//!   `NotInRemoteDesktopSession_GetSessionServicesReturnsNull` (Linux only, as in the C++),
 //!   `CallGetSessionServicesTwice_SamePointerReturned`,
 //!   `ServerClosesSessionHostReceiver_DisconnectHandlerCalled` and
-//!   `ServerClosesSessionServicesReceiverAndClientReconnects` test the connection and
-//!   `GetSessionServices` of `ChromotingHostServicesClient`, which is not ported (see above).
-//!   `ParseAgentStatusArgs` is ported, with the same inputs and expected values.
+//!   `ServerClosesSessionServicesReceiverAndClientReconnects`. `ParseAgentStatusArgs` is ported, with the
+//!   same inputs and expected values. The C++ `RunLoop` waits are `run_until_idle` in the Rust tests.
 //! - `input_event_tracker_unittest.cc`: all six tests are ported: `NothingToRelease`,
 //!   `ReleaseAllKeys`, `TrackUsbKeyEvents`, `InvalidEventsNotTracked`, `ReleaseAllTouchPoints` and
 //!   `ReleaseAllRemainingTouchPoints`. The gmock matchers are replaced by comparing the recorded
@@ -61,6 +61,9 @@
 //!   after the injections. This keeps the C++ order of the injections.
 //! - The `DomCode` values in `dom_code.rs` are generated from `ui/events/keycodes/dom/dom_code_data.inc`. That table
 //!   is not owned by this slice.
+//! - `ChromotingHostServicesClient` takes `base::Environment` as a closure that answers `HasVar`, and the server
+//!   connection as a closure that returns the pending remote. `GetSessionServices` returns one stable
+//!   `SessionServicesSlot` that forwards calls to the bound remote, and drops them while it is unbound.
 //! - `TransportContext` is used through an `Rc`, and its mutable state is in `Cell` and `RefCell` fields.
 //!   Its socket factory is a type parameter. Its time comes from an injected `Clock`, because
 //!   chromium-base has no global clock.

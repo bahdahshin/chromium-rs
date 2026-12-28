@@ -7,8 +7,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because its 199 C++ tests are not ported,
-//! only 28 tests written for the port check it.
+//! This crate has not been accepted, because about half of its 199 C++ tests
+//! are not ported, and `sql_persistent_store` was not compared with the C++
+//! from beginning to end.
 //!
 //! ## Files covered
 //!
@@ -44,27 +45,79 @@
 //!
 //! ## Tests not ported
 //!
-//! `net/disk_cache/sql/sql_persistent_store_unittest.cc` has 199 tests. None
-//! is ported. Every one of them runs the fixture `SqlPersistentStoreTestBase`,
-//! which creates a real `SqlPersistentStore` on a real SQLite database file and
-//! checks the rows and files that the shard writes. Those expected values come
-//! from `BackendShard`, whose `.cc` is in no slice, so a fake shard cannot give
-//! them. The two tests `DetectAndFixEntryCountMetadataInconsistency` and
-//! `DetectAndFixTotalSizeMetadataInconsistency` are compiled only when
-//! `DCHECK_IS_ON()` is set, and are left out for that reason. The tests,
-//! by fixture:
+//! `net/disk_cache/sql/sql_persistent_store_unittest.cc` has 199 tests. They
+//! are ported in C++ file order, in `sql_persistent_store_unittest.rs`, with
+//! the C++ names in snake case. The fixture runs the store with a fake shard,
+//! `MemoryShard`, which keeps the entries in memory and answers the store's
+//! calls as `BackendShard` does. Its table is `MemoryDb`.
 //!
-//! - `SqlPersistentStoreTest` (166): InitNew, InitWithZeroMaxBytes, InitExisting, ReduceUma, SerialInitialize, SerialInitializeShardFailure, InitRazedTooNew, InitFailsWithCreationDirectoryFailure, InitFailsWithUnwritableFile, SharedCacheEnabledMismatch, SharedCacheEnabledAbsentInOldDatabase, InitWithCorruptDatabase, MaxFileSizeCalculation, GetEntryAndSize, GetEntryAndSizeWithInvalidMetadata, CreateEntry, CreateEntryAlreadyExists, OpenEntrySuccess, OpenEntryNotFound, OpenOrCreateEntryCreatesNew, OpenOrCreateEntryOpensExisting, DoomEntrySuccess, DoomEntryFailsNotFound, DoomEntryFailsWrongResId, DoomEntryWithCorruptSizeRecovers, DeleteDoomedEntrySuccess, DeleteDoomedEntryDeletesBlobs, DeleteDoomedEntryFailsOnLiveEntry, DeleteLiveEntrySuccess, DeleteLiveEntryDeletesBlobs, DeleteLiveEntryFailsNotFound, DeleteLiveEntryFailsOnDoomedEntry, DeleteLiveEntryNonExistentWithIndex, DeleteLiveEntryWithCorruptSizeRecovers, DeleteAllEntriesNonEmpty, DeleteAllEntriesDeletesBlobs, DeleteAllEntriesEmpty, MaybeRunCleanupDoomedEntriesAfterLoadInMemoryIndex, MaybeRunCleanupDoomedEntriesWithLoadIndexOnInitFeature, MaybeRunCleanupDoomedEntriesMultipleShards, MaybeRunCleanupDoomedEntriesNoDeletion, ChangeEntryCountOverflowRecovers, ChangeTotalSizeOverflowRecovers, StaticResourceSizeEstimation, DeleteLiveEntriesBetweenOneEntry, DeleteLiveEntriesBetween, DeleteLiveEntriesBetweenDeletesBlobs, DeleteLiveEntriesBetweenEmptyCache, DeleteLiveEntriesBetweenNoMatchingEntries, DeleteLiveEntriesBetweenWithCorruptSize, UpdateEntryLastUsedByKeySuccess, UpdateEntryLastUsedByKeyOnNonExistentEntry, UpdateEntryLastUsedByKeyOnDoomedEntry, UpdateEntryLastUsedByKeyNonExistentWithIndex, OpenEntryCheckSumError, WriteAndReadData, BlobCheckSum, ReadEntryDataInvalidDataSizeMismatch, ReadEntryDataCheckSumError, ReadEntryDataInvalidDataRangeOverflow, TrimOverlappingBlobsInvalidDataSizeMismatch, TrimOverlappingBlobsCheckSumError, TrimOverlappingBlobsInvalidDataRangeOverflow, TruncateExistingBlobsInvalidDataSizeMismatch, TruncateExistingBlobsInvalidDataRangeOverflow, WriteEntryDataInvalidArgument, WriteEntryDataInvalidDataBodyEndMismatch, ReadEntryDataInvalidArgument, OverwriteEntryData, AppendEntryData, TruncateEntryData, TruncateWithNullBuffer, TruncateOverlappingMultipleBlobs, TruncateMultipleBlobsWithZeroLengthWrite, OverwriteMultipleBlobsWithoutTruncate, WriteToDoomedEntry, WriteEntryDataNotFound, WriteEntryDataNullBufferNoTruncate, WriteEntryDataZeroLengthBufferNoTruncate, TruncateWithNullBufferExtendingBody, ExtendWithNullBufferNoTruncate, WriteEntryDataComplexOverlap, WriteEntryDataWithMultipleBuffers, WriteEntryDataCreatesNew, WriteEntryDataCreatesNewDoomed, SparseRead, GetEntryAvailableRangeNoData, GetEntryAvailableRangeNoOverlap, GetEntryAvailableRangeFullOverlap, GetEntryAvailableRangeQueryEndsInData, GetEntryAvailableRangeQueryStartsInData, GetEntryAvailableRangeQueryContainsData, GetEntryAvailableRangeContained, GetEntryAvailableRangeContiguousBlobs, GetEntryAvailableRangeNonContiguousBlobs, GetEntryAvailableRangeMultipleBlobsStopsAtGap, OpenNextEntryEmptyCache, OpenNextEntrySingleEntry, OpenNextEntryMultipleEntries, OpenNextEntrySkipsDoomed, InitializeCallbackNotRunOnStoreDestruction, CreateEntryCallbackNotRunOnStoreDestruction, OpenEntryCallbackNotRunOnStoreDestruction, OpenOrCreateEntryCallbackNotRunOnStoreDestruction, DoomEntryCallbackNotRunOnStoreDestruction, DeleteDoomedEntryCallbackNotRunOnStoreDestruction, DeleteLiveEntryCallbackNotRunOnStoreDestruction, DeleteAllEntriesCallbackNotRunOnStoreDestruction, OpenNextEntryCallbackNotRunOnStoreDestruction, DeleteLiveEntriesBetweenCallbackNotRunOnStoreDestruction, UpdateEntryLastUsedByKeyCallbackNotRunOnStoreDestruction, UpdateLastUsedByResIdCallbackNotRunOnStoreDestruction, UpdateEntryHeaderAndLastUsedCallbackNotRunOnStoreDestruction, WriteDataCallbackNotRunOnStoreDestruction, ReadDataCallbackNotRunOnStoreDestruction, CalculateSizeOfEntriesBetween, CalculateSizeOfEntriesBetweenOverflow, CalculateSizeOfEntriesBetweenExcludesDoomed, GetEntryAvailableRangeCallbackNotRunOnStoreDestruction, CalculateSizeOfEntriesBetweenCallbackNotRunOnStoreDestruction, ShouldStartEvictionReturnsTrueWhenSizeExceedsHighWatermark, StartEvictionReducesSizeToLowWatermark, StartEvictionWithConsolidatedInMemoryIndexDoesNotCorruptSize, StartEvictionExcludesGivenKeys, ShouldStartEvictionReturnsFalseWhileInProgress, IndexState, IndexReloads, LoadIndexOnInitFeature, IndexLoadNotInitializedFailure, SimulateDbFailureInitializationFailure, SimulateDbFailure, AfterRazeAndPoisoned, ShouldStartEvictionReturnsFalseAfterRazeAndPoisoned, GetEvictionUrgency, IdleTimeEviction, IdleTimeEvictionAbortsDuringEviction, EvictionPausesOnAbortFlagSet, ResumeEvictionCanBePaused, ResumeEvictionRespectsExcludedResIds, ResumeEvictionHandlesModifiedEntrySize, ResumeEvictionDatabaseError, ResumePendingEvictionInternalNotFound, ResumePendingEvictionDoomedEntry, ResumeEvictionWithMultipleShardsBiasedToShardZero, ResumeEvictionWithMultipleShards, IdleTimeResumeEvictionAbortsDuringEviction, ResumeEvictionSyncFinishOnAbortFlagSet, DoomEntryWhileIndexLoading, DoomedEntryBeforeIndexLoadNotIncorrectlyCleanedUp, DoomEntryRecoversIndexOnDbFailure, DoomEntryRecoversIndexOnNotFound, DoomedEntryDuringEvictionRemovedFromIndexAfterReturn, InMemoryIndexDuringResumePendingEviction, DoomEntryDbFailureEvictionRace, SetAndGetEntryInMemoryData, StartEvictionEvictsLargerEntriesFirst, StartEvictionEvictsOlderEntriesFirstSizeAndPriorityAwareEviction, StartEvictionEvictsOlderEntriesFirstLeastRecentlyUsedEviction, StartEvictionPrioritizesHighPriorityEntries, StartEvictionPrioritizesHighPriorityEntriesWithConsolidatedIndex, EvictionCollectsMetadata, SecondEvictionUsesInMemoryIndex, InMemoryEvictionRespectsPriority, InMemoryEvictionRespectsExcludedResIds, DetectAndFixEntryCountMetadataInconsistency, DetectAndFixTotalSizeMetadataInconsistency.
-//! - `SqlPersistentStoreWriteEntryTest` (11): Success, SuccessCreateNew, SuccessCreateNewDoomed, NonExistentEntry, DoomedEntry, HeaderReplace, HeaderGrow, HeaderShrink, BytesUsageMismatchCorruptionDetectedAndRolledBack, BodyEndMismatchCorruptionDetectedAndRolledBack, MultipleBuffers.
-//! - `SqlPersistentStoreWalModeTest` (4): WalCheckpoint, WalCheckpointSerial, WalCheckpointMultipleShards, WalCheckpointSerialMultipleShards.
-//! - `SqlPersistentStoreIncrementalVacuumTest` (5): EnableIncrementalVacuum, RunIncrementalVacuum, DoNotRunIncrementalVacuumWhenActive, AbortIncrementalVacuum, RunIncrementalVacuumPreservesRemainingEntries.
-//! - `SqlPersistentStoreSharedCacheTest` (13): MoveBlobsToSharedCache, DeleteDoomedEntryDeletesSharedCacheResource, MaybeRunCleanupDoomedEntriesDeletesSharedCacheResource, DeleteLiveEntryDeletesSharedCacheResource, DeleteLiveEntriesBetweenDeletesSharedCacheResource, EvictionDeletesSharedCacheResource, ResumePendingEvictionDeletesSharedCacheResource, OpenEntryPopulatesSharedCacheHandles, OpenOrCreateEntryPopulatesSharedCacheHandles, OpenEntryDeletesEntryAndReturnsNotFoundOnSharedCacheFailure, OpenOrCreateEntryRecreatesEntryOnSharedCacheFailure, OpenEntryGetCacheByDbIdFailure, OpenOrCreateEntryGetCacheByDbIdFailure.
+//! 88 of the 199 tests are ported. Ten of them are the tests of
+//! `SqlPersistentStoreWriteEntryTest`, which have the names
+//! `write_entry_data_and_metadata_*` in Rust.
 //!
-//! The store's own logic is tested in `store_tests`, with a fake shard. Those
-//! tests are not the C++ tests above.
+//! Not ported. Each reason below is a limit of the fake, `MemoryShard`, or of
+//! the crate's test setup. The porting rules do not accept these as reasons,
+//! so these tests are still open and count as not ported:
+//!
+//! - `InitRazedTooNew`, `InitWithCorruptDatabase`, `InitFailsWithUnwritableFile`,
+//!   `InitFailsWithCreationDirectoryFailure`: they change or read the database
+//!   file, its permissions or its directory, and the store here takes no path.
+//! - `SharedCacheEnabledMismatch`, `SharedCacheEnabledAbsentInOldDatabase`:
+//!   they construct `SqlPersistentStore::Backend`, the class of
+//!   `sql_persistent_store_backend.cc`. That file is in no crate and no slice.
+//! - `GetEntryAndSize`, `GetEntryAndSizeWithInvalidMetadata`,
+//!   `ChangeEntryCountOverflowRecovers`, `ChangeTotalSizeOverflowRecovers`: they
+//!   write the entry count and the total size of the meta table with SQL, and
+//!   the fake has no meta table.
+//! - `DoomEntryWithCorruptSizeRecovers`, `DeleteLiveEntryWithCorruptSizeRecovers`,
+//!   `DeleteLiveEntriesBetweenWithCorruptSize`,
+//!   `WriteEntryDataAndMetadataBytesUsageMismatchCorruptionDetectedAndRolledBack`:
+//!   they set `bytes_usage` of a row with SQL, and the fake derives it from the
+//!   rows.
+//! - `StaticResourceSizeEstimation`: it compares the size of the SQLite file.
+//! - `OpenEntryCheckSumError`, `BlobCheckSum`, `ReadEntryDataCheckSumError`,
+//!   `ReadEntryDataInvalidDataSizeMismatch`, `ReadEntryDataInvalidDataRangeOverflow`,
+//!   `TrimOverlappingBlobsCheckSumError`, `TrimOverlappingBlobsInvalidDataSizeMismatch`,
+//!   `TrimOverlappingBlobsInvalidDataRangeOverflow`,
+//!   `TruncateExistingBlobsInvalidDataSizeMismatch`,
+//!   `TruncateExistingBlobsInvalidDataRangeOverflow`: they change the head or
+//!   blob rows with SQL, to a checksum, a size or a range. The fake keeps no
+//!   checksums, and no blob size apart from the length of the data.
+//! - `DetectAndFixEntryCountMetadataInconsistency`,
+//!   `DetectAndFixTotalSizeMetadataInconsistency`: they are compiled only with
+//!   `DCHECK_IS_ON()`, and the crate has no `DCHECK`.
+//! - The 17 tests `*CallbackNotRunOnStoreDestruction`: they check that a
+//!   callback still queued on the task runner is dropped when the store is
+//!   destroyed. The fake runs each callback when the call is made, so there is
+//!   no queued callback to drop.
+//! - `SqlPersistentStoreWalModeTest` (4 tests): they check the SQLite WAL file
+//!   and checkpoints, which the fake does not have.
+//! - `SqlPersistentStoreIncrementalVacuumTest` (5 tests): they check the
+//!   SQLite free pages and the file size, which the fake does not have.
+//! - `SqlPersistentStoreSharedCacheTest` (12 tests): the rows of the shared
+//!   cache are written by `SqlSharedCacheManager`, which has no crate.
+//!
+//! Not ported yet: 46 tests. They are, in C++ order from line 4315 (the first,
+//! `CalculateSizeOfEntriesBetweenOverflow`) to the end of the file, and they
+//! include: `CalculateSizeOfEntriesBetweenExcludesDoomed`,
+//! `ShouldStartEvictionReturnsTrueWhenSizeExceedsHighWatermark`,
+//! `StartEvictionReducesSizeToLowWatermark`,
+//! `StartEvictionWithConsolidatedInMemoryIndexDoesNotCorruptSize`,
+//! `StartEvictionExcludesGivenKeys`, `ShouldStartEvictionReturnsFalseWhileInProgress`,
+//! `IndexState`, `IndexReloads`, `LoadIndexOnInitFeature`,
+//! `IndexLoadNotInitializedFailure`, `SimulateDbFailureInitializationFailure`,
+//! `SimulateDbFailure`, `AfterRazeAndPoisoned`,
+//! `ShouldStartEvictionReturnsFalseAfterRazeAndPoisoned`, `GetEvictionUrgency`,
+//! the eviction and resume-eviction tests, the doom-while-index-loading tests,
+//! `SetAndGetEntryInMemoryData`, the eviction ordering and metadata tests, and
+//! the in-memory eviction tests. The fake needs the eviction, index and raze
+//! models for these.
 //!
 //! ## Differences from the C++
 //!
+//! - The tests of `sql_persistent_store_unittest.cc` use `MemoryShard` in
+//!   place of the SQLite database file. A test then checks the entries that the
+//!   store returns and the table of `MemoryDb`, not the file.
 //! - [`sql_persistent_store::SqlPersistentStore::new`] returns an `Rc`. The
 //!   callbacks hold a `Weak`, where C++ holds a `WeakPtr`. The C++ constructor
 //!   builds the read cache memory monitor, the shared cache manager and the

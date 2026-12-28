@@ -5528,3 +5528,27 @@ fn should_ignore_corrupted_invitation() {
     assert!(!fixture.processor().has_update_response(&hash));
     assert!(!fixture.worker().block_for_encryption());
 }
+
+/// `base::UmaHistogramLongTimes` stores the millisecond count as a 32-bit
+/// sample (`saturated_cast<Sample32>`). A latency beyond that range saturates.
+#[test]
+fn nudged_update_latency_saturates_to_32_bit_sample() {
+    let histograms = Histograms::default();
+    let name = "Sync.NudgedUpdateLatency.PREFERENCE";
+    log_nudged_update_latency(
+        &histograms,
+        DataType::Preferences,
+        TimeDelta::from_millis(10_000_000_000),
+    );
+    log_nudged_update_latency(
+        &histograms,
+        DataType::Preferences,
+        TimeDelta::from_millis(-5),
+    );
+    log_nudged_update_latency(
+        &histograms,
+        DataType::Preferences,
+        TimeDelta::from_millis(42),
+    );
+    assert_eq!(vec![i64::from(i32::MAX), -5, 42], histograms.samples(name));
+}

@@ -97,8 +97,8 @@
 //!   creation time, as the C++ `File::Info` does on Linux.
 //! - `utils`: the ChromeOS branches are behind the cargo feature `chromeos`.
 //! - `utils::VerifyFileHash256` opens with `O_NOFOLLOW` on Linux. The value of
-//!   `O_NOFOLLOW` depends on the processor architecture. Its value was not
-//!   compared with a kernel header in the source tree.
+//!   `O_NOFOLLOW` depends on the processor architecture. The values
+//!   were compared with those of the `libc` crate.
 //! - Test temporary directories are made under `std::env::temp_dir()`, with a
 //!   prefix of the test. The C++ test changes the current directory for
 //!   `CleanupStalePartialDownloadsEmptyCacheRootDoesNothing`. The port does not,

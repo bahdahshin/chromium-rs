@@ -254,3 +254,85 @@ fn memory_dump_provider_writes_both_dumps() {
     assert!(!provider.on_memory_dump(&mut after, None));
     assert!(after.names.is_empty() && after.scalars.is_empty());
 }
+
+/// A registrar that records the registrations of the pool's dump provider.
+#[derive(Default)]
+struct RecordingRegistrar {
+    registered: Mutex<Vec<Arc<super::FrameBufferMemoryDumpProvider>>>,
+    unregistered: Mutex<usize>,
+}
+
+impl super::MemoryDumpRegistrar for RecordingRegistrar {
+    fn register_dump_provider(&self, provider: Arc<super::FrameBufferMemoryDumpProvider>) {
+        self.registered
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .push(provider);
+    }
+
+    fn unregister_and_delete_dump_provider_soon(
+        &self,
+        provider: Arc<super::FrameBufferMemoryDumpProvider>,
+    ) {
+        let registered = self
+            .registered
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        assert!(registered.iter().any(|p| Arc::ptr_eq(p, &provider)));
+        *self
+            .unregistered
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) += 1;
+    }
+}
+
+#[test]
+fn dump_provider_is_registered_once_at_the_first_buffer_and_unregistered_at_shutdown() {
+    let registrar = Arc::new(RecordingRegistrar::default());
+    let pool = FrameBufferPool::new_with_memory_dump_registrar(false, registrar.clone());
+    assert!(registrar
+        .registered
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .is_empty());
+
+    let first = pool.get_frame_buffer(BUFFER_SIZE).expect("first");
+    let second = pool.get_frame_buffer(BUFFER_SIZE).expect("second");
+    assert_eq!(
+        registrar
+            .registered
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .len(),
+        1
+    );
+    pool.release_frame_buffer(&first);
+    pool.release_frame_buffer(&second);
+
+    // The registered provider is the one that dumps this pool.
+    let provider = registrar
+        .registered
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)[0]
+        .clone();
+    let mut pmd = RecordingDump::default();
+    assert!(provider.on_memory_dump(&mut pmd, None));
+    assert_eq!(pmd.names.len(), 2);
+
+    pool.shutdown();
+    assert_eq!(
+        *registrar
+            .unregistered
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner),
+        1
+    );
+}
+
+#[test]
+fn pool_without_registrar_registers_nothing() {
+    let pool = FrameBufferPool::new(false);
+    let handle = pool.get_frame_buffer(BUFFER_SIZE).expect("buffer");
+    pool.release_frame_buffer(&handle);
+    pool.shutdown();
+}

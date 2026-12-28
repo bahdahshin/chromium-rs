@@ -7,22 +7,34 @@ remoting/host/audio_injector.h	31	AudioInjector::GetWeakPtr	get_weak_ptr
 remoting/host/audio_injector.cc	25	(file)	IsSupported and Create are missing below
 remoting/host/audio_injector.cc	25	AudioInjector::IsSupported	missing Linux dispatches to PipewireAudioInjector, which is in no crate
 remoting/host/audio_injector.cc	25	AudioInjector::Create	missing Linux dispatches to PipewireAudioInjector, which is in no crate
-remoting/host/chromoting_host_services_client.h	60	(file)	missing ChromotingHostServicesClient is not ported
-remoting/host/chromoting_host_services_client.cc	235	(file)	parse_agent_status_args AgentStatusArgs parse_agent_state_string
+remoting/host/chromoting_host_services_client.h	60	(file)	missing default constructors and the server-name constructors take the named IPC connection, which is in no crate; the class and its trait are ported
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::AgentStatusArgs	AgentStatusArgs
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ParseAgentStatusArgs	parse_agent_status_args
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient()	missing needs the named IPC connection (ConnectToServer) and base::Environment::Create
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(ServerName)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(vector<ServerName>)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(unique_ptr<Environment>, ConnectToServerCallback)	new
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::~ChromotingHostServicesClient	builtin Drop
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::GetSessionServices	ChromotingHostServicesProvider::get_session_services
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::set_disconnect_handler	ChromotingHostServicesProvider::set_disconnect_handler
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::EnsureConnection	ensure_connection
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::EnsureSessionServicesBinding	ensure_session_services_binding
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::OnDisconnected	on_disconnected
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::OnSessionDisconnected	on_session_disconnected
 remoting/host/chromoting_host_services_client.cc	235	ParseAgentStateString	parse_agent_state_string
-remoting/host/chromoting_host_services_client.cc	235	ConnectToServer	missing the connection is part of the class, which is not ported (components-affiliations-s1 has connect_to_server_by_name for it)
+remoting/host/chromoting_host_services_client.cc	235	ConnectToServer	missing needs mojo::IncomingInvitation::Accept and the named IPC endpoint, which are in no crate
 remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ParseAgentStatusArgs	parse_agent_status_args
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::~ChromotingHostServicesClient	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::GetSessionServices	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::set_disconnect_handler	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureConnection	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureSessionServicesBinding	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnDisconnected	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
-remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnSessionDisconnected	missing the class is not ported: GetSessionServices needs the bound session services object, which chromium-mojom Remote does not expose
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient()	missing needs the named IPC connection (ConnectToServer) and base::Environment::Create
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(ServerName)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(vector<ServerName>)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(unique_ptr<Environment>, ConnectToServerCallback)	new
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::~ChromotingHostServicesClient	builtin Drop
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::GetSessionServices	ChromotingHostServicesProvider::get_session_services
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::set_disconnect_handler	ChromotingHostServicesProvider::set_disconnect_handler
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureConnection	ensure_connection
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureSessionServicesBinding	ensure_session_services_binding
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnDisconnected	on_disconnected
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnSessionDisconnected	on_session_disconnected
 remoting/host/input_pipeline.h	49	(file)	missing RemoteInputFilter and FractionalInputFilter are in no crate
 remoting/host/input_pipeline.h	49	InputPipeline::disable_input_filter	missing RemoteInputFilter and FractionalInputFilter are in no crate
 remoting/host/input_pipeline.h	49	InputPipeline::observing_input_filter	missing RemoteInputFilter and FractionalInputFilter are in no crate
@@ -44,6 +56,8 @@ remoting/protocol/input_event_tracker.h	38	(file)	InputEventTracker
 remoting/protocol/input_event_tracker.h	38	InputEventTracker::set_input_stub	set_input_stub
 remoting/protocol/input_event_tracker.cc	121	(file)	InputEventTracker
 remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InputEventTracker	new
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InputEventTracker(InputStub*)	with_input_stub
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::~InputEventTracker	builtin Drop, the C++ destructor only destroys the members
 remoting/protocol/input_event_tracker.cc	121	InputEventTracker::IsKeyPressed	is_key_pressed
 remoting/protocol/input_event_tracker.cc	121	InputEventTracker::PressedKeyCount	pressed_key_count
 remoting/protocol/input_event_tracker.cc	121	InputEventTracker::ReleaseAll	release_all

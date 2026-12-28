@@ -6,9 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because all 121 C++ tests of the data
-//! type worker are ported, but neither the tests nor the files were compared
-//! with the C++ from beginning to end.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -20,7 +19,9 @@
 //!
 //! - `DataTypeRegistry` observes the sync encryption handler through a handle
 //!   that the owner gives, with [`data_type_registry::DataTypeRegistry::observe_encryption_handler`].
-//!   Its `Drop` removes it again, as the C++ destructor does.
+//!   Its `Drop` removes it again, as the C++ destructor does. If the handler is
+//!   borrowed at that moment, the registration stays. The observer then does
+//!   nothing, because its weak reference to the registry no longer upgrades.
 //! - `DataTypeRegistry::keystore_keys_handler` is ported with a handle that the
 //!   owner sets, see [`data_type_registry::DataTypeRegistry::set_keystore_keys_handler`].
 //! - `DLOG` and `DVLOG` messages. They have no effect on the behaviour.
@@ -39,7 +40,8 @@
 //! `data_type_worker_unittest.cc` has 121 cases. Each has a test of the same name
 //! in the test module of `data_type_worker`. That module also has tests that the
 //! C++ does not have, for the nudges that the processor posts during
-//! `connect_sync` and during a failed commit. The three password sharing
+//! `connect_sync` and during a failed commit, and for the saturation of the
+//! latency sample. The three password sharing
 //! invitation cases are in the same module, after the commit tests.
 //!
 //! The C++ fixture helpers `SetModelThreadIsSynchronous` and `PumpModelThread`
@@ -84,9 +86,11 @@
 //!   tests only check that a blob decrypts, so the difference is not visible.
 //! - The mock invalidation tracker shares its state through `Rc`, and uses `i32`
 //!   IDs. The C++ tracker is a `scoped_refptr` with `int64_t` IDs.
-//! - `Sync.NudgedUpdateLatency.*` is recorded with `Histograms::record` as a
-//!   plain number of milliseconds. The C++ uses `base::UmaHistogramLongTimes`,
-//!   which has its own bucket layout.
+//! - `Sync.NudgedUpdateLatency.*` is recorded with `Histograms::record` as the
+//!   number of milliseconds, saturated to the 32-bit range. The C++ uses
+//!   `base::UmaHistogramLongTimes`, which has 50 buckets from 1 ms to 1 h. The
+//!   `Histograms` handle keeps raw samples and has no bucket layout, so the
+//!   bucket of a sample is not recorded.
 //! - `FakeCryptographer` has no key agreement. Its cross-user public key is 32
 //!   bytes, unique to each instance. Its encryption joins the recipient's public
 //!   key and the plaintext. Its decryption returns the rest of a blob only when

@@ -19,11 +19,13 @@ use std::rc::Rc;
 use net_base_s1::ip_address::IPAddress;
 use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s2::net_error_list::ERR_IO_PENDING;
+use net_log_s1::net_log::NetLog;
+use net_log_s1::net_log_source::NetLogSource;
 use net_socket_s1::socket_descriptor::SocketDescriptor;
 
 use crate::server_socket::{AcceptCallback, AcceptedSocket, ServerSocket};
 use crate::tcp_client_socket::TcpClientSocket;
-use crate::tcp_socket::{AcceptedTcpSocket, TcpAcceptCallback, TcpSocket};
+use crate::tcp_socket::{AcceptedTcpSocket, TcpAcceptCallback, TcpSocket, TcpSocketFactory};
 
 /// A listening TCP socket.
 pub struct TCPServerSocket {
@@ -42,6 +44,16 @@ impl TCPServerSocket {
             pending_accept: Rc::new(Cell::new(false)),
             adopted_opened_socket: false,
         }
+    }
+
+    /// `TCPServerSocket(net_log, source)`: the socket is made by `factory`
+    /// with no socket performance watcher.
+    pub fn with_socket_factory(
+        factory: &dyn TcpSocketFactory,
+        net_log: Option<&NetLog>,
+        source: &NetLogSource,
+    ) -> Self {
+        Self::new(factory.create(None, net_log, source))
     }
 
     /// Takes ownership of `socket`, which has been opened, but may or may not
@@ -139,232 +151,419 @@ impl ServerSocket for TCPServerSocket {
 #[cfg(test)]
 mod tests {
     use std::cell::RefCell;
+    use std::rc::Rc;
 
-    use net_base_s1::ip_address::IPAddress;
-    use net_base_s2::net_error_list::{ERR_ADDRESS_INVALID, ERR_ADDRESS_IN_USE, ERR_FAILED};
-    use net_base_s3::completion_once_callback::CompletionOnceCallback;
-    use net_base_s3::network_handle::NetworkHandle;
+    use net_base_s2::net_error_list::{
+        ERR_ADDRESS_INVALID, ERR_ADDRESS_IN_USE, ERR_CONNECTION_REFUSED, ERR_FAILED, OK,
+    };
+    use net_base_s3::network_handle::INVALID_NETWORK_HANDLE;
     use net_base_s4::address_list::AddressList;
-    use net_base_s4::io_buffer::IOBuffer;
-    use net_extras_s1::net_log_with_source::NetLogWithSource;
-    use net_log_s1::network_traffic_annotation::NetworkTrafficAnnotationTag;
-    use net_socket_s1::socket_performance_watcher::SocketPerformanceWatcher;
-    use net_socket_s1::socket_tag::SocketTag;
+    use net_base_s4::io_buffer::{FillOnceIOBuffer, IOBuffer, StringIOBuffer};
+    use net_log_s1::network_traffic_annotation::{
+        define_network_traffic_annotation, NetworkTrafficAnnotationTag, StringLiteralToHash,
+    };
+    use net_socket_s1::socket::Socket;
+    use net_socket_s1::stream_socket::StreamSocket;
 
     use super::*;
+    use crate::fake_tcp_socket::{
+        accepted_socket, boxed, complete_accept, connect_pair, ipv4, new_state, SharedState,
+    };
 
-    /// Records the calls and returns the results that the test sets.
-    struct FakeTcpSocket {
-        log: Rc<RefCell<Vec<String>>>,
-        bind_result: i32,
-        pending_callback: Rc<RefCell<Option<TcpAcceptCallback>>>,
+    fn annotation() -> &'static NetworkTrafficAnnotationTag {
+        Box::leak(Box::new(define_network_traffic_annotation(
+            StringLiteralToHash::new("socket_test"),
+            "",
+        )))
     }
 
-    fn ok_or(code: i32) -> Result<(), i32> {
-        if code == 0 {
-            Ok(())
-        } else {
-            Err(code)
-        }
+    /// A server socket over a scripted fake, with the state the test checks.
+    fn make_server(bind_result: i32) -> (TCPServerSocket, SharedState) {
+        let state = new_state();
+        state.borrow_mut().bind_result = bind_result;
+        (TCPServerSocket::new(boxed(&state)), state)
     }
 
-    impl TcpSocket for FakeTcpSocket {
-        fn adopt_unconnected_socket(&mut self, _socket: SocketDescriptor) -> Result<(), i32> {
-            self.log.borrow_mut().push("adopt".to_string());
-            Ok(())
-        }
-        fn open(&mut self, _family: net_base_s2::address_family::AddressFamily) -> Result<(), i32> {
-            self.log.borrow_mut().push("open".to_string());
-            Ok(())
-        }
-        fn set_ipv6_only(&mut self, ipv6_only: bool) -> Result<(), i32> {
-            self.log.borrow_mut().push(format!("ipv6_only={ipv6_only}"));
-            Ok(())
-        }
-        fn set_default_options_for_server(&mut self) -> Result<(), i32> {
-            self.log.borrow_mut().push("options".to_string());
-            Ok(())
-        }
-        fn bind(&mut self, _address: &IPEndPoint) -> Result<(), i32> {
-            self.log.borrow_mut().push("bind".to_string());
-            ok_or(self.bind_result)
-        }
-        fn listen(&mut self, backlog: i32) -> Result<(), i32> {
-            self.log.borrow_mut().push(format!("listen={backlog}"));
-            Ok(())
-        }
-        fn close(&mut self) {
-            self.log.borrow_mut().push("close".to_string());
-        }
-        fn get_local_address(&self) -> Result<IPEndPoint, i32> {
-            Ok(IPEndPoint::new(
-                IPAddress::from_ipv4(127, 0, 0, 1),
-                80,
-                None,
-            ))
-        }
-        fn accept(&mut self, callback: TcpAcceptCallback) -> Result<AcceptedTcpSocket, i32> {
-            *self.pending_callback.borrow_mut() = Some(callback);
-            Err(ERR_IO_PENDING)
-        }
-        fn detach_from_thread(&mut self) {}
-        fn net_log(&self) -> NetLogWithSource<'static> {
-            NetLogWithSource::default()
-        }
-        fn is_valid(&self) -> bool {
-            false
-        }
-        fn set_default_options_for_client(&mut self) {}
-        fn bind_to_network(&mut self, _network: NetworkHandle) -> Result<(), i32> {
-            Ok(())
-        }
-        fn get_peer_address(&self) -> Result<IPEndPoint, i32> {
-            Err(ERR_FAILED)
-        }
-        fn connect(&mut self, _endpoint: &IPEndPoint, _callback: CompletionOnceCallback) -> i32 {
-            ERR_FAILED
-        }
-        fn is_connected(&self) -> bool {
-            false
-        }
-        fn is_connected_and_idle(&self) -> bool {
-            false
-        }
-        fn set_keep_alive(&mut self, _enable: bool, _delay: i32) -> bool {
-            false
-        }
-        fn set_no_delay(&mut self, _no_delay: bool) -> bool {
-            false
-        }
-        fn socket_performance_watcher(&mut self) -> Option<&mut dyn SocketPerformanceWatcher> {
-            None
-        }
-        fn start_logging_multiple_connect_attempts(&mut self, _addresses: &AddressList) {}
-        fn end_logging_multiple_connect_attempts(&mut self, _result: i32) {}
-        fn read(
-            &mut self,
-            _buf: Rc<dyn IOBuffer>,
-            _buf_len: i32,
-            _callback: CompletionOnceCallback,
-        ) -> i32 {
-            ERR_FAILED
-        }
-        fn read_if_ready(
-            &mut self,
-            _buf: Rc<dyn IOBuffer>,
-            _buf_len: i32,
-            _callback: CompletionOnceCallback,
-        ) -> i32 {
-            ERR_FAILED
-        }
-        fn cancel_read_if_ready(&mut self) -> i32 {
-            ERR_FAILED
-        }
-        fn write(
-            &mut self,
-            _buf: Rc<dyn IOBuffer>,
-            _buf_len: i32,
-            _callback: CompletionOnceCallback,
-            _traffic_annotation: &NetworkTrafficAnnotationTag,
-        ) -> i32 {
-            ERR_FAILED
-        }
-        fn set_receive_buffer_size(&mut self, _size: i32) -> i32 {
-            ERR_FAILED
-        }
-        fn set_send_buffer_size(&mut self, _size: i32) -> i32 {
-            ERR_FAILED
-        }
-        fn socket_descriptor_for_testing(&self) -> SocketDescriptor {
-            -1
-        }
-        fn apply_socket_tag(&mut self, _tag: &SocketTag) {}
+    /// A client socket that connects to `server`, over a scripted fake.
+    fn client_to(server: &IPEndPoint) -> (TcpClientSocket, SharedState) {
+        let state = new_state();
+        let socket = TcpClientSocket::from_socket_for_network(
+            boxed(&state),
+            AddressList::from_endpoint(server.clone()),
+            INVALID_NETWORK_HANDLE,
+        );
+        (socket, state)
     }
 
-    type CallLog = Rc<RefCell<Vec<String>>>;
-    type PendingAccept = Rc<RefCell<Option<TcpAcceptCallback>>>;
+    /// The result of an accept callback, recorded in the returned cell.
+    type Recorded = Rc<RefCell<Option<Result<AcceptedSocket, i32>>>>;
 
-    fn make_server(bind_result: i32) -> (TCPServerSocket, CallLog, PendingAccept) {
-        let log = Rc::new(RefCell::new(Vec::new()));
-        let pending_callback = Rc::new(RefCell::new(None));
-        let socket = FakeTcpSocket {
-            log: Rc::clone(&log),
-            bind_result,
-            pending_callback: Rc::clone(&pending_callback),
-        };
+    fn recording_accept() -> (AcceptCallback, Recorded) {
+        let cell: Recorded = Rc::new(RefCell::new(None));
+        let seen = Rc::clone(&cell);
         (
-            TCPServerSocket::new(Box::new(socket)),
-            log,
-            pending_callback,
+            Box::new(move |result| *seen.borrow_mut() = Some(result)),
+            cell,
         )
     }
 
-    fn v4_endpoint() -> IPEndPoint {
-        IPEndPoint::new(IPAddress::from_ipv4(127, 0, 0, 1), 8080, None)
+    fn take_accepted(cell: &Recorded) -> AcceptedSocket {
+        cell.borrow_mut()
+            .take()
+            .expect("the accept callback ran")
+            .expect("the accept succeeded")
+    }
+
+    /// The local address of a server listening on the IPv4 loopback.
+    fn listen_on_loopback(server: &mut TCPServerSocket) -> IPEndPoint {
+        assert_eq!(server.listen(&ipv4(1, 4321), 5, None), Ok(()));
+        server.get_local_address().expect("the socket is listening")
     }
 
     #[test]
     fn listen_opens_sets_options_binds_then_listens() {
-        let (mut server, log, _) = make_server(0);
-        assert_eq!(server.listen(&v4_endpoint(), 5, None), Ok(()));
-        assert_eq!(*log.borrow(), ["open", "options", "bind", "listen=5"]);
+        let (mut server, state) = make_server(0);
+        assert_eq!(server.listen(&ipv4(1, 8080), 5, None), Ok(()));
+        assert_eq!(
+            state.borrow().log,
+            ["open", "options", "bind 8080", "listen=5"]
+        );
     }
 
     #[test]
     fn listen_sets_ipv6_only_before_the_options() {
-        let (mut server, log, _) = make_server(0);
+        let (mut server, state) = make_server(0);
         let any = IPEndPoint::new(IPAddress::ipv6_all_zeros(), 8080, None);
         assert_eq!(server.listen(&any, 1, Some(true)), Ok(()));
         assert_eq!(
-            *log.borrow(),
-            ["open", "ipv6_only=true", "options", "bind", "listen=1"]
+            state.borrow().log,
+            ["open", "ipv6_only=true", "options", "bind 8080", "listen=1"]
         );
     }
 
     #[test]
     fn listen_closes_the_socket_when_bind_fails() {
-        let (mut server, log, _) = make_server(ERR_ADDRESS_IN_USE);
+        let (mut server, state) = make_server(ERR_ADDRESS_IN_USE);
         assert_eq!(
-            server.listen(&v4_endpoint(), 5, None),
+            server.listen(&ipv4(1, 8080), 5, None),
             Err(ERR_ADDRESS_IN_USE)
         );
-        assert_eq!(*log.borrow(), ["open", "options", "bind", "close"]);
+        assert_eq!(
+            state.borrow().log,
+            ["open", "options", "bind 8080", "close"]
+        );
     }
 
     #[test]
     fn listen_with_address_and_port_rejects_a_bad_literal() {
-        let (mut server, log, _) = make_server(0);
+        let (mut server, state) = make_server(0);
         assert_eq!(
             server.listen_with_address_and_port("not-an-ip", 80, 5),
             Err(ERR_ADDRESS_INVALID)
         );
-        assert!(log.borrow().is_empty());
+        assert!(state.borrow().log.is_empty());
     }
 
     #[test]
     fn accept_pending_clears_the_flag_when_the_callback_runs() {
-        let (mut server, _log, pending_callback) = make_server(0);
-        let results = Rc::new(RefCell::new(Vec::new()));
+        let (mut server, server_state) = make_server(0);
+        assert_eq!(server.listen(&ipv4(1, 8080), 5, None), Ok(()));
 
-        let seen = Rc::clone(&results);
-        assert_eq!(
-            server
-                .accept(Box::new(move |result| {
-                    seen.borrow_mut().push(result.err());
-                }))
-                .err(),
-            Some(ERR_IO_PENDING)
-        );
+        let (callback, seen) = recording_accept();
+        assert_eq!(server.accept(callback).err(), Some(ERR_IO_PENDING));
         assert!(server.pending_accept.get());
 
-        let callback = pending_callback.borrow_mut().take();
-        if let Some(callback) = callback {
-            callback(Err(ERR_FAILED));
-        }
-        assert_eq!(*results.borrow(), [Some(ERR_FAILED)]);
+        complete_accept(&server_state, Err(ERR_FAILED));
+        assert!(matches!(seen.borrow_mut().take(), Some(Err(ERR_FAILED))));
         assert!(!server.pending_accept.get());
 
         // A new accept is allowed again, and it waits as before.
-        assert_eq!(server.accept(Box::new(|_| {})).err(), Some(ERR_IO_PENDING));
+        let (callback, _) = recording_accept();
+        assert_eq!(server.accept(callback).err(), Some(ERR_IO_PENDING));
+    }
+
+    // The tests below are ports of the C++ tests of tcp_server_socket_unittest.cc.
+    // The C++ tests use real loopback sockets. Here the kernel's answers are
+    // scripted: the test gives the server the accepted sockets, and it completes
+    // the pending accepts. The client side is a scripted client socket.
+
+    #[test]
+    fn accept() {
+        let (mut server, server_state) = make_server(0);
+        let local = listen_on_loopback(&mut server);
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+        assert_eq!(
+            connecting_state.borrow().connected_to,
+            std::slice::from_ref(&local)
+        );
+
+        // The connection is waiting, so the accept returns at once.
+        let (peer, _peer_state) = accepted_socket(ipv4(1, 40000));
+        server_state.borrow_mut().accept_results.push_back(Ok(peer));
+        let (callback, seen) = recording_accept();
+        let accepted = server.accept(callback).expect("the accept returns at once");
+        assert!(seen.borrow().is_none());
+
+        // |peer_address| should be correctly populated.
+        assert_eq!(accepted.peer_address.address(), local.address());
+
+        // Both sockets should be on the loopback network interface.
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+    }
+
+    // Test Accept() callback.
+    #[test]
+    fn accept_async() {
+        let (mut server, server_state) = make_server(0);
+        let local = listen_on_loopback(&mut server);
+
+        let (callback, seen) = recording_accept();
+        assert_eq!(server.accept(callback).err(), Some(ERR_IO_PENDING));
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        // The connection arrives, and the test completes the accept.
+        let (peer, _peer_state) = accepted_socket(ipv4(1, 40000));
+        complete_accept(&server_state, Ok(peer));
+
+        let accepted = take_accepted(&seen);
+        // |peer_address| should be correctly populated.
+        assert_eq!(accepted.peer_address.address(), local.address());
+        // Both sockets should be on the loopback network interface.
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+    }
+
+    // Test Accept() when client disconnects right after trying to connect.
+    #[test]
+    fn accept_client_disconnect_after_connect() {
+        let (mut server, server_state) = make_server(0);
+        let local = listen_on_loopback(&mut server);
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        let (peer, _peer_state) = accepted_socket(ipv4(1, 40000));
+        server_state.borrow_mut().accept_results.push_back(Ok(peer));
+        let (callback, _seen) = recording_accept();
+        let accepted = server.accept(callback).expect("the accept returns at once");
+        connecting_socket.disconnect();
+        assert!(!connecting_socket.is_connected());
+
+        // The accepted connection is still returned, with its peer address.
+        assert_eq!(accepted.peer_address.address(), local.address());
+        assert!(accepted.socket.is_connected());
+    }
+
+    // Accept two connections simultaneously.
+    #[test]
+    fn accept2_connections() {
+        let (mut server, server_state) = make_server(0);
+        let local = listen_on_loopback(&mut server);
+
+        let (callback, seen) = recording_accept();
+        assert_eq!(server.accept(callback).err(), Some(ERR_IO_PENDING));
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        let (mut connecting_socket2, connecting_state2) = client_to(&local);
+        connecting_state2.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket2.connect(Box::new(|_| {})), OK);
+
+        // The first connection is accepted through the pending callback.
+        let (peer, _peer_state) = accepted_socket(ipv4(1, 40001));
+        complete_accept(&server_state, Ok(peer));
+        let accepted = take_accepted(&seen);
+
+        let (peer2, _peer_state2) = accepted_socket(ipv4(1, 40002));
+        server_state
+            .borrow_mut()
+            .accept_results
+            .push_back(Ok(peer2));
+        let (callback2, _seen2) = recording_accept();
+        let accepted2 = server
+            .accept(callback2)
+            .expect("the second accept returns at once");
+
+        assert!(accepted.socket.is_connected());
+        assert!(accepted2.socket.is_connected());
+        // The two accepted sockets are different connections.
+        assert_ne!(accepted.peer_address.port(), accepted2.peer_address.port());
+
+        assert_eq!(accepted.peer_address.address(), local.address());
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+        assert_eq!(accepted2.peer_address.address(), local.address());
+        assert_eq!(
+            accepted2.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+    }
+
+    #[test]
+    fn accept_ipv6() {
+        let (mut server, server_state) = make_server(0);
+        let local_request = IPEndPoint::new(IPAddress::ipv6_localhost(), 4321, None);
+        assert_eq!(server.listen(&local_request, 5, None), Ok(()));
+        let local = server.get_local_address().expect("the socket is listening");
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        let peer_address = IPEndPoint::new(IPAddress::ipv6_localhost(), 40000, None);
+        let (peer, _peer_state) = accepted_socket(peer_address);
+        server_state.borrow_mut().accept_results.push_back(Ok(peer));
+        let (callback, _seen) = recording_accept();
+        let accepted = server.accept(callback).expect("the accept returns at once");
+
+        // |peer_address| should be correctly populated.
+        assert_eq!(accepted.peer_address.address(), local.address());
+
+        // Both sockets should be on the loopback network interface.
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+    }
+
+    /// Connects a client to `dest` and, if the connect should succeed, accepts
+    /// it. The C++ test checks the peer address, which the scripted peer gives
+    /// as `dest` itself, so its IPv4-mapped branch is not reached here.
+    fn attempt_to_connect(
+        server: &mut TCPServerSocket,
+        server_state: &SharedState,
+        port: u16,
+        dest: IPAddress,
+        should_succeed: bool,
+    ) {
+        let (mut connecting_socket, connecting_state) =
+            client_to(&IPEndPoint::new(dest, port, None));
+        if !should_succeed {
+            connecting_state
+                .borrow_mut()
+                .connect_results
+                .push_back(ERR_CONNECTION_REFUSED);
+            assert_eq!(
+                connecting_socket.connect(Box::new(|_| {})),
+                ERR_CONNECTION_REFUSED
+            );
+            return;
+        }
+
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        let (peer, _peer_state) = accepted_socket(IPEndPoint::new(dest, 40000, None));
+        server_state.borrow_mut().accept_results.push_back(Ok(peer));
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        let (callback, _seen) = recording_accept();
+        let accepted = server.accept(callback).expect("the accept returns at once");
+        // |peer_address| should be correctly populated.
+        assert_eq!(accepted.peer_address.address(), &dest);
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(dest)
+        );
+    }
+
+    fn check_accept_ipv6_only(ipv6_only: bool) {
+        let (mut server, server_state) = make_server(0);
+        let any = IPEndPoint::new(IPAddress::ipv6_all_zeros(), 4321, None);
+        assert_eq!(server.listen(&any, 5, Some(ipv6_only)), Ok(()));
+        assert!(server_state
+            .borrow()
+            .log
+            .contains(&format!("ipv6_only={ipv6_only}")));
+        let local = server.get_local_address().expect("the socket is listening");
+        assert!(local.address().is_ipv6());
+
+        // 127.0.0.1 succeeds when |ipv6_only| is false and vice versa.
+        attempt_to_connect(
+            &mut server,
+            &server_state,
+            local.port(),
+            IPAddress::ipv4_localhost(),
+            !ipv6_only,
+        );
+
+        // ::1 succeeds regardless of |ipv6_only|.
+        attempt_to_connect(
+            &mut server,
+            &server_state,
+            local.port(),
+            IPAddress::ipv6_localhost(),
+            true,
+        );
+    }
+
+    #[test]
+    fn accept_ipv6_only_false() {
+        check_accept_ipv6_only(false);
+    }
+
+    #[test]
+    fn accept_ipv6_only_true() {
+        check_accept_ipv6_only(true);
+    }
+
+    #[test]
+    fn accept_io() {
+        let (mut server, server_state) = make_server(0);
+        let local = listen_on_loopback(&mut server);
+
+        let (mut connecting_socket, connecting_state) = client_to(&local);
+        connecting_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(connecting_socket.connect(Box::new(|_| {})), OK);
+
+        // The accepted socket is paired with the client, so that the bytes
+        // written on one side arrive on the other.
+        let (peer, accepted_state) = accepted_socket(ipv4(1, 40000));
+        connect_pair(&connecting_state, &accepted_state);
+        server_state.borrow_mut().accept_results.push_back(Ok(peer));
+        let (callback, _seen) = recording_accept();
+        let mut accepted = server.accept(callback).expect("the accept returns at once");
+
+        // |peer_address| should be correctly populated.
+        assert_eq!(accepted.peer_address.address(), local.address());
+        // Both sockets should be on the loopback network interface.
+        assert_eq!(
+            accepted.socket.get_peer_address().map(|a| *a.address()),
+            Ok(*local.address())
+        );
+
+        let message = b"test message";
+        let write_buffer: Rc<dyn IOBuffer> = Rc::new(StringIOBuffer::new(message.to_vec()));
+        let written = accepted.socket.write(
+            Rc::clone(&write_buffer),
+            i32::try_from(message.len()).unwrap_or(i32::MAX),
+            Box::new(|_| {}),
+            annotation(),
+        );
+        assert_eq!(written, i32::try_from(message.len()).unwrap_or(i32::MAX));
+
+        let read_buffer: Rc<dyn IOBuffer> = Rc::new(FillOnceIOBuffer::new(message.len()));
+        let read = connecting_socket.read(
+            Rc::clone(&read_buffer),
+            i32::try_from(message.len()).unwrap_or(i32::MAX),
+            Box::new(|_| {}),
+        );
+        assert_eq!(read, i32::try_from(message.len()).unwrap_or(i32::MAX));
+        // The bytes must be the ones that were written, not only the count.
+        assert_eq!(read_buffer.first(message.len()), &message[..]);
     }
 }

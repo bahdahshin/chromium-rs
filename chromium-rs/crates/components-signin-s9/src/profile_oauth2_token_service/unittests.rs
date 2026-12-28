@@ -25,7 +25,7 @@ use chromium_base::value::{Dict, Value};
 use chromium_mojom::components::unexportable_keys::mojom::unexportable_key_service::UnexportableSigningKeyId;
 use components_metrics_s2::oauth_multilogin_token_response::OAuthMultiloginTokenResponse;
 use components_prefs_s1::persistent_pref_store::{PersistentPrefStore, PrefReadError};
-use components_prefs_s1::pref_registry::PrefRegistry;
+use components_prefs_s1::pref_registry::{PrefRegistry, RegisteredPrefType, NO_REGISTRATION_FLAGS};
 use components_prefs_s1::pref_store::{PrefStore, PrefStoreObserver};
 use components_prefs_s1::writeable_pref_store::WriteablePrefStore;
 use components_prefs_s2::pref_service::PrefService;
@@ -63,6 +63,9 @@ impl OAuth2AccessTokenManagerForService for NoTokenManager {
     fn remove_diagnostics_observer(&self, _: &Rc<RefCell<()>>) {}
     fn set_max_authorization_token_fetch_retries_for_testing(&self, _: i32) {}
 }
+
+/// The revoked-notified callback of the delegate.
+type RevokedNotifiedCallback = Rc<dyn Fn(&CoreAccountId)>;
 
 /// The callback of a binding-key registration.
 type RegistrationCallback = Box<dyn FnOnce(Option<BindingKeyRegistrationTokenResult>)>;
@@ -162,6 +165,8 @@ struct FakeDelegate {
     fails_binding_assertion: bool,
     token_binding_registration_enabled: bool,
     pending_registration: BTreeMap<String, RegistrationCallback>,
+    /// `on_refresh_token_revoked_notified_callback_`, set by the caller.
+    revoked_notified: Option<RevokedNotifiedCallback>,
 }
 
 impl Default for FakeDelegate {
@@ -179,6 +184,7 @@ impl Default for FakeDelegate {
             fails_binding_assertion: false,
             token_binding_registration_enabled: false,
             pending_registration: BTreeMap::new(),
+            revoked_notified: None,
         }
     }
 }
@@ -223,10 +229,15 @@ impl FakeDelegate {
 
     /// `FireRefreshTokenRevoked`: every observer gets `OnRefreshTokenRevoked`, in
     /// a batch.
+    /// The revoked-notified callback runs last, inside the same batch, as the
+    /// C++ `FireRefreshTokenRevoked` does.
     fn fire_refresh_token_revoked(&mut self, account_id: &CoreAccountId) {
         self.start_batch();
         for observer in &self.observers {
             observer.borrow_mut().on_refresh_token_revoked(account_id);
+        }
+        if let Some(callback) = self.revoked_notified.clone() {
+            callback(account_id);
         }
         self.end_batch();
     }
@@ -348,7 +359,9 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
     fn has_observer(&self) -> bool {
         !self.observers.is_empty()
     }
-    fn set_on_refresh_token_revoked_notified(&mut self, _callback: Rc<dyn Fn(&CoreAccountId)>) {}
+    fn set_on_refresh_token_revoked_notified(&mut self, callback: RevokedNotifiedCallback) {
+        self.revoked_notified = Some(callback);
+    }
     fn set_refresh_token_available_from_source_callback(
         &mut self,
         _callback: RefreshTokenAvailableCallback,
@@ -569,37 +582,43 @@ impl OAuthMultiloginTokenRequest<NoTokenManager> for TestMultiloginRequest {
     }
 }
 
-/// A user store that keeps nothing. The ported tests do not read preferences, so
-/// the service only needs a `PrefService` to exist.
+/// The user prefs of the tests: an in-memory store, which keeps the values that
+/// the service writes, such as the signin-scoped device ID.
 #[derive(Default)]
-struct NoPrefStore;
+struct MemoryPrefStore {
+    values: RefCell<BTreeMap<String, Value>>,
+}
 
-impl PrefStore for NoPrefStore {
+impl PrefStore for MemoryPrefStore {
     fn add_observer(&self, _observer: &Rc<dyn PrefStoreObserver>) {}
     fn remove_observer(&self, _observer: &Rc<dyn PrefStoreObserver>) {}
     fn has_observers(&self) -> bool {
         false
     }
-    fn get_value(&self, _key: &str) -> Option<Value> {
-        None
+    fn get_value(&self, key: &str) -> Option<Value> {
+        self.values.borrow().get(key).cloned()
     }
     fn get_values(&self) -> Dict {
         Dict::default()
     }
 }
 
-impl WriteablePrefStore for NoPrefStore {
-    fn set_value(&self, _key: &str, _value: Value, _flags: u32) {}
+impl WriteablePrefStore for MemoryPrefStore {
+    fn set_value(&self, key: &str, value: Value, _flags: u32) {
+        self.values.borrow_mut().insert(key.to_string(), value);
+    }
     fn remove_value(&self, _key: &str, _flags: u32) {}
     fn get_mutable_value(&self, _key: &str, _visit: &mut dyn FnMut(&mut Value)) -> bool {
         false
     }
     fn report_value_changed(&self, _key: &str, _flags: u32) {}
-    fn set_value_silently(&self, _key: &str, _value: Value, _flags: u32) {}
+    fn set_value_silently(&self, key: &str, value: Value, _flags: u32) {
+        self.values.borrow_mut().insert(key.to_string(), value);
+    }
     fn remove_values_by_prefix_silently(&self, _prefix: &str) {}
 }
 
-impl PersistentPrefStore for NoPrefStore {
+impl PersistentPrefStore for MemoryPrefStore {
     fn read_only(&self) -> bool {
         false
     }
@@ -623,10 +642,25 @@ impl PersistentPrefStore for NoPrefStore {
     }
 }
 
+/// The prefs with the signin-scoped device ID registered, as
+/// `ProfileOAuth2TokenService::RegisterProfilePrefs` does.
+fn make_prefs_with_device_id() -> Rc<PrefService> {
+    let registry = Rc::new(PrefRegistry::new());
+    registry.register_preference(
+        GOOGLE_SERVICES_SIGNIN_SCOPED_DEVICE_ID,
+        Value::String(String::new()),
+        NO_REGISTRATION_FLAGS,
+        RegisteredPrefType::Other,
+    );
+    let mut factory = PrefServiceFactory::default();
+    factory.set_user_prefs(Some(Rc::new(MemoryPrefStore::default())));
+    factory.create(registry)
+}
+
 fn make_prefs() -> Rc<PrefService> {
     let registry = Rc::new(PrefRegistry::new());
     let mut factory = PrefServiceFactory::default();
-    factory.set_user_prefs(Some(Rc::new(NoPrefStore)));
+    factory.set_user_prefs(Some(Rc::new(MemoryPrefStore::default())));
     factory.create(registry)
 }
 
@@ -648,7 +682,10 @@ impl Fixture {
     }
 
     fn with_delegate(delegate: FakeDelegate) -> Self {
-        let prefs = make_prefs();
+        Self::with_delegate_and_prefs(delegate, make_prefs())
+    }
+
+    fn with_delegate_and_prefs(delegate: FakeDelegate, prefs: Rc<PrefService>) -> Self {
         let queue = TaskQueue::default();
         let service =
             ProfileOAuth2TokenService::new(prefs, delegate, queue.clone(), || NoTokenManager);
@@ -904,6 +941,128 @@ fn notification_order_on_refresh_token_revoked_observers() {
         expected.push(Notification::EndBatchChanges { observer });
     }
     assert_eq!(expected, *log.borrow());
+}
+
+/// A token manager that records the accounts of its `cancel_requests_for_account`
+/// calls, for the tests of the revoked-notified callback.
+struct CancelRecordingManager {
+    cancelled: Rc<RefCell<Vec<CoreAccountId>>>,
+}
+
+impl OAuth2AccessTokenManagerForService for CancelRecordingManager {
+    type Request = ();
+    type Consumer = ();
+    type DiagnosticsObserver = ();
+    type UrlLoaderFactory = ();
+
+    fn start_request(&self, _: &CoreAccountId, _: &ScopeSet, _: ()) {}
+    fn start_request_for_client(&self, _: &CoreAccountId, _: &str, _: &str, _: &ScopeSet, _: ()) {}
+    fn start_request_with_context(&self, _: &CoreAccountId, _: (), _: &ScopeSet, _: ()) {}
+    fn invalidate_access_token(&self, _: &CoreAccountId, _: &ScopeSet, _: &str) {}
+    fn cancel_requests_for_account(
+        &self,
+        account_id: &CoreAccountId,
+        error: GoogleServiceAuthError,
+    ) {
+        // `CreateAccountNotFound()` is the only error that the callback passes.
+        assert!(error == GoogleServiceAuthError::create_account_not_found());
+        self.cancelled.borrow_mut().push(account_id.clone());
+    }
+    fn clear_cache_for_account(&self, _: &CoreAccountId) {}
+    fn add_diagnostics_observer(&self, _: Rc<RefCell<()>>) {}
+    fn remove_diagnostics_observer(&self, _: &Rc<RefCell<()>>) {}
+    fn set_max_authorization_token_fetch_retries_for_testing(&self, _: i32) {}
+}
+
+/// The revoked-notified callback of the delegate cancels the requests of the
+/// account in the same call, as the C++ `OnRefreshTokenRevokedNotified` does.
+/// The service is not told about it: the callback is wired by `new`.
+#[test]
+fn revoked_notified_callback_cancels_requests_at_once() {
+    let cancelled = Rc::new(RefCell::new(Vec::new()));
+    let manager_cancelled = Rc::clone(&cancelled);
+    let delegate = FakeDelegate {
+        desktop: true,
+        ..FakeDelegate::default()
+    };
+    let mut service =
+        ProfileOAuth2TokenService::new(make_prefs(), delegate, TaskQueue::default(), move || {
+            CancelRecordingManager {
+                cancelled: manager_cancelled,
+            }
+        });
+    let account_id = CoreAccountId::from_gaia_id(&GaiaId::new("test_user".to_owned()));
+    service.get_delegate_mut().update_credentials(
+        &account_id,
+        "refreshToken",
+        SourceForRefreshTokenOperation::Unknown,
+        &TokenBindingInfo::default(),
+    );
+    // Adding a token does not revoke it.
+    assert!(cancelled.borrow().is_empty());
+
+    // The revocation runs the callback inside the delegate call.
+    service.revoke_credentials(&account_id, SourceForRefreshTokenOperation::Unknown);
+    assert_eq!(vec![account_id.clone()], *cancelled.borrow());
+}
+
+/// After `OverrideAccessTokenManagerForTesting`, the callback cancels on the new
+/// manager, and not on the old one, since the C++ callback reads `token_manager_`
+/// each time it runs.
+#[test]
+fn revoked_notified_callback_follows_the_overridden_token_manager() {
+    let old_cancelled = Rc::new(RefCell::new(Vec::new()));
+    let new_cancelled = Rc::new(RefCell::new(Vec::new()));
+    let manager_cancelled = Rc::clone(&old_cancelled);
+    let delegate = FakeDelegate {
+        desktop: true,
+        ..FakeDelegate::default()
+    };
+    let mut service =
+        ProfileOAuth2TokenService::new(make_prefs(), delegate, TaskQueue::default(), move || {
+            CancelRecordingManager {
+                cancelled: manager_cancelled,
+            }
+        });
+    service.override_access_token_manager_for_testing(CancelRecordingManager {
+        cancelled: Rc::clone(&new_cancelled),
+    });
+    let account_id = CoreAccountId::from_gaia_id(&GaiaId::new("test_user".to_owned()));
+    service.get_delegate_mut().update_credentials(
+        &account_id,
+        "refreshToken",
+        SourceForRefreshTokenOperation::Unknown,
+        &TokenBindingInfo::default(),
+    );
+    service.revoke_credentials(&account_id, SourceForRefreshTokenOperation::Unknown);
+    assert!(old_cancelled.borrow().is_empty());
+    assert_eq!(vec![account_id.clone()], *new_cancelled.borrow());
+}
+
+/// The device ID is recreated when the credentials have loaded and there are no
+/// accounts, unless `RecreateDeviceIdIfNeeded` is switched off. The ChromeOS build
+/// switches it off, since the C++ code does nothing there.
+#[test]
+fn device_id_is_recreated_only_when_recreation_is_on() {
+    for (enabled, recreated) in [(true, true), (false, false)] {
+        let mut fx = Fixture::with_delegate_and_prefs(
+            FakeDelegate {
+                desktop: true,
+                ..FakeDelegate::default()
+            },
+            make_prefs_with_device_id(),
+        );
+        fx.service.set_device_id_recreation_enabled(enabled);
+        assert_eq!(fx.service.device_id_recreation_enabled(), enabled);
+        let account = fx.account_id.clone();
+        fx.service.load_credentials(&account);
+        fx.service.on_refresh_tokens_loaded();
+        let device_id = fx
+            .service
+            .user_prefs
+            .get_string(GOOGLE_SERVICES_SIGNIN_SCOPED_DEVICE_ID);
+        assert_eq!(!device_id.is_empty(), recreated, "enabled: {enabled}");
+    }
 }
 
 /// `ProfileOAuth2TokenServiceTest.InvalidateTokensForMultiloginDesktop`.

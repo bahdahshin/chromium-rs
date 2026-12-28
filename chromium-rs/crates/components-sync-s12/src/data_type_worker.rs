@@ -413,12 +413,18 @@ fn decrypt_message<M: Message>(
 
 /// `LogNudgedUpdateLatency`.
 fn log_nudged_update_latency(histograms: &Histograms, data_type: DataType, latency: TimeDelta) {
+    // `AddTimeMillisecondsGranularity` saturates the millisecond count to the
+    // 32-bit sample type. The bucket layout of `UmaHistogramLongTimes` (1 ms to
+    // 1 h, 50 buckets) is not kept by `Histograms`, which stores raw samples.
+    let sample = latency
+        .in_millis()
+        .clamp(i64::from(i32::MIN), i64::from(i32::MAX));
     histograms.record(
         &format!(
             "Sync.NudgedUpdateLatency.{}",
             data_type_to_histogram_suffix(data_type)
         ),
-        latency.in_millis(),
+        sample,
     );
 }
 
@@ -2031,7 +2037,8 @@ impl DataTypeWorker {
             self.has_local_changes_state = HasLocalChangesState::NoNudgedLocalChanges;
             return None;
         }
-        assert!(response.len() <= max_entries);
+        // The C++ has a DCHECK here, which is a debug-only check.
+        debug_assert!(response.len() <= max_entries);
 
         if !request.has_more_local_changes() {
             // Without more local changes reported by the processor, there is no need to

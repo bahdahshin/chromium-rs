@@ -18,6 +18,8 @@ use net_base_s3::network_handle::NetworkHandle;
 use net_base_s4::address_list::AddressList;
 use net_base_s4::io_buffer::IOBuffer;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
+use net_log_s1::net_log::NetLog;
+use net_log_s1::net_log_source::NetLogSource;
 use net_log_s1::network_traffic_annotation::NetworkTrafficAnnotationTag;
 use net_socket_s1::socket_descriptor::SocketDescriptor;
 use net_socket_s1::socket_performance_watcher::SocketPerformanceWatcher;
@@ -33,6 +35,20 @@ pub struct AcceptedTcpSocket {
 
 /// Completion callback of [`TcpSocket::accept`].
 pub type TcpAcceptCallback = Box<dyn FnOnce(Result<AcceptedTcpSocket, i32>)>;
+
+/// `TCPSocket::Create(socket_performance_watcher, net_log, source)`: makes the
+/// platform TCP socket. The posix one is in no slice, so the caller supplies
+/// it. The constructors of the client and server sockets that take a NetLog
+/// call it.
+pub trait TcpSocketFactory {
+    /// Creates a socket that is not opened yet.
+    fn create(
+        &self,
+        socket_performance_watcher: Option<Box<dyn SocketPerformanceWatcher>>,
+        net_log: Option<&NetLog>,
+        source: &NetLogSource,
+    ) -> Box<dyn TcpSocket>;
+}
 
 /// The part of `TCPSocketPosix` that `TCPServerSocket` and `TCPClientSocket`
 /// use. Calls that return `int` in C++ return a net error code here, and the

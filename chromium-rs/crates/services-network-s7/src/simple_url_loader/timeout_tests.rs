@@ -290,13 +290,6 @@ impl SimpleUrlLoaderEnvironment for MockEnvironment {
         }
         .to_mojom_url_request(request)
     }
-
-    fn response_code(&self, head: &URLResponseHead) -> Option<i32> {
-        TestEnvironment {
-            queue: self.queue.clone(),
-        }
-        .response_code(head)
-    }
 }
 
 /// The state of one mock-time test: the queue, the mock factory and the

@@ -717,7 +717,9 @@ fn unix_millis_now() -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::chrome_trace_config::{ChromeTraceConfig, TracingServices};
+    use crate::chrome_trace_config::{
+        ChromeTraceConfig, MemoryDumpConfig, TraceRecordMode, TracingServices,
+    };
     use crate::perfetto_model::{ChromiumHistogramSamplesConfig, TrackEventConfig};
     use chromium_base::value::Dict;
 
@@ -976,5 +978,240 @@ mod tests {
         );
         assert_eq!(config.data_sources[1].config.name, META_DATA2_SOURCE_NAME);
         assert_eq!(config.data_sources[1].config.target_buffer, Some(1));
+    }
+
+    /// A `TraceConfig` stand-in for the tests that enable tracing. Its track
+    /// event bytes name its categories, so that the test can check which
+    /// config was used.
+    #[derive(Clone)]
+    struct FakeChromeConfig {
+        categories: String,
+    }
+
+    impl ChromeTraceConfig for FakeChromeConfig {
+        fn clone_box(&self) -> Box<dyn ChromeTraceConfig> {
+            Box::new(self.clone())
+        }
+        fn trace_record_mode(&self) -> TraceRecordMode {
+            TraceRecordMode::RecordUntilFull
+        }
+        fn trace_buffer_size_in_bytes(&self) -> ByteSize {
+            ByteSize::ZERO
+        }
+        fn set_trace_buffer_size_in_bytes(&mut self, _size: ByteSize) {}
+        fn set_trace_buffer_size_in_events(&mut self, _events: u64) {}
+        fn is_systrace_enabled(&self) -> bool {
+            false
+        }
+        fn is_event_package_name_filter_enabled(&self) -> bool {
+            false
+        }
+        fn is_category_group_enabled(&self, _category_group_name: &str) -> bool {
+            false
+        }
+        fn included_process_ids(&self) -> Vec<i32> {
+            Vec::new()
+        }
+        fn clear_process_filter_config(&mut self) {}
+        fn histogram_names(&self) -> Vec<String> {
+            Vec::new()
+        }
+        fn reset_memory_dump_config(&mut self, _memory_dump_config: &MemoryDumpConfig) {}
+        fn to_config_string(&self) -> String {
+            self.categories.clone()
+        }
+        fn to_perfetto_track_event_config_raw(&self, privacy_filtering_enabled: bool) -> Vec<u8> {
+            format!("{}|{privacy_filtering_enabled}", self.categories).into_bytes()
+        }
+    }
+
+    /// Services for the tests that enable tracing from a command line or from
+    /// the default config. Only the calls that those paths make are answered.
+    struct FakeServices;
+
+    impl TracingServices for FakeServices {
+        fn new_trace_config(
+            &self,
+            categories: &str,
+            _trace_options: &str,
+        ) -> Box<dyn ChromeTraceConfig> {
+            Box::new(FakeChromeConfig {
+                categories: categories.to_owned(),
+            })
+        }
+        fn new_trace_config_from_dict(&self, _dict: &Dict) -> Box<dyn ChromeTraceConfig> {
+            Box::new(FakeChromeConfig {
+                categories: "from-dict".to_owned(),
+            })
+        }
+        fn new_default_trace_config(&self) -> Box<dyn ChromeTraceConfig> {
+            Box::new(FakeChromeConfig {
+                categories: String::new(),
+            })
+        }
+        fn serialize_track_event_config(&self, _config: &TrackEventConfig) -> Vec<u8> {
+            unreachable!("the tests do not serialize a track event config")
+        }
+        fn parse_track_event_config(&self, _bytes: &[u8]) -> Option<TrackEventConfig> {
+            unreachable!("the tests do not parse a track event config")
+        }
+        fn serialize_histogram_samples_config(
+            &self,
+            _config: &ChromiumHistogramSamplesConfig,
+        ) -> Vec<u8> {
+            unreachable!("the tests do not serialize a histogram config")
+        }
+        fn parse_histogram_samples_config(
+            &self,
+            _bytes: &[u8],
+        ) -> Option<ChromiumHistogramSamplesConfig> {
+            unreachable!("the tests do not parse a histogram config")
+        }
+        fn parse_trace_config(&self, _bytes: &[u8]) -> Option<TraceConfig> {
+            unreachable!("the tests do not parse a perfetto config")
+        }
+        fn snappy_uncompress(&self, _compressed: &[u8]) -> Option<Vec<u8>> {
+            unreachable!("the tests do not uncompress")
+        }
+        fn read_trace_config_handle(&self, _handle: &str) -> Option<Vec<u8>> {
+            unreachable!("the tests do not map a handle")
+        }
+    }
+
+    #[test]
+    fn trace_startup_enabled() {
+        let line = CommandLine::from_argv(["chrome", "--trace-startup"]);
+        let config = TraceStartupConfig::new(&line, &FakeServices);
+        assert!(config.is_enabled());
+    }
+
+    #[test]
+    fn trace_startup_enabled_system_owner() {
+        // With owner and --trace-startup TraceStartupConfig should be enabled with
+        // the owner being the system.
+        let line =
+            CommandLine::from_argv(["chrome", "--trace-startup-owner=system", "--trace-startup"]);
+        let config = TraceStartupConfig::new(&line, &FakeServices);
+        assert!(config.is_enabled());
+        assert_eq!(config.get_session_owner(), SessionOwner::SystemTracing);
+        assert!(config.should_adopt_by_session_owner(SessionOwner::SystemTracing));
+        assert!(!config.should_adopt_by_session_owner(SessionOwner::TracingController));
+    }
+
+    #[test]
+    fn trace_startup_config_enabled_without_path() {
+        // The config file switch with no path uses the default config, which
+        // has a track event source with the default config's bytes.
+        let line = CommandLine::from_argv(["chrome", "--trace-config-file"]);
+        let config = TraceStartupConfig::new(&line, &FakeServices);
+        assert!(config.is_enabled());
+        let perfetto_config = config.get_perfetto_config();
+        assert!(perfetto_config.data_sources.len() >= 2);
+        assert_eq!(perfetto_config.data_sources[0].config.name, "track_event");
+        assert_eq!(
+            perfetto_config.data_sources[0]
+                .config
+                .track_event_config_raw,
+            FakeServices
+                .new_default_trace_config()
+                .to_perfetto_track_event_config_raw(false)
+        );
+        assert_eq!(perfetto_config.duration_ms, Some(5000));
+        assert!(config.get_result_file().as_os_str().is_empty());
+    }
+
+    /// `kTraceConfig` of the C++ test: a Chrome trace config, as JSON.
+    const TRACE_CONFIG_JSON: &str = r#"{"enable_argument_filter":true,"enable_package_name_filter":false,"enable_systrace":true,"excluded_categories":["excluded","exc_pattern*"],"included_categories":["included","inc_pattern*","disabled-by-default-cc"],"record_mode":"record-continuously"}"#;
+
+    /// `GetTraceConfigFileContent(trace_config, startup_duration, result_file)` of
+    /// the C++ test. The first two arguments are JSON texts; empty ones are left
+    /// out.
+    fn trace_config_file_content(
+        trace_config: &str,
+        startup_duration: &str,
+        result_file: &str,
+    ) -> String {
+        let mut members = Vec::new();
+        if !trace_config.is_empty() {
+            members.push(format!("\"trace_config\":{trace_config}"));
+        }
+        if !startup_duration.is_empty() {
+            members.push(format!("\"startup_duration\":{startup_duration}"));
+        }
+        if !result_file.is_empty() {
+            members.push(format!("\"result_file\":\"{result_file}\""));
+        }
+        format!("{{{}}}", members.join(","))
+    }
+
+    /// Makes a config file with `content` and enables tracing from it, as the
+    /// C++ tests do with `--trace-config-file`.
+    fn enable_from_config_file(name: &str, content: &str) -> (TempConfigFile, TraceStartupConfig) {
+        let file = TempConfigFile::new(name, content);
+        let switch = file.switch("trace-config-file");
+        let line = CommandLine::from_argv(["chrome", switch.as_str()]);
+        let config = TraceStartupConfig::new(&line, &FakeServices);
+        (file, config)
+    }
+
+    // The C++ tests of the JSON config file that check the bytes of the track
+    // event config below expect the bytes of `base::trace_event::TraceConfig`,
+    // whose implementation is in no crate. Those checks are not made here; the
+    // rest of each test is.
+
+    #[test]
+    fn valid_json_content() {
+        let content = trace_config_file_content(TRACE_CONFIG_JSON, "10", "trace_result_file.log");
+        let (_file, config) = enable_from_config_file("valid_json_content", &content);
+        assert!(config.is_enabled());
+        let perfetto_config = config.get_perfetto_config();
+        assert!(perfetto_config.data_sources.len() >= 2);
+        assert_eq!(perfetto_config.data_sources[0].config.name, "track_event");
+        assert_eq!(perfetto_config.duration_ms, Some(10_000));
+        assert_eq!(config.get_result_file(), Path::new("trace_result_file.log"));
+    }
+
+    #[test]
+    fn valid_content_with_only_trace_config() {
+        let content = trace_config_file_content(TRACE_CONFIG_JSON, "", "");
+        let (_file, config) =
+            enable_from_config_file("valid_content_with_only_trace_config", &content);
+        assert!(config.is_enabled());
+        let perfetto_config = config.get_perfetto_config();
+        assert!(perfetto_config.data_sources.len() >= 2);
+        assert_eq!(perfetto_config.data_sources[0].config.name, "track_event");
+        assert_eq!(perfetto_config.duration_ms, None);
+        assert!(config.get_result_file().as_os_str().is_empty());
+    }
+
+    #[test]
+    fn content_with_absolute_result_file_path() {
+        let result_file_path = std::env::temp_dir().join(format!(
+            "services-tracing-s2-{}-trace_result_file.log",
+            std::process::id()
+        ));
+        assert!(result_file_path.is_absolute());
+        let content = trace_config_file_content(
+            TRACE_CONFIG_JSON,
+            "10",
+            &result_file_path.display().to_string(),
+        );
+        let (_file, config) =
+            enable_from_config_file("content_with_absolute_result_file_path", &content);
+        assert!(config.is_enabled());
+        assert_eq!(config.get_result_file(), result_file_path.as_path());
+    }
+
+    #[test]
+    fn content_with_negative_duration() {
+        let content = trace_config_file_content(TRACE_CONFIG_JSON, "-1", "");
+        let (_file, config) = enable_from_config_file("content_with_negative_duration", &content);
+        assert!(config.is_enabled());
+        let perfetto_config = config.get_perfetto_config();
+        assert!(perfetto_config.data_sources.len() >= 2);
+        assert_eq!(perfetto_config.data_sources[0].config.name, "track_event");
+        // A duration that is not positive is not set.
+        assert_eq!(perfetto_config.duration_ms, None);
+        assert!(config.get_result_file().as_os_str().is_empty());
     }
 }

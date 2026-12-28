@@ -191,7 +191,8 @@ fn register_during_notification() {
     let registration_2: Arc<Mutex<Option<Box<dyn CallbackRegistration>>>> =
         Arc::new(Mutex::new(None));
 
-    // Register callback_2 during callback_1's notification run.
+    // Register callback_2 during callback_1's notification run. callback_1
+    // does this once, as in the C++ test.
     let count_1 = Arc::clone(&first);
     let registry_for_cb = registry.clone();
     let poster = queue.remote_poster();
@@ -199,15 +200,20 @@ fn register_during_notification() {
     let second_count = Arc::clone(&second);
     let _registration_1 = registry.register(queue.remote_poster(), move |()| {
         count_1.fetch_add(1, Ordering::SeqCst);
-        let count_2 = Arc::clone(&second_count);
-        let registration = registry_for_cb.register(poster.clone(), move |()| {
-            count_2.fetch_add(1, Ordering::SeqCst);
-        });
-        *slot.lock().unwrap() = Some(registration);
+        let mut slot = slot.lock().unwrap();
+        if slot.is_none() {
+            let count_2 = Arc::clone(&second_count);
+            *slot = Some(registry_for_cb.register(poster.clone(), move |()| {
+                count_2.fetch_add(1, Ordering::SeqCst);
+            }));
+        }
     });
 
     registry.notify(());
     queue.run_until_idle();
+    // The callback that was registered during the run is not called by it.
+    assert_eq!(first.load(Ordering::SeqCst), 1);
+    assert_eq!(second.load(Ordering::SeqCst), 0);
     assert!(registration_2.lock().unwrap().is_some());
 
     registry.notify(());

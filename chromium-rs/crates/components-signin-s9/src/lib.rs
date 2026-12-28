@@ -22,7 +22,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because 19 C++ tests of the token service
-//! are not ported, and the service does not register itself with its delegate.
+//! are not ported, the service does not register itself with its delegate, and
+//! several files were not compared with the C++.
 //!
 //! ## Not ported
 //!
@@ -101,18 +102,30 @@
 //! - Durations are read from the clock of the [`TaskQueue`] that the fetcher
 //!   runs on, as `base::ElapsedTimer` reads `TimeTicks`. Tests with
 //!   `TaskEnvironment::MOCK_TIME` therefore see the same durations.
-//! - `ProfileOAuth2TokenService::RecreateDeviceIdIfNeeded` runs on every
-//!   platform. The C++ does nothing on ChromeOS, where the device ID is not
-//!   managed by the token service, and this port has no such switch.
+//! - `ProfileOAuth2TokenService::RecreateDeviceIdIfNeeded` is switched by
+//!   `set_device_id_recreation_enabled`, which is on by default: that is the
+//!   C++ behaviour outside ChromeOS. The ChromeOS build turns it off, where the
+//!   C++ does nothing, since the device ID is not managed by the token service.
+//!   The switch is tested in
+//!   `profile_oauth2_token_service::unittests::device_id_is_recreated_only_when_recreation_is_on`.
 //! - The response body of [`account_preview_data_fetcher::PreviewRequests`] is
 //!   `Option<Vec<u8>>`, as the C++ `std::string` holds any bytes. The JSON is
 //!   parsed only when the body is valid UTF-8: `base::JSONReader` reads UTF-8,
 //!   and replaces invalid characters only with `JSON_REPLACE_INVALID_CHARACTERS`,
 //!   which the fetcher does not set (`base/json/json_reader.h`). A body that is
 //!   not UTF-8 counts as a failed parse.
-//! - `ProfileOAuth2TokenService::new` does not register the revocation
-//!   notification of the delegate, nor observe it. The caller does both, as the
-//!   module documentation says.
+//! - `ProfileOAuth2TokenService::new` sets the revocation callback of the
+//!   delegate. The callback holds a `Weak` handle to the token manager, not to
+//!   the service, and cancels the requests of the account at once, as the C++
+//!   callback does. It follows `override_access_token_manager_for_testing`. It is
+//!   tested in
+//!   `profile_oauth2_token_service::unittests::revoked_notified_callback_cancels_requests_at_once`
+//!   and `revoked_notified_callback_follows_the_overridden_token_manager`.
+//!   The service does not observe the delegate: the C++ `token_service_observation_`
+//!   would need the service in an `Rc<RefCell<_>>`, which `new` does not take.
+//!   The caller forwards the observer notifications of the delegate, as
+//!   the `ProfileOAuth2TokenServiceObserver` trait describes. Observing the delegate is
+//!   not tested here, since the tests call `on_refresh_tokens_loaded` by hand.
 //! - The fetcher's requests are the trait
 //!   [`account_preview_data_fetcher::PreviewRequests`]. The traffic annotation of
 //!   the C++ `SimpleURLLoader` is not passed to it: the caller's loader must use

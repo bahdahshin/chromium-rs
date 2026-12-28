@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the sequence-bound helper and 25
-//! C++ tests that use sockets are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -20,6 +20,9 @@
 //! - `net/socket/tcp_socket.h` and `net/socket/udp_socket.h`: their typedefs of
 //!   the platform sockets are the traits [`tcp_socket::TcpSocket`] and
 //!   [`udp_socket::UdpSocket`].
+//! - `net/disk_cache/sql/sql_tracked_sequence_bound.h`, in
+//!   [`sql_tracked_sequence_bound`]: its calls on `SqlAsyncTaskManager`,
+//!   `SqlAsyncTaskToken` and `base::SequenceBound` are the traits there.
 //! - `net/websockets/websocket_handshake_stream_base.h`,
 //!   `net/websockets/websocket_handshake_stream_base.cc`
 //! - `ash/constants/ash_paths.h`, `ash/constants/ash_paths.cc`
@@ -30,20 +33,18 @@
 //!
 //! ## Not ported
 //!
-//! - `net/disk_cache/sql/sql_tracked_sequence_bound.h`: not ported. Its class
-//!   wraps `base::SequenceBound` (`base/threading/sequence_bound.h`), and it
-//!   calls `SqlAsyncTaskManager` and `SqlAsyncTaskToken`
-//!   (`net/disk_cache/sql/sql_async_task_manager.h` and
-//!   `sql_async_task_token.h`). None of these is in a crate, and the wrapper
-//!   cannot be written without them. Its rows in `PORTED.tsv` say so.
-//! - `TCPClientSocket(NetLog*, const NetLogSource&, ...)` and
-//!   `TCPServerSocket(NetLog*, const NetLogSource&)`: they create the platform
-//!   socket with `TCPSocket::Create`, in `net/socket/tcp_socket_posix.cc`, which
-//!   is in no slice. The caller creates the socket and passes it in, to
-//!   [`tcp_client_socket::TcpClientSocket::from_socket_for_network`] or
-//!   [`tcp_server_socket::TCPServerSocket::new`].
-//! - `UDPServerSocket(NetLog*, ...)`: the same, for `UDPSocketPosix`
-//!   (`net/socket/udp_socket_posix.cc`).
+//! - `TCPClientSocket(NetLog*, const NetLogSource&, ...)`,
+//!   `TCPServerSocket(NetLog*, const NetLogSource&)` and
+//!   `UDPServerSocket(NetLog*, const NetLogSource&)`: the C++ creates the
+//!   platform socket (`TCPSocket::Create`, `UDPSocketPosix`), whose code is in
+//!   `net/socket/tcp_socket_posix.cc` and `udp_socket_posix.cc`, which are in
+//!   no slice. These constructors are ported with a factory trait for the
+//!   socket: [`tcp_socket::TcpSocketFactory`] and
+//!   [`udp_socket::UdpSocketFactory`]. The factory is passed in, and it makes
+//!   the socket with the same watcher, NetLog, source and bind type as the C++
+//!   does. They are [`tcp_client_socket::TcpClientSocket::new_with_socket_factory`],
+//!   [`tcp_server_socket::TCPServerSocket::with_socket_factory`] and
+//!   [`udp_server_socket::UDPServerSocket::with_socket_factory`].
 //! - `net/socket/tcp_socket.h` and `net/socket/udp_socket.h` name the posix
 //!   and Windows socket classes, which are in no crate. The traits hold the
 //!   calls that this crate makes on them. The implementation is the caller's.
@@ -61,39 +62,43 @@
 //!
 //! ## Tests not ported
 //!
-//! Every C++ test below runs through real loopback sockets, with
-//! `TCPServerSocket` and `TCPClientSocket` on the posix `TCPSocket`. That
-//! class is in `net/socket/tcp_socket_posix.cc`, which is in no slice, so
-//! these tests cannot run in this crate. They are not ported:
+//! The 9 tests of `net/disk_cache/sql/sql_tracked_sequence_bound_unittest.cc`
+//! are ported in `sql_tracked_sequence_bound::tests`, with a thread as the
+//! sequence and a fake `SqlAsyncTaskManager`.
 //!
-//! - `net/socket/tcp_client_socket_unittest.cc`: all 18 tests
-//!   (`TCPClientSocketTest` BindLoopbackToLoopback, BindLoopbackToExternal,
-//!   BindLoopbackToIPv6, WasEverUsed, DnsAliasesPersistForReuse,
-//!   BlockRestrictedAddress, MAYBE_TestSocketPerformanceWatcher, Tag,
-//!   TagAfterConnect, SuspendBeforeConnect, SuspendDuringConnect,
-//!   SuspendDuringConnectMultipleAddresses, SuspendWhileIdle,
-//!   SuspendDuringRead, SuspendDuringWrite, SuspendDuringReadAndWrite,
-//!   ClosedLoopbackPortFailsFast, and `TCPClientSocketMockTimeTest`
-//!   NoConnectAttemptTimeoutByDefault).
-//! - `net/socket/tcp_server_socket_unittest.cc`: all 7 tests (Accept,
-//!   AcceptAsync, AcceptClientDisconnectAfterConnect, Accept2Connections,
-//!   AcceptIPv6, `TCPServerSocketTestWithIPv6Only` AcceptIPv6Only, AcceptIO).
-//! - `net/socket/tcp_socket_unittest.cc`: all 37 tests. They test the posix
-//!   `TCPSocket` (`net/socket/tcp_socket_posix.cc`) itself.
-//! - `net/socket/udp_socket_unittest.cc`: all 70 tests. They test the posix
-//!   `UDPSocket` and `UDPServerSocket`, with real sockets.
-//! - `net/disk_cache/sql/sql_tracked_sequence_bound_unittest.cc`: all 9 tests.
-//!   Their class is not ported (see above).
+//! The 15 tests of `net/socket/tcp_client_socket_unittest.cc` that are compiled
+//! on Linux are ported in `tcp_client_socket::tests`: the 14 `TEST_P` tests and
+//! `TCPClientSocketMockTimeTest` NoConnectAttemptTimeoutByDefault. The 7 tests
+//! of `net/socket/tcp_server_socket_unittest.cc` are ported in
+//! `tcp_server_socket::tests`, and `AcceptIPv6Only` runs for both of its
+//! parameters. They run against the scripted fake socket of
+//! `fake_tcp_socket`, which has no network: the test gives the kernel's
+//! answers, and it completes the pending operations. Where the C++ test
+//! accepts a connection through the server, the Rust test completes the
+//! connect itself, or it gives the client the socket that the accept would
+//! return. The `TCPClientSocket` observes the power monitor in C++, which
+//! the Rust test calls through `on_suspend`.
+//!
+//! These C++ tests are not ported:
+//!
+//! - `net/socket/tcp_client_socket_unittest.cc`: `Tag` and `TagAfterConnect`
+//!   are compiled for Android only, since they use socket tagging.
+//!   `ClosedLoopbackPortFailsFast` is compiled for Windows only.
+//! - `net/socket/tcp_socket_unittest.cc`: 37 tests, not ported. They run the
+//!   posix `TCPSocket`, whose implementation, `net/socket/tcp_socket_posix.cc`,
+//!   is in no slice. Some are inside `#if BUILDFLAG(IS_WIN)` or
+//!   `#if BUILDFLAG(IS_ANDROID)` blocks, which are not compiled on Linux.
+//! - `net/socket/udp_socket_unittest.cc`: 70 tests, not ported. They run the
+//!   posix `UDPSocket` with real sockets, whose implementation,
+//!   `net/socket/udp_socket_posix.cc`, is in no slice.
 //!
 //! `net/websockets/websocket_handshake_stream_base.cc` and `ash/constants/
 //! ash_paths.cc` have no unit test in the source tree.
 //!
-//! The tests in `tcp_client_socket.rs` and `tcp_server_socket.rs` are the
-//! crate's own. They use a scripted fake `TcpSocket` to check the connect
-//! fallback, the suspend behaviour, the reads and writes, and the order of
-//! the calls. They are not ports of C++ tests. The tests of
-//! `websocket_handshake_stream_base.rs` and `ash_paths.rs` are also the
-//! crate's own, derived from the C++ code.
+//! The tests of `websocket_handshake_stream_base.rs` and `ash_paths.rs` are
+//! the crate's own, derived from the C++ code. The tests of the client and
+//! server sockets that are not ports are the crate's own too: they check the
+//! connect fallback, the order of the calls, and the received byte count.
 //!
 //! ## Differences from the C++
 //!
@@ -134,6 +139,23 @@
 //!   default. `base::DIR_ASSETS` has no provider here: the caller registers one.
 //!   `RegisterStubPathOverrides` takes the result of
 //!   `SysInfo::IsRunningOnChromeOS()` as a parameter.
+//! - `sql_tracked_sequence_bound`: the object lives on a sequence, which is a
+//!   [`sql_tracked_sequence_bound::SequencedTaskRunner`], and `T` must be
+//!   `Send`, since it is moved to the sequence. The `base::SequenceBound`
+//!   part is [`sql_tracked_sequence_bound::SequenceBound`], which keeps the
+//!   object in a mutex. A call's reply, and a destruction's tracking reply,
+//!   reach the caller through `SqlAsyncTaskManager::post_reply`, and run in
+//!   `run_until_all_tasks_complete_for_test`. The C++ runs them on the
+//!   caller's sequence with `PostTaskAndReply`. `Then` callbacks must be
+//!   `Send`, and the manager is shared as an `Arc`, not borrowed.
+//!   The C++ const and non-const `AsyncCall` overloads are one Rust method each:
+//!   `async_call` for a method without arguments, `async_call_with_args` for
+//!   one with one argument. A method with several arguments takes a tuple.
+//!   `Then` takes a callback with no argument for a method that returns `()`,
+//!   and one with the result otherwise. The C++ `NOTREACHED` checks are panics.
+//!   The move constructor and move assignment are Rust moves. The
+//!   `base::Location` argument of `AsyncCall` is not taken. `operator bool` is
+//!   [`sql_tracked_sequence_bound::SqlTrackedSequenceBound::is_bound`].
 //! - `websocket_handshake_stream_base`: the UMA values go to the `Histograms`
 //!   that the caller passes, since `chromium-base` has no global one.
 //!   `ValidateExtensions` changes its `params` only when it succeeds. The C++
@@ -147,7 +169,10 @@
 
 pub mod ash_paths;
 pub mod datagram_server_socket;
+#[cfg(test)]
+mod fake_tcp_socket;
 pub mod server_socket;
+pub mod sql_tracked_sequence_bound;
 pub mod tcp_client_socket;
 pub mod tcp_server_socket;
 pub mod tcp_socket;

@@ -163,11 +163,12 @@ impl Reply {
     }
 }
 
-/// The status line and headers of a response, from its raw bytes.
+/// The status line and headers of a response, in the serialized form that
+/// Mojo carries: the status line, a NUL, and a NUL that ends the block.
 pub(super) fn head_with_status(code: u16) -> URLResponseHead {
     URLResponseHead {
         headers: Some(HttpResponseHeaders {
-            headers: format!("HTTP/1.1 {code} Status\r\n\r\n").into_bytes(),
+            headers: format!("HTTP/1.1 {code} Status\0\0").into_bytes(),
         }),
         ..URLResponseHead::default()
     }

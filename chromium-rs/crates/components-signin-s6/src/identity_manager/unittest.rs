@@ -41,8 +41,8 @@ use google_apis_gaia_s1::google_service_auth_error::{
 };
 
 use super::fake::{
-    Event, FakePrimaryMutator, FakeServices, GaiaSource, ListAccountsResponse, ListedAccountParams,
-    MultiloginMode, SharedWorld, TestCapabilities, World,
+    Event, FakeCookieChange, FakePrimaryMutator, FakeServices, GaiaSource, ListAccountsResponse,
+    ListedAccountParams, MultiloginMode, SharedWorld, TestCapabilities, World,
 };
 use super::PrimaryAccountChangeEvent;
 use super::{DiagnosticsObserver, IdentityManager, IdentityManagerServices, Observer};
@@ -2267,7 +2267,10 @@ fn callback_sent_on_set_accounts_in_cookie_completed_failure() {
 #[test]
 fn callback_sent_on_accounts_cookie_deleted_by_user_action() {
     let env = Env::new();
-    env.cookie_manager().simulate_cookie_deleted_by_user();
+    // The C++ test builds the `SAPISID` cookie of `.google.com` and an
+    // EXPLICIT change of it.
+    env.cookie_manager()
+        .simulate_cookie_deleted_by_user(&FakeCookieChange::signin_cookie_deleted_by_user());
     env.flush();
 
     assert_eq!(1, env.observer().cookie_deleted_by_user.get());
@@ -2282,7 +2285,7 @@ fn on_network_initialized() {
     // The cookie listener is set up, so a change of the cookie that the user
     // deleted reaches the identity manager.
     env.cookie_manager()
-        .dispatch_cookie_change_through_listener();
+        .dispatch_cookie_change_through_listener(&FakeCookieChange::signin_cookie_deleted_by_user());
     env.flush();
 
     assert_eq!(1, env.observer().cookie_deleted_by_user.get());

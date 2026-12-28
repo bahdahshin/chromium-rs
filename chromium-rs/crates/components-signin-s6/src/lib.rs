@@ -15,8 +15,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because about a third of the C++ tests of
-//! `identity_manager` were not compared.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -85,10 +85,11 @@
 //!   flushes them, as the C++ `IdentityTestEnvironment` does. The ported cases
 //!   use the C++ expected values. Some inputs differ: the two cookie-deletion
 //!   cases (`CallbackSentOnAccountsCookieDeletedByUserAction`,
-//!   `OnNetworkInitialized`) do not name the `SAPISID` cookie or the
-//!   `.google.com` domain, because the fake reports the change without a
-//!   cookie, and the binding-key cases do not pass the C++ token strings,
-//!   since the helpers take no token.
+//!   `OnNetworkInitialized`) pass the name `SAPISID` and an EXPLICIT change to
+//!   the fake, which reports the deletion only for that change, as the C++
+//!   `OnCookieChange` does, but they do not pass the `.google.com` domain,
+//!   which the fake does not model. The binding-key cases do not pass the C++
+//!   token strings, since the helpers take no token.
 //!   `IdentityManagerReflectsUpdatedEmailAddress` is compiled only for
 //!   ChromeOS, and it is ported as the ChromeOS side of the code. The other 4
 //!   are compiled only for other platforms, and this port is built for Linux

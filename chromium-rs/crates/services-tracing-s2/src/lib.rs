@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the class that owns the tracing
-//! process and two C++ tests are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //! - `services/tracing/public/cpp/perfetto/perfetto_config.h`, `.cc`: ported in
@@ -16,10 +16,10 @@
 //! - `services/tracing/public/cpp/trace_startup_config.h`, `.cc`: ported in
 //!   full, on the same terms. The Android-only paths are not ported.
 //! - `services/tracing/public/cpp/perfetto/perfetto_traced_process.h`, `.cc`:
-//!   not ported, see below.
-//!
-//! This slice is not complete. `perfetto_traced_process` is not ported, so the
-//! slice does not count as ported yet.
+//!   ported in [`perfetto_traced_process`], with the Perfetto client library,
+//!   `base::Thread`, the platform, the tracing backend and the mojo service
+//!   behind [`perfetto_traced_process::PerfettoEnvironment`]. The one function
+//!   of the header that has no definition in the tree is not ported (see below).
 //!
 //! ## Caller-supplied dependencies
 //! - `base::trace_event::TraceConfig` (`base/trace_event/trace_config.cc`) is
@@ -35,24 +35,37 @@
 //!   only the members that the ported code sets.
 //! - snappy (`third_party/snappy`) and the shared memory read of
 //!   `--trace-config-handle` are also `TracingServices` calls.
+//! - The Perfetto client library, `base::Thread`, `PerfettoPlatform`,
+//!   `PerfettoTracingBackend`, the common data sources, the feature parameters
+//!   of `tracing_features` and the mojo system tracing service are reached
+//!   through [`perfetto_traced_process::PerfettoEnvironment`] and the traits of
+//!   that module. The mojom bindings come from `chromium-mojom`.
 //!
 //! ## Not ported
-//! - `perfetto_traced_process.h` and `.cc` (the class `PerfettoTracedProcess`
-//!   and `PerfettoTracedProcess::DataSourceBase` and `DataSourceProxy`). They
-//!   need the perfetto client library (`perfetto::Tracing`, `DataSource`,
-//!   `TracingPolicy`), which is not in the source tree, and `base::Thread`,
-//!   which `chromium-base` does not port. The mojo types they use are in
-//!   `chromium-mojom`, but the class is not written yet. None of their
-//!   functions is ported.
-//! - The Android background startup flag: the Android body of
-//!   `SetBackgroundStartupTracingEnabled` and the Android branch of
-//!   `EnableFromBackgroundTracing` (`GetBackgroundStartupTracingFlagFromJava`).
-//!   On Linux, the flag does nothing, as in the C++.
-//! - The ChromeOS branches of `AddDataSourceConfigs` (the system and ARC data
-//!   sources) are written, but they are compiled out: the port takes the
-//!   Linux value of `IS_CHROMEOS` (false), so a ChromeOS build of this crate
-//!   would need the flag as a parameter.
-//! - The Windows branch of `AdaptDataSourceConfig` (ETW debug ids).
+//! - `PerfettoTracedProcess::SetupStartupTracing` (declared in
+//!   `perfetto_traced_process.h`): the header declares it, and no file of the
+//!   source tree defines it, so there is nothing to port. This is the only
+//!   function of the slice that is not ported, and the slice's
+//!   `perfetto_traced_process.h` is therefore not complete.
+//! - Android and other systems: the Android background startup flag (the
+//!   Android body of `SetBackgroundStartupTracingEnabled` and the Android branch
+//!   of `EnableFromBackgroundTracing`, `GetBackgroundStartupTracingFlagFromJava`),
+//!   the Windows branch of `AdaptDataSourceConfig` (ETW debug IDs). On Linux,
+//!   the flag does nothing, as in the C++.
+//! - The `LOG` that `OnPerfettoLogMessage` streams the message to. The severity
+//!   and the message are computed by [`perfetto_traced_process::on_perfetto_log_message`].
+//! - The `platform` and `log_message_callback` fields of `perfetto::TracingInitArgs`.
+//!   The platform is the `PerfettoPlatform` singleton, which the
+//!   [`perfetto_traced_process::PerfettoEnvironment`] owns.
+//! - The `DCHECK_CALLED_ON_VALID_SEQUENCE` checks on `perfetto_sequence_checker_`
+//!   and `sequence_checker_`. Each data source is used on its own task runner.
+//! - The `system_consumer_enabled_for_testing_` member of the class, which the
+//!   `.cc` never reads or writes.
+//! - The ChromeOS branches of `AddDataSourceConfigs` are not compiled in for
+//!   the Linux build of `TraceStartupConfig`. They are reached with
+//!   [`perfetto_config::ChromeOsBuild`], as [`perfetto_config::add_data_source_configs_for_os`]
+//!   and [`perfetto_config::get_default_perfetto_config_for_os`] take it. The
+//!   functions without `_for_os` use the Linux values.
 //!
 //! ## Tests not ported
 //! - `perfetto/perfetto_config_unittest.cc`: all 11 tests (`Simple`,
@@ -64,24 +77,31 @@
 //!   needs `third_party/perfetto/protos/perfetto/config/config.descriptor` from
 //!   the build directory. That file and the perfetto protobuf code are not in
 //!   the source tree, so the expected text cannot be produced or compared.
-//! - `trace_startup_config_unittest.cc`: 13 of its 21 tests. Ported:
+//! - `trace_startup_config_unittest.cc`: 15 of its 21 tests are ported in the
+//!   test module of [`trace_startup_config`]: `TraceStartupEnabled`,
 //!   `TraceStartupConfigNotEnabled`, `TraceStartupDisabledSystemOwner`,
+//!   `TraceStartupEnabledSystemOwner`, `TraceStartupConfigEnabledWithoutPath`,
 //!   `TraceStartupConfigEnabledWithInvalidPath`, `CommandLineAccessors`,
 //!   `EmptyInlinePerfettoConfig`, `ContentWithoutTraceConfig`,
-//!   `InvalidJsonContent` and `EmptyContent`, in the test module of
-//!   [`trace_startup_config`]. Not ported:
-//!   - `TraceStartupEnabled`, `TraceStartupEnabledSystemOwner`,
-//!     `TraceStartupConfigEnabledWithoutPath`, `ValidJsonContent`,
-//!     `ValidProtoContent`, `ValidBase64Content`, `ValidInlinePerfettoConfig`,
-//!     `ValidInlinePerfettoConfigWithDuration`, `ValidContentWithOnlyTraceConfig`,
-//!     `ContentWithAbsoluteResultFilePath` and `ContentWithNegtiveDuration`:
-//!     they enable tracing. Their expected values are perfetto messages that the
-//!     tests read through `base::TestProtoLoader` (the descriptor file above),
-//!     and the config they produce comes from the caller's `TraceConfig` and
-//!     protobuf implementation, so no check of the port is possible here.
+//!   `InvalidJsonContent`, `EmptyContent`, `ValidJsonContent`,
+//!   `ValidContentWithOnlyTraceConfig`, `ContentWithAbsoluteResultFilePath` and
+//!   `ContentWithNegtiveDuration`. Their expected values are the port's own,
+//!   or the C++ values, with the fake `ChromeTraceConfig` and `TracingServices`
+//!   of the test module. The track event bytes that `ValidJsonContent`,
+//!   `ValidContentWithOnlyTraceConfig` and `ContentWithNegtiveDuration` compare
+//!   with `base::trace_event::TraceConfig(...).ToPerfettoTrackEventConfigRaw`
+//!   are not checked: that class's implementation, `base/trace_event/trace_config.cc`,
+//!   is in no crate, so the expected bytes cannot be produced.
+//!   Not ported:
+//!   - `ValidProtoContent`, `ValidBase64Content`, `ValidInlinePerfettoConfig` and
+//!     `ValidInlinePerfettoConfigWithDuration`: their expected values are
+//!     perfetto messages that the tests parse from text with
+//!     `base::TestProtoLoader` (the descriptor file above), which is not in the
+//!     source tree.
 //!   - `InvalidInlinePerfettoConfig` and `InvalidProtoContent`: the input is
 //!     base64 text, and it decodes to bytes that go to the caller's protobuf
 //!     parser (`TracingServices`). The test needs a real parser to reject them.
+//! - `perfetto_traced_process.cc` and `.h` have no unit test in the source tree.
 //!
 //! ## Differences from the C++
 //! - The functions that the C++ takes from the `TraceStartupConfig` instance
@@ -107,10 +127,36 @@
 //!   tree, so the number is not compared with the C++.
 //! - `ByteSize` is a small port in [`byte_size`]: a signed byte count with
 //!   `kib`, `mib`, `in_kib`.
+//! - [`perfetto_traced_process::PerfettoTracedProcess`] is per thread, as above.
+//!   Its instance is held weakly by the thread, and the owner of an instance
+//!   that was made with a task runner ends it by dropping it, which clears the
+//!   thread's reference, as the C++ destructor does. The instance made by
+//!   `maybe_create_instance` is held for the thread's lifetime, as the C++
+//!   `NoDestructor` static is held for the process.
+//! - `SetAllowSystemTracingConsumerForTesting` sets a flag of this thread only.
+//! - The C++ holds the `allow_system_consumer_lock_` while it runs the consumer
+//!   callback; here the callback and the runner are copied out first, so the
+//!   callback may call back into the process.
+//! - `StopTracing` passes `StopTracingImpl` a callback that always runs the
+//!   original one, as the C++ wrapper does. The wrapper's sequence check is not
+//!   ported.
+//! - `shmem_size_hint_kb` is the shared memory size in bytes divided by 1024,
+//!   truncated towards zero, and then stored as `u32`, as the C++ assigns an
+//!   `int` to the field.
+//! - `GetTaskRunner()` of a data source defaults to the process's task runner,
+//!   which is the task runner of the `PerfettoPlatform` too.
+//! - `CanAdoptStartupSession` compares the two trace configs through
+//!   [`perfetto_traced_process::PerfettoEnvironment::is_equivalent_trace_config`],
+//!   and then asks the Perfetto default through
+//!   `perfetto_can_adopt_startup_session`, whose source is not in the tree. The
+//!   environment is a parameter of [`perfetto_traced_process::DataSourceProxy::can_adopt_startup_session`],
+//!   so it needs no process instance, as the C++ method needs none.
+//! - The `ConsumerConnectionFactory` returns the service object as a shared
+//!   handle, where the C++ returns a reference to the remote.
 //!
-
 pub mod byte_size;
 pub mod chrome_trace_config;
 pub mod perfetto_config;
 pub mod perfetto_model;
+pub mod perfetto_traced_process;
 pub mod trace_startup_config;

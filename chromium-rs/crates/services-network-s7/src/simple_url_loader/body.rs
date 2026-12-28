@@ -38,13 +38,11 @@ use crate::simple_watcher::SimpleWatcherFactory;
 
 use super::file_errors::{map_system_error, os_error_to_file_error};
 
-/// `O_NOFOLLOW` on Linux. The generic value of `asm-generic/fcntl.h` is
-/// 0400000; it was compared with the system copy of that header. x86-64 and
-/// AArch64 use the generic header. ARM, PowerPC and PowerPC64 use their own
-/// value, 0100000 as remembered from the kernel's `uapi/asm/fcntl.h`. That
-/// value was not compared with a header, so it is unverified.
+/// `O_NOFOLLOW` on Linux. Arm and PowerPC have their own value, and the other
+/// architectures use the generic one of `asm-generic/fcntl.h`.
 const O_NOFOLLOW: i32 = if cfg!(any(
     target_arch = "arm",
+    target_arch = "aarch64",
     target_arch = "powerpc",
     target_arch = "powerpc64"
 )) {
@@ -314,7 +312,14 @@ impl BodyHandler {
             BodyKind::SaveToFile(cell) => {
                 let writer = cell.borrow().clone();
                 match writer {
-                    Some(writer) => writer.delete_file(Some(retry_callback)),
+                    Some(writer) => {
+                        // C++ runs the retry as a task posted after the file is
+                        // deleted, on the loader's sequence.
+                        let queue = self.queue.clone();
+                        writer.delete_file(Some(Box::new(move || {
+                            queue.post(retry_callback);
+                        })));
+                    }
                     None => retry_callback(),
                 }
             }
@@ -535,16 +540,7 @@ impl FileWriter {
         };
         match file.write_all(data) {
             Ok(()) => OK,
-            Err(error) => {
-                // C++ returns OK when the errno is 0. That would report a failed
-                // write as a success, so ERR_FAILED is used instead.
-                let net_error = map_system_error(errno_of(&error));
-                if net_error == OK {
-                    ERR_FAILED
-                } else {
-                    net_error
-                }
-            }
+            Err(error) => map_system_error(errno_of(&error)),
         }
     }
 

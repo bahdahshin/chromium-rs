@@ -52,7 +52,7 @@ use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::{TaskId, TaskQueue};
-use chromium_base::time::{Clock, TimeDelta};
+use chromium_base::time::{Clock, Time, TimeDelta};
 use chromium_base::token::{SystemRandom, UnguessableToken};
 use chromium_mojom::bindings::{
     self, DataPipeConsumer, PendingReceiver, PendingRemote, Receiver, Remote,
@@ -75,6 +75,8 @@ use net_base_s2::net_error_list::{
 };
 use net_base_s2::request_priority::RequestPriority;
 use net_extras_s1::redirect_info::RedirectInfo;
+use net_http_s1::http_response_headers::ResponseHeadersDeps;
+use net_http_s1::http_status_code::HttpStatusCode;
 use services_network_s1::resource_request_body::ResourceRequestBody;
 use services_network_s3::record_ontransfersizeupdate_utils::{
     record_on_transfer_size_updated_uma, OnTransferSizeUpdatedFrom,
@@ -118,6 +120,47 @@ const RECEIVED_BODY_SIZE_UNKNOWN: i64 = -1;
 /// is not attached to a GET or HEAD request.
 fn upload_method_allowed(method: &[u8]) -> bool {
     method != b"GET" && method != b"HEAD"
+}
+
+/// The dependencies of `HttpResponseHeaders` that the loader does not use. It
+/// reads only the response code, which is parsed from the status line. The
+/// date and content-type parsers, the cache-control feature, and the
+/// `Net.HttpResponseCode2` histogram are not needed for it, so they do nothing
+/// here.
+struct StatusLineOnlyDeps;
+
+impl ResponseHeadersDeps for StatusLineOnlyDeps {
+    fn time_from_utc_string(&self, _text: &[u8]) -> Option<Time> {
+        None
+    }
+
+    fn time_from_string(&self, _text: &[u8]) -> Option<Time> {
+        None
+    }
+
+    fn parse_content_type(
+        &self,
+        _value: &[u8],
+        mime_type: &mut Vec<u8>,
+        charset: &mut Vec<u8>,
+        had_charset: &mut bool,
+    ) {
+        mime_type.clear();
+        charset.clear();
+        *had_charset = false;
+    }
+
+    fn cache_control_immutable_enabled(&self) -> bool {
+        false
+    }
+
+    fn record_enumeration(
+        &self,
+        _histogram: &str,
+        _sample: HttpStatusCode,
+        _boundary: HttpStatusCode,
+    ) {
+    }
 }
 
 /// Called with the owner token and the path of a file to upload.
@@ -1304,17 +1347,18 @@ impl Handle {
         }
 
         // No headers means this was not an HTTP response, as for a file URL, and
-        // then 200 is assumed. With headers, a status line that cannot be read
-        // gives -1, as `HttpResponseHeaders::response_code()` does in C++.
-        let environment = self.0.borrow().environment();
-        let response_code = if head.headers.is_some() {
-            environment
-                .as_ref()
-                .and_then(|e| e.response_code(&head))
-                .unwrap_or(-1)
-        } else {
-            200
+        // then 200 is assumed. With headers, the code is read from the status line
+        // of the serialized header block, as C++ `response_headers->response_code()`
+        // gives it.
+        let response_code = match head.headers.as_ref() {
+            Some(headers) => net_http_s1::http_response_headers::HttpResponseHeaders::new(
+                &StatusLineOnlyDeps,
+                &headers.headers,
+            )
+            .response_code(),
+            None => 200,
         };
+        let environment = self.0.borrow().environment();
 
         // A 5xx response is retried when that is enabled.
         let (remaining, mode) = {

@@ -70,29 +70,21 @@ pub enum HttpRequestMethod {
 /// `kMaxReAuthenticateAttemptsPerRequest`.
 const K_MAX_RE_AUTHENTICATE_ATTEMPTS_PER_REQUEST: i32 = 1;
 
-/// `O_NOFOLLOW`: 0400000 in the generic Linux numbering, which x86, x86-64,
-/// Arm and AArch64 use. On other systems no flag is passed here, so a symbolic
-/// link at the output path is followed there.
-#[cfg(all(
-    target_os = "linux",
-    any(
-        target_arch = "x86",
-        target_arch = "x86_64",
-        target_arch = "arm",
-        target_arch = "aarch64"
-    )
-))]
-const O_NOFOLLOW: i32 = 0o400000;
-#[cfg(not(all(
-    target_os = "linux",
-    any(
-        target_arch = "x86",
-        target_arch = "x86_64",
-        target_arch = "arm",
-        target_arch = "aarch64"
-    )
-)))]
-const O_NOFOLLOW: i32 = 0;
+/// `O_NOFOLLOW` on Linux. Arm and PowerPC have their own value, and the other
+/// architectures use the generic one. Other systems open without this flag, so
+/// a symbolic link at the output path is followed there.
+const O_NOFOLLOW: i32 = if !cfg!(target_os = "linux") {
+    0
+} else if cfg!(any(
+    target_arch = "arm",
+    target_arch = "aarch64",
+    target_arch = "powerpc",
+    target_arch = "powerpc64"
+)) {
+    0o100000
+} else {
+    0o400000
+};
 
 /// The body kept in memory when the response is saved to a file: 1 MiB.
 const K_MAX_STRING_SIZE: usize = 1024 * 1024;

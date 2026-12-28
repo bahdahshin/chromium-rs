@@ -156,10 +156,6 @@ impl SimpleUrlLoaderEnvironment for TestEnvironment {
         }
         Some(mojom)
     }
-
-    fn response_code(&self, head: &URLResponseHead) -> Option<i32> {
-        status_code_of(&head.headers.as_ref()?.headers)
-    }
 }
 
 /// A loader that adopts a URLLoader pipe that the test serves. Returns the
@@ -287,6 +283,59 @@ fn http_error_is_a_failure_unless_allowed() {
 
     assert_eq!(*result.borrow(), Some(None));
     assert_eq!(loader.net_error(), ERR_HTTP_RESPONSE_CODE_FAILURE);
+}
+
+/// A status line without a number gives the response code 200, as C++
+/// `HttpResponseHeaders::ParseStatus` does, so the body is read and the request
+/// succeeds.
+#[test]
+fn status_line_without_a_number_is_taken_as_200() {
+    let queue = TaskQueue::default();
+    let (loader, client) = adopting_loader(&queue);
+    let result: Rc<RefCell<Option<Option<Vec<u8>>>>> = Rc::new(RefCell::new(None));
+    let sink = result.clone();
+    loader.download_to_string(
+        None,
+        Box::new(move |body| *sink.borrow_mut() = Some(body)),
+        1024,
+    );
+    let head = URLResponseHead {
+        headers: Some(
+            chromium_mojom::services::network::public::mojom::http_response_headers::HttpResponseHeaders {
+                headers: b"not a status line\0\0".to_vec(),
+            },
+        ),
+        ..URLResponseHead::default()
+    };
+    let body = body_pipe(b"ok");
+    client.call(move |c| c.on_receive_response(head, Some(body), None));
+    client.call(move |c| c.on_complete(success_status(2)));
+    queue.run_until_idle();
+
+    assert_eq!(*result.borrow(), Some(Some(b"ok".to_vec())));
+    assert_eq!(loader.net_error(), OK);
+}
+
+/// A response without headers is not HTTP, as for a file URL. Its code is 200,
+/// so the body is read and the request succeeds.
+#[test]
+fn response_without_headers_is_a_success() {
+    let queue = TaskQueue::default();
+    let (loader, client) = adopting_loader(&queue);
+    let result: Rc<RefCell<Option<Option<Vec<u8>>>>> = Rc::new(RefCell::new(None));
+    let sink = result.clone();
+    loader.download_to_string(
+        None,
+        Box::new(move |body| *sink.borrow_mut() = Some(body)),
+        1024,
+    );
+    let body = body_pipe(b"file body");
+    client.call(move |c| c.on_receive_response(URLResponseHead::default(), Some(body), None));
+    client.call(move |c| c.on_complete(success_status(9)));
+    queue.run_until_idle();
+
+    assert_eq!(*result.borrow(), Some(Some(b"file body".to_vec())));
+    assert_eq!(loader.net_error(), OK);
 }
 
 #[test]

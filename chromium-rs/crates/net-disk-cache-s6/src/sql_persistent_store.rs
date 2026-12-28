@@ -2856,3 +2856,7 @@ mod store_tests {
         assert_eq!(next, 3);
     }
 }
+
+#[cfg(test)]
+#[path = "sql_persistent_store_unittest.rs"]
+mod sql_persistent_store_unittest;

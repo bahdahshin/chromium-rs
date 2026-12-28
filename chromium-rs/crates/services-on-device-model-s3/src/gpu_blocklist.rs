@@ -24,6 +24,8 @@ use chromium_base::metrics::Histograms;
 use chromium_mojom::services::on_device_model::public::mojom::on_device_model::GpuBlockedReason;
 use services_webnn_s1::on_device_model_features::ON_DEVICE_MODEL_PERFORMANCE_PARAMS;
 
+use crate::chrome_ml_callbacks::CrashLog;
+
 /// `ml::DeviceInfo`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DeviceInfo {
@@ -158,8 +160,9 @@ pub static ALLOW_GPU_FOR_TESTING: Feature = Feature {
     enabled_by_default: false,
 };
 
-/// The default of `kGpuBlockList`, for Linux. The ChromeOS and other platform
-/// branches of the C++ are the same text.
+/// The default of `kGpuBlockList`, as built for Linux. The C++ has one extra
+/// first entry under `BUILDFLAG(IS_LINUX)`; the rest of the text is the same
+/// on every platform.
 const GPU_BLOCK_LIST_DEFAULT: &str = concat!(
     // Linux. See b/456603738.
     "8086:64a0|8086:e20b|",
@@ -199,16 +202,60 @@ fn ignore_reasons() -> WebGpuBlocklistReason {
         | WebGpuBlocklistReason::STRING_PATTERN_QUALCOMM_WINDOWS
 }
 
-/// `QueryDeviceInfoWithGpuInfo(api, gpu_info)`.
-///
-/// The crash key `ChromeML-blocklist` that the C++ sets is not set here.
+/// The crash key `ChromeML-blocklist`, `crash_reporter::CrashKeyString<256>`.
+/// The product is `ChromeML` and the key is `blocklist`. The size includes the
+/// NUL byte, so the value is cut to 255 bytes.
+const BLOCKLIST_CRASH_KEY: (&str, &str) = ("ChromeML", "blocklist");
+const BLOCKLIST_CRASH_KEY_VALUE_SIZE: usize = 255;
+
+/// The crash key `ChromeML-device`, `crash_reporter::CrashKeyString<32>`. The
+/// value is cut to 31 bytes.
+const DEVICE_CRASH_KEY: (&str, &str) = ("ChromeML", "device");
+const DEVICE_CRASH_KEY_VALUE_SIZE: usize = 31;
+
+/// Cuts a value to the size of a crash key, as `CrashKeyString` does.
+fn crash_key_value(value: &[u8], max_len: usize) -> &[u8] {
+    value.get(..value.len().min(max_len)).unwrap_or(&[])
+}
+
+/// A crash log that keeps nothing. The functions without a crash log use it.
+struct NoCrashLog;
+
+impl CrashLog for NoCrashLog {
+    fn set_crash_key(&self, _product: &str, _key: &str, _value: &[u8]) {}
+    fn clear_crash_key(&self, _product: &str, _key: &str) {}
+    fn log_error(&self, _message: &str) {}
+    fn set_keys_for_gpu_info(&self, _gpu_info: &dyn GpuInfo) {}
+}
+
+/// `QueryDeviceInfoWithGpuInfo(api, gpu_info)`, without a crash log. It is
+/// [`query_device_info_with_gpu_info_logged`] with a log that keeps nothing,
+/// so the crash keys and the `LOG(ERROR)` line are not written.
 pub fn query_device_info_with_gpu_info(
     api: &dyn GpuAdapterSource,
     blocklist: &dyn WebGpuBlocklist,
     blocklist_string: &str,
     gpu_info: &dyn GpuInfo,
 ) -> DeviceInfo {
+    query_device_info_with_gpu_info_logged(api, blocklist, blocklist_string, gpu_info, &NoCrashLog)
+}
+
+/// `QueryDeviceInfoWithGpuInfo(api, gpu_info)`, with the crash keys
+/// `ChromeML-blocklist` and `ChromeML-device` and the `LOG(ERROR)` line
+/// "Unable to get gpu adapter" of the C++ code, written to `crash`.
+pub fn query_device_info_with_gpu_info_logged(
+    api: &dyn GpuAdapterSource,
+    blocklist: &dyn WebGpuBlocklist,
+    blocklist_string: &str,
+    gpu_info: &dyn GpuInfo,
+    crash: &dyn CrashLog,
+) -> DeviceInfo {
     let ignores = ignore_reasons();
+    crash.set_crash_key(
+        BLOCKLIST_CRASH_KEY.0,
+        BLOCKLIST_CRASH_KEY.1,
+        crash_key_value(blocklist_string.as_bytes(), BLOCKLIST_CRASH_KEY_VALUE_SIZE),
+    );
 
     // Take a first pass at checking the blocklist. Creating a wgpu::Adapter
     // can crash in some situations, so use GpuInfo to avoid this. Using
@@ -240,16 +287,19 @@ pub fn query_device_info_with_gpu_info(
         return query_device_info;
     }
 
-    // The C++ `if (!api.QueryGPUAdapter(...)) { LOG(ERROR) ...; return ...; }`
-    // returns the same value as the success path, so the result of the query
-    // only changes the log. The log is not ported.
-    let _query_succeeded = api.query_gpu_adapter(&mut |adapter: &dyn WebGpuAdapter| {
+    let query_succeeded = api.query_gpu_adapter(&mut |adapter: &dyn WebGpuAdapter| {
         query_device_info.supports_fp16 = adapter.has_shader_f16();
         let info = adapter.info();
         query_device_info.vendor_id = info.vendor_id as i32;
         query_device_info.device_id = info.device_id as i32;
         query_device_info.driver_version = info.description.clone();
-        // The crash key `ChromeML-device` is not set here.
+        // `device_key.Set(NumberToString(vendorID) + ":" + NumberToString(deviceID))`
+        let device = format!("{}:{}", info.vendor_id, info.device_id);
+        crash.set_crash_key(
+            DEVICE_CRASH_KEY.0,
+            DEVICE_CRASH_KEY.1,
+            crash_key_value(device.as_bytes(), DEVICE_CRASH_KEY_VALUE_SIZE),
+        );
         if blocklist.is_adapter_blocklisted(adapter, blocklist_string, ignores) {
             query_device_info.gpu_blocked_reason = if info.is_cpu_adapter {
                 GpuBlockedReason::kBlocklistedForCpuAdapter
@@ -260,6 +310,11 @@ pub fn query_device_info_with_gpu_info(
             query_device_info.gpu_blocked_reason = GpuBlockedReason::kNotBlocked;
         }
     });
+    // `if (!api.QueryGPUAdapter(...)) { LOG(ERROR) << ...; return ...; }`. The
+    // value returned is the same either way, so only the log line differs.
+    if !query_succeeded {
+        crash.log_error("Unable to get gpu adapter");
+    }
 
     query_device_info
 }
@@ -280,13 +335,21 @@ fn query_device_info_internal(
     collector: &dyn GpuInfoCollector,
     blocklist: &dyn WebGpuBlocklist,
     features: &FeatureList,
+    crash: &dyn CrashLog,
 ) -> DeviceInfo {
     let gpu_info = collector.collect_basic_graphics_info();
     let blocklist_string = gpu_block_list(features);
-    query_device_info_with_gpu_info(api, blocklist, &blocklist_string, gpu_info.as_ref())
+    query_device_info_with_gpu_info_logged(
+        api,
+        blocklist,
+        &blocklist_string,
+        gpu_info.as_ref(),
+        crash,
+    )
 }
 
-/// `QueryDeviceInfo(api, log_histogram)`.
+/// `QueryDeviceInfo(api, log_histogram)`, without a crash log. It is
+/// [`query_device_info_logged`] with a log that keeps nothing.
 ///
 /// `features` is the feature list that `base::FeatureList::IsEnabled` reads in
 /// C++. The C++ reads the process-wide list, which is passed in here.
@@ -297,6 +360,29 @@ pub fn query_device_info(
     features: &FeatureList,
     histograms: &Histograms,
     log_histogram: bool,
+) -> DeviceInfo {
+    query_device_info_logged(
+        api,
+        collector,
+        blocklist,
+        features,
+        histograms,
+        log_histogram,
+        &NoCrashLog,
+    )
+}
+
+/// `QueryDeviceInfo(api, log_histogram)`, with the crash keys and the log
+/// lines of the first query written to `crash`. The cached result has none of
+/// them, as in the C++ code.
+pub fn query_device_info_logged(
+    api: &dyn GpuAdapterSource,
+    collector: &dyn GpuInfoCollector,
+    blocklist: &dyn WebGpuBlocklist,
+    features: &FeatureList,
+    histograms: &Histograms,
+    log_histogram: bool,
+    crash: &dyn CrashLog,
 ) -> DeviceInfo {
     if features.is_enabled(&ALLOW_GPU_FOR_TESTING) {
         // Each test can use its own override. Don't use cache.
@@ -312,7 +398,7 @@ pub fn query_device_info(
         Err(poisoned) => poisoned.into_inner(),
     };
     if cache.gpu_blocked_reason == GpuBlockedReason::kGpuConfigError {
-        *cache = query_device_info_internal(api, collector, blocklist, features);
+        *cache = query_device_info_internal(api, collector, blocklist, features, crash);
     }
 
     if log_histogram {
@@ -542,6 +628,104 @@ mod tests {
         assert!(result.supports_fp16);
         assert_eq!(source.queries.get(), 0);
         assert_eq!(histograms.total("OnDeviceModel.GpuBlockedReason"), 0);
+    }
+
+    /// Records the crash keys and the log lines.
+    #[derive(Default)]
+    struct RecordingCrashLog {
+        keys: std::cell::RefCell<Vec<(String, String, Vec<u8>)>>,
+        logs: std::cell::RefCell<Vec<String>>,
+    }
+
+    impl CrashLog for RecordingCrashLog {
+        fn set_crash_key(&self, product: &str, key: &str, value: &[u8]) {
+            self.keys
+                .borrow_mut()
+                .push((product.to_owned(), key.to_owned(), value.to_vec()));
+        }
+        fn clear_crash_key(&self, _product: &str, _key: &str) {}
+        fn log_error(&self, message: &str) {
+            self.logs.borrow_mut().push(message.to_owned());
+        }
+        fn set_keys_for_gpu_info(&self, _gpu_info: &dyn GpuInfo) {}
+    }
+
+    #[test]
+    fn crash_keys_and_log_line_of_the_query_are_written() {
+        let info = FakeGpuInfo {
+            high_performance: Some(device(0x8086, 0x64a0, "fine")),
+            active: device(0, 0, ""),
+        };
+        let source = FakeSource {
+            adapter: Some(adapter(0x8086, 0x1234, "fine", false)),
+            queries: std::cell::Cell::new(0),
+        };
+        let crash = RecordingCrashLog::default();
+        let result = query_device_info_with_gpu_info_logged(
+            &source,
+            &FakeBlocklist,
+            "8086:64a0",
+            &info,
+            &crash,
+        );
+        assert_eq!(result.gpu_blocked_reason, GpuBlockedReason::kNotBlocked);
+        assert_eq!(
+            *crash.keys.borrow(),
+            vec![
+                (
+                    "ChromeML".to_owned(),
+                    "blocklist".to_owned(),
+                    b"8086:64a0".to_vec()
+                ),
+                (
+                    "ChromeML".to_owned(),
+                    "device".to_owned(),
+                    b"32902:4660".to_vec()
+                ),
+            ]
+        );
+        assert!(crash.logs.borrow().is_empty());
+    }
+
+    #[test]
+    fn failed_query_logs_unable_to_get_gpu_adapter() {
+        let info = FakeGpuInfo {
+            high_performance: Some(device(1, 2, "fine")),
+            active: device(0, 0, ""),
+        };
+        let source = FakeSource {
+            adapter: None,
+            queries: std::cell::Cell::new(0),
+        };
+        let crash = RecordingCrashLog::default();
+        let result =
+            query_device_info_with_gpu_info_logged(&source, &FakeBlocklist, "", &info, &crash);
+        assert_eq!(result.gpu_blocked_reason, GpuBlockedReason::kGpuConfigError);
+        assert_eq!(
+            *crash.logs.borrow(),
+            vec!["Unable to get gpu adapter".to_owned()]
+        );
+        // The blocklist key is set before the query, even when it fails.
+        assert_eq!(crash.keys.borrow().len(), 1);
+    }
+
+    #[test]
+    fn crash_key_values_are_cut_to_the_size_of_the_key() {
+        let long = "x".repeat(300);
+        let info = FakeGpuInfo {
+            high_performance: Some(device(1, 2, "fine")),
+            active: device(0, 0, ""),
+        };
+        let source = FakeSource {
+            adapter: None,
+            queries: std::cell::Cell::new(0),
+        };
+        let crash = RecordingCrashLog::default();
+        query_device_info_with_gpu_info_logged(&source, &FakeBlocklist, &long, &info, &crash);
+        let keys = crash.keys.borrow();
+        assert_eq!(keys[0].2.len(), 255);
+        assert_eq!(crash_key_value(b"abc", 2), b"ab");
+        assert_eq!(crash_key_value(b"abc", 31), b"abc");
     }
 
     struct FakeCollector {

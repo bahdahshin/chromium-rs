@@ -6,9 +6,7 @@
 //! and its parent directory are secure. Ports `remoting/base/secure_file_reader.{h,cc}`.
 //!
 //! The checks use `O_NOFOLLOW` and `O_DIRECTORY`, with the Linux values, which
-//! differ between processor architectures. These values were not compared with
-//! a kernel header in the source tree, including the aarch64 values. The file is
-//! opened relative to the
+//! differ between processor architectures. The file is opened relative to the
 //! checked directory through `/proc/self/fd/<fd>/<name>`, since std has no
 //! `openat`. This needs `/proc` to be mounted, and reading fails without it.
 

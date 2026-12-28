@@ -264,10 +264,20 @@ pub struct ProfileOAuth2TokenService<
     /// `all_credentials_loaded_`.
     all_credentials_loaded: bool,
     /// `token_manager_`. It is `None` only while the service is being destroyed.
-    token_manager: Option<M>,
+    token_manager: Option<Rc<M>>,
+    /// The token manager that the revoked-notified callback of the delegate
+    /// uses. It holds a `Weak` handle, so the delegate does not keep the manager
+    /// alive, and it follows `OverrideAccessTokenManagerForTesting`, as the C++
+    /// callback reads `token_manager_` each time it runs.
+    token_manager_slot: Rc<RefCell<Weak<M>>>,
     /// The sequence that posts the multilogin responses. It is the
     /// `SingleThreadTaskRunner::GetCurrentDefault()` of the C++ code.
     task_queue: TaskQueue,
+    /// Whether `RecreateDeviceIdIfNeeded` does anything. It is true on Linux,
+    /// Windows and the other platforms. ChromeOS sets it to false with
+    /// [`ProfileOAuth2TokenService::set_device_id_recreation_enabled`], since
+    /// the C++ `#if !BUILDFLAG(IS_CHROMEOS)` makes it a no-op there.
+    device_id_recreation_enabled: bool,
 }
 
 impl<D, M> ProfileOAuth2TokenService<D, M>
@@ -284,22 +294,57 @@ where
     /// here.
     pub fn new(
         user_prefs: Rc<PrefService>,
-        delegate: D,
+        mut delegate: D,
         task_queue: TaskQueue,
         make_token_manager: impl FnOnce() -> M,
-    ) -> Self {
-        let token_manager = Some(make_token_manager());
+    ) -> Self
+    where
+        M: 'static,
+    {
+        let token_manager = Rc::new(make_token_manager());
+        let token_manager_slot = Rc::new(RefCell::new(Rc::downgrade(&token_manager)));
         debug_assert!(
             !delegate.has_observer(),
             "the service must be the first observer"
         );
+        // `SetOnRefreshTokenRevokedNotified(BindRepeating(
+        // &ProfileOAuth2TokenService::OnRefreshTokenRevokedNotified))`: the
+        // callback cancels the requests of the account at once, with the
+        // account-not-found error, in the same way as
+        // `on_refresh_token_revoked_notified`. It holds no handle to the service.
+        let slot = Rc::clone(&token_manager_slot);
+        delegate.set_on_refresh_token_revoked_notified(Rc::new(move |account_id| {
+            let manager = slot.borrow().upgrade();
+            if let Some(token_manager) = manager {
+                token_manager.cancel_requests_for_account(
+                    account_id,
+                    GoogleServiceAuthError::create_account_not_found(),
+                );
+            }
+        }));
         ProfileOAuth2TokenService {
             user_prefs,
             delegate,
             all_credentials_loaded: false,
-            token_manager,
+            token_manager: Some(token_manager),
+            token_manager_slot,
             task_queue,
+            device_id_recreation_enabled: true,
         }
+    }
+
+    /// Switches `RecreateDeviceIdIfNeeded` on or off. It is on by default, which
+    /// is the C++ behaviour outside ChromeOS. The ChromeOS build turns it off:
+    /// there the C++ function does nothing, since the device ID is not managed by
+    /// the token service.
+    pub fn set_device_id_recreation_enabled(&mut self, enabled: bool) {
+        self.device_id_recreation_enabled = enabled;
+    }
+
+    /// Whether `RecreateDeviceIdIfNeeded` does anything. See
+    /// [`ProfileOAuth2TokenService::set_device_id_recreation_enabled`].
+    pub fn device_id_recreation_enabled(&self) -> bool {
+        self.device_id_recreation_enabled
     }
 
     /// `RegisterProfilePrefs`.
@@ -323,7 +368,7 @@ where
     ///
     /// Panics on a missing token manager, which the C++ code does not allow.
     fn token_manager(&self) -> &M {
-        match self.token_manager.as_ref() {
+        match self.token_manager.as_deref() {
             Some(token_manager) => token_manager,
             None => panic!("the token manager is missing"),
         }
@@ -727,11 +772,13 @@ where
     /// `GetAccessTokenManager`: the token manager, or `None` while the service is
     /// being destroyed.
     pub fn get_access_token_manager(&self) -> Option<&M> {
-        self.token_manager.as_ref()
+        self.token_manager.as_deref()
     }
 
     /// `OverrideAccessTokenManagerForTesting`.
     pub fn override_access_token_manager_for_testing(&mut self, token_manager: M) {
+        let token_manager = Rc::new(token_manager);
+        *self.token_manager_slot.borrow_mut() = Rc::downgrade(&token_manager);
         self.token_manager = Some(token_manager);
     }
 
@@ -752,6 +799,9 @@ where
     /// `RecreateDeviceIdIfNeeded`: creates a new device ID when there are no
     /// accounts, or when the current device ID is empty.
     fn recreate_device_id_if_needed(&self) {
+        if !self.device_id_recreation_enabled {
+            return;
+        }
         if self.are_all_credentials_loaded()
             && self.has_load_credentials_finished_with_no_errors()
             && self.get_accounts().is_empty()

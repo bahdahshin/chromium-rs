@@ -33,16 +33,19 @@ use net_base_s4::address_list::AddressList;
 use net_base_s4::io_buffer::IOBuffer;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
 use net_http_s8::port_util::is_port_allowed_for_ip_endpoint;
+use net_log_s1::net_log::NetLog;
+use net_log_s1::net_log_source::NetLogSource;
 use net_log_s1::network_traffic_annotation::NetworkTrafficAnnotationTag;
 use net_socket_s1::socket::{Socket, SocketBase};
 use net_socket_s1::socket_descriptor::SocketDescriptor;
+use net_socket_s1::socket_performance_watcher::SocketPerformanceWatcher;
 use net_socket_s1::socket_tag::SocketTag;
 use net_socket_s1::stream_socket::{BeforeConnectCallback, StreamSocket};
 use net_socket_s1::transport_client_socket::TransportClientSocket;
 use net_ssl_s1::next_proto::NextProto;
 use net_ssl_s1::ssl_info::SSLInfo;
 
-use crate::tcp_socket::TcpSocket;
+use crate::tcp_socket::{TcpSocket, TcpSocketFactory};
 
 /// Histogram of the latency of a connect attempt that succeeded, in
 /// milliseconds. `DEPRECATED_UMA_HISTOGRAM_MEDIUM_TIMES` in the C++.
@@ -431,6 +434,22 @@ impl TcpClientSocket {
         Self::new_internal(socket, addresses, -1, None, network)
     }
 
+    /// `TCPClientSocket(addresses, watcher, nqe, net_log, source, network)`:
+    /// the socket is made by `factory`, with the watcher, the NetLog and the
+    /// source. The network quality estimator of the C++ is not taken, since
+    /// the C++ does not use it in `tcp_client_socket.cc`.
+    pub fn new_with_socket_factory(
+        factory: &dyn TcpSocketFactory,
+        addresses: AddressList,
+        socket_performance_watcher: Option<Box<dyn SocketPerformanceWatcher>>,
+        net_log: Option<&NetLog>,
+        source: &NetLogSource,
+        network: NetworkHandle,
+    ) -> Self {
+        let socket = factory.create(socket_performance_watcher, net_log, source);
+        Self::new_internal(socket, addresses, -1, None, network)
+    }
+
     /// `CreateFromBoundSocket`: a client socket from a bound socket that is
     /// not connected.
     pub fn create_from_bound_socket(
@@ -680,6 +699,68 @@ impl Socket for TcpClientSocket {
     }
 }
 
+/// `Connect`: the body of [`StreamSocket::connect`]. A user callback that runs
+/// inside the socket may call it again, as the C++ tests do.
+fn connect_inner(inner: &Rc<RefCell<Inner>>, callback: CompletionOnceCallback) -> i32 {
+    // If connecting or already connected, then just return OK.
+    {
+        let s = inner.borrow();
+        if s.socket.is_valid() && s.current_address_index >= 0 {
+            return OK;
+        }
+        debug_assert!(s.read_callback.is_none());
+        debug_assert!(s.write_callback.is_none());
+    }
+
+    let was_disconnected_on_suspend = inner.borrow().was_disconnected_on_suspend;
+    if was_disconnected_on_suspend {
+        disconnect_inner(inner);
+        inner.borrow_mut().was_disconnected_on_suspend = false;
+    }
+
+    {
+        let mut guard = inner.borrow_mut();
+        let s = &mut *guard;
+        s.socket
+            .start_logging_multiple_connect_attempts(&s.addresses);
+        // Start with the first address in the list.
+        s.next_connect_state = ConnectState::Connect;
+        s.current_address_index = 0;
+    }
+
+    let rv = do_connect_loop(inner, OK);
+    if rv == ERR_IO_PENDING {
+        inner.borrow_mut().connect_callback = Some(callback);
+    } else {
+        inner
+            .borrow_mut()
+            .socket
+            .end_logging_multiple_connect_attempts(rv);
+    }
+    rv
+}
+
+/// `Disconnect`: the body of [`StreamSocket::disconnect`].
+fn disconnect_inner(inner: &Rc<RefCell<Inner>>) {
+    do_disconnect(inner);
+
+    // Cancel any pending callbacks. Not done in do_disconnect() because a
+    // connect failure must still run the connect callback. The callbacks
+    // are dropped outside the borrow.
+    let (connect, read, write) = {
+        let mut s = inner.borrow_mut();
+        s.current_address_index = -1;
+        s.bind_address = None;
+        s.was_disconnected_on_suspend = false;
+        (
+            s.connect_callback.take(),
+            s.read_callback.take(),
+            s.write_callback.take(),
+        )
+    };
+    drop((connect, read, write));
+}
+
 impl StreamSocket for TcpClientSocket {
     fn set_before_connect_callback(&mut self, before_connect_callback: BeforeConnectCallback) {
         let mut s = self.inner.borrow_mut();
@@ -688,64 +769,11 @@ impl StreamSocket for TcpClientSocket {
     }
 
     fn connect(&mut self, callback: CompletionOnceCallback) -> i32 {
-        let inner = Rc::clone(&self.inner);
-
-        // If connecting or already connected, then just return OK.
-        {
-            let s = inner.borrow();
-            if s.socket.is_valid() && s.current_address_index >= 0 {
-                return OK;
-            }
-            debug_assert!(s.read_callback.is_none());
-            debug_assert!(s.write_callback.is_none());
-        }
-
-        let was_disconnected_on_suspend = inner.borrow().was_disconnected_on_suspend;
-        if was_disconnected_on_suspend {
-            self.disconnect();
-            inner.borrow_mut().was_disconnected_on_suspend = false;
-        }
-
-        {
-            let mut guard = inner.borrow_mut();
-            let s = &mut *guard;
-            s.socket
-                .start_logging_multiple_connect_attempts(&s.addresses);
-            // Start with the first address in the list.
-            s.next_connect_state = ConnectState::Connect;
-            s.current_address_index = 0;
-        }
-
-        let rv = do_connect_loop(&inner, OK);
-        if rv == ERR_IO_PENDING {
-            inner.borrow_mut().connect_callback = Some(callback);
-        } else {
-            inner
-                .borrow_mut()
-                .socket
-                .end_logging_multiple_connect_attempts(rv);
-        }
-        rv
+        connect_inner(&self.inner, callback)
     }
 
     fn disconnect(&mut self) {
-        do_disconnect(&self.inner);
-
-        // Cancel any pending callbacks. Not done in do_disconnect() because a
-        // connect failure must still run the connect callback. The callbacks
-        // are dropped outside the borrow.
-        let (connect, read, write) = {
-            let mut s = self.inner.borrow_mut();
-            s.current_address_index = -1;
-            s.bind_address = None;
-            s.was_disconnected_on_suspend = false;
-            (
-                s.connect_callback.take(),
-                s.read_callback.take(),
-                s.write_callback.take(),
-            )
-        };
-        drop((connect, read, write));
+        disconnect_inner(&self.inner);
     }
 
     fn is_connected(&self) -> bool {
@@ -836,232 +864,65 @@ impl TransportClientSocket for TcpClientSocket {
 
 #[cfg(test)]
 mod tests {
-    use std::cell::RefCell;
-    use std::collections::VecDeque;
+    use std::cell::{Cell, RefCell};
     use std::rc::Rc;
 
-    use net_base_s1::ip_address::IPAddress;
+    use net_base_s1::ip_address::{convert_ipv4_to_ipv4_mapped_ipv6, IPAddress};
     use net_base_s2::net_error_list::{ERR_CONNECTION_REFUSED, ERR_TIMED_OUT};
-    use net_base_s4::io_buffer::IOBufferWithSize;
+    use net_base_s3::features::RESTRICT_ABUSE_PORTS_ON_LOCALHOST;
+    use net_base_s4::io_buffer::{FillOnceIOBuffer, IOBufferWithSize};
     use net_log_s1::network_traffic_annotation::{
         define_network_traffic_annotation, NetworkTrafficAnnotationTag, StringLiteralToHash,
     };
+    use net_socket_s1::socket::Socket;
     use net_socket_s1::socket_performance_watcher::SocketPerformanceWatcher;
 
     use super::*;
-    use crate::tcp_socket::{AcceptedTcpSocket, TcpAcceptCallback};
+    use crate::fake_tcp_socket::{
+        accepted_socket, boxed, complete_connect, complete_read, connect_pair, ipv4, new_state,
+        FakeFactory, SharedState,
+    };
 
-    /// A scripted `TcpSocket`. The test sets the results, and completes the
-    /// pending operations itself. The log records the calls in order.
-    #[derive(Default)]
-    struct State {
-        log: Vec<String>,
-        valid: bool,
-        /// Results of the next connect calls. `ERR_IO_PENDING` keeps the
-        /// callback for the test to run.
-        connect_results: VecDeque<i32>,
-        pending_connect: Option<CompletionOnceCallback>,
-        read_results: VecDeque<i32>,
-        pending_read: Option<CompletionOnceCallback>,
-        write_results: VecDeque<i32>,
-        pending_write: Option<CompletionOnceCallback>,
-        bind_result: i32,
-    }
-
-    struct FakeSocket {
-        state: Rc<RefCell<State>>,
-    }
-
-    fn log(state: &Rc<RefCell<State>>, entry: String) {
-        state.borrow_mut().log.push(entry);
-    }
-
-    fn endpoint(last_octet: u8, port: u16) -> IPEndPoint {
-        IPEndPoint::new(IPAddress::from_ipv4(127, 0, 0, last_octet), port, None)
-    }
-
-    impl TcpSocket for FakeSocket {
-        fn net_log(&self) -> NetLogWithSource<'static> {
-            NetLogWithSource::default()
-        }
-        fn adopt_unconnected_socket(&mut self, _socket: SocketDescriptor) -> Result<(), i32> {
-            Ok(())
-        }
-        fn open(&mut self, _family: AddressFamily) -> Result<(), i32> {
-            log(&self.state, "open".to_string());
-            self.state.borrow_mut().valid = true;
-            Ok(())
-        }
-        fn is_valid(&self) -> bool {
-            self.state.borrow().valid
-        }
-        fn set_ipv6_only(&mut self, _ipv6_only: bool) -> Result<(), i32> {
-            Ok(())
-        }
-        fn set_default_options_for_server(&mut self) -> Result<(), i32> {
-            Ok(())
-        }
-        fn set_default_options_for_client(&mut self) {
-            log(&self.state, "client_options".to_string());
-        }
-        fn bind(&mut self, address: &IPEndPoint) -> Result<(), i32> {
-            log(&self.state, format!("bind {}", address.port()));
-            let code = self.state.borrow().bind_result;
-            if code == OK {
-                Ok(())
-            } else {
-                Err(code)
-            }
-        }
-        fn bind_to_network(&mut self, _network: NetworkHandle) -> Result<(), i32> {
-            Ok(())
-        }
-        fn listen(&mut self, _backlog: i32) -> Result<(), i32> {
-            Ok(())
-        }
-        fn close(&mut self) {
-            log(&self.state, "close".to_string());
-            let mut s = self.state.borrow_mut();
-            s.valid = false;
-            // A closed socket never runs its callbacks.
-            s.pending_connect = None;
-            s.pending_read = None;
-            s.pending_write = None;
-        }
-        fn get_local_address(&self) -> Result<IPEndPoint, i32> {
-            Ok(endpoint(1, 0))
-        }
-        fn get_peer_address(&self) -> Result<IPEndPoint, i32> {
-            Ok(endpoint(2, 80))
-        }
-        fn connect(&mut self, endpoint: &IPEndPoint, callback: CompletionOnceCallback) -> i32 {
-            log(&self.state, format!("connect {}", endpoint.port()));
-            let result = self
-                .state
-                .borrow_mut()
-                .connect_results
-                .pop_front()
-                .unwrap_or(ERR_FAILED);
-            if result == ERR_IO_PENDING {
-                self.state.borrow_mut().pending_connect = Some(callback);
-            }
-            result
-        }
-        fn is_connected(&self) -> bool {
-            self.state.borrow().valid
-        }
-        fn is_connected_and_idle(&self) -> bool {
-            self.state.borrow().valid
-        }
-        fn set_keep_alive(&mut self, _enable: bool, _delay: i32) -> bool {
-            true
-        }
-        fn set_no_delay(&mut self, _no_delay: bool) -> bool {
-            true
-        }
-        fn socket_performance_watcher(&mut self) -> Option<&mut dyn SocketPerformanceWatcher> {
-            None
-        }
-        fn start_logging_multiple_connect_attempts(&mut self, _addresses: &AddressList) {
-            log(&self.state, "start_logging".to_string());
-        }
-        fn end_logging_multiple_connect_attempts(&mut self, result: i32) {
-            log(&self.state, format!("end_logging {result}"));
-        }
-        fn read(
-            &mut self,
-            _buf: Rc<dyn IOBuffer>,
-            _buf_len: i32,
-            callback: CompletionOnceCallback,
-        ) -> i32 {
-            let result = self
-                .state
-                .borrow_mut()
-                .read_results
-                .pop_front()
-                .unwrap_or(ERR_FAILED);
-            if result == ERR_IO_PENDING {
-                self.state.borrow_mut().pending_read = Some(callback);
-            }
-            result
-        }
-        fn read_if_ready(
-            &mut self,
-            buf: Rc<dyn IOBuffer>,
-            buf_len: i32,
-            callback: CompletionOnceCallback,
-        ) -> i32 {
-            self.read(buf, buf_len, callback)
-        }
-        fn cancel_read_if_ready(&mut self) -> i32 {
-            self.state.borrow_mut().pending_read = None;
-            OK
-        }
-        fn write(
-            &mut self,
-            _buf: Rc<dyn IOBuffer>,
-            _buf_len: i32,
-            callback: CompletionOnceCallback,
-            _traffic_annotation: &NetworkTrafficAnnotationTag,
-        ) -> i32 {
-            let result = self
-                .state
-                .borrow_mut()
-                .write_results
-                .pop_front()
-                .unwrap_or(ERR_FAILED);
-            if result == ERR_IO_PENDING {
-                self.state.borrow_mut().pending_write = Some(callback);
-            }
-            result
-        }
-        fn set_receive_buffer_size(&mut self, _size: i32) -> i32 {
-            OK
-        }
-        fn set_send_buffer_size(&mut self, _size: i32) -> i32 {
-            OK
-        }
-        fn socket_descriptor_for_testing(&self) -> SocketDescriptor {
-            -1
-        }
-        fn apply_socket_tag(&mut self, _tag: &SocketTag) {}
-        fn accept(&mut self, _callback: TcpAcceptCallback) -> Result<AcceptedTcpSocket, i32> {
-            Err(ERR_FAILED)
-        }
-        fn detach_from_thread(&mut self) {}
+    fn annotation() -> &'static NetworkTrafficAnnotationTag {
+        Box::leak(Box::new(define_network_traffic_annotation(
+            StringLiteralToHash::new("socket_test"),
+            "",
+        )))
     }
 
     /// A client socket over a scripted fake, with the state the test checks.
-    fn make_socket(addresses: Vec<IPEndPoint>) -> (TcpClientSocket, Rc<RefCell<State>>) {
-        let state = Rc::new(RefCell::new(State::default()));
-        let fake = FakeSocket {
-            state: Rc::clone(&state),
-        };
+    fn make_socket(addresses: Vec<IPEndPoint>) -> (TcpClientSocket, SharedState) {
+        let state = new_state();
         let socket = TcpClientSocket::from_socket_for_network(
-            Box::new(fake),
+            boxed(&state),
             AddressList::from_endpoints(addresses),
             INVALID_NETWORK_HANDLE,
         );
         (socket, state)
     }
 
+    /// A client socket that is connected to `server`, and the state of the
+    /// accepted socket that the server gives it. The two states are paired, so
+    /// the bytes written on one side arrive on the other.
+    fn connected_pair(
+        server: IPEndPoint,
+    ) -> (TcpClientSocket, SharedState, TcpClientSocket, SharedState) {
+        let (mut client, client_state) = make_socket(vec![server.clone()]);
+        client_state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(client.connect(Box::new(|_| {})), OK);
+        let (accepted, accepted_state) = accepted_socket(server.clone());
+        connect_pair(&client_state, &accepted_state);
+        let accepted =
+            TcpClientSocket::from_connected_socket(accepted.socket, accepted.peer_address);
+        (client, client_state, accepted, accepted_state)
+    }
+
     fn buffer(size: usize) -> Rc<dyn IOBuffer> {
         Rc::new(IOBufferWithSize::new(size))
     }
 
-    /// Runs a pending connect callback, after the state has been released.
-    fn complete_connect(state: &Rc<RefCell<State>>, result: i32) {
-        let callback = state.borrow_mut().pending_connect.take();
-        if let Some(callback) = callback {
-            callback(result);
-        }
-    }
-
-    fn complete_read(state: &Rc<RefCell<State>>, result: i32) {
-        let callback = state.borrow_mut().pending_read.take();
-        if let Some(callback) = callback {
-            callback(result);
-        }
+    fn fill_once(size: usize) -> Rc<dyn IOBuffer> {
+        Rc::new(FillOnceIOBuffer::new(size))
     }
 
     /// A callback that records its result in the returned cell.
@@ -1074,9 +935,18 @@ mod tests {
         )
     }
 
+    fn count_entries(state: &SharedState, prefix: &str) -> usize {
+        state
+            .borrow()
+            .log
+            .iter()
+            .filter(|entry| entry.starts_with(prefix))
+            .count()
+    }
+
     #[test]
     fn connect_falls_back_to_the_next_address() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80), endpoint(2, 81)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80), ipv4(2, 81)]);
         state
             .borrow_mut()
             .connect_results
@@ -1102,7 +972,7 @@ mod tests {
 
     #[test]
     fn connect_returns_the_last_error_when_every_address_fails() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80), endpoint(2, 81)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80), ipv4(2, 81)]);
         state
             .borrow_mut()
             .connect_results
@@ -1115,18 +985,12 @@ mod tests {
             Some("end_logging -7")
         );
         // Both addresses were tried, and the socket was closed after each.
-        let connects = state
-            .borrow()
-            .log
-            .iter()
-            .filter(|entry| entry.starts_with("connect"))
-            .count();
-        assert_eq!(connects, 2);
+        assert_eq!(count_entries(&state, "connect"), 2);
     }
 
     #[test]
     fn suspend_during_connect_fails_the_connect_and_skips_the_fallback() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80), endpoint(2, 81)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80), ipv4(2, 81)]);
         state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
         let (callback, result) = recording_callback();
 
@@ -1134,18 +998,12 @@ mod tests {
         socket.on_suspend();
 
         assert_eq!(*result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
-        let connects = state
-            .borrow()
-            .log
-            .iter()
-            .filter(|entry| entry.starts_with("connect"))
-            .count();
-        assert_eq!(connects, 1);
+        assert_eq!(count_entries(&state, "connect"), 1);
     }
 
     #[test]
     fn a_pending_connect_completes_through_its_callback() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
         let (callback, result) = recording_callback();
 
@@ -1158,7 +1016,7 @@ mod tests {
 
     #[test]
     fn read_after_suspend_fails_until_the_socket_connects_again() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
 
@@ -1177,16 +1035,14 @@ mod tests {
 
     #[test]
     fn suspend_during_write_fails_the_pending_write() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
 
         state.borrow_mut().write_results.push_back(ERR_IO_PENDING);
         let (callback, result) = recording_callback();
-        let annotation =
-            define_network_traffic_annotation(StringLiteralToHash::new("socket_test"), "");
         assert_eq!(
-            socket.write(buffer(4), 4, callback, &annotation),
+            socket.write(buffer(4), 4, callback, annotation()),
             ERR_IO_PENDING
         );
 
@@ -1196,7 +1052,7 @@ mod tests {
 
     #[test]
     fn received_bytes_count_reads_and_reset_on_disconnect() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
 
@@ -1211,7 +1067,7 @@ mod tests {
 
     #[test]
     fn a_pending_read_completes_through_its_callback() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
 
@@ -1226,39 +1082,698 @@ mod tests {
 
     #[test]
     fn bind_opens_the_socket_and_the_connect_reuses_it() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
-        assert_eq!(socket.bind(&endpoint(3, 9000)), OK);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
+        assert_eq!(socket.bind(&ipv4(3, 9000)), OK);
         assert_eq!(state.borrow().log, ["open", "client_options", "bind 9000"]);
 
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
         // The socket is valid, so it is not opened again.
-        let opens = state
-            .borrow()
-            .log
-            .iter()
-            .filter(|entry| entry.as_str() == "open")
-            .count();
-        assert_eq!(opens, 1);
+        assert_eq!(count_entries(&state, "open"), 1);
     }
 
     #[test]
     fn a_failed_bind_leaves_the_socket_open_without_a_bind_address() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().bind_result = ERR_CONNECTION_REFUSED;
-        assert_eq!(socket.bind(&endpoint(3, 9000)), ERR_CONNECTION_REFUSED);
+        assert_eq!(socket.bind(&ipv4(3, 9000)), ERR_CONNECTION_REFUSED);
         // The socket was opened before the bind, so it stays open, as in the
         // C++. Its own local address is then reported.
         assert!(state.borrow().valid);
-        assert_eq!(socket.get_local_address(), Ok(endpoint(1, 0)));
+        assert_eq!(socket.get_local_address(), Ok(ipv4(1, 0)));
     }
 
     #[test]
     #[should_panic(expected = "NOTREACHED")]
     fn bind_after_connect_started_panics() {
-        let (mut socket, state) = make_socket(vec![endpoint(1, 80)]);
+        let (mut socket, state) = make_socket(vec![ipv4(1, 80)]);
         state.borrow_mut().connect_results.push_back(OK);
         assert_eq!(socket.connect(Box::new(|_| {})), OK);
-        socket.bind(&endpoint(3, 9000));
+        socket.bind(&ipv4(3, 9000));
+    }
+
+    // The tests below are ports of the C++ tests of tcp_client_socket_unittest.cc.
+    // The C++ tests use real loopback sockets. Here the kernel's answers are
+    // scripted: the test sets the result of each call, and it completes the
+    // pending operations. The server side of the C++ tests is not modelled.
+    // Where the C++ accepts a connection, the test completes the connect, or it
+    // gives the client the socket that the accept would return.
+
+    #[test]
+    fn bind_loopback_to_loopback() {
+        let server = ipv4(1, 4321);
+        let (mut socket, state) = make_socket(vec![server.clone()]);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        assert_eq!(
+            socket.get_local_address().map(|address| *address.address()),
+            Ok(IPAddress::ipv4_localhost())
+        );
+
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        complete_connect(&state, OK);
+        assert_eq!(*result.borrow(), Some(OK));
+        assert_eq!(state.borrow().connected_to, [server]);
+
+        assert!(socket.is_connected());
+        socket.disconnect();
+        assert!(!socket.is_connected());
+        assert_eq!(socket.get_local_address(), Err(ERR_SOCKET_NOT_CONNECTED));
+    }
+
+    #[test]
+    fn bind_loopback_to_external() {
+        let external = IPEndPoint::new(IPAddress::from_ipv4(72, 14, 213, 105), 80, None);
+        let (mut socket, state) = make_socket(vec![external.clone()]);
+        state
+            .borrow_mut()
+            .connect_results
+            .push_back(ERR_CONNECTION_REFUSED);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        assert_eq!(
+            state.borrow().bound.as_ref().map(|a| *a.address()),
+            Some(IPAddress::ipv4_localhost())
+        );
+
+        // The connect is made to the external address, and it fails. The C++
+        // may get another error on another system.
+        let rv = socket.connect(Box::new(|_| {}));
+        assert_ne!(rv, OK);
+        assert_eq!(state.borrow().connected_to, [external]);
+    }
+
+    #[test]
+    fn bind_loopback_to_ipv6() {
+        let server = IPEndPoint::new(IPAddress::ipv6_localhost(), 4321, None);
+        let (mut socket, state) = make_socket(vec![server.clone()]);
+        state
+            .borrow_mut()
+            .connect_results
+            .push_back(ERR_CONNECTION_REFUSED);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        let rv = socket.connect(Box::new(|_| {}));
+        assert_ne!(rv, OK);
+        assert_eq!(state.borrow().connected_to, [server]);
+    }
+
+    #[test]
+    fn was_ever_used() {
+        let server = ipv4(1, 4321);
+        let (mut socket, state) = make_socket(vec![server.clone()]);
+        assert!(!socket.was_ever_used());
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+
+        // Just connecting the socket should not set was_ever_used.
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        assert!(!socket.was_ever_used());
+        complete_connect(&state, OK);
+        assert_eq!(*result.borrow(), Some(OK));
+
+        assert!(!socket.was_ever_used());
+        assert!(socket.is_connected());
+
+        // Writing some data to the socket _should_ set was_ever_used.
+        let request = b"GET / HTTP/1.0";
+        let write_buffer: Rc<dyn IOBuffer> = Rc::new(net_base_s4::io_buffer::StringIOBuffer::new(
+            request.to_vec(),
+        ));
+        state
+            .borrow_mut()
+            .write_results
+            .push_back(request.len() as i32);
+        assert_eq!(
+            socket.write(
+                write_buffer,
+                request.len() as i32,
+                Box::new(|_| {}),
+                annotation()
+            ),
+            request.len() as i32
+        );
+        assert!(socket.was_ever_used());
+        socket.disconnect();
+        assert!(!socket.is_connected());
+        assert!(socket.was_ever_used());
+
+        // Re-use the socket, which should set was_ever_used to false.
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(socket.connect(Box::new(|_| {})), OK);
+        assert!(!socket.was_ever_used());
+    }
+
+    #[test]
+    fn dns_aliases_persist_for_reuse() {
+        let server = ipv4(1, 4321);
+        let (mut socket, state) = make_socket(vec![server]);
+        assert!(!socket.was_ever_used());
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+
+        // The socket's DNS aliases are unset.
+        assert!(socket.get_dns_aliases().is_empty());
+
+        // Set the aliases, and verify that they are set.
+        socket.set_dns_aliases(
+            ["alias1", "alias2", "host"]
+                .into_iter()
+                .map(String::from)
+                .collect(),
+        );
+        assert_eq!(
+            socket
+                .get_dns_aliases()
+                .iter()
+                .map(String::as_str)
+                .collect::<Vec<_>>(),
+            ["alias1", "alias2", "host"]
+        );
+
+        // Connect the socket.
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        assert!(!socket.was_ever_used());
+        complete_connect(&state, OK);
+        assert_eq!(*result.borrow(), Some(OK));
+        assert!(!socket.was_ever_used());
+        assert!(socket.is_connected());
+
+        // Write some data to the socket to set was_ever_used, so that the
+        // socket can be re-used.
+        let request = b"GET / HTTP/1.0";
+        let write_buffer: Rc<dyn IOBuffer> = Rc::new(net_base_s4::io_buffer::StringIOBuffer::new(
+            request.to_vec(),
+        ));
+        state
+            .borrow_mut()
+            .write_results
+            .push_back(request.len() as i32);
+        assert_eq!(
+            socket.write(
+                write_buffer,
+                request.len() as i32,
+                Box::new(|_| {}),
+                annotation()
+            ),
+            request.len() as i32
+        );
+        assert!(socket.was_ever_used());
+        socket.disconnect();
+        assert!(!socket.is_connected());
+        assert!(socket.was_ever_used());
+
+        // Re-use the socket, and verify that the aliases are still set.
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        state.borrow_mut().connect_results.push_back(OK);
+        assert_eq!(socket.connect(Box::new(|_| {})), OK);
+        assert!(!socket.was_ever_used());
+        assert_eq!(
+            socket
+                .get_dns_aliases()
+                .iter()
+                .map(String::as_str)
+                .collect::<Vec<_>>(),
+            ["alias1", "alias2", "host"]
+        );
+    }
+
+    #[test]
+    fn block_restricted_address() {
+        let port = 4321;
+        let histograms = Histograms::default();
+        let mut features = FeatureList::default();
+        features.set_enabled(&RESTRICT_ABUSE_PORTS_ON_LOCALHOST, true);
+        features.set_param(
+            &RESTRICT_ABUSE_PORTS_ON_LOCALHOST,
+            "localhost_restrict_ports",
+            &port.to_string(),
+        );
+        let addresses_to_test = [
+            IPAddress::ipv4_localhost(),
+            IPAddress::from_ipv4(127, 0, 0, 2),
+            IPAddress::ipv4_all_zeros(),
+            IPAddress::ipv6_localhost(),
+            IPAddress::ipv6_all_zeros(),
+            convert_ipv4_to_ipv4_mapped_ipv6(&IPAddress::ipv4_localhost()).unwrap(),
+            convert_ipv4_to_ipv4_mapped_ipv6(&IPAddress::ipv4_all_zeros()).unwrap(),
+        ];
+
+        for address in addresses_to_test {
+            let (mut socket, state) = make_socket(vec![IPEndPoint::new(address, port, None)]);
+            socket.set_features_and_histograms(features.clone(), histograms.clone());
+
+            // The connect is refused before any socket is made.
+            assert_eq!(socket.connect(Box::new(|_| {})), ERR_UNSAFE_PORT);
+            assert_eq!(count_entries(&state, "open"), 0);
+        }
+
+        assert_eq!(histograms.total("Net.RestrictedLocalhostPorts"), 7);
+        assert_eq!(
+            histograms.count("Net.RestrictedLocalhostPorts", i64::from(port)),
+            7
+        );
+    }
+
+    /// Counts the calls of the performance watcher.
+    struct TestSocketPerformanceWatcher {
+        connection_changed_count: Rc<Cell<usize>>,
+    }
+
+    impl SocketPerformanceWatcher for TestSocketPerformanceWatcher {
+        fn should_notify_updated_rtt(&self) -> bool {
+            true
+        }
+
+        fn on_updated_rtt_available(&mut self, _rtt: TimeDelta) {}
+
+        fn on_connection_changed(&mut self) {
+            self.connection_changed_count
+                .set(self.connection_changed_count.get() + 1);
+        }
+    }
+
+    /// Tests if the socket performance watcher is notified if the same socket is
+    /// used for a different connection.
+    #[test]
+    fn test_socket_performance_watcher() {
+        let addresses = vec![
+            IPEndPoint::new(IPAddress::from_ipv4(72, 14, 213, 0), 0, None),
+            IPEndPoint::new(IPAddress::from_ipv4(72, 14, 213, 1), 0, None),
+        ];
+
+        let connection_changed_count = Rc::new(Cell::new(0_usize));
+        let watcher: Box<dyn SocketPerformanceWatcher> = Box::new(TestSocketPerformanceWatcher {
+            connection_changed_count: Rc::clone(&connection_changed_count),
+        });
+
+        let state = new_state();
+        let factory = FakeFactory {
+            state: Rc::clone(&state),
+        };
+        let mut socket = TcpClientSocket::new_with_socket_factory(
+            &factory,
+            AddressList::from_endpoints(addresses),
+            Some(watcher),
+            None,
+            &NetLogSource::default(),
+            INVALID_NETWORK_HANDLE,
+        );
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+
+        // Both attempts fail, so the socket moves to the second address.
+        state
+            .borrow_mut()
+            .connect_results
+            .extend([ERR_CONNECTION_REFUSED, ERR_CONNECTION_REFUSED]);
+        let rv = socket.connect(Box::new(|_| {}));
+        assert_ne!(rv, OK);
+
+        // The watcher hears of the change once: when the second address is tried.
+        assert_eq!(connection_changed_count.get(), 1);
+    }
+
+    #[test]
+    fn suspend_before_connect() {
+        let server = ipv4(1, 4321);
+        let (mut socket, state) = make_socket(vec![server.clone()]);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        let mut local_address_result = socket.get_local_address();
+        assert_eq!(
+            local_address_result.as_ref().map(|a| *a.address()),
+            Ok(IPAddress::ipv4_localhost())
+        );
+
+        // Entering suspend mode does not affect a socket that has not connected.
+        // The bound socket is closed, and the next connect opens it again.
+        socket.on_suspend();
+        assert!(!state.borrow().valid);
+
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        complete_connect(&state, OK);
+        assert_eq!(*result.borrow(), Some(OK));
+
+        assert!(socket.is_connected());
+        local_address_result = socket.get_local_address();
+        assert!(local_address_result.is_ok());
+        assert_eq!(state.borrow().connected_to, [server]);
+    }
+
+    #[test]
+    fn suspend_during_connect() {
+        let server = ipv4(1, 4321);
+        let (mut socket, state) = make_socket(vec![server]);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        assert_eq!(
+            socket.get_local_address().map(|a| *a.address()),
+            Ok(IPAddress::ipv4_localhost())
+        );
+
+        // The connect never completes on its own.
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        socket.on_suspend();
+        assert_eq!(*result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+    }
+
+    #[test]
+    fn suspend_during_connect_multiple_addresses() {
+        let addresses = vec![ipv4(1, 4321), ipv4(2, 4321)];
+        let (mut socket, state) = make_socket(addresses);
+
+        assert_eq!(
+            socket.bind(&IPEndPoint::new(IPAddress::ipv4_localhost(), 0, None)),
+            OK
+        );
+        assert_eq!(
+            socket.get_local_address().map(|a| *a.address()),
+            Ok(IPAddress::ipv4_localhost())
+        );
+
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+        socket.on_suspend();
+        assert_eq!(*result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+        // The second address is not tried after the suspend.
+        assert_eq!(state.borrow().connected_to.len(), 1);
+    }
+
+    #[test]
+    fn suspend_while_idle() {
+        let (mut client, client_state, mut accepted, accepted_state) =
+            connected_pair(ipv4(1, 4321));
+        assert!(client.is_connected());
+        assert!(accepted.is_connected());
+
+        client.on_suspend();
+        accepted.on_suspend();
+        // Both sockets are disconnected by the suspend.
+
+        // Check that the client socket is disconnected, and actions fail with
+        // ERR_NETWORK_IO_SUSPENDED.
+        assert!(!client.is_connected());
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.read(buffer(1), 1, callback),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.write(buffer(1), 1, callback, annotation()),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+
+        // Check that the accepted socket is disconnected, and actions fail with
+        // ERR_NETWORK_IO_SUSPENDED.
+        assert!(!accepted.is_connected());
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            accepted.read(buffer(1), 1, callback),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            accepted.write(buffer(1), 1, callback, annotation()),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+
+        // Reconnecting the socket should work. The accepted socket is replaced
+        // by the one that the server accepts again; the server is not modelled.
+        drop(accepted);
+        drop(accepted_state);
+        client_state
+            .borrow_mut()
+            .connect_results
+            .push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(client.connect(callback), ERR_IO_PENDING);
+        complete_connect(&client_state, OK);
+        assert_eq!(*result.borrow(), Some(OK));
+        assert!(client.is_connected());
+    }
+
+    #[test]
+    fn suspend_during_read() {
+        let (mut client, client_state, _accepted, _accepted_state) = connected_pair(ipv4(1, 4321));
+
+        // Start a read. This shouldn't complete, since the other end of the pipe
+        // writes no data.
+        client_state
+            .borrow_mut()
+            .read_results
+            .push_back(ERR_IO_PENDING);
+        let (callback, result) = recording_callback();
+        assert_eq!(client.read(buffer(1), 1, callback), ERR_IO_PENDING);
+        assert_eq!(*result.borrow(), None);
+
+        // Simulate a suspend event.
+        client.on_suspend();
+        assert_eq!(*result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+
+        // Check that the client socket really is disconnected.
+        assert!(!client.is_connected());
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.read(buffer(1), 1, callback),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.write(buffer(1), 1, callback, annotation()),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+    }
+
+    #[test]
+    fn suspend_during_write() {
+        let (mut client, client_state, _accepted, _accepted_state) = connected_pair(ipv4(1, 4321));
+
+        // Write to the socket until a write doesn't complete synchronously.
+        const BUFFER_SIZE: i32 = 4096;
+        client_state
+            .borrow_mut()
+            .write_results
+            .extend([BUFFER_SIZE, BUFFER_SIZE, ERR_IO_PENDING]);
+        let write_buffer: Rc<dyn IOBuffer> =
+            Rc::new(net_base_s4::io_buffer::VectorIOBuffer::new(vec![
+                b'1';
+                4096
+            ]));
+        let result = loop {
+            let (callback, result) = recording_callback();
+            let rv = client.write(
+                Rc::clone(&write_buffer),
+                BUFFER_SIZE,
+                callback,
+                annotation(),
+            );
+            if rv == ERR_IO_PENDING {
+                break result;
+            }
+            assert!(rv > 0);
+        };
+
+        // Simulate a suspend event.
+        client.on_suspend();
+        assert_eq!(*result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+
+        // Check that the client socket really is disconnected.
+        assert!(!client.is_connected());
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.read(Rc::clone(&write_buffer), 1, callback),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+        let (callback, _) = recording_callback();
+        assert_eq!(
+            client.write(Rc::clone(&write_buffer), 1, callback, annotation()),
+            ERR_NETWORK_IO_SUSPENDED
+        );
+    }
+
+    #[test]
+    fn suspend_during_read_and_write() {
+        #[derive(Clone, Copy, PartialEq, Eq)]
+        enum ReadCallbackAction {
+            None,
+            DestroySocket,
+            DisconnectSocket,
+            ReconnectSocket,
+        }
+
+        for read_callback_action in [
+            ReadCallbackAction::None,
+            ReadCallbackAction::DestroySocket,
+            ReadCallbackAction::DisconnectSocket,
+            ReadCallbackAction::ReconnectSocket,
+        ] {
+            let (mut client, client_state, _accepted, _accepted_state) =
+                connected_pair(ipv4(1, 4321));
+
+            // Start a read. This shouldn't complete, since the other end of the pipe
+            // writes no data.
+            client_state
+                .borrow_mut()
+                .read_results
+                .push_back(ERR_IO_PENDING);
+            let read_result: Rc<RefCell<Option<i32>>> = Rc::new(RefCell::new(None));
+            let connected_in_read: Rc<RefCell<Option<bool>>> = Rc::new(RefCell::new(None));
+            // Used in the ReconnectSocket case, since the callback cannot run a
+            // nested message loop.
+            let nested_result: Rc<RefCell<Option<i32>>> = Rc::new(RefCell::new(None));
+            let nested_rv: Rc<Cell<i32>> = Rc::new(Cell::new(0));
+
+            // The read callback runs inside on_suspend, with no borrow held, and
+            // it acts on the socket through the state it shares with it.
+            let inner = Rc::clone(&client.inner);
+            let read_result_cell = Rc::clone(&read_result);
+            let connected_cell = Rc::clone(&connected_in_read);
+            let nested_result_cell = Rc::clone(&nested_result);
+            let nested_rv_cell = Rc::clone(&nested_rv);
+            let read_callback: CompletionOnceCallback = Box::new(move |result| {
+                *connected_cell.borrow_mut() = Some(inner.borrow().socket.is_connected());
+                match read_callback_action {
+                    ReadCallbackAction::None => {}
+                    // Destroying the socket disconnects it, which cancels the
+                    // pending write callback as well.
+                    ReadCallbackAction::DestroySocket | ReadCallbackAction::DisconnectSocket => {
+                        disconnect_inner(&inner);
+                    }
+                    ReadCallbackAction::ReconnectSocket => {
+                        let cell = nested_result_cell;
+                        let rv = connect_inner(
+                            &inner,
+                            Box::new(move |result| *cell.borrow_mut() = Some(result)),
+                        );
+                        nested_rv_cell.set(rv);
+                    }
+                }
+                *read_result_cell.borrow_mut() = Some(result);
+            });
+            assert_eq!(client.read(buffer(1), 1, read_callback), ERR_IO_PENDING);
+
+            // Write to the socket until a write doesn't complete synchronously.
+            client_state
+                .borrow_mut()
+                .write_results
+                .extend([4096, ERR_IO_PENDING]);
+            let (write_callback, write_result) = recording_callback();
+            assert_eq!(
+                client.write(fill_once(4096), 4096, write_callback, annotation()),
+                4096
+            );
+            let (write_callback, write_result2) = recording_callback();
+            assert_eq!(
+                client.write(fill_once(4096), 4096, write_callback, annotation()),
+                ERR_IO_PENDING
+            );
+            assert_eq!(*write_result.borrow(), None);
+            assert_eq!(*write_result2.borrow(), None);
+
+            if read_callback_action == ReadCallbackAction::ReconnectSocket {
+                // The nested connect waits, as the server has not accepted yet.
+                client_state
+                    .borrow_mut()
+                    .connect_results
+                    .push_back(ERR_IO_PENDING);
+            }
+
+            // Simulate a suspend event.
+            client.on_suspend();
+            assert_eq!(*read_result.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+            assert_eq!(*connected_in_read.borrow(), Some(false));
+
+            if read_callback_action == ReadCallbackAction::None {
+                assert_eq!(*write_result2.borrow(), Some(ERR_NETWORK_IO_SUSPENDED));
+
+                // Check that the client socket really is disconnected.
+                assert!(!client.is_connected());
+                let (callback, _) = recording_callback();
+                assert_eq!(
+                    client.read(buffer(1), 1, callback),
+                    ERR_NETWORK_IO_SUSPENDED
+                );
+                let (callback, _) = recording_callback();
+                assert_eq!(
+                    client.write(buffer(1), 1, callback, annotation()),
+                    ERR_NETWORK_IO_SUSPENDED
+                );
+            } else {
+                // Each of the actions taken in the read callback cancels the
+                // pending write callback, which is never run.
+                assert_eq!(*write_result2.borrow(), None);
+            }
+
+            if read_callback_action == ReadCallbackAction::ReconnectSocket {
+                // Finish establishing a connection, just to make sure the reconnect
+                // case completely works. The server is not modelled, so the connect
+                // completes here.
+                assert_eq!(nested_rv.get(), ERR_IO_PENDING);
+                complete_connect(&client_state, OK);
+                assert_eq!(*nested_result.borrow(), Some(OK));
+            }
+        }
+    }
+
+    #[test]
+    fn no_connect_attempt_timeout_by_default() {
+        // The port has no connect timer, so nothing happens with the time: the
+        // connect stays pending, as it does after the 4 minutes of the C++ test.
+        let server_address = IPEndPoint::new(IPAddress::ipv4_localhost(), 80, None);
+        let (mut socket, state) = make_socket(vec![server_address]);
+        state.borrow_mut().connect_results.push_back(ERR_IO_PENDING);
+
+        let (callback, result) = recording_callback();
+        assert_eq!(socket.connect(callback), ERR_IO_PENDING);
+
+        // After 4 minutes, the socket should still be connecting.
+        assert_eq!(*result.borrow(), None);
+        assert!(!socket.is_connected());
+
+        // 1 attempt was made.
+        assert_eq!(count_entries(&state, "connect"), 1);
     }
 }

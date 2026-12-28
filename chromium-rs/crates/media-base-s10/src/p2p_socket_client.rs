@@ -10,7 +10,7 @@
 //! to it as the mojom receiver. That avoids a reference cycle, as the C++
 //! `Unretained` binding does.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 
 use chrome_services_s1::sharing::webrtc::p2p_socket_client_delegate::P2PSocketClientDelegate;
@@ -55,13 +55,20 @@ fn ip_endpoint_to_mojom(endpoint: &IPEndPoint) -> MojomIpEndPoint {
     }
 }
 
-/// The mojom `IPEndPoint` to `net::IPEndPoint` conversion.
-fn ip_endpoint_from_mojom(endpoint: &MojomIpEndPoint) -> IPEndPoint {
-    IPEndPoint::new(
-        IPAddress::new(&endpoint.address.address_bytes),
-        endpoint.port,
-        None,
-    )
+/// Whether an address has a length that the C++ mojom traits accept: 0 (no
+/// address), 4 (IPv4) or 16 (IPv6). The traits reject any other length.
+fn is_valid_address_length(len: usize) -> bool {
+    len == 0 || len == 4 || len == 16
+}
+
+/// The mojom `IPEndPoint` to `net::IPEndPoint` conversion. Returns `None` if
+/// the address has a length that the C++ mojom traits reject.
+fn ip_endpoint_from_mojom(endpoint: &MojomIpEndPoint) -> Option<IPEndPoint> {
+    let bytes = &endpoint.address.address_bytes;
+    if !is_valid_address_length(bytes.len()) {
+        return None;
+    }
+    Some(IPEndPoint::new(IPAddress::new(bytes), endpoint.port, None))
 }
 
 /// `P2PSocketClient::State`.
@@ -86,9 +93,28 @@ struct SharedState {
 /// the client's delegate.
 struct ClientSink {
     shared: Weak<RefCell<SharedState>>,
+    /// The task queue of the pipe, where the connection error is posted.
+    queue: TaskQueue,
+    /// Set when a message was rejected. The C++ closes the pipe then, so no
+    /// later message arrives.
+    rejected: Cell<bool>,
 }
 
 impl ClientSink {
+    /// Whether the pipe still delivers messages.
+    fn accepts_messages(&self) -> bool {
+        !self.rejected.get()
+    }
+
+    /// Rejects a message whose data cannot be converted. The C++ closes the
+    /// pipe, and `OnConnectionError` runs in a later task.
+    fn reject_message(&self) {
+        self.rejected.set(true);
+        let shared = self.shared.clone();
+        self.queue
+            .post(move || ClientSink::on_connection_error(&shared));
+    }
+
     /// The delegate, copied out so that no borrow is held while it runs.
     fn delegate(&self) -> Option<Rc<dyn P2PSocketClientDelegate>> {
         self.shared
@@ -115,19 +141,31 @@ impl ClientSink {
 impl MojomP2PSocketClient for ClientSink {
     /// `P2PSocketClient::SocketCreated`.
     fn socket_created(&self, local_address: MojomIpEndPoint, remote_address: MojomIpEndPoint) {
+        if !self.accepts_messages() {
+            return;
+        }
+        // Both addresses are read before the state changes, as the C++ traits
+        // reject the whole message.
+        let (Some(local), Some(remote)) = (
+            ip_endpoint_from_mojom(&local_address),
+            ip_endpoint_from_mojom(&remote_address),
+        ) else {
+            self.reject_message();
+            return;
+        };
         if let Some(shared) = self.shared.upgrade() {
             shared.borrow_mut().state = State::Open;
         }
         if let Some(delegate) = self.delegate() {
-            delegate.on_open(
-                &ip_endpoint_from_mojom(&local_address),
-                &ip_endpoint_from_mojom(&remote_address),
-            );
+            delegate.on_open(&local, &remote);
         }
     }
 
     /// `P2PSocketClient::SendComplete`.
     fn send_complete(&self, send_metrics: P2PSendPacketMetrics) {
+        if !self.accepts_messages() {
+            return;
+        }
         if let Some(delegate) = self.delegate() {
             delegate.on_send_complete(&send_metrics);
         }
@@ -135,6 +173,9 @@ impl MojomP2PSocketClient for ClientSink {
 
     /// `P2PSocketClient::SendBatchComplete`.
     fn send_batch_complete(&self, send_metrics_batch: Vec<P2PSendPacketMetrics>) {
+        if !self.accepts_messages() {
+            return;
+        }
         if let Some(delegate) = self.delegate() {
             for send_metrics in &send_metrics_batch {
                 delegate.on_send_complete(send_metrics);
@@ -144,14 +185,29 @@ impl MojomP2PSocketClient for ClientSink {
 
     /// `P2PSocketClient::DataReceived`.
     fn data_received(&self, packets: Vec<P2PReceivedPacket>) {
+        if !self.accepts_messages() {
+            return;
+        }
         debug_assert!(!packets.is_empty());
+        debug_assert!(
+            self.shared
+                .upgrade()
+                .is_some_and(|shared| shared.borrow().state == State::Open),
+            "DataReceived while the socket is not open"
+        );
+        // The C++ traits read the whole vector first: one bad address rejects
+        // the message, and no packet of it is delivered.
+        let mut addresses = Vec::with_capacity(packets.len());
+        for packet in &packets {
+            let Some(address) = ip_endpoint_from_mojom(&packet.socket_address) else {
+                self.reject_message();
+                return;
+            };
+            addresses.push(address);
+        }
         if let Some(delegate) = self.delegate() {
-            for packet in &packets {
-                delegate.on_data_received(
-                    &ip_endpoint_from_mojom(&packet.socket_address),
-                    &packet.data,
-                    packet.timestamp,
-                );
+            for (packet, address) in packets.iter().zip(&addresses) {
+                delegate.on_data_received(address, &packet.data, packet.timestamp);
             }
         }
     }
@@ -220,6 +276,8 @@ impl P2PSocketClient {
 
         let sink: Rc<dyn MojomP2PSocketClient> = Rc::new(ClientSink {
             shared: Rc::downgrade(&self.shared),
+            queue: queue.clone(),
+            rejected: Cell::new(false),
         });
         let receiver = client_receiver.bind(sink);
         let weak = Rc::downgrade(&self.shared);
@@ -330,6 +388,17 @@ impl Drop for P2PSocketClient {
 
 #[cfg(test)]
 mod tests {
+    use std::cell::{Cell, RefCell};
+
+    use chromium_base::time::TimeTicks;
+    use chromium_mojom::bindings::{PendingReceiver, PendingRemote, Receiver};
+    use chromium_mojom::services::network::public::mojom::address_family::AddressFamily;
+    use chromium_mojom::services::network::public::mojom::ip_address::IPAddress as MojomAddress;
+    use chromium_mojom::services::network::public::mojom::p2p::{
+        P2PNetworkNotificationClient, P2PPacketInfo as MojomPacketInfo, P2PSendPacket,
+        P2PSendPacketMetrics as MojomSendMetrics,
+    };
+
     use super::*;
 
     #[test]
@@ -337,5 +406,236 @@ mod tests {
         assert_eq!(get_unique_id(0, 0), 0);
         assert_eq!(get_unique_id(1, 2), (1u64 << 32) | 2);
         assert_eq!(get_unique_id(u32::MAX, u32::MAX), u64::MAX);
+    }
+
+    /// The random bytes of the socket id: four bytes of 0x2a.
+    struct FixedRandom;
+
+    impl SecureRandom for FixedRandom {
+        fn fill(&self, out: &mut [u8]) {
+            out.fill(0x2a);
+        }
+    }
+
+    /// The delegate counts the calls that the tests check.
+    #[derive(Default)]
+    struct CountingDelegate {
+        opened: Cell<usize>,
+        errors: Cell<usize>,
+        received: Cell<usize>,
+    }
+
+    impl P2PSocketClientDelegate for CountingDelegate {
+        fn on_open(&self, _local: &IPEndPoint, _remote: &IPEndPoint) {
+            self.opened.set(self.opened.get() + 1);
+        }
+        fn on_send_complete(&self, _send_metrics: &MojomSendMetrics) {}
+        fn on_error(&self) {
+            self.errors.set(self.errors.get() + 1);
+        }
+        fn on_data_received(&self, _address: &IPEndPoint, _data: &[u8], _ts: TimeTicks) {
+            self.received.set(self.received.get() + 1);
+        }
+    }
+
+    /// The network service side of the socket: it records the arguments of
+    /// `CreateSocket` and the calls that reach the socket.
+    #[derive(Default)]
+    struct FakeSocket {
+        options: Rc<RefCell<Vec<(i32, i32)>>>,
+    }
+
+    impl P2PSocket for FakeSocket {
+        fn send(&self, _data: Vec<u8>, _packet_info: MojomPacketInfo) {}
+        fn send_batch(&self, _packet_batch: Vec<P2PSendPacket>) {}
+        fn set_option(&self, option: P2PSocketOption, value: i32) {
+            self.options.borrow_mut().push((option.0, value));
+        }
+    }
+
+    #[derive(Default)]
+    struct FakeManager {
+        created_types: RefCell<Vec<i32>>,
+        client: RefCell<Option<PendingRemote<dyn MojomP2PSocketClient>>>,
+        socket_receiver: RefCell<Option<Receiver<dyn P2PSocket>>>,
+        options: Rc<RefCell<Vec<(i32, i32)>>>,
+    }
+
+    impl P2PSocketManager for FakeManager {
+        fn start_network_notifications(
+            &self,
+            _client: PendingRemote<dyn P2PNetworkNotificationClient>,
+        ) {
+        }
+
+        fn get_host_address(
+            &self,
+            _host_name: String,
+            _address_family: Option<AddressFamily>,
+            _enable_mdns: bool,
+            _callback: Box<dyn FnOnce(Vec<MojomAddress>)>,
+        ) {
+        }
+
+        fn create_socket(
+            &self,
+            r#type: P2PSocketType,
+            _local_address: MojomIpEndPoint,
+            _port_range: P2PPortRange,
+            _remote_address: P2PHostAndIPEndPoint,
+            _traffic_annotation: MutableNetworkTrafficAnnotationTag,
+            client: PendingRemote<dyn MojomP2PSocketClient>,
+            socket: PendingReceiver<dyn P2PSocket>,
+        ) {
+            self.created_types.borrow_mut().push(r#type.0);
+            *self.client.borrow_mut() = Some(client);
+            let fake: Rc<dyn P2PSocket> = Rc::new(FakeSocket {
+                options: Rc::clone(&self.options),
+            });
+            *self.socket_receiver.borrow_mut() = Some(socket.bind(fake));
+        }
+    }
+
+    /// A mojom endpoint on port 4000 whose address has the bytes given.
+    fn mojom_endpoint(address_bytes: Vec<u8>) -> MojomIpEndPoint {
+        MojomIpEndPoint {
+            address: MojomIpAddress { address_bytes },
+            port: 4000,
+        }
+    }
+
+    /// Creates the socket of a client through `init`, and returns the client,
+    /// its delegate, the fake manager and the network service's end of the
+    /// client pipe.
+    fn init_client(
+        queue: &TaskQueue,
+    ) -> (
+        P2PSocketClient,
+        Rc<CountingDelegate>,
+        Rc<FakeManager>,
+        Remote<dyn MojomP2PSocketClient>,
+    ) {
+        let manager = Rc::new(FakeManager::default());
+        let mut client = P2PSocketClient::new(
+            manager.clone(),
+            NetworkTrafficAnnotationTag {
+                unique_id_hash_code: 7,
+            },
+            &FixedRandom,
+        );
+        let local = IPEndPoint::new(IPAddress::new(&[127, 0, 0, 1]), 4000, None);
+        let remote_ip = IPEndPoint::new(IPAddress::new(&[192, 0, 2, 1]), 3478, None);
+        let remote =
+            NativeHostAndIpEndPoint::new("stun.example.com".to_string(), remote_ip.clone());
+        let delegate = Rc::new(CountingDelegate::default());
+        client.init(
+            queue,
+            NativeSocketType::StunTlsClient,
+            &local,
+            NativePortRange::new(10000, 10100),
+            remote,
+            delegate.clone(),
+        );
+        let network_client = manager
+            .client
+            .borrow_mut()
+            .take()
+            .expect("the client pipe was passed to CreateSocket")
+            .bind();
+        (client, delegate, manager, network_client)
+    }
+
+    #[test]
+    fn socket_created_rejects_a_bad_address_length_and_reports_an_error() {
+        let queue = TaskQueue::default();
+        let (mut client, delegate, _manager, network_client) = init_client(&queue);
+        let remote = ip_endpoint_to_mojom(&IPEndPoint::new(
+            IPAddress::new(&[192, 0, 2, 1]),
+            3478,
+            None,
+        ));
+        // Three bytes are no IPv4 or IPv6 address, so the C++ traits reject the
+        // message and the pipe closes.
+        network_client.call(move |c| c.socket_created(mojom_endpoint(vec![1, 2, 3]), remote));
+        queue.run_until_idle();
+        assert_eq!(delegate.opened.get(), 0);
+        assert_eq!(delegate.errors.get(), 1);
+        assert_eq!(client.state(), State::Error);
+        client.close();
+    }
+
+    #[test]
+    fn socket_created_accepts_empty_ipv4_and_ipv6_addresses() {
+        let queue = TaskQueue::default();
+        let (mut client, delegate, _manager, network_client) = init_client(&queue);
+        for address in [Vec::new(), vec![192, 0, 2, 1], vec![0x20; 16]] {
+            network_client.call(move |c| {
+                c.socket_created(mojom_endpoint(address), mojom_endpoint(vec![10, 0, 0, 1]))
+            });
+        }
+        queue.run_until_idle();
+        assert_eq!(delegate.opened.get(), 3);
+        assert_eq!(delegate.errors.get(), 0);
+        assert_eq!(client.state(), State::Open);
+        client.close();
+    }
+
+    #[test]
+    fn data_received_with_a_bad_address_delivers_no_packet() {
+        let queue = TaskQueue::default();
+        let (mut client, delegate, _manager, network_client) = init_client(&queue);
+        let remote = mojom_endpoint(vec![10, 0, 0, 1]);
+        network_client.call(move |c| c.socket_created(mojom_endpoint(vec![10, 0, 0, 2]), remote));
+        queue.run_until_idle();
+        assert_eq!(delegate.opened.get(), 1);
+
+        // The first packet is valid, but the second address has five bytes.
+        // The C++ traits read the whole vector, so no packet is delivered.
+        let packets = vec![
+            P2PReceivedPacket {
+                data: vec![1, 2, 3],
+                socket_address: mojom_endpoint(vec![10, 0, 0, 3]),
+                ..Default::default()
+            },
+            P2PReceivedPacket {
+                data: vec![4],
+                socket_address: mojom_endpoint(vec![10, 0, 0, 4, 5]),
+                ..Default::default()
+            },
+        ];
+        network_client.call(move |c| c.data_received(packets));
+        queue.run_until_idle();
+        assert_eq!(delegate.received.get(), 0);
+        assert_eq!(delegate.errors.get(), 1);
+        assert_eq!(client.state(), State::Error);
+        client.close();
+    }
+
+    #[test]
+    fn init_passes_the_socket_type_and_set_option_passes_the_option_kind() {
+        let queue = TaskQueue::default();
+        let (mut client, delegate, manager, network_client) = init_client(&queue);
+        let local = IPEndPoint::new(IPAddress::new(&[127, 0, 0, 1]), 4000, None);
+        let remote_ip = IPEndPoint::new(IPAddress::new(&[192, 0, 2, 1]), 3478, None);
+
+        // C++ P2P_SOCKET_STUN_TLS_CLIENT is the 7th enumerator, so 6.
+        assert_eq!(*manager.created_types.borrow(), vec![6]);
+
+        // The network service reports the open socket: this calls
+        // `SocketCreated` in the client.
+        let local_mojom = ip_endpoint_to_mojom(&local);
+        let remote_mojom = ip_endpoint_to_mojom(&remote_ip);
+        network_client.call(move |c| c.socket_created(local_mojom, remote_mojom));
+        queue.run_until_idle();
+        assert_eq!(delegate.opened.get(), 1);
+
+        // P2P_SOCKET_OPT_DSCP is the third enumerator, so 2.
+        client.set_option(NativeSocketOption::Dscp, 46);
+        queue.run_until_idle();
+        assert_eq!(*manager.options.borrow(), vec![(2, 46)]);
+        assert!(manager.socket_receiver.borrow().is_some());
+
+        // The destructor CHECKs that the client is closed.
+        client.close();
     }
 }

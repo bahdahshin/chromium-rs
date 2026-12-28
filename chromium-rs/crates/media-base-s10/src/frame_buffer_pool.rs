@@ -5,11 +5,13 @@
 //! Port of `media/base/frame_buffer_pool.h` and `.cc`: a pool of frame
 //! buffers that decoders fill and that are reused once no frame holds them.
 //!
-//! The C++ `base::MemoryDumpProvider` registration is tracing and is not
-//! ported. `on_memory_dump()` gives the numbers that the C++ dump reports.
+//! The C++ `base::MemoryDumpProvider` is registered with a
+//! [`MemoryDumpRegistrar`], which the caller supplies, because
+//! no crate has `base/trace_event`. `on_memory_dump()` gives the
+//! numbers that the C++ dump reports.
 
 use chromium_base::time::{TimeDelta, TimeTicks};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 
 /// How long an unused buffer is kept, in seconds, before it is released.
 /// `FrameBufferPool::kStaleFrameLimitSecs`.
@@ -91,12 +93,20 @@ struct PoolState {
     force_allocation_error: bool,
     tick_clock: Arc<dyn TickClock>,
     next_id: u64,
+    /// `memory_dump_impl_`: created and registered at the first
+    /// `get_frame_buffer()`, and handed to the registrar at `shutdown()`.
+    memory_dump_impl: Option<Arc<FrameBufferMemoryDumpProvider>>,
 }
 
 /// `FrameBufferPool`. Use it through an `Arc`: the callbacks that
 /// `create_frame_callback()` returns hold a reference to the pool.
 pub struct FrameBufferPool {
     zero_initialize_memory: bool,
+    /// The registration of the dump provider. `None` when the pool has no
+    /// registrar, as with `new()`.
+    registrar: Option<Arc<dyn MemoryDumpRegistrar>>,
+    /// The pool itself, for the dump provider that it creates.
+    self_ref: Weak<FrameBufferPool>,
     state: Mutex<PoolState>,
 }
 
@@ -115,7 +125,7 @@ const NAME_SIZE: &str = "size";
 const UNITS_BYTES: &str = "bytes";
 
 /// The calls that the pool's dump makes on `base::trace_event::ProcessMemoryDump`
-/// and `MemoryAllocatorDump`. `base/trace_event` is not in the workspace, so
+/// and `MemoryAllocatorDump`. No crate has `base/trace_event`, so
 /// the caller supplies them. `Guid` is what `MemoryAllocatorDump::guid()` gives.
 pub trait ProcessMemoryDump {
     type Guid: Copy;
@@ -130,16 +140,32 @@ pub trait ProcessMemoryDump {
     fn add_suballocation(&mut self, dump: Self::Guid, target_node_name: &str);
 }
 
+/// The calls that the pool makes on `base::trace_event::MemoryDumpManager`.
+/// The caller supplies it, since no crate has `base/trace_event`.
+pub trait MemoryDumpRegistrar: Send + Sync {
+    /// `MemoryDumpManager::RegisterDumpProvider(provider, "FrameBufferPool",
+    /// nullptr)`. The registrar keeps the provider and calls its
+    /// `on_memory_dump()` when a memory dump is made.
+    fn register_dump_provider(&self, provider: Arc<FrameBufferMemoryDumpProvider>);
+
+    /// `MemoryDumpManager::UnregisterAndDeleteDumpProviderSoon(provider)`. The
+    /// registrar releases the provider once it is no longer used.
+    fn unregister_and_delete_dump_provider_soon(
+        &self,
+        provider: Arc<FrameBufferMemoryDumpProvider>,
+    );
+}
+
 /// `FrameBufferPool::FrameBufferMemoryDumpProviderImpl`: the dump provider of
-/// one pool. The C++ constructor registers it with the `MemoryDumpManager`, and
-/// the C++ `Shutdown` unregisters it. Registration is not done here: the caller
-/// registers this provider, and unregisters it at the pool's shutdown.
+/// one pool. The pool creates it at its first `get_frame_buffer()` and registers
+/// it with its [`MemoryDumpRegistrar`]. `shutdown()` unregisters it.
 pub struct FrameBufferMemoryDumpProvider {
     pool: Arc<FrameBufferPool>,
 }
 
 impl FrameBufferMemoryDumpProvider {
-    /// The C++ constructor, without the registration.
+    /// `FrameBufferMemoryDumpProviderImpl(pool)`. This does not register the
+    /// provider; the pool does.
     pub fn new(pool: Arc<FrameBufferPool>) -> Self {
         Self { pool }
     }
@@ -179,14 +205,34 @@ impl FrameBufferPool {
     /// as `shutdown()`. If `zero_initialize_memory` is true, initial
     /// allocations are cleared. Reused buffers are never cleared.
     pub fn new(zero_initialize_memory: bool) -> Arc<Self> {
-        Arc::new(Self {
+        Self::build(zero_initialize_memory, None)
+    }
+
+    /// `FrameBufferPool::FrameBufferPool` with its dump provider registered
+    /// through `registrar`, as the C++ registers it with the
+    /// `MemoryDumpManager`.
+    pub fn new_with_memory_dump_registrar(
+        zero_initialize_memory: bool,
+        registrar: Arc<dyn MemoryDumpRegistrar>,
+    ) -> Arc<Self> {
+        Self::build(zero_initialize_memory, Some(registrar))
+    }
+
+    fn build(
+        zero_initialize_memory: bool,
+        registrar: Option<Arc<dyn MemoryDumpRegistrar>>,
+    ) -> Arc<Self> {
+        Arc::new_cyclic(|self_ref| Self {
             zero_initialize_memory,
+            registrar,
+            self_ref: self_ref.clone(),
             state: Mutex::new(PoolState {
                 frame_buffers: Vec::new(),
                 in_shutdown: false,
                 force_allocation_error: false,
                 tick_clock: Arc::new(DefaultTickClock::default()),
                 next_id: 0,
+                memory_dump_impl: None,
             }),
         })
     }
@@ -210,6 +256,15 @@ impl FrameBufferPool {
     pub fn get_frame_buffer(&self, min_size: usize) -> Option<FrameBufferHandle> {
         let mut state = self.lock();
         debug_assert!(!state.in_shutdown);
+
+        // Create the dump provider and register it, once.
+        if state.memory_dump_impl.is_none() {
+            if let (Some(registrar), Some(pool)) = (&self.registrar, self.self_ref.upgrade()) {
+                let provider = Arc::new(FrameBufferMemoryDumpProvider::new(pool));
+                registrar.register_dump_provider(Arc::clone(&provider));
+                state.memory_dump_impl = Some(provider);
+            }
+        }
 
         // Check if a free frame buffer exists. If not, create one.
         let index = match state.frame_buffers.iter().position(|fb| !fb.is_used()) {
@@ -379,6 +434,13 @@ impl FrameBufferPool {
     pub fn shutdown(&self) {
         let mut state = self.lock();
         state.in_shutdown = true;
+
+        // Hand over the dump provider to the registrar for its deletion.
+        if let Some(provider) = state.memory_dump_impl.take() {
+            if let Some(registrar) = &self.registrar {
+                registrar.unregister_and_delete_dump_provider_soon(provider);
+            }
+        }
 
         // Clear any refs held by the library, which may not clean up after
         // itself. This is safe, since the library has been shut down by now.

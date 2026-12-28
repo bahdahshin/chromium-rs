@@ -7,15 +7,15 @@
 //! entry, video codec, media log and the bitstream converter base) are from
 //! `media-formats-mp4-1`, and are used as they are.
 //!
-//! The NAL unit parsing uses the `h264-parser` crate. That crate does not
-//! support encrypted streams, so [`analyze_annexb`] and
-//! [`insert_param_sets_annexb`] return [`AvcError::EncryptedStreamNotSupported`]
-//! when given subsamples. The other functions handle encrypted samples
-//! through the subsample bookkeeping, as in the C++.
+//! The NAL unit parsing uses the `h264-parser` crate, which reads encrypted
+//! streams with `set_encrypted_stream`, as the C++ `SetEncryptedStream` does.
+//! The subsamples of the frame are passed to it, so start codes inside
+//! encrypted ranges are ignored.
 
 use chromium_base::feature::{Feature, FeatureList};
 use h264_parser::types::{nal_unit_type, H264Error, H264SeiMessage};
 use h264_parser::H264Parser;
+use media_base_s3::subsample_entry::SubsampleEntry as ParserSubsampleEntry;
 
 use media_formats_mp4_1::bitstream_converter::{AnalysisResult, BitstreamConverter};
 use media_formats_mp4_1::subsample_entry::SubsampleEntry;
@@ -67,9 +67,6 @@ pub struct AvcDecoderConfigurationRecord {
 /// Errors from the functions that need the NAL unit parser.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AvcError {
-    /// The buffer has subsamples, so it is encrypted. The H.264 parser this
-    /// crate uses cannot read encrypted streams.
-    EncryptedStreamNotSupported,
     /// The buffer is not a valid Annex B stream: a NAL unit header is
     /// invalid, or no NAL unit was found where one was needed.
     InvalidStream,
@@ -101,6 +98,23 @@ pub fn find_subsample_index(subsamples: &[SubsampleEntry], byte_offset: usize) -
         }
     }
     None
+}
+
+/// The subsamples in the form that `H264Parser::set_encrypted_stream` takes.
+///
+/// A list with no encrypted bytes is clear content. It gives an empty list, so
+/// the parser takes the clear path, as the C++ gives the same result for it.
+fn parser_subsamples(subsamples: &[SubsampleEntry]) -> Vec<ParserSubsampleEntry> {
+    if subsamples.iter().all(|s| s.cypher_bytes == 0) {
+        return Vec::new();
+    }
+    subsamples
+        .iter()
+        .map(|s| ParserSubsampleEntry {
+            clear_bytes: s.clear_bytes,
+            cypher_bytes: s.cypher_bytes,
+        })
+        .collect()
 }
 
 /// Whether the NAL unit is a dummy: empty, or for HEVC shorter than two
@@ -396,20 +410,17 @@ fn offset_within(buffer: &[u8], part: &[u8]) -> Option<usize> {
 /// first NAL unit. When that unit is an access unit delimiter, the parameter
 /// sets go after it.
 ///
-/// Returns [`AvcError::EncryptedStreamNotSupported`] when `subsamples` is not
-/// empty. Returns [`AvcError::InvalidStream`] when no NAL unit can be read.
+/// Encrypted bytes are given by `subsamples`: start codes inside them are
+/// ignored, and the inserted bytes count as clear. Returns
+/// [`AvcError::InvalidStream`] when no NAL unit can be read.
 pub fn insert_param_sets_annexb(
     config: &AvcDecoderConfigurationRecord,
     buffer: &mut Vec<u8>,
     subsamples: &mut Vec<SubsampleEntry>,
 ) -> Result<(), AvcError> {
-    if !subsamples.is_empty() {
-        return Err(AvcError::EncryptedStreamNotSupported);
-    }
-
     let config_insert_offset = {
         let mut parser = H264Parser::new();
-        parser.set_stream(buffer);
+        parser.set_encrypted_stream(buffer.as_slice(), &parser_subsamples(subsamples));
         let nalu = parser
             .advance_to_next_nalu()
             .map_err(|_| AvcError::InvalidStream)?;
@@ -435,9 +446,9 @@ pub fn insert_param_sets_annexb(
 /// Analyzes an Annex B frame to find out whether it is a key frame.
 ///
 /// The parsing is lax to accept real streams. Out-of-order NAL units do not
-/// stop the key frame check, but they make `is_conformant` false. `buffer`
-/// must not be encrypted: if `subsamples` is not empty the function returns
-/// [`AvcError::EncryptedStreamNotSupported`].
+/// stop the key frame check, but they make `is_conformant` false. The encrypted
+/// ranges of `buffer` are given by `subsamples`. Start codes inside them are
+/// ignored. Subsamples without encrypted bytes give the clear analysis.
 ///
 /// `allow_bare_idr` says whether an IDR NAL unit alone makes a key frame. If
 /// it is false, SPS and PPS must also be in the frame.
@@ -447,10 +458,6 @@ pub fn analyze_annexb(
     allow_bare_idr: bool,
     features: &FeatureList,
 ) -> Result<AnalysisResult, AvcError> {
-    if !subsamples.is_empty() {
-        return Err(AvcError::EncryptedStreamNotSupported);
-    }
-
     let mut result = AnalysisResult {
         // Will change if needed before return.
         is_conformant: Some(false),
@@ -467,7 +474,7 @@ pub fn analyze_annexb(
     let mut has_pps = false;
 
     let mut parser = H264Parser::new();
-    parser.set_stream(buffer);
+    parser.set_encrypted_stream(buffer, &parser_subsamples(subsamples));
 
     // The order of NAL units that the stream may use, from first to last.
     // The derived ordering follows the declaration order.
@@ -658,8 +665,8 @@ impl AvcBitstreamConverter {
         }
     }
 
-    /// Analyzes an Annex B frame. Returns [`AvcError::EncryptedStreamNotSupported`]
-    /// for encrypted frames.
+    /// Analyzes an Annex B frame. `subsamples` gives its encrypted ranges, as
+    /// in [`analyze_annexb`].
     pub fn analyze(
         &self,
         frame_buf: &[u8],
@@ -728,7 +735,6 @@ impl BitstreamConverter for AvcBitstreamConverter {
 #[allow(clippy::expect_used, clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
-    use h264_parser::parse_nalus;
     use media_formats_mp4_1::bitstream_converter::BitstreamConverter;
 
     const NALU1: [u8; 3] = [0x01, 0x02, 0x03];
@@ -799,14 +805,62 @@ mod tests {
         buf
     }
 
-    /// The NAL unit names of an Annex B stream, joined with commas.
+    /// Builds an Annex B stream from NAL unit names, as the C++ `AvcStringToAnnexB`
+    /// does with subsamples. Each space-separated spec is one subsample: its
+    /// comma-separated NAL units are clear, and an encrypted "SPS" NAL unit
+    /// follows them. Returns the buffer and its subsamples.
+    fn avc_string_to_annexb_with_subsamples(names: &str) -> (Vec<u8>, Vec<SubsampleEntry>) {
+        let mut buf = Vec::new();
+        let mut subsamples = Vec::new();
+        for spec in names.split(' ').filter(|spec| !spec.is_empty()) {
+            let start = buf.len();
+            for name in spec.split(',').filter(|name| !name.is_empty()) {
+                buf.extend_from_slice(&[0, 0, 0, 1]);
+                buf.push(nalu_type_for_name(name));
+                // Junk payload, as in the C++ helper.
+                buf.extend_from_slice(&[0x32, 0x12, 0x67]);
+            }
+            let clear_bytes = buf.len() - start;
+            // An encrypted SPS: a start code and the SPS type, which is
+            // skipped as encrypted.
+            buf.extend_from_slice(&[0, 0, 0, 1, nalu_type_for_name("SPS")]);
+            let cypher_bytes = buf.len() - start - clear_bytes;
+            subsamples.push(SubsampleEntry::new(clear_bytes as u32, cypher_bytes as u32));
+        }
+        (buf, subsamples)
+    }
+
+    /// The NAL unit names of an Annex B stream, as the C++ `AnnexBToString`
+    /// gives them: names in one subsample are joined with commas, and names in
+    /// different subsamples with spaces.
+    fn annexb_to_string_with_subsamples(buf: &[u8], subsamples: &[SubsampleEntry]) -> String {
+        let mut parser = H264Parser::new();
+        parser.set_encrypted_stream(buf, &parser_subsamples(subsamples));
+        let mut out = String::new();
+        let mut current_subsample_index = 0;
+        let mut first = true;
+        while let Ok(nalu) = parser.advance_to_next_nalu() {
+            let offset = offset_within(buf, nalu.data).expect("NAL unit inside the buffer");
+            let subsample_index = find_subsample_index(subsamples, offset).expect("in range");
+            if first {
+                assert_eq!(subsample_index, current_subsample_index);
+                first = false;
+            } else {
+                out.push(if subsample_index == current_subsample_index {
+                    ','
+                } else {
+                    ' '
+                });
+            }
+            out.push_str(nalu_name(nalu.nal_unit_type));
+            current_subsample_index = subsample_index;
+        }
+        out
+    }
+
+    /// The NAL unit names of a clear Annex B stream, joined with commas.
     fn annexb_to_string(buf: &[u8]) -> String {
-        let nalus = parse_nalus(buf).expect("valid Annex B");
-        nalus
-            .iter()
-            .map(|nalu| nalu_name(nalu.nal_unit_type))
-            .collect::<Vec<_>>()
-            .join(",")
+        annexb_to_string_with_subsamples(buf, &[])
     }
 
     fn write_length(length_size: usize, length: usize, buf: &mut Vec<u8>) {
@@ -1277,9 +1331,9 @@ mod tests {
 
     #[test]
     fn analyze_sei() {
-        let stream: [u8; 17] = [
+        let stream: [u8; 18] = [
             // First NAL unit start code.
-            0x00, 0x00, 0x01, // NAL unit type = 6 (SEI).
+            0x00, 0x00, 0x00, 0x01, // NAL unit type = 6 (SEI).
             0x06, // SEI payload type = 6 (recovery_point).
             0x06, // SEI payload size = 1.
             0x01, // SEI payload.
@@ -1335,20 +1389,17 @@ mod tests {
     #[test]
     fn string_conversion_functions() {
         let names = "AUD SPS SPSExt SPS PPS SEI SEI Prefix I P FILL EOSeq EOStr";
-        let buf = avc_string_to_annexb(names);
-        assert_analysis(&analyze(&buf, &[]), Some(true), Some(true));
-        // The C++ helper puts each space-separated name in its own subsample,
-        // so the C++ output separates every name with a space. Here the names
-        // come out in the same order, joined with spaces.
-        assert_eq!(annexb_to_string(&buf).replace(',', " "), names);
+        let (buf, subsamples) = avc_string_to_annexb_with_subsamples(names);
+        assert_analysis(&analyze(&buf, &subsamples), Some(true), Some(true));
+        assert_eq!(annexb_to_string_with_subsamples(&buf, &subsamples), names);
     }
 
     #[test]
     fn reserved_nal_units_ignored() {
-        let mut buf = avc_string_to_annexb("FILL I EOStr");
+        let (mut buf, subsamples) = avc_string_to_annexb_with_subsamples("FILL I EOStr");
         // Change the FILL NAL unit type to a reserved type.
         buf[4] = 25;
-        assert_analysis(&analyze(&buf, &[]), Some(false), Some(true));
+        assert_analysis(&analyze(&buf, &subsamples), Some(false), Some(true));
     }
 
     #[test]
@@ -1448,25 +1499,30 @@ mod tests {
             sps_list: vec![vec![0x67, 0x12], vec![0x67, 0x34]],
             pps_list: vec![vec![0x68, 0x56, 0x78]],
         };
-        // The C++ cases "AUD I" (expected "AUD SPS,SPS,PPS,I") and "AUD,SEI I"
-        // (expected "AUD,SPS,SPS,PPS,SEI I") are not here. Their expected
-        // strings have a space at a subsample boundary, and a buffer without
-        // subsamples cannot produce it.
         let test_cases = [
             ("I", "SPS,SPS,PPS,I"),
+            ("AUD I", "AUD SPS,SPS,PPS,I"),
+            // Cases where param sets in `config` are placed before the
+            // existing ones.
             ("SPS,PPS,I", "SPS,SPS,PPS,SPS,PPS,I"),
             ("AUD,SPS,PPS,I", "AUD,SPS,SPS,PPS,SPS,PPS,I"),
+            // One or more NAL units might follow the AUD in the first
+            // subsample. The param sets go right after the AUD.
+            ("AUD,SEI I", "AUD,SPS,SPS,PPS,SEI I"),
         ];
         for (input, expected) in test_cases {
-            let mut buf = avc_string_to_annexb(input);
-            let mut subsamples = Vec::new();
+            let (mut buf, mut subsamples) = avc_string_to_annexb_with_subsamples(input);
             assert_eq!(
                 insert_param_sets_annexb(&config, &mut buf, &mut subsamples),
                 Ok(()),
                 "'{input}'"
             );
             assert_analysis(&analyze(&buf, &subsamples), Some(true), Some(true));
-            assert_eq!(annexb_to_string(&buf), expected, "'{input}'");
+            assert_eq!(
+                annexb_to_string_with_subsamples(&buf, &subsamples),
+                expected,
+                "'{input}'"
+            );
         }
     }
 
@@ -1503,17 +1559,45 @@ mod tests {
     }
 
     #[test]
-    fn insert_param_sets_annexb_rejects_encrypted_buffers() {
-        let config = avc_config_with_sps_pps();
+    fn insert_param_sets_annexb_subsample_without_cypher_bytes_is_clear() {
+        // A subsample list with no encrypted bytes takes the clear path, as
+        // the C++ does: the param sets go before the IDR NAL unit and count
+        // as clear bytes of the first subsample.
+        let config = AvcDecoderConfigurationRecord {
+            length_size: 4,
+            sps_list: vec![vec![0x67, 0x12], vec![0x67, 0x34]],
+            pps_list: vec![vec![0x68, 0x56, 0x78]],
+        };
         let mut buf = avc_string_to_annexb("I");
         let mut subsamples = vec![SubsampleEntry::new(4, 0)];
         assert_eq!(
             insert_param_sets_annexb(&config, &mut buf, &mut subsamples),
-            Err(AvcError::EncryptedStreamNotSupported)
+            Ok(())
+        );
+        assert_eq!(subsamples, [SubsampleEntry::new(4 + 19, 0)]);
+        assert_eq!(buf.len(), 19 + 8);
+        assert_eq!(&buf[..19], &EXPECTED_PARAM_SETS[..]);
+        assert_eq!(
+            analyze_annexb(&buf, &subsamples, true, &FeatureList::default())
+                .expect("analysis")
+                .is_keyframe,
+            Some(true)
+        );
+    }
+
+    #[test]
+    fn insert_param_sets_annexb_encrypted_subsample_names() {
+        // Encrypted content: the trailing encrypted SPS of each subsample
+        // is skipped, so only the clear NAL units are read.
+        let config = avc_config_with_sps_pps();
+        let (mut buf, mut subsamples) = avc_string_to_annexb_with_subsamples("AUD I");
+        assert_eq!(
+            insert_param_sets_annexb(&config, &mut buf, &mut subsamples),
+            Ok(())
         );
         assert_eq!(
-            analyze_annexb(&buf, &subsamples, true, &FeatureList::default()).err(),
-            Some(AvcError::EncryptedStreamNotSupported)
+            annexb_to_string_with_subsamples(&buf, &subsamples),
+            "AUD SPS,PPS,I"
         );
     }
 
@@ -1553,6 +1637,34 @@ mod tests {
         let names = annexb_to_string(&buf);
         assert!(names.contains("SPS"), "{names}");
         assert!(names.contains("PPS"), "{names}");
+    }
+
+    #[test]
+    fn convert_and_analyze_frame_skips_param_sets_for_sei_recovery_in_encrypted_content() {
+        // Encrypted content: an SEI recovery point frame gets no parameter
+        // sets. See https://crbug.com/451536366.
+        let converter = converter(FeatureList::default());
+        let mut buf = length_prefixed_sei_recovery_frame();
+        // Entries align with the NAL unit boundaries, so the clear headers can
+        // be parsed.
+        let mut subsamples = vec![SubsampleEntry::new(5, 4), SubsampleEntry::new(5, 2)];
+        let mut analysis = AnalysisResult::default();
+
+        assert!(converter.convert_and_analyze_frame(
+            &mut buf,
+            false,
+            &mut subsamples,
+            &mut analysis
+        ));
+        assert!(analysis.is_sei_recovery_point.unwrap_or(false));
+        assert_eq!(
+            subsamples,
+            [SubsampleEntry::new(5, 4), SubsampleEntry::new(5, 2)]
+        );
+
+        let names = annexb_to_string_with_subsamples(&buf, &subsamples);
+        assert!(!names.contains("SPS"), "{names}");
+        assert!(!names.contains("PPS"), "{names}");
     }
 
     #[test]

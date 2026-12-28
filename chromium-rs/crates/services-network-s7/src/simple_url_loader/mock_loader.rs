@@ -403,13 +403,6 @@ impl SimpleUrlLoaderEnvironment for ParkingEnvironment {
         }
         .to_mojom_url_request(request)
     }
-
-    fn response_code(&self, head: &URLResponseHead) -> Option<i32> {
-        TestEnvironment {
-            queue: self.queue.clone(),
-        }
-        .response_code(head)
-    }
 }
 
 /// Runs the queue, then wakes each watcher that is armed once, and runs the

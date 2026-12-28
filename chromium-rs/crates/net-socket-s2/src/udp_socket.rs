@@ -16,10 +16,23 @@ use net_base_s2::address_family::AddressFamily;
 use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s3::completion_once_callback::CompletionOnceCallback;
 use net_base_s4::io_buffer::IOBuffer;
+use net_log_s1::net_log::NetLog;
+use net_log_s1::net_log_source::NetLogSource;
 use net_socket_s1::datagram_socket::DatagramSocket;
 use net_socket_s1::diff_serv_code_point::DiffServCodePoint;
 
 use crate::datagram_server_socket::RecvFromCallback;
+
+/// `UDPSocketPosix(DatagramSocket::DEFAULT_BIND, net_log, source)`: makes the
+/// platform UDP socket. The posix one is in no slice, so the caller supplies
+/// it.
+pub trait UdpSocketFactory {
+    /// The socket that the factory makes.
+    type Socket: UdpSocket;
+
+    /// Creates a socket that binds with the default bind type.
+    fn create_default_bind(&self, net_log: Option<&NetLog>, source: &NetLogSource) -> Self::Socket;
+}
 
 /// The part of `UDPSocketPosix` that `UDPServerSocket` uses. Its methods have
 /// the same meaning as the ones of [`crate::datagram_server_socket::DatagramServerSocket`].

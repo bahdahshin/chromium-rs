@@ -134,9 +134,8 @@
 //! - `PassthroughOAuthTokenGetter` posts its callbacks to the task queue given
 //!   to its constructors. The C++ posts to the current default sequence, and its
 //!   default constructor does not take a queue.
-//! - The `O_DIRECTORY` and `O_NOFOLLOW` values of `secure_file_reader` were not
-//!   compared with a kernel header in the source tree, for any architecture,
-//!   including aarch64.
+//! - The `O_DIRECTORY` and `O_NOFOLLOW` values of `secure_file_reader` were
+//!   compared with those of the `libc` crate, for each architecture.
 
 pub mod capabilities;
 pub mod cpu_utils;

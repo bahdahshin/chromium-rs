@@ -8,7 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 13 C++ tests were not compared.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -35,11 +36,14 @@
 //! ## Not ported
 //!
 //! - `FrameBufferPool::FrameBufferMemoryDumpProviderImpl`: the registration with
-//!   the tracing memory-dump system, and its unregistration at shutdown.
-//!   `base/trace_event` is not in the workspace. The caller registers
-//!   [`frame_buffer_pool::FrameBufferMemoryDumpProvider`] itself.
-//!   [`frame_buffer_pool::FrameBufferMemoryDumpProvider::on_memory_dump`] writes
-//!   the dumps through the trait [`frame_buffer_pool::ProcessMemoryDump`].
+//!   the tracing memory-dump system is done through the trait
+//!   [`frame_buffer_pool::MemoryDumpRegistrar`], which the caller supplies with
+//!   [`frame_buffer_pool::FrameBufferPool::new_with_memory_dump_registrar`]. The
+//!   pool creates and registers the provider at its first `get_frame_buffer()`,
+//!   and hands it to the registrar at `shutdown()`. The C++
+//!   `MemoryDumpManager` itself is in no crate, because no crate has
+//!   `base/trace_event`. [`frame_buffer_pool::FrameBufferMemoryDumpProvider::on_memory_dump`]
+//!   writes the dumps through the trait [`frame_buffer_pool::ProcessMemoryDump`].
 //! - The log messages of `AudioDiscardHelper` (`DLOG`, `DVLOG`): the debug
 //!   warning of `WarnOnNonMonotonicTimestamps`, and the messages of
 //!   `process_buffers`. The checks that lead to a return value are kept, with the
@@ -48,8 +52,9 @@
 //! - `CdmContext::GetMediaFoundationCdmProxy` (Windows only),
 //!   `CdmContext::GetMediaCryptoContext` (Android only) and
 //!   `CdmContext::GetFuchsiaCdmContext` (Fuchsia only).
-//! - `chrome/updater/ipc/update_service_dialer.h`: it has only `#include` lines.
-//!   Its platform header `update_service_dialer_posix.h` is in no slice.
+//! - `chrome/updater/ipc/update_service_dialer.h`: it has only `#include` lines,
+//!   so nothing is ported from it. Its platform header
+//!   `update_service_dialer_posix.h` is in no slice.
 //!
 //! ## Tests not ported
 //!
@@ -70,7 +75,9 @@
 //! - [`byte_queue::ByteQueue`]: a `Vec<u8>` with an offset. `pop` panics on a
 //!   negative or too large count.
 //! - [`frame_buffer_pool::FrameBufferPool`]: it is used through an `Arc`, and
-//!   the frame callbacks hold a reference to it. Buffers are always zeroed on
+//!   the frame callbacks hold a reference to it. The dump provider holds the
+//!   pool, and `shutdown()` hands the provider to the registrar, which releases
+//!   it. Buffers are always zeroed on
 //!   allocation, because Rust has no uninitialized bytes to hand out.
 //!   `STALE_FRAME_LIMIT_SECS` is `kStaleFrameLimitSecs`.
 //! - [`decryptor::Decryptor`] and [`pipeline::Pipeline`]: the types that no crate
@@ -86,7 +93,9 @@
 //!   `Rc<RefCell<..>>`, and the mojom receiver holds a `Weak` to it, which avoids
 //!   a reference cycle. The delegate is owned, where the C++ keeps a raw
 //!   pointer. The random socket id comes from the `SecureRandom` that `new`
-//!   takes. The C++ `Init` and `SetOption` are listed under "Not ported".
+//!   takes. `Init` and `SetOption` pass the socket type and the option kind as
+//!   the C++ enum values, in the mojom `P2PSocketType` and `P2PSocketOption`
+//!   structs of chromium-mojom.
 //! - [`callback_registry::CallbackRegistry`] also takes the `RemotePoster` of
 //!   the thread that a callback must run on, because the C++ posts to the
 //!   current default task runner, which Rust has no global for.
@@ -96,6 +105,12 @@
 //!   C++ takes a pointer, so no null CDM context can be passed.
 //! - [`read_aloud_constants`]: the constants are `const` items. The C++ `size_t`
 //!   constants are `usize`.
+//! - [`p2p_socket_client`]: an IP address whose length is not 0, 4 or 16 is
+//!   rejected as the C++ mojom traits reject it. The message is dropped, the
+//!   pipe delivers no later message, and the connection error runs in a later
+//!   task of the queue, as the C++ runs `OnConnectionError` after it closes the
+//!   pipe. The Rust version does not close the pipe itself, so a later
+//!   disconnect of the network service runs the same error handler again.
 
 pub mod audio_discard_helper;
 pub mod audio_io;

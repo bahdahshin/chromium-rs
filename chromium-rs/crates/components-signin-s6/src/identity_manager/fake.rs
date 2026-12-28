@@ -710,22 +710,54 @@ impl FakeCookieManager {
     }
 
     /// `SimulateCookieDeletedByUser`: the cookie change is handed to the cookie
-    /// manager, which tells the identity manager.
-    pub fn simulate_cookie_deleted_by_user(&self) {
-        self.world
-            .borrow_mut()
-            .events
-            .push(Event::CookieDeletedByUser);
+    /// manager, which tells the identity manager when the change is the user
+    /// deleting the signin cookie.
+    pub fn simulate_cookie_deleted_by_user(&self, change: &FakeCookieChange) {
+        if change.is_deleted_by_user() {
+            self.world
+                .borrow_mut()
+                .events
+                .push(Event::CookieDeletedByUser);
+        }
     }
 
     /// A cookie change that arrives through the cookie listener. The listener
     /// must be initialized, as in the C++ `OnNetworkInitialized`: without it,
     /// no change reaches the identity manager.
-    pub fn dispatch_cookie_change_through_listener(&self) {
+    pub fn dispatch_cookie_change_through_listener(&self, change: &FakeCookieChange) {
         let mut world = self.world.borrow_mut();
-        if world.cookie_listener_initialized {
+        if world.cookie_listener_initialized && change.is_deleted_by_user() {
             world.events.push(Event::CookieDeletedByUser);
         }
+    }
+}
+
+/// A cookie change that the test hands to the cookie manager: the name of the
+/// cookie and whether the change was `EXPLICIT`. The cookie's domain is not
+/// modelled: the C++ `OnCookieChange` only DCHECKs it.
+#[derive(Clone, Debug)]
+pub struct FakeCookieChange {
+    /// `net::CanonicalCookie::Name()`.
+    pub name: String,
+    /// `net::CookieChangeCause::EXPLICIT`.
+    pub explicit: bool,
+}
+
+impl FakeCookieChange {
+    /// The change of `SAPISID` made by the user, which the C++ tests build with
+    /// `CreateUnsafeCookieForTesting` and `net::CookieChangeCause::EXPLICIT`.
+    pub fn signin_cookie_deleted_by_user() -> Self {
+        Self {
+            name: google_apis_gaia_s1::gaia_constants::GAIA_SIGNIN_COOKIE_NAME.to_owned(),
+            explicit: true,
+        }
+    }
+
+    /// `GaiaCookieManagerService::OnCookieChange`: only an explicit change of
+    /// the signin cookie is the deletion of the account cookies by the user
+    /// (`OnGaiaCookieDeletedByUserAction`). Other changes do not reach it.
+    fn is_deleted_by_user(&self) -> bool {
+        self.explicit && self.name == google_apis_gaia_s1::gaia_constants::GAIA_SIGNIN_COOKIE_NAME
     }
 }
 

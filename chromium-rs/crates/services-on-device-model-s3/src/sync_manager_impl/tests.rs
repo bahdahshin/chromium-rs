@@ -34,9 +34,9 @@ use net_base_s5::network_change_notifier::ConnectionType;
 
 use crate::sync_cycle::Delegate;
 use crate::sync_manager_impl::{
-    ConnectionManagerPort, CycleContextPort, DataTypeRegistryPort, EngineComponentsPort, InitArgs,
-    NetworkConnectionObserverPort, NetworkConnectionTrackerPort, SyncEncryptionHandlerPort,
-    SyncEncryptionObserver, SyncManagerImpl,
+    for_each_observer, ConnectionManagerPort, CycleContextPort, DataTypeRegistryPort,
+    EngineComponentsPort, InitArgs, NetworkConnectionObserverPort, NetworkConnectionTrackerPort,
+    ObserverList, SyncEncryptionHandlerPort, SyncEncryptionObserver, SyncManagerImpl,
 };
 use crate::sync_scheduler::{Mode, SyncScheduler};
 
@@ -482,4 +482,70 @@ fn encryption_handler_is_kept_after_shutdown() {
     assert!(fixture.manager.borrow().get_encryption_handler().is_some());
     fixture.manager.borrow_mut().shutdown_on_sync_thread();
     assert!(fixture.manager.borrow().get_encryption_handler().is_some());
+}
+
+/// An observer that removes another observer from the list when it is called,
+/// as an observer may do during a notification.
+struct RemovesOther {
+    list: ObserverList,
+    other: RefCell<Option<Rc<dyn SyncManagerObserver<CycleSnapshot = SyncCycleSnapshot>>>>,
+}
+
+impl SyncManagerObserver for RemovesOther {
+    type CycleSnapshot = SyncCycleSnapshot;
+
+    fn on_sync_cycle_completed(&self, _snapshot: &SyncCycleSnapshot) {}
+    fn on_connection_status_change(&self, _status: ConnectionStatus) {}
+    fn on_actionable_protocol_error(&self, _sync_protocol_error: &SyncProtocolError) {}
+    fn on_migration_requested(&self, _types: DataTypeSet) {}
+    fn on_protocol_event(&self, _event: &dyn ProtocolEvent) {}
+    fn on_sync_status_changed(&self, _status: &SyncStatus) {
+        if let Some(other) = self.other.borrow_mut().take() {
+            self.list
+                .borrow_mut()
+                .retain(|registered| !Rc::ptr_eq(registered, &other));
+        }
+    }
+}
+
+/// An observer that counts the status changes it receives.
+#[derive(Default)]
+struct CountingObserver {
+    calls: Cell<u32>,
+}
+
+impl SyncManagerObserver for CountingObserver {
+    type CycleSnapshot = SyncCycleSnapshot;
+
+    fn on_sync_cycle_completed(&self, _snapshot: &SyncCycleSnapshot) {}
+    fn on_connection_status_change(&self, _status: ConnectionStatus) {}
+    fn on_actionable_protocol_error(&self, _sync_protocol_error: &SyncProtocolError) {}
+    fn on_migration_requested(&self, _types: DataTypeSet) {}
+    fn on_protocol_event(&self, _event: &dyn ProtocolEvent) {}
+    fn on_sync_status_changed(&self, _status: &SyncStatus) {
+        self.calls.set(self.calls.get() + 1);
+    }
+}
+
+/// `ObserverList`: an observer that is removed before its turn is not called
+/// in the same notification, as `base::ObserverList` does.
+#[test]
+fn observer_removed_during_a_notification_is_not_called() {
+    let list: ObserverList = Rc::new(RefCell::new(Vec::new()));
+    let counting = Rc::new(CountingObserver::default());
+    let counting_dyn: Rc<dyn SyncManagerObserver<CycleSnapshot = SyncCycleSnapshot>> =
+        counting.clone();
+    let remover: Rc<dyn SyncManagerObserver<CycleSnapshot = SyncCycleSnapshot>> =
+        Rc::new(RemovesOther {
+            list: list.clone(),
+            other: RefCell::new(Some(counting_dyn.clone())),
+        });
+    list.borrow_mut().push(remover);
+    list.borrow_mut().push(counting_dyn);
+
+    let status = SyncStatus::default();
+    for_each_observer(&list, |observer| observer.on_sync_status_changed(&status));
+
+    assert_eq!(counting.calls.get(), 0);
+    assert_eq!(list.borrow().len(), 1);
 }

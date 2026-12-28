@@ -7,8 +7,8 @@
 //! ## State
 //!
 //! This crate has not been accepted, because the proxy that connects data
-//! types to the sync manager is not ported, and the loader of the on-device
-//! model library does not notice missing functions.
+//! types to the sync manager is not ported, and the listener for debug
+//! information does not observe the encryption handler.
 //!
 //! ## Files ported
 //!
@@ -37,15 +37,15 @@
 //! ## Not ported
 //!
 //! - `SyncManagerImpl::GetDataTypeConnectorProxy` (`sync_manager_impl.cc`). The
-//!   C++ `DataTypeConnectorProxy` holds the sequenced task runner and a weak
-//!   pointer to the registry. Here the registry is a `Box<dyn
-//!   DataTypeRegistryPort>` owned by the manager, so there is no weak handle to
-//!   give. Getting one needs the registry shared, which changes the signature of
-//!   `get_data_type_connector` and of `EngineComponentsPort::build_data_type_registry`.
-//!   The proxy in `components-sync-s10` also posts its closures to another
-//!   thread, so it needs a `Send` connector, and the concrete `DataTypeRegistry`
-//!   in `components-sync-s12` is `Rc`-based. `GetDataTypeConnector` returns the
-//!   registry port itself.
+//!   C++ function returns a `DataTypeConnectorProxy`, which holds the sequenced
+//!   task runner and a weak pointer to the registry. That class is in
+//!   `components-sync-s10`. Its constructor takes a `RemotePoster` and a
+//!   `Weak<Mutex<C>>`, so the connector must be `Send`. Here the registry is a
+//!   `Box<dyn DataTypeRegistryPort>` owned by the manager, and the concrete
+//!   `DataTypeRegistry` of `components-sync-s12` is `Rc`-based, so it has no
+//!   `Weak<Mutex<_>>` to give. A shared handle needs changes in those two crates
+//!   and in the registry factory's return type, which this crate does not make.
+//!   `GetDataTypeConnector` returns the registry port itself.
 //! - The collaborators of [`sync_manager_impl`] are traits here:
 //!   [`sync_manager_impl::ConnectionManagerPort`],
 //!   [`sync_manager_impl::CycleContextPort`],
@@ -82,8 +82,10 @@
 //!     the holder owns a library that is not `Send`. The object is never
 //!     dropped, as `base::NoDestructor` does.
 //!   - `GetConstraintFns` returns the table with the llguidance wrappers. The
-//!     C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is not in the tree, so the
-//!     table is taken as enabled.
+//!     C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is `enable_constraints` in
+//!     `services/on_device_model/ml/BUILD.gn`, and `on_device_model.gni` sets it to
+//!     `use_on_device_model_service`. The table is taken as enabled, which holds
+//!     in builds with that service.
 //! - `gpu/config/gpu_info.h`, `gpu_info_collector.h`, `gpu_util.h` and
 //!   `webgpu_blocklist_impl.h` are in no crate. [`gpu_blocklist`] takes what it
 //!   calls from them as traits: [`gpu_blocklist::GpuInfo`],
@@ -95,10 +97,11 @@
 //!
 //! - `components/sync/engine/sync_manager_impl_unittest.cc`: both tests are
 //!   ported, as `sync_manager_impl::tests::basic_configuration` and
-//!   `should_set_has_pending_invalidations`. The module has three more tests
+//!   `should_set_has_pending_invalidations`. The module has four more tests
 //!   that are not in the C++ file: `init_notifies_status_twice`,
-//!   `encryption_handler_is_kept_after_shutdown` and
-//!   `incoming_invalidation_for_unconnected_type_is_recorded`.
+//!   `encryption_handler_is_kept_after_shutdown`,
+//!   `incoming_invalidation_for_unconnected_type_is_recorded` and
+//!   `observer_removed_during_a_notification_is_not_called`.
 //! - The two preference files have no C++ unit tests. The tests in this crate
 //!   were written from the C++ code.
 //! - `gpu_blocklist` has no C++ unit tests in the slice. Its tests were written
@@ -113,7 +116,7 @@
 //! - `SyncManagerImpl` is used through `Rc<RefCell<SyncManagerImpl>>`, which
 //!   `SyncManagerImpl::new` returns. The listeners hold a `Weak` to it, and
 //!   they drop an event when the manager is already borrowed. The C++ code has
-//!   no such case, since it runs on one sequence without re-entry.
+//!   no such check.
 //! - `SyncManagerImpl` does not implement
 //!   `components_sync_s2::engine::sync_manager::SyncManager`. That trait's
 //!   `init` takes `InitArgs` with a borrowed encryption handler, and its
@@ -140,6 +143,15 @@
 //!   `SyncManagerImpl::new` as a value. The CHECKs on it are `assert!`s.
 //! - `DebugInfoEventListener` is registered as a `SyncManagerObserver`. The
 //!   C++ class is also an encryption observer, and that role is not registered.
+//!   Its encryption method `on_cryptographer_state_changed` in
+//!   `components-sync-s10` takes a `&dyn Cryptographer` and reads only its
+//!   `can_encrypt()`. The encryption observer here gets that bool, and this
+//!   crate has no cryptographer to pass. Registering the listener needs a
+//!   change in `components-sync-s10`, which this crate does not make.
+//! - The observers of the manager are called as `base::ObserverList` calls
+//!   them: an observer that is removed before its turn is skipped, and one that
+//!   is added during a notification is not called in it. The calls run on a
+//!   copy of the list.
 //! - `RecordRemoteInvalidation` for a type that is not connected drops the
 //!   invalidation, and the manager records
 //!   `PendingInvalidationStatus::kDataTypeNotConnected` into the histogram
@@ -159,9 +171,12 @@
 //!   `Box<dyn FnOnce()>`.
 //! - `gpu_blocklist`: the C++ reads the process-wide feature list and histogram
 //!   sink. Here both are passed in. The crash keys `ChromeML-blocklist` and
-//!   `ChromeML-device` are not set, and the `LOG(ERROR)` line of an unavailable
-//!   adapter is not written. The crash key API of `components/crash` is in no
-//!   crate that this file can reach through a parameter. The
+//!   `ChromeML-device` and the `LOG(ERROR)` line of an unavailable adapter are
+//!   written by `query_device_info_with_gpu_info_logged` and
+//!   `query_device_info_logged`, through the trait
+//!   [`chrome_ml_callbacks::CrashLog`]. The functions without `_logged` write
+//!   none, since they use a log that keeps nothing. No crate in this slice
+//!   calls the `_logged` functions yet. The
 //!   blocklist string is read with `FeatureList::param` on the feature
 //!   `OnDeviceModelPerformanceParams`, since `chromium-base` has no string
 //!   `FeatureParam`. The cache is a `Mutex` static. The first-pass adapter

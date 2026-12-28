@@ -43,6 +43,25 @@ const IS_CHROMEOS: bool = false;
 /// `IS_CHROMEOS || IS_CASTOS`. See [`IS_CHROMEOS`].
 const IS_CHROMEOS_OR_CASTOS: bool = false;
 
+/// The ChromeOS build flags that `AddDataSourceConfigs` tests with `#if`:
+/// `IS_CHROMEOS || IS_CASTOS` and `IS_CHROMEOS`. They are values here, so that
+/// the ChromeOS branches can be run with [`add_data_source_configs_for_os`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ChromeOsBuild {
+    /// `IS_CHROMEOS || IS_CASTOS`: the system trace data source.
+    pub chromeos_or_castos: bool,
+    /// `IS_CHROMEOS`: the ARC trace data source.
+    pub chromeos: bool,
+}
+
+impl ChromeOsBuild {
+    /// The values of the Linux build, which this port is for.
+    pub const LINUX: Self = Self {
+        chromeos_or_castos: IS_CHROMEOS_OR_CASTOS,
+        chromeos: IS_CHROMEOS,
+    };
+}
+
 /// The arguments of `AddDataSourceConfig()` and of the functions that call it,
 /// which the C++ passes one by one.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -132,9 +151,8 @@ pub fn add_data_source_config(
     perfetto_config.data_sources.len() - 1
 }
 
-/// `AddDataSourceConfigs()`. `included_process_ids` is the process filter of
-/// the original config, and `stripped_config` is the config without it and
-/// without the buffer size, as the C++ builds them.
+/// `AddDataSourceConfigs()` of the Linux build. See
+/// [`add_data_source_configs_for_os`].
 pub fn add_data_source_configs(
     perfetto_config: &mut TraceConfig,
     included_process_ids: &[i32],
@@ -142,6 +160,30 @@ pub fn add_data_source_configs(
     systrace_enabled: bool,
     options: &ChromeDataSourceOptions,
     services: &dyn TracingServices,
+) {
+    add_data_source_configs_for_os(
+        perfetto_config,
+        included_process_ids,
+        stripped_config,
+        systrace_enabled,
+        options,
+        services,
+        ChromeOsBuild::LINUX,
+    );
+}
+
+/// `AddDataSourceConfigs()`, with the ChromeOS build flags as a parameter.
+/// `included_process_ids` is the process filter of the original config, and
+/// `stripped_config` is the config without it and without the buffer size, as
+/// the C++ builds them.
+pub fn add_data_source_configs_for_os(
+    perfetto_config: &mut TraceConfig,
+    included_process_ids: &[i32],
+    stripped_config: &dyn ChromeTraceConfig,
+    systrace_enabled: bool,
+    options: &ChromeDataSourceOptions,
+    services: &dyn TracingServices,
+    os: ChromeOsBuild,
 ) {
     let chrome_config_string = stripped_config.to_config_string();
 
@@ -171,7 +213,7 @@ pub fn add_data_source_configs(
     // Capture system trace events if supported and enabled. The data sources
     // only emit events if system tracing is enabled in the config.
     if !options.privacy_filtering_enabled && systrace_enabled {
-        if IS_CHROMEOS_OR_CASTOS {
+        if os.chromeos_or_castos {
             add_data_source_config(
                 perfetto_config,
                 SYSTEM_TRACE_DATA_SOURCE_NAME,
@@ -179,7 +221,7 @@ pub fn add_data_source_configs(
                 options,
             );
         }
-        if IS_CHROMEOS {
+        if os.chromeos {
             add_data_source_config(
                 perfetto_config,
                 ARC_TRACE_DATA_SOURCE_NAME,
@@ -330,6 +372,28 @@ pub fn get_default_perfetto_config(
     services: &dyn TracingServices,
     default_trace_buffer_size: ByteSize,
 ) -> TraceConfig {
+    get_default_perfetto_config_for_os(
+        chrome_config,
+        privacy_filtering_enabled,
+        convert_to_legacy_json,
+        json_agent_label_filter,
+        services,
+        default_trace_buffer_size,
+        ChromeOsBuild::LINUX,
+    )
+}
+
+/// `GetDefaultPerfettoConfig()`, with the ChromeOS build flags as a parameter.
+/// See [`get_default_perfetto_config`].
+pub fn get_default_perfetto_config_for_os(
+    chrome_config: &dyn ChromeTraceConfig,
+    privacy_filtering_enabled: bool,
+    convert_to_legacy_json: bool,
+    json_agent_label_filter: &str,
+    services: &dyn TracingServices,
+    default_trace_buffer_size: ByteSize,
+    os: ChromeOsBuild,
+) -> TraceConfig {
     let mut perfetto_config = TraceConfig::default();
 
     let mut size_limit = chrome_config.trace_buffer_size_in_bytes();
@@ -381,13 +445,14 @@ pub fn get_default_perfetto_config(
         json_agent_label_filter: json_agent_label_filter.to_owned(),
         enable_package_name_filter: chrome_config.is_event_package_name_filter_enabled(),
     };
-    add_data_source_configs(
+    add_data_source_configs_for_os(
         &mut perfetto_config,
         &chrome_config.included_process_ids(),
         stripped_config.as_ref(),
         chrome_config.is_systrace_enabled(),
         &options,
         services,
+        os,
     );
 
     perfetto_config
@@ -439,8 +504,10 @@ pub fn adapt_perfetto_config_for_chrome(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::chrome_trace_config::{MemoryDumpConfig, TraceRecordMode};
     use crate::perfetto_model::{BuiltinClock, ChromiumHistogramSamplesConfig, TrackEventConfig};
     use chromium_base::value::Dict;
+    use services_tracing_s1::perfetto_data_source_names::META_DATA2_SOURCE_NAME;
 
     /// Services for tests that never reach the protobuf calls.
     struct NoProtobuf;
@@ -631,5 +698,182 @@ mod tests {
     #[test]
     fn metadata_buffer_size_is_256_kib() {
         assert_eq!(METADATA_BUFFER_SIZE.in_kib(), 256);
+    }
+
+    /// A config with system tracing enabled and no categories, for the
+    /// ChromeOS branches of `AddDataSourceConfigs`.
+    struct SystraceConfig;
+
+    impl ChromeTraceConfig for SystraceConfig {
+        fn clone_box(&self) -> Box<dyn ChromeTraceConfig> {
+            Box::new(SystraceConfig)
+        }
+        fn trace_record_mode(&self) -> TraceRecordMode {
+            TraceRecordMode::RecordUntilFull
+        }
+        fn trace_buffer_size_in_bytes(&self) -> ByteSize {
+            ByteSize::ZERO
+        }
+        fn set_trace_buffer_size_in_bytes(&mut self, _size: ByteSize) {}
+        fn set_trace_buffer_size_in_events(&mut self, _events: u64) {}
+        fn is_systrace_enabled(&self) -> bool {
+            true
+        }
+        fn is_event_package_name_filter_enabled(&self) -> bool {
+            false
+        }
+        fn is_category_group_enabled(&self, _category_group_name: &str) -> bool {
+            false
+        }
+        fn included_process_ids(&self) -> Vec<i32> {
+            Vec::new()
+        }
+        fn clear_process_filter_config(&mut self) {}
+        fn histogram_names(&self) -> Vec<String> {
+            Vec::new()
+        }
+        fn reset_memory_dump_config(&mut self, _memory_dump_config: &MemoryDumpConfig) {}
+        fn to_config_string(&self) -> String {
+            String::new()
+        }
+        fn to_perfetto_track_event_config_raw(&self, _privacy_filtering_enabled: bool) -> Vec<u8> {
+            Vec::new()
+        }
+    }
+
+    fn source_names(config: &TraceConfig) -> Vec<&str> {
+        config
+            .data_sources
+            .iter()
+            .map(|source| source.config.name.as_str())
+            .collect()
+    }
+
+    fn default_options(privacy_filtering_enabled: bool) -> ChromeDataSourceOptions {
+        ChromeDataSourceOptions {
+            privacy_filtering_enabled,
+            convert_to_legacy_json: false,
+            json_agent_label_filter: String::new(),
+            enable_package_name_filter: false,
+        }
+    }
+
+    #[test]
+    fn linux_build_adds_no_system_or_arc_source() {
+        let mut config = TraceConfig::default();
+        add_data_source_configs(
+            &mut config,
+            &[],
+            &SystraceConfig,
+            true,
+            &default_options(false),
+            &NoProtobuf,
+        );
+        assert_eq!(
+            source_names(&config),
+            vec!["track_event", META_DATA2_SOURCE_NAME]
+        );
+    }
+
+    #[test]
+    fn chromeos_adds_the_system_source_then_the_arc_source() {
+        let mut config = TraceConfig::default();
+        add_data_source_configs_for_os(
+            &mut config,
+            &[],
+            &SystraceConfig,
+            true,
+            &default_options(false),
+            &NoProtobuf,
+            ChromeOsBuild {
+                chromeos_or_castos: true,
+                chromeos: true,
+            },
+        );
+        assert_eq!(
+            source_names(&config),
+            vec![
+                "track_event",
+                SYSTEM_TRACE_DATA_SOURCE_NAME,
+                ARC_TRACE_DATA_SOURCE_NAME,
+                META_DATA2_SOURCE_NAME,
+            ]
+        );
+        // The system and ARC sources take the config string of the trace.
+        assert_eq!(config.data_sources[1].config.target_buffer, Some(0));
+        assert_eq!(config.data_sources[3].config.target_buffer, Some(1));
+    }
+
+    #[test]
+    fn castos_adds_the_system_source_only() {
+        let mut config = TraceConfig::default();
+        add_data_source_configs_for_os(
+            &mut config,
+            &[],
+            &SystraceConfig,
+            true,
+            &default_options(false),
+            &NoProtobuf,
+            ChromeOsBuild {
+                chromeos_or_castos: true,
+                chromeos: false,
+            },
+        );
+        assert_eq!(
+            source_names(&config),
+            vec![
+                "track_event",
+                SYSTEM_TRACE_DATA_SOURCE_NAME,
+                META_DATA2_SOURCE_NAME
+            ]
+        );
+    }
+
+    #[test]
+    fn chromeos_system_sources_need_systrace_and_no_privacy_filtering() {
+        let os = ChromeOsBuild {
+            chromeos_or_castos: true,
+            chromeos: true,
+        };
+        let mut private = TraceConfig::default();
+        add_data_source_configs_for_os(
+            &mut private,
+            &[],
+            &SystraceConfig,
+            true,
+            &default_options(true),
+            &NoProtobuf,
+            os,
+        );
+        assert_eq!(
+            source_names(&private),
+            vec!["track_event", META_DATA2_SOURCE_NAME]
+        );
+
+        let mut no_systrace = TraceConfig::default();
+        add_data_source_configs_for_os(
+            &mut no_systrace,
+            &[],
+            &SystraceConfig,
+            false,
+            &default_options(false),
+            &NoProtobuf,
+            os,
+        );
+        assert_eq!(
+            source_names(&no_systrace),
+            vec!["track_event", META_DATA2_SOURCE_NAME]
+        );
+    }
+
+    #[test]
+    fn linux_flags_are_the_values_of_the_constants() {
+        assert_eq!(
+            ChromeOsBuild::LINUX,
+            ChromeOsBuild {
+                chromeos_or_castos: false,
+                chromeos: false,
+            }
+        );
     }
 }

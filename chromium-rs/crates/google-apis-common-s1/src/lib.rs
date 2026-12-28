@@ -15,15 +15,15 @@
 //! - `media/formats/mp4/avc.{h,cc}` in [`avc`]. The same file is ported in
 //!   `media-formats-mp4-1`, which uses the shared helpers of that crate. This
 //!   crate has its own copy of the functions, with the same tests, so that the
-//!   slice counts. The helper types (bit reader, subsample entry, video codec,
-//!   media log and the bitstream converter trait) are used from
-//!   `media-formats-mp4-1`.
+//!   slice counts. The helper types (subsample entry, video codec and the
+//!   bitstream converter trait) are used from `media-formats-mp4-1`. The NAL
+//!   unit parser is `h264-parser`, which takes the subsamples of
+//!   `media-base-s3`; [`avc`] converts them.
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the handling of encrypted video
-//! data in `avc` is not ported, three of its C++ tests are weaker than the
-//! original, and five files were not compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -32,14 +32,9 @@
 //!   here, and it is used on Linux and ChromeOS.
 //! - Logging (`DVLOG`, `DLOG`, `LOG`) in all files. The messages are not sent
 //!   anywhere. The message of a JSON parse error is therefore not read.
-//! - `avc.cc`: encrypted streams in `analyze_annexb` and
-//!   `insert_param_sets_annexb`. Both return
-//!   [`avc::AvcError::EncryptedStreamNotSupported`] when given subsamples,
-//!   because `h264-parser` has no encrypted-stream support.
-//! - `avc.cc`: `AVCBitstreamConverter::convert_and_analyze_frame` returns
-//!   `false` for an encrypted frame, for the same reason.
-//! - `request_sender.h`: this is in no crate. [`base_requests::RequestSender`]
-//!   has only the methods that `base_requests.cc` calls.
+//! - `request_sender.{h,cc}`: in no crate. [`base_requests::RequestSender`]
+//!   has only the methods that `base_requests.cc` calls. The C++ `RequestSender`
+//!   class, which starts requests with authentication retry, is not ported.
 //!
 //! ## Tests not ported
 //!
@@ -49,23 +44,16 @@
 //!   `RequestSender::StartRequestWithAuthRetry`, which is in
 //!   `google_apis/common/request_sender.cc`. That file is in no slice. The tests
 //!   also need `net::EmbeddedTestServer` and the network service.
-//! - `avc_unittest.cc`: `ConvertAndAnalyzeFrameSkipsParamSetsForSEIRecoveryInEncryptedContent`
-//!   needs encrypted analysis, which `h264-parser` does not provide.
-//! - `avc_unittest.cc`: `StringConversionFunctions`, `ReservedNalUnitsIgnored`
-//!   and `InsertParamSetsAnnexB` are ported on clear content only. The C++
-//!   helper `AvcStringToAnnexB` also writes encrypted subsamples, and C++ marks
-//!   the subsample boundaries with spaces in the expected strings. The Rust
-//!   helper writes no subsamples, so `StringConversionFunctions` compares the
-//!   names with spaces, which is what C++ gives when each name is its own
-//!   subsample. The two `InsertParamSetsAnnexB` cases whose C++ expected string
-//!   has a space at a subsample boundary, `AUD I` (`AUD SPS,SPS,PPS,I`) and
-//!   `AUD,SEI I` (`AUD,SPS,SPS,PPS,SEI I`), are not ported until the encrypted
-//!   analysis exists. The other cases are ported with the C++ expected values.
 //!
 //! Ported here: `base_requests_unittest.cc` `ParseValidJson`, `ParseInvalidJson`
 //! and `BaseRequestsHttpRequestMethodEnumTest::ConvertsToString`; the tests of
-//! `time_util_unittest.cc` (all six); and the other tests of `avc_unittest.cc`,
-//! including the `TEST_P` cases, which run for each length size.
+//! `time_util_unittest.cc` (all six); and all tests of `avc_unittest.cc`,
+//! including the `TEST_P` cases, which run for each length size. The encrypted
+//! tests of `avc_unittest.cc` (`StringConversionFunctions`,
+//! `ReservedNalUnitsIgnored`, `InsertParamSetsAnnexB` and
+//! `ConvertAndAnalyzeFrameSkipsParamSetsForSEIRecoveryInEncryptedContent`) use
+//! the C++ inputs, with the subsamples of `AvcStringToAnnexB`, and the C++
+//! expected strings.
 //!
 //! ## Differences from the C++
 //!
@@ -77,6 +65,19 @@
 //!   as `PostTaskAndReply` does.
 //! - `ParseJson` and `MapJsonErrorToReason` take bytes and return `Option`. Text
 //!   that is not UTF-8 is not valid JSON.
+//! - `AvcError::EncryptedStreamNotSupported` is removed. The encrypted analysis
+//!   is ported, so nothing returns it. `analyze_annexb` still returns a `Result`
+//!   to keep the signature, but it does not return `Err`.
+//! - A subsample list with no encrypted bytes takes the clear path, as the C++
+//!   gives the same result for it. The subsamples are converted to the
+//!   `media-base-s3` type that `h264-parser` takes.
+//! - The feature checks of `avc` (`ConvertFrameToAnnexB`, `AnalyzeAnnexB` and
+//!   the converter) read a `FeatureList` that the caller gives. The C++ reads
+//!   the global feature list at each call. `AvcBitstreamConverter::new` takes
+//!   the list once, so later changes to it are not seen.
+//! - The functions of the C++ class `AVC` are free functions in [`avc`].
+//! - `AvcBitstreamConverter::new` takes the configuration by value. The C++
+//!   takes a `unique_ptr` and checks it is not null.
 //! - `ApiErrorCode` is a newtype, because the code of a response can be any
 //!   HTTP status. Values that are not listed keep their number.
 //! - Header lines of the subclass are `String`s. Bodies and upload contents are
@@ -92,10 +93,10 @@
 //! - A negative upload offset or length in `GetContentFile` is passed as 0,
 //!   because the loader takes unsigned values.
 //! - The output file is opened with `O_CREAT | O_TRUNC | O_WRONLY | O_NOFOLLOW`
-//!   and mode 0600. `O_NOFOLLOW` is 0400000, the value of the generic Linux
-//!   numbering, which x86, x86-64, Arm and AArch64 use. On other systems no
-//!   `O_NOFOLLOW` is passed, so a symbolic link is followed there. The value
-//!   was not compared with a kernel header, since none is in the source tree.
+//!   and mode 0600. `O_NOFOLLOW` is 0100000 on Arm and PowerPC, 32-bit and
+//!   64-bit, and 0400000 on the other architectures. The values were compared
+//!   with those of the `libc` crate. On other systems no `O_NOFOLLOW` is passed,
+//!   so a symbolic link is followed there.
 //! - The request id of [`base_requests::UrlFetchRequestBase::id`] is the address of the
 //!   shared state. It is not in C++.
 //! - `OnRetry` is `NOTREACHED` in C++. Here it is a `debug_assert` and the

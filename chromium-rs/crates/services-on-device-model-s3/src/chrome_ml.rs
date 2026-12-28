@@ -473,8 +473,11 @@ fn constraint_clone_callback(constraint: ChromeMLConstraint) -> ChromeMLConstrai
 }
 
 /// `GetConstraintFns()`: the table of the `Constraint*` functions. The table is
-/// never null. The C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is not in the
-/// tree, so this port takes it as set.
+/// never null. The C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is set by
+/// `enable_constraints` in `services/on_device_model/ml/BUILD.gn`, which
+/// `services/on_device_model/on_device_model.gni` sets to
+/// `use_on_device_model_service`. This port takes the flag as set, which holds
+/// in builds that have the service.
 pub fn get_constraint_fns() -> &'static ChromeMLConstraintFns {
     static CONSTRAINT_FNS: ChromeMLConstraintFns = ChromeMLConstraintFns {
         delete: constraint_delete_callback,
@@ -840,5 +843,101 @@ mod tests {
             sink.calls(),
             vec!["exact A 2 5", "custom B 1 0 10 4", "medium C 250"]
         );
+    }
+
+    /// A table with the required functions and none of the optional ones, as
+    /// a library without them has. The required functions panic when called,
+    /// since the tests with this table call only the optional wrappers.
+    fn api_without_optional_functions() -> ChromeMLAPI {
+        ChromeMLAPI {
+            init_dawn_procs: |_| panic!("not called"),
+            try_init_dawn_procs: |_| panic!("not called"),
+            set_metrics_fns: None,
+            set_fatal_error_fn: None,
+            destroy_model: |_| panic!("not called"),
+            get_estimated_performance: |_| panic!("not called"),
+            query_gpu_adapter: |_, _| panic!("not called"),
+            get_capabilities: None,
+            set_fatal_error_non_gpu_fn: None,
+            session_create_model: |_, _, _| panic!("not called"),
+            session_append: |_, _, _| panic!("not called"),
+            session_generate: |_, _, _| panic!("not called"),
+            session_execute_model: |_, _, _, _| panic!("not called"),
+            session_size_in_tokens: |_, _, _| panic!("not called"),
+            session_size_in_tokens_input_piece: |_, _, _, _| panic!("not called"),
+            session_score: |_, _, _| panic!("not called"),
+            session_get_probabilities_blocking: |_, _, _| panic!("not called"),
+            create_session: |_, _| panic!("not called"),
+            clone_session: |_| panic!("not called"),
+            destroy_session: |_| panic!("not called"),
+            create_cancel: || panic!("not called"),
+            destroy_cancel: |_| panic!("not called"),
+            cancel_execute_model: |_| panic!("not called"),
+            set_constraint_fns: None,
+            get_tokenizer_params: |_, _, _, _| panic!("not called"),
+            get_tokenizer_params_v2: |_, _, _| panic!("not called"),
+            get_tokenizer_params_v3: |_, _, _| panic!("not called"),
+            create_gpu_delegate: None,
+            create_gpu_delegate_with_precision: None,
+            destroy_gpu_delegate: None,
+            asr_api: ChromeMLASRAPI {
+                create_stream: |_, _| panic!("not called"),
+                add_audio_chunk: |_, _| panic!("not called"),
+                destroy_stream: |_| panic!("not called"),
+                end_stream: None,
+            },
+        }
+    }
+
+    /// `HasCreateGpuDelegate`, `CreateGpuDelegate` and the other checks of
+    /// `chrome_ml.h` for a library without the optional functions: the checks
+    /// say no, the calls return nothing, and nothing panics.
+    #[test]
+    fn missing_optional_functions_are_reported_as_missing() {
+        let api = api_without_optional_functions();
+        let chrome_ml = ChromeML::from_api(&api);
+        assert!(!chrome_ml.has_holder());
+        assert!(!chrome_ml.has_create_gpu_delegate());
+        assert!(!chrome_ml.has_destroy_gpu_delegate());
+        assert_eq!(chrome_ml.create_gpu_delegate(), None);
+        assert_eq!(
+            chrome_ml.create_gpu_delegate_with_precision(GpuDelegatePrecision::Fp16),
+            None
+        );
+        chrome_ml.destroy_gpu_delegate(7);
+        let mut capabilities = ChromeMLCapabilities::default();
+        assert!(!chrome_ml.get_capabilities(3, &mut capabilities));
+        chrome_ml.set_metrics_fns(None);
+        chrome_ml.set_fatal_error_fn(fatal_error_fn);
+        chrome_ml.set_fatal_error_non_gpu_fn(fatal_error_fn);
+        chrome_ml.set_constraint_fns(None);
+        chrome_ml.asr_end_stream(5);
+    }
+
+    /// The same checks for a library that has the optional functions.
+    #[test]
+    fn present_optional_functions_are_called() {
+        let mut api = api_without_optional_functions();
+        api.create_gpu_delegate = Some(|| Some(7));
+        api.create_gpu_delegate_with_precision = Some(|precision| match precision {
+            GpuDelegatePrecision::Fp16 => Some(16),
+            GpuDelegatePrecision::Fp32 => Some(32),
+        });
+        api.destroy_gpu_delegate = Some(|delegate| assert_eq!(delegate, 7));
+        api.get_capabilities = Some(|file, _| file == 3);
+        api.asr_api.end_stream = Some(|stream| assert_eq!(stream, 5));
+        let chrome_ml = ChromeML::from_api(&api);
+        assert!(chrome_ml.has_create_gpu_delegate());
+        assert!(chrome_ml.has_destroy_gpu_delegate());
+        assert_eq!(chrome_ml.create_gpu_delegate(), Some(7));
+        assert_eq!(
+            chrome_ml.create_gpu_delegate_with_precision(GpuDelegatePrecision::Fp32),
+            Some(32)
+        );
+        chrome_ml.destroy_gpu_delegate(7);
+        let mut capabilities = ChromeMLCapabilities::default();
+        assert!(chrome_ml.get_capabilities(3, &mut capabilities));
+        assert!(!chrome_ml.get_capabilities(4, &mut capabilities));
+        chrome_ml.asr_end_stream(5);
     }
 }

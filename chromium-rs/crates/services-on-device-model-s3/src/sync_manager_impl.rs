@@ -288,11 +288,30 @@ fn get_origin_from_reason(reason: ConfigureReason) -> SyncEnums_GetUpdatesOrigin
 }
 
 /// `NotifySyncStatusChanged`: tells every observer of the new status.
-fn notify_sync_status_changed(observers: &ObserverList, status: &SyncStatus) {
-    let list: Vec<_> = observers.borrow().clone();
-    for observer in list {
-        observer.on_sync_status_changed(status);
+/// Calls `call` on each observer, as `base::ObserverList` does: an observer
+/// that is removed before its turn is not called, and one that is added during
+/// the loop is not called either. The calls run on a copy of the list, so an
+/// observer may add or remove observers without a borrow conflict.
+fn for_each_observer(
+    observers: &ObserverList,
+    mut call: impl FnMut(&dyn SyncManagerObserver<CycleSnapshot = SyncCycleSnapshot>),
+) {
+    let snapshot: Vec<_> = observers.borrow().clone();
+    for observer in snapshot {
+        let still_registered = observers
+            .borrow()
+            .iter()
+            .any(|registered| Rc::ptr_eq(registered, &observer));
+        if still_registered {
+            call(observer.as_ref());
+        }
     }
+}
+
+fn notify_sync_status_changed(observers: &ObserverList, status: &SyncStatus) {
+    for_each_observer(observers, |observer| {
+        observer.on_sync_status_changed(status)
+    });
 }
 
 /// Runs `f` on the manager behind `manager`, if the manager is alive and not
@@ -903,19 +922,17 @@ impl SyncManagerImpl {
         // the end of every sync cycle, regardless of whether we should sync
         // again.
         if event.what_happened == EventCause::SyncCycleEnded && self.initialized {
-            let list: Vec<_> = self.observers.borrow().clone();
-            for observer in list {
-                observer.on_sync_cycle_completed(&event.snapshot);
-            }
+            for_each_observer(&self.observers, |observer| {
+                observer.on_sync_cycle_completed(&event.snapshot)
+            });
         }
     }
 
     /// `OnActionableProtocolError`.
     pub fn on_actionable_protocol_error(&mut self, error: &SyncProtocolError) {
-        let list: Vec<_> = self.observers.borrow().clone();
-        for observer in list {
-            observer.on_actionable_protocol_error(error);
-        }
+        for_each_observer(&self.observers, |observer| {
+            observer.on_actionable_protocol_error(error)
+        });
     }
 
     /// `OnRetryTimeChanged`. Does nothing.
@@ -929,28 +946,25 @@ impl SyncManagerImpl {
 
     /// `OnMigrationRequested`.
     pub fn on_migration_requested(&mut self, types: DataTypeSet) {
-        let list: Vec<_> = self.observers.borrow().clone();
-        for observer in list {
-            observer.on_migration_requested(types);
-        }
+        for_each_observer(&self.observers, |observer| {
+            observer.on_migration_requested(types)
+        });
     }
 
     /// `OnProtocolEvent`.
     pub fn on_protocol_event(&mut self, event: &dyn ProtocolEvent) {
         self.protocol_event_buffer.record_protocol_event(event);
-        let list: Vec<_> = self.observers.borrow().clone();
-        for observer in list {
-            observer.on_protocol_event(event);
-        }
+        for_each_observer(&self.observers, |observer| {
+            observer.on_protocol_event(event)
+        });
     }
 
     /// Reports a connection status to the observers, as the C++
     /// `OnServerConnectionEvent` does.
     fn notify_connection_status(&self, status: ConnectionStatus) {
-        let list: Vec<_> = self.observers.borrow().clone();
-        for observer in list {
-            observer.on_connection_status_change(status);
-        }
+        for_each_observer(&self.observers, |observer| {
+            observer.on_connection_status_change(status)
+        });
     }
 }
 

@@ -15,11 +15,13 @@ use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s3::completion_once_callback::CompletionOnceCallback;
 use net_base_s4::io_buffer::IOBuffer;
 use net_extras_s1::net_log_with_source::NetLogWithSource;
+use net_log_s1::net_log::NetLog;
+use net_log_s1::net_log_source::NetLogSource;
 use net_socket_s1::datagram_socket::DatagramSocket;
 use net_socket_s1::diff_serv_code_point::{DiffServCodePoint, DscpAndEcn, EcnCodePoint};
 
 use crate::datagram_server_socket::{DatagramServerSocket, RecvFromCallback};
-use crate::udp_socket::UdpSocket;
+use crate::udp_socket::{UdpSocket, UdpSocketFactory};
 
 /// A UDP socket that receives from many senders.
 pub struct UDPServerSocket<S: UdpSocket> {
@@ -38,6 +40,16 @@ impl<S: UdpSocket> UDPServerSocket<S> {
             allow_broadcast: false,
             allow_address_sharing_for_multicast: false,
         }
+    }
+
+    /// `UDPServerSocket(net_log, source)`: the inner socket is made by
+    /// `factory` with the default bind type.
+    pub fn with_socket_factory<F: UdpSocketFactory<Socket = S>>(
+        factory: &F,
+        net_log: Option<&NetLog>,
+        source: &NetLogSource,
+    ) -> Self {
+        Self::new(factory.create_default_bind(net_log, source))
     }
 }
 

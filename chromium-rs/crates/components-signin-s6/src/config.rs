@@ -297,3 +297,140 @@ pub fn override_config_with_finch_for_testing(features: &FeatureList) {
     override_with_finch(&mut config, features);
     replace_feed_config(config);
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn enabled_features() -> FeatureList {
+        let mut features = FeatureList::default();
+        features.set_enabled(&INTEREST_FEED_V2, true);
+        features
+    }
+
+    #[test]
+    fn defaults_are_the_cpp_member_initializers() {
+        let config = Config::default();
+        assert_eq!(20, config.max_feed_query_requests_per_day);
+        assert_eq!(20, config.max_next_page_requests_per_day);
+        assert_eq!(50, config.max_action_upload_requests_per_day);
+        assert_eq!(TimeDelta::from_hours(24), config.stale_content_threshold);
+        assert_eq!(
+            TimeDelta::from_hours(48),
+            config.content_expiration_threshold
+        );
+        assert_eq!(3, config.max_action_upload_attempts);
+        assert_eq!(20000, config.max_action_upload_bytes);
+        assert_eq!(TimeDelta::from_secs(1), config.model_unload_timeout);
+        assert_eq!(5, config.load_more_trigger_lookahead);
+        assert_eq!(100, config.load_more_trigger_scroll_distance_dp);
+        assert!(config.upload_actions_on_enter_background);
+        assert!(!config.send_signed_out_session_logs);
+        assert_eq!(TimeDelta::from_days(30), config.session_id_max_age);
+        assert_eq!(50, config.max_prefetch_image_requests_per_refresh);
+        assert_eq!(100, config.max_most_recent_viewed_content_hashes);
+        assert_eq!(500, config.max_docviews_to_send);
+        assert_eq!(
+            1_000_000,
+            config.persistent_kv_store_maximum_size_before_eviction
+        );
+        assert_eq!(
+            1_000_000,
+            config.persistent_kv_store_cleanup_interval_in_written_bytes
+        );
+        assert!(!config.use_feed_query_requests);
+        assert_eq!(
+            BTreeSet::from([
+                Capability::MATERIAL_NEXT_BASELINE,
+                Capability::CONTENT_LIFETIME,
+            ]),
+            config.experimental_capabilities
+        );
+    }
+
+    #[test]
+    fn finch_overrides_integers_seconds_and_days() {
+        let mut features = enabled_features();
+        features.set_param(&INTEREST_FEED_V2, "max_feed_query_requests_per_day", "7");
+        features.set_param(&INTEREST_FEED_V2, "stale_content_threshold_seconds", "90.5");
+        features.set_param(&INTEREST_FEED_V2, "session_id_max_age_days", "2");
+        features.set_param(&INTEREST_FEED_V2, "max_action_upload_bytes", "512");
+
+        let mut config = Config::default();
+        override_with_finch(&mut config, &features);
+
+        assert_eq!(7, config.max_feed_query_requests_per_day);
+        assert_eq!(
+            TimeDelta::from_secs_f64(90.5),
+            config.stale_content_threshold
+        );
+        assert_eq!(TimeDelta::from_days(2), config.session_id_max_age);
+        assert_eq!(512, config.max_action_upload_bytes);
+        // Parameters that do not parse keep the default.
+        assert_eq!(20, config.max_next_page_requests_per_day);
+    }
+
+    #[test]
+    fn unparsable_values_keep_the_default() {
+        let mut features = enabled_features();
+        features.set_param(&INTEREST_FEED_V2, "max_feed_query_requests_per_day", "x");
+        features.set_param(
+            &INTEREST_FEED_V2,
+            "upload_actions_on_enter_background",
+            "yes",
+        );
+        features.set_param(&INTEREST_FEED_V2, "max_action_age_seconds", "");
+
+        let mut config = Config::default();
+        override_with_finch(&mut config, &features);
+
+        assert_eq!(20, config.max_feed_query_requests_per_day);
+        assert!(config.upload_actions_on_enter_background);
+        assert_eq!(TimeDelta::from_hours(24), config.max_action_age);
+    }
+
+    #[test]
+    fn parameters_are_ignored_when_the_feature_is_off() {
+        // The feature is on by default, so it is switched off here.
+        let mut features = FeatureList::default();
+        features.set_enabled(&INTEREST_FEED_V2, false);
+        features.set_param(&INTEREST_FEED_V2, "max_feed_query_requests_per_day", "7");
+
+        let mut config = Config::default();
+        override_with_finch(&mut config, &features);
+
+        assert_eq!(Config::default(), config);
+    }
+
+    #[test]
+    fn disabled_capability_is_erased() {
+        let mut features = enabled_features();
+        features.set_param(&INTEREST_FEED_V2, "enable_CONTENT_LIFETIME", "false");
+
+        let mut config = Config::default();
+        override_with_finch(&mut config, &features);
+
+        assert_eq!(
+            BTreeSet::from([Capability::MATERIAL_NEXT_BASELINE]),
+            config.experimental_capabilities
+        );
+    }
+
+    #[test]
+    fn switch_enables_legacy_feed_query_requests() {
+        let mut config = Config::default();
+        override_with_switches(
+            &mut config,
+            &CommandLine::from_argv(["chrome", "--use-legacy-feedquery"]),
+        );
+        assert!(config.use_feed_query_requests);
+    }
+
+    #[test]
+    fn set_use_feed_query_requests_changes_this_threads_config() {
+        set_use_feed_query_requests(true);
+        assert!(get_feed_config().use_feed_query_requests);
+        set_use_feed_query_requests(false);
+        assert!(!get_feed_config().use_feed_query_requests);
+    }
+}

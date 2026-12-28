@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent, so the work stops for a decision.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then batch 2 begins.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-1) is in the section on batch 1 of stage 4.
+The [current forecast](#stage-4-repair-round) is in the section on the repair round of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -863,6 +863,42 @@ A comparison by hand covered the messages for smart cards and security keys, and
 | `remoting-host-s8` | 497 | 670 |
 | `remoting-protocol-s3` | 1,554 | 1,728 |
 | `services-network-s8` | 1,126 | 1,222 |
+
+### Stage 4, repair round
+
+This round repaired nine open slices and compared three others with the C++. Seven of the 12 are accepted now. They add **9,181 lines that count**, 340 for each agent, which is above the limit of 250.
+
+**Cost:** 27 agents and 6.0 million tokens, about 220,000 for each.
+
+| Slice | Result | Lines that count now |
+|---|---|---:|
+| `components-signin-s6` | Accepted | 592 |
+| `components-sync-s12` | Accepted | 1,697 |
+| `google-apis-common-s1` | Accepted | 1,390 |
+| `media-base-s10` | Accepted | 1,397 |
+| `net-base-s6` | Accepted | 1,351 |
+| `net-socket-s2` | Accepted | 1,611 |
+| `services-tracing-s2` | Accepted | 1,143 |
+| `net-disk-cache-s6` | Not accepted: About half of its 199 C++ tests are not ported | 0 |
+| `services-network-s7` | Not accepted: Most of its 92 ported tests were not compared | 0 |
+| `services-on-device-model-s3` | Not accepted: The proxy for data types is not ported | 0 |
+| `components-signin-s9` | Not accepted: 19 C++ tests are not ported | 0 |
+| `remoting-host-s12` | Not accepted: Three larger classes are not ported | 0 |
+
+What came before the round, without agents: the H.264 parser reads encrypted streams, native enums in the mojom crate keep their values, and the interface to the on-device model library has optional functions.
+
+What the check of the results changed:
+
+- A repair gave a file flag the wrong value on 64-bit Arm. All uses of the flag were compared with the `libc` crate, and two were corrected.
+- `values_util` for D-Bus kept a number that is not finite. The C++ stores 0.0 for it, and the Rust does so now.
+- `remoting-base-s4` read the response code only up to a line break. The lines of serialized headers end with a NUL byte, so some codes were not found. It reads them now.
+
+**Forecast**, with about 438,000 lines (3.7%) that count now and 854 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 370 lines, as in stage 3 | about 757,000 | 6.5% |
+| about 180 lines, as in stage 4 so far | about 588,000 | 5.0% |
 
 ## 5. Rules for each slice
 

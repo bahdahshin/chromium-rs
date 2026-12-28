@@ -521,10 +521,11 @@ impl ProtobufUrlLoader for SimpleUrlLoaderAdapter {
 }
 
 /// The response code in the status line of raw response headers, as
-/// `HttpResponseHeaders::response_code()` reads it. Returns `None` if the status
+/// `HttpResponseHeaders::response_code()` reads it. The lines of the serialized
+/// headers end with a NUL byte. Returns `None` if the status
 /// line is not valid.
 fn status_code_of(headers: &[u8]) -> Option<i32> {
-    let line = headers.split(|&byte| byte == b'\n').next()?;
+    let line = headers.split(|&byte| byte == 0 || byte == b'\n').next()?;
     let text = std::str::from_utf8(line).ok()?;
     let mut parts = text.split_ascii_whitespace();
     let version = parts.next()?;
@@ -718,7 +719,7 @@ pub(crate) mod tests {
             };
             let head = URLResponseHead {
                 headers: Some(HttpResponseHeaders {
-                    headers: format!("HTTP/1.1 {code} Status\r\n\r\n").into_bytes(),
+                    headers: format!("HTTP/1.1 {code}\0Status: test\0\0").into_bytes(),
                 }),
                 ..URLResponseHead::default()
             };
@@ -814,10 +815,6 @@ pub(crate) mod tests {
                 ..URLRequestBody::default()
             });
             Some(mojom)
-        }
-
-        fn response_code(&self, head: &URLResponseHead) -> Option<i32> {
-            status_code_of(&head.headers.as_ref()?.headers)
         }
     }
 

@@ -7,11 +7,16 @@ net/base/bssl_refcounted.cc	34	BsslRefcounted::BsslRefcounted	BsslRefcounted::fr
 net/base/bssl_refcounted.cc	34	BsslRefcounted::operator=	builtin Clone
 net/base/bssl_refcounted.cc	34	BsslRefcounted::reset	BsslRefcounted::reset
 net/base/net_string_util.h	23	(file)	NetStringUtil
-net/base/filename_util.h	41	(file)	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-net/base/filename_util.cc	118	(file)	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-net/base/filename_util.cc	118	FilePathToFileURL	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-net/base/filename_util.cc	118	FileURLToFilePath	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-net/base/filename_util.cc	118	GenerateSafeFileName	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
+net/base/filename_util.h	41	(file)	filename_util
+net/base/filename_util.h	41	GetSuggestedFilename	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	GenerateFileName	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	GenerateFileName	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	IsSafePortablePathComponent	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	IsSafePortableRelativePath	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.cc	118	(file)	filename_util
+net/base/filename_util.cc	118	FilePathToFileURL	file_path_to_file_url
+net/base/filename_util.cc	118	FileURLToFilePath	file_url_to_file_path
+net/base/filename_util.cc	118	GenerateSafeFileName	generate_safe_file_name (SafeExtension trait for EnsureSafeExtension)
 net/base/interval.h	147	(file)	Interval
 net/base/interval.h	147	Interval::Interval	builtin Default
 net/base/interval.h	147	Interval::Interval	Interval::new
@@ -71,14 +76,14 @@ net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::JobPriorityQueue::
 dbus/dbus_result.h	62	(file)	DBusResult
 dbus/dbus_result.cc	155	(file)	DBusResult
 dbus/dbus_result.cc	155	GetResult	get_result
-dbus/values_util.h	23	(file)	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	(file)	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	IsExactlyRepresentableByDouble	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	PopListElements	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	PopDictionaryEntries	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	GetTypeSignature	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	PopDataAsValue	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	AppendBasicTypeValueData	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	AppendBasicTypeValueDataAsVariant	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	AppendValueData	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
-dbus/values_util.cc	272	AppendValueDataAsVariant	missing not ported in this pass; the slice is incomplete (see src/lib.rs)
+dbus/values_util.h	23	(file)	values_util
+dbus/values_util.cc	272	(file)	values_util
+dbus/values_util.cc	272	IsExactlyRepresentableByDouble	is_exactly_representable_by_double
+dbus/values_util.cc	272	PopListElements	pop_list_elements
+dbus/values_util.cc	272	PopDictionaryEntries	pop_dictionary_entries
+dbus/values_util.cc	272	GetTypeSignature	get_type_signature
+dbus/values_util.cc	272	PopDataAsValue	pop_data_as_value
+dbus/values_util.cc	272	AppendBasicTypeValueData	append_basic_type_value_data
+dbus/values_util.cc	272	AppendBasicTypeValueDataAsVariant	append_basic_type_value_data_as_variant
+dbus/values_util.cc	272	AppendValueData	append_value_data
+dbus/values_util.cc	272	AppendValueDataAsVariant	append_value_data_as_variant

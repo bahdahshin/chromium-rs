@@ -72,7 +72,7 @@ media/base/frame_buffer_pool.h	58	FrameBufferPool::get_pool_size_for_testing	Fra
 media/base/frame_buffer_pool.h	58	FrameBufferPool::set_tick_clock_for_testing	FrameBufferPool::set_tick_clock_for_testing
 media/base/frame_buffer_pool.h	58	FrameBufferPool::force_allocation_error_for_testing	FrameBufferPool::force_allocation_error_for_testing
 media/base/frame_buffer_pool.cc	186	(file)	FrameBufferPool
-media/base/frame_buffer_pool.cc	186	FrameBufferPool::FrameBufferMemoryDumpProviderImpl::FrameBufferMemoryDumpProviderImpl	missing registration with MemoryDumpManager: base/trace_event is not in the workspace; FrameBufferMemoryDumpProvider::new is the constructor without it
+media/base/frame_buffer_pool.cc	186	FrameBufferPool::FrameBufferMemoryDumpProviderImpl::FrameBufferMemoryDumpProviderImpl	FrameBufferMemoryDumpProvider::new
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::FrameBufferMemoryDumpProviderImpl::OnMemoryDump	FrameBufferMemoryDumpProvider::on_memory_dump
 media/base/frame_buffer_pool.cc	186	AllocateMemory	allocate_memory
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::FrameBufferPool	FrameBufferPool::new
@@ -81,7 +81,7 @@ media/base/frame_buffer_pool.cc	186	FrameBufferPool::GetFrameBuffer	FrameBufferP
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::ReleaseFrameBuffer	FrameBufferPool::release_frame_buffer
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::CreateFrameCallback	FrameBufferPool::create_frame_callback
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::OnMemoryDump	FrameBufferPool::dump_memory
-media/base/frame_buffer_pool.cc	186	FrameBufferPool::Shutdown	missing unregistration of the memory dump provider (base/trace_event is not in the workspace); the rest is FrameBufferPool::shutdown
+media/base/frame_buffer_pool.cc	186	FrameBufferPool::Shutdown	FrameBufferPool::shutdown
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::IsUsedLocked	FrameBuffer::is_used
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::EraseUnusedResourcesLocked	erase_unused
 media/base/frame_buffer_pool.cc	186	FrameBufferPool::OnVideoFrameDestroyed	FrameBufferPool::on_video_frame_destroyed
@@ -201,5 +201,5 @@ chrome/services/sharing/webrtc/p2p_socket_client.cc	129	P2PSocketClient::SendCom
 chrome/services/sharing/webrtc/p2p_socket_client.cc	129	P2PSocketClient::SendBatchComplete	ClientSink::send_batch_complete
 chrome/services/sharing/webrtc/p2p_socket_client.cc	129	P2PSocketClient::DataReceived	ClientSink::data_received
 chrome/services/sharing/webrtc/p2p_socket_client.cc	129	P2PSocketClient::OnConnectionError	ClientSink::on_connection_error
-chrome/updater/ipc/update_service_dialer.h	9	(file)	missing only #include lines; the platform header update_service_dialer_posix.h is in no slice
+chrome/updater/ipc/update_service_dialer.h	9	(file)	include only: the header has only #include lines; the platform header update_service_dialer_posix.h is in no slice
 chrome/common/readaloud/read_aloud_constants.h	34	(file)	AUDIO_SAMPLE_RATE

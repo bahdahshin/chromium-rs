@@ -17,8 +17,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of `simple_url_loader` and
-//! many of its 92 ported C++ tests were not compared with the C++.
+//! This crate has not been accepted, because most of the 92 ported C++ tests
+//! of `simple_url_loader` were not compared with the C++.
 //!
 //! ## Not ported
 //!
@@ -31,8 +31,7 @@
 //!   against this port. The scripted server here does not open sockets.
 //! - The feature lookup of `kSimpleURLLoaderUseReadAndDiscardBodyOption`. The
 //!   caller sets it with `SimpleURLLoader::set_read_and_discard_body_enabled`.
-//! - Converting a `ResourceRequest` to the mojom `URLRequest` and reading a
-//!   response code from the mojom head. Both go through
+//! - Converting a `ResourceRequest` to the mojom `URLRequest`. This goes through
 //!   [`simple_url_loader::SimpleUrlLoaderEnvironment`], which the network service
 //!   sets per thread.
 //!
@@ -61,7 +60,7 @@
 //!
 //! `simple_url_loader::tests` (21) has the loader's own tests: the adopted pipe,
 //! the created-from location, the weak pointer, and the task priority of each
-//! request priority. `simple_url_loader::body` (6), `body_reader` (2),
+//! request priority. `simple_url_loader::body` (7), `body_reader` (2),
 //! `string_upload` (1) and `file_errors` (2) test their own modules. The tests of
 //! `initiator_lock_compatibility_unittest.cc` are in
 //! `initiator_lock_compatibility::tests` (2). `loading_params` (3) has no C++
@@ -80,16 +79,26 @@
 //!   mock-time tests set the hook to their queue, so the two clocks are equal
 //!   there. chromium-base's `TaskQueue::post_delayed` has no clock argument, so
 //!   a clock that moves apart from the queue is only approximated.
-//! - Scripted server and response code (accepted difference). The tests use
+//! - Scripted server (accepted difference). The tests use
 //!   [`simple_url_loader::scripted_server`], a scripted `URLLoaderFactory`, not
-//!   the C++ `EmbeddedTestServer` and not a network service. The response code
-//!   of a response with headers comes from
-//!   `SimpleUrlLoaderEnvironment::response_code`, which the caller provides,
-//!   instead of being parsed from the pickled headers. If the environment gives
-//!   no code, the code is -1, as C++ `HttpResponseHeaders::response_code()`
-//!   gives for a status line it cannot read. A response without headers is not
-//!   HTTP (as a file URL), and its code is 200. Only the messages the C++ server
-//!   produces are scripted.
+//!   the C++ `EmbeddedTestServer` and not a network service. Only the messages
+//!   the C++ server produces are scripted.
+//! - The response code is read from the serialized header block of the
+//!   `URLResponseHead`, as the C++ mojom traits make the headers: the status
+//!   line is parsed with `net_http_s1::HttpResponseHeaders::new`, which gives
+//!   the code that the C++ parser gives (200 for a status line without a
+//!   number). A response without headers is not HTTP (as a file URL), and its
+//!   code is 200. That parser also takes the date and
+//!   content-type parts of the headers, which the loader does not use, so the
+//!   loader gives them no-op dependencies, and it records no
+//!   `Net.HttpResponseCode2` histogram.
+//! - The `SetFileUploadEventCallbacks` callbacks, the environment, and the
+//!   `kSimpleURLLoaderUseReadAndDiscardBodyOption` setting are per thread. C++
+//!   keeps the upload callbacks in one process-wide static.
+//! - The six `AttachStringForUpload` overloads are one function, which takes the
+//!   body as `Vec<u8>` and an optional content type. The two `AttachFileForUpload`
+//!   overloads are one function with the offset and length. The default
+//!   arguments of C++ are not used.
 //! - `SimpleURLLoader` is one struct with shared state, not an abstract class
 //!   with a `SimpleURLLoaderImpl`. Callbacks are taken out of the state before
 //!   they run, so no borrow is held during user code.
@@ -143,17 +152,17 @@
 //!   The other architectures are not checked.
 //! - The open of a named file uses `O_NOFOLLOW` in the open itself, so a link
 //!   cannot be followed between a check and the open. A symbolic link fails the
-//!   download. `O_NOFOLLOW` is 0400000 for the generic numbering, checked against
-//!   `asm-generic/fcntl.h`. The value 0100000 used for ARM and PowerPC was not
-//!   checked.
+//!   download. `O_NOFOLLOW` is 0100000 on Arm and PowerPC, 32-bit and 64-bit, and
+//!   0400000 on the other architectures. The values were compared with those of
+//!   the `libc` crate.
 //! - Temporary download files get a random name that differs from the C++ one.
 //! - The file work of a download (create, write, delete) runs on the loader's
-//!   queue, when the body is read. C++ runs it on a file sequence.
-//! - A failed write whose errno is 0 is `ERR_FAILED`. C++ maps the errno with
-//!   `net::MapSystemError`, which gives `OK` for 0, so the write would count as
-//!   a success.
+//!   queue, when the body is read. C++ runs it on a file sequence. A file that
+//!   cannot be created is reported at once, not in a posted task.
+//! - A string upload that is streamed fails its read with `ERR_FAILED` when no
+//!   environment is set. C++ has no such case, since its watchers always exist.
 //! - `MAX_BYTES_TO_SNIFF` is `kMaxBytesToSniff` of `net/base/mime_sniffer.h`,
-//!   copied as 1024, because that header is in no crate here.
+//!   which is 1024 in that header.
 //! - No `unsafe` code in this crate.
 //!
 pub mod initiator_lock_compatibility;

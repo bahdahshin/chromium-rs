@@ -18,7 +18,7 @@ net/socket/datagram_server_socket.h	38	DatagramServerSocket::DetachFromThread	Da
 net/socket/tcp_socket.h	18	(file)	TcpSocket
 net/socket/tcp_client_socket.h	131	(file)	TcpClientSocket
 net/socket/tcp_client_socket.cc	412	(file)	CONNECT_ATTEMPT_LATENCY_SUCCESS
-net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	missing the constructor that creates the TCPSocket (TCPSocket::Create, tcp_socket_posix.cc, in no slice); TcpClientSocket::from_socket_for_network takes the socket that the caller made
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::new_with_socket_factory
 net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::from_connected_socket
 net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::from_unconnected_socket
 net/socket/tcp_client_socket.cc	412	TCPClientSocket::~TCPClientSocket	builtin Drop (disconnects; the power observer is removed by the caller)
@@ -62,7 +62,7 @@ net/socket/tcp_client_socket.cc	412	TCPClientSocket::OpenSocket	open_socket
 net/socket/tcp_client_socket.cc	412	TCPClientSocket::EmitConnectAttemptHistograms	emit_connect_attempt_histograms
 net/socket/tcp_server_socket.h	47	(file)	TCPServerSocket
 net/socket/tcp_server_socket.cc	112	(file)	TCPServerSocket
-net/socket/tcp_server_socket.cc	112	TCPServerSocket::TCPServerSocket	missing the NetLog constructor: it calls TCPSocket::Create, which is in tcp_socket_posix.cc, not in this crate; the caller builds the socket
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::TCPServerSocket	TCPServerSocket::with_socket_factory
 net/socket/tcp_server_socket.cc	112	TCPServerSocket::TCPServerSocket	TCPServerSocket::new
 net/socket/tcp_server_socket.cc	112	TCPServerSocket::AdoptSocket	TCPServerSocket::adopt_socket
 net/socket/tcp_server_socket.cc	112	TCPServerSocket::Listen	TCPServerSocket::listen (ServerSocket)
@@ -75,7 +75,7 @@ net/socket/tcp_server_socket.cc	112	TCPServerSocket::OnAcceptCompleted	TCPServer
 net/socket/udp_socket.h	16	(file)	UdpSocket
 net/socket/udp_server_socket.h	57	(file)	UDPServerSocket
 net/socket/udp_server_socket.cc	117	(file)	UDPServerSocket
-net/socket/udp_server_socket.cc	117	UDPServerSocket::UDPServerSocket	missing the NetLog constructor: it builds the UDPSocketPosix with DEFAULT_BIND; the caller builds it and calls UDPServerSocket::new
+net/socket/udp_server_socket.cc	117	UDPServerSocket::UDPServerSocket	UDPServerSocket::with_socket_factory
 net/socket/udp_server_socket.cc	117	UDPServerSocket::Listen	DatagramServerSocket::listen for UDPServerSocket
 net/socket/udp_server_socket.cc	117	UDPServerSocket::RecvFrom	DatagramServerSocket::recv_from for UDPServerSocket
 net/socket/udp_server_socket.cc	117	UDPServerSocket::SendTo	DatagramServerSocket::send_to for UDPServerSocket
@@ -101,21 +101,22 @@ net/socket/udp_server_socket.cc	117	UDPServerSocket::SetTos	DatagramSocket::set_
 net/socket/udp_server_socket.cc	117	UDPServerSocket::DetachFromThread	DatagramServerSocket::detach_from_thread for UDPServerSocket
 net/socket/udp_server_socket.cc	117	UDPServerSocket::GetLastTos	DatagramSocket::get_last_tos for UDPServerSocket
 net/socket/udp_server_socket.cc	117	UDPServerSocket::UseNonBlockingIO	DatagramSocket::use_non_blocking_io for UDPServerSocket
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	(file)	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::operator=	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::~SqlTrackedSequenceBound	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::is_null	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::Reset	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::CallProxy	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::~CallProxy	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::WithArgs	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Then	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Execute	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
-net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::PostTrackingTask	missing not ported: base::SequenceBound (base/threading/sequence_bound.h) and SqlAsyncTaskManager / SqlAsyncTaskToken (net/disk_cache/sql/) are in no crate, and the wrapper calls them
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	(file)	SqlTrackedSequenceBound
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	SqlTrackedSequenceBound::new
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	builtin move (Rust moves the value, so the moved-from object does not exist)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::operator=	builtin move assignment (Rust assignment moves the value; Reset is in Drop)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::~SqlTrackedSequenceBound	builtin Drop (SqlTrackedSequenceBound::reset)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::is_null	SqlTrackedSequenceBound::is_null
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::operator bool	SqlTrackedSequenceBound::is_bound
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::Reset	SqlTrackedSequenceBound::reset
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	SqlTrackedSequenceBound::async_call
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	SqlTrackedSequenceBound::async_call_with_args
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::CallProxy	SqlTrackedSequenceBound::make_proxy
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::~CallProxy	CallProxy::drop
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::WithArgs	CallProxy::with_args
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Then	CallProxy::then
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Execute	CallProxy::execute
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::PostTrackingTask	SqlTrackedSequenceBound::post_tracking_task
 net/websockets/websocket_handshake_stream_base.h	95	(file)	HandshakeResult, NUM_HANDSHAKE_RESULT_TYPES, WebSocketExtensionParams, WebSocketHandshakeStreamBase (trait), WebSocketHandshakeStreamCreateHelper (trait)
 net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CreateHelper::CreateBasicStream	WebSocketHandshakeStreamCreateHelper::create_basic_stream
 net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CreateHelper::CreateHttp2Stream	WebSocketHandshakeStreamCreateHelper::create_http2_stream
