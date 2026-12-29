@@ -25,16 +25,15 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the values in the tests of the
-//! account tracker and of four other files have not been compared with the
-//! C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Differences from the C++
 //!
 //! - The C++ reads the global `base::FeatureList`. The functions take the
 //!   [`chromium_base::feature::FeatureList`] instead.
 //! - `AccountCapabilitiesFromServerResponse` returns `None` when an entry of the
-//!   list is not a dictionary. In C++ that is a `CHECK` failure.
+//!   list is not a dictionary, and the whole response is rejected.
 //! - `ParseTribool` does not log the unexpected value (`DVLOG`).
 //! - `DeserializeAccountInfo` is split in two: [`account_info_util::deserialize_account_info`]
 //!   is the Linux side and [`account_info_util::deserialize_account_info_for_chromeos`]
@@ -54,8 +53,7 @@
 //!   to the caller, are posted to the [`chromium_base::task::TaskQueue`] given
 //!   in [`account_tracker_service::TrackerEnvironment`].
 //! - The migration state, when the pref holds an unknown value, is
-//!   `NotStarted`. The C++ keeps the raw integer, and its
-//!   `PickAccountIdForAccount` has no case for such a value.
+//!   `NotStarted`.
 //! - `AccountSwitchingPromoPrefs` takes the current time as a
 //!   [`chromium_base::time::Clock`], and records its histogram on a
 //!   [`chromium_base::metrics::Histograms`]. The C++ uses the global clock and
@@ -79,13 +77,23 @@
 //!   use the real service, and their fake requests check that they are pending.
 //! - The C++ `FakeImageDecoder` decodes any image data to a 2 by 3 image. The
 //!   fake fetcher uses the same image.
+//! - In `fetch.rs` the token service and the fetcher's completions are direct
+//!   calls on the tracker. `simulate_token_available` and
+//!   `simulate_token_revoked` call `start_tracking_account` and
+//!   `stop_tracking_account`. The capability helpers call
+//!   `set_account_capabilities` without a completed fetch, and
+//!   `return_account_image_fetch_failure` does nothing, since a failed image
+//!   fetch changes nothing in the tracker. The fetch path itself is run by the
+//!   `fetcher` tests.
+//! - `signin::SimulateSuccessfulFetchOfAccountInfo` and
+//!   `signin::SimulateAccountImageFetch` are friends of the C++ tracker, and are
+//!   defined in `identity_test_utils.cc`, which no crate ports. They are ported
+//!   as [`account_tracker_service::simulate_successful_fetch_of_account_info`]
+//!   and [`account_tracker_service::simulate_account_image_fetch`], which take the
+//!   tracker instead of the identity manager. No test of this crate calls them.
 //!
 //! ## Not ported
 //!
-//! - The test inputs and values of `account_info_util_unittest.cc`,
-//!   `account_switching_promo_prefs_unittest.cc`,
-//!   `account_state_fetcher_unittest.cc` and `context_lost_exit_handler_unittest.cc`
-//!   have not been compared with the Rust tests yet.
 //! - The Gaia requests are not in this crate. The C++ `AccountInfoFetcherGaia`,
 //!   `AccountCapabilitiesFetcher` and `ImageFetcherImpl` are in no slice. The
 //!   `fetcher` tests answer these requests with fakes, which complete a request
@@ -93,17 +101,28 @@
 //!
 //! ## Tests not ported
 //!
-//! The 28 tests of `account_tracker_service_unittest.cc` that check the account
-//! fetcher are in `account_tracker_service/tests/fetcher.rs`. They run the real
-//! [`account_fetcher_service::AccountFetcherService`] with the fake requests
-//! described above, in the order of the C++ file. The 20 tests in
-//! `account_tracker_service/tests/fetch.rs` run the tracker with a fake of the
-//! fetcher's calls. The other tests are in `account_tracker_service/tests.rs`.
+//! None of the C++ `TEST`s is left out. Every test name of the five test files is
+//! ported:
 //!
-//! The `remove_account_during_*` tests of `account_tracker_service/tests.rs` are
-//! ports of single sections of `RemoveAccountDuringAccountUpdates`. The full
-//! test, with all six sections, is `remove_account_during_account_updates` in
-//! `account_tracker_service/tests/fetch.rs`.
+//! - `account_tracker_service_unittest.cc`: all 67 tests. 28 of them are in
+//!   `account_tracker_service/tests/fetcher.rs`, which runs the real
+//!   [`account_fetcher_service::AccountFetcherService`] with the fake requests
+//!   described above. 20 are in `account_tracker_service/tests/fetch.rs`, which
+//!   runs the tracker with a fake of the fetcher's calls. The other 19 are in
+//!   `account_tracker_service/tests.rs`. The four `remove_account_during_*`
+//!   tests of `tests.rs` are four of the six sections of
+//!   `RemoveAccountDuringAccountUpdates`. The full test, with all six sections,
+//!   is `remove_account_during_account_updates` in `tests/fetch.rs`.
+//! - `account_info_util_unittest.cc`: all 35 tests, in `account_info_util.rs`.
+//!   `DeserializeAccountInfo_NoGaiaWithoutEnforcement` checks both sides: the
+//!   Linux function returns nothing, and `deserialize_account_info_for_chromeos`
+//!   accepts the empty Gaia ID.
+//! - `account_switching_promo_prefs_unittest.cc`: all 15 tests.
+//! - `account_state_fetcher_unittest.cc`: all 4 tests.
+//! - `context_lost_exit_handler_unittest.cc`: both tests.
+//!
+//! The tests of the ChromeOS-only migration are run with the ChromeOS fixture
+//! (`is_chromeos` set), since the C++ builds them only for ChromeOS.
 
 pub mod account_capabilities;
 pub mod account_fetcher_service;

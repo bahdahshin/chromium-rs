@@ -1,0 +1,44 @@
+[package]
+name = "components-password-manager-s14"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/form_parsing"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+third-party-api = { path = "../third-party-api" }
+services-network-s8 = { path = "../services-network-s8" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+crypto-s1 = { path = "../crypto-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s15 = { path = "../components-password-manager-s15" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-password-manager-s5 = { path = "../components-password-manager-s5" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-password-manager-s8 = { path = "../components-password-manager-s8" }
+components-password-manager-s9 = { path = "../components-password-manager-s9" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+net-base-s2 = { path = "../net-base-s2" }

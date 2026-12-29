@@ -765,9 +765,8 @@ fn load_localized_resource_string() {
     assert_eq!(bundle.load_localized_resource_string(9), b"this is id 9");
 }
 
-/// `ResourceBundleImageTest::GetLocalizedStringEmptyEntryDoesNotDump`. The C++
-/// test counts the crash reports, and the port has none, so only the strings
-/// are checked here.
+/// `ResourceBundleImageTest::GetLocalizedStringEmptyEntryDoesNotDump`. An empty
+/// entry in the locale pack is not a missing one, so no dump is counted.
 #[test]
 fn get_localized_string_empty_entry_does_not_dump() {
     let locale_pak = write_pack(1, &[(1, b""), (2, b"non-empty")]);
@@ -775,6 +774,18 @@ fn get_localized_string_empty_entry_does_not_dump() {
 
     assert_eq!(bundle.get_localized_string(1), utf16(""));
     assert_eq!(bundle.get_localized_string(2), utf16("non-empty"));
+    assert_eq!(bundle.dump_without_crashing_calls(), 0);
+}
+
+/// The branch that the C++ reports: no locale resources are loaded, so the
+/// string is empty and one dump is counted. Without this, the count of 0 above
+/// could not tell a working counter from a dead one.
+#[test]
+fn get_localized_string_without_locale_resources_counts_a_dump() {
+    let (mut bundle, _files) = bundle_with_files(None);
+
+    assert_eq!(bundle.get_localized_string(1), utf16(""));
+    assert_eq!(bundle.dump_without_crashing_calls(), 1);
 }
 
 /// `ResourceBundleImageTest::LoadDataResourceString`.

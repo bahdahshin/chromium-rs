@@ -245,10 +245,17 @@ pub fn get_previews_url_for_channel(channel: Channel) -> GURL {
     ))
 }
 
-/// `syncer::GetSpecificsFieldNumberFromDataType`. The requested types all have a
-/// field number. The `-1` for a type without one is a documented choice here.
+/// `syncer::GetSpecificsFieldNumberFromDataType`.
+///
+/// # Panics
+///
+/// Panics for a type that is not a protocol type, as the C++ `CHECK` does. The
+/// callers pass only the requested types, and all of them are protocol types.
 fn specifics_field_number(data_type: DataType) -> i32 {
-    get_specifics_field_number_from_data_type(data_type).unwrap_or(-1)
+    let Some(number) = get_specifics_field_number_from_data_type(data_type) else {
+        panic!("CHECK(ProtocolTypes().Has(data_type)) failed");
+    };
+    number
 }
 
 /// `base::StringToInt64` and `base::StringToInt` of `base/strings`, with the
@@ -308,9 +315,8 @@ fn clamp_to_i64(value: i128) -> i64 {
 fn parse_data_type_id(name: &str) -> Option<i32> {
     const PREFIX: &str = "dataTypes/";
     const SUFFIX: &str = "/dataTypeStatistics";
-    // A name that is too short for both the prefix and the suffix cannot match.
-    // The C++ subtraction would underflow here, and the substring is never a
-    // number in that case either.
+    // A name that is too short to hold both the prefix and the suffix does not
+    // match.
     if name.len() < PREFIX.len() + SUFFIX.len()
         || !name.starts_with(PREFIX)
         || !name.ends_with(SUFFIX)
@@ -434,8 +440,8 @@ pub fn parse_previews_response(
             .get("lastUpdatedTimestamp")
             .and_then(Value::as_double)
         {
-            // `static_cast<int64_t>` of a double. Rust's `as` saturates where C++
-            // would be undefined.
+            // The value is truncated towards zero. Here a value outside the range
+            // of `i64` saturates to its limit, and NaN gives 0.
             timestamp = ts_double as i64;
         }
         device.last_updated = proto_time_to_time(timestamp);

@@ -378,6 +378,9 @@ pub struct ResourceBundle<F: FontListFactory> {
     mangle_localized_strings: bool,
     /// The tag string of the loaded locale, if any.
     loaded_locale: Option<String>,
+    /// How many times the C++ would have called `DumpWithoutCrashing`. The port
+    /// has no crash reporter, so it counts the calls instead.
+    dump_without_crashing_calls: Cell<usize>,
 }
 
 /// Supported scale factors: 100% always, and 200% when HiDPI is enabled.
@@ -929,6 +932,7 @@ impl<F: FontListFactory> ResourceBundle<F> {
             overridden_locale_strings: HashMap::new(),
             can_override_locale_string_resources: true,
             loaded_locale: None,
+            dump_without_crashing_calls: Cell::new(0),
         }
     }
 
@@ -1417,6 +1421,13 @@ impl<F: FontListFactory> ResourceBundle<F> {
         self.get_localized_string_impl(resource_id)
     }
 
+    /// The number of crash reports that the C++ would have uploaded with
+    /// `base::debug::DumpWithoutCrashing` so far. Only the branch without
+    /// locale resources reports one here.
+    pub fn dump_without_crashing_calls(&self) -> usize {
+        self.dump_without_crashing_calls.get()
+    }
+
     /// `GetLocalizedStringImpl`: the string without turning off overriding.
     /// Returns an empty string if the locale resources are not loaded, or if an
     /// id is not found.
@@ -1440,8 +1451,10 @@ impl<F: FontListFactory> ResourceBundle<F> {
         }
 
         // Without locale resources, an empty string is better than a crash.
-        // The C++ also records a crash dump here, which is not ported.
+        // The C++ also records a crash dump here, which is counted instead.
         let Some(first) = self.locale_resources_data.first() else {
+            self.dump_without_crashing_calls
+                .set(self.dump_without_crashing_calls.get().saturating_add(1));
             return String16::new();
         };
         let mut encoding = first.get_text_encoding_type();

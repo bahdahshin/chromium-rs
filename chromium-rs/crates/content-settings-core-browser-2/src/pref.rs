@@ -412,7 +412,7 @@ fn update_pattern_entry<M: RuleMetadata>(
 }
 
 /// The settings that `ContentSettingsPref` is created with.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone)]
 pub struct PrefSettings<T> {
     /// The content type that the pref stores.
     pub content_type: T,
@@ -420,8 +420,9 @@ pub struct PrefSettings<T> {
     pub off_the_record: bool,
     /// The session is restored. User-session settings are kept.
     pub restore_session: bool,
-    /// `ShouldTypeExpireActively` for `content_type`.
-    pub type_expires_actively: fn(T) -> bool,
+    /// `ShouldTypeExpireActively`. It depends on the feature list, so it is a
+    /// closure and not a plain function.
+    pub type_expires_actively: Rc<dyn Fn(T) -> bool>,
 }
 
 /// `ContentSettingsPref`: the settings of one content type that are stored in
@@ -448,7 +449,7 @@ where
     value_map: V,
     off_the_record_value_map: V,
     notify_callback: NotifyCallback<C::Pattern, V::ContentType>,
-    type_expires_actively: fn(V::ContentType) -> bool,
+    type_expires_actively: Rc<dyn Fn(V::ContentType) -> bool>,
     clock: Rc<dyn Clock>,
 }
 
@@ -788,6 +789,13 @@ pub fn read_settings<C: PatternCodec>(
         // Users may edit the stored fields directly, so each field may be
         // missing or wrong.
         let lifetime = compute_lifetime(get_lifetime(settings), expiration, options.wall_now);
+        // The C++ `SetExpirationAndLifetime` CHECKs that the expiration is null
+        // exactly when the lifetime is zero, and that the lifetime is not
+        // negative. An entry that breaks this is not loaded, so that reading
+        // stored data never panics.
+        if expiration.is_null() != (lifetime == TimeDelta::ZERO) || lifetime < TimeDelta::ZERO {
+            continue;
+        }
 
         let Some(value) = settings.get(SETTING_KEY) else {
             continue;
@@ -1359,6 +1367,44 @@ mod tests {
     }
 
     #[test]
+    fn inconsistent_lifetime_is_not_loaded() {
+        // An expiration that is now gives a zero lifetime. A stored negative
+        // lifetime is also inconsistent. Neither entry is loaded, and neither
+        // panics.
+        let dict = pref(&[
+            (
+                "a.com|*",
+                entry(&[
+                    ("setting", Value::Int(1)),
+                    ("expiration", stored_time(now())),
+                ]),
+            ),
+            (
+                "b.com|*",
+                entry(&[
+                    ("setting", Value::Int(1)),
+                    ("expiration", stored_time(now() + TimeDelta::from_hours(1))),
+                    ("lifetime", stored_delta(TimeDelta::from_micros(-5))),
+                ]),
+            ),
+            (
+                "c.com|*",
+                entry(&[
+                    ("setting", Value::Int(1)),
+                    ("expiration", stored_time(now() + TimeDelta::from_hours(1))),
+                ]),
+            ),
+        ]);
+        let outcome = read_settings(&TestCodec, &dict, &options());
+        let keys: Vec<String> = outcome
+            .rules
+            .iter()
+            .map(|rule| rule.primary_pattern.clone())
+            .collect();
+        assert_eq!(keys, vec!["c.com".to_string()]);
+    }
+
+    #[test]
     fn expired_non_canonical_entry_ends_as_null_under_canonical_key() {
         // Both edits are queued: the entry is removed, and then re-keyed. The
         // re-key finds nothing and stores Null, which is what the C++ does.
@@ -1588,7 +1634,7 @@ mod class_tests {
             content_type: (),
             off_the_record,
             restore_session: false,
-            type_expires_actively: |_| false,
+            type_expires_actively: Rc::new(|_| false),
         }
     }
 

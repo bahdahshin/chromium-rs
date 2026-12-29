@@ -1369,7 +1369,7 @@ mod tests {
     }
 
     /// `GetDisplayNameForLocale`. The part that uses `base::i18n::ToUpper` and
-    /// `ToLower` is not here: those are not in this slice.
+    /// `ToLower` is in `to_upper_and_to_lower_work_with_embedded_nul`.
     #[test]
     fn get_display_name_for_locale_test() {
         let services = FakeServices::glib();
@@ -1575,5 +1575,187 @@ mod tests {
         }
 
         assert_eq!(services.icu_locale(), original);
+    }
+
+    /// `base::i18n::ToUpper` and `base::i18n::ToLower`. They are the ICU case
+    /// mapping of `base/i18n/case_conversion.cc`, which no slice has. The fake
+    /// maps each character with the Rust case mapping. A code unit that is not
+    /// a character is kept as it is, so an embedded NUL keeps the length.
+    trait CaseConversion {
+        fn to_upper(&self, text: &[u16]) -> String16;
+        fn to_lower(&self, text: &[u16]) -> String16;
+    }
+
+    impl CaseConversion for FakeServices {
+        fn to_upper(&self, text: &[u16]) -> String16 {
+            map_case(text, true)
+        }
+
+        fn to_lower(&self, text: &[u16]) -> String16 {
+            map_case(text, false)
+        }
+    }
+
+    fn map_case(text: &[u16], upper: bool) -> String16 {
+        let mut out = String16::new();
+        for unit in char::decode_utf16(text.iter().copied()) {
+            match unit {
+                Ok(c) => {
+                    let mapped: Vec<char> = if upper {
+                        c.to_uppercase().collect()
+                    } else {
+                        c.to_lowercase().collect()
+                    };
+                    for m in mapped {
+                        let mut buf = [0u16; 2];
+                        out.extend_from_slice(m.encode_utf16(&mut buf));
+                    }
+                }
+                Err(error) => out.push(error.unpaired_surrogate()),
+            }
+        }
+        out
+    }
+
+    /// `base::FormatNumber` and `base::FormatDouble`: the numbers of the test
+    /// locales, formatted with the default ICU locale. ICU is in no slice. The
+    /// separators are those of `en` and `de`, and an unknown language uses `en`.
+    fn number_separators(tag: &FakeTag) -> (char, char) {
+        match tag.language_subtag() {
+            "de" => ('.', ','),
+            _ => (',', '.'),
+        }
+    }
+
+    fn group_digits(digits: &str, group: char) -> String {
+        let len = digits.len();
+        let mut out = String::new();
+        for (i, c) in digits.chars().enumerate() {
+            if i > 0 && (len - i).is_multiple_of(3) {
+                out.push(group);
+            }
+            out.push(c);
+        }
+        out
+    }
+
+    impl FakeServices {
+        /// `base::FormatNumber`.
+        fn format_number(&self, value: i64) -> String16 {
+            let (group, _) = number_separators(&self.icu_locale());
+            let sign = if value < 0 { "-" } else { "" };
+            let digits = group_digits(&value.unsigned_abs().to_string(), group);
+            utf16(&format!("{sign}{digits}"))
+        }
+
+        /// `base::FormatDouble`: `fractional_digits` digits after the point.
+        fn format_double(&self, value: f64, fractional_digits: usize) -> String16 {
+            let (group, decimal) = number_separators(&self.icu_locale());
+            let sign = if value < 0.0 { "-" } else { "" };
+            let text = format!("{:.*}", fractional_digits, value.abs());
+            let (int_part, frac_part) = match text.split_once('.') {
+                Some((int_part, frac_part)) => (int_part, Some(frac_part)),
+                None => (text.as_str(), None),
+            };
+            let mut out = format!("{sign}{}", group_digits(int_part, group));
+            if let Some(frac_part) = frac_part {
+                out.push(decimal);
+                out.push_str(frac_part);
+            }
+            utf16(&out)
+        }
+
+        /// `icu::ListFormatter::format` with the default ICU locale. The middle
+        /// and last separators of each locale are the ICU list patterns.
+        fn format_list(&self, items: &[String16]) -> String16 {
+            let (middle, last) = list_separators(&self.icu_locale());
+            let mut out = String16::new();
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    let separator = if i + 1 == items.len() { last } else { middle };
+                    out.extend(utf16(separator));
+                }
+                out.extend_from_slice(item);
+            }
+            out
+        }
+    }
+
+    /// The list patterns of the test locales: the separator between two items,
+    /// and the separator before the last item.
+    fn list_separators(tag: &FakeTag) -> (&'static str, &'static str) {
+        match tag.language_subtag() {
+            "fr" => (", ", " et "),
+            "es" => (", ", " y "),
+            "ja" => ("、", "、"),
+            "th" => (" ", " และ"),
+            "ar" => (" و", " و"),
+            _ => (", ", ", and "),
+        }
+    }
+
+    /// The part of `GetDisplayNameForLocale` that uses `ToUpper` and `ToLower`
+    /// on embedded NULs.
+    #[test]
+    fn to_upper_and_to_lower_work_with_embedded_nul() {
+        let services = FakeServices::glib();
+        let with_null: String16 = vec![0, u16::from(b'a'), 0, u16::from(b'b')];
+
+        let upper_with_null = services.to_upper(&with_null);
+        assert_eq!(upper_with_null.len(), with_null.len());
+        assert_eq!(
+            upper_with_null,
+            vec![0, u16::from(b'A'), 0, u16::from(b'B')]
+        );
+
+        let lower_with_null = services.to_lower(&upper_with_null);
+        assert_eq!(lower_with_null.len(), upper_with_null.len());
+        assert_eq!(
+            lower_with_null,
+            vec![0, u16::from(b'a'), 0, u16::from(b'b')]
+        );
+    }
+
+    /// `ScopedApplicationLocaleFormatsNumbers`: the scoped locale is the one
+    /// that the number formatting reads.
+    #[test]
+    fn scoped_application_locale_formats_numbers() {
+        let services = FakeServices::glib();
+
+        {
+            let _en = ScopedApplicationLocale::new(&services, &services.known("en-US"));
+            assert_eq!(services.format_number(1234567), utf16("1,234,567"));
+            assert_eq!(services.format_double(1234.5, 1), utf16("1,234.5"));
+        }
+
+        {
+            let _de = ScopedApplicationLocale::new(&services, &services.known("de"));
+            assert_eq!(services.format_number(1234567), utf16("1.234.567"));
+            assert_eq!(services.format_double(1234.5, 1), utf16("1.234,5"));
+        }
+    }
+
+    /// `ScopedApplicationLocaleFormatsLists`: the whole list pattern of the
+    /// scoped locale is used, not only the word "and".
+    #[test]
+    fn scoped_application_locale_formats_lists() {
+        let services = FakeServices::glib();
+        let items = [utf16("A"), utf16("B"), utf16("C")];
+        let cases = [
+            ("en-US", "A, B, and C"),
+            ("fr", "A, B et C"),
+            ("es", "A, B y C"),
+            // Ideographic comma and no conjunction.
+            ("ja", "A、B、C"),
+            // No separating symbol at all, only spaces and the conjunction "และ".
+            ("th", "A B และC"),
+            // No separating symbol at all, only the conjunction "و".
+            ("ar", "A وB وC"),
+        ];
+
+        for (locale, expected) in cases {
+            let _scoped = ScopedApplicationLocale::new(&services, &services.known(locale));
+            assert_eq!(services.format_list(&items), utf16(expected), "{locale}");
+        }
     }
 }

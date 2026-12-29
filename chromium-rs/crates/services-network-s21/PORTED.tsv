@@ -1,0 +1,100 @@
+# C++ file	lines	function	in Rust
+services/network/restricted_cookie_manager.h	235	(file)	RestrictedCookieManager, RestrictedCookieManagerInner, CookieAccesses and CookieAccessesByUrlAndSite
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::UmaMetricsUpdater::OnGetCookiesString	UmaMetricsUpdater::on_get_cookies_string
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::OverrideOriginForTesting	RestrictedCookieManagerInner::override_origin_for_testing
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::cookie_settings	RestrictedCookieManagerInner::cookie_settings
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::BoundSiteForCookies	RestrictedCookieManagerInner::bound_site_for_cookies
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::BoundTopFrameOrigin	RestrictedCookieManagerInner::bound_top_frame_origin
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::EffectiveSiteForCookies	RestrictedCookieManagerInner::effective_site_for_cookies
+services/network/restricted_cookie_manager.h	235	RestrictedCookieManager::EffectiveTopFrameOrigin	RestrictedCookieManagerInner::effective_top_frame_origin
+services/network/restricted_cookie_manager.cc	957	(file)	HOURS_IN_ONE_WEEK, HOURS_IN_ONE_YEAR, COOKIES_ACCESSED_TIMEOUT_MS, MAX_COOKIE_CACHE_COUNT and allowed_devtools_cookie_setting_overrides
+services/network/restricted_cookie_manager.cc	957	MakeOptionsForSet	make_options
+services/network/restricted_cookie_manager.cc	957	MakeOptionsForGet	make_options
+services/network/restricted_cookie_manager.cc	957	HistogramScriptCookieExpiration	histogram_script_cookie_expiration
+services/network/restricted_cookie_manager.cc	957	IsCookieDomainValid	is_cookie_domain_valid
+services/network/restricted_cookie_manager.cc	957	CookieWithAccessResultComparer::operator()	cookie_with_access_result_less
+services/network/restricted_cookie_manager.cc	957	CookieWithAccessResultComparer::operator()	cookie_key_cmp_with_access_result
+services/network/restricted_cookie_manager.cc	957	CookieWithAccessResultComparer::operator()	cookie_with_access_result_cmp_key
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetCookieAccessesForURLAndSite	State::cookie_accesses_for_url_and_site
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SkipAccessNotificationForCookieItem	RestrictedCookieManagerInner::skip_access_notification_for_cookie_item
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::Listener::Listener	builtin struct literal Listener in add_change_listener
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::Listener::~Listener	builtin Drop of Listener, which drops its subscription and listener
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::Listener::mojo_listener	Listener::mojo_listener
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::Listener::OnCookieChange	RestrictedCookieManagerInner::on_listener_cookie_change
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::RestrictedCookieManager	RestrictedCookieManager::new
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::~RestrictedCookieManager	builtin Drop of RestrictedCookieManagerInner
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::OnCookieSettingsChanged	RestrictedCookieManagerInner::on_cookie_settings_changed
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetAndPrepareSharedMemoryRegion	RestrictedCookieManagerInner::get_and_prepare_shared_memory_region
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::IncrementSharedVersion	RestrictedCookieManagerInner::increment_shared_version
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::OverrideIsolationInfoForTesting	RestrictedCookieManagerInner::override_isolation_info_for_testing
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::IsPartitionedCookiesEnabled	RestrictedCookieManagerInner::is_partitioned_cookies_enabled
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetAllForUrl	RestrictedCookieManagerInner::get_all_for_url
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::CookieListToGetAllForUrlCallback	RestrictedCookieManagerInner::cookie_list_to_get_all_for_url_callback
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::UpdateSharedMemoryVersionInvalidationTimer	RestrictedCookieManagerInner::update_shared_memory_version_invalidation_timer
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SetCanonicalCookie	RestrictedCookieManagerInner::set_canonical_cookie
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SetCanonicalCookie	RestrictedCookieManagerInner::set_canonical_cookie_checked
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SetCanonicalCookieResult	RestrictedCookieManagerInner::set_canonical_cookie_result
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::AddChangeListener	RestrictedCookieManagerInner::add_change_listener
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SetCookieFromString	RestrictedCookieManagerInner::set_cookie_from_string
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetCookiesString	RestrictedCookieManagerInner::get_cookies_string
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::CookiesEnabledFor	RestrictedCookieManagerInner::cookies_enabled_for
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::InstallReceiver	install_receiver
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::RemoveChangeListener	RestrictedCookieManagerInner::remove_change_listener
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::ValidateAccessToCookiesAt	RestrictedCookieManagerInner::validate_access_to_cookies_at
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetCookieSettingOverrides	RestrictedCookieManagerInner::get_cookie_setting_overrides
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::OnCookiesAccessed	RestrictedCookieManagerInner::on_cookies_accessed
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::CallCookiesAccessed	RestrictedCookieManagerInner::call_cookies_accessed
+services/viz/public/cpp/compositing/vertical_scroll_direction_mojom_traits.h	36	(file)	module vertical_scroll_direction_mojom_traits: the EnumTraits pair only
+services/viz/public/cpp/compositing/vertical_scroll_direction_mojom_traits.h	36	EnumTraits<viz::mojom::VerticalScrollDirection, viz::VerticalScrollDirection>::ToMojom	to_mojom
+services/viz/public/cpp/compositing/vertical_scroll_direction_mojom_traits.h	36	EnumTraits<viz::mojom::VerticalScrollDirection, viz::VerticalScrollDirection>::FromMojom	from_mojom
+services/metrics/ukm_recorder_interface.h	25	(file)	struct UkmRecorderInterface
+services/metrics/ukm_recorder_interface.cc	24	(file)	includes only
+services/metrics/ukm_recorder_interface.cc	24	UkmRecorderInterface::UkmRecorderInterface	UkmRecorderInterface::new
+services/metrics/ukm_recorder_interface.cc	24	UkmRecorderInterface::Create	UkmRecorderInterface::create
+services/metrics/ukm_recorder_interface.cc	24	UkmRecorderInterface::AddEntry	UkmRecorderInterface::add_entry
+services/metrics/ukm_recorder_interface.cc	24	UkmRecorderInterface::UpdateSourceURL	UkmRecorderInterface::update_source_url
+services/webnn/public/mojom/package_version_mojom_traits.h	33	(file)	trait PackageVersionDataView; the generated data view is not in chromium-mojom
+services/webnn/public/mojom/package_version_mojom_traits.h	33	StructTraits<webnn::mojom::PackageVersionDataView, webnn::PackageVersion>::major	major
+services/webnn/public/mojom/package_version_mojom_traits.h	33	StructTraits<webnn::mojom::PackageVersionDataView, webnn::PackageVersion>::minor	minor
+services/webnn/public/mojom/package_version_mojom_traits.h	33	StructTraits<webnn::mojom::PackageVersionDataView, webnn::PackageVersion>::build	build
+services/webnn/public/mojom/package_version_mojom_traits.h	33	StructTraits<webnn::mojom::PackageVersionDataView, webnn::PackageVersion>::revision	revision
+services/webnn/public/mojom/package_version_mojom_traits.h	33	StructTraits<webnn::mojom::PackageVersionDataView, webnn::PackageVersion>::Read	read
+services/webnn/public/mojom/tensor_usage_mojom_traits.h	34	(file)	uses chromium-mojom TensorUsage; the flags are services_on_device_model_s1::ml_tensor_usage
+services/webnn/public/mojom/tensor_usage_mojom_traits.h	34	StructTraits<webnn::mojom::TensorUsageDataView, webnn::MLTensorUsage>::web_gpu_interop	web_gpu_interop
+services/webnn/public/mojom/tensor_usage_mojom_traits.h	34	StructTraits<webnn::mojom::TensorUsageDataView, webnn::MLTensorUsage>::write	write
+services/webnn/public/mojom/tensor_usage_mojom_traits.h	34	StructTraits<webnn::mojom::TensorUsageDataView, webnn::MLTensorUsage>::read	read
+services/webnn/public/mojom/tensor_usage_mojom_traits.h	34	StructTraits<webnn::mojom::TensorUsageDataView, webnn::MLTensorUsage>::Read	from_mojom
+services/tracing/public/cpp/trace_json_event_parser.h	29	(file)	struct TraceJsonEventParser and DEFAULT_MAX_BUFFER_SIZE
+services/tracing/public/cpp/trace_json_event_parser.cc	74	(file)	includes only
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::TraceJsonEventParser	TraceJsonEventParser::new and TraceJsonEventParser::with_max_buffer_size
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::Append	TraceJsonEventParser::append
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::Flush	TraceJsonEventParser::flush
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::Reset	TraceJsonEventParser::reset
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::ParseJsonArray	TraceJsonEventParser::parse_json_array
+services/tracing/public/cpp/trace_json_event_parser.cc	74	TraceJsonEventParser::MarkCorrupted	TraceJsonEventParser::mark_corrupted
+remoting/base/ecdh_key_exchange.h	49	(file)	structs EcdhKeyExchange and AesGcmCrypter
+remoting/base/ecdh_key_exchange.h	49	EcdhKeyExchange::public_key_bytes	EcdhKeyExchange::public_key_bytes
+remoting/base/ecdh_key_exchange.cc	72	(file)	constants ECDH_P384_SIZE_BYTES, AES_GCM_IV_SIZE_BYTES and HKDF_INFO
+remoting/base/ecdh_key_exchange.cc	72	EcdhKeyExchange::AesGcmCrypter::AesGcmCrypter	AesGcmCrypter::new
+remoting/base/ecdh_key_exchange.cc	72	EcdhKeyExchange::PublicKeyBase64	EcdhKeyExchange::public_key_base64
+remoting/base/ecdh_key_exchange.cc	72	EcdhKeyExchange::CreateAesGcmCrypter	EcdhKeyExchange::create_aes_gcm_crypter
+remoting/base/ecdh_key_exchange.cc	72	EcdhKeyExchange::AesGcmCrypter::Encrypt	AesGcmCrypter::encrypt
+remoting/base/ecdh_key_exchange.cc	72	EcdhKeyExchange::AesGcmCrypter::Decrypt	AesGcmCrypter::decrypt
+remoting/base/vlog_net_log.h	6	(file)	create_vlog_net_log_observer
+remoting/base/vlog_net_log.cc	34	(file)	struct VlogNetLogObserver and the OBSERVER static
+remoting/base/vlog_net_log.cc	34	VlogNetLogObserver::VlogNetLogObserver	VlogNetLogObserver::new and VlogNetLogObserver::register
+remoting/base/vlog_net_log.cc	34	VlogNetLogObserver::OnAddEntry	VlogNetLogObserver::on_add_entry
+remoting/base/vlog_net_log.cc	34	CreateVlogNetLogObserver	create_vlog_net_log_observer
+remoting/host/audio_volume_filter.h	18	(file)	trait AudioLevelSource and struct AudioVolumeFilter
+remoting/host/audio_volume_filter.h	18	AudioVolumeFilter::GetAudioLevel	AudioLevelSource::get_audio_level
+remoting/host/audio_volume_filter.cc	31	(file)	includes only
+remoting/host/audio_volume_filter.cc	31	AudioVolumeFilter::AudioVolumeFilter	AudioVolumeFilter::new
+remoting/host/audio_volume_filter.cc	31	AudioVolumeFilter::Apply	AudioVolumeFilter::apply
+remoting/host/audio_volume_filter.cc	31	AudioVolumeFilter::Initialize	AudioVolumeFilter::initialize
+remoting/host/crash/crashpad_db_tool.cc	41	(file)	struct RemotingCrashpadDatabaseTool and trait ToolOutput
+remoting/host/crash/crashpad_db_tool.cc	41	RemotingCrashpadDatabaseTool::RemotingCrashpadDatabaseTool	RemotingCrashpadDatabaseTool::new
+remoting/host/crash/crashpad_db_tool.cc	41	RemotingCrashpadDatabaseTool::Log	RemotingCrashpadDatabaseTool::log
+remoting/host/crash/crashpad_db_tool.cc	41	RemotingCrashpadDatabaseTool::LogError	RemotingCrashpadDatabaseTool::log_error
+remoting/host/crash/crashpad_db_tool.cc	41	RemotingCrashpadDatabaseTool::DatabaseToolMain	RemotingCrashpadDatabaseTool::database_tool_main
+remoting/host/crash/crashpad_db_tool.cc	41	main	crashpad_db_tool_main
+remoting/host/linux/dbus_interfaces/org_freedesktop_systemd1_Manager.h	38	(file)	module org_freedesktop_systemd1_manager: the constants of the interface

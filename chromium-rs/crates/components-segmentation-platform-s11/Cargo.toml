@@ -1,0 +1,53 @@
+[package]
+name = "components-segmentation-platform-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform/embedder/default_model"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chrome-services-s2 = { path = "../chrome-services-s2" }
+chrome-services-s3 = { path = "../chrome-services-s3" }
+chrome-services-s6 = { path = "../chrome-services-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-omnibox-s1 = { path = "../components-omnibox-s1" }
+components-omnibox-s2 = { path = "../components-omnibox-s2" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-s8 = { path = "../components-sync-s8" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+media-filters-s4 = { path = "../media-filters-s4" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

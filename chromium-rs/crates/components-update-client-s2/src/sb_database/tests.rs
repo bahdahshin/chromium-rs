@@ -194,8 +194,8 @@ impl SbStore for FakeStore {
         }
     }
 
-    fn get_store_state(&self) -> &str {
-        &self.state
+    fn get_store_state(&self) -> &[u8] {
+        self.state.as_bytes()
     }
 
     fn get_metric_prefix(&self) -> String {
@@ -492,7 +492,10 @@ fn snapshot(db: &Rc<RefCell<SbDatabase>>) -> Snapshot {
         .map(|(id, store)| {
             (
                 *id,
-                (store.get_store_state().to_owned(), store.get_paths_in_use()),
+                (
+                    String::from_utf8_lossy(store.get_store_state()).into_owned(),
+                    store.get_paths_in_use(),
+                ),
             )
         })
         .collect()

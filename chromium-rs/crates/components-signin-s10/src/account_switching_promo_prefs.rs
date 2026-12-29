@@ -170,8 +170,7 @@ pub fn can_show_account_switching_promo(
 
 /// `DeleteAccountSwitchingPromoStateForRemovedAccounts`: deletes the stored
 /// per-pair state and the pending retention state that refer to accounts that
-/// are not in `active_gaia_ids`. The preference is set only when it changes
-/// (through the pref service), so observers are notified only then.
+/// are not in `active_gaia_ids`. The result is written back to the preference.
 pub fn delete_account_switching_promo_state_for_removed_accounts(
     local_state: &PrefService,
     active_gaia_ids: &BTreeSet<GaiaId>,
@@ -208,17 +207,15 @@ pub fn delete_account_switching_promo_state_for_removed_accounts(
 /// `RecordAccountSwitchingPromoExplicitlyDismissed`: adds one to the "Not now"
 /// count of the `(primary_gaia_id, target_gaia_id)` pair.
 ///
-/// # Panics
-///
-/// Panics if either Gaia ID is empty, or if they are equal (`CHECK`).
+/// If either Gaia ID is empty, or if they are equal, nothing is recorded.
 pub fn record_account_switching_promo_explicitly_dismissed(
     local_state: &PrefService,
     primary_gaia_id: &GaiaId,
     target_gaia_id: &GaiaId,
 ) {
-    assert!(!primary_gaia_id.empty());
-    assert!(!target_gaia_id.empty());
-    assert_ne!(primary_gaia_id, target_gaia_id);
+    if primary_gaia_id.empty() || target_gaia_id.empty() || primary_gaia_id == target_gaia_id {
+        return;
+    }
 
     ScopedDictPrefUpdate::new(local_state, ACCOUNT_SWITCHING_PROMO_STATE_PREF).get(|state_dict| {
         let pair_dict = ensure_pair_dict(state_dict, primary_gaia_id, target_gaia_id);
@@ -234,18 +231,15 @@ pub fn record_account_switching_promo_explicitly_dismissed(
 }
 
 /// `RecordAccountSwitchingPromoAccepted`: records the time of acceptance and
-/// the target account, for the retention check. `now` is the time of the
-/// acceptance. A pending entry is overwritten.
+/// the target account, for the retention check. The time is read from `clock`.
+/// A pending entry is overwritten.
 ///
-/// # Panics
-///
-/// Panics if `switched_target_gaia_id` is empty (`CHECK`).
+/// If `switched_target_gaia_id` is empty, nothing is recorded.
 pub fn record_account_switching_promo_accepted(
     local_state: &PrefService,
     switched_target_gaia_id: &GaiaId,
     clock: &dyn Clock,
 ) {
-    assert!(!switched_target_gaia_id.empty());
     if switched_target_gaia_id.empty() {
         return;
     }

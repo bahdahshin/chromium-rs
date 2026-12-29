@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because about 70 C++ tests of the SQL
-//! store are not ported, and the store has not been compared with the C++.
+//! This crate has not been accepted, because 84 of the 199 C++ tests of the
+//! SQL store are not ported.
 //!
 //! ## Files covered
 //!
@@ -17,7 +17,7 @@
 //! - `net/disk_cache/sql/sql_shared_cache_handle.h` and `.cc`:
 //!   [`sql_shared_cache_handle`].
 //! - `net/disk_cache/sql/sql_persistent_store.h` and `.cc`:
-//!   [`sql_persistent_store`]. The class and its nested types are ported. 98 of
+//!   [`sql_persistent_store`]. The class and its nested types are ported. 115 of
 //!   the 199 tests of `sql_persistent_store_unittest.cc` are ported (see
 //!   "Tests not ported").
 //! - `net/proxy_resolution/proxy_resolve_dns_operation.h`:
@@ -45,18 +45,28 @@
 //!
 //! ## Tests not ported
 //!
-//! `net/disk_cache/sql/sql_persistent_store_unittest.cc` has 199 tests. They
-//! are ported in C++ file order, in `sql_persistent_store_unittest.rs`, with
-//! the C++ names in snake case. The fixture runs the store with a fake shard,
-//! `MemoryShard`, which keeps the entries in memory and answers the store's
-//! calls as `BackendShard` does. Its table is `MemoryDb`.
+//! `net/disk_cache/sql/sql_persistent_store_unittest.cc` has 199 tests: 195
+//! `TEST_P` and 4 `TEST_F`. They belong to the fixtures
+//! `SqlPersistentStoreTest` (166), `SqlPersistentStoreWriteEntryTest` (11),
+//! `SqlPersistentStoreIncrementalVacuumTest` (5),
+//! `SqlPersistentStoreSharedCacheTest` (13) and `SqlPersistentStoreWalModeTest`
+//! (4). They are ported in C++ file order, in
+//! `sql_persistent_store_unittest.rs`, with the C++ names in snake case. The
+//! fixture runs the store with a fake shard, `MemoryShard`, which keeps the
+//! entries in memory and answers the store's calls as `BackendShard` does. Its
+//! table is `MemoryDb`.
 //!
-//! 98 of the 199 tests are ported under their C++ names. Ten of them are the
+//! 115 of the 199 tests are ported under their C++ names. Ten of them are the
 //! tests of `SqlPersistentStoreWriteEntryTest`, which have the names
-//! `write_entry_data_and_metadata_*` in Rust.
+//! `write_entry_data_and_metadata_*` in Rust. Seventeen of them are the
+//! `*CallbackNotRunOnStoreDestruction` tests: the shard queues its callbacks
+//! while the test sets `set_defer`, and the queue is dropped with the shard.
 //!
-//! The following 101 tests are not ported yet. Each group says what the
-//! fake lacks:
+//! The following 84 tests are not ported. `StaticResourceSizeEstimation` is
+//! ported in part, as `static_resource_size_estimation`: its first half checks
+//! the size that the store calculates, and the second half measures the
+//! database file, which the fake does not have. Each group says what the fake
+//! lacks:
 //!
 //! - Init from a path (6 tests): `InitRazedTooNew`,
 //!   `InitFailsWithCreationDirectoryFailure`, `InitFailsWithUnwritableFile`,
@@ -66,7 +76,8 @@
 //! - Corruption checks (19 tests): `GetEntryAndSize`,
 //!   `GetEntryAndSizeWithInvalidMetadata`, `DoomEntryWithCorruptSizeRecovers`,
 //!   `DeleteLiveEntryWithCorruptSizeRecovers`, `ChangeEntryCountOverflowRecovers`,
-//!   `ChangeTotalSizeOverflowRecovers`, `StaticResourceSizeEstimation`,
+//!   `ChangeTotalSizeOverflowRecovers`, `StaticResourceSizeEstimation` (its
+//!   second half, see above),
 //!   `DeleteLiveEntriesBetweenWithCorruptSize`,
 //!   `WriteEntryDataAndMetadataBytesUsageMismatchCorruptionDetectedAndRolledBack`,
 //!   `OpenEntryCheckSumError`, `BlobCheckSum`, `ReadEntryDataInvalidDataSizeMismatch`,
@@ -77,26 +88,6 @@
 //!   `TruncateExistingBlobsInvalidDataRangeOverflow`. The fake keeps no
 //!   checksums, no blob sizes apart from the data, and no meta table, so it
 //!   cannot hold the damaged rows these tests write.
-//! - Callbacks that are not run after the store is destroyed (17 tests):
-//!   `InitializeCallbackNotRunOnStoreDestruction`,
-//!   `CreateEntryCallbackNotRunOnStoreDestruction`,
-//!   `OpenEntryCallbackNotRunOnStoreDestruction`,
-//!   `OpenOrCreateEntryCallbackNotRunOnStoreDestruction`,
-//!   `DoomEntryCallbackNotRunOnStoreDestruction`,
-//!   `DeleteDoomedEntryCallbackNotRunOnStoreDestruction`,
-//!   `DeleteLiveEntryCallbackNotRunOnStoreDestruction`,
-//!   `DeleteAllEntriesCallbackNotRunOnStoreDestruction`,
-//!   `OpenNextEntryCallbackNotRunOnStoreDestruction`,
-//!   `DeleteLiveEntriesBetweenCallbackNotRunOnStoreDestruction`,
-//!   `UpdateEntryLastUsedByKeyCallbackNotRunOnStoreDestruction`,
-//!   `UpdateLastUsedByResIdCallbackNotRunOnStoreDestruction`,
-//!   `UpdateEntryHeaderAndLastUsedCallbackNotRunOnStoreDestruction`,
-//!   `WriteDataCallbackNotRunOnStoreDestruction`,
-//!   `ReadDataCallbackNotRunOnStoreDestruction`,
-//!   `GetEntryAvailableRangeCallbackNotRunOnStoreDestruction` and
-//!   `CalculateSizeOfEntriesBetweenCallbackNotRunOnStoreDestruction`. The fake
-//!   calls each callback before its method returns, so there is no queued
-//!   callback to drop. The fake needs a queue of pending callbacks.
 //! - Eviction (32 tests): `ShouldStartEvictionReturnsTrueWhenSizeExceedsHighWatermark`,
 //!   `StartEvictionReducesSizeToLowWatermark`,
 //!   `StartEvictionWithConsolidatedInMemoryIndexDoesNotCorruptSize`,
@@ -148,8 +139,6 @@
 //!   `OpenEntryGetCacheByDbIdFailure` and `OpenOrCreateEntryGetCacheByDbIdFailure`.
 //!   They need `SqlSharedCacheManager`, which has no crate, and the fake has
 //!   no shared-cache resources.
-//!
-
 //! ## Differences from the C++
 //!
 //! - The tests of `sql_persistent_store_unittest.cc` use `MemoryShard` in
@@ -168,9 +157,15 @@
 //!   cache manager and the task manager, and passes them in.
 //! - The store reads the feature values from a copy of the `FeatureList` that
 //!   it is given. C++ reads the global feature state at each call.
-//! - Callbacks run on the thread that calls them. Shards call their callbacks on
-//!   the store's thread, where C++ posts them to the task runner of the shard.
-//!   The callbacks are not `Send`.
+//! - The store does not post callbacks itself. In C++ a `BackendShard` posts its
+//!   replies back to the sequence that called it. The Rust `BackendShard` trait
+//!   is expected to do the same: it delivers each callback on the caller's
+//!   thread, through a `chromium_base` task queue when it runs on another
+//!   thread. The store's callbacks hold `Rc` and are not `Send`, so the store
+//!   cannot post them to another thread itself. The fake shard runs each callback at once,
+//!   unless the test has set its deferral. Then it queues the callback, and the
+//!   test runs the queue with `flush_pending`. A queued callback is dropped
+//!   with the shard, so it never runs after the store is destroyed.
 //! - `SqlSharedCacheManager::init` gives a `bool`: whether the index database
 //!   opened. The store uses only that, as it uses `has_value()` in C++.
 //! - `SqlSharedCacheManager::get_cache_by_db_id` gives the handle together with

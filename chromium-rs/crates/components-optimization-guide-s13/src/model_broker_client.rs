@@ -1022,10 +1022,21 @@ mod tests {
 
     use chromium_base::task::TaskQueue;
     use chromium_mojom::bindings::pipe;
+    use components_optimization_guide_s3::on_device_capability::OnDeviceModelEligibilityReason;
+    use components_optimization_guide_s4::broker_init::TaskCallback;
     use components_optimization_guide_s6::optimization_guide_features::OPTIMIZATION_GUIDE_MODEL_EXECUTION;
+    use components_optimization_guide_s9::byte_size::{gib, ByteSize};
+    use components_optimization_guide_s9::disk_space_status::is_free_disk_space_too_low_for_on_device_model_caches_build;
 
     use super::*;
-    use crate::test_support::{session_env, test_solution_config};
+    use crate::model_broker_impl::{
+        MaybeSolution, ModelBrokerImpl, RefreshCallback, SolutionId, SolutionIdGenerator,
+        SolutionProvider, UsagePriority, UsageTracker,
+    };
+    use crate::test_support::{
+        session_env, session_env_with, test_solution_config, ExampleRequest, FakeBrokerSolution,
+        ResponseHolder, SessionImplFactory,
+    };
 
     /// A feature list in which on-device execution is on.
     fn enabled_features() -> FeatureList {
@@ -1180,6 +1191,215 @@ mod tests {
         assert!(client.borrow().is_none());
     }
 
+    /// The part of `ManifestBrokerState` that the availability tests need, with
+    /// its eligibility rule. It is the usage tracker of the broker and the
+    /// refresh that the broker calls.
+    ///
+    /// A use case that was not requested has no assets, so its eligibility is
+    /// `NoOnDeviceFeatureUsed`. A requested use case needs enough free disk space
+    /// to build the caches of its base model, which these tests give none, so
+    /// the check of `ManifestSolutionFactory` applies with `ByteSize` of free
+    /// space. Asset downloads and the 10 second freshness of the disk space are
+    /// not modelled: the free space is read at every refresh.
+    struct FakeManifestState {
+        priorities: RefCell<BTreeMap<String, UsagePriority>>,
+        free_disk_space: Cell<ByteSize>,
+        features: FeatureList,
+        ids: SolutionIdGenerator,
+        /// The providers of the use cases of the manifest.
+        providers: RefCell<Vec<(String, Rc<SolutionProvider>)>>,
+    }
+
+    impl FakeManifestState {
+        /// The state with 30 GiB free, as the component fake of C++ starts with.
+        fn new() -> Rc<Self> {
+            Rc::new(Self {
+                priorities: RefCell::new(BTreeMap::new()),
+                free_disk_space: Cell::new(gib(30)),
+                features: enabled_features(),
+                ids: SolutionIdGenerator::default(),
+                providers: RefCell::new(Vec::new()),
+            })
+        }
+
+        /// The solution or the reason for `use_case`, in the order of
+        /// `ManifestSolutionFactory`.
+        fn solution_for(&self, use_case: &str) -> MaybeSolution {
+            let priority = self
+                .priorities
+                .borrow()
+                .get(use_case)
+                .copied()
+                .unwrap_or(UsagePriority::Evictable);
+            if priority < UsagePriority::BestEffort {
+                return Err(OnDeviceModelEligibilityReason::NoOnDeviceFeatureUsed);
+            }
+            if is_free_disk_space_too_low_for_on_device_model_caches_build(
+                &self.features,
+                self.free_disk_space.get(),
+            ) {
+                return Err(OnDeviceModelEligibilityReason::InsufficientDiskSpaceForCaches);
+            }
+            Ok(Box::new(FakeBrokerSolution::new(
+                self.ids.generate_next_id(),
+            )))
+        }
+
+        /// The `RefreshCallback` of the broker: updates every provider, then
+        /// runs the closure.
+        fn refresh(self: &Rc<Self>) -> RefreshCallback {
+            let state = self.clone();
+            Rc::new(move |done: Box<dyn FnOnce()>| {
+                let providers = state.providers.borrow().clone();
+                for (use_case, provider) in providers {
+                    provider.update(state.solution_for(&use_case));
+                }
+                done();
+            })
+        }
+    }
+
+    impl UsageTracker for FakeManifestState {
+        fn raise_priority(&self, use_case_name: &str, priority: UsagePriority) {
+            let mut priorities = self.priorities.borrow_mut();
+            let current = priorities
+                .entry(use_case_name.to_string())
+                .or_insert(priority);
+            if *current < priority {
+                *current = priority;
+            }
+        }
+
+        fn get_priority(&self, use_case_name: &str) -> UsagePriority {
+            self.priorities
+                .borrow()
+                .get(use_case_name)
+                .copied()
+                .unwrap_or(UsagePriority::Evictable)
+        }
+    }
+
+    /// A broker that is served by a [`FakeManifestState`], which has the
+    /// providers of `test` and `compose`.
+    fn manifest_broker(queue: &TaskQueue) -> (ModelBrokerImpl, Rc<FakeManifestState>) {
+        let state = FakeManifestState::new();
+        let broker = ModelBrokerImpl::new(
+            state.clone(),
+            Rc::new(|task: TaskCallback| task(&Capabilities::new())),
+            Rc::new(|_: &str, _| {}),
+            Some(state.refresh()),
+            Rc::new(|message: &str| panic!("unexpected bad message: {message}")),
+            session_env(queue),
+        );
+        for use_case in ["test", "compose"] {
+            let provider = broker.get_solution_provider(use_case);
+            state
+                .providers
+                .borrow_mut()
+                .push((use_case.to_string(), provider));
+        }
+        (broker, state)
+    }
+
+    fn pending_usage() -> mojom::ModelUnavailableInfo {
+        mojom::ModelUnavailableInfo {
+            reason: mojom::ModelUnavailableReason::kPendingUsage,
+            detailed_reason: None,
+        }
+    }
+
+    #[test]
+    fn reentrant_destruction_in_check_availability_callback() {
+        let queue = TaskQueue::default();
+        let (broker, _state) = manifest_broker(&queue);
+        let client = Rc::new(RefCell::new(Some(client_of(&queue, &broker))));
+        let first = slot();
+        {
+            let owner = client.clone();
+            let sink = first.clone();
+            let check = client.borrow();
+            check
+                .as_ref()
+                .expect("client")
+                .check_availability_for_feature(
+                    mojom::OnDeviceFeature::kTest,
+                    &Capabilities::new(),
+                    Box::new(move |info| {
+                        // Destroys the client from inside its own callback.
+                        let dropped = owner.borrow_mut().take();
+                        drop(dropped);
+                        *sink.borrow_mut() = Some(info);
+                    }),
+                );
+        }
+        queue.run_until_idle();
+        assert_eq!(first.borrow().clone(), Some(Some(pending_usage())));
+        assert!(client.borrow().is_none());
+    }
+
+    #[test]
+    fn check_availability_does_not_create_subscriber() {
+        let queue = TaskQueue::default();
+        let (broker, _state) = manifest_broker(&queue);
+        let client = client_of(&queue, &broker);
+        assert!(!client.has_subscriber_for_feature(mojom::OnDeviceFeature::kTest));
+
+        let result = slot();
+        let sink = result.clone();
+        client.check_availability_for_feature(
+            mojom::OnDeviceFeature::kTest,
+            &Capabilities::new(),
+            Box::new(move |info| *sink.borrow_mut() = Some(info)),
+        );
+        queue.run_until_idle();
+        assert_eq!(result.borrow().clone(), Some(Some(pending_usage())));
+        assert!(!client.has_subscriber_for_feature(mojom::OnDeviceFeature::kTest));
+    }
+
+    #[test]
+    fn check_availability_reports_transient_error_detailed_reason() {
+        let queue = TaskQueue::default();
+        let (broker, state) = manifest_broker(&queue);
+        let client = client_of(&queue, &broker);
+        client.request_assets_for_feature(
+            mojom::OnDeviceFeature::kTest,
+            mojom::AssetRequestPriority::kUserBlocking,
+        );
+        queue.run_until_idle();
+        assert_eq!(
+            broker.get_solution_provider("test").eligibility(),
+            OnDeviceModelEligibilityReason::Success
+        );
+
+        // Drop free space below the cache-build threshold, then trigger a fresh
+        // evaluation by requesting another use case.
+        state.free_disk_space.set(gib(8));
+        client.request_assets_for("compose", mojom::AssetRequestPriority::kUserBlocking);
+        queue.run_until_idle();
+        assert_eq!(
+            broker.get_solution_provider("test").eligibility(),
+            OnDeviceModelEligibilityReason::InsufficientDiskSpaceForCaches
+        );
+
+        let result = slot();
+        let sink = result.clone();
+        client.check_availability_for_feature(
+            mojom::OnDeviceFeature::kTest,
+            &Capabilities::new(),
+            Box::new(move |info| *sink.borrow_mut() = Some(info)),
+        );
+        queue.run_until_idle();
+        assert_eq!(
+            result.borrow().clone(),
+            Some(Some(mojom::ModelUnavailableInfo {
+                reason: mojom::ModelUnavailableReason::kTransientError,
+                detailed_reason: Some(
+                    mojom::ModelNotSupportedDetailedReason::kInsufficientDiskSpaceForCaches,
+                ),
+            }))
+        );
+    }
+
     #[test]
     fn check_availability_disabled_feature() {
         let queue = TaskQueue::default();
@@ -1207,9 +1427,22 @@ mod tests {
     fn subscriber_with_remote(
         queue: &TaskQueue,
     ) -> (ModelSubscriber, Remote<dyn mojom::ModelSubscriber>) {
+        subscriber_with_remote_env(queue, session_env(queue))
+    }
+
+    /// The same, with the sessions of `env`.
+    fn subscriber_with_remote_env(
+        queue: &TaskQueue,
+        env: Rc<SessionEnv>,
+    ) -> (ModelSubscriber, Remote<dyn mojom::ModelSubscriber>) {
         let (pending, receiver) = pipe::<dyn mojom::ModelSubscriber>(queue);
-        let subscriber = ModelSubscriber::new(receiver, session_env(queue));
+        let subscriber = ModelSubscriber::new(receiver, env);
         (subscriber, pending.bind())
+    }
+
+    /// The real sessions, as `SessionImpl` makes them, in an environment.
+    fn real_session_env(queue: &TaskQueue) -> Rc<SessionEnv> {
+        session_env_with(queue, Rc::new(SessionImplFactory))
     }
 
     #[test]
@@ -1262,8 +1495,11 @@ mod tests {
         });
         queue.run_until_idle();
         assert_eq!(
-            subscriber.unavailable_reason(),
-            Some(mojom::ModelUnavailableReason::kNotSupported)
+            subscriber.unavailable_info(),
+            Some(mojom::ModelUnavailableInfo {
+                reason: mojom::ModelUnavailableReason::kNotSupported,
+                detailed_reason: Some(mojom::ModelNotSupportedDetailedReason::kGpuBlocked),
+            })
         );
         assert_eq!(*persistent_wait.borrow(), Some(false));
     }
@@ -1305,7 +1541,19 @@ mod tests {
         Remote<dyn mojom::ModelSubscriber>,
         PendingReceiver<dyn mojom::ModelSolution>,
     ) {
-        let (subscriber, remote) = subscriber_with_remote(queue);
+        subscriber_with_solution_env(queue, session_env(queue))
+    }
+
+    /// The same, with the sessions of `env`.
+    fn subscriber_with_solution_env(
+        queue: &TaskQueue,
+        env: Rc<SessionEnv>,
+    ) -> (
+        ModelSubscriber,
+        Remote<dyn mojom::ModelSubscriber>,
+        PendingReceiver<dyn mojom::ModelSolution>,
+    ) {
+        let (subscriber, remote) = subscriber_with_remote_env(queue, env);
         let (solution_remote, solution_receiver) = pipe::<dyn mojom::ModelSolution>(queue);
         remote.call(|subscriber| {
             subscriber.capabilities_updated(Default::default());
@@ -1361,20 +1609,29 @@ mod tests {
     }
 
     #[test]
-    fn draining_client_disconnect_destroys_draining_client() {
+    fn draining_client_disconnect_invalidates_sessions() {
         let queue = TaskQueue::default();
-        let (subscriber, remote, receiver_1) = subscriber_with_solution(&queue);
+        let (subscriber, remote, receiver_1) =
+            subscriber_with_solution_env(&queue, real_session_env(&queue));
         let weak_client_1 = Rc::downgrade(&subscriber.client().expect("a client"));
-        let _session_1 = create_session(&subscriber);
+        let session_1 = create_session(&subscriber);
         let _receiver_2 = send_available(&queue, &remote);
         assert!(weak_client_1.upgrade().is_some());
 
         // Disconnecting the draining solution pipe destroys the draining client even
-        // while its session remains open.
+        // while its session remains open, failing execution immediately.
         drop(receiver_1);
         queue.run_until_idle();
         assert!(weak_client_1.upgrade().is_none());
         assert!(subscriber.client().is_some());
+
+        let request = ExampleRequest {
+            string_value: "after_disconnect".to_string(),
+            ..Default::default()
+        };
+        let response = ResponseHolder::default();
+        session_1.execute_model(&request, response.callback());
+        assert_eq!(response.final_status(), Some(false));
     }
 
     #[test]
@@ -1418,22 +1675,31 @@ mod tests {
     }
 
     #[test]
-    fn unavailable_destroys_draining_clients() {
+    fn unavailable_destroys_draining_clients_and_disconnects_sessions() {
         let queue = TaskQueue::default();
-        let (subscriber, remote, _receiver_1) = subscriber_with_solution(&queue);
+        let (subscriber, remote, _receiver_1) =
+            subscriber_with_solution_env(&queue, real_session_env(&queue));
         let weak_client_1 = Rc::downgrade(&subscriber.client().expect("a client"));
         let session_1 = create_session(&subscriber);
         let _receiver_2 = send_available(&queue, &remote);
         assert!(weak_client_1.upgrade().is_some());
 
-        // Unavailable destroys the draining clients alongside the active client.
+        // Unavailable destroys the draining clients alongside the active client,
+        // and fails execution on their open sessions immediately.
         remote.call(|subscriber| {
             subscriber.unavailable(not_supported_info());
         });
         queue.run_until_idle();
         assert!(weak_client_1.upgrade().is_none());
         assert!(subscriber.client().is_none());
-        drop(session_1);
+
+        let request = ExampleRequest {
+            string_value: "after_unavailable".to_string(),
+            ..Default::default()
+        };
+        let response = ResponseHolder::default();
+        session_1.execute_model(&request, response.callback());
+        assert_eq!(response.final_status(), Some(false));
     }
 
     fn not_supported_info() -> mojom::ModelUnavailableInfo {
@@ -1466,6 +1732,240 @@ mod tests {
         drop(session_1);
         drop(session_2);
     }
+
+    /// A usage tracker that keeps nothing.
+    struct NoUsage;
+
+    impl UsageTracker for NoUsage {
+        fn raise_priority(&self, _use_case_name: &str, _priority: UsagePriority) {}
+
+        fn get_priority(&self, _use_case_name: &str) -> UsagePriority {
+            UsagePriority::Evictable
+        }
+    }
+
+    /// A `ModelBrokerImpl` whose init has finished, so that its calls run at
+    /// once. Bad messages are recorded in `bad_messages`.
+    fn immediate_broker(
+        queue: &TaskQueue,
+        bad_messages: Rc<RefCell<Vec<String>>>,
+    ) -> ModelBrokerImpl {
+        ModelBrokerImpl::new(
+            Rc::new(NoUsage),
+            Rc::new(|task: TaskCallback| task(&Capabilities::new())),
+            Rc::new(|_: &str, _| {}),
+            None,
+            Rc::new(move |message: &str| bad_messages.borrow_mut().push(message.to_string())),
+            session_env(queue),
+        )
+    }
+
+    /// A client that is connected to `broker` through a pipe.
+    fn client_of(queue: &TaskQueue, broker: &ModelBrokerImpl) -> ModelBrokerClient {
+        let (remote, receiver) = pipe::<dyn mojom::ModelBroker>(queue);
+        broker.bind_broker(receiver);
+        ModelBrokerClient::new(remote, Weak::new(), session_env(queue), enabled_features())
+    }
+
+    /// The result of a session request: whether a session was created.
+    fn session_request_result(
+        queue: &TaskQueue,
+        request: impl FnOnce(CreateSessionCallback),
+    ) -> Option<bool> {
+        let result = slot();
+        let sink = result.clone();
+        request(Box::new(move |session| {
+            *sink.borrow_mut() = Some(session.is_some())
+        }));
+        queue.run_until_idle();
+        let value = *result.borrow();
+        value
+    }
+
+    #[test]
+    fn check_availability_rejects_unknown_use_case() {
+        let queue = TaskQueue::default();
+        let bad_messages = Rc::new(RefCell::new(Vec::new()));
+        let broker = immediate_broker(&queue, bad_messages.clone());
+        let (pending, receiver) = pipe::<dyn mojom::ModelBroker>(&queue);
+        broker.bind_broker(receiver);
+        let raw_remote = pending.bind();
+        raw_remote.call(|model_broker| {
+            model_broker.check_availability(
+                "unknown_use_case".to_string(),
+                Default::default(),
+                Box::new(|_| {}),
+            );
+        });
+        queue.run_until_idle();
+        assert_eq!(*bad_messages.borrow(), ["Unsupported use case".to_string()]);
+    }
+
+    #[test]
+    fn check_availability_tool_use_matches_model_client() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        broker
+            .get_solution_provider("test")
+            .update(Ok(Box::new(FakeBrokerSolution::new(SolutionId::default()))));
+        let mut capabilities = Capabilities::new();
+        capabilities.insert(CapabilityFlags::ToolUse);
+        let result = slot();
+        let sink = result.clone();
+        client.check_availability_for_feature(
+            mojom::OnDeviceFeature::kTest,
+            &capabilities,
+            Box::new(move |info| *sink.borrow_mut() = Some(info.is_none())),
+        );
+        queue.run_until_idle();
+        // Tool use is not checked against the solution, as in the model client.
+        assert_eq!(*result.borrow(), Some(true));
+    }
+
+    #[test]
+    fn broker_destruction_with_queued_check_availability() {
+        let queue = TaskQueue::default();
+        // The init of the broker does not finish, so its calls wait in `queued`.
+        let queued: Rc<RefCell<Vec<TaskCallback>>> = Rc::default();
+        let sink = queued.clone();
+        let broker = ModelBrokerImpl::new(
+            Rc::new(NoUsage),
+            Rc::new(move |task: TaskCallback| sink.borrow_mut().push(task)),
+            Rc::new(|_: &str, _| {}),
+            None,
+            Rc::new(|_: &str| {}),
+            session_env(&queue),
+        );
+        let (pending, receiver) = pipe::<dyn mojom::ModelBroker>(&queue);
+        broker.bind_broker(receiver);
+        let raw_remote = pending.bind();
+        let result = slot();
+        let sink = result.clone();
+        raw_remote.call(move |model_broker| {
+            model_broker.check_availability(
+                "test".to_string(),
+                Default::default(),
+                Box::new(move |info| *sink.borrow_mut() = Some(info)),
+            );
+        });
+        queue.run_until_idle();
+        assert!(result.borrow().is_none());
+        assert_eq!(queued.borrow().len(), 1);
+
+        drop(broker);
+        queue.run_until_idle();
+        assert!(!raw_remote.is_connected());
+        assert!(result.borrow().is_none());
+    }
+
+    #[test]
+    fn get_config_nullopt_when_not_set() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        let result = slot();
+        let sink = result.clone();
+        client.get_config(
+            mojom::OnDeviceFeature::kTest,
+            Box::new(move |config| *sink.borrow_mut() = Some(config.is_none())),
+        );
+        queue.run_until_idle();
+        assert_eq!(*result.borrow(), Some(true));
+    }
+
+    /// Sometimes a feature is not supported for a base model: a session request
+    /// then resolves as unavailable.
+    #[test]
+    fn unavailable_adaptation_rejects_session() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        broker.get_solution_provider("test").update(Err(
+            OnDeviceModelEligibilityReason::ModelAdaptationNotAvailable,
+        ));
+        let created = session_request_result(&queue, |callback| {
+            client.create_session_for_feature(
+                mojom::OnDeviceFeature::kTest,
+                &SessionConfigParams::default(),
+                callback,
+            );
+        });
+        assert_eq!(created, Some(false));
+    }
+
+    #[test]
+    fn pending_client() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        let provider = broker.get_solution_provider("test");
+        // The assets of the solution are still pending.
+        let pending_solution = FakeBrokerSolution::new(SolutionId::default());
+        let pending_state = pending_solution.0.clone();
+        pending_state.valid.set(false);
+        provider.update(Ok(Box::new(pending_solution)));
+
+        assert!(!client.has_subscriber_for_feature(mojom::OnDeviceFeature::kTest));
+        let result = slot();
+        let sink = result.clone();
+        client.create_session_for_feature(
+            mojom::OnDeviceFeature::kTest,
+            &SessionConfigParams::default(),
+            Box::new(move |session| *sink.borrow_mut() = Some(session.is_some())),
+        );
+        queue.run_until_idle();
+        assert_eq!(*result.borrow(), None);
+        assert!(client.has_subscriber_for_feature(mojom::OnDeviceFeature::kTest));
+        assert_eq!(
+            client
+                .get_subscriber_for_feature(mojom::OnDeviceFeature::kTest)
+                .unavailable_reason(),
+            Some(mojom::ModelUnavailableReason::kPendingAssets)
+        );
+
+        // The assets are ready: the solution becomes valid as a new one.
+        provider.update(Ok(Box::new(FakeBrokerSolution::new(
+            broker.generate_solution_id(),
+        ))));
+        queue.run_until_idle();
+        assert_eq!(*result.borrow(), Some(true));
+    }
+
+    /// Verify that CreateSession works when all the assets are provided.
+    #[test]
+    fn ready_with_setup_client() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        broker
+            .get_solution_provider("test")
+            .update(Ok(Box::new(FakeBrokerSolution::new(SolutionId::default()))));
+        let created = session_request_result(&queue, |callback| {
+            client.create_session_for_feature(
+                mojom::OnDeviceFeature::kTest,
+                &SessionConfigParams::default(),
+                callback,
+            );
+        });
+        assert_eq!(created, Some(true));
+    }
+
+    /// Verify that CreateSession works when all the assets are provided, using
+    /// the use case name of the feature.
+    #[test]
+    fn ready_with_use_case_client() {
+        let queue = TaskQueue::default();
+        let broker = immediate_broker(&queue, Rc::default());
+        let client = client_of(&queue, &broker);
+        broker
+            .get_solution_provider("test")
+            .update(Ok(Box::new(FakeBrokerSolution::new(SolutionId::default()))));
+        let created = session_request_result(&queue, |callback| {
+            client.create_session("test", &SessionConfigParams::default(), callback);
+        });
+        assert_eq!(created, Some(true));
+    }
 }
 
 #[cfg(test)]
@@ -1474,16 +1974,19 @@ mod unavailable_tests {
     use chromium_mojom::bindings::pipe;
 
     use super::*;
-    use crate::test_support::session_env;
+    use crate::test_support::{
+        session_env_with, ExampleRequest, ResponseHolder, SessionImplFactory,
+    };
 
     /// Sending `Unavailable` must immediately sever existing sessions and
-    /// invalidate the client weak pointers. The final `ExecuteModel()` check
-    /// of the C++ test is left out, see lib.rs.
+    /// invalidate the client weak pointers. The session that was created before
+    /// then fails `ExecuteModel()`.
     #[test]
     fn unavailable_disconnects_open_sessions_immediately() {
         let queue = TaskQueue::default();
         let (pending, receiver) = pipe::<dyn mojom::ModelSubscriber>(&queue);
-        let subscriber = ModelSubscriber::new(receiver, session_env(&queue));
+        let env = session_env_with(&queue, Rc::new(SessionImplFactory));
+        let subscriber = ModelSubscriber::new(receiver, env);
         let remote = pending.bind();
         let (solution_remote, _solution_receiver) = pipe::<dyn mojom::ModelSolution>(&queue);
         remote.call(|subscriber| {
@@ -1498,8 +2001,8 @@ mod unavailable_tests {
         let session = subscriber
             .client()
             .expect("a client")
-            .create_session(SessionConfigParams::default(), Weak::new());
-        assert!(session.is_some());
+            .create_session(SessionConfigParams::default(), Weak::new())
+            .expect("a session");
 
         remote.call(|subscriber| {
             subscriber.unavailable(mojom::ModelUnavailableInfo {
@@ -1510,5 +2013,13 @@ mod unavailable_tests {
         queue.run_until_idle();
         assert!(weak_client.upgrade().is_none());
         assert!(subscriber.client().is_none());
+
+        let request = ExampleRequest {
+            string_value: "after_unavailable".to_string(),
+            ..Default::default()
+        };
+        let response = ResponseHolder::default();
+        session.execute_model(&request, response.callback());
+        assert_eq!(response.final_status(), Some(false));
     }
 }

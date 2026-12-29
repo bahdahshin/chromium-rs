@@ -419,13 +419,10 @@ pub struct V4Store {
     is_eligible_for_migration: bool,
     /// Whether this store is for the extensions blocklist.
     is_extensions_blocklist: bool,
-    /// The state of the store, as text. It is `state_bytes` read as UTF-8, with
-    /// invalid bytes replaced, for the `&str` accessors.
-    state: String,
     /// The state of the store, as the server returned it in the last applied
     /// update response. C++ `state_`: the exact bytes, which are written to the
     /// file and sent back as they are.
-    state_bytes: Vec<u8>,
+    state: Vec<u8>,
     /// True if the store was migrated from V5 and no update has been applied yet
     /// since migration.
     is_first_update_after_v5_migration: bool,
@@ -476,21 +473,19 @@ impl V4Store {
             v5_prefix_size,
             is_eligible_for_migration,
             is_extensions_blocklist,
-            state: String::new(),
-            state_bytes: Vec::new(),
+            state: Vec::new(),
             is_first_update_after_v5_migration: false,
             is_new_database: false,
         }
     }
 
-    /// Sets the state to the exact bytes of the server, and its text.
+    /// Sets the state to the exact bytes of the server.
     fn set_state(&mut self, state: &[u8]) {
-        self.state_bytes = state.to_vec();
-        self.state = String::from_utf8_lossy(state).into_owned();
+        self.state = state.to_vec();
     }
 
     /// `state()`: the state of the store, as the server returned it.
-    pub fn state(&self) -> &str {
+    pub fn state(&self) -> &[u8] {
         &self.state
     }
 
@@ -501,10 +496,7 @@ impl V4Store {
     ///
     /// Panics if the store already has a state (the C++ `DCHECK`).
     pub fn initialize(&mut self) {
-        debug_assert!(
-            self.state_bytes.is_empty(),
-            "the store was already initialized"
-        );
+        debug_assert!(self.state.is_empty(), "the store was already initialized");
         let store_read_result = self.read_from_disk();
         self.base.has_valid_data = store_read_result == StoreReadResult::ReadSuccess;
         record_store_read_result(store_read_result);
@@ -515,7 +507,7 @@ impl V4Store {
         format!(
             "path: {}; state: {}",
             self.base.store_path.display(),
-            base64_encode(&self.state_bytes)
+            base64_encode(&self.state)
         )
     }
 
@@ -1275,7 +1267,7 @@ impl V4Store {
         let mut file_format = V4StoreFileFormat {
             list_update_response: Some(ListUpdateResponse {
                 checksum: Some(checksum),
-                new_client_state: Some(self.state_bytes.clone()),
+                new_client_state: Some(self.state.clone()),
                 response_type: Some(ResponseType::FULL_UPDATE),
                 ..ListUpdateResponse::default()
             }),
@@ -1553,7 +1545,7 @@ impl SbStore for V4Store {
         self.hash_prefix_map.get_matching_hash_prefix(full_hash)
     }
 
-    fn get_store_state(&self) -> &str {
+    fn get_store_state(&self) -> &[u8] {
         &self.state
     }
 
@@ -1591,7 +1583,7 @@ fn collect_base_store_info(store: &V4Store, store_info: &mut StoreInfo) {
     // Strip the '.' at the front.
     store_info.file_name = Some(suffix.get(1..).unwrap_or_default().to_owned());
     store_info.file_size_bytes = Some(base.file_size);
-    store_info.state = Some(store.get_store_state().to_owned());
+    store_info.state = Some(String::from_utf8_lossy(store.get_store_state()).into_owned());
     // `InMillisecondsSinceUnixEpoch()` gives 0 for the null time.
     let millis = if base.last_apply_update_time_millis.is_null() {
         0

@@ -7,9 +7,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 80 C++ tests of the password sync
-//! bridge and of the proto database are not ported, and the bridge has not
-//! been compared with the C++.
+//! This crate has not been accepted, because four C++ tests of the proto
+//! database are not ported, and no file has been compared completely with the
+//! C++.
 //!
 //! ## C++ files covered
 //!
@@ -23,29 +23,35 @@
 //! - `components/metrics/library_support/histogram_manager.{h,cc}` as
 //!   [`histogram_manager`]. The unit test is ported.
 //! - `components/leveldb_proto/internal/proto_database_impl.{h,cc}` as
-//!   [`proto_database_impl`]. The class is ported. Its unit tests are not.
+//!   [`proto_database_impl`]. The class is ported, and 22 of the 26 typed unit
+//!   tests are ported in `proto_database_impl/tests.rs`.
 //! - `components/password_manager/core/browser/sync/password_sync_bridge.{h,cc}`
-//!   as [`password_sync_bridge`]. The class and all its functions are ported.
-//!   Its unit tests are not.
+//!   as [`password_sync_bridge`]. The class, all its functions and its unit
+//!   tests are ported. The tests use fakes for the password store, its
+//!   metadata store and the change processor.
 //!
 //! ## Not ported
 //!
-//! - The unit tests of `proto_database_impl`, listed below.
+//! - Four of the typed unit tests of `proto_database_impl_unittest.cc`, listed
+//!   below.
 //!
 //! ## Tests not ported
 //!
-//! - `components/leveldb_proto/internal/proto_database_impl_unittest.cc`: the
-//!   26 `TYPED_TEST` cases of `ProtoDatabaseImplTest`, each run for `TestProto`
-//!   and for `ClientStruct`. Their fixture uses real temporary directories, a
-//!   `SharedProtoDatabase` with its private members (`db_`, `task_runner_`,
-//!   `weak_factory_`), and `ProtoDatabaseSelector::OnGetSharedDBClient`. None
-//!   of these is ported in this crate yet.
-//! - `components/password_manager/core/browser/sync/password_sync_bridge_unittest.cc`:
-//!   the 54 `TEST` and `TEST_F` cases of `PasswordSyncBridgeTest`,
-//!   `PasswordSyncBridgeMergeTest` and `PasswordSyncBridgeAccountStoreTest`.
-//!   The class is ported in [`password_sync_bridge`], but no test is ported
-//!   yet. They need a fake password store with a metadata store, and a fake
-//!   change processor.
+//! - `components/leveldb_proto/internal/proto_database_impl_unittest.cc`: 22 of
+//!   the 26 `TYPED_TEST` cases of `ProtoDatabaseImplTest` are ported in
+//!   `proto_database_impl/tests.rs`, each run for `TestProto` and for
+//!   `ClientStruct`. The four cases `InitUniqueTwiceShouldSucceed`,
+//!   `InitUniqueThenSharedShouldSucceed`, `InitSharedThenUniqueShouldSucceed`
+//!   and `InitSharedTwiceShouldSucceed` are not ported. Each opens two
+//!   databases through `ProtoDatabaseProvider::GetDB`, which gives the shared
+//!   database as the `SharedProtoDatabase` trait of
+//!   `components-segmentation-platform-s6`. That trait has no `get_client_async`,
+//!   so the shared database cannot reach `ProtoDatabaseSelector`. The missing
+//!   accessor is that method.
+//!
+//! The 54 tests of `password_sync_bridge_unittest.cc` are ported in
+//! `password_sync_bridge/tests.rs`. `PasswordSyncBridgeMergeTest` has two
+//! instances, one per `FormRetrievalResult` of its parameter.
 //!
 //! ## Differences from the C++
 //!
@@ -74,6 +80,18 @@
 //! - `ProtoDatabaseImpl` has no current default task queue. Its callbacks run
 //!   on the queue it was created with. It takes a [`components_leveldb_proto_s1::leveldb_database::DbContext`]
 //!   with the environment that opens the databases.
+//! - `CreateSimpleOptions()` picks the write buffer size with
+//!   `base::SysInfo::IsLowEndDeviceOrPartialLowEndModeEnabled()`. The Rust
+//!   `ProtoDatabaseImpl` takes that value with
+//!   [`proto_database_impl::ProtoDatabaseImpl::with_low_end_device`]. Its default
+//!   is `false`, and `init` uses the value.
+//! - The unit tests run the databases in an in-memory environment,
+//!   [`components_leveldb_proto_s1::leveldb::MemoryEnv`], and the directories
+//!   are paths in it. A test environment makes opening fail with an IO error, which
+//!   is the C++ `kError` status. The shared database is a fake that gives
+//!   clients and migration status, as the C++ `SharedProtoDatabase` does.
+//!   `TestProto` is written in the test module, because `chromium-proto` has
+//!   no `leveldb_proto::TestProto`.
 //!
 //! - `PasswordSyncBridge` takes the password store as
 //!   `Rc<RefCell<dyn PasswordStoreSync>>`, and the metadata changes are

@@ -630,7 +630,7 @@ pub trait SbStore {
         // Strip the '.' at the front.
         store_info.file_name = Some(suffix.get(1..).unwrap_or_default().to_owned());
         store_info.file_size_bytes = Some(base.file_size);
-        store_info.state = Some(self.get_store_state().to_owned());
+        store_info.state = Some(String::from_utf8_lossy(self.get_store_state()).into_owned());
         // `InMillisecondsSinceUnixEpoch()` gives 0 for the null time.
         let millis = if base.last_apply_update_time_millis.is_null() {
             0
@@ -654,8 +654,9 @@ pub trait SbStore {
     /// A hash prefix of this store that matches `full_hash`, or an empty one.
     fn get_matching_hash_prefix(&mut self, full_hash: &[u8]) -> HashPrefixStr;
 
-    /// The state of the store: the state for V4, the version for V5.
-    fn get_store_state(&self) -> &str;
+    /// The state of the store: the state for V4, the version for V5. These are
+    /// the exact bytes of the server, which are sent back to it.
+    fn get_store_state(&self) -> &[u8];
 
     /// The prefix of the histogram names of this store.
     fn get_metric_prefix(&self) -> String;
@@ -1157,8 +1158,8 @@ mod tests {
             HashPrefixStr::new()
         }
 
-        fn get_store_state(&self) -> &str {
-            ""
+        fn get_store_state(&self) -> &[u8] {
+            &[]
         }
 
         fn get_metric_prefix(&self) -> String {

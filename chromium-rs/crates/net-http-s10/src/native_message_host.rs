@@ -10,6 +10,7 @@
 //! the build compiles one of the two. The classes and the services that they
 //! call are traits here.
 
+use std::any::Any;
 use std::path::PathBuf;
 use std::rc::Rc;
 
@@ -66,10 +67,27 @@ pub trait NativeProcessLauncher {
     fn launch(&self, origin: &str, native_host_name: &str);
 }
 
-/// `NativeProcessLauncher::CreateDefault`. The port passes only the user-level
-/// flag and the profile directory. The C++ also passes the `gfx::NativeView`,
-/// `require_native_initiated_connections` (false in `Create`), empty `connect_id`
-/// and `error_arg`, and the profile. None of these is in this signature yet.
+/// The arguments of `NativeProcessLauncher::CreateDefault`, as `Create` passes
+/// them.
+pub struct CreateDefaultArgs<'a> {
+    /// `allow_user_level_hosts`.
+    pub allow_user_level_hosts: bool,
+    /// `gfx::NativeView`: the window of the calling page. `None` is the C++
+    /// `nullptr`. The window is opaque to this crate.
+    pub native_view: Option<Rc<dyn Any>>,
+    /// `profile_directory`: empty when the host has no profile directory.
+    pub profile_directory: PathBuf,
+    /// `require_native_initiated_connections`: `false` in `Create`.
+    pub require_native_initiated_connections: bool,
+    /// `connect_id`: empty in `Create`.
+    pub connect_id: String,
+    /// `error_arg`: empty in `Create`.
+    pub error_arg: String,
+    /// `Profile* profile`: the profile of the browser context.
+    pub profile: &'a dyn BrowserContext,
+}
+
+/// `NativeProcessLauncher::CreateDefault`.
 pub trait NativeProcessLauncherFactory {
     /// Returns the default launcher. An empty `profile_directory` means the
     /// host has no profile directory.
@@ -78,6 +96,18 @@ pub trait NativeProcessLauncherFactory {
         allow_user_level_hosts: bool,
         profile_directory: PathBuf,
     ) -> Box<dyn NativeProcessLauncher>;
+
+    /// `CreateDefault` with every argument of the C++. The default body passes
+    /// only `allow_user_level_hosts` and `profile_directory` to
+    /// [`create_default`](Self::create_default). A factory that uses the window,
+    /// the connection flags, the connect id, the error argument or the profile
+    /// overrides this method.
+    fn create_default_with_args(
+        &self,
+        args: &CreateDefaultArgs<'_>,
+    ) -> Box<dyn NativeProcessLauncher> {
+        self.create_default(args.allow_user_level_hosts, args.profile_directory.clone())
+    }
 }
 
 /// `NativeMessageProcessHost`, the process host class, whose constructor is
@@ -117,6 +147,29 @@ pub fn create_process_host(
     source_extension_id: &str,
     native_host_name: &str,
 ) -> Box<dyn NativeMessageHost> {
+    create_process_host_with_native_view(
+        browser_context,
+        None,
+        launchers,
+        hosts,
+        allow_user_level,
+        source_extension_id,
+        native_host_name,
+    )
+}
+
+/// `NativeMessageHost::Create` of the process host, with the window of the
+/// calling page. [`create_process_host`] is this with no window, as for a
+/// background page.
+pub fn create_process_host_with_native_view(
+    browser_context: &dyn BrowserContext,
+    native_view: Option<Rc<dyn Any>>,
+    launchers: &dyn NativeProcessLauncherFactory,
+    hosts: &dyn NativeMessageProcessHostFactory,
+    allow_user_level: bool,
+    source_extension_id: &str,
+    native_host_name: &str,
+) -> Box<dyn NativeMessageHost> {
     let profile_directory = if browser_context
         .supports_connection_from_native_app(source_extension_id, native_host_name)
     {
@@ -124,7 +177,15 @@ pub fn create_process_host(
     } else {
         PathBuf::new()
     };
-    let launcher = launchers.create_default(allow_user_level, profile_directory);
+    let launcher = launchers.create_default_with_args(&CreateDefaultArgs {
+        allow_user_level_hosts: allow_user_level,
+        native_view,
+        profile_directory,
+        require_native_initiated_connections: false,
+        connect_id: String::new(),
+        error_arg: String::new(),
+        profile: browser_context,
+    });
     create_with_launcher(hosts, source_extension_id, native_host_name, launcher)
 }
 
@@ -160,7 +221,12 @@ pub fn create_built_in_host(
     source_extension_id: &str,
     native_host_name: &str,
 ) -> Result<Option<Box<dyn NativeMessageHost>>, &'static str> {
-    let origin = format!("chrome-extension://{source_extension_id}");
+    // `GURL` lowercases the host of a standard scheme, so the origin is
+    // built from the lowercase ID, as the C++ origin is.
+    let origin = format!(
+        "chrome-extension://{}",
+        source_extension_id.to_ascii_lowercase()
+    );
     for host in table.built_in_hosts() {
         if host.name == native_host_name {
             let matches = host
@@ -229,10 +295,16 @@ mod create_tests {
         fn launch(&self, _origin: &str, _native_host_name: &str) {}
     }
 
+    /// The arguments of `create_default_with_args` that the test checks: the
+    /// user-level flag, whether a window is given, the connect id, the error
+    /// argument and the connection flag.
+    type FullCall = (bool, bool, String, String, bool);
+
     /// Records the arguments of each `create_default` call.
     #[derive(Default)]
     struct LauncherFactory {
         calls: RefCell<Vec<(bool, PathBuf)>>,
+        full_calls: RefCell<Vec<FullCall>>,
     }
     impl NativeProcessLauncherFactory for LauncherFactory {
         fn create_default(
@@ -243,6 +315,23 @@ mod create_tests {
             self.calls
                 .borrow_mut()
                 .push((allow_user_level_hosts, profile_directory));
+            Box::new(Launcher)
+        }
+
+        fn create_default_with_args(
+            &self,
+            args: &CreateDefaultArgs<'_>,
+        ) -> Box<dyn NativeProcessLauncher> {
+            self.full_calls.borrow_mut().push((
+                args.allow_user_level_hosts,
+                args.native_view.is_some(),
+                args.connect_id.clone(),
+                args.error_arg.clone(),
+                args.require_native_initiated_connections,
+            ));
+            self.calls
+                .borrow_mut()
+                .push((args.allow_user_level_hosts, args.profile_directory.clone()));
             Box::new(Launcher)
         }
     }
@@ -301,6 +390,25 @@ mod create_tests {
         );
     }
 
+    #[test]
+    fn process_host_passes_the_window_and_the_create_arguments_to_the_launcher() {
+        let launchers = LauncherFactory::default();
+        let window: Rc<dyn Any> = Rc::new(7_u32);
+        create_process_host_with_native_view(
+            &Context { supports: true },
+            Some(window),
+            &launchers,
+            &HostFactory,
+            true,
+            "abc",
+            "com.example.echo",
+        );
+        assert_eq!(
+            *launchers.full_calls.borrow(),
+            vec![(true, true, String::new(), String::new(), false)]
+        );
+    }
+
     /// A table with one built-in host, which allows `chrome-extension://abc`.
     struct Table;
     impl BuiltInHostTable for Table {
@@ -335,6 +443,14 @@ mod create_tests {
         let context = Context { supports: true };
         let host = create_built_in_host(&context, &Table, "abc", "nothing");
         assert!(matches!(host, Ok(None)));
+    }
+
+    #[test]
+    fn built_in_host_matches_the_origin_of_an_upper_case_id() {
+        // GURL gives `chrome-extension://abc` for the ID `ABC`.
+        let context = Context { supports: true };
+        let host = create_built_in_host(&context, &Table, "ABC", "echo");
+        assert!(matches!(host, Ok(Some(_))));
     }
 
     #[test]

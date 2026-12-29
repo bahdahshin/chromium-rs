@@ -27,6 +27,7 @@ use chromium_proto::components::sync::protocol::nigori_specifics::NigoriSpecific
 use chromium_proto::components::sync::protocol::sync_enums::SyncEnums_GetUpdatesOrigin;
 use components_signin_s1::access_token_info::AccessTokenInfo;
 use components_sync_base_2::{DataType, DataTypeSet};
+use components_sync_s1::base::custom_passphrase_bootstrap_token::CustomPassphraseBootstrapToken;
 use components_sync_s1::base::passphrase_enums::PassphraseType;
 use components_sync_s1::base::sync_invalidation::SyncInvalidation;
 use components_sync_s1::engine::active_devices_invalidation_info::ActiveDevicesInvalidationInfo;
@@ -35,6 +36,7 @@ use components_sync_s1::engine::configure_reason::ConfigureReason;
 use components_sync_s1::engine::connection_status::ConnectionStatus;
 use components_sync_s1::engine::events::protocol_event::ProtocolEvent;
 use components_sync_s1::engine::sync_credentials::SyncCredentials;
+use components_sync_s1::engine::sync_encryption_handler::SyncEncryptionHandlerObserver;
 use components_sync_s10::engine::debug_info_event_listener::DebugInfoEventListener;
 use components_sync_s10::engine::sync_cycle_event::{EventCause, SyncCycleEvent};
 use components_sync_s10::engine::sync_status_tracker::SyncStatusTracker;
@@ -42,6 +44,8 @@ use components_sync_s12::data_type_worker::{DataTypeWorker, PendingInvalidationS
 use components_sync_s2::engine::sync_manager::{SyncFeatureState, SyncManagerObserver};
 use components_sync_s2::engine::sync_protocol_error::SyncProtocolError;
 use components_sync_s2::engine::sync_status::SyncStatus;
+use components_sync_s3::engine::cryptographer::Cryptographer;
+use components_sync_s3::engine::required_passphrase_verifier::RequiredPassphraseVerifier;
 use components_sync_s4::engine::sync_engine_event_listener::SyncEngineEventListener;
 use components_sync_s5::protocol_event_buffer::ProtocolEventBuffer;
 use components_sync_s7::engine::cycle::sync_cycle_snapshot::SyncCycleSnapshot;
@@ -123,12 +127,40 @@ pub trait SyncEncryptionHandlerPort {
 /// C++ methods of `SyncManagerImpl` that are empty.
 ///
 /// `on_cryptographer_state_changed` gets the two values that the manager reads
-/// from the cryptographer, `CanEncrypt()` and the pending keys flag.
+/// from the cryptographer, `CanEncrypt()` and the pending keys flag. The
+/// `_with` methods get the values that the C++ observer gets, for the observers
+/// that need them, such as [`DebugInfoEventListener`]. Their default bodies call
+/// the methods without the values, so an observer that does not need them only
+/// implements the short methods. A handler calls the `_with` methods.
 pub trait SyncEncryptionObserver {
     /// `OnPassphraseRequired`.
     fn on_passphrase_required(&self) {}
+    /// `OnPassphraseRequired` with the verifier, which the C++ passes in a
+    /// `unique_ptr`. The default drops it and calls
+    /// [`SyncEncryptionObserver::on_passphrase_required`].
+    fn on_passphrase_required_with_verifier(&self, verifier: Box<dyn RequiredPassphraseVerifier>) {
+        drop(verifier);
+        self.on_passphrase_required();
+    }
     /// `OnPassphraseAccepted`.
     fn on_passphrase_accepted(&self) {}
+    /// `OnPassphraseAccepted` with the bootstrap token. The default calls
+    /// [`SyncEncryptionObserver::on_passphrase_accepted`].
+    fn on_passphrase_accepted_with_token(&self, _bootstrap_token: &CustomPassphraseBootstrapToken) {
+        self.on_passphrase_accepted();
+    }
+    /// `OnCryptographerStateChanged` with the cryptographer. The default reads
+    /// `CanEncrypt()` from it and calls
+    /// [`SyncEncryptionObserver::on_cryptographer_state_changed`].
+    /// The cryptographer must be `'static`, as the `Cryptographer` type of
+    /// [`SyncEncryptionHandlerObserver`] is.
+    fn on_cryptographer_state_changed_with(
+        &self,
+        cryptographer: &(dyn Cryptographer + 'static),
+        has_pending_keys: bool,
+    ) {
+        self.on_cryptographer_state_changed(cryptographer.can_encrypt(), has_pending_keys);
+    }
     /// `OnTrustedVaultKeyRequired`.
     fn on_trusted_vault_key_required(&self) {}
     /// `OnTrustedVaultKeyAccepted`.
@@ -249,6 +281,7 @@ pub struct SyncManagerImpl {
     // identity when they are removed.
     server_connection_listener: Option<Rc<dyn ServerConnectionEventListener>>,
     encryption_listener: Option<Rc<dyn SyncEncryptionObserver>>,
+    debug_encryption_listener: Option<Rc<dyn SyncEncryptionObserver>>,
     network_listener: Option<Rc<dyn NetworkConnectionObserverPort>>,
     /// The histograms of `DataTypeWorker::LogPendingInvalidationStatus`. The
     /// C++ records into the process-wide UMA system; the port records into
@@ -279,11 +312,8 @@ fn get_origin_from_reason(reason: ConfigureReason) -> SyncEnums_GetUpdatesOrigin
             SyncEnums_GetUpdatesOrigin::NEWLY_SUPPORTED_DATATYPE
         }
         ConfigureReason::Programmatic => SyncEnums_GetUpdatesOrigin::PROGRAMMATIC,
-        // `NOTREACHED()` in C++, which returns UNKNOWN_ORIGIN after it.
-        ConfigureReason::Unknown => {
-            debug_assert!(false, "unknown configure reason");
-            SyncEnums_GetUpdatesOrigin::UNKNOWN_ORIGIN
-        }
+        // `NOTREACHED()` in C++. It is fatal in every build, so it is a panic.
+        ConfigureReason::Unknown => panic!("NOTREACHED: unknown configure reason"),
     }
 }
 
@@ -414,6 +444,73 @@ impl SyncEncryptionObserver for EncryptionForwarder {
     }
 }
 
+/// The encryption observer of the debug info listener. `Init` registers the
+/// listener as an encryption handler observer, as the C++ code does, so the
+/// listener gets the encryption events too.
+struct DebugInfoEncryptionObserver {
+    listener: Rc<DebugInfoEventListener>,
+}
+
+impl SyncEncryptionObserver for DebugInfoEncryptionObserver {
+    fn on_passphrase_required_with_verifier(&self, verifier: Box<dyn RequiredPassphraseVerifier>) {
+        SyncEncryptionHandlerObserver::on_passphrase_required(
+            self.listener.as_ref(),
+            Box::new(verifier),
+        );
+    }
+
+    fn on_passphrase_accepted_with_token(&self, bootstrap_token: &CustomPassphraseBootstrapToken) {
+        SyncEncryptionHandlerObserver::on_passphrase_accepted(
+            self.listener.as_ref(),
+            bootstrap_token,
+        );
+    }
+
+    fn on_trusted_vault_key_required(&self) {
+        SyncEncryptionHandlerObserver::on_trusted_vault_key_required(self.listener.as_ref());
+    }
+
+    fn on_trusted_vault_key_accepted(&self) {
+        SyncEncryptionHandlerObserver::on_trusted_vault_key_accepted(self.listener.as_ref());
+    }
+
+    fn on_keystore_keys_required(&self) {
+        SyncEncryptionHandlerObserver::on_keystore_keys_required(self.listener.as_ref());
+    }
+
+    fn on_keystore_keys_accepted(&self) {
+        SyncEncryptionHandlerObserver::on_keystore_keys_accepted(self.listener.as_ref());
+    }
+
+    fn on_encrypted_types_changed(&self, encrypted_types: DataTypeSet, encrypt_everything: bool) {
+        SyncEncryptionHandlerObserver::on_encrypted_types_changed(
+            self.listener.as_ref(),
+            encrypted_types,
+            encrypt_everything,
+        );
+    }
+
+    fn on_cryptographer_state_changed_with(
+        &self,
+        cryptographer: &(dyn Cryptographer + 'static),
+        has_pending_keys: bool,
+    ) {
+        SyncEncryptionHandlerObserver::on_cryptographer_state_changed(
+            self.listener.as_ref(),
+            cryptographer,
+            has_pending_keys,
+        );
+    }
+
+    fn on_passphrase_type_changed(&self, passphrase_type: PassphraseType, time: Time) {
+        SyncEncryptionHandlerObserver::on_passphrase_type_changed(
+            self.listener.as_ref(),
+            passphrase_type,
+            time,
+        );
+    }
+}
+
 impl SyncManagerImpl {
     /// `SyncManagerImpl(name, network_connection_tracker)`. The manager is
     /// uninitialized until [`SyncManagerImpl::init`] is called.
@@ -444,6 +541,7 @@ impl SyncManagerImpl {
                 encryption_observer_proxy: None,
                 server_connection_listener: None,
                 encryption_listener: None,
+                debug_encryption_listener: None,
                 network_listener: None,
                 histograms: Histograms::default(),
             })
@@ -477,12 +575,18 @@ impl SyncManagerImpl {
             manager: self.self_ref.clone(),
         });
         self.encryption_listener = Some(encryption_listener.clone());
+        let debug_encryption_listener: Rc<dyn SyncEncryptionObserver> =
+            Rc::new(DebugInfoEncryptionObserver {
+                listener: self.debug_info_event_listener.clone(),
+            });
+        self.debug_encryption_listener = Some(debug_encryption_listener.clone());
         {
             let mut handler_ref = handler.borrow_mut();
             handler_ref.add_observer(encryption_listener);
             if let Some(proxy) = self.encryption_observer_proxy.clone() {
                 handler_ref.add_observer(proxy);
             }
+            handler_ref.add_observer(debug_encryption_listener);
         }
 
         // The status tracker reports to the observers. The observers are kept
@@ -664,6 +768,11 @@ impl SyncManagerImpl {
         // `GetEncryptionHandler` still returns it after shutdown.
         if let Some(handler) = self.sync_encryption_handler.clone() {
             let mut handler = handler.borrow_mut();
+            // The order is the C++ order: the debug listener, this manager, and
+            // the proxy.
+            if let Some(debug_listener) = self.debug_encryption_listener.take() {
+                handler.remove_observer(&debug_listener);
+            }
             if let Some(listener) = self.encryption_listener.take() {
                 handler.remove_observer(&listener);
             }

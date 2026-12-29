@@ -151,9 +151,8 @@ pub fn account_info_from_user_info(
 /// sent, if the list is there. Only the capabilities that Chrome supports are
 /// kept, and the first entry of a name wins.
 ///
-/// An entry that is not a dictionary is an error in the C++, where `GetDict()`
-/// is a `CHECK`. Here the whole response is rejected with `None`, so this
-/// never panics on data from the server.
+/// An entry that is not a dictionary rejects the whole response with `None`,
+/// so the response data never causes a panic.
 pub fn account_capabilities_from_server_response(
     account_capabilities: &Dict,
 ) -> Option<AccountCapabilities> {
@@ -1118,6 +1117,10 @@ mod tests {
         assert_eq!(info.get_given_name(), Some("Test"));
         assert_eq!(info.get_hosted_domain(), Some("example.com"));
         assert_eq!(info.is_child_account(), Tribool::False);
+        assert_eq!(
+            info.get_last_downloaded_avatar_url_with_size(),
+            Some("https://example.com/a/my_pic=s256-c-ns")
+        );
         assert_eq!(
             info.get_avatar_url(),
             Some("https://example.com/a/my_pic=s96-c")

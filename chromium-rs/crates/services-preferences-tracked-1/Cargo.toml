@@ -16,3 +16,6 @@ components-prefs-s1 = { path = "../components-prefs-s1" }
 components-prefs-s2 = { path = "../components-prefs-s2" }
 components-services-s1 = { path = "../components-services-s1" }
 crypto-s1 = { path = "../crypto-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

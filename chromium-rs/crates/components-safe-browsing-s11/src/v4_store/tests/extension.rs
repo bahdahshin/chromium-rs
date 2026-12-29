@@ -109,7 +109,7 @@ fn run_extension_migration_checksum_test(
         // Verify V5 files deleted.
         assert!(!path_exists(&fixture.v5_store_path));
         assert!(!path_exists(&fixture.v5_path("foo")));
-        assert_eq!("v5_version", store.state());
+        assert_eq!(b"v5_version", store.state());
 
         // Verify data.
         let expected_v4_data = extension_v4_data();
@@ -210,7 +210,7 @@ fn test_extension_migration_success() {
     // Verify V5 files deleted.
     assert!(!path_exists(&fixture.v5_store_path));
     assert!(!path_exists(&fixture.v5_path("foo")));
-    assert_eq!("v5_version", store.state());
+    assert_eq!(b"v5_version", store.state());
 
     // Expected V4 IDs (32 bytes each).
     assert_eq!(
@@ -300,7 +300,7 @@ fn test_extension_migration_no_hash_files() {
 
     assert!(path_exists(&fixture.store_path));
     assert!(!path_exists(&fixture.v5_store_path));
-    assert_eq!("v5_version", store.state());
+    assert_eq!(b"v5_version", store.state());
     assert!(store.hash_prefix_map.view().is_empty());
 
     assert_eq!(

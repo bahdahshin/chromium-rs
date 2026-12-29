@@ -19,7 +19,7 @@
 
 use std::sync::{Mutex, MutexGuard};
 
-use chromium_base::feature::{Feature, FeatureList};
+use chromium_base::feature::{Feature, FeatureList, FeatureParam};
 use chromium_base::metrics::Histograms;
 use chromium_mojom::services::on_device_model::public::mojom::on_device_model::GpuBlockedReason;
 use services_webnn_s1::on_device_model_features::ON_DEVICE_MODEL_PERFORMANCE_PARAMS;
@@ -177,21 +177,16 @@ const GPU_BLOCK_LIST_DEFAULT: &str = concat!(
     "1414:8c"
 );
 
-/// `kGpuBlockList`: the list of blocked devices. It is a parameter named
-/// `on_device_model_gpu_block_list` of the feature
-/// `kOnDeviceModelPerformanceParams`. A string parameter is read directly,
-/// since `FeatureParam` in `chromium-base` takes only types that parse.
+/// `kGpuBlockList`: the list of blocked devices. It is a `FeatureParam<std::string>`
+/// named `on_device_model_gpu_block_list` of the feature
+/// `kOnDeviceModelPerformanceParams`.
 fn gpu_block_list(features: &FeatureList) -> String {
-    if !features.is_enabled(&ON_DEVICE_MODEL_PERFORMANCE_PARAMS) {
-        return GPU_BLOCK_LIST_DEFAULT.to_owned();
+    FeatureParam {
+        feature: &ON_DEVICE_MODEL_PERFORMANCE_PARAMS,
+        name: "on_device_model_gpu_block_list",
+        default: GPU_BLOCK_LIST_DEFAULT,
     }
-    features
-        .param(
-            &ON_DEVICE_MODEL_PERFORMANCE_PARAMS,
-            "on_device_model_gpu_block_list",
-        )
-        .unwrap_or(GPU_BLOCK_LIST_DEFAULT)
-        .to_owned()
+    .get_string(features)
 }
 
 /// The reasons that the first check ignores. The C++ `kIgnoreReasons`.

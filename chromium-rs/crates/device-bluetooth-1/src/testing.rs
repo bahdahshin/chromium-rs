@@ -15,11 +15,12 @@
 //! not in this crate, and the device-name filters are not modelled.
 
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
 use chromium_base::time::{Clock, TestClock, Time, TimeDelta};
+use chromium_mojom::device::bluetooth::public::mojom::device::DeviceInfo;
 
 use crate::adapter::{BluetoothAdapter, ServiceOptions};
 use crate::advertisement::BluetoothAdvertisement;
@@ -28,6 +29,7 @@ use crate::discovery::SessionId;
 use crate::filter::DiscoveryFilter;
 use crate::gatt::LocalGattService;
 use crate::gatt::{GattCharacteristic, GattDescriptor, GattService};
+use crate::mojo_adapter::{AdvertisementDataBuilder, MojoDevice};
 use crate::platform::{
     AdapterDevice, BluetoothRole, DiscoverySessionOutcome,
     LowEnergyScanSessionHardwareOffloadingStatus, Observer, Platform,
@@ -282,8 +284,36 @@ impl BluetoothAdvertisement for FakeAdvertisement {
     }
 }
 
-/// The advertisement data of the platform doubles.
-pub struct FakeAdvertisementData;
+/// The advertisement data of the platform doubles. It keeps what the Mojo adapter
+/// set, so that a test can check it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct FakeAdvertisementData {
+    pub connectable: bool,
+    pub service_uuids: Vec<String>,
+    pub service_data: BTreeMap<String, Vec<u8>>,
+    pub scan_response_data: BTreeMap<u8, Vec<u8>>,
+}
+
+impl AdvertisementDataBuilder for FakeAdvertisementData {
+    fn new_for_type(connectable: bool) -> Self {
+        Self {
+            connectable,
+            ..Self::default()
+        }
+    }
+
+    fn set_service_uuids(&mut self, uuids: Vec<String>) {
+        self.service_uuids = uuids;
+    }
+
+    fn set_service_data(&mut self, data: BTreeMap<String, Vec<u8>>) {
+        self.service_data = data;
+    }
+
+    fn set_scan_response_data(&mut self, data: BTreeMap<u8, Vec<u8>>) {
+        self.scan_response_data = data;
+    }
+}
 
 /// The platform double for the merge tests. It counts the requests it has been
 /// given, and `complete_next_model` completes them.
@@ -532,7 +562,21 @@ pub struct FakePlatform {
     pub service_allow_list: Vec<String>,
     /// The scans that `start_low_energy_scan_session` was asked for.
     pub low_energy_scans: Rc<RefCell<Vec<LowEnergyScanStart>>>,
+    /// Whether `register_advertisement` succeeds. The data of every call is kept
+    /// in `advertisement_registrations`, also when the registration fails.
+    pub advertisement_accepts: bool,
+    pub advertisement_registrations: Rc<RefCell<Vec<FakeAdvertisementData>>>,
+    /// The roles that `get_supported_roles` gives. When unset, the roles are
+    /// central and peripheral.
+    pub supported_roles: Option<Vec<BluetoothRole>>,
+    /// The local GATT services that `create_local_gatt_service` has made. When
+    /// unset, the platform has no GATT server and creates no service, as the
+    /// base class does.
+    pub local_gatt_services: Option<LocalGattServices>,
 }
+
+/// The local GATT services that a [`FakePlatform`] has made, in creation order.
+pub type LocalGattServices = Rc<RefCell<Vec<Rc<FakeLocalGattService>>>>;
 
 impl Platform for FakePlatform {
     type Filter = FakeFilter;
@@ -610,13 +654,22 @@ impl Platform for FakePlatform {
 
     fn register_advertisement(
         &mut self,
-        _advertisement_data: FakeAdvertisementData,
-        _callback: Box<dyn FnOnce(Rc<FakeAdvertisement>)>,
+        advertisement_data: FakeAdvertisementData,
+        callback: Box<dyn FnOnce(Rc<FakeAdvertisement>)>,
         error_callback: Box<dyn FnOnce(String)>,
     ) {
-        error_callback(String::from(
-            "the fake platform registers no advertisements",
-        ));
+        // The data is recorded before the outcome is known, as the C++ mock does
+        // with `last_advertisement_data_`.
+        self.advertisement_registrations
+            .borrow_mut()
+            .push(advertisement_data);
+        if self.advertisement_accepts {
+            callback(Rc::new(FakeAdvertisement));
+        } else {
+            error_callback(String::from(
+                "the fake platform registers no advertisements",
+            ));
+        }
     }
 
     fn set_advertising_interval(
@@ -712,7 +765,9 @@ impl Platform for FakePlatform {
     }
 
     fn get_supported_roles(&mut self) -> Vec<BluetoothRole> {
-        vec![BluetoothRole::Central, BluetoothRole::Peripheral]
+        self.supported_roles
+            .clone()
+            .unwrap_or_else(|| vec![BluetoothRole::Central, BluetoothRole::Peripheral])
     }
 
     fn set_standard_chromeos_adapter_name(&mut self) {}
@@ -737,6 +792,24 @@ impl Platform for FakePlatform {
             delegate_alive: delegate.upgrade().is_some(),
         });
         Box::new(FakeLowEnergyScanSession)
+    }
+
+    fn create_local_gatt_service(
+        &self,
+        uuid: &str,
+        is_primary: bool,
+    ) -> Option<Rc<dyn LocalGattService>> {
+        let services = self.local_gatt_services.as_ref()?;
+        let mut services = services.borrow_mut();
+        let service = Rc::new(FakeLocalGattService {
+            id: services.len(),
+            uuid: uuid.to_string(),
+            primary: is_primary,
+            registered: Cell::new(false),
+            deleted: Cell::new(false),
+        });
+        services.push(service.clone());
+        Some(service)
     }
 
     fn is_initialized(&self) -> bool {
@@ -791,6 +864,70 @@ impl GattDescriptor<FakeDevice> for FakeGattDescriptor {
     }
 }
 
+/// A local GATT service of the fake platform. Its registration state is kept
+/// in the service, so the list of a [`FakePlatform`] and the handle that the
+/// adapter returns see the same state. The platform's registry is the set of
+/// registered services in the list.
+pub struct FakeLocalGattService {
+    /// The position of the service in the list of its platform.
+    pub id: usize,
+    pub uuid: String,
+    pub primary: bool,
+    registered: Cell<bool>,
+    deleted: Cell<bool>,
+}
+
+impl FakeLocalGattService {
+    /// Whether `Register` has succeeded and the service is not deleted.
+    pub fn is_registered(&self) -> bool {
+        self.registered.get()
+    }
+}
+
+impl LocalGattService for FakeLocalGattService {
+    fn uuid(&self) -> String {
+        self.uuid.clone()
+    }
+
+    fn is_primary(&self) -> bool {
+        self.primary
+    }
+
+    fn register(&self, callback: Box<dyn FnOnce()>, error_callback: Box<dyn FnOnce()>) {
+        // A service that is already registered, or deleted, cannot register.
+        if self.registered.get() || self.deleted.get() {
+            error_callback();
+            return;
+        }
+        self.registered.set(true);
+        callback();
+    }
+
+    fn unregister(&self, callback: Box<dyn FnOnce()>, error_callback: Box<dyn FnOnce()>) {
+        if !self.registered.get() || self.deleted.get() {
+            error_callback();
+            return;
+        }
+        self.registered.set(false);
+        callback();
+    }
+
+    fn delete(&self) {
+        self.registered.set(false);
+        self.deleted.set(true);
+    }
+}
+
+/// The ids of the services in `services` that are registered.
+pub fn registered_gatt_service_ids(services: &LocalGattServices) -> BTreeSet<usize> {
+    services
+        .borrow()
+        .iter()
+        .filter(|service| service.is_registered())
+        .map(|service| service.id)
+        .collect()
+}
+
 #[derive(Clone, Debug)]
 pub struct FakeDevice {
     pub address: String,
@@ -808,6 +945,18 @@ impl FakeDevice {
             connected: false,
             gatt_connected: false,
             last_update,
+        }
+    }
+}
+
+impl MojoDevice for FakeDevice {
+    fn device_info(&self) -> DeviceInfo {
+        DeviceInfo {
+            name: None,
+            name_for_display: self.address.clone(),
+            address: self.address.clone(),
+            is_gatt_connected: self.gatt_connected,
+            ..DeviceInfo::default()
         }
     }
 }

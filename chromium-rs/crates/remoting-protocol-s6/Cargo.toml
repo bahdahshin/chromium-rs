@@ -1,0 +1,45 @@
+[package]
+name = "remoting-protocol-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s31 = { path = "../chromeos-ash-s31" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-sync-s9 = { path = "../components-sync-s9" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-base-s5 = { path = "../remoting-base-s5" }
+remoting-codec-s1 = { path = "../remoting-codec-s1" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }
+remoting-protocol-s5 = { path = "../remoting-protocol-s5" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+services-network-s1 = { path = "../services-network-s1" }
+sql-s1 = { path = "../sql-s1" }
+
+[dev-dependencies]
+net-base-s3 = { path = "../net-base-s3" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }

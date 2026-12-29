@@ -23,13 +23,12 @@
 //!
 //! This crate has not been accepted, because 19 C++ tests of the token service
 //! are not ported, the service does not register itself with its delegate, and
-//! several files were not compared with the C++.
+//! its files were not compared with the C++.
 //!
 //! ## Not ported
 //!
 //! - `PrimaryAccountChangeEvent::ConvertToJavaPrimaryAccountChangeEvent`
 //!   and the JNI headers: compiled only for Android.
-//! - The Android JNI helpers of `profile_oauth2_token_service`.
 //! - The network traffic annotation of the fetcher is
 //!   [`account_preview_data_fetcher::get_traffic_annotation`]. The policy text
 //!   is passed to `define_network_traffic_annotation` of `net-log-s1`, which
@@ -57,9 +56,14 @@
 //!   (`profile_oauth2_token_service_delegate.cc`, which is in no slice). The
 //!   service is not registered as an observer of the fake, so the tests call
 //!   `on_refresh_tokens_loaded` by hand.
-//!   The other 19 are not ported. Each one needs `OAuth2AccessTokenManager`
-//!   (`google_apis/gaia/oauth2_access_token_manager.{h,cc}`), which has no
-//!   crate, and whose result the test checks. The service only forwards
+//!   The other 19 are not ported. Each one needs the access token fetcher
+//!   implementation (`google_apis/gaia/oauth2_access_token_fetcher_impl.{h,cc}`)
+//!   and the fake delegate, which are not ported yet. The manager itself is now
+//!   in [`oauth2_access_token_manager`], which ports
+//!   `google_apis/gaia/oauth2_access_token_manager.{h,cc}` and the consumer and
+//!   fetcher interfaces of `oauth2_access_token_consumer.{h,cc}` and
+//!   `oauth2_access_token_fetcher.{h,cc}`. The result the test checks is the
+//!   manager's. The service only forwards
 //!   `StartRequest` and the other calls to it, so the expected values are the
 //!   manager's, and a fake manager would prove nothing:
 //!   - `NoOAuth2RefreshToken`, `FailureShouldNotRetry`, `SuccessWithoutCaching`,
@@ -72,9 +76,9 @@
 //!     `ServiceShutDownBeforeFetchComplete`, `RetryingConsumer`, `InvalidateToken`,
 //!     `SameScopesRequestedForDifferentClients` and `FixAccountErrorIfPossible`
 //!     drive the manager and its access token fetcher through the test URL loader.
-//!   - `RequestParametersOrderTest` orders `OAuth2AccessTokenManager::RequestParameters`.
-//!     That type is declared in `oauth2_access_token_manager.h`, which has no
-//!     crate, and this crate does not use it.
+//!   - `RequestParametersOrderTest` orders `OAuth2AccessTokenManager::RequestParameters`,
+//!     which is ported as [`oauth2_access_token_manager::RequestParameters`]. The
+//!     test itself is not ported yet.
 //!   - `StartRequestForMultiloginDesktop`, second and third blocks: an access
 //!     token request, through the manager, with an immediate error for an
 //!     account with an auth error and for an unknown account.
@@ -138,6 +142,7 @@
 pub mod account_management_type_metrics_recorder;
 pub mod account_preview_data_fetcher;
 pub mod metrics;
+pub mod oauth2_access_token_manager;
 pub mod password_manager_interface;
 pub mod primary_account_change_event;
 pub mod profile_oauth2_token_service;

@@ -60,7 +60,7 @@ fn test_checksum_error_on_startup() {
         assert!(store.expected_checksum.is_empty());
         assert_eq!(StoreReadResult::ReadSuccess, store.read_from_disk());
         assert!(!store.expected_checksum.is_empty());
-        assert_eq!("test_client_state", store.state());
+        assert_eq!(b"test_client_state", store.state());
         assert_eq!(85, store.base.file_size);
         assert!(!store.verify_checksum());
     }
@@ -73,7 +73,7 @@ fn test_checksum_error_on_startup() {
         assert!(store.expected_checksum.is_empty());
         assert_eq!(StoreReadResult::ReadSuccess, store.read_from_disk());
         assert!(!store.expected_checksum.is_empty());
-        assert_eq!("test_client_state", store.state());
+        assert_eq!(b"test_client_state", store.state());
         assert_eq!(85, store.base.file_size);
         assert!(store.verify_checksum());
     }
@@ -91,7 +91,7 @@ fn verify_checksum_mmap_file() {
     assert!(store.expected_checksum.is_empty());
     assert_eq!(StoreReadResult::ReadSuccess, store.read_from_disk());
     assert!(!store.expected_checksum.is_empty());
-    assert_eq!("test_client_state", store.state());
+    assert_eq!(b"test_client_state", store.state());
     assert_eq!(85, store.base.file_size);
     assert!(store.verify_checksum());
     assert_eq!(b"abcde".as_slice(), store.hash_prefix_map.view()[&5]);

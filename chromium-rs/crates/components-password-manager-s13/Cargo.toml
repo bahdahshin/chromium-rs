@@ -1,0 +1,47 @@
+[package]
+name = "components-password-manager-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/actor_login/internal"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-autofill-s14 = { path = "../components-autofill-s14" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s14 = { path = "../components-password-manager-s14" }
+components-password-manager-s15 = { path = "../components-password-manager-s15" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-password-manager-s5 = { path = "../components-password-manager-s5" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+components-password-manager-s8 = { path = "../components-password-manager-s8" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+services-network-s1 = { path = "../services-network-s1" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-base-s1 = { path = "../net-base-s1" }
+third-party-api = { path = "../third-party-api" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-password-manager-s9 = { path = "../components-password-manager-s9" }
+
+[dev-dependencies]
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-signin-s5 = { path = "../components-signin-s5" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

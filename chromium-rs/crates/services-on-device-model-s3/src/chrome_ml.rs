@@ -473,11 +473,9 @@ fn constraint_clone_callback(constraint: ChromeMLConstraint) -> ChromeMLConstrai
 }
 
 /// `GetConstraintFns()`: the table of the `Constraint*` functions. The table is
-/// never null. The C++ build flag `ENABLE_ON_DEVICE_CONSTRAINTS` is set by
-/// `enable_constraints` in `services/on_device_model/ml/BUILD.gn`, which
-/// `services/on_device_model/on_device_model.gni` sets to
-/// `use_on_device_model_service`. This port takes the flag as set, which holds
-/// in builds that have the service.
+/// never null. The C++ returns an empty table unless the build defines
+/// `ENABLE_ON_DEVICE_CONSTRAINTS`. The build files that set that flag are not
+/// in the source tree, so this port takes the flag as set.
 pub fn get_constraint_fns() -> &'static ChromeMLConstraintFns {
     static CONSTRAINT_FNS: ChromeMLConstraintFns = ChromeMLConstraintFns {
         delete: constraint_delete_callback,

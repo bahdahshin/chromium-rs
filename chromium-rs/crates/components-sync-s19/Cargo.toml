@@ -1,0 +1,45 @@
+[package]
+name = "components-sync-s19"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/model"
+
+[lints]
+workspace = true
+
+[dependencies]
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s13 = { path = "../components-password-manager-s13" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-sync-s9 = { path = "../components-sync-s9" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-sync-s7 = { path = "../components-sync-s7" }

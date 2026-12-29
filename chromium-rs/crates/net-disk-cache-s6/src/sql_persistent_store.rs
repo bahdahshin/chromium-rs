@@ -539,6 +539,13 @@ pub fn record_eviction_histograms(
 ///
 /// Callbacks that the C++ passes as `RepeatingCallback` (barriers) are
 /// [`RepeatingCallback`]s here, and the others are `Box`ed once-callbacks.
+///
+/// The store does not post callbacks itself. In C++ a `BackendShard` posts its
+/// replies back to the sequence that called it, so the store's callbacks run
+/// there. An implementation of this trait does the same: it delivers each
+/// callback on the thread of the caller, through a task queue of `chromium_base`
+/// if it runs on another thread. The store's callbacks hold `Rc` and are not
+/// `Send`, which is why the store cannot post them to another thread itself.
 pub trait BackendShard {
     /// `BackendShard::Initialize`.
     fn initialize(&self, user_max_bytes: i64, callback: Box<dyn FnOnce(InitResultOrError)>);
@@ -1831,7 +1838,7 @@ impl SqlPersistentStore {
     }
 
     /// `SqlPersistentStore::MaybeLoadInMemoryIndex`.
-    fn maybe_load_in_memory_index(&self, callback: ErrorCallback) {
+    pub fn maybe_load_in_memory_index(&self, callback: ErrorCallback) {
         if let Some(result) = self.in_memory_load_result.get() {
             callback(result);
             return;
@@ -1948,7 +1955,7 @@ impl SqlPersistentStore {
     }
 
     /// `SqlPersistentStore::OnSharedCacheResourcesDeleted`.
-    fn on_shared_cache_resources_deleted(&self, ids: Vec<SqlSharedCacheResourceId>) {
+    pub fn on_shared_cache_resources_deleted(&self, ids: Vec<SqlSharedCacheResourceId>) {
         if ids.is_empty() {
             return;
         }

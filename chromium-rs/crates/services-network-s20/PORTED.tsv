@@ -1,0 +1,126 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/cookie_encryption_provider_impl.h	26	(file)	module cookie_encryption_provider_impl; CookieEncryptionProviderImpl
+services/network/public/cpp/cookie_encryption_provider_impl.cc	22	(file)	module cookie_encryption_provider_impl
+services/network/public/cpp/cookie_encryption_provider_impl.cc	22	CookieEncryptionProviderImpl::CookieEncryptionProviderImpl	new
+services/network/public/cpp/cookie_encryption_provider_impl.cc	22	CookieEncryptionProviderImpl::GetEncryptor	get_encryptor
+services/network/public/cpp/cookie_encryption_provider_impl.cc	22	CookieEncryptionProviderImpl::BindNewRemote	bind_new_remote
+services/network/public/cpp/default_credentials_mojom_traits.h	16	(file)	module default_credentials_mojom_traits
+services/network/public/cpp/default_credentials_mojom_traits.cc	28	(file)	module default_credentials_mojom_traits
+services/network/public/cpp/default_credentials_mojom_traits.cc	28	EnumTraits:: ToMojom	to_mojom
+services/network/public/cpp/default_credentials_mojom_traits.cc	28	EnumTraits:: FromMojom	from_mojom
+services/network/public/cpp/http_response_headers_mojom_traits.h	27	(file)	module http_response_headers_mojom_traits
+services/network/public/cpp/http_response_headers_mojom_traits.h	27	StructTraits<network::mojom::HttpResponseHeadersDataView, scoped_refptr<net::HttpResponseHeaders>>::IsNull	is_null
+services/network/public/cpp/http_response_headers_mojom_traits.h	27	StructTraits<network::mojom::HttpResponseHeadersDataView, scoped_refptr<net::HttpResponseHeaders>>::SetToNull	set_to_null
+services/network/public/cpp/http_response_headers_mojom_traits.cc	23	(file)	module http_response_headers_mojom_traits
+services/network/public/cpp/http_response_headers_mojom_traits.cc	23	StructTraits<network::mojom::HttpResponseHeadersDataView, scoped_refptr<net::HttpResponseHeaders>>:: headers	headers
+services/network/public/cpp/http_response_headers_mojom_traits.cc	23	StructTraits<network::mojom::HttpResponseHeadersDataView, scoped_refptr<net::HttpResponseHeaders>>:: Read	read
+services/network/public/cpp/integrity_metadata_mojom_traits.h	23	(file)	module integrity_metadata_mojom_traits
+services/network/public/cpp/integrity_metadata_mojom_traits.h	23	StructTraits<network::mojom::IntegrityMetadataDataView, network::IntegrityMetadata>::algorithm	algorithm
+services/network/public/cpp/integrity_metadata_mojom_traits.h	23	StructTraits<network::mojom::IntegrityMetadataDataView, network::IntegrityMetadata>::value	value
+services/network/public/cpp/integrity_metadata_mojom_traits.cc	15	(file)	module integrity_metadata_mojom_traits
+services/network/public/cpp/integrity_metadata_mojom_traits.cc	15	StructTraits:: Read	read
+services/network/public/cpp/integrity_policy_parser.h	16	(file)	module integrity_policy_parser; IntegrityPolicyHeaderType
+services/network/public/cpp/integrity_policy_parser.cc	99	(file)	module integrity_policy_parser
+services/network/public/cpp/integrity_policy_parser.cc	99	HandleKeyValue	handle_key_value
+services/network/public/cpp/integrity_policy_parser.cc	99	ParseIntegrityPolicyFromHeaders	parse_integrity_policy_from_headers
+services/network/public/cpp/ip_endpoint_mojom_traits.h	18	(file)	module ip_endpoint_mojom_traits
+services/network/public/cpp/ip_endpoint_mojom_traits.h	18	StructTraits<network::mojom::IPEndPointDataView, net::IPEndPoint>::address	address
+services/network/public/cpp/ip_endpoint_mojom_traits.h	18	StructTraits<network::mojom::IPEndPointDataView, net::IPEndPoint>::port	port
+services/network/public/cpp/ip_endpoint_mojom_traits.cc	13	(file)	module ip_endpoint_mojom_traits
+services/network/public/cpp/ip_endpoint_mojom_traits.cc	13	StructTraits::Read	read
+services/network/public/cpp/parsed_request_cookie_mojom_traits.h	26	(file)	module parsed_request_cookie_mojom_traits; ParsedRequestCookie
+services/network/public/cpp/parsed_request_cookie_mojom_traits.h	26	StructTraits<network::mojom::ParsedRequestCookieDataView, net::cookie_util::ParsedRequestCookie>::name	name
+services/network/public/cpp/parsed_request_cookie_mojom_traits.h	26	StructTraits<network::mojom::ParsedRequestCookieDataView, net::cookie_util::ParsedRequestCookie>::value	value
+services/network/public/cpp/parsed_request_cookie_mojom_traits.cc	11	(file)	module parsed_request_cookie_mojom_traits
+services/network/public/cpp/parsed_request_cookie_mojom_traits.cc	11	StructTraits:: Read	read
+services/network/public/cpp/proxy_config_with_annotation_mojom_traits.h	28	(file)	module proxy_config_with_annotation_mojom_traits
+services/network/public/cpp/proxy_config_with_annotation_mojom_traits.h	28	StructTraits<network::mojom::ProxyConfigWithAnnotationDataView, net::ProxyConfigWithAnnotation>::value	value
+services/network/public/cpp/proxy_config_with_annotation_mojom_traits.h	28	StructTraits<network::mojom::ProxyConfigWithAnnotationDataView, net::ProxyConfigWithAnnotation>::traffic_annotation	traffic_annotation
+services/network/public/cpp/proxy_config_with_annotation_mojom_traits.cc	17	(file)	module proxy_config_with_annotation_mojom_traits
+services/network/public/cpp/proxy_config_with_annotation_mojom_traits.cc	17	StructTraits:: Read	read
+services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.h	25	(file)	module signed_certificate_timestamp_and_status_mojom_traits
+services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.h	25	StructTraits<network::mojom::SignedCertificateTimestampAndStatusDataView, net::SignedCertificateTimestampAndStatus>::sct	sct
+services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.h	25	StructTraits<network::mojom::SignedCertificateTimestampAndStatusDataView, net::SignedCertificateTimestampAndStatus>::status	status
+services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.cc	13	(file)	module signed_certificate_timestamp_and_status_mojom_traits
+services/network/public/cpp/signed_certificate_timestamp_and_status_mojom_traits.cc	13	StructTraits:: Read	read
+services/network/public/cpp/spki_hash_set.h	11	(file)	module spki_hash_set; SPKIHashSet
+services/network/public/cpp/spki_hash_set.cc	21	(file)	module spki_hash_set
+services/network/public/cpp/spki_hash_set.cc	21	CreateSPKIHashSet	create_spki_hash_set
+services/network/public/cpp/ssl_info_mojom_traits.h	81	(file)	module ssl_info_mojom_traits
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::cert	cert
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::unverified_cert	unverified_cert
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::cert_status	cert_status
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::key_exchange_group	key_exchange_group
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::peer_signature_algorithm	peer_signature_algorithm
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::connection_status	connection_status
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::is_issued_by_known_root	is_issued_by_known_root
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::pkp_bypassed	pkp_bypassed
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::client_cert_sent	client_cert_sent
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::encrypted_client_hello	encrypted_client_hello
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::handshake_type	handshake_type
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::public_key_hashes	public_key_hashes
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::signed_certificate_timestamps	signed_certificate_timestamps
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::ct_policy_compliance	ct_policy_compliance
+services/network/public/cpp/ssl_info_mojom_traits.h	81	StructTraits<network::mojom::SSLInfoDataView, net::SSLInfo>::is_fatal_cert_error	is_fatal_cert_error
+services/network/public/cpp/ssl_info_mojom_traits.cc	54	(file)	module ssl_info_mojom_traits
+services/network/public/cpp/ssl_info_mojom_traits.cc	54	EnumTraits::ToMojom	handshake_type_to_mojom
+services/network/public/cpp/ssl_info_mojom_traits.cc	54	EnumTraits:: FromMojom	handshake_type_from_mojom
+services/network/public/cpp/ssl_info_mojom_traits.cc	54	StructTraits::Read	read
+services/network/public/cpp/storage_access_api_mojom_traits.h	17	(file)	module storage_access_api_mojom_traits
+services/network/public/cpp/storage_access_api_mojom_traits.cc	29	(file)	module storage_access_api_mojom_traits
+services/network/public/cpp/storage_access_api_mojom_traits.cc	29	EnumTraits:: FromMojom	from_mojom
+services/network/public/cpp/storage_access_api_mojom_traits.cc	29	EnumTraits::ToMojom	to_mojom
+services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.h	17	(file)	module supports_loading_mode_parser
+services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.cc	60	(file)	module supports_loading_mode_parser; kKnownLoadingModes
+services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.cc	60	ParseSupportsLoadingMode	parse_supports_loading_mode
+services/network/public/cpp/supports_loading_mode/supports_loading_mode_parser.cc	60	ParseSupportsLoadingMode	parse_supports_loading_mode_from_headers
+services/network/public/cpp/web_transport_send_stream_stats_mojom_traits.h	24	(file)	module web_transport_send_stream_stats_mojom_traits
+services/network/public/cpp/web_transport_send_stream_stats_mojom_traits.h	24	StructTraits<network::mojom::WebTransportSendStreamStatsDataView, net::WebTransportSendStreamStats>::bytes_sent	field bytes_sent
+services/network/public/cpp/web_transport_send_stream_stats_mojom_traits.h	24	StructTraits<network::mojom::WebTransportSendStreamStatsDataView, net::WebTransportSendStreamStats>::bytes_acknowledged	field bytes_acknowledged
+services/network/public/cpp/web_transport_send_stream_stats_mojom_traits.cc	11	(file)	module web_transport_send_stream_stats_mojom_traits
+services/network/public/cpp/web_transport_send_stream_stats_mojom_traits.cc	11	StructTraits:: Read	read
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.h	24	(file)	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.cc	105	(file)	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.cc	105	ComputeRotationMatrixFromGravityAndGeomagnetic	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.cc	105	ComputeAbsoluteOrientationEulerAnglesFromGravityAndGeomagnetic	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.cc	105	AbsoluteOrientationEulerAnglesFusionAlgorithmUsingAccelerometerAndMagnetometer:: AbsoluteOrientationEulerAnglesFusionAlgorithmUsingAccelerometerAndMagnetometer	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/absolute_orientation_euler_angles_fusion_algorithm_using_accelerometer_and_magnetometer.cc	105	AbsoluteOrientationEulerAnglesFusionAlgorithmUsingAccelerometerAndMagnetometer:: GetFusedDataInternal	missing algorithm owned by services-device-s4; re-exported here
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.h	19	(file)	module orientation_quaternion_fusion_algorithm_using_euler_angles; OrientationQuaternionFusionAlgorithmUsingEulerAngles
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	(file)	module orientation_quaternion_fusion_algorithm_using_euler_angles
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	ComputeQuaternionFromEulerAngles	compute_quaternion_from_euler_angles
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	GetQuaternionFusedType	get_quaternion_fused_type
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	GetEulerAngleSourceType	get_euler_angle_source_type
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	OrientationQuaternionFusionAlgorithmUsingEulerAngles:: OrientationQuaternionFusionAlgorithmUsingEulerAngles	new
+services/device/generic_sensor/orientation_quaternion_fusion_algorithm_using_euler_angles.cc	65	OrientationQuaternionFusionAlgorithmUsingEulerAngles::GetFusedDataInternal	get_fused_data_internal
+components/feed/core/v2/feed_network_impl.h	85	(file)	module feed_network_impl; FeedNetworkImpl
+components/feed/core/v2/feed_network_impl.h	85	FeedNetworkImpl::Delegate::GetLanguageTag	Delegate::get_language_tag
+components/feed/core/v2/feed_network_impl.h	85	FeedNetworkImpl::Delegate::GetAccountInfo	Delegate::get_account_info
+components/feed/core/v2/feed_network_impl.h	85	FeedNetworkImpl::Delegate::IsOffline	Delegate::is_offline
+components/feed/core/v2/feed_network_impl.cc	557	(file)	module feed_network_impl
+components/feed/core/v2/feed_network_impl.cc	557	GetFeedQueryURL	get_feed_query_url
+components/feed/core/v2/feed_network_impl.cc	557	GetUrlWithoutQuery	get_url_without_query
+components/feed/core/v2/feed_network_impl.cc	557	CreateApiRequestHeaders	FeedNetworkImpl::create_api_request_headers
+components/feed/core/v2/feed_network_impl.cc	557	ParseAndForwardQueryResponse	parse_and_forward_query_response
+components/feed/core/v2/feed_network_impl.cc	557	AddMothershipPayloadQueryParams	add_mothership_payload_query_params
+components/feed/core/v2/feed_network_impl.cc	557	PopulateRequestBody	populate_request_body
+components/feed/core/v2/feed_network_impl.cc	557	OverrideUrlSchemeHostPort	override_scheme_host_port
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::NetworkFetch	NetworkFetch::new
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::Start	NetworkFetch::start
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::StartAccessTokenFetch	NetworkFetch::start_access_token_fetch
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::MakeFailureResponse	make_failure_response
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::AccessTokenTimeout	NetworkFetch::access_token_timeout
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::AccessTokenFetchFinished	NetworkFetch::access_token_fetch_finished
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::StartLoader	NetworkFetch::start_loader
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::MakeLoader	NetworkFetch::make_loader
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::SetRequestHeaders	NetworkFetch::set_request_headers
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::OnSimpleLoaderComplete	NetworkFetch::on_simple_loader_complete
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::NetworkFetch::GetWeakPtr	NetworkFetch::get_weak_ptr
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::FeedNetworkImpl	FeedNetworkImpl::new
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::~FeedNetworkImpl	FeedNetworkImpl::drop
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::SendQueryRequest	FeedNetwork::send_query_request
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::CancelRequests	FeedNetwork::cancel_requests
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::Send	FeedNetworkImpl::send
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::SendDiscoverApiRequest	FeedNetwork::send_discover_api_request
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::SendAsyncDataRequest	FeedNetwork::send_async_data_request
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::SendComplete	send_complete
+components/feed/core/v2/feed_network_impl.cc	557	FeedNetworkImpl::GetOverriddenUrl	FeedNetworkImpl::get_overridden_url

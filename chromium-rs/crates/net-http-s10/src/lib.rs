@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the vector math, the basic HTTP
-//! stream and the 28 tests of the cache writers have not been compared with
-//! the C++, and the ARM NEON code is not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -31,9 +30,15 @@
 //!
 //! ## Not ported
 //!
-//! - The NEON code of `vector_math` (`cpu/arm`) and the Apple code (`mac`).
-//!   They are in the source tree and are not ported. The x86 code is ported,
-//!   and it runs on every machine (see Differences).
+//! - The NEON code of `vector_math` (`cpu/arm/vector_math_neon.h`) and the
+//!   Apple code (`mac/vector_math_mac.h`) are not ported. The C++ uses NEON on
+//!   Linux arm and aarch64, and the Apple code on Apple systems. This port runs
+//!   the x86 code on every machine instead (see Differences). Its results were
+//!   not compared with the NEON code.
+//! - `URLPattern::MatchesSecurityOrigin` (`extensions/common/url_pattern.cc`)
+//!   is in no crate. The built-in host lookup takes it as the trait method
+//!   `BuiltInHostTable::matches_security_origin`. The pattern parser and matcher
+//!   are not ported here.
 //! - The classes that `NativeMessageHost::Create` constructs, which are in
 //!   `native_message_process_host.cc`, `native_process_launcher.cc` and the
 //!   browser context, outside this slice: the process host class (its `Launch`
@@ -45,12 +50,18 @@
 //! - `http_cache_util_unittest.cc`: `ValidationHeadersTest.Match` is ported as
 //!   `http_cache_util::tests::validation_headers_match`.
 //! - `http_cache_writers_unittest.cc`: all 28 `TEST_F` are ported in
-//!   `http_cache_writers::tests`, with the same names. The names are compared
-//!   with the C++. The inputs and expected values of the tests were compared
-//!   for some tests only; the other tests are not yet compared with the C++.
-//!   The zstd tests are included, since the port treats `NET_DISABLE_ZSTD_COMPRESS` as not
-//!   defined. `ReadMultipleNetworkReadFailed` gets its network error from the
-//!   fixture, not from a transaction with the URL `http://failure.example/`.
+//!   `http_cache_writers::tests`, with the same names, inputs and expected
+//!   values. The zstd tests are included, since the port treats
+//!   `NET_DISABLE_ZSTD_COMPRESS` as not defined. The differences are:
+//!   - `ReadMultipleNetworkReadFailed` gets its network error from the fixture,
+//!     not from a transaction with the URL `http://failure.example/`.
+//!   - `ReadCacheWriteFailure` makes the write fail by setting `fail_writes` on
+//!     the fake disk entry. The C++ sets the soft failure mask and opens the
+//!     entry again. Both make the write fail with the same error, which the
+//!     writers turn into `ERR_CACHE_WRITE_FAILURE`.
+//!   - The three tests that use `RunUntil` on a deferred write run the queue
+//!     until it is idle, and then check the state of the fake. The fake holds
+//!     the deferred write in its `resume` slot.
 //! - `vector_math_test.cc`: all 11 `TEST_F` are ported in
 //!   `vector_math::vector_math_test`. The memory layouts are float offsets into
 //!   the `Vec<f32>` buffers. They match the C++ byte alignments only when the
@@ -72,6 +83,8 @@
 //!   `base::TimeTicks::Now()`.
 //! - `HttpBasicStream::get_alternative_service` returns only the result. The
 //!   C++ never sets its output and returns false.
+//! - `RenewStreamForAuth`'s checks are `debug_assert!`: they run in debug
+//!   builds only.
 //! - `HttpBasicStream::drain` returns the response body drainer, not yet
 //!   started. The owner stores it, starts it with its `ResponseDrainerOwner`,
 //!   and removes it when the drainer reports. The C++ `Drain` does the store
@@ -127,11 +140,18 @@
 //!   run on the network thread.
 //! - `NativeMessageHost::Client` is passed to `start` as `Rc<dyn Client>`. The
 //!   C++ takes a non-owning `Client*`.
-//! - `NativeMessageHost::Create` does not pass the `gfx::NativeView`, the
+//! - `NativeMessageHost::Create` passes the `gfx::NativeView`, the
 //!   `require_native_initiated_connections` flag (false), the empty `connect_id`
-//!   and `error_arg`, or the profile to `NativeProcessLauncher::CreateDefault`.
+//!   and `error_arg`, and the profile to `NativeProcessLauncher::CreateDefault`
+//!   through [`native_message_host::NativeProcessLauncherFactory::create_default_with_args`]
+//!   and [`native_message_host::CreateDefaultArgs`]. The method
 //!   [`native_message_host::NativeProcessLauncherFactory::create_default`] takes
-//!   only the user-level flag and the profile directory.
+//!   only the user-level flag and the profile directory; its default body of
+//!   `create_default_with_args` passes only those two, so a factory that uses
+//!   the other arguments overrides `create_default_with_args`.
+//!   [`native_message_host::create_process_host`] has no window and passes
+//!   `None`, as for a background page. The window comes with
+//!   [`native_message_host::create_process_host_with_native_view`].
 //! - `ValidationHeaders::MaybeCreate` returns `Result<Option<_>, &str>`, as
 //!   `base::expected<std::optional<_>, string_view>` does.
 //! - `ConvertJobSettingToClientInfo` returns `None` where the C++ fails a

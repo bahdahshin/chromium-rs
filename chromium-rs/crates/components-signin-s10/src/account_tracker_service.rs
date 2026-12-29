@@ -28,13 +28,18 @@ use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
 use chromium_base::task::TaskQueue;
 use chromium_base::value::{Dict, List, Value};
+use components_metrics_s2::signin_constants::NO_HOSTED_DOMAIN_FOUND;
 use components_prefs_s1::pref_registry::PrefRegistry;
 use components_prefs_s1::pref_registry::{RegisteredPrefType, NO_REGISTRATION_FLAGS};
 use components_prefs_s1::pref_registry_simple::PrefRegistrySimple;
 use components_prefs_s2::pref_service::PrefService;
 use components_prefs_s2::scoped_user_pref_update::ScopedListPrefUpdate;
+use components_signin_s1::account_capabilities_constants::{
+    IS_SUBJECT_TO_ACCOUNT_LEVEL_ENTERPRISE_POLICIES_CAPABILITY_NAME,
+    IS_SUBJECT_TO_ENTERPRISE_POLICIES_CAPABILITY_NAME,
+};
 use components_signin_s1::signin_pref_names as prefs;
-use components_signin_s1::tribool::Tribool;
+use components_signin_s1::tribool::{tribool_from_bool, Tribool};
 use components_signin_s2::signin_metrics::AccessPoint;
 use components_signin_s3::signin_switches::GAIA_ACCOUNT_ID_ENFORCEMENT;
 use components_signin_s5::account_info::{AccountInfo, AccountInfoBuilder};
@@ -45,8 +50,9 @@ use ui_gfx_s1::image::Image;
 
 use crate::account_capabilities::AccountCapabilities;
 use crate::account_info_util::{
-    deserialize_account_info, deserialize_account_info_for_chromeos, serialize_account_info,
-    ACCOUNT_CAPABILITY_OVERRIDES_KEY, ACCOUNT_ID_KEY, LAST_DOWNLOADED_IMAGE_URL_WITH_SIZE_KEY,
+    account_info_from_user_info, deserialize_account_info, deserialize_account_info_for_chromeos,
+    serialize_account_info, ACCOUNT_CAPABILITY_OVERRIDES_KEY, ACCOUNT_ID_KEY,
+    LAST_DOWNLOADED_IMAGE_URL_WITH_SIZE_KEY,
 };
 
 /// The account info that the service stores and reports.
@@ -77,9 +83,8 @@ pub enum AccountIdMigrationState {
 }
 
 impl AccountIdMigrationState {
-    /// Reads the value of the preference. A value that is not a state is read
-    /// as `NotStarted`. The C++ keeps the raw integer, and its
-    /// `PickAccountIdForAccount` has no case for such a value.
+    /// Reads the value of the preference. Any value that is not a known state
+    /// is read as `NotStarted`.
     fn from_pref_value(value: i32) -> Self {
         match value {
             1 => Self::InProgress,
@@ -710,7 +715,7 @@ impl AccountTrackerService {
     /// `AccountTrackerService::StartTrackingAccount`. Starts tracking
     /// `account_id`, which must not be empty. Does nothing if it is tracked.
     pub fn start_tracking_account(&self, account_id: &CoreAccountId) {
-        // DUMP_WILL_BE_CHECK: a crash report in C++, not a crash.
+        // Checked in debug builds only.
         debug_assert!(!account_id.empty());
         if self.accounts.borrow().contains_key(account_id) {
             return;
@@ -1272,6 +1277,73 @@ impl AccountTrackerService {
             .borrow_mut()
             .insert(account_id.clone(), account_info);
     }
+}
+
+/// `signin::SimulateSuccessfulFetchOfAccountInfo`: stores the user info of
+/// `account_id`, as a successful fetch would, and sets the enterprise
+/// capabilities of the account from `hosted_domain`. The C++ helper reaches the
+/// tracker through an `IdentityManager`; here the tracker is given directly.
+///
+/// # Panics
+///
+/// Does not store anything if the user info has no valid Gaia ID or email.
+/// Panics if the managed state of the account is not the one that was set, as
+/// the C++ `CHECK_EQ` does.
+#[allow(clippy::too_many_arguments)]
+pub fn simulate_successful_fetch_of_account_info(
+    tracker: &AccountTrackerService,
+    account_id: &CoreAccountId,
+    email: &str,
+    gaia: &GaiaId,
+    hosted_domain: &str,
+    full_name: &str,
+    given_name: &str,
+    locale: &str,
+    picture_url: &str,
+) {
+    let mut user_info = Dict::new();
+    user_info.insert("id".to_owned(), Value::from(gaia.as_str()));
+    user_info.insert("email".to_owned(), Value::from(email));
+    user_info.insert("hd".to_owned(), Value::from(hosted_domain));
+    user_info.insert("name".to_owned(), Value::from(full_name));
+    user_info.insert("given_name".to_owned(), Value::from(given_name));
+    user_info.insert("locale".to_owned(), Value::from(locale));
+    user_info.insert("picture".to_owned(), Value::from(picture_url));
+    if let Some(account_info) =
+        account_info_from_user_info(&user_info, &tracker.environment.features)
+    {
+        tracker.set_account_info_from_user_info(account_id, &account_info);
+    }
+
+    let managed = !hosted_domain.is_empty() && hosted_domain != NO_HOSTED_DOMAIN_FOUND;
+    let capabilities = AccountCapabilities::from(BTreeMap::from([
+        (
+            IS_SUBJECT_TO_ENTERPRISE_POLICIES_CAPABILITY_NAME.to_owned(),
+            managed,
+        ),
+        (
+            IS_SUBJECT_TO_ACCOUNT_LEVEL_ENTERPRISE_POLICIES_CAPABILITY_NAME.to_owned(),
+            managed,
+        ),
+    ]));
+    tracker.set_account_capabilities(account_id, &capabilities);
+    assert_eq!(
+        tracker.get_account_info(account_id).is_managed(),
+        tribool_from_bool(managed),
+        "the managed state of the account is the one that was fetched"
+    );
+}
+
+/// `signin::SimulateAccountImageFetch`: sets the avatar image of `account_id`,
+/// as a completed image fetch does. The C++ helper reaches the tracker through
+/// an `IdentityManager`; here the tracker is given directly.
+pub fn simulate_account_image_fetch(
+    tracker: &AccountTrackerService,
+    account_id: &CoreAccountId,
+    image_url_with_size: &str,
+    image: &Image,
+) {
+    tracker.set_account_image(account_id, image_url_with_size, image);
 }
 
 #[cfg(test)]

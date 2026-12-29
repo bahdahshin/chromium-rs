@@ -20,8 +20,8 @@
 use super::*;
 
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, BTreeSet};
-use std::rc::Rc;
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::rc::{Rc, Weak};
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 
@@ -457,6 +457,44 @@ fn not_modeled(method: &str) -> ! {
     panic!("the fake shard does not model {method} yet")
 }
 
+/// The callbacks of a [`MemoryShard`] that it has not run yet.
+///
+/// While `defer` is set, the shard queues each callback instead of running it,
+/// as the C++ shard posts its callbacks to its task runner. The shard owns the
+/// queue strongly, and the test keeps a [`Weak`] handle. So when the store is
+/// dropped, the queued callbacks are dropped with it and never run.
+#[derive(Default)]
+pub struct PendingCallbacks {
+    defer: bool,
+    queue: VecDeque<Box<dyn FnOnce()>>,
+}
+
+/// The handle that a test keeps of the queue of a shard.
+pub type PendingHandle = Weak<RefCell<PendingCallbacks>>;
+
+/// `FlushPendingTask()` of the fixture: runs the queued callbacks, including
+/// the callbacks that a callback queues in turn. Nothing runs if the shard has
+/// been dropped.
+pub fn flush_pending(pending: &PendingHandle) {
+    while let Some(queue) = pending.upgrade() {
+        // The borrow ends before the callback runs, so that a callback can
+        // queue another callback.
+        let next = queue.borrow_mut().queue.pop_front();
+        match next {
+            Some(run) => run(),
+            None => break,
+        }
+    }
+}
+
+/// Sets whether the shard whose queue is `pending` defers its callbacks. Does
+/// nothing if the shard has been dropped.
+pub fn set_defer(pending: &PendingHandle, defer: bool) {
+    if let Some(queue) = pending.upgrade() {
+        queue.borrow_mut().defer = defer;
+    }
+}
+
 /// A shard that keeps its entries in a [`MemoryDb`].
 pub struct MemoryShard {
     db: MemoryDbHandle,
@@ -473,6 +511,8 @@ pub struct MemoryShard {
     load_index_on_init: bool,
     /// The ID of this shard, which the iterators carry.
     shard_id: SqlPersistentStoreShardId,
+    /// The callbacks that this shard has queued or will queue.
+    pending: Rc<RefCell<PendingCallbacks>>,
 }
 
 impl MemoryShard {
@@ -491,6 +531,22 @@ impl MemoryShard {
             to_be_deleted: RefCell::new(Vec::new()),
             load_index_on_init,
             shard_id,
+            pending: Rc::new(RefCell::new(PendingCallbacks::default())),
+        }
+    }
+
+    /// The handle of the queue of this shard, for the test.
+    pub fn pending_handle(&self) -> PendingHandle {
+        Rc::downgrade(&self.pending)
+    }
+
+    /// Runs `run` now, or queues it while the shard defers its callbacks.
+    fn deliver(&self, run: impl FnOnce() + 'static) {
+        let defer = self.pending.borrow().defer;
+        if defer {
+            self.pending.borrow_mut().queue.push_back(Box::new(run));
+        } else {
+            run();
         }
     }
 
@@ -724,12 +780,12 @@ impl BackendShard for MemoryShard {
         if result.is_ok() && self.load_index_on_init {
             self.load_index_now();
         }
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn open_or_create_entry(&self, key: &CacheEntryKey, callback: EntryInfoOrErrorCallback) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = {
@@ -739,12 +795,12 @@ impl BackendShard for MemoryShard {
                 None => Ok(db.insert_row(key, Time::default())),
             }
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn open_entry(&self, key: &CacheEntryKey, callback: EntryInfoOrErrorCallback) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = {
@@ -754,7 +810,7 @@ impl BackendShard for MemoryShard {
                 None => Err(Error::NotFound),
             }
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn create_entry(
@@ -764,7 +820,7 @@ impl BackendShard for MemoryShard {
         callback: EntryInfoOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = {
@@ -775,7 +831,7 @@ impl BackendShard for MemoryShard {
                 Ok(db.insert_row(key, creation_time))
             }
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn doom_entry(
@@ -786,7 +842,7 @@ impl BackendShard for MemoryShard {
         callback: ErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(error);
+            self.deliver(move || callback(error));
             return;
         }
         let error = {
@@ -799,7 +855,7 @@ impl BackendShard for MemoryShard {
                 _ => Error::NotFound,
             }
         };
-        callback(error);
+        self.deliver(move || callback(error));
     }
 
     fn delete_doomed_entry(
@@ -809,7 +865,7 @@ impl BackendShard for MemoryShard {
         callback: DeletedSharedCacheResourceOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = {
@@ -826,7 +882,7 @@ impl BackendShard for MemoryShard {
                 None => Err(Error::NotFound),
             }
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn delete_live_entry(
@@ -835,7 +891,7 @@ impl BackendShard for MemoryShard {
         callback: DeletedSharedCacheResourcesOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = {
@@ -848,16 +904,16 @@ impl BackendShard for MemoryShard {
                 None => Err(Error::NotFound),
             }
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn delete_all_entries(&self, callback: RepeatingCallback<Error>) {
         if let Err(error) = self.check_database_status() {
-            callback(error);
+            self.deliver(move || callback(error));
             return;
         }
         self.db.borrow_mut().rows.clear();
-        callback(Error::Ok);
+        self.deliver(move || callback(Error::Ok));
     }
 
     fn delete_live_entries_between(
@@ -868,7 +924,7 @@ impl BackendShard for MemoryShard {
         callback: RepeatingCallback<DeletedSharedCacheResourcesOrError>,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         // `last_used >= initial_time AND last_used < end_time AND doomed = 0`.
@@ -889,7 +945,7 @@ impl BackendShard for MemoryShard {
             // This fake has no shared cache, so nothing is deleted from one.
             Ok(Vec::new())
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn update_entry_last_used_by_key(
@@ -899,7 +955,7 @@ impl BackendShard for MemoryShard {
         callback: ErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(error);
+            self.deliver(move || callback(error));
             return;
         }
         let error = {
@@ -912,7 +968,7 @@ impl BackendShard for MemoryShard {
                 None => Error::NotFound,
             }
         };
-        callback(error);
+        self.deliver(move || callback(error));
     }
 
     fn write_entry_data_and_metadata(
@@ -929,7 +985,7 @@ impl BackendShard for MemoryShard {
         callback: ResIdOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = self.write_entry_data_and_metadata_in_db(
@@ -949,7 +1005,7 @@ impl BackendShard for MemoryShard {
                 error as i64,
             );
         }
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn write_entry_data(
@@ -966,7 +1022,7 @@ impl BackendShard for MemoryShard {
         callback: ResIdOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let result = self.write_entry_data_in_db(
@@ -980,7 +1036,7 @@ impl BackendShard for MemoryShard {
             header_size,
             max_sparse_data_size,
         );
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn read_entry_data(
@@ -995,13 +1051,13 @@ impl BackendShard for MemoryShard {
         callback: ReadResultOrErrorCallback,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         // `ReadEntryDataInternal`: the arguments are checked first.
         let valid = offset >= 0 && buf_len >= 0 && i64::from(buf_len) <= i64::from(buffer.size());
         if !valid {
-            callback(Err(Error::InvalidArgument));
+            self.deliver(move || callback(Err(Error::InvalidArgument)));
             return;
         }
         let bytes = {
@@ -1016,11 +1072,12 @@ impl BackendShard for MemoryShard {
             "the read buffer must be a FillOnceIOBuffer in the fake"
         );
         let read_bytes = i32::try_from(bytes.len()).unwrap_or(i32::MAX);
-        callback(Ok(ReadResult {
+        let result = Ok(ReadResult {
             read_bytes,
             cache_buffer: None,
             cache_buffer_offset: 0,
-        }));
+        });
+        self.deliver(move || callback(result));
     }
 
     fn move_blobs_to_shared_cache(
@@ -1043,7 +1100,7 @@ impl BackendShard for MemoryShard {
     ) {
         if self.check_database_status().is_err() {
             // The default RangeResult is an error with no range.
-            callback(RangeResult::default());
+            self.deliver(move || callback(RangeResult::default()));
             return;
         }
         let result = {
@@ -1051,7 +1108,7 @@ impl BackendShard for MemoryShard {
             let blobs = db.index_of(res_id).map(|index| &db.rows[index].blobs);
             available_range(blobs, offset, len)
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn calculate_size_of_entries_between(
@@ -1061,14 +1118,14 @@ impl BackendShard for MemoryShard {
         callback: RepeatingCallback<Int64OrError>,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(Err(error));
+            self.deliver(move || callback(Err(error)));
             return;
         }
         let size = self
             .db
             .borrow()
             .size_of_entries_between(initial_time, end_time);
-        callback(Ok(size));
+        self.deliver(move || callback(Ok(size)));
     }
 
     fn open_next_entry(
@@ -1077,7 +1134,7 @@ impl BackendShard for MemoryShard {
         callback: OptionalEntryInfoWithKeyAndIteratorCallback,
     ) {
         if self.check_database_status().is_err() {
-            callback(None);
+            self.deliver(move || callback(None));
             return;
         }
         // The live entry with the highest ID below the iterator's ID.
@@ -1097,7 +1154,7 @@ impl BackendShard for MemoryShard {
                     iterator: EntryIterator(ResIdAndShardId::new(row.res_id, self.shard_id)),
                 })
         };
-        callback(result);
+        self.deliver(move || callback(result));
     }
 
     fn has_pending_eviction(&self) -> bool {
@@ -1117,7 +1174,7 @@ impl BackendShard for MemoryShard {
         callback: RepeatingCallback<EvictionResult>,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(EvictionResult::new(error, 0, Vec::new()));
+            self.deliver(move || callback(EvictionResult::new(error, 0, Vec::new())));
             return;
         }
         not_modeled("StartEviction")
@@ -1132,7 +1189,7 @@ impl BackendShard for MemoryShard {
         callback: RepeatingCallback<EvictionResult>,
     ) {
         if let Err(error) = self.check_database_status() {
-            callback(EvictionResult::new(error, 0, Vec::new()));
+            self.deliver(move || callback(EvictionResult::new(error, 0, Vec::new())));
             return;
         }
         not_modeled("ResumePendingEviction")
@@ -1143,7 +1200,8 @@ impl BackendShard for MemoryShard {
     }
 
     fn get_entry_count_async(&self, callback: RepeatingCallback<i32>) {
-        callback(self.get_entry_count());
+        let count = self.get_entry_count();
+        self.deliver(move || callback(count));
     }
 
     fn get_size_of_all_entries(&self) -> i64 {
@@ -1152,11 +1210,11 @@ impl BackendShard for MemoryShard {
 
     fn load_in_memory_index(&self, callback: RepeatingCallback<Error>) {
         if let Err(error) = self.check_database_status() {
-            callback(error);
+            self.deliver(move || callback(error));
             return;
         }
         self.load_index_now();
-        callback(Error::Ok);
+        self.deliver(move || callback(Error::Ok));
     }
 
     fn maybe_run_cleanup_doomed_entries(
@@ -1183,7 +1241,7 @@ impl BackendShard for MemoryShard {
             "Net.SqlDiskCache.DeleteDoomedEntriesCount",
             i64::try_from(ids.len()).unwrap_or(i64::MAX),
         );
-        callback(Ok(Vec::new()));
+        self.deliver(move || callback(Ok(Vec::new())));
         true
     }
 
@@ -4958,4 +5016,357 @@ fn get_eviction_urgency() {
     }
 
     assert_eq!(store.get_eviction_urgency(), EvictionUrgency::Needed);
+}
+
+/// A store on one fake database whose shard can defer its callbacks. The
+/// store is not initialized. The test keeps a [`PendingHandle`], which does not
+/// keep the shard alive.
+fn pending_store(db: &MemoryDbHandle) -> (Rc<SqlPersistentStore>, PendingHandle) {
+    let features = features_with(&[]);
+    let shard = MemoryShard::new(
+        db.clone(),
+        Histograms::default(),
+        SQL_DISK_CACHE_LOAD_INDEX_ON_INIT.get(&features),
+        SqlPersistentStoreShardId(0),
+    );
+    let pending = shard.pending_handle();
+    let store = SqlPersistentStore::new(
+        features,
+        Histograms::default(),
+        Arc::new(SharedClock::new()),
+        DEFAULT_MAX_BYTES,
+        vec![Arc::new(InlineRunner) as Arc<dyn ShardTaskRunner>],
+        vec![Box::new(shard) as Box<dyn BackendShard>],
+        None,
+        Box::new(NoAsyncTaskManager),
+    );
+    (store, pending)
+}
+
+/// [`pending_store`], initialized with the callbacks run at once, as the
+/// fixture's `CreateAndInitStore` does.
+fn initialized_pending_store(db: &MemoryDbHandle) -> (Rc<SqlPersistentStore>, PendingHandle) {
+    let (store, pending) = pending_store(db);
+    assert_eq!(init(&store), Error::Ok);
+    (store, pending)
+}
+
+/// A store with a deferring shard has its callbacks queued after `set_defer`
+/// (`store_.reset()` in the C++ tests) and dropped with the store. Each test
+/// drops the store, flushes the queue, and checks that the callback did not run.
+fn assert_callback_not_run_after_store_destruction(
+    store: Rc<SqlPersistentStore>,
+    pending: &PendingHandle,
+    callback_run: &Cell<bool>,
+) {
+    drop(store);
+    flush_pending(pending);
+    assert!(!callback_run.get());
+}
+
+#[test]
+fn initialize_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.initialize(Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn create_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.create_entry(&key, Time::default(), Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn open_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let key = make_key("my-key");
+    {
+        let (store, _pending) = initialized_pending_store(&db);
+        assert!(sync_create_entry(&store, &key).is_ok());
+    }
+    let (store, pending) = initialized_pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.open_entry(&key, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn open_or_create_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.open_or_create_entry(&key, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn doom_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.doom_entry(&key, res_id, false, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn delete_doomed_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    assert_eq!(sync_doom_entry(&store, &key, res_id), Error::Ok);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.delete_doomed_entry(&key, res_id, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn delete_live_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    assert!(sync_create_entry(&store, &key).is_ok());
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.delete_live_entry(&key, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn delete_all_entries_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.delete_all_entries(Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn open_next_entry_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.open_next_entry(&EntryIterator::default(), Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn delete_live_entries_between_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.delete_live_entries_between(
+        Time::default(),
+        Time::MAX,
+        Vec::new(),
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn update_entry_last_used_by_key_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    assert!(sync_create_entry(&store, &key).is_ok());
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.update_entry_last_used_by_key(&key, Time::default(), Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn update_last_used_by_res_id_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.write_entry_data_and_metadata(
+        &key,
+        Some(res_id),
+        None,
+        EntryWriteBuffer::new(None, 0, 0),
+        Time::default(),
+        None,
+        None,
+        0,
+        false,
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn update_entry_header_and_last_used_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let callback_run = Rc::new(Cell::new(false));
+    let buffer: Rc<dyn IOBuffer> = Rc::new(StringIOBuffer::new(b"data".to_vec()));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.write_entry_data_and_metadata(
+        &key,
+        Some(res_id),
+        None,
+        EntryWriteBuffer::new(None, 0, 0),
+        Time::default(),
+        None,
+        Some(buffer),
+        4,
+        false,
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn write_data_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let data = b"hello world".to_vec();
+    let size = i32::try_from(data.len()).unwrap_or(i32::MAX);
+    let buffer: Rc<dyn IOBuffer> = Rc::new(StringIOBuffer::new(data));
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.write_entry_data(
+        &key,
+        &ResIdOrTime::ResId(res_id),
+        0,
+        EntryWriteBuffer::new(Some(buffer), size, 0),
+        false,
+        false,
+        false,
+        0,
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn read_data_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let buffer: Rc<dyn IOBuffer> = Rc::new(FillOnceIOBuffer::new(10));
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.read_entry_data(
+        &key,
+        res_id,
+        0,
+        buffer,
+        10,
+        10,
+        false,
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn get_entry_available_range_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let res_id = create_entry_and_get_res_id(&store, &key);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.get_entry_available_range(&key, res_id, 0, 100, Box::new(move |_| run.set(true)));
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn calculate_size_of_entries_between_callback_not_run_on_store_destruction() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.calculate_size_of_entries_between(
+        Time::default(),
+        Time::MAX,
+        Box::new(move |_| run.set(true)),
+    );
+    assert_callback_not_run_after_store_destruction(store, &pending, &callback_run);
+}
+
+#[test]
+fn deferred_callback_runs_when_flushed_while_store_is_alive() {
+    let db = new_db();
+    let (store, pending) = initialized_pending_store(&db);
+    let key = make_key("my-key");
+    let callback_run = Rc::new(Cell::new(false));
+    set_defer(&pending, true);
+    let run = callback_run.clone();
+    store.open_or_create_entry(&key, Box::new(move |result| run.set(result.is_ok())));
+    assert!(!callback_run.get());
+    flush_pending(&pending);
+    assert!(callback_run.get());
+}
+
+/// The part of `StaticResourceSizeEstimation` that the fake can check. The
+/// C++ test then measures the database file, which the fake does not have.
+#[test]
+fn static_resource_size_estimation() {
+    let db = new_db();
+    let store = store_on(&db, Histograms::default(), features_with(&[]));
+    const NUM_ENTRIES: i64 = 1000;
+    const KEY_SIZE: usize = 100;
+    let mut total_key_size: i64 = 0;
+    for i in 0..NUM_ENTRIES {
+        // A key of a fixed size.
+        let key_str = format!("key-{i:04}");
+        let key_str = format!("{key_str:<KEY_SIZE$}");
+        let key = make_key(&key_str);
+        assert!(sync_create_entry(&store, &key).is_ok());
+        total_key_size += i64::try_from(key.string().len()).unwrap_or(0);
+    }
+    assert_eq!(store.get_entry_count(), 1000);
+    // The size calculated by the store.
+    assert_eq!(
+        store.get_size_of_all_entries(),
+        total_key_size + NUM_ENTRIES * i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE)
+    );
 }

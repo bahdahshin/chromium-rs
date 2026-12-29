@@ -54,11 +54,8 @@
 //!   `std::time::SystemTime`. The C++ elapsed timers for the duration
 //!   histograms measure thread time; these measure wall-clock time.
 //! - `v4_store`: the client state is kept as the exact bytes of the server
-//!   (`state_bytes`), and written and sent back as they are. The `&str`
-//!   accessors (`state()`, and `SbStore::get_store_state`, which returns `&str`
-//!   in `components-safe-browsing-s6`) read the same bytes with invalid UTF-8
-//!   replaced, because that trait returns text. A caller that needs the exact
-//!   bytes must read `state_bytes`.
+//!   and written and sent back as they are. Only the store information for the
+//!   debugging page shows it as text, with invalid UTF-8 replaced.
 //! - `v4_store`: `apply_update` runs the update on the calling thread and posts
 //!   the callback to the runner, instead of a thread task runner.
 //! - `v4_store`: `DeleteFile` deletes an empty directory as well as a file,

@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the last check of three C++ tests
-//! needs the session class of `components-optimization-guide-s12`.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -22,12 +22,15 @@
 //!
 //! ## Not ported
 //!
-//! - `components/zucchini/imposed_ensemble_matcher.{h,cc}` is in no slice of
-//!   this crate.
-//! - The sessions of the broker (`SessionImpl`, `session_impl.cc`) are in
-//!   `components-optimization-guide-s12`, which does not port them yet. The
-//!   broker creates sessions through [`model_broker_client::SessionFactory`],
-//!   and the tests use a fake of it.
+//! - `components/zucchini/imposed_ensemble_matcher.{h,cc}` is not in this crate.
+//!   It is ported in `components-update-client-s3`.
+//! - The sessions of the broker are `SessionImpl` of
+//!   `components-optimization-guide-s12`. The broker creates them through
+//!   [`model_broker_client::SessionFactory`]. The broker tests use fakes of it,
+//!   except the three tests that end with `ExecuteModel()` on a session, which
+//!   use [`test_support::SessionImplFactory`]. `SessionImpl` cannot be a
+//!   `dyn OnDeviceSession`, so its handle serves `execute_model()`, `add_context()`,
+//!   `score()` and the accessors, and panics on the other calls.
 //! - The mojo bad-message close is not in the mojo bindings of this workspace:
 //!   the broker calls the `ReportBadMessageCallback` it is given.
 //! - `LOG()` messages are not written, as in the rest of the workspace (see
@@ -39,31 +42,23 @@
 //! ## Tests not ported
 //!
 //! The tests of `model_broker_client_unittest.cc` and `model_broker_impl_unittest.cc`
-//! that are not in the crate, with the reason for each:
+//! that are not in the crate, with the reason for each: none.
 //!
-//! - `ModelBrokerClientTest` tests that run through `FakeManifestBroker` and
-//!   `ScenarioBuilder` (`manifest_broker/test/`). The fixture drives
-//!   `ManifestBrokerState`, whose implementation file
-//!   `manifest_broker/manifest_broker_state.cc` is in no slice, and the fixture
-//!   files of `manifest_broker/test/` are in no slice either. The tests are
-//!   `ReentrantDestructionInCheckAvailabilityCallback`,
-//!   `CheckAvailabilityDoesNotCreateSubscriber`,
-//!   `CheckAvailabilityRejectsUnknownUseCase`,
-//!   `CheckAvailabilityReportsTransientErrorDetailedReason`,
-//!   `CheckAvailabilityToolUseMatchesModelClient`,
-//!   `BrokerDestructionWithQueuedCheckAvailability`, `PendingClient`,
-//!   `ReadyWithSetupClient`, `ReadyWithUseCaseClient`, `GetConfigNulloptWhenNotSet`
-//!   and `UnavailableAdaptationRejectsSession`.
-//! - `UnavailableDisconnectsOpenSessionsImmediately`,
-//!   `DrainingClientDisconnectInvalidatesSessions` and
-//!   `UnavailableDestroysDrainingClientsAndDisconnectsSessions` are ported up to
-//!   their last check. That check calls `ExecuteModel()` on a session and expects
-//!   it to fail. The call runs `SessionImpl::ExecuteModel` (`session_impl.cc`,
-//!   in the slice of `components-optimization-guide-s12`, not ported there yet),
-//!   so the check is missing from these three tests.
+//! Three tests of `model_broker_client_unittest.cc` run through
+//! `FakeManifestBroker` and `ScenarioBuilder` (`manifest_broker/test/`), which
+//! are in no slice. Their ported versions, `reentrant_destruction_in_check_availability_callback`,
+//! `check_availability_does_not_create_subscriber` and
+//! `check_availability_reports_transient_error_detailed_reason`, use a fake of
+//! `ManifestBrokerState` instead (see the next section).
 //!
 //! The tests that are written are in `model_broker_client::tests`,
-//! `model_broker_client::unavailable_tests` and `model_broker_impl::tests`.
+//! `model_broker_client::unavailable_tests` and `model_broker_impl::tests`. The
+//! three tests that end with `ExecuteModel()` on a session (the C++ names
+//! `UnavailableDisconnectsOpenSessionsImmediately`,
+//! `DrainingClientDisconnectInvalidatesSessions` and
+//! `UnavailableDestroysDrainingClientsAndDisconnectsSessions`) run that check on
+//! a real `SessionImpl` made with the options of the client. Its final status is
+//! the error of the C++ `ResponseHolder`.
 //!
 //! ## Differences from the C++
 //!
@@ -96,8 +91,23 @@
 //!   has a `PrefService`. The broker takes it through the trait
 //!   [`model_broker_impl::UsageTracker`], which that type implements. The priority
 //!   is [`model_broker_impl::UsagePriority`], the type of the same crate.
+//! - `ManifestBrokerState` (slice `components-optimization-guide-core-model-execution-manifest-broker-3`,
+//!   no crate) is replaced in the three availability tests by a test-only fake,
+//!   `FakeManifestState` in `model_broker_client::tests`. It has the eligibility
+//!   rule of `ManifestSolutionFactory`: a use case that was not requested is
+//!   `NoOnDeviceFeatureUsed`, and a requested one is `InsufficientDiskSpaceForCaches`
+//!   when `is_free_disk_space_too_low_for_on_device_model_caches_build` of
+//!   `components-optimization-guide-s9` holds for its free space. Asset downloads,
+//!   the 10 second freshness of the disk space and the refresh timing are not
+//!   modelled: the fake refreshes synchronously and reads the free space each time.
 //! - The fake sessions of the tests do not run a model: their `execute_model` does
 //!   nothing.
+//! - The request of the session tests is [`test_support::ExampleRequest`], which
+//!   has only `string_value` (field 2) of `ExampleForTestingRequest`. Its other
+//!   fields are kept as unknown bytes. The C++ tests read only that field.
+//! - In the session tests, [`test_support::SessionImplHandle`] keeps the token
+//!   limits and the feature metadata of a session out of its `dyn` calls. Only
+//!   the calls listed in the module are served.
 
 pub mod ensemble_matcher;
 pub mod heuristic_ensemble_matcher;

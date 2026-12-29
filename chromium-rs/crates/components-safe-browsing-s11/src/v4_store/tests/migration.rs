@@ -144,7 +144,7 @@ fn test_migration_success() {
     assert!(!path_exists(&fixture.v5_path("foo")));
 
     // Verify state.
-    assert_eq!("v5_version", store.state());
+    assert_eq!(b"v5_version", store.state());
     assert_eq!(b"abcd".as_slice(), store.hash_prefix_map.view()[&4]);
 
     V4StoreTest::expect_unique_sample(
@@ -171,7 +171,7 @@ fn test_migration_success_no_hash_file() {
     assert!(path_exists(&fixture.store_path));
     assert!(!path_exists(&fixture.v5_store_path));
 
-    assert_eq!("v5_version", store.state());
+    assert_eq!(b"v5_version", store.state());
     assert!(store.hash_prefix_map.view().is_empty());
 
     V4StoreTest::expect_unique_sample(

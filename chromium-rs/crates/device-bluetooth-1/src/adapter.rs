@@ -485,8 +485,9 @@ mod tests {
     use crate::filter::DiscoveryFilter;
     use crate::platform::{DiscoverySessionOutcome, Observer};
     use crate::testing::{
-        counter, harness, FakeDevice, FakeFilter, FakeGattCharacteristic, FakeGattDescriptor,
-        FakeGattService, FakeLowEnergyDelegate, FakeObserver, LowEnergyScanStart,
+        counter, harness, registered_gatt_service_ids, FakeDevice, FakeFilter,
+        FakeGattCharacteristic, FakeGattDescriptor, FakeGattService, FakeLowEnergyDelegate,
+        FakeObserver, LocalGattServices, LowEnergyScanStart,
     };
     use chromium_base::time::TimeDelta;
     use device_bluetooth_s1::bluetooth_low_energy_scan_session::Delegate as LowEnergyScanSessionDelegate;
@@ -857,5 +858,119 @@ mod tests {
         drop(shared);
         assert!(weak.upgrade().is_none());
         assert!(weak_for_testing.upgrade().is_none());
+    }
+
+    /// `kTestUUIDGenericAttribute` of `BluetoothTestBase`.
+    const TEST_UUID_GENERIC_ATTRIBUTE: &str = "00001801-0000-1000-8000-00805f9b34fb";
+
+    /// A harness whose platform has a GATT server, and the list of its services.
+    fn gatt_harness() -> (crate::testing::Harness, LocalGattServices) {
+        let mut h = harness();
+        let services: LocalGattServices = Rc::new(RefCell::new(Vec::new()));
+        h.adapter.platform_mut().local_gatt_services = Some(services.clone());
+        (h, services)
+    }
+
+    /// `adapter_->CreateLocalGattService(uuid, true, nullptr)`.
+    fn create_primary_service(h: &crate::testing::Harness) -> Rc<dyn LocalGattService> {
+        h.adapter
+            .create_local_gatt_service(TEST_UUID_GENERIC_ATTRIBUTE, true)
+            .expect("the platform has a GATT server")
+    }
+
+    /// Runs one request with a success and an error callback. Returns true if
+    /// the success callback ran, and false if the error callback ran. Each
+    /// callback must run at most once, and exactly one must run.
+    fn call_once(request: impl FnOnce(Box<dyn FnOnce()>, Box<dyn FnOnce()>)) -> bool {
+        let (success, on_success) = counter();
+        let (error, on_error) = counter();
+        request(on_success, on_error);
+        match (success.get(), error.get()) {
+            (1, 0) => true,
+            (0, 1) => false,
+            other => panic!("expected one callback, got {other:?}"),
+        }
+    }
+
+    fn ids(values: &[usize]) -> BTreeSet<usize> {
+        values.iter().copied().collect()
+    }
+
+    #[test]
+    fn register_local_gatt_services() {
+        // RegisterLocalGattServices. A service registers once: a second Register
+        // fails, and so does a second Unregister. The C++ test also creates a
+        // characteristic and a descriptor on the service and checks nothing
+        // about them. The LocalGattService trait has no characteristic
+        // methods, so they are not created here.
+        let (h, _services) = gatt_harness();
+        let service = create_primary_service(&h);
+        assert!(call_once(|ok, err| service.register(ok, err)));
+        assert!(!call_once(|ok, err| service.register(ok, err)));
+        assert!(call_once(|ok, err| service.unregister(ok, err)));
+        assert!(!call_once(|ok, err| service.unregister(ok, err)));
+    }
+
+    #[test]
+    fn register_multiple_services() {
+        // RegisterMultipleServices. The services are numbered 0, 1 and 2 in
+        // creation order, and the registered set changes as in the C++ test.
+        let (h, services) = gatt_harness();
+        let service2 = create_primary_service(&h);
+        let service3 = create_primary_service(&h);
+        let service4 = create_primary_service(&h);
+
+        assert!(call_once(|ok, err| service2.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[0]));
+
+        assert!(call_once(|ok, err| service3.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[0, 1]));
+
+        assert!(call_once(|ok, err| service2.unregister(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[1]));
+
+        assert!(call_once(|ok, err| service4.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[1, 2]));
+
+        // Service 3 is already registered, so its second Register fails.
+        assert!(!call_once(|ok, err| service3.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[1, 2]));
+
+        assert!(call_once(|ok, err| service3.unregister(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[2]));
+
+        assert!(call_once(|ok, err| service4.unregister(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[]));
+    }
+
+    #[test]
+    fn delete_services() {
+        // DeleteServices. Delete removes a service from the registered set,
+        // whether or not it is registered, and a new service can then register.
+        let (h, services) = gatt_harness();
+        let service2 = create_primary_service(&h);
+        let service3 = create_primary_service(&h);
+
+        assert!(call_once(|ok, err| service2.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[0]));
+
+        assert!(call_once(|ok, err| service3.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[0, 1]));
+
+        assert!(call_once(|ok, err| service2.unregister(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[1]));
+
+        service2.delete();
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[1]));
+
+        service3.delete();
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[]));
+
+        // Create a service, register it and then delete it.
+        let service4 = create_primary_service(&h);
+        assert!(call_once(|ok, err| service4.register(ok, err)));
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[2]));
+        service4.delete();
+        assert_eq!(registered_gatt_service_ids(&services), ids(&[]));
     }
 }

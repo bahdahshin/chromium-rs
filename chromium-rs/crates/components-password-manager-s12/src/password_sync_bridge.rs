@@ -28,9 +28,8 @@
 //!   module does not expose its recorder.
 //! - `GetStorageKey` panics, as `NOTREACHED()` does in the C++.
 //!
-//! ## Not ported
-//!
-//! - The unit tests of `password_sync_bridge_unittest.cc`, listed in lib.rs.
+//! The unit tests of `password_sync_bridge_unittest.cc` are in the module
+//! `password_sync_bridge::tests`.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -62,7 +61,7 @@ use components_password_manager_s6::password_store_sync::{
 use components_password_manager_s7::password_proto_utils::{
     get_client_tag, password_issues_map_from_proto, password_notes_from_proto,
     specifics_from_stored_credential_with_base, stored_credential_from_specifics,
-    trim_password_specifics_data_for_caching,
+    trim_password_specifics_data_for_caching_with_features,
 };
 use components_sync_base_2::data_type::DataType;
 use components_sync_s1::base::deletion_origin::{DeletionOrigin, Location};
@@ -174,10 +173,52 @@ fn entity_specifics_with_password(password: PasswordSpecifics) -> EntitySpecific
 }
 
 /// `ParsePrimaryKey`: the primary key of a storage key. The storage key is the
-/// decimal number of the key. A storage key that is not a number gives 0, as
-/// the C++ does after its `DCHECK` fails.
+/// decimal number of the key. The C++ keeps the value that `base::StringToInt`
+/// wrote when the parse fails, so this does too.
 pub fn parse_primary_key(storage_key: &str) -> FormPrimaryKey {
-    FormPrimaryKey::new(chromium_base::strings::string_to_int::<i32>(storage_key).unwrap_or(0))
+    FormPrimaryKey::new(string_to_int_keeping_partial(storage_key))
+}
+
+/// `base::StringToInt` into an `int`, with the value that the C++ keeps when the
+/// parse fails: the digits read before the first invalid character, or the
+/// bound of `int` when the value overflows. Leading ASCII whitespace is skipped
+/// and makes the parse invalid, but the value is still read. A sign is read
+/// after the whitespace.
+fn string_to_int_keeping_partial(text: &str) -> i32 {
+    let mut rest = text.as_bytes();
+    while let [first, tail @ ..] = rest {
+        if matches!(*first, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r') {
+            rest = tail;
+        } else {
+            break;
+        }
+    }
+    let mut negative = false;
+    if let [sign, tail @ ..] = rest {
+        if *sign == b'-' || *sign == b'+' {
+            negative = *sign == b'-';
+            rest = tail;
+        }
+    }
+    let mut value: i32 = 0;
+    for &byte in rest {
+        if !byte.is_ascii_digit() {
+            break;
+        }
+        let digit = i32::from(byte - b'0');
+        if negative {
+            if value < i32::MIN / 10 || (value == i32::MIN / 10 && digit > -(i32::MIN % 10)) {
+                return i32::MIN;
+            }
+            value = value * 10 - digit;
+        } else {
+            if value > i32::MAX / 10 || (value == i32::MAX / 10 && digit > i32::MAX % 10) {
+                return i32::MAX;
+            }
+            value = value * 10 + digit;
+        }
+    }
+    value
 }
 
 /// `AreLocalAndRemotePasswordsEqualExcludingIssues`.
@@ -316,8 +357,9 @@ where
                         batch = Some(Box::new(MetadataBatch::default()));
                         sync_metadata_read_error = SyncMetadataReadError::ReadSuccessButCleared;
                         store.borrow_mut().clear_were_undecryptable_logins_deleted();
-                    } else if sync_metadata_cache_contains_supported_fields(
+                    } else if sync_metadata_cache_contains_supported_fields_with_features(
                         read_batch.get_all_metadata(),
+                        &self.features,
                     ) {
                         // The browser was updated, so the cached fields propagate
                         // through the initial sync flow.
@@ -454,6 +496,11 @@ where
         let mut pending = InMemoryMetadataChangeList::new();
         metadata_change_list.transfer_changes_to(&mut pending);
         drop(metadata_change_list);
+        // The C++ writes the transferred changes at once, and stops if that fails.
+        if let Some(error) = self.persist_metadata(&store, &mut pending) {
+            log_password_sync_state(PasswordSyncState::NotSyncingFailedMetadataPersistence);
+            return Some(error);
+        }
         if let Some(error) = self.change_processor.get_error() {
             log_password_sync_state(PasswordSyncState::NotSyncingFailedMetadataPersistence);
             return Some(error);
@@ -659,6 +706,11 @@ where
         let mut pending = InMemoryMetadataChangeList::new();
         metadata_change_list.transfer_changes_to(&mut pending);
         drop(metadata_change_list);
+        // The C++ writes the transferred changes at once, and stops if that fails.
+        if let Some(error) = self.persist_metadata(&store, &mut pending) {
+            log_apply_sync_changes_state(ApplySyncChangesState::ApplyMetadataChangesFailed);
+            return Some(error);
+        }
         if let Some(error) = self.change_processor.get_error() {
             log_apply_sync_changes_state(ApplySyncChangesState::ApplyMetadataChangesFailed);
             return Some(error);
@@ -908,7 +960,7 @@ where
         &self,
         entity_specifics: &EntitySpecifics,
     ) -> EntitySpecifics {
-        trim_all_supported_fields(entity_specifics)
+        trim_all_supported_fields_with_features(entity_specifics, &self.features)
     }
 
     /// `GetPossiblyTrimmedPasswordSpecificsData`.
@@ -1099,6 +1151,18 @@ fn encoded_len<M: Message>(message: &M) -> usize {
 pub fn sync_metadata_cache_contains_supported_fields(
     metadata_map: &components_sync_s2::model::metadata_batch::EntityMetadataMap,
 ) -> bool {
+    sync_metadata_cache_contains_supported_fields_with_features(
+        metadata_map,
+        &FeatureList::default(),
+    )
+}
+
+/// `SyncMetadataCacheContainsSupportedFields` with the feature states of the
+/// bridge.
+pub fn sync_metadata_cache_contains_supported_fields_with_features(
+    metadata_map: &components_sync_s2::model::metadata_batch::EntityMetadataMap,
+    features: &FeatureList,
+) -> bool {
     for metadata_entry in metadata_map.values() {
         // The cached specifics are serialized and parsed back, so that the
         // fields that are known now are parsed.
@@ -1114,7 +1178,7 @@ pub fn sync_metadata_cache_contains_supported_fields(
         }
 
         // Supported fields that are cached would be cleared by the trimming.
-        let trimmed = trim_all_supported_fields(&parsed_specifics);
+        let trimmed = trim_all_supported_fields_with_features(&parsed_specifics, features);
         if encoded_len(&parsed_specifics) != encoded_len(&trimmed) {
             return true;
         }
@@ -1124,8 +1188,17 @@ pub fn sync_metadata_cache_contains_supported_fields(
 
 /// `TrimAllSupportedFieldsFromRemoteSpecifics`.
 pub fn trim_all_supported_fields(entity_specifics: &EntitySpecifics) -> EntitySpecifics {
-    let trimmed = trim_password_specifics_data_for_caching(
+    trim_all_supported_fields_with_features(entity_specifics, &FeatureList::default())
+}
+
+/// `TrimAllSupportedFields` with the feature states of the bridge.
+pub fn trim_all_supported_fields_with_features(
+    entity_specifics: &EntitySpecifics,
+    features: &FeatureList,
+) -> EntitySpecifics {
+    let trimmed = trim_password_specifics_data_for_caching_with_features(
         entity_specifics.password().client_only_encrypted_data(),
+        features,
     );
     if encoded_len(&trimmed) == 0 {
         return EntitySpecifics::default();
@@ -1215,3 +1288,6 @@ where
         &mut self.change_processor
     }
 }
+
+#[cfg(test)]
+mod tests;

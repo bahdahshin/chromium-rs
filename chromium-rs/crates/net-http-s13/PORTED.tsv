@@ -1,0 +1,66 @@
+# C++ file	lines	function	in Rust
+net/http/http_server_properties_manager.h	142	(file)	types HttpServerPropertiesManager, OnPrefsLoadedCallback and LoadedPrefs
+net/http/http_server_properties_manager.h	142	HttpServerPropertiesManager::set_max_server_configs_stored_in_properties	HttpServerPropertiesManager::set_max_server_configs_stored_in_properties
+net/http/http_server_properties_manager.cc	822	(file)	constants and the module-level paths in http_server_properties_manager.rs
+net/http/http_server_properties_manager.cc	822	GetAlternativeServiceToPersist	get_alternative_service_to_persist
+net/http/http_server_properties_manager.cc	822	AddAlternativeServiceFieldsToDictionaryValue	add_alternative_service_fields_to_dictionary_value
+net/http/http_server_properties_manager.cc	822	TryAddBrokenAlternativeServiceFieldsToDictionaryValue	try_add_broken_alternative_service_fields_to_dictionary_value
+net/http/http_server_properties_manager.cc	822	PrivacyModeToPathString	privacy_mode_to_path_string
+net/http/http_server_properties_manager.cc	822	PrivacyModeFromPathString	privacy_mode_from_path_string
+net/http/http_server_properties_manager.cc	822	QuicServerIdFromString	quic_server_id_from_string
+net/http/http_server_properties_manager.cc	822	QuicServerIdToString	quic_server_id_to_string
+net/http/http_server_properties_manager.cc	822	GetNetworkAnonymizationKeyFromDict	get_network_anonymization_key_from_dict
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::HttpServerPropertiesManager	HttpServerPropertiesManager::new
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::~HttpServerPropertiesManager	builtin Drop (the Rc of the state)
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ReadPrefs	HttpServerPropertiesManager::read_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::AddToBrokenAlternativeServices	add_to_broken_alternative_services
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::AddServerData	add_server_data
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ParseAlternativeServiceDict	parse_alternative_service_dict
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ParseAlternativeServiceInfoDictOfServer	parse_alternative_service_info_dict_of_server
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ParseAlternativeServiceInfo	parse_alternative_service_info
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ReadLastLocalAddressWhenQuicWorked	read_last_local_address_when_quic_worked
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::ParseNetworkStats	parse_network_stats
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::AddToQuicServerInfoMap	add_to_quic_server_info_map
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::WriteToPrefs	HttpServerPropertiesManager::write_to_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::SaveAlternativeServiceToServerPrefs	save_alternative_service_to_server_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::SaveLastLocalAddressWhenQuicWorkedToPrefs	save_last_local_address_when_quic_worked_to_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::SaveNetworkStatsToServerPrefs	save_network_stats_to_server_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::SaveQuicServerInfoMapToServerPrefs	save_quic_server_info_map_to_server_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::SaveBrokenAlternativeServicesToPrefs	save_broken_alternative_services_to_prefs
+net/http/http_server_properties_manager.cc	822	HttpServerPropertiesManager::OnHttpServerPropertiesLoaded	run_on_prefs_loaded_if_possible
+media/gpu/av1_decoder.h	115	(file)	types AV1Decoder, AV1Accelerator, AV1AcceleratorStatus, AV1ReferenceFrameVector and the libgav1 stand-ins in av1_decoder.rs
+media/gpu/av1_decoder.h	115	AV1Decoder::AV1Accelerator::CreateAV1Picture	AV1Accelerator::create_av1_picture
+media/gpu/av1_decoder.h	115	AV1Decoder::AV1Accelerator::SubmitDecode	AV1Accelerator::submit_decode
+media/gpu/av1_decoder.h	115	AV1Decoder::AV1Accelerator::OutputPicture	AV1Accelerator::output_picture
+media/gpu/av1_decoder.cc	614	(file)	constants NUM_REFERENCE_FRAME_TYPES and DEFAULT_OPERATING_POINT in av1_decoder.rs
+media/gpu/av1_decoder.cc	614	AV1ProfileToVideoCodecProfile	av1_profile_to_video_codec_profile
+media/gpu/av1_decoder.cc	614	GetFrameSpatialId	frame_spatial_id
+media/gpu/av1_decoder.cc	614	IsValidBitDepth	is_valid_bit_depth
+media/gpu/av1_decoder.cc	614	GetAV1ChromaSampling	get_av1_chroma_sampling
+media/gpu/av1_decoder.cc	614	ToSkHdrMDCV	to_sk_hdr_mdcv
+media/gpu/av1_decoder.cc	614	ToSkHdrCLLI	to_sk_hdr_clli
+media/gpu/av1_decoder.cc	614	RequiresHardwareContextReset	requires_hardware_context_reset
+media/gpu/av1_decoder.cc	614	AV1Decoder::AV1Accelerator::CreateAV1PictureSecure	AV1Accelerator::create_av1_picture_secure
+media/gpu/av1_decoder.cc	614	AV1Decoder::AV1Accelerator::SetStream	AV1Accelerator::set_stream
+media/gpu/av1_decoder.cc	614	AV1Decoder::AV1Accelerator::SupportsSpatialLayers	AV1Accelerator::supports_spatial_layers
+media/gpu/av1_decoder.cc	614	AV1Decoder::AV1Decoder	AV1Decoder::new
+media/gpu/av1_decoder.cc	614	AV1Decoder::~AV1Decoder	builtin Drop: the state is dropped before the backend and the parser
+media/gpu/av1_decoder.cc	614	AV1Decoder::Flush	AcceleratedVideoDecoder::flush
+media/gpu/av1_decoder.cc	614	AV1Decoder::Reset	AcceleratedVideoDecoder::reset
+media/gpu/av1_decoder.cc	614	AV1Decoder::SetStream	AcceleratedVideoDecoder::set_stream
+media/gpu/av1_decoder.cc	614	AV1Decoder::ClearCurrentFrame	AV1Decoder::clear_current_frame
+media/gpu/av1_decoder.cc	614	AV1Decoder::Decode	AcceleratedVideoDecoder::decode
+media/gpu/av1_decoder.cc	614	AV1Decoder::DecodeInternal	AV1Decoder::decode_internal
+media/gpu/av1_decoder.cc	614	AV1Decoder::OutputOrHoldPicture	AV1Decoder::output_or_hold_picture
+media/gpu/av1_decoder.cc	614	AV1Decoder::UpdateReferenceFrames	AV1Decoder::update_reference_frames
+media/gpu/av1_decoder.cc	614	AV1Decoder::ClearReferenceFrames	AV1Decoder::clear_reference_frames
+media/gpu/av1_decoder.cc	614	AV1Decoder::CheckAndCleanUpReferenceFrames	AV1Decoder::check_and_clean_up_reference_frames
+media/gpu/av1_decoder.cc	614	AV1Decoder::DecodeAndOutputPicture	AV1Decoder::decode_and_output_picture
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetPicSize	AcceleratedVideoDecoder::get_pic_size
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetVisibleRect	AcceleratedVideoDecoder::get_visible_rect
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetProfile	AcceleratedVideoDecoder::get_profile
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetBitDepth	AcceleratedVideoDecoder::get_bit_depth
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetChromaSampling	AcceleratedVideoDecoder::get_chroma_sampling
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetVideoColorSpace	AcceleratedVideoDecoder::get_video_color_space
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetRequiredNumOfPictures	AcceleratedVideoDecoder::get_required_num_of_pictures
+media/gpu/av1_decoder.cc	614	AV1Decoder::GetNumReferenceFrames	AcceleratedVideoDecoder::get_num_reference_frames

@@ -5,6 +5,7 @@
 //! Test helpers of the broker: the feature config of
 //! `model_execution/test/feature_config_builder.cc` and fakes of the sessions.
 
+use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
@@ -14,9 +15,11 @@ use chromium_mojom::bindings::PendingReceiver;
 use chromium_mojom::components::optimization_guide::public::mojom::model_broker as mojom;
 use chromium_mojom::mojo::public::mojom::base::proto_wrapper::ProtoWrapper;
 use chromium_mojom::services::on_device_model::public::mojom::on_device_model::{
-    DecisionQuery, Priority, SessionParams,
+    DecisionQuery, Priority, ResponseConstraint, SessionParams,
 };
 use chromium_proto::components::optimization_guide::proto::common_types::Any as ProtoAny;
+use chromium_proto::components::optimization_guide::proto::descriptors::Value;
+use chromium_proto::components::optimization_guide::proto::descriptors::Value_TypeOneof;
 use chromium_proto::components::optimization_guide::proto::descriptors::{
     ProtoDescriptor, ProtoField,
 };
@@ -28,14 +31,18 @@ use chromium_proto::components::optimization_guide::proto::on_device_model_execu
 use chromium_proto::components::optimization_guide::proto::substitution::{
     StringArg, StringArg_ArgOneof, StringSubstitution, SubstitutedString,
 };
+use chromium_proto::wire;
 use chromium_proto::wire::Message;
 use components_optimization_guide_s1::on_device_model_names::OnDeviceBaseModel;
 use components_optimization_guide_s12::on_device_context::{BitmapToMojom, OnDeviceOptions};
+use components_optimization_guide_s12::session_impl::SessionImpl;
+use components_optimization_guide_s2::multimodal_message::MultimodalProto;
 use components_optimization_guide_s2::on_device_features::to_model_execution_feature_proto;
+use components_optimization_guide_s2::on_device_model_execution_proto_status::ProtoStatus;
 use components_optimization_guide_s3::on_device_capability::{
     OnDeviceError, OnDeviceSession, OptimizationGuideModelExecutionResultStreamingCallback,
-    OptimizationGuideModelScoreCallback, OptimizationGuideModelSizeInTokenCallback, SamplingParams,
-    TokenLimits,
+    OptimizationGuideModelScoreCallback, OptimizationGuideModelSizeInTokenCallback,
+    OptimizationGuideModelStreamingExecutionResult, SamplingParams, TokenLimits,
 };
 use components_optimization_guide_s3::response_parser::ResponseParser;
 use components_optimization_guide_s3::{MessageLite, MultimodalMessage, MultimodalMessageReadView};
@@ -132,13 +139,19 @@ pub fn wrap_model_versions(versions: &OnDeviceModelVersions) -> ProtoWrapper {
 /// The environment of the sessions in the tests. It has no response parser,
 /// and the bitmaps convert to empty mojom bitmaps.
 pub fn session_env(queue: &TaskQueue) -> Rc<SessionEnv> {
+    session_env_with(queue, Rc::new(FakeSessionFactory))
+}
+
+/// The environment of the sessions in the tests, with the sessions that
+/// `factory` makes. The session tests use [`SessionImplFactory`].
+pub fn session_env_with(queue: &TaskQueue, factory: Rc<dyn SessionFactory>) -> Rc<SessionEnv> {
     let bitmap_to_mojom: BitmapToMojom = Rc::new(|_bitmap| Default::default());
     let response_parser_factory: Rc<dyn components_optimization_guide_s9::on_device_model_feature_adapter::ResponseParserFactory> =
         Rc::new(|_config: &OnDeviceModelExecutionOutputConfig| -> Option<Box<dyn ResponseParser>> {
             None
         });
     Rc::new(SessionEnv {
-        factory: Rc::new(FakeSessionFactory),
+        factory,
         task_queue: queue.clone(),
         histograms: Histograms::default(),
         bitmap_to_mojom,
@@ -322,5 +335,256 @@ impl Solution for FakeBrokerSolution {
 
     fn get_capabilities(&self) -> Capabilities {
         Capabilities::new()
+    }
+}
+
+/// The request of the session tests: an `ExampleForTestingRequest` with its
+/// `string_value` (field 2), the only field that these tests set. The other
+/// fields are kept as unknown bytes.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ExampleRequest {
+    pub string_value: String,
+    /// Fields that this message does not know, as they were read.
+    pub unknown_fields: Vec<u8>,
+}
+
+/// The field number of `ExampleForTestingRequest.string_value`.
+const EXAMPLE_STRING_VALUE_TAG: i32 = 2;
+
+impl Message for ExampleRequest {
+    fn merge_field(
+        &mut self,
+        number: u32,
+        wire: u8,
+        r: &mut wire::Reader<'_>,
+    ) -> Result<bool, wire::Error> {
+        match number {
+            2 => wire::get_plain::<wire::Str>(
+                &mut self.string_value,
+                2,
+                wire,
+                r,
+                &mut self.unknown_fields,
+            ),
+            _ => Ok(false),
+        }
+    }
+    fn unknown_mut(&mut self) -> &mut Vec<u8> {
+        &mut self.unknown_fields
+    }
+    fn encode_to(&self, w: &mut Vec<u8>) {
+        wire::put_plain::<wire::Str>(w, 2, &self.string_value);
+        w.extend_from_slice(&self.unknown_fields);
+    }
+    fn default_instance() -> &'static Self {
+        static DEFAULT: LazyLock<ExampleRequest> = LazyLock::new(ExampleRequest::default);
+        &DEFAULT
+    }
+}
+
+impl MultimodalProto for ExampleRequest {
+    fn type_name(&self) -> &str {
+        "optimization_guide.proto.ExampleForTestingRequest"
+    }
+
+    fn new_empty(&self) -> Self {
+        Self::default()
+    }
+
+    fn check_type_and_merge_from(&mut self, other: &Self) {
+        if !other.string_value.is_empty() {
+            self.string_value.clone_from(&other.string_value);
+        }
+    }
+
+    fn proto_value(&self, proto_field: &ProtoField) -> Option<Value> {
+        match proto_field.proto_descriptors.as_slice() {
+            [descriptor] if descriptor.tag_number == EXAMPLE_STRING_VALUE_TAG => Some(Value {
+                r#type: Some(Value_TypeOneof::StringValue(self.string_value.clone())),
+                ..Default::default()
+            }),
+            _ => None,
+        }
+    }
+
+    fn proto_message(&self, _tag: i32) -> Option<&Self> {
+        None
+    }
+
+    fn proto_mutable_message(&mut self, _tag: i32) -> Option<&mut Self> {
+        None
+    }
+
+    fn proto_repeated_size(&self, _tag: i32) -> usize {
+        0
+    }
+
+    fn proto_repeated_message(&self, _tag: i32, _offset: usize) -> Option<&Self> {
+        None
+    }
+
+    fn proto_mutable_repeated_message(&mut self, _tag: i32, _offset: usize) -> Option<&mut Self> {
+        None
+    }
+
+    fn add_proto_message(&mut self, tag: i32) -> usize {
+        panic!("ExampleRequest has no message field {tag}")
+    }
+
+    fn set_proto_field(&mut self, tag: i32, value: &str) -> ProtoStatus {
+        if tag == EXAMPLE_STRING_VALUE_TAG {
+            self.string_value = value.to_owned();
+            ProtoStatus::Ok
+        } else {
+            ProtoStatus::Error
+        }
+    }
+}
+
+/// The request of a `&dyn MessageLite` argument, as the session reads it.
+fn example_request(request: &dyn MessageLite) -> ExampleRequest {
+    ExampleRequest::decode(&request.serialize_to_bytes())
+        .expect("the request is an ExampleForTestingRequest")
+}
+
+/// Makes the sessions of the tests as `SessionImpl` does: the session of
+/// `ExampleRequest` with the options that the client gives it.
+pub struct SessionImplFactory;
+
+impl SessionFactory for SessionImplFactory {
+    fn create_session(
+        &self,
+        feature: mojom::OnDeviceFeature,
+        options: OnDeviceOptions,
+    ) -> Box<dyn OnDeviceSession> {
+        Box::new(SessionImplHandle {
+            session: SessionImpl::new(feature, options),
+        })
+    }
+}
+
+/// The `OnDeviceSession` that a client hands out for a [`SessionImpl`]. The
+/// tests call `execute_model()`, `add_context()`, `score()`, and the
+/// accessors that `SessionImpl` has. The other calls panic: a session of the
+/// broker tests never gets them, and `SessionImpl` cannot take their
+/// multimodal arguments through `dyn`.
+pub struct SessionImplHandle {
+    session: SessionImpl<ExampleRequest>,
+}
+
+impl OnDeviceSession for SessionImplHandle {
+    fn get_token_limits(&self) -> &TokenLimits {
+        panic!("the session test handle does not serve get_token_limits()")
+    }
+
+    fn set_input(
+        &self,
+        _request: Box<dyn MultimodalMessage>,
+        _callback: Box<dyn FnOnce(Result<usize, OnDeviceError>)>,
+    ) {
+        panic!("the session test handle does not serve set_input()")
+    }
+
+    fn add_context(&self, request_metadata: &dyn MessageLite) {
+        self.session.add_context(&example_request(request_metadata));
+    }
+
+    fn score(&self, text: &str, callback: OptimizationGuideModelScoreCallback) {
+        self.session.score(text, callback);
+    }
+
+    fn execute_model(
+        &self,
+        request_metadata: &dyn MessageLite,
+        callback: OptimizationGuideModelExecutionResultStreamingCallback,
+    ) {
+        self.session
+            .execute_model(&example_request(request_metadata), callback);
+    }
+
+    fn execute_model_with_response_constraint(
+        &self,
+        request_metadata: &dyn MessageLite,
+        constraint: Option<ResponseConstraint>,
+        callback: OptimizationGuideModelExecutionResultStreamingCallback,
+    ) {
+        self.session.execute_model_with_response_constraint(
+            &example_request(request_metadata),
+            constraint,
+            callback,
+        );
+    }
+
+    fn get_size_in_tokens(&self, text: &str, callback: OptimizationGuideModelSizeInTokenCallback) {
+        self.session.get_size_in_tokens(text, callback);
+    }
+
+    fn get_execution_input_size_in_tokens(
+        &self,
+        _request_metadata: &dyn MultimodalMessageReadView,
+        _callback: OptimizationGuideModelSizeInTokenCallback,
+    ) {
+        panic!("the session test handle does not serve get_execution_input_size_in_tokens()")
+    }
+
+    fn get_input_size_in_tokens(
+        &self,
+        _request_metadata: &dyn MultimodalMessageReadView,
+        _callback: OptimizationGuideModelSizeInTokenCallback,
+    ) {
+        panic!("the session test handle does not serve get_input_size_in_tokens()")
+    }
+
+    fn get_sampling_params(&self) -> SamplingParams {
+        self.session.get_sampling_params()
+    }
+
+    fn get_capabilities(&self) -> Capabilities {
+        self.session.get_capabilities()
+    }
+
+    fn get_base_model(&self) -> OnDeviceBaseModel {
+        self.session.get_base_model()
+    }
+
+    fn get_on_device_feature_metadata(&self) -> &ProtoAny {
+        panic!("the session test handle does not serve get_on_device_feature_metadata()")
+    }
+
+    fn clone_session(&self) -> Box<dyn OnDeviceSession> {
+        panic!("the session test handle does not serve clone_session()")
+    }
+
+    fn set_priority(&self, priority: Priority) {
+        self.session.set_priority(priority);
+    }
+}
+
+/// `ResponseHolder` of the C++ tests: records the final status of a streamed
+/// execution. `Some(true)` is a completed response, `Some(false)` an error.
+#[derive(Clone, Default)]
+pub struct ResponseHolder {
+    final_status: Rc<Cell<Option<bool>>>,
+}
+
+impl ResponseHolder {
+    /// `GetStreamingCallback()`.
+    pub fn callback(&self) -> OptimizationGuideModelExecutionResultStreamingCallback {
+        let final_status = self.final_status.clone();
+        Rc::new(
+            move |result: OptimizationGuideModelStreamingExecutionResult| {
+                if let Ok(partial) = &result.response {
+                    if !partial.is_complete {
+                        return;
+                    }
+                }
+                final_status.set(Some(result.response.is_ok()));
+            },
+        )
+    }
+
+    /// The final status, as `GetFinalStatus()` gives it once the call returned.
+    pub fn final_status(&self) -> Option<bool> {
+        self.final_status.get()
     }
 }

@@ -98,13 +98,11 @@ impl HashStoreContents for DictionaryHashStoreContents<'_> {
     fn get_split_pref_authenticators(&self, path: &str) -> Option<BTreeMap<String, String>> {
         let authenticators = self.get_contents()?;
         let split = find_dict(authenticators, path)?;
+        // The C++ reaches `NOTREACHED()` for a value that is not a string.
+        // Here the whole read fails instead, so no partial map is returned.
         let mut out = BTreeMap::new();
         for (key, value) in split {
-            // C++ `NOTREACHED()` here. The string is kept out of the result
-            // when it is not a string, which the C++ also does not reach.
-            if let Some(mac) = value.as_str() {
-                out.insert(key.clone(), mac.to_owned());
-            }
+            out.insert(key.clone(), value.as_str()?.to_owned());
         }
         Some(out)
     }
@@ -216,5 +214,21 @@ mod tests {
         let mut empty_dest = Dict::new();
         DictionaryHashStoreContents::copy_contents(&Dict::new(), &mut empty_dest);
         assert!(empty_dest.is_empty());
+    }
+
+    #[test]
+    fn split_authenticators_must_be_strings() {
+        let mut storage = Dict::new();
+        set_by_dotted_path(
+            &mut storage,
+            "protection.macs.split.pref",
+            Value::Dict(Dict::from([
+                ("good".to_owned(), Value::String("mac".to_owned())),
+                ("bad".to_owned(), Value::Int(1)),
+            ])),
+        );
+        let contents = DictionaryHashStoreContents::new(&mut storage);
+        // A value that is not a string fails the whole read, with no partial map.
+        assert_eq!(contents.get_split_pref_authenticators("split.pref"), None);
     }
 }

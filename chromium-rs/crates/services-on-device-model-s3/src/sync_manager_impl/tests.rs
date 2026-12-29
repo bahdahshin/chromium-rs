@@ -13,9 +13,12 @@ use std::rc::Rc;
 use chromium_base::metrics::Histograms;
 use chromium_base::time::{Time, TimeDelta};
 use chromium_proto::components::sync::protocol::nigori_specifics::NigoriSpecifics_TrustedVaultDebugInfo;
-use chromium_proto::components::sync::protocol::sync_enums::SyncEnums_GetUpdatesOrigin;
+use chromium_proto::components::sync::protocol::sync_enums::{
+    SyncEnums_GetUpdatesOrigin, SyncEnums_SingletonDebugEventType,
+};
 use components_signin_s1::access_token_info::AccessTokenInfo;
 use components_sync_base_2::{DataType, DataTypeSet};
+use components_sync_s1::base::custom_passphrase_bootstrap_token::CustomPassphraseBootstrapToken;
 use components_sync_s1::base::sync_invalidation::SyncInvalidation;
 use components_sync_s1::engine::active_devices_invalidation_info::ActiveDevicesInvalidationInfo;
 use components_sync_s1::engine::cancelation_signal::CancelationSignal;
@@ -27,7 +30,9 @@ use components_sync_s12::data_type_worker::PendingInvalidationStatus;
 use components_sync_s2::engine::sync_manager::{SyncFeatureState, SyncManagerObserver};
 use components_sync_s2::engine::sync_protocol_error::SyncProtocolError;
 use components_sync_s2::engine::sync_status::SyncStatus;
+use components_sync_s3::engine::required_passphrase_verifier::RequiredPassphraseVerifier;
 use components_sync_s4::engine::sync_engine_event_listener::SyncEngineEventListener;
+use components_sync_s5::debug_info_getter::DebugInfoGetter;
 use components_sync_s7::engine::cycle::sync_cycle_snapshot::SyncCycleSnapshot;
 use components_sync_s7::engine::net::server_connection_manager::ServerConnectionEventListener;
 use net_base_s5::network_change_notifier::ConnectionType;
@@ -315,6 +320,9 @@ struct Fixture {
     manager: Rc<RefCell<SyncManagerImpl>>,
     calls: Rc<RefCell<SchedulerCalls>>,
     observer: Rc<RecordingObserver>,
+    /// The fake encryption handler, which keeps the observers that the manager
+    /// registered.
+    handler: Rc<RefCell<FakeEncryptionHandler>>,
 }
 
 impl Drop for Fixture {
@@ -338,8 +346,8 @@ fn set_up() -> Fixture {
     let observer = Rc::new(RecordingObserver::default());
     manager.borrow_mut().add_observer(observer.clone());
 
-    let encryption_handler: Rc<RefCell<dyn SyncEncryptionHandlerPort>> =
-        Rc::new(RefCell::new(FakeEncryptionHandler::default()));
+    let handler = Rc::new(RefCell::new(FakeEncryptionHandler::default()));
+    let encryption_handler: Rc<RefCell<dyn SyncEncryptionHandlerPort>> = handler.clone();
     let args = InitArgs {
         encryption_observer_proxy: Rc::new(FakeEncryptionObserverProxy),
         encryption_handler,
@@ -358,7 +366,59 @@ fn set_up() -> Fixture {
         manager,
         calls,
         observer,
+        handler,
     }
+}
+
+/// A verifier that accepts nothing. The debug listener only drops it.
+struct FakeVerifier;
+
+impl RequiredPassphraseVerifier for FakeVerifier {
+    fn is_valid_decryption_passphrase(&mut self, _passphrase: &str) -> bool {
+        false
+    }
+    fn is_valid_decryption_bootstrap_token(
+        &mut self,
+        _bootstrap_token: &CustomPassphraseBootstrapToken,
+    ) -> bool {
+        false
+    }
+    fn clone_verifier(&self) -> Box<dyn RequiredPassphraseVerifier> {
+        Box::new(FakeVerifier)
+    }
+}
+
+/// `Init` registers the encryption observers in the C++ order: this manager,
+/// the proxy, and the debug info listener. The listener then gets the
+/// encryption events, and `ShutdownOnSyncThread` removes all three.
+#[test]
+fn debug_info_listener_observes_the_encryption_handler() {
+    let fixture = set_up();
+    let observers = fixture.handler.borrow().observers.clone();
+    assert_eq!(observers.len(), 3);
+
+    observers[2].on_passphrase_required_with_verifier(Box::new(FakeVerifier));
+
+    let debug_info = fixture
+        .manager
+        .borrow()
+        .debug_info_event_listener
+        .get_debug_info();
+    let events: Vec<_> = debug_info
+        .events
+        .iter()
+        .filter_map(|event| event.singleton_event)
+        .collect();
+    assert_eq!(
+        events,
+        vec![
+            SyncEnums_SingletonDebugEventType::INITIALIZATION_COMPLETE,
+            SyncEnums_SingletonDebugEventType::PASSPHRASE_REQUIRED,
+        ]
+    );
+
+    fixture.manager.borrow_mut().shutdown_on_sync_thread();
+    assert!(fixture.handler.borrow().observers.is_empty());
 }
 
 /// `BasicConfiguration`: the configuration parameters are sent to the

@@ -165,7 +165,7 @@ fn migrate_to_mmap() {
         StoreReadResult::ReadSuccess,
         in_memory_store.read_from_disk()
     );
-    assert_eq!("test_client_state", in_memory_store.state());
+    assert_eq!(b"test_client_state", in_memory_store.state());
     assert_eq!(hash, in_memory_store.hash_prefix_map.view()[&5]);
     assert_eq!(
         hash.to_vec(),
@@ -175,7 +175,7 @@ fn migrate_to_mmap() {
     // Migrate to a mmap store.
     let mut mmap_store = fixture.store(4, true, false);
     assert_eq!(StoreReadResult::ReadSuccess, mmap_store.read_from_disk());
-    assert_eq!("test_client_state", mmap_store.state());
+    assert_eq!(b"test_client_state", mmap_store.state());
     assert_eq!(hash, mmap_store.hash_prefix_map.view()[&5]);
     assert_eq!(
         hash.to_vec(),
@@ -381,7 +381,7 @@ fn update_category_post_migration_full_update() {
 
     let mut store = fixture.store(4, true, false);
     assert_eq!(StoreReadResult::ReadSuccess, store.read_from_disk());
-    assert_eq!("v5_version", store.state());
+    assert_eq!(b"v5_version", store.state());
     fixture.apply_update_and_verify_category(
         &mut store,
         false,

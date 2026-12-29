@@ -1,0 +1,117 @@
+# C++ file	lines	function	in Rust
+components/safe_browsing/core/browser/db/v5_store.h	147	V5Store::V5Store	V5Store::new
+components/safe_browsing/core/browser/db/v5_store.h	156	V5Store::version	V5Store::version
+components/safe_browsing/core/browser/db/v5_store.h	160	V5Store::Initialize	V5Store::initialize
+components/safe_browsing/core/browser/db/v5_store.h	163	V5Store::Reset	SbStore::reset (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	165	V5Store::VerifyChecksum	SbStore::verify_checksum (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	167	V5Store::CollectStoreInfo	SbStore::collect_store_info (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	167	V5Store::CollectStoreInfo	collect_store_info_v5
+components/safe_browsing/core/browser/db/v5_store.h	170	V5Store::GetStoreState	SbStore::get_store_state (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	172	V5Store::GetMatchingHashPrefix	SbStore::get_matching_hash_prefix (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	174	V5Store::ApplyUpdate	SbStore::apply_update (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	178	V5Store::GetPathsInUse	SbStore::get_paths_in_use (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	181	V5Store::GetMetricPrefix	SbStore::get_metric_prefix (impl SbStore for V5Store)
+components/safe_browsing/core/browser/db/v5_store.h	189	V5Store::ReadFromDisk	V5Store::read_from_disk
+components/safe_browsing/core/browser/db/v5_store.h	193	V5Store::ReadFromDiskInternal	V5Store::read_from_disk_internal
+components/safe_browsing/core/browser/db/v5_store.h	197	V5Store::VerifyChecksumInternal	V5Store::verify_checksum_internal
+components/safe_browsing/core/browser/db/v5_store.h	201	V5Store::AttemptV4ToV5Migration	V5Store::attempt_v4_to_v5_migration
+components/safe_browsing/core/browser/db/v5_store.h	205	V5Store::MigrateFromV4	V5Store::migrate_from_v4
+components/safe_browsing/core/browser/db/v5_store.h	205	V5Store::MigrateFromV4	migrate_from_v4_steps
+components/safe_browsing/core/browser/db/v5_store.h	211	V5Store::WipeV4Store	V5Store::wipe_v4_store
+components/safe_browsing/core/browser/db/v5_store.h	226	V5Store::ConvertExtensionsBlocklistFromV4ToV5	V5Store::convert_extensions_blocklist_from_v4_to_v5
+components/safe_browsing/core/browser/db/v5_store.h	238	V5Store::ApplyUpdateInternal	V5Store::apply_update_internal
+components/safe_browsing/core/browser/db/v5_store.h	238	V5Store::ApplyUpdateInternal	apply_update_to_new_store
+components/safe_browsing/core/browser/db/v5_store.h	252	V5Store::ProcessUpdate	V5Store::process_update
+components/safe_browsing/core/browser/db/v5_store.h	258	V5Store::WriteToDisk	V5Store::write_to_disk
+components/safe_browsing/core/browser/db/v5_store.h	302	V5StoreFactory	V5StoreFactory
+components/safe_browsing/core/browser/db/v5_store.h	305	V5StoreFactory::CreateStore	SbStoreFactory::create_store (impl SbStoreFactory for V5StoreFactory)
+components/safe_browsing/core/browser/db/v5_store.h	311	V5StoreFactory::CreateV5Store	V5StoreFactory::create_v5_store
+components/safe_browsing/core/browser/db/v5_store.cc	39	RecordStoreReadResult	record_store_read_result
+components/safe_browsing/core/browser/db/v5_store.cc	46	RecordEnumWithAndWithoutSuffix	record_enum_with_and_without_suffix
+components/safe_browsing/core/browser/db/v5_store.cc	54	RecordApplyUpdateResult	record_apply_update_result
+components/safe_browsing/core/browser/db/v5_store.cc	60	RecordUpdateCategory	record_update_category
+components/safe_browsing/core/browser/db/v5_store.cc	77	RecordApplyUpdateDuration	record_apply_update_duration
+components/safe_browsing/core/browser/db/v5_store.cc	82	RecordDecodeRemovalsResult	record_decode_removals_result
+components/safe_browsing/core/browser/db/v5_store.cc	89	RecordRemovalsHashesCount	record_removals_hashes_count
+components/safe_browsing/core/browser/db/v5_store.cc	98	RecordDecodeAdditionsResult	record_decode_additions_result
+components/safe_browsing/core/browser/db/v5_store.cc	105	RecordAdditionsHashesCount	record_additions_hashes_count
+components/safe_browsing/core/browser/db/v5_store.cc	118	RecordMigrationTime	record_migration_time
+components/safe_browsing/core/browser/db/v5_store.cc	125	RecordStoreWriteResult	record_store_write_result
+components/safe_browsing/core/browser/db/v5_store.cc	130	V5ApplyUpdateResultToDebuggingString	v5_apply_update_result_to_debugging_string
+components/safe_browsing/core/browser/db/v5_store.cc	157	V5Store::V5Store	V5Store::new
+components/safe_browsing/core/browser/db/v5_store.cc	175	V5Store::Initialize	V5Store::initialize
+components/safe_browsing/core/browser/db/v5_store.cc	183	V5Store::GetMetricPrefix	SbStore::get_metric_prefix
+components/safe_browsing/core/browser/db/v5_store.cc	187	V5Store::ReadFromDisk	V5Store::read_from_disk
+components/safe_browsing/core/browser/db/v5_store.cc	223	V5Store::AttemptV4ToV5Migration	V5Store::attempt_v4_to_v5_migration
+components/safe_browsing/core/browser/db/v5_store.cc	247	V5Store::ReadFromDiskInternal	V5Store::read_from_disk_internal
+components/safe_browsing/core/browser/db/v5_store.cc	287	V5Store::MigrateFromV4	V5Store::migrate_from_v4
+components/safe_browsing/core/browser/db/v5_store.cc	287	V5Store::MigrateFromV4	migrate_from_v4_steps
+components/safe_browsing/core/browser/db/v5_store.cc	430	V5Store::WipeV4Store	V5Store::wipe_v4_store
+components/safe_browsing/core/browser/db/v5_store.cc	448	V5Store::ConvertExtensionsBlocklistFromV4ToV5	V5Store::convert_extensions_blocklist_from_v4_to_v5
+components/safe_browsing/core/browser/db/v5_store.cc	508	V5Store::Reset	SbStore::reset
+components/safe_browsing/core/browser/db/v5_store.cc	516	V5Store::GetPathsInUse	SbStore::get_paths_in_use
+components/safe_browsing/core/browser/db/v5_store.cc	524	V5Store::VerifyChecksum	SbStore::verify_checksum
+components/safe_browsing/core/browser/db/v5_store.cc	549	V5Store::VerifyChecksumInternal	V5Store::verify_checksum_internal
+components/safe_browsing/core/browser/db/v5_store.cc	561	V5Store::CollectStoreInfo	SbStore::collect_store_info
+components/safe_browsing/core/browser/db/v5_store.cc	561	V5Store::CollectStoreInfo	V5Store::collect_store_info_v5
+components/safe_browsing/core/browser/db/v5_store.cc	570	V5Store::GetMatchingHashPrefix	SbStore::get_matching_hash_prefix
+components/safe_browsing/core/browser/db/v5_store.cc	577	V5Store::ApplyUpdate	SbStore::apply_update
+components/safe_browsing/core/browser/db/v5_store.cc	638	V5Store::ApplyUpdateInternal	V5Store::apply_update_internal
+components/safe_browsing/core/browser/db/v5_store.cc	638	V5Store::ApplyUpdateInternal	apply_update_to_new_store
+components/safe_browsing/core/browser/db/v5_store.cc	676	V5Store::ProcessUpdate	V5Store::process_update
+components/safe_browsing/core/browser/db/v5_store.cc	734	V5Store::GetStoreState	SbStore::get_store_state
+components/safe_browsing/core/browser/db/v5_store.cc	738	V5Store::WriteToDisk	V5Store::write_to_disk
+components/safe_browsing/core/browser/db/v5_store.cc	790	V5StoreFactory::CreateStore	SbStoreFactory::create_store
+components/safe_browsing/core/browser/db/v5_store.cc	807	V5StoreFactory::CreateV5Store	V5StoreFactory::create_v5_store
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.h	34	(file)	StubPasswordReuseDetectionManagerClient
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	(file)	StubPasswordReuseDetectionManagerClient
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient::GetCurrentLogManager	StubPasswordReuseDetectionManagerClient::get_current_log_manager
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient::CheckProtectedPasswordEntry	StubPasswordReuseDetectionManagerClient::check_protected_password_entry
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient::GetPasswordReuseManager	StubPasswordReuseDetectionManagerClient::get_password_reuse_manager
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient::IsHistorySyncAccountEmail	StubPasswordReuseDetectionManagerClient::is_history_sync_account_email
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient::IsPasswordFieldDetectedOnPage	StubPasswordReuseDetectionManagerClient::is_password_field_detected_on_page
+components/safe_browsing/core/browser/password_protection/stub_password_reuse_detection_manager_client.cc	32	StubPasswordReuseDetectionManagerClient:: MaybeLogPasswordReuseDetectedEvent	StubPasswordReuseDetectionManagerClient::maybe_log_password_reuse_detected_event
+components/metrics/cpu_metrics_provider.h	15	(file)	CPUMetricsProvider
+components/metrics/cpu_metrics_provider.cc	19	(file)	CPUMetricsProvider
+components/metrics/cpu_metrics_provider.cc	19	CPUMetricsProvider::ProvideSystemProfileMetrics	CPUMetricsProvider::provide_system_profile_metrics
+components/metrics/dwa/dwa_recorder_factory_impl.h	23	(file)	DwaRecorderFactoryImpl
+components/metrics/dwa/dwa_recorder_factory_impl.cc	21	(file)	DwaRecorderFactoryImpl
+components/metrics/dwa/dwa_recorder_factory_impl.cc	21	DwaRecorderFactoryImpl::DwaRecorderFactoryImpl	DwaRecorderFactoryImpl::new
+components/metrics/dwa/dwa_recorder_factory_impl.cc	21	DwaRecorderFactoryImpl::Create	DwaRecorderFactoryImpl::create
+components/metrics/dwa/dwa_recorder_factory_impl.cc	21	DwaRecorderFactoryImpl::CreateDwaRecorder	DwaRecorderFactoryImpl::create_dwa_recorder
+components/metrics/expired_histogram_util.h	9	(file)	RecordCheckerSink
+components/metrics/expired_histogram_util.cc	24	(file)	EXPIRED_HISTOGRAM_LOGIC_FEATURE, ALLOWLIST_PARAM
+components/metrics/expired_histogram_util.cc	24	EnableExpiryChecker	enable_expiry_checker
+components/metrics/gms_metrics_provider.h	17	(file)	GmsMetricsProvider
+components/metrics/gms_metrics_provider.cc	48	(file)	DeviceInfo, GmsShortVersionCode, MINIMUM_VERSION, MAX_VALID_VERSION
+components/metrics/gms_metrics_provider.cc	48	RecordGMSCoreVersionCode	GmsMetricsProvider::record_gms_core_version_code
+components/metrics/gms_metrics_provider.cc	48	GmsMetricsProvider::ProvideHistograms	GmsMetricsProvider::provide_histograms
+components/metrics/gms_metrics_provider.cc	48	GmsMetricsProvider::GetGMSVersion	DeviceInfo::gms_version_code
+components/metrics/persistent_synthetic_trial_observer.h	23	(file)	PersistentSyntheticTrialObserver
+components/metrics/persistent_synthetic_trial_observer.cc	38	(file)	PersistentSyntheticTrialObserver
+components/metrics/persistent_synthetic_trial_observer.cc	38	PersistSyntheticFieldTrials	persist_synthetic_field_trials
+components/metrics/persistent_synthetic_trial_observer.cc	38	PersistentSyntheticTrialObserver::PersistentSyntheticTrialObserver	PersistentSyntheticTrialObserver::new
+components/metrics/persistent_synthetic_trial_observer.cc	38	PersistentSyntheticTrialObserver::OnSyntheticTrialsChanged	PersistentSyntheticTrialObserver::on_synthetic_trials_changed
+components/metrics/sampling_metrics_provider.h	17	(file)	SamplingMetricsProvider
+components/metrics/sampling_metrics_provider.cc	15	(file)	SamplingMetricsProvider
+components/metrics/sampling_metrics_provider.cc	15	SamplingMetricsProvider::SamplingMetricsProvider	SamplingMetricsProvider::new
+components/metrics/sampling_metrics_provider.cc	15	SamplingMetricsProvider::ProvideStabilityMetrics	SamplingMetricsProvider::provide_stability_metrics
+components/signin/public/browser/account_investigator.h	72	(file)	AccountInvestigator, IdentityManagerForAccountInvestigator
+components/signin/public/browser/account_investigator.cc	224	(file)	AccountInvestigatorObserver, seconds_since_unix_epoch
+components/signin/public/browser/account_investigator.cc	224	AreSame	AccountInvestigator::discern_relation (closure)
+components/signin/public/browser/account_investigator.cc	224	GetExtendedAccountInfo	AccountInvestigator::get_extended_account_info
+components/signin/public/browser/account_investigator.cc	224	WaitingForExtendedInfo	AccountInvestigator::waiting_for_extended_info
+components/signin/public/browser/account_investigator.cc	224	Sha1AsBase64ForAccountInvestigator	AccountInvestigator::sha1_as_base64
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::AccountInvestigator	AccountInvestigator::new
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::RegisterPrefs	AccountInvestigator::register_prefs
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::Initialize	AccountInvestigator::initialize
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::Shutdown	AccountInvestigator::shutdown
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::OnAccountsInCookieUpdated	AccountInvestigator::on_accounts_in_cookie_updated
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::OnExtendedAccountInfoUpdated	AccountInvestigator::on_extended_account_info_updated
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::CalculatePeriodicDelay	AccountInvestigator::calculate_periodic_delay
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::HashAccounts	AccountInvestigator::hash_accounts
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::DiscernRelation	AccountInvestigator::discern_relation
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::TryPeriodicReport	AccountInvestigator::try_periodic_report
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::DoPeriodicReport	AccountInvestigator::do_periodic_report
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::SharedCookieJarReport	AccountInvestigator::shared_cookie_jar_report
+components/signin/public/browser/account_investigator.cc	224	AccountInvestigator::SignedInAccountRelationReport	AccountInvestigator::signed_in_account_relation_report

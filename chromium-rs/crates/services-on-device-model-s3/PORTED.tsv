@@ -177,7 +177,7 @@ components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::SetInvalidatorE
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::OnIncomingInvalidation	SyncManagerImpl::on_incoming_invalidation
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::RefreshTypes	SyncManagerImpl::refresh_types
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::GetDataTypeConnector	SyncManagerImpl::get_data_type_connector
-components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::GetDataTypeConnectorProxy	missing needs DataTypeConnectorProxy, which takes the registry behind Arc<Mutex>; DataTypeRegistryPort does not give that
+components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::GetDataTypeConnectorProxy	missing needs DataTypeConnectorProxy (components-sync-s10), which takes a Weak<Mutex<C>> and a Send connector; the registry of components-sync-s12 is Rc<RefCell<_>> (as_weak_ptr gives Weak<RefCell<_>>), and DataTypeRegistryPort is not Send
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::cache_guid	SyncManagerImpl::cache_guid
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::birthday	SyncManagerImpl::birthday
 components/sync/engine/sync_manager_impl.cc	379	SyncManagerImpl::bag_of_chips	SyncManagerImpl::bag_of_chips

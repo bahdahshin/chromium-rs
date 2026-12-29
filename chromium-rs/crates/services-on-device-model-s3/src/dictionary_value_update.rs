@@ -106,9 +106,11 @@ impl<'a> DictionaryValueUpdate<'a> {
         self.set(path, Value::Int(in_value));
     }
 
-    /// `DictionaryValueUpdate::SetDouble`.
+    /// `DictionaryValueUpdate::SetDouble`. `base::Value(double)` stores 0.0 for
+    /// NaN and the infinities, so this does too.
     pub fn set_double(&mut self, path: &str, in_value: f64) {
-        self.set(path, Value::Double(in_value));
+        let stored = if in_value.is_finite() { in_value } else { 0.0 };
+        self.set(path, Value::Double(stored));
     }
 
     /// `DictionaryValueUpdate::SetString(string_view)`.
@@ -340,6 +342,22 @@ mod tests {
         assert_eq!(update.get_double("a.b"), Some(5.0));
         assert_eq!(update.get_boolean("a.b"), None);
         assert_eq!(reports.take(), vec![path(&["a", "b"])]);
+    }
+
+    #[test]
+    fn non_finite_doubles_are_stored_as_zero() {
+        let reports = Reports::default();
+        let mut dict = Dict::new();
+        let mut update = DictionaryValueUpdate::new(reports.callback(), &mut dict, Vec::new());
+        update.set_double("nan", f64::NAN);
+        update.set_double("inf", f64::INFINITY);
+        update.set_double("ninf", f64::NEG_INFINITY);
+        update.set_double("whole", 2.0);
+        assert_eq!(update.get_double("nan"), Some(0.0));
+        assert_eq!(update.get_double("inf"), Some(0.0));
+        assert_eq!(update.get_double("ninf"), Some(0.0));
+        assert_eq!(update.get_double("whole"), Some(2.0));
+        assert_eq!(reports.take().len(), 4);
     }
 
     #[test]

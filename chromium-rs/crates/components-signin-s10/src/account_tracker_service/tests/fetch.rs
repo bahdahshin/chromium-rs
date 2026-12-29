@@ -699,8 +699,6 @@ fn remove_account_during_account_updates() {
     f.create_tracker(dir.path());
     let image_url = key_picture_url_with_size(ALPHA);
     let seed_info = AccountInfoBuilder::new(&key_gaia_id(ALPHA), &key_email(ALPHA))
-        .set_full_name(&key_full_name(ALPHA))
-        .set_avatar_url(&key_picture_url(ALPHA))
         .set_last_downloaded_avatar_url_with_size(&image_url)
         .set_avatar_image(&create_image(24))
         .build(&f.features);

@@ -118,7 +118,7 @@ fn test_read_full_response_with_valid_hash_prefix_map() {
 
     let mut read_store = fixture.store(4, true, false);
     assert_eq!(StoreReadResult::ReadSuccess, read_store.read_from_disk());
-    assert_eq!("test_client_state", read_store.state);
+    assert_eq!(b"test_client_state".as_slice(), read_store.state);
     assert_eq!(2, read_store.hash_prefix_map.view().len());
     assert_eq!(
         b"00000abc".as_slice(),

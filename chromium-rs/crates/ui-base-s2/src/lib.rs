@@ -18,9 +18,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two C++ tests of the localization
-//! helpers and some assertions are not ported, and most of the resource bundle
-//! has not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -44,9 +43,11 @@
 //! - `ui/base/ui_base_paths.h` (`PathService`). The paths are in
 //!   [`resource_bundle::Paths`].
 //! - `ui/base/resource/resource_bundle_android.{h,cc}`,
-//!   `resource_bundle_win.{h,cc}`, `resource_bundle_auralinux.cc` and
-//!   `resource_bundle_fuchsia.cc`: they are other platforms, and they are not
-//!   in this slice.
+//!   `resource_bundle_win.{h,cc}` and `resource_bundle_fuchsia.cc`: they are
+//!   other platforms, and they are not in this slice.
+//! - `resource_bundle_auralinux.cc` is Linux code. Its only function is
+//!   `ResourceBundle::GetNativeImageNamed`, which returns `GetImageNamed`. The
+//!   port does the same in `get_native_image_named`.
 //! - Crash keys (`base/debug/crash_logging.h`), `DumpWithoutCrashing`, `LOG`,
 //!   `DUMP_WILL_BE_NOTREACHED` and trace events. They only report, so they are
 //!   left out.
@@ -58,11 +59,12 @@
 //!
 //! ## Tests not ported
 //!
-//! `l10n/l10n_util_unittest.cc`, 25 tests, 17 ported in [`l10n_util`]: the
+//! `l10n/l10n_util_unittest.cc`, 25 tests, 19 ported in [`l10n_util`]: the
 //! GLib locale tests, the display names, the user-facing locales, the accept
-//! languages, `KeepAcceptedLanguages`, `ScopedApplicationLocale` and
-//! `SortStringsUsingFunction`. The fakes of the tests hold the locale data:
-//! the `.pak` files, the platform and accept-language matcher rules, the
+//! languages, `KeepAcceptedLanguages`, `ScopedApplicationLocale` with its
+//! number and list formats, and `SortStringsUsingFunction`. The fakes of the
+//! tests hold the locale data: the `.pak` files, the platform and
+//! accept-language matcher rules, the
 //! display names and the environment. Those tables are data, not the ICU
 //! algorithms, so the tests check the order of the l10n logic. Not ported:
 //!
@@ -74,13 +76,18 @@
 //!   `AllLegacyAcceptLanguagesWork`: each checks only the data of the
 //!   platform or accept-language matcher, which this crate takes as a trait.
 //!   No logic of this crate is between the test and that data.
-//! - `ScopedApplicationLocaleFormatsNumbers` and
-//!   `ScopedApplicationLocaleFormatsLists`: they check ICU number and list
-//!   formatting, which no crate in this slice has.
-//! - In `GetDisplayNameForLocale`, the part with `base::i18n::ToUpper` and
-//!   `ToLower` on embedded NULLs is not ported. Those functions are in
-//!   `base/i18n/case_conversion.cc`, which is in no slice. The rest of the
-//!   test is ported.
+//!
+//! `ScopedApplicationLocaleFormatsNumbers` and
+//! `ScopedApplicationLocaleFormatsLists` are ported with a fake formatter.
+//! The fake formats numbers with the separators of `en` and `de`, and lists
+//! with the list patterns of the six locales of the test. It reads the default
+//! ICU locale that the scoped locale sets, so the test checks that the scoped
+//! locale reaches the formatter. The ICU formatting itself is not checked.
+//!
+//! The `ToUpper` and `ToLower` part of `GetDisplayNameForLocale` is ported as
+//! `to_upper_and_to_lower_work_with_embedded_nul`, with a fake case mapping
+//! that uses the Rust case mapping. `base/i18n/case_conversion.cc` is in no
+//! slice, so the ICU mapping is not checked.
 //!
 //! `resource/resource_bundle_unittest.cc`, 29 tests, all ported in
 //! [`resource_bundle`], with the C++ names. The sample packs are the byte
@@ -96,8 +103,12 @@
 //!   reads the 15 bytes of `kEmptyPakData`, which are version 4.
 //! - The test packs are read by a reader of the version 4 and version 5
 //!   layouts that is part of the tests, not by `DataPack`, which is no crate.
-//! - `GetLocalizedStringEmptyEntryDoesNotDump` checks the strings only. The
-//!   port has no crash-report function, so the count of reports is not checked.
+//! - `GetLocalizedStringEmptyEntryDoesNotDump` checks the strings, and that no
+//!   dump is counted. The port has no crash reporter. It counts the
+//!   `DumpWithoutCrashing` calls of [`resource_bundle::ResourceBundle::get_localized_string`]
+//!   in [`resource_bundle::ResourceBundle::dump_without_crashing_calls`]. Only
+//!   the branch without locale resources counts one. The
+//!   `DUMP_WILL_BE_NOTREACHED` of a missing bitmap is not counted.
 //! - `GetRawDataResourceWhileAddingDataPack` runs its reads on the test thread,
 //!   before and after the packs are added. The bundle is not `Send`, so it is
 //!   not read from a second thread here.
@@ -138,6 +149,9 @@
 //! - `LoadDataResourceInto` decompresses before it calls the allocator, so the
 //!   allocator is not called when the data is damaged.
 //! - `GetLoadedLocale` returns the tag string, not a `LanguageTag`.
+//! - When the Lanczos resize of a 1x fallback image returns nothing,
+//!   `BitmapImageSource::get_image_for_scale` gives an empty `ImageSkiaRep`.
+//!   The C++ gives a rep of an empty bitmap at the same scale.
 //! - `GetUserFacingUILocaleList` is computed on each call, instead of being
 //!   cached in a static.
 //! - The `DVLOG` statistics in `TrimAfterCommit` are not logged.

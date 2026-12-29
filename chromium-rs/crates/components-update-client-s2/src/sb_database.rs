@@ -419,7 +419,7 @@ impl SbDatabase {
             let differs = self
                 .store_map
                 .get(&list_id)
-                .is_some_and(|store| store.get_store_state().as_bytes() != new_state.as_slice());
+                .is_some_and(|store| store.get_store_state() != new_state.as_slice());
             if !differs {
                 continue;
             }
@@ -459,7 +459,7 @@ impl SbDatabase {
     pub fn get_store_state_map(&self) -> StoreStateMap {
         self.store_map
             .iter()
-            .map(|(id, store)| (*id, store.get_store_state().as_bytes().to_vec()))
+            .map(|(id, store)| (*id, store.get_store_state().to_vec()))
             .collect()
     }
 

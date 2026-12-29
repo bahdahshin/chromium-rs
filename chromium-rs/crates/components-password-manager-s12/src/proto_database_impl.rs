@@ -233,6 +233,9 @@ pub struct ProtoDatabaseImpl<P, T = P> {
     db_dir: PathBuf,
     /// Feature list that decides whether the shared database is used.
     features: FeatureList,
+    /// What `base::SysInfo::IsLowEndDeviceOrPartialLowEndModeEnabled()` returns.
+    /// `CreateSimpleOptions()` picks the write buffer size with it.
+    is_low_end_device: bool,
     _types: PhantomData<fn() -> (P, T)>,
 }
 
@@ -264,6 +267,7 @@ where
             task_runner,
             db_dir: db_dir.to_path_buf(),
             features,
+            is_low_end_device: false,
             _types: PhantomData,
         }
     }
@@ -291,8 +295,19 @@ where
             task_runner,
             db_dir: db_dir.to_path_buf(),
             features,
+            is_low_end_device: false,
             _types: PhantomData,
         }
+    }
+
+    /// Sets whether the device is a low-end device, which
+    /// `base::SysInfo::IsLowEndDeviceOrPartialLowEndModeEnabled()` reports. The
+    /// default is `false`. `init` uses it for the write buffer size of the
+    /// unique database, as `CreateSimpleOptions()` does.
+    #[must_use]
+    pub fn with_low_end_device(mut self, is_low_end_device: bool) -> Self {
+        self.is_low_end_device = is_low_end_device;
+        self
     }
 
     /// `Init(unique_db_options, callback)`: opens the database with the
@@ -468,7 +483,10 @@ where
     type DbOptions = SimpleOptions;
 
     fn init(&mut self, callback: InitStatusCallback) {
-        self.init_with_leveldb_options(&Options::from(create_simple_options(false)), callback);
+        self.init_with_leveldb_options(
+            &Options::from(create_simple_options(self.is_low_end_device)),
+            callback,
+        );
     }
 
     fn init_with_options(
@@ -636,3 +654,6 @@ where
         }));
     }
 }
+
+#[cfg(test)]
+mod tests;

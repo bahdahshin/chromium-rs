@@ -1,0 +1,111 @@
+# C++ file	lines	function	in Rust
+remoting/protocol/client_event_dispatcher.h	20	(file)	ClientEventDispatcher
+remoting/protocol/client_event_dispatcher.cc	44	(file)	ClientEventDispatcher
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::ClientEventDispatcher	ClientEventDispatcher::new
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::InjectKeyEvent	ClientEventDispatcher::inject_key_event
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::InjectTextEvent	ClientEventDispatcher::inject_text_event
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::InjectMouseEvent	ClientEventDispatcher::inject_mouse_event
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::InjectTouchEvent	ClientEventDispatcher::inject_touch_event
+remoting/protocol/client_event_dispatcher.cc	44	ClientEventDispatcher::OnIncomingMessage	UnexpectedMessageHandler::on_incoming_message
+remoting/protocol/host_event_dispatcher.h	31	(file)	HostEventDispatcher K_MAX_EVENT_MESSAGE_SIZE_BYTES
+remoting/protocol/host_event_dispatcher.h	31	HostEventDispatcher::set_input_stub	HostEventDispatcher::set_input_stub
+remoting/protocol/host_event_dispatcher.h	31	HostEventDispatcher::event_timestamps_source	HostEventDispatcher::event_timestamps_source
+remoting/protocol/host_event_dispatcher.cc	79	(file)	HostEventDispatcher K_OVERSIZED_MESSAGE_LOG_INTERVAL
+remoting/protocol/host_event_dispatcher.cc	79	HostEventDispatcher::HostEventDispatcher	HostEventDispatcher::new
+remoting/protocol/host_event_dispatcher.cc	79	HostEventDispatcher::OnIncomingMessage	HostIncomingMessageHandler::on_incoming_message
+remoting/protocol/host_event_dispatcher.cc	79	HostEventDispatcher::OnOversizedMessageDropped	Shared::on_oversized_message_dropped
+remoting/protocol/ice_config_fetcher_cloud.h	47	(file)	IceConfigFetcherCloud OnIceConfigCallback GenerateIceConfigService
+remoting/protocol/ice_config_fetcher_cloud.cc	82	(file)	IceConfigFetcherCloud
+remoting/protocol/ice_config_fetcher_cloud.cc	82	IceConfigFetcherCloud::IceConfigFetcherCloud	IceConfigFetcherCloud::new
+remoting/protocol/ice_config_fetcher_cloud.cc	82	IceConfigFetcherCloud::GetIceConfig	IceConfigFetcherCloud::get_ice_config
+remoting/protocol/ice_config_fetcher_cloud.cc	82	IceConfigFetcherCloud::GetIceConfigWithIdToken	get_ice_config_with_id_token
+remoting/protocol/ice_config_fetcher_cloud.cc	82	IceConfigFetcherCloud::OnResponse	on_response
+remoting/protocol/stream_packet_socket.h	76	(file)	StreamPacketSocket AsyncPacketSocket AsyncPacketSocketListener
+remoting/protocol/stream_packet_socket.cc	435	(file)	StreamPacketSocket AsyncPacketSocket AsyncPacketSocketListener
+remoting/protocol/stream_packet_socket.cc	435	GetAddress	ok_address
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::PendingPacket::PendingPacket	PendingPacket
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::~StreamPacketSocket	StreamPacketSocket (drop of the Rc state)
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::Init	StreamPacketSocket::init
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::InitClientTcp	StreamPacketSocket::init_client_tcp
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::GetLocalAddress	AsyncPacketSocket::get_local_address
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::GetRemoteAddress	AsyncPacketSocket::get_remote_address
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::Send	AsyncPacketSocket::send
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::SendTo	AsyncPacketSocket::send_to
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::Close	AsyncPacketSocket::close
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::GetState	AsyncPacketSocket::get_state
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::GetOption	AsyncPacketSocket::get_option
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::SetOption	AsyncPacketSocket::set_option
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::GetError	AsyncPacketSocket::get_error
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::SetError	AsyncPacketSocket::set_error
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::OnConnectCompleted	StreamPacketSocket::on_connect_completed
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::DoWrite	StreamPacketSocket::do_write
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::HandleWriteResult	StreamPacketSocket::handle_write_result
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::OnAsyncWriteCompleted	StreamPacketSocket::on_async_write_completed
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::DoRead	StreamPacketSocket::do_read
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::HandleReadResult	StreamPacketSocket::handle_read_result
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::OnAsyncReadCompleted	StreamPacketSocket::on_async_read_completed
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::CloseWithNetError	StreamPacketSocket::close_with_net_error
+remoting/protocol/stream_packet_socket.cc	435	StreamPacketSocket::RunNotifyClosed	StreamPacketSocket::run_notify_closed
+remoting/protocol/webrtc_video_renderer_adapter.h	72	(file)	WebrtcVideoRendererAdapter
+remoting/protocol/webrtc_video_renderer_adapter.h	72	WebrtcVideoRendererAdapter::label	WebrtcVideoRendererAdapter::label
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	(file)	MAX_QUEUED_STATS UpdatedRegionFrame ConvertJob Converted ConvertedFrameSink VideoStatsStubImpl run_converter deliver_converted REPLY_TARGETS
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	NextAdapterTraceFlowPrefix	next_adapter_trace_flow_prefix
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	GetYuvPlaneSpan	get_yuv_plane_span
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	ConvertYuvToRgb	convert_yuv_to_rgb
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::WebrtcVideoRendererAdapter	WebrtcVideoRendererAdapter::new
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::~WebrtcVideoRendererAdapter	WebrtcVideoRendererAdapter::drop
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::SetMediaStream	WebrtcVideoRendererAdapter::set_media_stream
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::SetVideoStatsChannel	WebrtcVideoRendererAdapter::set_video_stats_channel
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::OnFrame	VideoSinkInterface::on_frame for WebrtcVideoRendererAdapter
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::OnVideoFrameStats	WebrtcVideoRendererAdapter::on_video_frame_stats
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::OnChannelInitialized	ChannelDispatcherEventHandler::on_channel_initialized for WebrtcVideoRendererAdapter
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::OnChannelClosed	ChannelDispatcherEventHandler::on_channel_closed for WebrtcVideoRendererAdapter
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::HandleFrameOnMainThread	WebrtcVideoRendererAdapter::handle_frame_on_main_thread
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::DrawFrame	WebrtcVideoRendererAdapter::draw_converted_frame
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::FrameRendered	WebrtcVideoRendererAdapter::frame_rendered
+remoting/protocol/webrtc_video_renderer_adapter.cc	286	WebrtcVideoRendererAdapter::MakeTraceFlowId	WebrtcVideoRendererAdapter::make_trace_flow_id
+remoting/protocol/webrtc_connection_to_host.h	91	(file)	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	(file)	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::Connect	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::Disconnect	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::ApplyNetworkSettings	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::clipboard_forwarder	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::host_stub	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::input_stub	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::set_client_stub	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::set_clipboard_stub	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::set_video_renderer	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::InitializeAudio	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnSessionStateChange	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportConnecting	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportConnected	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportError	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportProtocolChanged	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportIncomingDataChannel	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportMediaStreamAdded	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportMediaStreamRemoved	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnWebrtcTransportRouteChanged	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnChannelInitialized	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::OnChannelClosed	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::state	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::SetVideoDecoderFactoryForTesting	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::NotifyIfChannelsReady	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::GetOrCreateVideoAdapter	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::CloseChannels	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/protocol/webrtc_connection_to_host.cc	204	WebrtcConnectionToHost::SetState	missing the audio, video and clipboard parts need methods that the media stream and connection traits of remoting-protocol-s2 and s5 do not have yet
+remoting/client/cli/logging_audio_stream_consumer.h	21	(file)	LoggingAudioStreamConsumer
+remoting/client/cli/logging_audio_stream_consumer.cc	23	(file)	LoggingAudioStreamConsumer
+remoting/client/cli/logging_audio_stream_consumer.cc	23	LoggingAudioStreamConsumer::ProcessAudioPacket	LoggingAudioStreamConsumer::process_audio_packet
+remoting/client/cli/logging_audio_stream_consumer.cc	23	LoggingAudioStreamConsumer::GetWeakPtr	LoggingAudioStreamConsumer::get_weak_ptr
+sql/sql_memory_dump_provider.h	26	(file)	SqlMemoryDumpProvider SqliteStatus ProcessMemoryDump MemoryDumpArgs
+sql/sql_memory_dump_provider.cc	64	(file)	SqlMemoryDumpProvider K_NAME_SIZE K_UNITS_BYTES K_UNITS_OBJECTS
+sql/sql_memory_dump_provider.cc	64	SqlMemoryDumpProvider::GetInstance	sql_memory_dump_provider::get_instance
+sql/sql_memory_dump_provider.cc	64	SqlMemoryDumpProvider::GetMemoryUse	SqlMemoryDumpProvider::get_memory_use
+sql/sql_memory_dump_provider.cc	64	SqlMemoryDumpProvider::OnMemoryDump	SqlMemoryDumpProvider::on_memory_dump
+remoting/signaling/ftl_message_channel_strategy.h	45	(file)	FtlMessageChannelStrategy MessageReceivedCallback StreamOpener MessageCallback
+remoting/signaling/ftl_message_channel_strategy.cc	65	(file)	FtlMessageChannelStrategy K_PONG_TIMEOUT
+remoting/signaling/ftl_message_channel_strategy.cc	65	FtlMessageChannelStrategy::Initialize	FtlMessageChannelStrategy::initialize
+remoting/signaling/ftl_message_channel_strategy.cc	65	FtlMessageChannelStrategy::OnReceiveMessagesResponse	on_receive_messages_response
+remoting/signaling/ftl_message_channel_strategy.cc	65	FtlMessageChannelStrategy::CreateChannel	FtlMessageChannelStrategy::create_channel
+remoting/signaling/ftl_message_channel_strategy.cc	65	FtlMessageChannelStrategy::GetInactivityTimeout	FtlMessageChannelStrategy::get_inactivity_timeout
+remoting/signaling/ftl_message_channel_strategy.cc	65	FtlMessageChannelStrategy::set_on_channel_active	FtlMessageChannelStrategy::set_on_channel_active
