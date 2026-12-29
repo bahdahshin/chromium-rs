@@ -81,6 +81,7 @@ enum Notification {
         observer: usize,
         account: CoreAccountId,
         state: AuthErrorState,
+        error: GoogleServiceAuthError,
         source: SourceForRefreshTokenOperation,
     },
     RefreshTokenRevoked {
@@ -138,6 +139,7 @@ impl ProfileOAuth2TokenServiceObserver for RecordingObserver {
             observer: self.id,
             account: account_id.clone(),
             state: auth_error.state(),
+            error: auth_error.clone(),
             source,
         });
     }
@@ -391,12 +393,12 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
     }
     fn set_refresh_token_available_from_source_callback(
         &mut self,
-        _callback: RefreshTokenAvailableCallback,
+        _callback: RefreshTokenAvailableFromSourceCallback,
     ) {
     }
     fn set_refresh_token_revoked_from_source_callback(
         &mut self,
-        _callback: RefreshTokenRevokedCallback,
+        _callback: RefreshTokenRevokedFromSourceCallback,
     ) {
     }
     fn on_access_token_invalidated(
@@ -942,6 +944,7 @@ fn notification_order_on_refresh_token_added() {
             observer,
             account: account_id.clone(),
             state: AuthErrorState::None,
+            error: GoogleServiceAuthError::auth_error_none(),
             source: SourceForRefreshTokenOperation::Unknown,
         });
     }
@@ -1142,6 +1145,7 @@ fn invalidate_tokens_for_multilogin_desktop() {
             observer: 0,
             account: account_id.clone(),
             state: AuthErrorState::InvalidGaiaCredentials,
+            error: error.clone(),
             source: SourceForRefreshTokenOperation::Unknown,
         }],
         *log.borrow()
@@ -2398,20 +2402,21 @@ fn fix_account_error_if_possible() {
     assert_eq!(0, fx.consumer.successes.get());
     assert_eq!(1, fx.consumer.errors.get());
 
-    // The observers get the service error, then the cleared state.
-    let states: Vec<AuthErrorState> = log
+    // The observers get the service error, then the cleared error. The whole
+    // error is compared, as the C++ test compares `FromServiceError("")`.
+    let errors: Vec<GoogleServiceAuthError> = log
         .borrow()
         .iter()
         .filter_map(|notification| match notification {
-            Notification::AuthErrorChanged { state, .. } => Some(*state),
+            Notification::AuthErrorChanged { error, .. } => Some(error.clone()),
             _ => None,
         })
         .collect();
     assert_eq!(
         vec![
-            GoogleServiceAuthError::from_service_error("").state(),
-            AuthErrorState::None,
+            GoogleServiceAuthError::from_service_error(""),
+            GoogleServiceAuthError::auth_error_none(),
         ],
-        states
+        errors
     );
 }

@@ -825,8 +825,15 @@ impl Platform for FakePlatform {
 
     fn set_standard_chromeos_adapter_name(&mut self) {}
 
-    fn get_gatt_service(&self, _identifier: &str) -> Option<Rc<dyn LocalGattService>> {
-        None
+    fn get_gatt_service(&self, identifier: &str) -> Option<Rc<dyn LocalGattService>> {
+        // The service is found by its identifier, which is its UUID. A deleted
+        // service is no longer found, as `GetGattService()` gives nullptr then.
+        let services = self.local_gatt_services.as_ref()?;
+        let services = services.borrow();
+        services
+            .iter()
+            .find(|service| service.identifier() == identifier && !service.is_deleted())
+            .map(|service| service.clone() as Rc<dyn LocalGattService>)
     }
 
     fn get_low_energy_scan_session_hardware_offloading_status(
@@ -934,6 +941,11 @@ impl FakeLocalGattService {
     /// Whether `Register` has succeeded and the service is not deleted.
     pub fn is_registered(&self) -> bool {
         self.registered.get()
+    }
+
+    /// Whether `Delete` has been called on the service.
+    pub fn is_deleted(&self) -> bool {
+        self.deleted.get()
     }
 }
 

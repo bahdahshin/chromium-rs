@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, and [batch 8](#stage-4-batch-8), with 187.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, [batch 8](#stage-4-batch-8), with 187, and the [last repair round](#stage-4-last-repair-round), with 196.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-8) is in the section on batch 8 of stage 4.
+The [current forecast](#stage-4-last-repair-round) is in the section on the last repair round of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1314,6 +1314,46 @@ The upper number is unlikely, because almost no ordinary code is left.
 | `net-dns-s7` | 1,686 | 100% | Accepted |
 | `remoting-protocol-s7` | 1,363 | 100% | Accepted |
 | `services-network-s22` | 1,686 | 100% | Not accepted: several files and test files have not been compared with the C++, and five C++ tests are not ported |
+
+### Stage 4, last repair round
+
+This round worked on the ten slices of batch 8 that were not accepted. Five are accepted now, and **6,847 more lines count**. It used 35 agents and 8.6 million tokens, about 244,000 for each. No further batch has started.
+
+| Accepted now | Lines that count |
+|---|---:|
+| `services-network-s21` | 779 |
+| `chromeos-ash-s35` | 1,690 |
+| `components-sync-s20` | 1,673 |
+| `components-password-manager-s14` | 1,745 |
+| `components-signin-s9` | 960 |
+
+`restricted_cookie_manager.cc` does not count, although 70 of the 72 tests of the cookie manager are ported. One feature chooses the task queue of the receiver, and the Mojo pipes of `chromium-mojom` have no such choice. Two tests need the same.
+
+| Still not accepted | What is open |
+|---|---|
+| `components-password-manager-s17` | Two data type controllers, and the comparison of the password receiver service with its 26 tests |
+| `device-bluetooth-1` | The connection to a device, the comparison of the main adapter class, and the values in most tests |
+| `media-filters-s7` | A review of its last changes. Both decoders and 40 of their 41 tests are ported; four of these leave out a pixel check |
+| `remoting-protocol-s6` | Two tests of the video renderer do not reach the parallel conversion |
+| `services-network-s22` | One test, and the values in the others of the proxy configuration service |
+
+What the preparation and the check of the results changed:
+
+- **Two accepted crates were not compiled.** `media-filters-s3` and `components-segmentation-platform-s9` declared no modules, so the checks passed without their code. Both build now, and their 53 tests pass. `functions.py check` reports such a crate.
+- **Four tests of the Nigori bridge** check again that a message for one key does not open with another. The stand-in for the encryption had accepted every key.
+- **Cookie manager:** a metric was recorded for blocked cookies too, and the table of shared memory regions never released one. Both are corrected.
+- **Decoders:** the AV1 and AV2 decoders close when they are dropped.
+
+The cookie manager, and the Tachyon client and transcript receiver of `chromeos-ash-s35`, were also compared with the C++ by hand.
+
+**Forecast**, with about 679,000 lines (5.8%) that count now and 96 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 196 lines, as in this round | about 698,000 | 6.0% |
+| about 300 lines, as in stage 4 so far | about 708,000 | 6.0% |
+
+The upper number is unlikely, because almost no ordinary code is left.
 
 ## 5. Rules for each slice
 

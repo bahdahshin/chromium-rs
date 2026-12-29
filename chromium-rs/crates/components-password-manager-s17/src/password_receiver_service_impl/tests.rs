@@ -46,7 +46,8 @@ use url_parse_s1::gurl;
 use url_s2::gurl::GURL;
 
 use super::{
-    PasswordReceiverServiceImpl, ReceiverSyncService, MAX_SHARED_CREDENTIALS_PER_INVITATION,
+    PasswordReceiverServiceImpl, ReceiverSyncObserver, ReceiverSyncService,
+    MAX_SHARED_CREDENTIALS_PER_INVITATION,
 };
 
 const URL: &str = "https://www.test.com/";
@@ -111,6 +112,8 @@ impl Idna for AsciiIdna {
 struct FakeSync {
     consent: Cell<Option<Consent>>,
     passwords_selected: Cell<bool>,
+    /// The observers that were added with `add_observer` and not removed.
+    observers: RefCell<Vec<Weak<RefCell<dyn ReceiverSyncObserver>>>>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -124,6 +127,32 @@ impl FakeSync {
         Self {
             consent: Cell::new(None),
             passwords_selected: Cell::new(true),
+            observers: RefCell::new(Vec::new()),
+        }
+    }
+
+    /// The number of observers that are still added.
+    fn observer_count(&self) -> usize {
+        self.observers
+            .borrow()
+            .iter()
+            .filter(|observer| observer.strong_count() > 0)
+            .count()
+    }
+
+    /// `SyncService::Shutdown`: every observer is told, as in
+    /// `SyncServiceObserver::OnSyncShutdown`. The list is copied first, so an
+    /// observer can remove itself while it is told.
+    fn shut_down(self: &Rc<Self>) {
+        let service: Rc<dyn ReceiverSyncService> = self.clone();
+        let observers: Vec<_> = self
+            .observers
+            .borrow()
+            .iter()
+            .filter_map(Weak::upgrade)
+            .collect();
+        for observer in observers {
+            observer.borrow_mut().on_sync_shutdown(&service);
         }
     }
 
@@ -143,6 +172,17 @@ impl ReceiverSyncService for FakeSync {
 
     fn is_sync_feature_enabled(&self) -> bool {
         self.consent.get() == Some(Consent::Sync)
+    }
+
+    fn add_observer(&self, observer: Weak<RefCell<dyn ReceiverSyncObserver>>) {
+        self.observers.borrow_mut().push(observer);
+    }
+
+    fn remove_observer(&self, observer: &Weak<RefCell<dyn ReceiverSyncObserver>>) {
+        let mut observers = self.observers.borrow_mut();
+        let before = observers.len();
+        observers.retain(|added| !Weak::ptr_eq(added, observer));
+        assert_eq!(observers.len() + 1, before, "the observer was added");
     }
 }
 
@@ -1384,4 +1424,21 @@ fn destroyed_while_add_login_in_flight() {
     fixture.destroy_services_like_profile_shutdown();
     // The write's reply runs after the service is gone. It must do nothing.
     fixture.run_until_idle();
+}
+
+// `OnSyncServiceInitialized` adds the receiver as an observer of the sync
+// service, as `sync_service_->AddObserver(this)`.
+#[test]
+fn sync_service_initialization_adds_the_receiver_as_observer() {
+    let fixture = Fixture::new();
+    assert_eq!(fixture.sync.observer_count(), 1);
+}
+
+// `OnSyncShutdown` removes the observer and forgets the sync service.
+#[test]
+fn sync_shutdown_removes_the_receiver_as_observer() {
+    let fixture = Fixture::new();
+    fixture.sync.shut_down();
+    assert_eq!(fixture.sync.observer_count(), 0);
+    assert!(fixture.service().borrow().sync_service.is_none());
 }

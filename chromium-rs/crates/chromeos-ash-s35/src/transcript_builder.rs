@@ -287,8 +287,9 @@ mod tests {
             (123456789, 11, 123456789, 10),
         ] {
             let mut b = builder();
-            let m1 = message(order1, init1, None, part(12, 15, "default", false));
-            let m2 = message(order2, init2, None, part(12, 15, "default", false));
+            let previous = || Some(part(12, 15, "default", false));
+            let m1 = message(order1, init1, previous(), part(12, 15, "default", false));
+            let m2 = message(order2, init2, previous(), part(12, 15, "default", false));
             assert_eq!(b.get_transcripts(m1).len(), 1);
             assert!(b.get_transcripts(m2).is_empty());
         }

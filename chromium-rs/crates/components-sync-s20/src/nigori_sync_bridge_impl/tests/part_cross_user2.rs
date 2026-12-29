@@ -60,6 +60,16 @@ fn should_replace_cross_user_sharing_key_pair_when_set_trusted_vault_passphrase(
     assert!(has_trusted_vault_passphrase_nigori(
         f.processor.puts.borrow().last()
     ));
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_trusted_vault_passphrase_nigori(Some(e))
+                && has_public_key_version(Some(e), 0))
+            .count(),
+        1
+    );
 
     // Complete the commit and verify the new key pair is the only active one.
     f.observer.events.borrow_mut().clear();
@@ -132,6 +142,9 @@ fn should_not_replace_cross_user_sharing_key_pair_when_set_trusted_vault_passphr
     let done = f.observer.done_callback();
     f.bridge()
         .set_trusted_vault_encryption_passphrase(&key, KEY_VERSION, done);
+    assert!(has_trusted_vault_passphrase_nigori(
+        f.processor.puts.borrow().last()
+    ));
     assert_eq!(last_put_public_key(&f), initial_public_key);
     assert!(f.bridge().apply_incremental_sync_changes(None).is_none());
     assert_eq!(f.observer.count(&Event::Done(true)), 1);

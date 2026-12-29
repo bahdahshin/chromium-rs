@@ -24,11 +24,11 @@ use std::rc::{Rc, Weak};
 
 /// Called when a refresh token is available from the source, with the account,
 /// whether the token is new, and the source.
-pub type RefreshTokenAvailableCallback = Rc<dyn Fn(&CoreAccountId, bool, &str)>;
+pub type RefreshTokenAvailableFromSourceCallback = Rc<dyn Fn(&CoreAccountId, bool, &str)>;
 
 /// Called when a refresh token is revoked from the source, with the account and
 /// the source.
-pub type RefreshTokenRevokedCallback = Rc<dyn Fn(&CoreAccountId, &str)>;
+pub type RefreshTokenRevokedFromSourceCallback = Rc<dyn Fn(&CoreAccountId, &str)>;
 
 use chromium_base::task::TaskQueue;
 use components_metrics_s2::device_id_helper::recreate_signin_scoped_device_id;
@@ -71,13 +71,13 @@ pub trait ProfileOAuth2TokenServiceDelegate {
     /// account, whether the refresh token is valid, and the source.
     fn set_refresh_token_available_from_source_callback(
         &mut self,
-        callback: RefreshTokenAvailableCallback,
+        callback: RefreshTokenAvailableFromSourceCallback,
     );
     /// `SetRefreshTokenRevokedFromSourceCallback`. The callback gets the account
     /// and the source.
     fn set_refresh_token_revoked_from_source_callback(
         &mut self,
-        callback: RefreshTokenRevokedCallback,
+        callback: RefreshTokenRevokedFromSourceCallback,
     );
     /// `OnAccessTokenInvalidated`: the delegate is told that an access token was
     /// invalidated.
@@ -655,7 +655,7 @@ where
     /// `SetRefreshTokenAvailableFromSourceCallback`.
     pub fn set_refresh_token_available_from_source_callback(
         &mut self,
-        callback: RefreshTokenAvailableCallback,
+        callback: RefreshTokenAvailableFromSourceCallback,
     ) {
         self.delegate
             .set_refresh_token_available_from_source_callback(callback);
@@ -664,7 +664,7 @@ where
     /// `SetRefreshTokenRevokedFromSourceCallback`.
     pub fn set_refresh_token_revoked_from_source_callback(
         &mut self,
-        callback: RefreshTokenRevokedCallback,
+        callback: RefreshTokenRevokedFromSourceCallback,
     ) {
         self.delegate
             .set_refresh_token_revoked_from_source_callback(callback);

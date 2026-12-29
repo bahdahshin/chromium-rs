@@ -8,7 +8,9 @@
 use components_sync_s4::nigori::cross_user_sharing_public_private_key_pair::CrossUserSharingPublicPrivateKeyPair;
 
 use super::fixture::Fixture;
-use super::matchers::{has_keystore_nigori, has_public_key_version_and_value, nigori_of};
+use super::matchers::{
+    has_keystore_nigori, has_public_key_version, has_public_key_version_and_value, nigori_of,
+};
 
 /// `ShouldRegenerateKeyPairIfCorrupted`: a corrupted public key is replaced with
 /// a new key pair, and the local state is kept.
@@ -32,6 +34,15 @@ fn should_regenerate_key_pair_if_corrupted() {
 
     f.processor.puts.borrow_mut().clear();
     f.mimic_restart_with_local_data(local_data);
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_public_key_version(Some(e), 0))
+            .count(),
+        1
+    );
     // Verify that the local state wasn't dropped.
     assert!(has_keystore_nigori(
         f.bridge().get_data_for_debugging().as_deref()

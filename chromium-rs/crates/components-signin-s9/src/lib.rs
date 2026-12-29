@@ -21,8 +21,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of its files, and the values
-//! in most of its tests, have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -37,14 +37,22 @@
 //! ## Tests
 //!
 //! Every C++ `TEST_F` of the four unit test files has a Rust test with the same
-//! name in snake case. The expected values of each test were not compared line by
-//! line in this pass.
+//! name in snake case, except `GetRequestedDataTypes`, which is
+//! `requested_data_types_follow_the_features`. The C++ files have 24 `TEST_F`s
+//! (`account_preview_data_fetcher_unittest.cc`), 28 (`profile_oauth2_token_service_unittest.cc`),
+//! 5 (`account_management_type_metrics_recorder_unittest.cc`) and 6
+//! (`primary_account_change_event_unittest.cc`).
 //!
 //! - `profile_oauth2_token_service_unittest.cc` has 28 `TEST_F`s. They are in
 //!   `profile_oauth2_token_service::unittests`, with the snake-case names of the
-//!   C++ tests. The three blocks of `StartRequestForMultiloginDesktop` are
-//!   `start_request_for_multilogin_desktop_with_refresh_token` and
-//!   `start_request_for_multilogin_desktop_auth_error_and_unknown_account`. The
+//!   C++ tests. The four multilogin tests of the C++ file are
+//!   `start_request_for_multilogin_desktop_with_refresh_token` (C++
+//!   `StartRequestForMultiloginDesktop`),
+//!   `start_request_for_multilogin_desktop_bound_token`,
+//!   `start_request_for_multilogin_bound_token_with_auth_error` and
+//!   `start_request_for_multilogin_bound_token_assertion_fails`. The Rust file
+//!   also has `start_request_for_multilogin_desktop_auth_error_and_unknown_account`,
+//!   which has no C++ test of that name. The
 //!   tests with an access token request use `FetchFixture`, which runs the real
 //!   [`oauth2_access_token_manager`] with the fetcher of
 //!   [`oauth2_access_token_fetcher_impl`]. Its network is `TestUrlLoaderFactory`,
@@ -58,8 +66,9 @@
 //!   `some_accounts_known_asynchronously`, `some_accounts_known_sync_and_async`
 //!   and `some_accounts_known_async_and_sync`. The recorder's Rust-only tests
 //!   are `waits_for_refresh_tokens_then_queries` and `shutdown_stops_observing`.
-//! - `primary_account_change_event_unittest.cc` has 5 `TEST_F`s, ported as
-//!   `no_state_change`, `consent_level_change_from_not_required_to_sync`,
+//! - `primary_account_change_event_unittest.cc` has 6 `TEST_F`s, ported as
+//!   `no_state_change`, `consent_level_change_from_not_required_to_not_required`,
+//!   `consent_level_change_from_not_required_to_sync`,
 //!   `consent_level_change_from_sync_to_not_required`,
 //!   `states_and_event_source_are_valid` and `to_string_supported`.
 //!

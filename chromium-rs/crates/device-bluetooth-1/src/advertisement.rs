@@ -143,6 +143,7 @@ mod tests {
     fn test_unregister() {
         let platform = fake(None);
         let advertisement = Advertisement::new(Rc::clone(&platform));
+        assert_eq!(platform.unregister_calls.get(), 0);
         let ran = Rc::new(Cell::new(false));
         let ran_clone = Rc::clone(&ran);
         advertisement.unregister(Box::new(move || ran_clone.set(true)));
@@ -188,9 +189,9 @@ mod tests {
     #[test]
     fn test_on_destroy_calls_unregister() {
         let platform = fake(None);
-        {
-            let _advertisement = Advertisement::new(Rc::clone(&platform));
-        }
+        let advertisement = Advertisement::new(Rc::clone(&platform));
+        assert_eq!(platform.unregister_calls.get(), 0);
+        drop(advertisement);
         assert_eq!(platform.unregister_calls.get(), 1);
     }
 

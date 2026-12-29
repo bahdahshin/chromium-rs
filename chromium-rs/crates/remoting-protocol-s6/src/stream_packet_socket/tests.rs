@@ -504,14 +504,6 @@ fn wire_with_two_packets_and_incomplete() -> Vec<u8> {
     wire
 }
 
-/// The wire bytes of `one` and the incomplete frame.
-fn wire_with_one_packet_and_incomplete() -> Vec<u8> {
-    let processor = LengthPrefixedPacketProcessor;
-    let mut wire = processor.pack(K_PACKET_ONE).expect("packs").span().to_vec();
-    wire.extend_from_slice(&K_INCOMPLETE_FRAME);
-    wire
-}
-
 #[test]
 fn set_option_uninitialized() {
     let h = Harness::new();
@@ -1073,9 +1065,10 @@ fn close_from_read_callback_stops_processing_remaining_data() {
 
 #[test]
 fn read_callback_closing_socket_stops_processing() {
-    // The C++ test destroys the socket inside the callback. A Rust caller cannot
-    // drop the handle that a notification runs under, so this test closes the
-    // socket there instead. Processing must stop in the same way.
+    // The C++ test destroys the socket inside the callback, and then checks that
+    // the socket pointer is null. A Rust caller cannot drop the handle that a
+    // notification runs under, so this test closes the socket there instead.
+    // The wire holds a second complete packet, which must not be delivered.
     let mut h = Harness::new();
     h.init_with_pending_read(Rc::new(LengthPrefixedPacketProcessor));
     h.expect_default_peer();
@@ -1084,7 +1077,7 @@ fn read_callback_closing_socket_stops_processing() {
         socket.close();
     });
 
-    let wire = wire_with_one_packet_and_incomplete();
+    let wire = wire_with_two_packets_and_incomplete();
     let (read_buffer, read_callback) = h.take_read();
     assert!(read_buffer.fill(&wire));
     drop(read_buffer);
@@ -1092,6 +1085,7 @@ fn read_callback_closing_socket_stops_processing() {
     read_callback(i32::try_from(wire.len()).unwrap_or(i32::MAX));
     assert_eq!(h.listener.received.borrow().len(), 1);
     assert_eq!(h.socket.get_state(), State::Closed);
+    assert!(h.closed_errors().is_empty());
 }
 
 #[test]

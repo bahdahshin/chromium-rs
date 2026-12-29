@@ -60,6 +60,11 @@ fn should_decrypt_with_custom_passphrase_and_update_primary_key(scrypt: bool) {
         Event::PassphraseAccepted(token) => Some(token.clone()),
         _ => None,
     });
+    assert_eq!(
+        f.observer
+            .count_where(|e| matches!(e, Event::PassphraseAccepted(_))),
+        1
+    );
     let accepted = accepted.unwrap_or_default();
     assert!(has_bootstrap_token_key_derived_from(
         &accepted,
@@ -121,6 +126,11 @@ fn should_decrypt_with_bootstrap_token_in_custom_passphrase_mode(scrypt: bool) {
         Event::PassphraseAccepted(t) => Some(t.clone()),
         _ => None,
     });
+    assert_eq!(
+        f.observer
+            .count_where(|e| matches!(e, Event::PassphraseAccepted(_))),
+        1
+    );
     assert!(accepted
         .as_ref()
         .is_some_and(|t| has_bootstrap_token_key_derived_from(t, &lib, &passphrase)));
@@ -193,6 +203,11 @@ fn should_decrypt_with_bootstrap_token_in_frozen_implicit_passphrase_mode() {
         Event::PassphraseAccepted(t) => Some(t.clone()),
         _ => None,
     });
+    assert_eq!(
+        f.observer
+            .count_where(|e| matches!(e, Event::PassphraseAccepted(_))),
+        1
+    );
     assert!(accepted
         .as_ref()
         .is_some_and(|t| has_bootstrap_token_key_derived_from(t, &lib, &key)));

@@ -21,8 +21,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of its files, and the values
-//! in the 72 tests of the form parser, have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -39,12 +39,13 @@
 //! `form_data_parser_unittest.cc`: all 72 `TEST_F` cases (`FormParserTest.*`)
 //! are ported as `form_data_parser::tests`, in the C++ order. The fixture in
 //! `tests::fixture` builds the forms and expected results like the C++
-//! `GetFormDataAndExpectation` and `CheckTestData`, with the same inputs and
-//! expected values. The test regex engine in `tests::regex` matches the
-//! patterns of the autofill and password manager regex constants. It is a small
-//! backtracking matcher that supports the syntax those patterns use, and it has
-//! its own unit tests. Histograms are checked on the fixture's
-//! `chromium_base::metrics::Histograms`, and UKM entries through a recorder that
+//! `GetFormDataAndExpectation` and `CheckTestData`. The test regex engine in
+//! `tests::regex` is a small backtracking matcher that supports the syntax used
+//! by the five patterns that the parser matches with, and it has its own unit
+//! tests, which run those patterns on the field names of the C++ tests. It
+//! refuses escapes it does not know. Its results are not compared with ICU.
+//! Histograms are checked on the fixture's `chromium_base::metrics::Histograms`,
+//! and UKM entries through a recorder that
 //! the test installs with `services_network_s8`'s delegating recorder.
 
 //! `bulk_leak_check_impl_unittest.cc`: the `BulkLeakCheckTest` fixture used the
@@ -91,8 +92,9 @@
 //! - `BulkLeakCheckImpl` holds its state in a shared `Rc`. The stage callbacks
 //!   hold a `Weak` to it, which plays the role of the C++ `WeakPtr`. Credentials
 //!   are found in their stage queue by id, not by a holder pointer.
-//! - `BulkLeakCheckImpl::new` takes the network request factory as an argument.
-//!   The C++ default factory is not ported.
+//! - `BulkLeakCheckImpl::new` takes the network request factory, the task queue
+//!   for the payloads, the cipher primitives and the commutative cipher library
+//!   as arguments. The C++ default factory is not ported.
 //!
 //! ## Checking this crate
 //!

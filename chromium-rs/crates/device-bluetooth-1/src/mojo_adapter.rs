@@ -23,6 +23,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
+use chromium_base::time::{Clock, Time, TimeDelta};
 use chromium_mojom::bindings::{self, PendingRemote, RemoteSet};
 use chromium_mojom::device::bluetooth::public::mojom::adapter::{
     AdapterInfo, AdapterObserver, Advertisement as MojomAdvertisement, ConnectToServiceResult,
@@ -127,6 +128,13 @@ where
     pub(crate) pending_discovery: RefCell<Vec<i32>>,
     /// `next_request_id_`.
     pub(crate) next_request_id: Cell<i32>,
+    /// `uuid_to_local_gatt_service_map_`: the local GATT services that
+    /// `CreateLocalGattService()` made, by canonical UUID. See `mojo_gatt`.
+    pub(crate) local_gatt_services:
+        RefCell<BTreeMap<String, Rc<crate::mojo_gatt::LocalService<P>>>>,
+    /// The clock of the platform adapter. `time_requested` and the shutdown
+    /// metrics read it, as C++ reads `base::Time::Now()`.
+    pub(crate) clock: Rc<dyn Clock>,
 }
 
 /// A pending `ConnectToServiceInsecurely` request: `ConnectToServiceRequestDetails`.
@@ -136,6 +144,9 @@ pub(crate) struct ConnectRequest {
     pub(crate) address: String,
     /// `service_uuid`.
     pub(crate) service_uuid: BluetoothUuid,
+    /// `time_requested`: when the client made the request. The shutdown metric
+    /// measures the time since then.
+    pub(crate) time_requested: Time,
     /// `callback`: the reply of the request.
     pub(crate) callback: Box<dyn FnOnce(Option<ConnectToServiceResult>)>,
 }
@@ -228,14 +239,42 @@ where
     P::Device: MojoDevice,
     P::AdvertisementData: AdvertisementDataBuilder,
 {
-    /// `Adapter::~Adapter()`: removes the forwarder. If the platform adapter is
-    /// busy, the forwarder stays. It then holds a weak pointer that no longer
-    /// upgrades, so it does nothing.
+    /// `Adapter::~Adapter()`: records the pending connects, then removes the
+    /// forwarder. If the platform adapter is busy, the forwarder stays. It then
+    /// holds a weak pointer that no longer upgrades, so it does nothing.
     fn drop(&mut self) {
+        let now = self.clock.now();
+        for request in self.connect_requests.borrow().values() {
+            let waited = now - request.time_requested;
+            uma_histogram_medium_times(
+                "Bluetooth.Mojo.PendingConnectAtShutdown.DurationWaiting",
+                waited,
+            );
+        }
+        uma_histogram_counts100(
+            "Bluetooth.Mojo.PendingConnectAtShutdown.NumberOfServiceDiscoveriesInProgress",
+            self.pending_discovery.borrow().len(),
+        );
         if let Ok(mut adapter) = self.adapter.try_borrow_mut() {
             adapter.remove_observer(&self.forwarder);
         }
     }
+}
+
+/// `base::UmaHistogramMediumTimes(name, latency)`. The latency is recorded in
+/// milliseconds. The C++ buckets (1 ms to 3 minutes, 50 buckets) are not kept by
+/// the stand-in histograms, which keep the raw sample.
+fn uma_histogram_medium_times(name: &str, latency: TimeDelta) {
+    chromeos_ash_s8::uma::uma_histogram_enumeration(name, latency.in_millis());
+}
+
+/// `base::UmaHistogramCounts100(name, sample)`. The C++ buckets (1 to 100, 50
+/// buckets) are not kept by the stand-in histograms, which keep the raw sample.
+fn uma_histogram_counts100(name: &str, sample: usize) {
+    chromeos_ash_s8::uma::uma_histogram_enumeration(
+        name,
+        i64::try_from(sample).unwrap_or(i64::MAX),
+    );
 }
 
 /// Makes a pipe whose receiver is owned by the pipe itself, as
@@ -265,6 +304,7 @@ where
 {
     /// `Adapter::Adapter()`. Adds the forwarder to the platform adapter.
     pub fn new(adapter: SharedAdapter<P>, queue: TaskQueue) -> Rc<Self> {
+        let clock = adapter.borrow().clock.clone();
         let this = Rc::new_cyclic(|weak: &Weak<Self>| {
             let forwarder: Rc<dyn Observer<P::Device>> = Rc::new(Forwarder::<P> {
                 target: weak.clone(),
@@ -280,6 +320,8 @@ where
                 connect_requests: RefCell::new(BTreeMap::new()),
                 pending_discovery: RefCell::new(Vec::new()),
                 next_request_id: Cell::new(0),
+                local_gatt_services: RefCell::new(BTreeMap::new()),
+                clock,
             }
         });
         this.adapter

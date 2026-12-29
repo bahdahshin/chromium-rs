@@ -84,6 +84,15 @@ fn should_fail_on_different_key_initializing_keystore_nigori_with_key_pair() {
         .bridge()
         .merge_full_sync_data(Some(nigori_entity(Default::default())))
         .is_none());
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_public_key_version(Some(e), 0))
+            .count(),
+        1
+    );
     let key_value = last_put_public_key_value(&f).unwrap_or_default();
     assert!(has_public_key_version_and_value(
         f.bridge().get_data_for_commit().as_deref(),

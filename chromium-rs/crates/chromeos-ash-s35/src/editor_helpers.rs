@@ -5,6 +5,8 @@
 //! Port of `chromeos/ash/components/editor_menu/public/cpp/editor_helpers.h`
 //! and `editor_helpers.cc`.
 
+use ui_gfx_s1::range::Range;
+
 /// The characters that are not counted at the ends of a selection: space, tab,
 /// newline, full stop and comma. `kStripedSymbols` of the C++ file.
 const STRIPED_SYMBOLS: [u16; 5] = [
@@ -18,16 +20,11 @@ const STRIPED_SYMBOLS: [u16; 5] = [
 /// `NonWhitespaceAndSymbolsLength`: the length of the selection after the
 /// whitespace and the symbols at both of its ends are removed.
 ///
-/// `selection_start` and `selection_end` are the bounds of the selection in
-/// UTF-16 units, as `gfx::Range::start()` and `end()`. A selection that is
-/// empty, or that ends after the text, has length 0.
-pub fn non_whitespace_and_symbols_length(
-    text: &[u16],
-    selection_start: usize,
-    selection_end: usize,
-) -> usize {
-    let mut start = selection_start;
-    let mut end = selection_end;
+/// `selection_range` is in UTF-16 units. A selection that is empty, or that
+/// ends after the text, has length 0.
+pub fn non_whitespace_and_symbols_length(text: &[u16], selection_range: Range) -> usize {
+    let mut start = selection_range.start();
+    let mut end = selection_range.end();
     if start >= end || end > text.len() {
         return 0;
     }
@@ -51,40 +48,50 @@ mod tests {
         s.encode_utf16().collect()
     }
 
+    fn range(start: usize, end: usize) -> Range {
+        Range::try_new(start, end).unwrap_or_default()
+    }
+
     #[test]
     fn strip_whitespace_tests() {
-        // (text, selection start, selection end, stripped length)
-        let cases: [(&str, usize, usize, usize); 13] = [
-            ("", 0, 0, 0),
-            (" ", 0, 1, 0),
-            ("a", 0, 1, 1),
-            ("    abc abc abc ", 0, 4, 0),
-            ("    abc abc abc    ", 15, 19, 0),
-            ("    abc abc abc ", 0, 5, 1),
-            ("    abc abc abc    ", 14, 19, 1),
-            ("    abc abc abc ", 1, 13, 9),
-            ("    abc abc abc   ", 9, 16, 6),
-            ("    abc abc abc ", 15, 16, 0),
-            ("    abc abc abc   ", 14, 16, 1),
-            ("    abc abc abc   ", 14, 18, 1),
-            ("    abc abc abc   ", 0, 18, 11),
+        // (text, selection range, stripped length)
+        let cases: [(&str, Range, usize); 13] = [
+            ("", range(0, 0), 0),
+            (" ", range(0, 1), 0),
+            ("a", range(0, 1), 1),
+            ("    abc abc abc ", range(0, 4), 0),
+            ("    abc abc abc    ", range(15, 19), 0),
+            ("    abc abc abc ", range(0, 5), 1),
+            ("    abc abc abc    ", range(14, 19), 1),
+            ("    abc abc abc ", range(1, 13), 9),
+            ("    abc abc abc   ", range(9, 16), 6),
+            ("    abc abc abc ", range(15, 16), 0),
+            ("    abc abc abc   ", range(14, 16), 1),
+            ("    abc abc abc   ", range(14, 18), 1),
+            ("    abc abc abc   ", range(0, 18), 11),
         ];
-        for (text, start, end, expected) in cases {
+        for (text, selection, expected) in cases {
             assert_eq!(
-                non_whitespace_and_symbols_length(&utf16(text), start, end),
+                non_whitespace_and_symbols_length(&utf16(text), selection),
                 expected,
-                "text {text:?} range {start}..{end}"
+                "text {text:?} range {selection:?}"
             );
         }
     }
 
     #[test]
     fn range_past_the_end_has_length_zero() {
-        assert_eq!(non_whitespace_and_symbols_length(&utf16("abc"), 0, 4), 0);
+        assert_eq!(
+            non_whitespace_and_symbols_length(&utf16("abc"), range(0, 4)),
+            0
+        );
     }
 
     #[test]
     fn punctuation_at_the_ends_is_not_counted() {
-        assert_eq!(non_whitespace_and_symbols_length(&utf16(".,a.b,"), 0, 6), 3);
+        assert_eq!(
+            non_whitespace_and_symbols_length(&utf16(".,a.b,"), range(0, 6)),
+            3
+        );
     }
 }

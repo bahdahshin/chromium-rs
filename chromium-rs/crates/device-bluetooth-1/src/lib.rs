@@ -21,7 +21,8 @@
 //!   `StartDiscoverySession` with its session object, `AllowConnectionsForUuid`
 //!   and `IsLeScatternetDualRoleSupported`. Its connection requests,
 //!   `ConnectToServiceInsecurely` and `CreateRfcommServiceInsecurely` with their
-//!   sockets and pending requests, are in [`mojo_service`]. The rest is under
+//!   sockets and pending requests, are in [`mojo_service`]. `CreateLocalGattService`
+//!   and its GATT service object are in [`mojo_gatt`]. The rest is under
 //!   "Not ported".
 //! - `device/bluetooth/bluetooth_adapter_stub.cc`: `BluetoothAdapter::create_adapter`
 //!   in [`adapter`].
@@ -37,9 +38,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two metrics of the Bluetooth
-//! adapter and some of its C++ tests are not ported, and most files have not
-//! been compared with the C++.
+//! This crate has not been accepted, because the connection to a device is not
+//! ported, the main adapter class has not been compared with the C++, and
+//! neither have the values in most of its tests.
 //!
 //! ## Not ported
 //!
@@ -48,15 +49,6 @@
 //!   - `ConnectToDevice` and `OnGattConnect`: they need the device connection
 //!     (`CreateGattConnection`) and the Mojo `Device` object, which this crate does
 //!     not have.
-//!   - `CreateLocalGattService` and `OnGattServiceInvalidated`: they need the Mojo
-//!     `GattService` object and the map of local services.
-//!   - The metrics of the destructor, `Bluetooth.Mojo.PendingConnectAtShutdown.*`
-//!     (`DurationWaiting` and `NumberOfServiceDiscoveriesInProgress`), and the
-//!     `Bluetooth.Linux.ConnectToServiceInsecurelyResult` metric that
-//!     `OnConnectToServiceError` records. The result enum is in
-//!     `device/bluetooth/bluez/metrics_recorder.h`, which no crate ports. The
-//!     crate has no UMA sink: `chromium_base::metrics::Histograms` is only a test
-//!     recorder.
 //!   - `ServerSocket::Accept()` is in `device/bluetooth/server_socket.cc`, not in
 //!     this slice. The Mojo server socket replies with no connection (see below).
 //!   - `ConnectToServiceInsecurely` on Windows and macOS (the `#else` branch of
@@ -95,6 +87,16 @@
 //!   - The `Socket` object of a connection calls the platform socket's
 //!     `disconnect`. The `ServerSocket` object replies with no connection to
 //!     `accept`, see the list above.
+//! - The adapter's metrics are recorded through `chromeos_ash_s8::uma`, the sink
+//!   of the current thread, which the tests read with `histograms()`.
+//!   `Adapter::drop` records `Bluetooth.Mojo.PendingConnectAtShutdown.DurationWaiting`
+//!   with the `UmaHistogramMediumTimes` helper and `NumberOfServiceDiscoveriesInProgress`
+//!   with the `UmaHistogramCounts100` helper, both private to `mojo_adapter`. They keep
+//!   the sample of C++: milliseconds, or the count. The bucket layouts (1 ms to 3
+//!   minutes and 1 to 100, 50 buckets each) are not kept, because the stand-in
+//!   histograms store raw samples. The connection results are recorded through
+//!   `device-fido-s2`. The C++ error replies for a failed data pipe are not reached,
+//!   see the list above.
 //! - `BluetoothAdapterFactory::GetClassicAdapter` on Windows, and
 //!   `ClassicAdapterInitialized`. Windows only.
 //! - `BluetoothAdapterFactory::GetOsPermissionStatus` on macOS. The port
@@ -104,6 +106,12 @@
 //!   `bluetooth_adapter.cc` is compiled only where the guard leaves out Android,
 //!   ChromeOS, Apple, Windows and Linux. The Rust function panics on every system.
 //! - The logging calls. They are not ported.
+//! - `LocalGattService::create_characteristic` defaults to creating no
+//!   characteristic, and `LocalGattService::register_with_error_code` defaults to
+//!   `GattErrorCode::Failed`. A platform with a GATT server overrides both. The
+//!   C++ platform has these as pure virtual methods, or with the error code.
+//! - `LocalGattService::identifier` defaults to the UUID, the key that
+//!   `GetGattService()` finds the service by.
 //! - `BluetoothAdapter::CanonicalizeBluetoothAddress` is not in this slice, in
 //!   `device/bluetooth/public/cpp/bluetooth_address.cc`. The platform supplies
 //!   it through [`platform::Platform::canonicalize_address`].
@@ -130,6 +138,9 @@
 //!     `_UnknownDevice_Failure_WaitForServicesToResolve_DeviceChangedWithNoRssi`,
 //!     `_UnknownDevice_Error`, `_HalfPaired` and `_UnknownDevice_Error_DeviceRemoved`.
 //!     The last one is in the ChromeOS block of the C++; the port runs it on Linux.
+//!   - `TestConnectToServiceInsecurely_UnknownDevice` is in the `#else` branch of
+//!     the C++ block that starts with `IS_CHROMEOS || IS_LINUX`, so it is compiled
+//!     only for the other systems and not on Linux or ChromeOS.
 //!   - `TestCreateRfcommServiceInsecurely_DisallowedUuid`, `_Error` and `_Success`.
 //!   - `TestIsLeScatternetDualRoleSupported_Suppported` and `_NotSupported`, in
 //!     [`mojo_adapter`]. They are ChromeOS only in C++.
@@ -138,12 +149,15 @@
 //!   - The C++ addresses `00:00:00:00:01` and `00:00:00:00:02` have five octets,
 //!     which the address canonicaliser rejects. The tests use the six-octet forms
 //!     `00:00:00:00:00:01` and `00:00:00:00:00:02`.
-//!   - Not ported (each with its reason):
-//!     - `CreateLocalGattService`, `CreateLocalGattService_DisallowedUuid` and
-//!       `MemoryCleanUp_ResetGattServiceMojoRemote` (ChromeOS block). They need the
-//!       Mojo `GattService` object and the local service map, see above.
-//!     - `TestMetricsOnShutdown_NoPendingConnects` and `_PendingConnects` (ChromeOS
-//!       block). They check the destructor histograms, see above.
+//!   - `CreateLocalGattService`, `CreateLocalGattService_DisallowedUuid` and
+//!     `MemoryCleanUp_ResetGattServiceMojoRemote` (ChromeOS block in C++, run here
+//!     on Linux): ported as `test_create_local_gatt_service`,
+//!     `test_create_local_gatt_service_disallowed_uuid` and
+//!     `test_memory_clean_up_reset_gatt_service_mojo_remote` in [`mojo_gatt`].
+//!   - `TestMetricsOnShutdown_NoPendingConnects` and `_PendingConnects` (ChromeOS
+//!     block in C++, run here on Linux): ported as
+//!     `test_metrics_on_shutdown_no_pending_connects` and
+//!     `test_metrics_on_shutdown_pending_connects` in [`mojo_service`].
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothAdapterTest`
 //!   (14 tests):
 //!   - Ported under the same behaviour: `NoDefaultPairingDelegate`,
@@ -288,6 +302,7 @@ pub mod factory;
 pub mod filter;
 pub mod gatt;
 pub mod mojo_adapter;
+mod mojo_gatt;
 mod mojo_service;
 pub mod pairing;
 pub mod platform;

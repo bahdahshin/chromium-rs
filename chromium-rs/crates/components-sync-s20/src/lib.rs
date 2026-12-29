@@ -27,9 +27,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the values in the 92 tests of the
-//! Nigori bridge have not been compared with the C++, and one of these tests
-//! lacks a check.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!

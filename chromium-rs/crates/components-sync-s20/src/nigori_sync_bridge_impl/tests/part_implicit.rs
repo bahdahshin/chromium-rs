@@ -129,6 +129,10 @@ fn should_ignore_local_data_with_implicit_passphrase() {
         PassphraseType::ImplicitPassphrase
     );
     let implicit_local_data = f.nigori_local_data();
+    assert!(implicit_local_data
+        .nigori_model
+        .as_ref()
+        .is_some_and(|m| !m.keystore_key.is_empty()));
     assert_eq!(
         implicit_local_data
             .nigori_model
@@ -166,12 +170,15 @@ fn should_initialize_keystore_nigori_when_implicit_passphrase_disallowed() {
         .bridge()
         .merge_full_sync_data(Some(nigori_entity(NigoriSpecifics::default())))
         .is_none());
-    assert!(f
-        .processor
-        .puts
-        .borrow()
-        .iter()
-        .any(|e| has_keystore_nigori(Some(e))));
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_keystore_nigori(Some(e)))
+            .count(),
+        1
+    );
     assert!(has_keystore_nigori(
         f.bridge().get_data_for_commit().as_deref()
     ));

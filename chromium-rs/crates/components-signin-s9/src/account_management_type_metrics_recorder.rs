@@ -551,11 +551,18 @@ mod tests {
             accounts: vec![account("gaia1")],
         };
         let factory = Rc::new(FakeFactory::default());
-        let mut recorder = AccountManagementTypeMetricsRecorder::new(&identity_manager, factory);
+        let mut recorder =
+            AccountManagementTypeMetricsRecorder::new(&identity_manager, factory.clone());
         assert!(recorder.is_observing());
+        // Nothing is queried before the refresh tokens are loaded.
+        assert!(factory.callbacks.borrow().is_empty());
+
         identity_manager.loaded = true;
         recorder.on_refresh_tokens_loaded(&identity_manager);
         assert!(!recorder.is_observing());
+        // The account is queried now. Its status is not known yet.
+        assert!(factory.callbacks.borrow().contains_key("gaia1"));
+        assert!(outcome_samples().is_empty());
     }
 
     #[test]

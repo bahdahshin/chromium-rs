@@ -166,7 +166,16 @@ fn should_accept_keys_from_keystore_nigori_and_notify_observers() {
         &CrossUserSharingKeys::create_empty(),
     );
 
+    // The C++ expectations that forbid these calls are set before
+    // `SetKeystoreKeys`, so they cover its calls too.
     assert!(f.bridge().set_keystore_keys(&[raw]));
+    assert_eq!(
+        f.observer.count_where(|e| matches!(
+            e,
+            Event::PassphraseRequired | Event::TrustedVaultKeyRequired
+        )),
+        0
+    );
     f.observer.events.borrow_mut().clear();
     assert!(f
         .bridge()
@@ -219,6 +228,13 @@ fn should_accept_keys_from_keystore_nigori_with_cross_user_sharing_keys_and_noti
     );
 
     assert!(f.bridge().set_keystore_keys(&[raw]));
+    assert_eq!(
+        f.observer.count_where(|e| matches!(
+            e,
+            Event::PassphraseRequired | Event::TrustedVaultKeyRequired
+        )),
+        0
+    );
     f.observer.events.borrow_mut().clear();
     assert!(f
         .bridge()

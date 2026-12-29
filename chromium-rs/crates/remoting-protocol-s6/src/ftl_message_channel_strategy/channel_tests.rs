@@ -77,6 +77,11 @@ impl Ctx {
             .with_reconnect_retry_backoff_for_testing(|backoff| backoff.get_time_until_release())
     }
 
+    /// The number of times that the stream opener was called.
+    fn opened_count(&self) -> usize {
+        self.alive.borrow().len()
+    }
+
     /// `ASSERT_FALSE(old_stream)`: true when the stream at `index` is destroyed.
     fn stream_closed(&self, index: usize) -> bool {
         !self.alive.borrow()[index].get()
@@ -238,6 +243,8 @@ fn test_start_receiving_messages_stopped_immediately() {
         .start_receiving_messages(not_reached(), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 1);
+    assert_eq!(harness.tracker_calls.get(), 0);
 }
 
 /// `TestStartReceivingMessages_NotAuthenticated`.
@@ -260,6 +267,8 @@ fn test_start_receiving_messages_not_authenticated() {
     );
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 1);
+    assert_eq!(harness.tracker_calls.get(), 0);
 }
 
 /// `TestStartReceivingMessages_StreamStarted`.
@@ -278,6 +287,7 @@ fn test_start_receiving_messages_stream_started() {
         .start_receiving_messages(Box::new(quit), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 1);
     assert_eq!(harness.tracker_calls.get(), 1);
 }
 
@@ -316,6 +326,7 @@ fn test_start_receiving_messages_recoverable_stream_error() {
         .start_receiving_messages(Box::new(quit), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 2);
     assert_eq!(harness.tracker_calls.get(), 1);
 }
 
@@ -353,8 +364,9 @@ fn test_start_receiving_messages_multiple_calls() {
         .start_receiving_messages(make_ready(), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
-    assert_eq!(ready_count.get(), 3);
+    assert_eq!(harness.ctx.opened_count(), 1);
     assert_eq!(harness.tracker_calls.get(), 1);
+    assert_eq!(ready_count.get(), 3);
 }
 
 /// `StreamsTwoMessages`: both messages reach the callback in order, and the
@@ -392,11 +404,12 @@ fn streams_two_messages() {
     );
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 1);
+    assert_eq!(harness.tracker_calls.get(), 1);
     assert_eq!(
         received.borrow().as_slice(),
         &["msg_1".to_string(), "msg_2".to_string()]
     );
-    assert_eq!(harness.tracker_calls.get(), 1);
 }
 
 /// `ReceivedOnePong_OnSignalingActiveTwice`: the tracker is told that the
@@ -424,6 +437,7 @@ fn received_one_pong_on_signaling_active_twice() {
         .start_receiving_messages(Box::new(|| {}), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 1);
     assert_eq!(harness.tracker_calls.get(), 2);
 }
 
@@ -462,6 +476,7 @@ fn no_pong_within_timeout_resets_stream() {
         .start_receiving_messages(Box::new(|| {}), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 2);
     assert_eq!(harness.tracker_calls.get(), 2);
 }
 
@@ -492,6 +507,7 @@ fn server_closes_stream_resets_stream() {
         .start_receiving_messages(Box::new(|| {}), not_reached_status());
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 2);
     assert_eq!(harness.tracker_calls.get(), 2);
 }
 
@@ -589,5 +605,6 @@ fn start_stream_fails_with_unrecoverable_error_and_retry_timeout_applied() {
         .start_receiving_messages(Box::new(|| {}), on_closed);
 
     assert!(run_loop.run(&harness.ctx.queue));
+    assert_eq!(harness.ctx.opened_count(), 2);
     assert_eq!(harness.tracker_calls.get(), 1);
 }

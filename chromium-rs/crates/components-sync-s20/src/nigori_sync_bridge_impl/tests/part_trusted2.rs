@@ -74,6 +74,8 @@ fn should_process_remote_key_rotation_for_trusted_vault() {
         1
     );
     assert!(!f.bridge().has_pending_keys_for_testing());
+    // The C++ expectation that forbids this call covers the whole test.
+    assert_eq!(f.observer.count(&Event::PassphraseRequired), 0);
 }
 
 /// `ShouldFailOnInvalidRemoteKeyRotationForTrustedVault`: a rotated key bag that

@@ -56,7 +56,7 @@ fn should_reapply_local_set_trusted_vault_encryption_passphrase_upon_remote_keys
             .count(),
         1
     );
-    assert_eq!(f.observer.count(&Event::Done(true)), 0);
+    assert_eq!(f.observer.count_where(|e| matches!(e, Event::Done(_))), 0);
 
     // Before the commit finishes, a remote keystore rotation arrives. The
     // pending local transition should be re-applied on top of it.
@@ -80,7 +80,7 @@ fn should_reapply_local_set_trusted_vault_encryption_passphrase_upon_remote_keys
             .count(),
         1
     );
-    assert_eq!(f.observer.count(&Event::Done(true)), 0);
+    assert_eq!(f.observer.count_where(|e| matches!(e, Event::Done(_))), 0);
 
     // Now the commit completes.
     assert!(f.bridge().apply_incremental_sync_changes(None).is_none());
@@ -139,7 +139,7 @@ fn should_abort_local_set_trusted_vault_encryption_passphrase_upon_remote_custom
             .count(),
         1
     );
-    assert_eq!(f.observer.count(&Event::Done(false)), 0);
+    assert_eq!(f.observer.count_where(|e| matches!(e, Event::Done(_))), 0);
 
     // A remote transition to a custom passphrase supersedes the pending local
     // transition, invoking `done_cb` with `false` without a new `Put()`.
@@ -182,10 +182,10 @@ fn should_not_invoke_callback_upon_bridge_destruction() {
     );
 
     // Destroying the bridge (via restart) while the local commit is still in
-    // flight drops the request without invoking the callback.
-    f.observer.events.borrow_mut().clear();
+    // flight drops the request without invoking the callback. The C++
+    // expectation covers the whole test, so the events since the call count.
+    assert_eq!(f.observer.count_where(|e| matches!(e, Event::Done(_))), 0);
     let local_data = f.nigori_local_data();
     f.mimic_restart_with_local_data(local_data);
-    assert_eq!(f.observer.count(&Event::Done(false)), 0);
-    assert_eq!(f.observer.count(&Event::Done(true)), 0);
+    assert_eq!(f.observer.count_where(|e| matches!(e, Event::Done(_))), 0);
 }

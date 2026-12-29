@@ -22,8 +22,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because several files and test files have
-//! not been compared with the C++, and five C++ tests are not ported.
+//! This crate has not been accepted, because one test of the proxy
+//! configuration service is not ported, and the values in the others have not
+//! been compared with the C++.
 //!
 //! ## Not ported
 //!
@@ -39,21 +40,22 @@
 //!
 //! ## Tests not ported
 //!
-//! - `ignore_errors_cert_verifier_unittest.cc`: `TestNoMatchCertOk` and
-//!   `TestNoMatchCertError` load `ok_cert.pem` (`GetNonAllowlistedTestCert`),
-//!   and `TestMatch` and `TestUserDataDirSwitchRequired` load
-//!   `x509_verify_results.chain.pem` (`GetAllowlistedTestCert`). Both files
-//!   are in `net/data/ssl/certificates` of the Chromium tree. This crate has
-//!   no PEM certificate loader and no `X509Certificate` implementation, so
-//!   these four are open, not ported.
 //! - `proxy_config_service_mojo_unittest.cc`: `NonPollingPlatformDoesNotActivateFieldTrial`:
-//!   it registers a field trial override and checks `IsTrialActive`.
-//!   `chromium-base` has no `FieldTrialList` (it has only
-//!   `hash_field_trial_name`), so the trial cannot be created or queried.
-//! - `context_properties_mojom_traits_unittest.cc`: `Basic` is open: it is a
-//!   round trip of a full `ContextProperties` table with a data type limits
-//!   value for every operand, and that table is not written in this crate yet.
-//!   The enum mappings are tested by `enum_values_round_trip`.
+//!   it registers a field trial override and checks `IsTrialActive`. Not
+//!   ported yet. `chromium-base` has only `hash_field_trial_name`, and the
+//!   `FieldTrialList` of `components-variations-s4` could serve it, since that
+//!   crate depends only on `chromium-base` and `chromium-proto`.
+//!
+//! The `ignore_errors_cert_verifier_unittest.cc` tests are ported in
+//! `ignore_errors_cert_verifier.rs`. Their certificates are the `CERTIFICATE`
+//! blocks of the two PEM files, copied as text. The mock verifier keeps no
+//! observers, and its `verify_2qwac_binding` gives `None` at once.
+//!
+//! The `context_properties_mojom_traits_unittest.cc` test `Basic` is ported in
+//! `context_properties_mojom_traits.rs`, with the table of the C++ test. The
+//! round trip uses the struct traits and the test conversions of the data type
+//! limits. The C++ test also serializes the message to bytes, which this port
+//! does not do.
 //!
 //! ## Differences from the C++
 //!

@@ -15,16 +15,29 @@
 //! does through `CloseDecoder()`. The binding of [`Dav1dLibrary`] closes the
 //! context in its `Drop`.
 
-use std::rc::Rc;
 use std::sync::Arc;
 
+use chromium_base::command_line::CommandLine;
+use chromium_base::task::TaskQueue;
 use media_base_s1::limits::MAX_CANVAS;
 use media_base_s10::frame_buffer_pool::FrameBufferPool;
+use media_base_s2::waiting::WaitingCb;
 use media_base_s3::video_codecs::VideoCodec;
 use media_base_s4::video_color_space::VideoColorSpace;
-use media_base_s5::decoder::VideoDecoderType;
+use media_base_s5::decoder::{Decoder, VideoDecoderType};
 use media_base_s5::decoder_buffer::DecoderBuffer;
+use media_base_s5::video_decoder_config::VideoDecoderConfig;
+use media_base_s6::audio_decoder::CdmContext;
 use media_base_s6::decoder_status::{DecoderStatus, DecoderStatusCodes};
+use media_base_s6::media_log::MediaLog;
+use media_base_s8::video_decoder::{DecodeCb, InitCb, OutputCb, VideoDecoder};
+use media_filters_s3::davxd_video_decoder_base::{
+    DavXdCodec, DavXdVideoDecoder, DavXdVideoDecoderBase,
+};
+use media_filters_s3::offloading_video_decoder::{
+    OffloadState, OffloadableVideoDecoder, OffloadingVideoDecoder,
+};
+use ui_gfx_s5::hdr_metadata::SkHdrAgtmParser;
 
 use crate::dav_common::{
     alloc_picture_for_layout, CodecInput, CodecPicture, DavXdBase, GetPictureResult, SendResult,
@@ -82,7 +95,7 @@ pub trait Dav1dLibrary {
 
     /// `dav1d_data_wrap`: the input of the library for `buffer`. Returns the
     /// library error code on failure.
-    fn data_wrap(&mut self, buffer: Rc<DecoderBuffer>) -> Result<CodecInput, i32> {
+    fn data_wrap(&mut self, buffer: Arc<DecoderBuffer>) -> Result<CodecInput, i32> {
         Ok(CodecInput::new(buffer))
     }
 
@@ -179,7 +192,11 @@ impl<L: Dav1dLibrary> Dav1dCodec<L> {
 
     /// `DecodeBuffer(buffer)`. Returns false when the buffer fails to decode,
     /// and also when no context is open.
-    pub fn decode_buffer<B: DavXdBase>(&mut self, base: &mut B, buffer: Rc<DecoderBuffer>) -> bool {
+    pub fn decode_buffer<B: DavXdBase>(
+        &mut self,
+        base: &mut B,
+        buffer: Arc<DecoderBuffer>,
+    ) -> bool {
         let mut input: Option<CodecInput> = None;
         let ok = self.decode_buffer_with_input(base, buffer, &mut input);
         // The input is released on every return path, as the C++ unique_ptr does.
@@ -194,7 +211,7 @@ impl<L: Dav1dLibrary> Dav1dCodec<L> {
     fn decode_buffer_with_input<B: DavXdBase>(
         &mut self,
         base: &mut B,
-        buffer: Rc<DecoderBuffer>,
+        buffer: Arc<DecoderBuffer>,
         input: &mut Option<CodecInput>,
     ) -> bool {
         let Some(context) = self.context.as_mut() else {
@@ -203,7 +220,7 @@ impl<L: Dav1dLibrary> Dav1dCodec<L> {
 
         if !buffer.end_of_stream() {
             base.record_buffer_metadata(&buffer);
-            match self.library.data_wrap(Rc::clone(&buffer)) {
+            match self.library.data_wrap(Arc::clone(&buffer)) {
                 Ok(mut wrapped) => {
                     wrapped.timestamp_micros = buffer.timestamp().in_micros();
                     *input = Some(wrapped);
@@ -299,3 +316,188 @@ pub fn alloc_picture<P: CodecPicture>(
 ) -> i32 {
     alloc_picture_for_layout(p, alignment, frame_pool)
 }
+
+impl<L: Dav1dLibrary> DavXdCodec for Dav1dCodec<L> {
+    fn get_decoder_type(&self) -> VideoDecoderType {
+        Dav1dCodec::get_decoder_type(self)
+    }
+
+    fn get_supported_codec(&self) -> VideoCodec {
+        Dav1dCodec::get_supported_codec(self)
+    }
+
+    fn open_decoder(
+        &mut self,
+        base: &mut DavXdVideoDecoderBase,
+        low_delay: bool,
+        n_threads: i32,
+    ) -> DecoderStatus {
+        Dav1dCodec::open_decoder(self, &*base, low_delay, n_threads)
+    }
+
+    fn close_codec(&mut self) {
+        Dav1dCodec::close_codec(self)
+    }
+
+    fn flush_codec(&mut self) {
+        Dav1dCodec::flush_codec(self)
+    }
+
+    fn decode_buffer(
+        &mut self,
+        base: &mut DavXdVideoDecoderBase,
+        buffer: Arc<DecoderBuffer>,
+    ) -> bool {
+        Dav1dCodec::decode_buffer(self, base, buffer)
+    }
+}
+
+/// `Dav1dVideoDecoder`: the dav1d decoder, which is the base class
+/// `DavXdVideoDecoderBase` with a [`Dav1dCodec`].
+///
+/// The C++ destructor calls `CloseDecoder()` before the base class is
+/// destroyed, and so does the drop here.
+pub struct Dav1dVideoDecoder<L: Dav1dLibrary> {
+    decoder: DavXdVideoDecoder<Dav1dCodec<L>>,
+}
+
+impl<L: Dav1dLibrary> Dav1dVideoDecoder<L> {
+    /// `Dav1dVideoDecoder(media_log, offload_state)`. The other arguments are
+    /// what the base class takes from the process: the queue for bound
+    /// callbacks, the AGTM parser of Skia, the `kHdrAgtmParseOldSyntax`
+    /// feature, the command line, and the library.
+    pub fn new(
+        media_log: Box<MediaLog>,
+        offload_state: OffloadState,
+        task_queue: TaskQueue,
+        agtm_parser: Box<dyn SkHdrAgtmParser>,
+        parse_old_syntax: bool,
+        command_line: CommandLine,
+        library: L,
+    ) -> Self {
+        let base = DavXdVideoDecoderBase::new(
+            media_log,
+            offload_state,
+            task_queue,
+            agtm_parser,
+            parse_old_syntax,
+            command_line,
+        );
+        Self {
+            decoder: DavXdVideoDecoder::new(base, Dav1dCodec::new(library)),
+        }
+    }
+
+    /// The base class.
+    pub fn base(&self) -> &DavXdVideoDecoderBase {
+        self.decoder.base()
+    }
+}
+
+impl<L: Dav1dLibrary> Decoder for Dav1dVideoDecoder<L> {
+    fn is_platform_decoder(&self) -> bool {
+        self.decoder.is_platform_decoder()
+    }
+
+    fn supports_decryption(&self) -> bool {
+        self.decoder.supports_decryption()
+    }
+}
+
+impl<L: Dav1dLibrary> VideoDecoder for Dav1dVideoDecoder<L> {
+    fn initialize(
+        &mut self,
+        config: &VideoDecoderConfig,
+        low_delay: bool,
+        cdm_context: Option<&dyn CdmContext>,
+        init_cb: InitCb,
+        output_cb: OutputCb,
+        waiting_cb: WaitingCb,
+    ) {
+        self.decoder.initialize(
+            config,
+            low_delay,
+            cdm_context,
+            init_cb,
+            output_cb,
+            waiting_cb,
+        )
+    }
+
+    fn decode(&mut self, buffer: Arc<DecoderBuffer>, decode_cb: DecodeCb) {
+        self.decoder.decode(buffer, decode_cb)
+    }
+
+    fn reset(&mut self, closure: Box<dyn FnOnce()>) {
+        self.decoder.reset(closure)
+    }
+
+    fn needs_bitstream_conversion(&self) -> bool {
+        self.decoder.needs_bitstream_conversion()
+    }
+
+    fn can_read_without_stalling(&self) -> bool {
+        self.decoder.can_read_without_stalling()
+    }
+
+    fn get_max_decode_requests(&self) -> i32 {
+        self.decoder.get_max_decode_requests()
+    }
+
+    fn frames_hold_external_resources(&self) -> bool {
+        self.decoder.frames_hold_external_resources()
+    }
+
+    fn get_decoder_type(&self) -> VideoDecoderType {
+        VideoDecoder::get_decoder_type(&self.decoder)
+    }
+}
+
+impl<L: Dav1dLibrary> OffloadableVideoDecoder for Dav1dVideoDecoder<L> {
+    fn detach(&mut self) {
+        self.decoder.detach()
+    }
+}
+
+/// `Dav1dVideoDecoder::~Dav1dVideoDecoder`: closes the decoder.
+impl<L: Dav1dLibrary> Drop for Dav1dVideoDecoder<L> {
+    fn drop(&mut self) {
+        self.decoder.close_decoder();
+    }
+}
+
+/// `OffloadingDav1dVideoDecoder`: the helper that makes an
+/// [`OffloadingVideoDecoder`] for AV1 content, with a [`Dav1dVideoDecoder`] in
+/// the offloaded state. Its minimum width is 0 and its codecs are AV1 only, as
+/// in the C++ constructor.
+pub struct OffloadingDav1dVideoDecoder;
+
+impl OffloadingDav1dVideoDecoder {
+    /// The C++ class is an `OffloadingVideoDecoder`, and its constructor gives that
+    /// type, so the result is not `Self`.
+    /// `OffloadingDav1dVideoDecoder(media_log)`, with the arguments that
+    /// [`Dav1dVideoDecoder::new`] takes after the offload state.
+    #[allow(clippy::new_ret_no_self)]
+    pub fn new<L: Dav1dLibrary + 'static>(
+        media_log: Box<MediaLog>,
+        task_queue: TaskQueue,
+        agtm_parser: Box<dyn SkHdrAgtmParser>,
+        parse_old_syntax: bool,
+        command_line: CommandLine,
+        library: L,
+    ) -> OffloadingVideoDecoder {
+        let decoder = Dav1dVideoDecoder::new(
+            media_log,
+            OffloadState::Offloaded,
+            task_queue,
+            agtm_parser,
+            parse_old_syntax,
+            command_line,
+            library,
+        );
+        OffloadingVideoDecoder::new(0, vec![VideoCodec::AV1], Box::new(decoder))
+    }
+}
+
+#[cfg(test)]
+mod tests;

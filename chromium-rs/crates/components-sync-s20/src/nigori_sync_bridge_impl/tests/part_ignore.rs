@@ -61,6 +61,16 @@ fn should_ignore_local_data_with_unknown_passphrase_and_encryption_keys() {
     let mut f = Fixture::new();
     assert!(f.perform_initial_sync_with_simple_keystore_nigori());
     let mut local_data = f.nigori_local_data();
+    assert!(local_data
+        .nigori_model
+        .as_ref()
+        .is_some_and(|m| !m.keystore_key.is_empty()));
+    assert!(local_data
+        .nigori_model
+        .as_ref()
+        .and_then(|m| m.cryptographer_data.as_ref())
+        .and_then(|c| c.key_bag.as_ref())
+        .is_some_and(|k| !k.key.is_empty()));
     if let Some(model) = local_data.nigori_model.as_mut() {
         model.passphrase_type = Some(NigoriSpecifics_PassphraseType::UNKNOWN);
     }

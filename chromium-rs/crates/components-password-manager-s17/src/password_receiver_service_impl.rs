@@ -37,7 +37,6 @@ use components_password_manager_s5::password_manager_metrics_util::{
     log_process_incoming_password_sharing_invitation_result,
     ProcessIncomingPasswordSharingInvitationResult,
 };
-use components_password_manager_s8::features::password_manager_features_util::is_account_storage_active;
 use components_regional_capabilities_s1::affiliation_utils::FacetUri;
 use components_regional_capabilities_s1::url_env::UrlEnv;
 use components_sync_s2::model::data_type_controller_delegate::DataTypeControllerDelegate;
@@ -81,16 +80,20 @@ pub trait ReceiverSyncService {
 
     /// `SyncService::IsSyncFeatureEnabled`.
     fn is_sync_feature_enabled(&self) -> bool;
+
+    /// `SyncService::AddObserver(this)`. The observer is held weakly, as the
+    /// receiver owns itself through its `Rc`.
+    fn add_observer(&self, observer: Weak<RefCell<dyn ReceiverSyncObserver>>);
+
+    /// `SyncService::RemoveObserver(this)`.
+    fn remove_observer(&self, observer: &Weak<RefCell<dyn ReceiverSyncObserver>>);
 }
 
-impl<S: components_password_manager_s8::sync_service::SyncService> ReceiverSyncService for S {
-    fn is_account_storage_active(&self) -> bool {
-        is_account_storage_active(Some(self))
-    }
-
-    fn is_sync_feature_enabled(&self) -> bool {
-        components_password_manager_s8::sync_service::SyncService::is_sync_feature_enabled(self)
-    }
+/// `syncer::SyncServiceObserver` of the receiver: the one notification that the
+/// receiver uses, `OnSyncShutdown`.
+pub trait ReceiverSyncObserver {
+    /// `OnSyncShutdown(service)`.
+    fn on_sync_shutdown(&mut self, service: &Rc<dyn ReceiverSyncService>);
 }
 
 /// The calls of `IncomingPasswordSharingInvitationSyncBridge` that this service
@@ -480,10 +483,14 @@ impl PasswordReceiverServiceImpl {
     /// `OnSyncServiceInitialized`.
     pub fn on_sync_service_initialized(&mut self, service: Rc<dyn ReceiverSyncService>) {
         assert!(self.sync_service.is_none(), "CHECK(!sync_service_)");
+        // `sync_service_->AddObserver(this)`.
+        let observer: Weak<RefCell<dyn ReceiverSyncObserver>> = self.weak_self.clone();
+        service.add_observer(observer);
         self.sync_service = Some(service);
     }
 
-    /// `OnSyncShutdown`.
+    /// `OnSyncShutdown`, without the observer removal. The trait
+    /// [`ReceiverSyncObserver`] removes the observer, then calls this.
     pub fn on_sync_shutdown(&mut self, service: &Rc<dyn ReceiverSyncService>) {
         let current = self.sync_service.take();
         assert!(
@@ -621,6 +628,22 @@ impl PasswordReceiverService for PasswordReceiverServiceImpl {
     /// `OnSyncServiceInitialized`.
     fn on_sync_service_initialized(&mut self, service: Rc<dyn ReceiverSyncService>) {
         PasswordReceiverServiceImpl::on_sync_service_initialized(self, service);
+    }
+}
+
+impl ReceiverSyncObserver for PasswordReceiverServiceImpl {
+    fn on_sync_shutdown(&mut self, service: &Rc<dyn ReceiverSyncService>) {
+        // `CHECK_EQ(service, sync_service_)`, then `RemoveObserver(this)`, then
+        // `sync_service_ = nullptr`.
+        assert!(
+            self.sync_service
+                .as_ref()
+                .is_some_and(|current| Rc::ptr_eq(current, service)),
+            "CHECK_EQ(service, sync_service_)"
+        );
+        let observer: Weak<RefCell<dyn ReceiverSyncObserver>> = self.weak_self.clone();
+        service.remove_observer(&observer);
+        PasswordReceiverServiceImpl::on_sync_shutdown(self, service);
     }
 }
 

@@ -5,6 +5,7 @@
 //! The tests of the nigori bridge for remote transitions from the trusted vault
 //! passphrase to a custom passphrase.
 
+use components_sync_base_2::data_type::encryptable_user_types;
 use components_sync_s1::base::passphrase_enums::PassphraseType;
 
 use super::fixture::{nigori_entity, Event, Fixture};
@@ -59,8 +60,10 @@ fn should_process_remote_transition_from_trusted_vault_to_custom_passphrase() {
         .apply_incremental_sync_changes(Some(nigori_entity(new_specifics)))
         .is_none());
     assert_eq!(
-        f.observer
-            .count_where(|e| matches!(e, Event::EncryptedTypesChanged(_, true))),
+        f.observer.count(&Event::EncryptedTypesChanged(
+            encryptable_user_types(),
+            true
+        )),
         1
     );
     assert_eq!(f.observer.count(&Event::CryptographerStateChanged(true)), 1);
@@ -141,7 +144,21 @@ fn should_fail_on_invalid_remote_transition_from_trusted_vault_to_custom_passphr
         .is_none());
     // The bridge doesn't know whether the update is valid until decryption, so
     // it is processed as a normal update.
+    assert_eq!(
+        f.observer.count(&Event::EncryptedTypesChanged(
+            encryptable_user_types(),
+            true
+        )),
+        1
+    );
     assert_eq!(f.observer.count(&Event::CryptographerStateChanged(true)), 1);
+    assert_eq!(
+        f.observer.count_where(|e| matches!(
+            e,
+            Event::PassphraseTypeChanged(PassphraseType::CustomPassphrase, t) if !t.is_null()
+        )),
+        1
+    );
     assert!(f.bridge().has_pending_keys_for_testing());
 
     // Once the decryption passphrase is provided, the bridge reports an error.

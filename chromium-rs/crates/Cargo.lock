@@ -1059,6 +1059,7 @@ dependencies = [
  "chromeos-ash-s30",
  "chromeos-ash-s33",
  "chromeos-ash-s34",
+ "chromeos-ash-s4",
  "chromeos-ash-s5",
  "chromeos-ash-s6",
  "chromeos-ash-s7",
@@ -2960,6 +2961,7 @@ name = "components-password-manager-s17"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+ "chromium-mojom",
  "chromium-proto",
  "components-affiliations-s1",
  "components-autofill-s6",
@@ -2992,6 +2994,8 @@ dependencies = [
  "crypto-s1",
  "net-base-s1",
  "net-base-s2",
+ "net-base-s4",
+ "net-cookies-s2",
  "net-http-s1",
  "net-log-s1",
  "services-network-s1",
@@ -5423,11 +5427,14 @@ dependencies = [
 name = "device-bluetooth-1"
 version = "0.1.0"
 dependencies = [
+ "chromeos-ash-s8",
  "chromium-base",
  "chromium-mojom",
  "components-lens-s1",
  "device-bluetooth-s1",
+ "device-bluetooth-s10",
  "device-bluetooth-s2",
+ "device-fido-s2",
 ]
 
 [[package]]
@@ -6611,6 +6618,7 @@ name = "media-filters-s7"
 version = "0.1.0"
 dependencies = [
  "chromium-base",
+ "chromium-mojom",
  "media-base-s1",
  "media-base-s10",
  "media-base-s2",
@@ -6618,12 +6626,16 @@ dependencies = [
  "media-base-s4",
  "media-base-s5",
  "media-base-s6",
+ "media-base-s7",
+ "media-base-s8",
  "media-filters-s1",
+ "media-filters-s3",
  "media-parsers-s1",
  "media-parsers-s2",
  "ui-gfx-s1",
  "ui-gfx-s2",
  "ui-gfx-s3",
+ "ui-gfx-s5",
 ]
 
 [[package]]
@@ -9456,12 +9468,16 @@ version = "0.1.0"
 dependencies = [
  "chromium-base",
  "chromium-mojom",
+ "components-bookmarks-s1",
+ "components-content-settings-s1",
  "components-viz-s1",
  "crypto-s1",
  "crypto-s2",
  "net-base-s1",
  "net-base-s2",
+ "net-base-s3",
  "net-base-s4",
+ "net-cert-s6",
  "net-cookies-s1",
  "net-cookies-s2",
  "net-disk-cache-s2",
@@ -9482,6 +9498,7 @@ dependencies = [
  "services-webnn-s1",
  "storage-browser-s1",
  "third-party-api",
+ "url-4",
  "url-parse-s1",
  "url-s2",
  "url-s3",
@@ -9529,6 +9546,7 @@ dependencies = [
  "services-network-s6",
  "services-network-s8",
  "services-webnn-s2",
+ "services-webnn-s3",
  "third-party-api",
  "url-4",
  "url-parse-s1",

@@ -221,6 +221,10 @@ impl Parser {
             'n' => ClassItem::Char('\n'),
             't' => ClassItem::Char('\t'),
             'r' => ClassItem::Char('\r'),
+            // Any other letter or digit is an escape this engine does not know,
+            // such as `\p{N}` or `\A`. ICU refuses these, so the pattern does
+            // not compile here either.
+            other if other.is_ascii_alphanumeric() => return Err(()),
             other => ClassItem::Char(other),
         };
         Ok(match item {
@@ -255,6 +259,7 @@ impl Parser {
                     'S' => ClassItem::Space(false),
                     'n' => ClassItem::Char('\n'),
                     't' => ClassItem::Char('\t'),
+                    other if other.is_ascii_alphanumeric() => return Err(()),
                     other => ClassItem::Char(other),
                 }
             } else {
@@ -286,6 +291,9 @@ fn is_word(c: char) -> bool {
     c.is_alphanumeric() || c == '_'
 }
 
+/// `\d`. This is every numeric character, which is a superset of the decimal
+/// digits (`\p{Nd}`) of ICU. None of the parser's patterns depends on the
+/// difference.
 fn is_digit(c: char) -> bool {
     c.is_numeric()
 }
@@ -352,7 +360,10 @@ impl Matcher<'_> {
                 _ => false,
             },
             Node::Any => match self.input.get(pos) {
-                Some(&x) if x != '\n' => k(pos + 1, caps),
+                // ICU's `.` excludes all the line terminators.
+                Some(&x) if !matches!(x, '\n' | '\r' | '\u{85}' | '\u{2028}' | '\u{2029}') => {
+                    k(pos + 1, caps)
+                }
                 _ => false,
             },
             Node::Class { items, negated } => match self.input.get(pos) {
@@ -716,6 +727,13 @@ mod tests {
         assert!(engine.compile("(ab", 0).is_none());
         assert!(engine.compile("ab)", 0).is_none());
         assert!(engine.compile("a{3,2}", 0).is_none());
+        // Escapes that the engine does not know are refused, not read as letters.
+        assert!(engine.compile("\\p{N}", 0).is_none());
+        assert!(engine.compile("\\A", 0).is_none());
+        assert!(engine.compile("[\\x41]", 0).is_none());
+        assert!(engine.compile("\\0", 0).is_none());
+        // Punctuation escapes are literals, as in ICU.
+        assert!(engine.compile("\\.\\#\\$", 0).is_some());
     }
 
     #[test]
@@ -740,5 +758,179 @@ mod tests {
         assert_eq!(texts, vec!["a", "b", "c"]);
         let limited = pattern.split(&input, 2).unwrap();
         assert_eq!(limited.len(), 2);
+    }
+
+    use components_autofill_s1::autofill_regex_constants::CARD_CVC_RE;
+    use components_password_manager_s1::common::password_manager_constants as constants;
+
+    /// The five patterns that the form parser matches field names and values
+    /// against: `StringMatchesCVC`, `StringMatchesSSN`, `StringMatchesOTP`,
+    /// `StringMatchesPassword` and `StringMatchesHiddenValue`.
+    const PARSER_PATTERNS: [(&str, &str); 5] = [
+        ("CARD_CVC_RE", CARD_CVC_RE),
+        ("SOCIAL_SECURITY_RE", constants::SOCIAL_SECURITY_RE),
+        ("ONE_TIME_PWD_RE", constants::ONE_TIME_PWD_RE),
+        ("PASSWORD_RE", constants::PASSWORD_RE),
+        ("HIDDEN_VALUE_RE", constants::HIDDEN_VALUE_RE),
+    ];
+
+    /// Whether `pattern`, compiled case-insensitively as `MatchesRegex` does,
+    /// is found in `input`.
+    fn parser_matches(pattern: &str, input: &str) -> bool {
+        let compiled = TestRegexEngine
+            .compile(pattern, CASE_INSENSITIVE_FLAG)
+            .unwrap_or_else(|| panic!("the pattern does not compile: {pattern}"));
+        let utf16: Vec<u16> = input.encode_utf16().collect();
+        compiled.find(&utf16).is_some()
+    }
+
+    #[test]
+    fn parser_patterns_use_only_supported_constructs() {
+        for (name, pattern) in PARSER_PATTERNS {
+            assert!(
+                TestRegexEngine
+                    .compile(pattern, CASE_INSENSITIVE_FLAG)
+                    .is_some(),
+                "{name} does not compile"
+            );
+        }
+    }
+
+    #[test]
+    fn one_time_pwd_re_on_the_field_names_of_the_cpp_tests() {
+        let otp = constants::ONE_TIME_PWD_RE;
+        for name in [
+            "OneTimePassword",
+            "one_time_password",
+            "SMS-token",
+            "otp-code",
+            "input_SMS",
+            "second.factor",
+            "2FA",
+            "Sms{Otp}",
+            "login$$verif_vcode",
+            "repeated_otp",
+        ] {
+            assert!(
+                parser_matches(otp, name),
+                "{name} should match the OTP pattern"
+            );
+        }
+        for name in [
+            "SocialSecurityNumber",
+            "verification_type",
+            "ccnumber",
+            "cvc",
+            "cardholder",
+            "expiration",
+            "email",
+            "password",
+            "pw",
+        ] {
+            assert!(
+                !parser_matches(otp, name),
+                "{name} should not match the OTP pattern"
+            );
+        }
+    }
+
+    #[test]
+    fn social_security_re_on_the_field_names_of_the_cpp_tests() {
+        let ssn = constants::SOCIAL_SECURITY_RE;
+        for name in [
+            "SocialSecurityNumber",
+            "social_security_number",
+            "social security #",
+            "SSN",
+            "ssn",
+        ] {
+            assert!(
+                parser_matches(ssn, name),
+                "{name} should match the SSN pattern"
+            );
+        }
+        for name in ["ccnumber", "cvc", "password", "verification_type"] {
+            assert!(
+                !parser_matches(ssn, name),
+                "{name} should not match the SSN pattern"
+            );
+        }
+    }
+
+    #[test]
+    fn card_cvc_re_on_the_field_names_of_the_cpp_tests() {
+        for name in [
+            "verification_type",
+            "cvc",
+            "CVV",
+            "c-v-v",
+            "card_code",
+            "security_code",
+            "SocialSecurityNumber",
+            "cid",
+            "cccid",
+            "código de segurança",
+            "Karten Prüfnummer",
+        ] {
+            assert!(
+                parser_matches(CARD_CVC_RE, name),
+                "{name} should match the CVC pattern"
+            );
+        }
+        for name in [
+            "cidade",
+            "ccnumber",
+            "cardholder",
+            "expiration",
+            "OneTimePassword",
+            "password",
+        ] {
+            assert!(
+                !parser_matches(CARD_CVC_RE, name),
+                "{name} should not match the CVC pattern"
+            );
+        }
+    }
+
+    #[test]
+    fn password_re_on_the_field_names_of_the_cpp_tests() {
+        let password = constants::PASSWORD_RE;
+        for name in [
+            "password",
+            "new_password",
+            "js_new_password",
+            "one_time_password",
+            "passcode",
+            "Passwort",
+            "pwd",
+        ] {
+            assert!(
+                parser_matches(password, name),
+                "{name} should match the password pattern"
+            );
+        }
+        for name in [
+            "ccnumber",
+            "username",
+            "email",
+            "SocialSecurityNumber",
+            "pw",
+        ] {
+            assert!(
+                !parser_matches(password, name),
+                "{name} should not match the password pattern"
+            );
+        }
+    }
+
+    #[test]
+    fn hidden_value_re_on_the_field_values_of_the_cpp_tests() {
+        let hidden = constants::HIDDEN_VALUE_RE;
+        for value in ["**", "***********", "••••••••"] {
+            assert!(parser_matches(hidden, value), "{value} should match");
+        }
+        for value in ["a*******a", ".....*****", "0 0 0 0 0", "a**", "pw", "*", ""] {
+            assert!(!parser_matches(hidden, value), "{value} should not match");
+        }
     }
 }

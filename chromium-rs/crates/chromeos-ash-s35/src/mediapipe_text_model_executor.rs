@@ -100,11 +100,12 @@ impl MediapipeTextModelExecutor {
         Self
     }
 
-    /// `Execute`: classifies `input`. Returns the categories of the one
-    /// classification, and sets `out_status`.
+    /// `Execute`: classifies `input`, and returns the categories of the one
+    /// classification.
     ///
-    /// An empty input gives `ErrorEmptyOrInvalidInput`, a cancelled call gives
-    /// `ErrorCancelled`, and any other error gives `ErrorUnknown`.
+    /// An empty input, a cancelled call and any other error give `None`. Like
+    /// the C++ method, this does not write `out_status` on any path, so the
+    /// caller's value stays as it was.
     ///
     /// # Panics
     ///
@@ -113,33 +114,25 @@ impl MediapipeTextModelExecutor {
     pub fn execute<T: TextClassifierTask>(
         &self,
         execution_task: &mut T,
-        out_status: &mut ExecutionStatus,
+        _out_status: &mut ExecutionStatus,
         input: &str,
     ) -> Option<Vec<T::Category>> {
         if input.is_empty() {
-            *out_status = ExecutionStatus::ErrorEmptyOrInvalidInput;
             return None;
         }
         // The C++ records a TRACE_EVENT here.
         let classifications = match execution_task.classify(input) {
             Ok(classifications) => classifications,
-            Err(ClassifyError::Cancelled(_)) => {
-                // The C++ logs with LOG(ERROR): "MediaPipe Execution Cancelled".
-                *out_status = ExecutionStatus::ErrorCancelled;
-                return None;
-            }
-            Err(ClassifyError::Other(_)) => {
-                // The C++ logs with LOG(ERROR): "MediaPipe Execution Error".
-                *out_status = ExecutionStatus::ErrorUnknown;
-                return None;
-            }
+            // The C++ logs with LOG(ERROR): "MediaPipe Execution Cancelled".
+            Err(ClassifyError::Cancelled(_)) => return None,
+            // The C++ logs with LOG(ERROR): "MediaPipe Execution Error".
+            Err(ClassifyError::Other(_)) => return None,
         };
         assert_eq!(
             classifications.len(),
             1,
             "the classifier must return one classification"
         );
-        *out_status = ExecutionStatus::Success;
         classifications.into_iter().next()
     }
 }
@@ -151,5 +144,95 @@ impl MediapipeTextModelExecutor {
         builder: B,
     ) -> BuildModelExecutionTaskCallback<B::Task> {
         Box::new(move |model_file: &dyn ModelFile| build_model_execution_task(model_file, &builder))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A classifier that returns a fixed result, in place of the MediaPipe
+    /// classifier. It records the inputs it is called with.
+    struct FakeClassifier {
+        result: Result<Vec<Vec<String>>, ClassifyError>,
+        inputs: Vec<String>,
+    }
+
+    impl FakeClassifier {
+        fn new(result: Result<Vec<Vec<String>>, ClassifyError>) -> Self {
+            Self {
+                result,
+                inputs: Vec::new(),
+            }
+        }
+    }
+
+    impl TextClassifierTask for FakeClassifier {
+        type Category = String;
+
+        fn classify(&mut self, input: &str) -> Result<Vec<Vec<String>>, ClassifyError> {
+            self.inputs.push(input.to_string());
+            self.result.clone()
+        }
+    }
+
+    /// The status that the caller starts with. `Execute` does not write it, so
+    /// the tests check that it is still there after each call.
+    const CALLER_STATUS: ExecutionStatus = ExecutionStatus::Unknown;
+
+    #[test]
+    fn execute_rejects_empty_input_without_classifying() {
+        let executor = MediapipeTextModelExecutor::new();
+        let mut classifier = FakeClassifier::new(Ok(vec![vec!["a".to_string()]]));
+        let mut status = CALLER_STATUS;
+        let result = executor.execute(&mut classifier, &mut status, "");
+        assert_eq!(result, None);
+        assert_eq!(status, CALLER_STATUS);
+        assert!(classifier.inputs.is_empty());
+    }
+
+    #[test]
+    fn execute_returns_the_categories_of_the_one_classification() {
+        let executor = MediapipeTextModelExecutor::new();
+        let mut classifier =
+            FakeClassifier::new(Ok(vec![vec!["first".to_string(), "second".to_string()]]));
+        let mut status = CALLER_STATUS;
+        let result = executor.execute(&mut classifier, &mut status, "baseball");
+        assert_eq!(
+            result,
+            Some(vec!["first".to_string(), "second".to_string()])
+        );
+        assert_eq!(status, CALLER_STATUS);
+        assert_eq!(classifier.inputs, vec!["baseball".to_string()]);
+    }
+
+    #[test]
+    fn execute_returns_none_for_a_cancelled_classification() {
+        let executor = MediapipeTextModelExecutor::new();
+        let mut classifier =
+            FakeClassifier::new(Err(ClassifyError::Cancelled("cancelled".to_string())));
+        let mut status = CALLER_STATUS;
+        let result = executor.execute(&mut classifier, &mut status, "input");
+        assert_eq!(result, None);
+        assert_eq!(status, CALLER_STATUS);
+    }
+
+    #[test]
+    fn execute_returns_none_for_another_classification_error() {
+        let executor = MediapipeTextModelExecutor::new();
+        let mut classifier = FakeClassifier::new(Err(ClassifyError::Other("failed".to_string())));
+        let mut status = CALLER_STATUS;
+        let result = executor.execute(&mut classifier, &mut status, "input");
+        assert_eq!(result, None);
+        assert_eq!(status, CALLER_STATUS);
+    }
+
+    #[test]
+    #[should_panic(expected = "one classification")]
+    fn execute_checks_that_there_is_one_classification() {
+        let executor = MediapipeTextModelExecutor::new();
+        let mut classifier = FakeClassifier::new(Ok(vec![Vec::new(), Vec::new()]));
+        let mut status = CALLER_STATUS;
+        let _ = executor.execute(&mut classifier, &mut status, "input");
     }
 }

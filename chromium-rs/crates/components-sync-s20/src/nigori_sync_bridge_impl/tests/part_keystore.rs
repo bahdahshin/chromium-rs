@@ -147,6 +147,11 @@ fn should_not_decrypt_pending_keys_with_passphrase_in_keystore_mode() {
         0
     );
     assert_eq!(f.observer.count(&Event::KeystoreKeysRequired), 1);
+    assert_eq!(
+        f.observer
+            .count_where(|e| matches!(e, Event::CryptographerStateChanged(_))),
+        0
+    );
     assert!(f.bridge().has_pending_keys_for_testing());
     assert!(!f.cryptographer().can_encrypt());
 
@@ -154,6 +159,11 @@ fn should_not_decrypt_pending_keys_with_passphrase_in_keystore_mode() {
     let token = make_bootstrap_token(&lib, &passphrase);
     f.bridge().set_decryption_bootstrap_token(&token);
     assert_eq!(f.observer.count(&Event::KeystoreKeysRequired), 1);
+    assert_eq!(
+        f.observer
+            .count_where(|e| matches!(e, Event::CryptographerStateChanged(_))),
+        0
+    );
     assert!(f.bridge().has_pending_keys_for_testing());
     assert!(!f.cryptographer().can_encrypt());
 

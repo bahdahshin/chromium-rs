@@ -323,3 +323,551 @@ fn on_response(this: &Rc<RefCell<State>>, response: TachyonResponse) {
     });
     state.retry_timer = Some(id);
 }
+
+#[cfg(test)]
+mod tests {
+    use std::cell::{Cell, RefCell};
+    use std::collections::VecDeque;
+    use std::rc::Rc;
+
+    use chromeos_ash_s12::tachyon_response::{Status, TachyonResponse};
+    use chromeos_ash_s2::request_data_wrapper::RequestDataWrapper;
+    use chromeos_ash_s2::tachyon_authed_client::{MessageLite, TachyonAuthedClient};
+    use chromeos_ash_s2::tachyon_request_data_provider::TachyonRequestDataProvider;
+    use chromeos_ash_s33::tachyon_streaming_client::OnMessageCallback;
+    use chromium_base::task::TaskQueue;
+    use chromium_base::time::TimeDelta;
+    use chromium_mojom::bindings::{PendingReceiver, PendingRemote};
+    use chromium_mojom::chromeos::ash::services::boca::babelorca::mojom::tachyon_parsing_service::{
+        BabelOrcaMessage, TranscriptPart,
+    };
+    use chromium_mojom::media::mojo::mojom::speech_recognition::SpeechRecognitionResult;
+    use chromium_mojom::services::network::public::mojom::mutable_network_traffic_annotation_tag::MutableNetworkTrafficAnnotationTag;
+    use chromium_mojom::services::network::public::mojom::url_loader::{URLLoader, URLLoaderClient};
+    use chromium_mojom::services::network::public::mojom::url_loader_factory::URLLoaderFactory;
+    use chromium_mojom::services::network::public::mojom::url_request::URLRequest;
+    use chromium_proto::chromeos::ash::components::boca::babelorca::proto::tachyon::{
+        InboxMessage_MessageType, ReceiveMessagesRequest,
+    };
+    use chromium_proto::wire::Message;
+
+    use super::{StreamingClientGetter, TranscriptReceiver};
+
+    const LANGUAGE: &str = "fr";
+    const SESSION_ID: &str = "session-id";
+    const TOKEN: &str = "tachyon-token";
+    const SENDER_EMAIL: &str = "sender@email.com";
+    const GROUP_ID: &str = "group-id";
+    /// `kInitialBackoff`.
+    const INITIAL_BACKOFF_MS: i64 = 250;
+
+    /// `TestURLLoaderFactory`. The receiver never starts a load or clones the
+    /// factory itself, so any call to this fake is a failure of the test.
+    struct FakeLoaderFactory;
+
+    impl URLLoaderFactory for FakeLoaderFactory {
+        fn create_loader_and_start(
+            &self,
+            _loader: PendingReceiver<dyn URLLoader>,
+            _request_id: i32,
+            _options: u32,
+            _request: URLRequest,
+            _client: PendingRemote<dyn URLLoaderClient>,
+            _traffic_annotation: MutableNetworkTrafficAnnotationTag,
+        ) {
+            panic!("the receiver does not start loads itself");
+        }
+
+        fn clone(&self, _factory: PendingReceiver<dyn URLLoaderFactory>) {
+            panic!("the receiver does not clone the loader factory");
+        }
+    }
+
+    /// `FakeTachyonRequestDataProvider`.
+    struct FakeRequestDataProvider {
+        session_id: Option<String>,
+        tachyon_token: Option<String>,
+        group_id: Option<String>,
+        sender_email: Option<String>,
+    }
+
+    impl TachyonRequestDataProvider for FakeRequestDataProvider {
+        fn signin_to_tachyon_and_respond(&mut self, _on_response_cb: Box<dyn FnOnce(bool)>) {
+            panic!("the receiver does not sign in to Tachyon");
+        }
+
+        fn session_id(&self) -> Option<String> {
+            self.session_id.clone()
+        }
+
+        fn tachyon_token(&self) -> Option<String> {
+            self.tachyon_token.clone()
+        }
+
+        fn group_id(&self) -> Option<String> {
+            self.group_id.clone()
+        }
+
+        fn sender_email(&self) -> Option<String> {
+            self.sender_email.clone()
+        }
+    }
+
+    /// What a test reads of one fake client: the body of its last request, and
+    /// the response callback that the request is waiting for.
+    #[derive(Default)]
+    struct ClientState {
+        request_string: Vec<u8>,
+        response_cb: Option<Box<dyn FnOnce(TachyonResponse)>>,
+        has_new_request: bool,
+    }
+
+    /// `FakeTachyonAuthedClient`. The state is shared with the test.
+    struct FakeAuthedClient {
+        state: Rc<RefCell<ClientState>>,
+    }
+
+    impl TachyonAuthedClient<TachyonResponse> for FakeAuthedClient {
+        fn start_authed_request(
+            &mut self,
+            request_data: Box<RequestDataWrapper<TachyonResponse>>,
+            request_proto: Box<dyn MessageLite>,
+        ) {
+            let request_string = request_proto.serialize_as_string();
+            self.start_authed_request_string(request_data, request_string);
+        }
+
+        fn start_authed_request_string(
+            &mut self,
+            request_data: Box<RequestDataWrapper<TachyonResponse>>,
+            request_string: Vec<u8>,
+        ) {
+            let mut state = self.state.borrow_mut();
+            state.has_new_request = true;
+            state.response_cb = Some(request_data.response_cb);
+            state.request_string = request_string;
+        }
+    }
+
+    fn transcript(text: &str, is_final: bool, transcript_id: i64) -> TranscriptPart {
+        TranscriptPart {
+            transcript_id,
+            text_index: 0,
+            text: text.to_string(),
+            is_final,
+            language: LANGUAGE.to_string(),
+        }
+    }
+
+    /// The receiver with its fakes. `clients` holds every client that the
+    /// streaming client getter created, in order, as the C++ test keeps the
+    /// pointer of the last one.
+    struct Harness {
+        queue: TaskQueue,
+        receiver: TranscriptReceiver,
+        clients: Rc<RefCell<Vec<Rc<RefCell<ClientState>>>>>,
+        on_message_cb: Rc<RefCell<Option<OnMessageCallback>>>,
+        results: Rc<RefCell<VecDeque<(SpeechRecognitionResult, String)>>>,
+        message_order: Cell<i64>,
+    }
+
+    impl Harness {
+        /// `CreateReceiver` with `max_retries` of 2.
+        fn new(provider: FakeRequestDataProvider) -> Self {
+            let queue = TaskQueue::default();
+            let clients: Rc<RefCell<Vec<Rc<RefCell<ClientState>>>>> =
+                Rc::new(RefCell::new(Vec::new()));
+            let on_message_cb: Rc<RefCell<Option<OnMessageCallback>>> = Rc::new(RefCell::new(None));
+            let getter: StreamingClientGetter = {
+                let clients = clients.clone();
+                let on_message_cb = on_message_cb.clone();
+                Box::new(
+                    move |_factory: Rc<dyn URLLoaderFactory>,
+                          on_message: OnMessageCallback|
+                          -> Box<dyn TachyonAuthedClient<TachyonResponse>> {
+                        *on_message_cb.borrow_mut() = Some(on_message);
+                        let state = Rc::new(RefCell::new(ClientState::default()));
+                        clients.borrow_mut().push(state.clone());
+                        Box::new(FakeAuthedClient { state })
+                    },
+                )
+            };
+            let receiver = TranscriptReceiver::new(
+                queue.clone(),
+                Rc::new(FakeLoaderFactory),
+                Rc::new(provider),
+                getter,
+                2,
+            );
+            Self {
+                queue,
+                receiver,
+                clients,
+                on_message_cb,
+                results: Rc::new(RefCell::new(VecDeque::new())),
+                message_order: Cell::new(0),
+            }
+        }
+
+        fn default_provider() -> FakeRequestDataProvider {
+            FakeRequestDataProvider {
+                session_id: Some(SESSION_ID.to_string()),
+                tachyon_token: Some(TOKEN.to_string()),
+                group_id: Some(GROUP_ID.to_string()),
+                sender_email: Some(SENDER_EMAIL.to_string()),
+            }
+        }
+
+        /// `StartReceiving` with the shared result queue. Returns the counter of
+        /// the failure callback of this call.
+        fn start_receiving(&self) -> Rc<Cell<usize>> {
+            let failures = Rc::new(Cell::new(0));
+            let counter = failures.clone();
+            let results = self.results.clone();
+            self.receiver.start_receiving(
+                Box::new(move |result, language| {
+                    results.borrow_mut().push_back((result, language));
+                }),
+                Box::new(move || counter.set(counter.get() + 1)),
+            );
+            failures
+        }
+
+        fn latest_client(&self) -> Rc<RefCell<ClientState>> {
+            self.clients
+                .borrow()
+                .last()
+                .cloned()
+                .expect("a streaming client was created")
+        }
+
+        /// `ExecuteResponseCallback`: runs the response callback of the last
+        /// request.
+        fn execute_response(&self, response: TachyonResponse) {
+            let client = self.latest_client();
+            let callback = client.borrow_mut().response_cb.take();
+            let callback = callback.expect("the last request has a response callback");
+            callback(response);
+        }
+
+        /// `WaitForRequest`: a request was started since the last wait.
+        fn wait_for_request(&self) {
+            let client = self.latest_client();
+            let mut state = client.borrow_mut();
+            assert!(state.has_new_request, "a request was started");
+            state.has_new_request = false;
+        }
+
+        /// The message callback that the last streaming client got.
+        fn send_message(&self, message: BabelOrcaMessage) {
+            let callback = self
+                .on_message_cb
+                .borrow()
+                .clone()
+                .expect("a streaming client was created");
+            (*callback)(message);
+        }
+
+        /// `CreateMessage` with the order of the messages of the test.
+        fn create_message(
+            &self,
+            text: &str,
+            is_final: bool,
+            sender_email: &str,
+            session_id: &str,
+        ) -> BabelOrcaMessage {
+            let order = self.message_order.get() + 1;
+            self.message_order.set(order);
+            BabelOrcaMessage {
+                sender_email: Some(sender_email.to_string()),
+                session_id: session_id.to_string(),
+                init_timestamp_ms: 999_999,
+                order,
+                previous_transcript: None,
+                current_transcript: transcript(text, is_final, 1234),
+            }
+        }
+
+        fn verify_message(&self, text: &str, is_final: bool) {
+            let (result, language) = self
+                .results
+                .borrow_mut()
+                .pop_front()
+                .expect("a transcript was delivered");
+            assert_eq!(result.transcription, text);
+            assert_eq!(result.is_final, is_final);
+            assert_eq!(language, LANGUAGE);
+        }
+
+        fn results_empty(&self) -> bool {
+            self.results.borrow().is_empty()
+        }
+
+        /// Moves the fake time forward, as `FastForwardBy` does.
+        fn fast_forward_by_ms(&self, millis: i64) {
+            self.queue.fast_forward_by(TimeDelta::from_millis(millis));
+        }
+    }
+
+    fn is_failed(failures: &Rc<Cell<usize>>) -> bool {
+        failures.get() > 0
+    }
+
+    #[test]
+    fn multiple_messages() {
+        const TEXT1: &str = "first msg";
+        const TEXT2: &str = "second msg";
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+
+        let message1 = h.create_message(TEXT1, true, SENDER_EMAIL, SESSION_ID);
+        h.send_message(message1);
+        let message2 = h.create_message(TEXT2, false, SENDER_EMAIL, SESSION_ID);
+        h.send_message(message2);
+
+        h.verify_message(TEXT1, true);
+        h.verify_message(TEXT2, false);
+        assert!(h.results_empty());
+        assert!(!is_failed(&failures));
+    }
+
+    #[test]
+    fn verify_email_and_session_id() {
+        const TEXT1: &str = "first msg";
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+
+        let wrong_session =
+            h.create_message("random text", false, SENDER_EMAIL, "wrong session id");
+        h.send_message(wrong_session);
+        let wrong_sender =
+            h.create_message("other random text", false, "wrong@email.com", SESSION_ID);
+        h.send_message(wrong_sender);
+        let valid = h.create_message(TEXT1, true, SENDER_EMAIL, SESSION_ID);
+        h.send_message(valid);
+
+        h.verify_message(TEXT1, true);
+        assert!(h.results_empty());
+        assert!(!is_failed(&failures));
+    }
+
+    #[test]
+    fn restarts_streaming_when_ended_by_server() {
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::Ok));
+
+        h.wait_for_request();
+        assert!(h.results_empty());
+        assert!(!is_failed(&failures));
+    }
+
+    #[test]
+    fn no_retry_on_auth_error() {
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::AuthError));
+
+        assert!(h.results_empty());
+        assert!(is_failed(&failures));
+    }
+
+    #[test]
+    fn fail_after_max_retries() {
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::HttpError));
+        assert!(!is_failed(&failures));
+
+        // 1st retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS);
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+        assert!(!is_failed(&failures));
+
+        // 2nd retry. The back-off is twice the first one.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS * 2);
+        h.execute_response(TachyonResponse::from_status(Status::NetworkError));
+
+        assert!(is_failed(&failures));
+    }
+
+    #[test]
+    fn reset_retries_on_message_received() {
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::HttpError));
+
+        // 1st retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS);
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        // 2nd retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS * 2);
+        // A new message received should reset the retries.
+        let message = h.create_message("trasncript", true, SENDER_EMAIL, SESSION_ID);
+        h.send_message(message);
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        assert!(!is_failed(&failures));
+    }
+
+    #[test]
+    fn reset_retries_on_ok_status() {
+        let h = Harness::new(Harness::default_provider());
+        let failures = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::HttpError));
+
+        // 1st retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS);
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        // 2nd retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS * 2);
+        // An OK status should reset the retries.
+        h.execute_response(TachyonResponse::from_status(Status::Ok));
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        assert!(!is_failed(&failures));
+    }
+
+    #[test]
+    fn start_receiving_should_reset_retries() {
+        let h = Harness::new(Harness::default_provider());
+        let failures1 = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::HttpError));
+
+        // 1st retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS);
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        // 2nd retry.
+        h.fast_forward_by_ms(INITIAL_BACKOFF_MS * 2);
+        // A new request before the retry response.
+        let failures2 = h.start_receiving();
+        h.execute_response(TachyonResponse::from_status(Status::InternalError));
+
+        assert!(!is_failed(&failures1));
+        assert!(!is_failed(&failures2));
+    }
+
+    #[test]
+    fn one_message_with_multiple_transcripts() {
+        const TEXT1: &str = "first msg";
+        const TEXT2: &str = "second msg";
+        let h = Harness::new(Harness::default_provider());
+        h.start_receiving();
+
+        let mut current = transcript(TEXT1, false, 1234);
+        h.send_message(BabelOrcaMessage {
+            sender_email: Some(SENDER_EMAIL.to_string()),
+            session_id: SESSION_ID.to_string(),
+            init_timestamp_ms: 999_999,
+            order: 1,
+            previous_transcript: None,
+            current_transcript: current.clone(),
+        });
+
+        // Set the previous transcript, to test multiple transcripts in one
+        // streaming chunk.
+        current.is_final = true;
+        h.send_message(BabelOrcaMessage {
+            sender_email: Some(SENDER_EMAIL.to_string()),
+            session_id: SESSION_ID.to_string(),
+            init_timestamp_ms: 999_999,
+            order: 2,
+            previous_transcript: Some(current),
+            current_transcript: transcript(TEXT2, false, 5678),
+        });
+
+        h.verify_message(TEXT1, false);
+        h.verify_message(TEXT1, true);
+        h.verify_message(TEXT2, false);
+        assert!(h.results_empty());
+    }
+
+    #[test]
+    fn new_request_resets_transcript_builder() {
+        const TEXT1: &str = "first msg";
+        const TEXT2: &str = "second msg";
+        let h = Harness::new(Harness::default_provider());
+        h.start_receiving();
+
+        let mut current = transcript(TEXT1, false, 1234);
+        h.send_message(BabelOrcaMessage {
+            sender_email: Some(SENDER_EMAIL.to_string()),
+            session_id: SESSION_ID.to_string(),
+            init_timestamp_ms: 999_999,
+            order: 1,
+            previous_transcript: None,
+            current_transcript: current.clone(),
+        });
+
+        h.start_receiving();
+        current.is_final = true;
+        h.send_message(BabelOrcaMessage {
+            sender_email: Some(SENDER_EMAIL.to_string()),
+            session_id: SESSION_ID.to_string(),
+            init_timestamp_ms: 999_999,
+            order: 2,
+            previous_transcript: Some(current),
+            current_transcript: transcript(TEXT2, false, 5678),
+        });
+
+        h.verify_message(TEXT1, false);
+        h.verify_message(TEXT2, false);
+        assert!(h.results_empty());
+    }
+
+    #[test]
+    fn request_fields_set() {
+        let h = Harness::new(Harness::default_provider());
+        h.receiver
+            .start_receiving(Box::new(|_, _| {}), Box::new(|| {}));
+
+        let body = h.latest_client().borrow().request_string.clone();
+        let request = ReceiveMessagesRequest::decode(&body).expect("the request parses");
+        let header = request.header.expect("the request has a header");
+        assert_eq!(header.auth_token_payload, TOKEN.as_bytes());
+        let pull_options = request
+            .initial_pull_options
+            .expect("the request has pull options");
+        assert_eq!(pull_options.message_types.len(), 1);
+        assert_eq!(
+            pull_options.message_types[0],
+            InboxMessage_MessageType::GROUP
+        );
+    }
+
+    /// `TranscriptReceiverMissingDataTest::FailWithMissing` with the given
+    /// values. The failure callback runs at once.
+    fn fail_with_missing(
+        session_id: Option<&str>,
+        tachyon_token: Option<&str>,
+        sender_email: Option<&str>,
+    ) {
+        let provider = FakeRequestDataProvider {
+            session_id: session_id.map(str::to_string),
+            tachyon_token: tachyon_token.map(str::to_string),
+            group_id: Some(GROUP_ID.to_string()),
+            sender_email: sender_email.map(str::to_string),
+        };
+        let h = Harness::new(provider);
+        let failures = h.start_receiving();
+        assert!(is_failed(&failures));
+    }
+
+    #[test]
+    fn transcript_receiver_missing_data_session_id() {
+        fail_with_missing(None, Some(TOKEN), Some(SENDER_EMAIL));
+    }
+
+    #[test]
+    fn transcript_receiver_missing_data_tachyon_token() {
+        fail_with_missing(Some(SESSION_ID), None, Some(SENDER_EMAIL));
+    }
+
+    #[test]
+    fn transcript_receiver_missing_data_sender_email() {
+        fail_with_missing(Some(SESSION_ID), Some(TOKEN), None);
+    }
+}

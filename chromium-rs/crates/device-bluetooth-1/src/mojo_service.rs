@@ -12,8 +12,9 @@
 //! device runs. The reply is posted to the task queue, as the other replies of
 //! the Mojo adapter are.
 //!
-//! The metrics of this file are not ported. The local GATT service of
-//! `CreateLocalGattService()` and the device connection of `ConnectToDevice()`
+//! The metric `Bluetooth.Linux.ConnectToServiceInsecurelyResult` is recorded
+//! through `device-fido-s2`, which ports the result enum. The local GATT service
+//! of `CreateLocalGattService()` and the device connection of `ConnectToDevice()`
 //! are not here, see `lib.rs`.
 
 use std::cell::RefCell;
@@ -27,11 +28,23 @@ use chromium_mojom::device::bluetooth::public::mojom::adapter::{
 use chromium_mojom::device::bluetooth::public::mojom::uuid::UUID;
 use device_bluetooth_s1::bluetooth_uuid::BluetoothUuid;
 
+use device_fido_s2::bluez_metrics_recorder::{
+    extract_result_from_error_string, record_connect_to_service_insecurely_result,
+    ConnectToServiceInsecurelyResult,
+};
+
 use crate::adapter::ServiceOptions;
 use crate::mojo_adapter::{
     self_owned, Adapter, AdvertisementDataBuilder, BluetoothSocketOps, ConnectRequest, MojoDevice,
 };
 use crate::platform::{AdapterDevice, Platform};
+
+/// `kMojoReceivingPipeError`.
+const MOJO_RECEIVING_PIPE_ERROR: &str = "Failed to create receiving DataPipe.";
+/// `kMojoSendingPipeError`.
+const MOJO_SENDING_PIPE_ERROR: &str = "Failed to create sending DataPipe.";
+/// `kCannotConnectToDeviceError`.
+const CANNOT_CONNECT_TO_DEVICE_ERROR: &str = "Cannot connect to device.";
 
 /// The reply of `CreateRfcommServiceInsecurely()`: the server socket, or nothing.
 type ServerSocketReply = Box<dyn FnOnce(Option<PendingRemote<dyn MojomServerSocket>>)>;
@@ -107,6 +120,7 @@ where
             ConnectRequest {
                 address: address.to_string(),
                 service_uuid: uuid,
+                time_requested: self.clock.now(),
                 callback,
             },
         );
@@ -288,18 +302,36 @@ where
                 send_stream: send_producer,
             }),
         );
+        record_connect_to_service_insecurely_result(ConnectToServiceInsecurelyResult::Success);
     }
 
-    /// `Adapter::OnConnectToServiceError()`: replies with no connection. The C++
-    /// logs the message, which is not ported.
-    fn on_connect_to_service_error(&self, request_id: i32, _message: &str) {
+    /// `Adapter::OnConnectToServiceError()`: replies with no connection, then
+    /// records the result of the failure. The C++ logs the message, which is not
+    /// ported.
+    fn on_connect_to_service_error(&self, request_id: i32, message: &str) {
         self.execute_connect_to_service_callback(request_id, None);
+
+        let result = if let Some(result) = extract_result_from_error_string(message.as_bytes()) {
+            result
+        } else if message == MOJO_SENDING_PIPE_ERROR {
+            ConnectToServiceInsecurelyResult::MojoSendingPipeError
+        } else if message == MOJO_RECEIVING_PIPE_ERROR {
+            ConnectToServiceInsecurelyResult::MojoReceivingPipeError
+        } else if message == CANNOT_CONNECT_TO_DEVICE_ERROR {
+            ConnectToServiceInsecurelyResult::CouldNotConnectError
+        } else {
+            ConnectToServiceInsecurelyResult::UnknownError
+        };
+        record_connect_to_service_insecurely_result(result);
     }
 
     /// `Adapter::OnConnectToServiceInsecurelyError()`. A request that is no longer
-    /// pending is ignored.
+    /// pending is ignored, and recorded as `kDoesNotExistError`.
     fn on_connect_to_service_insecurely_error(&self, request_id: i32, message: &str) {
         if !self.connect_requests.borrow().contains_key(&request_id) {
+            record_connect_to_service_insecurely_result(
+                ConnectToServiceInsecurelyResult::DoesNotExistError,
+            );
             return;
         }
         self.on_connect_to_service_error(request_id, message);
@@ -681,6 +713,31 @@ mod tests {
         assert_eq!(connect(&fixture, UNKNOWN_DEVICE_ADDRESS), Some(false));
     }
 
+    /// The metric `Bluetooth.Linux.ConnectToServiceInsecurelyResult` of a failed
+    /// connection to an unknown device. An empty message is no known error, so it
+    /// is `kUnknownError` (18). "Cannot connect to device." is
+    /// `kCouldNotConnectError` (17), as `OnConnectToServiceError` maps them.
+    #[test]
+    fn test_connect_result_metric_for_connect_device_errors() {
+        let histograms = chromium_base::metrics::Histograms::default();
+        let _previous = chromeos_ash_s8::uma::set_histograms(histograms.clone());
+        let platform = FakePlatform::default();
+        {
+            let mut answers = platform.connect_device_answers.borrow_mut();
+            answers.push_back(Err(String::new()));
+            answers.push_back(Err("Cannot connect to device.".to_string()));
+        }
+        let fixture = fixture(platform);
+        allow(&fixture);
+
+        assert_eq!(connect(&fixture, UNKNOWN_DEVICE_ADDRESS), Some(false));
+        assert_eq!(connect(&fixture, UNKNOWN_DEVICE_ADDRESS), Some(false));
+        assert_eq!(
+            histograms.samples("Bluetooth.Linux.ConnectToServiceInsecurelyResult"),
+            vec![18, 17]
+        );
+    }
+
     /// `TestConnectToServiceInsecurely_HalfPaired`. The device fails the
     /// connection, and the reply has no connection.
     #[test]
@@ -811,5 +868,56 @@ mod tests {
         assert_eq!(requests[0].1.require_authentication, Some(false));
         assert_eq!(requests[0].1.channel, None);
         assert_eq!(requests[0].1.psm, None);
+    }
+
+    /// `TestMetricsOnShutdown_NoPendingConnects`. Destroying the adapter with no
+    /// pending request records no wait, and records 0 discovery in progress.
+    #[test]
+    fn test_metrics_on_shutdown_no_pending_connects() {
+        let histograms = chromium_base::metrics::Histograms::default();
+        let _previous = chromeos_ash_s8::uma::set_histograms(histograms.clone());
+        let fixture = fixture(FakePlatform::default());
+        drop(fixture.mojo);
+
+        assert!(histograms
+            .samples("Bluetooth.Mojo.PendingConnectAtShutdown.DurationWaiting")
+            .is_empty());
+        assert_eq!(
+            histograms.samples(
+                "Bluetooth.Mojo.PendingConnectAtShutdown.NumberOfServiceDiscoveriesInProgress"
+            ),
+            vec![0]
+        );
+    }
+
+    /// `TestMetricsOnShutdown_PendingConnects`. A request whose device is still
+    /// resolving its services is pending when the adapter is destroyed, so one
+    /// discovery is in progress and one wait is recorded.
+    #[test]
+    fn test_metrics_on_shutdown_pending_connects() {
+        let histograms = chromium_base::metrics::Histograms::default();
+        let _previous = chromeos_ash_s8::uma::set_histograms(histograms.clone());
+        let unknown = device(UNKNOWN_DEVICE_ADDRESS, true);
+        let fixture = fixture(unknown_device_platform(&unknown));
+        allow(&fixture);
+
+        fixture.mojo.connect_to_service_insecurely(
+            UNKNOWN_DEVICE_ADDRESS,
+            &uuid(SERVICE_ID),
+            Box::new(|_result| {}),
+        );
+        fixture.queue.run_until_idle();
+        drop(fixture.mojo);
+
+        assert_eq!(
+            histograms.samples(
+                "Bluetooth.Mojo.PendingConnectAtShutdown.NumberOfServiceDiscoveriesInProgress"
+            ),
+            vec![1]
+        );
+        assert_eq!(
+            histograms.total("Bluetooth.Mojo.PendingConnectAtShutdown.DurationWaiting"),
+            1
+        );
     }
 }

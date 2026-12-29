@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the values in most of its tests
-//! have not been compared with the C++.
+//! This crate has not been accepted, because two tests of the video renderer
+//! do not reach the parallel conversion that the C++ tests force.
 //!
 //! ## Files ported
 //!
@@ -58,7 +58,9 @@
 //!   `ReadCallbackDestroyingSocketStopsProcessing` destroys the socket inside
 //!   its own callback. A Rust caller cannot drop the handle that a notification
 //!   runs under, so the Rust test closes the socket there instead, and checks
-//!   that processing stops and no further packet is delivered.
+//!   that processing stops and that the second complete packet of the read is
+//!   not delivered. The C++ final check `EXPECT_EQ(socket_, nullptr)` is not
+//!   ported, since the Rust socket is not destroyed there.
 //! - `remoting/protocol/webrtc_video_renderer_adapter_unittest.cc`: all 7
 //!   `TEST_F` cases are ported in `webrtc_video_renderer_adapter/tests.rs`.
 //!   The fixture's `FakeVideoRenderer` and `ScopedParallelConversionCpuCapForTesting`

@@ -64,11 +64,21 @@ fn should_replace_cross_user_sharing_key_pair_when_set_encryption_passphrase() {
     assert!(has_custom_passphrase_nigori(
         f.processor.puts.borrow().last()
     ));
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_custom_passphrase_nigori(Some(e)) && has_public_key_version(Some(e), 0))
+            .count(),
+        1
+    );
 
     // Complete the commit and confirm only the new key pair remains active.
     assert!(f.bridge().apply_incremental_sync_changes(None).is_none());
     let debugging = f.bridge().get_data_for_debugging();
     assert!(has_custom_passphrase_nigori(debugging.as_deref()));
+    assert!(has_public_key_version(debugging.as_deref(), 0));
     assert_eq!(
         x25519_public_key_of(debugging.as_deref()),
         replaced_public_key
@@ -128,10 +138,24 @@ fn should_not_replace_cross_user_sharing_key_pair_when_set_encryption_passphrase
 
     f.processor.puts.borrow_mut().clear();
     f.bridge().set_encryption_passphrase("custom_passphrase");
+    assert_eq!(
+        f.processor
+            .puts
+            .borrow()
+            .iter()
+            .filter(|e| has_custom_passphrase_nigori(Some(e))
+                && has_public_key_version(Some(e), 0)
+                && x25519_public_key_of(Some(e)) == initial_public_key)
+            .count(),
+        1
+    );
     assert_eq!(last_put_public_key(&f), initial_public_key);
     assert!(f.bridge().apply_incremental_sync_changes(None).is_none());
+    let debugging = f.bridge().get_data_for_debugging();
+    assert!(has_custom_passphrase_nigori(debugging.as_deref()));
+    assert!(has_public_key_version(debugging.as_deref(), 0));
     assert_eq!(
-        x25519_public_key_of(f.bridge().get_data_for_debugging().as_deref()),
+        x25519_public_key_of(debugging.as_deref()),
         initial_public_key
     );
 }

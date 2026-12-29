@@ -12,7 +12,6 @@
 //! allocates is the [`CodecPicture`] trait. The codec libraries are third-party
 //! C code, and their bindings are not in this crate.
 
-use std::rc::Rc;
 use std::sync::Arc;
 
 use media_base_s10::frame_buffer_pool::FrameBufferPool;
@@ -22,6 +21,7 @@ use media_base_s4::video_types::VideoChromaSampling;
 use media_base_s5::decoder_buffer::DecoderBuffer;
 use media_base_s6::decoder_status::DecoderStatusCodes;
 use media_base_s6::media_log::MediaLog;
+use media_filters_s3::davxd_video_decoder_base::{self, DavXdPicture, DavXdVideoDecoderBase};
 use ui_gfx_s3::color_space::RangeID;
 
 /// `ENOMEM` of Linux, which the codec libraries return as `-ENOMEM`.
@@ -84,30 +84,44 @@ impl ColorDescription {
 }
 
 /// A picture of a codec library, with the fields and calls that the dav1d and
-/// dav2d decoders use.
-pub trait CodecPicture {
+/// dav2d decoders use. Every picture is a [`DavXdPicture`] of the base class,
+/// which reads its size, bit depth and timestamp.
+pub trait CodecPicture: DavXdPicture {
     /// The layout of the picture, or `None` for a layout that the switch does
     /// not handle.
     fn layout(&self) -> Option<PixelLayout>;
     /// The color description, when the bitstream has one.
     fn color_description(&self) -> Option<ColorDescription>;
-    /// `m.timestamp`, in microseconds.
-    fn timestamp_micros(&self) -> i64;
     /// Sets `m.timestamp`, in microseconds.
     fn set_timestamp_micros(&mut self, timestamp: i64);
     /// `AllocateCustomPicture`: allocates the memory of the picture from
     /// `frame_pool`, for the given chroma sampling and alignment. Returns true
-    /// on success.
+    /// on success. The base class does the allocation.
     fn allocate_custom_picture(
         &mut self,
         alignment: usize,
         chroma_sampling: VideoChromaSampling,
         frame_pool: &Arc<FrameBufferPool>,
-    ) -> bool;
+    ) -> bool
+    where
+        Self: Sized,
+    {
+        davxd_video_decoder_base::allocate_custom_picture(
+            self,
+            alignment,
+            chroma_sampling,
+            frame_pool,
+        )
+    }
     /// `ReleaseCustomPicture`: releases the memory that
     /// [`allocate_custom_picture`](Self::allocate_custom_picture) got. Does
-    /// nothing when the picture has none.
-    fn release_custom_picture(&mut self);
+    /// nothing when the picture has none. The base class does the release.
+    fn release_custom_picture(&mut self)
+    where
+        Self: Sized,
+    {
+        davxd_video_decoder_base::release_custom_picture(self)
+    }
 }
 
 /// The calls that the dav1d and dav2d decoders make on their base class,
@@ -186,7 +200,7 @@ pub enum GetPictureResult<P> {
 /// not sent yet. The library advances `offset` as it takes bytes. The buffer
 /// stays alive while this value does, as the C++ `dav_data_wrap` reference does.
 pub struct CodecInput {
-    buffer: Rc<DecoderBuffer>,
+    buffer: Arc<DecoderBuffer>,
     /// The bytes that the library has taken.
     pub offset: usize,
     /// The presentation timestamp, in microseconds.
@@ -195,7 +209,7 @@ pub struct CodecInput {
 
 impl CodecInput {
     /// Wraps `buffer`, with no bytes taken yet.
-    pub fn new(buffer: Rc<DecoderBuffer>) -> Self {
+    pub fn new(buffer: Arc<DecoderBuffer>) -> Self {
         Self {
             buffer,
             offset: 0,
@@ -211,5 +225,35 @@ impl CodecInput {
     /// The bytes that are not taken yet.
     pub fn remaining_bytes(&self) -> &[u8] {
         self.buffer.subspan(self.offset, self.remaining())
+    }
+}
+
+impl DavXdBase for DavXdVideoDecoderBase {
+    fn frame_pool(&self) -> Option<&Arc<FrameBufferPool>> {
+        DavXdVideoDecoderBase::frame_pool(self)
+    }
+
+    fn extra_data(&self) -> &[u8] {
+        self.config().extra_data()
+    }
+
+    fn media_log(&self) -> &MediaLog {
+        DavXdVideoDecoderBase::media_log(self)
+    }
+
+    fn record_buffer_metadata(&mut self, buffer: &DecoderBuffer) {
+        DavXdVideoDecoderBase::record_buffer_metadata(self, buffer)
+    }
+
+    fn set_error_status(&mut self, status: DecoderStatusCodes) {
+        DavXdVideoDecoderBase::set_error_status(self, status)
+    }
+
+    fn output_decoded_picture<P: CodecPicture>(
+        &mut self,
+        picture: &P,
+        color_space: &VideoColorSpace,
+    ) -> bool {
+        DavXdVideoDecoderBase::output_decoded_picture(self, picture, color_space)
     }
 }

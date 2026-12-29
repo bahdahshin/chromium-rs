@@ -92,7 +92,10 @@ fn should_require_user_action_if_initially_using_trusted_vault() {
         Time::UNIX_EPOCH,
     );
 
+    // The C++ expectation that forbids this call is set before
+    // `SetKeystoreKeys`, so it covers its calls too.
     assert!(f.bridge().set_keystore_keys(&[raw]));
+    assert_eq!(f.observer.count(&Event::PassphraseRequired), 0);
     f.observer.events.borrow_mut().clear();
     assert!(f
         .bridge()
@@ -214,4 +217,6 @@ fn should_process_remote_transition_from_keystore_to_trusted_vault() {
         .get_trusted_vault_debug_info()
         .key_version
         .is_some());
+    // The C++ expectation that forbids this call covers the whole test.
+    assert_eq!(f.observer.count(&Event::PassphraseRequired), 0);
 }

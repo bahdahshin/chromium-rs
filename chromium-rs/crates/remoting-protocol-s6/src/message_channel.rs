@@ -379,6 +379,7 @@ fn begin_stream_timers(shared: &Rc<Shared>) {
 
 /// `OnInactivityTimeout()`: the server has been silent for too long.
 fn on_inactivity_timeout(shared: &Rc<Shared>) {
+    eprintln!("Timed out waiting for message from server.");
     shared
         .inner
         .borrow_mut()

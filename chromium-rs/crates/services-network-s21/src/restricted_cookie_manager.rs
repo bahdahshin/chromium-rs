@@ -30,13 +30,13 @@
 //! - The shared version is a [`crate::shared_memory_version::SharedMemoryVersionController`].
 //!   [`RestrictedCookieManagerInner::get_and_prepare_shared_memory_region`] and
 //!   [`RestrictedCookieManagerInner::get_cookies_string_with_region`] give the
-//!   region as a value. The mojo callback of `get_cookies_string` gets `None`,
-//!   because the mojo handle of a region holds no memory here.
-//! - UMA metrics are recorded only when the caller passes a `should_record`
-//!   predicate that returns true; the default predicate is false, so by default
-//!   the class sends no samples. The subsampling of
-//!   `base::ShouldRecordSubsampledMetric` is not ported, and a sample has no
-//!   bucket layout here.
+//!   region as a value. The mojo callback of `get_cookies_string` gets the
+//!   region as a handle number of the region table of
+//!   [`crate::shared_memory_version`].
+//! - UMA metrics are recorded through the `should_record` predicate of the
+//!   environment. The default predicate draws at `HISTOGRAM_SAMPLE_PROBABILITY`
+//!   (see `should_record_subsampled_metric`). A sample has no bucket layout
+//!   here.
 //! - `LOG(ERROR)` in the domain checks is not written.
 //! - IDNA is not available: the environment of the cookie code has no ICU, so
 //!   a host that is not ASCII is not converted.
@@ -47,6 +47,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Deref;
 use std::rc::{Rc, Weak};
 
+use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
 use chromium_base::time::{Time, TimeDelta};
 use chromium_mojom::bindings::{PendingReceiver, Receiver};
@@ -110,8 +111,21 @@ pub const HOURS_IN_ONE_YEAR: i64 = 24 * 365;
 /// `kCookiesAccessedTimeout` in milliseconds: how long the notifications are
 /// batched.
 pub const COOKIES_ACCESSED_TIMEOUT_MS: u64 = 100;
-/// `kMaxCookieCacheCount`.
+/// `kMaxCookieCacheCount`: the cache size when `kIncreaseCookieAccessCacheSize`
+/// is off.
 pub const MAX_COOKIE_CACHE_COUNT: usize = 32;
+
+/// `max_cookie_cache_count_`: `kCookieAccessCacheSize` when
+/// `kIncreaseCookieAccessCacheSize` is on, else [`MAX_COOKIE_CACHE_COUNT`]. The
+/// parameter is an `int` in C++, converted to `size_t`.
+fn max_cookie_cache_count_for(features: &FeatureList) -> usize {
+    if features.is_enabled(&services_network_s6::features::INCREASE_COOKIE_ACCESS_CACHE_SIZE) {
+        let size = services_network_s6::features::COOKIE_ACCESS_CACHE_SIZE.get(features);
+        size as isize as usize
+    } else {
+        MAX_COOKIE_CACHE_COUNT
+    }
+}
 
 /// `kAllowedDevToolsCookieSettingOverrides`: the only override that devtools
 /// may add.
@@ -506,8 +520,10 @@ impl Drop for RestrictedCookieManagerInner {
         if self.state.borrow().cookies_access_pending {
             self.call_cookies_accessed();
         }
-        // The listeners go with the state, and so do their subscriptions.
-        self.state.borrow_mut().listeners.clear();
+        // The listeners go with the state, and so do their subscriptions. They
+        // are dropped after the borrow ends, since dropping one can run code.
+        let listeners = std::mem::take(&mut self.state.borrow_mut().listeners);
+        drop(listeners);
     }
 }
 
@@ -553,6 +569,7 @@ impl RestrictedCookieManager {
             histograms: Histograms::default(),
             should_record: sample_at_histogram_rate,
         };
+        let max_cookie_cache_count = max_cookie_cache_count_for(cookie_settings.features());
         let cookie_partition_key = CookiePartitionKey::from_network_isolation_key(
             &env.deps,
             cookie_settings.suffixes(),
@@ -573,7 +590,7 @@ impl RestrictedCookieManager {
             prefer_bound_cookie_context,
             is_storage_access_potentially_allowed,
             metrics_updater,
-            max_cookie_cache_count: MAX_COOKIE_CACHE_COUNT,
+            max_cookie_cache_count,
             env,
             state: RefCell::new(State {
                 origin,
@@ -594,6 +611,17 @@ impl RestrictedCookieManager {
             }),
         });
         Self { inner }
+    }
+}
+
+#[cfg(test)]
+impl RestrictedCookieManagerInner {
+    /// Takes the access cache of `from`, as a manager that keeps its state
+    /// across a change of the cookie settings does in the C++ tests, where the
+    /// settings object is changed in place.
+    pub(crate) fn take_access_cache_from(&self, from: &RestrictedCookieManagerInner) {
+        let cache = std::mem::take(&mut from.state.borrow_mut().recent_cookie_accesses);
+        self.state.borrow_mut().recent_cookie_accesses = cache;
     }
 }
 
@@ -688,7 +716,12 @@ impl RestrictedCookieManagerInner {
         force_disable_third_party_cookies: bool,
     ) -> CookieSettingOverrides {
         let mut overrides = self.cookie_setting_overrides.clone();
-        if self.is_storage_access_potentially_allowed {
+        if self.is_storage_access_potentially_allowed
+            || !self
+                .cookie_settings
+                .features()
+                .is_enabled(&services_network_s6::features::ENFORCE_STORAGE_ACCESS_API_RESTRICTIONS)
+        {
             match storage_access_api_status {
                 StorageAccessApiStatus::kNone => {}
                 StorageAccessApiStatus::kAccessViaAPI => {
@@ -792,6 +825,10 @@ impl RestrictedCookieManagerInner {
         }
         if !self.is_storage_access_potentially_allowed
             && storage_access_api_status != StorageAccessApiStatus::kNone
+            && self
+                .cookie_settings
+                .features()
+                .is_enabled(&services_network_s6::features::ENFORCE_STORAGE_ACCESS_API_RESTRICTIONS)
         {
             state.bad_messages.push(BadMessage {
                 reason: "RestrictedCookieManager: storage_access_api_status must be kNone when storage access is not allowed".to_string(),
@@ -1144,7 +1181,6 @@ impl RestrictedCookieManagerInner {
         let observer_exists = self.state.borrow().cookie_observer.is_some();
         if observer_exists && !on_cookies_accessed_result.is_empty() {
             let isolated = isolated_top_frame_origin.clone();
-            let _ = is_ad_tagged;
             self.on_cookies_accessed(CookieAccessDetails {
                 r#type: CookieAccessDetails_Type::kRead,
                 url: gurl_to_mojom(url),
@@ -1278,12 +1314,6 @@ impl RestrictedCookieManagerInner {
             apply_devtools_overrides,
             false,
         );
-        if self.is_partitioned_cookies_enabled() && collect_metrics {
-            self.env.histograms.record(
-                "Net.RestrictedCookieManager.SetPartitionedCookie.Subsampled",
-                i64::from(cookie.is_partitioned()),
-            );
-        }
         // Check cookie accessibility with cookie_settings.
         let blocked = !self.cookie_settings.is_cookie_accessible(
             cookie,
@@ -1333,6 +1363,12 @@ impl RestrictedCookieManagerInner {
         } else {
             CookieSourceScheme::NonSecure
         };
+        if self.is_partitioned_cookies_enabled() && collect_metrics {
+            self.env.histograms.record(
+                "Net.RestrictedCookieManager.SetPartitionedCookie.Subsampled",
+                i64::from(cookie.is_partitioned()),
+            );
+        }
         let Some(sanitized_cookie) = CanonicalCookie::from_storage(
             &self.cookie_env(),
             cookie.name().to_string(),
@@ -1512,8 +1548,9 @@ impl RestrictedCookieManagerInner {
             self.effective_top_frame_origin(&isolation_info, renderer_top_frame_origin);
 
         // The cookie is about to be set. Proactively increment the version so
-        // it's instantly reflected.
+        // it's instantly reflected, and report that a write is being processed.
         self.increment_shared_version();
+        self.state.borrow().shared_memory_version.commit_write();
 
         let mut status = CookieInclusionStatus::default();
         let partition_key = self.state.borrow().cookie_partition_key.clone();
@@ -1588,9 +1625,9 @@ impl RestrictedCookieManagerInner {
     }
 
     /// `GetCookiesString`. The callback gets the version that was current when
-    /// the call began, `None` as the shared memory region, and the cookie line.
-    /// The region is given to [`Self::get_cookies_string_with_region`], which
-    /// the mojo method cannot use: a mojo handle does not hold the memory.
+    /// the call began, the region as a mojo handle when `get_version_shared_memory`
+    /// is set, and the cookie line. The handle is the number of the region in
+    /// the handle table of [`crate::shared_memory_version`].
     #[allow(clippy::too_many_arguments)]
     pub fn get_cookies_string(
         &self,
@@ -1613,8 +1650,13 @@ impl RestrictedCookieManagerInner {
             is_ad_tagged,
             apply_devtools_overrides,
             force_disable_third_party_cookies,
-            Box::new(move |version, _region, cookie_line| {
-                callback(version, None, cookie_line);
+            Box::new(move |version, region, cookie_line| {
+                let region = region.map(|region| {
+                    chromium_mojom::mojo::public::mojom::base::shared_memory::ReadOnlySharedMemoryRegion {
+                        buffer: crate::shared_memory_version::region_into_handle(region),
+                    }
+                });
+                callback(version, region, cookie_line);
             }),
         );
     }
@@ -1722,9 +1764,14 @@ impl RestrictedCookieManagerInner {
             .borrow_mut()
             .change_dispatcher()
             .add_callback_for_url(url, partition_key.as_ref(), callback);
-        let mut state = self.state.borrow_mut();
-        state.change_subscribed_url = Some(url.clone());
-        state.cookie_store_subscription = Some(subscription);
+        // The replaced subscription is dropped after the borrow ends, since
+        // dropping a subscription can run code.
+        let previous = {
+            let mut state = self.state.borrow_mut();
+            state.change_subscribed_url = Some(url.clone());
+            state.cookie_store_subscription.replace(subscription)
+        };
+        drop(previous);
     }
 
     /// `AddChangeListener`. Returns the id of the listener that was added, for

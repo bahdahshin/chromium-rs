@@ -94,7 +94,10 @@ fn should_notify_when_synced_with_custom_passphrase_nigori() {
     let passphrase = pbkdf2_passphrase_key_params("passphrase");
     let specifics = build_custom_passphrase_nigori_specifics(&passphrase, None);
 
+    // The C++ expectation that forbids this call is set before
+    // `SetKeystoreKeys`, so it covers its calls too.
     assert!(f.bridge().set_keystore_keys(&[raw]));
+    assert_eq!(f.observer.count(&Event::TrustedVaultKeyRequired), 0);
     f.observer.events.borrow_mut().clear();
     assert!(f
         .bridge()

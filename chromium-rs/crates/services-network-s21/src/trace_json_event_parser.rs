@@ -383,7 +383,41 @@ mod tests {
             Some(Value::List(items)) => items,
             _ => panic!("the export is not a JSON array"),
         };
-        assert_eq!(expected.len(), 3);
+        assert!(expected.len() >= 3);
+
+        // The events the export holds: the thread name with a newline, the
+        // event whose name has quotes and a newline with a detail that has
+        // braces, and the plain event.
+        let mut found_thread_name = false;
+        let mut found_event1 = false;
+        let mut found_event2 = false;
+        for item in &expected {
+            let Value::Dict(dict) = item else {
+                panic!("an event is not a dictionary");
+            };
+            let args = dict.get("args").and_then(|args| match args {
+                Value::Dict(args) => Some(args),
+                _ => None,
+            });
+            match string(dict, "name") {
+                Some("thread_name") => {
+                    found_thread_name =
+                        args.and_then(|args| string(args, "name")) == Some("Thread\nWithNewline");
+                }
+                Some("Event\"One\"\nLine2") => {
+                    found_event1 = true;
+                    assert_eq!(
+                        args.and_then(|args| string(args, "detail")),
+                        Some("line1\nline2{\"braces\"}")
+                    );
+                }
+                Some("EventTwo") => found_event2 = true,
+                _ => {}
+            }
+        }
+        assert!(found_thread_name);
+        assert!(found_event1);
+        assert!(found_event2);
 
         let exported = EXPORTED.as_bytes();
         for chunk_size in [1, exported.len()] {
