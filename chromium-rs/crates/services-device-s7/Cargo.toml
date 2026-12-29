@@ -31,3 +31,9 @@ services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
 services-webnn-s1 = { path = "../services-webnn-s1" }
 services-webnn-s2 = { path = "../services-webnn-s2" }
 third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+device-fido-s4 = { path = "../device-fido-s4" }
+device-fido-s6 = { path = "../device-fido-s6" }

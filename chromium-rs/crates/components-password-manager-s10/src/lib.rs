@@ -24,18 +24,14 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because six files and their tests have
-//! not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
 //! - The traffic annotation of the remote actor client
 //!   (`kPassboxTrafficAnnotation`) is not ported. It is the annotation of the
 //!   network request, which the request does not carry here.
-//! - [`outgoing_password_sharing_invitation_sync_bridge::OutgoingPasswordSharingInvitationSyncBridge`]
-//!   does not implement the `DataTypeSyncBridge` trait. Its methods have the
-//!   names and the logic of the C++ methods, over the small traits of that
-//!   module. The metadata change lists are not passed on.
 //!
 //! ## Tests not ported
 //!
@@ -57,12 +53,13 @@
 //! - The 22 `OnDeviceEncryptionDataTypeSpecificMetricsReporterTest` tests of
 //!   `on_device_encryption_data_type_specific_metrics_reporter_unittest.cc` are
 //!   in the test module of [`ode_metrics_reporter`]. The parameterized test has
-//!   its eight cases in one test. The fixture's mock time, histograms, preferences
+//!   its seven cases in one test. The fixture's mock time, histograms, preferences
 //!   and feature are fakes of the traits of that module.
 //! - The 7 `OutgoingPasswordSharingInvitationSyncBridgeTest` tests of
 //!   `outgoing_password_sharing_invitation_sync_bridge_unittest.cc` are in the
 //!   test module of [`outgoing_password_sharing_invitation_sync_bridge`]. The
-//!   mock processor is a fake of [`outgoing_password_sharing_invitation_sync_bridge::OutgoingInvitationChangeProcessor`].
+//!   mock processor is a fake of the `DataTypeLocalChangeProcessor` trait. A
+//!   further test drives the bridge through the `DataTypeSyncBridge` trait.
 //! - The 3 `RemoteActorCredentialStoreClientTest` tests of
 //!   `remote_actor_credential_store_client_unittest.cc` are in the test module of
 //!   [`remote_actor_credential_store_client`], with a fake transport that
@@ -97,10 +94,17 @@
 //!   [`ode_metrics_reporter::OnDeviceEncryptionStateSource`]. This crate has no
 //!   browser implementation of the environment. The sequence checks are not
 //!   ported.
-//! - [`outgoing_password_sharing_invitation_sync_bridge`] takes the client tag
-//!   hash, the random GUID and the change processor as traits, because the hash
-//!   needs SHA-1 and the GUID needs the random source. The histograms are a
-//!   [`chromium_base::metrics::Histograms`].
+//! - [`outgoing_password_sharing_invitation_sync_bridge::OutgoingPasswordSharingInvitationSyncBridge`]
+//!   is generic over its change processor, a `DataTypeLocalChangeProcessor`
+//!   of `EntityData`, and it implements the `DataTypeSyncBridge` trait over
+//!   it. The client tag hash and the random GUID are traits, because the hash
+//!   needs SHA-1 and the GUID needs the random source. The metadata change list
+//!   is passed to `Put()`. `MergeFullSyncData` and `ApplyIncrementalSyncChanges`
+//!   take it and do not use it, as in C++. The histograms are a
+//!   [`chromium_base::metrics::Histograms`]. The commit error code is recorded
+//!   as its value, but at most at `ErrorCode_ARRAYSIZE` (3): the histogram
+//!   interface has no bucket kind, so a larger code is recorded at 3, as the
+//!   overflow bucket of `UmaHistogramExactLinear` is.
 //! - [`remote_actor_credential_store_client::RemoteActorCredentialStoreClient`]
 //!   takes the transport, the client tag hash, the clock and the histograms as
 //!   arguments. The endpoint is given to `new`; [`remote_actor_credential_store_client::get_endpoint_url_base`]

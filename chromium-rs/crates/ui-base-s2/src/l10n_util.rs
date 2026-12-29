@@ -11,6 +11,7 @@
 
 use chromium_base::strings::trim_ascii_whitespace;
 use std::env;
+use std::ffi::OsString;
 use std::os::unix::ffi::OsStrExt;
 
 /// A UTF-16 string (`std::u16string`). It may hold unpaired surrogates, so it
@@ -88,6 +89,13 @@ pub trait L10nServices {
     fn pseudolocales_enabled(&self) -> bool {
         false
     }
+
+    /// The environment variable `name` (`std::getenv`), if it is set. The
+    /// candidates are read through this, so that a test can give its own
+    /// values instead of changing the process environment.
+    fn environment_variable(&self, name: &str) -> Option<OsString> {
+        env::var_os(name)
+    }
 }
 
 /// Whether `locale` has resource bundle data (`IsResourceBundleLocale`).
@@ -158,7 +166,7 @@ fn get_candidates<S: L10nServices>(services: &S) -> Vec<S::Tag> {
         return candidates;
     }
     for var_name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"] {
-        let Some(value) = env::var_os(var_name) else {
+        let Some(value) = services.environment_variable(var_name) else {
             continue;
         };
         if value.is_empty() {
@@ -465,88 +473,306 @@ fn utf16(text: &str) -> String16 {
 #[cfg(test)]
 mod tests {
     use std::cell::RefCell;
+    use std::collections::{BTreeMap, BTreeSet};
+    use std::ffi::OsString;
 
     use super::*;
 
+    /// A language tag of the fake: its canonical string.
     #[derive(Clone, Debug, PartialEq, Eq)]
     struct FakeTag(String);
+
+    impl FakeTag {
+        /// `LanguageTag::WithLanguageSubtagOnly()`.
+        fn with_language_subtag_only(&self) -> FakeTag {
+            FakeTag(self.language_subtag().to_string())
+        }
+
+        /// `LanguageTag::ToLegacyICUFormat()`: `_` instead of `-`.
+        fn legacy_icu_format(&self) -> String {
+            self.0.replace('-', "_")
+        }
+    }
 
     impl LanguageTag for FakeTag {
         fn tag_string(&self) -> &str {
             &self.0
         }
+
         fn language_subtag(&self) -> &str {
             self.0.split('-').next().unwrap_or_default()
         }
     }
 
-    /// Services with fixed data, so that the tests do not depend on ICU or on
-    /// the environment. The candidate locales are not read (ChromeOS mode).
-    #[derive(Default)]
-    struct FakeServices {
-        default_icu_locale: RefCell<Option<FakeTag>>,
+    /// `base::i18n::GetLanguageTagFromString` for the forms that the tests use:
+    /// `-` or `_` separators, a `.codeset` or `@modifier` suffix, canonical case,
+    /// and the alias `iw` for `he`. Other aliases are left to the matchers.
+    fn parse_tag(text: &str) -> Option<FakeTag> {
+        let end = text.find(['.', '@']).unwrap_or(text.len());
+        let normalized = text[..end].replace('_', "-");
+        let mut parts = normalized.split('-');
+        let language = parts.next()?;
+        if !(2..=3).contains(&language.len()) || !language.bytes().all(|b| b.is_ascii_alphabetic())
+        {
+            return None;
+        }
+        let mut canonical = language.to_ascii_lowercase();
+        let mut has_region = false;
+        for part in parts {
+            let is_alpha = part.bytes().all(|b| b.is_ascii_alphabetic());
+            if part.len() == 4 && is_alpha && !has_region {
+                canonical.push('-');
+                for (index, c) in part.chars().enumerate() {
+                    canonical.push(if index == 0 {
+                        c.to_ascii_uppercase()
+                    } else {
+                        c.to_ascii_lowercase()
+                    });
+                }
+            } else if !has_region
+                && ((part.len() == 2 && is_alpha)
+                    || (part.len() == 3 && part.bytes().all(|b| b.is_ascii_digit())))
+            {
+                canonical.push('-');
+                canonical.push_str(&part.to_ascii_uppercase());
+                has_region = true;
+            } else {
+                return None;
+            }
+        }
+        if canonical == "iw" {
+            canonical = "he".to_string();
+        }
+        Some(FakeTag(canonical))
     }
 
-    /// The locales with resource data.
-    const RESOURCE_LOCALES: &[&str] =
-        &["en-US", "de", "fr", "zh-Hant", "zh-Hans", "es", "no", "nb"];
-    /// The accept-language list.
-    const ACCEPT_LOCALES: &[&str] = &["en-US", "en-GB", "zh-CN", "zh-TW", "de", "fr", "no", "eo"];
-    /// The display names that ICU has, in English.
-    const DISPLAY_NAMES: &[(&str, &str)] = &[
-        ("en-US", "English (United States)"),
-        ("en", "English"),
-        ("en-GB", "English (United Kingdom)"),
-        ("de", "German"),
-        ("zh-Hant", "Chinese (Traditional)"),
-        ("zh-Hans", "Chinese (Simplified)"),
-        ("nb", "Norwegian Bokmål"),
+    /// The `.pak` files of the default test set (`kDefaultLocalesOnDisk`).
+    const DEFAULT_LOCALES_ON_DISK: &[&str] = &[
+        "am", "ca", "en-GB", "en-US", "es", "es-419", "fil", "fr", "he", "nb", "pt-BR", "pt-PT",
+        "zh-CN", "zh-TW",
     ];
 
-    fn is_valid_tag(tag: &str) -> bool {
-        let mut parts = tag.split('-');
-        let language = parts.next().unwrap_or_default();
-        (2..=3).contains(&language.len())
-            && language.bytes().all(|b| b.is_ascii_alphabetic())
-            && parts.all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_alphanumeric()))
+    /// The platform locales, sorted (`ui_l10n::GetPlatformLanguageTags`).
+    const PLATFORM_LOCALES: &[&str] = &[
+        "am", "ca", "de", "en-GB", "en-US", "es", "es-419", "fil", "fr", "he", "nb", "pt-BR",
+        "pt-PT", "zh-CN", "zh-TW",
+    ];
+
+    /// Data of the platform matcher: the tags it maps to a platform locale.
+    /// The rules for other tags are in `platform_match_tag`.
+    const PLATFORM_ALIASES: &[(&str, &str)] = &[
+        ("tl", "fil"),
+        ("no", "nb"),
+        ("zh", "zh-CN"),
+        ("zh-HK", "zh-TW"),
+        ("zh-MO", "zh-TW"),
+        ("zh-SG", "zh-CN"),
+        ("pt", "pt-BR"),
+        ("pt-AO", "pt-PT"),
+        ("es-ES", "es"),
+        ("en-CA", "en-GB"),
+        ("en-AU", "en-GB"),
+        ("en-NZ", "en-GB"),
+        ("en-ZA", "en-GB"),
+    ];
+
+    /// The platform matcher for `tag`, without I/O. Exact platform locales
+    /// match themselves, aliases match their target, English matches `en-US`
+    /// unless it is listed above, other Spanish regions match `es-419`, and
+    /// any other tag matches the first platform locale of its language.
+    fn platform_match_tag(tag: &str) -> Option<&'static str> {
+        if let Some(exact) = PLATFORM_LOCALES.iter().find(|candidate| **candidate == tag) {
+            return Some(*exact);
+        }
+        if let Some((_, target)) = PLATFORM_ALIASES.iter().find(|(from, _)| *from == tag) {
+            return Some(*target);
+        }
+        let (language, region) = match tag.split_once('-') {
+            Some((language, region)) => (language, Some(region)),
+            None => (tag, None),
+        };
+        match language {
+            "en" => Some("en-US"),
+            "es" if region.is_some_and(|region| region != "ES") => Some("es-419"),
+            _ => PLATFORM_LOCALES
+                .iter()
+                .find(|candidate| candidate.split('-').next() == Some(language))
+                .copied(),
+        }
+    }
+
+    /// The accept-language list (`ui_l10n::GetAcceptLanguageTags`). It has no
+    /// `en-DE`, which is in ICU's list but not in this one.
+    const ACCEPT_LOCALES: &[&str] = &[
+        "de", "en", "en-CA", "en-GB", "en-US", "eo", "es", "es-419", "es-AR", "es-ES", "fil", "fr",
+        "fr-CA", "fr-FR", "he", "no", "zh", "zh-CN", "zh-HK", "zh-TW", "zu",
+    ];
+
+    /// English display names, as ICU has them. ICU gives the tag when it has no
+    /// name for it.
+    const DISPLAY_NAMES: &[(&str, &str)] = &[
+        ("am", "Amharic"),
+        ("ca", "Catalan"),
+        ("de", "German"),
+        ("en", "English"),
+        ("en-GB", "English (United Kingdom)"),
+        ("en-US", "English (United States)"),
+        ("es", "Spanish"),
+        ("es-419", "Spanish (Latin America)"),
+        ("fil", "Filipino"),
+        ("tl", "Filipino"),
+        ("fr", "French"),
+        ("he", "Hebrew"),
+        ("mo-MD", "Romanian (Moldova)"),
+        ("ro-MD", "Romanian (Moldova)"),
+        ("nb", "Norwegian Bokmål"),
+        ("pt-BR", "Portuguese (Brazil)"),
+        ("pt-PT", "Portuguese (Portugal)"),
+        ("zh", "Chinese"),
+        ("zh-Hans", "Chinese (Simplified)"),
+        ("zh-Hant", "Chinese (Traditional)"),
+        ("zu", "Zulu"),
+    ];
+
+    /// Display names in Hebrew, which is the display locale `he`.
+    const HEBREW_DISPLAY_NAMES: &[(&str, &str)] = &[("en-US", "אנגלית (ארצות הברית)")];
+
+    /// Country names in English, for `und-<country>` tags.
+    const COUNTRY_NAMES: &[(&str, &str)] = &[("und-BR", "Brazil"), ("und-419", "Latin America")];
+
+    const LRM: u16 = 0x200E;
+    const RLM: u16 = 0x200F;
+    const LRE: u16 = 0x202A;
+    const RLE: u16 = 0x202B;
+    const PDF: u16 = 0x202C;
+
+    /// Services with fixed locale data. The `.pak` files, the environment and
+    /// the default ICU locale are set per test, so tests do not share state.
+    struct FakeServices {
+        chromeos: bool,
+        uses_language_env: bool,
+        platform: Vec<FakeTag>,
+        paks: RefCell<BTreeSet<String>>,
+        env: RefCell<BTreeMap<String, String>>,
+        icu_locale: RefCell<FakeTag>,
+    }
+
+    impl FakeServices {
+        /// The Linux build with GLib. The candidates come from `LANGUAGE`,
+        /// `LC_ALL`, `LC_MESSAGES` and `LANG`, and the default locale is set
+        /// through `LANGUAGE`.
+        fn glib() -> Self {
+            Self::new(false, true)
+        }
+
+        /// ChromeOS. No candidates are read, and the preferred locale is parsed.
+        fn chromeos() -> Self {
+            Self::new(true, false)
+        }
+
+        fn new(chromeos: bool, uses_language_env: bool) -> Self {
+            FakeServices {
+                chromeos,
+                uses_language_env,
+                platform: PLATFORM_LOCALES
+                    .iter()
+                    .map(|tag| FakeTag(tag.to_string()))
+                    .collect(),
+                paks: RefCell::new(BTreeSet::new()),
+                env: RefCell::new(BTreeMap::new()),
+                icu_locale: RefCell::new(FakeTag("en-US".to_string())),
+            }
+        }
+
+        /// `SetUpLocales`: makes `.pak` files exist for `locales`.
+        fn set_up_locales(&self, locales: &[&str]) {
+            self.paks
+                .borrow_mut()
+                .extend(locales.iter().map(|locale| locale.to_string()));
+        }
+
+        fn set_env(&self, name: &str, value: &str) {
+            self.env
+                .borrow_mut()
+                .insert(name.to_string(), value.to_string());
+        }
+
+        fn unset_env(&self, name: &str) {
+            self.env.borrow_mut().remove(name);
+        }
+
+        /// `GetKnownLanguageTag` and `GetLanguageTagFromString` for test input.
+        fn tag(&self, text: &str) -> FakeTag {
+            parse_tag(text).unwrap_or_else(|| FakeTag(text.to_string()))
+        }
+
+        /// `SetIcuLocaleForTest`.
+        fn set_icu_locale_for_test(&self, tag: &FakeTag) {
+            *self.icu_locale.borrow_mut() = tag.clone();
+        }
+
+        /// `GetDefaultIcuLocale()`.
+        fn icu_locale(&self) -> FakeTag {
+            self.icu_locale.borrow().clone()
+        }
+
+        /// `SetDefaultLocaleForTest`: the locale comes from `LANGUAGE` on
+        /// GLib, and from the ICU locale otherwise.
+        fn set_default_locale_for_test(&self, tag: &FakeTag) {
+            if self.uses_language_env {
+                self.set_env("LANGUAGE", &tag.legacy_icu_format());
+            } else {
+                self.set_icu_locale_for_test(tag);
+            }
+        }
+
+        /// `GetApplicationLocale(pref)`, which also sets the ICU locale.
+        fn app_locale(&self, pref: &str) -> String {
+            get_application_locale(self, pref, true)
+        }
+
+        /// `GetApplicationLocale(pref, false)`.
+        fn app_locale_without_icu(&self, pref: &str) -> String {
+            get_application_locale(self, pref, false)
+        }
+
+        /// `GetKnownLanguageTag`.
+        fn known(&self, text: &str) -> FakeTag {
+            self.tag(text)
+        }
     }
 
     impl L10nServices for FakeServices {
         type Tag = FakeTag;
 
         fn language_tag_from_string(&self, tag: &str) -> Option<FakeTag> {
-            is_valid_tag(tag).then(|| FakeTag(tag.to_string()))
+            parse_tag(tag)
         }
 
         fn known_language_tag(&self, tag: &str) -> FakeTag {
-            FakeTag(tag.to_string())
+            self.tag(tag)
         }
 
         fn locale_data_pak_exists(&self, locale: &FakeTag) -> bool {
-            RESOURCE_LOCALES.contains(&locale.tag_string())
+            self.paks.borrow().contains(locale.tag_string())
         }
 
         fn platform_match(&self, locale: &FakeTag) -> Option<FakeTag> {
-            // Exact matches first, then the first locale with the same language.
-            RESOURCE_LOCALES
-                .iter()
-                .find(|candidate| **candidate == locale.tag_string())
-                .or_else(|| {
-                    RESOURCE_LOCALES.iter().find(|candidate| {
-                        candidate.split('-').next() == Some(locale.language_subtag())
-                    })
-                })
-                .map(|candidate| FakeTag(candidate.to_string()))
+            platform_match_tag(locale.tag_string()).map(|tag| FakeTag(tag.to_string()))
         }
 
         fn platform_has_exact_match(&self, locale: &FakeTag) -> bool {
-            RESOURCE_LOCALES.contains(&locale.tag_string())
+            PLATFORM_LOCALES.contains(&locale.tag_string())
         }
 
         fn accept_language_match(&self, locale: &FakeTag) -> Option<FakeTag> {
+            let tag = match locale.tag_string() {
+                "tl" => "fil",
+                other => other,
+            };
             ACCEPT_LOCALES
-                .contains(&locale.tag_string())
-                .then(|| locale.clone())
+                .contains(&tag)
+                .then(|| FakeTag(tag.to_string()))
         }
 
         fn accept_language_tags(&self) -> Vec<FakeTag> {
@@ -557,43 +783,157 @@ mod tests {
         }
 
         fn platform_language_tags(&self) -> &[FakeTag] {
-            &[]
+            &self.platform
         }
 
-        fn icu_display_name(&self, locale: &FakeTag, _display_locale: &FakeTag) -> String16 {
-            // ICU returns the tag itself when it has no translation.
-            let name = DISPLAY_NAMES
-                .iter()
-                .find(|(tag, _)| *tag == locale.tag_string())
-                .map_or(locale.tag_string(), |(_, name)| name);
-            name.encode_utf16().collect()
+        fn icu_display_name(&self, locale: &FakeTag, display_locale: &FakeTag) -> String16 {
+            let tag = locale.tag_string();
+            let name = if display_locale.tag_string() == "he" {
+                HEBREW_DISPLAY_NAMES
+                    .iter()
+                    .find(|(from, _)| *from == tag)
+                    .map(|(_, name)| name.to_string())
+            } else {
+                None
+            };
+            let name = name.or_else(|| {
+                DISPLAY_NAMES
+                    .iter()
+                    .find(|(from, _)| *from == tag)
+                    .map(|(_, name)| name.to_string())
+            });
+            let name = name.unwrap_or_else(|| match tag.split_once('-') {
+                // ICU writes an unknown language and region as "xx (XX)".
+                Some((language, region)) if region.len() == 2 => {
+                    format!("{language} ({region})")
+                }
+                _ => tag.to_string(),
+            });
+            utf16(&name)
         }
 
         fn icu_display_country(&self, country: &FakeTag, _display_locale: &FakeTag) -> String16 {
-            let name = match country.tag_string() {
-                "und-BR" => "Brazil",
-                "und-XX" => "XX",
-                _ => "",
-            };
-            name.encode_utf16().collect()
+            let tag = country.tag_string();
+            let name = COUNTRY_NAMES
+                .iter()
+                .find(|(from, _)| *from == tag)
+                .map(|(_, name)| name.to_string())
+                // ICU gives the code itself for a country it has no name for.
+                .unwrap_or_else(|| tag.rsplit('-').next().unwrap_or_default().to_string());
+            utf16(&name)
         }
 
         fn set_default_icu_locale(&self, locale: &FakeTag) {
-            *self.default_icu_locale.borrow_mut() = Some(locale.clone());
+            *self.icu_locale.borrow_mut() = locale.clone();
         }
 
         fn is_rtl(&self) -> bool {
-            false
+            let icu = self.icu_locale.borrow();
+            matches!(icu.language_subtag(), "he" | "iw" | "ar" | "fa" | "ur")
         }
 
-        fn adjust_string_for_locale_direction(&self, _string: &mut String16) {}
+        /// `AdjustStringForLocaleDirection` as the Linux code does it.
+        fn adjust_string_for_locale_direction(&self, string: &mut String16) {
+            if string.is_empty() {
+                return;
+            }
+            let ui_is_rtl = self.is_rtl();
+            let has_rtl_chars = string.iter().any(|&unit| (0x0590..=0x08FF).contains(&unit));
+            if !ui_is_rtl && !has_rtl_chars {
+                return;
+            }
+            let embedding = if has_rtl_chars { RLE } else { LRE };
+            let mark = if ui_is_rtl { RLM } else { LRM };
+            let mut wrapped = vec![mark, embedding];
+            wrapped.extend_from_slice(string);
+            wrapped.push(PDF);
+            wrapped.push(mark);
+            *string = wrapped;
+        }
 
+        /// A collation that ignores case first, so that "a" < "b" < "C" < "d".
         fn sort_strings_16(&self, _locale: &str, strings: &mut [String16]) {
-            strings.sort();
+            strings.sort_by_key(|string| {
+                (
+                    String::from_utf16_lossy(string).to_lowercase(),
+                    string.clone(),
+                )
+            });
         }
 
         fn is_chromeos(&self) -> bool {
-            true
+            self.chromeos
+        }
+
+        fn environment_variable(&self, name: &str) -> Option<OsString> {
+            self.env.borrow().get(name).map(OsString::from)
+        }
+    }
+
+    fn utf16_to_utf8(text: &[u16]) -> String {
+        String::from_utf16_lossy(text)
+    }
+
+    /// The tags of `GetLanguageTagListFromString`: comma-separated, and the
+    /// tags that do not parse are left out.
+    fn tag_list(services: &FakeServices, text: &str) -> Vec<FakeTag> {
+        text.split(',')
+            .map(str::trim)
+            .filter(|piece| !piece.is_empty())
+            .filter_map(|piece| services.language_tag_from_string(piece))
+            .collect()
+    }
+
+    /// `SetDefaultLocaleForTest` and then the application locale, which is
+    /// checked with its ICU language.
+    fn check_default(services: &FakeServices, text: &str, locale: &str, icu_language: &str) {
+        let tag = services.tag(text);
+        services.set_default_locale_for_test(&tag);
+        assert_eq!(services.app_locale(""), locale, "default locale {text}");
+        assert_eq!(services.icu_locale().language_subtag(), icu_language);
+    }
+
+    /// `CheckUiDisplayNameForLocale`: the parentheses of the display name have
+    /// the direction of the UI, `is_rtl`.
+    fn check_ui_display_name_for_locale(
+        services: &FakeServices,
+        locale: &str,
+        display_locale: &str,
+        is_rtl: bool,
+    ) {
+        assert!(services.is_rtl());
+        let result = get_display_name_for_locale(services, locale, display_locale, true, false);
+        let mut rtl_direction = true;
+        for &unit in &result[..result.len().saturating_sub(1)] {
+            match unit {
+                LRM | LRE => rtl_direction = false,
+                RLM | RLE => rtl_direction = true,
+                0x0028 | 0x0029 => {
+                    assert_eq!(is_rtl, rtl_direction, "{locale} in {display_locale}")
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// `ui::test::ScopedApplicationLocale` for the ICU locale: sets it and
+    /// restores the previous one on drop.
+    struct ScopedApplicationLocale<'a> {
+        services: &'a FakeServices,
+        previous: FakeTag,
+    }
+
+    impl<'a> ScopedApplicationLocale<'a> {
+        fn new(services: &'a FakeServices, locale: &FakeTag) -> Self {
+            let previous = services.icu_locale();
+            services.set_default_icu_locale(locale);
+            ScopedApplicationLocale { services, previous }
+        }
+    }
+
+    impl Drop for ScopedApplicationLocale<'_> {
+        fn drop(&mut self) {
+            self.services.set_default_icu_locale(&self.previous);
         }
     }
 
@@ -603,7 +943,8 @@ mod tests {
 
     #[test]
     fn check_and_resolve_locale_uses_exact_then_language_match() {
-        let services = FakeServices::default();
+        let services = FakeServices::chromeos();
+        services.set_up_locales(&["de", "en-US", "fr", "zh-Hant"]);
         assert_eq!(
             check_and_resolve_locale(&services, "de"),
             Some("de".to_string())
@@ -618,28 +959,26 @@ mod tests {
 
     #[test]
     fn application_locale_uses_preference_then_en_us() {
-        let services = FakeServices::default();
+        let services = FakeServices::chromeos();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
         // No candidates are read in ChromeOS mode, so the fallback is en-US.
-        assert_eq!(get_application_locale(&services, "", false), "en-US");
-        assert_eq!(get_application_locale(&services, "fr-CA", false), "fr");
+        assert_eq!(services.app_locale_without_icu(""), "en-US");
+        assert_eq!(services.app_locale_without_icu("fr-CA"), "fr");
         // An unsupported preference falls back as well.
-        assert_eq!(get_application_locale(&services, "it", false), "en-US");
-        assert_eq!(get_application_locale(&services, "", false), "en-US");
+        assert_eq!(services.app_locale_without_icu("it"), "en-US");
     }
 
     #[test]
     fn application_locale_sets_default_icu_locale() {
-        let services = FakeServices::default();
+        let services = FakeServices::chromeos();
+        services.set_up_locales(&["de"]);
         assert_eq!(get_application_locale(&services, "de", true), "de");
-        assert_eq!(
-            *services.default_icu_locale.borrow(),
-            Some(FakeTag("de".to_string()))
-        );
+        assert_eq!(services.icu_locale(), FakeTag("de".to_string()));
     }
 
     #[test]
     fn display_name_for_locale_maps_chinese_and_falls_back_to_english() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         assert_eq!(
             get_display_name_for_locale(&services, "zh-TW", "en", false, false),
             utf16("Chinese (Traditional)")
@@ -657,14 +996,14 @@ mod tests {
 
     #[test]
     fn display_name_for_locale_with_invalid_tag_is_empty() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         assert!(get_display_name_for_locale(&services, "not a tag", "en", false, false).is_empty());
         assert!(get_display_name_for_locale(&services, "en", "not a tag", false, false).is_empty());
     }
 
     #[test]
     fn display_name_for_country_rules() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let en = services.known_language_tag("en");
         let und = services.known_language_tag("und");
         assert_eq!(
@@ -678,14 +1017,14 @@ mod tests {
     /// `GetDisplayNameForCountryEmptyCode`.
     #[test]
     fn get_display_name_for_country_empty_code() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let en = services.known_language_tag("en");
         assert_eq!(get_display_name_for_country(&services, "", &en), utf16(""));
     }
 
     #[test]
     fn user_facing_ui_locales_skip_chinese_and_norwegian_without_data() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let tag = |text: &str| services.known_language_tag(text);
         assert!(is_user_facing_ui_locale(&services, &tag("en-GB")));
         assert!(is_user_facing_ui_locale(&services, &tag("nb")));
@@ -700,7 +1039,7 @@ mod tests {
 
     #[test]
     fn accept_languages_for_locale_skip_untranslated_names() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let english = get_accept_languages_for_locale(&services, "en");
         assert!(english.contains(&"en-US".to_string()));
         assert!(english.contains(&"de".to_string()));
@@ -715,7 +1054,7 @@ mod tests {
 
     #[test]
     fn keep_accepted_languages_keeps_only_accept_list_tags() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let tags = vec![
             services.known_language_tag("de"),
             services.known_language_tag("it"),
@@ -727,7 +1066,7 @@ mod tests {
 
     #[test]
     fn is_accept_language_displayable_needs_both_checks() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let en = services.known_language_tag("en");
         assert!(is_accept_language_displayable(
             &services,
@@ -750,9 +1089,491 @@ mod tests {
 
     #[test]
     fn sort_strings_16_sorts_the_strings() {
-        let services = FakeServices::default();
+        let services = FakeServices::glib();
         let mut strings = vec![utf16("b"), utf16("a")];
         sort_strings_16(&services, "en", &mut strings);
         assert_eq!(strings, vec![utf16("a"), utf16("b")]);
+    }
+
+    /// `SortStringsUsingFunction`. The key is the string itself here.
+    #[test]
+    fn sort_strings_using_function() {
+        let services = FakeServices::glib();
+        let mut strings = vec![utf16("C"), utf16("d"), utf16("b"), utf16("a")];
+        sort_strings_16(&services, "en-US", &mut strings);
+        assert_eq!(
+            strings,
+            vec![utf16("a"), utf16("b"), utf16("C"), utf16("d")]
+        );
+    }
+
+    /// `GetAppLocale_HasDefaultLocale_UseLocaleFromEnvironment`, on the GLib build.
+    #[test]
+    fn get_app_locale_has_default_locale_use_locale_from_environment() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+
+        // The LANGUAGE variable is read, as in gettext.
+        services.set_icu_locale_for_test(&services.known("en-US"));
+        services.set_env("LANGUAGE", "xx:fr_CA");
+        assert_eq!(services.app_locale(""), "fr");
+        assert_eq!(services.icu_locale().language_subtag(), "fr");
+
+        services.set_env("LANGUAGE", "xx:yy:en_gb.utf-8@quot");
+        assert_eq!(services.app_locale(""), "en-GB");
+        assert_eq!(services.icu_locale().language_subtag(), "en");
+
+        services.set_env("LANGUAGE", "xx:zh-hk");
+        assert_eq!(services.app_locale(""), "zh-TW");
+        assert_eq!(services.icu_locale().language_subtag(), "zh");
+
+        // When no language in LANGUAGE is valid, the fallback is en-US, and
+        // LANG, LC_MESSAGES and LC_ALL are ignored.
+        services.set_icu_locale_for_test(&services.known("fr-FR"));
+        services.set_env("LANGUAGE", "xx:yy");
+        assert_eq!(services.app_locale(""), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "en");
+
+        services.set_env("LANGUAGE", "/fr:zh_CN");
+        assert_eq!(services.app_locale(""), "zh-CN");
+        assert_eq!(services.icu_locale().language_subtag(), "zh");
+
+        // The order of the variables: LANGUAGE, LC_ALL, LC_MESSAGES, LANG.
+        services.set_env("LANGUAGE", "fr");
+        services.set_env("LC_ALL", "es");
+        services.set_env("LC_MESSAGES", "he");
+        services.set_env("LANG", "nb");
+        assert_eq!(services.app_locale(""), "fr");
+        assert_eq!(services.icu_locale().language_subtag(), "fr");
+        services.unset_env("LANGUAGE");
+        assert_eq!(services.app_locale(""), "es");
+        assert_eq!(services.icu_locale().language_subtag(), "es");
+        services.unset_env("LC_ALL");
+        assert_eq!(services.app_locale(""), "he");
+        assert_eq!(services.icu_locale().language_subtag(), "he");
+        services.unset_env("LC_MESSAGES");
+        assert_eq!(services.app_locale(""), "nb");
+        assert_eq!(services.icu_locale().language_subtag(), "nb");
+        services.unset_env("LANG");
+
+        check_default(&services, "ca", "ca", "ca");
+        check_default(&services, "ca-ES", "ca", "ca");
+        check_default(&services, "ca_ES@valencia", "ca", "ca");
+        check_default(&services, "ca_ES.UTF8@valencia", "ca", "ca");
+    }
+
+    /// `GetAppLocale_UseLocaleFromEnvironment_FirstEntryWinsOverExactFallback`.
+    #[test]
+    fn get_app_locale_use_locale_from_environment_first_entry_wins_over_exact_fallback() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+        services.set_up_locales(&["de"]);
+        services.set_icu_locale_for_test(&services.known("en-US"));
+        services.set_env("LANG", "de_DE.UTF-8");
+
+        // Control cases, which work correctly.
+        services.unset_env("LANGUAGE");
+        assert_eq!(services.app_locale(""), "de");
+        services.set_env("LANGUAGE", "de_DE");
+        assert_eq!(services.app_locale(""), "de");
+        services.set_env("LANGUAGE", "de_DE:de");
+        assert_eq!(services.app_locale(""), "de");
+        services.set_env("LANGUAGE", "de_DE:en");
+        assert_eq!(services.app_locale(""), "de");
+
+        // The regional en_US fallback must not override the preferred de_DE.
+        services.set_env("LANGUAGE", "de_DE:en_US");
+        assert_eq!(services.app_locale(""), "de");
+        services.set_env("LANGUAGE", "de_DE:en_US:en");
+        assert_eq!(services.app_locale(""), "de");
+
+        // The same with a different language pair.
+        services.set_env("LANGUAGE", "fr_FR:en_US");
+        assert_eq!(services.app_locale(""), "fr");
+        services.set_env("LANGUAGE", "fr_CA:en_GB");
+        assert_eq!(services.app_locale(""), "fr");
+
+        // Spanish.
+        services.set_env("LANGUAGE", "es_MX:en_US");
+        assert_eq!(services.app_locale(""), "es-419");
+        services.set_env("LANGUAGE", "es_ES:en_GB");
+        assert_eq!(services.app_locale(""), "es");
+    }
+
+    /// `GetAppLocaleBasicTest`.
+    #[test]
+    fn get_app_locale_basic_test() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+
+        check_default(&services, "en-US", "en-US", "en");
+        check_default(&services, "xx", "en-US", "en");
+    }
+
+    /// `GetAppLocale_PlatformHasDefaultLocale`. The GLib build has a platform
+    /// default locale, so this is the test that runs there.
+    #[test]
+    fn get_app_locale_platform_has_default_locale() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+
+        check_default(&services, "en-GB", "en-GB", "en");
+        check_default(&services, "fr-CA", "fr", "fr");
+        check_default(&services, "es-MX", "es-419", "es");
+        check_default(&services, "es-AR", "es-419", "es");
+        check_default(&services, "es-ES", "es", "es");
+        check_default(&services, "es", "es", "es");
+        check_default(&services, "pt-PT", "pt-PT", "pt");
+        check_default(&services, "pt-BR", "pt-BR", "pt");
+        check_default(&services, "pt-AO", "pt-PT", "pt");
+        check_default(&services, "pt", "pt-BR", "pt");
+        check_default(&services, "zh-HK", "zh-TW", "zh");
+        check_default(&services, "zh-MO", "zh-TW", "zh");
+        check_default(&services, "zh-SG", "zh-CN", "zh");
+        check_default(&services, "zh", "zh-CN", "zh");
+        check_default(&services, "en-CA", "en-GB", "en");
+        check_default(&services, "en-AU", "en-GB", "en");
+        check_default(&services, "en-NZ", "en-GB", "en");
+        check_default(&services, "en-ZA", "en-GB", "en");
+        check_default(&services, "en-LR", "en-US", "en");
+        check_default(&services, "en-PH", "en-US", "en");
+        check_default(&services, "iw", "he", "he");
+        check_default(&services, "tl", "fil", "fil");
+    }
+
+    /// `GetAppLocale_PlatformHasDefaultLocalePtBr`.
+    #[test]
+    fn get_app_locale_platform_has_default_locale_pt_br() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+        check_default(&services, "pt", "pt-BR", "pt");
+    }
+
+    /// `GetAppLocale_NoPlatformHasDefaultLocale` has no body on the GLib build,
+    /// where the platform has a default locale. It is not ported as a test.
+    /// `GetAppLocale_SupportsLocalePreference` runs in ChromeOS mode, where the
+    /// preference is parsed, which is the path that its expectations check.
+    #[test]
+    fn get_app_locale_supports_locale_preference() {
+        let services = FakeServices::chromeos();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+        services.set_default_locale_for_test(&services.known("en-US"));
+        services.set_icu_locale_for_test(&services.known("en-US"));
+
+        assert_eq!(services.app_locale("fr"), "fr");
+        assert_eq!(services.icu_locale().language_subtag(), "fr");
+        assert_eq!(services.app_locale("fr-CA"), "fr");
+        assert_eq!(services.icu_locale().language_subtag(), "fr");
+
+        services.set_icu_locale_for_test(&services.known("en-US"));
+        // Aliases iw, no and tl are mapped to he, nb and fil.
+        assert_eq!(services.app_locale("iw"), "he");
+        assert_eq!(services.icu_locale().language_subtag(), "he");
+        assert_eq!(services.app_locale("no"), "nb");
+        assert_eq!(services.icu_locale().language_subtag(), "nb");
+        assert_eq!(services.app_locale("tl"), "fil");
+        assert_eq!(services.icu_locale().language_subtag(), "fil");
+        // es-419 and es-XX (where XX is not Spain) are es-419.
+        assert_eq!(services.app_locale("es-419"), "es-419");
+        assert_eq!(services.icu_locale().language_subtag(), "es");
+        assert_eq!(services.app_locale("es-ES"), "es");
+        assert_eq!(services.icu_locale().language_subtag(), "es");
+        assert_eq!(services.app_locale("es-AR"), "es-419");
+        assert_eq!(services.icu_locale().language_subtag(), "es");
+
+        services.set_icu_locale_for_test(&services.known("es-AR"));
+        assert_eq!(services.app_locale("es"), "es");
+        assert_eq!(services.icu_locale().language_subtag(), "es");
+
+        services.set_icu_locale_for_test(&services.known("zh-HK"));
+        assert_eq!(services.app_locale("zh-CN"), "zh-CN");
+        assert_eq!(services.icu_locale().language_subtag(), "zh");
+
+        services.set_icu_locale_for_test(&services.known("he"));
+        assert_eq!(services.app_locale("en"), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "en");
+
+        // Without the ICU locale being set, it stays as it was.
+        services.set_icu_locale_for_test(&services.known("he"));
+        assert_eq!(services.app_locale_without_icu("en"), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "he");
+
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale_without_icu("xx"), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "de");
+
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale_without_icu("fr"), "fr");
+        assert_eq!(services.icu_locale().language_subtag(), "de");
+
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale_without_icu("en"), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "de");
+
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale("en-US"), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "en");
+    }
+
+    /// `GetAppLocale_NoSupportsLocalePreference`, on the GLib build.
+    #[test]
+    fn get_app_locale_no_supports_locale_preference() {
+        let services = FakeServices::glib();
+        services.set_default_locale_for_test(&services.known("en-US"));
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale_without_icu(""), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "de");
+
+        services.set_icu_locale_for_test(&services.known("de"));
+        assert_eq!(services.app_locale(""), "en-US");
+        assert_eq!(services.icu_locale().language_subtag(), "en");
+    }
+
+    /// `GetAppLocale_NoSupportsLocalePreference_Nb`.
+    #[test]
+    fn get_app_locale_no_supports_locale_preference_nb() {
+        let services = FakeServices::glib();
+        services.set_up_locales(DEFAULT_LOCALES_ON_DISK);
+        services.set_default_locale_for_test(&services.known("no"));
+        assert_eq!(services.app_locale(""), "nb");
+    }
+
+    /// `GetDisplayNameForLocaleWithLanguageSubtagOnly`.
+    #[test]
+    fn get_display_name_for_locale_with_language_subtag_only() {
+        let services = FakeServices::glib();
+        let test_display_name = |locale: &str, display_locale: &str| -> String16 {
+            let (Some(locale_tag), Some(display_tag)) = (
+                services.language_tag_from_string(locale),
+                services.language_tag_from_string(display_locale),
+            ) else {
+                return String16::new();
+            };
+            get_display_name_for_locale_tags(
+                &services,
+                &locale_tag.with_language_subtag_only(),
+                &display_tag,
+                false,
+                false,
+            )
+        };
+
+        assert_eq!(test_display_name("en-US", "en"), utf16("English"));
+        assert_eq!(test_display_name("en-GB", "en"), utf16("English"));
+        assert_eq!(test_display_name("en-AU", "en"), utf16("English"));
+        assert_eq!(test_display_name("en", "en"), utf16("English"));
+        assert_eq!(test_display_name("es-419", "en"), utf16("Spanish"));
+        assert_eq!(test_display_name("zh-CH", "en"), utf16("Chinese"));
+        assert_eq!(test_display_name("zh-TW", "en"), utf16("Chinese"));
+    }
+
+    /// `GetDisplayNameForLocale`. The part that uses `base::i18n::ToUpper` and
+    /// `ToLower` is not here: those are not in this slice.
+    #[test]
+    fn get_display_name_for_locale_test() {
+        let services = FakeServices::glib();
+        // zh-CN and zh-TW are Chinese (Simplified) and (Traditional).
+        let result = utf16_to_utf8(&get_display_name_for_locale(
+            &services, "zh-CN", "en", false, false,
+        ));
+        assert!(result.starts_with("Chinese") && result["Chinese".len()..].contains("Simplified"));
+
+        let result = utf16_to_utf8(&get_display_name_for_locale(
+            &services, "zh-TW", "en", false, false,
+        ));
+        assert!(result.starts_with("Chinese") && result["Chinese".len()..].contains("Traditional"));
+
+        // tl and fil are not the same tag, but they have the same name.
+        let result = get_display_name_for_locale(&services, "tl", "en", false, false);
+        assert_eq!(
+            get_display_name_for_locale(&services, "fil", "en", false, false),
+            result
+        );
+
+        assert_eq!(
+            get_display_name_for_locale(&services, "pt-BR", "en", false, false),
+            utf16("Portuguese (Brazil)")
+        );
+        assert_eq!(
+            get_display_name_for_locale(&services, "es-419", "en", false, false),
+            utf16("Spanish (Latin America)")
+        );
+        assert_eq!(
+            get_display_name_for_locale(&services, "mo-MD", "en", false, false),
+            get_display_name_for_locale(&services, "ro-MD", "en", false, false)
+        );
+        assert_eq!(
+            get_display_name_for_country(&services, "BR", &services.known("en")),
+            utf16("Brazil")
+        );
+        assert_eq!(
+            get_display_name_for_locale(&services, "xx-XX", "en", false, false),
+            utf16("xx (XX)")
+        );
+
+        // The names in en-GB are the same.
+        assert_eq!(
+            get_display_name_for_locale(&services, "en", "en-GB", false, false),
+            utf16("English")
+        );
+        assert_eq!(
+            get_display_name_for_locale(&services, "es-419", "en-GB", false, false),
+            utf16("Spanish (Latin America)")
+        );
+
+        // Directional marks around the parentheses, in a right-to-left UI.
+        services.set_icu_locale_for_test(&services.known("he"));
+        check_ui_display_name_for_locale(&services, "en-US", "en", false);
+        check_ui_display_name_for_locale(&services, "en-US", "he", true);
+    }
+
+    /// `MAYBE_GetDisplayNameForCountry`.
+    #[test]
+    fn get_display_name_for_country_test() {
+        let services = FakeServices::glib();
+        let en = services.known("en");
+        assert_eq!(
+            get_display_name_for_country(&services, "BR", &en),
+            utf16("Brazil")
+        );
+        assert_eq!(
+            get_display_name_for_country(&services, "419", &en),
+            utf16("Latin America")
+        );
+        assert_eq!(
+            get_display_name_for_country(&services, "XX", &en),
+            utf16("XX")
+        );
+    }
+
+    /// `GetUserFacingUILocaleList`.
+    #[test]
+    fn get_user_facing_ui_locale_list_test() {
+        let services = FakeServices::glib();
+        let locales = get_user_facing_ui_locale_list(&services);
+        let has = |tag: &str| locales.iter().any(|locale| locale == tag);
+
+        // Common locales that should be available on all platforms.
+        assert!(has("en") || has("en-US"));
+        assert!(has("en-GB"));
+        assert!(has("es") || has("es-ES"));
+        assert!(has("fr") || has("fr-FR"));
+        assert!(has("zh-CN"));
+        assert!(has("zh-TW"));
+
+        // Locales that have valid fallbacks.
+        assert!(has("en-CA"));
+        assert!(has("es-AR"));
+        assert!(has("fr-CA"));
+
+        // Chinese, Chinese (Hong Kong), Norwegian, English (Germany) and
+        // Esperanto are not included.
+        assert!(!has("zh"));
+        assert!(!has("zh-HK"));
+        assert!(!has("no"));
+        assert!(!has("en-DE"));
+        assert!(!has("eo"));
+        assert!(!is_user_facing_ui_locale(&services, &services.known("und")));
+        let eo = services.language_tag_from_string("eo");
+        assert!(eo.is_some());
+        if let Some(eo) = eo {
+            assert!(!is_user_facing_ui_locale(&services, &eo));
+        }
+        assert!(is_user_facing_ui_locale(
+            &services,
+            &services.known("en-GB")
+        ));
+    }
+
+    /// `IsAcceptLanguageDisplayable`.
+    #[test]
+    fn is_accept_language_displayable_test() {
+        let services = FakeServices::glib();
+        assert!(is_accept_language_displayable(
+            &services,
+            &services.known("en"),
+            &services.known("es-419")
+        ));
+        assert!(is_accept_language_displayable(
+            &services,
+            &services.known("en"),
+            &services.known("en-GB")
+        ));
+        assert!(is_accept_language_displayable(
+            &services,
+            &services.known("es"),
+            &services.known("fil")
+        ));
+        assert!(is_accept_language_displayable(
+            &services,
+            &services.known("de"),
+            &services.known("zu")
+        ));
+        // "iw" is parsed as "he".
+        let iw = services.language_tag_from_string("iw");
+        assert!(iw.is_some());
+        if let Some(iw) = iw {
+            assert!(is_accept_language_displayable(
+                &services,
+                &services.known("es"),
+                &iw
+            ));
+        }
+    }
+
+    /// `KeepAcceptedLanguages`.
+    #[test]
+    fn keep_accepted_languages_test() {
+        let services = FakeServices::glib();
+        let en = services.known("en");
+        let es = services.known("es");
+        let fr = services.known("fr");
+        let he = services.known("he");
+
+        // All valid languages.
+        assert_eq!(
+            keep_accepted_languages(&services, &tag_list(&services, "en,es,fr")),
+            vec![en.clone(), es.clone(), fr.clone()]
+        );
+        // iw is parsed as he.
+        assert_eq!(
+            keep_accepted_languages(&services, &tag_list(&services, "en,es,iw")),
+            vec![en.clone(), es.clone(), he.clone()]
+        );
+        // All invalid languages except iw.
+        assert_eq!(
+            keep_accepted_languages(&services, &tag_list(&services, "iw,ch_ZN")),
+            vec![he.clone()]
+        );
+        // Empty input.
+        assert!(keep_accepted_languages(&services, &[]).is_empty());
+        // The order of the languages is kept.
+        assert_eq!(
+            keep_accepted_languages(&services, &tag_list(&services, "en,aa,es,iw,fr,xx")),
+            vec![en, es, he, fr]
+        );
+    }
+
+    /// `ScopedApplicationLocale`: the ICU locale is set while the guard lives,
+    /// and restored after it.
+    #[test]
+    fn scoped_application_locale() {
+        let services = FakeServices::glib();
+        let original = services.icu_locale();
+
+        {
+            let _zh = ScopedApplicationLocale::new(&services, &services.known("zh-CN"));
+            assert_eq!(services.icu_locale(), services.known("zh-CN"));
+
+            {
+                let _ar = ScopedApplicationLocale::new(&services, &services.known("ar"));
+                assert_eq!(services.icu_locale(), services.known("ar"));
+            }
+
+            assert_eq!(services.icu_locale(), services.known("zh-CN"));
+        }
+
+        assert_eq!(services.icu_locale(), original);
     }
 }

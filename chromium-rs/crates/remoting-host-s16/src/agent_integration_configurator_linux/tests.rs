@@ -14,6 +14,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
 use remoting_host_s2::agent_integration_configurator::{AgentIntegrationConfigurator, BINARY_NAME};
@@ -28,11 +29,21 @@ const USER_RW: u32 = 0o600;
 
 static NEXT_DIR: AtomicUsize = AtomicUsize::new(0);
 
-/// A temporary directory that is removed when the test ends.
-struct TempDir(PathBuf);
+/// Held by each test while it writes and runs its script. A script that is
+/// written while another test's thread forks can fail with `ETXTBSY` when it
+/// is started, because the forked child still holds the file open for writing.
+static SCRIPT_LOCK: Mutex<()> = Mutex::new(());
+
+/// A temporary directory that is removed when the test ends. It holds
+/// `SCRIPT_LOCK` until then.
+struct TempDir {
+    path: PathBuf,
+    _lock: MutexGuard<'static, ()>,
+}
 
 impl TempDir {
     fn new() -> Self {
+        let lock = SCRIPT_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
         let number = NEXT_DIR.fetch_add(1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
             "agent-integration-configurator-test-{}-{number}",
@@ -41,17 +52,17 @@ impl TempDir {
         let _ = std::fs::remove_dir_all(&path);
         let created = std::fs::create_dir_all(&path);
         assert!(created.is_ok(), "creating {}", path.display());
-        Self(path)
+        Self { path, _lock: lock }
     }
 
     fn path(&self) -> &Path {
-        &self.0
+        &self.path
     }
 }
 
 impl Drop for TempDir {
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
+        let _ = std::fs::remove_dir_all(&self.path);
     }
 }
 

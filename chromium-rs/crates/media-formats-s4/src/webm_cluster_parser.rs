@@ -10,13 +10,13 @@
 //! config, the discard padding or the side data, so the caller supplies the
 //! implementation, as it does for [`crate::es_adapter_video`].
 //!
-//! The C++ class is a `WebMParserClient` that owns a `WebMListParser` which
-//! points back at it. That cannot be stored in Rust, so
-//! [`WebMClusterParser::parse`] runs a fresh list parser on the input and
-//! records its events. The events of a cluster are handed to the class only
-//! once the whole cluster is in the input, so `parse` returns 0 for an
-//! incomplete cluster, and the caller passes the same bytes again with more
-//! data. See the crate documentation.
+//! The C++ class is a `WebMParserClient` that owns a `WebMListParser`, which
+//! points back at it. That cannot be stored in Rust. So each call of
+//! [`WebMClusterParser::parse`] runs a list parser on the header of the
+//! cluster and its complete children. The events go to the class as they are
+//! read. A cluster that is not complete yet is resumed by the next call,
+//! behind a synthetic header of the bytes that are left. See the crate
+//! documentation.
 //!
 //! The `DVLOG` calls are not ported.
 
@@ -36,9 +36,10 @@ use media_base_s6::stream_parser_buffer::{
 use media_parsers_s1::webm_crypto_helpers::webm_create_decrypt_config;
 use webm_parser::constants::{
     ID_BLOCK, ID_BLOCK_ADDITIONAL, ID_BLOCK_ADDITIONS, ID_BLOCK_ADD_ID, ID_BLOCK_DURATION,
-    ID_BLOCK_GROUP, ID_CLUSTER, ID_DISCARD_PADDING, ID_REFERENCE_BLOCK, ID_SIMPLE_BLOCK,
-    ID_TIMECODE,
+    ID_BLOCK_GROUP, ID_CLUSTER, ID_DISCARD_PADDING, ID_EBML_HEADER, ID_REFERENCE_BLOCK, ID_SEGMENT,
+    ID_SIMPLE_BLOCK, ID_TIMECODE,
 };
+use webm_parser::parser::parse_element_header;
 use webm_parser::{ParseError, WebMListParser, WebMParserClient};
 
 /// `kDefaultAudioBufferDurationInMs`.
@@ -331,41 +332,105 @@ impl<B: WebMStreamBuffer + Clone> Clone for Track<B> {
     }
 }
 
-/// One event of a list element, as the list parser reports it.
-enum RecordedEvent {
-    ListStart(u32),
-    ListEnd(u32),
-    UInt(u32, i64),
-    Binary(u32, Vec<u8>),
+/// The position in a cluster whose parse is not complete yet.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct ClusterProgress {
+    /// The bytes of the cluster body that are still to come, or `None` for a
+    /// cluster of unknown size.
+    remaining: Option<u64>,
 }
 
-/// The client that the list parser of one `parse` call reports to. It records
-/// the events, and accepts every element that the cluster accepts, so that
-/// the events can be replayed into the cluster parser.
-#[derive(Default)]
-struct EventRecorder {
-    events: Vec<RecordedEvent>,
+/// The header of a cluster for a list parser that resumes the cluster. It has
+/// the element ID of a cluster, and the size `remaining`, or the unknown size.
+/// The size is written in eight bytes, which hold any size that a parsed
+/// element header can have.
+fn resume_cluster_header(remaining: Option<u64>) -> Vec<u8> {
+    let mut header = ID_CLUSTER.to_be_bytes().to_vec();
+    match remaining {
+        None => header.push(0xFF),
+        Some(size) => {
+            header.push(0x01);
+            header.extend_from_slice(&size.to_be_bytes()[1..]);
+        }
+    }
+    header
 }
 
-impl WebMParserClient for EventRecorder {
+/// The length of the prefix of `body`, the body of a cluster of `size` bytes
+/// (or of unknown size), that holds only whole children. A child that is a
+/// list element is never cut, since the list parser of one call cannot resume
+/// it. A child that is not a list element is cut before its body only when
+/// it is a sibling that ends an unknown-size cluster: then its header is part
+/// of the prefix, and the list parser ends the cluster on it.
+fn complete_children_len(body: &[u8], size: Option<u64>) -> usize {
+    let limit = match size {
+        Some(size) => usize::try_from(size).map_or(body.len(), |size| size.min(body.len())),
+        None => body.len(),
+    };
+    let body = &body[..limit];
+    let mut pos = 0usize;
+    loop {
+        let rest = &body[pos..];
+        if rest.is_empty() {
+            return pos;
+        }
+        let element = match parse_element_header(rest) {
+            Ok(Some(element)) => element,
+            // The header is not complete. The list parser gives the error.
+            Ok(None) => return pos,
+            Err(_) => return body.len(),
+        };
+        let ends_cluster = matches!(element.id, ID_CLUSTER | ID_SEGMENT | ID_EBML_HEADER);
+        let Some(element_size) = element.size else {
+            return if ends_cluster {
+                pos + element.header_size
+            } else {
+                pos
+            };
+        };
+        let total = u64::try_from(element.header_size)
+            .ok()
+            .and_then(|header_size| header_size.checked_add(element_size));
+        match total {
+            Some(total) if total <= rest.len() as u64 => pos += total as usize,
+            _ => {
+                return if ends_cluster {
+                    pos + element.header_size
+                } else {
+                    pos
+                };
+            }
+        }
+    }
+}
+
+/// The events that the list parser of one `parse` call reports to the
+/// cluster parser. A resumed cluster is parsed behind a synthetic cluster
+/// header, whose start is not an event of the cluster, so it is skipped.
+struct ClusterEvents<'a, B: WebMStreamBuffer> {
+    parser: &'a mut WebMClusterParser<B>,
+    skip_cluster_start: bool,
+}
+
+impl<B: WebMStreamBuffer> WebMParserClient for ClusterEvents<'_, B> {
     fn on_list_start(&mut self, id: u32) -> bool {
-        self.events.push(RecordedEvent::ListStart(id));
-        true
+        if self.skip_cluster_start && id == ID_CLUSTER {
+            self.skip_cluster_start = false;
+            return true;
+        }
+        self.parser.on_list_start(id)
     }
 
     fn on_list_end(&mut self, id: u32) -> bool {
-        self.events.push(RecordedEvent::ListEnd(id));
-        true
+        self.parser.on_list_end(id)
     }
 
     fn on_uint(&mut self, id: u32, value: i64) -> bool {
-        self.events.push(RecordedEvent::UInt(id, value));
-        true
+        self.parser.on_uint(id, value)
     }
 
     fn on_binary(&mut self, id: u32, data: &[u8]) -> bool {
-        self.events.push(RecordedEvent::Binary(id, data.to_vec()));
-        true
+        self.parser.on_binary(id, data)
     }
 }
 
@@ -394,6 +459,8 @@ pub struct WebMClusterParser<B: WebMStreamBuffer> {
     cluster_timecode: i64,
     cluster_start_time: TimeDelta,
     cluster_ended: bool,
+    /// The cluster that an earlier call began and did not end.
+    cluster_progress: Option<ClusterProgress>,
     audio: Track<B>,
     video: Track<B>,
     ready_buffer_upper_bound: DecodeTimestamp,
@@ -438,6 +505,7 @@ impl<B: WebMStreamBuffer> WebMClusterParser<B> {
             cluster_timecode: -1,
             cluster_start_time: NO_TIMESTAMP,
             cluster_ended: false,
+            cluster_progress: None,
             audio: Track::new(
                 audio_track_num,
                 Type::Audio,
@@ -462,6 +530,7 @@ impl<B: WebMStreamBuffer> WebMClusterParser<B> {
         self.cluster_start_time = NO_TIMESTAMP;
         self.cluster_ended = false;
         self.list_failed = false;
+        self.cluster_progress = None;
         self.audio.reset();
         self.video.reset();
         self.ready_buffer_upper_bound = NO_DECODE_TIMESTAMP;
@@ -469,10 +538,11 @@ impl<B: WebMStreamBuffer> WebMClusterParser<B> {
 
     /// `Parse(buf)`.
     ///
-    /// Returns the number of bytes of the cluster, which is at most `buf.len()`
-    /// and ends with the cluster. Returns 0 when `buf` holds only part of a
-    /// cluster. Then nothing is consumed, and the caller passes the same bytes
-    /// again with more data. Returns -1 on a parse error.
+    /// The events of the complete children of the cluster in `buf` are handed
+    /// to the parser as they are read, as in C++. Returns the number of bytes
+    /// of `buf` that were parsed. When `buf` ends inside the cluster, the
+    /// caller passes the rest of the cluster again, with more data. Returns -1
+    /// on a parse error.
     pub fn parse(&mut self, buf: &[u8]) -> i32 {
         self.audio.clear_ready_buffers();
         self.video.clear_ready_buffers();
@@ -482,34 +552,95 @@ impl<B: WebMStreamBuffer> WebMClusterParser<B> {
             return -1;
         }
 
-        let mut recorder = EventRecorder::default();
-        let outcome = match WebMListParser::new(ID_CLUSTER, &mut recorder) {
-            Some(mut list_parser) => {
-                let consumed = list_parser.parse(buf);
-                let complete = list_parser.is_parsing_complete();
-                (consumed, complete)
-            }
-            None => (Err(ParseError), false),
+        // A cluster that an earlier call began is resumed behind a synthetic
+        // header. A new cluster starts with its real header in `buf`.
+        let prior = self.cluster_progress.take();
+        let (header, body, size): (Vec<u8>, &[u8], Option<u64>) = match prior {
+            Some(progress) => (
+                resume_cluster_header(progress.remaining),
+                buf,
+                progress.remaining,
+            ),
+            None => match parse_element_header(buf) {
+                Ok(Some(element)) if element.id == ID_CLUSTER => {
+                    let (header, body) = buf.split_at(element.header_size);
+                    (header.to_vec(), body, element.size)
+                }
+                // The header is not complete yet.
+                Ok(None) => return 0,
+                Ok(Some(_)) | Err(_) => {
+                    self.list_failed = true;
+                    self.cluster_ended = false;
+                    return -1;
+                }
+            },
         };
-        let (consumed, complete) = outcome;
-        let consumed = match consumed {
+
+        // The list parser is given the header and the complete children only.
+        // It keeps the state of a list element that it has begun, but this
+        // call's parser is discarded, so a list element is given in full.
+        let children = &body[..complete_children_len(body, size)];
+        let mut input = header.clone();
+        input.extend_from_slice(children);
+
+        let (outcome, complete) = {
+            let mut events = ClusterEvents {
+                parser: &mut *self,
+                skip_cluster_start: prior.is_some(),
+            };
+            match WebMListParser::new(ID_CLUSTER, &mut events) {
+                Some(mut list_parser) => {
+                    let consumed = list_parser.parse(&input);
+                    let complete = list_parser.is_parsing_complete();
+                    (consumed, complete)
+                }
+                None => (Err(ParseError), false),
+            }
+        };
+        let consumed = match outcome {
             Ok(consumed) => consumed,
             Err(_) => {
-                // The events before the error were dispatched in C++.
-                let _ = self.replay(recorder.events);
                 self.list_failed = true;
                 self.cluster_ended = false;
                 return -1;
             }
         };
-        if !complete {
-            self.cluster_ended = false;
-            return 0;
-        }
-        if !self.replay(recorder.events) {
+
+        // The bytes of the header that this call parsed, and of the body.
+        let Some(body_consumed) = consumed.checked_sub(header.len()) else {
             self.list_failed = true;
             self.cluster_ended = false;
             return -1;
+        };
+        // C++ returns the bytes of the cluster header with the first call, and
+        // the bytes of the body with the calls after it.
+        let returned = if prior.is_some() {
+            body_consumed
+        } else {
+            consumed
+        };
+        let Ok(returned) = i32::try_from(returned) else {
+            self.list_failed = true;
+            self.cluster_ended = false;
+            return -1;
+        };
+
+        if !complete {
+            self.cluster_ended = false;
+            if consumed > 0 {
+                let remaining = match size {
+                    Some(size) => match size.checked_sub(body_consumed as u64) {
+                        Some(remaining) => Some(remaining),
+                        None => {
+                            self.list_failed = true;
+                            return -1;
+                        }
+                    },
+                    None => None,
+                };
+                self.cluster_progress = Some(ClusterProgress { remaining });
+            }
+            return returned;
         }
 
         self.cluster_ended = true;
@@ -528,24 +659,7 @@ impl<B: WebMStreamBuffer> WebMClusterParser<B> {
         // The next cluster starts fresh.
         self.last_block_timecode = None;
         self.cluster_timecode = -1;
-        i32::try_from(consumed).unwrap_or(-1)
-    }
-
-    /// Hands the recorded events to the cluster parser, as C++ dispatches them
-    /// during `Parse`. Returns false at the first event that fails.
-    fn replay(&mut self, events: Vec<RecordedEvent>) -> bool {
-        for event in events {
-            let ok = match event {
-                RecordedEvent::ListStart(id) => WebMParserClient::on_list_start(self, id),
-                RecordedEvent::ListEnd(id) => WebMParserClient::on_list_end(self, id),
-                RecordedEvent::UInt(id, value) => WebMParserClient::on_uint(self, id, value),
-                RecordedEvent::Binary(id, data) => WebMParserClient::on_binary(self, id, &data),
-            };
-            if !ok {
-                return false;
-            }
-        }
-        true
+        returned
     }
 
     /// `cluster_start_time()`.
@@ -1052,3 +1166,7 @@ impl<B: WebMStreamBuffer> WebMParserClient for WebMClusterParser<B> {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "webm_cluster_parser_tests.rs"]
+mod tests;

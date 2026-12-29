@@ -35,12 +35,12 @@ components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_
 components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::ParseResponse	parse_response
 components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::IsResponseComplete	is_response_complete
 components/autofill/core/browser/payments/payments_requests/create_bnpl_payment_instrument_request.cc	73	CreateBnplPaymentInstrumentRequest::RespondToDelegate	respond_to_delegate
-components/autofill/core/browser/payments/payments_requests/create_card_request.h	40	(file)	CreateCardRequest struct in create_card_request.rs (the cardholder name is not sent, see module docs)
+components/autofill/core/browser/payments/payments_requests/create_card_request.h	40	(file)	CreateCardRequest struct in create_card_request.rs
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	(file)	create_card_request.rs (the URL path and body format constants)
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::CreateCardRequest	CreateCardRequest::new
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestUrlPath	get_request_url_path
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestContentType	get_request_content_type
-components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestContent	missing cardholder_name is not written: CreditCard::name_on_card is pub(crate) in components-autofill-s10, and CreditCardDeps is not available here (see module docs)
+components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::GetRequestContent	get_request_content (writes cardholder_name from CreditCard::name_on_card when non-empty)
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::ParseResponse	parse_response
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::IsResponseComplete	is_response_complete
 components/autofill/core/browser/payments/payments_requests/create_card_request.cc	148	CreateCardRequest::RespondToDelegate	respond_to_delegate

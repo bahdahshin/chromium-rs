@@ -6,18 +6,15 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the text direction of the
-//! disconnect window is not ported, and the two Linux clipboards have not been
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
 //! - `remoting/host/action_message_handler.{h,cc}`
 //! - `remoting/host/agent_integration_configurator_linux.{h,cc}`
 //! - `remoting/host/desktop_resizer_proxy.{h,cc}`
-//! - `remoting/host/disconnect_window_base.{h,cc}`, except that the locale step
-//!   of the email formatting in `DisconnectWindowBase::Start` is missing (see
-//!   below)
+//! - `remoting/host/disconnect_window_base.{h,cc}`
 //! - `remoting/host/file_transfer/buffered_file_writer.{h,cc}`
 //! - `remoting/host/linux/clipboard_gnome.{h,cc}`
 //! - `remoting/host/linux/clipboard_portal.{h,cc}`
@@ -27,13 +24,9 @@
 //!
 //! ## Not ported
 //!
-//! - `DisconnectWindowBase::Start` (`remoting/host/disconnect_window_base.cc`):
-//!   the email is recorded, formatted and collapsed as `FormatEmailForDisplay`
-//!   does, and the terminator of `base::i18n::SanitizeUserSuppliedString` is
-//!   added. The last step of that function, `AdjustStringForLocaleDirection`,
-//!   is missing. It needs `IsRTL()` of the locale and the ICU bidi classes
-//!   (strong right-to-left characters), and no crate of the tree has them.
-//!   `new()` and `start()` cannot take them without changing their signatures.
+//! None of the functions of the C++ files of this slice is left out. The
+//! Windows branch of `base::i18n::AdjustStringForLocaleDirection` is not
+//! ported, because this crate covers Linux.
 //!
 //! ## Tests not ported
 //!
@@ -59,6 +52,13 @@
 //! - The file writer of `BufferedFileWriter` must run each callback after the
 //!   call that started the operation has returned. The C++ writers post their
 //!   callbacks, and the port borrows the writer during its calls.
+//! - `DisconnectWindowBase::start` ends the email with the locale step of
+//!   `base::i18n::SanitizeUserSuppliedString`, the Linux version of
+//!   `AdjustStringForLocaleDirection`. The C++ reads `IsRTL()` and the bidi
+//!   classes of the process locale and of ICU. Here the platform supplies both
+//!   through the `LocaleDirection` trait, with `set_locale_direction`, before
+//!   `start`. Until that is called, `start` skips the locale step, so the
+//!   formatted email has no direction marks.
 //! - `DisconnectWindowBase` takes the `TaskQueue` of its timers in `new`. The
 //!   C++ takes the current sequence. A `DisconnectWindowBase` is a shared
 //!   handle, and dropping the last handle stops both timers. The C++

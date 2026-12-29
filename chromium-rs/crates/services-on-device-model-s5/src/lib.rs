@@ -6,9 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because tests of the order in which a
-//! session is closed are missing, and a file that cannot be duplicated is not
-//! reported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -24,6 +23,11 @@
 //!
 //! - `memory_instrumentation_mojom_traits_unittest.cc`: all `TEST_F` cases,
 //!   in [`memory_instrumentation_mojom_traits_tests`].
+//! - The session classes of the executor have no C++ unit test file. Their
+//!   tests in `on_device_model_executor/session/tests.rs` use a fake library:
+//!   the order in which a session releases its responder, its context and its
+//!   session, a generation that is rejected while tool responses are pending,
+//!   and a client that cancels inside a chunk or inside the completion.
 //!
 //! ## Tests not ported
 //!
@@ -55,9 +59,13 @@
 //!   `kFailedToLoadLibrary`. The C++ passes the bytes on.
 //! - `Schedule` posts to the thread pool of the executor that the context names.
 //!   With no registered executor the task runs on the calling thread.
-//! - The mojo file handles of an adaptation are plain numbers here and cannot be
-//!   duplicated. A session created from an adaptation gets the same handle
-//!   values as the adaptation.
+//! - A session created from an adaptation gets its own duplicate of the
+//!   adaptation's weights file, through `MojoBoundary::duplicate_file`. A weights
+//!   file that cannot be duplicated is treated as absent, as an invalid
+//!   `base::File` is.
+//! - A valid model file that cannot be duplicated fails the load with
+//!   `kFailedToLoadLibrary`. `get_capabilities` gives no capabilities for such a
+//!   file, rather than reporting it as missing.
 //! - `BackendImpl::create_with_result` and `get_device_and_performance_info`
 //!   return a load failure or default values when the library is missing.
 //! - A mojom model-assets value with a file that cannot be read makes

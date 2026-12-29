@@ -70,6 +70,19 @@ thread_local! {
     static CURRENT_ANCHOR: Cell<WindowAnchor> = const { Cell::new(WindowAnchor::Bottom) };
 }
 
+/// The part of `base::i18n` that the locale step of `Start` needs: the
+/// direction of the UI locale, and the bidi class of a code point. The
+/// platform supplies it, because the bidi classes come from ICU.
+pub trait LocaleDirection {
+    /// `base::i18n::IsRTL()`: whether the UI locale is right-to-left.
+    fn is_rtl(&self) -> bool;
+
+    /// Whether the bidi class of `code_point` is strong right-to-left, that is
+    /// `U_RIGHT_TO_LEFT` or `U_RIGHT_TO_LEFT_ARABIC`. A lone surrogate code
+    /// unit is passed as its own value, and it is left-to-right.
+    fn is_strong_rtl_code_point(&self, code_point: u32) -> bool;
+}
+
 /// The part of `ClientSessionControl` that the disconnect window calls.
 pub trait DisconnectSessionControl {
     /// The authenticated JID of the client session.
@@ -95,6 +108,9 @@ struct Shared {
     state: RefCell<State>,
     /// The `OnCooldownExpired` hook of a subclass. Cloned out before it runs.
     on_cooldown_expired: RefCell<Option<Rc<dyn Fn()>>>,
+    /// The locale that `start` uses for the locale step, set by
+    /// `set_locale_direction`.
+    locale: RefCell<Option<Rc<dyn LocaleDirection>>>,
 }
 
 struct State {
@@ -218,15 +234,24 @@ fn collapse_whitespace(text: &[u16], trim_sequences_with_line_breaks: bool) -> V
     result
 }
 
+/// `kLeftToRightMark` of `base/i18n/rtl.h`.
+const LEFT_TO_RIGHT_MARK: u16 = 0x200E;
+/// `kRightToLeftMark` of `base/i18n/rtl.h`.
+const RIGHT_TO_LEFT_MARK: u16 = 0x200F;
+/// `kLeftToRightEmbeddingMark` of `base/i18n/rtl.h`.
+const LEFT_TO_RIGHT_EMBEDDING_MARK: u16 = 0x202A;
+/// `kRightToLeftEmbeddingMark` of `base/i18n/rtl.h`.
+const RIGHT_TO_LEFT_EMBEDDING_MARK: u16 = 0x202B;
+/// `kPopDirectionalFormatting` of `base/i18n/rtl.h`.
+const POP_DIRECTIONAL_FORMATTING: u16 = 0x202C;
+/// `kLeftToRightOverride` of `base/i18n/rtl.h`.
+const LEFT_TO_RIGHT_OVERRIDE: u16 = 0x202D;
+/// `kRightToLeftOverride` of `base/i18n/rtl.h`.
+const RIGHT_TO_LEFT_OVERRIDE: u16 = 0x202E;
+
 /// `EnsureTerminatedDirectionalFormatting`: appends a pop-directional mark for
 /// each embedding or override mark that is not yet closed.
 fn ensure_terminated_directional_formatting(text: &mut Vec<u16>) {
-    const LEFT_TO_RIGHT_EMBEDDING_MARK: u16 = 0x202A;
-    const RIGHT_TO_LEFT_EMBEDDING_MARK: u16 = 0x202B;
-    const POP_DIRECTIONAL_FORMATTING: u16 = 0x202C;
-    const LEFT_TO_RIGHT_OVERRIDE: u16 = 0x202D;
-    const RIGHT_TO_LEFT_OVERRIDE: u16 = 0x202E;
-
     let mut count = 0usize;
     for &unit in text.iter() {
         if matches!(
@@ -246,16 +271,101 @@ fn ensure_terminated_directional_formatting(text: &mut Vec<u16>) {
     }
 }
 
+/// `base::i18n::StringContainsStrongRTLChars`: whether `text` has a strong
+/// right-to-left code point. Code points are read as `U16_NEXT` reads them, so
+/// that a lone surrogate counts as its own code unit.
+fn contains_strong_rtl_chars(locale: &dyn LocaleDirection, text: &[u16]) -> bool {
+    let mut position = 0usize;
+    while position < text.len() {
+        let unit = text[position];
+        let (code_point, width) = match text.get(position + 1) {
+            Some(&low) if is_high_surrogate(unit) && is_low_surrogate(low) => {
+                let code_point =
+                    0x10000 + ((u32::from(unit) - 0xD800) << 10) + (u32::from(low) - 0xDC00);
+                (code_point, 2)
+            }
+            _ => (u32::from(unit), 1),
+        };
+        if locale.is_strong_rtl_code_point(code_point) {
+            return true;
+        }
+        position += width;
+    }
+    false
+}
+
+fn is_high_surrogate(unit: u16) -> bool {
+    (0xD800..=0xDBFF).contains(&unit)
+}
+
+fn is_low_surrogate(unit: u16) -> bool {
+    (0xDC00..=0xDFFF).contains(&unit)
+}
+
+/// `base::i18n::WrapStringWithLTRFormatting`: an LRE mark first, a PDF mark
+/// last. Empty text is left alone.
+fn wrap_string_with_ltr_formatting(text: &mut Vec<u16>) {
+    if text.is_empty() {
+        return;
+    }
+    text.insert(0, LEFT_TO_RIGHT_EMBEDDING_MARK);
+    text.push(POP_DIRECTIONAL_FORMATTING);
+}
+
+/// `base::i18n::WrapStringWithRTLFormatting`: an RLE mark first, a PDF mark
+/// last. Empty text is left alone.
+fn wrap_string_with_rtl_formatting(text: &mut Vec<u16>) {
+    if text.is_empty() {
+        return;
+    }
+    text.insert(0, RIGHT_TO_LEFT_EMBEDDING_MARK);
+    text.push(POP_DIRECTIONAL_FORMATTING);
+}
+
+/// `base::i18n::AdjustStringForLocaleDirection`, the version of the systems
+/// other than Windows. It returns whether it changed the text. Text that has
+/// strong right-to-left characters is wrapped with RTL formatting, and a
+/// direction mark is added at both ends. A right-to-left UI with other text is
+/// wrapped with LTR formatting. Otherwise the text is left alone.
+fn adjust_string_for_locale_direction(locale: &dyn LocaleDirection, text: &mut Vec<u16>) -> bool {
+    if text.is_empty() {
+        return false;
+    }
+    let ui_direction_is_rtl = locale.is_rtl();
+    let has_rtl_chars = contains_strong_rtl_chars(locale, text);
+    let (mark, wrap_with_rtl) = match (ui_direction_is_rtl, has_rtl_chars) {
+        (false, true) => (LEFT_TO_RIGHT_MARK, true),
+        (true, true) => (RIGHT_TO_LEFT_MARK, true),
+        (true, false) => (RIGHT_TO_LEFT_MARK, false),
+        (false, false) => return false,
+    };
+    if wrap_with_rtl {
+        wrap_string_with_rtl_formatting(text);
+    } else {
+        wrap_string_with_ltr_formatting(text);
+    }
+    text.insert(0, mark);
+    text.push(mark);
+    true
+}
+
+/// `base::i18n::SanitizeUserSuppliedString`: terminates the directional
+/// formatting, then adjusts the locale direction if a locale is given.
+fn sanitize_user_supplied_string(locale: Option<&dyn LocaleDirection>, text: &mut Vec<u16>) {
+    ensure_terminated_directional_formatting(text);
+    if let Some(locale) = locale {
+        adjust_string_for_locale_direction(locale, text);
+    }
+}
+
 /// `FormatEmailForDisplay` for an email address, with the default maximum
-/// length: the whitespace is collapsed, the email is elided, and the
-/// directional formatting is terminated. The last step of
-/// `base::i18n::SanitizeUserSuppliedString`, the locale direction, is not
-/// ported (see lib.rs).
-fn format_email_for_display(email: &str) -> Vec<u16> {
+/// length: the whitespace is collapsed, the email is elided, and the text is
+/// sanitized for display. Without a locale the last step is skipped.
+fn format_email_for_display(email: &str, locale: Option<&dyn LocaleDirection>) -> Vec<u16> {
     let units: Vec<u16> = email.encode_utf16().collect();
     let collapsed = collapse_whitespace(&units, true);
     let mut result = elide_email(&collapsed, DEFAULT_MAX_EMAIL_LENGTH);
-    ensure_terminated_directional_formatting(&mut result);
+    sanitize_user_supplied_string(locale, &mut result);
     result
 }
 
@@ -286,8 +396,16 @@ impl DisconnectWindowBase {
                     consecutive_reposition_attempts: 0,
                 }),
                 on_cooldown_expired: RefCell::new(None),
+                locale: RefCell::new(None),
             }),
         }
+    }
+
+    /// Sets the locale for the locale step of `start`, which the C++ takes from
+    /// the process locale. Until this is called, `start` skips the locale step,
+    /// so the formatted email has no direction marks. Call it before `start`.
+    pub fn set_locale_direction(&self, locale: Rc<dyn LocaleDirection>) {
+        *self.shared.locale.borrow_mut() = Some(locale);
     }
 
     /// Sets the `OnCooldownExpired` hook. The hook runs when the toggle
@@ -468,7 +586,8 @@ impl HostWindow for DisconnectWindowBase {
             Some(index) => jid[..index].to_string(),
             None => jid.clone(),
         };
-        let formatted_email = format_email_for_display(&email);
+        let locale = self.shared.locale.borrow().clone();
+        let formatted_email = format_email_for_display(&email, locale.as_deref());
         let mut state = self.shared.state.borrow_mut();
         debug_assert!(state.client_session_control.is_none());
         state.client_session_control = Some(client_session_control);

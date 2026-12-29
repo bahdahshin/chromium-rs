@@ -46,7 +46,7 @@ media/base/audio_buffer.cc	601	AudioBuffer::CreateBitstreamBuffer	AudioBuffer::c
 media/base/audio_buffer.cc	601	AudioBuffer::CreateEmptyBuffer	AudioBuffer::create_empty_buffer
 media/base/audio_buffer.cc	601	AudioBuffer::CreateFromExternalMemory	AudioBuffer::create_from_external_memory
 media/base/audio_buffer.cc	601	AudioBuffer::CreateEOSBuffer	AudioBuffer::create_eos_buffer
-media/base/audio_buffer.cc	601	AudioBuffer::WrapOrCopyToAudioBus	AudioBuffer::wrap_or_copy_to_audio_bus
+media/base/audio_buffer.cc	601	AudioBuffer::WrapOrCopyToAudioBus	missing the C++ wraps the buffer's memory when it is aligned, so the bus shares it; here the bus is always a copy, because safe Rust cannot lend the bytes as f32
 media/base/audio_buffer.cc	601	AudioBuffer::AdjustSampleRate	AudioBuffer::adjust_sample_rate
 media/base/audio_buffer.cc	601	AudioBuffer::ReadFrames	AudioBuffer::read_frames
 media/base/audio_buffer.cc	601	AudioBuffer::TrimStart	AudioBuffer::trim_start
@@ -96,7 +96,7 @@ media/base/color_plane_layout.h	20	(file)	ColorPlaneLayout struct, in color_plan
 media/base/color_plane_layout.cc	14	(file)	ColorPlaneLayout constructor and Display, in color_plane_layout.rs
 media/base/color_plane_layout.cc	14	ColorPlaneLayout::ColorPlaneLayout	ColorPlaneLayout::new
 media/base/color_plane_layout.cc	14	operator<<	builtin Display
-media/base/video_frame_layout.h	72	(file)	VideoFrameLayout struct, BUFFER_ADDRESS_ALIGNMENT and NO_MODIFIER, in video_frame_layout.rs; factories are in video_frame_layout.cc, not in this slice
+media/base/video_frame_layout.h	72	(file)	VideoFrameLayout struct, BUFFER_ADDRESS_ALIGNMENT and NO_MODIFIER, in video_frame_layout.rs; kMaxPlanes is MAX_PLANES; the VideoFrame helpers are the trait VideoFrameGeometry
 media/base/video_frame_layout.h	72	VideoFrameLayout::format	VideoFrameLayout::format
 media/base/video_frame_layout.h	72	VideoFrameLayout::coded_size	VideoFrameLayout::coded_size
 media/base/video_frame_layout.h	72	VideoFrameLayout::num_planes	VideoFrameLayout::num_planes
@@ -104,6 +104,22 @@ media/base/video_frame_layout.h	72	VideoFrameLayout::planes	VideoFrameLayout::pl
 media/base/video_frame_layout.h	72	VideoFrameLayout::is_multi_planar	VideoFrameLayout::is_multi_planar
 media/base/video_frame_layout.h	72	VideoFrameLayout::buffer_addr_align	VideoFrameLayout::buffer_addr_align
 media/base/video_frame_layout.h	72	VideoFrameLayout::modifier	VideoFrameLayout::modifier
+media/base/video_frame_layout.cc	269	(file)	factories, NumPlanes, FitsInContiguousBufferOfSize and the Display impl, in video_frame_layout.rs; the VideoFrame helpers they call are the trait VideoFrameGeometry
+media/base/video_frame_layout.cc	269	VectorToString	VideoFrameLayout::fmt (the plane list is written inline)
+media/base/video_frame_layout.cc	269	CreatePlanes	create_planes
+media/base/video_frame_layout.cc	269	VideoFrameLayout::NumPlanes	num_planes_for_format
+media/base/video_frame_layout.cc	269	VideoFrameLayout::Create	VideoFrameLayout::create
+media/base/video_frame_layout.cc	269	VideoFrameLayout::CreateWithStrides	VideoFrameLayout::create_with_strides
+media/base/video_frame_layout.cc	269	VideoFrameLayout::CreateWithPlanes	VideoFrameLayout::create_with_planes
+media/base/video_frame_layout.cc	269	VideoFrameLayout::CreateMultiPlanar	VideoFrameLayout::create_multi_planar
+media/base/video_frame_layout.cc	269	VideoFrameLayout::VideoFrameLayout	VideoFrameLayout::from_parts
+media/base/video_frame_layout.cc	269	VideoFrameLayout::~VideoFrameLayout	builtin Drop
+media/base/video_frame_layout.cc	269	VideoFrameLayout::VideoFrameLayout	builtin Clone
+media/base/video_frame_layout.cc	269	VideoFrameLayout::VideoFrameLayout	builtin move constructor
+media/base/video_frame_layout.cc	269	VideoFrameLayout::operator=	builtin Clone
+media/base/video_frame_layout.cc	269	VideoFrameLayout::operator==	builtin PartialEq
+media/base/video_frame_layout.cc	269	VideoFrameLayout::FitsInContiguousBufferOfSize	VideoFrameLayout::fits_in_contiguous_buffer_of_size
+media/base/video_frame_layout.cc	269	operator<<	VideoFrameLayout::fmt
 media/base/capture_version.h	16	(file)	CaptureVersion struct, in capture_version.rs
 media/base/capture_version.cc	10	(file)	constructor and ToString, in capture_version.rs
 media/base/capture_version.cc	10	CaptureVersion::CaptureVersion	CaptureVersion::new

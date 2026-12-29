@@ -140,6 +140,16 @@ fn time_from_seconds_since_unix_epoch(seconds: f64) -> Time {
     }
 }
 
+/// `Time::InSecondsFSinceUnixEpoch`: the null time gives 0, as the C++ keeps
+/// 0 for it. Other times give the seconds since the Unix epoch.
+fn time_to_seconds_since_unix_epoch(time: Time) -> f64 {
+    if time == Time::default() {
+        0.0
+    } else {
+        (time - Time::UNIX_EPOCH).in_secs_f64()
+    }
+}
+
 /// `TryFindQuotaForTrigger`: the configured quota of `trigger_type`, if the
 /// list has one.
 fn try_find_quota_for_trigger(
@@ -329,7 +339,7 @@ impl TriggerThrottler {
         for (trigger_type, timestamps) in &self.trigger_events {
             let list: List = timestamps
                 .iter()
-                .map(|timestamp| Value::Double((*timestamp - Time::UNIX_EPOCH).in_secs_f64()))
+                .map(|timestamp| Value::Double(time_to_seconds_since_unix_epoch(*timestamp)))
                 .collect();
             trigger_dict.insert((*trigger_type as i32).to_string(), Value::List(list));
         }
@@ -592,8 +602,8 @@ mod tests {
     #[test]
     fn zero_stored_timestamp_is_the_null_time() {
         // A stored 0 seconds is the null time, as in
-        // `Time::FromSecondsSinceUnixEpoch`. It is written back as the C++
-        // writes the null time: -11644473600 seconds since the Unix epoch.
+        // `Time::FromSecondsSinceUnixEpoch`. The null time is written back as
+        // 0 seconds, as `Time::InSecondsFSinceUnixEpoch` gives 0 for it.
         let (mut throttler, prefs) = new_throttler();
         let mut event_dict = Dict::new();
         let stored: List = [Value::Double(0.0)].into_iter().collect();
@@ -614,7 +624,7 @@ mod tests {
             .expect("ad sample events");
         assert_eq!(written.len(), 2);
         match written.first() {
-            Some(Value::Double(seconds)) => assert_eq!(*seconds, -11_644_473_600.0),
+            Some(Value::Double(seconds)) => assert_eq!(*seconds, 0.0),
             other => panic!("expected a double, got {other:?}"),
         }
     }

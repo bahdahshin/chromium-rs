@@ -7,11 +7,13 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the basic HTTP stream is not
-//! ported, and the cache writers have not been compared with the C++.
+//! This crate has not been accepted, because the vector math, the basic HTTP
+//! stream and the 28 tests of the cache writers have not been compared with
+//! the C++, and the ARM NEON code is not ported.
 //!
 //! ## C++ files covered
 //!
+//! - `net/http/http_basic_stream.{h,cc}`, in [`http_basic_stream`]
 //! - `net/http/http_cache_util.{h,cc}`, in [`http_cache_util`]
 //! - `extensions/browser/api/messaging/native_message_host.{h,cc}`, in
 //!   [`native_message_host`]
@@ -23,67 +25,77 @@
 //!   [`http_cache_writers`]
 //! - `third_party/blink/renderer/platform/audio/vector_math.{h,cc}`, in
 //!   [`vector_math`]
+//! - `third_party/blink/renderer/platform/audio/cpu/x86/vector_math_x86.h`,
+//!   `vector_math_impl.h`, `vector_math_sse.{h,cc}` and
+//!   `vector_math_avx.{h,cc}`, in [`vector_math::x86`]
 //!
 //! ## Not ported
 //!
-//! - `net/http/http_basic_stream.{h,cc}`. The stream is built on the
-//!   `HttpStream` interface, `HttpBasicState` and `HttpStreamParser`. No crate
-//!   has any of them, and this crate does not yet define them as traits, so
-//!   every row is `missing`.
-//! - The `Writers` trait of `net-http-s5` is not implemented by
-//!   [`http_cache_writers::HttpCacheWriters`]. The trait's `TransactionRef`
-//!   cannot carry the hooks that the writers need, so the writers use their
-//!   own traits instead (see the differences below).
-//! - `NativeMessageHost::Create`. Its definitions are in
-//!   `chrome/browser/extensions/api/messaging/native_message_process_host.cc`
-//!   and `native_message_built_in_host.cc`, not in the slice. They need the
-//!   browser context, the native messaging host manifest and process launch.
-//! - `PrepareFilterForConv` of `vector_math`. On x86 it fills the prepared
-//!   filter for the x86 `Conv`, and that code is in no slice.
-//! - `URLRequestContextGetterTraits::Destruct` and
-//!   `URLRequestContextGetter::OnDestruct`. The C++ deletes the object on its
-//!   network thread. Here the owner drops it, and no thread hop is made.
+//! - The NEON code of `vector_math` (`cpu/arm`) and the Apple code (`mac`).
+//!   They are in the source tree and are not ported. The x86 code is ported,
+//!   and it runs on every machine (see Differences).
+//! - The classes that `NativeMessageHost::Create` constructs, which are in
+//!   `native_message_process_host.cc`, `native_process_launcher.cc` and the
+//!   browser context, outside this slice: the process host class (its `Launch`
+//!   and its message handling), the launcher of each platform, and the profile.
+//!   `create_process_host` and `create_built_in_host` take them as traits.
 //!
 //! ## Tests not ported
 //!
 //! - `http_cache_util_unittest.cc`: `ValidationHeadersTest.Match` is ported as
-//!   `tests::validation_headers_match`.
-//! - `http_cache_writers_unittest.cc`: all 28 tests are ported in
-//!   `http_cache_writers::tests`. The zstd tests are included, since the
-//!   port treats `NET_DISABLE_ZSTD_COMPRESS` as not defined.
-//! - `vector_math_test.cc`: all 12 tests are ported in
-//!   `vector_math::vector_math_test`. The alignment of the C++ memory layouts
-//!   is a float offset into a slice, and the random values come from the same
-//!   `minstd_rand` seed but are scaled differently.
-//! - `print_settings_conversion_chromeos_unittest.cc`: both tests are ported.
-//! - No `net/http/http_basic_stream` test file is in the slice.
+//!   `http_cache_util::tests::validation_headers_match`.
+//! - `http_cache_writers_unittest.cc`: all 28 `TEST_F` are ported in
+//!   `http_cache_writers::tests`, with the same names. The names are compared
+//!   with the C++. The inputs and expected values of the tests were compared
+//!   for some tests only; the other tests are not yet compared with the C++.
+//!   The zstd tests are included, since the port treats `NET_DISABLE_ZSTD_COMPRESS` as not
+//!   defined. `ReadMultipleNetworkReadFailed` gets its network error from the
+//!   fixture, not from a transaction with the URL `http://failure.example/`.
+//! - `vector_math_test.cc`: all 11 `TEST_F` are ported in
+//!   `vector_math::vector_math_test`. The memory layouts are float offsets into
+//!   the `Vec<f32>` buffers. They match the C++ byte alignments only when the
+//!   buffer starts on a 32-byte boundary, which is not guaranteed, so the
+//!   aligned and unaligned kernels are not each covered by a fixed layout.
+//! - `print_settings_conversion_chromeos_unittest.cc`: both tests are ported in
+//!   `print_settings_conversion_chromeos::tests`.
+//! - `net/http/http_basic_stream` has no unit test file in the slice.
+//!   `http_basic_stream::tests` runs the stream with a fake state and a fake
+//!   parser.
 //!
 //! ## Differences from the C++
 //!
-//! - Header names and values are `&[u8]` and `Vec<u8>`, not `std::string`.
-//! - `ValidationHeaders::MaybeCreate` returns `Result<Option<_>, &str>`, as
-//!   `base::expected<std::optional<_>, string_view>` does.
-//! - `ConvertJobSettingToClientInfo` returns `None` where the C++ fails a
-//!   `CHECK` (a missing key, or an item that is not a dictionary). The C++
-//!   crashes; this port does not. A type number that is not an IPP client type
-//!   also gives `None`, while the C++ casts it without a check.
-//! - `ConvertClientInfoToJobSetting` and `ConvertJobSettingToClientInfo` use
-//!   `chromium_base::value::List` for `base::ListValue`.
-//! - The `NativeMessageHost` messages are `&[u8]`. The task runner is an
-//!   `Rc<dyn SingleThreadTaskRunner>`, and `SingleThreadTaskRunner` is a trait
-//!   here, since `chromium-base` has none.
-//! - `URLRequestContextGetter` is a trait with an associated state type,
-//!   [`url_request_context_getter::URLRequestContextGetterBase`], which holds
-//!   the observers. The C++ class is reference counted, and this port uses
-//!   `Rc` or `Arc` in the owner. The observer list holds the observers weakly:
-//!   an observer that is dropped without `remove_observer` is skipped, where
-//!   the C++ list would hold a dangling pointer.
-//! - `vector_math` uses the scalar code for every CPU, and the in-place calls
-//!   are not possible (see the module docs).
+//! - `HttpBasicStream` is generic over the state, [`http_basic_stream::HttpBasicState`],
+//!   which holds the connection and creates the parser in `initialize`. The
+//!   parser is [`http_basic_stream::HttpStreamParser`]. Both are traits, since
+//!   `HttpBasicState` and `HttpStreamParser` are in no crate. The C++
+//!   constructor takes no clock, so the port takes an `Rc<dyn Clock>` for
+//!   `base::TimeTicks::Now()`.
+//! - `HttpBasicStream::get_alternative_service` returns only the result. The
+//!   C++ never sets its output and returns false.
+//! - `HttpBasicStream::drain` returns the response body drainer, not yet
+//!   started. The owner stores it, starts it with its `ResponseDrainerOwner`,
+//!   and removes it when the drainer reports. The C++ `Drain` does the store
+//!   and the start in `StartResponseDrainer`. The pending reads of a drainer
+//!   hold it only weakly, so a drainer that the owner does not keep is dropped,
+//!   and so is its stream.
+//! - `HttpBasicStream::get_load_timing_info` asks the state first, then the
+//!   parser, as the C++ does. The handshake time is kept in a shared cell,
+//!   which the callback of the handshake fills.
 //! - `HttpCache::Writers` holds its state in a `RefCell`, and the writers are
-//!   `Rc`-owned. The C++ `weak_this` check after a callback that may destroy
-//!   the writers is not ported: the writers hold a strong reference while a
-//!   loop runs, so they cannot be destroyed during the loop.
+//!   `Rc`-owned. The C++ `weak_this` check after each state step is not ported.
+//!   The loop holds a strong reference, so the writers are destroyed after the
+//!   loop, not in the middle of it. The cache callback still runs at the end
+//!   of the loop, as in C++.
+//! - The cache callback holds the cache with `Rc`, where the C++ holds
+//!   `cache_->GetWeakPtr()`. So the callback runs even if the cache is
+//!   otherwise dropped.
+//! - The waiting transactions are completed in the order of their ids, where
+//!   the C++ map is ordered by pointer.
+//! - A waiting transaction whose buffer cannot take the data of the active read
+//!   is completed with `ERR_FAILED`.
+//! - `Read` of a transaction that is already waiting keeps its first entry, as
+//!   `std::map::emplace` does. The callback of the second read is dropped
+//!   without running.
 //! - The writers take the cache, the entry and the transactions through the
 //!   traits `WriterCache`, `WriterEntry` and `WriterTransaction`, and the
 //!   compressor through `CacheBodyCompressor`. Those are the parts of
@@ -91,9 +103,53 @@
 //!   brotli compressors that the writers call. `CacheWriterHooks` implements
 //!   `WriterCache` over `net_http_s5`'s `CacheHandle`, so the cache calls are
 //!   queued as the other cache calls are.
-//! - Without response headers, `ShouldTruncate` keeps the entry from being
-//!   truncated. Without a content length, it skips the length check.
+//! - Without response headers, `ShouldTruncate` does not truncate the entry,
+//!   and it clears `should_keep_entry`. Without a content length, it returns
+//!   false before the length check.
+//! - `vector_math` runs the x86 code of `cpu/x86` on every machine. Each SSE or
+//!   AVX register is an array of 4 or 8 lanes, and each lane does the operation
+//!   of the instruction in the same order. The alignment split follows the real
+//!   address of the first source slice. The AVX choice follows
+//!   `is_x86_feature_detected!("avx")` on x86, and is off elsewhere.
+//! - The random inputs of the `vector_math` tests use the distributions of
+//!   libstdc++ for `std::minstd_rand`. The first four float draws and the first
+//!   six index draws were compared with a run of g++ on libstdc++, with the same
+//!   seed. Chromium builds with libc++, whose distributions were not compared.
+//! - `URLRequestContextGetter`'s deleter is `url_request_context_getter::on_destruct`
+//!   and `NetworkThreadDrop`. When the caller is not on the network thread, the
+//!   drop is posted with `SingleThreadTaskRunner::delete_soon`. If the runner
+//!   gives the task back, it is leaked, as the C++ leaks the object. The getter
+//!   must be `Send` for this. A getter that holds an `Rc` is not `Send`, and
+//!   its owner must drop it on the network thread.
+//! - `URLRequestContextGetter::AddObserver` and `RemoveObserver` are public here.
+//!   In C++ they are private, with the friends `URLFetcherCore` and
+//!   `web::NetworkContextOwner`, which are not in this crate. They must still
+//!   run on the network thread.
+//! - `NativeMessageHost::Client` is passed to `start` as `Rc<dyn Client>`. The
+//!   C++ takes a non-owning `Client*`.
+//! - `NativeMessageHost::Create` does not pass the `gfx::NativeView`, the
+//!   `require_native_initiated_connections` flag (false), the empty `connect_id`
+//!   and `error_arg`, or the profile to `NativeProcessLauncher::CreateDefault`.
+//!   [`native_message_host::NativeProcessLauncherFactory::create_default`] takes
+//!   only the user-level flag and the profile directory.
+//! - `ValidationHeaders::MaybeCreate` returns `Result<Option<_>, &str>`, as
+//!   `base::expected<std::optional<_>, string_view>` does.
+//! - `ConvertJobSettingToClientInfo` returns `None` where the C++ fails a
+//!   `CHECK` (a missing key, or an item that is not a dictionary). A type
+//!   number that is not an IPP client type also gives `None`, while the C++
+//!   casts it without a check.
+//! - Header names and values are `&[u8]` and `Vec<u8>`, not `std::string`.
+//! - `ConvertClientInfoToJobSetting` and `ConvertJobSettingToClientInfo` use
+//!   `chromium_base::value::List` for `base::ListValue`.
+//! - The `NativeMessageHost` messages are `&[u8]`. The task runner is an
+//!   `Rc<dyn SingleThreadTaskRunner>`, and `SingleThreadTaskRunner` is a trait
+//!   here, since `chromium-base` has none.
+//! - `URLRequestContextGetter` is a trait with an associated state type,
+//!   [`url_request_context_getter::URLRequestContextGetterBase`], which holds
+//!   the observers. The observer list holds the observers weakly: an observer
+//!   that is dropped without `remove_observer` is skipped.
 
+pub mod http_basic_stream;
 pub mod http_cache_util;
 pub mod http_cache_writers;
 pub mod native_message_host;
@@ -106,4 +162,17 @@ pub mod vector_math;
 pub trait SingleThreadTaskRunner {
     /// `BelongsToCurrentThread()`.
     fn belongs_to_current_thread(&self) -> bool;
+
+    /// `DeleteSoon`'s post: runs `task` on the thread of this runner. The
+    /// default runs it now when the caller is already on that thread, and
+    /// otherwise gives it back. A runner that is gone also gives the task back;
+    /// the caller then leaks it, as the C++ leaks the object.
+    fn delete_soon(&self, task: Box<dyn FnOnce() + Send>) -> Result<(), Box<dyn FnOnce() + Send>> {
+        if self.belongs_to_current_thread() {
+            task();
+            Ok(())
+        } else {
+            Err(task)
+        }
+    }
 }

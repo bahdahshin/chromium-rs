@@ -160,7 +160,8 @@ mod tests {
 
     #[test]
     fn verify_gmb_handle_invalid_type() {
-        let gmb_handle = GpuMemoryBufferHandle::default();
+        let mut gmb_handle = GpuMemoryBufferHandle::default();
+        gmb_handle.r#type = GpuMemoryBufferType::EmptyBuffer;
         let size = Size::new(50, 50);
         let cb = move || 50 * 50 * 2;
         assert!(!verify_gpu_memory_buffer_handle(

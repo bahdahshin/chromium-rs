@@ -131,4 +131,22 @@ fn test_removals_with_rice_encoding_succeeds() {
     let mut updated = fixture.updated_store.borrow_mut();
     let updated = updated.as_mut().expect("the update gives a store");
     assert!(updated.has_valid_data());
+    // `UpdatedStoreReady(expect_store=true)` checks the map that is left: the
+    // prefixes "22222" (size 5) and "abcd" (size 4). The map is read through
+    // `SbStore::get_matching_hash_prefix`, so the removed prefixes "1111",
+    // "bcdef" and "efgh" must not match.
+    let store: &mut dyn SbStore = &mut **updated;
+    assert_eq!(b"22222".to_vec(), matching_prefix(store, b"22222"));
+    assert_eq!(b"abcd".to_vec(), matching_prefix(store, b"abcd"));
+    assert!(matching_prefix(store, b"1111").is_empty());
+    assert!(matching_prefix(store, b"bcdef").is_empty());
+    assert!(matching_prefix(store, b"efgh").is_empty());
+}
+
+/// The prefix of `store` that matches `prefix`, for a full hash that starts with
+/// `prefix` and is padded with zeros to 32 bytes.
+fn matching_prefix(store: &mut dyn SbStore, prefix: &[u8]) -> HashPrefixStr {
+    let mut full_hash = prefix.to_vec();
+    full_hash.resize(32, b'0');
+    store.get_matching_hash_prefix(&full_hash)
 }

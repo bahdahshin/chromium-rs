@@ -19,22 +19,17 @@
 //! - `enterprise/encryption/chunked_encryptor.h` and `.cc`
 //! - `enterprise/encryption/encrypted_cache_entry_hasher.h` and `.cc`
 //! - `host_resolver_mdns_listener.h` and `.cc`
+//! - `chunked_data_pipe_upload_data_stream.h` and `.cc`
+//! - `data_pipe_element_reader.h` and `.cc`
+//! - `disk_cache/mojo_backend_file_operations.h` and `.cc`
+//! - `disk_cache/mojo_backend_file_operations_factory.h` and `.cc`
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the readers of data pipes are
-//! missing.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
-//!
-//! The files below are not ported yet. Their rows in PORTED.tsv say why.
-//!
-//! - `chunked_data_pipe_upload_data_stream.h` and `.cc`, and
-//!   `data_pipe_element_reader.h` and `.cc`. They need a watcher that tells when
-//!   a mojo data pipe is readable. The data pipe in `chromium-mojom` has no
-//!   such notification.
-//! - `disk_cache/mojo_backend_file_operations.h` and `.cc`, and
-//!   `disk_cache/mojo_backend_file_operations_factory.h` and `.cc`.
 //!
 //! `ResourceRequestBody::SetToReadOnceStream` is declared in
 //! `resource_request_body.h`, but no `.cc` in the C++ tree defines it, so it is
@@ -42,13 +37,17 @@
 //!
 //! ## Tests not ported
 //!
-//! - `chunked_data_pipe_upload_data_stream_unittest.cc`: all 41 tests of
-//!   `ChunkedDataPipeUploadDataStreamTest`. They need the watcher above.
-//! - `data_pipe_element_reader_unittest.cc`: all six tests of
-//!   `DataPipeElementReaderTest`, for the same reason.
-//!
-//! The tests of `dns_config_change_manager_unittest.cc` are ported: `Notification`,
+//! No test is left out. All 41 tests of `chunked_data_pipe_upload_data_stream_unittest.cc`
+//! and all six of `data_pipe_element_reader_unittest.cc` are in
+//! `chunked_data_pipe_upload_data_stream_tests.rs` and
+//! `data_pipe_element_reader_tests.rs`. The tests of
+//! `dns_config_change_manager_unittest.cc` are ported: `Notification`,
 //! `MultipleNotification` and `MultipleClients`.
+//!
+//! `disk_cache/mojo_backend_file_operations.cc` has no unit test in the C++ tree.
+//! Its tests in `disk_cache/mojo_backend_file_operations.rs` were written from the
+//! C++: the batches of the enumerator, its error, the rename error and the
+//! bind of an unbound remote.
 //!
 //! ## Differences from the C++
 //!
@@ -90,6 +89,25 @@
 //!   constructor argument, since BoringSSL is not ported.
 //! - `devtools_durable_msg_*`: `DevtoolsDurableMessage` is not ported, so the
 //!   accounting delegate takes the message type as a parameter.
+//! - `chunked_data_pipe_upload_data_stream.h`: the base class
+//!   `net::UploadDataStream` is not used, since its pending callback cannot be
+//!   completed from outside. The state of the base class is kept in the module,
+//!   and `NetLogWithSource` events are not written. The watcher and the getter
+//!   are traits ([`mojo_watch`] and the `Remote` of `chromium-mojom`). A pending
+//!   read keeps its buffer as [`mojo_watch::WritableIOBuffer`].
+//! - `data_pipe_element_reader.h`: the reader does not implement
+//!   `net::UploadElementReader`, since that trait's `read` cannot keep the buffer
+//!   of a pending read. Its methods are inherent. A reply of an older `Init`
+//!   does nothing, which is the generation check that C++ does with
+//!   `WeakPtr`. A bad reply gives `ERR_INVALID_ARGUMENT` and closes the getter's
+//!   pipe, which is what `mojo::ReportBadMessage` does here. The peer-closed
+//!   signal of the watcher is ignored, as the C++ watcher, which watches readable
+//!   only, never reports it.
+//! - `disk_cache/mojo_backend_file_operations.h`: the C++ makes synchronous mojo
+//!   calls, which the queued pipes of `chromium-mojom` cannot make. They are the
+//!   traits `HttpCacheBackendFileOperationsRemote` and `FileEnumeratorRemote`,
+//!   which the caller implements over mojo. `OpenFile` takes the flags as a
+//!   `u32`, and the mojom enums are not used.
 //! - `host_resolver_mdns_listener.h`: the constructor takes `&dyn HostResolver`,
 //!   where C++ takes a pointer that must not be null. The C++ listener is its
 //!   own delegate. Here the listener is given an `Rc` of a small delegate, which
@@ -100,15 +118,22 @@
 //!   `HostPortPair` are local to the module. No C++ unit test exists for this
 //!   file, so the tests in the module were written from the C++.
 
+pub mod chunked_data_pipe_upload_data_stream;
 pub mod constants;
 pub mod data_element;
+pub mod data_pipe_element_reader;
 pub mod devtools_durable_msg_accounting_delegate;
 pub mod devtools_durable_msg_writer;
+pub mod disk_cache;
 pub mod dns_config_change_manager;
 pub mod host_resolver_mdns_listener;
+pub mod mojo_watch;
 pub mod network_context_getter;
 pub mod p2p_socket_type;
 pub mod resource_request_body;
 pub mod shared_url_loader_factory;
+
+#[cfg(test)]
+mod test_support;
 
 pub mod enterprise;

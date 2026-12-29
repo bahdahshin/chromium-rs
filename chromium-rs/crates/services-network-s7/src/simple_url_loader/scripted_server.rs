@@ -90,7 +90,7 @@ impl Reply {
         let mut status = from_error_code(OK, TimeTicks::default());
         status.decoded_body_length.size = body.len() as u64;
         Self {
-            head: Some(head.into_bytes()),
+            head: Some(wire_head(head.as_bytes())),
             body: body.to_vec(),
             status,
             silent: false,
@@ -132,7 +132,7 @@ impl Reply {
             ..RedirectInfo::default()
         };
         Self {
-            head: Some(head.into_bytes()),
+            head: Some(wire_head(head.as_bytes())),
             redirect: Some(info),
             ..Self::default()
         }
@@ -161,6 +161,23 @@ impl Reply {
         events.push(Event::Complete(self.status));
         events
     }
+}
+
+/// Converts a response head written with CR LF line ends into the serialized
+/// form that Mojo carries: each line ends with a NUL, and the block ends with
+/// one more NUL.
+pub(super) fn wire_head(text: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(text.len() + 2);
+    for line in text.split(|&byte| byte == b'\n') {
+        let line = line.strip_suffix(b"\r").unwrap_or(line);
+        if line.is_empty() {
+            continue;
+        }
+        out.extend_from_slice(line);
+        out.push(0);
+    }
+    out.push(0);
+    out
 }
 
 /// The status line and headers of a response, in the serialized form that

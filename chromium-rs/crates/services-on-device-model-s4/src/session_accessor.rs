@@ -200,6 +200,8 @@ pub trait MojoBoundary {
     fn file_is_valid(&self, file: &File) -> bool;
     /// `base::File::TakePlatformFile()`.
     fn take_platform_file(&self, file: File) -> PlatformFile;
+    /// `base::File::Duplicate()`. `None` when the file cannot be duplicated.
+    fn duplicate_file(&self, file: &File) -> Option<File>;
 }
 
 /// `LOG(WARNING)`.

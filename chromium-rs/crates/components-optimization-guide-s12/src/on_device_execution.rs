@@ -241,8 +241,9 @@ struct State<M: MultimodalProto + 'static> {
     newline_buffer: RefCell<NewlineBuffer>,
     /// Callback to provide the execution result. `None` once a result is sent.
     callback: RefCell<Option<OptimizationGuideModelExecutionResultStreamingCallback>>,
-    /// Notifies the owning session that the execution has terminated.
-    cleanup_callback: RefCell<Option<Box<dyn FnOnce()>>>,
+    /// Notifies the owning session that the execution has terminated. It gets
+    /// the [`OnDeviceExecution::id`] of the execution that terminated.
+    cleanup_callback: RefCell<Option<CleanupCallback>>,
     session: RefCell<Option<Remote<dyn Session>>>,
     receiver: RefCell<Option<Receiver<dyn StreamingResponder>>>,
     context_receiver: RefCell<Option<Receiver<dyn ContextClient>>>,
@@ -287,6 +288,9 @@ fn live<M: MultimodalProto + 'static>(weak: &Weak<State<M>>) -> Option<Rc<State<
     weak.upgrade().filter(|state| state.valid.get())
 }
 
+/// The cleanup callback of an execution: it gets the execution's id.
+type CleanupCallback = Box<dyn FnOnce(usize)>;
+
 /// The state of one `ExecuteModel()` call on the on-device model.
 pub struct OnDeviceExecution<M: MultimodalProto + 'static> {
     state: Rc<State<M>>,
@@ -303,7 +307,7 @@ impl<M: MultimodalProto + 'static> OnDeviceExecution<M> {
         constraint: Option<ResponseConstraint>,
         mut logger: OnDeviceRequestTelemetryLogger,
         callback: OptimizationGuideModelExecutionResultStreamingCallback,
-        cleanup_callback: Box<dyn FnOnce()>,
+        cleanup_callback: CleanupCallback,
     ) -> Self {
         logger.start_telemetry_timer();
         let mut exec_log = ModelExecutionInfo {
@@ -343,6 +347,12 @@ impl<M: MultimodalProto + 'static> OnDeviceExecution<M> {
             context_receiver: RefCell::new(None),
         });
         Self { state }
+    }
+
+    /// The id of this execution, which is unique while the execution lives. The
+    /// owner passes it on to the cleanup callback.
+    pub fn id(&self) -> usize {
+        Rc::as_ptr(&self.state) as usize
     }
 
     /// Another handle to the same execution.
@@ -771,7 +781,7 @@ impl<M: MultimodalProto + 'static> State<M> {
         drop(logger);
         let cleanup = self.cleanup_callback.borrow_mut().take();
         if let Some(cleanup) = cleanup {
-            cleanup();
+            cleanup(std::ptr::from_ref(self) as usize);
         }
     }
 

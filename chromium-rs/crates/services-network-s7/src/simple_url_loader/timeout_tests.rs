@@ -43,7 +43,7 @@ use services_network_s4::url_loader_completion_status::from_error_code;
 use services_network_s6::resource_request::ResourceRequest;
 
 use super::matrix_tests::Fixture;
-use super::scripted_server::{DownloadType, Helper};
+use super::scripted_server::{wire_head, DownloadType, Helper};
 use super::tests::TestEnvironment;
 use super::{SimpleURLLoader, SimpleUrlLoaderEnvironment};
 use crate::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
@@ -155,7 +155,7 @@ const BODY_PIPE_CAPACITY: usize = 4 * 1024;
 fn response_head(head: &[u8]) -> URLResponseHead {
     URLResponseHead {
         headers: Some(HttpResponseHeaders {
-            headers: head.to_vec(),
+            headers: wire_head(head),
         }),
         ..URLResponseHead::default()
     }

@@ -104,3 +104,66 @@ impl<T: Transport> FlossDBusClientInit<T> for FlossBluetoothTelephonyClient<T> {
         on_ready();
     }
 }
+
+#[cfg(test)]
+mod fake_dbus;
+
+#[cfg(test)]
+mod tests {
+    use std::cell::Cell;
+    use std::rc::Rc;
+
+    use chromium_base::task::TaskQueue;
+    use dbus_s2::bus::{Bus, BusType, Options};
+    use device_bluetooth_s1::floss::version::get_maximal_supported_version;
+    use device_bluetooth_s3::floss_dbus_client::{
+        FlossDBusClientInit, BLUETOOTH_TELEPHONY_INTERFACE,
+    };
+
+    use super::fake_dbus::{sent_calls, FakeLib};
+    use super::FlossBluetoothTelephonyClient;
+
+    /// `FlossBluetoothTelephonyClientTest.SetPhoneOpsEnabled`: one call of
+    /// `SetPhoneOpsEnabled` on the object proxy, and its callback runs once.
+    ///
+    /// The C++ mock calls back at once. Here the reply of the bus is posted to
+    /// the origin task runner, so the test runs that queue before it checks the
+    /// callback. Without an origin runner the reply would be dropped.
+    #[test]
+    fn set_phone_ops_enabled() {
+        let queue = TaskQueue::default();
+        let bus = Bus::<FakeLib>::new(Options {
+            bus_type: BusType::System,
+            dbus_task_runner: Some(queue.clone()),
+            origin_task_runner: Some(queue.clone()),
+            ..Default::default()
+        });
+        let mut client = FlossBluetoothTelephonyClient::<FakeLib>::create();
+        let on_ready_count = Rc::new(Cell::new(0));
+        let on_ready = on_ready_count.clone();
+        client.init(
+            Some(&bus),
+            BLUETOOTH_TELEPHONY_INTERFACE,
+            5,
+            get_maximal_supported_version(),
+            Box::new(move || on_ready.set(on_ready.get() + 1)),
+        );
+        assert_eq!(1, on_ready_count.get());
+
+        let callback_count = Rc::new(Cell::new(0));
+        assert_eq!(0, callback_count.get());
+        let count = callback_count.clone();
+        client.set_phone_ops_enabled(Box::new(move |_result| count.set(count.get() + 1)), true);
+        queue.run_until_idle();
+        assert_eq!(1, callback_count.get());
+        // The C++ mock expects the call on the object proxy of the telephony
+        // object of the adapter, for the member `SetPhoneOpsEnabled`.
+        assert_eq!(
+            vec![(
+                "/org/chromium/bluetooth/hci5/telephony".to_string(),
+                "SetPhoneOpsEnabled".to_string()
+            )],
+            sent_calls()
+        );
+    }
+}

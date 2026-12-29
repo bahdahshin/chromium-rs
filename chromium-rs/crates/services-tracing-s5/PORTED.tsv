@@ -1,62 +1,62 @@
 # C++ file	lines	function	in Rust
-services/tracing/perfetto/consumer_host.h	152	(file)	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::tracing_enabled	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::host	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::unique_session_name	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::privacy_filtering_enabled	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::DataSourceHandle::producer_name	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::DataSourceHandle::data_source_name	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::service	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::consumer_endpoint	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::OnDetach	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::OnAttach	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.h	152	ConsumerHost::tracing_session_for_testing	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	(file)	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::JsonStringOutputWriter	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::~JsonStringOutputWriter	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::AppendString	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::CreateTaskRunner	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::StreamWriter	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::WriteToStream	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::TracingSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::TracingSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::~TracingSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnPerfettoEvents	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidAdded	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidRemoved	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidsInitialized	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnEnableTracingTimeout	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::MaybeSendEnableTracingAck	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::IsExpectedPid	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ChangeTraceConfig	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::DisableTracing	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::CloneSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTracingDisabled	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnConsumerClientDisconnected	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ReadBuffers	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::RequestBufferUsage	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::DisableTracingAndEmitJson	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ExportJson	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnJSONTraceData	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTraceData	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTraceStats	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnSessionCloned	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::Flush	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::BindConsumerReceiver	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::ConsumerHost	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::~ConsumerHost	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::EnableTracing	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::CloneSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::QueryServiceState	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::QueryServiceStateNow	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnConnect	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnDisconnect	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTracingDisabled	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTraceData	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnObservableEvents	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTraceStats	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnSessionCloned	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
-services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::DestructTracingSession	missing needs a trait for the Perfetto ConsumerEndpoint and the trace processor, which are not written yet
+services/tracing/perfetto/consumer_host.h	152	(file)	types and traits of consumer_host (Consumer, ConsumerEndpoint, TraceProcessor, ObservableEvents, DataSourceHandle)
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::tracing_enabled	tracing_enabled
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::host	host
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::unique_session_name	unique_session_name
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::privacy_filtering_enabled	privacy_filtering_enabled
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::DataSourceHandle::producer_name	DataSourceHandle::producer_name
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::TracingSession::DataSourceHandle::data_source_name	DataSourceHandle::data_source_name
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::service	service
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::consumer_endpoint	consumer_endpoint
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::OnDetach	Consumer::on_detach
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::OnAttach	Consumer::on_attach
+services/tracing/perfetto/consumer_host.h	152	ConsumerHost::tracing_session_for_testing	tracing_session_for_testing
+services/tracing/perfetto/consumer_host.cc	552	(file)	constants and types of consumer_host (ENABLE_TRACING_TIMEOUT, JsonStringOutputWriter, StreamWriter, packet_preamble)
+services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::JsonStringOutputWriter	JsonStringOutputWriter::new
+services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::~JsonStringOutputWriter	JsonStringOutputWriter::finish
+services/tracing/perfetto/consumer_host.cc	552	JsonStringOutputWriter::AppendString	JsonStringOutputWriter::append_string
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::CreateTaskRunner	StreamWriter::create_task_runner
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::StreamWriter	StreamWriter::new
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::StreamWriter::WriteToStream	StreamWriter::write_to_stream
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::TracingSession	TracingSession::new
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::TracingSession	TracingSession::start_enable
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::~TracingSession	TracingSession::close
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnPerfettoEvents	TracingSession::on_perfetto_events
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidAdded	on_active_service_pid_added
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidRemoved	on_active_service_pid_removed
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnActiveServicePidsInitialized	on_active_service_pids_initialized
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnEnableTracingTimeout	TracingSession::on_enable_tracing_timeout
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::MaybeSendEnableTracingAck	TracingSession::maybe_send_enable_tracing_ack
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::IsExpectedPid	TracingSession::is_expected_pid
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ChangeTraceConfig	TracingSession::change_trace_config
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::DisableTracing	TracingSession::disable_tracing
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::CloneSession	TracingSession::clone_session
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTracingDisabled	TracingSession::on_tracing_disabled
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnConsumerClientDisconnected	TracingSession::on_consumer_client_disconnected
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ReadBuffers	TracingSession::read_buffers
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::RequestBufferUsage	TracingSession::request_buffer_usage
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::DisableTracingAndEmitJson	TracingSession::disable_tracing_and_emit_json
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::ExportJson	TracingSession::export_json
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnJSONTraceData	TracingSession::on_json_trace_data
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTraceData	TracingSession::on_trace_data
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnTraceStats	TracingSession::on_trace_stats
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::OnSessionCloned	TracingSession::on_session_cloned
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::TracingSession::Flush	TracingSession::flush
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::BindConsumerReceiver	bind_consumer_receiver
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::ConsumerHost	ConsumerHost::new
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::~ConsumerHost	builtin Drop for ConsumerHost
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::EnableTracing	ConsumerHost::enable_tracing
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::CloneSession	ConsumerHost::clone_session
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::QueryServiceState	ConsumerHost::query_service_state
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::QueryServiceStateNow	ConsumerHost::query_service_state_now
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnConnect	Consumer::on_connect
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnDisconnect	Consumer::on_disconnect
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTracingDisabled	Consumer::on_tracing_disabled
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTraceData	Consumer::on_trace_data
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnObservableEvents	Consumer::on_observable_events
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnTraceStats	Consumer::on_trace_stats
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::OnSessionCloned	Consumer::on_session_cloned
+services/tracing/perfetto/consumer_host.cc	552	ConsumerHost::DestructTracingSession	ConsumerHost::destruct_tracing_session
 services/tracing/public/cpp/background_tracing/tracing_scenario.h	191	(file)	TracingScenarioBase, NestedTracingScenario, TracingScenario, the delegate traits, ScenarioConfig and the TracingSession trait
 services/tracing/public/cpp/background_tracing/tracing_scenario.h	191	TracingScenarioBase::scenario_name	scenario_name
 services/tracing/public/cpp/background_tracing/tracing_scenario.h	191	TracingScenarioBase::OnStartTrigger	on_start_trigger

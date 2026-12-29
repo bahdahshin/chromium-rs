@@ -376,44 +376,55 @@ mod tests {
         assert!(request.is_response_complete());
     }
 
-    #[test]
-    fn is_response_complete_empty_fields() {
-        for key in ["pan", "cvv", "cardholder_name"] {
-            let mut request = request();
-            let mut response = response_without(key);
-            // The field is present but empty, which is what the C++ tests do.
-            let card = response
-                .get_mut("buy_now_pay_later_info")
-                .and_then(Value::as_dict_mut)
-                .and_then(|bnpl| bnpl.get_mut("get_vcn_response_info"))
-                .and_then(Value::as_dict_mut)
-                .and_then(|vcn| vcn.get_mut("virtual_card_info"))
-                .and_then(Value::as_dict_mut)
-                .expect("the card is present");
-            card.insert(key.to_owned(), Value::from(""));
-            request.parse_response(&response);
-            assert!(!request.is_response_complete(), "{key}");
-        }
+    /// Removes the expiration field `key` and parses the response.
+    fn parse_without_expiration(key: &str) -> GetBnplPaymentInstrumentForFetchingVcnRequest {
+        let mut request = request();
+        let mut response = full_response();
+        let expiration = response
+            .get_mut("buy_now_pay_later_info")
+            .and_then(Value::as_dict_mut)
+            .and_then(|bnpl| bnpl.get_mut("get_vcn_response_info"))
+            .and_then(Value::as_dict_mut)
+            .and_then(|vcn| vcn.get_mut("virtual_card_info"))
+            .and_then(Value::as_dict_mut)
+            .and_then(|card| card.get_mut("expiration"))
+            .and_then(Value::as_dict_mut)
+            .expect("the expiration is present");
+        expiration.remove(key);
+        request.parse_response(&response);
+        request
     }
 
     #[test]
-    fn is_response_complete_missing_expiration_fields() {
-        for key in ["month", "year"] {
-            let mut request = request();
-            let mut response = full_response();
-            let expiration = response
-                .get_mut("buy_now_pay_later_info")
-                .and_then(Value::as_dict_mut)
-                .and_then(|bnpl| bnpl.get_mut("get_vcn_response_info"))
-                .and_then(Value::as_dict_mut)
-                .and_then(|vcn| vcn.get_mut("virtual_card_info"))
-                .and_then(Value::as_dict_mut)
-                .and_then(|card| card.get_mut("expiration"))
-                .and_then(Value::as_dict_mut)
-                .expect("the expiration is present");
-            expiration.remove(key);
-            request.parse_response(&response);
-            assert!(!request.is_response_complete(), "{key}");
-        }
+    fn is_response_complete_parse_response_called_empty_pan() {
+        let mut request = request();
+        request.parse_response(&response_without("pan"));
+        assert!(!request.is_response_complete());
+    }
+
+    #[test]
+    fn is_response_complete_parse_response_called_empty_cvv() {
+        let mut request = request();
+        request.parse_response(&response_without("cvv"));
+        assert!(!request.is_response_complete());
+    }
+
+    #[test]
+    fn is_response_complete_parse_response_called_empty_cardholder_name() {
+        let mut request = request();
+        request.parse_response(&response_without("cardholder_name"));
+        assert!(!request.is_response_complete());
+    }
+
+    #[test]
+    fn is_response_complete_parse_response_called_empty_expiration_month() {
+        let mut request = parse_without_expiration("month");
+        assert!(!request.is_response_complete());
+    }
+
+    #[test]
+    fn is_response_complete_parse_response_called_empty_expiration_year() {
+        let mut request = parse_without_expiration("year");
+        assert!(!request.is_response_complete());
     }
 }

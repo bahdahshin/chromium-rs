@@ -177,11 +177,17 @@ impl FakeFactory {
     }
 
     /// Sends the status and headers, then the body, then the completion.
-    fn respond(&self, client: PendingRemote<dyn URLLoaderClient>, status_line: &str, body: &[u8]) {
+    fn respond(
+        &self,
+        client: PendingRemote<dyn URLLoaderClient>,
+        status_line: &str,
+        headers: &[&str],
+        body: &[u8],
+    ) {
         let client = client.bind();
         let head = URLResponseHead {
             headers: Some(MojomHttpResponseHeaders {
-                headers: raw_head(status_line, &[]),
+                headers: raw_head(status_line, headers),
             }),
             ..URLResponseHead::default()
         };
@@ -254,9 +260,9 @@ impl URLLoaderFactory for FakeFactory {
         }
         if path == "/redirect_https" {
             let info = RedirectInfo {
-                status_code: 301,
+                status_code: 302,
                 new_method: String::from("GET"),
-                new_url: url_parse_s1::gurl("https://foopy/foo.crt"),
+                new_url: url_parse_s1::gurl("https://www.foo/"),
                 ..RedirectInfo::default()
             };
             let redirect = URLRequestRedirectInfo {
@@ -264,10 +270,7 @@ impl URLLoaderFactory for FakeFactory {
             };
             let head = URLResponseHead {
                 headers: Some(MojomHttpResponseHeaders {
-                    headers: raw_head(
-                        "HTTP/1.1 301 Moved Permanently",
-                        &["Location: https://foopy/foo.crt"],
-                    ),
+                    headers: raw_head("HTTP/1.1 302 Found", &["Location: https://www.foo/"]),
                 }),
                 ..URLResponseHead::default()
             };
@@ -288,7 +291,7 @@ impl URLLoaderFactory for FakeFactory {
                 .cloned();
             if let Some(body) = cached {
                 // Served from the cache, even when the server is gone.
-                self.respond(client, "HTTP/1.1 200 OK", &body);
+                self.respond(client, "HTTP/1.1 200 OK", &[], &body);
                 return;
             }
         }
@@ -296,9 +299,22 @@ impl URLLoaderFactory for FakeFactory {
             self.fail(client, ERR_CONNECTION_REFUSED);
             return;
         }
+        if path == GZIPPED_PATH {
+            // The server sends a gzip stream. The network stack inflates it
+            // before the loader reads it, so the fake does that here.
+            let stream = gzip_stored(&body_of(path));
+            let body = gunzip_stored(&stream).expect("the fake writes a valid stream");
+            self.respond(
+                client,
+                "HTTP/1.1 200 OK",
+                &["Content-Encoding: gzip"],
+                &body,
+            );
+            return;
+        }
         let (status_line, body) = match path {
-            "/404.html" => ("HTTP/1.1 404 Not Found", Vec::new()),
-            "/500.html" => ("HTTP/1.1 500 Internal Server Error", Vec::new()),
+            "/404.html" => ("HTTP/1.1 404 OK", body_of(path)),
+            "/500.html" => ("HTTP/1.1 500 OK", body_of(path)),
             _ => ("HTTP/1.1 200 OK", body_of(path)),
         };
         if cacheable && status_line.ends_with("200 OK") {
@@ -308,7 +324,7 @@ impl URLLoaderFactory for FakeFactory {
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .insert(path.to_string(), body.clone());
         }
-        self.respond(client, status_line, &body);
+        self.respond(client, status_line, &[], &body);
     }
 
     fn clone(&self, _factory: PendingReceiver<dyn URLLoaderFactory>) {
@@ -324,6 +340,64 @@ const MOCK_SECURE_DNS_HOSTNAME: &str = "mock.secure.dns.check";
 
 /// The path that the cache test fetches twice.
 const CACHEABLE_PATH: &str = "/cacheable_1hr.crt";
+
+/// The path of the gzip-encoded response.
+const GZIPPED_PATH: &str = "/gzipped_crl";
+
+/// CRC-32 (IEEE, as in gzip), bit by bit.
+fn crc32(data: &[u8]) -> u32 {
+    let mut crc = 0xffff_ffffu32;
+    for &byte in data {
+        crc ^= u32::from(byte);
+        for _ in 0..8 {
+            let mask = (crc & 1).wrapping_neg();
+            crc = (crc >> 1) ^ (0xedb8_8320 & mask);
+        }
+    }
+    !crc
+}
+
+/// A gzip stream of `data` with one stored (uncompressed) deflate block. The
+/// C++ server sends a compressed file, which is not in the source tree.
+fn gzip_stored(data: &[u8]) -> Vec<u8> {
+    let len = u16::try_from(data.len()).expect("the test body fits in one block");
+    let mut out = vec![0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0xff];
+    // BFINAL is 1 and BTYPE is 00, a stored block.
+    out.push(0x01);
+    out.extend_from_slice(&len.to_le_bytes());
+    out.extend_from_slice(&(!len).to_le_bytes());
+    out.extend_from_slice(data);
+    out.extend_from_slice(&crc32(data).to_le_bytes());
+    out.extend_from_slice(&u32::from(len).to_le_bytes());
+    out
+}
+
+/// Decodes a gzip stream that has one stored block, and checks its trailer.
+/// Returns `None` for any other stream.
+fn gunzip_stored(stream: &[u8]) -> Option<Vec<u8>> {
+    if stream.get(..3)? != [0x1f, 0x8b, 8] {
+        return None;
+    }
+    let rest = stream.get(10..)?;
+    if *rest.first()? != 0x01 {
+        return None;
+    }
+    let len = u16::from_le_bytes([*rest.get(1)?, *rest.get(2)?]);
+    let nlen = u16::from_le_bytes([*rest.get(3)?, *rest.get(4)?]);
+    if nlen != !len {
+        return None;
+    }
+    let end = 5 + usize::from(len);
+    let data = rest.get(5..end)?;
+    let trailer = rest.get(end..)?;
+    if trailer.len() != 8
+        || trailer.get(..4)? != crc32(data).to_le_bytes()
+        || trailer.get(4..)? != u32::from(len).to_le_bytes()
+    {
+        return None;
+    }
+    Some(data.to_vec())
+}
 
 /// The body that the test server sends for a path: `-name-` and a newline,
 /// with the last path segment as the name, without a query string.

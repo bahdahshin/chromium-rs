@@ -382,7 +382,7 @@ impl ManagerCore {
                 .set(now + MANAGER_START_THROTTLE_DELAY);
             return;
         }
-        // The C++ comparison with `next_available_id` is kept as it is.
+        // Compares with `next_available_id`, as the C++ does.
         if num_started == usize::from(next_available_id) {
             self.start_result.set(SocketHandlerStartResult::AllSuccess);
             return;

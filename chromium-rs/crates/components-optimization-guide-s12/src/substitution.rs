@@ -521,6 +521,6 @@ pub fn create_substitutions<M: MultimodalProto>(
 }
 
 #[cfg(test)]
-mod fake_proto;
+pub(crate) mod fake_proto;
 #[cfg(test)]
 mod tests;

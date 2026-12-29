@@ -154,6 +154,10 @@ impl ChromeMlSessions for FakeChromeMl {
 struct NoBoundary;
 
 impl MojoBoundary for NoBoundary {
+    fn duplicate_file(&self, _file: &File) -> Option<File> {
+        None
+    }
+
     fn bitmap_from_mojom(&self, _bitmap: &BitmapWithArbitraryBpp) -> Option<Bitmap> {
         None
     }

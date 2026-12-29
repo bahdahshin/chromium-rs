@@ -34,7 +34,9 @@ use services_network_s4::url_loader_completion_status::from_error_code;
 use services_network_s6::resource_request::ResourceRequest;
 use url_s2::gurl::GURL;
 
-use super::scripted_server::{DownloadType, Helper, Reply, ScriptedFactory, ALL_DOWNLOAD_TYPES};
+use super::scripted_server::{
+    wire_head, DownloadType, Helper, Reply, ScriptedFactory, ALL_DOWNLOAD_TYPES,
+};
 use super::tests::{status_code_of, TestEnvironment};
 use super::{SimpleURLLoader, SimpleUrlLoaderEnvironment};
 
@@ -359,7 +361,7 @@ fn redirect_reply(code: u16, reason: &str, target: &str) -> Reply {
 /// returns it: the value is trimmed, and the name is compared without case.
 fn raw_header_value(head: &URLResponseHead, name: &str) -> Option<String> {
     let raw = &head.headers.as_ref()?.headers;
-    raw.split(|&b| b == b'\n').find_map(|line| {
+    raw.split(|&b| b == 0).find_map(|line| {
         let line = std::str::from_utf8(line).ok()?.trim_end_matches('\r');
         let (key, value) = line.split_once(':')?;
         key.trim()
@@ -654,7 +656,9 @@ fn net_error_before_headers_with_partial_results() {
 /// fails to decode, so no body bytes are delivered.
 fn invalid_gzip_reply() -> Reply {
     Reply {
-        head: Some(b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\n\r\n".to_vec()),
+        head: Some(wire_head(
+            b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\n\r\n",
+        )),
         body: Vec::new(),
         status: from_error_code(ERR_CONTENT_DECODING_FAILED, TimeTicks::default()),
         silent: false,
@@ -718,13 +722,13 @@ fn net_error_after_headers_with_partial_results() {
 /// and the connection closes.
 fn truncated_reply() -> Reply {
     let mut reply = Reply::ok(200, TRUNCATED_BODY);
-    reply.head = Some(
+    reply.head = Some(wire_head(
         format!(
             "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n",
             TRUNCATED_BODY.len() + 4
         )
-        .into_bytes(),
-    );
+        .as_bytes(),
+    ));
     reply.status = from_error_code(ERR_CONTENT_LENGTH_MISMATCH, TimeTicks::default());
     reply.status.decoded_body_length.size = TRUNCATED_BODY.len() as u64;
     reply
@@ -834,11 +838,14 @@ fn gzip_body() {
         let content_clone = content.clone();
         let fx = Fixture::new(case, move |_| {
             let mut reply = Reply::ok(200, &content_clone);
-            reply.head = Some(b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\n\r\n".to_vec());
+            reply.head = Some(wire_head(
+                b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\n\r\n",
+            ));
             reply.status.encoded_body_length.size = 20;
             reply
         });
-        let (helper, factory) = fx.helper(case, "https://example.com/gzip-body?aaaa");
+        let url = format!("https://example.com/gzip-body?{}", "a".repeat(100));
+        let (helper, factory) = fx.helper(case, &url);
         fx.run(&helper, factory);
 
         assert_eq!(OK, Fixture::net_error(&helper), "{case:?}");
@@ -1096,6 +1103,15 @@ fn redirect_file() {
             "{case:?}"
         );
         assert_eq!(None, Fixture::response_code(&helper), "{case:?}");
+        let slot = helper.borrow().loader.clone();
+        assert!(
+            !slot
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .with_response_info(|i| i.is_some()),
+            "{case:?}"
+        );
     });
 }
 
@@ -1120,6 +1136,15 @@ fn redirect_data() {
             "{case:?}"
         );
         assert_eq!(None, Fixture::response_code(&helper), "{case:?}");
+        let slot = helper.borrow().loader.clone();
+        assert!(
+            !slot
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .with_response_info(|i| i.is_some()),
+            "{case:?}"
+        );
     });
 }
 
@@ -1330,7 +1355,7 @@ fn on_response_started_callback() {
         let fx = Fixture::new(case, |request| {
             if path_of(&request.url.url) == "/set-header?foo:%20bar" {
                 let mut reply = Reply::ok(200, b"");
-                reply.head = Some(b"HTTP/1.1 200 OK\r\nfoo: bar\r\n\r\n".to_vec());
+                reply.head = Some(wire_head(b"HTTP/1.1 200 OK\r\nfoo: bar\r\n\r\n"));
                 reply
             } else {
                 server_script(request)

@@ -667,6 +667,16 @@ mod tests {
         assert!(!path.exists());
     }
 
+    /// A write error with no system error code maps to `OK`, as in C++, where
+    /// `MapSystemError(GetLastSystemErrorCode())` of 0 is `net::OK`. This checks
+    /// the mapping that `write` uses; a real write cannot be made to fail with 0.
+    #[test]
+    fn write_error_without_system_error_code_maps_to_ok() {
+        let error = std::io::Error::other("no system error code");
+        assert_eq!(errno_of(&error), 0);
+        assert_eq!(map_system_error(errno_of(&error)), OK);
+    }
+
     #[test]
     fn finished_download_file_is_kept_by_the_writer() {
         let token = UnguessableToken::create(&SystemRandom);

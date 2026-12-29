@@ -5,15 +5,74 @@
 //! Port of `chromeos/ash/components/multidevice/remote_device_ref.h` and `.cc`.
 //!
 //! The metadata of a device is shared. Each [`RemoteDeviceRef`] is a cheap
-//! handle to one [`RemoteDevice`], which is held in an `Arc`.
+//! handle to one [`SharedRemoteDevice`], so that an update of the shared device
+//! reaches every reference to it.
 
 use std::cmp::Ordering;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use crate::beacon_seed::BeaconSeed;
 use crate::remote_device::RemoteDevice;
 use crate::software_feature::SoftwareFeature;
 use crate::software_feature_state::SoftwareFeatureState;
+
+/// The `std::shared_ptr<RemoteDevice>` of the C++: a device that several
+/// references share, and that can be updated while they exist.
+///
+/// The versions of the device form a chain. An update appends a version, and
+/// [`Self::latest`] gives the last one, so that the getters of
+/// [`RemoteDeviceRef`] can return plain references. An update that changes
+/// nothing appends nothing. Old versions live as long as the shared device.
+#[derive(Debug)]
+pub struct SharedRemoteDevice {
+    device: Arc<RemoteDevice>,
+    next: OnceLock<Arc<SharedRemoteDevice>>,
+}
+
+impl SharedRemoteDevice {
+    /// A shared device whose first version is `device`.
+    pub fn new(device: Arc<RemoteDevice>) -> Self {
+        Self {
+            device,
+            next: OnceLock::new(),
+        }
+    }
+
+    fn last(&self) -> &SharedRemoteDevice {
+        let mut current = self;
+        while let Some(next) = current.next.get() {
+            current = next;
+        }
+        current
+    }
+
+    /// The device as it is now.
+    pub fn latest(&self) -> &RemoteDevice {
+        &self.last().device
+    }
+
+    /// `*shared_device = device`.
+    pub fn update(&self, device: RemoteDevice) {
+        if *self.latest() == device {
+            return;
+        }
+        let mut version = Arc::new(SharedRemoteDevice::new(Arc::new(device)));
+        // Another thread may append first. Then this version follows that one.
+        while let Err(rejected) = self.last().next.set(version) {
+            version = rejected;
+        }
+    }
+}
+
+impl Drop for SharedRemoteDevice {
+    /// Frees the versions one after the other, not recursively.
+    fn drop(&mut self) {
+        let mut next = self.next.take();
+        while let Some(version) = next {
+            next = Arc::into_inner(version).and_then(|mut version| version.next.take());
+        }
+    }
+}
 
 /// Device metadata that is shared between clients. Pass it by value.
 ///
@@ -22,7 +81,7 @@ use crate::software_feature_state::SoftwareFeatureState;
 /// [`Self::get_remote_device`] are public here.
 #[derive(Clone, Debug)]
 pub struct RemoteDeviceRef {
-    remote_device: Arc<RemoteDevice>,
+    remote_device: Arc<SharedRemoteDevice>,
 }
 
 /// `RemoteDeviceRefList`.
@@ -42,59 +101,64 @@ impl RemoteDeviceRef {
         format!("{head}...{tail}")
     }
 
-    /// The constructor from a shared device.
+    /// A reference to a device that nobody updates.
     pub fn new(remote_device: Arc<RemoteDevice>) -> Self {
+        Self::from_shared(Arc::new(SharedRemoteDevice::new(remote_device)))
+    }
+
+    /// The constructor from a shared device. The reference sees its updates.
+    pub fn from_shared(remote_device: Arc<SharedRemoteDevice>) -> Self {
         Self { remote_device }
     }
 
     /// `user_email()`.
     pub fn user_email(&self) -> &str {
-        &self.remote_device.user_email
+        &self.remote_device.latest().user_email
     }
 
     /// `instance_id()`.
     pub fn instance_id(&self) -> &str {
-        &self.remote_device.instance_id
+        &self.remote_device.latest().instance_id
     }
 
     /// `name()`.
     pub fn name(&self) -> &str {
-        &self.remote_device.name
+        &self.remote_device.latest().name
     }
 
     /// `pii_free_name()`.
     pub fn pii_free_name(&self) -> &str {
-        &self.remote_device.pii_free_name
+        &self.remote_device.latest().pii_free_name
     }
 
     /// `public_key()`.
     pub fn public_key(&self) -> &[u8] {
-        &self.remote_device.public_key
+        &self.remote_device.latest().public_key
     }
 
     /// `persistent_symmetric_key()`.
     pub fn persistent_symmetric_key(&self) -> &[u8] {
-        &self.remote_device.persistent_symmetric_key
+        &self.remote_device.latest().persistent_symmetric_key
     }
 
     /// `last_update_time_millis()`.
     pub fn last_update_time_millis(&self) -> i64 {
-        self.remote_device.last_update_time_millis
+        self.remote_device.latest().last_update_time_millis
     }
 
     /// `beacon_seeds()`.
     pub fn beacon_seeds(&self) -> &[BeaconSeed] {
-        &self.remote_device.beacon_seeds
+        &self.remote_device.latest().beacon_seeds
     }
 
     /// `bluetooth_public_address()`.
     pub fn bluetooth_public_address(&self) -> &str {
-        &self.remote_device.bluetooth_public_address
+        &self.remote_device.latest().bluetooth_public_address
     }
 
     /// `GetDeviceId()`.
     pub fn get_device_id(&self) -> String {
-        self.remote_device.get_device_id()
+        self.remote_device.latest().get_device_id()
     }
 
     /// `GetSoftwareFeatureState()`. A feature that the device does not list is
@@ -104,6 +168,7 @@ impl RemoteDeviceRef {
         software_feature: SoftwareFeature,
     ) -> SoftwareFeatureState {
         self.remote_device
+            .latest()
             .software_features
             .get(&software_feature)
             .copied()
@@ -134,19 +199,21 @@ impl RemoteDeviceRef {
 
     /// `GetRemoteDevice()`: the device itself, for Mojo APIs.
     pub fn get_remote_device(&self) -> &RemoteDevice {
-        &self.remote_device
+        self.remote_device.latest()
     }
 }
 
 impl PartialEq for RemoteDeviceRef {
     fn eq(&self, other: &Self) -> bool {
-        *self.remote_device == *other.remote_device
+        self.remote_device.latest() == other.remote_device.latest()
     }
 }
 
 impl PartialOrd for RemoteDeviceRef {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.remote_device.partial_cmp(&other.remote_device)
+        self.remote_device
+            .latest()
+            .partial_cmp(other.remote_device.latest())
     }
 }
 

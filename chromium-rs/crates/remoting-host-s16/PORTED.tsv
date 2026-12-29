@@ -27,7 +27,7 @@ remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::SetVideoLayout	De
 remoting/host/disconnect_window_base.h	72	(file)	DISCONNECT_CLICKED_REASON, DISCONNECT_HOTKEY_REASON, DISCONNECT_DELETED_REASON, TOGGLE_COOLDOWN, MAX_REPOSITION_ATTEMPTS, SESSION_TEARDOWN_TIMEOUT, WindowAnchor, DisconnectWindowBase, DisconnectSessionControl
 remoting/host/disconnect_window_base.cc	144	(file)	disconnect_window_base module (g_current_anchor is CURRENT_ANCHOR, a thread_local)
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::~DisconnectWindowBase	builtin Drop of Shared (stops both timers)
-remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::Start	missing HostWindow::start records the session, the JID and the email, and formats the email with the collapse, the elision and the terminator of FormatEmailForDisplay; the locale step of base::i18n::SanitizeUserSuppliedString (AdjustStringForLocaleDirection) is missing: it needs IsRTL and the ICU bidi classes, which no crate has, and neither new() nor start() can take them
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::Start	HostWindow::start
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session_with_error
 remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSessionAndAwaitTeardown	DisconnectWindowBase::disconnect_session_and_await_teardown

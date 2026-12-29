@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the request for a new card leaves
-//! out the name of the cardholder, and most files have not been compared with
-//! the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -59,20 +58,14 @@
 //!   them. The Rust tests build their own inputs instead.
 //! - `ParseResponse` of `UploadIbanRequest`. The C++ version is
 //!   `NOTIMPLEMENTED()` and does nothing, so the Rust version does nothing too.
-//! - The cardholder name of `CreateCardRequest`. The C++ writes it to
-//!   `card_info` with `CreditCard::GetInfo(CREDIT_CARD_NAME_FULL)`.
-//!   `CreditCard::name_on_card` is `pub(crate)` in `components-autofill-s10`,
-//!   and `GetInfo` needs a `CreditCardDeps` that `CreateCardRequest` does not
-//!   have. So the request body has no `cardholder_name`. See
-//!   [`create_card_request`].
 //!
 //! ## Tests not ported
 //!
-//! - `create_card_request_unittest.cc`, `GetRequestContent_ContainsExpectedData`:
-//!   its expected body has `"cardholder_name": "Test User"`, which this crate
-//!   does not write (see above), so the expected body cannot match. The other
-//!   seven tests of the file are ported, with a fake `CreditCardDeps` in the
-//!   test module of [`create_card_request`].
+//! - `create_card_request_unittest.cc`: all eight tests are ported, with a fake
+//!   `CreditCardDeps` in the test module of [`create_card_request`]. The fake
+//!   profile holds the values of the C++ `test::GetFullProfile`, and the
+//!   expected address is the C++ one. The card is built with fixed values: the
+//!   C++ test uses the next month and year, the port uses 12 and 2030.
 //! - Every other C++ unit test listed above is ported, with the same expected
 //!   values where the C++ test does not depend on the omitted parts.
 //! - `gpm_pin_recovery_factor_impl`: the C++ file has no unit test.
@@ -87,9 +80,10 @@
 //!   `version_info::GetMajorVersionNumberAsInt()`.
 //! - JSON objects are `BTreeMap`s. Keys are written in sorted order, as they
 //!   are in `base::DictValue`.
-//! - `CreateCardRequest` takes the card number, the expiration month and year
-//!   and the nickname from the `CreditCard` getters. It does not use
-//!   `FormGroup::GetInfo`, and it omits `cardholder_name`.
+//! - `CreateCardRequest` takes the card number, the expiration month and year,
+//!   the nickname and the name on the card from the `CreditCard` getters. It
+//!   does not use `FormGroup::GetInfo`. The name is written as
+//!   `cardholder_name` when it is non-empty, as `SetStringIfNotEmpty` does.
 //! - The expiration fields are written only when they are non-zero. The C++
 //!   writes them only when the formatted value parses as an integer.
 //! - `UploadIbanRequest` keeps the low byte of each UTF-16 unit when it

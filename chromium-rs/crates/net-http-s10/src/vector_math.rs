@@ -3,82 +3,100 @@
 // found in the LICENSE file.
 
 //! Port of `third_party/blink/renderer/platform/audio/vector_math.{h,cc}`:
-//! the vector operations of the audio code, as a dispatcher to the scalar
-//! implementation.
+//! the vector operations of the audio code.
 //!
-//! The C++ dispatches to the SIMD code of `cpu/x86` on x86, and to
-//! `mac/vector_math_mac` on Apple systems. That code is in no slice, so every
-//! function here uses `vector_math_scalar`, which is the C++ fallback for other
-//! CPUs. On x86 the SIMD code can round differently from the scalar code.
+//! The C++ dispatches to the SIMD code of `cpu/x86` on x86, to
+//! `cpu/arm/vector_math_neon` on Arm, and to `mac/vector_math_mac` on Apple
+//! systems. This port runs the x86 code, in [`x86`], on every machine: that
+//! code is safe Rust with one lane array per register, so it is the same on
+//! every CPU. The AVX split follows the AVX support of the CPU where the code
+//! runs (`is_x86_feature_detected!` on x86, and no AVX elsewhere). The scalar
+//! parts of each call use `vector_math_scalar`, as in C++. The NEON and Apple
+//! code is not ported.
 //!
 //! In-place calls, where the source and the destination are the same memory,
 //! are not possible with Rust slices. The caller must copy the source first.
-//!
-//! `PrepareFilterForConv` is not ported. On x86 it fills `prepared_filter` for
-//! the x86 `Conv`, and that code is in no slice. The scalar `Conv` ignores
-//! `prepared_filter`. The x86 `Conv` is a separate implementation, and its
-//! rounding may differ from the scalar code, so on x86 the results of `conv`
-//! can differ from the C++ in the last bits.
 
 use components_password_manager_s7::audio_array::AudioFloatArray;
-use components_password_manager_s7::vector_math_scalar as scalar;
 
-/// `vector_math::Conv`: contiguous convolution. `prepared_filter` is ignored,
-/// as the scalar implementation does.
+pub mod x86;
+
+/// `vector_math::PrepareFilterForConv`: fills `prepared_filter` for
+/// [`conv`]. The x86 code fills it with the reversed filter, each value
+/// repeated across the register.
+pub fn prepare_filter_for_conv(filter: &[f32], prepared_filter: &mut AudioFloatArray) {
+    x86::prepare_filter_for_conv(cpu_supports_avx(), filter, prepared_filter);
+}
+
+/// `vector_math::Conv`: contiguous convolution. `prepared_filter` is used
+/// when it is not empty, as the x86 code does. It must come from
+/// [`prepare_filter_for_conv`] for the same filter.
 ///
 /// # Panics
 ///
 /// Panics as `vector_math_scalar::conv` does: when the filter is empty, or
 /// when `source` is shorter than `dest.len() + filter.len() - 1`.
 pub fn conv(source: &[f32], filter: &[f32], dest: &mut [f32], prepared_filter: &AudioFloatArray) {
-    scalar::conv(source, filter, dest, prepared_filter.as_span());
+    x86::conv(
+        cpu_supports_avx(),
+        source,
+        filter,
+        dest,
+        prepared_filter.as_span(),
+    );
 }
 
 /// `vector_math::Vadd`.
 pub fn vadd(source1: &[f32], source2: &[f32], dest: &mut [f32]) {
-    scalar::vadd(source1, source2, dest);
+    x86::vadd(cpu_supports_avx(), source1, source2, dest);
 }
 
 /// `vector_math::Vsub`.
 pub fn vsub(source1: &[f32], source2: &[f32], dest: &mut [f32]) {
-    scalar::vsub(source1, source2, dest);
+    x86::vsub(cpu_supports_avx(), source1, source2, dest);
 }
 
 /// `vector_math::Vclip`: clamps each sample to `[low_threshold,
 /// high_threshold]`. The C++ DCHECKs (no NaN samples, `low <= high`) are not
 /// checked here.
 pub fn vclip(source: &[f32], low_threshold: f32, high_threshold: f32, dest: &mut [f32]) {
-    scalar::vclip(source, low_threshold, high_threshold, dest);
+    x86::vclip(
+        cpu_supports_avx(),
+        source,
+        low_threshold,
+        high_threshold,
+        dest,
+    );
 }
 
 /// `vector_math::Vmaxmgv`: the largest absolute value.
 pub fn vmaxmgv(source: &[f32]) -> f32 {
-    scalar::vmaxmgv(source)
+    x86::vmaxmgv(cpu_supports_avx(), source)
 }
 
 /// `vector_math::Vmul`.
 pub fn vmul(source1: &[f32], source2: &[f32], dest: &mut [f32]) {
-    scalar::vmul(source1, source2, dest);
+    x86::vmul(cpu_supports_avx(), source1, source2, dest);
 }
 
 /// `vector_math::Vsma`: `dest[i] += source[i] * scale`.
 pub fn vsma(source: &[f32], scale: f32, dest: &mut [f32]) {
-    scalar::vsma(source, scale, dest);
+    x86::vsma(cpu_supports_avx(), source, scale, dest);
 }
 
 /// `vector_math::Vsmul`: `dest[i] = source[i] * scale`.
 pub fn vsmul(source: &[f32], scale: f32, dest: &mut [f32]) {
-    scalar::vsmul(source, scale, dest);
+    x86::vsmul(cpu_supports_avx(), source, scale, dest);
 }
 
 /// `vector_math::Vsadd`: `dest[i] = source[i] + addend`.
 pub fn vsadd(source: &[f32], addend: f32, dest: &mut [f32]) {
-    scalar::vsadd(source, addend, dest);
+    x86::vsadd(cpu_supports_avx(), source, addend, dest);
 }
 
 /// `vector_math::Vsvesq`: the sum of the squares.
 pub fn vsvesq(source: &[f32]) -> f32 {
-    scalar::vsvesq(source)
+    x86::vsvesq(cpu_supports_avx(), source)
 }
 
 /// `vector_math::Zvmul`: the product of two complex vectors, split into real
@@ -91,7 +109,27 @@ pub fn zvmul(
     real_dest: &mut [f32],
     imag_dest: &mut [f32],
 ) {
-    scalar::zvmul(real1, imag1, real2, imag2, real_dest, imag_dest);
+    x86::zvmul(
+        cpu_supports_avx(),
+        real1,
+        imag1,
+        real2,
+        imag2,
+        real_dest,
+        imag_dest,
+    );
+}
+
+/// The AVX support that the x86 code uses for its split.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn cpu_supports_avx() -> bool {
+    std::arch::is_x86_feature_detected!("avx")
+}
+
+/// No AVX on other CPUs: the x86 code takes its SSE split.
+#[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+fn cpu_supports_avx() -> bool {
+    false
 }
 
 #[cfg(test)]
@@ -162,9 +200,12 @@ mod tests {
 
 /// The tests of `vector_math_test.cc`. The C++ harness checks each function on
 /// every memory layout and vector size, and on a source or destination whose
-/// layout differs from the primary one. A slice has no alignment, so a layout
-/// is a float offset into a buffer. The offsets are the byte alignments of the
-/// C++ layouts divided by 4. The random data uses the same `minstd_rand` seed
+/// layout differs from the primary one. A layout here is a float offset into a
+/// `Vec<f32>`, so it is the offset of the C++ layout divided by 4 only if the
+/// vector starts on a 32-byte boundary, which safe Rust does not guarantee. The
+/// x86 code splits each call by the real address, so the mix of aligned and
+/// unaligned kernels is not fixed by these tests. Each result is still checked
+/// against the reference. The random data uses the same `minstd_rand` seed
 /// and the same placement of infinities and NaNs. The uniform distribution is
 /// a plain scaling of the generator, so the values differ from the C++ ones.
 #[cfg(test)]
@@ -183,6 +224,10 @@ mod vector_math_test {
     const FULLY_FINITE_SOURCE2: usize = 5;
     const FULLY_NON_NAN_SOURCE: usize = 6;
 
+    /// `std::minstd_rand::min()` and `max()`.
+    const MINSTD_MIN: u32 = 1;
+    const MINSTD_MAX: u32 = 2_147_483_646;
+
     /// `std::minstd_rand`.
     struct MinStd(u32);
 
@@ -197,15 +242,33 @@ mod vector_math_test {
             self.0
         }
 
-        /// A float in `[low, high)`.
+        /// `std::uniform_real_distribution<float>(low, high)` with this engine,
+        /// as libstdc++ computes it. `generate_canonical<float, 24>` takes one
+        /// output `x` and gives `float(x - min) / 2^31` in float arithmetic. A
+        /// result of 1 becomes the float below 1. The distribution then gives
+        /// `u * (high - low) + low`, in float.
         fn float_in(&mut self, low: f32, high: f32) -> f32 {
-            let unit = self.next() as f64 / 2_147_483_647.0;
-            low + (high - low) * unit as f32
+            let mut unit = (self.next() - MINSTD_MIN) as f32 / 2_147_483_648.0_f32;
+            if unit >= 1.0 {
+                unit = 1.0 - f32::EPSILON / 2.0;
+            }
+            unit * (high - low) + low
         }
 
-        /// An index in `[0, n)`.
+        /// `std::uniform_int_distribution<size_t>(0, n - 1)` with this engine,
+        /// as libstdc++ computes it: draws at or above `n * scaling` are
+        /// rejected, and the rest are divided by `scaling`.
         fn index(&mut self, n: usize) -> usize {
-            self.next() as usize % n
+            let urng_range = u64::from(MINSTD_MAX - MINSTD_MIN);
+            let uerange = n as u64;
+            let scaling = urng_range / uerange;
+            let past = uerange * scaling;
+            loop {
+                let ret = u64::from(self.next() - MINSTD_MIN);
+                if ret < past {
+                    return (ret / scaling) as usize;
+                }
+            }
         }
     }
 
@@ -326,6 +389,22 @@ mod vector_math_test {
         }
     }
 
+    /// The draws of the fixture, checked against a run of libstdc++ with g++:
+    /// `std::uniform_real_distribution<float>(-10, 10)` and
+    /// `std::uniform_int_distribution<size_t>(0, 131)` on `std::minstd_rand`
+    /// with the seed 3141592653.
+    #[test]
+    fn minstd_draws_match_libstdcxx() {
+        // The indices come after the four floats, from the same engine.
+        let mut generator = MinStd::new(3_141_592_653);
+        for expected_bits in [0x3ebe_b580_u32, 0xbdac_e900, 0x4091_ab64, 0xc00a_990c] {
+            assert_eq!(generator.float_in(-10.0, 10.0).to_bits(), expected_bits);
+        }
+        for expected in [97, 68, 89, 21, 106, 18] {
+            assert_eq!(generator.index(132), expected);
+        }
+    }
+
     #[test]
     fn conv() {
         let mut b = Buffers::new();
@@ -348,10 +427,11 @@ mod vector_math_test {
                         *e += source[i + j] * reversed_filter[filter_size - 1 - j];
                     }
                 }
+                // The C++ test prepares the filter once, and then calls `Conv`
+                // with the prepared filter, which selects the SIMD code.
+                let mut prepared = AudioFloatArray::new(0);
+                super::prepare_filter_for_conv(&reversed_filter, &mut prepared);
                 for dest_v in secondary_vectors(source_v, frames) {
-                    // `PrepareFilterForConv` is not ported. The scalar `Conv`
-                    // ignores the prepared filter.
-                    let prepared = AudioFloatArray::new(0);
                     super::conv(
                         &source,
                         &reversed_filter,

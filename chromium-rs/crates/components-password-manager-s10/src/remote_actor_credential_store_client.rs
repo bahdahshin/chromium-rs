@@ -298,6 +298,11 @@ mod tests {
     use components_password_manager_s7::remote_actor_request_helper::{
         HttpRequest, LoaderResponse,
     };
+    use components_sync_base_2::DataType;
+    use components_sync_s1::base::client_tag_hash::ClientTagHash;
+    use crypto_obsolete_s1::primitives::ObsoletePrimitives;
+    use crypto_s1::primitives::{HashState, HmacState};
+    use crypto_s1::reference::{digest, Alg};
     use google_apis_gaia_s1::google_service_auth_error::GoogleServiceAuthError;
 
     const TEST_GAIA_ID: &str = "12345";
@@ -305,13 +310,54 @@ mod tests {
     const TEST_USERNAME: &str = "alice";
     const TEST_PASSWORD: &str = "password";
 
-    /// A fake hash: the client tag itself. The test computes its expected
-    /// escaped hash with the same function.
-    struct TagAsHash;
+    /// The real SHA-1, for the client tag hashes.
+    struct ReferencePrimitives;
 
-    impl PasswordClientTagHasher for TagAsHash {
+    struct ReferenceSha1 {
+        data: Vec<u8>,
+    }
+
+    impl HashState for ReferenceSha1 {
+        fn update(&mut self, data: &[u8]) {
+            self.data.extend_from_slice(data);
+        }
+        fn finish(&mut self) -> Vec<u8> {
+            digest(Alg::Sha1, &self.data)
+        }
+        fn digest_size(&self) -> usize {
+            20
+        }
+        fn clone_state(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 {
+                data: self.data.clone(),
+            })
+        }
+    }
+
+    impl ObsoletePrimitives for ReferencePrimitives {
+        fn sha1_start(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 { data: Vec::new() })
+        }
+        fn md5_start(&self) -> Box<dyn HashState> {
+            panic!("MD5 is not used by these tests")
+        }
+        fn hmac_sha1_start(&self, _key: &[u8]) -> Box<dyn HmacState> {
+            panic!("HMAC is not used by these tests")
+        }
+    }
+
+    /// `ClientTagHash::FromUnhashed(syncer::DataType::PASSWORDS, client_tag).value()`.
+    struct SyncTagHasher;
+
+    impl PasswordClientTagHasher for SyncTagHasher {
         fn password_client_tag_hash(&self, client_tag: &str) -> Vec<u8> {
-            client_tag.as_bytes().to_vec()
+            ClientTagHash::from_unhashed(
+                &ReferencePrimitives,
+                DataType::Passwords,
+                client_tag.as_bytes(),
+            )
+            .value()
+            .to_vec()
         }
     }
 
@@ -365,7 +411,7 @@ mod tests {
             let histograms = Histograms::default();
             let store = RemoteActorCredentialStoreClient::new(
                 Box::new(FakeTransport(transport.clone())),
-                Box::new(TagAsHash),
+                Box::new(SyncTagHasher),
                 Rc::new(clock.clone()),
                 histograms.clone(),
                 get_endpoint_url_base(endpoint_switch),
@@ -395,7 +441,8 @@ mod tests {
     /// The escaped hash that the client uses for `password_data`.
     fn expected_escaped_tag_hash(password_data: &PasswordSpecificsData) -> String {
         let client_tag = get_client_tag(password_data);
-        escape_all_except_unreserved(client_tag.as_bytes())
+        let hash = SyncTagHasher.password_client_tag_hash(&client_tag);
+        escape_all_except_unreserved(&hash)
     }
 
     fn json_body(request: &HttpRequest) -> Value {
@@ -479,13 +526,15 @@ mod tests {
         let mut fixture = Fixture::new(Some("https://custom-passbox.com/"));
         let password_data = make_password_data();
         let escaped_tag_hash = expected_escaped_tag_hash(&password_data);
+        let result = Rc::new(Cell::new(None));
+        let result_sink = result.clone();
 
         fixture.store.update_credential(
             TEST_GAIA_ID,
             TEST_WEB_ORIGIN,
             password_data,
             TimeDelta::from_minutes(10),
-            Box::new(|_| {}),
+            Box::new(move |success| result_sink.set(Some(success))),
         );
 
         let sent = fixture.sent();
@@ -501,6 +550,9 @@ mod tests {
             )
             .as_bytes()
         );
+
+        fixture.store.run_posted_tasks();
+        assert_eq!(result.get(), Some(true));
     }
 
     #[test]

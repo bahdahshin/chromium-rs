@@ -12,6 +12,7 @@ use std::collections::VecDeque;
 use std::rc::Rc;
 
 use super::matrix_tests::{Case, ReadAndDiscard};
+use super::scripted_server::wire_head;
 use super::tests::TestEnvironment;
 use super::SimpleUrlLoaderEnvironment;
 use crate::simple_watcher::{SimpleWatcher, SimpleWatcherFactory};
@@ -308,11 +309,12 @@ impl MockLoader {
     }
 }
 
-/// A URLResponseHead with the raw status line and headers `head`.
+/// A URLResponseHead with the status line and headers `head`, written with CR
+/// LF line ends, in the serialized form of the message.
 fn response_head(head: &[u8]) -> URLResponseHead {
     URLResponseHead {
         headers: Some(HttpResponseHeaders {
-            headers: head.to_vec(),
+            headers: wire_head(head),
         }),
         ..URLResponseHead::default()
     }

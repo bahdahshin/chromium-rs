@@ -8,9 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 21 C++ tests of the FIDO HID
-//! device and the Floss telephony client are not ported, and four classes have
-//! not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -50,19 +49,21 @@
 //! - `services/device/hid/hid_connection_impl_unittest.cc`: all 15 TESTs are
 //!   ported in `hid_connection_impl::tests`, with a mock platform connection
 //!   and the mojo pipes of `chromium-mojom`.
-//! - `device/fido/hid/fido_hid_device_unittest.cc` (20 tests of `FidoHidDeviceTest`,
-//!   `DisplayName`, `TestDeviceError`, `TestRetryChannelAllocation`, `TestKeepAliveMessage`,
-//!   `TestCancel`, `TestGetInfoFailsOnDeviceError`, `TestWinkNotSupported` and the
-//!   others). Not ported yet. They need a scripted HID connection with the reads and
-//!   writes of the C++ mock, a fake HID manager and the FIDO test data. The class
-//!   itself is ported, so the tests can be written against it.
+//! - `device/fido/hid/fido_hid_device_unittest.cc`: 19 of the 20 TESTs of
+//!   `FidoHidDeviceTest` are ported in `fido_hid_device::scripted_tests`, with a
+//!   scripted mock connection, a fake HID manager and mock time. Every scripted
+//!   read and write must happen before a test ends, as the gmock expectations of
+//!   the C++ mock do. Not ported: `GetAssertionMultiBatchMessageError`. Its checks
+//!   are on `FidoDeviceAuthenticator::GetAssertion`
+//!   (`device/fido/fido_device_authenticator.{h,cc}`, 1716 lines of C++). That
+//!   class is in no slice and in no crate, and it is too large to write against a
+//!   trait. The expected `kUserConsentButCredentialNotRecognized` comes from the
+//!   logic of that class, not from `FidoHidDevice`.
 //! - `device/bluetooth/floss/floss_bluetooth_telephony_client_unittest.cc`
-//!   (`FlossBluetoothTelephonyClientTest.SetPhoneOpsEnabled`). It checks that the
-//!   object proxy gets one `SetPhoneOpsEnabled` call. The Rust client sends the call
-//!   through `dbus_s2::bus::Bus<T>`, which is generic over `Transport`. The test needs
-//!   a `Transport` fake with about 70 trait methods (`LibDbus` and `Transport`). The
-//!   only existing fake is private to `device-bluetooth-s7` (513 lines). Not written
-//!   yet, so this test is not ported.
+//!   (`FlossBluetoothTelephonyClientTest.SetPhoneOpsEnabled`) is ported in
+//!   `floss_bluetooth_telephony_client::tests`. Its D-Bus transport is the
+//!   in-memory libdbus of `floss_bluetooth_telephony_client::fake_dbus`, a copy
+//!   of the test fake of `device-bluetooth-s7` that answers method calls at once.
 //!
 //! The 20 TESTs of `hid_connection_unittest.cc` and all 15 of
 //! `hid_connection_impl_unittest.cc` are ported too (see above). The tests that are
@@ -102,7 +103,9 @@
 //!   random source and the `HidManager` raw pointer.
 //! - The callbacks of the HID connection run in a task of their own, and never
 //!   while the device is borrowed. A transaction callback runs after the borrow
-//!   has ended, so it may call back into the device.
+//!   has ended, so it may call back into the device. The callback of a wink that
+//!   the device does not perform is also run in a task of its own. The wink stays
+//!   queued until then, so no later transaction starts before it.
 //! - `FidoHidDevice::discover_supported_protocol_and_device_info` repeats the
 //!   default body of the `FidoDevice` trait, because a Rust override cannot call the
 //!   default body.

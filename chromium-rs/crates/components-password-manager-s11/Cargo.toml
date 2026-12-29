@@ -1,0 +1,61 @@
+[package]
+name = "components-password-manager-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/export"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-password-manager-s5 = { path = "../components-password-manager-s5" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+components-password-manager-s9 = { path = "../components-password-manager-s9" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s6 = { path = "../components-signin-s6" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+gpu-command-buffer-s9 = { path = "../gpu-command-buffer-s9" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+services-network-s8 = { path = "../services-network-s8" }
+components-variations-s2 = { path = "../components-variations-s2" }
+url-s1 = { path = "../url-s1" }
+
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+services-tracing-s4 = { path = "../services-tracing-s4" }

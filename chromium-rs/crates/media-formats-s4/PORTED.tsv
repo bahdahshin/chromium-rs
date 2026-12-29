@@ -34,18 +34,18 @@ media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnNewBuffer	EsAdapter
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ProcessPendingBuffers	EsAdapterVideo::process_pending_buffers
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::GetNextFramePts	EsAdapterVideo::get_next_frame_pts
 media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ReplaceDiscardedFrames	EsAdapterVideo::replace_discarded_frames
-media/formats/mp2t/es_parser_h264.h	54	(file)	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	(file)	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	missing the function is not written yet; it is a pure helper over Ranges of media-base-s4 and needs no trait (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	missing the function is not written yet; it is a pure helper over Ranges of media-base-s4 and needs no trait (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
-media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	missing the class is not written yet; the dependencies exist (h264-parser, EsParser of media-formats-s2, DecryptConfig of media-base-s5), and set_decrypt_config goes through a trait as in webm_cluster_parser (see lib.rs)
+media/formats/mp2t/es_parser_h264.h	54	(file)	the class EsParserH264 and the trait EsParserH264Buffer are in es_parser_h264
+media/formats/mp2t/es_parser_h264.cc	384	(file)	the constants and the class are in es_parser_h264 (kMinAUDSize is MIN_AUD_SIZE)
+media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	find_ep3b
+media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	adjust_au_for_sample_aes
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	EsParserH264::new
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	EsParserH264::with_encryption
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	EsParserH264::flush (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	EsParserH264::reset_internal (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	find_aud
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	EsParserH264::parse_from_es_queue (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	EsParserH264::emit_frame
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	EsParserH264::update_video_decoder_config
 media/formats/webm/webm_cluster_parser.h	135	(file)	constants, Track, WebMClusterParser and the trait WebMStreamBuffer are in webm_cluster_parser
 media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::track_num	Track::track_num
 media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::ready_buffers	Track::ready_buffers

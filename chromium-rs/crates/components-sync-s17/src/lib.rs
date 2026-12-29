@@ -8,8 +8,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 55 C++ tests of the sync
-//! scheduler are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -39,13 +39,19 @@
 //!
 //! ## Not ported
 //!
-//! - `components/sync/engine/sync_scheduler_impl_unittest.cc` (55 tests): not
-//!   ported yet. The scheduler takes a [`sync_scheduler_impl::DelayProvider`],
-//!   so the tests can use a mock delay provider.
+//! - `components/sync/engine/sync_scheduler_impl_unittest.cc`: 54 of its 55
+//!   tests are ported in `sync_scheduler_impl::tests`. The test that is not
+//!   ported is listed below.
 //!
 //! ## Tests not ported
 //!
-//! - `components/sync/engine/sync_scheduler_impl_unittest.cc` (55 tests).
+//! - `components/sync/engine/sync_scheduler_impl_unittest.cc`:
+//!   `PartialFailureWillExponentialBackoff`. The test sets the blocking mode of
+//!   a data type to `kExponentialBackoffRetrying` while the type is still
+//!   backed off. The mode is private to `DataTypeTracker` in
+//!   `components-sync-s4`. Its public `NudgeTracker` API changes the mode only
+//!   after the backoff has expired, so this state cannot be reached through
+//!   it. The length of the backoff is read with `get_type_last_backoff_interval`.
 //!
 //! The tests of `operation_token_unittest.cc` (5), `request_throttler_unittest.cc`
 //! (2), `sync_server_connection_manager_unittest.cc` (10, in
@@ -74,6 +80,10 @@
 //!   [`history_sync_session_durations_metrics_recorder::HistorySyncState`] trait
 //!   that has the three calls the C++ makes on the sync service. The default
 //!   type parameter is `dyn SyncService`, so existing users compile unchanged.
+//! - The scheduler tests replace the gmock syncer with a fake engine that runs
+//!   scripted steps, and the gmock delay provider with a delay handle that
+//!   uses `BackoffDelayProvider` until a test mocks it. The run loop moves the
+//!   task queue's clock, as the C++ `TaskEnvironment` with mock time does.
 //! - Logging (`SDVLOG`, `DVLOG`) is left out.
 
 pub mod commit_response_event;

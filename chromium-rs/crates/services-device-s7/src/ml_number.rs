@@ -231,7 +231,8 @@ macro_rules! impl_saturated_int {
 impl_saturated_int!(i8, u8, i32, u32, i64, u64);
 
 /// `fp16_ieee_from_fp32_value`: the binary16 value nearest to `f`, with ties to
-/// even. Overflow gives infinity, and every NaN becomes the quiet NaN 0x7E00.
+/// even. Overflow gives infinity, and every NaN becomes the quiet NaN 0x7E00
+/// with its sign.
 pub fn fp16_ieee_from_fp32_value(f: f32) -> u16 {
     let scale_to_inf = f32::from_bits(0x7780_0000); // 2^112
     let scale_to_zero = f32::from_bits(0x0880_0000); // 2^-110

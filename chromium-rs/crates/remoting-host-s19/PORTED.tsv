@@ -1,0 +1,87 @@
+# C++ file	lines	function	in Rust
+remoting/host/backoff_timer.h	30	(file)	BackoffTimer
+remoting/host/backoff_timer.h	30	BackoffTimer::IsRunning	is_running
+remoting/host/backoff_timer.cc	39	(file)	BackoffTimer
+remoting/host/backoff_timer.cc	39	BackoffTimer::Start	start
+remoting/host/backoff_timer.cc	39	BackoffTimer::Stop	stop
+remoting/host/backoff_timer.cc	39	BackoffTimer::StartTimer	start_timer
+remoting/host/backoff_timer.cc	39	BackoffTimer::OnTimerFired	on_timer_fired
+remoting/host/ftl_signaling_connector.h	35	(file)	FtlSignalingConnector
+remoting/host/ftl_signaling_connector.cc	99	(file)	BACKOFF_POLICY
+remoting/host/ftl_signaling_connector.cc	99	SignalStrategyErrorToString	signal_strategy_error_to_string
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::FtlSignalingConnector	new
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::~FtlSignalingConnector	builtin Drop
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::Start	start
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::OnSignalingStateChanged	on_signaling_state_changed
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::OnNetworkChanged	on_network_changed
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::TryReconnect	try_reconnect
+remoting/host/ftl_signaling_connector.cc	99	FtlSignalingConnector::DoReconnect	do_reconnect
+remoting/host/host_event_logger_posix.cc	88	(file)	SystemLog
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::HostEventLoggerPosix	new
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::~HostEventLoggerPosix	builtin Drop
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnClientAuthenticated	on_client_authenticated
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnClientDisconnected	on_client_disconnected
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnClientAccessDenied	on_client_access_denied
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnClientRouteChange	on_client_route_change
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnHostShutdown	on_host_shutdown
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::OnHostStarted	on_host_started
+remoting/host/host_event_logger_posix.cc	88	HostEventLoggerPosix::Log	log
+remoting/host/host_event_logger_posix.cc	88	HostEventLogger::Create	create
+remoting/host/ipc_peer_session.h	130	(file)	PeerSession, PeerSessionFactory
+remoting/host/ipc_peer_session.cc	294	(file)	GetDesktopSessionCallback, UnboundPeerSession
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::IpcPeerSession	new
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::~IpcPeerSession	builtin Drop
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::Start	start
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::RequestDesktopSession	request_desktop_session
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::GetIceConfig	get_ice_config
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::RequestPairing	request_pairing
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::DisconnectSession	disconnect_session
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::OnSessionServicesClientConnected	on_session_services_client_connected
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::transport	transport
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::Start	start
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::ProcessTransportInfo	process_transport_info
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::SendTransportInfo	send_transport_info
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::OnPeerSessionDisconnected	on_peer_session_disconnected
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::OnEventHandlerDisconnected	on_event_handler_disconnected
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::NotifySessionClosed	notify_session_closed
+remoting/host/ipc_peer_session.cc	294	IpcPeerSession::DoNotifySessionClosed	do_notify_session_closed
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::IpcPeerSessionFactory	new
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::~IpcPeerSessionFactory	builtin Drop
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::EnsureBound	ensure_bound
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::OnPeerSessionManagerDisconnected	on_peer_session_manager_disconnected
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::OnDesktopSessionManagerDisconnected	on_desktop_session_manager_disconnected
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::set_request_pairing_callback	set_request_pairing_callback
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::SetRequiredUsername	set_required_username
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::GetDesktopSession	get_desktop_session
+remoting/host/ipc_peer_session.cc	294	IpcPeerSessionFactory::Create	create_session
+remoting/base/queued_task_poster.h	26	(file)	QueuedTaskPoster
+remoting/base/queued_task_poster.cc	44	(file)	QueuedTaskPoster
+remoting/base/queued_task_poster.cc	44	QueuedTaskPoster::QueuedTaskPoster	new
+remoting/base/queued_task_poster.cc	44	QueuedTaskPoster::~QueuedTaskPoster	builtin Drop
+remoting/base/queued_task_poster.cc	44	QueuedTaskPoster::AddTask	add_task
+remoting/base/queued_task_poster.cc	44	ConsumeTaskQueue	consume_task_queue
+remoting/base/queued_task_poster.cc	44	QueuedTaskPoster::TransferTaskQueue	transfer_task_queue
+remoting/base/typed_buffer.h	59	(file)	TypedBuffer
+remoting/base/typed_buffer.h	59	TypedBuffer::TypedBuffer	builtin Default
+remoting/base/typed_buffer.h	59	TypedBuffer::TypedBuffer	with_length
+remoting/base/typed_buffer.h	59	TypedBuffer::operator=	builtin assignment
+remoting/base/typed_buffer.h	59	TypedBuffer::operator*	deref
+remoting/base/typed_buffer.h	59	TypedBuffer::operator->	deref
+remoting/base/typed_buffer.h	59	TypedBuffer::get	get
+remoting/base/typed_buffer.h	59	TypedBuffer::operator*	deref_mut
+remoting/base/typed_buffer.h	59	TypedBuffer::operator->	deref_mut
+remoting/base/typed_buffer.h	59	TypedBuffer::get	get_mut
+remoting/base/typed_buffer.h	59	TypedBuffer::length	length
+remoting/base/typed_buffer.h	59	TypedBuffer::Swap	swap
+remoting/protocol/ice_config_fetcher_default.h	38	(file)	IceConfigFetcherDefault
+remoting/protocol/ice_config_fetcher_default.cc	109	(file)	traffic_annotation
+remoting/protocol/ice_config_fetcher_default.cc	109	IceConfigFetcherDefault::IceConfigFetcherDefault	new
+remoting/protocol/ice_config_fetcher_default.cc	109	IceConfigFetcherDefault::GetIceConfig	get_ice_config
+remoting/protocol/ice_config_fetcher_default.cc	109	IceConfigFetcherDefault::OnResponse	on_response
+remoting/protocol/it2me_host_authenticator_factory.h	39	(file)	It2MeHostAuthenticatorFactory
+remoting/protocol/it2me_host_authenticator_factory.cc	40	(file)	null_validation_callback, NullAuthenticatorFactory
+remoting/protocol/it2me_host_authenticator_factory.cc	40	It2MeHostAuthenticatorFactory::It2MeHostAuthenticatorFactory	new
+remoting/protocol/it2me_host_authenticator_factory.cc	40	It2MeHostAuthenticatorFactory::AddSharedSecretAuth	add_shared_secret_auth
+remoting/protocol/it2me_host_authenticator_factory.cc	40	It2MeHostAuthenticatorFactory::AddSessionAuthzAuth	add_session_authz_auth
+remoting/protocol/it2me_host_authenticator_factory.cc	40	It2MeHostAuthenticatorFactory::CreateAuthenticator	create_authenticator
+remoting/protocol/it2me_host_authenticator_factory.cc	40	It2MeHostAuthenticatorFactory::Clone	clone_factory

@@ -78,13 +78,13 @@ chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Is
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	WifiLanMedium::connect_to_service
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ConnectToService	WifiLanMedium::connect_to_service_at
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoConnect	WifiLanMedium::do_connect
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnConnect	WifiLanMedium::on_connect
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnConnect	connect_result (the outcome of do_connect and of connect_to_service_at_async)
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ListenForService	WifiLanMedium::listen_for_service
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoListenForService	WifiLanMedium::do_listen_for_service (port and the first network)
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkStateList	WifiLanMedium::do_listen_for_service (the empty-list check of step 1)
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkProperties	WifiLanMedium::do_listen_for_service (steps 2 and 3, with local_ipv4_address)
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnTcpServerSocketCreated	WifiLanMedium::do_listen_for_service (server socket and endpoint check)
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnFirewallHoleCreated	WifiLanMedium::do_listen_for_service (firewall hole)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::DoListenForService	listen_prepare (port and the first network)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkStateList	listen_prepare (the empty-list check of step 1)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnGetNetworkProperties	listen_prepare (steps 2 and 3, with local_ipv4_address)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnTcpServerSocketCreated	listen_socket_parameters (server socket and endpoint check)
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::OnFirewallHoleCreated	listen_socket_parameters (firewall hole)
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartDiscovery	WifiLanMedium::start_discovery
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopDiscovery	WifiLanMedium::stop_discovery
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::ServiceFound	on_service_found (called by MdnsObserverTarget::service_found)
@@ -92,6 +92,6 @@ chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Se
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::GetDynamicPortRange	WifiLanMedium::get_dynamic_port_range
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StartAdvertising	WifiLanMedium::start_advertising
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::StopAdvertising	WifiLanMedium::stop_advertising
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishConnectAttempt	WifiLanMedium::finish_connect_attempt
-chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishListenAttempt	WifiLanMedium::finish_listen_attempt
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishConnectAttempt	finish_connect_attempt
+chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::FinishListenAttempt	finish_listen_attempt
 chrome/services/sharing/nearby/platform/wifi_lan_medium.cc	535	WifiLanMedium::Shutdown	WifiLanMedium::drop (Shutdown runs from the destructor)

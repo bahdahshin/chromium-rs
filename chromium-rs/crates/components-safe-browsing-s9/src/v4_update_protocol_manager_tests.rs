@@ -253,7 +253,7 @@ fn test_get_updates_error_handling_network() {
     // Failed request status should result in error.
     f.pm.on_url_loader_complete_internal(
         TimeTicks::default(),
-        -106, // net::ERR_CONNECTION_RESET
+        net_base_s2::net_error_list::ERR_CONNECTION_RESET,
         0,
         &[],
     );

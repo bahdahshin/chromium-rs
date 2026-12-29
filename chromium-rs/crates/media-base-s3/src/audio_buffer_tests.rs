@@ -331,16 +331,35 @@ fn trim_range_planar() {
 }
 
 #[test]
-fn trim_bitstream_is_ignored() {
-    let data = [1u8, 2];
-    let mut buffer = AudioBuffer::copy_bitstream_from(
-        spec(SampleFormat::Ac3, ChannelLayout::Stereo, 2, 1536),
+fn trim_bitstream_buffer() {
+    let frames = SAMPLE_RATE / 10;
+    let trim_frames = SAMPLE_RATE / 100;
+    let timestamp = TimeDelta::from_millis(25);
+    let data = [0x0b_u8, 0x77, 0x01, 0x02];
+    let mut bitstream = AudioBuffer::copy_bitstream_from(
+        spec_at(
+            SampleFormat::Ac3,
+            ChannelLayout::Stereo,
+            2,
+            SAMPLE_RATE,
+            frames,
+        ),
         &data,
-        NO_TIMESTAMP,
+        timestamp,
         None,
     );
-    buffer.trim_start(100);
-    assert_eq!(buffer.bitstream_data(), &data);
+    let initial_ptr = bitstream.bitstream_data().as_ptr() as usize;
+    let initial_duration = bitstream.duration();
+
+    // Trims of a bitstream are not applied, so the frames, the duration and
+    // the memory stay as they were.
+    bitstream.trim_start(trim_frames);
+    bitstream.trim_end(trim_frames);
+    bitstream.trim_range(0, trim_frames);
+    assert_eq!(bitstream.frame_count(), frames);
+    assert_eq!(bitstream.duration(), initial_duration);
+    assert_eq!(bitstream.bitstream_data().as_ptr() as usize, initial_ptr);
+    assert_eq!(bitstream.bitstream_data(), &data);
 }
 
 #[test]
@@ -1468,6 +1487,7 @@ fn planar_accessors_match_each_other() {
     assert_eq!(planar.len(), 2);
     for (ch, plane) in planar.iter().enumerate() {
         let channel = buffer.planar_channel(ch);
+        assert_eq!(plane.as_ptr(), channel.as_ptr());
         assert_eq!(plane.len(), channel.len());
         assert_eq!(channel.len(), frames as usize * 4);
     }
@@ -1495,18 +1515,32 @@ fn trim_updates_data_spans() {
         TimeDelta::ZERO,
         |ch, i| (ch * 1000 + i) as i16,
     );
+    // The memory position of frame 0 of each channel, before any trim. A
+    // trim from the start moves the data span forward in place.
+    let planar_base = [
+        planar.planar_channel(0).as_ptr() as usize,
+        planar.planar_channel(1).as_ptr() as usize,
+    ];
+    let interleaved_base = interleaved.interleaved_data().as_ptr() as usize;
     // The frames that remain. Each frame i has the values i and 1000 + i.
     let mut model: Vec<usize> = (0..100).collect();
-    // Both buffers have the same frames, so one model serves for both.
-    fn check_planar(buffer: &AudioBuffer, model: &[usize]) {
+    // Both buffers have the same frames, so one model serves for both. The
+    // data span starts at the first frame that remains, which is `model[0]`.
+    fn check_planar(buffer: &AudioBuffer, model: &[usize], base: [usize; 2]) {
         assert_eq!(buffer.frame_count() as usize, model.len());
-        for ch in 0..2 {
+        for (ch, &base_ch) in base.iter().enumerate() {
             let want: Vec<f32> = model.iter().map(|&i| (ch * 1000 + i) as f32).collect();
             assert_eq!(buffer.planar_channel_cast::<f32>(ch), want);
             assert_eq!(buffer.planar_channel(ch).len(), model.len() * 4);
+            if let Some(&first) = model.first() {
+                assert_eq!(
+                    buffer.planar_channel(ch).as_ptr() as usize,
+                    base_ch + first * 4
+                );
+            }
         }
     }
-    fn check_interleaved(buffer: &AudioBuffer, model: &[usize]) {
+    fn check_interleaved(buffer: &AudioBuffer, model: &[usize], base: usize) {
         assert_eq!(buffer.frame_count() as usize, model.len());
         let want: Vec<i16> = model
             .iter()
@@ -1514,40 +1548,46 @@ fn trim_updates_data_spans() {
             .collect();
         assert_eq!(buffer.interleaved_data_cast::<i16>(), want);
         assert_eq!(buffer.interleaved_data().len(), model.len() * 4);
+        if let Some(&first) = model.first() {
+            assert_eq!(
+                buffer.interleaved_data().as_ptr() as usize,
+                base + first * 4
+            );
+        }
     }
 
     // Same steps for both buffers.
     planar.trim_end(20);
     interleaved.trim_end(20);
     model.truncate(80);
-    check_planar(&planar, &model);
-    check_interleaved(&interleaved, &model);
+    check_planar(&planar, &model, planar_base);
+    check_interleaved(&interleaved, &model, interleaved_base);
     planar.trim_start(10);
     interleaved.trim_start(10);
     model.drain(..10);
-    check_planar(&planar, &model);
-    check_interleaved(&interleaved, &model);
+    check_planar(&planar, &model, planar_base);
+    check_interleaved(&interleaved, &model, interleaved_base);
     planar.trim_range(0, 5);
     interleaved.trim_range(0, 5);
     model.drain(..5);
-    check_planar(&planar, &model);
-    check_interleaved(&interleaved, &model);
-    // Interior trim: frames 10..30 of the remaining buffer.
+    check_planar(&planar, &model, planar_base);
+    check_interleaved(&interleaved, &model, interleaved_base);
+    // Interior trim: frames 10..30 of the remaining buffer. The start stays.
     planar.trim_range(10, 30);
     interleaved.trim_range(10, 30);
     model.drain(10..30);
-    check_planar(&planar, &model);
-    check_interleaved(&interleaved, &model);
+    check_planar(&planar, &model, planar_base);
+    check_interleaved(&interleaved, &model, interleaved_base);
     // Trim all remaining frames, then 0-frame trims stay safe.
     let remaining = planar.frame_count();
     planar.trim_start(remaining);
     interleaved.trim_start(remaining);
     model.clear();
-    check_planar(&planar, &model);
-    check_interleaved(&interleaved, &model);
+    check_planar(&planar, &model, planar_base);
+    check_interleaved(&interleaved, &model, interleaved_base);
     planar.trim_start(0);
     planar.trim_end(0);
-    check_planar(&planar, &model);
+    check_planar(&planar, &model, planar_base);
 }
 
 #[test]

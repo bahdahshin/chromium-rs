@@ -8,6 +8,9 @@
 //!   [`account_info_util`].
 //! - `components/signin/internal/identity_manager/account_tracker_service.{h,cc}`:
 //!   in [`account_tracker_service`], partly (see below).
+//! - `components/signin/internal/identity_manager/account_fetcher_service.{h,cc}`:
+//!   in [`account_fetcher_service`]. Its user info, capabilities and image
+//!   requests are traits, since the Gaia request layer is in no slice.
 //! - `components/signin/public/browser/account_switching_promo_prefs.{h,cc}`: in
 //!   [`account_switching_promo_prefs`].
 //! - `components/signin/public/identity_manager/account_state_fetcher.{h,cc}`: in
@@ -22,8 +25,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 48 C++ tests of the account
-//! tracker are not ported.
+//! This crate has not been accepted, because the values in the tests of the
+//! account tracker and of four other files have not been compared with the
+//! C++.
 //!
 //! ## Differences from the C++
 //!
@@ -61,49 +65,48 @@
 //!   task on a `TaskQueue`, and the test-only delay setter is not ported. Use
 //!   `enforce_timeout_reached_for_testing` instead.
 //!
+//! - [`account_fetcher_service::AccountFetcherService`] is ported with its
+//!   dependencies as traits: the client, the token service, the factory of the
+//!   user info and capabilities fetches, and the image fetcher. `Initialize`
+//!   is part of `new`. The token service calls the service's
+//!   `on_refresh_token_*` methods itself, instead of the C++ observer
+//!   registration. The network does not check an access token before a user
+//!   info request is pending.
+//! - The `fetch` tests of `account_tracker_service/tests/fetch.rs` drive the
+//!   tracker with a fake of the fetcher's calls. The C++ `ReturnFetchResults`
+//!   also checks that the request is pending. The fake has no requests, so that
+//!   check is not made. The `fetcher` tests of `account_tracker_service/tests/fetcher.rs`
+//!   use the real service, and their fake requests check that they are pending.
+//! - The C++ `FakeImageDecoder` decodes any image data to a 2 by 3 image. The
+//!   fake fetcher uses the same image.
+//!
 //! ## Not ported
 //!
-//! - `account_tracker_service_unittest.cc`: 48 of its 67 tests are not ported
-//!   yet. They run the account fetcher: `AccountFetcherService`, its capability
-//!   fetcher and the factory of the fakes, the network through a URL loader
-//!   fake, and `FakeProfileOAuth2TokenService`. `AccountFetcherService` is in no
-//!   crate, so the port of it is still missing work. The tests not ported are:
-//!   TokenAvailable, TokenAvailable_Revoked, TokenAvailable_UserInfo_ImageSuccess,
-//!   TokenAvailable_UserInfo_ImageFailure,
-//!   TokenAvailable_UserInfo_Revoked, TokenAvailable_UserInfoFailed,
-//!   TokenAvailable_AccountCapabilities* (8), ForceRefreshUserInfo_* (4),
-//!   TokenAvailableTwice_UserInfoOnce, TokenAlreadyExists,
-//!   TwoTokenAvailable_TwoUserInfo, TwoTokenAvailable_OneUserInfo,
-//!   AccountSeeded_TokenAvailable_UserInfoSuccess, RefreshAccount_FetchImageSuccess,
-//!   GetAccounts, GetAccountInfo_TokenAvailable, GetAccountInfo_TokenAvailable_GaiaIdEnforcementDisabled,
-//!   GetAccountInfo_TokenAvailable_UserInfo, GetAccountInfo_TokenAvailable_EnableNetwork,
-//!   FindAccountInfoByGaiaId, FindAccountInfoByEmail, Persistence,
-//!   Persistence_LoadAccountImagesFromDiskFails, UpgradeToFullAccountInfo,
-//!   TimerRefresh, FetchAccountCapabilitiesOnRestart (2), ChildAccountBasic,
-//!   ChildAccountWithSecondaryEdu, UnsupervisedAccountUpdatedAndRevoked,
-//!   ChildAccountUpdatedAndRevoked, ChildAccountUpdatedTwiceThenRevoked,
-//!   ChildAccountGraduation, RemoveAccountBeforeImageFetchDone,
-//!   RemoveAccountBeforeCapabilitiesFetched, AdvancedProtectionAccountBasic and
-//!   RemoveAccountDuringAccountUpdates.
-//! - `SimulateSuccessfulFetchOfAccountInfo` and `SimulateAccountImageFetch`, the
-//!   friend helpers of the header. They are defined in `identity_test_utils.cc`,
-//!   which no slice has.
-//! - `account_state_fetcher_unittest.cc`: all four tests are ported, in
-//!   `account_state_fetcher::tests`, and the identity manager runs on fake
-//!   services there.
+//! - The test inputs and values of `account_info_util_unittest.cc`,
+//!   `account_switching_promo_prefs_unittest.cc`,
+//!   `account_state_fetcher_unittest.cc` and `context_lost_exit_handler_unittest.cc`
+//!   have not been compared with the Rust tests yet.
+//! - The Gaia requests are not in this crate. The C++ `AccountInfoFetcherGaia`,
+//!   `AccountCapabilitiesFetcher` and `ImageFetcherImpl` are in no slice. The
+//!   `fetcher` tests answer these requests with fakes, which complete a request
+//!   when the test responds to it. The access token step is not modelled.
 //!
 //! ## Tests not ported
 //!
-//! None of the tests of `account_info_util_unittest.cc`,
-//! `account_switching_promo_prefs_unittest.cc` and
-//! `context_lost_exit_handler_unittest.cc` are left out. Of the 67 tests of
-//! `account_tracker_service_unittest.cc`, 19 are ported. The 48 listed under
-//! "Not ported" are not. The `remove_account_during_*` tests in
-//! `account_tracker_service/tests.rs` are not ports of C++ test names: they check
-//! the tracker's callbacks when an account is removed inside a callback. The C++
-//! test `RemoveAccountDuringAccountUpdates` is still in the list above.
+//! The 28 tests of `account_tracker_service_unittest.cc` that check the account
+//! fetcher are in `account_tracker_service/tests/fetcher.rs`. They run the real
+//! [`account_fetcher_service::AccountFetcherService`] with the fake requests
+//! described above, in the order of the C++ file. The 20 tests in
+//! `account_tracker_service/tests/fetch.rs` run the tracker with a fake of the
+//! fetcher's calls. The other tests are in `account_tracker_service/tests.rs`.
+//!
+//! The `remove_account_during_*` tests of `account_tracker_service/tests.rs` are
+//! ports of single sections of `RemoveAccountDuringAccountUpdates`. The full
+//! test, with all six sections, is `remove_account_during_account_updates` in
+//! `account_tracker_service/tests/fetch.rs`.
 
 pub mod account_capabilities;
+pub mod account_fetcher_service;
 pub mod account_info_util;
 pub mod account_state_fetcher;
 pub mod account_switching_promo_prefs;

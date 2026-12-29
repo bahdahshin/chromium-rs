@@ -248,3 +248,7 @@ pub trait VisitedLinkDatabase {
         )
     }
 }
+
+#[cfg(test)]
+#[path = "visited_link_database_tests.rs"]
+mod tests;

@@ -457,8 +457,7 @@ pub type InitResultOrErrorCallback = Box<dyn FnOnce(InitResultOrError)>;
 /// The C++ anonymous-namespace function `GroupResIdPerShardId`: the IDs of
 /// `excluded_list`, one sorted set of unique IDs for each shard.
 ///
-/// An ID whose shard is not below `size_of_shards` is left out. The C++ code
-/// indexes the vector with it and has undefined behaviour there.
+/// An ID whose shard is not below `size_of_shards` is left out.
 pub fn group_res_id_per_shard_id(
     excluded_list: Vec<ResIdAndShardId>,
     size_of_shards: usize,

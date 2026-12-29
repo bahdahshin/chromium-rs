@@ -410,15 +410,14 @@ impl HttpCacheWriters {
             // then this transaction waits for the read to complete and gets its
             // buffer filled with the data returned from that read.
             if st.next_state != State::None {
-                st.waiting_for_read.insert(
-                    id,
-                    WaitingForRead {
-                        read_buf: buf,
-                        read_buf_len: buf_len,
-                        write_len: 0,
-                        callback,
-                    },
-                );
+                // `emplace`: a transaction that is already waiting keeps its
+                // first entry, and the new callback is dropped with the value.
+                st.waiting_for_read.entry(id).or_insert(WaitingForRead {
+                    read_buf: buf,
+                    read_buf_len: buf_len,
+                    write_len: 0,
+                    callback,
+                });
                 return ERR_IO_PENDING;
             }
             assert!(st.callback.is_none(), "Writers::Read: callback in use");

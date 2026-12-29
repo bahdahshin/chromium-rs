@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the model fetcher and the page
-//! handler are not ported, with their C++ tests, and the features controller
-//! has not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -19,15 +18,22 @@
 //!   `create_if_enabled`.
 //! - `components/optimization_guide/core/model_execution/manifest_broker/asset_priorities.{h,cc}`
 //!   is [`asset_priorities`]. Its functions and its unit tests are ported.
+//! - `components/optimization_guide/core/delivery/prediction_model_fetcher_impl.{h,cc}`
+//!   is [`prediction_model_fetcher_impl`]. The URL loader is the trait
+//!   [`prediction_model_fetcher_impl::ModelsUrlLoader`].
+//! - `components/optimization_guide/optimization_guide_internals/webui/optimization_guide_internals_page_handler_impl.{h,cc}`
+//!   is [`optimization_guide_internals_page_handler_impl`]. The page is the mojom
+//!   `Page`, reached through a `Remote`.
 //! - `media/gpu/buffer_validation.{h,cc}` is [`buffer_validation`]. `GetFileSize`
 //!   takes an `OwnedFd`, and reads the size from a duplicate of it. The duplicate
 //!   shares the file offset, so the offset is at the start after a successful
 //!   call, as in the C++. `VerifyGpuMemoryBufferHandle`
 //!   takes the optional file size callback as `Option<&dyn Fn() -> usize>`.
 //! - `components/optimization_guide/core/model_execution/model_execution_features_controller.{h,cc}`
-//!   is [`model_execution_features_controller`]. Identity manager events are
-//!   forwarded by the host to `on_primary_account_changed` and
-//!   `on_extended_account_info_updated`, in place of the C++ `ScopedObservation`.
+//!   is [`model_execution_features_controller`]. The identity manager's events
+//!   reach the controller through [`model_execution_features_controller::AccountChangeObserver`],
+//!   which `start_observing_account_changes` registers, in place of the C++
+//!   `ScopedObservation`.
 //! - `components/variations/synthetic_trial_registry.{h,cc}` is
 //!   [`synthetic_trial_registry`]. Its dependency
 //!   `synthetic_trials_active_group_id_provider.{h,cc}` is
@@ -38,17 +44,8 @@
 //!
 //! ## Not ported
 //!
-//! - `components/optimization_guide/core/delivery/prediction_model_fetcher_impl.{h,cc}`:
-//!   not ported yet. It needs a URL loader trait, the `GetModelsRequest` and
-//!   `GetModelsResponse` protos, the UMA histograms, and the variations header
-//!   helper. Its unit test file `prediction_model_fetcher_impl_unittest.cc` is
-//!   not ported either.
-//! - `ModelExecutionFeaturesController::StartObservingAccountChanges` in
-//!   `model_execution_features_controller.cc` has no Rust method. The host
-//!   forwards identity manager events, so that C++ observer setup is not ported.
-//! - `components/optimization_guide/optimization_guide_internals/webui/optimization_guide_internals_page_handler_impl.{h,cc}`:
-//!   not ported yet. It needs the mojom `Page` and the `OptimizationGuideLogger`
-//!   observer. Its unit test file is not ported either.
+//! Every function row of `PORTED.tsv` has a Rust counterpart. None is marked
+//! `missing`.
 //!
 //! ## Tests not ported
 //!
@@ -62,7 +59,13 @@
 //! - `buffer_validation_unittest.cc`: all 7 tests are ported. They open
 //!   `/dev/zero` as the plane descriptor.
 //! - `model_execution_features_controller_unittest.cc`: all 15 tests are ported
-//!   in `model_execution_features_controller/tests.rs`.
+//!   in `model_execution_features_controller/tests.rs`. The C++ fixture reaches
+//!   the identity manager through `IdentityTestEnvironment`, which is not in
+//!   this slice, so the test identity manager is a fake that the test drives.
+//!   The two tests of the account adapter (`account_observer_tests`) call its
+//!   methods directly. The registration in `start_observing_account_changes`
+//!   is not exercised by a test, because the identity manager's test fake is
+//!   private to `components-signin-s6`.
 //! - `synthetic_trial_registry_unittest.cc`: all 10 tests are ported in
 //!   `synthetic_trial_registry/tests.rs`. The fixture's
 //!   `InitCrashKeys`/`ClearCrashKeysInstanceForTesting` calls are not ported:
@@ -76,8 +79,13 @@
 //!   from the fixtures `vp8-I-frame-320x240`, `vp8-P-frame-320x240` or
 //!   `vp8-corrupt-I-frame`. Those files, and any `media/test/data` directory, are
 //!   not in the source tree, so the tests cannot run.
-//! - `prediction_model_fetcher_impl_unittest.cc` and
-//!   `optimization_guide_internals_page_handler_impl_unittest.cc`: not ported yet.
+//! - `prediction_model_fetcher_unittest.cc`: all 5 tests are ported in
+//!   `prediction_model_fetcher_impl::tests`. The C++ file tests
+//!   `PredictionModelFetcherImpl`; there is no `prediction_model_fetcher_impl_unittest.cc`.
+//! - `optimization_guide_internals_page_handler_impl_unittest.cc`: all 5 tests
+//!   are ported in `optimization_guide_internals_page_handler_impl::tests`. The
+//!   event time of a log message is `Time::UNIX_EPOCH` in the tests, and the
+//!   tests do not check it.
 //!
 //! ## Differences from the C++
 //!
@@ -86,6 +94,11 @@
 //!   `chromium_base::strings::trim_ascii_whitespace`, as `TRIM_WHITESPACE` does.
 //! - `AssetPriorities::from_manifest` takes the manifest and the usage tracker as
 //!   references.
+//! - `ModelExecutionFeaturesController::new` does not register with the identity
+//!   manager. The C++ constructor calls `StartObservingAccountChanges`, but the
+//!   Rust constructor takes the identity manager as a trait object, so the host
+//!   calls `start_observing_account_changes` with the `IdentityManager` after
+//!   `new`.
 //! - The model execution controller has no global state. Its `FeatureList`,
 //!   `Histograms` and command line are passed in, and the `PrefService` is shared
 //!   through `Rc`.
@@ -96,11 +109,27 @@
 //!   instead of the `AccountInfo`.
 //! - For a use case without required assets, the Rust raises nothing, because it
 //!   treats the missing set as empty.
+//! - `PredictionModelFetcherImpl::new` takes the API key and the version number
+//!   as strings. The caller computes the key with
+//!   `optimization_guide_features::get_optimization_guide_service_api_key`, and
+//!   the version with the version info. The C++ reads both itself.
+//! - The fetcher's loader trait, `ModelsUrlLoader`, reads the body whole, with
+//!   `i64::MAX` bytes as its only bound (`base::ByteSize::Max()`).
+//! - The fetcher's loader trait, `ModelsUrlLoader`, also adds the variations
+//!   header, as `variations::CreateSimpleURLLoaderWithVariationsHeader` does for a
+//!   request that is not incognito and not signed in.
+//! - The page handler does not send a log message whose text or file name is not
+//!   UTF-8, because the mojom field is a `string`. The C++ sends the bytes.
+//! - The page handler and the observers hold `Weak` references: a dropped
+//!   handler is removed from both loggers, and a disallowed global logger removes
+//!   its observer while it is notifying.
 
 pub mod asset_priorities;
 pub mod buffer_validation;
 pub mod command_line_top_host_provider;
 pub mod model_execution_features_controller;
+pub mod optimization_guide_internals_page_handler_impl;
+pub mod prediction_model_fetcher_impl;
 pub mod synthetic_trial_registry;
 pub mod synthetic_trials_active_group_id_provider;
 pub mod vp8_decoder;

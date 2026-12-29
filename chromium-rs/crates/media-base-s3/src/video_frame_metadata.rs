@@ -5,8 +5,8 @@
 //! Port of `media/base/video_frame_metadata.h` and `video_frame_metadata.cc`.
 //!
 //! The Android-only `ycbcr_info` field (`gpu::VulkanYCbCrInfo`) is not
-//! ported, and neither is `EffectInfo`'s Android code. The VA-API fields are
-//! on, as `BUILDFLAG(USE_VAAPI)` is on in the Linux build.
+//! ported. The VA-API fields are on, as `BUILDFLAG(USE_VAAPI)` is on in the
+//! Linux build.
 
 use std::collections::BTreeMap;
 

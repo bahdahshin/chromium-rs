@@ -709,7 +709,7 @@ impl AccountTrackerService {
 
     /// `AccountTrackerService::StartTrackingAccount`. Starts tracking
     /// `account_id`, which must not be empty. Does nothing if it is tracked.
-    fn start_tracking_account(&self, account_id: &CoreAccountId) {
+    pub fn start_tracking_account(&self, account_id: &CoreAccountId) {
         // DUMP_WILL_BE_CHECK: a crash report in C++, not a crash.
         debug_assert!(!account_id.empty());
         if self.accounts.borrow().contains_key(account_id) {
@@ -746,14 +746,14 @@ impl AccountTrackerService {
     }
 
     /// `AccountTrackerService::IsTrackingAccount`.
-    fn is_tracking_account(&self, account_id: &CoreAccountId) -> bool {
+    pub fn is_tracking_account(&self, account_id: &CoreAccountId) -> bool {
         self.accounts.borrow().contains_key(account_id)
     }
 
     /// `AccountTrackerService::StopTrackingAccount`. Removes the account from the
     /// tracked accounts, the preferences and the image files. The removed
     /// callback runs when the account had a Gaia ID.
-    fn stop_tracking_account(&self, account_id: &CoreAccountId) {
+    pub fn stop_tracking_account(&self, account_id: &CoreAccountId) {
         let removed = self.accounts.borrow_mut().remove(account_id);
         if let Some(account_info) = removed {
             self.remove_from_prefs(account_info.get_account_id().as_str());

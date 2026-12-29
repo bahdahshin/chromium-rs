@@ -7,8 +7,11 @@
 //! The C++ class blocks the calling thread while a mojo call on a background
 //! sequence completes. The mojo handles of this tree (data pipes, remotes) are
 //! `Rc`-based and cannot be shared with another thread, so the port runs on the
-//! calling thread. The calls that the C++ waits for are the synchronous traits
-//! of this file, and each returns its result at once. The steps of the C++
+//! calling thread. The blocking calls (`connect_to_service`,
+//! `listen_for_service`) return when the socket factory answers during the
+//! call. The asynchronous calls (`connect_to_service_async`,
+//! `connect_to_service_at_async`, `listen_for_service_async`) return at once,
+//! and run their callback when the factory answers. The steps of the C++
 //! callback chains (`DoConnect`, `OnConnect`, and the listen chain) run in the
 //! same order, one after another.
 //!
@@ -258,6 +261,31 @@ pub trait TcpSocketFactory {
         port: TcpServerSocketPort,
         backlog: u32,
     ) -> ServerSocketOutcome;
+
+    /// `CreateTCPConnectedSocket(...)` with its callback. The callback may run
+    /// after this call returns, as the mojo reply does. The default body runs
+    /// the callback at once, with the outcome of `create_tcp_connected_socket`.
+    fn create_tcp_connected_socket_async(
+        &self,
+        timeout: Duration,
+        remote_addr_list: &AddressList,
+        on_done: Box<dyn FnOnce(ConnectedSocketOutcome)>,
+    ) {
+        on_done(self.create_tcp_connected_socket(timeout, remote_addr_list));
+    }
+
+    /// `CreateTCPServerSocket(...)` with its callback. The callback may run
+    /// after this call returns. The default body runs the callback at once,
+    /// with the outcome of `create_tcp_server_socket`.
+    fn create_tcp_server_socket_async(
+        &self,
+        local_addr: &IPAddress,
+        port: TcpServerSocketPort,
+        backlog: u32,
+        on_done: Box<dyn FnOnce(ServerSocketOutcome)>,
+    ) {
+        on_done(self.create_tcp_server_socket(local_addr, port, backlog));
+    }
 }
 
 /// `sharing::mojom::FirewallHoleFactory`: the call that this class makes.
@@ -313,8 +341,10 @@ type DiscoveryTable = BTreeMap<String, DiscoveredServiceCallback>;
 /// `nearby::chrome::WifiLanMedium`.
 ///
 /// The C++ class is used from several threads, and each call blocks until its
-/// result is there. Here every call returns at once, so no call can be pending
-/// when the medium is destroyed.
+/// result is there. A call that is waiting when the medium is destroyed gets
+/// no socket. Here a call that is waiting is an asynchronous call, which keeps
+/// its callback until the factory answers, and destroying the medium runs that
+/// callback with `None`.
 pub struct WifiLanMedium {
     /// The queue that the sockets of this medium are attached to.
     task_queue: TaskQueue,
@@ -331,14 +361,118 @@ pub struct WifiLanMedium {
     mdns_manager: Option<Rc<dyn MdnsManager>>,
     /// `discovery_callbacks_`. Shared with the observer, which holds a `Weak`.
     discovery_callbacks: Rc<RefCell<DiscoveryTable>>,
-    /// `pending_connect_waitable_events_`: the connect calls that have not
-    /// finished.
-    pending_connect_events: RefCell<BTreeSet<u64>>,
-    /// `pending_listen_waitable_events_`: the listen calls that have not
-    /// finished.
-    pending_listen_events: RefCell<BTreeSet<u64>>,
+    /// The calls that have not finished. Shared with the callbacks that the
+    /// socket factory keeps.
+    pending: Rc<PendingCalls>,
     /// The number of the next call.
     next_event_id: Cell<u64>,
+}
+
+/// The callback of `connect_to_service_async()`. It gets the socket, or `None`
+/// when the call fails or is canceled.
+pub type ConnectDone = Box<dyn FnOnce(Option<WifiLanSocket>)>;
+
+/// The callback of `listen_for_service_async()`. It gets the server socket, or
+/// `None` when the call fails.
+pub type ListenDone = Box<dyn FnOnce(Option<WifiLanServerSocket>)>;
+
+/// The calls of the medium that have not finished. The two sets are the C++
+/// `pending_connect_waitable_events_` and `pending_listen_waitable_events_`.
+/// An asynchronous call also keeps its callback here, so that destroying the
+/// medium can finish it. The factory's callbacks hold a `Weak` reference to
+/// this table, so a completion that comes after the medium is gone finds no
+/// call.
+#[derive(Default)]
+struct PendingCalls {
+    connects: RefCell<BTreeSet<u64>>,
+    listens: RefCell<BTreeSet<u64>>,
+    connect_callbacks: RefCell<BTreeMap<u64, ConnectDone>>,
+    listen_callbacks: RefCell<BTreeMap<u64, ListenDone>>,
+}
+
+/// `FinishConnectAttempt(event, result)`. The result is recorded once. An event
+/// that is not pending is ignored. Otherwise the callback of the call, if it
+/// has one, is returned, so that the caller runs it outside any borrow.
+fn finish_connect_attempt(
+    pending: &PendingCalls,
+    histograms: &Histograms,
+    event: u64,
+    result: ConnectResult,
+) -> Option<ConnectDone> {
+    if !pending.connects.borrow_mut().remove(&event) {
+        return None;
+    }
+    histograms.record(CONNECT_RESULT_HISTOGRAM, i64::from(result as i32));
+    pending.connect_callbacks.borrow_mut().remove(&event)
+}
+
+/// `FinishListenAttempt(event, result)`, as `finish_connect_attempt`.
+fn finish_listen_attempt(
+    pending: &PendingCalls,
+    histograms: &Histograms,
+    event: u64,
+    result: ListenResult,
+) -> Option<ListenDone> {
+    if !pending.listens.borrow_mut().remove(&event) {
+        return None;
+    }
+    histograms.record(LISTEN_RESULT_HISTOGRAM, i64::from(result as i32));
+    pending.listen_callbacks.borrow_mut().remove(&event)
+}
+
+/// `OnConnect(...)`. A result other than `net::OK` fails the attempt. A success
+/// without a socket also fails it, so no missing value is used.
+fn connect_result(
+    outcome: ConnectedSocketOutcome,
+) -> (ConnectResult, Option<ConnectedSocketParameters>) {
+    match (outcome.result == OK, outcome.connected) {
+        (true, Some(connected)) => (
+            ConnectResult::Success,
+            Some(ConnectedSocketParameters {
+                tcp_connected_socket: connected.tcp_connected_socket,
+                receive_stream: connected.receive_stream,
+                send_stream: connected.send_stream,
+            }),
+        ),
+        _ => (ConnectResult::ErrorFailedToCreateTcpSocket, None),
+    }
+}
+
+/// `OnTcpServerSocketCreated` and `OnFirewallHoleCreated`: the server socket
+/// and its firewall hole, or the `ListenResult` of the step that failed.
+fn listen_socket_parameters(
+    firewall_hole_factory: &dyn FirewallHoleFactory,
+    tcp_port: TcpServerSocketPort,
+    ip_address: &IPAddress,
+    outcome: ServerSocketOutcome,
+) -> Result<ServerSocketParameters, ListenResult> {
+    let created = match (outcome.result == OK, outcome.created) {
+        (true, Some(created)) => created,
+        _ => return Err(ListenResult::ErrorFailedToCreateTcpServerSocket),
+    };
+    if *created.local_addr.address() != *ip_address || created.local_addr.port() != tcp_port.port()
+    {
+        return Err(ListenResult::ErrorUnexpectedTcpServerSocketIpEndpoint);
+    }
+
+    let firewall_hole = firewall_hole_factory
+        .open_firewall_hole(tcp_port)
+        .ok_or(ListenResult::ErrorFailedToCreateFirewallHole)?;
+    Ok(ServerSocketParameters {
+        local_end_point: created.local_addr,
+        tcp_server_socket: created.tcp_server_socket,
+        firewall_hole,
+    })
+}
+
+/// The `ListenResult` of a listen attempt, with the parameters when it succeeded.
+fn listen_outcome(
+    result: Result<ServerSocketParameters, ListenResult>,
+) -> (ListenResult, Option<ServerSocketParameters>) {
+    match result {
+        Ok(parameters) => (ListenResult::Success, Some(parameters)),
+        Err(listen_result) => (listen_result, None),
+    }
 }
 
 /// The `MdnsObserver` of the medium. It holds only a `Weak` reference, so the
@@ -388,8 +522,7 @@ impl WifiLanMedium {
             firewall_hole_factory,
             mdns_manager,
             discovery_callbacks,
-            pending_connect_events: RefCell::new(BTreeSet::new()),
-            pending_listen_events: RefCell::new(BTreeSet::new()),
+            pending: Rc::new(PendingCalls::default()),
             next_event_id: Cell::new(0),
         }
     }
@@ -417,6 +550,10 @@ impl WifiLanMedium {
 
     /// `ConnectToService(ip_address, port, cancellation_flag)`. The port is
     /// truncated to 16 bits, as the C++ implicit conversion does.
+    ///
+    /// This call returns only when the socket factory answers during the call.
+    /// A factory that answers later is used through
+    /// `connect_to_service_at_async`.
     pub fn connect_to_service_at(
         &self,
         ip_address: &[u8],
@@ -438,63 +575,174 @@ impl WifiLanMedium {
         ))
     }
 
-    /// `DoConnect(address_list, ...)`: makes the connection, and finishes the
-    /// attempt through `OnConnect`.
+    /// `DoConnect(address_list, ...)` for a factory that answers during the
+    /// call. The attempt is finished at once, so it has no callback.
     fn do_connect(&self, address_list: &AddressList) -> Option<ConnectedSocketParameters> {
         let event = self.new_event();
-        self.pending_connect_events.borrow_mut().insert(event);
+        self.pending.connects.borrow_mut().insert(event);
         let outcome = self
             .socket_factory
             .create_tcp_connected_socket(CONNECT_TIMEOUT, address_list);
-        self.on_connect(event, outcome)
+        let (result, parameters) = connect_result(outcome);
+        finish_connect_attempt(&self.pending, &self.histograms, event, result);
+        parameters
     }
 
-    /// `OnConnect(...)`. A result other than `net::OK` fails the attempt. A
-    /// success without a socket also fails it, so no missing value is used.
-    fn on_connect(
+    /// `ConnectToService(remote_service_info, cancellation_flag)`, with the
+    /// result passed to `on_done` instead of returned. The C++ call blocks
+    /// until the connection is made or has failed. Here the socket factory
+    /// may answer later, so `on_done` runs when it does. If the medium is
+    /// destroyed first, `on_done` runs with `None`, as the C++ call returns
+    /// null after `Shutdown()`.
+    pub fn connect_to_service_async(
         &self,
-        event: u64,
-        outcome: ConnectedSocketOutcome,
-    ) -> Option<ConnectedSocketParameters> {
-        let connected = match (outcome.result == OK, outcome.connected) {
-            (true, Some(connected)) => connected,
-            _ => {
-                self.finish_connect_attempt(event, ConnectResult::ErrorFailedToCreateTcpSocket);
-                return None;
-            }
-        };
-        self.finish_connect_attempt(event, ConnectResult::Success);
-        Some(ConnectedSocketParameters {
-            tcp_connected_socket: connected.tcp_connected_socket,
-            receive_stream: connected.receive_stream,
-            send_stream: connected.send_stream,
+        remote_service_info: &NsdServiceInfo,
+        cancellation_flag: Option<Rc<CancellationFlag>>,
+        on_done: ConnectDone,
+    ) {
+        if is_cancelled(cancellation_flag.as_deref()) {
+            on_done(None);
+            return;
+        }
+        self.connect_to_service_at_async(
+            remote_service_info.get_ip_address(),
+            remote_service_info.get_port(),
+            cancellation_flag,
+            on_done,
+        );
+    }
+
+    /// `ConnectToService(ip_address, port, cancellation_flag)`, as
+    /// `connect_to_service_async`.
+    pub fn connect_to_service_at_async(
+        &self,
+        ip_address: &[u8],
+        port: i32,
+        cancellation_flag: Option<Rc<CancellationFlag>>,
+        on_done: ConnectDone,
+    ) {
+        let ip = IPAddress::new(ip_address);
+        let address_list = AddressList::create_from_ip_address(&ip, port as u16);
+
+        let event = self.new_event();
+        self.pending.connects.borrow_mut().insert(event);
+        self.pending
+            .connect_callbacks
+            .borrow_mut()
+            .insert(event, on_done);
+
+        let pending = Rc::downgrade(&self.pending);
+        let histograms = self.histograms.clone();
+        let task_queue = self.task_queue.clone();
+        self.socket_factory.create_tcp_connected_socket_async(
+            CONNECT_TIMEOUT,
+            &address_list,
+            Box::new(move |outcome| {
+                let Some(pending) = pending.upgrade() else {
+                    return;
+                };
+                let (result, parameters) = connect_result(outcome);
+                let Some(on_done) = finish_connect_attempt(&pending, &histograms, event, result)
+                else {
+                    return;
+                };
+                // The result is recorded before the cancellation is checked,
+                // as in C++. A canceled call gives no socket.
+                let socket = match parameters {
+                    Some(parameters) if !is_cancelled(cancellation_flag.as_deref()) => {
+                        Some(WifiLanSocket::new(parameters, task_queue, histograms))
+                    }
+                    _ => None,
+                };
+                on_done(socket);
+            }),
+        );
+    }
+
+    /// `ListenForService(port)`. This call returns only when the socket factory
+    /// answers during the call. A factory that answers later is used through
+    /// `listen_for_service_async`.
+    pub fn listen_for_service(&self, port: i32) -> Option<WifiLanServerSocket> {
+        let event = self.new_event();
+        self.pending.listens.borrow_mut().insert(event);
+        let result = self
+            .listen_prepare(port)
+            .and_then(|(tcp_port, ip_address)| {
+                let outcome =
+                    self.socket_factory
+                        .create_tcp_server_socket(&ip_address, tcp_port, BACKLOG);
+                listen_socket_parameters(
+                    self.firewall_hole_factory.as_ref(),
+                    tcp_port,
+                    &ip_address,
+                    outcome,
+                )
+            });
+        let (listen_result, parameters) = listen_outcome(result);
+        finish_listen_attempt(&self.pending, &self.histograms, event, listen_result);
+        parameters.map(|parameters| {
+            WifiLanServerSocket::new(parameters, self.task_queue.clone(), self.histograms.clone())
         })
     }
 
-    /// `ListenForService(port)`.
-    pub fn listen_for_service(&self, port: i32) -> Option<WifiLanServerSocket> {
+    /// `ListenForService(port)`, with the result passed to `on_done` instead of
+    /// returned. As `connect_to_service_async`, `on_done` runs with `None`
+    /// when the medium is destroyed first.
+    pub fn listen_for_service_async(&self, port: i32, on_done: ListenDone) {
         let event = self.new_event();
-        self.pending_listen_events.borrow_mut().insert(event);
-        match self.do_listen_for_service(port) {
-            Ok(parameters) => {
-                self.finish_listen_attempt(event, ListenResult::Success);
-                Some(WifiLanServerSocket::new(
-                    parameters,
-                    self.task_queue.clone(),
-                    self.histograms.clone(),
-                ))
+        self.pending.listens.borrow_mut().insert(event);
+        self.pending
+            .listen_callbacks
+            .borrow_mut()
+            .insert(event, on_done);
+
+        let (tcp_port, ip_address) = match self.listen_prepare(port) {
+            Ok(prepared) => prepared,
+            Err(listen_result) => {
+                if let Some(on_done) =
+                    finish_listen_attempt(&self.pending, &self.histograms, event, listen_result)
+                {
+                    on_done(None);
+                }
+                return;
             }
-            Err(result) => {
-                self.finish_listen_attempt(event, result);
-                None
-            }
-        }
+        };
+
+        let pending = Rc::downgrade(&self.pending);
+        let histograms = self.histograms.clone();
+        let task_queue = self.task_queue.clone();
+        let firewall_hole_factory = self.firewall_hole_factory.clone();
+        self.socket_factory.create_tcp_server_socket_async(
+            &ip_address,
+            tcp_port,
+            BACKLOG,
+            Box::new(move |outcome| {
+                let Some(pending) = pending.upgrade() else {
+                    return;
+                };
+                let result = listen_socket_parameters(
+                    firewall_hole_factory.as_ref(),
+                    tcp_port,
+                    &ip_address,
+                    outcome,
+                );
+                let (listen_result, parameters) = listen_outcome(result);
+                let Some(on_done) =
+                    finish_listen_attempt(&pending, &histograms, event, listen_result)
+                else {
+                    return;
+                };
+                on_done(parameters.map(|parameters| {
+                    WifiLanServerSocket::new(parameters, task_queue, histograms)
+                }));
+            }),
+        );
     }
 
-    /// `DoListenForService` with its callbacks: the port, the local IP
-    /// address, the TCP server socket and the firewall hole. Each step that
-    /// fails gives the `ListenResult` that the C++ reports for it.
-    fn do_listen_for_service(&self, port: i32) -> Result<ServerSocketParameters, ListenResult> {
+    /// The steps of `DoListenForService` before the TCP server socket is
+    /// created: the port, then the local IP address. Each step that fails gives
+    /// the `ListenResult` that the C++ reports for it.
+    fn listen_prepare(&self, port: i32) -> Result<(TcpServerSocketPort, IPAddress), ListenResult> {
         // TcpServerSocketPort enforces the restrictions on the port number. A
         // port of 0 means a random port from the acceptable range.
         let tcp_port = if port == 0 {
@@ -527,31 +775,7 @@ impl WifiLanMedium {
         // Step 3) the first valid IPv4 address.
         let ip_address = local_ipv4_address(&ip_configs)
             .ok_or(ListenResult::ErrorFetchIpNoValidLocalIpAddress)?;
-
-        // OnTcpServerSocketCreated.
-        let outcome = self
-            .socket_factory
-            .create_tcp_server_socket(&ip_address, tcp_port, BACKLOG);
-        let created = match (outcome.result == OK, outcome.created) {
-            (true, Some(created)) => created,
-            _ => return Err(ListenResult::ErrorFailedToCreateTcpServerSocket),
-        };
-        if *created.local_addr.address() != ip_address
-            || created.local_addr.port() != tcp_port.port()
-        {
-            return Err(ListenResult::ErrorUnexpectedTcpServerSocketIpEndpoint);
-        }
-
-        // OnFirewallHoleCreated.
-        let firewall_hole = self
-            .firewall_hole_factory
-            .open_firewall_hole(tcp_port)
-            .ok_or(ListenResult::ErrorFailedToCreateFirewallHole)?;
-        Ok(ServerSocketParameters {
-            local_end_point: created.local_addr,
-            tcp_server_socket: created.tcp_server_socket,
-            firewall_hole,
-        })
+        Ok((tcp_port, ip_address))
     }
 
     /// `StartDiscovery(service_type, callback)`.
@@ -612,53 +836,41 @@ impl WifiLanMedium {
         self.next_event_id.set(event.wrapping_add(1));
         event
     }
-
-    /// `FinishConnectAttempt(event, result)`. The event is removed from the
-    /// pending set and recorded, once. An event that is not pending is ignored.
-    fn finish_connect_attempt(&self, event: u64, result: ConnectResult) {
-        if !self.pending_connect_events.borrow_mut().remove(&event) {
-            return;
-        }
-        self.histograms
-            .record(CONNECT_RESULT_HISTOGRAM, i64::from(result as i32));
-    }
-
-    /// `FinishListenAttempt(event, result)`.
-    fn finish_listen_attempt(&self, event: u64, result: ListenResult) {
-        if !self.pending_listen_events.borrow_mut().remove(&event) {
-            return;
-        }
-        self.histograms
-            .record(LISTEN_RESULT_HISTOGRAM, i64::from(result as i32));
-    }
 }
 
 impl Drop for WifiLanMedium {
     /// `~WifiLanMedium()` and `Shutdown()`. The discovery sessions are
     /// cleared, and every pending connect and listen call is finished as
-    /// canceled. The mojo remotes are released when the fields are dropped,
-    /// after this body.
+    /// canceled. A call that has a callback runs it with `None`. The mojo
+    /// remotes are released when the fields are dropped, after this body.
     fn drop(&mut self) {
-        self.discovery_callbacks.borrow_mut().clear();
+        // The table is taken out, and the borrow ends, before its callbacks are
+        // dropped, since a drop can run code.
+        let discovery_callbacks = std::mem::take(&mut *self.discovery_callbacks.borrow_mut());
+        drop(discovery_callbacks);
 
-        let pending_connects: Vec<u64> = self
-            .pending_connect_events
-            .borrow()
-            .iter()
-            .copied()
-            .collect();
-        for event in pending_connects {
-            self.finish_connect_attempt(event, ConnectResult::Canceled);
+        let connects: Vec<u64> = self.pending.connects.borrow().iter().copied().collect();
+        for event in connects {
+            if let Some(on_done) = finish_connect_attempt(
+                &self.pending,
+                &self.histograms,
+                event,
+                ConnectResult::Canceled,
+            ) {
+                on_done(None);
+            }
         }
 
-        let pending_listens: Vec<u64> = self
-            .pending_listen_events
-            .borrow()
-            .iter()
-            .copied()
-            .collect();
-        for event in pending_listens {
-            self.finish_listen_attempt(event, ListenResult::Canceled);
+        let listens: Vec<u64> = self.pending.listens.borrow().iter().copied().collect();
+        for event in listens {
+            if let Some(on_done) = finish_listen_attempt(
+                &self.pending,
+                &self.histograms,
+                event,
+                ListenResult::Canceled,
+            ) {
+                on_done(None);
+            }
         }
     }
 }

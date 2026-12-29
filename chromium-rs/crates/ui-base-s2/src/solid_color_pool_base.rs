@@ -222,7 +222,12 @@ impl<P, F: SolidColorFiller<P>> SolidColorPoolBase<P, F> {
     }
 
     /// Number of entries currently tracked (`GetNumEntriesForTesting`).
-    pub fn get_num_entries_for_testing(&self) -> usize {
+    ///
+    /// # Panics
+    ///
+    /// Panics if `is_test` is false. The C++ guards this with `CHECK_IS_TEST()`.
+    pub fn get_num_entries_for_testing(&self, is_test: bool) -> usize {
+        assert!(is_test, "get_num_entries_for_testing is for tests only");
         self.entries.len()
     }
 }
@@ -302,7 +307,7 @@ mod tests {
         let mut pool = new_pool();
         assert!(content(&mut pool, RED).is_some());
         assert_eq!(fill_calls(&pool), 1);
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
     }
 
     // Same colour requested twice in one frame: one fill, same content.
@@ -313,7 +318,7 @@ mod tests {
         let second = content(&mut pool, RED);
         assert_eq!(first, second);
         assert_eq!(fill_calls(&pool), 1);
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
     }
 
     // The cached entry survives the trim and is reused on the next frame.
@@ -325,7 +330,7 @@ mod tests {
         let second = content(&mut pool, RED);
         assert_eq!(first, second);
         assert_eq!(fill_calls(&pool), 1);
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
     }
 
     // The entry is reused for a new colour and keeps its content.
@@ -337,7 +342,7 @@ mod tests {
         let blue = content(&mut pool, BLUE);
         assert_eq!(red, blue, "reuse path must keep the same slot and content");
         assert_eq!(fill_calls(&pool), 2);
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
     }
 
     // A failure on the fresh path does not publish a partial entry.
@@ -346,7 +351,7 @@ mod tests {
         let mut pool = new_pool();
         fail_next(&mut pool);
         assert_eq!(content(&mut pool, RED), None);
-        assert_eq!(pool.get_num_entries_for_testing(), 0);
+        assert_eq!(pool.get_num_entries_for_testing(true), 0);
     }
 
     // A failure on the reuse path invalidates the cached colour.
@@ -360,13 +365,13 @@ mod tests {
         end_frame(&mut pool);
 
         // The failed entry stays in the pool, with no cached colour.
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
         assert_eq!(pool.entries()[0].color(), None);
 
         // A later red request refills the entry, instead of a stale cache hit.
         content(&mut pool, RED);
         assert_eq!(fill_calls(&pool), 3);
-        assert_eq!(pool.get_num_entries_for_testing(), 1);
+        assert_eq!(pool.get_num_entries_for_testing(true), 1);
     }
 
     // Two colours in one frame give two filled entries.
@@ -377,7 +382,7 @@ mod tests {
         let blue = content(&mut pool, BLUE);
         assert_ne!(red, blue);
         assert_eq!(fill_calls(&pool), 2);
-        assert_eq!(pool.get_num_entries_for_testing(), 2);
+        assert_eq!(pool.get_num_entries_for_testing(true), 2);
     }
 
     // Trim keeps MAX_ENTRIES_TO_RETAIN entries, and drops the rest.
@@ -396,13 +401,16 @@ mod tests {
         // All entries were used this frame, so the cap is ignored.
         end_frame(&mut pool);
         assert_eq!(
-            pool.get_num_entries_for_testing(),
+            pool.get_num_entries_for_testing(true),
             MAX_ENTRIES_TO_RETAIN + 3
         );
 
         // On a frame with no requests, only the cap is kept.
         end_frame(&mut pool);
-        assert_eq!(pool.get_num_entries_for_testing(), MAX_ENTRIES_TO_RETAIN);
+        assert_eq!(
+            pool.get_num_entries_for_testing(true),
+            MAX_ENTRIES_TO_RETAIN
+        );
         assert_eq!(pool.num_used_this_frame(), 0);
         assert_eq!(pool.num_requested_since_trim(), 0);
         assert_eq!(pool.num_recolored_since_trim(), 0);

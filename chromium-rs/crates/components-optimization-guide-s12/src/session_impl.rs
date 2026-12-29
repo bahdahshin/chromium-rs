@@ -14,8 +14,8 @@
 //!
 //! The callbacks that C++ wraps with `WrapCallbackWithDefaultInvokeIfNotRun`
 //! run when they are dropped without being called, with the default value.
-//! The callbacks run on the stack that calls them, not posted to the current
-//! task. The Rust session does not post the callbacks.
+//! The callback of `SetInput()` runs as a task of the session's queue. The other
+//! callbacks run on the stack that calls them, not posted to the current task.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -23,6 +23,7 @@ use std::sync::OnceLock;
 use std::time::Instant;
 
 use chromium_base::metrics::Histograms;
+use chromium_base::task::TaskQueue;
 use chromium_base::time::{TimeDelta, TimeTicks};
 use chromium_mojom::components::optimization_guide::public::mojom::model_broker::OnDeviceFeature;
 use chromium_mojom::services::on_device_model::public::mojom::on_device_model::{
@@ -106,6 +107,30 @@ fn wrap_set_input_callback(callback: SetInputCallback) -> SetInputCallback {
     Box::new(move |result| wrapped.run(result))
 }
 
+/// The callback of `SetInput()` that runs as a task of a queue. Its drop
+/// without a result posts the `Cancelled` result, as the default invoke of the
+/// C++ callback does.
+struct PostedSetInputCallback {
+    queue: TaskQueue,
+    callback: Option<SetInputCallback>,
+}
+
+impl PostedSetInputCallback {
+    /// Posts `result` to the queue, to run the callback there.
+    fn post(&mut self, result: Result<usize, OnDeviceError>) {
+        if let Some(callback) = self.callback.take() {
+            let wrapped = wrap_set_input_callback(callback);
+            let _ = self.queue.post(move || wrapped(result));
+        }
+    }
+}
+
+impl Drop for PostedSetInputCallback {
+    fn drop(&mut self) {
+        self.post(Err(OnDeviceError::Cancelled));
+    }
+}
+
 /// The system clock, read as `base::TimeTicks::Now()`. The ticks count from the
 /// first read, plus one microsecond, so that no read is the null time.
 struct SystemTicksClock;
@@ -152,12 +177,25 @@ fn log_session_termination(
     .push(")");
 }
 
-/// `OnDeviceExecutionTerminated()`: the execution has terminated, so it is
-/// released.
+/// `OnDeviceExecutionTerminated()`: the execution `execution_id` has terminated,
+/// so it is released. In C++ a replaced execution is destroyed, and its weak
+/// pointer is then invalid, so its cleanup does nothing. Here the execution is
+/// released only while it is still the pending one.
 fn on_device_execution_terminated<M: MultimodalProto + 'static>(
     cell: &RefCell<Option<OnDeviceExecution<M>>>,
+    execution_id: usize,
 ) {
-    let finished = cell.borrow_mut().take();
+    let finished = {
+        let mut pending = cell.borrow_mut();
+        if pending
+            .as_ref()
+            .is_some_and(|execution| execution.id() == execution_id)
+        {
+            pending.take()
+        } else {
+            None
+        }
+    };
     drop(finished);
 }
 
@@ -183,6 +221,10 @@ pub struct SessionImpl<M: MultimodalProto + 'static> {
     base_model: OnDeviceBaseModel,
     histograms: Histograms,
     clock: Rc<dyn TicksClock>,
+    /// The queue that the callbacks of `set_input()` run on, as
+    /// `BindPostTaskToCurrentDefault()` posts them. `None` for a session without
+    /// options, whose callbacks run where they are called.
+    task_queue: Option<TaskQueue>,
 }
 
 impl<M: MultimodalProto + 'static> SessionImpl<M> {
@@ -200,6 +242,7 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
             .session_params
             .sampling_params
             .expect("the session params have sampling params");
+        let task_queue = on_device_opts.task_queue.clone();
         let session = Self {
             feature,
             context: RefCell::new(MultimodalMessage::default()),
@@ -211,6 +254,7 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
             base_model: on_device_opts.base_model,
             histograms: on_device_opts.histograms.clone(),
             clock: Rc::new(SystemTicksClock),
+            task_queue: Some(task_queue),
         };
         if on_device_opts.should_use() {
             log_session_creation(
@@ -248,6 +292,7 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
             base_model,
             histograms: Histograms::default(),
             clock: Rc::new(SystemTicksClock),
+            task_queue: None,
         }
     }
 
@@ -295,13 +340,29 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
         );
     }
 
+    /// `BindPostTaskToCurrentDefault()` of the callback of `SetInput()`: the
+    /// callback runs as a task of the queue of the session, never on the stack
+    /// that calls `SetInput()`. Dropping the callback unrun posts `Cancelled`.
+    fn post_set_input_callback(&self, callback: SetInputCallback) -> SetInputCallback {
+        match self.task_queue.clone() {
+            Some(queue) => {
+                let mut posted = PostedSetInputCallback {
+                    queue,
+                    callback: Some(callback),
+                };
+                Box::new(move |result| posted.post(result))
+            }
+            None => wrap_set_input_callback(callback),
+        }
+    }
+
     /// `AddContextImpl()`.
     fn add_context_impl(
         &self,
         request: MultimodalMessage<M, AudioBuffer>,
         callback: Option<SetInputCallback>,
     ) -> AddContextResult {
-        let callback = callback.map(wrap_set_input_callback);
+        let callback = callback.map(|callback| self.post_set_input_callback(callback));
         *self.context.borrow_mut() = request;
         self.context_start_time.set(Some(self.clock.now()));
 
@@ -364,6 +425,18 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
         constraint: Option<ResponseConstraint>,
         callback: OptimizationGuideModelExecutionResultStreamingCallback,
     ) {
+        // The logger is made first, as in C++: its result is recorded when it is
+        // dropped, which is also when the request is not run on device.
+        let telemetry = Telemetry {
+            histograms: self.histograms.clone(),
+            clock: self.clock.clone(),
+        };
+        let logger = OnDeviceRequestTelemetryLogger::with_base_model(
+            telemetry,
+            self.feature,
+            self.base_model,
+        );
+
         // Log the time that the context had for processing, if this is the first
         // request after the context was added.
         if let Some(start) = self.context_start_time.get() {
@@ -388,6 +461,7 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
                 None,
                 TimeDelta::ZERO,
             ));
+            drop(logger);
             return;
         };
 
@@ -396,21 +470,11 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
             pending.cancel();
         }
 
-        let telemetry = Telemetry {
-            histograms: self.histograms.clone(),
-            clock: self.clock.clone(),
-        };
-        let logger = OnDeviceRequestTelemetryLogger::with_base_model(
-            telemetry,
-            self.feature,
-            self.base_model,
-        );
-
         // When the execution terminates, it removes itself from this session.
         let cell = Rc::downgrade(&self.on_device_execution);
-        let cleanup = Box::new(move || {
+        let cleanup = Box::new(move |execution_id: usize| {
             if let Some(cell) = cell.upgrade() {
-                on_device_execution_terminated(&cell);
+                on_device_execution_terminated(&cell, execution_id);
             }
         });
         let execution = OnDeviceExecution::new(
@@ -524,6 +588,7 @@ impl<M: MultimodalProto + 'static> SessionImpl<M> {
             Self::without_options(self.feature, self.sampling_params, self.base_model);
         session.histograms = self.histograms.clone();
         session.clock = self.clock.clone();
+        session.task_queue = self.task_queue.clone();
         *session.context.borrow_mut() = self.context.borrow().clone_message();
         session
             .context_start_time
@@ -603,30 +668,4 @@ impl<M: MultimodalProto + 'static> Drop for SessionImpl<M> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    type Seen = Rc<RefCell<Option<Result<usize, OnDeviceError>>>>;
-
-    /// A `SetInputCallback` that stores the result it gets.
-    fn recording_callback(seen: &Seen) -> SetInputCallback {
-        let sink = seen.clone();
-        Box::new(move |result| *sink.borrow_mut() = Some(result))
-    }
-
-    #[test]
-    fn set_input_callback_dropped_unrun_gets_cancelled() {
-        let seen: Seen = Rc::new(RefCell::new(None));
-        let wrapped = wrap_set_input_callback(recording_callback(&seen));
-        drop(wrapped);
-        assert_eq!(*seen.borrow(), Some(Err(OnDeviceError::Cancelled)));
-    }
-
-    #[test]
-    fn set_input_callback_called_gets_its_value() {
-        let seen: Seen = Rc::new(RefCell::new(None));
-        let wrapped = wrap_set_input_callback(recording_callback(&seen));
-        wrapped(Ok(7));
-        assert_eq!(*seen.borrow(), Some(Ok(7)));
-    }
-}
+mod tests;

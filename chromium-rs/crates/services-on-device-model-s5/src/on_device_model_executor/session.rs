@@ -38,6 +38,9 @@ use services_on_device_model_s4::session_accessor::SessionAccessor;
 
 use super::{calculate_tokens_per_second, get_model_response_prefix, parse_tool_calls};
 
+#[cfg(test)]
+mod tests;
+
 /// The shared objects of the sessions of one executor: the owning sequence and
 /// the UMA histograms.
 pub struct SessionContext {
@@ -174,16 +177,18 @@ pub struct SessionFields {
     declared_tool_names: HashSet<String>,
     /// `pending_tool_calls_`: call ID to tool name.
     pending_tool_calls: HashMap<String, String>,
-    /// `responder_`.
-    responder: Option<Rc<RefCell<Responder>>>,
-    /// `asr_responder_`.
-    asr_responder: Option<Rc<RefCell<AsrStreamResponder>>>,
+    /// `batch_scorers_`. Rust drops fields in declaration order, so these are
+    /// declared in the order in which the C++ members are destroyed: batch
+    /// scorers, contexts, ASR responder, responder, then the session, which
+    /// the cancel of the others needs.
+    batch_scorers: Vec<Rc<RefCell<BatchScorer>>>,
     /// `context_holders_`.
     context_holders: Vec<Rc<RefCell<ContextHolder>>>,
-    /// `batch_scorers_`.
-    batch_scorers: Vec<Rc<RefCell<BatchScorer>>>,
-    /// `session_`. Declared last, so that it is dropped after the objects above,
-    /// as the members of the C++ `SessionImpl` are destroyed in reverse order.
+    /// `asr_responder_`.
+    asr_responder: Option<Rc<RefCell<AsrStreamResponder>>>,
+    /// `responder_`.
+    responder: Option<Rc<RefCell<Responder>>>,
+    /// `session_`, dropped after the objects above.
     session: Rc<SessionAccessor>,
 }
 
@@ -592,7 +597,8 @@ pub struct Responder {
     last_reported: Duration,
     first_token_time: Option<Instant>,
     num_output_tokens: i32,
-    responder: Option<Box<dyn odmm::StreamingResponder>>,
+    /// Shared, so that a call to the client runs without a borrow of this object.
+    responder: Option<Rc<dyn odmm::StreamingResponder>>,
     session: Option<Rc<SessionAccessor>>,
     cancel: Option<ChromeMLCancelFn>,
     on_complete: Option<Box<dyn FnOnce()>>,
@@ -625,7 +631,7 @@ impl Responder {
                 last_reported: Duration::ZERO,
                 first_token_time: None,
                 num_output_tokens: 0,
-                responder: Some(responder),
+                responder: Some(Rc::from(responder)),
                 session: Some(session),
                 cancel: None,
                 on_complete: Some(on_complete),
@@ -761,6 +767,9 @@ impl Responder {
             "OnChunk needs a responder"
         );
         assert!(this.borrow().session.is_some(), "OnChunk needs a session");
+        // The client may cancel the generation during a call below. The factory
+        // is then invalidated, and the rest of the chunk is not sent.
+        let target = this.borrow().factory.get();
         let owning = this.borrow().owning.upgrade();
         // Validate the tool calls before any text or thought, so that an
         // invalid chunk does not forward partial output.
@@ -805,15 +814,20 @@ impl Responder {
                 chunk.thought = Some(thought);
             }
             chunk.execution_duration = Some(this.borrow_mut().take_elapsed_since_last_report());
-            let r = this.borrow();
-            if let Some(responder) = &r.responder {
+            // The borrow ends before the call: the client may call back into
+            // the session, and cancelling borrows this object.
+            let responder = this.borrow().responder.clone();
+            if let Some(responder) = responder {
                 responder.on_response(chunk);
+            }
+            if target.upgrade().is_none() {
+                return;
             }
         }
         if !tool_calls.is_empty() {
             Responder::record_first_token(this);
-            let r = this.borrow();
-            if let Some(responder) = &r.responder {
+            let responder = this.borrow().responder.clone();
+            if let Some(responder) = responder {
                 responder.on_tool_calls(tool_calls);
             }
         }
@@ -883,11 +897,9 @@ impl Responder {
             output_token_count: output_token_count as u32,
             execution_duration: Some(this.borrow_mut().take_elapsed_since_last_report()),
         };
-        {
-            let r = this.borrow();
-            if let Some(responder) = &r.responder {
-                responder.on_complete(summary);
-            }
+        let responder = this.borrow().responder.clone();
+        if let Some(responder) = responder {
+            responder.on_complete(summary);
         }
         let on_complete = this.borrow_mut().on_complete.take();
         if let Some(on_complete) = on_complete {
@@ -913,7 +925,8 @@ impl Drop for Responder {
 /// Handles sending and cancelling ASR streams.
 pub struct AsrStreamResponder {
     factory: WeakFactory<AsrStreamResponder>,
-    responder: Option<Box<dyn MojoAsrStreamResponder>>,
+    /// Shared, so that a call to the client runs without a borrow of this object.
+    responder: Option<Rc<dyn MojoAsrStreamResponder>>,
     session: Option<Rc<SessionAccessor>>,
     owner: Rc<dyn SequencedTaskRunner>,
 }
@@ -927,7 +940,7 @@ impl AsrStreamResponder {
         Rc::new_cyclic(|weak| {
             RefCell::new(AsrStreamResponder {
                 factory: WeakFactory::new(weak.clone()),
-                responder: Some(responder),
+                responder: Some(Rc::<dyn MojoAsrStreamResponder>::from(responder)),
                 session: Some(session),
                 owner,
             })
@@ -1020,8 +1033,10 @@ impl AsrStreamResponder {
 
     /// `AsrStreamResponder::OnOutput`.
     fn on_output(this: &Rc<RefCell<Self>>, output: Vec<odmm::SpeechRecognitionResult>) {
-        let r = this.borrow();
-        if let Some(responder) = &r.responder {
+        // The borrow ends before the call: the client may call back into the
+        // stream.
+        let responder = this.borrow().responder.clone();
+        if let Some(responder) = responder {
             responder.on_response(output);
         }
     }
@@ -1032,7 +1047,8 @@ impl AsrStreamResponder {
 pub struct ContextHolder {
     factory: WeakFactory<ContextHolder>,
     timer: Instant,
-    client: Option<Box<dyn odmm::ContextClient>>,
+    /// Shared, so that a call to the client runs without a borrow of this object.
+    client: Option<Rc<dyn odmm::ContextClient>>,
     on_disconnect: Option<Box<dyn FnOnce(usize)>>,
     on_context_saved: Option<Box<dyn FnOnce()>>,
     cancel: Option<ChromeMLCancelFn>,
@@ -1059,7 +1075,7 @@ impl ContextHolder {
             RefCell::new(ContextHolder {
                 factory: WeakFactory::new(weak.clone()),
                 timer: Instant::now(),
-                client,
+                client: client.map(Rc::<dyn odmm::ContextClient>::from),
                 on_disconnect: Some(on_disconnect),
                 on_context_saved,
                 cancel: None,
@@ -1114,12 +1130,11 @@ impl ContextHolder {
         if let Some(on_context_saved) = on_context_saved {
             on_context_saved();
         }
-        {
-            let h = this.borrow();
-            if let Some(client) = &h.client {
-                // The C++ passes an int to a uint32 field, which wraps.
-                client.on_complete(tokens_processed as u32, Some(elapsed));
-            }
+        // The C++ passes an int to a uint32 field, which wraps. The borrow ends
+        // before the call: the client may call back into the session.
+        let client = this.borrow().client.clone();
+        if let Some(client) = client {
+            client.on_complete(tokens_processed as u32, Some(elapsed));
         }
         let on_complete = this.borrow_mut().on_complete.take();
         if let Some(on_complete) = on_complete {

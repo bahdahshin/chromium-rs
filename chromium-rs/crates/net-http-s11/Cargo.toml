@@ -1,0 +1,40 @@
+[package]
+name = "net-http-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/http"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-s3 = { path = "../chrome-updater-s3" }
+chromium-base = { path = "../chromium-base" }
+device-fido-s7 = { path = "../device-fido-s7" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-dns-14 = { path = "../net-dns-14" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-9 = { path = "../net-http-9" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s7 = { path = "../net-http-s7" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+net-base-s1 = { path = "../net-base-s1" }

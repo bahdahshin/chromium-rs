@@ -8,11 +8,14 @@
 //! `base::CommandLine::ForCurrentProcess()` globally. Here the feature list is
 //! owned by the controller, and the command line is passed to the one call that
 //! reads it. The C++ class observes `signin::IdentityManager` and the prefs.
-//! Here the host forwards the identity manager's events to the `on_*` methods,
-//! and the identity manager is read through [`IdentityManagerForModelExecution`].
+//! Here [`AccountChangeObserver`] forwards the identity manager's events to the
+//! `on_*` methods, once `start_observing_account_changes` has registered it. The
+//! identity manager is read through [`IdentityManagerForModelExecution`].
 
+use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
+use std::marker::PhantomData;
 use std::rc::{Rc, Weak};
 
 use chromium_base::command_line::CommandLine;
@@ -41,6 +44,10 @@ use components_policy_s2::management::management_service::ManagementService;
 use components_prefs_s2::pref_change_registrar::{NamedChangeCallback, PrefChangeRegistrar};
 use components_prefs_s2::pref_service::PrefService;
 use components_signin_s1::tribool::Tribool;
+use components_signin_s5::account_info::{AccountCapabilitiesApi, AccountInfo};
+use components_signin_s6::identity_manager::{
+    IdentityManager, IdentityManagerServices, Observer, PrimaryAccountChangeEvent,
+};
 
 /// `kEnableModelQualityDogfoodLoggingSwitch`: enables model quality logs
 /// regardless of other client-side settings, as long as the client is a
@@ -189,16 +196,57 @@ pub struct ModelExecutionFeaturesController {
     is_official_build: bool,
     feature_list: FeatureList,
     histograms: Histograms,
+    // The account observer of `start_observing_account_changes`. The identity
+    // manager holds it weakly, so this is what keeps it alive.
+    account_observer: RefCell<Option<Rc<dyn Any>>>,
+}
+
+/// The adapter that forwards the events of `signin::IdentityManager` to a
+/// [`ModelExecutionFeaturesController`], in place of the C++
+/// `ScopedObservation`. It holds the controller weakly, so it does nothing
+/// once the controller is dropped.
+///
+/// `capability` reads `can_use_model_execution_features` from an account info.
+/// The account capabilities API has no accessor for it, so the caller gives the
+/// accessor.
+pub struct AccountChangeObserver<C, F> {
+    controller: Weak<ModelExecutionFeaturesController>,
+    capability: F,
+    _capabilities: PhantomData<fn() -> C>,
+}
+
+impl<C, F> Observer<C> for AccountChangeObserver<C, F>
+where
+    C: AccountCapabilitiesApi,
+    F: Fn(&AccountInfo<C>) -> Tribool,
+{
+    fn on_primary_account_changed(&self, _event_details: &dyn PrimaryAccountChangeEvent) {
+        if let Some(controller) = self.controller.upgrade() {
+            controller.on_primary_account_changed();
+        }
+    }
+
+    fn on_extended_account_info_updated(&self, info: &AccountInfo<C>) {
+        if let Some(controller) = self.controller.upgrade() {
+            controller.on_extended_account_info_updated((self.capability)(info));
+        }
+    }
+
+    fn on_identity_manager_shutdown(&self) {
+        if let Some(controller) = self.controller.upgrade() {
+            controller.on_identity_manager_shutdown();
+        }
+    }
 }
 
 impl ModelExecutionFeaturesController {
     /// The C++ constructor. It must be created only for non-incognito browser
     /// contexts. Its `identity_manager` and `management_service` may be absent.
     ///
-    /// The host then forwards the identity manager's events with
-    /// [`Self::on_primary_account_changed`], [`Self::on_extended_account_info_updated`]
-    /// and [`Self::on_identity_manager_shutdown`], which the C++ gets by
-    /// observing it.
+    /// The identity manager's events reach [`Self::on_primary_account_changed`],
+    /// [`Self::on_extended_account_info_updated`] and
+    /// [`Self::on_identity_manager_shutdown`] through the [`AccountChangeObserver`]
+    /// that `start_observing_account_changes` registers.
     pub fn new(
         browser_context_profile_service: Rc<PrefService>,
         identity_manager: Option<Rc<dyn IdentityManagerForModelExecution>>,
@@ -223,6 +271,7 @@ impl ModelExecutionFeaturesController {
             is_official_build,
             feature_list,
             histograms,
+            account_observer: RefCell::new(None),
         });
         this.pref_change_registrar
             .init(&this.browser_context_profile_service);
@@ -377,6 +426,36 @@ impl ModelExecutionFeaturesController {
         self.observers
             .borrow_mut()
             .retain(|known| known.strong_count() > 0 && !Weak::ptr_eq(known, &weak));
+    }
+
+    /// `StartObservingAccountChanges`: registers an [`AccountChangeObserver`]
+    /// with `identity_manager`, so that its primary account changes and account
+    /// info updates reach this controller. `capability` reads
+    /// `can_use_model_execution_features` from an account info.
+    ///
+    /// The C++ constructor calls this method. The Rust constructor cannot,
+    /// because it takes the identity manager through the
+    /// [`IdentityManagerForModelExecution`] trait, so the host calls this method
+    /// after [`Self::new`]. The controller keeps the observer, and the identity
+    /// manager holds it weakly. Calling this method again replaces the observer.
+    pub fn start_observing_account_changes<S, F>(
+        &self,
+        identity_manager: &IdentityManager<S>,
+        capability: F,
+    ) where
+        S: IdentityManagerServices,
+        S::Capabilities: 'static,
+        F: Fn(&AccountInfo<S::Capabilities>) -> Tribool + 'static,
+    {
+        let observer = Rc::new(AccountChangeObserver {
+            controller: self.get_weak_ptr(),
+            capability,
+            _capabilities: PhantomData,
+        });
+        let registered: Rc<dyn Observer<S::Capabilities>> = observer.clone();
+        identity_manager.add_observer(&registered);
+        let kept: Rc<dyn Any> = observer;
+        *self.account_observer.borrow_mut() = Some(kept);
     }
 
     /// `OnIdentityManagerShutdown`: the identity manager is gone, so the

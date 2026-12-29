@@ -36,10 +36,15 @@ use net_disk_cache_s2::cache_entry_key::CacheEntryKey;
 use net_disk_cache_s2::entry_write_buffer::EntryWriteBuffer;
 use net_disk_cache_s2::sql_backend_aliases::CacheEntryKeyHash;
 use net_disk_cache_s2::sql_backend_constants::{
+    SQL_BACKEND_EVICTION_HIGH_WATER_MARK_PERMILLE,
+    SQL_BACKEND_IDLE_TIME_EVICTION_HIGH_WATER_MARK_PERMILLE,
     SQL_BACKEND_MAX_FILE_RATIO_DENOMINATOR, SQL_BACKEND_MIN_FILE_SIZE_LIMIT,
     SQL_BACKEND_STATIC_RESOURCE_SIZE,
 };
 use net_http_s4::disk_cache::{RangeResult, RangeResultCallback};
+
+/// `base::Time::Min()`.
+const TIME_MIN: Time = Time::from_origin(TimeDelta::MIN);
 
 /// `kDefaultMaxBytes` of the C++ tests: 10 MB.
 const DEFAULT_MAX_BYTES: i64 = 10 * 1024 * 1024;
@@ -157,6 +162,9 @@ struct Row {
     hints: u8,
     /// A doomed entry stays in the table until it is deleted, as in C++.
     doomed: bool,
+    /// The `bytes_usage` column when a test has set it with SQL. `None` means
+    /// that it is derived from the row.
+    bytes_usage_override: Option<i64>,
 }
 
 impl Row {
@@ -171,6 +179,9 @@ impl Row {
     /// `bytes_usage`: the key, the head and the blobs. The static size of an
     /// entry is added by [`StoreStatus::get_estimated_disk_usage`].
     fn bytes_usage(&self) -> i64 {
+        if let Some(value) = self.bytes_usage_override {
+            return value;
+        }
         len_i64(self.key.as_bytes())
             .saturating_add(len_i64(&self.head))
             .saturating_add(self.blob_bytes())
@@ -240,6 +251,30 @@ impl MemoryDb {
             .fold(0_i64, i64::saturating_add)
     }
 
+    /// Sets `bytes_usage` of the rows of `key`, as the test's SQL `UPDATE` does.
+    fn set_bytes_usage(&mut self, key: &str, bytes_usage: i64) {
+        for row in self.rows.iter_mut().filter(|row| row.key == key) {
+            row.bytes_usage_override = Some(bytes_usage);
+        }
+    }
+
+    /// `CalculateSizeOfEntriesBetweenInternal`: the sum of `bytes_usage` and the
+    /// static size of each live entry whose `last_used` is in
+    /// `[initial_time, end_time)`. The full range gives the store status.
+    fn size_of_entries_between(&self, initial_time: Time, end_time: Time) -> i64 {
+        if initial_time == TIME_MIN && end_time == Time::MAX {
+            return self.store_status().get_estimated_disk_usage();
+        }
+        self.rows
+            .iter()
+            .filter(|row| !row.doomed && row.last_used >= initial_time && row.last_used < end_time)
+            .map(|row| {
+                row.bytes_usage()
+                    .saturating_add(i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE))
+            })
+            .fold(0_i64, i64::saturating_add)
+    }
+
     fn store_status(&self) -> StoreStatus {
         StoreStatus {
             entry_count: self.live_entry_count(),
@@ -266,6 +301,7 @@ impl MemoryDb {
             body_end: 0,
             hints: 0,
             doomed: false,
+            bytes_usage_override: None,
         };
         let info = entry_info_of(&row, false);
         self.rows.push(row);
@@ -427,6 +463,10 @@ pub struct MemoryShard {
     histograms: Histograms,
     /// Set by `LoadInMemoryIndex`. Until then the index is not ready.
     index_loaded: Cell<bool>,
+    /// Set when `Initialize` succeeds. `CheckDatabaseStatus` needs it.
+    initialized: Cell<bool>,
+    /// Set by `RazeAndPoisonForTesting`: the database is closed.
+    closed: Cell<bool>,
     /// The doomed entries that the next cleanup deletes, sorted by ID.
     to_be_deleted: RefCell<Vec<ResId>>,
     /// `kSqlDiskCacheLoadIndexOnInit`: `Initialize` loads the index.
@@ -446,19 +486,33 @@ impl MemoryShard {
             db,
             histograms,
             index_loaded: Cell::new(false),
+            initialized: Cell::new(false),
+            closed: Cell::new(false),
             to_be_deleted: RefCell::new(Vec::new()),
             load_index_on_init,
             shard_id,
         }
     }
 
+    /// `CheckDatabaseStatus` of the backend: the simulated failure first, then
+    /// `kNotInitialized` before `Initialize` has succeeded.
+    fn check_database_status(&self) -> Result<(), Error> {
+        if self.db.borrow().simulate_failure {
+            return Err(Error::FailedForTesting);
+        }
+        if !self.initialized.get() {
+            return Err(Error::NotInitialized);
+        }
+        if self.closed.get() {
+            return Err(Error::DatabaseClosed);
+        }
+        Ok(())
+    }
+
     /// Loads the in-memory index: the doomed entries become the entries that
-    /// the next cleanup deletes. `CHECK(!index_.has_value())` in C++.
+    /// the next cleanup deletes. The index is loaded again when it is already
+    /// loaded, as the backend does, so the result is the same.
     fn load_index_now(&self) {
-        assert!(
-            !self.index_loaded.get(),
-            "the in-memory index is loaded twice"
-        );
         let mut ids: Vec<ResId> = self
             .db
             .borrow()
@@ -516,6 +570,7 @@ impl MemoryShard {
                     body_end: buffer.offset.saturating_add(buffer.size.into()),
                     hints: 0,
                     doomed: doomed_new_entry,
+                    bytes_usage_override: None,
                 }
             }
             Some(existing) => {
@@ -594,6 +649,7 @@ impl MemoryShard {
                     body_end: buffer.offset.saturating_add(buffer.size.into()),
                     hints: 0,
                     doomed: doomed_new_entry,
+                    bytes_usage_override: None,
                 };
                 let (_, new_body_end) =
                     MemoryDb::write_body(&mut row, buffer.offset, &data, 0, truncate)?;
@@ -662,6 +718,9 @@ impl BackendShard for MemoryShard {
                 ))
             }
         };
+        if result.is_ok() {
+            self.initialized.set(true);
+        }
         if result.is_ok() && self.load_index_on_init {
             self.load_index_now();
         }
@@ -669,6 +728,10 @@ impl BackendShard for MemoryShard {
     }
 
     fn open_or_create_entry(&self, key: &CacheEntryKey, callback: EntryInfoOrErrorCallback) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = {
             let mut db = self.db.borrow_mut();
             match db.live_index(key.string()) {
@@ -680,6 +743,10 @@ impl BackendShard for MemoryShard {
     }
 
     fn open_entry(&self, key: &CacheEntryKey, callback: EntryInfoOrErrorCallback) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = {
             let db = self.db.borrow();
             match db.live_index(key.string()) {
@@ -696,6 +763,10 @@ impl BackendShard for MemoryShard {
         creation_time: Time,
         callback: EntryInfoOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = {
             let mut db = self.db.borrow_mut();
             if db.live_index(key.string()).is_some() {
@@ -714,6 +785,10 @@ impl BackendShard for MemoryShard {
         _accept_index_mismatch: bool,
         callback: ErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(error);
+            return;
+        }
         let error = {
             let mut db = self.db.borrow_mut();
             match db.live_index(key.string()) {
@@ -733,6 +808,10 @@ impl BackendShard for MemoryShard {
         res_id: ResId,
         callback: DeletedSharedCacheResourceOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = {
             let mut db = self.db.borrow_mut();
             let index = db
@@ -755,6 +834,10 @@ impl BackendShard for MemoryShard {
         key: &CacheEntryKey,
         callback: DeletedSharedCacheResourcesOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = {
             let mut db = self.db.borrow_mut();
             match db.live_index(key.string()) {
@@ -769,6 +852,10 @@ impl BackendShard for MemoryShard {
     }
 
     fn delete_all_entries(&self, callback: RepeatingCallback<Error>) {
+        if let Err(error) = self.check_database_status() {
+            callback(error);
+            return;
+        }
         self.db.borrow_mut().rows.clear();
         callback(Error::Ok);
     }
@@ -780,6 +867,10 @@ impl BackendShard for MemoryShard {
         excluded: BTreeSet<ResId>,
         callback: RepeatingCallback<DeletedSharedCacheResourcesOrError>,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         // `last_used >= initial_time AND last_used < end_time AND doomed = 0`.
         let result = {
             let mut db = self.db.borrow_mut();
@@ -807,6 +898,10 @@ impl BackendShard for MemoryShard {
         last_used: Time,
         callback: ErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(error);
+            return;
+        }
         let error = {
             let mut db = self.db.borrow_mut();
             match db.live_index(key.string()) {
@@ -833,6 +928,10 @@ impl BackendShard for MemoryShard {
         doomed_new_entry: bool,
         callback: ResIdOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = self.write_entry_data_and_metadata_in_db(
             key,
             res_id,
@@ -866,6 +965,10 @@ impl BackendShard for MemoryShard {
         max_sparse_data_size: i64,
         callback: ResIdOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         let result = self.write_entry_data_in_db(
             key,
             res_id_or_last_used_time,
@@ -891,6 +994,10 @@ impl BackendShard for MemoryShard {
         sparse_reading: bool,
         callback: ReadResultOrErrorCallback,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
         // `ReadEntryDataInternal`: the arguments are checked first.
         let valid = offset >= 0 && buf_len >= 0 && i64::from(buf_len) <= i64::from(buffer.size());
         if !valid {
@@ -934,6 +1041,11 @@ impl BackendShard for MemoryShard {
         len: i32,
         callback: RangeResultCallback,
     ) {
+        if self.check_database_status().is_err() {
+            // The default RangeResult is an error with no range.
+            callback(RangeResult::default());
+            return;
+        }
         let result = {
             let db = self.db.borrow();
             let blobs = db.index_of(res_id).map(|index| &db.rows[index].blobs);
@@ -944,11 +1056,19 @@ impl BackendShard for MemoryShard {
 
     fn calculate_size_of_entries_between(
         &self,
-        _initial_time: Time,
-        _end_time: Time,
-        _callback: RepeatingCallback<Int64OrError>,
+        initial_time: Time,
+        end_time: Time,
+        callback: RepeatingCallback<Int64OrError>,
     ) {
-        not_modeled("CalculateSizeOfEntriesBetween")
+        if let Err(error) = self.check_database_status() {
+            callback(Err(error));
+            return;
+        }
+        let size = self
+            .db
+            .borrow()
+            .size_of_entries_between(initial_time, end_time);
+        callback(Ok(size));
     }
 
     fn open_next_entry(
@@ -956,6 +1076,10 @@ impl BackendShard for MemoryShard {
         iterator: &EntryIterator,
         callback: OptionalEntryInfoWithKeyAndIteratorCallback,
     ) {
+        if self.check_database_status().is_err() {
+            callback(None);
+            return;
+        }
         // The live entry with the highest ID below the iterator's ID.
         let before = iterator.value().res_id;
         let result = {
@@ -977,7 +1101,8 @@ impl BackendShard for MemoryShard {
     }
 
     fn has_pending_eviction(&self) -> bool {
-        not_modeled("HasPendingEviction")
+        // No eviction is modeled yet, so none is ever left pending.
+        false
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -989,8 +1114,12 @@ impl BackendShard for MemoryShard {
         _aggregator: Arc<EvictionCandidateAggregator<ResId, EvictionShardId>>,
         _eviction_abort_flag: Arc<AtomicBool>,
         _remaining_mandatory_size: Arc<AtomicI64>,
-        _callback: RepeatingCallback<EvictionResult>,
+        callback: RepeatingCallback<EvictionResult>,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(EvictionResult::new(error, 0, Vec::new()));
+            return;
+        }
         not_modeled("StartEviction")
     }
 
@@ -1000,8 +1129,12 @@ impl BackendShard for MemoryShard {
         _is_idle_time_eviction: bool,
         _eviction_abort_flag: Arc<AtomicBool>,
         _remaining_mandatory_size: Arc<AtomicI64>,
-        _callback: RepeatingCallback<EvictionResult>,
+        callback: RepeatingCallback<EvictionResult>,
     ) {
+        if let Err(error) = self.check_database_status() {
+            callback(EvictionResult::new(error, 0, Vec::new()));
+            return;
+        }
         not_modeled("ResumePendingEviction")
     }
 
@@ -1018,6 +1151,10 @@ impl BackendShard for MemoryShard {
     }
 
     fn load_in_memory_index(&self, callback: RepeatingCallback<Error>) {
+        if let Err(error) = self.check_database_status() {
+            callback(error);
+            return;
+        }
         self.load_index_now();
         callback(Error::Ok);
     }
@@ -1102,7 +1239,9 @@ impl BackendShard for MemoryShard {
     }
 
     fn raze_and_poison_for_testing(&self) {
-        not_modeled("RazeAndPoisonForTesting")
+        // The raze removes every row, and the database is closed.
+        self.db.borrow_mut().rows.clear();
+        self.closed.set(true);
     }
 
     fn set_eviction_hook_for_testing(&self, _hook: Rc<dyn Fn()>) {
@@ -1944,11 +2083,11 @@ fn store_on(
 /// `RunCleanupDoomedEntriesTest` of the fixture. `trigger` runs the cleanup on
 /// the store that is opened again after the doomed entries were written.
 fn run_cleanup_doomed_entries_test(
-    features: FeatureList,
+    params: &[(&str, &str)],
     trigger: impl FnOnce(&SqlPersistentStore),
 ) {
     let db = new_db();
-    let store = store_on(&db, Histograms::default(), features_with(&[]));
+    let store = store_on(&db, Histograms::default(), features_with(params));
     let key_to_doom1 = make_key("key-to-doom1");
     let key_to_doom2 = make_key("key-to-doom2");
     let key_to_doom_active = make_key("key-to-doom-active");
@@ -1985,7 +2124,7 @@ fn run_cleanup_doomed_entries_test(
     // Reload the store, and the doomed entries are marked for deletion.
     drop(store);
     let histograms = Histograms::default();
-    let store = store_on(&db, histograms.clone(), features);
+    let store = store_on(&db, histograms.clone(), features_with(params));
 
     trigger(&store);
     assert_eq!(
@@ -2016,7 +2155,7 @@ fn cleanup_doomed_entries(store: &SqlPersistentStore) -> Option<Error> {
 
 #[test]
 fn maybe_run_cleanup_doomed_entries_after_load_in_memory_index() {
-    run_cleanup_doomed_entries_test(features_with(&[]), |store| {
+    run_cleanup_doomed_entries_test(&[], |store| {
         assert!(sync_load_in_memory_index(store));
         assert_eq!(cleanup_doomed_entries(store), Some(Error::Ok));
     });
@@ -2024,8 +2163,7 @@ fn maybe_run_cleanup_doomed_entries_after_load_in_memory_index() {
 
 #[test]
 fn maybe_run_cleanup_doomed_entries_with_load_index_on_init_feature() {
-    let features = features_with(&[("SqlDiskCacheLoadIndexOnInit", "true")]);
-    run_cleanup_doomed_entries_test(features, |store| {
+    run_cleanup_doomed_entries_test(&[("SqlDiskCacheLoadIndexOnInit", "true")], |store| {
         assert_eq!(cleanup_doomed_entries(store), Some(Error::Ok));
     });
 }
@@ -4088,4 +4226,736 @@ fn open_next_entry_skips_doomed() {
     let next = sync_open_next_entry(&store, next.iterator).expect("an entry");
     assert_eq!(next.key.string(), key1.string());
     assert!(sync_open_next_entry(&store, next.iterator).is_none());
+}
+
+/// `CalculateSizeOfEntriesBetween()` of the fixture.
+fn sync_calculate_size_of_entries_between(
+    store: &SqlPersistentStore,
+    initial_time: Time,
+    end_time: Time,
+) -> Int64OrError {
+    run_sync(|callback| store.calculate_size_of_entries_between(initial_time, end_time, callback))
+}
+
+/// A store on a new database, whose entries get the time of `clock` as
+/// `last_used`, as the fixture's `CreateEntry` does with `Time::Now()`.
+fn clock_store() -> (MemoryDbHandle, SharedClock, Rc<SqlPersistentStore>) {
+    let db = new_db();
+    let clock = SharedClock::new();
+    let store = store_on_with_clock(&db, &clock);
+    (db, clock, store)
+}
+
+#[test]
+fn calculate_size_of_entries_between() {
+    let (_db, clock, store) = clock_store();
+
+    // Empty cache.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, TIME_MIN, Time::MAX),
+        Ok(0)
+    );
+
+    let key1 = make_key("key1");
+    let data1 = b"apple";
+    let key2 = make_key("key2");
+    let data2 = b"orange";
+    let key3 = make_key("key3");
+    let data3 = b"pineapple";
+
+    let size1 = i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE) + 4 + 5;
+    let size2 = i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE) + 4 + 6;
+    let size3 = i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE) + 4 + 9;
+
+    // Create entry 1.
+    clock.advance(TimeDelta::from_minutes(1));
+    let time1 = clock.time_now();
+    let res_id1 = create_entry_now(&store, &clock, &key1)
+        .expect("create entry 1")
+        .res_id;
+    write_data_and_assert_success(&store, &key1, res_id1, 0, 0, data1, false);
+
+    // Create entry 2.
+    clock.advance(TimeDelta::from_minutes(1));
+    let time2 = clock.time_now();
+    let res_id2 = create_entry_now(&store, &clock, &key2)
+        .expect("create entry 2")
+        .res_id;
+    write_data_and_assert_success(&store, &key2, res_id2, 0, 0, data2, false);
+
+    // Create entry 3.
+    clock.advance(TimeDelta::from_minutes(1));
+    let time3 = clock.time_now();
+    let res_id3 = create_entry_now(&store, &clock, &key3)
+        .expect("create entry 3")
+        .res_id;
+    write_data_and_assert_success(&store, &key3, res_id3, 0, 0, data3, false);
+
+    // Total size.
+    assert_eq!(store.get_size_of_all_entries(), size1 + size2 + size3);
+
+    // All entries (fast path).
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, TIME_MIN, Time::MAX),
+        Ok(size1 + size2 + size3)
+    );
+
+    // All entries (regular path).
+    assert_eq!(
+        sync_calculate_size_of_entries_between(
+            &store,
+            TIME_MIN,
+            Time::MAX - TimeDelta::from_secs(1)
+        ),
+        Ok(size1 + size2 + size3)
+    );
+
+    // Only entry 2.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, time2, time3),
+        Ok(size2)
+    );
+
+    // Entries 1 and 2.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, time1, time3),
+        Ok(size1 + size2)
+    );
+
+    // Entries 2 and 3.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, time2, Time::MAX),
+        Ok(size2 + size3)
+    );
+
+    // No entries.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(
+            &store,
+            time3 + TimeDelta::from_minutes(1),
+            Time::MAX
+        ),
+        Ok(0)
+    );
+}
+
+#[test]
+fn calculate_size_of_entries_between_overflow() {
+    let (db, clock, store) = clock_store();
+
+    let key1 = make_key("key1");
+    let key2 = make_key("key2");
+
+    let time1 = clock.time_now();
+    clock.advance(TimeDelta::from_minutes(1));
+    assert!(create_entry_now(&store, &clock, &key1).is_ok());
+
+    clock.advance(TimeDelta::from_minutes(1));
+    assert!(create_entry_now(&store, &clock, &key2).is_ok());
+
+    clock.advance(TimeDelta::from_minutes(1));
+
+    // Manually set bytes_usage to large values for both entries.
+    db.borrow_mut().set_bytes_usage(key1.string(), i64::MAX / 2);
+    db.borrow_mut()
+        .set_bytes_usage(key2.string(), i64::MAX / 2 + 100);
+
+    // The sum of bytes_usage for both entries plus the static overhead will
+    // overflow int64_t. The sum should saturate at max().
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, time1, Time::MAX),
+        Ok(i64::MAX)
+    );
+}
+
+#[test]
+fn calculate_size_of_entries_between_excludes_doomed() {
+    let (_db, clock, store) = clock_store();
+
+    let key1 = make_key("key1");
+    let data1 = b"apple";
+    let key2 = make_key("key2");
+    let data2 = b"orange";
+
+    let size2 = i64::from(SQL_BACKEND_STATIC_RESOURCE_SIZE) + 4 + 6;
+
+    // Create entry 1.
+    clock.advance(TimeDelta::from_minutes(1));
+    let time1 = clock.time_now();
+    let res_id1 = create_entry_now(&store, &clock, &key1)
+        .expect("create entry 1")
+        .res_id;
+    write_data_and_assert_success(&store, &key1, res_id1, 0, 0, data1, false);
+
+    // Create entry 2.
+    clock.advance(TimeDelta::from_minutes(1));
+    let res_id2 = create_entry_now(&store, &clock, &key2)
+        .expect("create entry 2")
+        .res_id;
+    write_data_and_assert_success(&store, &key2, res_id2, 0, 0, data2, false);
+
+    // Doom entry 1.
+    assert_eq!(sync_doom_entry(&store, &key1, res_id1), Error::Ok);
+
+    // Calculate size of all entries. Should only include entry 2.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, TIME_MIN, Time::MAX),
+        Ok(size2)
+    );
+
+    // Calculate the size of the range, including the doomed entry, but the result
+    // should not include the doomed entry.
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, time1, Time::MAX),
+        Ok(size2)
+    );
+}
+
+#[test]
+fn index_state() {
+    let key1 = make_key("key1");
+    let key2 = make_key("key2");
+
+    let db = new_db();
+    let store = make_store(
+        std::slice::from_ref(&db),
+        DEFAULT_MAX_BYTES,
+        features_with(&[]),
+        Histograms::default(),
+    );
+
+    // Before initialization, index is not ready.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::NotReady
+    );
+
+    // The fake calls the callback of `Initialize` before it returns, so the
+    // state during initialization is not observed here.
+    assert_eq!(init(&store), Error::Ok);
+
+    // Even after the initialization finished, index is not ready.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::NotReady
+    );
+
+    // Load the in memory index.
+    assert!(sync_load_in_memory_index(&store));
+
+    // Calling LoadInMemoryIndex should not cause crash.
+    assert!(sync_load_in_memory_index(&store));
+
+    // After loading the in memory index, returns kHashNotFound.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashNotFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashNotFound
+    );
+
+    // Create an entry.
+    let res_id1 = create_entry_and_get_res_id(&store, &key1);
+
+    // Now the hash for key1 should be found.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+    // Key2 should still not be found.
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashNotFound
+    );
+
+    // Create another entry.
+    assert!(sync_create_entry(&store, &key2).is_ok());
+
+    // Both hashes should be found.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashFound
+    );
+
+    // Doom the first entry.
+    assert_eq!(sync_doom_entry(&store, &key1, res_id1), Error::Ok);
+
+    // The hash for the doomed entry should be removed from the index.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashNotFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashFound
+    );
+
+    // Delete the second entry.
+    assert_eq!(sync_delete_live_entry(&store, &key2), Error::Ok);
+
+    // The hash for the deleted entry should be removed.
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashNotFound
+    );
+
+    // Re-create entry for key1.
+    assert!(sync_create_entry(&store, &key1).is_ok());
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+
+    // Delete all entries.
+    assert_eq!(sync_delete_all_entries(&store), Error::Ok);
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashNotFound
+    );
+}
+
+// Test index reloading from a non-empty database.
+#[test]
+fn index_reloads() {
+    let key1 = make_key("key1");
+    let key2 = make_key("key2");
+
+    let db = new_db();
+    let store = create_and_init_store(&db);
+    // Load the in memory index.
+    assert!(sync_load_in_memory_index(&store));
+
+    // Create two entries.
+    assert!(sync_create_entry(&store, &key1).is_ok());
+    assert!(sync_create_entry(&store, &key2).is_ok());
+
+    // The hashes should be found.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashFound
+    );
+
+    // Close and reopen the store.
+    drop(store);
+    let store = create_and_init_store(&db);
+    // Load the in memory index.
+    assert!(sync_load_in_memory_index(&store));
+
+    // The index should be re-populated.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(make_key("other").hash()),
+        IndexState::HashNotFound
+    );
+}
+
+#[test]
+fn load_index_on_init_feature() {
+    let features = || features_with(&[("SqlDiskCacheLoadIndexOnInit", "true")]);
+    let key1 = make_key("key1");
+    let key2 = make_key("key2");
+
+    let db = new_db();
+    let store = store_on(&db, Histograms::default(), features());
+    // Create two entries.
+    assert!(sync_create_entry(&store, &key1).is_ok());
+    assert!(sync_create_entry(&store, &key2).is_ok());
+
+    // Close and reopen the store.
+    drop(store);
+    let store = make_store(
+        std::slice::from_ref(&db),
+        DEFAULT_MAX_BYTES,
+        features(),
+        Histograms::default(),
+    );
+    assert_eq!(init(&store), Error::Ok);
+
+    // The index should be loaded on init.
+    assert_eq!(
+        store.get_index_state_for_hash(key1.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(key2.hash()),
+        IndexState::HashFound
+    );
+    assert_eq!(
+        store.get_index_state_for_hash(make_key("other").hash()),
+        IndexState::HashNotFound
+    );
+
+    // MaybeLoadInMemoryIndex() should not cause crash.
+    assert!(sync_load_in_memory_index(&store));
+}
+
+#[test]
+fn index_load_not_initialized_failure() {
+    let db = new_db();
+    let store = make_store(
+        std::slice::from_ref(&db),
+        DEFAULT_MAX_BYTES,
+        features_with(&[]),
+        Histograms::default(),
+    );
+    assert_eq!(
+        run_sync(|callback| store.maybe_load_in_memory_index(callback)),
+        Error::NotInitialized
+    );
+}
+
+#[test]
+fn simulate_db_failure_initialization_failure() {
+    let db = new_db();
+    let store = make_store(
+        std::slice::from_ref(&db),
+        DEFAULT_MAX_BYTES,
+        features_with(&[]),
+        Histograms::default(),
+    );
+    store.set_simulate_db_failure_for_testing(true);
+    assert_eq!(init(&store), Error::FailedForTesting);
+}
+
+#[test]
+fn simulate_db_failure() {
+    let db = new_db();
+    let clock = SharedClock::new();
+    let store = store_on_with_clock(&db, &clock);
+    let key = make_key("my-key");
+    let res_id1 = SqlPersistentStoreResId(1);
+
+    // The database fails from now on.
+    store.set_simulate_db_failure_for_testing(true);
+
+    let create_result = sync_create_entry(&store, &key);
+    assert_eq!(create_result.err(), Some(Error::FailedForTesting));
+
+    let open_result = sync_open_entry(&store, &key);
+    assert_eq!(open_result.err(), Some(Error::FailedForTesting));
+
+    let open_or_create_result = sync_open_or_create_entry(&store, &key);
+    assert_eq!(open_or_create_result.err(), Some(Error::FailedForTesting));
+
+    assert_eq!(
+        sync_doom_entry(&store, &key, res_id1),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(
+        sync_delete_doomed_entry(&store, &key, res_id1),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(
+        sync_delete_live_entry(&store, &key),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(sync_delete_all_entries(&store), Error::FailedForTesting);
+
+    let now = clock.time_now();
+    assert_eq!(
+        sync_delete_live_entries_between(&store, now, now + TimeDelta::from_secs(1), Vec::new()),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(
+        sync_update_entry_last_used_by_key(&store, &key, now),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(
+        sync_write_entry_data_and_metadata(
+            &store,
+            &key,
+            Some(res_id1),
+            None,
+            EntryWriteBuffer::new(None, 0, 0),
+            now,
+            None,
+            None,
+            0,
+            false,
+        )
+        .err(),
+        Some(Error::FailedForTesting)
+    );
+
+    // Prepare new header data.
+    let new_head_data = b"new_header_data";
+    let buffer: Rc<dyn IOBuffer> = Rc::new(StringIOBuffer::new(new_head_data.to_vec()));
+    assert_eq!(
+        sync_write_entry_data_and_metadata(
+            &store,
+            &key,
+            Some(res_id1),
+            None,
+            EntryWriteBuffer::new(None, 0, 0),
+            now,
+            None,
+            Some(buffer.clone()),
+            i64::try_from(new_head_data.len()).unwrap_or(0),
+            false,
+        )
+        .err(),
+        Some(Error::FailedForTesting)
+    );
+
+    assert_eq!(
+        sync_write_entry_data(&store, &key, res_id1, 0, 0, b"", false),
+        Error::FailedForTesting
+    );
+
+    assert_eq!(
+        sync_read_entry_data(&store, &key, res_id1, 0, buffer.clone(), 0, 0, false).err(),
+        Some(Error::FailedForTesting)
+    );
+
+    assert_eq!(
+        sync_get_entry_available_range(&store, &key, res_id1, 0, 100).net_error,
+        net_base_s2::net_error_list::ERR_FAILED
+    );
+
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, now, now + TimeDelta::from_secs(1)),
+        Err(Error::FailedForTesting)
+    );
+
+    assert_eq!(
+        run_sync(|callback| store.start_eviction(
+            Vec::new(),
+            false,
+            Arc::new(AtomicBool::new(false)),
+            callback
+        )),
+        Error::FailedForTesting
+    );
+
+    assert!(sync_open_next_entry(&store, EntryIterator::default()).is_none());
+
+    assert_eq!(
+        run_sync(|callback| store.maybe_load_in_memory_index(callback)),
+        Error::FailedForTesting
+    );
+
+    store.set_simulate_db_failure_for_testing(false);
+
+    assert!(sync_create_entry(&store, &key).is_ok());
+    assert!(sync_open_entry(&store, &key).is_ok());
+}
+
+#[test]
+fn after_raze_and_poisoned() {
+    let db = new_db();
+    let store = create_and_init_store(&db);
+
+    store.raze_and_poison_for_testing();
+
+    let key = make_key("my-key");
+    let res_id1 = SqlPersistentStoreResId(1);
+    assert_eq!(
+        sync_create_entry(&store, &key).err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        sync_open_entry(&store, &key).err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        sync_open_or_create_entry(&store, &key).err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        sync_doom_entry(&store, &key, res_id1),
+        Error::DatabaseClosed
+    );
+
+    assert_eq!(
+        sync_delete_doomed_entry(&store, &key, res_id1),
+        Error::DatabaseClosed
+    );
+
+    assert_eq!(sync_delete_live_entry(&store, &key), Error::DatabaseClosed);
+
+    assert_eq!(sync_delete_all_entries(&store), Error::DatabaseClosed);
+
+    let now = Time::UNIX_EPOCH + TimeDelta::from_days(1);
+    assert_eq!(
+        sync_delete_live_entries_between(&store, now, now + TimeDelta::from_secs(1), Vec::new()),
+        Error::DatabaseClosed
+    );
+
+    assert_eq!(
+        sync_update_entry_last_used_by_key(&store, &key, now),
+        Error::DatabaseClosed
+    );
+
+    assert_eq!(
+        sync_write_entry_data_and_metadata(
+            &store,
+            &key,
+            Some(res_id1),
+            None,
+            EntryWriteBuffer::new(None, 0, 0),
+            now,
+            None,
+            None,
+            0,
+            false,
+        )
+        .err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    // Prepare new header data.
+    let new_head_data = b"new_header_data";
+    let buffer: Rc<dyn IOBuffer> = Rc::new(StringIOBuffer::new(new_head_data.to_vec()));
+    assert_eq!(
+        sync_write_entry_data_and_metadata(
+            &store,
+            &key,
+            Some(res_id1),
+            None,
+            EntryWriteBuffer::new(None, 0, 0),
+            now,
+            None,
+            Some(buffer.clone()),
+            i64::try_from(new_head_data.len()).unwrap_or(0),
+            false,
+        )
+        .err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        sync_write_entry_data(&store, &key, res_id1, 0, 0, b"", false),
+        Error::DatabaseClosed
+    );
+
+    assert_eq!(
+        sync_read_entry_data(&store, &key, res_id1, 0, buffer.clone(), 0, 0, false).err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        sync_get_entry_available_range(&store, &key, res_id1, 0, 100).net_error,
+        net_base_s2::net_error_list::ERR_FAILED
+    );
+
+    assert_eq!(
+        sync_calculate_size_of_entries_between(&store, now, now + TimeDelta::from_secs(1)),
+        Err(Error::DatabaseClosed)
+    );
+
+    assert_eq!(
+        run_sync(|callback| store.start_eviction(
+            Vec::new(),
+            false,
+            Arc::new(AtomicBool::new(false)),
+            callback
+        )),
+        Error::DatabaseClosed
+    );
+
+    assert!(sync_open_next_entry(&store, EntryIterator::default()).is_none());
+
+    assert_eq!(
+        run_sync(|callback| store.maybe_load_in_memory_index(callback)),
+        Error::DatabaseClosed
+    );
+}
+
+#[test]
+fn should_start_eviction_returns_false_after_raze_and_poisoned() {
+    // Use a small max_bytes to make it easy to cross the high watermark.
+    let max_bytes = 10000;
+    let db = new_db();
+    let store = make_store(
+        std::slice::from_ref(&db),
+        max_bytes,
+        features_with(&[]),
+        Histograms::default(),
+    );
+    assert_eq!(init(&store), Error::Ok);
+
+    assert_ne!(store.get_eviction_urgency(), EvictionUrgency::Needed);
+
+    // Add entries until the size is just over the high watermark.
+    let mut i = 0;
+    while store.get_eviction_urgency() != EvictionUrgency::Needed {
+        let key = make_key(&format!("key{i}"));
+        i += 1;
+        assert!(sync_create_entry(&store, &key).is_ok());
+    }
+
+    assert_eq!(store.get_eviction_urgency(), EvictionUrgency::Needed);
+
+    store.raze_and_poison_for_testing();
+
+    assert_eq!(
+        sync_create_entry(&store, &make_key("test")).err(),
+        Some(Error::DatabaseClosed)
+    );
+
+    assert_ne!(store.get_eviction_urgency(), EvictionUrgency::Needed);
+}
+
+#[test]
+fn get_eviction_urgency() {
+    let max_bytes = 10000;
+    let db = new_db();
+    let store = make_store(
+        std::slice::from_ref(&db),
+        max_bytes,
+        features_with(&[]),
+        Histograms::default(),
+    );
+    assert_eq!(init(&store), Error::Ok);
+
+    let high_watermark =
+        max_bytes * i64::from(SQL_BACKEND_EVICTION_HIGH_WATER_MARK_PERMILLE) / 1000;
+    let idle_time_high_watermark =
+        max_bytes * i64::from(SQL_BACKEND_IDLE_TIME_EVICTION_HIGH_WATER_MARK_PERMILLE) / 1000;
+
+    assert_eq!(store.get_eviction_urgency(), EvictionUrgency::NotNeeded);
+
+    // Add entries until the size is just over the idle time high watermark.
+    let mut i = 0;
+    while store.get_size_of_all_entries() <= idle_time_high_watermark {
+        let key = make_key(&format!("key{i}"));
+        i += 1;
+        assert!(sync_create_entry(&store, &key).is_ok());
+    }
+
+    assert_eq!(store.get_eviction_urgency(), EvictionUrgency::IdleTime);
+
+    // Add more entries until the size is just over the high watermark.
+    while store.get_size_of_all_entries() <= high_watermark {
+        let key = make_key(&format!("key{i}"));
+        i += 1;
+        assert!(sync_create_entry(&store, &key).is_ok());
+    }
+
+    assert_eq!(store.get_eviction_urgency(), EvictionUrgency::Needed);
 }

@@ -88,27 +88,27 @@ services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::
 services/network/public/cpp/auth_mojom_traits.cc	30	(file)	read_auth_challenge_info and read_auth_credentials; SchemeHostPort read is in auth_mojom_traits.rs
 services/network/public/cpp/auth_mojom_traits.cc	30	StructTraits:: Read	read_auth_challenge_info
 services/network/public/cpp/auth_mojom_traits.cc	30	StructTraits::Read	read_auth_credentials
-services/network/public/cpp/content_decoding_interceptor.h	84	(file)	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	(file)	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	GetRendererSideContentDecodingPipeSize	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::CreateAndStart	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Interceptor	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Start	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveEarlyHints	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveResponse	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveRedirect	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnUploadProgress	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnTransferSizeUpdated	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnComplete	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::FollowRedirect	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::SetPriority	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnFinishDecode	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::MaybeSendOnComplete	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::CreateDataPipePair	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::InterceptOnNetworkService	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::DecodeOnNetworkService	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::SetIsNetworkServiceRunningInTheCurrentProcess	missing not ported in this slice; its tests need fixtures that are not in this checkout
-services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::IsInContentDecodingAllowedProcess	missing not ported in this slice; its tests need fixtures that are not in this checkout
+services/network/public/cpp/content_decoding_interceptor.h	84	(file)	ClientType, DataPipePair, InterceptPipes, SetIsNetworkServiceRunningInTheCurrentProcessKey (types); ContentDecodingNetworkService (trait); ContentDecodingInterceptor (struct, with the state that the C++ reads from globals)
+services/network/public/cpp/content_decoding_interceptor.cc	332	(file)	ClientType::metrics_suffix (kClientTypeToMetricsSuffix); Interceptor, DecodeResult, DestinationUrlLoader and SourceUrlLoaderClient (in content_decoding_interceptor.rs); wrap_with_default_invoke; the ContentDecodingNetworkService impl for Remote<NetworkService>
+services/network/public/cpp/content_decoding_interceptor.cc	332	GetRendererSideContentDecodingPipeSize	ContentDecodingInterceptor::renderer_side_pipe_size
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::CreateAndStart	create_and_start (free function)
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Interceptor	builtin (struct literal in create_and_start)
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Start	Interceptor::start
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveEarlyHints	SourceUrlLoaderClient::on_receive_early_hints
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveResponse	SourceUrlLoaderClient::on_receive_response
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveRedirect	SourceUrlLoaderClient::on_receive_redirect
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnUploadProgress	SourceUrlLoaderClient::on_upload_progress
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnTransferSizeUpdated	SourceUrlLoaderClient::on_transfer_size_updated
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnComplete	SourceUrlLoaderClient::on_complete
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::FollowRedirect	DestinationUrlLoader::follow_redirect
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::SetPriority	DestinationUrlLoader::set_priority
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnFinishDecode	Interceptor::on_finish_decode
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::MaybeSendOnComplete	Interceptor::maybe_send_on_complete
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::CreateDataPipePair	ContentDecodingInterceptor::create_data_pipe_pair
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept_with_swap
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept_pipes
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::InterceptOnNetworkService	ContentDecodingInterceptor::intercept_on_network_service
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::DecodeOnNetworkService	ContentDecodingInterceptor::decode_on_network_service
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::SetIsNetworkServiceRunningInTheCurrentProcess	ContentDecodingInterceptor::set_is_network_service_running_in_the_current_process
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::IsInContentDecodingAllowedProcess	ContentDecodingInterceptor::is_in_content_decoding_allowed_process

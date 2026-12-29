@@ -15,8 +15,8 @@ use remoting_base_s2::source_location::SourceLocation;
 use remoting_host_s2::host_window::HostWindow;
 
 use super::{
-    DisconnectSessionControl, DisconnectWindowBase, WindowAnchor, MAX_REPOSITION_ATTEMPTS,
-    SESSION_TEARDOWN_TIMEOUT, TOGGLE_COOLDOWN,
+    DisconnectSessionControl, DisconnectWindowBase, LocaleDirection, WindowAnchor,
+    MAX_REPOSITION_ATTEMPTS, SESSION_TEARDOWN_TIMEOUT, TOGGLE_COOLDOWN,
 };
 
 const TEST_USER_JID: &str =
@@ -353,4 +353,126 @@ fn ensure_terminated_directional_formatting_closes_open_marks() {
     let mut closed = utf16("\u{202E}\u{202C}\u{202C}");
     super::ensure_terminated_directional_formatting(&mut closed);
     assert_eq!(closed, utf16("\u{202E}\u{202C}\u{202C}"));
+}
+
+/// A locale with a fixed direction. Its bidi classes are the strong
+/// right-to-left ones of three scripts: Hebrew letters (U+05D0 to U+05EA),
+/// Arabic letters (U+0627 to U+064A) and Adlam (U+1E900 to U+1E95F). Every
+/// other code point is left-to-right here.
+struct FakeLocale {
+    rtl: bool,
+}
+
+impl LocaleDirection for FakeLocale {
+    fn is_rtl(&self) -> bool {
+        self.rtl
+    }
+
+    fn is_strong_rtl_code_point(&self, code_point: u32) -> bool {
+        (0x05D0..=0x05EA).contains(&code_point)
+            || (0x0627..=0x064A).contains(&code_point)
+            || (0x1E900..=0x1E95F).contains(&code_point)
+    }
+}
+
+const LRM: char = '\u{200E}';
+const RLM: char = '\u{200F}';
+const LRE: char = '\u{202A}';
+const RLE: char = '\u{202B}';
+const PDF: char = '\u{202C}';
+
+#[test]
+fn adjust_string_leaves_ltr_text_in_ltr_locale_alone() {
+    let ltr = FakeLocale { rtl: false };
+    let mut text = utf16("abc");
+    assert!(!super::adjust_string_for_locale_direction(&ltr, &mut text));
+    assert_eq!(text, utf16("abc"));
+
+    let mut empty = Vec::new();
+    assert!(!super::adjust_string_for_locale_direction(&ltr, &mut empty));
+    assert!(empty.is_empty());
+}
+
+#[test]
+fn adjust_string_wraps_rtl_text_in_ltr_locale_with_ltr_marks() {
+    // The text has a strong right-to-left letter: RLE wrapping, and LRM marks
+    // at both ends.
+    let ltr = FakeLocale { rtl: false };
+    let mut text = utf16("\u{05D0}@a");
+    assert!(super::adjust_string_for_locale_direction(&ltr, &mut text));
+    assert_eq!(text, utf16(&format!("{LRM}{RLE}\u{05D0}@a{PDF}{LRM}")));
+}
+
+#[test]
+fn adjust_string_wraps_ltr_text_in_rtl_locale_with_rtl_marks() {
+    // The text has no strong right-to-left letter, and the UI is right-to-left:
+    // LRE wrapping, and RLM marks at both ends.
+    let rtl = FakeLocale { rtl: true };
+    let mut text = utf16("abc");
+    assert!(super::adjust_string_for_locale_direction(&rtl, &mut text));
+    assert_eq!(text, utf16(&format!("{RLM}{LRE}abc{PDF}{RLM}")));
+}
+
+#[test]
+fn adjust_string_wraps_rtl_text_in_rtl_locale_with_rtl_marks() {
+    let rtl = FakeLocale { rtl: true };
+    let mut text = utf16("\u{05D0}");
+    assert!(super::adjust_string_for_locale_direction(&rtl, &mut text));
+    assert_eq!(text, utf16(&format!("{RLM}{RLE}\u{05D0}{PDF}{RLM}")));
+
+    let mut empty = Vec::new();
+    assert!(!super::adjust_string_for_locale_direction(&rtl, &mut empty));
+}
+
+#[test]
+fn adjust_string_finds_strong_rtl_code_points_outside_the_bmp() {
+    // U+1E900 is a surrogate pair in UTF-16. The pair is one code point.
+    let ltr = FakeLocale { rtl: false };
+    let mut text = utf16("\u{1E900}");
+    assert_eq!(text.len(), 2);
+    assert!(super::adjust_string_for_locale_direction(&ltr, &mut text));
+    assert_eq!(text, utf16(&format!("{LRM}{RLE}\u{1E900}{PDF}{LRM}")));
+}
+
+#[test]
+fn adjust_string_treats_lone_surrogates_as_left_to_right() {
+    // A lone surrogate code unit is its own code point, and it is not strong
+    // right-to-left. A high surrogate that is not followed by a low one does
+    // not start a pair either.
+    let ltr = FakeLocale { rtl: false };
+    let mut lone = vec![0xD83A];
+    assert!(!super::adjust_string_for_locale_direction(&ltr, &mut lone));
+    assert_eq!(lone, vec![0xD83A]);
+
+    let mut high_then_ascii = utf16("a");
+    high_then_ascii.insert(0, 0xD83A);
+    assert!(!super::adjust_string_for_locale_direction(
+        &ltr,
+        &mut high_then_ascii
+    ));
+}
+
+#[test]
+fn start_applies_the_locale_step_when_a_locale_is_set() {
+    let fixture = Fixture::new();
+    let (_session, weak) = new_session("a@b.com/res");
+    let mut window = fixture.window();
+    window.set_locale_direction(Rc::new(FakeLocale { rtl: true }));
+    window.start(weak);
+
+    assert_eq!(window.email(), "a@b.com");
+    assert_eq!(
+        window.formatted_email(),
+        utf16(&format!("{RLM}{LRE}a@b.com{PDF}{RLM}"))
+    );
+}
+
+#[test]
+fn start_skips_the_locale_step_without_a_locale() {
+    let fixture = Fixture::new();
+    let (_session, weak) = new_session("a@b.com/res");
+    let mut window = fixture.window();
+    window.start(weak);
+
+    assert_eq!(window.formatted_email(), utf16("a@b.com"));
 }

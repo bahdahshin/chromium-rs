@@ -16,7 +16,7 @@ mod tests;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
-use std::os::fd::IntoRawFd;
+use std::os::fd::{IntoRawFd, OwnedFd};
 use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
@@ -297,34 +297,136 @@ pub(crate) fn parse_tool_calls(output: &ChromeMLGenerateOutput) -> Option<Vec<od
     Some(calls)
 }
 
-/// The platform file of a `base::File`, as `TakePlatformFile` gives it. The
-/// file is duplicated, so the caller's copy is closed when it is dropped.
-/// An invalid file gives `K_INVALID_PLATFORM_FILE`.
-fn platform_file_of(file: &BaseFile) -> PlatformFile {
-    file.as_std()
-        .and_then(|f| f.try_clone().ok())
-        .map(IntoRawFd::into_raw_fd)
-        .unwrap_or(K_INVALID_PLATFORM_FILE)
+/// The platform file of a `base::File`, duplicated as `TakePlatformFile` of a
+/// copy gives it. `Ok(None)` for an invalid file. `Err(())` when a valid file
+/// cannot be duplicated, for example when the process is out of descriptors:
+/// the caller must not go on as if the file were missing.
+fn duplicate_platform_file(file: &BaseFile) -> Result<Option<OwnedFd>, ()> {
+    if !file.is_valid() {
+        return Ok(None);
+    }
+    let duplicate = file.as_std().ok_or(())?.try_clone().map_err(|_| ())?;
+    Ok(Some(OwnedFd::from(duplicate)))
 }
 
-/// Copies an adaptation's parameters for a new session. The mojo file handles
-/// are plain numbers here and cannot be duplicated, so the copy has the same
-/// handle values as the original.
-fn copy_adaptation_params(params: &odmm::LoadAdaptationParams) -> odmm::LoadAdaptationParams {
+/// The raw value of a platform file, where a missing file is
+/// `K_INVALID_PLATFORM_FILE`. The descriptor leaves its owner here.
+fn into_platform_file(file: Option<OwnedFd>) -> PlatformFile {
+    file.map_or(K_INVALID_PLATFORM_FILE, IntoRawFd::into_raw_fd)
+}
+
+/// Copies an adaptation's parameters for a new session. Each session gets its
+/// own duplicate of the weights file, as the C++ `base::File::Duplicate` gives.
+/// A weights file that cannot be duplicated is treated as absent, which is what
+/// an invalid `base::File` is.
+fn copy_adaptation_params(
+    params: &odmm::LoadAdaptationParams,
+    boundary: &dyn MojoBoundary,
+) -> odmm::LoadAdaptationParams {
     odmm::LoadAdaptationParams {
         assets: odmm::AdaptationAssets {
-            weights: params.assets.weights.as_ref().map(copy_mojo_file),
+            weights: params
+                .assets
+                .weights
+                .as_ref()
+                .and_then(|weights| boundary.duplicate_file(weights)),
             weights_path: params.assets.weights_path.clone(),
         },
     }
 }
 
-/// Copies a mojo file by its handle value.
-fn copy_mojo_file(file: &MojomFile) -> MojomFile {
-    MojomFile {
-        fd: chromium_mojom::bindings::Handle(file.fd.0),
-        r#async: file.r#async,
+/// Duplicates a model file for the library. A valid file that cannot be
+/// duplicated fails the load.
+fn duplicate_or_fail(file: &BaseFile) -> Result<Option<OwnedFd>, odmm::LoadModelResult> {
+    duplicate_platform_file(file).map_err(|()| {
+        eprintln!("A model file cannot be duplicated.");
+        odmm::LoadModelResult::kFailedToLoadLibrary
+    })
+}
+
+/// The `ChromeMLModelData` of `Init`: the files and paths of the model. Every
+/// file is duplicated before any descriptor is set, so a failure closes the
+/// duplicates that were made.
+fn model_data_of(
+    assets: &ModelAssets,
+    backend_type: ModelBackendType,
+    features: &FeatureList,
+) -> Result<ChromeMLModelData, odmm::LoadModelResult> {
+    let Some(sp_model_path) = assets.sp_model_path.to_str().map(str::to_owned) else {
+        eprintln!("The sentencepiece model path is not UTF-8.");
+        return Err(odmm::LoadModelResult::kFailedToLoadLibrary);
+    };
+    // The weights are loaded from a file descriptor if possible.
+    let weights_fd = match &assets.weights {
+        ModelFile::File(file) => duplicate_or_fail(file)?,
+        ModelFile::Path(_) => None,
+    };
+    let weights_path = match &assets.weights {
+        ModelFile::File(_) => None,
+        ModelFile::Path(path) => {
+            let Some(weights_path) = path.to_str().map(str::to_owned) else {
+                eprintln!("The weights path is not UTF-8.");
+                return Err(odmm::LoadModelResult::kFailedToLoadLibrary);
+            };
+            Some(weights_path)
+        }
+    };
+    let speculative_decoding = features.is_enabled(&ON_DEVICE_MODEL_SPECULATIVE_DECODING);
+    let enable_cache_file = backend_type == ModelBackendType::CpuBackend
+        || features.is_enabled(&ON_DEVICE_MODEL_GPU_WEIGHT_CACHE);
+    let enable_program_cache = features.is_enabled(&ON_DEVICE_MODEL_GPU_PROGRAM_CACHE)
+        && backend_type == ModelBackendType::GpuBackend;
+    let cache_fd = if enable_cache_file {
+        duplicate_or_fail(&assets.cache)?
+    } else {
+        None
+    };
+    let mtp_drafter_cache_fd = if speculative_decoding && enable_cache_file {
+        duplicate_or_fail(&assets.mtp_drafter_cache)?
+    } else {
+        None
+    };
+    let encoder_cache_fd = duplicate_or_fail(&assets.encoder_cache)?;
+    let adapter_cache_fd = duplicate_or_fail(&assets.adapter_cache)?;
+    let program_cache_fd = if enable_program_cache {
+        duplicate_or_fail(&assets.program_cache)?
+    } else {
+        None
+    };
+    let mtp_drafter_program_cache_fd = if speculative_decoding && enable_program_cache {
+        duplicate_or_fail(&assets.mtp_drafter_program_cache)?
+    } else {
+        None
+    };
+
+    // Every file is duplicated: the descriptors now belong to the library.
+    let mut data = ChromeMLModelData::default();
+    match &assets.weights {
+        ModelFile::File(_) => data.weights_file = into_platform_file(weights_fd),
+        ModelFile::Path(_) => {
+            data.model_path = weights_path;
+            data.sentencepiece_model_path = Some(sp_model_path);
+        }
     }
+    if let Some(fd) = cache_fd {
+        data.cache_file = fd.into_raw_fd();
+    }
+    if let Some(fd) = mtp_drafter_cache_fd {
+        data.mtp_drafter_cache_file = fd.into_raw_fd();
+    }
+    if let Some(fd) = encoder_cache_fd {
+        data.encoder_cache_file = fd.into_raw_fd();
+    }
+    if let Some(fd) = adapter_cache_fd {
+        data.adapter_cache_file = fd.into_raw_fd();
+    }
+    if let Some(fd) = program_cache_fd {
+        data.program_cache_file = fd.into_raw_fd();
+    }
+    if let Some(fd) = mtp_drafter_program_cache_fd {
+        data.mtp_drafter_program_cache_file = fd.into_raw_fd();
+    }
+    Ok(data)
 }
 
 /// `ml::BackendImpl`: creates models on the device.
@@ -395,11 +497,14 @@ impl Backend for BackendImpl {
             return result;
         };
         let platform_file = match model_file {
-            ModelFile::File(file) => platform_file_of(&file),
-            ModelFile::Path(path) => std::fs::File::open(&path)
-                .ok()
-                .map(IntoRawFd::into_raw_fd)
-                .unwrap_or(K_INVALID_PLATFORM_FILE),
+            ModelFile::File(file) => match duplicate_platform_file(&file) {
+                Ok(file) => into_platform_file(file),
+                // The library would read the file as missing, so no answer is given.
+                Err(()) => return result,
+            },
+            ModelFile::Path(path) => {
+                into_platform_file(std::fs::File::open(&path).ok().map(OwnedFd::from))
+            }
         };
         let mut capabilities = ChromeMLCapabilities {
             image_input: false,
@@ -606,51 +711,10 @@ impl OnDeviceModelExecutor {
         let max_tokens = params.max_tokens.max(RESERVE_TOKENS_FOR_SAFETY);
         self.max_tokens.set(max_tokens);
         let features = &self.env.features;
-
-        let mut data = ChromeMLModelData::default();
-        let Some(sp_model_path) = assets.sp_model_path.to_str().map(str::to_owned) else {
-            eprintln!("The sentencepiece model path is not UTF-8.");
-            return odmm::LoadModelResult::kFailedToLoadLibrary;
+        let data = match model_data_of(&assets, backend_type, features) {
+            Ok(data) => data,
+            Err(result) => return result,
         };
-        // The weights are loaded from a file descriptor if possible.
-        match &assets.weights {
-            ModelFile::File(file) => data.weights_file = platform_file_of(file),
-            ModelFile::Path(path) => {
-                let Some(weights_path) = path.to_str().map(str::to_owned) else {
-                    eprintln!("The weights path is not UTF-8.");
-                    return odmm::LoadModelResult::kFailedToLoadLibrary;
-                };
-                data.model_path = Some(weights_path);
-                data.sentencepiece_model_path = Some(sp_model_path);
-            }
-        }
-        let speculative_decoding = features.is_enabled(&ON_DEVICE_MODEL_SPECULATIVE_DECODING);
-        let enable_cache_file = backend_type == ModelBackendType::CpuBackend
-            || features.is_enabled(&ON_DEVICE_MODEL_GPU_WEIGHT_CACHE);
-        if enable_cache_file && assets.cache.is_valid() {
-            data.cache_file = platform_file_of(&assets.cache);
-        }
-        if speculative_decoding && enable_cache_file && assets.mtp_drafter_cache.is_valid() {
-            data.mtp_drafter_cache_file = platform_file_of(&assets.mtp_drafter_cache);
-        }
-        if assets.encoder_cache.is_valid() {
-            data.encoder_cache_file = platform_file_of(&assets.encoder_cache);
-        }
-        if assets.adapter_cache.is_valid() {
-            data.adapter_cache_file = platform_file_of(&assets.adapter_cache);
-        }
-        let enable_program_cache = features.is_enabled(&ON_DEVICE_MODEL_GPU_PROGRAM_CACHE)
-            && backend_type == ModelBackendType::GpuBackend;
-        if enable_program_cache && assets.program_cache.is_valid() {
-            data.program_cache_file = platform_file_of(&assets.program_cache);
-        }
-        if speculative_decoding
-            && enable_program_cache
-            && assets.mtp_drafter_program_cache.is_valid()
-        {
-            data.mtp_drafter_program_cache_file =
-                platform_file_of(&assets.mtp_drafter_program_cache);
-        }
 
         let adaptation_ranks = params.adaptation_ranks;
         let descriptor = ChromeMLModelDescriptor {
@@ -725,7 +789,8 @@ impl BackendModel for OnDeviceModelExecutor {
             let loaded = self.adaptation_params.borrow();
             let found = loaded.get(&id);
             assert!(found.is_some(), "the adaptation is loaded");
-            adaptation_params = found.map(copy_adaptation_params);
+            adaptation_params =
+                found.map(|params| copy_adaptation_params(params, self.env.boundary.as_ref()));
         }
         let postprocessor_model = if has_post_processor {
             self.postprocessor_model.get()

@@ -5,8 +5,12 @@
 //! Port of `extensions/browser/api/messaging/native_message_host.{h,cc}`: the
 //! interface of a native messaging host, its client, and the error strings.
 //!
-//! `NativeMessageHost::Create` is not ported. See the crate documentation.
+//! `NativeMessageHost::Create` is ported in two functions, [`create_process_host`]
+//! and [`create_built_in_host`]: the C++ has one of them in each source file, and
+//! the build compiles one of the two. The classes and the services that they
+//! call are traits here.
 
+use std::path::PathBuf;
 use std::rc::Rc;
 
 use crate::SingleThreadTaskRunner;
@@ -46,6 +50,132 @@ pub trait NativeMessageHost {
     fn task_runner(&self) -> Rc<dyn SingleThreadTaskRunner>;
 }
 
+/// `content::BrowserContext` and `Profile`, as far as `Create` uses them.
+pub trait BrowserContext {
+    /// `Profile::GetPath()`.
+    fn profile_path(&self) -> PathBuf;
+    /// `extensions::ExtensionSupportsConnectionFromNativeApp(extension_id,
+    /// host_id, profile, /* log_errors = */ false)`: the manifest lookup.
+    fn supports_connection_from_native_app(&self, extension_id: &str, host_name: &str) -> bool;
+}
+
+/// `NativeProcessLauncher`: starts the native host process. Its `Launch` is
+/// called by the process host, which is not in this slice.
+pub trait NativeProcessLauncher {
+    /// `Launch(origin, native_host_name, callback)`.
+    fn launch(&self, origin: &str, native_host_name: &str);
+}
+
+/// `NativeProcessLauncher::CreateDefault`. The port passes only the user-level
+/// flag and the profile directory. The C++ also passes the `gfx::NativeView`,
+/// `require_native_initiated_connections` (false in `Create`), empty `connect_id`
+/// and `error_arg`, and the profile. None of these is in this signature yet.
+pub trait NativeProcessLauncherFactory {
+    /// Returns the default launcher. An empty `profile_directory` means the
+    /// host has no profile directory.
+    fn create_default(
+        &self,
+        allow_user_level_hosts: bool,
+        profile_directory: PathBuf,
+    ) -> Box<dyn NativeProcessLauncher>;
+}
+
+/// `NativeMessageProcessHost`, the process host class, whose constructor is
+/// the only part that `Create` uses. The class is not in this slice.
+pub trait NativeMessageProcessHostFactory {
+    /// `new NativeMessageProcessHost(source_extension_id, native_host_name,
+    /// std::move(launcher))`.
+    fn new_process_host(
+        &self,
+        source_extension_id: &str,
+        native_host_name: &str,
+        launcher: Box<dyn NativeProcessLauncher>,
+    ) -> Box<dyn NativeMessageHost>;
+}
+
+/// `NativeMessageProcessHost::CreateWithLauncher`.
+pub fn create_with_launcher(
+    factory: &dyn NativeMessageProcessHostFactory,
+    source_extension_id: &str,
+    native_host_name: &str,
+    launcher: Box<dyn NativeProcessLauncher>,
+) -> Box<dyn NativeMessageHost> {
+    factory.new_process_host(source_extension_id, native_host_name, launcher)
+}
+
+/// `NativeMessageHost::Create`, as defined in
+/// `chrome/browser/extensions/api/messaging/native_message_process_host.cc`.
+///
+/// The profile directory is the profile path when the host manifest enables
+/// connections from the native app, and empty otherwise. The launcher and the
+/// host do not fail, so this returns a host in every case, as the C++ does.
+pub fn create_process_host(
+    browser_context: &dyn BrowserContext,
+    launchers: &dyn NativeProcessLauncherFactory,
+    hosts: &dyn NativeMessageProcessHostFactory,
+    allow_user_level: bool,
+    source_extension_id: &str,
+    native_host_name: &str,
+) -> Box<dyn NativeMessageHost> {
+    let profile_directory = if browser_context
+        .supports_connection_from_native_app(source_extension_id, native_host_name)
+    {
+        browser_context.profile_path()
+    } else {
+        PathBuf::new()
+    };
+    let launcher = launchers.create_default(allow_user_level, profile_directory);
+    create_with_launcher(hosts, source_extension_id, native_host_name, launcher)
+}
+
+/// A built-in native host: `NativeMessageBuiltInHost` of
+/// `native_message_built_in_host.h`.
+pub struct BuiltInHost {
+    /// The host name.
+    pub name: String,
+    /// `allowed_origins`: the URL patterns of the extensions that may use it.
+    pub allowed_origins: Vec<String>,
+    /// `create_function`: `nullptr` in C++ is `None` here.
+    pub create_function: fn(&dyn BrowserContext) -> Option<Box<dyn NativeMessageHost>>,
+}
+
+/// The table `kBuiltInHosts` and `URLPattern::MatchesSecurityOrigin`.
+pub trait BuiltInHostTable {
+    /// The entries of `kBuiltInHosts`, in order.
+    fn built_in_hosts(&self) -> Vec<BuiltInHost>;
+    /// `URLPattern(URLPattern::SCHEME_ALL, pattern).MatchesSecurityOrigin(origin)`.
+    fn matches_security_origin(&self, pattern: &str, origin: &str) -> bool;
+}
+
+/// `NativeMessageHost::Create`, as defined in
+/// `chrome/browser/extensions/api/messaging/native_message_built_in_host.cc`.
+///
+/// The error is the name of the constant that the C++ writes to
+/// `error_message`: [`K_FORBIDDEN_ERROR`] when the host exists but the
+/// extension is not in its origins, and [`K_NOT_FOUND_ERROR`] when there is no
+/// host of that name.
+pub fn create_built_in_host(
+    browser_context: &dyn BrowserContext,
+    table: &dyn BuiltInHostTable,
+    source_extension_id: &str,
+    native_host_name: &str,
+) -> Result<Option<Box<dyn NativeMessageHost>>, &'static str> {
+    let origin = format!("chrome-extension://{source_extension_id}");
+    for host in table.built_in_hosts() {
+        if host.name == native_host_name {
+            let matches = host
+                .allowed_origins
+                .iter()
+                .any(|pattern| table.matches_security_origin(pattern, &origin));
+            if matches {
+                return Ok((host.create_function)(browser_context));
+            }
+            return Err(K_FORBIDDEN_ERROR);
+        }
+    }
+    Err(K_NOT_FOUND_ERROR)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -72,6 +202,151 @@ mod tests {
         assert_eq!(
             K_HOST_INPUT_OUTPUT_ERROR,
             "Error when communicating with the native messaging host."
+        );
+    }
+}
+
+#[cfg(test)]
+mod create_tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    /// A browser context whose manifest lookup answers `supports`.
+    struct Context {
+        supports: bool,
+    }
+    impl BrowserContext for Context {
+        fn profile_path(&self) -> PathBuf {
+            PathBuf::from("/profile")
+        }
+        fn supports_connection_from_native_app(&self, _: &str, _: &str) -> bool {
+            self.supports
+        }
+    }
+
+    struct Launcher;
+    impl NativeProcessLauncher for Launcher {
+        fn launch(&self, _origin: &str, _native_host_name: &str) {}
+    }
+
+    /// Records the arguments of each `create_default` call.
+    #[derive(Default)]
+    struct LauncherFactory {
+        calls: RefCell<Vec<(bool, PathBuf)>>,
+    }
+    impl NativeProcessLauncherFactory for LauncherFactory {
+        fn create_default(
+            &self,
+            allow_user_level_hosts: bool,
+            profile_directory: PathBuf,
+        ) -> Box<dyn NativeProcessLauncher> {
+            self.calls
+                .borrow_mut()
+                .push((allow_user_level_hosts, profile_directory));
+            Box::new(Launcher)
+        }
+    }
+
+    /// A host that does nothing.
+    struct Host;
+    impl NativeMessageHost for Host {
+        fn on_message(&mut self, _message: &[u8]) {}
+        fn start(&mut self, _client: Rc<dyn Client>) {}
+        fn task_runner(&self) -> Rc<dyn SingleThreadTaskRunner> {
+            Rc::new(Thread)
+        }
+    }
+
+    struct Thread;
+    impl SingleThreadTaskRunner for Thread {
+        fn belongs_to_current_thread(&self) -> bool {
+            true
+        }
+    }
+
+    struct HostFactory;
+    impl NativeMessageProcessHostFactory for HostFactory {
+        fn new_process_host(
+            &self,
+            _source_extension_id: &str,
+            _native_host_name: &str,
+            _launcher: Box<dyn NativeProcessLauncher>,
+        ) -> Box<dyn NativeMessageHost> {
+            Box::new(Host)
+        }
+    }
+
+    #[test]
+    fn process_host_gets_the_profile_only_when_the_manifest_allows_it() {
+        let launchers = LauncherFactory::default();
+        create_process_host(
+            &Context { supports: true },
+            &launchers,
+            &HostFactory,
+            true,
+            "abc",
+            "com.example.echo",
+        );
+        create_process_host(
+            &Context { supports: false },
+            &launchers,
+            &HostFactory,
+            false,
+            "abc",
+            "com.example.echo",
+        );
+        assert_eq!(
+            *launchers.calls.borrow(),
+            vec![(true, PathBuf::from("/profile")), (false, PathBuf::new())]
+        );
+    }
+
+    /// A table with one built-in host, which allows `chrome-extension://abc`.
+    struct Table;
+    impl BuiltInHostTable for Table {
+        fn built_in_hosts(&self) -> Vec<BuiltInHost> {
+            vec![
+                BuiltInHost {
+                    name: "echo".to_string(),
+                    allowed_origins: vec!["chrome-extension://abc".to_string()],
+                    create_function: |_| Some(Box::new(Host)),
+                },
+                BuiltInHost {
+                    name: "nothing".to_string(),
+                    allowed_origins: vec!["chrome-extension://abc".to_string()],
+                    create_function: |_| None,
+                },
+            ]
+        }
+        fn matches_security_origin(&self, pattern: &str, origin: &str) -> bool {
+            pattern == origin
+        }
+    }
+
+    #[test]
+    fn built_in_host_is_created_for_an_allowed_origin() {
+        let context = Context { supports: true };
+        let host = create_built_in_host(&context, &Table, "abc", "echo");
+        assert!(matches!(host, Ok(Some(_))));
+    }
+
+    #[test]
+    fn built_in_host_without_a_create_function_gives_none() {
+        let context = Context { supports: true };
+        let host = create_built_in_host(&context, &Table, "abc", "nothing");
+        assert!(matches!(host, Ok(None)));
+    }
+
+    #[test]
+    fn built_in_host_refuses_another_origin_and_unknown_names() {
+        let context = Context { supports: true };
+        assert_eq!(
+            create_built_in_host(&context, &Table, "xyz", "echo").err(),
+            Some(K_FORBIDDEN_ERROR)
+        );
+        assert_eq!(
+            create_built_in_host(&context, &Table, "abc", "unknown").err(),
+            Some(K_NOT_FOUND_ERROR)
         );
     }
 }

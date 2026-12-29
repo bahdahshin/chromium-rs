@@ -7,6 +7,7 @@
 //!
 //! The C++ files covered here:
 //!
+//! - `services/tracing/perfetto/consumer_host.{h,cc}`: [`consumer_host`].
 //! - `services/preferences/public/cpp/tracked/configuration.{h,cc}`: [`configuration`].
 //! - `services/tracing/public/mojom/chrome_config_mojom_traits.{h,cc}`:
 //!   [`chrome_config_mojom_traits`].
@@ -15,42 +16,40 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the consumer host is not ported,
-//! with its 16 C++ tests.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
-//! - `services/tracing/perfetto/consumer_host.{h,cc}`: the consumer host of the
-//!   Perfetto service. It needs the Perfetto consumer endpoint and the tracing
-//!   service classes, which are not ported yet. Every row in `PORTED.tsv` is
-//!   `missing`.
-//! - `services/tracing/public/cpp/background_tracing/tracing_scenario.{h,cc}`:
-//!   the background tracing scenarios, with their nested scenarios, rules and
-//!   session handling. It is [`tracing_scenario`]. Perfetto's `TracingSession`
-//!   is the trait [`tracing_scenario::TracingSession`], the scenario protos are
-//!   the plain structs [`tracing_scenario::ScenarioConfig`] and
-//!   [`tracing_scenario::NestedScenarioConfig`], and the process services are the
-//!   trait [`tracing_scenario::ScenarioHost`]. Trace events and the
-//!   `TRACE_EVENT_BEGIN` and `TRACE_EVENT_END` calls are not ported.
+//! - The `TRACE_EVENT_BEGIN` and `TRACE_EVENT_END` calls, and their named tracks,
+//!   of `services/tracing/public/cpp/background_tracing/tracing_scenario.cc` are
+//!   not ported. The rest of that file and of its header is in
+//!   [`tracing_scenario`], with Perfetto's `TracingSession` as the trait
+//!   [`tracing_scenario::TracingSession`], the scenario protos as the plain structs
+//!   [`tracing_scenario::ScenarioConfig`] and
+//!   [`tracing_scenario::NestedScenarioConfig`], and the process services as the
+//!   trait [`tracing_scenario::ScenarioHost`].
 //!
 //! This crate is not complete. A file with a `missing` row in `PORTED.tsv` does
 //! not count as ported.
 //!
 //! ## Tests not ported
 //!
-//! The `consumer_host` tests are not ported, since `consumer_host` is not
-//! ported. They are the 16 cases of
-//! `services/tracing/perfetto/consumer_host_unittest.cc`.
+//! The 16 `TEST_F` cases of `services/tracing/perfetto/consumer_host_unittest.cc`
+//! are ported in `consumer_host_tests.rs`. They run on a fake of the Perfetto
+//! service, which is described in that file.
 //!
 //! Of the 30 `TEST_F` cases of
 //! `services/tracing/public/cpp/background_tracing/tracing_scenario_unittest.cc`,
 //! 27 are ported in `tracing_scenario_tests.rs`. Three are not:
 //! `TracingScenarioSystemBackendTest` `StartStop`,
 //! `SystemConsumerNotAllowedByCallback` and `ScenarioConfigWithoutSystemBackend`.
-//! They need the Perfetto system service over sockets, with `MockSystemService`,
-//! `MockProducer` and the consumer connection factory of
-//! `PerfettoTracedProcess`, which no crate here provides. The system backend
-//! choice is ported, and `FeatureNotEnabled_1` and `FeatureNotEnabled_2` test it.
+//! They run a real Perfetto service and producer over sockets. Their helpers,
+//! `MockSystemService` in `system_test_utils` (`perfetto::ServiceIPCHost`) and
+//! `MockProducer` in `test_utils` (`perfetto::Producer`), are written against
+//! the Perfetto SDK, and the SDK's headers are not in the tree
+//! (`third_party/perfetto`). The system backend choice is ported, and
+//! `FeatureNotEnabled_1` and `FeatureNotEnabled_2` test it.
 //!
 //! The tests of `configuration.cc` and `chrome_config_mojom_traits.cc` are
 //! written by hand from the C++ code, since these files have no unit test file
@@ -58,6 +57,21 @@
 //!
 //! ## Differences from the C++
 //!
+//! - `consumer_host`: the Perfetto SDK is not in the tree, so its consumer
+//!   endpoint and trace processor are traits. The `TracingServiceState` and
+//!   `TrackEventDescriptor` protobufs are not in the tree either. The service
+//!   state is the bytes that the endpoint makes, and the tests read back a format
+//!   of their own. Packets are framed with Perfetto's preamble, but their
+//!   `for_testing` field is not read.
+//! - `consumer_host`: the data pipe has no wait for writable space. A write that
+//!   does not fit is retried 1 ms later. A `TraceConfig` that does not convert
+//!   from mojom, and an empty `UnguessableToken` for `CloneSession`, drop the
+//!   call, where the C++ closes the pipe.
+//! - `tracing_scenario`: `TracingScenario::create` builds the rules before the
+//!   nested scenarios, where the C++ builds the nested scenarios first. Both
+//!   return no scenario for an invalid config.
+//! - `consumer_host`: the stream writer runs on the queue of the host, not on a
+//!   thread-pool sequence, and logs are left out.
 //! - `prefs::TrackedPreferenceMetadata::name` is a `&'static str` where the C++
 //!   has a `const char*`. Its reporting id is a `usize`, which is the C++
 //!   `size_t`, and is stored as `u64` in the mojom struct.
@@ -74,7 +88,10 @@
 pub mod barcode_detection_provider_impl;
 pub mod chrome_config_mojom_traits;
 pub mod configuration;
+pub mod consumer_host;
 pub mod tracing_scenario;
 
+#[cfg(test)]
+mod consumer_host_tests;
 #[cfg(test)]
 mod tracing_scenario_tests;

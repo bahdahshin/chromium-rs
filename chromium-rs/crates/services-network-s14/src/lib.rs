@@ -6,13 +6,16 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the content decoding interceptor
-//! is not ported, with its 14 C++ tests.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
 //! - `services/network/conditional_cache_deletion_helper.{h,cc}`:
 //!   [`conditional_cache_deletion_helper`].
+//! - `services/network/public/cpp/content_decoding_interceptor.{h,cc}`:
+//!   [`content_decoding_interceptor`]. Its tests are in
+//!   `content_decoding_interceptor_tests.rs`.
 //! - `services/network/disk_cache/mojo_shared_http_cache_client_remote.{h,cc}`:
 //!   [`disk_cache::mojo_shared_http_cache_client_remote`].
 //! - `services/network/mdns_responder.{h,cc}`: [`mdns_responder`]. The `.cc`
@@ -25,15 +28,15 @@
 //!
 //! ## Not ported
 //!
-//! - `services/network/public/cpp/content_decoding_interceptor.{h,cc}`: not
-//!   ported in this slice.
+//! None.
 //!
 //! ## Tests not ported
 //!
-//! - `services/network/public/cpp/content_decoding_interceptor_unittest.cc`: all
-//!   14 `TEST` cases, because `content_decoding_interceptor` is not ported. Its
-//!   fixtures (`services/test/data/decoder/google.{txt,br,zst,gz,gz.br}`) are not
-//!   in this checkout, so the inputs cannot be reproduced here.
+//! - `services/network/public/cpp/content_decoding_interceptor_unittest.cc`: 3 of
+//!   the 14 `TEST` cases, `SimpleGzip`, `SimpleGzipBrotli` and `WrongContentType`,
+//!   because they read `google.gz` or `google.gz.br`. Those fixtures
+//!   (`services/test/data/decoder/`) are not in this checkout. The other 11 are
+//!   ported in `content_decoding_interceptor_tests.rs`.
 //!
 //! The tests of the files that are ported are in their modules. The 32 `TEST`
 //! cases of `mdns_responder_unittest.cc` are in `mdns_responder/tests.rs`, with
@@ -53,11 +56,18 @@
 //!   `RandomUuidNameGenerator`, using `SystemRandom`. The manager does not have
 //!   a default platform socket factory, so the caller passes one. A mojom IP
 //!   address of the wrong size closes the pipe.
+//! - `content_decoding_interceptor`: the brotli and zstd decoders are fakes
+//!   from `DecodingSourceStreamFactory`. Each accepts only the bytes of its
+//!   fixture and writes the plain text. The tests check the pipes and the
+//!   completion of the interceptor, not the codecs. The fixtures are copied
+//!   from `net/data/filter_unittests` to `tests/data/decoder/`. There is no
+//!   gzip fixture, so no gzip decoder is made. The network service is not
+//!   ported, and `ContentDecodingNetworkService` is its trait.
 //! - `conditional_cache_deletion_helper`: the completion task is posted with a
 //!   `PostTask` that the caller passes. C++ uses the current default task runner.
 //!   A cache key that is not UTF-8 gives an invalid URL, because `GURL` in Rust
-//!   takes a `&str`. A pending entry that is dropped with the helper is dropped
-//!   by Rust, and is not closed as C++ leaves it.
+//!   takes a `&str`. A pending entry that is dropped with the helper is closed
+//!   by the drop of its `EntryResult`, which closes the entry.
 //! - `mojo_shared_http_cache_client_remote`: the `CHECK` that the factory pipe
 //!   is valid is not reproduced, because chromium-mojom has no validity query.
 //!   The remote's disconnect handler is replaced by a no-op where C++ sets a
@@ -79,5 +89,9 @@
 pub mod alternate_protocol_usage_mojom_traits;
 pub mod auth_mojom_traits;
 pub mod conditional_cache_deletion_helper;
+pub mod content_decoding_interceptor;
 pub mod disk_cache;
 pub mod mdns_responder;
+
+#[cfg(test)]
+mod content_decoding_interceptor_tests;

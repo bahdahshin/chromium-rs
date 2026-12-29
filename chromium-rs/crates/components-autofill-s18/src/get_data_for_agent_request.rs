@@ -4,9 +4,8 @@
 
 //! Port of `components/autofill/core/browser/payments/payments_requests/get_data_for_agent_request.h`
 //! and `.cc`: the request that exchanges an opaque token for card data, for an
-//! agent.
-//!
-//! The C++ has no unit test for this file.
+//! agent. The tests of `get_data_for_agent_request_unittest.cc` are ported
+//! in the test module of this file.
 
 use chromium_base::value::{Dict, Value};
 use components_autofill_s11::payments_autofill_client::PaymentsRpcResult;

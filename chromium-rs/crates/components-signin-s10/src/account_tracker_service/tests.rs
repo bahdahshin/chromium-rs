@@ -3,11 +3,12 @@
 // found in the LICENSE file.
 
 //! Ports of the tests of `account_tracker_service_unittest.cc` that drive the
-//! tracker and the preferences. The C++ fixture also drives the account
-//! fetcher, the token service and the network. Those tests are not ported
-//! here, and lib.rs names them.
+//! tracker and the preferences. The tests that also drive the account fetcher
+//! are in `fetch.rs` (with a fake of the fetcher) and `fetcher.rs` (with the
+//! real service). See lib.rs.
 
 use std::cell::RefCell;
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -47,6 +48,8 @@ type UpdatedAction = Rc<RefCell<Option<Rc<dyn Fn(&TrackedAccountInfo)>>>>;
 fn make_prefs(is_chromeos: bool) -> Rc<PrefService> {
     let registry = Rc::new(PrefRegistry::new());
     register_prefs_on(&registry, is_chromeos);
+    // The fixture of the C++ test registers the fetcher's pref too.
+    crate::account_fetcher_service::register_prefs_on(&registry);
     make_pref_service(registry)
 }
 
@@ -205,6 +208,9 @@ struct Fixture {
     /// Runs inside the updated callback, after the event is recorded. Tests use
     /// it to remove the account from inside the callback.
     updated_action: UpdatedAction,
+    /// The accounts that have a refresh token in the fake token service. Set by
+    /// the fake fetcher of the `fetch` tests.
+    tokens: Rc<RefCell<BTreeSet<CoreAccountId>>>,
 }
 
 impl Fixture {
@@ -219,6 +225,7 @@ impl Fixture {
             events: Rc::new(RefCell::new(Vec::new())),
             last_updated: Rc::new(RefCell::new(None)),
             updated_action: Rc::new(RefCell::new(None)),
+            tokens: Rc::new(RefCell::new(BTreeSet::new())),
         }
     }
 
@@ -321,13 +328,22 @@ fn test_remove_account_during_update(f: &mut Fixture, key: &str, update: impl Fn
     let weak: Weak<AccountTrackerService> = Rc::downgrade(&f.tracker());
     let expected_id = account_id.clone();
     let prefs = f.prefs.clone();
+    let tokens = f.tokens.clone();
     let action: Rc<dyn Fn(&TrackedAccountInfo)> = Rc::new(move |info| {
         assert_eq!(info.get_account_id(), &expected_id);
         // Updated account state must be persisted to prefs before observers are
         // notified.
         assert!(has_account_in_prefs(&prefs, &expected_id));
         let tracker = weak.upgrade().expect("tracker");
-        tracker.remove_account(info.get_account_id());
+        // As `VerifyAndRemoveAccount`: an account with a token is removed by
+        // revoking the token, which stops the tracking.
+        let has_token = tokens.borrow().contains(info.get_account_id());
+        if has_token {
+            tokens.borrow_mut().remove(info.get_account_id());
+            tracker.stop_tracking_account(info.get_account_id());
+        } else {
+            tracker.remove_account(info.get_account_id());
+        }
         // `info` must remain valid after removing the entry.
         assert_eq!(info.get_account_id(), &expected_id);
         assert!(!info.get_gaia_id().empty());
@@ -346,6 +362,9 @@ fn test_remove_account_during_update(f: &mut Fixture, key: &str, update: impl Fn
         ]
     );
 }
+
+mod fetch;
+mod fetcher;
 
 #[test]
 fn basic() {

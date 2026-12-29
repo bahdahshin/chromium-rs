@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the values in the 99 tests of the
-//! V4 store have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -63,6 +63,11 @@
 //!   the callback to the runner, instead of a thread task runner.
 //! - `v4_store`: `DeleteFile` deletes an empty directory as well as a file,
 //!   without recursion, as the C++ `base::DeleteFile` does.
+//! - `v4_store`: the histogram sink records only the name and the value
+//!   (`chromium_base::metrics`). The C++ `UmaHistogramCustomCounts` calls pass a
+//!   minimum of 1, the maximum and 50 buckets, and `UmaHistogramExactLinear`
+//!   passes the enum maximum. These bucket arguments are not passed on, because
+//!   the sink has no bucket layout. The samples are the same values as in C++.
 
 pub mod external_policy_data_fetcher;
 pub mod safe_browsing_settings_metrics;

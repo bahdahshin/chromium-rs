@@ -1,0 +1,76 @@
+# C++ file	lines	function	in Rust
+services/preferences/tracked/pref_hash_store_impl.h	56	(file)	PrefHashStoreImpl, StoreVersion (types)
+services/preferences/tracked/pref_hash_store_impl.cc	797	(file)	SuperEncryptedHashResult, histogram names, constants
+services/preferences/tracked/pref_hash_store_impl.cc	797	GetEncryptedHashKey	get_encrypted_hash_key
+services/preferences/tracked/pref_hash_store_impl.cc	797	GenerateDeviceId	generate_device_id
+services/preferences/tracked/pref_hash_store_impl.cc	797	MaybeReportWeakHash	maybe_report_weak_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	ShouldTreatAsMissing	should_treat_as_missing
+services/preferences/tracked/pref_hash_store_impl.cc	797	MaybeReportKeyLoss	maybe_report_key_loss
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreImpl	PrefHashStoreImpl::new
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::~PrefHashStoreImpl	builtin empty destructor
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::BeginTransaction	PrefHashStore::begin_transaction
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeHmac	PrefHashStore::compute_hmac
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeHmac	Inner::compute_hmac_dict
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeSplitHmacs	PrefHashStore::compute_split_hmacs
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeEncryptedHash	PrefHashStore::compute_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeEncryptedHash	PrefHashStore::compute_encrypted_hash_dict
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::ComputeSplitEncryptedHashes	PrefHashStore::compute_split_encrypted_hashes
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::FilterEncryptedHashesRecursive	filter_encrypted_hashes_recursive
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::PrefHashStoreTransactionImpl	PrefHashStoreTransactionImpl::new
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl:: ~PrefHashStoreTransactionImpl	PrefHashStoreTransactionImpl::drop
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::GetStoreUMASuffix	PrefHashStoreTransaction::get_store_uma_suffix
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::GetEncryptedHash	PrefHashStoreTransaction::get_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::GetHmac	PrefHashStoreTransaction::get_hmac
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::GetSplitEncryptedHashes	PrefHashStoreTransactionImpl::get_split_encrypted_hashes
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::CheckValueInternal	PrefHashStoreTransactionImpl::check_value_internal
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::CheckValue	PrefHashStoreTransaction::check_value
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::StoreHmac	PrefHashStoreTransaction::store_hmac
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::StoreEncryptedHash	PrefHashStoreTransaction::store_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl:: ShouldKeepEncryptedHashOnEncryptionFailure	PrefHashStoreTransactionImpl::should_keep_encrypted_hash_on_encryption_failure
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::CheckSplitValueInternal	PrefHashStoreTransactionImpl::check_split_value_internal
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::CheckSplitValue	PrefHashStoreTransaction::check_split_value
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::StoreSplitHmac	PrefHashStoreTransaction::store_split_hmac
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::StoreSplitEncryptedHash	PrefHashStoreTransaction::store_split_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::HasAuthenticator	PrefHashStoreTransaction::has_authenticator
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::HasEncryptedHash	PrefHashStoreTransaction::has_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::ImportAuthData	PrefHashStoreTransaction::import_auth_data
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::ClearAuthenticators	PrefHashStoreTransaction::clear_authenticators
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::ClearEncryptedHash	PrefHashStoreTransaction::clear_encrypted_hash
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::IsSuperHmacValid	PrefHashStoreTransaction::is_super_hmac_valid
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl::StampSuperHmac	PrefHashStoreTransaction::stamp_super_hmac
+services/preferences/tracked/pref_hash_store_impl.cc	797	PrefHashStoreImpl::PrefHashStoreTransactionImpl:: RecordSuperEncryptedHashResult	PrefHashStoreTransaction::record_super_encrypted_hash_result
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	(file)	supported_tensors_mojom_traits module
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedRanksDataView, webnn::SupportedRanks>::min	min
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedRanksDataView, webnn::SupportedRanks>::max	max
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedRanksDataView, webnn::SupportedRanks>::Read	supported_ranks_from_mojom
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedTensorsDataView, webnn::SupportedTensors>::data_types	data_types
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedTensorsDataView, webnn::SupportedTensors>::ranks	ranks
+services/webnn/public/mojom/supported_tensors_mojom_traits.h	42	StructTraits<webnn::mojom::SupportedTensorsDataView, webnn::SupportedTensors>::Read	supported_tensors_from_mojom
+services/tracing/public/cpp/traced_process.h	15	(file)	TracedProcess
+services/tracing/public/cpp/traced_process.cc	28	(file)	TracedProcess
+services/tracing/public/cpp/traced_process.cc	28	TracedProcess::ResetTracedProcessReceiver	TracedProcess::reset_traced_process_receiver
+services/tracing/public/cpp/traced_process.cc	28	TracedProcess::OnTracedProcessRequest	TracedProcess::on_traced_process_request
+services/tracing/public/cpp/traced_process.cc	28	TracedProcess::EnableSystemTracingService	TracedProcess::enable_system_tracing_service
+services/proxy_resolver/public/cpp/mojo_host_mojom_traits.h	18	(file)	HostResolveOperationTraits
+services/proxy_resolver/public/cpp/mojo_host_mojom_traits.cc	38	(file)	HostResolveOperationTraits
+services/proxy_resolver/public/cpp/mojo_host_mojom_traits.cc	38	EnumTraits::ToMojom	HostResolveOperationTraits::to_mojom
+services/proxy_resolver/public/cpp/mojo_host_mojom_traits.cc	38	EnumTraits:: FromMojom	HostResolveOperationTraits::from_mojom
+services/device/public/cpp/generic_sensor/orientation_util.h	10	(file)	no constants or types in the header
+services/device/public/cpp/generic_sensor/orientation_util.cc	32	(file)	no constants in the .cc
+services/device/public/cpp/generic_sensor/orientation_util.cc	32	ComputeQuaternionFromEulerAngles	compute_quaternion_from_euler_angles
+services/device/usb/scoped_winusb_handle.h	24	(file)	other-system Windows
+services/device/usb/scoped_winusb_handle.h	24	WinUsbHandleTraits::IsHandleValid	other-system Windows
+services/device/usb/scoped_winusb_handle.h	24	WinUsbHandleTraits::NullHandle	other-system Windows
+services/device/usb/scoped_winusb_handle.cc	8	(file)	other-system Windows
+services/device/usb/scoped_winusb_handle.cc	8	WinUsbHandleTraits::CloseHandle	other-system Windows
+services/on_device_model/public/cpp/adaptation_assets_mojom_traits.h	26	(file)	FileHandles trait
+services/on_device_model/public/cpp/adaptation_assets_mojom_traits.h	26	StructTraits<on_device_model::mojom::AdaptationAssetsDataView, on_device_model::AdaptationAssets>::weights	weights
+services/on_device_model/public/cpp/adaptation_assets_mojom_traits.h	26	StructTraits<on_device_model::mojom::AdaptationAssetsDataView, on_device_model::AdaptationAssets>::weights_path	weights_path
+services/on_device_model/public/cpp/adaptation_assets_mojom_traits.cc	19	(file)	FileHandles trait
+services/on_device_model/public/cpp/adaptation_assets_mojom_traits.cc	19	StructTraits:: Read	read
+services/on_device_model/public/cpp/capabilities_mojom_traits.h	24	(file)	capabilities_to_mojom
+services/on_device_model/public/cpp/capabilities_mojom_traits.h	24	StructTraits<on_device_model::mojom::CapabilitiesDataView, on_device_model::Capabilities>::image_input	image_input
+services/on_device_model/public/cpp/capabilities_mojom_traits.h	24	StructTraits<on_device_model::mojom::CapabilitiesDataView, on_device_model::Capabilities>::audio_input	audio_input
+services/on_device_model/public/cpp/capabilities_mojom_traits.h	24	StructTraits<on_device_model::mojom::CapabilitiesDataView, on_device_model::Capabilities>::thinking	thinking
+services/on_device_model/public/cpp/capabilities_mojom_traits.cc	19	(file)	capabilities_mojom_traits module
+services/on_device_model/public/cpp/capabilities_mojom_traits.cc	19	StructTraits:: Read	read

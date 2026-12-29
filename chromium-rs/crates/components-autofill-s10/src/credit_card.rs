@@ -1054,9 +1054,8 @@ impl CreditCard {
         self.expiration_year = year;
     }
 
-    /// The card's name on the card, for the parts in `form_group` and
-    /// `comparison`.
-    pub(crate) fn name_on_card(&self) -> &str {
+    /// The card's name on the card, as it is stored.
+    pub fn name_on_card(&self) -> &str {
         &self.name_on_card
     }
 

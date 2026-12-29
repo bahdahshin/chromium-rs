@@ -624,3 +624,128 @@ fn logging_disabled_by_enterprise_policy_overridden_by_switch_when_developer_bui
     let metadata = metadata_for(COMPOSE);
     assert!(controller.should_feature_be_currently_allowed_for_logging(&metadata, &command_line));
 }
+
+/// Tests of the adapter that forwards identity manager events to the
+/// controller (`StartObservingAccountChanges`). The C++ `ScopedObservation` is
+/// not in the Rust, so these call the adapter's methods directly.
+mod account_observer_tests {
+    use std::cell::Cell;
+    use std::marker::PhantomData;
+    use std::rc::{Rc, Weak};
+
+    use components_signin_s1::consent_level::ConsentLevel;
+    use components_signin_s1::tribool::Tribool;
+    use components_signin_s2::signin_metrics::ProfileSignout;
+    use components_signin_s5::account_info::{
+        AccountCapabilitiesApi, AccountInfo, CoreAccountInfo,
+    };
+    use components_signin_s6::identity_manager::{Observer, PrimaryAccountChangeEvent};
+    use components_signin_s6::primary_account_change_event::{
+        EventSource, PrimaryAccountChangeEvent as ChangeEvent, State,
+    };
+    use google_apis_gaia_s1::core_account_id::CoreAccountId;
+
+    use super::{features, setup};
+    use crate::model_execution_features_controller::{AccountChangeObserver, DogfoodStatus};
+
+    /// The account capabilities that the test identity manager uses. None is
+    /// known, and the capability is read through the observer's accessor.
+    #[derive(Clone, Debug, Default, PartialEq)]
+    struct TestCapabilities;
+
+    impl AccountCapabilitiesApi for TestCapabilities {
+        fn update_with(&mut self, _other: &Self) -> bool {
+            false
+        }
+        fn is_subject_to_enterprise_features(&self) -> Tribool {
+            Tribool::Unknown
+        }
+        fn can_use_edu_features(&self) -> Tribool {
+            Tribool::Unknown
+        }
+        fn can_have_email_address_displayed(&self) -> Tribool {
+            Tribool::Unknown
+        }
+    }
+
+    /// A primary account change with no primary account before or after, as
+    /// the identity manager sends it when the sign-in is cleared.
+    struct FakeEvent;
+
+    impl FakeEvent {
+        fn event(&self) -> ChangeEvent {
+            let before = State::new(CoreAccountInfo::default(), ConsentLevel::Signin);
+            let after = State::new(CoreAccountInfo::default(), ConsentLevel::Signin);
+            ChangeEvent::new(
+                before,
+                after,
+                EventSource::ProfileSignout(ProfileSignout::PrefChanged),
+            )
+        }
+    }
+
+    impl PrimaryAccountChangeEvent for FakeEvent {
+        fn current_primary_account_id(&self) -> CoreAccountId {
+            self.event()
+                .get_current_state()
+                .primary_account
+                .account_id
+                .clone()
+        }
+        fn current_consent_level(&self) -> ConsentLevel {
+            self.event().get_current_state().consent_level
+        }
+        fn to_event(&self) -> ChangeEvent {
+            self.event()
+        }
+    }
+
+    #[test]
+    fn account_observer_forwards_events_to_the_controller() {
+        let mut fixture = setup();
+        let controller =
+            fixture.create_controller(features(&[], &[]), DogfoodStatus::NonDogfood, false);
+        let capability = Rc::new(Cell::new(Tribool::True));
+        let reader = capability.clone();
+        let observer: AccountChangeObserver<TestCapabilities, _> = AccountChangeObserver {
+            controller: controller.get_weak_ptr(),
+            capability: move |_info: &AccountInfo<TestCapabilities>| reader.get(),
+            _capabilities: PhantomData,
+        };
+        let info = AccountInfo::<TestCapabilities>::default();
+
+        // The account signs in. The primary account change alone sets the
+        // sign-in state and reads the capability of the identity manager.
+        fixture.identity_manager.signed_in.set(true);
+        *fixture.identity_manager.account_id.borrow_mut() = "test_email".to_string();
+        fixture.identity_manager.capability.set(Tribool::True);
+        observer.on_primary_account_changed(&FakeEvent);
+        assert!(controller.is_signed_in.get());
+        assert!(controller.account_allows_model_execution_features.get());
+
+        // An account info update reads the capability from the observer's
+        // accessor, not from the identity manager.
+        capability.set(Tribool::False);
+        observer.on_extended_account_info_updated(&info);
+        assert!(!controller.account_allows_model_execution_features.get());
+
+        capability.set(Tribool::True);
+        observer.on_extended_account_info_updated(&info);
+        assert!(controller.account_allows_model_execution_features.get());
+
+        observer.on_identity_manager_shutdown();
+        assert!(controller.identity_manager.borrow().is_none());
+    }
+
+    #[test]
+    fn account_observer_does_nothing_once_the_controller_is_dropped() {
+        let observer: AccountChangeObserver<TestCapabilities, _> = AccountChangeObserver {
+            controller: Weak::new(),
+            capability: |_info: &AccountInfo<TestCapabilities>| Tribool::True,
+            _capabilities: PhantomData,
+        };
+        observer.on_primary_account_changed(&FakeEvent);
+        observer.on_extended_account_info_updated(&AccountInfo::default());
+        observer.on_identity_manager_shutdown();
+    }
+}

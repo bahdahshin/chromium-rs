@@ -5,10 +5,8 @@
 //! Port of `components/autofill/core/browser/payments/payments_requests/create_card_request.h`
 //! and `.cc`: the request that uploads a credit card to Google Payments.
 //!
-//! The cardholder name is not written to the request body, because
-//! `CreditCard::name_on_card` is `pub(crate)` in `components-autofill-s10`.
-//! The card is read through that crate's public getters instead of
-//! `FormGroup::GetInfo`, which `CreditCard` does not implement.
+//! The card is read through the public getters of `components-autofill-s10`
+//! instead of `FormGroup::GetInfo`, which needs a `CreditCardDeps`.
 
 use chromium_base::escape::escape_url_encoded_data;
 use chromium_base::time::TimeDelta;
@@ -154,7 +152,11 @@ impl<Profile: AutofillProfile> PaymentsRequest for CreateCardRequest<Profile> {
         if expiration_year != 0 {
             card_info.insert("expiration_year".to_owned(), Value::Int(expiration_year));
         }
-        // `cardholder_name` is not written: see the module documentation.
+        // `SetStringIfNotEmpty(card, CREDIT_CARD_NAME_FULL, ..., "cardholder_name")`.
+        let cardholder_name = card.name_on_card();
+        if !cardholder_name.is_empty() {
+            card_info.insert("cardholder_name".to_owned(), Value::from(cardholder_name));
+        }
 
         // The caller guarantees at most one profile, so the C++ `CHECK_LE`.
         assert!(
@@ -246,7 +248,11 @@ mod tests {
     use components_autofill_s1::autofill_regexes::{RegexEngine, RegexPattern};
     use components_autofill_s10::credit_card::{CreditCardDeps, NameParts};
     use components_autofill_s10::resources::StringId;
-    use components_autofill_s11::payments_request::FormGroup;
+    use components_autofill_s11::payments_request::{
+        build_customer_context_dictionary, build_risk_dictionary,
+        get_chrome_user_context_client_type, FormGroup,
+        UPLOAD_PAYMENT_METHOD_BILLABLE_SERVICE_NUMBER,
+    };
     use components_autofill_s12::payments_request_details::{
         get_known_language_tag, UploadCardRequestDetails,
     };
@@ -352,20 +358,36 @@ mod tests {
         }
     }
 
-    /// A profile for the request. The tests under this module do not check
-    /// the address dictionary, so every field is empty.
+    /// A profile with the values of the C++ `test::GetFullProfile`, for the
+    /// fields that the address dictionary reads.
     #[derive(Clone, Debug, Default)]
     struct FakeProfile;
 
+    impl FakeProfile {
+        fn value(field_type: FieldType) -> &'static str {
+            match field_type {
+                FieldType::NAME_FULL => "John H. Doe",
+                FieldType::PHONE_HOME_WHOLE_NUMBER => "16502111111",
+                FieldType::ADDRESS_HOME_LINE1 => "666 Erebus St.",
+                FieldType::ADDRESS_HOME_LINE2 => "Apt 8",
+                FieldType::ADDRESS_HOME_CITY => "Elysium",
+                FieldType::ADDRESS_HOME_STATE => "CA",
+                FieldType::ADDRESS_HOME_ZIP => "91111",
+                FieldType::ADDRESS_HOME_COUNTRY => "US",
+                _ => "",
+            }
+        }
+    }
+
     impl FormGroup for FakeProfile {
-        fn get_info(&self, _field_type: FieldType, _app_locale: &str) -> Vec<u16> {
-            Vec::new()
+        fn get_info(&self, field_type: FieldType, _app_locale: &str) -> Vec<u16> {
+            Self::value(field_type).encode_utf16().collect()
         }
     }
 
     impl AutofillProfile for FakeProfile {
-        fn get_raw_info(&self, _field_type: FieldType) -> Vec<u16> {
-            Vec::new()
+        fn get_raw_info(&self, field_type: FieldType) -> Vec<u16> {
+            Self::value(field_type).encode_utf16().collect()
         }
     }
 
@@ -402,14 +424,16 @@ mod tests {
     }
 
     /// `BuildCreateCardRequest`. The C++ `test::GetCreditCard()` is replaced by
-    /// a card with the same number and expiration date. Its cardholder name is
-    /// not set, because the name is not readable from this crate.
+    /// a card with the same number, name and expiration date.
     fn build_create_card_request(option: CreateCardOptions) -> CreateCardRequest<FakeProfile> {
         let deps = FakeDeps::default();
         let mut request_details: UploadCardRequestDetails<FakeProfile> =
             UploadCardRequestDetails::new(&deps);
         request_details.billing_customer_number = 111_122_223_333;
         request_details.card.set_number(&deps, "4111111111111111");
+        request_details
+            .card
+            .set_raw_info(&deps, FieldType::CREDIT_CARD_NAME_FULL, "Test User");
         request_details.card.set_expiration_month(12);
         request_details.card.set_expiration_year(2030);
         if option.include_cvc {
@@ -470,6 +494,83 @@ mod tests {
 
         // The address was not set.
         assert!(!request.get_request_content().contains("address"));
+    }
+
+    #[test]
+    fn get_request_content_contains_expected_data() {
+        let mut request = build_create_card_request(CreateCardOptions::new());
+
+        let signals: Vec<Value> = vec![Value::Int(
+            ClientBehaviorConstants::OfferingToSaveCvc as i32,
+        )];
+        let mut context = Dict::new();
+        context.insert(
+            "billable_service".to_owned(),
+            Value::Int(UPLOAD_PAYMENT_METHOD_BILLABLE_SERVICE_NUMBER),
+        );
+        context.insert(
+            "customer_context".to_owned(),
+            Value::Dict(build_customer_context_dictionary(111_122_223_333)),
+        );
+        context.insert("language_code".to_owned(), Value::from("en"));
+        let mut chrome_user_context = Dict::new();
+        chrome_user_context.insert("client_behavior_signals".to_owned(), Value::List(signals));
+        chrome_user_context.insert("full_sync_enabled".to_owned(), Value::Bool(false));
+        chrome_user_context.insert("chrome_major_version".to_owned(), Value::Int(0));
+        chrome_user_context.insert(
+            "client_type".to_owned(),
+            Value::Int(get_chrome_user_context_client_type() as i32),
+        );
+        let mut card_info = Dict::new();
+        card_info.insert("pan".to_owned(), Value::from("__param:s7e_21_pan"));
+        card_info.insert("cvc".to_owned(), Value::from("__param:s7e_13_cvc"));
+        card_info.insert("expiration_month".to_owned(), Value::Int(12));
+        card_info.insert("expiration_year".to_owned(), Value::Int(2030));
+        card_info.insert("cardholder_name".to_owned(), Value::from("Test User"));
+        let mut postal_address = Dict::new();
+        postal_address.insert(
+            "address_line".to_owned(),
+            Value::List(vec![Value::from("666 Erebus St."), Value::from("Apt 8")]),
+        );
+        postal_address.insert("administrative_area_name".to_owned(), Value::from("CA"));
+        postal_address.insert("country_name_code".to_owned(), Value::from("US"));
+        postal_address.insert("locality_name".to_owned(), Value::from("Elysium"));
+        postal_address.insert("postal_code_number".to_owned(), Value::from("91111"));
+        postal_address.insert("recipient_name".to_owned(), Value::from("John H. Doe"));
+        let mut address = Dict::new();
+        address.insert("phone_number".to_owned(), Value::from("16502111111"));
+        address.insert("postal_address".to_owned(), Value::Dict(postal_address));
+        card_info.insert("address".to_owned(), Value::Dict(address));
+        card_info.insert(
+            "upload_card_source".to_owned(),
+            Value::from("UPSTREAM_SAVE_AND_FILL"),
+        );
+        let mut json_dict = Dict::new();
+        json_dict.insert("context".to_owned(), Value::Dict(context));
+        json_dict.insert(
+            "chrome_user_context".to_owned(),
+            Value::Dict(chrome_user_context),
+        );
+        json_dict.insert(
+            "context_token".to_owned(),
+            Value::from("some context token"),
+        );
+        json_dict.insert(
+            "risk_data_encoded".to_owned(),
+            Value::Dict(build_risk_dictionary("some risk data")),
+        );
+        json_dict.insert("nickname".to_owned(), Value::from("some nickname"));
+        json_dict.insert("card_info".to_owned(), Value::Dict(card_info));
+        let expected_json_content = Value::Dict(json_dict).to_json();
+
+        let expected_request_content = format!(
+            "requestContentType=application/json; charset=utf-8&request={}&s7e_21_pan={}&s7e_13_cvc={}",
+            escape_url_encoded_data(expected_json_content.as_bytes(), true),
+            escape_url_encoded_data(b"4111111111111111", true),
+            escape_url_encoded_data(b"123", true),
+        );
+
+        assert_eq!(request.get_request_content(), expected_request_content);
     }
 
     #[test]

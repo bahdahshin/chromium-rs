@@ -4,19 +4,20 @@
 
 //! Port of `components/password_manager/core/browser/sharing/outgoing_password_sharing_invitation_sync_bridge.{h,cc}`.
 //!
-//! The C++ class is a `DataTypeSyncBridge`. Here the parts it calls are small
-//! traits: [`OutgoingInvitationChangeProcessor`] for the
-//! `DataTypeLocalChangeProcessor`, [`ClientTagHasher`] for
+//! The C++ class is a `DataTypeSyncBridge` whose change processor is a
+//! `DataTypeLocalChangeProcessor`. Here the bridge is generic over that
+//! processor, and it implements the trait [`DataTypeSyncBridge`] over it. The
+//! other parts it calls are small traits: [`ClientTagHasher`] for
 //! `ClientTagHash::FromUnhashed()` (which needs SHA-1), and [`UuidGenerator`]
 //! for `base::Uuid::GenerateRandomV4()`. The entity types are those of
-//! `components-sync-s5`. The methods of the bridge have the names and the
-//! logic of the C++ methods, but the bridge does not implement the
-//! `DataTypeSyncBridge` trait.
+//! `components-sync-s5`.
 //!
-//! The metadata change lists of the C++ class are not passed on: the data type
-//! keeps no metadata on disk. The sequence checks are not ported.
+//! The inherent methods have the names and the logic of the C++ methods. The
+//! trait methods call them. The metadata change list is passed to `Put()`, as
+//! in C++. `MergeFullSyncData` and `ApplyIncrementalSyncChanges` take it and
+//! do not use it, as in C++. The sequence checks are not ported.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 
 use chromium_base::metrics::Histograms;
 use chromium_proto::components::sync::protocol::entity_specifics::{
@@ -32,8 +33,13 @@ use components_password_manager_s4::browser::password_form::PasswordForm;
 use components_password_manager_s4::browser::sharing::password_sender_service::PasswordRecipient;
 use components_password_manager_s4::browser::sharing::recipient_info::PublicKey;
 use components_sync_s1::base::client_tag_hash::ClientTagHash;
+use components_sync_s2::model::data_batch::DataBatch;
+use components_sync_s2::model::data_type_local_change_processor::DataTypeLocalChangeProcessor;
+use components_sync_s2::model::metadata_batch::MetadataBatch;
+use components_sync_s2::model::metadata_change_list::MetadataChangeList;
 use components_sync_s2::model::model_error::ModelError;
-use components_sync_s5::data_type_sync_bridge::CommitAttemptFailedBehavior;
+use components_sync_s5::data_type_sync_bridge::{CommitAttemptFailedBehavior, DataTypeSyncBridge};
+use components_sync_s5::empty_metadata_change_list::EmptyMetadataChangeList;
 use components_sync_s5::entity_data::EntityData;
 use components_sync_s7::engine::commit_and_get_updates_types::{
     FailedCommitResponseData, SyncCommitError,
@@ -43,17 +49,9 @@ use components_sync_s7::engine::commit_and_get_updates_types::{
 /// error codes of the server. The name has the spelling of the C++ code.
 const COMMIT_ERROR_HISTOGRAM: &str = "Sync.OutgoingPassordSharingInvitation.CommitError";
 
-/// The part of `syncer::DataTypeLocalChangeProcessor` that the bridge calls.
-pub trait OutgoingInvitationChangeProcessor {
-    /// `ModelReadyToSync()`, called once by the constructor.
-    fn model_ready_to_sync(&mut self);
-    /// `IsTrackingMetadata()`.
-    fn is_tracking_metadata(&self) -> bool;
-    /// `Put()`. The metadata change list is not passed on.
-    fn put(&mut self, storage_key: &str, entity_data: Box<EntityData>);
-    /// `UntrackEntityForClientTagHash()`.
-    fn untrack_entity_for_client_tag_hash(&mut self, client_tag_hash: &ClientTagHash);
-}
+/// `sync_pb::OutgoingPasswordSharingInvitationCommitError::ErrorCode_ARRAYSIZE`:
+/// the largest error code is `NOT_FAMILY_MEMBER` (2).
+const ERROR_CODE_ARRAYSIZE: i64 = 3;
 
 /// `ClientTagHash::FromUnhashed(OUTGOING_PASSWORD_SHARING_INVITATION, storage_key)`.
 /// The hash function is supplied by the caller, because it needs SHA-1.
@@ -86,9 +84,10 @@ struct OutgoingInvitationWithEncryptionKey {
     recipient_public_key: PublicKey,
 }
 
-/// `OutgoingPasswordSharingInvitationSyncBridge`.
-pub struct OutgoingPasswordSharingInvitationSyncBridge {
-    change_processor: Box<dyn OutgoingInvitationChangeProcessor>,
+/// `OutgoingPasswordSharingInvitationSyncBridge`. `P` is the change processor,
+/// a `DataTypeLocalChangeProcessor` of `EntityData`.
+pub struct OutgoingPasswordSharingInvitationSyncBridge<P> {
+    change_processor: P,
     client_tag_hasher: Box<dyn ClientTagHasher>,
     uuid_generator: Box<dyn UuidGenerator>,
     histograms: Histograms,
@@ -124,16 +123,19 @@ fn entity_specifics_for(specifics: OutgoingPasswordSharingInvitationSpecifics) -
     }
 }
 
-impl OutgoingPasswordSharingInvitationSyncBridge {
+impl<P> OutgoingPasswordSharingInvitationSyncBridge<P>
+where
+    P: DataTypeLocalChangeProcessor<EntityData = EntityData>,
+{
     /// `OutgoingPasswordSharingInvitationSyncBridge()`. The data type keeps no
     /// data on disk, so it is ready to sync immediately.
     pub fn new(
-        mut change_processor: Box<dyn OutgoingInvitationChangeProcessor>,
+        mut change_processor: P,
         client_tag_hasher: Box<dyn ClientTagHasher>,
         uuid_generator: Box<dyn UuidGenerator>,
         histograms: Histograms,
     ) -> Self {
-        change_processor.model_ready_to_sync();
+        change_processor.model_ready_to_sync(Box::new(MetadataBatch::default()));
         Self {
             change_processor,
             client_tag_hasher,
@@ -143,9 +145,11 @@ impl OutgoingPasswordSharingInvitationSyncBridge {
         }
     }
 
-    /// `CreateMetadataChangeList()`. The metadata is ignored, because the data
-    /// type does not persist it.
-    pub fn create_metadata_change_list(&self) {}
+    /// `CreateMetadataChangeList()`: an empty change list, because the data
+    /// type does not persist metadata.
+    pub fn create_metadata_change_list(&self) -> Box<dyn MetadataChangeList> {
+        Box::new(EmptyMetadataChangeList::new())
+    }
 
     /// `SendPasswordGroup()`. All `passwords` must have the same username and
     /// password.
@@ -193,8 +197,12 @@ impl OutgoingPasswordSharingInvitationSyncBridge {
         let invitation = self.outgoing_invitations_in_flight.get(&client_tag_hash);
         if let Some(invitation) = invitation {
             let entity_data = self.convert_to_entity_data(invitation);
-            self.change_processor
-                .put(&storage_key, Box::new(entity_data));
+            let mut metadata_change_list = self.create_metadata_change_list();
+            self.change_processor.put(
+                &storage_key,
+                Box::new(entity_data),
+                &mut *metadata_change_list,
+            );
         }
     }
 
@@ -308,8 +316,13 @@ impl OutgoingPasswordSharingInvitationSyncBridge {
                 let error_code = specific_error
                     .outgoing_password_sharing_invitation_error()
                     .error_code();
-                self.histograms
-                    .record(COMMIT_ERROR_HISTOGRAM, i64::from(error_code.0));
+                // `UmaHistogramExactLinear` counts a code at or above
+                // `ErrorCode_ARRAYSIZE` in the overflow bucket, which is reported
+                // at that size.
+                self.histograms.record(
+                    COMMIT_ERROR_HISTOGRAM,
+                    i64::from(error_code.0).min(ERROR_CODE_ARRAYSIZE),
+                );
             }
             self.change_processor
                 .untrack_entity_for_client_tag_hash(&error_response.client_tag_hash);
@@ -415,20 +428,215 @@ impl OutgoingPasswordSharingInvitationSyncBridge {
     }
 }
 
-impl Drop for OutgoingPasswordSharingInvitationSyncBridge {
+impl<P> Drop for OutgoingPasswordSharingInvitationSyncBridge<P> {
     /// The C++ destructor only checks the sequence, which is not ported.
     fn drop(&mut self) {}
+}
+
+/// A `DataBatch` over the entries that the bridge has collected.
+struct VecDataBatch {
+    entries: VecDeque<(String, EntityData)>,
+}
+
+impl VecDataBatch {
+    fn new(entries: Vec<(String, EntityData)>) -> Self {
+        Self {
+            entries: entries.into(),
+        }
+    }
+}
+
+impl DataBatch for VecDataBatch {
+    type Entity = EntityData;
+
+    fn has_next(&self) -> bool {
+        !self.entries.is_empty()
+    }
+
+    /// # Panics
+    ///
+    /// Panics if the batch is empty. The caller must check `has_next()` first.
+    fn next(&mut self) -> (String, Box<EntityData>) {
+        match self.entries.pop_front() {
+            Some((storage_key, entity_data)) => (storage_key, Box::new(entity_data)),
+            None => panic!("DataBatch::next() called on an empty batch"),
+        }
+    }
+}
+
+/// The `DataTypeSyncBridge` of the outgoing invitations. Each method calls the
+/// inherent method of the same logic. The trait methods take the entity types
+/// of the trait: the entity changes are [`OutgoingInvitationChange`], and the
+/// commit errors are those of `components-sync-s7`.
+impl<P> DataTypeSyncBridge for OutgoingPasswordSharingInvitationSyncBridge<P>
+where
+    P: DataTypeLocalChangeProcessor<EntityData = EntityData>,
+{
+    type EntityChange = OutgoingInvitationChange;
+    type CommitError = SyncCommitError;
+    type FailedCommitResponse = FailedCommitResponseData;
+    type ChangeProcessor = P;
+
+    fn create_metadata_change_list(&self) -> Box<dyn MetadataChangeList> {
+        Self::create_metadata_change_list(self)
+    }
+
+    /// The entity changes must be empty, as in C++. The metadata change list is
+    /// not used, as in C++.
+    fn merge_full_sync_data(
+        &mut self,
+        _metadata_change_list: Box<dyn MetadataChangeList>,
+        entity_data: Vec<OutgoingInvitationChange>,
+    ) -> Option<ModelError> {
+        assert!(entity_data.is_empty(), "CHECK(entity_data.empty()) failed");
+        Self::merge_full_sync_data(self, &[])
+    }
+
+    /// The metadata change list is not used, as in C++.
+    fn apply_incremental_sync_changes(
+        &mut self,
+        _metadata_change_list: Box<dyn MetadataChangeList>,
+        entity_changes: Vec<OutgoingInvitationChange>,
+    ) -> Option<ModelError> {
+        Self::apply_incremental_sync_changes(self, &entity_changes)
+    }
+
+    fn get_data_for_commit(
+        &mut self,
+        storage_keys: Vec<String>,
+    ) -> Box<dyn DataBatch<Entity = EntityData>> {
+        Box::new(VecDataBatch::new(Self::get_data_for_commit(
+            self,
+            &storage_keys,
+        )))
+    }
+
+    fn get_all_data_for_debugging(&mut self) -> Box<dyn DataBatch<Entity = EntityData>> {
+        Box::new(VecDataBatch::new(Self::get_all_data_for_debugging(self)))
+    }
+
+    fn get_client_tag(&self, entity_data: &EntityData) -> String {
+        Self::get_client_tag(self, entity_data)
+    }
+
+    fn get_storage_key(&self, entity_data: &EntityData) -> String {
+        Self::get_storage_key(self, entity_data)
+    }
+
+    fn supports_get_client_tag(&self) -> bool {
+        Self::supports_get_client_tag(self)
+    }
+
+    fn supports_get_storage_key(&self) -> bool {
+        Self::supports_get_storage_key(self)
+    }
+
+    fn trim_all_supported_fields_from_remote_specifics(
+        &self,
+        entity_specifics: &EntitySpecifics,
+    ) -> EntitySpecifics {
+        Self::trim_all_supported_fields_from_remote_specifics(self, entity_specifics)
+    }
+
+    fn is_entity_data_valid(&self, entity_data: &EntityData) -> bool {
+        Self::is_entity_data_valid(self, entity_data)
+    }
+
+    /// The metadata change list is not used, as in C++.
+    fn apply_disable_sync_changes(
+        &mut self,
+        _delete_metadata_change_list: Box<dyn MetadataChangeList>,
+    ) {
+        Self::apply_disable_sync_changes(self)
+    }
+
+    fn on_commit_attempt_errors(&mut self, error_response_list: &[FailedCommitResponseData]) {
+        Self::on_commit_attempt_errors(self, error_response_list)
+    }
+
+    fn on_commit_attempt_failed(
+        &mut self,
+        commit_error: SyncCommitError,
+    ) -> CommitAttemptFailedBehavior {
+        Self::on_commit_attempt_failed(self, commit_error)
+    }
+
+    fn change_processor(&self) -> &P {
+        &self.change_processor
+    }
+
+    fn change_processor_mut(&mut self) -> &mut P {
+        &mut self.change_processor
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
+    use std::rc::{Rc, Weak};
 
-    use chromium_proto::components::sync::protocol::sync::CommitResponse_EntryResponse_DatatypeSpecificError;
+    use chromium_base::time::Time;
+    use chromium_base::value::List;
+    use chromium_proto::components::sync::protocol::unique_position::UniquePosition;
+    use components_sync_s1::base::deletion_origin::DeletionOrigin;
+    use components_sync_s1::base::sync_stop_metadata_fate::SyncStopMetadataFate;
+    use components_sync_s1::model::type_entities_count::TypeEntitiesCount;
+    use components_sync_s2::model::data_type_activation_request::DataTypeActivationRequest;
+    use components_sync_s2::model::data_type_controller_delegate::DataTypeControllerDelegate;
+    use components_sync_s5::data_type_sync_bridge::model_starting;
+    use google_apis_gaia_s1::gaia_id::GaiaId;
+
+    use chromium_proto::components::sync::protocol::password_sharing_invitation_specifics::{
+        OutgoingPasswordSharingInvitationCommitError,
+        OutgoingPasswordSharingInvitationCommitError_ErrorCode,
+    };
+    use chromium_proto::components::sync::protocol::sync::{
+        CommitResponse_EntryResponse_DatatypeSpecificError,
+        CommitResponse_EntryResponse_DatatypeSpecificError_DatatypeErrorOneof,
+    };
     use components_password_manager_s1::browser::password_string::PasswordString;
     use components_password_manager_s4::browser::password_form::Scheme;
+    use components_sync_base_2::DataType;
+    use crypto_obsolete_s1::primitives::ObsoletePrimitives;
+    use crypto_s1::primitives::{HashState, HmacState};
+    use crypto_s1::reference::{digest, Alg};
+
+    /// The real SHA-1, for the client tag hashes.
+    struct ReferencePrimitives;
+
+    struct ReferenceSha1 {
+        data: Vec<u8>,
+    }
+
+    impl HashState for ReferenceSha1 {
+        fn update(&mut self, data: &[u8]) {
+            self.data.extend_from_slice(data);
+        }
+        fn finish(&mut self) -> Vec<u8> {
+            digest(Alg::Sha1, &self.data)
+        }
+        fn digest_size(&self) -> usize {
+            20
+        }
+        fn clone_state(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 {
+                data: self.data.clone(),
+            })
+        }
+    }
+
+    impl ObsoletePrimitives for ReferencePrimitives {
+        fn sha1_start(&self) -> Box<dyn HashState> {
+            Box::new(ReferenceSha1 { data: Vec::new() })
+        }
+        fn md5_start(&self) -> Box<dyn HashState> {
+            panic!("MD5 is not used by these tests")
+        }
+        fn hmac_sha1_start(&self, _key: &[u8]) -> Box<dyn HmacState> {
+            panic!("HMAC is not used by these tests")
+        }
+    }
 
     const RECIPIENT_USER_ID: &str = "recipient_user_id";
     const PASSWORD_VALUE: &str = "password";
@@ -476,20 +684,125 @@ mod tests {
         }
     }
 
+    /// The controller delegate of the fake processor. The bridge never asks for
+    /// it, so its methods are not called.
+    struct StubControllerDelegate;
+
+    impl DataTypeControllerDelegate for StubControllerDelegate {
+        type ActivationResponse = ();
+
+        fn on_sync_starting(
+            &mut self,
+            _request: &DataTypeActivationRequest,
+            _callback: Box<dyn FnOnce(Box<()>)>,
+        ) {
+            unreachable!("not used by this test")
+        }
+        fn on_sync_stopping(&mut self, _metadata_fate: SyncStopMetadataFate) {
+            unreachable!("not used by this test")
+        }
+        fn get_unsynced_data_count(&mut self, _callback: Box<dyn FnOnce(usize)>) {
+            unreachable!("not used by this test")
+        }
+        fn get_all_nodes_for_debugging(&mut self, _callback: Box<dyn FnOnce(List)>) {
+            unreachable!("not used by this test")
+        }
+        fn get_type_entities_count_for_debugging(
+            &self,
+            _callback: Box<dyn FnOnce(&TypeEntitiesCount)>,
+        ) {
+            unreachable!("not used by this test")
+        }
+        fn record_memory_usage_and_counts_histograms(&mut self) {
+            unreachable!("not used by this test")
+        }
+        fn clear_metadata_if_stopped(&mut self) {
+            unreachable!("not used by this test")
+        }
+        fn report_bridge_error_for_test(&mut self) {
+            unreachable!("not used by this test")
+        }
+    }
+
     /// The fake processor records the calls of the bridge.
     #[derive(Default)]
     struct FakeProcessorState {
         tracking: Cell<bool>,
         ready_calls: Cell<u32>,
+        starting_calls: Cell<u32>,
         puts: RefCell<Vec<(String, EntityData)>>,
         untracked: RefCell<Vec<ClientTagHash>>,
     }
 
+    /// The processor of the tests. The bridge owns one clone, the test keeps
+    /// the other, and both share the state.
     #[derive(Clone)]
     struct FakeProcessor(Rc<FakeProcessorState>);
 
-    impl OutgoingInvitationChangeProcessor for FakeProcessor {
-        fn model_ready_to_sync(&mut self) {
+    impl DataTypeLocalChangeProcessor for FakeProcessor {
+        type EntityData = EntityData;
+        type Bridge = RefCell<OutgoingPasswordSharingInvitationSyncBridge<FakeProcessor>>;
+        type ControllerDelegate = StubControllerDelegate;
+
+        fn put(
+            &mut self,
+            storage_key: &str,
+            entity_data: Box<EntityData>,
+            _metadata_change_list: &mut dyn MetadataChangeList,
+        ) {
+            self.0
+                .puts
+                .borrow_mut()
+                .push((storage_key.to_string(), *entity_data));
+        }
+
+        fn delete(
+            &mut self,
+            _storage_key: &str,
+            _origin: &DeletionOrigin,
+            _metadata_change_list: &mut dyn MetadataChangeList,
+        ) {
+            unreachable!("the bridge does not delete entities")
+        }
+
+        fn update_storage_key(
+            &mut self,
+            _entity_data: &EntityData,
+            _storage_key: &str,
+            _metadata_change_list: &mut dyn MetadataChangeList,
+        ) {
+            unreachable!("the bridge does not update storage keys")
+        }
+
+        fn untrack_entity_for_storage_key(&mut self, _storage_key: &str) {
+            unreachable!("the bridge untracks by client tag hash")
+        }
+
+        fn untrack_entity_for_client_tag_hash(&mut self, client_tag_hash: &ClientTagHash) {
+            self.0.untracked.borrow_mut().push(client_tag_hash.clone());
+        }
+
+        fn get_all_tracked_storage_keys(&self) -> Vec<String> {
+            Vec::new()
+        }
+
+        fn is_entity_unsynced(&self, _storage_key: &str) -> bool {
+            false
+        }
+
+        fn get_entity_creation_time(&self, _storage_key: &str) -> Time {
+            Time::default()
+        }
+
+        fn get_entity_modification_time(&self, _storage_key: &str) -> Time {
+            Time::default()
+        }
+
+        fn on_model_starting(&mut self, _bridge: Weak<Self::Bridge>) {
+            self.0.starting_calls.set(self.0.starting_calls.get() + 1);
+        }
+
+        fn model_ready_to_sync(&mut self, _batch: Box<MetadataBatch>) {
             self.0.ready_calls.set(self.0.ready_calls.get() + 1);
         }
 
@@ -497,24 +810,80 @@ mod tests {
             self.0.tracking.get()
         }
 
-        fn put(&mut self, storage_key: &str, entity_data: Box<EntityData>) {
-            self.0
-                .puts
-                .borrow_mut()
-                .push((storage_key.to_string(), *entity_data));
+        fn tracked_gaia_id(&self) -> GaiaId {
+            GaiaId::default()
         }
 
-        fn untrack_entity_for_client_tag_hash(&mut self, client_tag_hash: &ClientTagHash) {
-            self.0.untracked.borrow_mut().push(client_tag_hash.clone());
+        fn tracked_cache_guid(&self) -> String {
+            String::new()
+        }
+
+        fn report_error(&mut self, _error: &ModelError) {}
+
+        fn get_error(&self) -> Option<ModelError> {
+            None
+        }
+
+        fn get_controller_delegate(&mut self) -> Weak<StubControllerDelegate> {
+            Weak::new()
+        }
+
+        fn get_possibly_trimmed_remote_specifics(&self, _storage_key: &str) -> &EntitySpecifics {
+            unreachable!("the bridge does not read remote specifics")
+        }
+
+        fn unique_position_after(
+            &self,
+            _storage_key_before: &str,
+            _target_client_tag_hash: &ClientTagHash,
+        ) -> UniquePosition {
+            unreachable!("the bridge does not use unique positions")
+        }
+
+        fn unique_position_before(
+            &self,
+            _storage_key_after: &str,
+            _target_client_tag_hash: &ClientTagHash,
+        ) -> UniquePosition {
+            unreachable!("the bridge does not use unique positions")
+        }
+
+        fn unique_position_between(
+            &self,
+            _storage_key_before: &str,
+            _storage_key_after: &str,
+            _target_client_tag_hash: &ClientTagHash,
+        ) -> UniquePosition {
+            unreachable!("the bridge does not use unique positions")
+        }
+
+        fn unique_position_for_initial_entity(
+            &self,
+            _target_client_tag_hash: &ClientTagHash,
+        ) -> UniquePosition {
+            unreachable!("the bridge does not use unique positions")
+        }
+
+        fn get_unique_position_for_storage_key(&self, _storage_key: &str) -> UniquePosition {
+            unreachable!("the bridge does not use unique positions")
+        }
+
+        fn get_weak_ptr(this: &Rc<Self>) -> Weak<Self> {
+            Rc::downgrade(this)
         }
     }
 
-    /// The tag of a storage key is the key itself, which keeps the tests simple.
+    /// `ClientTagHash::FromUnhashed(OUTGOING_PASSWORD_SHARING_INVITATION, storage_key)`,
+    /// with the real SHA-1.
     struct KeyHasher;
 
     impl ClientTagHasher for KeyHasher {
         fn client_tag_hash(&self, storage_key: &str) -> ClientTagHash {
-            ClientTagHash::from_hashed(storage_key.as_bytes().to_vec())
+            ClientTagHash::from_unhashed(
+                &ReferencePrimitives,
+                DataType::OutgoingPasswordSharingInvitation,
+                storage_key.as_bytes(),
+            )
         }
     }
 
@@ -532,7 +901,7 @@ mod tests {
     struct Fixture {
         processor: FakeProcessor,
         histograms: Histograms,
-        bridge: OutgoingPasswordSharingInvitationSyncBridge,
+        bridge: OutgoingPasswordSharingInvitationSyncBridge<FakeProcessor>,
     }
 
     impl Fixture {
@@ -543,7 +912,7 @@ mod tests {
             processor.0.tracking.set(true);
             let histograms = Histograms::default();
             let bridge = OutgoingPasswordSharingInvitationSyncBridge::new(
-                Box::new(processor.clone()),
+                processor.clone(),
                 Box::new(KeyHasher),
                 Box::new(CountingUuids::default()),
                 histograms.clone(),
@@ -751,5 +1120,124 @@ mod tests {
             vec![client_tag_hash]
         );
         assert!(fixture.data_from_bridge(&storage_key).is_none());
+    }
+
+    #[test]
+    fn commit_error_code_above_array_size_is_recorded_at_array_size() {
+        let mut fixture = Fixture::new();
+        // A code that the proto does not name: 7 is above `ErrorCode_ARRAYSIZE`.
+        let error_response = FailedCommitResponseData {
+            client_tag_hash: ClientTagHash::from_hashed(b"unknown".to_vec()),
+            response_type: CommitResponse_ResponseType::INVALID_MESSAGE,
+            datatype_specific_error: CommitResponse_EntryResponse_DatatypeSpecificError {
+                datatype_error: Some(
+                    CommitResponse_EntryResponse_DatatypeSpecificError_DatatypeErrorOneof::OutgoingPasswordSharingInvitationError(
+                        OutgoingPasswordSharingInvitationCommitError {
+                            error_code: Some(OutgoingPasswordSharingInvitationCommitError_ErrorCode(7)),
+                            ..Default::default()
+                        },
+                    ),
+                ),
+                ..Default::default()
+            },
+        };
+        fixture.bridge.on_commit_attempt_errors(&[error_response]);
+
+        assert_eq!(fixture.histograms.count(COMMIT_ERROR_HISTOGRAM, 3), 1);
+        assert_eq!(fixture.histograms.total(COMMIT_ERROR_HISTOGRAM), 1);
+    }
+
+    /// Goes through the `DataTypeSyncBridge` trait. The model starts the bridge,
+    /// the bridge sends an invitation with `Put()`, the commit reads it through
+    /// the trait's batch, a retry-able failure is reported as such, and a
+    /// successful commit and a disable remove the data.
+    #[test]
+    fn bridge_works_through_data_type_sync_bridge_trait() {
+        let processor = FakeProcessor(Rc::new(FakeProcessorState::default()));
+        processor.0.tracking.set(true);
+        let bridge = Rc::new(RefCell::new(
+            OutgoingPasswordSharingInvitationSyncBridge::new(
+                processor.clone(),
+                Box::new(KeyHasher),
+                Box::new(CountingUuids::default()),
+                Histograms::default(),
+            ),
+        ));
+
+        model_starting(&bridge);
+        assert_eq!(processor.0.starting_calls.get(), 1);
+        assert_eq!(processor.0.ready_calls.get(), 1);
+
+        bridge
+            .borrow_mut()
+            .send_password_group(&[make_password_form()], &make_recipient());
+        let (storage_key, put_data) = processor.0.puts.borrow_mut().pop().expect("a put");
+        assert_eq!(
+            put_data
+                .specifics
+                .outgoing_password_sharing_invitation()
+                .guid(),
+            storage_key
+        );
+
+        let mut bridge_ref = bridge.borrow_mut();
+        assert!(DataTypeSyncBridge::supports_get_client_tag(&*bridge_ref));
+        assert!(DataTypeSyncBridge::supports_get_storage_key(&*bridge_ref));
+
+        // The data for the commit is read through the batch of the trait.
+        let mut batch =
+            DataTypeSyncBridge::get_data_for_commit(&mut *bridge_ref, vec![storage_key.clone()]);
+        assert!(batch.has_next());
+        let (key, data) = batch.next();
+        assert_eq!(key, storage_key);
+        assert_eq!(
+            data.specifics.outgoing_password_sharing_invitation().guid(),
+            storage_key
+        );
+        assert!(!batch.has_next());
+
+        assert_eq!(
+            DataTypeSyncBridge::on_commit_attempt_failed(
+                &mut *bridge_ref,
+                SyncCommitError::NetworkError
+            ),
+            CommitAttemptFailedBehavior::ShouldRetryOnNextCycle
+        );
+        assert_eq!(
+            DataTypeSyncBridge::on_commit_attempt_failed(
+                &mut *bridge_ref,
+                SyncCommitError::ServerError
+            ),
+            CommitAttemptFailedBehavior::DontRetryOnNextCycle
+        );
+
+        // A successful commit removes the invitation from the cache.
+        let error = DataTypeSyncBridge::apply_incremental_sync_changes(
+            &mut *bridge_ref,
+            Box::new(EmptyMetadataChangeList::new()),
+            vec![OutgoingInvitationChange {
+                storage_key: storage_key.clone(),
+                is_delete: true,
+            }],
+        );
+        assert!(error.is_none());
+        let batch = DataTypeSyncBridge::get_all_data_for_debugging(&mut *bridge_ref);
+        assert!(!batch.has_next());
+
+        // Sync disabled drops what is in flight.
+        drop(bridge_ref);
+        bridge
+            .borrow_mut()
+            .send_password_group(&[make_password_form()], &make_recipient());
+        let (second_key, _) = processor.0.puts.borrow_mut().pop().expect("a put");
+        let mut bridge_ref = bridge.borrow_mut();
+        let batch = DataTypeSyncBridge::get_data_for_commit(&mut *bridge_ref, vec![second_key]);
+        assert!(batch.has_next());
+        DataTypeSyncBridge::apply_disable_sync_changes(
+            &mut *bridge_ref,
+            Box::new(EmptyMetadataChangeList::new()),
+        );
+        let batch = DataTypeSyncBridge::get_all_data_for_debugging(&mut *bridge_ref);
+        assert!(!batch.has_next());
     }
 }

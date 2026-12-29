@@ -17,8 +17,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two C++ tests of the visited link
-//! database are not ported, and 40 tests have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -29,14 +29,15 @@
 //!
 //! ## Tests not ported
 //!
-//! - `visited_link_database_unittest.cc`: `AddVisitedLink` and `UpdateVisitedLink`.
-//!   They run SQL against a real SQLite file, and read back the ids that
-//!   SQLite assigns with AUTOINCREMENT. No SQL engine is in the source tree:
-//!   `sql-s2` has the `DatabaseHost` trait, and a fake for its own tests in a
-//!   private test module. That fake models only the SQL forms of those tests.
-//!   This crate has no fake of its own for these statements. The tests also
-//!   create the URL row with `URLDatabase` of `components-history-s3`, which
-//!   this crate does not depend on.
+//! The two tests of `visited_link_database_unittest.cc`, `AddVisitedLink` and
+//! `UpdateVisitedLink`, are ported in `visited_link_database_tests.rs`. They run
+//! against a test-only fake of the connection, which implements exactly the
+//! statements of `visited_link_database.rs`: the table and index creation, the
+//! insert with four bindings, the two selects, the visit count update, the
+//! delete and `does_table_exist`. Other SQL text panics. The fake keeps the
+//! AUTOINCREMENT ids and the change count that the tests read. The C++ fixture
+//! also creates a URL row with `URLDatabase::AddURL`. The visited link table
+//! has no foreign key, so the tests use a `link_url_id` value in its place.
 //!
 //! The tests of `trigger_throttler_unittest.cc`,
 //! `safe_browsing_hats_delegate_unittest.cc`,

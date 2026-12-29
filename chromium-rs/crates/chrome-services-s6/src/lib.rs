@@ -16,8 +16,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because two C++ tests of the Wi-Fi LAN
-//! medium are not ported, and the others have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -26,19 +26,11 @@
 //!
 //! ## Tests not ported
 //!
-//! - `chrome/services/sharing/nearby/platform/wifi_lan_medium_unittest.cc`:
-//!   `WifiLanMediumTest.Connect_DestroyWhileWaiting` and
-//!   `WifiLanMediumTest.Listen_DestroyWhileWaiting` are not ported. Each starts
-//!   three calls that block on their own threads, and destroys the medium
-//!   while they wait, to check that every waiting call returns null. The port
-//!   runs each call on the calling thread, and returns its result before any
-//!   other code can run. The mojo handles that a second thread would need, such
-//!   as `DataPipeConsumer`, are `Rc`-based in this tree and cannot be moved to
-//!   another thread. So no call can be waiting when the medium is destroyed.
-//!   The other 22 tests of that file are ported in `wifi_lan_medium::tests`.
-//!
-//! Every other TEST and TEST_P of the ported test files is ported, including
+//! Every TEST and TEST_P of the ported test files is ported, including
 //! `AdvertisementDecoderDeviceTypeTest`, whose four parameters run in one test.
+//! `wifi_lan_medium_unittest.cc` is ported in full: its 24 TESTs are in
+//! `wifi_lan_medium::tests`. Its two `DestroyWhileWaiting` tests keep their
+//! calls waiting with the asynchronous calls of the medium.
 //! `ble_medium_unittest.cc` is ported in full: its five TESTs are in
 //! `ble_medium::tests`, with the fake adapter of `test_support/fake_adapter.cc`
 //! written as a test-only type. The module has further tests of the adapter's
@@ -95,12 +87,17 @@
 //!   as the C++ destructor does.
 //! - `ble_medium`: the histograms are recorded in a `Histograms` that the caller
 //!   passes, instead of `base::UmaHistogram*`.
-//! - `wifi_lan_medium`: each blocking call returns its result at once. The
-//!   C++ waits on a background sequence, and the mojo handles of this tree
-//!   cannot leave one thread. The steps of the callback chains run in the C++
-//!   order. `ConnectToService()` and `ListenForService()` are the calls that
-//!   the C++ tests run on several threads: here the tests run them one after
-//!   another, with the same inputs and expected values.
+//! - `wifi_lan_medium`: the C++ waits on a background sequence, and the mojo
+//!   handles of this tree cannot leave one thread. So the blocking
+//!   `ConnectToService()` and `ListenForService()` return when the socket
+//!   factory answers during the call. Their asynchronous forms,
+//!   `connect_to_service_async`, `connect_to_service_at_async` and
+//!   `listen_for_service_async`, return at once and run their callback when the
+//!   factory answers. The C++ tests that run calls on several threads use the
+//!   asynchronous forms, with the same inputs and expected values. The steps of
+//!   the callback chains run in the C++ order. The factory's
+//!   `create_tcp_connected_socket_async` and `create_tcp_server_socket_async`
+//!   have default bodies that answer at once.
 //! - `wifi_lan_medium`: the mojo interfaces `TcpSocketFactory`,
 //!   `FirewallHoleFactory`, `CrosNetworkConfig` and `MdnsManager` are traits
 //!   with the calls that the class makes. `CrosNetworkConfig` returns the
@@ -123,8 +120,9 @@
 //! - `wifi_lan_medium`: the mdns observer holds a `Weak` reference to the table
 //!   of discovery sessions, so the manager does not keep the medium alive.
 //! - `wifi_lan_medium`: `Drop` clears the discovery sessions and finishes the
-//!   pending calls as canceled. The remotes are released when the fields are
-//!   dropped, after that. In this port no call is pending at that point.
+//!   pending calls as canceled, running the callback of each asynchronous one
+//!   with `None`. The remotes are released when the fields are dropped, after
+//!   that.
 
 pub mod advertisement_decoder;
 pub mod ble_medium;

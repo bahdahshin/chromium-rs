@@ -149,7 +149,7 @@ mod tests {
     /// builds the same labels, names and control types, with unique ids.
     fn create_test_signup_form_data(env: &mut UnitTestEnvironment) -> FormData {
         let specs: [(&str, &str, FormControlType); 3] = [
-            ("Username:", "username", FormControlType::kContentEditable),
+            ("Username:", "username", FormControlType::kInputText),
             ("Password:", "password", FormControlType::kInputPassword),
             (
                 "Password (confirm)",

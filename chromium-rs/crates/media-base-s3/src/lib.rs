@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the C++ tests of
-//! `video_frame_layout_unittest.cc` are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files ported
 //!
@@ -22,29 +22,34 @@
 //! - `subsample_entry.h`, `subsample_entry.cc`: [`subsample_entry`].
 //! - `video_aspect_ratio.h`, `video_aspect_ratio.cc`: [`video_aspect_ratio`].
 //! - `video_codecs.h`, `video_codecs.cc`: [`video_codecs`].
-//! - `video_frame_layout.h`: [`video_frame_layout`]. Only the type and its
-//!   accessors. The factories are in `video_frame_layout.cc`, which is not in
-//!   this slice.
+//! - `video_frame_layout.h`, `video_frame_layout.cc`: [`video_frame_layout`].
+//!   The factories, `NumPlanes`, `FitsInContiguousBufferOfSize` and the output
+//!   operator are in the same module. The `VideoFrame` helpers that they call
+//!   are the trait [`video_frame_layout::VideoFrameGeometry`]. The tests of
+//!   `video_frame_layout_unittest.cc` are in `video_frame_layout_tests.rs`.
 //! - `video_frame_metadata.h`, `video_frame_metadata.cc`:
 //!   [`video_frame_metadata`].
 //!
 //! ## Not ported
 //!
-//! - `video_frame_layout.cc`: its factories (`Create`, `CreateWithStrides`,
-//!   `NumPlanes`, `FitsInContiguousBufferOfSize`, `operator<<`) need
-//!   `VideoFrame` from `media/base/video_frame.h`, which is in `media-base-s7`.
 //! - The Android `ycbcr_info` field of `VideoFrameMetadata`. It is only
 //!   compiled for Android.
 //! - `AudioBuffer` objects are not reference-counted here. Pointer identity
 //!   with a wrapped `AudioBus` is not modeled. See [`audio_buffer`].
+//! - `AudioBuffer::WrapOrCopyToAudioBus` always copies. The C++ wraps the
+//!   buffer's memory when it is aligned, so the bus shares it. Safe Rust cannot
+//!   lend the buffer's bytes to a bus as `f32`. This row of `PORTED.tsv` is
+//!   `missing` for that reason.
+//! - The `kMaxValue`, `kStatusMax` and `TYPE_MAX` sentinels of the enums
+//!   (`StreamLiveness`, `DemuxerStream::Status`, `DemuxerStream::Type`,
+//!   `EmeInitDataType`, `VideoCodec`). The last variant of each enum is its
+//!   maximum. `VIDEO_CODEC_MAX_VALUE` is the value of `VideoCodec::kMaxValue`.
 //!
 //! ## Tests not ported
 //!
-//! - `video_frame_layout_unittest.cc`: all of its tests use the factories of
-//!   `video_frame_layout.cc` (`Create`, `CreateWithStrides`, `CreateWithPlanes`,
-//!   `CreateMultiPlanar`). Those factories need `VideoFrame::PlaneSizeInSamples`
-//!   and the other `VideoFrame` helpers of `media-base-s7`, which depends on this
-//!   crate. Porting them here would make a dependency cycle.
+//! - `video_frame_layout_unittest.cc`: none. Every test is ported. The move
+//!   test checks the moved-to layout only, because Rust consumes the moved-from
+//!   object. The tests use a fake [`VideoFrameGeometry`] for I420 and NV12 only.
 //! - `audio_buffer_unittest.cc`: the parts of these tests that check that memory
 //!   is shared, by comparing data pointers, are not ported, because the data
 //!   pointers of a buffer or a bus are not modeled. The value checks of the same
@@ -58,9 +63,6 @@
 //!     the buffer is reset.
 //!   - `TrimStartWrapOrCopyToAudioBus`: the copy is not the buffer memory, and the
 //!     aligned bus wraps it.
-//!   - `TrimUpdatesDataSpans`: the span start pointers advance.
-//!   - `TrimBitstreamBuffer`: the bitstream pointer does not change.
-//!   - `PlanarAccessors`: the span pointers equal the buffer's pointers.
 //! - The compile-time `static_assert`s of `audio_buffer_unittest.cc` that check
 //!   whether `AudioBuffer::ExternalMemory` and `ExternalMemoryFromPool` can be
 //!   copied or moved. The Rust types have their own ownership rules.
@@ -77,6 +79,17 @@
 //!   is true, and the platform AC3/EAC3/AC4/DTS/MPEG-H/HEVC/Dolby Vision
 //!   flags are false. `media_switches` in `media-base-s2` provides the
 //!   other flags.
+//! - `VideoFrame::PlaneSizeInSamples`, `Rows` and `RowBytes` are the trait
+//!   `video_frame_layout::VideoFrameGeometry`. `media-base-s7` depends on this
+//!   crate, so it cannot be called from here. The C++ tests use the real
+//!   `VideoFrame`. The Rust tests use a fake for I420 and NV12.
+//! - `FitsInContiguousBufferOfSize` checks each plane on its own. The C++ code
+//!   sorts the planes by offset first. The result is the same.
+//! - `CreatePlanes` adds offsets and sizes with wrapping arithmetic, like
+//!   `size_t`. Overflowing sums wrap and do not panic.
+//! - The ChromeOS branch (MJPEG) of `FitsInContiguousBufferOfSize` is not taken
+//!   by the public method, because this crate builds the Linux desktop
+//!   configuration. It is tested through a function that takes the flag.
 //! - Feature flags are passed explicitly as `&FeatureList`, instead of read
 //!   from a global. The `create` constructors use `FeatureList::default()`.
 //! - `scoped_refptr<AudioBuffer>` is an owned `AudioBuffer`.

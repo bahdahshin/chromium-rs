@@ -6,9 +6,9 @@
 //! the objects that give out a `URLRequestContext` on the network thread.
 //!
 //! The C++ class is reference counted with a custom deleter that runs on the
-//! network thread. Here the owner holds an `Rc` or `Arc` and the destructor
-//! is `Drop`. The deleter's hop to the network thread is not ported, so the
-//! owner must drop the last reference on the network thread.
+//! network thread: `OnDestruct` deletes the object there, or posts the delete
+//! with `DeleteSoon`. [`on_destruct`] is that deleter, and [`NetworkThreadDrop`]
+//! runs it from `Drop`, so the owner's drop hops to the network thread.
 
 use std::rc::Rc;
 
@@ -23,6 +23,52 @@ pub trait URLRequestContextGetterObserver {
     /// Called on the network thread, once, before the context is torn down.
     /// Observers must abort the requests that they own.
     fn on_context_shutting_down(&self);
+}
+
+/// `URLRequestContextGetter::OnDestruct()`: drops `getter` on the network
+/// thread. When the caller is on that thread, the drop runs now. Otherwise the
+/// drop is posted with `delete_soon`. If the runner gives the task back, the
+/// getter is leaked, as the C++ leaks the object and logs a warning.
+pub fn on_destruct<G: Send + 'static>(getter: G, network_task_runner: &dyn SingleThreadTaskRunner) {
+    if network_task_runner.belongs_to_current_thread() {
+        drop(getter);
+        return;
+    }
+    let task: Box<dyn FnOnce() + Send> = Box::new(move || drop(getter));
+    if let Err(task) = network_task_runner.delete_soon(task) {
+        // Leak the getter. Some getters can only be deleted on their own thread.
+        std::mem::forget(task);
+    }
+}
+
+/// Owns a getter and runs [`on_destruct`] when it is dropped, so that the
+/// owner's drop hops to the network thread.
+pub struct NetworkThreadDrop<G: Send + 'static> {
+    getter: Option<G>,
+    network_task_runner: Rc<dyn SingleThreadTaskRunner>,
+}
+
+impl<G: Send + 'static> NetworkThreadDrop<G> {
+    /// Owns `getter`, whose drop must run on `network_task_runner`.
+    pub fn new(getter: G, network_task_runner: Rc<dyn SingleThreadTaskRunner>) -> Self {
+        Self {
+            getter: Some(getter),
+            network_task_runner,
+        }
+    }
+
+    /// The getter.
+    pub fn get(&self) -> Option<&G> {
+        self.getter.as_ref()
+    }
+}
+
+impl<G: Send + 'static> Drop for NetworkThreadDrop<G> {
+    fn drop(&mut self) {
+        if let Some(getter) = self.getter.take() {
+            on_destruct(getter, self.network_task_runner.as_ref());
+        }
+    }
 }
 
 /// `net::URLRequestContextGetter`. The owner implements it.
@@ -106,6 +152,47 @@ mod tests {
         fn on_context_shutting_down(&self) {
             self.notified.set(self.notified.get() + 1);
         }
+    }
+
+    /// A getter that counts its drops.
+    struct Probe(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+    impl Drop for Probe {
+        fn drop(&mut self) {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        }
+    }
+
+    /// A runner that is on another thread: it gives tasks back.
+    struct OtherThread;
+    impl SingleThreadTaskRunner for OtherThread {
+        fn belongs_to_current_thread(&self) -> bool {
+            false
+        }
+    }
+
+    #[test]
+    fn on_destruct_runs_now_on_the_network_thread() {
+        let count = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        on_destruct(Probe(count.clone()), &Thread);
+        assert_eq!(count.load(std::sync::atomic::Ordering::SeqCst), 1);
+    }
+
+    #[test]
+    fn on_destruct_leaks_the_getter_when_the_thread_is_gone() {
+        let count = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        on_destruct(Probe(count.clone()), &OtherThread);
+        // The runner refused the task, so the getter is not dropped.
+        assert_eq!(count.load(std::sync::atomic::Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn network_thread_drop_drops_on_the_network_thread() {
+        let count = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        {
+            let owner = NetworkThreadDrop::new(Probe(count.clone()), Rc::new(Thread));
+            assert!(owner.get().is_some());
+        }
+        assert_eq!(count.load(std::sync::atomic::Ordering::SeqCst), 1);
     }
 
     #[test]

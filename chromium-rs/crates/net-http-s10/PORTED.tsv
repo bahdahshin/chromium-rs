@@ -1,33 +1,33 @@
 # C++ file	lines	function	in Rust
-net/http/http_basic_stream.h	71	(file)	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.h	71	HttpBasicStream::parser	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	(file)	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::HttpBasicStream	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::RegisterRequest	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::InitializeStream	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::SendRequest	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseHeaders	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseBody	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::Close	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::RenewStreamForAuth	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::IsResponseBodyComplete	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::IsConnectionReused	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::SetConnectionReused	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::CanReuseConnection	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalReceivedBytes	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalSentBytes	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetLoadTimingInfo	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetAlternativeService	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetSSLInfo	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetRemoteEndpoint	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::Drain	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateNetErrorDetails	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::SetPriority	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::SetRequestHeadersCallback	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetDnsAliases	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::GetAcceptChViaAlps	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::OnHandshakeConfirmed	missing not ported in this pass, see the crate documentation
-net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateLoadTimingInternalInfo	missing not ported in this pass, see the crate documentation
+net/http/http_basic_stream.h	71	(file)	module http_basic_stream: traits HttpBasicState and HttpStreamParser, HttpBasicStream
+net/http/http_basic_stream.h	71	HttpBasicStream::parser	parser_mut
+net/http/http_basic_stream.cc	159	(file)	module http_basic_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::HttpBasicStream	HttpBasicStream::new
+net/http/http_basic_stream.cc	159	HttpBasicStream::RegisterRequest	register_request
+net/http/http_basic_stream.cc	159	HttpBasicStream::InitializeStream	initialize_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::SendRequest	send_request
+net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseHeaders	read_response_headers
+net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseBody	read_response_body
+net/http/http_basic_stream.cc	159	HttpBasicStream::Close	close
+net/http/http_basic_stream.cc	159	HttpBasicStream::RenewStreamForAuth	renew_stream_for_auth
+net/http/http_basic_stream.cc	159	HttpBasicStream::IsResponseBodyComplete	is_response_body_complete
+net/http/http_basic_stream.cc	159	HttpBasicStream::IsConnectionReused	is_connection_reused
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetConnectionReused	set_connection_reused
+net/http/http_basic_stream.cc	159	HttpBasicStream::CanReuseConnection	can_reuse_connection
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalReceivedBytes	get_total_received_bytes
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalSentBytes	get_total_sent_bytes
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetLoadTimingInfo	get_load_timing_info
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetAlternativeService	get_alternative_service
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetSSLInfo	get_ssl_info
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetRemoteEndpoint	get_remote_endpoint
+net/http/http_basic_stream.cc	159	HttpBasicStream::Drain	drain
+net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateNetErrorDetails	populate_net_error_details
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetPriority	set_priority
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetRequestHeadersCallback	set_request_headers_callback
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetDnsAliases	get_dns_aliases
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetAcceptChViaAlps	get_accept_ch_via_alps
+net/http/http_basic_stream.cc	159	HttpBasicStream::OnHandshakeConfirmed	HttpBasicStream::initialize_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateLoadTimingInternalInfo	populate_load_timing_internal_info
 net/http/http_cache_util.h	32	(file)	constants and the ValidationHeaders type (http_cache_util)
 net/http/http_cache_util.cc	114	(file)	constant header tables (http_cache_util)
 net/http/http_cache_util.cc	114	HeaderMatches	header_matches
@@ -97,7 +97,7 @@ extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Cli
 extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::OnMessage	NativeMessageHost::on_message
 extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Start	NativeMessageHost::start
 extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::task_runner	NativeMessageHost::task_runner
-extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Create	missing defined in chrome/browser/extensions/api/messaging/native_message_process_host.cc and native_message_built_in_host.cc, not in the slice; needs the browser context, the native messaging host manifest and process launch
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Create	create_process_host and create_built_in_host, with traits BrowserContext, NativeProcessLauncherFactory, NativeMessageProcessHostFactory, BuiltInHostTable
 extensions/browser/api/messaging/native_message_host.cc	14	(file)	K_*_ERROR constants (native_message_host)
 printing/print_settings_conversion_chromeos.h	14	(file)	module print_settings_conversion_chromeos
 printing/print_settings_conversion_chromeos.cc	53	(file)	module print_settings_conversion_chromeos
@@ -107,23 +107,23 @@ printing/print_settings_conversion_chromeos.cc	53	ConvertJobSettingToClientInfo	
 net/url_request/url_request_context_getter.h	53	(file)	URLRequestContextGetter and URLRequestContextGetterObserver traits, URLRequestContextGetterBase
 net/url_request/url_request_context_getter.h	53	URLRequestContextGetter::GetURLRequestContext	URLRequestContextGetter::get_url_request_context
 net/url_request/url_request_context_getter.h	53	URLRequestContextGetter::GetNetworkTaskRunner	URLRequestContextGetter::get_network_task_runner
-net/url_request/url_request_context_getter.h	53	URLRequestContextGetterTraits::Destruct	missing the C++ deleter posts the delete to the network thread. Here the owner drops the value (Drop), and no thread hop is made
+net/url_request/url_request_context_getter.h	53	URLRequestContextGetterTraits::Destruct	on_destruct and NetworkThreadDrop (drop posted with SingleThreadTaskRunner::delete_soon)
 net/url_request/url_request_context_getter.cc	43	(file)	module url_request_context_getter
 net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::AddObserver	URLRequestContextGetterBase::add_observer
 net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::RemoveObserver	URLRequestContextGetterBase::remove_observer
-net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::OnDestruct	missing the C++ deletes the object on its network thread, or posts the delete there. Here the owner drops it (Drop) and no thread hop is made
+net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::OnDestruct	on_destruct (posted with delete_soon; leaked when the runner refuses)
 net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::NotifyContextShuttingDown	URLRequestContextGetterBase::notify_context_shutting_down
 third_party/blink/renderer/platform/audio/vector_math.h	44	(file)	module vector_math (the functions below)
 third_party/blink/renderer/platform/audio/vector_math.cc	93	(file)	module vector_math (the functions below)
-third_party/blink/renderer/platform/audio/vector_math.cc	93	PrepareFilterForConv	missing on x86 it fills prepared_filter for the x86 Conv, which is in no slice. The scalar Conv ignores prepared_filter
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Conv	conv (scalar implementation)
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vadd	vadd
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsub	vsub
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vclip	vclip
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmaxmgv	vmaxmgv
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmul	vmul
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsma	vsma
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsmul	vsmul
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsadd	vsadd
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsvesq	vsvesq
-third_party/blink/renderer/platform/audio/vector_math.cc	93	Zvmul	zvmul
+third_party/blink/renderer/platform/audio/vector_math.cc	93	PrepareFilterForConv	prepare_filter_for_conv (x86 code, every machine)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Conv	conv (x86 code: SSE and AVX lanes, scalar tail)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vadd	vadd (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsub	vsub (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vclip	vclip (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmaxmgv	vmaxmgv (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmul	vmul (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsma	vsma (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsmul	vsmul (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsadd	vsadd (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsvesq	vsvesq (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Zvmul	zvmul (x86 code)

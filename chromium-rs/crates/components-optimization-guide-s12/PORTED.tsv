@@ -60,56 +60,56 @@ components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDe
 components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::Append	OnDeviceContext::append
 components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnDisconnect	OnDeviceContext::on_disconnect
 components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnComplete	OnDeviceContext::on_complete
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.h	83	(file)	class OnDeviceExecution (OnDeviceExecution<M>, State<M>); the mojo targets ResponderTarget and ContextTarget
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	(file)	constants and helpers in the anonymous namespace: log_request, log_raw_response, log_repeated_response, log_response_has_repeats, generate_execution_id, is_repetition_tracked_feature
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	LogRequest	log_request
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	LogRawResponse	log_raw_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	LogRepeatedResponse	log_repeated_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	LogResponseHasRepeats	log_response_has_repeats
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	GenerateExecutionId	generate_execution_id
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	IsRepetitionTrackedFeature	is_repetition_tracked_feature
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnDeviceExecution	OnDeviceExecution::new
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::~OnDeviceExecution	builtin Drop for State
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::MutableLoggedRequest	mutable_logged_request
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::MutableLoggedResponse	mutable_logged_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::Cancel	OnDeviceExecution::cancel
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::BeginExecution	OnDeviceExecution::begin_execution
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnResponse	State::on_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_streaming_complete
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnToolCalls	State::on_tool_calls
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_context_complete
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnResponderDisconnect	State::on_responder_disconnect
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::MaybeParseResponse	State::maybe_parse_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::OnParsedResponse	State::on_parsed_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::CancelPendingResponse	State::cancel_pending_response
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::SendPartialResponseCallback	State::send_partial_response_callback
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::SendSuccessCompletionCallback	State::send_success_completion_callback
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::Cleanup	State::cleanup
-components/optimization_guide/core/model_execution/on_device_execution.on_device_execution.cc	368	OnDeviceExecution::AddExecutionDuration	State::add_execution_duration
-components/optimization_guide/core/model_execution/session_impl.session_impl.h	84	(file)	class SessionImpl<M> with inherent methods (not the OnDeviceSession trait); AddContextResult; DefaultInvoke for the wrapped callbacks; SystemTicksClock
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	(file)	the anonymous namespace: log_session_creation and log_session_termination
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	LogSessionCreation	log_session_creation
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	LogSessionTermination	log_session_termination
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::new
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::without_options
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::~SessionImpl	builtin Drop for SessionImpl
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetTokenLimits	SessionImpl::get_token_limits
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::SetInput	SessionImpl::set_input
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::AddContext	SessionImpl::add_context
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::AddContextImpl	SessionImpl::add_context_impl
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::Score	SessionImpl::score
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::ExecuteModel	SessionImpl::execute_model
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::ExecuteModelWithResponseConstraint	SessionImpl::execute_model_with_response_constraint
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::OnDeviceExecutionTerminated	on_device_execution_terminated
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::ShouldUseOnDeviceModel	SessionImpl::should_use_on_device_model
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::DestroyOnDeviceState	SessionImpl::destroy_on_device_state
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetSizeInTokens	SessionImpl::get_size_in_tokens
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetExecutionInputSizeInTokens	SessionImpl::get_execution_input_size_in_tokens
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetInputSizeInTokens	SessionImpl::get_input_size_in_tokens
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetOnDeviceFeatureMetadata	SessionImpl::get_on_device_feature_metadata
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetSamplingParams	SessionImpl::get_sampling_params
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetCapabilities	SessionImpl::get_capabilities
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetBaseModel	SessionImpl::get_base_model
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::Clone	SessionImpl::clone_session
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::SetPriority	SessionImpl::set_priority
-components/optimization_guide/core/model_execution/session_impl.session_impl.cc	292	SessionImpl::GetSizeInTokensForInput	SessionImpl::get_size_in_tokens_for_input
+components/optimization_guide/core/model_execution/on_device_execution.h	83	(file)	class OnDeviceExecution (OnDeviceExecution<M>, State<M>); the mojo targets ResponderTarget and ContextTarget
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	(file)	constants and helpers in the anonymous namespace: log_request, log_raw_response, log_repeated_response, log_response_has_repeats, generate_execution_id, is_repetition_tracked_feature
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRequest	log_request
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRawResponse	log_raw_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRepeatedResponse	log_repeated_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogResponseHasRepeats	log_response_has_repeats
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	GenerateExecutionId	generate_execution_id
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	IsRepetitionTrackedFeature	is_repetition_tracked_feature
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnDeviceExecution	OnDeviceExecution::new
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::~OnDeviceExecution	builtin Drop for State
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedRequest	mutable_logged_request
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedResponse	mutable_logged_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cancel	OnDeviceExecution::cancel
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::BeginExecution	OnDeviceExecution::begin_execution
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponse	State::on_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_streaming_complete
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnToolCalls	State::on_tool_calls
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_context_complete
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponderDisconnect	State::on_responder_disconnect
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MaybeParseResponse	State::maybe_parse_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnParsedResponse	State::on_parsed_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::CancelPendingResponse	State::cancel_pending_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendPartialResponseCallback	State::send_partial_response_callback
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendSuccessCompletionCallback	State::send_success_completion_callback
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cleanup	State::cleanup
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::AddExecutionDuration	State::add_execution_duration
+components/optimization_guide/core/model_execution/session_impl.h	84	(file)	class SessionImpl<M> with inherent methods (not the OnDeviceSession trait); AddContextResult; DefaultInvoke for the wrapped callbacks; SystemTicksClock
+components/optimization_guide/core/model_execution/session_impl.cc	292	(file)	the anonymous namespace: log_session_creation and log_session_termination
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionCreation	log_session_creation
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionTermination	log_session_termination
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::new
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::without_options
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::~SessionImpl	builtin Drop for SessionImpl
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetTokenLimits	SessionImpl::get_token_limits
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetInput	SessionImpl::set_input
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContext	SessionImpl::add_context
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContextImpl	SessionImpl::add_context_impl
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Score	SessionImpl::score
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModel	SessionImpl::execute_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModelWithResponseConstraint	SessionImpl::execute_model_with_response_constraint
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::OnDeviceExecutionTerminated	on_device_execution_terminated
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ShouldUseOnDeviceModel	SessionImpl::should_use_on_device_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::DestroyOnDeviceState	SessionImpl::destroy_on_device_state
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokens	SessionImpl::get_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetExecutionInputSizeInTokens	SessionImpl::get_execution_input_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetInputSizeInTokens	SessionImpl::get_input_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetOnDeviceFeatureMetadata	SessionImpl::get_on_device_feature_metadata
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSamplingParams	SessionImpl::get_sampling_params
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetCapabilities	SessionImpl::get_capabilities
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetBaseModel	SessionImpl::get_base_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Clone	SessionImpl::clone_session
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetPriority	SessionImpl::set_priority
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokensForInput	SessionImpl::get_size_in_tokens_for_input

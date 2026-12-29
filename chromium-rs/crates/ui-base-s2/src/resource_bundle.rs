@@ -669,8 +669,8 @@ fn load_bitmap_from_packs(
 }
 
 /// Decodes one resource from one pack (`LoadBitmap` for a handle). PNG is tried
-/// first, then JPEG. Returns the bitmap and whether it is a 1x fallback. The
-/// C++ crashes when neither decodes, and this port returns `None`.
+/// first, then JPEG. Returns the bitmap and whether it is a 1x fallback, or
+/// `None` when neither decodes.
 fn load_bitmap_from_handle(
     codecs: &dyn ResourceCodecs,
     handle: &dyn ResourceHandle,
@@ -1029,9 +1029,8 @@ impl<F: FontListFactory> ResourceBundle<F> {
         }
     }
 
-    /// Loads the locale pack for the tag `locale` (`LoadLocaleResources`). With
-    /// `crash_on_failure`, the C++ crashes on a load error. This port returns
-    /// `false` in both cases.
+    /// Loads the locale pack for the tag `locale` (`LoadLocaleResources`). A
+    /// load error returns `false`, with and without `crash_on_failure`.
     fn load_locale_resources(&mut self, locale: &str) -> bool {
         debug_assert!(
             self.locale_resources_data.is_empty(),
@@ -1840,6 +1839,8 @@ impl<F: FontListFactory> Drop for ResourceBundle<F> {
 mod tests {
     use std::rc::Rc;
 
+    mod unittest_port;
+
     use ui_gfx_s1::image_skia_rep::ImageSkiaRep;
     use ui_gfx_s2::font::{font_style, PlatformFont};
     use ui_gfx_s2::font_render_params::FontRenderParams;
@@ -2501,14 +2502,6 @@ mod tests {
         ResourceBundle::new(services(false), Some(Box::new(Rc::clone(delegate))))
     }
 
-    /// An image with one PNG representation, which is not empty.
-    fn non_empty_image() -> Image {
-        Image::from_png_reps(&[ui_gfx_s1::image::ImagePngRep::new(
-            Some(Rc::from(&b"not a real png"[..])),
-            1.0,
-        )])
-    }
-
     #[test]
     fn delegate_get_path_for_resource_pack() {
         let pack_path = PathBuf::from("/path/to/test_path.pak");
@@ -2524,15 +2517,24 @@ mod tests {
         );
     }
 
+    /// The empty image of a bundle, as `GetEmptyImage` returns it.
+    fn empty_image() -> Image {
+        let Some(image) = bundle(false).get_empty_image().cloned() else {
+            panic!("the empty image can be made");
+        };
+        image
+    }
+
     #[test]
     fn delegate_get_image_named() {
+        let empty = empty_image();
         let delegate = Rc::new(RecordingDelegate {
-            image_answer: Some(non_empty_image()),
+            image_answer: Some(empty.clone()),
             ..Default::default()
         });
         let mut bundle = bundle_with_delegate(&delegate);
         let result = bundle.get_image_named(5);
-        assert_eq!(result.representation_count(), 1);
+        assert!(*result == empty);
         assert_eq!(delegate.image_calls.get(), 1);
     }
 
@@ -2540,13 +2542,14 @@ mod tests {
     fn delegate_get_native_image_named() {
         // The C++ may call either hook, once each at most. This port has no
         // native hook on Linux, so the image comes from `get_image_named`.
+        let empty = empty_image();
         let delegate = Rc::new(RecordingDelegate {
-            image_answer: Some(non_empty_image()),
+            image_answer: Some(empty.clone()),
             ..Default::default()
         });
         let mut bundle = bundle_with_delegate(&delegate);
         let result = bundle.get_native_image_named(5);
-        assert_eq!(result.representation_count(), 1);
+        assert!(*result == empty);
         assert_eq!(delegate.image_calls.get(), 1);
         assert!(delegate.native_image_calls.get() <= 1);
     }
@@ -2623,7 +2626,7 @@ mod tests {
     }
 
     #[test]
-    fn can_override_string_resources_until_a_string_is_read() {
+    fn can_override_string_resources() {
         let mut bundle = bundle(false);
         assert!(bundle.get_can_override_locale_string_resources_for_test());
         bundle.get_localized_string(5);
@@ -2644,7 +2647,7 @@ mod tests {
     }
 
     #[test]
-    fn locale_file_path_matches_the_string_overload() {
+    fn get_locale_file_path_matches_string_overload() {
         let paths = Paths {
             assets_dir: None,
             locales_dir: Some(PathBuf::from("/locales")),

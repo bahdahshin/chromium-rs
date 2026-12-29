@@ -17,8 +17,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because most of the 92 ported C++ tests
-//! of `simple_url_loader` were not compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -54,13 +54,15 @@
 //! - `simple_url_loader::timeout_tests` (7): the mock-clock tests.
 //!
 //! Those 92 tests are the C++ tests minus `CrossOriginRedirectStripsAuthorizationHeader`.
-//! Only the matrix group's basic, redirect, HTTP error, size-limit and net-error
-//! tests, and the seven timeout tests, have had their inputs and expected values
-//! compared with the C++ tests so far. The other groups are not compared yet.
+//! Each C++ test name has a Rust test of the same name, in one of these modules.
+//! The inputs and expected values of all 92 were compared with the C++ test
+//! bodies. In `upload_tests`, `UploadFileRange` and the other file uploads use
+//! a stand-in for `services/test/data/title1.html`, which is not in the source
+//! tree; their expected bytes are the stand-in's, not the real file's.
 //!
-//! `simple_url_loader::tests` (21) has the loader's own tests: the adopted pipe,
+//! `simple_url_loader::tests` (23) has the loader's own tests: the adopted pipe,
 //! the created-from location, the weak pointer, and the task priority of each
-//! request priority. `simple_url_loader::body` (7), `body_reader` (2),
+//! request priority. `simple_url_loader::body` (8), `body_reader` (2),
 //! `string_upload` (1) and `file_errors` (2) test their own modules. The tests of
 //! `initiator_lock_compatibility_unittest.cc` are in
 //! `initiator_lock_compatibility::tests` (2). `loading_params` (3) has no C++

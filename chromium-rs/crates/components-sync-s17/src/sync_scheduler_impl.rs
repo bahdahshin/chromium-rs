@@ -1499,3 +1499,6 @@ impl<E: SchedulerEnvironment> SyncScheduler for SyncSchedulerImpl<E> {
             .set_has_pending_invalidations(data_type, has_pending);
     }
 }
+
+#[cfg(test)]
+mod tests;

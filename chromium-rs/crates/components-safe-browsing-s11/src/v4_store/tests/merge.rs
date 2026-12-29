@@ -25,7 +25,7 @@ fn test_add_unlumped_hashes_with_empty_string() {
         ApplyUpdateResult::ApplyUpdateSuccess,
         V4Store::add_unlumped_hashes(5, b"", &mut prefix_map)
     );
-    assert!(prefix_map.get(&5).is_none_or(Vec::is_empty));
+    assert!(prefix_map[&5].is_empty());
 }
 
 #[test]

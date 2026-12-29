@@ -40,8 +40,9 @@ pub fn port(origin: &Origin) -> u16 {
 }
 
 /// `nonce_if_opaque(const url::Origin& r)`: the nonce's token, as
-/// `GetNonceForSerialization()` gives it. `url-s3` has the same body as
-/// `get_nonce_for_testing()`, which is public, so that is used here.
+/// `GetNonceForSerialization()` gives it. `url-s3` keeps that method private
+/// and returns the same value from `get_nonce_for_testing()`, which is used
+/// here.
 pub fn nonce_if_opaque(origin: &Origin) -> Option<UnguessableToken> {
     origin.get_nonce_for_testing()
 }

@@ -12,7 +12,8 @@
 //!
 //! The C++ tests that run calls on several threads at once run those calls one
 //! after another, with the same inputs and the same expected values. The two
-//! `DestroyWhileWaiting` tests are not ported: see the crate documentation.
+//! `DestroyWhileWaiting` tests keep their calls waiting with the asynchronous
+//! calls of the medium, which the fake factory holds until the test answers.
 
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -104,15 +105,29 @@ fn next_result(results: &RefCell<VecDeque<i32>>) -> i32 {
         .unwrap_or_else(|| panic!("the test queued no result for this call"))
 }
 
+/// A `CreateTCPConnectedSocket()` call that the fake has not answered yet.
+type HeldConnect = (AddressList, Box<dyn FnOnce(ConnectedSocketOutcome)>);
+
+/// A `CreateTCPServerSocket()` call that the fake has not answered yet.
+type HeldServer = (
+    IPAddress,
+    TcpServerSocketPort,
+    Box<dyn FnOnce(ServerSocketOutcome)>,
+);
+
 /// `ash::nearby::FakeTcpSocketFactory`. A test queues the result of each call
 /// before it makes the call. The call then returns that result, and a socket
-/// with `net::OK`, as the C++ fake does.
+/// with `net::OK`, as the C++ fake does. The asynchronous calls are held
+/// instead, until the test answers them with `finish_next_connected()` or
+/// `finish_next_server()`, as the C++ fake's `FinishNextCreate...()` does.
 struct FakeTcpSocketFactory {
     default_local_addr: IPEndPoint,
     connected_results: RefCell<VecDeque<i32>>,
     server_results: RefCell<VecDeque<i32>>,
     /// Runs inside the next connect call, before its result is returned.
     on_connected_call: RefCell<Option<Box<dyn FnOnce()>>>,
+    held_connected: RefCell<VecDeque<HeldConnect>>,
+    held_server: RefCell<VecDeque<HeldServer>>,
     connected_calls: Cell<usize>,
     server_calls: Cell<usize>,
 }
@@ -124,6 +139,8 @@ impl FakeTcpSocketFactory {
             connected_results: RefCell::new(VecDeque::new()),
             server_results: RefCell::new(VecDeque::new()),
             on_connected_call: RefCell::new(None),
+            held_connected: RefCell::new(VecDeque::new()),
+            held_server: RefCell::new(VecDeque::new()),
             connected_calls: Cell::new(0),
             server_calls: Cell::new(0),
         }
@@ -144,6 +161,31 @@ impl FakeTcpSocketFactory {
         *self.on_connected_call.borrow_mut() = Some(Box::new(function));
     }
 
+    /// `FinishNextCreateConnectedSocket(result)` for a held asynchronous call:
+    /// its callback runs now, with the outcome for `result`.
+    fn finish_next_connected(&self, result: i32) {
+        let held = self.held_connected.borrow_mut().pop_front();
+        let (remote_addr_list, on_done) = held.unwrap_or_else(|| panic!("no connect call is held"));
+        on_done(self.connected_outcome(result, &remote_addr_list));
+    }
+
+    /// `FinishNextCreateServerSocket(result)` for a held asynchronous call.
+    fn finish_next_server(&self, result: i32) {
+        let held = self.held_server.borrow_mut().pop_front();
+        let (local_addr, port, on_done) = held.unwrap_or_else(|| panic!("no server call is held"));
+        on_done(self.server_outcome(result, &local_addr, port));
+    }
+
+    /// The number of connect calls that are held.
+    fn held_connected_count(&self) -> usize {
+        self.held_connected.borrow().len()
+    }
+
+    /// The number of server socket calls that are held.
+    fn held_server_count(&self) -> usize {
+        self.held_server.borrow().len()
+    }
+
     /// The number of `CreateTCPConnectedSocket()` calls.
     fn connected_calls(&self) -> usize {
         self.connected_calls.get()
@@ -153,21 +195,14 @@ impl FakeTcpSocketFactory {
     fn server_calls(&self) -> usize {
         self.server_calls.get()
     }
-}
 
-impl TcpSocketFactory for FakeTcpSocketFactory {
-    fn create_tcp_connected_socket(
+    /// The outcome of a connect call that fails with `result`, or that
+    /// succeeds with a socket to `remote_addr_list`'s last address.
+    fn connected_outcome(
         &self,
-        _timeout: Duration,
+        result: i32,
         remote_addr_list: &AddressList,
     ) -> ConnectedSocketOutcome {
-        self.connected_calls.set(self.connected_calls.get() + 1);
-        let hook = self.on_connected_call.borrow_mut().take();
-        if let Some(hook) = hook {
-            hook();
-        }
-
-        let result = next_result(&self.connected_results);
         if result != OK {
             return ConnectedSocketOutcome {
                 result,
@@ -192,14 +227,14 @@ impl TcpSocketFactory for FakeTcpSocketFactory {
         }
     }
 
-    fn create_tcp_server_socket(
+    /// The outcome of a server socket call that fails with `result`, or that
+    /// succeeds at `local_addr` and `port`.
+    fn server_outcome(
         &self,
+        result: i32,
         local_addr: &IPAddress,
         port: TcpServerSocketPort,
-        _backlog: u32,
     ) -> ServerSocketOutcome {
-        self.server_calls.set(self.server_calls.get() + 1);
-        let result = next_result(&self.server_results);
         if result != OK {
             return ServerSocketOutcome {
                 result,
@@ -213,6 +248,59 @@ impl TcpSocketFactory for FakeTcpSocketFactory {
                 tcp_server_socket: Box::new(FakeTcpServerSocket),
             }),
         }
+    }
+}
+
+impl TcpSocketFactory for FakeTcpSocketFactory {
+    fn create_tcp_connected_socket(
+        &self,
+        _timeout: Duration,
+        remote_addr_list: &AddressList,
+    ) -> ConnectedSocketOutcome {
+        self.connected_calls.set(self.connected_calls.get() + 1);
+        let hook = self.on_connected_call.borrow_mut().take();
+        if let Some(hook) = hook {
+            hook();
+        }
+
+        let result = next_result(&self.connected_results);
+        self.connected_outcome(result, remote_addr_list)
+    }
+
+    fn create_tcp_server_socket(
+        &self,
+        local_addr: &IPAddress,
+        port: TcpServerSocketPort,
+        _backlog: u32,
+    ) -> ServerSocketOutcome {
+        self.server_calls.set(self.server_calls.get() + 1);
+        let result = next_result(&self.server_results);
+        self.server_outcome(result, local_addr, port)
+    }
+
+    fn create_tcp_connected_socket_async(
+        &self,
+        _timeout: Duration,
+        remote_addr_list: &AddressList,
+        on_done: Box<dyn FnOnce(ConnectedSocketOutcome)>,
+    ) {
+        self.connected_calls.set(self.connected_calls.get() + 1);
+        self.held_connected
+            .borrow_mut()
+            .push_back((remote_addr_list.clone(), on_done));
+    }
+
+    fn create_tcp_server_socket_async(
+        &self,
+        local_addr: &IPAddress,
+        port: TcpServerSocketPort,
+        _backlog: u32,
+        on_done: Box<dyn FnOnce(ServerSocketOutcome)>,
+    ) {
+        self.server_calls.set(self.server_calls.get() + 1);
+        self.held_server
+            .borrow_mut()
+            .push_back((*local_addr, port, on_done));
     }
 }
 
@@ -483,6 +571,73 @@ fn connect_failure_concurrent_calls() {
     assert_eq!(fixture.socket_factory.connected_calls(), NUM_CALLS);
 }
 
+/// `Connect_DestroyWhileWaiting`: three calls wait for the socket factory when
+/// the medium is destroyed, and each of them returns null.
+#[test]
+fn connect_destroy_while_waiting() {
+    let fixture = Fixture::new(WifiInitState::Complete);
+    const NUM_CALLS: usize = 3;
+    let results = Rc::new(RefCell::new(Vec::new()));
+    for _ in 0..NUM_CALLS {
+        let results = Rc::clone(&results);
+        fixture.medium.connect_to_service_async(
+            &fixture.nsd_service_info,
+            None,
+            Box::new(move |socket: Option<WifiLanSocket>| {
+                results.borrow_mut().push(socket.is_some())
+            }),
+        );
+    }
+    assert_eq!(fixture.socket_factory.connected_calls(), NUM_CALLS);
+    assert_eq!(fixture.socket_factory.held_connected_count(), NUM_CALLS);
+    assert!(results.borrow().is_empty());
+
+    // The WifiLanMedium cancels all pending calls before destruction.
+    drop(fixture.medium);
+    assert_eq!(*results.borrow(), vec![false; NUM_CALLS]);
+}
+
+/// The asynchronous `Connect_Success`: the call returns before the socket
+/// factory answers, and gets the socket when it answers.
+#[test]
+fn connect_async_success_is_delivered_when_factory_answers() {
+    let fixture = Fixture::new(WifiInitState::Complete);
+    let results = Rc::new(RefCell::new(Vec::new()));
+    let results_for_call = Rc::clone(&results);
+    fixture.medium.connect_to_service_async(
+        &fixture.nsd_service_info,
+        None,
+        Box::new(move |socket: Option<WifiLanSocket>| {
+            results_for_call.borrow_mut().push(socket.is_some())
+        }),
+    );
+    assert!(results.borrow().is_empty());
+
+    fixture.socket_factory.finish_next_connected(OK);
+    assert_eq!(*results.borrow(), vec![true]);
+}
+
+/// The asynchronous `Connect_CancelledDuringCall`: a call canceled while the
+/// factory is answering gives no socket, even when the connection succeeded.
+#[test]
+fn connect_cancelled_during_async_call() {
+    let fixture = Fixture::new(WifiInitState::Complete);
+    let flag = Rc::new(CancellationFlag::new());
+    let results = Rc::new(RefCell::new(Vec::new()));
+    let results_for_call = Rc::clone(&results);
+    fixture.medium.connect_to_service_async(
+        &fixture.nsd_service_info,
+        Some(Rc::clone(&flag)),
+        Box::new(move |socket: Option<WifiLanSocket>| {
+            results_for_call.borrow_mut().push(socket.is_some())
+        }),
+    );
+
+    flag.cancel();
+    fixture.socket_factory.finish_next_connected(OK);
+    assert_eq!(*results.borrow(), vec![false]);
+}
+
 // End: ConnectToService()
 
 // Begin: ListenForService()
@@ -615,6 +770,50 @@ fn listen_failure_create_firewall_hole() {
         .listen_for_service(i32::from(LOCAL_PORT))
         .is_none());
     assert_eq!(fixture.socket_factory.server_calls(), 1);
+}
+
+/// `Listen_DestroyWhileWaiting`: three calls wait for the socket factory when
+/// the medium is destroyed, and each of them returns null.
+#[test]
+fn listen_destroy_while_waiting() {
+    let fixture = Fixture::new(WifiInitState::Complete);
+    const NUM_CALLS: usize = 3;
+    let results = Rc::new(RefCell::new(Vec::new()));
+    for _ in 0..NUM_CALLS {
+        let results = Rc::clone(&results);
+        fixture.medium.listen_for_service_async(
+            i32::from(LOCAL_PORT),
+            Box::new(move |socket: Option<WifiLanServerSocket>| {
+                results.borrow_mut().push(socket.is_some())
+            }),
+        );
+    }
+    assert_eq!(fixture.socket_factory.server_calls(), NUM_CALLS);
+    assert_eq!(fixture.socket_factory.held_server_count(), NUM_CALLS);
+    assert!(results.borrow().is_empty());
+
+    // The WifiLanMedium cancels all pending calls before destruction.
+    drop(fixture.medium);
+    assert_eq!(*results.borrow(), vec![false; NUM_CALLS]);
+}
+
+/// The asynchronous `Listen_Success`: the call gets its server socket when the
+/// socket factory answers.
+#[test]
+fn listen_async_success_is_delivered_when_factory_answers() {
+    let fixture = Fixture::new(WifiInitState::Complete);
+    let results = Rc::new(RefCell::new(Vec::new()));
+    let results_for_call = Rc::clone(&results);
+    fixture.medium.listen_for_service_async(
+        i32::from(LOCAL_PORT),
+        Box::new(move |socket: Option<WifiLanServerSocket>| {
+            results_for_call.borrow_mut().push(socket.is_some())
+        }),
+    );
+    assert!(results.borrow().is_empty());
+
+    fixture.socket_factory.finish_next_server(OK);
+    assert_eq!(*results.borrow(), vec![true]);
 }
 
 // End: ListenForService()

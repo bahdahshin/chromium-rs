@@ -9,12 +9,14 @@
 //! socket back as a file, or an invalid file when the connection fails.
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::io;
 use std::os::fd::{IntoRawFd, OwnedFd};
 use std::os::unix::net::UnixStream;
 use std::rc::{Rc, Weak};
+use std::sync::atomic::{AtomicU64, Ordering};
 
-use chromium_base::task::TaskQueue;
+use chromium_base::task::{RemotePoster, TaskQueue};
 use chromium_mojom::bindings::{pipe, Handle, PendingRemote, Receiver};
 use chromium_mojom::mojo::public::mojom::base::file::File as MojoFile;
 use chromium_mojom::services::tracing::public::mojom::system_tracing_service::SystemTracingService as SystemTracingServiceMojom;
@@ -23,8 +25,8 @@ use chromium_mojom::services::tracing::public::mojom::system_tracing_service::Sy
 /// reads it through `perfetto::GetProducerSocket()`.
 pub const PRODUCER_SOCK_NAME_ENV: &str = "PERFETTO_PRODUCER_SOCK_NAME";
 
-/// `UNIX_PATH_MAX` of Linux, the size of `sockaddr_un::sun_path`
-/// (`/usr/include/linux/un.h`).
+/// The size of `sockaddr_un::sun_path` on Linux (`UNIX_PATH_MAX`). No header
+/// with this value is in the source tree, so the value was not compared.
 const SUN_PATH_SIZE: usize = 108;
 
 /// The reply of `OpenProducerSocket()`: `base::File`, or `None` when invalid.
@@ -47,8 +49,123 @@ pub fn connect_producer_socket(name: &str) -> io::Result<OwnedFd> {
             "oversized producer socket name",
         ));
     }
-    let stream = UnixStream::connect(name)?;
-    Ok(OwnedFd::from(stream))
+    loop {
+        match UnixStream::connect(name) {
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            result => return result.map(OwnedFd::from),
+        }
+    }
+}
+
+/// A task for a background thread.
+pub type BackgroundTask = Box<dyn FnOnce() + Send>;
+
+/// `base::ThreadPool` with `MayBlock()`: runs a task on a background thread. A
+/// pool that has shut down drops the task.
+pub type BackgroundRunner = Rc<dyn Fn(BackgroundTask)>;
+
+/// A runner that starts a thread for each task.
+pub fn thread_runner() -> BackgroundRunner {
+    Rc::new(|task| {
+        // Without a thread the task is dropped, as after a shutdown.
+        let _ = std::thread::Builder::new()
+            .name("producer-socket".to_owned())
+            .spawn(task);
+    })
+}
+
+/// `ProducerSocketConnector`: the callbacks of one request. They stay on the
+/// calling thread, while the connection is made on a background thread.
+struct ProducerSocketConnector {
+    /// The Mojo callback.
+    callback: Option<OpenProducerSocketCallback>,
+    /// The callback for testing the `OnConnect()` event.
+    on_connect_callback_for_testing: Option<OnConnectCallback>,
+}
+
+thread_local! {
+    /// The connectors of this thread that wait for their socket. The entry is
+    /// the reference that the reply task holds in C++.
+    static PENDING_CONNECTORS: RefCell<HashMap<u64, ProducerSocketConnector>> =
+        RefCell::new(HashMap::new());
+}
+
+/// The number of the next connector.
+static NEXT_CONNECTOR: AtomicU64 = AtomicU64::new(0);
+
+/// Sends the result of the background task to the calling thread. If the task
+/// is dropped before it runs, the connector is destroyed there.
+struct ConnectReply {
+    poster: RemotePoster,
+    connector: u64,
+    result: Option<io::Result<OwnedFd>>,
+}
+
+impl ConnectReply {
+    /// Sends `result`, when `self` is dropped.
+    fn send(mut self, result: io::Result<OwnedFd>) {
+        self.result = Some(result);
+    }
+}
+
+impl Drop for ConnectReply {
+    fn drop(&mut self) {
+        let id = self.connector;
+        let result = self.result.take();
+        self.poster.post(move || {
+            let connector = PENDING_CONNECTORS.with(|pending| pending.borrow_mut().remove(&id));
+            if let (Some(mut connector), Some(result)) = (connector, result) {
+                connector.on_connect_socket_result(result);
+            }
+        });
+    }
+}
+
+impl ProducerSocketConnector {
+    /// `Connect()`: connects on a background thread, and replies on `queue`.
+    fn connect(self, socket_name: Option<String>, run: &BackgroundRunner, queue: &TaskQueue) {
+        let id = NEXT_CONNECTOR.fetch_add(1, Ordering::Relaxed);
+        PENDING_CONNECTORS.with(|pending| pending.borrow_mut().insert(id, self));
+        let reply = ConnectReply {
+            poster: queue.remote_poster(),
+            connector: id,
+            result: None,
+        };
+        run(Box::new(move || {
+            let name = socket_name
+                .unwrap_or_else(|| std::env::var(PRODUCER_SOCK_NAME_ENV).unwrap_or_default());
+            reply.send(connect_producer_socket(&name));
+        }));
+    }
+
+    /// `OnConnectSocketResult()` and `OnConnect()`.
+    fn on_connect_socket_result(&mut self, result: io::Result<OwnedFd>) {
+        // The test callback runs first.
+        if let Some(on_connect) = self.on_connect_callback_for_testing.take() {
+            on_connect(result.is_ok());
+        }
+        // Without a connection the reply is an invalid file, so that the child
+        // retries. Else the ownership of the socket moves into the file.
+        self.run_callback(result.ok().map(|fd| MojoFile {
+            fd: Handle(u64::try_from(fd.into_raw_fd()).unwrap_or(u64::MAX)),
+            r#async: false,
+        }));
+    }
+
+    /// `RunCallback()`: does nothing after the first call.
+    fn run_callback(&mut self, file: Option<MojoFile>) {
+        if let Some(callback) = self.callback.take() {
+            callback(file);
+        }
+    }
+}
+
+impl Drop for ProducerSocketConnector {
+    /// Replies with an invalid file if there was no reply, for example because
+    /// the thread pool has shut down.
+    fn drop(&mut self) {
+        self.run_callback(None);
+    }
 }
 
 /// Browser-side implementation of `mojom::SystemTracingService`.
@@ -56,30 +173,31 @@ pub struct SystemTracingService {
     /// The socket name. `None` reads [`PRODUCER_SOCK_NAME_ENV`] at connect time,
     /// as `perfetto::GetProducerSocket()` does.
     producer_socket_name: Option<String>,
+    /// The sequence of the service, where the callbacks run.
+    queue: TaskQueue,
+    background: BackgroundRunner,
     receiver: RefCell<Option<Receiver<dyn SystemTracingServiceMojom>>>,
 }
 
-impl Default for SystemTracingService {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl SystemTracingService {
-    /// `SystemTracingService::SystemTracingService()`.
-    pub fn new() -> Self {
-        Self {
-            producer_socket_name: None,
-            receiver: RefCell::new(None),
-        }
+    /// `SystemTracingService::SystemTracingService()`. `queue` is the sequence
+    /// of the caller. Connections are made on their own threads.
+    pub fn new(queue: &TaskQueue) -> Self {
+        Self::with_options(queue, None, thread_runner())
     }
 
-    /// Same as [`SystemTracingService::new`], but with a fixed producer socket
-    /// name instead of the environment variable. Tests use this, since the
-    /// environment is global.
-    pub fn with_producer_socket_name(name: impl Into<String>) -> Self {
+    /// Same as [`SystemTracingService::new`], with a producer socket name in
+    /// place of the environment variable, and with the runner for the
+    /// connections. Tests use this, since the environment is global.
+    pub fn with_options(
+        queue: &TaskQueue,
+        producer_socket_name: Option<String>,
+        background: BackgroundRunner,
+    ) -> Self {
         Self {
-            producer_socket_name: Some(name.into()),
+            producer_socket_name,
+            queue: queue.clone(),
+            background,
             receiver: RefCell::new(None),
         }
     }
@@ -91,13 +209,12 @@ impl SystemTracingService {
     /// Panics if the receiver is already bound (`DCHECK(!receiver_.is_bound())`).
     pub fn bind_and_pass_pending_remote(
         self: &Rc<Self>,
-        queue: &TaskQueue,
     ) -> PendingRemote<dyn SystemTracingServiceMojom> {
         assert!(
             self.receiver.borrow().is_none(),
             "the receiver is already bound"
         );
-        let (pending_remote, pending_receiver) = pipe::<dyn SystemTracingServiceMojom>(queue);
+        let (pending_remote, pending_receiver) = pipe::<dyn SystemTracingServiceMojom>(&self.queue);
         // The receiver calls through a weak pointer, so the service and its
         // receiver do not keep each other alive.
         let receiver = pending_receiver.bind(Rc::new(ReceiverTarget(Rc::downgrade(self))));
@@ -123,11 +240,8 @@ impl SystemTracingService {
         drop(receiver);
     }
 
-    /// `SystemTracingService::OpenProducerSocketForTesting()`.
-    ///
-    /// The C++ runs `ConnectSocket()` on the thread pool and replies on the
-    /// calling sequence. This port connects on the calling thread, so the reply
-    /// runs before this method returns.
+    /// `SystemTracingService::OpenProducerSocketForTesting()`: as
+    /// `OpenProducerSocket()`, with a callback for the connection.
     pub fn open_producer_socket_for_testing(
         &self,
         callback: OpenProducerSocketCallback,
@@ -136,26 +250,16 @@ impl SystemTracingService {
         self.connect(callback, Some(on_connect_callback));
     }
 
-    /// `ProducerSocketConnector::Connect()`, `OnConnectSocketResult()`,
-    /// `OnConnect()` and `RunCallback()`.
     fn connect(&self, callback: OpenProducerSocketCallback, on_connect: Option<OnConnectCallback>) {
-        let name = match &self.producer_socket_name {
-            Some(name) => name.clone(),
-            None => std::env::var(PRODUCER_SOCK_NAME_ENV).unwrap_or_default(),
-        };
-        let result = connect_producer_socket(&name);
-        let connected = result.is_ok();
-        // The test hook runs first, as in `OnConnect()`.
-        if let Some(on_connect) = on_connect {
-            on_connect(connected);
+        ProducerSocketConnector {
+            callback: Some(callback),
+            on_connect_callback_for_testing: on_connect,
         }
-        // A failed connection replies with an invalid file, so that the child
-        // retries. The socket's ownership moves into the file handle.
-        let file = result.ok().map(|fd| MojoFile {
-            fd: Handle(u64::try_from(fd.into_raw_fd()).unwrap_or(u64::MAX)),
-            r#async: false,
-        });
-        callback(file);
+        .connect(
+            self.producer_socket_name.clone(),
+            &self.background,
+            &self.queue,
+        );
     }
 }
 
@@ -183,7 +287,7 @@ mod tests {
     use std::cell::Cell;
     use std::os::unix::net::UnixListener;
     use std::path::PathBuf;
-    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::time::Duration;
 
     use super::*;
 
@@ -220,6 +324,16 @@ mod tests {
         }
     }
 
+    fn service(queue: &TaskQueue, name: impl Into<String>) -> SystemTracingService {
+        SystemTracingService::with_options(queue, Some(name.into()), thread_runner())
+    }
+
+    /// `RunLoop::Run()` until the reply of the background thread.
+    fn run_loop(queue: &TaskQueue) {
+        assert!(queue.run_until_remote_task(Duration::from_secs(30)));
+        queue.run_until_idle();
+    }
+
     fn valid(file: &Option<MojoFile>) -> bool {
         file.is_some()
     }
@@ -227,7 +341,8 @@ mod tests {
     #[test]
     fn open_producer_socket() {
         let service_fake = FakeSystemService::new();
-        let sts = SystemTracingService::with_producer_socket_name(service_fake.producer.clone());
+        let queue = TaskQueue::default();
+        let sts = service(&queue, service_fake.producer.clone());
         let got = Rc::new(Cell::new(None::<bool>));
         let replied = Rc::new(Cell::new(false));
         let replied2 = Rc::clone(&replied);
@@ -238,13 +353,17 @@ mod tests {
         });
         let on_connect: OnConnectCallback = Box::new(move |connected| got2.set(Some(connected)));
         sts.open_producer_socket_for_testing(callback, on_connect);
+        // The connection is made on another thread.
+        assert!(!replied.get());
+        run_loop(&queue);
         assert!(replied.get());
         assert_eq!(got.get(), Some(true));
     }
 
     #[test]
     fn open_producer_socket_nonexistent() {
-        let sts = SystemTracingService::with_producer_socket_name("nonexistent_socket");
+        let queue = TaskQueue::default();
+        let sts = service(&queue, "nonexistent_socket");
         let got = Rc::new(Cell::new(None::<bool>));
         let replied = Rc::new(Cell::new(false));
         let replied2 = Rc::clone(&replied);
@@ -255,6 +374,9 @@ mod tests {
         });
         let on_connect: OnConnectCallback = Box::new(move |connected| got2.set(Some(connected)));
         sts.open_producer_socket_for_testing(callback, on_connect);
+        // The connection is made on another thread.
+        assert!(!replied.get());
+        run_loop(&queue);
         assert!(replied.get());
         assert_eq!(got.get(), Some(false));
     }
@@ -263,10 +385,8 @@ mod tests {
     fn bind_and_pass_pending_remote() {
         let service_fake = FakeSystemService::new();
         let queue = TaskQueue::default();
-        let sts = Rc::new(SystemTracingService::with_producer_socket_name(
-            service_fake.producer.clone(),
-        ));
-        let remote = sts.bind_and_pass_pending_remote(&queue).bind();
+        let sts = Rc::new(service(&queue, service_fake.producer.clone()));
+        let remote = sts.bind_and_pass_pending_remote().bind();
         let replied = Rc::new(Cell::new(false));
         let replied2 = Rc::clone(&replied);
         remote.call(move |service| {
@@ -275,17 +395,15 @@ mod tests {
                 replied2.set(true);
             }));
         });
-        queue.run_until_idle();
+        run_loop(&queue);
         assert!(replied.get());
     }
 
     #[test]
     fn bind_and_pass_pending_remote_nonexistent() {
         let queue = TaskQueue::default();
-        let sts = Rc::new(SystemTracingService::with_producer_socket_name(
-            "nonexistent_socket",
-        ));
-        let remote = sts.bind_and_pass_pending_remote(&queue).bind();
+        let sts = Rc::new(service(&queue, "nonexistent_socket"));
+        let remote = sts.bind_and_pass_pending_remote().bind();
         let replied = Rc::new(Cell::new(false));
         let replied2 = Rc::clone(&replied);
         remote.call(move |service| {
@@ -294,7 +412,7 @@ mod tests {
                 replied2.set(true);
             }));
         });
-        queue.run_until_idle();
+        run_loop(&queue);
         assert!(replied.get());
     }
 
@@ -306,8 +424,8 @@ mod tests {
         }
         assert!(sock_name.len() > SUN_PATH_SIZE);
         let queue = TaskQueue::default();
-        let sts = Rc::new(SystemTracingService::with_producer_socket_name(sock_name));
-        let remote = sts.bind_and_pass_pending_remote(&queue).bind();
+        let sts = Rc::new(service(&queue, sock_name));
+        let remote = sts.bind_and_pass_pending_remote().bind();
         let replied = Rc::new(Cell::new(false));
         let replied2 = Rc::clone(&replied);
         remote.call(move |service| {
@@ -316,7 +434,28 @@ mod tests {
                 replied2.set(true);
             }));
         });
-        queue.run_until_idle();
+        run_loop(&queue);
+        assert!(replied.get());
+    }
+
+    #[test]
+    fn thread_pool_shutdown_replies_with_an_invalid_file() {
+        let queue = TaskQueue::default();
+        let sts = SystemTracingService::with_options(
+            &queue,
+            Some("nonexistent_socket".to_owned()),
+            Rc::new(drop),
+        );
+        let replied = Rc::new(Cell::new(false));
+        let replied2 = Rc::clone(&replied);
+        sts.open_producer_socket_for_testing(
+            Box::new(move |file| {
+                assert!(!valid(&file));
+                replied2.set(true);
+            }),
+            Box::new(|_| unreachable!("no connection was tried")),
+        );
+        run_loop(&queue);
         assert!(replied.get());
     }
 }

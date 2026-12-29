@@ -95,6 +95,21 @@ fn dispatch(
     }
 }
 
+/// Finishes the wink that [`FidoHidDevice::transition`] found unsupported. Its
+/// callback runs, and then the queue moves on, as the C++ does when the wink
+/// is popped inside `Transition`. The callback runs after the borrow of the
+/// device has ended, so it may call back into the device.
+fn finish_unsupported_wink(weak: &Weak<RefCell<FidoHidDevice>>) {
+    let Some(device) = weak.upgrade() else {
+        return;
+    };
+    let done = device.borrow_mut().finish_unsupported_wink();
+    if let Some(run) = done {
+        run();
+    }
+    device.borrow_mut().transition(None);
+}
+
 /// `FidoHidDevice`: a CTAP device on a USB HID connection.
 pub struct FidoHidDevice {
     weak_self: Weak<RefCell<FidoHidDevice>>,
@@ -117,6 +132,10 @@ pub struct FidoHidDevice {
     hid_manager: Rc<Remote<dyn mojom::HidManager>>,
     device_info: mojom::HidDeviceInfo,
     connection: Option<Rc<Remote<dyn mojom::HidConnection>>>,
+    /// The token of a wink that the device cannot perform, and whose callback
+    /// is scheduled to run in a task of its own. The transaction stays at the
+    /// front of the queue until then.
+    wink_finishing: Option<CancelToken>,
 }
 
 impl FidoHidDevice {
@@ -155,6 +174,7 @@ impl FidoHidDevice {
                 hid_manager,
                 device_info,
                 connection: None,
+                wink_finishing: None,
             })
         })
     }
@@ -193,8 +213,14 @@ impl FidoHidDevice {
                     && !((self.capabilities & WINK_CAPABILITY) != 0
                         && self.fido.needs_explicit_wink)
                 {
-                    if let Some(done) = self.pending_transactions.pop_front() {
-                        (done.callback)(None);
+                    // The callback may call back into this device, and this
+                    // call may hold its borrow. It runs in a task of its own,
+                    // and the transaction stays queued until then, so that no
+                    // later transaction starts before the callback.
+                    if self.wink_finishing.is_none() {
+                        self.wink_finishing = Some(token);
+                        let weak = self.weak_self.clone();
+                        self.queue.post(move || finish_unsupported_wink(&weak));
                     }
                     return;
                 }
@@ -228,6 +254,25 @@ impl FidoHidDevice {
                 }
             }
         }
+    }
+
+    /// Pops the wink that [`FidoHidDevice::transition`] found unsupported, if
+    /// it is still at the front, and returns its callback to run after the
+    /// borrow of the device has ended. Returns `None` if the wink was cancelled
+    /// in the meantime.
+    fn finish_unsupported_wink(&mut self) -> Option<Deferred> {
+        let token = self.wink_finishing.take()?;
+        if self.fido.state != State::Ready {
+            return None;
+        }
+        let is_front_wink = self.pending_transactions.front().is_some_and(|front| {
+            front.token == token && front.command_type == FidoHidDeviceCommand::Wink
+        });
+        if !is_front_wink {
+            return None;
+        }
+        let done = self.pending_transactions.pop_front()?;
+        Some(Box::new(move || (done.callback)(None)))
     }
 
     /// `Connect`: asks the HID manager for a connection to the device.
@@ -914,3 +959,6 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod scripted_tests;
