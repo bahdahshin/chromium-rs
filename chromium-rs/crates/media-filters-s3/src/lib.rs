@@ -79,4 +79,7 @@
 //!   code takes the alignment modulo.
 //! - The rate controller values that `H264RateCtrlRTC` converts to `i32` are
 //!   saturated. The C++ `static_cast<int>` wraps.
-//!
+
+pub mod davxd_video_decoder_base;
+pub mod h264_ratectrl_rtc;
+pub mod offloading_video_decoder;

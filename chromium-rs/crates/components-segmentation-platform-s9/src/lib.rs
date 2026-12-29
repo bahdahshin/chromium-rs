@@ -72,3 +72,6 @@
 //!   config or frame count, instead of reading past the table.
 //! - The C++ `DCHECK`s on the order of the WebM elements are checked at run
 //!   time, and return `false`.
+
+pub mod media;
+pub mod segmentation_platform;

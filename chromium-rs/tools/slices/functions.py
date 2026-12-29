@@ -125,6 +125,9 @@ def check(crate):
     defined |= set(re.findall(r"\bconst\s+(\w+)\s*:", code))
     fields = set(re.findall(r"^\s*(?:pub(?:\([\w ]+\))?\s+)?(?:r#)?(\w+)\s*:", code, re.M))
     problems, size, missing, other = [], {}, collections.Counter(), collections.Counter()
+    root = open(os.path.join(crate, "src", "lib.rs")).read()
+    if len(os.listdir(os.path.join(crate, "src"))) > 1 and not re.search(r"^\s*(?:pub(?:\([\w ]+\))?\s+)?mod\s", root, re.M):
+        problems.append("lib.rs declares no modules, so the other files are not compiled")
     for row in read(crate):
         if len(row) != 4:
             problems.append(f"bad row: {row}")

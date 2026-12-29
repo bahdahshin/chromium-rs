@@ -26,6 +26,7 @@ fn has_x25519_public_key(entity: Option<&components_sync_s5::entity_data::Entity
 fn assert_cross_user_sharing_keys_cleared(
     f: &mut Fixture,
     peer: &CrossUserSharingPublicPrivateKeyPair<super::test_lib::FakeKey>,
+    encrypted_to_initial_key: &[u8],
 ) {
     let lib = std::rc::Rc::clone(&f.lib);
     assert_eq!(
@@ -38,6 +39,14 @@ fn assert_cross_user_sharing_keys_cleared(
     assert!(f
         .cryptographer()
         .auth_encrypt_for_cross_user_sharing(plaintext, &peer.get_raw_public_key(&*lib))
+        .is_none());
+    assert!(f
+        .cryptographer()
+        .auth_decrypt_for_cross_user_sharing(
+            encrypted_to_initial_key,
+            &peer.get_raw_public_key(&*lib),
+            0
+        )
         .is_none());
 }
 
@@ -59,6 +68,13 @@ fn should_clear_obsolete_cross_user_sharing_keys_when_missing_from_remote_keybag
         1
     );
     let peer = CrossUserSharingPublicPrivateKeyPair::generate_new_key_pair(&*lib);
+    let initial_public_key = super::part_cross_user::x25519_public_key_of(
+        f.bridge().get_data_for_debugging().as_deref(),
+    );
+    assert!(!initial_public_key.is_empty());
+    let encrypted_to_initial_key = peer
+        .hpke_auth_encrypt(&*lib, b"test_message", &initial_public_key, &[])
+        .expect("encryption to the initial key succeeds");
     let plaintext = b"test_message".to_vec();
     assert!(f
         .cryptographer()
@@ -81,11 +97,7 @@ fn should_clear_obsolete_cross_user_sharing_keys_when_missing_from_remote_keybag
     assert!(!has_x25519_public_key(
         f.bridge().get_data_for_debugging().as_deref()
     ));
-    assert_cross_user_sharing_keys_cleared(&mut f, &peer);
-    assert!(f
-        .cryptographer()
-        .auth_decrypt_for_cross_user_sharing(&[0u8; 8], &peer.get_raw_public_key(&*lib), 0)
-        .is_none());
+    assert_cross_user_sharing_keys_cleared(&mut f, &peer, &encrypted_to_initial_key);
 }
 
 /// `ShouldClearObsoleteCrossUserSharingKeysWhenRemotePublicKeyMalformed`: a remote
@@ -102,6 +114,13 @@ fn should_clear_obsolete_cross_user_sharing_keys_when_remote_public_key_malforme
         1
     );
     let peer = CrossUserSharingPublicPrivateKeyPair::generate_new_key_pair(&*lib);
+    let initial_public_key = super::part_cross_user::x25519_public_key_of(
+        f.bridge().get_data_for_debugging().as_deref(),
+    );
+    assert!(!initial_public_key.is_empty());
+    let encrypted_to_initial_key = peer
+        .hpke_auth_encrypt(&*lib, b"test_message", &initial_public_key, &[])
+        .expect("encryption to the initial key succeeds");
 
     // Apply a remote Nigori with a malformed public key (invalid X25519 key
     // length), which leaves the key pair version unset.
@@ -126,5 +145,5 @@ fn should_clear_obsolete_cross_user_sharing_keys_when_remote_public_key_malforme
     assert!(!has_x25519_public_key(
         f.bridge().get_data_for_debugging().as_deref()
     ));
-    assert_cross_user_sharing_keys_cleared(&mut f, &peer);
+    assert_cross_user_sharing_keys_cleared(&mut f, &peer, &encrypted_to_initial_key);
 }

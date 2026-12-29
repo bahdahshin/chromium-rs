@@ -87,7 +87,16 @@ fn should_replace_cross_user_sharing_key_pair_when_set_trusted_vault_passphrase(
         replaced_public_key.as_slice()
     );
 
-    // Ciphertext sealed to the new key must decrypt.
+    // Ciphertext sealed to the initial key must fail decryption, while ciphertext
+    // sealed to the new key must decrypt.
+    assert_eq!(
+        f.cryptographer().auth_decrypt_for_cross_user_sharing(
+            &encrypted_to_initial_key,
+            &sender_public_key,
+            0
+        ),
+        None
+    );
     let encrypted_to_replaced_key = sender
         .hpke_auth_encrypt(&*lib, &plaintext, &replaced_public_key, &[])
         .expect("encryption to the replaced key succeeds");

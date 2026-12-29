@@ -39,11 +39,11 @@ use components_segmentation_platform_s2::internal::platform_options::PlatformOpt
 use components_segmentation_platform_s3::internal::database::signal_storage_config::{
     SignalStorageConfig, SignalStorageConfigProtoDb,
 };
-use components_segmentation_platform_s6::segmentation_platform::internal::stats;
 use components_segmentation_platform_s3::internal::metadata::metadata_utils::{
     create_prediction_result, has_expired_or_unavailable_result, has_fresh_results,
     validate_segment_info_metadata_and_features, ValidationResult,
 };
+use components_segmentation_platform_s6::segmentation_platform::internal::stats;
 
 use components_segmentation_platform_s4::segmentation_platform::internal::execution::execution_request::{
     ExecutionRequest, ModelExecutionCallback, ModelExecutionResult,

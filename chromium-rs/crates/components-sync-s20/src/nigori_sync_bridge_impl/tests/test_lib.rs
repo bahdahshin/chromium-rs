@@ -108,6 +108,11 @@ fn fake_public(private: &[u8; 32]) -> [u8; 32] {
     public
 }
 
+/// [`fake_public`] for a raw key of any size.
+fn fake_public_bytes(private: &[u8]) -> Vec<u8> {
+    private.iter().map(|byte| byte ^ 0xFF).collect()
+}
+
 /// The HPKE KEM of [`TestLib`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum FakeHpkeKem {
@@ -373,10 +378,11 @@ impl KeyLibrary for TestLib {
 impl HpkeLibrary for TestLib {
     type Kem = FakeHpkeKem;
     type Aead = FakeHpkeAead;
-    /// The raw private key, which is checked for size.
-    type HpkeKey = usize;
-    /// The HPKE context has no state here.
-    type Context = ();
+    /// The raw private key.
+    type HpkeKey = Vec<u8>;
+    /// The tag that a sealed message ends with: the public keys of the sender,
+    /// if the message is authenticated, and of the recipient, and the info.
+    type Context = Vec<u8>;
 
     fn kem_x25519_hkdf_sha256(&self) -> FakeHpkeKem {
         FakeHpkeKem::X25519
@@ -405,12 +411,12 @@ impl HpkeLibrary for TestLib {
         }
     }
 
-    fn key_init(&self, kem: FakeHpkeKem, raw_private_key: &[u8]) -> Option<usize> {
+    fn key_init(&self, kem: FakeHpkeKem, raw_private_key: &[u8]) -> Option<Vec<u8>> {
         let size = match kem {
             FakeHpkeKem::X25519 => 32,
             FakeHpkeKem::MlKem768 => 64,
         };
-        (raw_private_key.len() == size).then_some(size)
+        (raw_private_key.len() == size).then(|| raw_private_key.to_vec())
     }
 
     /// The encapsulated secret is a constant of the real size.
@@ -418,50 +424,52 @@ impl HpkeLibrary for TestLib {
         &self,
         kem: FakeHpkeKem,
         _aead: FakeHpkeAead,
-        _peer_public_key: &[u8],
-        _info: &[u8],
-    ) -> Option<(Vec<u8>, ())> {
-        Some((vec![0xee; self.kem_enc_len(kem)], ()))
+        peer_public_key: &[u8],
+        info: &[u8],
+    ) -> Option<(Vec<u8>, Vec<u8>)> {
+        let tag = [peer_public_key, info].concat();
+        Some((vec![0xee; self.kem_enc_len(kem)], tag))
     }
 
     fn setup_auth_sender(
         &self,
-        _sender_key: &usize,
+        sender_key: &Vec<u8>,
         _aead: FakeHpkeAead,
-        _peer_public_key: &[u8],
-        _info: &[u8],
-    ) -> Option<(Vec<u8>, ())> {
-        Some((vec![0xee; 32], ()))
+        peer_public_key: &[u8],
+        info: &[u8],
+    ) -> Option<(Vec<u8>, Vec<u8>)> {
+        let tag = [&fake_public_bytes(sender_key), peer_public_key, info].concat();
+        Some((vec![0xee; 32], tag))
     }
 
     fn setup_recipient(
         &self,
-        _key: &usize,
+        key: &Vec<u8>,
         _aead: FakeHpkeAead,
         _enc: &[u8],
-        _info: &[u8],
-    ) -> Option<()> {
-        Some(())
+        info: &[u8],
+    ) -> Option<Vec<u8>> {
+        Some([&fake_public_bytes(key), info].concat())
     }
 
     fn setup_auth_recipient(
         &self,
-        _key: &usize,
+        key: &Vec<u8>,
         _aead: FakeHpkeAead,
         _enc: &[u8],
-        _info: &[u8],
-        _peer_public_key: &[u8],
-    ) -> Option<()> {
-        Some(())
+        info: &[u8],
+        peer_public_key: &[u8],
+    ) -> Option<Vec<u8>> {
+        Some([peer_public_key, &fake_public_bytes(key), info].concat())
     }
 
-    /// The plaintext is not sealed: see the module documentation.
-    fn ctx_seal(&self, _ctx: &mut (), plaintext: &[u8], _ad: &[u8]) -> Option<Vec<u8>> {
-        Some(plaintext.to_vec())
+    /// The plaintext is not encrypted. The tag binds it to the keys.
+    fn ctx_seal(&self, ctx: &mut Vec<u8>, plaintext: &[u8], _ad: &[u8]) -> Option<Vec<u8>> {
+        Some([plaintext, ctx].concat())
     }
 
-    /// The ciphertext is not opened: see the module documentation.
-    fn ctx_open(&self, _ctx: &mut (), ciphertext: &[u8], _ad: &[u8]) -> Option<Vec<u8>> {
-        Some(ciphertext.to_vec())
+    /// Opens only a message that was sealed for the same keys.
+    fn ctx_open(&self, ctx: &mut Vec<u8>, ciphertext: &[u8], _ad: &[u8]) -> Option<Vec<u8>> {
+        ciphertext.strip_suffix(ctx.as_slice()).map(<[u8]>::to_vec)
     }
 }

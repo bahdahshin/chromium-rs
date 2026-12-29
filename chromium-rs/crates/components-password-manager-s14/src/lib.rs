@@ -59,9 +59,7 @@
 //! `CheckCredentialsMultipleNetworkRequests`, `CheckCredentialsDecryptionError`,
 //! `CheckCredentialsNotLeaked` and `CheckCredentialsLeaked`. The fake cipher is
 //! an XOR with a key byte, and the fake server uses a second key, so the
-//! expected results come from the same cipher steps as the C++ helpers. The
-//! C++ `CheckCredentialsNotLeaked` also checks the user data of the credential;
-//! the Rust `LeakCheckCredential` has no user data, so that check is left out.
+//! expected results come from the same cipher steps as the C++ helpers.
 //!
 //! `password_reuse_manager_signin_notifier_impl_unittest.cc`: `Subscribed`,
 //! `Unsubscribed` and `SignOutContentArea` are ported with a fake identity

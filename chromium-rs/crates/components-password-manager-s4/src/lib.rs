@@ -35,7 +35,6 @@
 //!   (except `cancelable_task_tracker()`, see below)
 //! - `components/password_manager/core/browser/password_store/password_form_converters.{h,cc}`
 //! - `components/password_manager/core/browser/leak_detection/bulk_leak_check.h`
-//!   (except the `base::SupportsUserData` base of `LeakCheckCredential`)
 //! - `components/password_manager/core/browser/sharing/recipient_info.{h,cc}`
 //! - `components/password_manager/core/browser/sharing/password_sender_service.h`
 //!
@@ -43,8 +42,8 @@
 //!
 //! - `PasswordStoreConsumer::cancelable_task_tracker()`: `base::CancelableTaskTracker`
 //!   is not in chromium-base, and no crate of the port has it yet.
-//! - `LeakCheckCredential` derives from `base::SupportsUserData` in C++. Its user
-//!   data map is not ported, because nothing in the slice reads it.
+//! - `LeakCheckCredential` derives from `base::SupportsUserData` in C++. It has
+//!   `SetUserData` and `GetUserData`, and not the other methods of that class.
 //! - `PasswordStoreInterface` refers to the sync types `syncer::DataTypeControllerDelegate`
 //!   and `syncer::SyncService`, and to the store backend type. They are marker traits
 //!   here, and their real definitions are in other slices.

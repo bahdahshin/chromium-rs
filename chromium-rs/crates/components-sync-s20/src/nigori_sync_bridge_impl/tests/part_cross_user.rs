@@ -80,9 +80,7 @@ fn should_replace_cross_user_sharing_key_pair_when_set_encryption_passphrase() {
         1
     );
 
-    // The cryptographer holds the new key pair at version 0. The test library's
-    // HPKE does not bind the recipient key, so the keystore-era ciphertext is
-    // checked through the key pair instead of through the decryption.
+    // The cryptographer holds the new key pair at version 0.
     assert_eq!(
         f.bridge()
             .get_cryptographer_impl_for_testing()
@@ -90,6 +88,16 @@ fn should_replace_cross_user_sharing_key_pair_when_set_encryption_passphrase() {
             .get_raw_public_key(&*lib)
             .as_slice(),
         replaced_public_key.as_slice()
+    );
+    // Ciphertext sealed to the keystore-era key must fail decryption, while
+    // ciphertext sealed to the new key must decrypt.
+    assert_eq!(
+        f.cryptographer().auth_decrypt_for_cross_user_sharing(
+            &encrypted_to_initial_key,
+            &sender_public_key,
+            0
+        ),
+        None
     );
     let encrypted_to_replaced_key = sender
         .hpke_auth_encrypt(&*lib, &plaintext, &replaced_public_key, &[])
