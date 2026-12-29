@@ -64,9 +64,8 @@
 //! - `mediapipe_text_model_executor.rs`: four extra tests of `Execute` with a fake
 //!   classifier: an empty input, the categories of one classification, a
 //!   cancelled and another classification error, and the check of one
-//!   classification. They do not replace the `Execute` test above. Like the C++
-//!   method, `execute` does not write `out_status`, and the tests check that the
-//!   caller's value is kept.
+//!   classification. They do not replace the `Execute` test above. The first
+//!   four also check the status that `execute` sets.
 //!
 //! ## Differences from the C++
 //!

@@ -1343,8 +1343,9 @@ What the preparation and the check of the results changed:
 - **Four tests of the Nigori bridge** check again that a message for one key does not open with another. The stand-in for the encryption had accepted every key.
 - **Cookie manager:** a metric was recorded for blocked cookies too, and the table of shared memory regions never released one. Both are corrected.
 - **Decoders:** the AV1 and AV2 decoders close when they are dropped.
+- **Text model executor of `chromeos-ash-s35`:** an agent had removed the status that `Execute` reports, and the reviewer accepted that. It is restored, and the tests check it.
 
-The cookie manager, and the Tachyon client and transcript receiver of `chromeos-ash-s35`, were also compared with the C++ by hand.
+After that, every change of this round to the production code of the accepted slices was compared with the C++ by hand. So were the whole cookie manager, and the Tachyon client and transcript receiver of `chromeos-ash-s35`. The changes to the slices that are still open were not all compared.
 
 **Forecast**, with about 679,000 lines (5.8%) that count now and 96 agents left:
 

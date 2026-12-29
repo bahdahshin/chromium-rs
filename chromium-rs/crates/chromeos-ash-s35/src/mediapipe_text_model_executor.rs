@@ -100,12 +100,11 @@ impl MediapipeTextModelExecutor {
         Self
     }
 
-    /// `Execute`: classifies `input`, and returns the categories of the one
-    /// classification.
+    /// `Execute`: classifies `input`. Returns the categories of the one
+    /// classification, and sets `out_status`.
     ///
-    /// An empty input, a cancelled call and any other error give `None`. Like
-    /// the C++ method, this does not write `out_status` on any path, so the
-    /// caller's value stays as it was.
+    /// An empty input gives `ErrorEmptyOrInvalidInput`, a cancelled call gives
+    /// `ErrorCancelled`, and any other error gives `ErrorUnknown`.
     ///
     /// # Panics
     ///
@@ -114,25 +113,33 @@ impl MediapipeTextModelExecutor {
     pub fn execute<T: TextClassifierTask>(
         &self,
         execution_task: &mut T,
-        _out_status: &mut ExecutionStatus,
+        out_status: &mut ExecutionStatus,
         input: &str,
     ) -> Option<Vec<T::Category>> {
         if input.is_empty() {
+            *out_status = ExecutionStatus::ErrorEmptyOrInvalidInput;
             return None;
         }
         // The C++ records a TRACE_EVENT here.
         let classifications = match execution_task.classify(input) {
             Ok(classifications) => classifications,
-            // The C++ logs with LOG(ERROR): "MediaPipe Execution Cancelled".
-            Err(ClassifyError::Cancelled(_)) => return None,
-            // The C++ logs with LOG(ERROR): "MediaPipe Execution Error".
-            Err(ClassifyError::Other(_)) => return None,
+            Err(ClassifyError::Cancelled(_)) => {
+                // The C++ logs with LOG(ERROR): "MediaPipe Execution Cancelled".
+                *out_status = ExecutionStatus::ErrorCancelled;
+                return None;
+            }
+            Err(ClassifyError::Other(_)) => {
+                // The C++ logs with LOG(ERROR): "MediaPipe Execution Error".
+                *out_status = ExecutionStatus::ErrorUnknown;
+                return None;
+            }
         };
         assert_eq!(
             classifications.len(),
             1,
             "the classifier must return one classification"
         );
+        *out_status = ExecutionStatus::Success;
         classifications.into_iter().next()
     }
 }
@@ -176,8 +183,8 @@ mod tests {
         }
     }
 
-    /// The status that the caller starts with. `Execute` does not write it, so
-    /// the tests check that it is still there after each call.
+    /// The status that the caller starts with. `Execute` replaces it on every
+    /// path.
     const CALLER_STATUS: ExecutionStatus = ExecutionStatus::Unknown;
 
     #[test]
@@ -187,7 +194,7 @@ mod tests {
         let mut status = CALLER_STATUS;
         let result = executor.execute(&mut classifier, &mut status, "");
         assert_eq!(result, None);
-        assert_eq!(status, CALLER_STATUS);
+        assert_eq!(status, ExecutionStatus::ErrorEmptyOrInvalidInput);
         assert!(classifier.inputs.is_empty());
     }
 
@@ -202,7 +209,7 @@ mod tests {
             result,
             Some(vec!["first".to_string(), "second".to_string()])
         );
-        assert_eq!(status, CALLER_STATUS);
+        assert_eq!(status, ExecutionStatus::Success);
         assert_eq!(classifier.inputs, vec!["baseball".to_string()]);
     }
 
@@ -214,7 +221,7 @@ mod tests {
         let mut status = CALLER_STATUS;
         let result = executor.execute(&mut classifier, &mut status, "input");
         assert_eq!(result, None);
-        assert_eq!(status, CALLER_STATUS);
+        assert_eq!(status, ExecutionStatus::ErrorCancelled);
     }
 
     #[test]
@@ -224,7 +231,7 @@ mod tests {
         let mut status = CALLER_STATUS;
         let result = executor.execute(&mut classifier, &mut status, "input");
         assert_eq!(result, None);
-        assert_eq!(status, CALLER_STATUS);
+        assert_eq!(status, ExecutionStatus::ErrorUnknown);
     }
 
     #[test]
