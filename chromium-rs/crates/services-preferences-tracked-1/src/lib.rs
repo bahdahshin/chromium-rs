@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 40 C++ tests of the main
-//! filter are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Ported files
 //!
@@ -51,19 +51,28 @@
 //! - `pref_hash_calculator_unittest.cc`: the `IS_WIN` tests
 //!   `EnterpriseDevice` and `WeakHash` are not ported, because they are only
 //!   compiled on Windows. The other tests are in `pref_hash_calculator.rs`.
-//!   Their cipher is a test-only stand-in for AES-256-GCM, since no crate
-//!   has a GCM implementation for tests. The HMAC values are the real ones.
+//!   Their cipher is the test-only stand-in for AES-256-GCM in
+//!   `test_cipher.rs`, since no crate has a GCM implementation for tests. The
+//!   HMAC values are the real ones.
 //! - `device_id_unittest.cc` is ported in `device_id.rs`.
 //! - `dictionary_hash_store_contents_unittest.cc` is ported in
 //!   `dictionary_hash_store_contents.rs`.
 //! - `interceptable_pref_filter_unittest.cc` is ported in
 //!   `interceptable_pref_filter.rs`.
-//! - `pref_hash_filter_unittest.cc` (40 `TEST_P` tests): not ported, except
-//!   for two tests of the filter's own behaviour in
-//!   `pref_hash_filter/tests.rs`. The fixture of the C++ file uses
-//!   `MockPrefHashStore` and `MockHashStoreContents`, which are defined in
-//!   that file, so they must be ported with the tests. The fixture does not
-//!   use `PrefHashStoreImpl`.
+//! - `pref_hash_filter_unittest.cc`: all 40 `TEST_P` tests are ported. The 27
+//!   `PrefHashFilterTest` tests are in `pref_hash_filter/ported_basic.rs`, and
+//!   the 13 `PrefHashFilterEncryptedTest` tests are in
+//!   `pref_hash_filter/encrypted.rs`. The fixture of the C++ file is in
+//!   `pref_hash_filter/fixture.rs`. The C++ tests that return early for
+//!   `NO_ENFORCEMENT` run once, for `ENFORCE_ON_LOAD`.
+//!   The OSCrypt of the tests has one key with a fixed tag, which is given at
+//!   once (`OsCryptMode::Sync`) or from a task of the task queue
+//!   (`OsCryptMode::Async`). The C++ helper uses random keys. A
+//!   `PrefService` cannot be subclassed here, so `ClearPref` is observed through
+//!   a `PrefObserver`: a change after which the value is gone is a clear.
+//! - `pref_hash_filter/tests.rs` holds two tests of the filter's own behaviour
+//!   that are not from the C++ file.
+//!
 //!
 //! ## Differences from the C++
 //!
@@ -72,8 +81,8 @@
 //! - `PrefHashStore` overloads are methods with different names: `_dict`
 //!   suffix for the `DictValue` overloads.
 //! - `DictionaryHashStoreContents::get_split_pref_authenticators` returns
-//!   `None` if a value under the split path is not a string. The C++ reaches
-//!   `NOTREACHED()` there, and no partial map is returned.
+//!   `None` if a value under the split path is not a string. No partial map is
+//!   returned.
 //! - Output parameters of the C++ are return values here (`Option`).
 //! - `DictionaryHashStoreContents` borrows its storage: `&mut Dict`.
 //! - `base::DictValue` is `chromium_base::value::Dict`.
@@ -88,7 +97,16 @@
 //!   in an `&dyn Any`; any other type clears it.
 //! - Histograms are recorded into a [`Histograms`] that the caller passes in.
 //!   The C++ records them through global functions.
+//! - `TrackedPreferenceHelper::new` has no `pref_path` parameter. The C++
+//!   constructor takes one and stores it, but the C++ helper never reads it.
 //! - `DeferredSequencedTaskRunner` is [`pref_hash_filter::DeferredTasks`].
+//! - [`PrefHashFilter`] reads the system wall clock for the reset time and the
+//!   flush time, as `base::Time::Now()` does. The task queue has no wall clock.
+//! - `DeferredEncryptorRevalidation` makes its changes to the live PrefService
+//!   (`Set` and `ClearPref` of the corrected values) after the loop over the
+//!   tracked preferences, and then the reset list and the flush time. The C++
+//!   makes each change inside its loop. The results are the same, unless a
+//!   later preference depends on the live PrefService state.
 //! - The transactions borrow the `protection` entry of the store contents.
 //!   [`pref_hash_filter`] moves it out of the dictionary while a transaction
 //!   runs, so a tracked preference must not have a path under `protection`.
@@ -119,3 +137,6 @@ pub mod tracked_preference;
 pub mod tracked_preference_helper;
 pub mod tracked_preference_histogram_names;
 pub mod tracked_split_preference;
+
+#[cfg(test)]
+mod test_cipher;

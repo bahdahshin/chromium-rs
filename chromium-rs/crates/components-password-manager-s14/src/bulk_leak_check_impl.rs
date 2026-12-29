@@ -834,6 +834,10 @@ mod tests {
             delegate.finished[0].0.username(),
             utf16("user@gmail.com").as_slice()
         );
+        assert_eq!(
+            delegate.finished[0].0.password().value(),
+            utf16(TEST_PASSWORD)
+        );
         assert_eq!(delegate.finished[0].1, IsLeaked(false));
         drop(delegate);
         assert_eq!(fixture.check.get_pending_checks_count(), 0);
@@ -851,6 +855,10 @@ mod tests {
         let delegate = fixture.delegate.borrow();
         assert_eq!(delegate.finished.len(), 1);
         assert_eq!(delegate.finished[0].0.username(), utf16("abc").as_slice());
+        assert_eq!(
+            delegate.finished[0].0.password().value(),
+            utf16(TEST_PASSWORD)
+        );
         assert_eq!(delegate.finished[0].1, IsLeaked(true));
         drop(delegate);
         assert_eq!(fixture.check.get_pending_checks_count(), 0);

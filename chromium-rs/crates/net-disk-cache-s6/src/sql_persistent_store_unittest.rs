@@ -28,7 +28,10 @@ use std::sync::{Arc, Mutex};
 use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
 use chromium_base::time::{Clock, Time, TimeDelta, TimeTicks};
-use net_base_s3::features::{DISK_CACHE_BACKEND_EXPERIMENT, SQL_DISK_CACHE_LOAD_INDEX_ON_INIT};
+use net_base_s3::features::{
+    DISK_CACHE_BACKEND_EXPERIMENT, SQL_DISK_CACHE_INCREMENTAL_VACUUM,
+    SQL_DISK_CACHE_INCREMENTAL_VACUUM_PAGE_COUNT, SQL_DISK_CACHE_LOAD_INDEX_ON_INIT,
+};
 use net_base_s4::io_buffer::{
     FillOnceIOBuffer, GrowableIOBuffer, IOBuffer, IOBufferWithSize, StringIOBuffer,
 };
@@ -42,6 +45,19 @@ use net_disk_cache_s2::sql_backend_constants::{
     SQL_BACKEND_STATIC_RESOURCE_SIZE,
 };
 use net_http_s4::disk_cache::{RangeResult, RangeResultCallback};
+
+#[path = "sql_persistent_store_unittest/eviction_shard.rs"]
+mod eviction_shard;
+
+#[path = "sql_persistent_store_unittest/eviction_tests.rs"]
+mod eviction_tests;
+#[path = "sql_persistent_store_unittest/index_tests.rs"]
+mod index_tests;
+
+#[path = "sql_persistent_store_unittest/vacuum_tests.rs"]
+mod vacuum_tests;
+
+use eviction_shard::{browser_is_idle, EvictionSettings, EvictionState, ShardFlags};
 
 /// `base::Time::Min()`.
 const TIME_MIN: Time = Time::from_origin(TimeDelta::MIN);
@@ -196,6 +212,22 @@ pub struct MemoryDb {
     next_res_id: i64,
     /// Set by `SetSimulateDbFailureForTesting`: `initialize` then fails.
     simulate_failure: bool,
+    /// `PRAGMA freelist_count`. SQLite moves the pages of a deleted row to the
+    /// freelist. The fake counts [`PAGE_SIZE`] bytes of a deleted row as one
+    /// page, rounded up, and `MaybeRunIncrementalVacuum` gives them back.
+    freelist_pages: i64,
+    /// Whether the database has been created: the C++ `!DoesTableExist`.
+    created: bool,
+    /// `PRAGMA auto_vacuum`: 0 for none, 2 for incremental.
+    auto_vacuum: i64,
+}
+
+/// The page size that the fake uses to count freed pages.
+const PAGE_SIZE: i64 = 4096;
+
+/// The number of pages that the data of a row of `bytes` bytes occupies.
+fn pages_of(bytes: i64) -> i64 {
+    bytes.max(0).saturating_add(PAGE_SIZE - 1) / PAGE_SIZE
 }
 
 /// A handle to a [`MemoryDb`].
@@ -210,6 +242,13 @@ pub fn new_db() -> MemoryDbHandle {
 }
 
 impl MemoryDb {
+    /// Removes the row at `index`, and moves its pages to the freelist.
+    fn free_row(&mut self, index: usize) {
+        let pages = pages_of(self.rows[index].bytes_usage());
+        self.freelist_pages = self.freelist_pages.saturating_add(pages);
+        self.rows.remove(index);
+    }
+
     /// Sets `body_end` of the row with `res_id`, as the test's SQL `UPDATE` does.
     fn set_body_end(&mut self, res_id: ResId, body_end: i64) {
         if let Some(index) = self.index_of(res_id) {
@@ -499,20 +538,29 @@ pub fn set_defer(pending: &PendingHandle, defer: bool) {
 pub struct MemoryShard {
     db: MemoryDbHandle,
     histograms: Histograms,
-    /// Set by `LoadInMemoryIndex`. Until then the index is not ready.
-    index_loaded: Cell<bool>,
-    /// Set when `Initialize` succeeds. `CheckDatabaseStatus` needs it.
-    initialized: Cell<bool>,
-    /// Set by `RazeAndPoisonForTesting`: the database is closed.
-    closed: Cell<bool>,
+    /// The flags that the eviction reads too: `index_loaded`, `initialized`
+    /// and `closed`.
+    flags: Rc<ShardFlags>,
     /// The doomed entries that the next cleanup deletes, sorted by ID.
     to_be_deleted: RefCell<Vec<ResId>>,
+    /// The entries doomed before the index was loaded. `LoadInMemoryIndex`
+    /// leaves them out of the cleanup list, as the C++ does with
+    /// `pending_doomed_hash_and_res_ids_`.
+    pending_doomed_res_ids: RefCell<Vec<ResId>>,
     /// `kSqlDiskCacheLoadIndexOnInit`: `Initialize` loads the index.
     load_index_on_init: bool,
     /// The ID of this shard, which the iterators carry.
     shard_id: SqlPersistentStoreShardId,
     /// The callbacks that this shard has queued or will queue.
     pending: Rc<RefCell<PendingCallbacks>>,
+    /// The eviction of this shard, and its pending targets.
+    eviction: Rc<EvictionState>,
+    /// `kSqlDiskCacheIncrementalVacuum`: a new database uses incremental
+    /// auto-vacuum.
+    incremental_vacuum: bool,
+    /// `kSqlDiskCacheIncrementalVacuumPageCount`: the pages that one step of
+    /// the vacuum gives back.
+    vacuum_page_count: i32,
 }
 
 impl MemoryShard {
@@ -521,18 +569,39 @@ impl MemoryShard {
         histograms: Histograms,
         load_index_on_init: bool,
         shard_id: SqlPersistentStoreShardId,
+        eviction: EvictionSettings,
+        clock: Arc<SharedClock>,
     ) -> Self {
+        let pending = Rc::new(RefCell::new(PendingCallbacks::default()));
+        let flags = Rc::new(ShardFlags::default());
         Self {
-            db,
+            db: db.clone(),
             histograms,
-            index_loaded: Cell::new(false),
-            initialized: Cell::new(false),
-            closed: Cell::new(false),
+            flags: flags.clone(),
             to_be_deleted: RefCell::new(Vec::new()),
+            pending_doomed_res_ids: RefCell::new(Vec::new()),
             load_index_on_init,
             shard_id,
-            pending: Rc::new(RefCell::new(PendingCallbacks::default())),
+            eviction: Rc::new(EvictionState::new(
+                db,
+                pending.clone(),
+                flags,
+                shard_id,
+                clock,
+                eviction,
+            )),
+            pending,
+            incremental_vacuum: SQL_DISK_CACHE_INCREMENTAL_VACUUM.default,
+            vacuum_page_count: SQL_DISK_CACHE_INCREMENTAL_VACUUM_PAGE_COUNT.default,
         }
+    }
+
+    /// Sets the incremental vacuum flag and the number of pages that one step
+    /// of the vacuum gives back.
+    pub fn with_vacuum_settings(mut self, incremental_vacuum: bool, page_count: i32) -> Self {
+        self.incremental_vacuum = incremental_vacuum;
+        self.vacuum_page_count = page_count;
+        self
     }
 
     /// The handle of the queue of this shard, for the test.
@@ -550,36 +619,59 @@ impl MemoryShard {
         }
     }
 
-    /// `CheckDatabaseStatus` of the backend: the simulated failure first, then
-    /// `kNotInitialized` before `Initialize` has succeeded.
+    /// `CheckDatabaseStatus` of the backend.
     fn check_database_status(&self) -> Result<(), Error> {
-        if self.db.borrow().simulate_failure {
-            return Err(Error::FailedForTesting);
+        self.eviction.check_status()
+    }
+
+    /// `Backend::MaybeRunIncrementalVacuumInternal`: gives back the freelist
+    /// pages in steps of `vacuum_page_count`, while the browser is idle and
+    /// `abort_flag` is not set. Returns true when every step ran.
+    fn run_incremental_vacuum(&self, abort_flag: &AtomicBool) -> bool {
+        if self.check_database_status().is_err() {
+            return false;
         }
-        if !self.initialized.get() {
-            return Err(Error::NotInitialized);
+        let stopped = || !browser_is_idle() || abort_flag.load(Ordering::Relaxed);
+        if stopped() {
+            return false;
         }
-        if self.closed.get() {
-            return Err(Error::DatabaseClosed);
+        let page_count = i64::from(self.vacuum_page_count).max(1);
+        let freelist = self.db.borrow().freelist_pages;
+        let iterations = freelist.saturating_add(page_count - 1) / page_count;
+        for _ in 0..iterations {
+            if stopped() {
+                return false;
+            }
+            let mut db = self.db.borrow_mut();
+            let step = page_count.min(db.freelist_pages);
+            db.freelist_pages -= step;
         }
-        Ok(())
+        true
+    }
+
+    /// Whether the in-memory index is visible: it is loaded, and no eviction
+    /// has moved it to its work.
+    fn index_visible(&self) -> bool {
+        self.flags.index_loaded.get() && !self.eviction.in_flight.get()
     }
 
     /// Loads the in-memory index: the doomed entries become the entries that
     /// the next cleanup deletes. The index is loaded again when it is already
     /// loaded, as the backend does, so the result is the same.
     fn load_index_now(&self) {
+        let pending = std::mem::take(&mut *self.pending_doomed_res_ids.borrow_mut());
         let mut ids: Vec<ResId> = self
             .db
             .borrow()
             .rows
             .iter()
-            .filter(|row| row.doomed)
+            .filter(|row| row.doomed && !pending.contains(&row.res_id))
             .map(|row| row.res_id)
             .collect();
         ids.sort();
         *self.to_be_deleted.borrow_mut() = ids;
-        self.index_loaded.set(true);
+        self.eviction.index_overrides.borrow_mut().clear();
+        self.flags.index_loaded.set(true);
     }
 
     /// `WriteEntryDataAndMetadataInternal` of the shard. The head is replaced
@@ -659,6 +751,10 @@ impl MemoryShard {
         row.last_used = last_used;
         if let Some(hints) = new_hints {
             row.hints = hints.value();
+            self.eviction
+                .index_overrides
+                .borrow_mut()
+                .remove(&row.res_id);
         }
         let res_id = row.res_id;
         if is_new {
@@ -775,7 +871,16 @@ impl BackendShard for MemoryShard {
             }
         };
         if result.is_ok() {
-            self.initialized.set(true);
+            self.flags.initialized.set(true);
+            let mut db = self.db.borrow_mut();
+            if !db.created {
+                // `is_new_db`: the C++ sets `PRAGMA auto_vacuum` before it
+                // creates the tables.
+                if self.incremental_vacuum {
+                    db.auto_vacuum = 2;
+                }
+                db.created = true;
+            }
         }
         if result.is_ok() && self.load_index_on_init {
             self.load_index_now();
@@ -855,6 +960,9 @@ impl BackendShard for MemoryShard {
                 _ => Error::NotFound,
             }
         };
+        if error == Error::Ok && !self.flags.index_loaded.get() {
+            self.pending_doomed_res_ids.borrow_mut().push(res_id);
+        }
         self.deliver(move || callback(error));
     }
 
@@ -876,7 +984,7 @@ impl BackendShard for MemoryShard {
                 .position(|row| row.doomed && row.key == key.string() && row.res_id == res_id);
             match index {
                 Some(index) => {
-                    db.rows.remove(index);
+                    db.free_row(index);
                     Ok(None)
                 }
                 None => Err(Error::NotFound),
@@ -898,7 +1006,7 @@ impl BackendShard for MemoryShard {
             let mut db = self.db.borrow_mut();
             match db.live_index(key.string()) {
                 Some(index) => {
-                    db.rows.remove(index);
+                    db.free_row(index);
                     Ok(Vec::new())
                 }
                 None => Err(Error::NotFound),
@@ -912,7 +1020,12 @@ impl BackendShard for MemoryShard {
             self.deliver(move || callback(error));
             return;
         }
-        self.db.borrow_mut().rows.clear();
+        {
+            let mut db = self.db.borrow_mut();
+            let pages: i64 = db.rows.iter().map(|row| pages_of(row.bytes_usage())).sum();
+            db.freelist_pages = db.freelist_pages.saturating_add(pages);
+            db.rows.clear();
+        }
         self.deliver(move || callback(Error::Ok));
     }
 
@@ -941,6 +1054,13 @@ impl BackendShard for MemoryShard {
                 })
                 .map(|row| row.res_id)
                 .collect();
+            let pages: i64 = db
+                .rows
+                .iter()
+                .filter(|row| deleted.contains(&row.res_id))
+                .map(|row| pages_of(row.bytes_usage()))
+                .sum();
+            db.freelist_pages = db.freelist_pages.saturating_add(pages);
             db.rows.retain(|row| !deleted.contains(&row.res_id));
             // This fake has no shared cache, so nothing is deleted from one.
             Ok(Vec::new())
@@ -1158,41 +1278,46 @@ impl BackendShard for MemoryShard {
     }
 
     fn has_pending_eviction(&self) -> bool {
-        // No eviction is modeled yet, so none is ever left pending.
-        false
+        self.has_pending_eviction_impl()
     }
 
     #[allow(clippy::too_many_arguments)]
     fn start_eviction(
         &self,
-        _size_to_be_removed: i64,
-        _excluded: BTreeSet<ResId>,
-        _is_idle_time_eviction: bool,
-        _aggregator: Arc<EvictionCandidateAggregator<ResId, EvictionShardId>>,
-        _eviction_abort_flag: Arc<AtomicBool>,
-        _remaining_mandatory_size: Arc<AtomicI64>,
+        size_to_be_removed: i64,
+        excluded: BTreeSet<ResId>,
+        is_idle_time_eviction: bool,
+        aggregator: Arc<EvictionCandidateAggregator<ResId, EvictionShardId>>,
+        eviction_abort_flag: Arc<AtomicBool>,
+        remaining_mandatory_size: Arc<AtomicI64>,
         callback: RepeatingCallback<EvictionResult>,
     ) {
-        if let Err(error) = self.check_database_status() {
-            self.deliver(move || callback(EvictionResult::new(error, 0, Vec::new())));
-            return;
-        }
-        not_modeled("StartEviction")
+        self.start_eviction_impl(
+            size_to_be_removed,
+            excluded,
+            is_idle_time_eviction,
+            aggregator,
+            eviction_abort_flag,
+            remaining_mandatory_size,
+            callback,
+        );
     }
 
     fn resume_pending_eviction(
         &self,
-        _excluded: BTreeSet<ResId>,
-        _is_idle_time_eviction: bool,
-        _eviction_abort_flag: Arc<AtomicBool>,
-        _remaining_mandatory_size: Arc<AtomicI64>,
+        excluded: BTreeSet<ResId>,
+        is_idle_time_eviction: bool,
+        eviction_abort_flag: Arc<AtomicBool>,
+        remaining_mandatory_size: Arc<AtomicI64>,
         callback: RepeatingCallback<EvictionResult>,
     ) {
-        if let Err(error) = self.check_database_status() {
-            self.deliver(move || callback(EvictionResult::new(error, 0, Vec::new())));
-            return;
-        }
-        not_modeled("ResumePendingEviction")
+        self.resume_pending_eviction_impl(
+            excluded,
+            is_idle_time_eviction,
+            eviction_abort_flag,
+            remaining_mandatory_size,
+            callback,
+        );
     }
 
     fn get_entry_count(&self) -> i32 {
@@ -1251,14 +1376,15 @@ impl BackendShard for MemoryShard {
 
     fn maybe_run_incremental_vacuum(
         &self,
-        _abort_flag: Arc<AtomicBool>,
-        _callback: RepeatingCallback<bool>,
+        abort_flag: Arc<AtomicBool>,
+        callback: RepeatingCallback<bool>,
     ) {
-        not_modeled("MaybeRunIncrementalVacuum")
+        let ran = self.run_incremental_vacuum(&abort_flag);
+        self.deliver(move || callback(ran));
     }
 
     fn get_index_state_for_hash(&self, key_hash: CacheEntryKeyHash) -> IndexState {
-        if !self.index_loaded.get() {
+        if !self.index_visible() {
             return IndexState::NotReady;
         }
         let found = self
@@ -1276,18 +1402,38 @@ impl BackendShard for MemoryShard {
 
     fn set_in_memory_entry_data_hints(
         &self,
-        _key_hash: CacheEntryKeyHash,
-        _res_id: ResId,
-        _hints: MemoryEntryDataHints,
+        key_hash: CacheEntryKeyHash,
+        res_id: ResId,
+        hints: MemoryEntryDataHints,
     ) {
-        not_modeled("SetInMemoryEntryDataHints")
+        if !self.index_visible() {
+            return;
+        }
+        let db = self.db.borrow();
+        if db
+            .rows
+            .iter()
+            .any(|row| !row.doomed && row.hash == key_hash && row.res_id == res_id)
+        {
+            self.eviction
+                .index_overrides
+                .borrow_mut()
+                .insert(res_id, hints.value());
+        }
     }
 
     fn get_in_memory_entry_data_hints(
         &self,
-        _key_hash: CacheEntryKeyHash,
+        key_hash: CacheEntryKeyHash,
     ) -> Option<MemoryEntryDataHints> {
-        not_modeled("GetInMemoryEntryDataHints")
+        if !self.index_visible() {
+            return None;
+        }
+        let db = self.db.borrow();
+        db.rows
+            .iter()
+            .find(|row| !row.doomed && row.hash == key_hash)
+            .map(|row| MemoryEntryDataHints(self.eviction.index_hints(row.res_id, row.hints)))
     }
 
     fn enable_strict_corruption_check_for_testing(&self) {}
@@ -1299,11 +1445,11 @@ impl BackendShard for MemoryShard {
     fn raze_and_poison_for_testing(&self) {
         // The raze removes every row, and the database is closed.
         self.db.borrow_mut().rows.clear();
-        self.closed.set(true);
+        self.flags.closed.set(true);
     }
 
-    fn set_eviction_hook_for_testing(&self, _hook: Rc<dyn Fn()>) {
-        not_modeled("SetEvictionHookForTesting")
+    fn set_eviction_hook_for_testing(&self, hook: Rc<dyn Fn()>) {
+        *self.eviction.hook.borrow_mut() = Some(hook);
     }
 }
 
@@ -1389,6 +1535,8 @@ fn make_store_with_clock(
     histograms: Histograms,
     clock: SharedClock,
 ) -> Rc<SqlPersistentStore> {
+    let clock = Arc::new(clock);
+    let eviction = EvictionSettings::from_features(&features);
     let runners: Vec<Arc<dyn ShardTaskRunner>> = dbs
         .iter()
         .map(|_| Arc::new(InlineRunner) as Arc<dyn ShardTaskRunner>)
@@ -1397,18 +1545,26 @@ fn make_store_with_clock(
         .iter()
         .enumerate()
         .map(|(index, db)| {
-            Box::new(MemoryShard::new(
-                db.clone(),
-                histograms.clone(),
-                SQL_DISK_CACHE_LOAD_INDEX_ON_INIT.get(&features),
-                SqlPersistentStoreShardId(u8::try_from(index).unwrap_or(u8::MAX)),
-            )) as Box<dyn BackendShard>
+            Box::new(
+                MemoryShard::new(
+                    db.clone(),
+                    histograms.clone(),
+                    SQL_DISK_CACHE_LOAD_INDEX_ON_INIT.get(&features),
+                    SqlPersistentStoreShardId(u8::try_from(index).unwrap_or(u8::MAX)),
+                    eviction,
+                    clock.clone(),
+                )
+                .with_vacuum_settings(
+                    SQL_DISK_CACHE_INCREMENTAL_VACUUM.get(&features),
+                    SQL_DISK_CACHE_INCREMENTAL_VACUUM_PAGE_COUNT.get(&features),
+                ),
+            ) as Box<dyn BackendShard>
         })
         .collect();
     SqlPersistentStore::new(
         features,
         histograms,
-        Arc::new(clock),
+        clock,
         max_bytes,
         runners,
         shards,
@@ -5023,17 +5179,20 @@ fn get_eviction_urgency() {
 /// keep the shard alive.
 fn pending_store(db: &MemoryDbHandle) -> (Rc<SqlPersistentStore>, PendingHandle) {
     let features = features_with(&[]);
+    let clock = Arc::new(SharedClock::new());
     let shard = MemoryShard::new(
         db.clone(),
         Histograms::default(),
         SQL_DISK_CACHE_LOAD_INDEX_ON_INIT.get(&features),
         SqlPersistentStoreShardId(0),
+        EvictionSettings::from_features(&features),
+        clock.clone(),
     );
     let pending = shard.pending_handle();
     let store = SqlPersistentStore::new(
         features,
         Histograms::default(),
-        Arc::new(SharedClock::new()),
+        clock,
         DEFAULT_MAX_BYTES,
         vec![Arc::new(InlineRunner) as Arc<dyn ShardTaskRunner>],
         vec![Box::new(shard) as Box<dyn BackendShard>],

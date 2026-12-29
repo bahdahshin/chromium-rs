@@ -167,8 +167,7 @@ fn on_response(
         return;
     }
     let Some(response) = response else {
-        // The C++ reads the response without a check. An OK status without a
-        // response is an error here.
+        // An OK status without a response fails the request.
         eprintln!("GenerateIceConfig request returned no response.");
         callback(None);
         return;
@@ -197,8 +196,7 @@ fn on_response(
         match i32::try_from(rate) {
             Ok(rate) => ice_config.max_bitrate_kbps = rate,
             Err(_) => {
-                // The C++ CheckedNumeric<int>::ValueOrDie() stops the process.
-                // The request fails instead.
+                // A rate that does not fit in an int fails the request.
                 eprintln!("The max bitrate of the TURN servers does not fit in an int.");
                 callback(None);
                 return;

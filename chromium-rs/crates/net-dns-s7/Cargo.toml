@@ -1,0 +1,50 @@
+[package]
+name = "net-dns-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/dns"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+device-fido-s7 = { path = "../device-fido-s7" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-base-s6 = { path = "../net-base-s6" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-cert-s1 = { path = "../net-cert-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-cert-s4 = { path = "../net-cert-s4" }
+net-cert-s5 = { path = "../net-cert-s5" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s7 = { path = "../net-http-s7" }
+net-log-s1 = { path = "../net-log-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+services-device-geolocation-2 = { path = "../services-device-geolocation-2" }
+services-device-s1 = { path = "../services-device-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+services-device-s4 = { path = "../services-device-s4" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+url-4 = { path = "../url-4" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

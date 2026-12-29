@@ -7,9 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because four C++ tests of the proto
-//! database are not ported, and no file has been compared completely with the
-//! C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -23,7 +22,7 @@
 //! - `components/metrics/library_support/histogram_manager.{h,cc}` as
 //!   [`histogram_manager`]. The unit test is ported.
 //! - `components/leveldb_proto/internal/proto_database_impl.{h,cc}` as
-//!   [`proto_database_impl`]. The class is ported, and 22 of the 26 typed unit
+//!   [`proto_database_impl`]. The class is ported, and the 26 typed unit
 //!   tests are ported in `proto_database_impl/tests.rs`.
 //! - `components/password_manager/core/browser/sync/password_sync_bridge.{h,cc}`
 //!   as [`password_sync_bridge`]. The class, all its functions and its unit
@@ -32,22 +31,19 @@
 //!
 //! ## Not ported
 //!
-//! - Four of the typed unit tests of `proto_database_impl_unittest.cc`, listed
-//!   below.
+//! Nothing is left out of the C++ files listed above.
 //!
 //! ## Tests not ported
 //!
-//! - `components/leveldb_proto/internal/proto_database_impl_unittest.cc`: 22 of
-//!   the 26 `TYPED_TEST` cases of `ProtoDatabaseImplTest` are ported in
+//! - `components/leveldb_proto/internal/proto_database_impl_unittest.cc`: all
+//!   26 `TYPED_TEST` cases of `ProtoDatabaseImplTest` are ported in
 //!   `proto_database_impl/tests.rs`, each run for `TestProto` and for
-//!   `ClientStruct`. The four cases `InitUniqueTwiceShouldSucceed`,
-//!   `InitUniqueThenSharedShouldSucceed`, `InitSharedThenUniqueShouldSucceed`
-//!   and `InitSharedTwiceShouldSucceed` are not ported. Each opens two
-//!   databases through `ProtoDatabaseProvider::GetDB`, which gives the shared
-//!   database as the `SharedProtoDatabase` trait of
-//!   `components-segmentation-platform-s6`. That trait has no `get_client_async`,
-//!   so the shared database cannot reach `ProtoDatabaseSelector`. The missing
-//!   accessor is that method.
+//!   `ClientStruct`. The four cases that open two databases through a provider
+//!   (`InitUniqueTwiceShouldSucceed`, `InitUniqueThenSharedShouldSucceed`,
+//!   `InitSharedThenUniqueShouldSucceed` and `InitSharedTwiceShouldSucceed`) use
+//!   a local `ProviderForTests` with the `GetDB` of the C++ provider. The
+//!   `ProtoDatabaseProvider` of `components-segmentation-platform-s6` is not used,
+//!   because its `SharedProtoDatabase` trait has no `get_client_async`.
 //!
 //! The 54 tests of `password_sync_bridge_unittest.cc` are ported in
 //! `password_sync_bridge/tests.rs`. `PasswordSyncBridgeMergeTest` has two
@@ -77,6 +73,14 @@
 //!   recorder is the [`histogram_manager::StatisticsRecorder`] trait. The
 //!   singleton [`histogram_manager::HistogramManager::get_instance`] takes the
 //!   function that creates the manager, which runs on the first call.
+//! - The histogram denylist of the encoder is read when a [`histogram_manager::HistogramManager`]
+//!   is created. The C++ code reads its feature parameter once, on the first
+//!   encode, and keeps it for the process.
+//! - The `migrate_TestDatabase1` and `migrate_TestDatabase2` parameters are
+//!   stored in the feature list, as the C++ test sets them. Like the C++ code,
+//!   the choice of the shared database reads only whether the shared migration
+//!   feature is enabled, so both databases of each of the four cases use the
+//!   shared path. The C++ comments of two of these cases say "unique".
 //! - `ProtoDatabaseImpl` has no current default task queue. Its callbacks run
 //!   on the queue it was created with. It takes a [`components_leveldb_proto_s1::leveldb_database::DbContext`]
 //!   with the environment that opens the databases.

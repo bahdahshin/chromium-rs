@@ -16,6 +16,7 @@ use remoting_codec_s1::utils::ScopedParallelConversionCpuCapForTesting;
 use remoting_protocol_s1::frame_consumer::{FrameConsumer, PixelFormat};
 use remoting_protocol_s2::frame_stats::{FrameStats, FrameStatsConsumer};
 use remoting_protocol_s2::video_renderer::VideoRenderer;
+use remoting_protocol_s3::webrtc_audio_fifo_sink_adapter::AudioTrack;
 use remoting_protocol_s3::webrtc_video_track_source::VideoSinkInterface;
 
 use super::*;
@@ -535,6 +536,10 @@ impl MediaStream for FakeMediaStream {
 
     fn get_video_tracks(&self) -> Vec<Rc<dyn VideoTrack>> {
         self.tracks.borrow().clone()
+    }
+
+    fn get_audio_tracks(&self) -> Vec<Rc<dyn AudioTrack>> {
+        Vec::new()
     }
 }
 

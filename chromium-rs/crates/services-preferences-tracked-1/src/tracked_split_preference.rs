@@ -76,7 +76,7 @@ impl TrackedPreference for TrackedSplitPreference {
 
     /// # Panics
     ///
-    /// Panics if `value` is not a dictionary (NOTREACHED in the C++).
+    /// Panics if `value` is not a dictionary.
     fn on_new_value_with_encryptor(
         &self,
         value: Option<&Value>,

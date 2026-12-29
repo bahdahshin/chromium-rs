@@ -18,9 +18,11 @@
 //!   `bluetooth::Adapter` ([`mojo_adapter`]). It forwards the observer
 //!   notifications, `GetInfo`, `GetDevices`, `AddObserver`,
 //!   `RegisterAdvertisement`, `SetDiscoverable`, `SetName`,
-//!   `StartDiscoverySession` with its session object,
-//!   `AllowConnectionsForUuid` and `IsLeScatternetDualRoleSupported`. The rest
-//!   is under "Not ported".
+//!   `StartDiscoverySession` with its session object, `AllowConnectionsForUuid`
+//!   and `IsLeScatternetDualRoleSupported`. Its connection requests,
+//!   `ConnectToServiceInsecurely` and `CreateRfcommServiceInsecurely` with their
+//!   sockets and pending requests, are in [`mojo_service`]. The rest is under
+//!   "Not ported".
 //! - `device/bluetooth/bluetooth_adapter_stub.cc`: `BluetoothAdapter::create_adapter`
 //!   in [`adapter`].
 //!
@@ -35,28 +37,31 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the connection part of the
-//! Bluetooth adapter and 19 of its 27 C++ tests are not ported, and most files
-//! have not been compared with the C++.
+//! This crate has not been accepted, because two metrics of the Bluetooth
+//! adapter and some of its C++ tests are not ported, and most files have not
+//! been compared with the C++.
 //!
 //! ## Not ported
 //!
 //! - `device/bluetooth/adapter.{h,cc}`, in part. These methods are missing, and
 //!   the `mojom::Adapter` trait is not implemented, because it has them:
-//!   - `ConnectToDevice` and `OnGattConnect`: they need a device connection
-//!     (`CreateGattConnection`) and a Mojo `Device` object, which this crate
-//!     does not have.
-//!   - `ConnectToServiceInsecurely`, `CreateRfcommServiceInsecurely` and their
-//!     callbacks, and the `ConnectToService` request map with
-//!     `DeviceChanged`, `DeviceRemoved` and `GattServicesDiscovered` (their
-//!     notification part is ported, see [`mojo_adapter`]). They need the device
-//!     and the Mojo `Socket` and `ServerSocket` objects.
-//!   - `CreateLocalGattService` and `OnGattServiceInvalidated`: they need the
-//!     Mojo `GattService` object and the map of local services.
-//!   - The metrics of the destructor, `Bluetooth.Mojo.PendingConnectAtShutdown`.
-//!   - The `ReportBadMessage` calls of the three methods above, with their
-//!     requests. The `RegisterAdvertisement` call is ported, see the differences
-//!     below.
+//!   - `ConnectToDevice` and `OnGattConnect`: they need the device connection
+//!     (`CreateGattConnection`) and the Mojo `Device` object, which this crate does
+//!     not have.
+//!   - `CreateLocalGattService` and `OnGattServiceInvalidated`: they need the Mojo
+//!     `GattService` object and the map of local services.
+//!   - The metrics of the destructor, `Bluetooth.Mojo.PendingConnectAtShutdown.*`
+//!     (`DurationWaiting` and `NumberOfServiceDiscoveriesInProgress`), and the
+//!     `Bluetooth.Linux.ConnectToServiceInsecurelyResult` metric that
+//!     `OnConnectToServiceError` records. The result enum is in
+//!     `device/bluetooth/bluez/metrics_recorder.h`, which no crate ports. The
+//!     crate has no UMA sink: `chromium_base::metrics::Histograms` is only a test
+//!     recorder.
+//!   - `ServerSocket::Accept()` is in `device/bluetooth/server_socket.cc`, not in
+//!     this slice. The Mojo server socket replies with no connection (see below).
+//!   - `ConnectToServiceInsecurely` on Windows and macOS (the `#else` branch of
+//!     `ConnectToServiceInsecurely`, which replies `Device does not exist.`). Only
+//!     the Linux and ChromeOS branch is ported.
 //! - `BluetoothAdapter::Observer::DeviceAdvertisementReceived` is ported in
 //!   two forms. The form that takes the parsed values is
 //!   [`Observer::device_advertisement_received_with_data`](platform::Observer::device_advertisement_received_with_data),
@@ -79,6 +84,17 @@
 //!     pointer, so the platform adapter does not keep the Mojo adapter alive.
 //!   - Dropping a `DiscoverySession` stops it if the adapter is free, and
 //!     leaves it if the adapter is busy.
+//!   - The replies of `ConnectToServiceInsecurely` and
+//!     `CreateRfcommServiceInsecurely` are posted to the task queue, as the other
+//!     replies are.
+//!   - The data pipes of a connection have a capacity of 64 kB each, the Mojo Core
+//!     default. The pipes are made by `bindings::data_pipe`, which cannot fail, so
+//!     the C++ error replies for a failed pipe (`Failed to create receiving
+//!     DataPipe.` and `Failed to create sending DataPipe.`) are not reached.
+//!   - The request ids are 32-bit and wrap around. The C++ `int` would overflow.
+//!   - The `Socket` object of a connection calls the platform socket's
+//!     `disconnect`. The `ServerSocket` object replies with no connection to
+//!     `accept`, see the list above.
 //! - `BluetoothAdapterFactory::GetClassicAdapter` on Windows, and
 //!   `ClassicAdapterInitialized`. Windows only.
 //! - `BluetoothAdapterFactory::GetOsPermissionStatus` on macOS. The port
@@ -102,23 +118,32 @@
 //!
 //! - `device/bluetooth/advertisement_unittest.cc`: both tests are ported in
 //!   [`advertisement`], as `test_unregister` and `test_on_destroy_calls_unregister`.
-//! - `device/bluetooth/adapter_unittest.cc` (27 tests). Ported in
-//!   [`mojo_adapter`], each Rust test named after its C++ test in its doc
-//!   comment: `TestRegisterAdvertisement_Success`, `_Error`,
-//!   `_ScanResponseData`, `_NotConnectable`, `_Connectable` and
-//!   `_DisallowedUuid`, and `TestIsLeScatternetDualRoleSupported_Suppported` and
-//!   `_NotSupported`, which are ChromeOS only in C++. The other 19 are not
-//!   ported:
-//!   - `TestConnectToServiceInsecurely_*` (11 tests, including
-//!     `_UnknownDevice_Error_DeviceRemoved`). They need device connections and
-//!     Mojo sockets, see above.
-//!   - `CreateLocalGattService`, `CreateLocalGattService_DisallowedUuid` and
-//!     `MemoryCleanUp_ResetGattServiceMojoRemote`. They need the Mojo
-//!     `GattService`, see above.
-//!   - `TestCreateRfcommServiceInsecurely_*` (3). They need the Mojo
-//!     `ServerSocket`, see above.
-//!   - `TestMetricsOnShutdown_*` (2). They check the histograms of the
-//!     destructor, and metrics are not ported.
+//! - `device/bluetooth/adapter_unittest.cc` (27 tests). The Linux tests are ported
+//!   in [`mojo_adapter`] and [`mojo_service`], each Rust test named after its C++
+//!   test in its doc comment:
+//!   - `TestRegisterAdvertisement_Success`, `_Error`, `_ScanResponseData`,
+//!     `_NotConnectable`, `_Connectable` and `_DisallowedUuid`.
+//!   - `TestConnectToServiceInsecurely_DisallowedUuid`, `_KnownDevice_Success`,
+//!     `_KnownDevice_Error`, `_UnknownDevice_Success_ServicesAlreadyResolved`,
+//!     `_UnknownDevice_Success_WaitForServicesToResolve`,
+//!     `_UnknownDevice_Failure_WaitForServicesToResolve_DeviceRemoved`,
+//!     `_UnknownDevice_Failure_WaitForServicesToResolve_DeviceChangedWithNoRssi`,
+//!     `_UnknownDevice_Error`, `_HalfPaired` and `_UnknownDevice_Error_DeviceRemoved`.
+//!     The last one is in the ChromeOS block of the C++; the port runs it on Linux.
+//!   - `TestCreateRfcommServiceInsecurely_DisallowedUuid`, `_Error` and `_Success`.
+//!   - `TestIsLeScatternetDualRoleSupported_Suppported` and `_NotSupported`, in
+//!     [`mojo_adapter`]. They are ChromeOS only in C++.
+//!   - The `HalfPaired` test checks that `Forget` is not called. The fake device has
+//!     no `Forget`, so it cannot be called. The test asserts the connection only.
+//!   - The C++ addresses `00:00:00:00:01` and `00:00:00:00:02` have five octets,
+//!     which the address canonicaliser rejects. The tests use the six-octet forms
+//!     `00:00:00:00:00:01` and `00:00:00:00:00:02`.
+//!   - Not ported (each with its reason):
+//!     - `CreateLocalGattService`, `CreateLocalGattService_DisallowedUuid` and
+//!       `MemoryCleanUp_ResetGattServiceMojoRemote` (ChromeOS block). They need the
+//!       Mojo `GattService` object and the local service map, see above.
+//!     - `TestMetricsOnShutdown_NoPendingConnects` and `_PendingConnects` (ChromeOS
+//!       block). They check the destructor histograms, see above.
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothAdapterTest`
 //!   (14 tests):
 //!   - Ported under the same behaviour: `NoDefaultPairingDelegate`,
@@ -263,6 +288,7 @@ pub mod factory;
 pub mod filter;
 pub mod gatt;
 pub mod mojo_adapter;
+mod mojo_service;
 pub mod pairing;
 pub mod platform;
 

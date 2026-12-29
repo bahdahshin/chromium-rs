@@ -1,0 +1,52 @@
+[package]
+name = "remoting-protocol-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+remoting-host-s11 = { path = "../remoting-host-s11" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+remoting-base-s7 = { path = "../remoting-base-s7" }
+remoting-host-s14 = { path = "../remoting-host-s14" }
+services-network-s1 = { path = "../services-network-s1" }
+chromeos-ash-s31 = { path = "../chromeos-ash-s31" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-socket-s2 = { path = "../net-socket-s2" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-protocol-s5 = { path = "../remoting-protocol-s5" }
+remoting-protocol-s6 = { path = "../remoting-protocol-s6" }
+chromium-proto = { path = "../chromium-proto" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s5 = { path = "../remoting-host-s5" }
+remoting-host-s8 = { path = "../remoting-host-s8" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-host-s18 = { path = "../remoting-host-s18" }
+remoting-codec-s1 = { path = "../remoting-codec-s1" }
+remoting-host-s7 = { path = "../remoting-host-s7" }
+chromium-base = { path = "../chromium-base" }
+
+[dev-dependencies]
+net-http-s1 = { path = "../net-http-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s2 = { path = "../net-base-s2" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }

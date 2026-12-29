@@ -59,6 +59,7 @@
 
 pub mod webrtc_api;
 pub mod webrtc_transport;
+pub mod webrtc_video_api;
 
 #[cfg(test)]
 mod fake_webrtc;

@@ -1,6 +1,6 @@
 # Plan: port 10% of Chromium with a swarm of 1,900 Haiku agents
 
-**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, and [batch 7](#stage-4-batch-7), with 248.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
+**Status: the pilot is finished ([results](PILOT.md)). Stage 0 is finished. Stage 1 is finished and [missed its condition](#stage-1-result): 59% of its lines count, not 80%. Stage 2, the proof run, is finished too and [also missed its condition](#stage-2-proof-run): 61% of its lines count after its repairs, not 65%. Stage 3 went on anyway, by decision, and [is finished](#stage-3-last-repair): 83% of its lines count. But each slice took more agents than planned, so 1,900 agents would reach about 6.7%. Stage 4 has begun, by decision. [Its first batch](#stage-4-batch-1) ported shared classes and counts only 140 lines for each agent. By decision, [a repair round](#stage-4-repair-round) followed, with 340 for each agent, and then [batch 2](#stage-4-batch-2), with 583 for each agent, [batch 3](#stage-4-batch-3), with 383, [batch 4](#stage-4-batch-4), with 297, [batch 5](#stage-4-batch-5), with 251, [batch 6](#stage-4-batch-6), with 402, [batch 7](#stage-4-batch-7), with 248, and [batch 8](#stage-4-batch-8), with 187.** It replaces the first plan, which had 1,000 agents and [could not reach 10%](PILOT.md).
 
 This covers how to **write** the Rust for the 10% target in the [conversion plan](CONVERSION_PLAN.md).
 
@@ -310,7 +310,7 @@ Over all slices of stage 1, 92,095 of 144,000 lines count, which is 64%. That is
 
 **Cost:** 19.3 million tokens for 86 agent runs, about 224,000 for each. Planned were 13 million for 60. The first run was interrupted, and its unfinished agents had to start again. The repair used another 17 agents and 3.4 million tokens.
 
-The [current forecast](#stage-4-batch-7) is in the section on batch 7 of stage 4.
+The [current forecast](#stage-4-batch-8) is in the section on batch 8 of stage 4.
 
 Of six crates from stage 1 that were repaired in this stage, one was accepted: `net-proxy-resolution-s1`.
 
@@ -1258,6 +1258,62 @@ The upper number is unlikely, because so little ordinary code is left.
 | `remoting-protocol-s6` | 1,711 | 83% | Not accepted: `webrtc_connection_to_host` is not ported, and most files have not been compared with the C++ |
 | `services-network-s20` | 1,626 | 92% | Accepted |
 | `services-network-s21` | 1,736 | 100% | Not accepted: the 72 C++ tests of the restricted cookie manager are not ported, and the class has not been compared with the C++ |
+
+### Stage 4, batch 8
+
+This batch ported 10 new slices, and 5 of them are accepted. It also repaired nine slices that were not accepted. Four of them are accepted now.
+
+| | Lines |
+|---|---:|
+| New slices, handled | 15,076 |
+| New slices, fully ported | 13,531 |
+| New slices, fully ported and accepted | 7,843 |
+| Repairs, more lines that count | 6,574 |
+| **Lines that count** | **14,417** |
+
+**Cost:** 77 agents and 15.5 million tokens, about 201,000 for each. That is 187 lines that count for each agent, the fewest since batch 1 of stage 4. No further batch has started.
+
+**Ten slices of this batch are not accepted:** the five new ones in the last table, and these five repaired ones:
+
+| Slice | What is open |
+|---|---|
+| `components-password-manager-s14` | Comparison of its files, and of the values in the 72 tests of the form parser |
+| `components-signin-s9` | Comparison of most files and tests |
+| `remoting-protocol-s6` | Comparison of the values in most tests |
+| `services-network-s21` | 65 of 72 tests of the cookie manager, and its comparison |
+| `device-bluetooth-1` | Two metrics, some tests, and the comparison of most files |
+
+The first three, and `components-sync-s20`, are ported except for documented parts. They mostly need a reviewer.
+
+What the check of the results changed:
+
+- **JSON numbers:** `chromium-base` writes decimal numbers as the C++ does, such as `1e+12`. It wrote numbers from 1e12 on, and small ones around 1e-5, in another form. Hashes over such values would not have matched.
+- **Protected preferences:** the hash seed can be any bytes. It had to be text before.
+- **`message_channel`** was ported twice. The copy in `remoting-protocol-s7` is removed, and the other one does not count until `remoting-protocol-s6` is accepted.
+
+A comparison by hand covered the cache for host names, HTTP basic authentication, the NSS trust store, the filter, hashes and stored contents of protected preferences, the UDP sockets and the message stream of remoting. Apart from the points above, no difference was found that is not documented. The SQL store of the disk cache was not compared by hand. In some accepted slices, values in larger test files have been compared by name or by script only: the tests of `net-dns-s7` for the host cache and the trust store, of the password sync bridge in `components-password-manager-s12`, and most tests of `components-password-manager-s16`. The 15 tests of the Zstandard stream in `net-dns-s7` are not ported, because no crate has a decoder.
+
+**Forecast**, with about 672,000 lines (5.7%) that count now and 131 agents left:
+
+| If each agent counts | Lines at the end | Share |
+|---|---:|---:|
+| about 187 lines, as in this batch | about 697,000 | 5.9% |
+| about 300 lines, as in stage 4 so far | about 712,000 | 6.1% |
+
+The upper number is unlikely, because almost no ordinary code is left.
+
+| New slice | Lines | Fully ported | Review |
+|---|---:|---:|---|
+| `chromeos-ash-s35` | 1,690 | 100% | Not accepted: the C++ tests of several files are not ported, and most files have not been compared with the C++ |
+| `components-password-manager-s16` | 1,728 | 100% | Accepted |
+| `components-password-manager-s17` | 1,480 | 30% | Not accepted: several files and their C++ tests are not ported, and the values in one of its larger test files have not been compared with the C++ |
+| `components-segmentation-platform-s12` | 1,640 | 100% | Accepted |
+| `components-sync-s20` | 1,673 | 100% | Not accepted: the values in the 92 tests of the Nigori bridge have not been compared with the C++, and one of these tests lacks a check |
+| `components-variations-s5` | 1,426 | 100% | Accepted |
+| `media-filters-s7` | 704 | 28% | Not accepted: the two AV1 and AV2 decoders and their 41 C++ tests are not ported |
+| `net-dns-s7` | 1,686 | 100% | Accepted |
+| `remoting-protocol-s7` | 1,363 | 100% | Accepted |
+| `services-network-s22` | 1,686 | 100% | Not accepted: several files and test files have not been compared with the C++, and five C++ tests are not ported |
 
 ## 5. Rules for each slice
 

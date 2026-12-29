@@ -21,25 +21,32 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 72 C++ tests of the form
-//! parser are not ported.
+//! This crate has not been accepted, because most of its files, and the values
+//! in the 72 tests of the form parser, have not been compared with the C++.
 //!
 //! ## Not ported
 //!
 //! Nothing in the listed C++ functions is left out. The parser in
 //! [`form_data_parser`] calls the autofill regex engine
 //! (`components_autofill_s1::autofill_regexes::RegexEngine`). The tree has no
-//! production implementation of that engine, only test fakes, so the parser
-//! takes the engine as a parameter and the caller must supply one.
+//! production implementation of that engine, so the parser takes the engine as
+//! a parameter and the caller must supply one. The tests use a test-only
+//! backtracking engine, `form_data_parser::tests::regex`, which is not part of
+//! the public API.
 //!
 //! ## Tests not ported
 //!
-//! `form_data_parser_unittest.cc`: none of its 72 `TEST_F` cases are ported
-//! (`FormParserTest.*`). Their expected results depend on regex matches of
-//! field names, labels and values, and the tree has no regex engine to produce
-//! them, so they cannot be run faithfully. The cases that use the same code
-//! paths without regexes are not covered by a test here.
-//!
+//! `form_data_parser_unittest.cc`: all 72 `TEST_F` cases (`FormParserTest.*`)
+//! are ported as `form_data_parser::tests`, in the C++ order. The fixture in
+//! `tests::fixture` builds the forms and expected results like the C++
+//! `GetFormDataAndExpectation` and `CheckTestData`, with the same inputs and
+//! expected values. The test regex engine in `tests::regex` matches the
+//! patterns of the autofill and password manager regex constants. It is a small
+//! backtracking matcher that supports the syntax those patterns use, and it has
+//! its own unit tests. Histograms are checked on the fixture's
+//! `chromium_base::metrics::Histograms`, and UKM entries through a recorder that
+//! the test installs with `services_network_s8`'s delegating recorder.
+
 //! `bulk_leak_check_impl_unittest.cc`: the `BulkLeakCheckTest` fixture used the
 //! C++ identity test environment and mock request factory. Ported as
 //! `bulk_leak_check_impl::tests` with fakes instead. All eleven `TEST_F` cases
@@ -72,7 +79,8 @@
 //! - `FormDataParser` takes its regex engine, text services and histograms in
 //!   `new`. The C++ code used globals for these.
 //! - `AssemblePasswordForm` drops the unused form-predictions argument.
-//! - `ClassifyAsPasswordForm` takes the regex and text engines as arguments.
+//! - `ClassifyAsPasswordForm` takes the regex and text engines and the
+//!   histograms as arguments.
 //! - Histograms are recorded through `chromium_base::metrics::Histograms`
 //!   and UKM through `services_network_s8`'s recorder, not through global UMA
 //!   calls.
@@ -90,8 +98,7 @@
 //!
 //! ## Checking this crate
 //!
-//! `tools/slices/functions.py check` reports every file and line ported. The
-//! regex-dependent tests listed above are the reason the test count is low.
+//! `tools/slices/functions.py check` reports every file and line ported.
 
 pub mod bulk_leak_check_impl;
 pub mod form_data_parser;

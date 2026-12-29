@@ -18,6 +18,7 @@ use std::collections::VecDeque;
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
+use chromium_base::time::Clock;
 use net_base_s1::ip_address::IPAddress;
 use net_base_s2::ip_endpoint::IPEndPoint;
 use net_base_s3::completion_once_callback::CompletionOnceCallback;
@@ -32,6 +33,7 @@ use net_ssl_s1::ssl_info::SSLInfo;
 use remoting_protocol_s3::stream_packet_processor::StreamPacketProcessor;
 
 use super::*;
+use crate::system_clock::SystemClock;
 
 const K_SOCKET_BUFFER_SIZE: i32 = 4096;
 const K_LENGTH_HEADER_SIZE: usize = 2;
@@ -1135,4 +1137,128 @@ fn sequential_reads_consume_packets_once() {
     assert_eq!(received.len(), 2);
     assert_eq!(received[0], K_FIRST_PAYLOAD);
     assert_eq!(received[1], K_SECOND_PAYLOAD);
+}
+
+/// The option bits of the tests. The WebRTC values are not in this tree, so
+/// these are other bits with the same meaning.
+struct TestTcpOptions;
+
+impl PacketSocketOptionValues for TestTcpOptions {
+    const OPT_TLS: i32 = 1;
+    const OPT_TLS_FAKE: i32 = 2;
+    const OPT_TLS_INSECURE: i32 = 4;
+    const OPT_STUN: i32 = 8;
+}
+
+/// The factory of the address tests. It counts the sockets it makes, which
+/// must be none when an address is rejected before the socket is made.
+#[derive(Default)]
+struct CountingFactory {
+    created: Cell<usize>,
+}
+
+impl TcpClientSocketFactory for CountingFactory {
+    fn create(&self, _remote: IPEndPoint) -> Box<dyn BindableStreamSocket> {
+        self.created.set(self.created.get() + 1);
+        Box::new(FakeStream::new(Rc::new(RefCell::new(FakeState::default()))))
+    }
+}
+
+#[test]
+fn init_client_tcp_rejects_an_address_that_is_not_ip() {
+    let queue = Rc::new(TaskQueue::default());
+    let socket = StreamPacketSocket::new(queue);
+    let factory = CountingFactory::default();
+    let options = PacketSocketTcpOptions {
+        opts: TestTcpOptions::OPT_STUN,
+    };
+    let ip_local = SocketAddress::new(IPAddress::from_ipv4(127, 0, 0, 1), 0);
+    let ip_remote = SocketAddress::new(IPAddress::from_ipv4(127, 0, 0, 1), K_DEFAULT_PEER_PORT);
+    let empty = SocketAddress::new(IPAddress::default(), 0);
+
+    // An empty local address, an empty remote address, and both.
+    assert!(!socket.init_client_tcp::<TestTcpOptions>(&factory, &empty, &ip_remote, &options));
+    assert!(!socket.init_client_tcp::<TestTcpOptions>(&factory, &ip_local, &empty, &options));
+    assert!(!socket.init_client_tcp::<TestTcpOptions>(&factory, &empty, &empty, &options));
+    assert_eq!(factory.created.get(), 0);
+    assert_eq!(socket.get_state(), State::Closed);
+}
+
+#[test]
+fn sent_packet_send_time_is_read_from_the_clock() {
+    let mut h = Harness::new();
+    h.init_socket();
+    h.stream.borrow_mut().writes.push_back(WriteStep::Echo);
+
+    let before = SystemClock.now_ticks().since_origin().in_millis();
+    assert_eq!(
+        h.socket
+            .send(K_TEST_DATA, AsyncSocketPacketOptions::default()),
+        i64::try_from(K_TEST_DATA.len()).unwrap_or(i64::MAX)
+    );
+    let after = SystemClock.now_ticks().since_origin().in_millis();
+
+    let sent = h.listener.sent.borrow();
+    assert_eq!(sent.len(), 1);
+    assert!(before <= sent[0].send_time_ms);
+    assert!(sent[0].send_time_ms <= after);
+}
+
+#[test]
+fn received_packet_arrival_time_is_read_from_the_clock() {
+    let frame = LengthPrefixedPacketProcessor
+        .pack(K_FIRST_PAYLOAD)
+        .expect("packs")
+        .span()
+        .to_vec();
+    let mut h = Harness::new();
+    {
+        let mut stream = h.stream.borrow_mut();
+        stream.peer = Some(default_peer());
+        stream.reads.push_back(ReadStep::Sync(frame));
+        stream.reads.push_back(ReadStep::Pending);
+    }
+
+    let before = SystemClock.now_ticks().since_origin().in_micros();
+    assert!(h.init(Rc::new(LengthPrefixedPacketProcessor)));
+    let after = SystemClock.now_ticks().since_origin().in_micros();
+
+    let received = h.listener.received.borrow();
+    assert_eq!(received.len(), 1);
+    assert_eq!(received[0].payload, K_FIRST_PAYLOAD);
+    assert!(before <= received[0].arrival_time_us);
+    assert!(received[0].arrival_time_us <= after);
+}
+
+#[test]
+fn send_returns_full_size_when_a_later_packet_closes_the_socket() {
+    // The first packet is written and notified. A second packet is queued from
+    // that notification, and it is written and notified too. Closing the socket
+    // in the second notification leaves the first packet fully written, so its
+    // `send()` returns its size, as the C++ `BytesRemaining() == 0` does.
+    let mut h = Harness::new();
+    h.init_socket();
+    {
+        let mut stream = h.stream.borrow_mut();
+        stream.writes.push_back(WriteStep::Echo);
+        stream.writes.push_back(WriteStep::Echo);
+    }
+    h.listener.set_on_sent(|socket, count| {
+        if count == 1 {
+            assert_eq!(
+                socket.send(K_FOLLOW_UP_PACKET, AsyncSocketPacketOptions::default()),
+                i64::try_from(K_FOLLOW_UP_PACKET.len()).unwrap_or(i64::MAX)
+            );
+        } else if count == 2 {
+            assert_eq!(socket.close(), 0);
+        }
+    });
+
+    assert_eq!(
+        h.socket
+            .send(K_FIRST_PACKET, AsyncSocketPacketOptions::default()),
+        i64::try_from(K_FIRST_PACKET.len()).unwrap_or(i64::MAX)
+    );
+    assert_eq!(h.listener.sent_count(), 2);
+    assert_eq!(h.socket.get_state(), State::Closed);
 }

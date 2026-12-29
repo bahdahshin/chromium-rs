@@ -131,9 +131,12 @@ fn cursor_shape_is_valid(cursor_shape: &CursorShapeInfo) -> bool {
     true
 }
 
-/// `ClientControlDispatcher`.
+/// `ClientControlDispatcher`. A clone is another handle to the same dispatcher,
+/// so that one object can hold the dispatcher as a [`HostStub`] and another as
+/// a [`ClipboardStub`]. The dispatcher is destroyed with its last handle.
+#[derive(Clone)]
 pub struct ClientControlDispatcher {
-    base: ChannelDispatcherBase,
+    base: Rc<ChannelDispatcherBase>,
     incoming: Rc<ClientControlIncoming>,
 }
 
@@ -150,7 +153,7 @@ impl ClientControlDispatcher {
         });
         let handler: Rc<dyn IncomingMessageHandler> = incoming.clone();
         Self {
-            base: ChannelDispatcherBase::new(CONTROL_CHANNEL_NAME, handler),
+            base: Rc::new(ChannelDispatcherBase::new(CONTROL_CHANNEL_NAME, handler)),
             incoming,
         }
     }

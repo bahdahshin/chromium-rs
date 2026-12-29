@@ -1,0 +1,97 @@
+# C++ file	lines	function	in Rust
+remoting/protocol/chromium_socket_factory.h	58	(file)	AsyncPacketSocket, AsyncDnsResolverInterface, SocketBackend, PacketSocketState and ChromiumPacketSocketFactory
+remoting/protocol/chromium_socket_factory.cc	499	(file)	UdpPacketSocket, PendingPacket, the ClientTcpSocket wrapper, and the constants K_RECEIVE_BUFFER_SIZE, K_MAX_SEND_BUFFER_SIZE
+remoting/protocol/chromium_socket_factory.cc	499	CreateUdpSocketAndListen	create_udp_socket_and_listen
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::PendingPacket::PendingPacket	builtin struct literal of PendingPacket
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::UdpPacketSocket	UdpPacketSocket::new
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::~UdpPacketSocket	builtin Drop
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::Init	UdpPacketSocket::init
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::GetLocalAddress	UdpPacketSocket::get_local_address
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::GetRemoteAddress	UdpPacketSocket::get_remote_address
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::Send	UdpPacketSocket::send
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::SendTo	UdpPacketSocket::send_to
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::Close	UdpPacketSocket::close
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::GetState	UdpPacketSocket::get_state
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::GetOption	UdpPacketSocket::get_option
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::SetOption	UdpPacketSocket::set_option
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::GetError	UdpPacketSocket::get_error
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::SetError	UdpPacketSocket::set_error
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::DoSend	UdpPacketSocket::do_send
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::OnSendCompleted	UdpPacketSocket::on_send_completed
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::DoRead	UdpPacketSocket::do_read
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::OnReadCompleted	UdpPacketSocket::on_read_completed
+remoting/protocol/chromium_socket_factory.cc	499	UdpPacketSocket::HandleReadResult	UdpPacketSocket::handle_read_result
+remoting/protocol/chromium_socket_factory.cc	499	ChromiumPacketSocketFactory::ChromiumPacketSocketFactory	ChromiumPacketSocketFactory::new
+remoting/protocol/chromium_socket_factory.cc	499	ChromiumPacketSocketFactory::CreateUdpSocket	ChromiumPacketSocketFactory::create_udp_socket
+remoting/protocol/chromium_socket_factory.cc	499	ChromiumPacketSocketFactory::CreateServerTcpSocket	ChromiumPacketSocketFactory::create_server_tcp_socket
+remoting/protocol/chromium_socket_factory.cc	499	ChromiumPacketSocketFactory::CreateClientTcpSocket	ChromiumPacketSocketFactory::create_client_tcp_socket
+remoting/protocol/chromium_socket_factory.cc	499	ChromiumPacketSocketFactory::CreateAsyncDnsResolver	ChromiumPacketSocketFactory::create_async_dns_resolver
+remoting/protocol/chromium_port_allocator_factory.h	31	(file)	ChromiumPortAllocatorFactory
+remoting/protocol/chromium_port_allocator_factory.cc	37	(file)	ChromiumPortAllocatorFactory
+remoting/protocol/chromium_port_allocator_factory.cc	37	ChromiumPortAllocatorFactory::CreatePortAllocator	ChromiumPortAllocatorFactory::create_port_allocator
+remoting/base/instance_identity_token_getter_impl.h	74	(file)	ComputeEngineIdentityClient and InstanceIdentityTokenGetterImpl
+remoting/base/instance_identity_token_getter_impl.cc	108	(file)	State and the constant of the token expiration margin
+remoting/base/instance_identity_token_getter_impl.cc	108	InstanceIdentityTokenGetterImpl::InstanceIdentityTokenGetterImpl	InstanceIdentityTokenGetterImpl::new
+remoting/base/instance_identity_token_getter_impl.cc	108	InstanceIdentityTokenGetterImpl::RetrieveToken	InstanceIdentityTokenGetterImpl::retrieve_token
+remoting/base/instance_identity_token_getter_impl.cc	108	InstanceIdentityTokenGetterImpl::OnTokenRetrieved	on_token_retrieved
+remoting/signaling/corp_message_channel_strategy.h	76	(file)	CorpMessageChannelStrategy, the callback types and State
+remoting/signaling/corp_message_channel_strategy.cc	95	(file)	State
+remoting/signaling/corp_message_channel_strategy.cc	95	CorpMessageChannelStrategy::Initialize	CorpMessageChannelStrategy::initialize
+remoting/signaling/corp_message_channel_strategy.cc	95	CorpMessageChannelStrategy::OnReceiveMessagesResponse	on_receive_messages_response
+remoting/signaling/corp_message_channel_strategy.cc	95	CorpMessageChannelStrategy::CreateChannel	CorpMessageChannelStrategy::create_channel
+remoting/signaling/corp_message_channel_strategy.cc	95	CorpMessageChannelStrategy::GetInactivityTimeout	CorpMessageChannelStrategy::get_inactivity_timeout
+remoting/signaling/corp_message_channel_strategy.cc	95	CorpMessageChannelStrategy::set_on_channel_active	CorpMessageChannelStrategy::set_on_channel_active
+remoting/host/linux/gnome_lock_state_tracker.h	58	(file)	GnomeLockStateTracker, GnomeSessionBus and DEFAULT_BUS_NAME
+remoting/host/linux/gnome_lock_state_tracker.cc	107	(file)	GnomeLockStateTracker, GnomeSessionBus (the GDBusConnectionRef impl), on_got_caps_lock_state, on_got_num_lock_state and on_properties_changed
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::GnomeLockStateTracker	GnomeLockStateTracker::new and GnomeLockStateTracker::new_with_bus_name
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::~GnomeLockStateTracker	builtin Drop
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::Start	LockStateTracker::start
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::GetCapsLockState	LockStateTracker::get_caps_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::GetNumLockState	LockStateTracker::get_num_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::SetExpectedCapsLockState	LockStateTracker::set_expected_caps_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::SetExpectedNumLockState	LockStateTracker::set_expected_num_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::OnGotCapsLockState	on_got_caps_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::OnGotNumLockState	on_got_num_lock_state
+remoting/host/linux/gnome_lock_state_tracker.cc	107	GnomeLockStateTracker::OnPropertiesChanged	on_properties_changed
+remoting/host/linux/pipewire_desktop_capturer.h	72	(file)	PipewireDesktopCapturer, NoSharedMemoryFactory, FrameSink and the null and weak callbacks
+remoting/host/linux/pipewire_desktop_capturer.cc	127	(file)	PipewireDesktopCapturer, NoSharedMemoryFactory, FrameSink (the DesktopCapturerCallback of the stream), frame_sink_weak and null_weak
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::PipewireDesktopCapturer	PipewireDesktopCapturer::new
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::~PipewireDesktopCapturer	PipewireDesktopCapturer::drop
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::Start	DesktopCapturer::start
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::SetMaxFrameRate	DesktopCapturer::set_max_frame_rate
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::SetSharedMemoryFactory	DesktopCapturer::set_shared_memory_factory
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::Pause	DesktopCapturer::pause
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::BoostCaptureRate	DesktopCapturer::boost_capture_rate (empty, NOTIMPLEMENTED is not logged)
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::GetLastFrameTraceId	DesktopCapturer::get_last_frame_trace_id
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::OnFrameCaptureStart	FrameSink::on_frame_capture_start
+remoting/host/linux/pipewire_desktop_capturer.cc	127	PipewireDesktopCapturer::OnCaptureResult	FrameSink::on_capture_result
+remoting/host/linux/portal_display_info_loader.h	35	(file)	PortalDisplayInfoLoader
+remoting/host/linux/portal_display_info_loader.cc	60	(file)	PortalDisplayInfoLoader
+remoting/host/linux/portal_display_info_loader.cc	60	PortalDisplayInfoLoader::PortalDisplayInfoLoader	PortalDisplayInfoLoader::new
+remoting/host/linux/portal_display_info_loader.cc	60	PortalDisplayInfoLoader::GetCurrentDisplayInfo	PortalDisplayInfoLoader::get_current_display_info
+remoting/host/linux/portal_display_info_loader.cc	60	PortalDisplayInfoLoader::GetWeakPtr	PortalDisplayInfoLoader::get_weak_ptr
+remoting/client/cli/logging_frame_consumer.cc	37	(file)	LoggingFrameConsumer
+remoting/client/cli/logging_frame_consumer.cc	37	LoggingFrameConsumer::AllocateFrame	FrameConsumer::allocate_frame
+remoting/client/cli/logging_frame_consumer.cc	37	LoggingFrameConsumer::DrawFrame	FrameConsumer::draw_frame
+remoting/client/cli/logging_frame_consumer.cc	37	LoggingFrameConsumer::GetPixelFormat	FrameConsumer::get_pixel_format
+remoting/client/cli/logging_frame_consumer.h	41	(file)	LoggingFrameConsumer
+remoting/host/linux/gnome_action_executor.cc	38	(file)	GnomeActionExecutor
+remoting/host/linux/gnome_action_executor.cc	38	GnomeActionExecutor::GnomeActionExecutor	GnomeActionExecutor::new
+remoting/host/linux/gnome_action_executor.cc	38	GnomeActionExecutor::ExecuteAction	ActionExecutor::execute_action
+remoting/host/linux/gnome_action_executor.h	26	(file)	GnomeActionExecutor
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	(file)	WebrtcMouseCursorMonitorAdaptor
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::GetDefaultCaptureInterval	get_default_capture_interval
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::WebrtcMouseCursorMonitorAdaptor	WebrtcMouseCursorMonitorAdaptor::new
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::Init	MouseCursorMonitor::init
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::SetPreferredCaptureInterval	MouseCursorMonitor::set_preferred_capture_interval
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::OnMouseCursor	WebrtcMouseCursorCallback::on_mouse_cursor
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::OnMouseCursorPosition	WebrtcMouseCursorCallback::on_mouse_cursor_position
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.cc	89	WebrtcMouseCursorMonitorAdaptor::StartCaptureTimer	WebrtcMouseCursorMonitorAdaptor::start_capture_timer
+remoting/host/webrtc_mouse_cursor_monitor_adaptor.h	61	(file)	WebrtcMouseCursorMonitorAdaptor
+remoting/proto/logging_service.cc	16	(file)	ReportSessionDisconnectedRequestStruct
+remoting/proto/logging_service.h	34	(file)	ReportSessionDisconnectedRequestStruct
+remoting/protocol/fractional_input_filter.cc	86	(file)	FractionalInputFilter
+remoting/protocol/fractional_input_filter.cc	86	FractionalInputFilter::FractionalInputFilter	FractionalInputFilter::new
+remoting/protocol/fractional_input_filter.cc	86	FractionalInputFilter::InjectMouseEvent	InputStub::inject_mouse_event
+remoting/protocol/fractional_input_filter.cc	86	FractionalInputFilter::InjectTouchEvent	InputStub::inject_touch_event
+remoting/protocol/fractional_input_filter.h	70	(file)	FractionalInputFilter

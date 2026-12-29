@@ -42,7 +42,7 @@ use std::sync::Arc;
 use chromium_base::feature::FeatureList;
 use chromium_base::metrics::Histograms;
 use chromium_base::task::TaskQueue;
-use chromium_base::time::{Clock, Time, TimeDelta};
+use chromium_base::time::{Time, TimeDelta};
 use chromium_base::value::{Dict, List, Value};
 use chromium_mojom::services::preferences::public::mojom::preferences::{
     ResetOnLoadObserver, TrackedPreferenceMetadata, TrackedPreferenceMetadata_PrefTrackingStrategy,
@@ -428,7 +428,7 @@ impl PrefHashFilter {
     ///
     /// # Panics
     ///
-    /// Panics if the stored value is not an integer (NOTREACHED in the C++).
+    /// Panics if the stored value is not an integer.
     pub fn get_reset_time(user_prefs: &PrefService) -> Time {
         // The same as PrefService::GetInt64, which is not used because the
         // value is stored as a string.
@@ -714,9 +714,14 @@ impl PrefHashFilter {
         }
     }
 
-    /// The current time of the task queue, which is the clock of the filter.
+    /// `base::Time::Now()`: the wall clock. The task queue has no wall clock of
+    /// its own, so the time is read from the system.
     fn now(&self) -> Time {
-        self.task_queue.now()
+        let since_epoch = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default();
+        let micros = i64::try_from(since_epoch.as_micros()).unwrap_or(i64::MAX);
+        Time::UNIX_EPOCH + TimeDelta::from_micros(micros)
     }
 }
 
@@ -960,5 +965,11 @@ impl InterceptablePrefFilter for PrefHashFilter {
     }
 }
 
+#[cfg(test)]
+mod encrypted;
+#[cfg(test)]
+mod fixture;
+#[cfg(test)]
+mod ported_basic;
 #[cfg(test)]
 mod tests;

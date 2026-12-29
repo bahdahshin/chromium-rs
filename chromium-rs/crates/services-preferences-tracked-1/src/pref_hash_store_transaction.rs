@@ -4,7 +4,8 @@
 
 //! The `PrefHashStoreTransaction` interface from
 //! `services/preferences/tracked/pref_hash_store_transaction.h`. The header is
-//! not in this slice and no crate has its implementation, so only the
+//! not in this slice. `services-network-s5` has its own partial port of it, as
+//! INDEX.tsv lists, but this crate does not depend on that crate, so only the
 //! interface is here. It is needed by `PrefHashStore::begin_transaction`.
 
 use chromium_base::value::{Dict, Value};

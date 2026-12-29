@@ -129,8 +129,7 @@ impl Value {
         parser.rest.is_empty().then_some(value)
     }
 
-    /// Compact JSON with sorted keys, as `WriteJson`. Doubles use Rust's shortest
-    /// form, which can differ from C++ for very large and small numbers.
+    /// Compact JSON with sorted keys, as `WriteJson`.
     pub fn to_json(&self) -> String {
         let mut out = String::new();
         self.write(&mut out);
@@ -146,7 +145,12 @@ impl Value {
                 let _ = write!(out, "{n}");
             }
             Self::Double(n) if n.is_finite() => {
-                let _ = write!(out, "{n:?}");
+                let real = double_to_string(*n);
+                out.push_str(&real);
+                // The number is read back as a double, not as an integer.
+                if !real.contains(['.', 'e']) {
+                    out.push_str(".0");
+                }
             }
             Self::Double(_) => out.push_str("null"),
             Self::String(s) => write_string(s, out),
@@ -173,6 +177,22 @@ impl Value {
                 out.push('}');
             }
         }
+    }
+}
+
+/// `base::NumberToString(double)` for a finite number: the shortest digits that
+/// read back as the same number. Exponents from -6 to 11 use the fixed form,
+/// others the exponential form with a sign, such as `1e+12`.
+pub fn double_to_string(value: f64) -> String {
+    // `{:e}` gives the shortest digits, and `{}` the same ones in fixed form.
+    let scientific = format!("{value:e}");
+    let Some((digits, exponent)) = scientific.split_once('e') else {
+        return scientific;
+    };
+    match exponent.parse::<i32>() {
+        Ok(-6..=11) => format!("{value}"),
+        Ok(12..) => format!("{digits}e+{exponent}"),
+        _ => scientific,
     }
 }
 
@@ -418,6 +438,27 @@ mod tests {
         );
         assert_eq!(Some(Value::Int(-7)), Value::from_json(" -7 "));
         assert_eq!(Some("😀".into()), Value::from_json(r#""\uD83D\uDE00""#));
+    }
+
+    #[test]
+    fn doubles_are_written_as_in_the_cpp() {
+        for (number, text) in [
+            (0.0, "0.0"),
+            (-0.0, "-0.0"),
+            (0.5, "0.5"),
+            (-2.5, "-2.5"),
+            (1e-6, "0.000001"),
+            (1.5e-6, "0.0000015"),
+            (1e-7, "1e-7"),
+            (123456789012.0, "123456789012.0"),
+            (1e11, "100000000000.0"),
+            (1e12, "1e+12"),
+            (-1234567890123.0, "-1.234567890123e+12"),
+            (1e16, "1e+16"),
+        ] {
+            assert_eq!(text, Value::Double(number).to_json());
+            assert_eq!(Some(Value::Double(number)), Value::from_json(text));
+        }
     }
 
     #[test]

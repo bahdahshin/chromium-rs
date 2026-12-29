@@ -295,7 +295,7 @@ impl PrefHashStoreImpl {
     /// verified. `use_super_encrypted_hash` controls whether a Super Encrypted
     /// Hash is verified on startup.
     pub fn new(
-        seed: &str,
+        seed: impl AsRef<[u8]>,
         use_super_hmac: bool,
         use_super_encrypted_hash: bool,
         primitives: Rc<dyn Primitives>,

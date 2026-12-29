@@ -18,7 +18,7 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
 use chromium_base::value::{Dict, Value};
@@ -90,6 +90,10 @@ enum Notification {
     EndBatchChanges {
         observer: usize,
     },
+    /// The error of a request of the test consumer.
+    RequestFailed {
+        error: GoogleServiceAuthError,
+    },
 }
 
 /// A `ProfileOAuth2TokenServiceObserver` that writes what it gets to a log that
@@ -153,8 +157,10 @@ struct FakeDelegate {
     desktop: bool,
     /// The accounts that the service lists.
     account_ids: Vec<CoreAccountId>,
-    refresh_tokens: BTreeMap<CoreAccountId, String>,
-    auth_errors: BTreeMap<CoreAccountId, GoogleServiceAuthError>,
+    /// Shared with the access token manager, which reads the refresh tokens.
+    refresh_tokens: Rc<RefCell<BTreeMap<CoreAccountId, String>>>,
+    /// Shared with the access token manager, which reads the auth errors.
+    auth_errors: Rc<RefCell<BTreeMap<CoreAccountId, GoogleServiceAuthError>>>,
     wrapped_binding_keys: BTreeMap<CoreAccountId, Vec<u8>>,
     /// `update_refresh_token_source_`: the source of the operation that is running.
     update_source: SourceForRefreshTokenOperation,
@@ -167,6 +173,15 @@ struct FakeDelegate {
     pending_registration: BTreeMap<String, RegistrationCallback>,
     /// `on_refresh_token_revoked_notified_callback_`, set by the caller.
     revoked_notified: Option<RevokedNotifiedCallback>,
+    /// The service that observes this delegate, as given by
+    /// `set_token_service_observer`.
+    service_observer: Option<Weak<RefCell<dyn ProfileOAuth2TokenServiceObserver>>>,
+    /// `fix_account_if_possible_`: the callback that `FixAccountErrorIfPossible`
+    /// runs, set by a test.
+    fix_request: Option<Rc<dyn Fn()>>,
+    /// The callback of the last `FixAccountErrorIfPossible`, which the caller runs
+    /// once the service call has returned.
+    fix_to_run: Option<Rc<dyn Fn()>>,
 }
 
 impl Default for FakeDelegate {
@@ -175,8 +190,8 @@ impl Default for FakeDelegate {
             loaded: false,
             desktop: false,
             account_ids: Vec::new(),
-            refresh_tokens: BTreeMap::new(),
-            auth_errors: BTreeMap::new(),
+            refresh_tokens: Rc::new(RefCell::new(BTreeMap::new())),
+            auth_errors: Rc::new(RefCell::new(BTreeMap::new())),
             wrapped_binding_keys: BTreeMap::new(),
             update_source: SourceForRefreshTokenOperation::Unknown,
             batch_depth: 0,
@@ -185,13 +200,22 @@ impl Default for FakeDelegate {
             token_binding_registration_enabled: false,
             pending_registration: BTreeMap::new(),
             revoked_notified: None,
+            service_observer: None,
+            fix_request: None,
+            fix_to_run: None,
         }
     }
 }
 
 impl FakeDelegate {
+    /// Takes the callback of the last `FixAccountErrorIfPossible`.
+    fn take_fix_to_run(&mut self) -> Option<Rc<dyn Fn()>> {
+        self.fix_to_run.take()
+    }
+
     fn refresh_token(&self, account_id: &CoreAccountId) -> String {
         self.refresh_tokens
+            .borrow()
             .get(account_id)
             .cloned()
             .unwrap_or_default()
@@ -275,14 +299,16 @@ impl FakeDelegate {
             return;
         }
         if error.state() == AuthErrorState::None {
-            if self.auth_errors.remove(account_id).is_none() {
+            if self.auth_errors.borrow_mut().remove(account_id).is_none() {
                 return;
             }
         } else {
-            if self.auth_errors.get(account_id) == Some(error) {
+            if self.auth_errors.borrow().get(account_id) == Some(error) {
                 return;
             }
-            self.auth_errors.insert(account_id.clone(), error.clone());
+            self.auth_errors
+                .borrow_mut()
+                .insert(account_id.clone(), error.clone());
         }
         if fire {
             self.fire_auth_error_changed(account_id, error);
@@ -299,10 +325,10 @@ impl FakeDelegate {
     ) {
         if token.is_empty() {
             self.remove_account(account_id);
-            self.refresh_tokens.remove(account_id);
+            self.refresh_tokens.borrow_mut().remove(account_id);
             self.wrapped_binding_keys.remove(account_id);
             // `ClearAuthError(account_id)`.
-            self.auth_errors.remove(account_id);
+            self.auth_errors.borrow_mut().remove(account_id);
             self.fire_refresh_token_revoked(account_id);
         } else {
             // The account is listed once, and listed even before the credentials
@@ -311,6 +337,7 @@ impl FakeDelegate {
                 self.account_ids.push(account_id.clone());
             }
             self.refresh_tokens
+                .borrow_mut()
                 .insert(account_id.clone(), token.to_owned());
             self.wrapped_binding_keys.insert(
                 account_id.clone(),
@@ -387,6 +414,12 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
     fn remove_observer(&mut self, observer: &Rc<RefCell<dyn ProfileOAuth2TokenServiceObserver>>) {
         self.observers.retain(|other| !Rc::ptr_eq(other, observer));
     }
+    fn set_token_service_observer(
+        &mut self,
+        observer: Weak<RefCell<dyn ProfileOAuth2TokenServiceObserver>>,
+    ) {
+        self.service_observer = Some(observer);
+    }
 
     fn load_credentials_state(&self) -> LoadCredentialsState {
         if self.loaded {
@@ -453,6 +486,7 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
 
     fn get_auth_error(&self, account_id: &CoreAccountId) -> GoogleServiceAuthError {
         self.auth_errors
+            .borrow()
             .get(account_id)
             .cloned()
             .unwrap_or_else(GoogleServiceAuthError::auth_error_none)
@@ -462,7 +496,11 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
         self.update_auth_error_with_notification(account_id, error, true);
     }
 
-    fn fix_account_error_if_possible(&mut self) {}
+    fn fix_account_error_if_possible(&mut self) {
+        // The service is borrowed while it calls the delegate, so the callback
+        // runs after that call, from the caller of the service.
+        self.fix_to_run = self.fix_request.clone();
+    }
 
     /// The Desktop fake: the refresh token, unless there is an auth error. The
     /// base fake gives no token.
@@ -564,7 +602,7 @@ impl ProfileOAuth2TokenServiceDelegate for FakeDelegate {
 /// The response that the multilogin request gets, as the C++ `callback` does.
 struct TestMultiloginRequest {
     account_id: CoreAccountId,
-    response: Rc<RefCell<Option<OAuthMultiloginTokenResponse>>>,
+    response: Rc<RefCell<Option<Result<OAuthMultiloginTokenResponse, GoogleServiceAuthError>>>>,
 }
 
 impl OAuthMultiloginTokenRequest<NoTokenManager> for TestMultiloginRequest {
@@ -577,8 +615,11 @@ impl OAuthMultiloginTokenRequest<NoTokenManager> for TestMultiloginRequest {
         panic!("the access token manager is not modelled");
     }
 
-    fn invoke_callback_with_result(&mut self, response: OAuthMultiloginTokenResponse) {
-        *self.response.borrow_mut() = Some(response);
+    fn invoke_callback_with_result(
+        &mut self,
+        result: Result<OAuthMultiloginTokenResponse, GoogleServiceAuthError>,
+    ) {
+        *self.response.borrow_mut() = Some(result);
     }
 }
 
@@ -714,7 +755,7 @@ impl Fixture {
         assert!(response.borrow().is_none());
         self.queue.run_until_idle();
         let result = response.borrow_mut().take();
-        result
+        result.map(|result| result.expect("the request gets a token response"))
     }
 }
 
@@ -747,9 +788,9 @@ fn get_accounts() {
     assert_eq!(vec![fx.account_id.clone()], fx.service.get_accounts());
 }
 
-/// `ProfileOAuth2TokenServiceTest.StartRequestForMultiloginDesktop`, for the
-/// account with a refresh token and no error. Its other two blocks need an access
-/// token request, which is not modelled, so this is the first block only.
+/// The first block of `ProfileOAuth2TokenServiceTest.StartRequestForMultiloginDesktop`:
+/// an account with a refresh token and no error. The second and third blocks are
+/// in `start_request_for_multilogin_desktop_auth_error_and_unknown_account`.
 #[test]
 fn start_request_for_multilogin_desktop_with_refresh_token() {
     let mut fx = Fixture::new();
@@ -1154,5 +1195,1223 @@ fn invalidate_tokens_for_multilogin_mobile() {
     assert_eq!(
         AuthErrorState::None,
         fx.service.get_auth_error(&account_id_2).state()
+    );
+}
+
+/// The constructor of the C++ service observes its delegate
+/// (`token_service_observation_.Observe(delegate_)`). The Rust constructor cannot
+/// hand out a handle to the service, so the caller calls `observe_delegate` on
+/// the service in an `Rc<RefCell<_>>`. The delegate then keeps a `Weak` handle to
+/// that same service, and the handle can be upgraded and borrowed.
+#[test]
+fn service_is_registered_with_its_delegate_by_observe_delegate() {
+    let service = Rc::new(RefCell::new(ProfileOAuth2TokenService::new(
+        make_prefs(),
+        FakeDelegate::default(),
+        TaskQueue::default(),
+        || NoTokenManager,
+    )));
+    assert!(service.borrow().get_delegate().service_observer.is_none());
+
+    ProfileOAuth2TokenService::observe_delegate(&service);
+
+    let strong = Rc::clone(&service) as Rc<RefCell<dyn ProfileOAuth2TokenServiceObserver>>;
+    let expected = Rc::downgrade(&strong);
+    let registered = service
+        .borrow()
+        .get_delegate()
+        .service_observer
+        .clone()
+        .expect("the delegate holds the service as its observer");
+    assert!(Weak::ptr_eq(&registered, &expected));
+    let observer = registered.upgrade().expect("the service is alive");
+    assert!(observer.try_borrow_mut().is_ok());
+}
+
+// ---------------------------------------------------------------------------
+// Access token requests through the real `OAuth2AccessTokenManager`, with the
+// test URL loader of `services/network/test/test_url_loader_factory.cc`.
+
+use crate::oauth2_access_token_fetcher_impl::{
+    FetcherConfig, OAuth2AccessTokenFetcherImpl, TokenLoadResult, TokenRequest, TokenUrlLoader,
+};
+use crate::oauth2_access_token_manager::{
+    Consumer, Latencies, OAuth2AccessTokenConsumer, OAuth2AccessTokenFetcher,
+    OAuth2AccessTokenManager, OAuth2AccessTokenManagerDelegate, RequestImpl, RequestParameters,
+    TokenResponse,
+};
+use std::any::Any;
+use std::cell::Cell;
+
+/// The token endpoint of the tests. The fetcher and the fake loader both use it.
+/// `GaiaUrls` needs a whole environment, which these tests do not use.
+const TOKEN_URL: &str = "https://accounts.google.com/o/oauth2/token";
+
+/// `GetValidTokenResponse(token, expiration)`.
+fn get_valid_token_response(token: &str, expiration: i64) -> String {
+    format!(
+        "{{\n  \"access_token\": \"{token}\",\n  \"expires_in\": {expiration},\n  \"token_type\": \"Bearer\"\n}}\n"
+    )
+}
+
+fn scope_set(items: &[&str]) -> ScopeSet {
+    items.iter().map(|item| (*item).to_owned()).collect()
+}
+
+/// A canned answer of the fake loader.
+#[derive(Clone)]
+struct FakeResponse {
+    body: Vec<u8>,
+    status: i32,
+}
+
+/// The callback of one request, which is taken out when the request is answered
+/// or cancelled.
+type LoadSlot = Rc<RefCell<Option<Box<dyn FnOnce(TokenLoadResult)>>>>;
+
+/// A request that waits for an answer.
+struct PendingLoad {
+    url: String,
+    slot: LoadSlot,
+}
+
+/// The handle of one request in the fake loader. Dropping it cancels the request.
+struct FakeLoadHandle {
+    slot: LoadSlot,
+}
+
+impl Drop for FakeLoadHandle {
+    fn drop(&mut self) {
+        // Drop the callback after the borrow ends.
+        let callback = self.slot.borrow_mut().take();
+        drop(callback);
+    }
+}
+
+/// `network::TestURLLoaderFactory`: a request gets the canned answer of its URL at
+/// once, and otherwise waits until a response is added for its URL. Answers are
+/// delivered on the task queue, as the mojo pipes of the C++ code deliver them.
+struct TestUrlLoaderFactory {
+    queue: TaskQueue,
+    responses: RefCell<BTreeMap<String, FakeResponse>>,
+    pending: RefCell<Vec<PendingLoad>>,
+}
+
+impl TestUrlLoaderFactory {
+    fn new(queue: TaskQueue) -> Self {
+        TestUrlLoaderFactory {
+            queue,
+            responses: RefCell::new(BTreeMap::new()),
+            pending: RefCell::new(Vec::new()),
+        }
+    }
+
+    /// `AddResponse(url, content, status)`: the answer of `url` from now on. The
+    /// requests that wait for `url` get it.
+    fn add_response(&self, url: &str, body: &str, status: i32) {
+        let response = FakeResponse {
+            body: body.as_bytes().to_vec(),
+            status,
+        };
+        self.responses
+            .borrow_mut()
+            .insert(url.to_owned(), response.clone());
+        let mut answered = Vec::new();
+        {
+            let mut pending = self.pending.borrow_mut();
+            pending.retain(|load| load.slot.borrow().is_some());
+            let mut index = 0;
+            while index < pending.len() {
+                if pending[index].url == url {
+                    answered.push(pending.remove(index).slot);
+                } else {
+                    index += 1;
+                }
+            }
+        }
+        for slot in answered {
+            self.answer_later(slot, response.clone());
+        }
+    }
+
+    /// `ClearResponses()`.
+    fn clear_responses(&self) {
+        self.responses.borrow_mut().clear();
+    }
+
+    /// `NumPending()`: the requests that wait and are not cancelled.
+    fn num_pending(&self) -> usize {
+        self.pending
+            .borrow()
+            .iter()
+            .filter(|load| load.slot.borrow().is_some())
+            .count()
+    }
+
+    /// `SimulateResponseForPendingRequest(url, ..., kMostRecentMatch)`: answers the
+    /// most recent waiting request for `url`, and runs the answer. Returns false
+    /// when no request waits for `url`.
+    fn simulate_response_for_pending_request(&self, url: &str, body: &str, status: i32) -> bool {
+        let slot = {
+            let mut pending = self.pending.borrow_mut();
+            pending.retain(|load| load.slot.borrow().is_some());
+            let index = pending.iter().rposition(|load| load.url == url);
+            index.map(|index| pending.remove(index).slot)
+        };
+        let Some(slot) = slot else {
+            return false;
+        };
+        self.answer_later(
+            slot,
+            FakeResponse {
+                body: body.as_bytes().to_vec(),
+                status,
+            },
+        );
+        self.queue.run_until_idle();
+        true
+    }
+
+    /// Posts the answer, so that it arrives after the caller returns.
+    fn answer_later(&self, slot: LoadSlot, response: FakeResponse) {
+        self.queue.post(move || {
+            let callback = slot.borrow_mut().take();
+            if let Some(callback) = callback {
+                callback(TokenLoadResult {
+                    net_error: 0,
+                    response_code: Some(response.status),
+                    body: Some(response.body),
+                });
+            }
+        });
+    }
+}
+
+impl TokenUrlLoader for Rc<TestUrlLoaderFactory> {
+    fn download_to_string(
+        &self,
+        request: TokenRequest,
+        on_done: Box<dyn FnOnce(TokenLoadResult)>,
+    ) -> Box<dyn Any> {
+        let slot: LoadSlot = Rc::new(RefCell::new(Some(on_done)));
+        let response = self.responses.borrow().get(&request.url).cloned();
+        match response {
+            Some(response) => self.answer_later(Rc::clone(&slot), response),
+            None => self.pending.borrow_mut().push(PendingLoad {
+                url: request.url,
+                slot: Rc::clone(&slot),
+            }),
+        }
+        Box::new(FakeLoadHandle { slot })
+    }
+}
+
+/// The fetcher of a refused request, which fails at once, as the C++
+/// `OAuth2AccessTokenFetcherImmediateError` does.
+struct ImmediateErrorFetcher {
+    queue: TaskQueue,
+    consumer: Rc<dyn OAuth2AccessTokenConsumer>,
+    error: GoogleServiceAuthError,
+    alive: Rc<Cell<bool>>,
+}
+
+impl Drop for ImmediateErrorFetcher {
+    fn drop(&mut self) {
+        self.alive.set(false);
+    }
+}
+
+impl OAuth2AccessTokenFetcher for ImmediateErrorFetcher {
+    fn start(&self, _client_id: &str, _client_secret: &str, _scopes: &[String]) {
+        let consumer = Rc::clone(&self.consumer);
+        let error = self.error.clone();
+        let alive = Rc::clone(&self.alive);
+        self.queue.post(move || {
+            if alive.get() {
+                consumer.on_get_token_failure(&error);
+            }
+        });
+    }
+
+    fn cancel_request(&self) {}
+
+    fn get_latencies(&self) -> Latencies {
+        Latencies::default()
+    }
+}
+
+/// The delegate of the access token manager. It reads the refresh tokens and the
+/// auth errors of the fake delegate of the service, which share them.
+struct TokenManagerDelegate {
+    queue: TaskQueue,
+    loader: Rc<TestUrlLoaderFactory>,
+    refresh_tokens: Rc<RefCell<BTreeMap<CoreAccountId, String>>>,
+    auth_errors: Rc<RefCell<BTreeMap<CoreAccountId, GoogleServiceAuthError>>>,
+    /// The Desktop fake: a persistent auth error fails the fetch at once.
+    desktop: bool,
+    /// The service, which is the `OAuth2AccessTokenManager::Delegate` of the C++
+    /// code. It is set once the service exists.
+    service: Rc<RefCell<Weak<RefCell<TokenService>>>>,
+}
+
+impl OAuth2AccessTokenManagerDelegate for TokenManagerDelegate {
+    type UrlLoaderFactory = Rc<TestUrlLoaderFactory>;
+
+    fn create_access_token_fetcher(
+        &self,
+        account_id: &CoreAccountId,
+        _url_loader_factory: Option<Rc<TestUrlLoaderFactory>>,
+        consumer: Rc<dyn OAuth2AccessTokenConsumer>,
+        _token_binding_challenge: &str,
+    ) -> Box<dyn OAuth2AccessTokenFetcher> {
+        let auth_error = self
+            .auth_errors
+            .borrow()
+            .get(account_id)
+            .cloned()
+            .unwrap_or_else(GoogleServiceAuthError::auth_error_none);
+        if self.desktop && auth_error.is_persistent_error() {
+            return Box::new(ImmediateErrorFetcher {
+                queue: self.queue.clone(),
+                consumer,
+                error: auth_error,
+                alive: Rc::new(Cell::new(true)),
+            });
+        }
+        let refresh_token = self
+            .refresh_tokens
+            .borrow()
+            .get(account_id)
+            .cloned()
+            .unwrap_or_default();
+        let loader: Rc<dyn TokenUrlLoader> = Rc::new(Rc::clone(&self.loader));
+        Box::new(OAuth2AccessTokenFetcherImpl::new(
+            FetcherConfig {
+                token_url: TOKEN_URL.to_owned(),
+                gaia_histograms: true,
+                chromeos_rapt_errors: false,
+            },
+            self.queue.clone(),
+            consumer,
+            loader,
+            &refresh_token,
+            "",
+        ))
+    }
+
+    fn has_refresh_token(&self, account_id: &CoreAccountId) -> bool {
+        self.refresh_tokens.borrow().contains_key(account_id)
+    }
+
+    fn get_url_loader_factory(&self) -> Option<Rc<TestUrlLoaderFactory>> {
+        Some(Rc::clone(&self.loader))
+    }
+
+    /// `OnAccessTokenFetched`: the service updates the auth error of the account,
+    /// and fixes it if it can. The fix runs once the service call has returned.
+    ///
+    /// The manager also reports the requests that a service call cancels, such as
+    /// the revocation of the refresh token. The caller holds the service then, so
+    /// the report is not forwarded: the test harness cannot borrow the service
+    /// twice. The tests that cancel requests do not depend on the auth error of
+    /// those cancellations.
+    fn on_access_token_fetched(&self, account_id: &CoreAccountId, error: &GoogleServiceAuthError) {
+        let Some(service) = self.service.borrow().upgrade() else {
+            return;
+        };
+        let Ok(mut service_ref) = service.try_borrow_mut() else {
+            return;
+        };
+        service_ref.on_access_token_fetched(account_id, error);
+        let fix = service_ref.get_delegate_mut().take_fix_to_run();
+        drop(service_ref);
+        if let Some(fix) = fix {
+            fix();
+        }
+    }
+}
+
+/// `TestingOAuth2AccessTokenManagerConsumer`: counts the results.
+#[derive(Default)]
+struct TestingConsumer {
+    successes: Cell<i32>,
+    errors: Cell<i32>,
+    last_token: RefCell<String>,
+}
+
+impl Consumer for TestingConsumer {
+    fn id(&self) -> String {
+        "test".to_owned()
+    }
+
+    fn on_get_token_success(&self, _request: &RequestImpl, token_response: &TokenResponse) {
+        *self.last_token.borrow_mut() = token_response.access_token.clone();
+        self.successes.set(self.successes.get() + 1);
+    }
+
+    fn on_get_token_failure(&self, _request: &RequestImpl, _error: &GoogleServiceAuthError) {
+        self.errors.set(self.errors.get() + 1);
+    }
+}
+
+/// The service with the real access token manager.
+type TokenService =
+    ProfileOAuth2TokenService<FakeDelegate, OAuth2AccessTokenManager<TokenManagerDelegate>>;
+
+/// The fixture of the tests that send access token requests.
+struct FetchFixture {
+    queue: TaskQueue,
+    loader: Rc<TestUrlLoaderFactory>,
+    service: Rc<RefCell<TokenService>>,
+    consumer: Rc<TestingConsumer>,
+    account_id: CoreAccountId,
+}
+
+impl FetchFixture {
+    fn new() -> Self {
+        Self::with_delegate(FakeDelegate::default())
+    }
+
+    fn with_delegate(delegate: FakeDelegate) -> Self {
+        let queue = TaskQueue::default();
+        let loader = Rc::new(TestUrlLoaderFactory::new(queue.clone()));
+        let refresh_tokens = Rc::clone(&delegate.refresh_tokens);
+        let auth_errors = Rc::clone(&delegate.auth_errors);
+        let desktop = delegate.desktop;
+        let manager_queue = queue.clone();
+        let manager_loader = Rc::clone(&loader);
+        let task_queue = queue.clone();
+        let service_slot: Rc<RefCell<Weak<RefCell<TokenService>>>> =
+            Rc::new(RefCell::new(Weak::new()));
+        let manager_service = Rc::clone(&service_slot);
+        let service =
+            ProfileOAuth2TokenService::new(make_prefs(), delegate, queue.clone(), move || {
+                OAuth2AccessTokenManager::new(
+                    TokenManagerDelegate {
+                        queue: manager_queue,
+                        loader: manager_loader,
+                        refresh_tokens,
+                        auth_errors,
+                        desktop,
+                        service: manager_service,
+                    },
+                    task_queue,
+                    "test_client_id",
+                    "test_client_secret",
+                )
+            });
+        let service = Rc::new(RefCell::new(service));
+        *service_slot.borrow_mut() = Rc::downgrade(&service);
+        FetchFixture {
+            queue,
+            loader,
+            service,
+            consumer: Rc::new(TestingConsumer::default()),
+            account_id: CoreAccountId::from_gaia_id(&GaiaId::new("test_user".to_owned())),
+        }
+    }
+
+    /// `StartRequest(account, scopes, &consumer_)`.
+    fn start(&self, scopes: &ScopeSet) -> RequestImpl {
+        let consumer: Rc<dyn Consumer> = self.consumer.clone();
+        self.service
+            .borrow()
+            .start_request(&self.account_id, scopes, consumer)
+    }
+
+    /// `UpdateCredentials(account, token)` on the delegate.
+    fn update_credentials(&self, token: &str) {
+        self.service
+            .borrow_mut()
+            .get_delegate_mut()
+            .update_credentials(
+                &self.account_id,
+                token,
+                SourceForRefreshTokenOperation::Unknown,
+                &TokenBindingInfo::default(),
+            );
+    }
+
+    /// `SimulateOAuthTokenResponse(body, status)`.
+    fn simulate_oauth_token_response(&self, body: &str, status: i32) {
+        self.loader.add_response(TOKEN_URL, body, status);
+    }
+
+    fn run_until_idle(&self) {
+        self.queue.run_until_idle();
+    }
+}
+
+/// `ProfileOAuth2TokenServiceTest.NoOAuth2RefreshToken`: without a refresh token,
+/// the request fails.
+#[test]
+fn no_oauth2_refresh_token() {
+    let fx = FetchFixture::new();
+    let _request = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+}
+
+/// `ProfileOAuth2TokenServiceTest.FailureShouldNotRetry`.
+#[test]
+fn failure_should_not_retry() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let _request = fx.start(&ScopeSet::new());
+    assert_eq!(0, fx.consumer.successes.get());
+    fx.simulate_oauth_token_response("", 401);
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+    assert_eq!(0, fx.loader.num_pending());
+}
+
+/// `ProfileOAuth2TokenServiceTest.SuccessWithoutCaching`.
+#[test]
+fn success_without_caching() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let _request = fx.start(&ScopeSet::new());
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.SuccessWithCaching`: the same scopes in another
+/// order get the cached token, and other scopes get a new one.
+#[test]
+fn success_with_caching() {
+    let fx = FetchFixture::new();
+    let scopes1 = scope_set(&["s1", "s2"]);
+    let scopes1_same = scope_set(&["s2", "s1"]);
+    let scopes2 = scope_set(&["s3"]);
+    fx.update_credentials("refreshToken");
+
+    // First request.
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    let _request = fx.start(&scopes1);
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // Second request to the same set of scopes returns the same token without a
+    // network request.
+    let _request2 = fx.start(&scopes1_same);
+    fx.run_until_idle();
+    assert_eq!(2, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // Third request to a new set of scopes returns another token.
+    fx.simulate_oauth_token_response(&get_valid_token_response("token2", 3600), 200);
+    let _request3 = fx.start(&scopes2);
+    assert_eq!(2, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(3, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token2", *fx.consumer.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.SuccessAndExpirationAndFailure`: a token that
+/// expires at once is fetched again, and that fetch fails.
+#[test]
+fn success_and_expiration_and_failure() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+
+    // First request.
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 0), 200);
+    let _request = fx.start(&ScopeSet::new());
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // The second request goes to the network, since the token has expired.
+    fx.simulate_oauth_token_response("", 401);
+    let _request2 = fx.start(&ScopeSet::new());
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+}
+
+/// `ProfileOAuth2TokenServiceTest.SuccessAndExpirationAndSuccess`.
+#[test]
+fn success_and_expiration_and_success() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+
+    // First request.
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 0), 200);
+    let _request = fx.start(&ScopeSet::new());
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // The second request goes to the network, since the token has expired.
+    fx.simulate_oauth_token_response(&get_valid_token_response("another token", 0), 200);
+    let _request2 = fx.start(&ScopeSet::new());
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.run_until_idle();
+    assert_eq!(2, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("another token", *fx.consumer.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.RequestDeletedBeforeCompletion`: a request that
+/// is deleted while it waits is cancelled, and its answer is not delivered.
+#[test]
+fn request_deleted_before_completion() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let request = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!(1, fx.loader.num_pending());
+    drop(request);
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+}
+
+/// `ProfileOAuth2TokenServiceTest.RequestDeletedAfterCompletion`: deleting a
+/// finished request changes nothing.
+#[test]
+fn request_deleted_after_completion() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    let request = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+    drop(request);
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.MultipleRequestsForTheSameScopesWithOneDeleted`:
+/// the second request gets the answer of the shared fetch after the first one is
+/// deleted.
+#[test]
+fn multiple_requests_for_the_same_scopes_with_one_deleted() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let request = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    let _request2 = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    drop(request);
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+}
+
+/// `ProfileOAuth2TokenServiceTest.ClearedRefreshTokenFailsSubsequentRequests`.
+#[test]
+fn cleared_refresh_token_fails_subsequent_requests() {
+    // We have a valid refresh token; the first request is successful.
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let request = fx.start(&ScopeSet::new());
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+    drop(request);
+
+    // The refresh token is no longer available, so the next request fails.
+    fx.update_credentials("");
+    let _request2 = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+}
+
+/// `ProfileOAuth2TokenServiceTest.ChangedRefreshTokenCancelsInFlightRequests`.
+///
+/// The C++ delegate notifies the service of the change from inside
+/// `UpdateCredentials`. The fake delegate here has no observer, so the test passes
+/// the notification to the service itself, after the update.
+#[test]
+fn changed_refresh_token_cancels_in_flight_requests() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("first refreshToken");
+    let scopes = scope_set(&["s1", "s2", "s3", "s4"]);
+    let request = fx.start(&scopes);
+    fx.run_until_idle();
+    assert_eq!(1, fx.loader.num_pending());
+
+    // The request is still pending when the refresh token changes.
+    fx.update_credentials("second refreshToken");
+    fx.service
+        .borrow_mut()
+        .on_refresh_token_available(&fx.account_id);
+    // The change cancels the request with an error, and no request waits any more.
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+    assert_eq!(0, fx.loader.num_pending());
+    drop(request);
+
+    // A request started after the change can complete.
+    let consumer2 = Rc::new(TestingConsumer::default());
+    let consumer2_dyn: Rc<dyn Consumer> = consumer2.clone();
+    let _request2 =
+        fx.service
+            .borrow()
+            .start_request(&fx.account_id, &ScopeSet::new(), consumer2_dyn);
+    fx.run_until_idle();
+    assert!(fx.loader.simulate_response_for_pending_request(
+        TOKEN_URL,
+        &get_valid_token_response("second token", 3600),
+        200
+    ));
+    assert_eq!(1, consumer2.successes.get());
+    assert_eq!(0, consumer2.errors.get());
+    assert_eq!("second token", *consumer2.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.ServiceShutDownBeforeFetchComplete`: destroying
+/// the service cancels the fetches in flight.
+#[test]
+fn service_shut_down_before_fetch_complete() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let request = fx.start(&ScopeSet::new());
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    let FetchFixture {
+        service, consumer, ..
+    } = fx;
+    // The destructor cancels all in-flight fetchers.
+    drop(service);
+    assert_eq!(0, consumer.successes.get());
+    assert_eq!(1, consumer.errors.get());
+    drop(request);
+}
+
+/// `ProfileOAuth2TokenServiceTest.RetryingConsumer`: a consumer that starts a new
+/// request on failure gets two failures, and the third one is not counted.
+#[test]
+fn retrying_consumer() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let consumer = Rc::new_cyclic(|me| RetryingConsumer {
+        me: me.clone(),
+        service: Rc::clone(&fx.service),
+        account_id: fx.account_id.clone(),
+        retry_counter: Cell::new(2),
+        successes: Cell::new(0),
+        errors: Cell::new(0),
+        request: RefCell::new(None),
+    });
+    let consumer_dyn: Rc<dyn Consumer> = consumer.clone();
+    let _request =
+        fx.service
+            .borrow()
+            .start_request(&fx.account_id, &ScopeSet::new(), consumer_dyn);
+    assert_eq!(0, consumer.successes.get());
+    assert_eq!(0, consumer.errors.get());
+    fx.simulate_oauth_token_response("", 401);
+    fx.run_until_idle();
+    assert_eq!(0, consumer.successes.get());
+    assert_eq!(2, consumer.errors.get());
+}
+
+/// `RetryingConsumer` of the C++ test: a consumer that starts another request when
+/// its request fails, up to a number of retries.
+struct RetryingConsumer {
+    me: Weak<RetryingConsumer>,
+    service: Rc<RefCell<TokenService>>,
+    account_id: CoreAccountId,
+    retry_counter: Cell<i32>,
+    successes: Cell<i32>,
+    errors: Cell<i32>,
+    /// The request that the last retry started. The consumer keeps it, as the C++
+    /// test keeps `request_`.
+    request: RefCell<Option<RequestImpl>>,
+}
+
+impl Consumer for RetryingConsumer {
+    fn id(&self) -> String {
+        "test".to_owned()
+    }
+
+    fn on_get_token_success(&self, _request: &RequestImpl, _token_response: &TokenResponse) {
+        self.successes.set(self.successes.get() + 1);
+    }
+
+    fn on_get_token_failure(&self, _request: &RequestImpl, _error: &GoogleServiceAuthError) {
+        if self.retry_counter.get() <= 0 {
+            return;
+        }
+        self.retry_counter.set(self.retry_counter.get() - 1);
+        self.errors.set(self.errors.get() + 1);
+        let me: Rc<RetryingConsumer> = self.me.upgrade().expect("the consumer is alive");
+        let me: Rc<dyn Consumer> = me;
+        let request = self
+            .service
+            .borrow()
+            .start_request(&self.account_id, &ScopeSet::new(), me);
+        *self.request.borrow_mut() = Some(request);
+    }
+}
+
+/// `ProfileOAuth2TokenServiceTest.InvalidateToken`: after the token is
+/// invalidated, the next request fetches a new one.
+#[test]
+fn invalidate_token() {
+    let fx = FetchFixture::new();
+    let scopes = ScopeSet::new();
+    fx.update_credentials("refreshToken");
+
+    // First request.
+    let _request = fx.start(&scopes);
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.simulate_oauth_token_response(&get_valid_token_response("token", 3600), 200);
+    fx.run_until_idle();
+    assert_eq!(1, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // Second request returns the same token without a network request.
+    let _request2 = fx.start(&scopes);
+    fx.run_until_idle();
+    assert_eq!(2, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token", *fx.consumer.last_token.borrow());
+
+    // Clear the response, so that the next request waits for a new one.
+    fx.loader.clear_responses();
+    let token = fx.consumer.last_token.borrow().clone();
+    fx.service
+        .borrow()
+        .invalidate_access_token(&fx.account_id, &scopes, &token);
+    let _request3 = fx.start(&scopes);
+    fx.run_until_idle();
+    assert_eq!(2, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.simulate_oauth_token_response(&get_valid_token_response("token2", 3600), 200);
+    fx.run_until_idle();
+    assert_eq!(3, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    assert_eq!("token2", *fx.consumer.last_token.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.SameScopesRequestedForDifferentClients`: the
+/// requests of one client are counted apart from those of another client.
+#[test]
+fn same_scopes_requested_for_different_clients() {
+    let fx = FetchFixture::new();
+    let scopes = scope_set(&["scope1", "scope2"]);
+    fx.update_credentials("refreshToken");
+    let _request1 = fx.service.borrow().start_request_for_client(
+        &fx.account_id,
+        "client1",
+        "secret1",
+        &scopes,
+        fx.consumer.clone(),
+    );
+    let _request2 = fx.service.borrow().start_request_for_client(
+        &fx.account_id,
+        "client2",
+        "secret2",
+        &scopes,
+        fx.consumer.clone(),
+    );
+    // A request that duplicates the first one.
+    let _request3 = fx.service.borrow().start_request_for_client(
+        &fx.account_id,
+        "client1",
+        "secret1",
+        &scopes,
+        fx.consumer.clone(),
+    );
+    fx.run_until_idle();
+    let service = fx.service.borrow();
+    let manager = service
+        .get_access_token_manager()
+        .expect("the token manager is present");
+    assert_eq!(
+        2,
+        manager.get_num_pending_requests_for_testing("client1", &fx.account_id, &scopes)
+    );
+    assert_eq!(
+        1,
+        manager.get_num_pending_requests_for_testing("client2", &fx.account_id, &scopes)
+    );
+}
+
+/// `ProfileOAuth2TokenServiceTest.RequestParametersOrderTest`: the order of the
+/// request parameters is by client, then account, then scopes.
+#[test]
+fn request_parameters_order_test() {
+    let set0 = ScopeSet::new();
+    let set1 = scope_set(&["1"]);
+    let account0 = CoreAccountId::from_gaia_id(&GaiaId::new("0".to_owned()));
+    let account1 = CoreAccountId::from_gaia_id(&GaiaId::new("1".to_owned()));
+    let params = [
+        RequestParameters::new("0", &account0, &set0),
+        RequestParameters::new("0", &account0, &set1),
+        RequestParameters::new("0", &account1, &set0),
+        RequestParameters::new("0", &account1, &set1),
+        RequestParameters::new("1", &account0, &set0),
+        RequestParameters::new("1", &account0, &set1),
+        RequestParameters::new("1", &account1, &set0),
+        RequestParameters::new("1", &account1, &set1),
+    ];
+    for i in 0..params.len() {
+        for j in 0..params.len() {
+            if i == j {
+                assert!(!(params[i] < params[j]), "i={i}, j={j}");
+                assert!(!(params[j] < params[i]), "i={i}, j={j}");
+            } else if i < j {
+                assert!(params[i] < params[j], "i={i}, j={j}");
+                assert!(!(params[j] < params[i]), "i={i}, j={j}");
+            } else {
+                assert!(params[j] < params[i], "i={i}, j={j}");
+                assert!(!(params[i] < params[j]), "i={i}, j={j}");
+            }
+        }
+    }
+}
+
+/// The result of a multilogin request: the token response, or the error.
+type MultiloginResult = Option<Result<OAuthMultiloginTokenResponse, GoogleServiceAuthError>>;
+
+/// A multilogin request of the tests with the real access token manager. Its
+/// access token request reports to `result`, as the C++ request does when it is
+/// its own consumer.
+struct FetchMultiloginRequest {
+    account_id: CoreAccountId,
+    result: Rc<RefCell<MultiloginResult>>,
+    access_token_request: Option<RequestImpl>,
+}
+
+/// The consumer of the access token request of a multilogin request.
+struct MultiloginTokenConsumer {
+    result: Rc<RefCell<MultiloginResult>>,
+}
+
+impl Consumer for MultiloginTokenConsumer {
+    fn id(&self) -> String {
+        "multilogin".to_owned()
+    }
+
+    fn on_get_token_success(&self, _request: &RequestImpl, token_response: &TokenResponse) {
+        *self.result.borrow_mut() = Some(Ok(OAuthMultiloginTokenResponse::from_oauth_token(
+            token_response.access_token.clone(),
+        )));
+    }
+
+    fn on_get_token_failure(&self, _request: &RequestImpl, error: &GoogleServiceAuthError) {
+        *self.result.borrow_mut() = Some(Err(error.clone()));
+    }
+}
+
+impl OAuthMultiloginTokenRequest<OAuth2AccessTokenManager<TokenManagerDelegate>>
+    for FetchMultiloginRequest
+{
+    fn account_id(&self) -> &CoreAccountId {
+        &self.account_id
+    }
+
+    fn start_access_token_request(
+        &mut self,
+        token_manager: &OAuth2AccessTokenManager<TokenManagerDelegate>,
+        scopes: ScopeSet,
+    ) {
+        let consumer: Rc<dyn Consumer> = Rc::new(MultiloginTokenConsumer {
+            result: Rc::clone(&self.result),
+        });
+        self.access_token_request =
+            Some(token_manager.start_request(&self.account_id, &scopes, consumer));
+    }
+
+    fn invoke_callback_with_result(
+        &mut self,
+        result: Result<OAuthMultiloginTokenResponse, GoogleServiceAuthError>,
+    ) {
+        *self.result.borrow_mut() = Some(result);
+    }
+}
+
+impl FetchFixture {
+    /// `StartRequestForMultilogin(request, challenge, key)`. The request is
+    /// returned, since dropping it cancels its access token request. The result
+    /// is not there until the queue runs.
+    fn start_multilogin(
+        &self,
+        account_id: &CoreAccountId,
+        challenge: &str,
+        ephemeral_public_key: &str,
+    ) -> (
+        Rc<RefCell<FetchMultiloginRequest>>,
+        Rc<RefCell<MultiloginResult>>,
+    ) {
+        let result = Rc::new(RefCell::new(None));
+        let request = Rc::new(RefCell::new(FetchMultiloginRequest {
+            account_id: account_id.clone(),
+            result: Rc::clone(&result),
+            access_token_request: None,
+        }));
+        self.service.borrow_mut().start_request_for_multilogin(
+            &request,
+            challenge,
+            ephemeral_public_key,
+        );
+        assert!(result.borrow().is_none());
+        (request, result)
+    }
+}
+
+/// `ProfileOAuth2TokenServiceTest.StartRequestForMultiloginDesktop`, second and
+/// third blocks: an account with an auth error gets that error, and an unknown
+/// account gets `CreateAccountNotFound`.
+#[test]
+fn start_request_for_multilogin_desktop_auth_error_and_unknown_account() {
+    let fx = FetchFixture::with_delegate(FakeDelegate {
+        desktop: true,
+        ..FakeDelegate::default()
+    });
+    let account_id_2 = CoreAccountId::from_gaia_id(&GaiaId::new("account_id_2".to_owned()));
+    fx.service
+        .borrow_mut()
+        .get_delegate_mut()
+        .update_credentials(
+            &account_id_2,
+            "refreshToken",
+            SourceForRefreshTokenOperation::Unknown,
+            &TokenBindingInfo::default(),
+        );
+    fx.service
+        .borrow_mut()
+        .get_delegate_mut()
+        .update_auth_error(
+            &account_id_2,
+            &GoogleServiceAuthError::from_invalid_gaia_credentials_reason(
+                InvalidGaiaCredentialsReason::Unknown,
+            ),
+        );
+
+    let (_request2, result2) = fx.start_multilogin(&account_id_2, "", "");
+    fx.run_until_idle();
+    assert_eq!(
+        Some(Err(
+            GoogleServiceAuthError::from_invalid_gaia_credentials_reason(
+                InvalidGaiaCredentialsReason::Unknown
+            )
+        )),
+        *result2.borrow()
+    );
+
+    let unknown = CoreAccountId::from_gaia_id(&GaiaId::new("unknown_account".to_owned()));
+    let (_request3, result3) = fx.start_multilogin(&unknown, "", "");
+    fx.run_until_idle();
+    assert_eq!(
+        Some(Err(GoogleServiceAuthError::create_account_not_found())),
+        *result3.borrow()
+    );
+}
+
+/// `ProfileOAuth2TokenServiceTest.StartRequestForMultiloginBoundTokenWithAuthError`:
+/// a bound token with an auth error gets that error, and no assertion.
+#[test]
+fn start_request_for_multilogin_bound_token_with_auth_error() {
+    let fx = FetchFixture::with_delegate(FakeDelegate {
+        desktop: true,
+        ..FakeDelegate::default()
+    });
+    let account_id = fx.account_id.clone();
+    fx.service
+        .borrow_mut()
+        .get_delegate_mut()
+        .update_credentials(
+            &account_id,
+            "refreshToken",
+            SourceForRefreshTokenOperation::Unknown,
+            &TokenBindingInfo::new(vec![2, 3, 4], false),
+        );
+    fx.service
+        .borrow_mut()
+        .get_delegate_mut()
+        .update_auth_error(
+            &account_id,
+            &GoogleServiceAuthError::from_invalid_gaia_credentials_reason(
+                InvalidGaiaCredentialsReason::Unknown,
+            ),
+        );
+    let (_request, result) = fx.start_multilogin(&account_id, "challenge", "ephemeral_pubkey");
+    fx.run_until_idle();
+    assert_eq!(
+        Some(Err(
+            GoogleServiceAuthError::from_invalid_gaia_credentials_reason(
+                InvalidGaiaCredentialsReason::Unknown
+            )
+        )),
+        *result.borrow()
+    );
+}
+
+/// `ProfileOAuth2TokenServiceTest.StartRequestForMultiloginMobile`: without a
+/// refresh token from the delegate, the request asks the token endpoint for an
+/// access token, which is the answer.
+#[test]
+fn start_request_for_multilogin_mobile() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let (_request, result) = fx.start_multilogin(&fx.account_id.clone(), "", "");
+    fx.simulate_oauth_token_response(&get_valid_token_response("second token", 3600), 200);
+    fx.run_until_idle();
+    let borrowed = result.borrow();
+    match &*borrowed {
+        Some(Ok(response)) => assert_eq!(response.oauth_token(), "second token"),
+        _ => panic!("expected the token"),
+    }
+}
+
+/// The consumer of a request that records its failure in the log of the observers,
+/// so that the order of the notifications can be checked.
+struct LoggingConsumer {
+    log: Rc<RefCell<Vec<Notification>>>,
+}
+
+impl Consumer for LoggingConsumer {
+    fn id(&self) -> String {
+        "logging".to_owned()
+    }
+
+    fn on_get_token_success(&self, _request: &RequestImpl, _token_response: &TokenResponse) {}
+
+    fn on_get_token_failure(&self, _request: &RequestImpl, error: &GoogleServiceAuthError) {
+        self.log.borrow_mut().push(Notification::RequestFailed {
+            error: error.clone(),
+        });
+    }
+}
+
+/// `ProfileOAuth2TokenServiceTest.NotificationOrderOnRefreshTokenRevoked`, with
+/// the consumer part: the observers are told of the revocation, then the ongoing
+/// request fails with `CreateAccountNotFound`, then the batch ends.
+#[test]
+fn notification_order_on_refresh_token_revoked_consumer() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("first refreshToken");
+    let log = Rc::new(RefCell::new(Vec::new()));
+    for id in 0..5 {
+        let observer: Rc<RefCell<dyn ProfileOAuth2TokenServiceObserver>> =
+            Rc::new(RefCell::new(RecordingObserver {
+                id,
+                log: Rc::clone(&log),
+            }));
+        fx.service.borrow_mut().add_observer(observer);
+    }
+    let consumer: Rc<dyn Consumer> = Rc::new(LoggingConsumer {
+        log: Rc::clone(&log),
+    });
+    let _request =
+        fx.service
+            .borrow()
+            .start_request(&fx.account_id, &scope_set(&["s1", "s2"]), consumer);
+
+    // `OnAuthErrorChanged()` is not called when the refresh token is revoked.
+    fx.service
+        .borrow_mut()
+        .revoke_credentials(&fx.account_id, SourceForRefreshTokenOperation::Unknown);
+
+    let mut expected = Vec::new();
+    for observer in 0..5 {
+        expected.push(Notification::RefreshTokenRevoked {
+            observer,
+            account: fx.account_id.clone(),
+        });
+    }
+    expected.push(Notification::RequestFailed {
+        error: GoogleServiceAuthError::create_account_not_found(),
+    });
+    for observer in 0..5 {
+        expected.push(Notification::EndBatchChanges { observer });
+    }
+    assert_eq!(expected, *log.borrow());
+}
+
+/// `ProfileOAuth2TokenServiceTest.FixAccountErrorIfPossible`: a persistent error
+/// of a fetch gives the auth error to the observers, then the fix runs and the
+/// observers are told that the error is gone. The request fails once.
+#[test]
+fn fix_account_error_if_possible() {
+    let fx = FetchFixture::new();
+    fx.update_credentials("refreshToken");
+    let weak = Rc::downgrade(&fx.service);
+    let account = fx.account_id.clone();
+    let fix: Rc<dyn Fn()> = Rc::new(move || {
+        if let Some(service) = weak.upgrade() {
+            service.borrow_mut().get_delegate_mut().update_credentials(
+                &account,
+                "validRefreshToken",
+                SourceForRefreshTokenOperation::Unknown,
+                &TokenBindingInfo::default(),
+            );
+        }
+    });
+    fx.service.borrow_mut().get_delegate_mut().fix_request = Some(fix);
+    let log = Rc::new(RefCell::new(Vec::new()));
+    for id in 0..1 {
+        let observer: Rc<RefCell<dyn ProfileOAuth2TokenServiceObserver>> =
+            Rc::new(RefCell::new(RecordingObserver {
+                id,
+                log: Rc::clone(&log),
+            }));
+        fx.service.borrow_mut().add_observer(observer);
+    }
+
+    let _request = fx.start(&ScopeSet::new());
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(0, fx.consumer.errors.get());
+    fx.simulate_oauth_token_response("", 401);
+    fx.run_until_idle();
+    assert_eq!(0, fx.consumer.successes.get());
+    assert_eq!(1, fx.consumer.errors.get());
+
+    // The observers get the service error, then the cleared state.
+    let states: Vec<AuthErrorState> = log
+        .borrow()
+        .iter()
+        .filter_map(|notification| match notification {
+            Notification::AuthErrorChanged { state, .. } => Some(*state),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        vec![
+            GoogleServiceAuthError::from_service_error("").state(),
+            AuthErrorState::None,
+        ],
+        states
     );
 }

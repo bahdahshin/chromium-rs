@@ -94,6 +94,11 @@ pub trait ProfileOAuth2TokenServiceDelegate {
     fn add_observer(&mut self, observer: Rc<RefCell<Self::Observer>>);
     /// `RemoveObserver`. The observer is the same handle.
     fn remove_observer(&mut self, observer: &Rc<RefCell<Self::Observer>>);
+    /// The service observes the delegate: `token_service_observation_.Observe(delegate_)`
+    /// of the C++ constructor. The delegate keeps `observer` as a `Weak` handle, and
+    /// notifies it of the changes of the refresh tokens. The default does nothing,
+    /// for a delegate whose notifications the caller forwards by hand.
+    fn set_token_service_observer(&mut self, _observer: Weak<RefCell<Self::Observer>>) {}
     /// `load_credentials_state()`.
     fn load_credentials_state(&self) -> LoadCredentialsState;
     /// `LoadCredentials`.
@@ -248,8 +253,12 @@ pub trait OAuthMultiloginTokenRequest<M: OAuth2AccessTokenManagerForService> {
     /// `StartAccessTokenRequest(token_manager, scopes)`: the request starts an
     /// access token request, with itself as the consumer.
     fn start_access_token_request(&mut self, token_manager: &M, scopes: ScopeSet);
-    /// `InvokeCallbackWithResult`: delivers the response.
-    fn invoke_callback_with_result(&mut self, response: OAuthMultiloginTokenResponse);
+    /// `InvokeCallbackWithResult`: delivers the response, or the error of the
+    /// access token request that it started.
+    fn invoke_callback_with_result(
+        &mut self,
+        result: Result<OAuthMultiloginTokenResponse, GoogleServiceAuthError>,
+    );
 }
 
 /// `ProfileOAuth2TokenService`.
@@ -331,6 +340,27 @@ where
             task_queue,
             device_id_recreation_enabled: true,
         }
+    }
+
+    /// `token_service_observation_.Observe(delegate_)`, which the C++ constructor
+    /// does. `new` returns the service by value, so it cannot hand out a `Weak`
+    /// handle to itself: the caller puts the service in an `Rc<RefCell<_>>` and
+    /// calls this once, before any delegate notification.
+    ///
+    /// The delegate notifies the service from inside its own methods, so the
+    /// caller must not hold a borrow of the service while it calls the delegate.
+    pub fn observe_delegate(service: &Rc<RefCell<Self>>)
+    where
+        D: ProfileOAuth2TokenServiceDelegate<Observer = dyn ProfileOAuth2TokenServiceObserver>
+            + 'static,
+        M: 'static,
+    {
+        let strong = Rc::clone(service) as Rc<RefCell<dyn ProfileOAuth2TokenServiceObserver>>;
+        let observer = Rc::downgrade(&strong);
+        service
+            .borrow_mut()
+            .delegate
+            .set_token_service_observer(observer);
     }
 
     /// Switches `RecreateDeviceIdIfNeeded` on or off. It is on by default, which
@@ -521,7 +551,9 @@ where
                         // BindPostTaskToCurrentDefault: the result runs on the queue.
                         task_queue.post(move || {
                             if let Some(request) = weak.upgrade() {
-                                request.borrow_mut().invoke_callback_with_result(response);
+                                request
+                                    .borrow_mut()
+                                    .invoke_callback_with_result(Ok(response));
                             }
                         });
                     }),
@@ -542,7 +574,9 @@ where
         let weak: Weak<RefCell<R>> = Rc::downgrade(request);
         self.task_queue.post(move || {
             if let Some(request) = weak.upgrade() {
-                request.borrow_mut().invoke_callback_with_result(response);
+                request
+                    .borrow_mut()
+                    .invoke_callback_with_result(Ok(response));
             }
         });
     }

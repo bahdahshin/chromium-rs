@@ -1,0 +1,63 @@
+[package]
+name = "chromeos-ash-s35"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/boca/babelorca"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s11 = { path = "../chromeos-ash-s11" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s14 = { path = "../chromeos-ash-s14" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+chromeos-ash-s34 = { path = "../chromeos-ash-s34" }
+chromeos-ash-s17 = { path = "../chromeos-ash-s17" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s21 = { path = "../chromeos-ash-s21" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromeos-ash-s30 = { path = "../chromeos-ash-s30" }
+chromeos-ash-s33 = { path = "../chromeos-ash-s33" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-content-settings-s1 = { path = "../components-content-settings-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s10 = { path = "../components-optimization-guide-s10" }
+components-optimization-guide-s12 = { path = "../components-optimization-guide-s12" }
+components-optimization-guide-s16 = { path = "../components-optimization-guide-s16" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+gpu-command-buffer-s9 = { path = "../gpu-command-buffer-s9" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

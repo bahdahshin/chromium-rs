@@ -48,7 +48,7 @@ use std::ops::Deref;
 use std::rc::{Rc, Weak};
 
 use chromium_base::metrics::Histograms;
-use chromium_base::time::Time;
+use chromium_base::time::{Time, TimeDelta};
 use chromium_mojom::bindings::{PendingReceiver, Receiver};
 use net_base_s1::schemeful_site::SchemefulSite;
 use net_base_s4::isolation_info::IsolationInfo;
@@ -60,7 +60,9 @@ use net_cookies_s1::cookie_util::CookieEnv;
 use net_cookies_s1::ref_unique_cookie_key::RefUniqueCookieKey;
 use net_cookies_s2::cookie_access_params::CookieAccessParams;
 use net_cookies_s2::cookie_access_result::CookieAccessResult;
-use net_cookies_s2::cookie_constants::{CookieSourceScheme, CookieSourceType};
+use net_cookies_s2::cookie_constants::{
+    CookieSourceScheme, CookieSourceType, HISTOGRAM_SAMPLE_PROBABILITY,
+};
 use net_cookies_s2::cookie_inclusion_status::{CookieInclusionStatus, ExclusionReason};
 use net_cookies_s2::cookie_options::CookieOptions;
 use net_cookies_s2::cookie_partition_key::CookiePartitionKey;
@@ -251,14 +253,36 @@ fn bound_top_frame_origin(isolation_info: &IsolationInfo) -> Origin {
         .unwrap_or_default()
 }
 
-/// The current time, `base::Time::Now()`, with one-second precision: the
-/// `chromium_base` time has no system clock with finer steps.
+/// The current time, `base::Time::Now()`, with microsecond precision.
 fn system_now() -> Time {
-    let seconds = std::time::SystemTime::now()
+    let micros = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|elapsed| elapsed.as_secs())
+        .map(|elapsed| elapsed.as_micros())
         .unwrap_or(0);
-    Time::from_time_t(i64::try_from(seconds).unwrap_or(i64::MAX))
+    Time::UNIX_EPOCH + TimeDelta::from_micros(i64::try_from(micros).unwrap_or(i64::MAX))
+}
+
+/// `base::ElapsedTimer::Elapsed()` in microseconds, for the duration samples.
+fn elapsed_micros(started: std::time::Instant) -> i64 {
+    i64::try_from(started.elapsed().as_micros()).unwrap_or(i64::MAX)
+}
+
+/// `base::ShouldRecordSubsampledMetric(probability)`: a random draw below
+/// `probability`. The draw comes from the std hash seed, which is random for
+/// each process, so no `chromium_base` random source is needed.
+fn should_record_subsampled_metric(probability: f64) -> bool {
+    use std::hash::{BuildHasher, Hasher};
+    let bits = std::collections::hash_map::RandomState::new()
+        .build_hasher()
+        .finish();
+    // The top 53 bits make a uniform value in [0, 1).
+    let unit = (bits >> 11) as f64 / (1u64 << 53) as f64;
+    unit < probability
+}
+
+/// The sampling of the UMA metrics that use `kHistogramSampleProbability`.
+fn sample_at_histogram_rate() -> bool {
+    should_record_subsampled_metric(HISTOGRAM_SAMPLE_PROBABILITY)
 }
 
 /// The `url::mojom::origin::Origin` of an origin. The nonce of an opaque
@@ -408,7 +432,12 @@ struct Env {
     should_record: fn() -> bool,
 }
 
-/// IDNA without ICU: no host that is not ASCII can be converted.
+/// The IDNA of the environment. `url::IDNToASCII` needs the UTS 46 mapping
+/// tables of ICU, and ICU is not in the source tree (there is no
+/// `third_party/icu`). Punycode alone is not the conversion: the mapping step
+/// (case folding, normalization, the validity table) changes the input first.
+/// So this reports every host as not convertible: a host that the trait is
+/// asked to convert is rejected.
 struct NoIdna;
 
 impl Idna for NoIdna {
@@ -435,11 +464,6 @@ fn histogram_script_cookie_expiration(
     } else {
         histograms.record("Cookie.ScriptExpirationInHoursLTEOneWeek.Subsampled", hours);
     }
-}
-
-/// `base::ShouldRecordSubsampledMetric` has no port: no sample is recorded.
-fn never_record() -> bool {
-    false
 }
 
 /// The shared part of the class. The callbacks hold a `Weak` to it.
@@ -527,7 +551,7 @@ impl RestrictedCookieManager {
             deps: Url::default(),
             idna: NoIdna,
             histograms: Histograms::default(),
-            should_record: never_record,
+            should_record: sample_at_histogram_rate,
         };
         let cookie_partition_key = CookiePartitionKey::from_network_isolation_key(
             &env.deps,
@@ -720,6 +744,25 @@ impl RestrictedCookieManagerInner {
         top_frame_origin: &Origin,
         storage_access_api_status: StorageAccessApiStatus,
     ) -> bool {
+        self.validate_access_to_cookies_at_with_metrics(
+            url,
+            site_for_cookies,
+            top_frame_origin,
+            storage_access_api_status,
+            true,
+        )
+    }
+
+    /// `ValidateAccessToCookiesAt` with `record_metrics`. When it is false, the
+    /// SiteForCookies and top frame origin samples are not recorded.
+    fn validate_access_to_cookies_at_with_metrics(
+        &self,
+        url: &GURL,
+        site_for_cookies: &SiteForCookies,
+        top_frame_origin: &Origin,
+        storage_access_api_status: StorageAccessApiStatus,
+        record_metrics: bool,
+    ) -> bool {
         let mut state = self.state.borrow_mut();
         if state.origin.opaque() {
             state.bad_messages.push(BadMessage {
@@ -730,12 +773,22 @@ impl RestrictedCookieManagerInner {
         // The C++ logs when the renderer and the bound context differ. That
         // difference is not an error for the access decision.
         if !self.prefer_bound_cookie_context {
-            let _site_for_cookies_ok = state
+            let site_for_cookies_ok = state
                 .isolation_info
                 .site_for_cookies()
                 .is_equivalent(site_for_cookies);
-            let _top_frame_origin_ok =
+            let top_frame_origin_ok =
                 *top_frame_origin == bound_top_frame_origin(&state.isolation_info);
+            if record_metrics && (self.env.should_record)() {
+                self.env.histograms.record(
+                    "Net.RestrictedCookieManager.SiteForCookiesOK.Subsampled",
+                    i64::from(site_for_cookies_ok),
+                );
+                self.env.histograms.record(
+                    "Net.RestrictedCookieManager.TopFrameOriginOK.Subsampled",
+                    i64::from(top_frame_origin_ok),
+                );
+            }
         }
         if !self.is_storage_access_potentially_allowed
             && storage_access_api_status != StorageAccessApiStatus::kNone
@@ -1015,7 +1068,17 @@ impl RestrictedCookieManagerInner {
                 result.push(cookie_item);
             }
         }
-        // The UMA sample of the partitioned cookies is not recorded.
+        if !result.is_empty() && self.is_partitioned_cookies_enabled() && (self.env.should_record)()
+        {
+            let partitioned = result
+                .iter()
+                .filter(|item| item.cookie.is_partitioned())
+                .count();
+            self.env.histograms.record(
+                "Net.RestrictedCookieManager.PartitionedCookiesInScript.Subsampled",
+                i64::try_from(partitioned).unwrap_or(i64::MAX),
+            );
+        }
 
         self.update_shared_memory_version_invalidation_timer(&result);
         // The user callback runs before the accesses are queued, as in the
@@ -1208,12 +1271,19 @@ impl RestrictedCookieManagerInner {
                 || cookie.partition_key() == partition_key.as_ref()
         );
 
+        let collect_metrics = (self.env.should_record)();
         let cookie_setting_overrides = self.get_cookie_setting_overrides(
             storage_access_api_status,
             is_ad_tagged,
             apply_devtools_overrides,
             false,
         );
+        if self.is_partitioned_cookies_enabled() && collect_metrics {
+            self.env.histograms.record(
+                "Net.RestrictedCookieManager.SetPartitionedCookie.Subsampled",
+                i64::from(cookie.is_partitioned()),
+            );
+        }
         // Check cookie accessibility with cookie_settings.
         let blocked = !self.cookie_settings.is_cookie_accessible(
             cookie,
@@ -1401,11 +1471,12 @@ impl RestrictedCookieManagerInner {
         storage_access_api_status: StorageAccessApiStatus,
     ) -> bool {
         let bad_before = self.state.borrow().bad_messages.len();
-        let ok = self.validate_access_to_cookies_at(
+        let ok = self.validate_access_to_cookies_at_with_metrics(
             url,
             site_for_cookies,
             top_frame_origin,
             storage_access_api_status,
+            false,
         );
         self.state.borrow_mut().bad_messages.truncate(bad_before);
         ok
@@ -1425,6 +1496,7 @@ impl RestrictedCookieManagerInner {
         apply_devtools_overrides: bool,
         cookie: &str,
     ) {
+        let started = std::time::Instant::now();
         if !self.validate_access_to_cookies_at(
             url,
             renderer_site_for_cookies,
@@ -1507,6 +1579,12 @@ impl RestrictedCookieManagerInner {
             apply_devtools_overrides,
             Box::new(|_: bool| {}),
         );
+        if (self.env.should_record)() {
+            self.env.histograms.record(
+                "Net.RestrictedCookieManager.SetCookieFromString.Duration.Subsampled",
+                elapsed_micros(started),
+            );
+        }
     }
 
     /// `GetCookiesString`. The callback gets the version that was current when
@@ -1559,6 +1637,7 @@ impl RestrictedCookieManagerInner {
         force_disable_third_party_cookies: bool,
         callback: Box<dyn FnOnce(u64, Option<ReadOnlyVersionRegion>, String)>,
     ) {
+        let started = std::time::Instant::now();
         if !self.validate_access_to_cookies_at(
             url,
             renderer_site_for_cookies,
@@ -1598,6 +1677,12 @@ impl RestrictedCookieManagerInner {
                 );
             }),
         );
+        if (self.env.should_record)() {
+            self.env.histograms.record(
+                "Net.RestrictedCookieManager.GetCookiesString.Duration.Subsampled",
+                elapsed_micros(started),
+            );
+        }
     }
 
     /// `GetAndPrepareSharedMemoryRegion`: the region of the shared version,

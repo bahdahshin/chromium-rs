@@ -2,13 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//! Port of `net/disk_cache/sql/sql_persistent_store.h` and `.cc`, in part.
+//! Port of `net/disk_cache/sql/sql_persistent_store.h` and `.cc`.
 //!
 //! This module has the nested types of `disk_cache::SqlPersistentStore`, the
-//! constants and free functions of its `.cc` file, and the members that do
-//! not touch the backend. The class itself is not here yet. Its members use
-//! `BackendShard`, `SqlSharedCacheManager` and `SqlAsyncTaskManager`, which are
-//! in no crate. Those names are therefore at module level: the Rust
+//! free functions of its `.cc` file, and the class [`SqlPersistentStore`]
+//! with its members. The shards, the shared cache manager and the task
+//! manager are in no crate, so the class takes them as the traits
+//! [`BackendShard`], [`SqlSharedCacheManager`] and [`SqlAsyncTaskManager`].
+//! The nested types are at module level, so the Rust
 //! `SqlPersistentStore::ResId` is [`ResId`], and so on.
 
 use std::cell::{Cell, RefCell};
