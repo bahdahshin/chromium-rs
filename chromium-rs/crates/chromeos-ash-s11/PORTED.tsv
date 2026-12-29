@@ -1,0 +1,159 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/phonehub/notification_manager.h	52	(file)	(file) Observer and NotificationManager traits, and NotificationManagerState
+chromeos/ash/components/phonehub/notification_manager.h	52	NotificationManager::Observer::OnNotificationsAdded	Observer::on_notifications_added
+chromeos/ash/components/phonehub/notification_manager.h	52	NotificationManager::Observer::OnNotificationsUpdated	Observer::on_notifications_updated
+chromeos/ash/components/phonehub/notification_manager.h	52	NotificationManager::Observer::OnNotificationsRemoved	Observer::on_notifications_removed
+chromeos/ash/components/phonehub/notification_manager.h	52	NotificationManager::DismissNotification	NotificationManager::dismiss_notification
+chromeos/ash/components/phonehub/notification_manager.h	52	NotificationManager::SendInlineReply	NotificationManager::send_inline_reply
+chromeos/ash/components/phonehub/notification_manager.cc	91	(file)	(file) no constants or types
+chromeos/ash/components/phonehub/notification_manager.cc	91	GetIdStream	notification_manager::get_id_stream
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::AddObserver	NotificationManager::add_observer
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::RemoveObserver	NotificationManager::remove_observer
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::NotifyNotificationsAdded	NotificationManager::notify_notifications_added
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::NotifyNotificationsUpdated	NotificationManager::notify_notifications_updated
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::NotifyNotificationsRemoved	NotificationManager::notify_notifications_removed
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::SetNotificationsInternal	NotificationManager::set_notifications_internal
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::RemoveNotificationsInternal	NotificationManager::remove_notifications_internal
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::ClearNotificationsInternal	NotificationManager::clear_notifications_internal
+chromeos/ash/components/phonehub/notification_manager.cc	91	NotificationManager::GetNotification	NotificationManager::get_notification
+chromeos/ash/components/phonehub/tether_controller.h	41	(file)	(file) TetherController trait, Observer trait and Status enum
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::Observer::OnTetherStatusChanged	Observer::on_tether_status_changed
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::Observer::OnAttemptConnectionScanFailed	Observer::on_attempt_connection_scan_failed
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::GetStatus	TetherController::get_status
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::ScanForAvailableConnection	TetherController::scan_for_available_connection
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::AttemptConnection	TetherController::attempt_connection
+chromeos/ash/components/phonehub/tether_controller.h	41	TetherController::Disconnect	TetherController::disconnect
+chromeos/ash/components/phonehub/tether_controller.cc	43	(file)	(file) no code besides the functions below
+chromeos/ash/components/phonehub/tether_controller.cc	43	TetherController::AddObserver	TetherController::add_observer
+chromeos/ash/components/phonehub/tether_controller.cc	43	TetherController::RemoveObserver	TetherController::remove_observer
+chromeos/ash/components/phonehub/tether_controller.cc	43	TetherController::NotifyStatusChanged	TetherController::notify_status_changed
+chromeos/ash/components/phonehub/tether_controller.cc	43	TetherController::NotifyAttemptConnectionScanFailed	TetherController::notify_attempt_connection_scan_failed
+chromeos/ash/components/phonehub/tether_controller.cc	43	operator<<	Status::fmt Display, prints the same text as the C++ stream operator
+chromeos/ash/components/system_info/battery_health.h	36	(file)	(file) BatteryHealth struct
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::SetCycleCount	BatteryHealth::set_cycle_count
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::SetBatteryWearPercentage	BatteryHealth::set_battery_wear_percentage
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::SetPowerTime	BatteryHealth::set_power_time
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::SetAccessibilityLabel	BatteryHealth::set_accessibility_label
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::SetBatteryPercentage	BatteryHealth::set_battery_percentage
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::GetCycleCount	BatteryHealth::get_cycle_count
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::GetBatteryWearPercentage	BatteryHealth::get_battery_wear_percentage
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::GetPowerTime	BatteryHealth::get_power_time
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::GetAccessibilityLabel	BatteryHealth::get_accessibility_label
+chromeos/ash/components/system_info/battery_health.h	36	BatteryHealth::GetBatteryPercentage	BatteryHealth::get_battery_percentage
+chromeos/ash/components/system_info/cpu_data.h	44	(file)	(file) CpuData struct
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::SetPercentUsageUser	CpuData::set_percent_usage_user
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::SetPercentUsageSystem	CpuData::set_percent_usage_system
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::SetPercentUsageFree	CpuData::set_percent_usage_free
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::SetAverageCpuTempCelsius	CpuData::set_average_cpu_temp_celsius
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::SetScalingAverageCurrentFrequencyKhz	CpuData::set_scaling_average_current_frequency_khz
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetPercentUsageUser	CpuData::get_percent_usage_user
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetPercentUsageSystem	CpuData::get_percent_usage_system
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetPercentUsageFree	CpuData::get_percent_usage_free
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetPercentUsageTotalString	CpuData::get_percent_usage_total_string
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetAverageCpuTempCelsius	CpuData::get_average_cpu_temp_celsius
+chromeos/ash/components/system_info/cpu_data.h	44	CpuData::GetScalingAverageCurrentFrequencyKhz	CpuData::get_scaling_average_current_frequency_khz
+chromeos/ash/components/system_info/cpu_usage_data.h	29	(file)	(file) CpuUsageData struct
+chromeos/ash/components/system_info/cpu_usage_data.h	29	CpuUsageData::GetUserTime	CpuUsageData::get_user_time
+chromeos/ash/components/system_info/cpu_usage_data.h	29	CpuUsageData::GetSystemTime	CpuUsageData::get_system_time
+chromeos/ash/components/system_info/cpu_usage_data.h	29	CpuUsageData::GetIdleTime	CpuUsageData::get_idle_time
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	(file)	(file) constant UNINITIALIZED
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::CpuUsageData	CpuUsageData::new (the default value comes from the Default impl)
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::IsInitialized	CpuUsageData::is_initialized
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::GetTotalTime	CpuUsageData::get_total_time
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::operator+	CpuUsageData::add
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::operator+=	CpuUsageData::add_assign
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::operator-	CpuUsageData::sub
+chromeos/ash/components/system_info/cpu_usage_data.cc	37	CpuUsageData::operator-=	CpuUsageData::sub_assign
+chromeos/ash/components/tether/device_status_util.h	12	(file)	(file) DEFAULT_CELL_CARRIER_NAME and NormalizedDeviceStatus
+chromeos/ash/components/tether/device_status_util.cc	32	(file)	(file) no code besides the function below
+chromeos/ash/components/tether/device_status_util.cc	32	NormalizeDeviceStatus	normalize_device_status
+chromeos/ash/components/tether/host_connection_metrics_logger.h	209	(file)	(file) the histogram enums, ConnectionToHostResult, ConnectionToHostInternalError and the logger struct
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	(file)	(file) histogram names and the enum-to-number tables
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::HostConnectionMetricsLogger	HostConnectionMetricsLogger::new
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordConnectionToHostResult	HostConnectionMetricsLogger::record_connection_to_host_result
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordInternalError	HostConnectionMetricsLogger::record_internal_error
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::OnActiveHostChanged	HostConnectionMetricsLogger::on_active_host_changed
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordConnectionResultFailure	HostConnectionMetricsLogger::record_connection_result_failure
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordConnectionResultFailureClientConnection	HostConnectionMetricsLogger::record_connection_result_failure_client_connection
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordConnectionResultFailureTetheringTimeout	HostConnectionMetricsLogger::record_connection_result_failure_tethering_timeout
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordConnectToHostDuration	HostConnectionMetricsLogger::record_connect_to_host_duration
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::RecordUnavoidableError	HostConnectionMetricsLogger::record_unavoidable_error
+chromeos/ash/components/tether/host_connection_metrics_logger.cc	221	HostConnectionMetricsLogger::SetClockForTesting	HostConnectionMetricsLogger::set_clock_for_testing
+chromeos/ash/components/timer_factory/timer_factory_impl.h	27	(file)	(file) OneShotTimer struct and the FactoryForTesting trait
+chromeos/ash/components/timer_factory/timer_factory_impl.h	27	TimerFactoryImpl::Factory::CreateInstance	FactoryForTesting::create_instance
+chromeos/ash/components/timer_factory/timer_factory_impl.cc	29	(file)	(file) the test factory is the thread local TEST_FACTORY
+chromeos/ash/components/timer_factory/timer_factory_impl.cc	29	GetTestFactory	TEST_FACTORY
+chromeos/ash/components/timer_factory/timer_factory_impl.cc	29	TimerFactoryImpl::Factory::Create	Factory::create
+chromeos/ash/components/timer_factory/timer_factory_impl.cc	29	TimerFactoryImpl::Factory::SetFactoryForTesting	Factory::set_factory_for_testing
+chromeos/ash/components/timer_factory/timer_factory_impl.cc	29	TimerFactoryImpl::CreateOneShotTimer	TimerFactoryImpl::create_one_shot_timer
+chromeos/ash/components/tether/message_transfer_operation.h	69	(file)	(file) MessageTransferHooks trait
+chromeos/ash/components/tether/message_transfer_operation.h	69	MessageTransferOperation::OnDeviceAuthenticated	MessageTransferHooks::on_device_authenticated
+chromeos/ash/components/tether/message_transfer_operation.h	69	MessageTransferOperation::OnMessageReceived	MessageTransferHooks::on_message_received
+chromeos/ash/components/tether/message_transfer_operation.h	69	MessageTransferOperation::OnOperationStarted	MessageTransferHooks::on_operation_started
+chromeos/ash/components/tether/message_transfer_operation.h	69	MessageTransferOperation::OnOperationFinished	MessageTransferHooks::on_operation_finished
+chromeos/ash/components/tether/message_transfer_operation.h	69	MessageTransferOperation::GetMessageTypeForConnection	MessageTransferHooks::message_type_for_connection
+chromeos/ash/components/tether/message_transfer_operation.cc	118	(file)	(file) constants CONNECTION_TIMEOUT_SECONDS and DEFAULT_MESSAGE_TIMEOUT_SECONDS, and the State and WeakPayloadListener types
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::MessageTransferOperation	MessageTransferOperation::new
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::~MessageTransferOperation	MessageTransferOperation::drop
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::Initialize	MessageTransferOperation::initialize
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::StopOperation	MessageTransferOperation::stop_operation
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::SendMessage	MessageTransferOperation::send_message
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::GetMessageTimeoutSeconds	MessageTransferHooks::message_timeout_seconds
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::OnConnectionAttemptComplete	MessageTransferOperation::on_connection_attempt_complete
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::OnDisconnected	MessageTransferOperation::on_disconnected
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::StartConnectionTimerForDevice	MessageTransferOperation::start_connection_timer_for_device
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::StartMessageTimerForDevice	MessageTransferOperation::start_message_timer_for_device
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::StartTimerForDevice	MessageTransferOperation::start_timer_for_device
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::StopTimerForDeviceIfRunning	MessageTransferOperation::stop_timer_for_device_if_running
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::OnTimeout	MessageTransferOperation::on_timeout
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::SetTimerFactoryForTest	MessageTransferOperation::set_timer_factory_for_test
+chromeos/ash/components/tether/message_transfer_operation.cc	118	MessageTransferOperation::GetDeviceId	MessageTransferOperation::get_device_id
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.h	36	(file)	(file) PersistentHostScanCacheImpl struct and its constants
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	(file)	(file) the dictionary keys are the constants in the same file
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	HostScanCacheEntryToDictionary	host_scan_cache_entry_to_dictionary
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	DictionaryToHostScanCacheEntry	dictionary_to_host_scan_cache_entry
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::RegisterPrefs	PersistentHostScanCacheImpl::register_prefs
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::PersistentHostScanCacheImpl	PersistentHostScanCacheImpl::new
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::GetStoredCacheEntries	PersistentHostScanCacheImpl::get_stored_cache_entries
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::SetHostScanResult	PersistentHostScanCacheImpl::set_host_scan_result
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::RemoveHostScanResultImpl	PersistentHostScanCacheImpl::remove_host_scan_result_impl
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::ExistsInCache	PersistentHostScanCacheImpl::exists_in_cache
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::GetTetherGuidsInCache	PersistentHostScanCacheImpl::get_tether_guids_in_cache
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::DoesHostRequireSetup	PersistentHostScanCacheImpl::does_host_require_setup
+chromeos/ash/components/tether/persistent_host_scan_cache_impl.cc	141	PersistentHostScanCacheImpl::StoreCacheEntriesToPrefs	PersistentHostScanCacheImpl::store_cache_entries_to_prefs
+chromeos/ash/components/tether/scanned_device_info.h	23	(file)	(file) ScannedDeviceInfo struct
+chromeos/ash/components/tether/scanned_device_info.cc	36	(file)	(file) no code besides the functions below
+chromeos/ash/components/tether/scanned_device_info.cc	36	ScannedDeviceInfo::ScannedDeviceInfo	ScannedDeviceInfo::new
+chromeos/ash/components/tether/scanned_device_info.cc	36	ScannedDeviceInfo::ScannedDeviceInfo	builtin Clone: the copy constructor, which derive(Clone) provides
+chromeos/ash/components/tether/scanned_device_info.cc	36	operator==	ScannedDeviceInfo::eq
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	(file)	(file) SynchronousShutdownObjectContainer trait
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::SynchronousShutdownObjectContainer	builtin no constructor: the trait has no state, and implementors build themselves
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::~SynchronousShutdownObjectContainer	builtin Drop: the trait has no state to free
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::active_host	SynchronousShutdownObjectContainer::active_host
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::host_scan_cache	SynchronousShutdownObjectContainer::host_scan_cache
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::host_scan_scheduler	SynchronousShutdownObjectContainer::host_scan_scheduler
+chromeos/ash/components/tether/synchronous_shutdown_object_container.h	24	SynchronousShutdownObjectContainer::tether_disconnector	SynchronousShutdownObjectContainer::tether_disconnector
+chromeos/ash/components/tether/tether_availability_operation.h	86	(file)	(file) TetherAvailabilityOperation types and the callback alias
+chromeos/ash/components/tether/tether_availability_operation.cc	175	(file)	(file) constant RESPONSE_DURATION_HISTOGRAM
+chromeos/ash/components/tether/tether_availability_operation.cc	175	IsTetheringAvailableWithValidDeviceStatus	is_tethering_available_with_valid_device_status
+chromeos/ash/components/tether/tether_availability_operation.cc	175	AreGmsCoreNotificationsDisabled	are_gms_core_notifications_disabled
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::Initializer::Initializer	Initializer::new
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::Initializer::Initialize	Initializer::initialize
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::TetherAvailabilityOperation	TetherAvailabilityOperation::new
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::OnDeviceAuthenticated	TetherAvailabilityOperation::on_device_authenticated
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::OnMessageReceived	TetherAvailabilityOperation::on_message_received
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::OnOperationFinished	TetherAvailabilityOperation::on_operation_finished
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::GetMessageTypeForConnection	TetherAvailabilityOperation::message_type_for_connection
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::SetTestDoubles	TetherAvailabilityOperation::set_test_doubles
+chromeos/ash/components/tether/tether_availability_operation.cc	175	TetherAvailabilityOperation::RecordTetherAvailabilityResponseDuration	TetherAvailabilityOperation::record_tether_availability_response_duration
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.h	54	(file)	(file) orchestrator Observer and Factory traits, and the TetherAvailabilityOperationOrchestrator trait
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.h	54	TetherAvailabilityOperationOrchestrator::Factory::CreateInstance	Factory::create_instance
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.h	54	TetherAvailabilityOperationOrchestrator::Observer::OnTetherAvailabilityResponse	Observer::on_tether_availability_response
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.h	54	TetherAvailabilityOperationOrchestrator::Start	TetherAvailabilityOperationOrchestrator::start
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	(file)	(file) the data members are in OrchestratorState
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator:: TetherAvailabilityOperationOrchestrator	OrchestratorBase::new
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator::StartOperation	OrchestratorBase::start_operation
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator::AddObserver	OrchestratorBase::add_observer
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator::RemoveObserver	OrchestratorBase::remove_observer
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator::OnScannedDeviceResult	OrchestratorBase::on_scanned_device_result
+chromeos/ash/components/tether/tether_availability_operation_orchestrator.cc	74	TetherAvailabilityOperationOrchestrator::NotifyObserversOfFinalScan	OrchestratorBase::notify_observers_of_final_scan

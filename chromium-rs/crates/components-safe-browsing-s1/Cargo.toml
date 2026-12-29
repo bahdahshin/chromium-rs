@@ -1,0 +1,26 @@
+[package]
+name = "components-safe-browsing-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s3 = { path = "../content-public-s3" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+url-s2 = { path = "../url-s2" }

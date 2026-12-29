@@ -1,0 +1,185 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/gvariant_ref.h	1334	(file)	GVariantRef, ObjectPath, ObjectPathCStr, TypeSignature, TypeSignatureCStr, Boxed, FilledMaybe, EmptyArrayOf, Ignored, DictEntry
+remoting/host/linux/gvariant_ref.h	1334	GVariantFrom	gvariant_from
+remoting/host/linux/gvariant_ref.h	1334	operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.h	1334	BoxedRef	boxed_ref
+remoting/host/linux/gvariant_ref.h	1334	operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.h	1334	FilledMaybeRef	filled_maybe_ref
+remoting/host/linux/gvariant_ref.h	1334	operator<=>	builtin Ord (derive)
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::GVariantRef	missing empty GVariantRef: a Rust value always holds a GVariant
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::GVariantRef	builtin Clone
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::From	GVariantRef::from_value
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::TryFrom	GVariantRef::from_value
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::Into	GVariantRef::into_value
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::TryInto	GVariantRef::into_value
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::Destructure	GVariantRef::destructure
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::TryDestructure	GVariantRef::try_destructure
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::begin	GVariantRef::begin
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::end	GVariantRef::end
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::size	GVariantRef::size
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::get	GVariantRef::get
+remoting/host/linux/gvariant_ref.h	1334	get	GVariantRef::get
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::LookUp	GVariantRef::look_up
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::string_view	GVariantRef::string_view
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::c_string	GVariantRef::c_string
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::TakeUnchecked	missing GLib pointer: a Rust value has no GVariant* (TakeUnchecked)
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::RefUnchecked	missing GLib pointer: a Rust value has no GVariant* (RefUnchecked)
+remoting/host/linux/gvariant_ref.h	1334	GVariantRef::RefSinkUnchecked	missing GLib pointer: a Rust value has no GVariant* (RefSinkUnchecked)
+remoting/host/linux/gvariant_ref.h	1334	ObjectPathCStr::ObjectPathCStr	ObjectPathCStr::try_from
+remoting/host/linux/gvariant_ref.h	1334	ObjectPathCStr::c_str	ObjectPathCStr::as_str
+remoting/host/linux/gvariant_ref.h	1334	operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.h	1334	TypeSignatureCStr::TypeSignatureCStr	TypeSignatureCStr::try_from
+remoting/host/linux/gvariant_ref.h	1334	TypeSignatureCStr::c_str	TypeSignatureCStr::as_str
+remoting/host/linux/gvariant_ref.h	1334	operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator*	ChildIterator::get
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator++	ChildIterator::next
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator++	ChildIterator::next
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator--	ChildIterator::sub_assign
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator--	ChildIterator::sub_assign
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator<=>	ChildIterator::partial_cmp
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator-	ChildIterator::sub
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator+	ChildIterator::add
+remoting/host/linux/gvariant_ref.h	1334	operator+	ChildIterator::add
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator-	ChildIterator::sub
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator+=	ChildIterator::add_assign
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator-=	ChildIterator::sub_assign
+remoting/host/linux/gvariant_ref.h	1334	Iterator::operator[]	ChildIterator::at
+remoting/host/linux/gvariant_ref.h	1334	Iterator::Iterator	builtin ChildIterator struct literal
+remoting/host/linux/gvariant_ref.h	1334	Mapping<T>::From	ToGVariant for &T::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<T>::TryFrom	ToGVariant for &T::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::optional<T>>::From	ToGVariant for Option<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::optional<T>>::TryFrom	ToGVariant for Option<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::optional<T>>::Into	FromGVariant for Option<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::optional<T>>::TryInto	FromGVariant for Option<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	FromRange	array_from_children
+remoting/host/linux/gvariant_ref.h	1334	TryFromRange	array_from_children
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::vector<T>>::From	ToGVariant for Vec<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::vector<T>>::TryFrom	ToGVariant for Vec<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::vector<T>>::Into	FromGVariant for Vec<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::vector<T>>::TryInto	FromGVariant for Vec<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::map<K, T>>::From	ToGVariant for BTreeMap<K, V>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::map<K, T>>::TryFrom	ToGVariant for BTreeMap<K, V>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::map<K, T>>::Into	FromGVariant for BTreeMap<K, V>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::map<K, T>>::TryInto	FromGVariant for BTreeMap<K, V>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::pair<K, T>>::From	ToGVariant for DictEntry<K, V>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::pair<K, T>>::TryFrom	ToGVariant for DictEntry<K, V>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::pair<K, T>>::Into	FromGVariant for DictEntry<K, V>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::pair<K, T>>::TryInto	FromGVariant for DictEntry<K, V>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<R>::From	ToGVariant for BTreeSet<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<R>::TryFrom	ToGVariant for BTreeSet<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::From	ToGVariant for tuples::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TryFrom	ToGVariant for tuples::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::Into	FromGVariant for tuples::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TryInto	FromGVariant for tuples::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TupleTryFrom	ToGVariant for tuples::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TupleTryFrom	ToGVariant for tuples::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TupleTryInto	FromGVariant for tuples::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::tuple<Types...>>::TupleTryInto	FromGVariant for tuples::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::From	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::TryFrom	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::Into	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::TryInto	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::VariantTryInto	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::VariantTryInto	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<std::variant<Types...>>::VariantInto	missing std::variant mapping: Rust enums need their own impls
+remoting/host/linux/gvariant_ref.h	1334	Mapping<GVariantRef<C>>::From	ToGVariant for GVariantRef::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<GVariantRef<C>>::Into	FromGVariant for GVariantRef::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<Boxed<T>>::From	ToGVariant for Boxed<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<Boxed<T>>::TryFrom	ToGVariant for Boxed<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<Boxed<T>>::Into	FromGVariant for Boxed<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<Boxed<T>>::TryInto	FromGVariant for Boxed<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<FilledMaybe<T>>::From	ToGVariant for FilledMaybe<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<FilledMaybe<T>>::TryFrom	ToGVariant for FilledMaybe<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<FilledMaybe<T>>::TryInto	FromGVariant for FilledMaybe<T>::from_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<EmptyArrayOf<C>>::From	ToGVariant for EmptyArrayOf<T>::to_gvariant
+remoting/host/linux/gvariant_ref.h	1334	Mapping<EmptyArrayOf<C>>::TryInto	FromGVariant for EmptyArrayOf<T>::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	(file)	ObjectPath, TypeSignature
+remoting/host/linux/gvariant_ref.cc	257	GVariantBase::raw	missing GLib pointer: a Rust value has no GVariant* (raw)
+remoting/host/linux/gvariant_ref.cc	257	GVariantBase::release	missing GLib pointer: a Rust value has no GVariant* (release)
+remoting/host/linux/gvariant_ref.cc	257	GVariantBase::GetType	GVariantRef::get_type
+remoting/host/linux/gvariant_ref.cc	257	GVariantBase::GVariantBase	missing GLib pointer: a Rust value has no GVariant* (pointer constructor); copy and move are builtin Clone
+remoting/host/linux/gvariant_ref.cc	257	operator==	builtin PartialEq
+remoting/host/linux/gvariant_ref.cc	257	GVariantRef::Take	missing GLib pointer: a Rust value has no GVariant* (Take)
+remoting/host/linux/gvariant_ref.cc	257	GVariantRef::Ref	missing GLib pointer: a Rust value has no GVariant* (Ref)
+remoting/host/linux/gvariant_ref.cc	257	GVariantRef::RefSink	missing GLib pointer: a Rust value has no GVariant* (RefSink)
+remoting/host/linux/gvariant_ref.cc	257	ObjectPathCStr::ObjectPathCStr	ObjectPathCStr::from
+remoting/host/linux/gvariant_ref.cc	257	ObjectPathCStr::TryFrom	ObjectPathCStr::try_from
+remoting/host/linux/gvariant_ref.cc	257	ObjectPathCStr::ObjectPathCStr	builtin ObjectPathCStr struct literal
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::ObjectPath	builtin Default (ObjectPath::default)
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::ObjectPath	ObjectPath::from
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::TryFrom	ObjectPath::try_from_string
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::value	ObjectPath::value
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::c_str	ObjectPath::c_str
+remoting/host/linux/gvariant_ref.cc	257	ObjectPath::ObjectPath	builtin ObjectPath struct literal
+remoting/host/linux/gvariant_ref.cc	257	TypeSignatureCStr::TypeSignatureCStr	TypeSignatureCStr::from
+remoting/host/linux/gvariant_ref.cc	257	TypeSignatureCStr::TryFrom	TypeSignatureCStr::try_from
+remoting/host/linux/gvariant_ref.cc	257	TypeSignatureCStr::TypeSignatureCStr	builtin TypeSignatureCStr struct literal
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::TypeSignature	builtin Default (TypeSignature::default)
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::TypeSignature	TypeSignature::from
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::TryFrom	TypeSignature::try_from_string
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::value	TypeSignature::value
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::c_str	TypeSignature::c_str
+remoting/host/linux/gvariant_ref.cc	257	TypeSignature::TypeSignature	builtin TypeSignature struct literal
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for bool::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for bool::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for u8::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for u8::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for i16::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for i16::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for u16::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for u16::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for i32::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for i32::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for u32::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for u32::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for i64::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for i64::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for u64::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for u64::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for f64::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for f64::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	CreateStringVariantUnchecked	string_from_utf8
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for String::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::TryFrom	ToGVariant for String::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for String::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for &str::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::TryFrom	string_from_utf8
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for &str::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::TryFrom	ToGVariant for &str::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for Ignored::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for Ignored::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for ObjectPathCStr::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for ObjectPath::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for ObjectPath::from_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for TypeSignatureCStr::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::From	ToGVariant for TypeSignature::to_gvariant
+remoting/host/linux/gvariant_ref.cc	257	Mapping::Into	FromGVariant for TypeSignature::from_gvariant
+remoting/host/linux/gvariant_dict_builder.h	23	(file)	GVariantDictBuilder
+remoting/host/linux/gvariant_dict_builder.h	23	GVariantDictBuilder::Add	GVariantDictBuilder::add
+remoting/host/linux/gvariant_dict_builder.cc	15	(file)	GVariantDictBuilder
+remoting/host/linux/gvariant_dict_builder.cc	15	GVariantDictBuilder::AddVariant	GVariantDictBuilder::add_variant
+remoting/host/linux/gvariant_dict_builder.cc	15	GVariantDictBuilder::Build	GVariantDictBuilder::build
+remoting/host/linux/host_type_environment.h	28	(file)	HostTypeEnvironment
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::GetUnitActiveState	HostTypeEnvironment::get_unit_active_state
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::IsUnitEnabled	HostTypeEnvironment::is_unit_enabled
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::EnableAndStartUnit	HostTypeEnvironment::enable_and_start_unit
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::DisableAndStopUnit	HostTypeEnvironment::disable_and_stop_unit
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::ListEnabledOrActiveUnits	HostTypeEnvironment::list_enabled_or_active_units
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::GetSessionRoutingConfigPath	HostTypeEnvironment::session_routing_config_path
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::GetHostTypeRecordPath	HostTypeEnvironment::host_type_record_path
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::MultiProcessConfigExists	HostTypeEnvironment::multi_process_config_exists
+remoting/host/linux/host_type_environment.h	28	HostTypeEnvironment::GetExpectedOwnerUid	HostTypeEnvironment::expected_owner_uid
+remoting/host/linux/host_type_environment.cc	132	(file)	SYSTEMCTL_PATH, HOST_TYPE_RECORD_FILE_NAME, MULTI_PROCESS_CONFIG_FILE_NAME
+remoting/host/linux/host_type_environment.cc	132	RunSystemctl	run_systemctl
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::GetUnitActiveState	HostTypeEnvironmentImpl::get_unit_active_state
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::IsUnitEnabled	HostTypeEnvironmentImpl::is_unit_enabled
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::EnableAndStartUnit	HostTypeEnvironmentImpl::enable_and_start_unit
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::DisableAndStopUnit	HostTypeEnvironmentImpl::disable_and_stop_unit
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::ListEnabledOrActiveUnits	HostTypeEnvironmentImpl::list_enabled_or_active_units
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::GetSessionRoutingConfigPath	HostTypeEnvironmentImpl::session_routing_config_path
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::GetHostTypeRecordPath	HostTypeEnvironmentImpl::host_type_record_path
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::MultiProcessConfigExists	HostTypeEnvironmentImpl::multi_process_config_exists
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironmentImpl::GetExpectedOwnerUid	HostTypeEnvironmentImpl::expected_owner_uid
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironment::Create	create
+remoting/host/linux/host_type_environment.cc	132	HostTypeEnvironment::IsUnitActive	HostTypeEnvironment::is_unit_active

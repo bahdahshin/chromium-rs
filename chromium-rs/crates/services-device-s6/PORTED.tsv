@@ -1,0 +1,121 @@
+# C++ file	lines	function	in Rust
+services/device/generic_sensor/orientation_util.h	11	(file)	declared function only; see compute_orientation_euler_angles_from_rotation_matrix
+services/device/generic_sensor/orientation_util.cc	62	(file)	constants: none; the anonymous namespace holds the radians helper
+services/device/generic_sensor/orientation_util.cc	62	ComputeOrientationEulerAnglesInRadiansFromRotationMatrix	euler_angles_in_radians_from_rotation_matrix
+services/device/generic_sensor/orientation_util.cc	62	ComputeOrientationEulerAnglesFromRotationMatrix	compute_orientation_euler_angles_from_rotation_matrix
+services/device/public/cpp/hid/hid_blocklist.h	61	(file)	WEB_HID_BLOCKLIST, WEB_HID_BLOCKLIST_ADDITIONS, ReportType, Entry, VendorProduct
+services/device/public/cpp/hid/hid_blocklist.h	61	HidBlocklist::GetDynamicEntryCountForTest	HidBlocklist::dynamic_entry_count_for_test
+services/device/public/cpp/hid/hid_blocklist.cc	319	(file)	STATIC_ENTRIES, KNOWN_SECURITY_KEYS, VENDOR_PRODUCT_RULE (Entry::vendor_product_rule)
+services/device/public/cpp/hid/hid_blocklist.cc	319	IsValidBlocklistEntry	is_valid_blocklist_entry
+services/device/public/cpp/hid/hid_blocklist.cc	319	GetReportsForType	reports_for_type
+services/device/public/cpp/hid/hid_blocklist.cc	319	MatchesUsage	matches_usage
+services/device/public/cpp/hid/hid_blocklist.cc	319	CheckBlocklistEntry	check_blocklist_entry
+services/device/public/cpp/hid/hid_blocklist.cc	319	IsHexComponent	is_hex_component
+services/device/public/cpp/hid/hid_blocklist.cc	319	IsReportTypeComponent	is_report_type_component
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::Get	HidBlocklist::new (the singleton is replaced by explicit arguments; see lib.rs)
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::IsVendorProductBlocked	HidBlocklist::is_vendor_product_blocked
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::IsVendorProductBlockedByEntry	HidBlocklist::is_vendor_product_blocked_by_entry
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::GetProtectedReportIds	HidBlocklist::get_protected_report_ids
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::IsKnownSecurityKey	HidBlocklist::is_known_security_key
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::GetKnownSecurityKeysForTesting	HidBlocklist::known_security_keys_for_testing
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::PopulateWithServerProvidedValues	HidBlocklist::populate_with_server_provided_values
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::ResetToDefaultValuesForTest	HidBlocklist::reset_to_default_values_for_test
+services/device/public/cpp/hid/hid_blocklist.cc	319	HidBlocklist::HidBlocklist	HidBlocklist::new
+services/device/hid/hid_device_info.h	99	(file)	HidPlatformDeviceId, PlatformDeviceIdEntry, PlatformDeviceIdMap
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::device	device
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::device_guid	device_guid
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::platform_device_id_map	platform_device_id_map
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::interface_id	interface_id
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::physical_device_id	physical_device_id
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::vendor_id	vendor_id
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::product_id	product_id
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::product_name	product_name
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::serial_number	serial_number
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::bus_type	bus_type
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::collections	collections
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::has_report_id	has_report_id
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::max_input_report_size	max_input_report_size
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::max_output_report_size	max_output_report_size
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::max_feature_report_size	max_feature_report_size
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::report_descriptor	report_descriptor
+services/device/hid/hid_device_info.h	99	HidDeviceInfo::device_node	device_node
+services/device/hid/hid_device_info.cc	142	(file)	none beyond the functions
+services/device/hid/hid_device_info.cc	142	HidDeviceInfo::PlatformDeviceIdEntry::PlatformDeviceIdEntry	PlatformDeviceIdEntry::new
+services/device/hid/hid_device_info.cc	142	HidDeviceInfo::HidDeviceInfo	HidDeviceInfo::from_report_descriptor
+services/device/hid/hid_device_info.cc	142	HidDeviceInfo::HidDeviceInfo	HidDeviceInfo::from_collection
+services/device/hid/hid_device_info.cc	142	HidDeviceInfo::AppendDeviceInfo	HidDeviceInfo::append_device_info
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.h	33	(file)	SharedRandomizationState (declaration only)
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	(file)	SHARED_STATE, STATE_BASE_THRESHOLDS, STATE_RANDOMIZED_THRESHOLDS, THRESHOLD_DELTA, MIN/MAX_RANDOMIZATION_TIME_IN_SECONDS
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::CreateOrGet	SharedRandomizationState::create_or_get
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::is_randomized_thresholds_active	SharedRandomizationState::is_randomized_thresholds_active
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::randomization_time	SharedRandomizationState::randomization_time
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::SharedRandomizationState	SharedRandomizationState::new
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::~SharedRandomizationState	builtin Drop (the Weak in SHARED_STATE stops returning it)
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::ActivateRandomizedThresholds	SharedRandomizationState::activate_randomized_thresholds
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::ActivateBaseThresholds	SharedRandomizationState::activate_base_thresholds
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	SharedRandomizationState::ScheduleNextTimer	SharedRandomizationState::schedule_next_timer
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::~CpuPressureConverter	builtin Drop (Option<Rc> drops the state)
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::state_thresholds	CpuPressureConverter::state_thresholds
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::hysteresis_threshold_delta	CpuPressureConverter::hysteresis_threshold_delta
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::EnableStateRandomizationMitigation	CpuPressureConverter::enable_state_randomization_mitigation
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::DisableStateRandomizationMitigation	CpuPressureConverter::disable_state_randomization_mitigation
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::GetRandomizationTimeForTesting	CpuPressureConverter::get_randomization_time_for_testing
+services/device/public/cpp/compute_pressure/cpu_pressure_converter.cc	146	CpuPressureConverter::CalculateState	CpuPressureConverter::calculate_state
+services/device/public/cpp/hid/hid_device_filter.h	29	(file)	HidDeviceFilter
+services/device/public/cpp/hid/hid_device_filter.cc	60	(file)	none beyond the functions
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::HidDeviceFilter	HidDeviceFilter::new
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::~HidDeviceFilter	builtin Drop
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::SetVendorId	HidDeviceFilter::set_vendor_id
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::SetProductId	HidDeviceFilter::set_product_id
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::SetUsagePage	HidDeviceFilter::set_usage_page
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::SetUsage	HidDeviceFilter::set_usage
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::Matches	HidDeviceFilter::matches
+services/device/public/cpp/hid/hid_device_filter.cc	60	HidDeviceFilter::MatchesAny	HidDeviceFilter::matches_any
+services/device/serial/bluetooth_serial_port_impl.h	87	(file)	class declaration only; see the BluetoothSerialPortImpl rows
+services/device/serial/bluetooth_serial_port_impl.cc	423	(file)	constants: OPEN_SOCKET_RESULT_HISTOGRAM, CHUNK_SIZE; see the Rust module
+services/device/serial/bluetooth_serial_port_impl.cc	423	RecordOpenSocketResult	BluetoothSerialPortImpl::on_socket_connected (histogram inline; also on_socket_connected_error)
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::Open	BluetoothSerialPortImpl::open
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::BluetoothSerialPortImpl	builtin
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::~BluetoothSerialPortImpl	builtin
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OpenSocket	BluetoothSerialPortImpl::open_socket
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnSocketConnected	BluetoothSerialPortImpl::on_socket_connected
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnSocketConnectedError	BluetoothSerialPortImpl::on_socket_connected_error
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::StartWriting	BluetoothSerialPortImpl::start_writing
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::StartReading	BluetoothSerialPortImpl::start_reading
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::ReadFromSocketAndWriteOut	BluetoothSerialPortImpl::read_from_socket_and_write_out
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::ResetReceiveBuffer	BluetoothSerialPortImpl::reset_receive_buffer
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::ReadMore	BluetoothSerialPortImpl::read_more
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnBluetoothSocketReceive	BluetoothSerialPortImpl::on_bluetooth_socket_receive
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnBluetoothSocketReceiveError	BluetoothSerialPortImpl::on_bluetooth_socket_receive_error
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::WriteToSocket	BluetoothSerialPortImpl::write_to_socket
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::WriteMore	BluetoothSerialPortImpl::write_more
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnBluetoothSocketSend	BluetoothSerialPortImpl::on_bluetooth_socket_send
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnBluetoothSocketSendError	BluetoothSerialPortImpl::on_bluetooth_socket_send_error
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::OnSocketDisconnected	BluetoothSerialPortImpl::on_socket_disconnected
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::Flush	BluetoothSerialPortImpl::flush
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::Drain	BluetoothSerialPortImpl::drain
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::GetControlSignals	BluetoothSerialPortImpl::get_control_signals
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::SetControlSignals	BluetoothSerialPortImpl::set_control_signals
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::ConfigurePort	BluetoothSerialPortImpl::configure_port
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::GetPortInfo	BluetoothSerialPortImpl::get_port_info
+services/device/serial/bluetooth_serial_port_impl.cc	423	BluetoothSerialPortImpl::Close	BluetoothSerialPortImpl::close
+services/metrics/public/cpp/mojo_ukm_recorder.h	37	(file)	class declaration only; see the MojoUkmRecorder rows
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	(file)	no constants; the methods are below
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::Create	MojoUkmRecorder::create
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::MojoUkmRecorder	MojoUkmRecorder::create (the constructor body: the pipe and the factory call)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::GetWeakPtr	MojoUkmRecorder::get_weak_ptr
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::UpdateSourceURL	UkmRecorder::update_source_url (MojoUkmRecorder impl)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::UpdateAppURL	UkmRecorder::update_app_url (MojoUkmRecorder impl; panics: NOTREACHED)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::RecordNavigation	UkmRecorder::record_navigation (MojoUkmRecorder impl; panics: NOTREACHED)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::AddEntry	UkmRecorder::add_entry (MojoUkmRecorder impl)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::RecordWebDXFeatures	UkmRecorder::record_web_dx_features (MojoUkmRecorder impl; panics: NOTREACHED)
+services/metrics/public/cpp/mojo_ukm_recorder.cc	42	MojoUkmRecorder::MarkSourceForDeletion	UkmRecorder::mark_source_for_deletion (MojoUkmRecorder impl; panics: NOTREACHED)
+services/data_decoder/public/cpp/decode_image.h	39	(file)	declarations only; see the decode_image rows
+services/data_decoder/public/cpp/decode_image.cc	102	(file)	constants: DEFAULT_MAX_SIZE_IN_BYTES
+services/data_decoder/public/cpp/decode_image.cc	102	OnDecodeImage	decode_image_using_service_process (reply closure)
+services/data_decoder/public/cpp/decode_image.cc	102	OnDecodeImages	decode_animation (reply closure)
+services/data_decoder/public/cpp/decode_image.cc	102	DecodeImageUsingServiceProcess	decode_image_using_service_process
+services/data_decoder/public/cpp/decode_image.cc	102	DecodeImageIsolated	decode_image_isolated
+services/data_decoder/public/cpp/decode_image.cc	102	DecodeImage	decode_image
+services/data_decoder/public/cpp/decode_image.cc	102	DecodeAnimationIsolated	decode_animation_isolated
+services/data_decoder/public/cpp/decode_image.cc	102	DecodeAnimation	decode_animation

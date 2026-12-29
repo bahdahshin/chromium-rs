@@ -1,0 +1,23 @@
+[package]
+name = "services-device-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-services-s1 = { path = "../components-services-s1" }
+services-device-geolocation-2 = { path = "../services-device-geolocation-2" }
+services-device-s1 = { path = "../services-device-s1" }
+services-network-s5 = { path = "../services-network-s5" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-preferences-tracked-1 = { path = "../services-preferences-tracked-1" }
+services-service-manager-public-cpp-1 = { path = "../services-service-manager-public-cpp-1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }

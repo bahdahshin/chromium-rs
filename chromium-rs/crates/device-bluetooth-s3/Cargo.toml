@@ -1,0 +1,19 @@
+[package]
+name = "device-bluetooth-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/bluetooth/floss"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }

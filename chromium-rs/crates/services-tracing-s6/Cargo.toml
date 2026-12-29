@@ -1,0 +1,26 @@
+[package]
+name = "services-tracing-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/tracing/public/cpp/perfetto"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

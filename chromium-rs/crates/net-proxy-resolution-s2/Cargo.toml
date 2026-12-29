@@ -1,0 +1,30 @@
+[package]
+name = "net-proxy-resolution-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/proxy_resolution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-nqe-s2 = { path = "../net-nqe-s2" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-url-request-s1 = { path = "../net-url-request-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

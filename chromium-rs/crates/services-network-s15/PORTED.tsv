@@ -1,0 +1,168 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	(file)	exclusion_reason_bit
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::SiteForCookiesDataView, net::SiteForCookies>::site	site_for_cookies_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::SiteForCookiesDataView, net::SiteForCookies>::schemefully_same	site_for_cookies_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::ExclusionReasonsDataView, net::CookieInclusionStatus::ExclusionReasonBitset>::exclusions_bitmask	exclusion_reasons_to_bitmask
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::WarningReasonsDataView, net::CookieInclusionStatus::WarningReasonBitset>::warnings_bitmask	warning_reasons_to_bitmask
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::CookieInclusionStatusDataView, net::CookieInclusionStatus>::exclusion_reasons	cookie_inclusion_status_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::CookieInclusionStatusDataView, net::CookieInclusionStatus>::warning_reasons	cookie_inclusion_status_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.h	75	StructTraits<network::mojom::CookieInclusionStatusDataView, net::CookieInclusionStatus>::exemption_reason	cookie_inclusion_status_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	(file)	exemption_reason_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	StructTraits:: Read	site_for_cookies_from_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	EnumTraits:: ToMojom	exemption_reason_to_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	EnumTraits:: FromMojom	exemption_reason_from_mojom
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	StructTraits:: Read	exclusion_reasons_from_bitmask
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	StructTraits:: Read	warning_reasons_from_bitmask
+services/network/public/cpp/cookie_manager_shared_mojom_traits.cc	100	StructTraits:: Read	cookie_inclusion_status_from_mojom
+services/network/public/cpp/cross_origin_opener_policy.h	35	(file)	CrossOriginOpenerPolicy
+services/network/public/cpp/cross_origin_opener_policy.cc	60	(file)	CrossOriginOpenerPolicy
+services/network/public/cpp/cross_origin_opener_policy.cc	60	IsAccessFromCoopPage	is_access_from_coop_page
+services/network/public/cpp/cross_origin_opener_policy.cc	60	CoopAccessReportTypeToString	coop_access_report_type_to_string
+services/network/public/cpp/cross_origin_opener_policy.cc	60	AugmentCoopWithCoep	augment_coop_with_coep
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	(file)	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	StructTraits<network::mojom::CrossOriginOpenerPolicyDataView, network::CrossOriginOpenerPolicy>::value	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	StructTraits<network::mojom::CrossOriginOpenerPolicyDataView, network::CrossOriginOpenerPolicy>::reporting_endpoint	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	StructTraits<network::mojom::CrossOriginOpenerPolicyDataView, network::CrossOriginOpenerPolicy>::report_only_value	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	StructTraits<network::mojom::CrossOriginOpenerPolicyDataView, network::CrossOriginOpenerPolicy>::report_only_reporting_endpoint	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.h	38	StructTraits<network::mojom::CrossOriginOpenerPolicyDataView, network::CrossOriginOpenerPolicy>::soap_by_default_value	cross_origin_opener_policy_to_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.cc	19	(file)	cross_origin_opener_policy_from_mojom
+services/network/public/cpp/cross_origin_opener_policy_mojom_traits.cc	19	StructTraits:: Read	cross_origin_opener_policy_from_mojom
+services/network/public/cpp/declarative_performance_observer_parser.h	14	(file)	parse_declarative_performance_observer_policy
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	(file)	parse_declarative_performance_observer_policy
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	ParseEntryType	parse_entry_type
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	FindItem	find_item
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	FindInnerList	find_inner_list
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	ParseDeclarativePerformanceObserverPolicy	parse_declarative_performance_observer_policy
+services/network/public/cpp/declarative_performance_observer_parser.cc	109	DoesDeclarativePerformanceObserverHeaderObserveNavigation	does_declarative_performance_observer_header_observe_navigation
+services/network/public/cpp/devtools_observer_util.h	17	(file)	extract_dev_tools_info_from_request
+services/network/public/cpp/devtools_observer_util.cc	26	(file)	extract_dev_tools_info_from_response_head
+services/network/public/cpp/devtools_observer_util.cc	26	ExtractDevToolsInfo	extract_dev_tools_info_from_response_head
+services/network/public/cpp/devtools_observer_util.cc	26	ExtractDevToolsInfo	extract_dev_tools_info_from_request
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	(file)	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::AddressMapDataView, net::AddressMapOwnerLinux::AddressMap>::address_map	address_map_from_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::OnlineLinksDataView, std::unordered_set<int>>::online_links	online_links_from_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::IfAddrMsgDataView, struct ifaddrmsg>::ifa_family	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::IfAddrMsgDataView, struct ifaddrmsg>::ifa_prefixlen	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::IfAddrMsgDataView, struct ifaddrmsg>::ifa_flags	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::IfAddrMsgDataView, struct ifaddrmsg>::ifa_scope	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.h	51	StructTraits<network::mojom::IfAddrMsgDataView, struct ifaddrmsg>::ifa_index	if_addr_msg_to_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.cc	38	(file)	if_addr_msg_from_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.cc	38	StructTraits:: Read	address_map_from_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.cc	38	StructTraits< network::mojom::OnlineLinksDataView, std::unordered_set<int>>::Read	online_links_from_mojom
+services/network/public/cpp/network_interface_change_listener_mojom_traits.cc	38	StructTraits::Read	if_addr_msg_from_mojom
+services/network/public/cpp/network_isolation_partition_mojom_traits.h	16	(file)	network_isolation_partition_to_mojom
+services/network/public/cpp/network_isolation_partition_mojom_traits.cc	42	(file)	network_isolation_partition_from_mojom
+services/network/public/cpp/network_isolation_partition_mojom_traits.cc	42	EnumTraits:: FromMojom	network_isolation_partition_from_mojom
+services/network/public/cpp/network_isolation_partition_mojom_traits.cc	42	EnumTraits::ToMojom	network_isolation_partition_to_mojom
+services/network/public/cpp/self_deleting_url_loader_factory.h	37	(file)	SelfDeletingUrlLoaderFactory
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	(file)	SelfDeletingUrlLoaderFactory
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	SelfDeletingURLLoaderFactory::SelfDeletingURLLoaderFactory	make_self_deleting
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	SelfDeletingURLLoaderFactory::DisconnectReceiversAndDestroy	disconnect_receivers_and_destroy
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	SelfDeletingURLLoaderFactory::Clone	SelfDeletingUrlLoaderFactory::clone
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	SelfDeletingURLLoaderFactory::ReportBadMessage	report_bad_message
+services/network/public/cpp/self_deleting_url_loader_factory.cc	39	SelfDeletingURLLoaderFactory::OnDisconnect	on_disconnect
+services/network/public/cpp/not_implemented_url_loader_factory.h	37	(file)	NotImplementedUrlLoaderFactory
+services/network/public/cpp/not_implemented_url_loader_factory.cc	36	(file)	NotImplementedUrlLoaderFactory
+services/network/public/cpp/not_implemented_url_loader_factory.cc	36	NotImplementedURLLoaderFactory::NotImplementedURLLoaderFactory	create
+services/network/public/cpp/not_implemented_url_loader_factory.cc	36	NotImplementedURLLoaderFactory::CreateLoaderAndStart	NotImplementedUrlLoaderFactory::create_loader_and_start
+services/network/public/cpp/not_implemented_url_loader_factory.cc	36	NotImplementedURLLoaderFactory::Create	create
+services/network/public/cpp/ocsp_verify_result_mojom_traits.h	44	(file)	ocsp_verify_result_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.h	44	StructTraits<network::mojom::OCSPVerifyResultDataView, bssl::OCSPVerifyResult>::response_status	ocsp_verify_result_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.h	44	StructTraits<network::mojom::OCSPVerifyResultDataView, bssl::OCSPVerifyResult>::revocation_status	ocsp_verify_result_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	(file)	response_status_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	EnumTraits:: ToMojom	response_status_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	EnumTraits:: FromMojom	response_status_from_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	EnumTraits::ToMojom	revocation_status_to_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	EnumTraits:: FromMojom	revocation_status_from_mojom
+services/network/public/cpp/ocsp_verify_result_mojom_traits.cc	101	StructTraits::Read	ocsp_verify_result_from_mojom
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.h	15	(file)	unload_deprecation_allowed_hosts
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.cc	70	(file)	unload_deprecation_allowed_for_host
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.cc	70	UnloadDeprecationAllowedHosts	unload_deprecation_allowed_hosts
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.cc	70	IsIncludedInGradualRollout	is_included_in_gradual_rollout
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.cc	70	UnloadDeprecationAllowedForHost	unload_deprecation_allowed_for_host
+services/network/public/cpp/permissions_policy/permissions_policy_features_internal.cc	70	UnloadDeprecationAllowedForOrigin	unload_deprecation_allowed_for_origin
+services/network/public/cpp/proxy_config_mojom_traits.h	194	(file)	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyListDataView, net::ProxyList>::proxies	proxy_list_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::bypass_rules	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::reverse_bypass	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::type	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::single_proxies	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::proxies_for_http	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::proxies_for_https	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::proxies_for_ftp	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyRulesDataView, net::ProxyConfig::ProxyRules>::fallback_proxies	proxy_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DnsProbeConditionDataView, net::ProxyConfig::ProxyOverrideRule::DnsProbeCondition>::host	dns_probe_condition_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DnsProbeConditionDataView, net::ProxyConfig::ProxyOverrideRule::DnsProbeCondition>::result	dns_probe_condition_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyOverrideRuleDataView, net::ProxyConfig::ProxyOverrideRule>::destination_matchers	proxy_override_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyOverrideRuleDataView, net::ProxyConfig::ProxyOverrideRule>::exclude_destination_matchers	proxy_override_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyOverrideRuleDataView, net::ProxyConfig::ProxyOverrideRule>::dns_conditions	proxy_override_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyOverrideRuleDataView, net::ProxyConfig::ProxyOverrideRule>::proxy_list	proxy_override_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DynamicRoutingRuleDataView, net::ProxyConfig::DynamicRoutingRule>::destination_matchers	dynamic_routing_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DynamicRoutingRuleDataView, net::ProxyConfig::DynamicRoutingRule>::proxy_list	dynamic_routing_rule_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DynamicRoutingConfigDataView, net::ProxyConfig::DynamicRoutingConfig>::is_update_in_progress	dynamic_routing_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::DynamicRoutingConfigDataView, net::ProxyConfig::DynamicRoutingConfig>::routing_rules	dynamic_routing_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::auto_detect	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::from_system	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::pac_url	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::pac_mandatory	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::proxy_rules	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::proxy_override_rules	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.h	194	StructTraits<network::mojom::ProxyConfigDataView, net::ProxyConfig>::dynamic_routing_config	proxy_config_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	(file)	proxy_host_matching_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits::rules	proxy_host_matching_rules_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	proxy_host_matching_rules_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits::Read	proxy_list_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	EnumTraits:: ToMojom	proxy_rules_type_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	EnumTraits:: FromMojom	proxy_rules_type_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	EnumTraits:: ToMojom	dns_probe_result_to_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	EnumTraits:: FromMojom	dns_probe_result_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	proxy_rules_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	dns_probe_condition_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	proxy_override_rule_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	dynamic_routing_rule_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits:: Read	dynamic_routing_config_from_mojom
+services/network/public/cpp/proxy_config_mojom_traits.cc	173	StructTraits::Read	proxy_config_from_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	(file)	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::url	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::attempted_uploads	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::successful_uploads	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::attempted_reports	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::successful_reports	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::priority	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::weight	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::origin	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::group_name	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::network_anonymization_key	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.h	55	StructTraits<network::mojom::ReportingApiEndpointDataView, net::ReportingEndpoint>::reporting_source	reporting_endpoint_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.cc	31	(file)	url_to_mojom
+services/network/public/cpp/reporting_api_endpoint_mojom_traits.cc	31	StructTraits:: Read	reporting_endpoint_from_mojom
+services/network/public/cpp/source_type_mojom_traits.h	15	(file)	source_type_to_mojom
+services/network/public/cpp/source_type_mojom_traits.cc	43	(file)	source_type_from_mojom
+services/network/public/cpp/source_type_mojom_traits.cc	43	EnumTraits::ToMojom	source_type_to_mojom
+services/network/public/cpp/source_type_mojom_traits.cc	43	EnumTraits::FromMojom	source_type_from_mojom
+services/network/public/cpp/x509_certificate_mojom_traits.h	31	(file)	x509_certificate_to_mojom
+services/network/public/cpp/x509_certificate_mojom_traits.h	31	StructTraits<network::mojom::X509CertificateDataView, scoped_refptr<net::X509Certificate>>::IsNull	x509_certificate_to_mojom
+services/network/public/cpp/x509_certificate_mojom_traits.h	31	StructTraits<network::mojom::X509CertificateDataView, scoped_refptr<net::X509Certificate>>::SetToNull	x509_certificate_from_mojom
+services/network/public/cpp/x509_certificate_mojom_traits.h	31	StructTraits<network::mojom::X509CertificateDataView, scoped_refptr<net::X509Certificate>>::cert	cert_bytes
+services/network/public/cpp/x509_certificate_mojom_traits.cc	43	(file)	x509_certificate_from_mojom
+services/network/public/cpp/x509_certificate_mojom_traits.cc	43	StructTraits<network::mojom::X509CertificateDataView, scoped_refptr<net::X509Certificate>>:: intermediates	intermediates_bytes
+services/network/public/cpp/x509_certificate_mojom_traits.cc	43	StructTraits<network::mojom::X509CertificateDataView, scoped_refptr<net::X509Certificate>>:: Read	x509_certificate_from_mojom
+services/video_capture/devices_changed_notifier.h	27	(file)	DevicesChangedNotifier
+services/video_capture/devices_changed_notifier.cc	34	(file)	DevicesChangedNotifier
+services/video_capture/devices_changed_notifier.cc	34	DevicesChangedNotifier::DevicesChangedNotifier	DevicesChangedNotifier::new
+services/video_capture/devices_changed_notifier.cc	34	DevicesChangedNotifier::~DevicesChangedNotifier	builtin Drop
+services/video_capture/devices_changed_notifier.cc	34	DevicesChangedNotifier::RegisterObserver	DevicesChangedNotifier::register_observer
+services/video_capture/devices_changed_notifier.cc	34	DevicesChangedNotifier::OnDevicesChanged	DevicesChangedNotifier::on_devices_changed
+services/video_capture/devices_changed_notifier.cc	34	DevicesChangedNotifier::UpdateObservers	DevicesChangedNotifier::update_observers
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	(file)	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::float32	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::float16	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::int32	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::uint32	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::int64	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::uint64	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::int8	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::uint8	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::int4	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::uint4	supported_data_types_to_mojom
+services/webnn/public/mojom/supported_data_types_mojom_traits.h	76	StructTraits<webnn::mojom::SupportedDataTypesDataView, webnn::SupportedDataTypes>::Read	supported_data_types_from_mojom

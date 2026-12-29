@@ -1,0 +1,110 @@
+# C++ file	lines	function	in Rust
+components/endpoint_fetcher/endpoint_fetcher.h	243	(file)	types and constants: EndpointResponse, RequestParams, HeaderList, OutgoingRequest, LoadResult, CredentialsMode, FetchErrorType, HttpMethod, AuthType (endpoint_fetcher.rs)
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Header::Header	Header::new
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::auth_type	RequestParams::auth_type
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::url	RequestParams::url
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::http_method	RequestParams::http_method
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::timeout	RequestParams::timeout
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::post_data	RequestParams::post_data
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::headers	RequestParams::headers
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::cors_exempt_headers	RequestParams::cors_exempt_headers
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::annotation_tag	RequestParams::annotation_tag
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::content_type	RequestParams::content_type
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetUrl	RequestParamsBuilder::set_url
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetTimeout	RequestParamsBuilder::set_timeout
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetCredentialsMode	RequestParamsBuilder::set_credentials_mode
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetRedirectMode	RequestParamsBuilder::set_redirect_mode
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetMaxRetries	RequestParamsBuilder::set_max_retries
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetSetSiteForCookies	RequestParamsBuilder::set_set_site_for_cookies
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetUploadProgressCallback	RequestParamsBuilder::set_upload_progress_callback
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetPostData	RequestParamsBuilder::set_post_data
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetHeaders	RequestParamsBuilder::set_headers
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetHeaders	RequestParamsBuilder::set_headers_legacy
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetCorsExemptHeaders	RequestParamsBuilder::set_cors_exempt_headers
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetCorsExemptHeaders	RequestParamsBuilder::set_cors_exempt_headers_legacy
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetAuthType	RequestParamsBuilder::set_auth_type
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetContentType	RequestParamsBuilder::set_content_type
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetOAuthConsumerId	RequestParamsBuilder::set_oauth_consumer_id
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetConsentLevel	RequestParamsBuilder::set_consent_level
+components/endpoint_fetcher/endpoint_fetcher.h	243	EndpointFetcher::RequestParams::Builder::SetChannel	RequestParamsBuilder::set_channel
+components/endpoint_fetcher/endpoint_fetcher.cc	313	(file)	types and constants: kNumRetries, kContentTypeKey, kDeveloperKey, kDefaultTimeOut as TimeDelta::ZERO start and 30 s is the caller's (endpoint_fetcher.rs)
+components/endpoint_fetcher/endpoint_fetcher.cc	313	GetHttpMethodString	get_http_method_string
+components/endpoint_fetcher/endpoint_fetcher.cc	313	OnRedirect	on_redirect
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::RequestParams::RequestParams	RequestParams::new
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::RequestParams::Builder::Builder	RequestParamsBuilder::new
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::RequestParams::Builder::Builder	RequestParamsBuilder::from_params
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::RequestParams::Builder::Build	RequestParamsBuilder::build
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::EndpointFetcher	EndpointFetcher::new
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::EndpointFetcher	EndpointFetcher::new_for_subclass
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::Fetch	EndpointFetcher::fetch
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::PerformRequest	EndpointFetcher::perform_request
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::OnAuthTokenFetched	EndpointFetcher::on_auth_token_fetched
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::PerformHttpRequest	EndpointFetcher::perform_http_request
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::OnResponseFetched	EndpointFetcher::on_response_fetched
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::GetCredentialsMode	EndpointFetcher::get_credentials_mode
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::GetMaxRetries	EndpointFetcher::get_max_retries
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::GetSetSiteForCookies	EndpointFetcher::get_set_site_for_cookies
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::GetUploadProgressCallback	EndpointFetcher::get_upload_progress_callback
+components/endpoint_fetcher/endpoint_fetcher.cc	313	EndpointFetcher::GetUrlForTesting	EndpointFetcher::get_url_for_testing
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.h	51	(file)	constants and types: GLOBAL_METADATA_BYTE, SCOPES_METADATA_BYTE, LOG_BYTE, UNDO_TASKS_BYTE, CLEANUP_TASKS_BYTE, MIN_SUPPORTED_VERSION, CURRENT_VERSION, FIRST_SCOPE_NUMBER, FIRST_SEQUENCE_NUMBER_TO_WRITE (leveldb_scopes_coding.rs); ScopesEncoder
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	(file)	constants and helpers of the .cc: see the rows below
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	EncodeBigEndianFixed64	encode_big_endian_fixed64
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	MakeStringView	make_string_view
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ParseScopeMetadataId	leveldb_scopes::parse_scope_metadata_id
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	KeyToDebugString	leveldb_scopes::key_to_debug_string
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::GlobalMetadataKey	ScopesEncoder::global_metadata_key
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::ScopeMetadataKey	ScopesEncoder::scope_metadata_key
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::ScopeMetadataPrefix	ScopesEncoder::scope_metadata_prefix
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::TasksKeyPrefix	ScopesEncoder::tasks_key_prefix
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::TasksKeyPrefix	ScopesEncoder::tasks_key_prefix_for_scope
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::UndoTaskKeyPrefix	ScopesEncoder::undo_task_key_prefix
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::CleanupTaskKeyPrefix	ScopesEncoder::cleanup_task_key_prefix
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::UndoTaskKey	ScopesEncoder::undo_task_key
+components/services/storage/indexed_db/scopes/leveldb_scopes_coding.cc	179	ScopesEncoder::CleanupTaskKey	ScopesEncoder::cleanup_task_key
+components/policy/core/browser/policy_error_map.h	70	(file)	types: MessageType, PolicyMessageId, Data, PolicyStrings trait, PolicyErrorMap (policy_error_map.rs)
+components/policy/core/browser/policy_error_map.cc	193	(file)	helpers of the .cc: see the rows below
+components/policy/core/browser/policy_error_map.cc	193	ConvertReplacementToUTF16	convert_replacement_to_utf16
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::PendingError::PendingError	PendingError::new
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::PendingError::policy_name	field policy_name
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::PendingError::level	field level
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::PendingError::GetMessage	PendingError::get_message
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::PendingError::GetMessageContent	PendingError::get_message_content
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::IsReady	PolicyErrorMap::is_ready
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::AddError	PolicyErrorMap::add_error
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::AddError	PolicyErrorMap::add_error_with_replacement
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::AddError	PolicyErrorMap::add_error_with_two_replacements
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::AddError	PolicyErrorMap::add_error_with_replacements
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::HasError	PolicyErrorMap::has_error
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::HasFatalError	PolicyErrorMap::has_fatal_error
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::GetErrorMessages	PolicyErrorMap::get_error_messages
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::GetErrorMessages	PolicyErrorMap::get_error_messages_of_type
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::GetErrors	PolicyErrorMap::get_errors
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::empty	PolicyErrorMap::is_empty
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::size	PolicyErrorMap::size
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::begin	PolicyErrorMap::entries
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::end	PolicyErrorMap::entries
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::Clear	PolicyErrorMap::clear
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::AddError	PolicyErrorMap::add_pending_error
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::Convert	PolicyErrorMap::convert
+components/policy/core/browser/policy_error_map.cc	193	PolicyErrorMap::CheckReadyAndConvert	PolicyErrorMap::check_ready_and_convert
+device/fido/cable/websocket_adapter.h	88	(file)	types and constants: MAX_INCOMING_MESSAGE_SIZE, TunnelResult, ConnectSignalSupport, TunnelReadyCallback, TunnelDataCallback, PipeRead, TunnelPipes, WebSocketAdapter (websocket_adapter.rs)
+device/fido/cable/websocket_adapter.cc	203	(file)	helpers of the .cc: see the rows below
+device/fido/cable/websocket_adapter.cc	203	GetTunnelIsolationInfo	get_tunnel_isolation_info
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::WebSocketAdapter	WebSocketAdapter::new
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::BindNewHandshakeClientPipe	missing it needs Receiver::Pause and Resume and a SimpleWatcher, which chromium-mojom bindings do not have; the caller binds the handles and implements TunnelPipes
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::Write	WebSocketAdapter::write
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::Reparent	WebSocketAdapter::reparent
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnOpeningHandshakeStarted	WebSocketAdapter::on_opening_handshake_started
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnFailure	WebSocketAdapter::on_failure
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnConnectionEstablished	WebSocketAdapter::on_connection_established
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnDataFrame	WebSocketAdapter::on_data_frame
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnDropChannel	WebSocketAdapter::on_drop_channel
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnClosingHandshake	WebSocketAdapter::on_closing_handshake
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnDataPipeReady	WebSocketAdapter::on_data_pipe_ready
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::OnMojoPipeDisconnect	WebSocketAdapter::on_mojo_pipe_disconnect
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::Close	WebSocketAdapter::close
+device/fido/cable/websocket_adapter.cc	203	WebSocketAdapter::FlushPendingMessage	WebSocketAdapter::flush_pending_message
+device/bluetooth/chromeos_platform_features.h	9	(file)	types and constants: the feature flags, see chromeos_platform_features.rs (BLUETOOTH_FLOSS_TELEPHONY, BLUETOOTH_BTSNOOP_INTERNALS)
+device/bluetooth/chromeos_platform_features.cc	5	(file)	constants: see the rows of chromeos_platform_features.h
+device/base/features.h	26	(file)	feature flags: WEB_BLUETOOTH_CONFIRM_PAIRING_SUPPORT (features.rs). The Windows and Android flags are not ported
+device/base/features.cc	20	(file)	constants: see the rows of features.h

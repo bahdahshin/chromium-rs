@@ -93,7 +93,7 @@
 //!   instead of stopping the process. The CHECKs on port state in
 //!   `GetHandleSignalsStateNoLock` and `QueryQuota` return the empty or
 //!   invalid result. `NOTREACHED` branches return `MOJO_RESULT_INTERNAL`.
-//! - `CancelTransit` on a missing entry: C++ dereferences it. Here the busy
+//! - `CancelTransit` on a missing entry: the C++ expects one. Here the busy
 //!   reset is skipped, and the dispatcher's own cancel still runs.
 //! - Event messages: `CreateEventMessage` is a message with the payload area
 //!   zeroed. The caller fills it with `get_event_message_data`. The received

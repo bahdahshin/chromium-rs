@@ -1,0 +1,57 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/unicode_to_keysym.h	8	(file)	get_key_syms_for_unicode (declaration)
+remoting/host/linux/unicode_to_keysym.cc	797	(file)	KEYSYM_UNICODE_MAP, CodePair
+remoting/host/linux/unicode_to_keysym.cc	797	GetKeySymsForUnicode	get_key_syms_for_unicode
+remoting/host/terminal_session_manager.h	63	(file)	RestoredCallback, CreateTerminalCallback, TerminalSessionRef, TerminalSessionManager
+remoting/host/terminal_session_manager.cc	207	(file)	State, SessionSlot, Operation, cpp_location, live, find_slot, exit_callback_for
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::~TerminalSessionManager	builtin Drop
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::Start	TerminalSessionManager::start
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::CreateTerminal	TerminalSessionManager::create_terminal
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::WriteTerminal	TerminalSessionManager::write_terminal
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::ResizeTerminal	TerminalSessionManager::resize_terminal
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::CloseTerminal	TerminalSessionManager::close_terminal
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::DetachAllSessions	TerminalSessionManager::detach_all_sessions
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::GetTerminalSession	TerminalSessionManager::get_terminal_session
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::GetTerminalSessionIds	TerminalSessionManager::get_terminal_session_ids
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::OnTerminalExited	on_terminal_exited
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::OnTerminalStarted	on_terminal_started
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::OnRestoredTerminalStarted	on_restored_terminal_started
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::RemoveSessionSoon	remove_session_soon
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::OnPersistentTerminalIdsRetrieved	on_persistent_terminal_ids_retrieved
+remoting/host/terminal_session_manager.cc	207	TerminalSessionManager::RestoreTerminal	restore_terminal
+remoting/host/terminal_session_linux.cc	557	(file)	OS trait TerminalOs, LaunchOptions, ChildProcess, PreExecDelegate, constants, TerminalSessionLinuxPlatform
+remoting/host/terminal_session_linux.cc	557	GetTmuxSessionName	tmux_session_name
+remoting/host/terminal_session_linux.cc	557	LogAndReturnError	log_and_return_error
+remoting/host/terminal_session_linux.cc	557	FindTmx2Path	find_tmx2_path
+remoting/host/terminal_session_linux.cc	557	KillTmuxSession	kill_tmux_session
+remoting/host/terminal_session_linux.cc	557	TerminateProcessInBackground	terminate_process_in_background
+remoting/host/terminal_session_linux.cc	557	GetTmuxPaneShellPid	get_tmux_pane_shell_pid
+remoting/host/terminal_session_linux.cc	557	GetTmuxScrollback	get_tmux_scrollback
+remoting/host/terminal_session_linux.cc	557	TerminalPreExecDelegate::RunAsyncSafe	TerminalPreExecDelegate::run_async_safe
+remoting/host/terminal_session_linux.cc	557	LaunchShellProcess	launch_shell_process
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::TerminalSessionLinux	TerminalSessionLinux::new
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::~TerminalSessionLinux	builtin Drop
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::Start	TerminalSessionLinux::start
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OnProcessLaunched	on_process_launched
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::WriteToPtyManager	write_to_pty_manager
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::Write	TerminalSessionLinux::write
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::Resize	TerminalSessionLinux::resize
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::Terminate	TerminalSessionLinux::terminate
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::Detach	TerminalSessionLinux::detach
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OpenPty	open_pty
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::CleanupLocalSession	cleanup_local_session
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::WatchOutput	watch_output
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OnOutputCanRead	on_output_can_read
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OnScrollbackRetrieved	on_scrollback_retrieved
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OnShellPidRetrieved	on_shell_pid_retrieved
+remoting/host/terminal_session_linux.cc	557	TerminalSessionLinux::OnProcessInfoChanged	on_process_info_changed
+remoting/host/terminal_session_linux.cc	557	TerminalSession::IsSupported	TerminalSessionLinuxPlatform::is_supported
+remoting/host/terminal_session_linux.cc	557	TerminalSession::Create	TerminalSessionLinuxPlatform::create
+remoting/host/terminal_session_linux.cc	557	TerminalSession::GetPersistentTerminalIds	TerminalSessionLinuxPlatform::get_persistent_terminal_ids
+remoting/base/instance_identity_token.h	26	(file)	InstanceIdentityToken
+remoting/base/instance_identity_token.h	26	InstanceIdentityToken::header	header
+remoting/base/instance_identity_token.h	26	InstanceIdentityToken::payload	payload
+remoting/base/instance_identity_token.cc	85	(file)	read_dict, decode_forgiving
+remoting/base/instance_identity_token.cc	85	InstanceIdentityToken::InstanceIdentityToken	builtin struct literal in create
+remoting/base/instance_identity_token.cc	85	InstanceIdentityToken::Create	InstanceIdentityToken::create
+remoting/base/instance_identity_token.cc	85	operator<<	InstanceIdentityToken::fmt

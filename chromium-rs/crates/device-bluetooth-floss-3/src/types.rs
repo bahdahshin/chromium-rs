@@ -223,13 +223,25 @@ pub enum NotificationType {
 
 /// Next client instance id. The C++ `instance_id_tracker_` starts at 1000 and
 /// is a uint32 that wraps on overflow.
+#[cfg(not(test))]
 static INSTANCE_ID_TRACKER: AtomicU32 = AtomicU32::new(1000);
+
+// Tests run in parallel threads, and one of them expects consecutive ids, so
+// in tests each thread has its own counter.
+#[cfg(test)]
+thread_local! {
+    static INSTANCE_ID_TRACKER: AtomicU32 = const { AtomicU32::new(1000) };
+}
 
 /// Returns a new client instance id, unique within the process.
 ///
 /// Like the C++ `NewInstanceId()`, the value is returned and then advanced.
 pub fn new_instance_id() -> u32 {
-    INSTANCE_ID_TRACKER.fetch_add(1, Ordering::Relaxed)
+    let next = |tracker: &AtomicU32| tracker.fetch_add(1, Ordering::Relaxed);
+    #[cfg(not(test))]
+    return next(&INSTANCE_ID_TRACKER);
+    #[cfg(test)]
+    INSTANCE_ID_TRACKER.with(next)
 }
 
 /// Returns the id that the next call to [`new_instance_id`] will return.
@@ -237,7 +249,7 @@ pub fn new_instance_id() -> u32 {
 /// Tests use it to find the first id of a test without consuming one.
 #[cfg(test)]
 pub fn peek_next_instance_id() -> u32 {
-    INSTANCE_ID_TRACKER.load(Ordering::Relaxed)
+    INSTANCE_ID_TRACKER.with(|tracker| tracker.load(Ordering::Relaxed))
 }
 
 /// A scan filter pattern sent to the LE scanner (`floss::ScanFilterPattern`).

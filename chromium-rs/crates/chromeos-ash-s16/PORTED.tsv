@@ -1,0 +1,224 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/boca/boca_request.h	59	(file)	BocaRequest BocaRequestDelegate
+chromeos/ash/components/boca/boca_request.h	59	BocaRequest::Delegate::GetRelativeUrl	BocaRequestDelegate::get_relative_url
+chromeos/ash/components/boca/boca_request.h	59	BocaRequest::Delegate::GetRequestBody	BocaRequestDelegate::get_request_body
+chromeos/ash/components/boca/boca_request.h	59	BocaRequest::Delegate::OnSuccess	BocaRequestDelegate::on_success
+chromeos/ash/components/boca/boca_request.h	59	BocaRequest::Delegate::OnError	BocaRequestDelegate::on_error
+chromeos/ash/components/boca/boca_request.h	59	BocaRequest::Delegate::GetRequestType	BocaRequestDelegate::get_request_type
+chromeos/ash/components/boca/boca_request.cc	75	(file)	BocaRequest BocaHooks
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::BocaRequest	BocaRequest::new
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::GetURL	BocaHooks::get_url
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::MapReasonToError	BocaHooks::map_reason_to_error
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::IsSuccessfulErrorCode	BocaHooks::is_successful_error_code
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::GetRequestType	BocaHooks::get_request_type
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::GetContentData	BocaHooks::get_content_data
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::ProcessURLFetchResults	BocaHooks::process_url_fetch_results
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::RunCallbackOnPrematureFailure	BocaHooks::run_callback_on_premature_failure
+chromeos/ash/components/boca/boca_request.cc	75	BocaRequest::OnDataParsed	BocaHooks::on_data_parsed
+chromeos/ash/components/channel/channel_info.h	28	(file)	GOOGLE_CHROME_BRANDING RELEASE_CHANNEL_* CHROMEOS_RELEASE_TRACK constants
+chromeos/ash/components/channel/channel_info.cc	44	(file)	channel_to_enum channel_name_of
+chromeos/ash/components/channel/channel_info.cc	44	GetChannelName	get_channel_name
+chromeos/ash/components/channel/channel_info.cc	44	GetChannel	get_channel
+chromeos/ash/components/login/auth/public/user_context.h	215	(file)	UserContext CryptohomeContext AuthFlow MountState
+chromeos/ash/components/login/auth/public/user_context.cc	457	(file)	UserContext CryptohomeContext canonicalize_user_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::UserContext	builtin Default for UserContext
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::UserContext	builtin Clone for UserContext
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::UserContext	UserContext::new_from_user
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::operator==	builtin PartialEq for UserContext (UserContext::eq)
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::operator!=	builtin PartialEq::ne
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::operator==	builtin PartialEq for CryptohomeContext (CryptohomeContext::eq)
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::operator!=	builtin PartialEq::ne
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetUserIDHash	CryptohomeContext::get_user_id_hash
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetUserIDHash	CryptohomeContext::set_user_id_hash
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::IsForcingDircrypto	CryptohomeContext::is_forcing_dircrypto
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetIsForcingDircrypto	CryptohomeContext::set_is_forcing_dircrypto
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetAuthSessionIds	CryptohomeContext::set_auth_session_ids
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::ResetAuthSessionIds	CryptohomeContext::reset_auth_session_ids
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetSessionLifetime	CryptohomeContext::get_session_lifetime
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetSessionLifetime	CryptohomeContext::set_session_lifetime
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetSessionAuthFactors	CryptohomeContext::set_session_auth_factors
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetAuthFactorsData	CryptohomeContext::get_auth_factors_data
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetAuthFactorsConfiguration	CryptohomeContext::set_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::ClearAuthFactorsConfiguration	CryptohomeContext::clear_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetAuthFactorsConfiguration	CryptohomeContext::get_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::HasAuthFactorsConfiguration	CryptohomeContext::has_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetAuthSessionId	CryptohomeContext::get_auth_session_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetBroadcastId	CryptohomeContext::get_broadcast_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetAuthorizedIntents	CryptohomeContext::get_authorized_intents
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::ClearAuthorizedIntents	CryptohomeContext::clear_authorized_intents
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::AddAuthorizedIntent	CryptohomeContext::add_authorized_intent
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::GetMountState	CryptohomeContext::get_mount_state
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::SetMountState	CryptohomeContext::set_mount_state
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CryptohomeContext::ClearSecrets	CryptohomeContext::clear_secrets
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAccountId	UserContext::get_account_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetGaiaID	UserContext::get_gaia_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetKey	UserContext::get_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetKey	UserContext::get_key_mut
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetReplacementKey	UserContext::get_replacement_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetReplacementKey	UserContext::get_replacement_key_mut
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetPasswordKey	UserContext::get_password_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetMutablePasswordKey	UserContext::get_mutable_password_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetChallengeResponseKeys	UserContext::get_challenge_response_keys
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetMutableChallengeResponseKeys	UserContext::get_mutable_challenge_response_keys
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthCode	UserContext::get_auth_code
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetRefreshToken	UserContext::get_refresh_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAccessToken	UserContext::get_access_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetUserIDHash	UserContext::get_user_id_hash
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::IsUsingOAuth	UserContext::is_using_oauth
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::IsUsingPin	UserContext::is_using_pin
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::IsForcingDircrypto	UserContext::is_forcing_dircrypto
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthFlow	UserContext::get_auth_flow
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::IsUsingSamlPrincipalsApi	UserContext::is_using_saml_principals_api
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetUserType	UserContext::get_user_type
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetPublicSessionLocale	UserContext::get_public_session_locale
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetPublicSessionInputMethod	UserContext::get_public_session_input_method
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetDeviceId	UserContext::get_device_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetGAPSCookie	UserContext::get_gaps_cookie
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetReauthProofToken	UserContext::get_reauth_proof_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetSyncPasswordData	UserContext::get_sync_password_data
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetSamlPasswordAttributes	UserContext::get_saml_password_attributes
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetSyncTrustedVaultKeys	UserContext::get_sync_trusted_vault_keys
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::CanLockManagedGuestSession	UserContext::can_lock_managed_guest_session
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GenerateFreshRecoveryId	UserContext::generate_fresh_recovery_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::HasCredentials	UserContext::has_credentials
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::HasReplacementKey	UserContext::has_replacement_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::IsUnderAdvancedProtection	UserContext::is_under_advanced_protection
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAccountId	UserContext::set_account_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetKey	UserContext::set_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetReplacementKey	UserContext::set_replacement_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SaveKeyForReplacement	UserContext::save_key_for_replacement
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::ReuseReplacementKey	UserContext::reuse_replacement_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetPasswordKey	UserContext::set_password_key
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetGaiaPassword	UserContext::set_gaia_password
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSamlPassword	UserContext::set_saml_password
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetLocalPasswordInput	UserContext::set_local_password_input
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetOnlinePassword	UserContext::get_online_password
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetPassword	UserContext::get_password
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAuthCode	UserContext::set_auth_code
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetRefreshToken	UserContext::set_refresh_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAccessToken	UserContext::set_access_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetUserIDHash	UserContext::set_user_id_hash
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetIsUsingOAuth	UserContext::set_is_using_oauth
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetIsUsingPin	UserContext::set_is_using_pin
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetIsForcingDircrypto	UserContext::set_is_forcing_dircrypto
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAuthFlow	UserContext::set_auth_flow
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetIsUsingSamlPrincipalsApi	UserContext::set_is_using_saml_principals_api
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetPublicSessionLocale	UserContext::set_public_session_locale
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetPublicSessionInputMethod	UserContext::set_public_session_input_method
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetDeviceId	UserContext::set_device_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetGAPSCookie	UserContext::set_gaps_cookie
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetReauthProofToken	UserContext::set_reauth_proof_token
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSyncPasswordData	UserContext::set_sync_password_data
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSamlPasswordAttributes	UserContext::set_saml_password_attributes
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSyncTrustedVaultKeys	UserContext::set_sync_trusted_vault_keys
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetIsUnderAdvancedProtection	UserContext::set_is_under_advanced_protection
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetCanLockManagedGuestSession	UserContext::set_can_lock_managed_guest_session
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetGenerateFreshRecoveryId	UserContext::set_generate_fresh_recovery_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetLoginInputMethodIdUsed	UserContext::set_login_input_method_id_used
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetLoginInputMethodIdUsed	UserContext::get_login_input_method_id_used
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAuthSessionIds	UserContext::set_auth_session_ids
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::ResetAuthSessionIds	UserContext::reset_auth_session_ids
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetSessionLifetime	UserContext::get_session_lifetime
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSessionLifetime	UserContext::set_session_lifetime
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetSessionAuthFactors	UserContext::set_session_auth_factors
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthFactorsData	UserContext::get_auth_factors_data
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetAuthFactorsConfiguration	UserContext::set_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::ClearAuthFactorsConfiguration	UserContext::clear_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthFactorsConfiguration	UserContext::get_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::HasAuthFactorsConfiguration	UserContext::has_auth_factors_configuration
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthSessionId	UserContext::get_auth_session_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetBroadcastId	UserContext::get_broadcast_id
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetAuthorizedIntents	UserContext::get_authorized_intents
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::ClearAuthorizedIntents	UserContext::clear_authorized_intents
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::AddAuthorizedIntent	UserContext::add_authorized_intent
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetMountState	UserContext::get_mount_state
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetMountState	UserContext::set_mount_state
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetScrapedSamlPasswords	UserContext::get_scraped_saml_passwords
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetScrapedSamlPasswords	UserContext::set_scraped_saml_passwords
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::GetRequiresPasswordConfirmation	UserContext::get_requires_password_confirmation
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::SetRequiresPasswordConfirmation	UserContext::set_requires_password_confirmation
+chromeos/ash/components/login/auth/public/user_context.cc	457	UserContext::ClearSecrets	UserContext::clear_secrets
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	(file)	MultiDeviceSetupClient MultiDeviceSetupClientObserver MultiDeviceSetupClientBase
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::Observer::OnHostStatusChanged	MultiDeviceSetupClientObserver::on_host_status_changed
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::Observer::OnFeatureStatesChanged	MultiDeviceSetupClientObserver::on_feature_states_changed
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::GetEligibleHostDevices	MultiDeviceSetupClient::get_eligible_host_devices
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::SetHostDevice	MultiDeviceSetupClient::set_host_device
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::RemoveHostDevice	MultiDeviceSetupClient::remove_host_device
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::GetHostStatus	MultiDeviceSetupClient::get_host_status
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::SetFeatureEnabledState	MultiDeviceSetupClient::set_feature_enabled_state
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::GetFeatureStates	MultiDeviceSetupClient::get_feature_states
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::RetrySetHostNow	MultiDeviceSetupClient::retry_set_host_now
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::TriggerEventForDebugging	MultiDeviceSetupClient::trigger_event_for_debugging
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.h	75	MultiDeviceSetupClient::SetQuickStartPhoneInstanceID	MultiDeviceSetupClient::set_quick_start_phone_instance_id
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	(file)	HostStatusWithDevice FeatureStatesMap host_status_to_string
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	HostStatusToString	host_status_to_string
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::GenerateDefaultHostStatusWithDevice	MultiDeviceSetupClient::generate_default_host_status_with_device
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::GenerateDefaultFeatureStatesMap	MultiDeviceSetupClient::generate_default_feature_states_map
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::AddObserver	MultiDeviceSetupClient::add_observer
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::RemoveObserver	MultiDeviceSetupClient::remove_observer
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::GetFeatureState	MultiDeviceSetupClient::get_feature_state
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::NotifyHostStatusChanged	MultiDeviceSetupClient::notify_host_status_changed
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	MultiDeviceSetupClient::NotifyFeatureStateChanged	MultiDeviceSetupClient::notify_feature_state_changed
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	FeatureStatesMapToString	feature_states_map_to_string
+chromeos/ash/services/multidevice_setup/public/cpp/multidevice_setup_client.cc	92	HostStatusWithDeviceToString	host_status_with_device_to_string
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.h	21	(file)	TcpServerSocketPort MIN MAX
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.h	21	TcpServerSocketPort::port	TcpServerSocketPort::port
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	(file)	is_port_in_range generate_random_port
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	IsPortInRange	is_port_in_range
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	GenerateRandomPort	generate_random_port
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	TcpServerSocketPort::FromInt	TcpServerSocketPort::from_int
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	TcpServerSocketPort::FromUInt16	TcpServerSocketPort::from_u16
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	TcpServerSocketPort::Random	TcpServerSocketPort::random
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	TcpServerSocketPort::TcpServerSocketPort	builtin Default for TcpServerSocketPort
+chromeos/ash/services/nearby/public/cpp/tcp_server_socket_port.cc	44	TcpServerSocketPort::TcpServerSocketPort	TcpServerSocketPort::new
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	(file)	ClientChannel ClientChannelObserver ClientChannelBase
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::Observer::OnDisconnected	ClientChannelObserver::on_disconnected
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::Observer::OnMessageReceived	ClientChannelObserver::on_message_received
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::Observer::OnNearbyConnectionStateChanged	ClientChannelObserver::on_nearby_connection_state_changed
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::is_disconnected	ClientChannel::is_disconnected
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::PerformSendMessage	ClientChannel::perform_send_message
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::PerformRegisterPayloadFile	ClientChannel::perform_register_payload_file
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.h	61	ClientChannel::PerformGetConnectionMetadata	ClientChannel::perform_get_connection_metadata
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	(file)	ClientChannel ClientChannelBase
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::GetConnectionMetadata	ClientChannel::get_connection_metadata
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::SendMessage	ClientChannel::send_message
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::RegisterPayloadFile	ClientChannel::register_payload_file
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::AddObserver	ClientChannel::add_observer
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::RemoveObserver	ClientChannel::remove_observer
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::NotifyDisconnected	ClientChannel::notify_disconnected
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::NotifyMessageReceived	ClientChannel::notify_message_received
+chromeos/ash/services/secure_channel/public/cpp/client/client_channel.cc	58	ClientChannel::NotifyNearbyConnectionStateChanged	ClientChannel::notify_nearby_connection_state_changed
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	(file)	ConnectionManager ConnectionManagerObserver ConnectionManagerBase Status
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::Observer::OnConnectionStatusChanged	ConnectionManagerObserver::on_connection_status_changed
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::Observer::OnMessageReceived	ConnectionManagerObserver::on_message_received
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::GetStatus	ConnectionManager::get_status
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::AttemptNearbyConnection	ConnectionManager::attempt_nearby_connection
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::Disconnect	ConnectionManager::disconnect
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::SendMessage	ConnectionManager::send_message
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::RegisterPayloadFile	ConnectionManager::register_payload_file
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.h	53	ConnectionManager::GetHostLastSeenTimestamp	ConnectionManager::get_host_last_seen_timestamp
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	(file)	Status ConnectionManager
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	ConnectionManager::AddObserver	ConnectionManager::add_observer
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	ConnectionManager::RemoveObserver	ConnectionManager::remove_observer
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	ConnectionManager::NotifyStatusChanged	ConnectionManager::notify_status_changed
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	ConnectionManager::NotifyMessageReceived	ConnectionManager::notify_message_received
+chromeos/ash/services/secure_channel/public/cpp/client/connection_manager.cc	34	operator<<	builtin Display for Status
+chromeos/dbus/common/blocking_method_caller.h	27	(file)	BlockingMethodCaller
+chromeos/dbus/common/blocking_method_caller.cc	39	(file)	BlockingMethodCaller
+chromeos/dbus/common/blocking_method_caller.cc	39	CallMethodAndBlockInternal	BlockingMethodCaller::call_method_and_block
+chromeos/dbus/common/blocking_method_caller.cc	39	BlockingMethodCaller::BlockingMethodCaller	BlockingMethodCaller::new
+chromeos/dbus/common/blocking_method_caller.cc	39	BlockingMethodCaller::CallMethodAndBlock	BlockingMethodCaller::call_method_and_block
+chromeos/dbus/common/pipe_reader.h	42	(file)	PipeReader FileStream FileStreamFactory
+chromeos/dbus/common/pipe_reader.cc	73	(file)	PipeReader FileStream NetError
+chromeos/dbus/common/pipe_reader.cc	73	PipeReader::PipeReader	PipeReader::new
+chromeos/dbus/common/pipe_reader.cc	73	PipeReader::StartIO	PipeReader::start_io
+chromeos/dbus/common/pipe_reader.cc	73	PipeReader::RequestRead	request_read
+chromeos/dbus/common/pipe_reader.cc	73	PipeReader::OnRead	on_read
+chromeos/dbus/constants/dbus_paths.h	23	(file)	PATH_START DIR_USER_POLICY_KEYS FILE_OWNER_KEY PATH_END constants
+chromeos/dbus/constants/dbus_paths.cc	60	(file)	path_provider constants
+chromeos/dbus/constants/dbus_paths.cc	60	PathProvider	path_provider
+chromeos/dbus/constants/dbus_paths.cc	60	RegisterPathProvider	register_path_provider
+chromeos/dbus/constants/dbus_paths.cc	60	RegisterStubPathOverrides	register_stub_path_overrides
+chromeos/dbus/constants/dbus_switches.h	28	(file)	switch name constants
+chromeos/dbus/constants/dbus_switches.cc	15	(file)	switch name constants
+chromeos/constants/pkcs11_definitions.h	76	(file)	PKCS11 types and constants

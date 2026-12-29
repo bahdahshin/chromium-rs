@@ -1,0 +1,20 @@
+[package]
+name = "net-dns-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/dns"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s2 = { path = "../net-http-s2" }

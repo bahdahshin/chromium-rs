@@ -1,0 +1,41 @@
+[package]
+name = "components-safe-browsing-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/content/browser/triggers"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-variations-s4 = { path = "../components-variations-s4" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+sql-s1 = { path = "../sql-s1" }
+sql-s2 = { path = "../sql-s2" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

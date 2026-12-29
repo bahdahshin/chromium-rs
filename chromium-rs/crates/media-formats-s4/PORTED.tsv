@@ -1,0 +1,81 @@
+# C++ file	lines	function	in Rust
+media/formats/dts/dts_util.h	18	(file)	constants and the public API are in dts_util
+media/formats/dts/dts_util.cc	182	(file)	constants and kDTS tables are in dts_util
+media/formats/dts/dts_util.cc	182	ParseHeader	parse_header
+media/formats/dts/dts_util.cc	182	MatchSyncWord	match_sync_word
+media/formats/dts/dts_util.cc	182	FindNextSyncWord	find_next_sync_word
+media/formats/dts/dts_util.cc	182	ParseTotalSampleCount	parse_total_sample_count
+media/formats/dts/dts_util.cc	182	WrapDTSWithIEC61937	wrap_dts_with_iec61937
+media/formats/dts/dts_util.cc	182	GetDTSSamplesPerFrame	get_dts_samples_per_frame
+media/formats/ac3/ac3_util.h	16	(file)	Ac3Util is in ac3_util
+media/formats/ac3/ac3_util.cc	144	(file)	constants and tables are in ac3_util
+media/formats/ac3/ac3_util.cc	144	Ac3Header::eac3_frame_size_code	Ac3Header::eac3_frame_size_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::sample_rate_code	Ac3Header::sample_rate_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::eac3_number_of_audio_block_code	Ac3Header::eac3_number_of_audio_block_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::ac3_frame_size_code	Ac3Header::ac3_frame_size_code
+media/formats/ac3/ac3_util.cc	144	Ac3Header::had_parsing_error	Ac3Header::had_parsing_error
+media/formats/ac3/ac3_util.cc	144	Ac3Header::Ac3Header	Ac3Header::new
+media/formats/ac3/ac3_util.cc	144	FindNextSyncWord	find_next_sync_word
+media/formats/ac3/ac3_util.cc	144	ParseEac3SyncFrameSampleCount	parse_eac3_sync_frame_sample_count
+media/formats/ac3/ac3_util.cc	144	ParseEac3SyncFrameSize	parse_eac3_sync_frame_size
+media/formats/ac3/ac3_util.cc	144	GetAc3SyncFrameSampleCount	get_ac3_sync_frame_sample_count
+media/formats/ac3/ac3_util.cc	144	ParseAc3SyncFrameSize	parse_ac3_sync_frame_size
+media/formats/ac3/ac3_util.cc	144	ParseTotalSampleCount	parse_total_sample_count
+media/formats/ac3/ac3_util.cc	144	Ac3Util::ParseTotalAc3SampleCount	Ac3Util::parse_total_ac3_sample_count
+media/formats/ac3/ac3_util.cc	144	Ac3Util::ParseTotalEac3SampleCount	Ac3Util::parse_total_eac3_sample_count
+media/formats/mp2t/es_adapter_video.h	52	(file)	types and the StreamParserBufferLike trait are in es_adapter_video
+media/formats/mp2t/es_adapter_video.cc	159	(file)	constants are in es_adapter_video
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::EsAdapterVideo	EsAdapterVideo::new
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::~EsAdapterVideo	builtin Drop (no resources to release)
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::Flush	EsAdapterVideo::flush
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::Reset	EsAdapterVideo::reset
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnConfigChanged	EsAdapterVideo::on_config_changed
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::OnNewBuffer	EsAdapterVideo::on_new_buffer
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ProcessPendingBuffers	EsAdapterVideo::process_pending_buffers
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::GetNextFramePts	EsAdapterVideo::get_next_frame_pts
+media/formats/mp2t/es_adapter_video.cc	159	EsAdapterVideo::ReplaceDiscardedFrames	EsAdapterVideo::replace_discarded_frames
+media/formats/mp2t/es_parser_h264.h	54	(file)	the class EsParserH264 and the trait EsParserH264Buffer are in es_parser_h264
+media/formats/mp2t/es_parser_h264.cc	384	(file)	the constants and the class are in es_parser_h264 (kMinAUDSize is MIN_AUD_SIZE)
+media/formats/mp2t/es_parser_h264.cc	384	FindEP3B	find_ep3b
+media/formats/mp2t/es_parser_h264.cc	384	AdjustAUForSampleAES	adjust_au_for_sample_aes
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	EsParserH264::new
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EsParserH264	EsParserH264::with_encryption
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::Flush	EsParserH264::flush (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ResetInternal	EsParserH264::reset_internal (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::FindAUD	find_aud
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::ParseFromEsQueue	EsParserH264::parse_from_es_queue (EsParser trait)
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::EmitFrame	EsParserH264::emit_frame
+media/formats/mp2t/es_parser_h264.cc	384	EsParserH264::UpdateVideoDecoderConfig	EsParserH264::update_video_decoder_config
+media/formats/webm/webm_cluster_parser.h	135	(file)	constants, Track, WebMClusterParser and the trait WebMStreamBuffer are in webm_cluster_parser
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::track_num	Track::track_num
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::ready_buffers	Track::ready_buffers
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::Track::default_duration	Track::default_duration
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_start_time	WebMClusterParser::cluster_start_time
+media/formats/webm/webm_cluster_parser.h	135	WebMClusterParser::cluster_ended	WebMClusterParser::cluster_ended
+media/formats/webm/webm_cluster_parser.cc	796	(file)	constants are in webm_cluster_parser (kMaxDurationErrorLogs and the other limits, kOpusFrameDurationsMu)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::WebMClusterParser	WebMClusterParser::new
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::~WebMClusterParser	builtin Drop (no resources to release)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Reset	WebMClusterParser::reset
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Parse	WebMClusterParser::parse
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::GetBuffers	WebMClusterParser::get_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::TryGetEncodedAudioDuration	WebMClusterParser::try_get_encoded_audio_duration
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::ReadOpusDuration	WebMClusterParser::read_opus_duration
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnListStart	WebMClusterParser::on_list_start
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnListEnd	WebMClusterParser::on_list_end
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnUInt	WebMClusterParser::on_uint
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnBinary	WebMClusterParser::on_binary
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::ParseBlock	WebMClusterParser::parse_block
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::OnBlock	WebMClusterParser::on_block
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::UpdateReadyBuffers	WebMClusterParser::update_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Track	Track::new
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Track	Track::clone
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::~Track	builtin Drop (no resources to release)
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::GetReadyUpperBound	Track::get_ready_upper_bound
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ExtractReadyBuffers	Track::extract_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::AddBuffer	Track::add_buffer
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ApplyDurationEstimateIfNeeded	Track::apply_duration_estimate_if_needed
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::ClearReadyBuffers	Track::clear_ready_buffers
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::Reset	Track::reset
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::QueueBuffer	Track::queue_buffer
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::GetDurationEstimate	Track::get_duration_estimate
+media/formats/webm/webm_cluster_parser.cc	796	WebMClusterParser::Track::default_duration	Track::default_duration

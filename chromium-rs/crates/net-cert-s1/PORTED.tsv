@@ -1,0 +1,67 @@
+# C++ file	lines	function	in Rust
+net/cert/cert_verifier.h	103	(file)	Observer, Config, Request, VERIFY_* constants, RequestParams, CertVerifier, VerifiedCertCallback, CertVerifierWithUpdatableProc
+net/cert/cert_verifier.h	103	CertVerifier::Observer::OnCertVerifierChanged	Observer::on_cert_verifier_changed
+net/cert/cert_verifier.h	103	CertVerifier::RequestParams::certificate	RequestParams::certificate
+net/cert/cert_verifier.h	103	CertVerifier::RequestParams::hostname	RequestParams::hostname
+net/cert/cert_verifier.h	103	CertVerifier::RequestParams::flags	RequestParams::flags
+net/cert/cert_verifier.h	103	CertVerifier::RequestParams::ocsp_response	RequestParams::ocsp_response
+net/cert/cert_verifier.h	103	CertVerifier::RequestParams::sct_list	RequestParams::sct_list
+net/cert/cert_verifier.h	103	CertVerifier::Verify	CertVerifier::verify
+net/cert/cert_verifier.h	103	CertVerifier::Verify2QwacBinding	CertVerifier::verify_2qwac_binding
+net/cert/cert_verifier.h	103	CertVerifier::SetConfig	CertVerifier::set_config
+net/cert/cert_verifier.h	103	CertVerifier::AddObserver	CertVerifier::add_observer
+net/cert/cert_verifier.h	103	CertVerifier::RemoveObserver	CertVerifier::remove_observer
+net/cert/cert_verifier.h	103	CertVerifierWithUpdatableProc::UpdateVerifyProcData	CertVerifierWithUpdatableProc::update_verify_proc_data
+net/cert/cert_verifier.cc	122	(file)	Config and Request special members are builtin (derive Clone, Default, PartialEq); the SHA-256 framing is in RequestParams::new
+net/cert/cert_verifier.cc	122	DefaultCertVerifyProcFactory::CreateCertVerifyProc	missing needs CertVerifyProc builtins, not ported
+net/cert/cert_verifier.cc	122	Sha256UpdateLengthPrefixed	push_length_prefixed
+net/cert/cert_verifier.cc	122	CertVerifier::RequestParams::RequestParams	RequestParams::new
+net/cert/cert_verifier.cc	122	CertVerifier::RequestParams::operator==	RequestParams::eq
+net/cert/cert_verifier.cc	122	CertVerifier::RequestParams::operator<	RequestParams::cmp
+net/cert/cert_verifier.cc	122	CertVerifier::CreateDefaultWithoutCaching	missing needs MultiThreadedCertVerifier and CertVerifyProc, not ported
+net/cert/cert_verifier.cc	122	CertVerifier::CreateDefault	missing needs CachingCertVerifier and CoalescingCertVerifier, not ported
+net/ssl/ssl_config_service.h	67	(file)	SSLNamedGroupInfo, TimeBoundTrustAnchorIDs, SSLContextConfig, ObserverList, SSLConfigService, Observer
+net/ssl/ssl_config_service.h	67	SSLConfigService::Observer::OnSSLContextConfigChanged	Observer::on_ssl_context_config_changed
+net/ssl/ssl_config_service.h	67	SSLConfigService::GetSSLContextConfig	SSLConfigService::get_ssl_context_config
+net/ssl/ssl_config_service.h	67	SSLConfigService::GetEchMode	SSLConfigService::get_ech_mode
+net/ssl/ssl_config_service.h	67	SSLConfigService::CanShareConnectionWithClientCerts	SSLConfigService::can_share_connection_with_client_certs
+net/ssl/ssl_config_service.cc	88	(file)	SSL_GROUP_* constants and the default group lists (consts); SSLContextConfig default and comparison are builtin (Default, PartialEq)
+net/ssl/ssl_config_service.cc	88	SSLContextConfig::GetSupportedGroups	SSLContextConfig::get_supported_groups
+net/ssl/ssl_config_service.cc	88	SSLContextConfig::RequestServerPadding	SSLContextConfig::request_server_padding
+net/ssl/ssl_config_service.cc	88	SSLContextConfig::ShouldAdvertiseTrustAnchorIDs	SSLContextConfig::should_advertise_trust_anchor_ids
+net/ssl/ssl_config_service.cc	88	SSLContextConfig::SelectAllTrustAnchorIDs	SSLContextConfig::select_all_trust_anchor_ids
+net/ssl/ssl_config_service.cc	88	SSLConfigService::SSLConfigService	ObserverList::new
+net/ssl/ssl_config_service.cc	88	SSLConfigService::AddObserver	SSLConfigService::add_observer
+net/ssl/ssl_config_service.cc	88	SSLConfigService::RemoveObserver	SSLConfigService::remove_observer
+net/ssl/ssl_config_service.cc	88	SSLConfigService::NotifySSLContextConfigChange	SSLConfigService::notify_ssl_context_config_change
+net/ssl/ssl_config_service.cc	88	SSLConfigService::ProcessConfigUpdate	SSLConfigService::process_config_update
+net/cert/sct_auditing_delegate.h	18	(file)	SCTAuditingDelegate
+net/cert/sct_auditing_delegate.h	18	SCTAuditingDelegate::MaybeEnqueueReport	SCTAuditingDelegate::maybe_enqueue_report
+net/quic/quic_context.h	140	(file)	QuicParams, QuicContext, QuicConfig, QuicConnectionHelperInterface, QuicClock, QuicRandom, QuicCryptoClientConfig, QuicConstants and the constants
+net/quic/quic_context.h	140	DefaultSupportedQuicVersions	default_supported_quic_versions
+net/quic/quic_context.h	140	SupportedQuicVersionForProxying	supported_quic_version_for_proxying
+net/quic/quic_context.h	140	ObsoleteQuicVersions	obsolete_quic_versions
+net/quic/quic_context.h	140	AllSupportedQuicVersions	all_supported_quic_versions
+net/quic/quic_context.h	140	GetIdleConnectionTimeout	get_idle_connection_timeout
+net/quic/quic_context.h	140	QuicContext::helper	QuicContext::helper
+net/quic/quic_context.h	140	QuicContext::clock	QuicContext::clock
+net/quic/quic_context.h	140	QuicContext::random_generator	QuicContext::random_generator
+net/quic/quic_context.h	140	QuicContext::params	QuicContext::params
+net/quic/quic_context.h	140	QuicContext::GetDefaultVersion	QuicContext::get_default_version
+net/quic/quic_context.h	140	QuicContext::supported_versions	QuicContext::supported_versions
+net/quic/quic_context.h	140	QuicContext::SetHelperForTesting	QuicContext::set_helper_for_testing
+net/quic/quic_context.cc	85	(file)	QUIC window and timeout constants (consts); QuicParams default constructor is QuicParams::new
+net/quic/quic_context.cc	85	GetQuicHandshakeTimeout	get_quic_handshake_timeout
+net/quic/quic_context.cc	85	GetMaxIdleTimeBeforeCryptoHandshake	get_max_idle_time_before_crypto_handshake
+net/quic/quic_context.cc	85	QuicContext::QuicContext	QuicContext::new
+net/quic/quic_context.cc	85	QuicContext::QuicContext	QuicContext::new
+net/quic/quic_context.cc	85	QuicContext::SelectQuicVersion	QuicContext::select_quic_version
+net/quic/quic_context.cc	85	InitializeQuicConfig	initialize_quic_config
+net/quic/quic_context.cc	85	ConfigureQuicCryptoClientConfig	configure_quic_crypto_client_config
+net/ssl/ssl_key_logger.h	29	(file)	SSLKeyLogger; the manager's state is the static SSL_KEY_LOGGER
+net/ssl/ssl_key_logger.h	29	SSLKeyLogger::WriteLine	SSLKeyLogger::write_line
+net/ssl/ssl_key_logger.cc	22	(file)	SSL_KEY_LOGGER static, its manager has no instances (no constructor)
+net/ssl/ssl_key_logger.cc	22	SSLKeyLoggerManager::IsActive	is_active
+net/ssl/ssl_key_logger.cc	22	SSLKeyLoggerManager::SetSSLKeyLogger	set_ssl_key_logger
+net/ssl/ssl_key_logger.cc	22	SSLKeyLoggerManager::KeyLogCallback	key_log_callback
+net/ssl/ssl_key_logger.cc	22	SSLKeyLoggerManager::Get	key_logger

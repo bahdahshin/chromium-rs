@@ -1,0 +1,122 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/data_type_worker.h	192	(file)	DataTypeWorker, GetLocalChangesRequest and the enums of the header
+components/sync/engine/data_type_worker.h	192	DataTypeWorker::IsEncryptionEnabledForTest	DataTypeWorker::is_encryption_enabled_for_test
+components/sync/engine/data_type_worker.cc	1119	(file)	PasswordNotesStateForUMA, PendingInvalidationStatus, kPasswordNotesStateHistogramName
+components/sync/engine/data_type_worker.cc	1119	LogPasswordNotesState	log_password_notes_state
+components/sync/engine/data_type_worker.cc	1119	HasNonEmptyNote	has_non_empty_note
+components/sync/engine/data_type_worker.cc	1119	LogNudgedUpdateLatency	log_nudged_update_latency
+components/sync/engine/data_type_worker.cc	1119	LogNudgedUpdateResult	log_nudged_update_result
+components/sync/engine/data_type_worker.cc	1119	CommitQueueProxy::CommitQueueProxy	builtin struct literal (CommitQueueProxy fields are set in connect_sync)
+components/sync/engine/data_type_worker.cc	1119	CommitQueueProxy::NudgeForCommit	CommitQueueProxy::nudge_for_commit
+components/sync/engine/data_type_worker.cc	1119	MaybeAdaptClientTagIfMissing	maybe_adapt_client_tag_if_missing
+components/sync/engine/data_type_worker.cc	1119	AdaptWebAuthnClientTagHash	adapt_webauthn_client_tag_hash
+components/sync/engine/data_type_worker.cc	1119	GetEncryptionKeyName	get_encryption_key_name
+components/sync/engine/data_type_worker.cc	1119	DecryptSpecifics	decrypt_specifics
+components/sync/engine/data_type_worker.cc	1119	DecryptPasswordSpecifics	decrypt_password_specifics
+components/sync/engine/data_type_worker.cc	1119	DecryptIncomingPasswordSharingInvitationSpecifics	decrypt_incoming_password_sharing_invitation_specifics
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::DataTypeWorker	DataTypeWorker::new
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::PendingInvalidation::PendingInvalidation	PendingInvalidation::new
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::~DataTypeWorker	builtin Drop for DataTypeWorker
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::LogPendingInvalidationStatus	DataTypeWorker::log_pending_invalidation_status
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::ConnectSync	DataTypeWorker::connect_sync
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::GetDataType	DataTypeWorker::get_data_type
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EnableEncryption	DataTypeWorker::enable_encryption
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::OnCryptographerChange	DataTypeWorker::on_cryptographer_change
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::UpdatePassphraseType	DataTypeWorker::update_passphrase_type
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::IsInitialSyncEnded	UpdateHandler::is_initial_sync_ended
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::GetDownloadProgress	UpdateHandler::get_download_progress
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::GetDataTypeContext	UpdateHandler::get_data_type_context
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::ProcessGetUpdatesResponse	UpdateHandler::process_get_updates_response
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::PopulateUpdateResponseData	populate_update_response_data
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::ApplyUpdates	UpdateHandler::apply_updates
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::SendPendingUpdatesToProcessorIfReady	DataTypeWorker::send_pending_updates_to_processor_if_ready
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::NudgeForCommit	CommitQueue::nudge_for_commit
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::NudgeIfReadyToCommit	DataTypeWorker::nudge_if_ready_to_commit
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::GetContribution	CommitContributor::get_contribution
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::HasLocalChanges	DataTypeWorker::has_local_changes
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::OnCommitResponse	DataTypeWorker::on_commit_response
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::OnFullCommitFailure	DataTypeWorker::on_full_commit_failure
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EstimateMemoryUsage	DataTypeWorker::estimate_memory_usage
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::CanCommitItems	DataTypeWorker::can_commit_items
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::BlockForEncryption	DataTypeWorker::block_for_encryption
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::UpdateTypeEncryptionKeyName	DataTypeWorker::update_type_encryption_key_name
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::DecryptStoredEntities	DataTypeWorker::decrypt_stored_entities
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::DeduplicatePendingUpdatesBasedOnServerId	DataTypeWorker::deduplicate_pending_updates_based_on_server_id
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::DeduplicatePendingUpdatesBasedOnClientTagHash	DataTypeWorker::deduplicate_pending_updates_based_on_client_tag_hash
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::DeduplicatePendingUpdatesBasedOnOriginatorClientItemId	DataTypeWorker::deduplicate_pending_updates_based_on_originator_client_item_id
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::ShouldIgnoreUpdatesEncryptedWith	DataTypeWorker::should_ignore_updates_encrypted_with
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::MaybeDropPendingUpdatesEncryptedWith	DataTypeWorker::maybe_drop_pending_updates_encrypted_with
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::RemoveKeysNoLongerUnknown	DataTypeWorker::remove_keys_no_longer_unknown
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::HasNonDeletionUpdates	DataTypeWorker::has_non_deletion_updates
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::ExtractGcDirective	DataTypeWorker::extract_gc_directive
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::RecordRemoteInvalidation	UpdateHandler::record_remote_invalidation
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::RecordDownloadFailure	UpdateHandler::record_download_failure
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::CollectPendingInvalidations	UpdateHandler::collect_pending_invalidations
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::HasPendingInvalidations	UpdateHandler::has_pending_invalidations
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::SendPendingInvalidationsToProcessor	DataTypeWorker::send_pending_invalidations_to_processor
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::UpdateDataTypeStateInvalidations	DataTypeWorker::update_data_type_state_invalidations
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EncryptPasswordSpecificsData	DataTypeWorker::encrypt_password_specifics_data
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EncryptOutgoingPasswordSharingInvitations	DataTypeWorker::encrypt_outgoing_password_sharing_invitations
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EncryptSendTabToSelfPageContext	DataTypeWorker::encrypt_send_tab_to_self_page_context
+components/sync/engine/data_type_worker.cc	1119	DataTypeWorker::EncryptSpecifics	DataTypeWorker::encrypt_specifics
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::GetLocalChangesRequest	GetLocalChangesRequest::new
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::OnCancelationSignalReceived	CancelationSignalObserver::on_cancelation_signal_received
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::WaitForResponseOrCancelation	GetLocalChangesRequest::wait_for_response_or_cancelation
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::SetResponse	GetLocalChangesRequest::set_response
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::ExtractResponse	GetLocalChangesRequest::extract_response
+components/sync/engine/data_type_worker.cc	1119	GetLocalChangesRequest::has_more_local_changes	GetLocalChangesRequest::has_more_local_changes
+components/sync/engine/data_type_registry.h	72	(file)	DataTypeRegistry, UpdateHandlerMap, CommitContributorMap
+components/sync/engine/data_type_registry.cc	152	(file)	DataTypeRegistryObserver
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::DataTypeRegistry	DataTypeRegistry::new
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::~DataTypeRegistry	builtin Drop for DataTypeRegistry, which calls stop_observing_encryption_handler
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::ConnectDataType	DataTypeConnector::connect_data_type
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::DisconnectDataType	DataTypeConnector::disconnect_data_type
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetConnectedTypes	DataTypeRegistry::get_connected_types
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetInitialSyncEndedTypes	DataTypeRegistry::get_initial_sync_ended_types
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetUpdateHandler	DataTypeRegistry::get_update_handler
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetMutableUpdateHandler	DataTypeRegistry::get_mutable_update_handler
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::update_handler_map	DataTypeRegistry::update_handler_map
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::commit_contributor_map	DataTypeRegistry::commit_contributor_map
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::keystore_keys_handler	DataTypeRegistry::keystore_keys_handler (the owner sets the handle with set_keystore_keys_handler)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::HasUnsyncedItems	DataTypeRegistry::has_unsynced_items
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::GetConnectedDataTypeWorkersForTest	DataTypeRegistry::get_connected_data_type_workers_for_test
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::AsWeakPtr	DataTypeRegistry::as_weak_ptr
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnPassphraseRequired	SyncEncryptionHandlerObserver::on_passphrase_required (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnPassphraseAccepted	SyncEncryptionHandlerObserver::on_passphrase_accepted (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnTrustedVaultKeyRequired	SyncEncryptionHandlerObserver::on_trusted_vault_key_required (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnTrustedVaultKeyAccepted	SyncEncryptionHandlerObserver::on_trusted_vault_key_accepted (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnKeystoreKeysRequired	SyncEncryptionHandlerObserver::on_keystore_keys_required (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnKeystoreKeysAccepted	SyncEncryptionHandlerObserver::on_keystore_keys_accepted (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnEncryptedTypesChanged	SyncEncryptionHandlerObserver::on_encrypted_types_changed (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnCryptographerStateChanged	SyncEncryptionHandlerObserver::on_cryptographer_state_changed (DataTypeRegistryObserver)
+components/sync/engine/data_type_registry.cc	152	DataTypeRegistry::OnPassphraseTypeChanged	SyncEncryptionHandlerObserver::on_passphrase_type_changed (DataTypeRegistryObserver)
+components/sync/engine/cycle/sync_cycle_context.h	117	(file)	SyncCycleContext, kDefaultMaxCommitBatchSize
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::connection_manager	SyncCycleContext::connection_manager
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::extensions_activity	SyncCycleContext::extensions_activity
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::debug_info_getter	SyncCycleContext::debug_info_getter
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_notifications_enabled	SyncCycleContext::set_notifications_enabled
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::notifications_enabled	SyncCycleContext::notifications_enabled
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::cache_guid	SyncCycleContext::cache_guid
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::birthday	SyncCycleContext::birthday
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::bag_of_chips	SyncCycleContext::bag_of_chips
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::account_email	SyncCycleContext::account_email
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_max_commit_batch_size	SyncCycleContext::set_max_commit_batch_size
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::max_commit_batch_size	SyncCycleContext::max_commit_batch_size
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_max_target_commit_batch_specifics_bytes	SyncCycleContext::set_max_target_commit_batch_specifics_bytes
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::max_target_commit_batch_specifics_bytes	SyncCycleContext::max_target_commit_batch_specifics_bytes
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::listeners	SyncCycleContext::listeners
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_is_sync_feature_enabled	SyncCycleContext::set_is_sync_feature_enabled
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::client_status	SyncCycleContext::client_status
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::data_type_registry	SyncCycleContext::data_type_registry
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::cookie_jar_mismatch	SyncCycleContext::cookie_jar_mismatch
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_cookie_jar_mismatch	SyncCycleContext::set_cookie_jar_mismatch
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::poll_interval	SyncCycleContext::poll_interval
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_poll_interval	SyncCycleContext::set_poll_interval
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::active_devices_invalidation_info	SyncCycleContext::active_devices_invalidation_info
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::set_active_devices_invalidation_info	SyncCycleContext::set_active_devices_invalidation_info
+components/sync/engine/cycle/sync_cycle_context.h	117	SyncCycleContext::sync_access_token_fetcher	SyncCycleContext::sync_access_token_fetcher
+components/sync/engine/cycle/sync_cycle_context.cc	45	(file)	ListenerRefs
+components/sync/engine/cycle/sync_cycle_context.cc	45	SyncCycleContext::SyncCycleContext	SyncCycleContext::new
+components/sync/engine/cycle/sync_cycle_context.cc	45	SyncCycleContext::GetConnectedTypes	SyncCycleContext::get_connected_types
+components/sync/engine/cycle/sync_cycle_context.cc	45	SyncCycleContext::set_birthday	SyncCycleContext::set_birthday
+components/sync/engine/cycle/sync_cycle_context.cc	45	SyncCycleContext::set_bag_of_chips	SyncCycleContext::set_bag_of_chips

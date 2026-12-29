@@ -1,0 +1,116 @@
+# C++ file	lines	function	in Rust
+net/http/http_auth_handler_digest.h	119	(file)	Algorithm, QualityOfProtection, the nonce generator and factory types, and HttpAuthHandlerDigest in http_auth_handler_digest.rs; the MD5 and SHA-256 hashes are the DigestPrimitives trait
+net/http/http_auth_handler_digest.h	119	HttpAuthHandlerDigest::NonceGenerator::GenerateNonce	NonceGenerator::generate_nonce
+net/http/http_auth_handler_digest.cc	334	(file)	Digest RFC table in comments only; the hashes are DigestPrimitives; the nonce generators and factory are in http_auth_handler_digest.rs
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::DynamicNonceGenerator::GenerateNonce	DynamicNonceGenerator::generate_nonce
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::FixedNonceGenerator::FixedNonceGenerator	FixedNonceGenerator::new
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::FixedNonceGenerator::GenerateNonce	FixedNonceGenerator::generate_nonce
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::Factory::Factory	Factory::new
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::Factory::set_nonce_generator	Factory::set_nonce_generator
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::Factory::CreateAuthHandler	Factory::create_auth_handler (HttpAuthHandlerFactory trait)
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::Init	HttpAuthHandlerDigest::init (HttpAuthHandler trait)
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::GenerateAuthTokenImpl	HttpAuthHandlerDigest::generate_auth_token_impl (HttpAuthHandler trait)
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::HandleAnotherChallengeImpl	HttpAuthHandlerDigest::handle_another_challenge_impl (HttpAuthHandler trait)
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::HttpAuthHandlerDigest	HttpAuthHandlerDigest::new
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::ParseChallenge	HttpAuthHandlerDigest::parse_challenge
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::ParseChallengeProperty	HttpAuthHandlerDigest::parse_challenge_property
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::QopToString	HttpAuthHandlerDigest::qop_to_string
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::AlgorithmToString	HttpAuthHandlerDigest::algorithm_to_string
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::GetRequestMethodAndPath	HttpAuthHandlerDigest::get_request_method_and_path
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::DigestContext::DigestContext	DigestContext::new
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::DigestContext::Update	DigestContext::update
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::DigestContext::Update	DigestContext::update
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::DigestContext::HexDigest	DigestContext::hex_digest
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::AssembleResponseDigest	HttpAuthHandlerDigest::assemble_response_digest
+net/http/http_auth_handler_digest.cc	334	HttpAuthHandlerDigest::AssembleCredentials	HttpAuthHandlerDigest::assemble_credentials
+net/http/http_proxy_client_socket.h	133	(file)	src/http_proxy_client_socket.rs: HttpProxyClientSocket, TunnelAuthController, TunnelProxyDelegate and HttpProxyClientSocketEnv. The Android-only branch of ApplySocketTag is not compiled. NetLog events use the socket source, not a NetLog capture, because the HTTP stream parser needs a static source
+net/http/http_proxy_client_socket.cc	432	(file)	src/http_proxy_client_socket.rs (all methods below)
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::HttpProxyClientSocket	HttpProxyClientSocket::new
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::RestartWithAuth	HttpProxyClientSocket::restart_with_auth
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetConnectResponseInfo	get_connect_response_info
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetAuthController	get_auth_controller (the controller is given at construction, not cached per entry)
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::Connect	connect
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::Disconnect	disconnect
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoLoop	do_loop (and the do_* state functions)
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::OnIOComplete	on_io_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoCallback	do_callback
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::CheckDone	check_done
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::PrepareForAuthRestart	prepare_for_auth_restart
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DidDrainBodyForAuthRestart	did_drain_body_for_auth_restart
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::OnBeforeTunnelRequestComplete	on_before_tunnel_request_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoProcessResponseCode	do_process_response_code
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::IsConnected	is_connected
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::IsConnectedAndIdle	is_connected_and_idle
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::NetLog	net_log
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::WasEverUsed	was_ever_used
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetNegotiatedProtocol	get_negotiated_protocol
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetSSLInfo	get_ssl_info
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetTotalReceivedBytes	get_total_received_bytes
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::ApplySocketTag	apply_socket_tag
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::Read	read
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::ReadIfReady	read_if_ready
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::CancelReadIfReady	cancel_read_if_ready
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::Write	write
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::SetReceiveBufferSize	set_receive_buffer_size
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::SetSendBufferSize	set_send_buffer_size
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetPeerAddress	get_peer_address
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::GetLocalAddress	get_local_address
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoGenerateAuthToken	do_generate_auth_token
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoGenerateAuthTokenComplete	do_generate_auth_token_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoCalculateHeaders	do_calculate_headers
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoCalculateHeadersComplete	do_calculate_headers_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoSendRequest	do_send_request
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoSendRequestComplete	do_send_request_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoReadHeaders	do_read_headers
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoReadHeadersComplete	do_read_headers_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoProcessResponseHeaders	do_process_response_headers
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoProcessResponseHeadersComplete	do_process_response_headers_complete
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoDrainBody	do_drain_body
+net/http/http_proxy_client_socket.cc	432	HttpProxyClientSocket::DoDrainBodyComplete	do_drain_body_complete
+net/quic/quic_network_connectivity_tracker.h	24	(file)	QuicNetworkConnectivityTracker fields and observer: quic_network_connectivity_tracker.rs
+net/quic/quic_network_connectivity_tracker.cc	22	(file)	Observer object of the tracker: quic_network_connectivity_tracker.rs
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::QuicNetworkConnectivityTracker	QuicNetworkConnectivityTracker::new
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::~QuicNetworkConnectivityTracker	builtin Drop removes the observer
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::OnQuicWorkingOnCurrentNetwork	QuicNetworkConnectivityTracker::on_quic_working_on_current_network
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::ResetQuicWorkingOnCurrentNetwork	QuicNetworkConnectivityTracker::reset_quic_working_on_current_network
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::HasQuicEverWorkedOnCurrentNetwork	QuicNetworkConnectivityTracker::has_quic_ever_worked_on_current_network
+net/quic/quic_network_connectivity_tracker.cc	22	QuicNetworkConnectivityTracker::OnIPAddressChanged	QuicNetworkConnectivityTracker::on_ip_address_changed
+net/cert/do_nothing_ct_verifier.h	20	(file)	DoNothingCtVerifier in do_nothing_ct_verifier.rs
+net/cert/do_nothing_ct_verifier.cc	15	(file)	DoNothingCtVerifier in do_nothing_ct_verifier.rs
+net/cert/do_nothing_ct_verifier.cc	15	DoNothingCTVerifier::Verify	DoNothingCtVerifier::verify (CtVerifier trait)
+net/cert/x509_cert_types.h	30	(file)	CertPrincipal fields are in net-ssl-s1; the methods are the CertPrincipalExt trait in x509_cert_types.rs; PrintableStringHandling enum
+net/cert/x509_cert_types.cc	92	(file)	Name OID values and the dispatch in x509_cert_types.rs; BoringSSL name parsing is the NameParser trait
+net/cert/x509_cert_types.cc	92	ConvertPrintableStringHandling	PrintableStringHandling
+net/cert/x509_cert_types.cc	92	CertPrincipal::EqualsForTesting	CertPrincipalExt::equals_for_testing
+net/cert/x509_cert_types.cc	92	CertPrincipal::ParseDistinguishedName	CertPrincipalExt::parse_distinguished_name
+net/cert/x509_cert_types.cc	92	CertPrincipal::GetDisplayName	CertPrincipalExt::get_display_name
+net/ssl/client_cert_matcher.h	44	(file)	ClientCertIssuerSource, the collection and the getter types in client_cert_matcher.rs
+net/ssl/client_cert_matcher.h	44	ClientCertIssuerSource::GetCertsByName	ClientCertIssuerSource::get_certs_by_name
+net/ssl/client_cert_matcher.cc	121	(file)	Matching functions in client_cert_matcher.rs; the in-place SetIntermediates is not ported (see FilterMatchingClientCertIdentities)
+net/ssl/client_cert_matcher.cc	121	FindIssuerCert	find_issuer_cert
+net/ssl/client_cert_matcher.cc	121	MatchClientCertificateIssuers	match_client_certificate_issuers
+net/ssl/client_cert_matcher.cc	121	ClientCertIssuerSourceInMemory::ClientCertIssuerSourceInMemory	ClientCertIssuerSourceInMemory::new
+net/ssl/client_cert_matcher.cc	121	ClientCertIssuerSourceInMemory::GetCertsByName	ClientCertIssuerSourceInMemory::get_certs_by_name
+net/ssl/client_cert_matcher.cc	121	FilterMatchingClientCertIdentities	filter_matching_client_cert_identities Partly: the kept identities are returned with their intermediates, because in-place SetIntermediates needs net-ssl-s1 clone_with_different_intermediates, which the X509Certificate trait does not have
+device/bluetooth/discovery_session.h	21	(file)	DiscoverySession in bluetooth_discovery_session.rs
+device/bluetooth/discovery_session.cc	16	(file)	DiscoverySession in bluetooth_discovery_session.rs
+device/bluetooth/discovery_session.cc	16	DiscoverySession::DiscoverySession	DiscoverySession::new
+device/bluetooth/discovery_session.cc	16	DiscoverySession::IsActive	DiscoverySession::is_active (DiscoverySession mojom trait)
+device/bluetooth/discovery_session.cc	16	DiscoverySession::Stop	DiscoverySession::stop (DiscoverySession mojom trait)
+device/bluetooth/public/mojom/gatt_result_type_converter.h	35	(file)	gatt_result_from_error_code in bluetooth_gatt_result.rs
+device/bluetooth/public/mojom/gatt_result_type_converter.h	35	TypeConverter<bluetooth::mojom::GattResult, device::BluetoothGattService::GattErrorCode>::Convert	gatt_result_from_error_code
+device/bluetooth/server_socket.h	29	(file)	src/server_socket.rs: ServerSocket and ServerSocketEnv. The pipes and the device info come from ServerSocketEnv. The LOG(ERROR) of OnAcceptError is not written
+device/bluetooth/server_socket.cc	90	(file)	src/server_socket.rs (all methods below)
+device/bluetooth/server_socket.cc	90	ServerSocket::ServerSocket	ServerSocket::new
+device/bluetooth/server_socket.cc	90	ServerSocket::~ServerSocket	drop (the Drop impl of ServerSocket)
+device/bluetooth/server_socket.cc	90	ServerSocket::Accept	accept (ServerSocket mojom trait)
+device/bluetooth/server_socket.cc	90	ServerSocket::Disconnect	disconnect (ServerSocket mojom trait)
+device/bluetooth/server_socket.cc	90	ServerSocket::OnAccept	ServerSocket::on_accept
+device/bluetooth/server_socket.cc	90	ServerSocket::OnAcceptError	ServerSocket::on_accept_error
+device/bluetooth/server_socket.cc	90	HoldReferenceUntilDisconnected	disconnect (the disconnect closure holds the platform socket)
+device/fido/enclave/enclave_discovery.h	38	(file)	src/enclave_discovery.rs: EnclaveAuthenticatorDiscovery. The observer is FidoDiscoveryBase; the authenticator dependencies come from a make_deps closure
+device/fido/enclave/enclave_discovery.cc	41	(file)	src/enclave_discovery.rs (all methods below)
+device/fido/enclave/enclave_discovery.cc	41	EnclaveAuthenticatorDiscovery::EnclaveAuthenticatorDiscovery	EnclaveAuthenticatorDiscovery::new
+device/fido/enclave/enclave_discovery.cc	41	EnclaveAuthenticatorDiscovery::Start	start (FidoDiscovery trait)
+device/fido/enclave/enclave_discovery.cc	41	EnclaveAuthenticatorDiscovery::OnUIRequest	EnclaveAuthenticatorDiscovery::on_ui_request
+device/fido/enclave/enclave_discovery.cc	41	EnclaveAuthenticatorDiscovery::StartDiscovery	EnclaveAuthenticatorDiscovery::start_discovery

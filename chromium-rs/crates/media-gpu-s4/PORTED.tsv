@@ -1,0 +1,107 @@
+# C++ file	lines	function	in Rust
+media/gpu/h264_builder.h	24	(file)	module h264_builder: the public functions
+media/gpu/h264_builder.cc	223	(file)	consts SEI_PAYLOAD_* and PROFILE_IDC_HIGH; the SEI header function is private
+media/gpu/h264_builder.cc	223	BuildPackedH264SEIMessageHeader	build_packed_h264_sei_message_header
+media/gpu/h264_builder.cc	223	BuildPackedH264SPS	missing VUI timing and HRD values are not kept by h264_parser::types::H264Sps, so they cannot be written; the two tests that round-trip an SPS are not ported for the same reason
+media/gpu/h264_builder.cc	223	BuildPackedH264PPS	build_packed_h264_pps
+media/gpu/h264_builder.cc	223	BuildPackedH264SEI	build_packed_h264_sei
+media/gpu/h264_builder.cc	223	BuildPrefixNALU	build_prefix_nalu
+media/gpu/h265_builder.h	25	(file)	module h265_builder: the public functions
+media/gpu/h265_builder.cc	333	(file)	consts SEI_PAYLOAD_* and the range extension masks
+media/gpu/h265_builder.cc	333	BuildPackedH265SEIMessageHeader	build_packed_h265_sei_message_header
+media/gpu/h265_builder.cc	333	BuildPackedH265ProfileTierLevel	build_packed_h265_profile_tier_level
+media/gpu/h265_builder.cc	333	BuildPackedH265VPS	build_packed_h265_vps
+media/gpu/h265_builder.cc	333	BuildPackedH265SPS	build_packed_h265_sps
+media/gpu/h265_builder.cc	333	BuildPackedH265PPS	build_packed_h265_pps
+media/gpu/h265_builder.cc	333	BuildPackedH265SEI	build_packed_h265_sei
+media/gpu/h265_dpb.h	89	(file)	types H265Picture, H265PictureReferenceType, H265PictureVector, H265DPB; const K_MAX_DPB_SIZE
+media/gpu/h265_dpb.h	89	H265Picture::GetReferenceName	H265Picture::get_reference_name
+media/gpu/h265_dpb.h	89	H265Picture::IsLongTermRef	H265Picture::is_long_term_ref
+media/gpu/h265_dpb.h	89	H265Picture::IsShortTermRef	H265Picture::is_short_term_ref
+media/gpu/h265_dpb.h	89	H265Picture::IsUnused	H265Picture::is_unused
+media/gpu/h265_dpb.h	89	H265DPB::max_num_pics	H265DPB::max_num_pics
+media/gpu/h265_dpb.h	89	H265DPB::size	H265DPB::size
+media/gpu/h265_dpb.h	89	H265DPB::IsFull	H265DPB::is_full
+media/gpu/h265_dpb.cc	86	(file)	logging (DVLOG) is not ported; the constructors and destructors are Default and Drop
+media/gpu/h265_dpb.cc	86	H265Picture::AsV4L2H265Picture	missing returns the V4L2 subclass, which is in another slice; this crate has no subclass, and the base returns nullptr
+media/gpu/h265_dpb.cc	86	H265Picture::AsVaapiH265Picture	missing returns the VA-API subclass, which is in another slice; this crate has no subclass, and the base returns nullptr
+media/gpu/h265_dpb.cc	86	H265Picture::AsD3D11H265Picture	missing returns the D3D11 subclass, which is in another slice; this crate has no subclass, and the base returns nullptr
+media/gpu/h265_dpb.cc	86	H265DPB::set_max_num_pics	H265DPB::set_max_num_pics
+media/gpu/h265_dpb.cc	86	H265DPB::Clear	H265DPB::clear
+media/gpu/h265_dpb.cc	86	H265DPB::StorePicture	H265DPB::store_picture
+media/gpu/h265_dpb.cc	86	H265DPB::MarkAllUnusedForReference	H265DPB::mark_all_unused_for_reference
+media/gpu/h265_dpb.cc	86	H265DPB::DeleteUnused	H265DPB::delete_unused
+media/gpu/h265_dpb.cc	86	H265DPB::GetReferencePicCount	H265DPB::get_reference_pic_count
+media/gpu/h265_dpb.cc	86	H265DPB::GetPicByPocAndMark	H265DPB::get_pic_by_poc_and_mark
+media/gpu/h265_dpb.cc	86	H265DPB::GetPicByPocMaskedAndMark	H265DPB::get_pic_by_poc_masked_and_mark
+media/gpu/h265_dpb.cc	86	H265DPB::AppendPendingOutputPics	H265DPB::append_pending_output_pics
+media/gpu/h265_dpb.cc	86	H265DPB::AppendReferencePics	H265DPB::append_reference_pics
+media/gpu/svc_layers.h	69	(file)	module svc_layers: types SVCLayers, SVCLayers::Config as Config, PictureParam; consts MAX_TEMPORAL_LAYERS and MAX_SPATIAL_LAYERS
+media/gpu/svc_layers.h	69	SVCLayers::config	SVCLayers::config
+media/gpu/svc_layers.h	69	SVCLayers::spatial_idx	SVCLayers::spatial_idx
+media/gpu/svc_layers.h	69	SVCLayers::frame_num	SVCLayers::frame_num
+media/gpu/svc_layers.cc	335	(file)	consts MAX_NUM_USED_REF_FRAMES_EACH_SPATIAL_LAYER and FRAME_FLAGS_*; types FrameConfig and ActiveLayers
+media/gpu/svc_layers.cc	335	FrameConfig::FrameConfig	FrameConfig::new
+media/gpu/svc_layers.cc	335	FrameConfig::GetRefFrameIndices	FrameConfig::get_ref_frame_indices
+media/gpu/svc_layers.cc	335	FrameConfig::GetRefreshIndices	FrameConfig::get_refresh_indices
+media/gpu/svc_layers.cc	335	FrameConfig::layer_index	field layer_index
+media/gpu/svc_layers.cc	335	FrameConfig::temporal_up_switch	field temporal_up_switch
+media/gpu/svc_layers.cc	335	GetFrameConfig	get_frame_config
+media/gpu/svc_layers.cc	335	ValidateBitrates	validate_bitrates
+media/gpu/svc_layers.cc	335	ValidateAndGetActiveLayers	validate_and_get_active_layers
+media/gpu/svc_layers.cc	335	SVCLayers::Config::Config	Config::new
+media/gpu/svc_layers.cc	335	SVCLayers::SVCLayers	SVCLayers::new
+media/gpu/svc_layers.cc	335	SVCLayers::RecreateSVCLayersIfNeeded	SVCLayers::recreate_svc_layers_if_needed
+media/gpu/svc_layers.cc	335	SVCLayers::Reset	SVCLayers::reset
+media/gpu/svc_layers.cc	335	SVCLayers::PostEncode	SVCLayers::post_encode
+media/gpu/svc_layers.cc	335	SVCLayers::IsKeyFrame	SVCLayers::is_key_frame
+media/gpu/svc_layers.cc	335	SVCLayers::GetPictureParamAndMetadata	SVCLayers::get_picture_param_and_metadata
+media/gpu/svc_layers.cc	335	SVCLayers::FillMetadataForFirstFrame	SVCLayers::fill_metadata_for_first_frame
+media/gpu/svc_layers.cc	335	SVCLayers::FillMetadataForNonFirstFrame	SVCLayers::fill_metadata_for_non_first_frame
+media/gpu/video_encode_accelerator_factory.h	34	(file)	trait VideoEncodeAcceleratorFactory and SupportedProfilesCache
+media/gpu/video_encode_accelerator_factory.h	34	VideoEncodeAcceleratorFactory::ComputeSupportedProfiles	VideoEncodeAcceleratorFactory::compute_supported_profiles
+media/gpu/video_encode_accelerator_factory.h	34	VideoEncodeAcceleratorFactory::CreateVEAInternal	VideoEncodeAcceleratorFactory::create_vea_internal
+media/gpu/video_encode_accelerator_factory.cc	29	(file)	the constructor and destructor are not needed; the lock is a Mutex in SupportedProfilesCache
+media/gpu/video_encode_accelerator_factory.cc	29	VideoEncodeAcceleratorFactory::GetSupportedProfiles	VideoEncodeAcceleratorFactory::get_supported_profiles
+media/gpu/video_encode_accelerator_factory.cc	29	VideoEncodeAcceleratorFactory::CreateVEA	VideoEncodeAcceleratorFactory::create_vea
+media/gpu/vp9_picture.h	26	(file)	struct Vp9Picture
+media/gpu/vp9_picture.cc	21	(file)	the destructor is Drop
+media/gpu/vp9_picture.cc	21	VP9Picture::VP9Picture	builtin Default
+media/gpu/vp9_picture.cc	21	VP9Picture::AsV4L2VP9Picture	missing returns the V4L2 subclass, which is in another slice; this crate has no subclass, and the base returns nullptr
+media/gpu/vp9_picture.cc	21	VP9Picture::AsVaapiVP9Picture	missing returns the VA-API subclass, which is in another slice; this crate has no subclass, and the base returns nullptr
+media/gpu/vp9_picture.cc	21	VP9Picture::Duplicate	VP9Picture::duplicate
+media/gpu/vp9_picture.cc	21	VP9Picture::CreateDuplicate	VP9Picture::create_duplicate
+media/gpu/vp9_reference_frame_vector.h	24	(file)	struct Vp9ReferenceFrameVector
+media/gpu/vp9_reference_frame_vector.cc	28	(file)	the destructor is Drop; the sequence checker is not needed, since Rc is not Send
+media/gpu/vp9_reference_frame_vector.cc	28	Vp9ReferenceFrameVector::Vp9ReferenceFrameVector	Vp9ReferenceFrameVector::new
+media/gpu/vp9_reference_frame_vector.cc	28	Vp9ReferenceFrameVector::Refresh	Vp9ReferenceFrameVector::refresh
+media/gpu/vp9_reference_frame_vector.cc	28	Vp9ReferenceFrameVector::Clear	Vp9ReferenceFrameVector::clear
+media/gpu/vp9_reference_frame_vector.cc	28	Vp9ReferenceFrameVector::GetFrame	Vp9ReferenceFrameVector::get_frame
+chromeos/ash/components/tether/tether_component.h	41	(file)	traits TetherComponent and TetherComponentObserver; enums Status and ShutdownReason; struct TetherComponentState
+chromeos/ash/components/tether/tether_component.h	41	TetherComponent::Observer::OnShutdownComplete	TetherComponentObserver::on_shutdown_complete
+chromeos/ash/components/tether/tether_component.h	41	TetherComponent::RequestShutdown	TetherComponent::request_shutdown
+chromeos/ash/components/tether/tether_component.h	41	TetherComponent::status	TetherComponent::status
+chromeos/ash/components/tether/tether_component.cc	22	(file)	the constructors and destructor are Default and Drop
+chromeos/ash/components/tether/tether_component.cc	22	TetherComponent::AddObserver	TetherComponent::add_observer
+chromeos/ash/components/tether/tether_component.cc	22	TetherComponent::RemoveObserver	TetherComponent::remove_observer
+chromeos/ash/components/tether/tether_component.cc	22	TetherComponent::TransitionToStatus	TetherComponent::transition_to_status
+chromeos/ash/components/tether/top_level_host_scan_cache.h	53	(file)	struct TopLevelHostScanCache, traits ActiveHostView, PersistentHostScanCache and OneShotTimer
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	(file)	constant NUM_MINUTES_BEFORE_CACHE_ENTRY_EXPIRES; the timer is set in start_timer
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::TopLevelHostScanCache	TopLevelHostScanCache::new
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::~TopLevelHostScanCache	builtin Drop
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::SetHostScanResult	TopLevelHostScanCache::set_host_scan_result
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::RemoveHostScanResultImpl	TopLevelHostScanCache::remove_host_scan_result_impl
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::GetTetherGuidsInCache	TopLevelHostScanCache::get_tether_guids_in_cache
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::ExistsInCache	TopLevelHostScanCache::exists_in_cache
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::DoesHostRequireSetup	TopLevelHostScanCache::does_host_require_setup
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::InitializeFromPersistentCache	TopLevelHostScanCache::initialize_from_persistent_cache
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::StartTimer	TopLevelHostScanCache::start_timer
+chromeos/ash/components/tether/top_level_host_scan_cache.cc	135	TopLevelHostScanCache::OnTimerFired	TopLevelHostScanCache::on_timer_fired
+chromeos/ash/components/trash_service/trash_service_impl.h	22	(file)	missing class TrashServiceImpl and its Mojo receiver set are not ported: no service is wired to a receiver set in this crate, and ParseTrashInfoFile needs the deletion date parser, which is missing
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	(file)	constants kTrashInfoHeaderToken, kDeletionDateToken, kISO8601Size are not ported with the functions that use them; PATH_TOKEN is a const of validate_and_create_restore_path
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	InvokeCallbackWithError	missing the callback replies belong to ParseTrashInfoFile, which is not ported because of its date parser
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	InvokeCallbackWithFailed	missing the callback replies belong to ParseTrashInfoFile, which is not ported because of its date parser
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	ValidateAndCreateRestorePath	validate_and_create_restore_path
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	ValidateAndCreateDeletionDate	missing base::Time::FromUTCString is NSPR PR_ParseTimeString, a lenient parser that no crate has
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	TrashServiceImpl::TrashServiceImpl	missing the Mojo receiver set is not wired to a service in this crate
+chromeos/ash/components/trash_service/trash_service_impl.cc	139	TrashServiceImpl::ParseTrashInfoFile	missing the success path needs the deletion date, and base::Time::FromUTCString (NSPR's PR_ParseTimeString, a lenient parser) has no port in any crate

@@ -1,0 +1,181 @@
+# C++ file	lines	function	in Rust
+google_apis/gaia/gaia_id.h	78	(file)	GaiaId struct
+google_apis/gaia/gaia_id.h	78	GaiaId::Hash::operator()	builtin derive Hash
+google_apis/gaia/gaia_id.h	78	GaiaId::Literal::Literal	GaiaIdLiteral::new
+google_apis/gaia/gaia_id.h	78	GaiaId::Literal::ToString	fmt
+google_apis/gaia/gaia_id.h	78	FromJniTrait<GaiaId, JGaiaId>::Convert	other-system Android
+google_apis/gaia/gaia_id.h	78	ToJniTrait<JGaiaId, GaiaId>::Convert	other-system Android
+google_apis/gaia/gaia_id.cc	35	(file)	GaiaId struct
+google_apis/gaia/gaia_id.cc	35	GaiaId::GaiaId	GaiaId::new
+google_apis/gaia/gaia_id.cc	35	GaiaId::empty	GaiaId::empty
+google_apis/gaia/gaia_id.cc	35	GaiaId::ToString	GaiaId::as_str
+google_apis/gaia/gaia_id.cc	35	operator<<	builtin Display
+google_apis/gaia/gaia_id.cc	35	ConvertToJavaGaiaId	other-system Android
+google_apis/gaia/gaia_id.cc	35	ConvertFromJavaGaiaId	other-system Android
+google_apis/gaia/gaia_constants.h	50	(file)	gaia_constants module constants
+google_apis/gaia/gaia_urls.h	113	(file)	GaiaUrls struct and GaiaUrlEnvironment trait
+google_apis/gaia/gaia_urls.cc	488	(file)	GaiaUrls struct and GaiaUrlEnvironment trait
+google_apis/gaia/gaia_urls.cc	488	GetSwitchValueWithDefault	get_switch_value_with_default
+google_apis/gaia/gaia_urls.cc	488	GetURLSwitchValueWithDefault	get_url_switch_value_with_default
+google_apis/gaia/gaia_urls.cc	488	GetOriginSwitchValueWithDefault	get_origin_switch_value_with_default
+google_apis/gaia/gaia_urls.cc	488	SetDefaultURLIfInvalid	set_default_url_if_invalid
+google_apis/gaia/gaia_urls.cc	488	SetDefaultOriginIfOpaqueOrInvalidScheme	set_default_origin_if_opaque_or_invalid_scheme
+google_apis/gaia/gaia_urls.cc	488	ResolveURLIfInvalid	resolve_url_if_invalid
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GetInstance	get_gaia_urls_instance
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GaiaUrls	GaiaUrls::new
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SetInstanceForTesting	set_gaia_urls_instance_for_testing
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::google_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::secure_google_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::gaia_origin	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::gaia_url	GaiaUrls::gaia_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_setup_chromeos_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_setup_chromeos_kid_signup_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_setup_chromeos_kid_signin_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_setup_windows_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_reauth_chromeos_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::saml_redirect_chromeos_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::signin_chrome_sync_dice	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::reauth_chrome_dice	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SigninChromeSyncKeysRetrievalUrl	GaiaUrls::signin_chrome_sync_keys_retrieval_url_for_account
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SigninChromePasskeyUnlockUrl	GaiaUrls::signin_chrome_passkey_unlock_url_for_account
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::signin_chrome_passkey_unlock_kdi_parameter	GaiaUrls::signin_chrome_passkey_unlock_kdi_parameter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SigninChromeSyncKeysRecoverabilityDegradedUrl	GaiaUrls::signin_chrome_sync_keys_recoverability_degraded_url_for_account
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::SigninChromePasskeyUnlockDesktopEmbeddedUrl	GaiaUrls::signin_chrome_passkey_unlock_desktop_embedded_url_for_account
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::service_logout_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth_multilogin_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth_user_info_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::embedded_signin_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::add_account_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::reauth_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::account_capabilities_batch_get_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_chrome_client_id	GaiaUrls::oauth2_chrome_client_id
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_chrome_client_secret	GaiaUrls::oauth2_chrome_client_secret
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_token_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::mtls_oauth2_token_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_issue_token_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::mtls_oauth2_issue_token_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_upgrade_token_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_token_info_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::oauth2_revoke_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::reauth_api_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::rotate_bound_cookies_url	getter
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::classroom_api_origin_url	GaiaUrls::classroom_api_origin_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::tasks_api_origin_url	GaiaUrls::tasks_api_origin_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::people_api_origin_url	GaiaUrls::people_api_origin_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::kids_management_api_origin_url	GaiaUrls::kids_management_api_origin_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::blank_page_url	GaiaUrls::blank_page_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::google_apis_origin_url	GaiaUrls::google_apis_origin_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::ListAccountsURLWithSource	GaiaUrls::list_accounts_url_with_source
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::LogOutURLWithSource	GaiaUrls::log_out_url_with_source
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::GetCheckConnectionInfoURLWithSource	GaiaUrls::get_check_connection_info_url_with_source
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::LogOutURLWithContinueURL	GaiaUrls::log_out_url_with_continue_url
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::IsUsingDefaultGaiaOrigin	GaiaUrls::is_using_default_gaia_origin
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::InitializeDefault	GaiaUrls::initialize_default
+google_apis/gaia/gaia_urls.cc	488	GaiaUrls::InitializeFromConfig	GaiaUrls::initialize_from_config
+google_apis/gaia/device_management_error_details.h	18	(file)	DeviceManagementErrorDetails trait
+google_apis/gaia/device_management_error_details.h	18	DeviceManagementErrorDetails::Clone	DeviceManagementErrorDetails::clone_box
+google_apis/gaia/device_management_error_details.h	18	DeviceManagementErrorDetails::Equals	DeviceManagementErrorDetails::equals
+google_apis/gaia/device_management_error_details.h	18	DeviceManagementErrorDetails::IsUserActionable	DeviceManagementErrorDetails::is_user_actionable
+google_apis/gaia/device_management_error_details.cc	9	(file)	DeviceManagementErrorDetails trait
+google_apis/gaia/google_service_auth_error.h	185	(file)	GoogleServiceAuthError, State and the reason enums
+google_apis/gaia/google_service_auth_error.h	185	FromJniTrait<GoogleServiceAuthError, JGoogleServiceAuthError>::Convert	other-system Android
+google_apis/gaia/google_service_auth_error.h	185	ToJniTrait<JGoogleServiceAuthError, GoogleServiceAuthError>::Convert	other-system Android
+google_apis/gaia/google_service_auth_error.cc	367	(file)	GoogleServiceAuthError, State and the reason enums
+google_apis/gaia/google_service_auth_error.cc	367	InvalidCredentialsReasonToString	invalid_credentials_reason_to_string
+google_apis/gaia/google_service_auth_error.cc	367	ScopeLimitedUnrecoverableErrorReasonToString	scope_limited_unrecoverable_error_reason_to_string
+google_apis/gaia/google_service_auth_error.cc	367	IsTransientError	is_transient_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GoogleServiceAuthError	builtin Default
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromConnectionError	from_connection_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromInvalidGaiaCredentialsReason	from_invalid_gaia_credentials_reason
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromServiceUnavailable	from_service_unavailable
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromScopeLimitedUnrecoverableErrorReason	from_scope_limited_unrecoverable_error_reason
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromServiceError	from_service_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromUnexpectedServiceResponse	from_unexpected_service_response
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromTokenBindingChallenge	from_token_binding_challenge
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::AuthErrorNone	auth_error_none
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromDeviceManagementError	from_device_management_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::CreateAccountNotFound	create_account_not_found
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::CreateRequestCanceled	create_request_canceled
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::IsValid	is_valid
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::state	state
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::error_message	error_message
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GetNetworkError	get_network_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GetTokenBindingChallenge	get_token_binding_challenge
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GetInvalidGaiaCredentialsReason	get_invalid_gaia_credentials_reason
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GetScopeLimitedUnrecoverableErrorReason	get_scope_limited_unrecoverable_error_reason
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::ToString	fmt
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::IsPersistentError	is_persistent_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::IsScopePersistentError	is_scope_persistent_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::IsTransientError	is_transient_error
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::IsDeviceManagementErrorUserActionable	is_device_management_error_user_actionable
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GetDeviceManagementErrorDetails	get_device_management_error_details
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::GoogleServiceAuthError	from_details
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::FromJavaObject	other-system Android
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::ToJavaObject	other-system Android
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::DeviceManagementError::DeviceManagementError	builtin enum variant Details::DeviceManagementError
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::DeviceManagementError::DeviceManagementError	builtin enum variant Details::DeviceManagementError
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::DeviceManagementError::operator=	builtin Clone
+google_apis/gaia/google_service_auth_error.cc	367	GoogleServiceAuthError::DeviceManagementError::operator==	builtin PartialEq
+google_apis/gaia/core_account_id.h	82	(file)	CoreAccountId struct
+google_apis/gaia/core_account_id.h	82	operator<=>	builtin derive Ord
+google_apis/gaia/core_account_id.h	82	operator==	builtin derive PartialEq
+google_apis/gaia/core_account_id.h	82	operator<<	builtin Display
+google_apis/gaia/core_account_id.h	82	hash<CoreAccountId>::operator()	builtin derive Hash
+google_apis/gaia/core_account_id.h	82	FromJniTrait<CoreAccountId, JCoreAccountId>::Convert	other-system Android
+google_apis/gaia/core_account_id.h	82	ToJniTrait<JCoreAccountId, CoreAccountId>::Convert	other-system Android
+google_apis/gaia/core_account_id.cc	82	(file)	CoreAccountId struct
+google_apis/gaia/core_account_id.cc	82	IsEmailString	is_email_string
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::FromGaiaId	CoreAccountId::from_gaia_id
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::FromRobotEmail	CoreAccountId::from_robot_email
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::FromEmail	CoreAccountId::from_email
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::FromString	CoreAccountId::from_string
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::empty	CoreAccountId::empty
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::IsEmail	CoreAccountId::is_email
+google_apis/gaia/core_account_id.cc	82	CoreAccountId::ToString	CoreAccountId::as_str
+google_apis/gaia/core_account_id.cc	82	ToStringList	to_string_list
+google_apis/gaia/core_account_id.cc	82	ConvertToJavaCoreAccountId	other-system Android
+google_apis/gaia/core_account_id.cc	82	ConvertFromJavaCoreAccountId	other-system Android
+google_apis/gaia/gaia_auth_util.h	72	(file)	ListedAccount and MultiloginAccountAuthCredentials structs
+google_apis/gaia/gaia_auth_util.cc	216	(file)	ListedAccount and MultiloginAccountAuthCredentials structs
+google_apis/gaia/gaia_auth_util.cc	216	CanonicalizeEmailImpl	canonicalize_email_impl
+google_apis/gaia/gaia_auth_util.cc	216	MultiloginAccountAuthCredentials::MultiloginAccountAuthCredentials	MultiloginAccountAuthCredentials::new
+google_apis/gaia/gaia_auth_util.cc	216	CanonicalizeEmail	canonicalize_email
+google_apis/gaia/gaia_auth_util.cc	216	CanonicalizeDomain	canonicalize_domain
+google_apis/gaia/gaia_auth_util.cc	216	SanitizeEmail	sanitize_email
+google_apis/gaia/gaia_auth_util.cc	216	AreEmailsSame	are_emails_same
+google_apis/gaia/gaia_auth_util.cc	216	ExtractDomainName	extract_domain_name
+google_apis/gaia/gaia_auth_util.cc	216	IsGoogleInternalAccountEmail	is_google_internal_account_email
+google_apis/gaia/gaia_auth_util.cc	216	IsGoogleRobotAccountEmail	is_google_robot_account_email
+google_apis/gaia/gaia_auth_util.cc	216	HasGaiaSchemeHostPort	has_gaia_scheme_host_port
+google_apis/gaia/gaia_auth_util.cc	216	HasGaiaHost	has_gaia_host
+google_apis/gaia/gaia_auth_util.cc	216	ParseBinaryListAccountsData	parse_binary_list_accounts_data
+google_apis/gaia/gaia_auth_util.cc	216	ParseOAuth2MintTokenConsentResult	parse_oauth2_mint_token_consent_result
+google_apis/gaia/gaia_auth_util.cc	216	CreateBoundOAuthToken	create_bound_oauth_token
+google_apis/gaia/gaia_auth_util.cc	216	CreateMultiOAuthHeader	create_multi_oauth_header
+google_apis/gaia/gaia_auth_util.cc	216	ClassifyTokenBindingAssertionFailure	classify_token_binding_assertion_failure
+google_apis/google_api_keys.h	58	(file)	OAuth2Client enum and the key functions
+google_apis/google_api_keys.cc	135	(file)	API_KEYS_DEVELOPERS_HOW_TO_URL and the key functions
+google_apis/google_api_keys.cc	135	CreateLeakyApiKeyCacheInstance	get_api_key_cache_instance
+google_apis/google_api_keys.cc	135	GetApiKeyCacheInstance	get_api_key_cache_instance
+google_apis/google_api_keys.cc	135	InitializeApiKeyCacheInstance	initialize_api_key_cache_instance
+google_apis/google_api_keys.cc	135	HasAPIKeyConfigured	has_api_key_configured
+google_apis/google_api_keys.cc	135	GetAPIKey	get_api_key_for_channel
+google_apis/google_api_keys.cc	135	GetAPIKey	get_api_key
+google_apis/google_api_keys.cc	135	GetRemotingAPIKey	get_remoting_api_key
+google_apis/google_api_keys.cc	135	GetSodaAPIKey	get_soda_api_key
+google_apis/google_api_keys.cc	135	GetPartialTranslateAPIKey	get_partial_translate_api_key
+google_apis/google_api_keys.cc	135	GetSharingAPIKey	get_sharing_api_key
+google_apis/google_api_keys.cc	135	GetReadAloudAPIKey	get_read_aloud_api_key
+google_apis/google_api_keys.cc	135	GetFresnelAPIKey	get_fresnel_api_key
+google_apis/google_api_keys.cc	135	GetBocaAPIKey	get_boca_api_key
+google_apis/google_api_keys.cc	135	GetCrosSystemGeoAPIKey	get_cros_system_geo_api_key
+google_apis/google_api_keys.cc	135	GetCrosChromeGeoAPIKey	get_cros_chrome_geo_api_key
+google_apis/google_api_keys.cc	135	GetCdmServerCertificate	get_cdm_server_certificate
+google_apis/google_api_keys.cc	135	GetMetricsKey	get_metrics_key
+google_apis/google_api_keys.cc	135	HasOAuthClientConfigured	has_oauth_client_configured
+google_apis/google_api_keys.cc	135	GetOAuth2ClientID	get_oauth2_client_id
+google_apis/google_api_keys.cc	135	GetOAuth2ClientSecret	get_oauth2_client_secret
+google_apis/google_api_keys.cc	135	IsGoogleChromeAPIKeyUsed	is_google_chrome_api_key_used
+google_apis/google_api_keys.cc	135	InitializeAndOverrideAPIKey	initialize_and_override_api_key
+google_apis/google_api_keys.cc	135	InitializeAndOverrideAPIKeyAndOAuthClient	initialize_and_override_api_key_and_oauth_client
+google_apis/google_api_keys.cc	135	SetScopedApiKeyCacheForTesting	set_scoped_api_key_cache_for_testing

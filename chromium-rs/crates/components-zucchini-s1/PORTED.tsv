@@ -1,0 +1,93 @@
+# C++ file	lines	function	in Rust
+components/zucchini/address_translator.h	97	(file)	RvaT, RVA_BOUND, INVALID_RVA, Unit, Status, OffsetToRvaCache, RvaToOffsetCache, AddressTranslator
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::offset_end	Unit::offset_end
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::rva_end	Unit::rva_end
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::IsEmpty	Unit::is_empty
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::CoversOffset	Unit::covers_offset
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::CoversRva	Unit::covers_rva
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::CoversDanglingRva	Unit::covers_dangling_rva
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::OffsetToRvaUnsafe	Unit::offset_to_rva_unsafe
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::RvaToOffsetUnsafe	Unit::rva_to_offset_unsafe
+components/zucchini/address_translator.h	97	AddressTranslator::Unit::HasDanglingRva	Unit::has_dangling_rva
+components/zucchini/address_translator.h	97	AddressTranslator::fake_offset_begin	AddressTranslator::fake_offset_begin
+components/zucchini/address_translator.h	97	AddressTranslator::units_sorted_by_offset	AddressTranslator::units_sorted_by_offset
+components/zucchini/address_translator.h	97	AddressTranslator::units_sorted_by_rva	AddressTranslator::units_sorted_by_rva
+components/zucchini/address_translator.cc	165	(file)	no code outside functions; the default, move and destructor of AddressTranslator are Default and Drop in Rust
+components/zucchini/address_translator.cc	165	AddressTranslator::OffsetToRvaCache::OffsetToRvaCache	OffsetToRvaCache::new
+components/zucchini/address_translator.cc	165	AddressTranslator::OffsetToRvaCache::Convert	OffsetToRvaCache::convert
+components/zucchini/address_translator.cc	165	AddressTranslator::RvaToOffsetCache::RvaToOffsetCache	RvaToOffsetCache::new
+components/zucchini/address_translator.cc	165	AddressTranslator::RvaToOffsetCache::IsValid	RvaToOffsetCache::is_valid
+components/zucchini/address_translator.cc	165	AddressTranslator::RvaToOffsetCache::Convert	RvaToOffsetCache::convert
+components/zucchini/address_translator.cc	165	AddressTranslator::Initialize	AddressTranslator::initialize
+components/zucchini/address_translator.cc	165	AddressTranslator::OffsetToRva	AddressTranslator::offset_to_rva
+components/zucchini/address_translator.cc	165	AddressTranslator::RvaToOffset	AddressTranslator::rva_to_offset
+components/zucchini/address_translator.cc	165	AddressTranslator::OffsetToUnit	AddressTranslator::offset_to_unit
+components/zucchini/address_translator.cc	165	AddressTranslator::RvaToUnit	AddressTranslator::rva_to_unit
+components/zucchini/buffer_sink.h	46	(file)	BufferSink
+components/zucchini/buffer_sink.h	46	BufferSink::PutValue	BufferSink::put_value
+components/zucchini/buffer_sink.h	46	BufferSink::PutRange	BufferSink::put_range
+components/zucchini/buffer_sink.h	46	BufferSink::Remaining	BufferSink::remaining
+components/zucchini/buffer_sink.cc	4	(file)	no code outside functions
+components/zucchini/buffer_sink.cc	4	BufferSink::BufferSink	BufferSink::new
+components/zucchini/element_detection.h	43	(file)	DisassemblerVersionInfo, Disassemblers (trait for the concrete disassembler classes), ElementDetector, ElementFinder
+components/zucchini/element_detection.cc	196	(file)	MIN_PROGRAM_SIZE, DETECTION_ORDER
+components/zucchini/element_detection.cc	196	GetSupportedDisassemblers	get_supported_disassemblers
+components/zucchini/element_detection.cc	196	MakeDisassemblerWithoutFallback	make_disassembler_without_fallback
+components/zucchini/element_detection.cc	196	MakeDisassemblerOfType	make_disassembler_of_type
+components/zucchini/element_detection.cc	196	DisassemblerVersionOfType	disassembler_version_of_type
+components/zucchini/element_detection.cc	196	DetectElementFromDisassembler	detect_element_from_disassembler
+components/zucchini/element_detection.cc	196	ElementFinder::ElementFinder	ElementFinder::new
+components/zucchini/element_detection.cc	196	ElementFinder::GetNext	ElementFinder::get_next
+components/zucchini/mapped_file.h	47	(file)	MappedFileReader, MappedFileWriter, OnCloseDeleteBehavior
+components/zucchini/mapped_file.h	47	MappedFileReader::region	MappedFileReader::region
+components/zucchini/mapped_file.h	47	MappedFileReader::HasError	MappedFileReader::has_error
+components/zucchini/mapped_file.h	47	MappedFileReader::error	MappedFileReader::error
+components/zucchini/mapped_file.h	47	MappedFileWriter::region	MappedFileWriter::region
+components/zucchini/mapped_file.h	47	MappedFileWriter::HasError	MappedFileWriter::has_error
+components/zucchini/mapped_file.h	47	MappedFileWriter::error	MappedFileWriter::error
+components/zucchini/mapped_file.cc	58	(file)	no code outside functions
+components/zucchini/mapped_file.cc	58	MappedFileReader::MappedFileReader	MappedFileReader::new
+components/zucchini/mapped_file.cc	58	MappedFileWriter::MappedFileWriter	MappedFileWriter::new
+components/zucchini/mapped_file.cc	58	MappedFileWriter::~MappedFileWriter	MappedFileWriter::drop
+components/zucchini/mapped_file.cc	58	MappedFileWriter::Keep	MappedFileWriter::keep
+components/policy/core/common/policy_logger.h	176	(file)	Severity, Source, LogType, LogHelper, Log, Gzip, LogHelper macros log_policy!, dlog_policy!, vlog_policy!, dvlog_policy!, POLICY_* constants, NO_VERBOSE_LOG, MAX_*_LOG_COUNT
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::log_severity	Log::log_severity
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::log_source	Log::log_source
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::message	Log::message
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::file	Log::file
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::line	Log::line
+components/policy/core/common/policy_logger.h	176	PolicyLogger::Log::timestamp	Log::timestamp
+components/policy/core/common/policy_logger.h	176	PolicyLogger::LogHelper::operator<<	LogHelper::stream
+components/policy/core/common/policy_logger.cc	442	(file)	INVALID_LAST_CHANGE, CHROMIUM_CS_URL_PREFIX, LAST_CHANGE_SUFFIX_PREFIX, LOGGING_* constants
+components/policy/core/common/policy_logger.cc	442	GetLogSourceValue	get_log_source_value
+components/policy/core/common/policy_logger.cc	442	GetLogSeverity	get_log_severity
+components/policy/core/common/policy_logger.cc	442	GetLogSeverityInt	get_log_severity_int
+components/policy/core/common/policy_logger.cc	442	StripParentPrefix	strip_parent_prefix
+components/policy/core/common/policy_logger.cc	442	GetLineURL	get_line_url
+components/policy/core/common/policy_logger.cc	442	GetFileBasename	get_file_basename
+components/policy/core/common/policy_logger.cc	442	GetFileAndLine	get_file_and_line
+components/policy/core/common/policy_logger.cc	442	GetTimestampString	get_timestamp_string
+components/policy/core/common/policy_logger.cc	442	WriteU8	write_u8
+components/policy/core/common/policy_logger.cc	442	WriteU32	write_u32
+components/policy/core/common/policy_logger.cc	442	WriteString	write_string
+components/policy/core/common/policy_logger.cc	442	ReadString	read_string
+components/policy/core/common/policy_logger.cc	442	SerializeLog	serialize_log
+components/policy/core/common/policy_logger.cc	442	DeserializeLog	deserialize_log
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::Log::Log	Log::new
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::GetInstance	get_instance
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::IsPolicyLoggingEnabled	is_policy_logging_enabled
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::LogHelper::LogHelper	LogHelper::new
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::LogHelper::~LogHelper	LogHelper::drop
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::LogHelper::StreamLog	LogHelper::stream_log
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::Log::GetAsDict	Log::get_as_dict
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::Log::GetAsMojoLog	Log::get_as_mojo_log
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::PolicyLogger	PolicyLogger::new
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::EnableLogCompression	PolicyLogger::enable_log_compression
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::AddLog	PolicyLogger::add_log
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::GetLogs	PolicyLogger::get_logs
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::CompressAndAppendLogs	PolicyLogger::compress_and_append_logs
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::DecompressAndReadLogs	PolicyLogger::decompress_and_read_logs
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::GetAsList	PolicyLogger::get_as_list
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::GetAsMojoList	PolicyLogger::get_as_mojo_list
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::RecordPerformanceMetrics	PolicyLogger::record_performance_metrics
+components/policy/core/common/policy_logger.cc	442	PolicyLogger::ResetLoggerForTesting	PolicyLogger::reset_logger_for_testing

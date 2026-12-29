@@ -1,0 +1,68 @@
+# C++ file	lines	function	in Rust
+media/gpu/h264_decoder.h	192	(file)	H264Decoder, H264Accelerator, H264AcceleratorStatus, RefPicList
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::CreateH264Picture	H264Accelerator::create_h264_picture
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::SubmitFrameMetadata	H264Accelerator::submit_frame_metadata
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::SubmitSlice	H264Accelerator::submit_slice
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::SubmitDecode	H264Accelerator::submit_decode
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::OutputPicture	H264Accelerator::output_picture
+media/gpu/h264_decoder.h	192	H264Decoder::H264Accelerator::Reset	H264Accelerator::reset
+media/gpu/h264_decoder.h	192	H264Decoder::SetCurrPicForTesting	H264Decoder::set_curr_pic_for_testing
+media/gpu/h264_decoder.cc	1475	(file)	parse_bit_depth, is_valid_bit_depth, ParamSets, CurrNalu, State, to_video_codec_profile, sps_color_space
+media/gpu/h264_decoder.cc	1475	ParseBitDepth	parse_bit_depth
+media/gpu/h264_decoder.cc	1475	IsValidBitDepth	is_valid_bit_depth
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::CreateH264PictureSecure	H264Accelerator::create_h264_picture_secure
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::ProcessSPS	H264Accelerator::process_sps
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::ProcessPPS	H264Accelerator::process_pps
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::ParseEncryptedSliceHeader	H264Accelerator::parse_encrypted_slice_header
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::SetStream	H264Accelerator::set_stream
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Accelerator::RequiresRefLists	H264Accelerator::requires_ref_lists
+media/gpu/h264_decoder.cc	1475	H264Decoder::H264Decoder	H264Decoder::new
+media/gpu/h264_decoder.cc	1475	H264Decoder::Reset	H264Decoder::reset
+media/gpu/h264_decoder.cc	1475	H264Decoder::PrepareRefPicLists	H264Decoder::prepare_ref_pic_lists
+media/gpu/h264_decoder.cc	1475	H264Decoder::ModifyReferencePicLists	H264Decoder::modify_reference_pic_lists
+media/gpu/h264_decoder.cc	1475	H264Decoder::StoreDPBPicForTesting	H264Decoder::store_dpb_pic_for_testing
+media/gpu/h264_decoder.cc	1475	H264Decoder::ModifyReferencePicListsForTesting	H264Decoder::modify_reference_pic_lists_for_testing
+media/gpu/h264_decoder.cc	1475	H264Decoder::DecodePicture	H264Decoder::decode_picture
+media/gpu/h264_decoder.cc	1475	H264Decoder::InitNonexistingPicture	H264Decoder::init_nonexisting_picture
+media/gpu/h264_decoder.cc	1475	H264Decoder::InitCurrPicture	H264Decoder::init_curr_picture
+media/gpu/h264_decoder.cc	1475	H264Decoder::CalculatePicOrderCounts	H264Decoder::calculate_pic_order_counts
+media/gpu/h264_decoder.cc	1475	H264Decoder::UpdatePicNums	H264Decoder::update_pic_nums
+media/gpu/h264_decoder.cc	1475	PicNumDescCompare::operator()	builtin comparator closure in construct_reference_pic_lists_p
+media/gpu/h264_decoder.cc	1475	LongTermPicNumAscCompare::operator()	builtin comparator closure in construct_reference_pic_lists_p
+media/gpu/h264_decoder.cc	1475	H264Decoder::ConstructReferencePicListsP	H264Decoder::construct_reference_pic_lists_p
+media/gpu/h264_decoder.cc	1475	POCAscCompare::operator()	builtin comparator closure in construct_reference_pic_lists_b
+media/gpu/h264_decoder.cc	1475	POCDescCompare::operator()	builtin comparator closure in construct_reference_pic_lists_b
+media/gpu/h264_decoder.cc	1475	H264Decoder::ConstructReferencePicListsB	H264Decoder::construct_reference_pic_lists_b
+media/gpu/h264_decoder.cc	1475	H264Decoder::PicNumF	H264Decoder::pic_num_f
+media/gpu/h264_decoder.cc	1475	H264Decoder::LongTermPicNumF	H264Decoder::long_term_pic_num_f
+media/gpu/h264_decoder.cc	1475	ShiftRightAndInsert	shift_right_and_insert
+media/gpu/h264_decoder.cc	1475	H264Decoder::ModifyReferencePicList	H264Decoder::modify_reference_pic_list
+media/gpu/h264_decoder.cc	1475	H264Decoder::OutputPic	H264Decoder::output_pic
+media/gpu/h264_decoder.cc	1475	H264Decoder::ClearDPB	H264Decoder::clear_dpb
+media/gpu/h264_decoder.cc	1475	H264Decoder::OutputAllRemainingPics	H264Decoder::output_all_remaining_pics
+media/gpu/h264_decoder.cc	1475	H264Decoder::Flush	H264Decoder::flush
+media/gpu/h264_decoder.cc	1475	H264Decoder::StartNewFrame	H264Decoder::start_new_frame
+media/gpu/h264_decoder.cc	1475	H264Decoder::HandleMemoryManagementOps	H264Decoder::handle_memory_management_ops
+media/gpu/h264_decoder.cc	1475	H264Decoder::ReferencePictureMarking	H264Decoder::reference_picture_marking
+media/gpu/h264_decoder.cc	1475	H264Decoder::SlidingWindowPictureMarking	H264Decoder::sliding_window_picture_marking
+media/gpu/h264_decoder.cc	1475	H264Decoder::FinishPicture	H264Decoder::finish_picture
+media/gpu/h264_decoder.cc	1475	H264Decoder::UpdateMaxNumReorderFrames	H264Decoder::update_max_num_reorder_frames
+media/gpu/h264_decoder.cc	1475	H264Decoder::ProcessPPSAndSPS	H264Decoder::process_pps_and_sps
+media/gpu/h264_decoder.cc	1475	H264Decoder::FinishPrevFrameIfPresent	H264Decoder::finish_prev_frame_if_present
+media/gpu/h264_decoder.cc	1475	H264Decoder::HandleFrameNumGap	H264Decoder::handle_frame_num_gap
+media/gpu/h264_decoder.cc	1475	H264Decoder::ProcessEncryptedSliceHeader	missing encrypted slice headers (CENCv1): h264-parser has no subsample parsing or SetEncryptedStream
+media/gpu/h264_decoder.cc	1475	H264Decoder::PreprocessCurrentSlice	H264Decoder::preprocess_current_slice
+media/gpu/h264_decoder.cc	1475	H264Decoder::ProcessCurrentSlice	H264Decoder::process_current_slice
+media/gpu/h264_decoder.cc	1475	H264Decoder::SetStream	missing encrypted buffers: h264-parser has no SetEncryptedStream, so the decrypt branch goes to the error state here
+media/gpu/h264_decoder.cc	1475	H264Decoder::Decode	missing encrypted slice headers and SEI NALUs (CENCv1) need h264-parser subsample support; AGTM from user data T.35 SEI needs an SkHdrAgtmParser
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetPicSize	H264Decoder::get_pic_size
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetVisibleRect	H264Decoder::get_visible_rect
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetProfile	H264Decoder::get_profile
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetBitDepth	H264Decoder::get_bit_depth
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetChromaSampling	H264Decoder::get_chroma_sampling
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetVideoColorSpace	H264Decoder::get_video_color_space
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetRequiredNumOfPictures	H264Decoder::get_required_num_of_pictures
+media/gpu/h264_decoder.cc	1475	H264Decoder::GetNumReferenceFrames	H264Decoder::get_num_reference_frames
+media/gpu/h264_decoder.cc	1475	H264Decoder::FillH264PictureFromSliceHeader	H264Decoder::fill_h264_picture_from_slice_header
+media/gpu/h264_decoder.cc	1475	H264Decoder::IsNewPrimaryCodedPicture	H264Decoder::is_new_primary_coded_picture
+media/gpu/media_gpu_export.h	16	(file)	not needed: MEDIA_GPU_EXPORT is empty when the code is not a component build

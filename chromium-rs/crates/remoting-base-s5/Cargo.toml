@@ -1,0 +1,22 @@
+[package]
+name = "remoting-base-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+services-network-s1 = { path = "../services-network-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }

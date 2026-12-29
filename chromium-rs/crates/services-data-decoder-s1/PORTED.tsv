@@ -1,0 +1,105 @@
+# C++ file	lines	function	in Rust
+services/data_decoder/gzipper.h	21	(file)	Gzipper struct and ZlibBackend trait
+services/data_decoder/gzipper.cc	60	(file)	ZlibBackend trait and string_to_buffer
+services/data_decoder/gzipper.cc	60	StringToBuffer	string_to_buffer
+services/data_decoder/gzipper.cc	60	Gzipper::Deflate	deflate
+services/data_decoder/gzipper.cc	60	Gzipper::Inflate	inflate
+services/data_decoder/gzipper.cc	60	Gzipper::Compress	compress
+services/data_decoder/gzipper.cc	60	Gzipper::Uncompress	uncompress
+services/data_decoder/public/cpp/safe_xml_parser.h	37	(file)	accessor functions of safe_xml_parser
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	(file)	accessor functions and find_string helper
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementChildren	get_xml_element_children
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlQualifiedName	get_xml_qualified_name
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	IsXmlElementNamed	is_xml_element_named
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	IsXmlElementOfType	is_xml_element_of_type
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementTagName	get_xml_element_tag_name
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementText	get_xml_element_text
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementNamespacePrefix	get_xml_element_namespace_prefix
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementChildrenCount	get_xml_element_children_count
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementChildWithType	get_xml_element_child_with_type
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementChildWithTag	get_xml_element_child_with_tag
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetAllXmlElementChildrenWithTag	get_all_xml_element_children_with_tag
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	FindXmlElementPath	find_xml_element_path
+services/data_decoder/public/cpp/safe_xml_parser.cc	177	GetXmlElementAttribute	get_xml_element_attribute
+services/data_decoder/public/cpp/service_provider.h	16	(file)	ServiceProvider trait
+services/data_decoder/public/cpp/service_provider.h	16	ServiceProvider::~ServiceProvider	builtin trait objects are dropped without a destructor of their own
+services/data_decoder/public/cpp/service_provider.h	16	ServiceProvider::BindDataDecoderService	bind_data_decoder_service
+services/data_decoder/public/cpp/service_provider.cc	12	(file)	thread-local provider slot, set and get
+services/data_decoder/public/cpp/service_provider.cc	12	ServiceProvider::Set	set
+services/data_decoder/public/cpp/service_provider.cc	12	ServiceProvider::Get	get
+services/data_decoder/public/cpp/xml_dom.h	115	(file)	Name, OwnedName, Document, Node and NodeType
+services/data_decoder/public/cpp/xml_dom.h	115	OwnedName::operator==	builtin derived PartialEq, and PartialEq<Name> impl
+services/data_decoder/public/cpp/xml_dom.h	115	OwnedName::absl_container_hash::operator()	builtin derived Hash
+services/data_decoder/public/cpp/xml_dom.h	115	OwnedName::absl_container_hash::operator()	builtin derived Hash
+services/data_decoder/public/cpp/xml_dom.h	115	Node::parent	parent
+services/data_decoder/public/cpp/xml_dom.h	115	Node::Node	new
+services/data_decoder/public/cpp/xml_dom.h	115	Document::FromBytes	Document::from_bytes (decoder is a trait argument)
+services/data_decoder/public/cpp/xml_dom.h	115	Document::FromUtf8	Document::from_utf8 (decoder is a trait argument)
+services/data_decoder/public/cpp/xml_dom.cc	239	(file)	Document and Node methods, depth_first_search
+services/data_decoder/public/cpp/xml_dom.cc	239	DepthFirstSearch	depth_first_search
+services/data_decoder/public/cpp/xml_dom.cc	239	Document::Document	new
+services/data_decoder/public/cpp/xml_dom.cc	239	Document::GetRoot	get_root
+services/data_decoder/public/cpp/xml_dom.cc	239	Document::FindFirstElementByTagName	find_first_element_by_tag_name
+services/data_decoder/public/cpp/xml_dom.cc	239	Document::ToValueForTesting	to_value_for_testing
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::Element::Element	builtin enum variant Kind::Element
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetType	get_type
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetName	get_name
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetLocalName	get_local_name
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetNamespacePrefix	get_namespace_prefix
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetAttributes	get_attributes
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetAttribute	get_attribute
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetNamespaces	get_namespaces
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetChildren	get_children
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetChildrenByTagName	get_children_by_tag_name
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::FindFirstChildByTagName	find_first_child_by_tag_name
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::GetTextContent	get_text_content
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::ToValueForTesting	to_value_for_testing
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::CreateElement	create_element
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::CreateTextNode	create_text_node
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::CreateCdataNode	create_cdata_node
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::SetAttribute	set_attribute
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::SetNamespace	set_namespace
+services/data_decoder/public/cpp/xml_dom.cc	239	Node::AddChild	add_child
+services/data_decoder/xml/dom_builder.h	18	(file)	create_element and the other FFI functions
+services/data_decoder/xml/dom_builder.cc	37	(file)	DomBuilder unit struct and FFI functions
+services/data_decoder/xml/dom_builder.cc	37	DomBuilder::CreatePassKey	DomBuilder
+services/data_decoder/xml/dom_builder.cc	37	create_element	create_element
+services/data_decoder/xml/dom_builder.cc	37	create_text_node	create_text_node
+services/data_decoder/xml/dom_builder.cc	37	create_cdata_node	create_cdata_node
+services/data_decoder/xml/dom_builder.cc	37	set_attribute	set_attribute
+services/data_decoder/xml/dom_builder.cc	37	set_namespace	set_namespace
+services/data_decoder/xml/dom_builder.cc	37	add_child	add_child
+services/data_decoder/xml_parser.h	19	(file)	XmlParser struct and XmlReader trait
+services/data_decoder/xml_parser.cc	168	(file)	XmlReader trait, state machine helpers
+services/data_decoder/xml_parser.cc	168	ReportError	report_error
+services/data_decoder/xml_parser.cc	168	GetTextFromNode	get_text_from_node
+services/data_decoder/xml_parser.cc	168	CreateTextNode	create_text_node
+services/data_decoder/xml_parser.cc	168	CreateNewElement	create_new_element
+services/data_decoder/xml_parser.cc	168	AddChildToElement	add_child_to_element
+services/data_decoder/xml_parser.cc	168	PopulateNamespaces	populate_namespaces
+services/data_decoder/xml_parser.cc	168	PopulateAttributes	populate_attributes
+services/data_decoder/xml_parser.cc	168	CaptureXmlErrors	capture_xml_errors (message is already formatted)
+services/data_decoder/xml_parser.cc	168	XmlParser::Parse	parse
+services/proxy_resolver/pac_js_library.h	237	(file)	PAC_JS_LIBRARY and PAC_JS_LIBRARY_EX constants
+services/proxy_resolver/public/cpp/proxy_resolver_mojom_traits.h	19	(file)	proxy_chains
+services/proxy_resolver/public/cpp/proxy_resolver_mojom_traits.h	19	StructTraits<proxy_resolver::mojom::ProxyInfoDataView, net::ProxyInfo>::proxy_chains	proxy_chains
+services/proxy_resolver/public/cpp/proxy_resolver_mojom_traits.cc	18	(file)	read
+services/proxy_resolver/public/cpp/proxy_resolver_mojom_traits.cc	18	StructTraits:: Read	read
+services/passage_embeddings/passage_embedder_execution_task.h	24	(file)	PassageEmbedderExecutionTask and the TfLite traits
+services/passage_embeddings/passage_embedder_execution_task.cc	36	(file)	PassageEmbedderExecutionTask methods
+services/passage_embeddings/passage_embedder_execution_task.cc	36	PassageEmbedderExecutionTask::PassageEmbedderExecutionTask	new
+services/passage_embeddings/passage_embedder_execution_task.cc	36	PassageEmbedderExecutionTask::~PassageEmbedderExecutionTask	drop
+services/passage_embeddings/passage_embedder_execution_task.cc	36	PassageEmbedderExecutionTask::Execute	execute
+services/passage_embeddings/passage_embedder_execution_task.cc	36	PassageEmbedderExecutionTask::Preprocess	preprocess
+services/passage_embeddings/passage_embedder_execution_task.cc	36	PassageEmbedderExecutionTask::Postprocess	postprocess
+services/passage_embeddings/passage_embedder_executor.h	82	(file)	PassageEmbedderExecutor trait, HistoryModelExecutor and GemmaModelExecutor
+services/passage_embeddings/passage_embedder_executor.h	82	PassageEmbedderExecutor::Execute	execute
+services/passage_embeddings/passage_embedder_executor.cc	144	(file)	HistoryModelExecutor and GemmaModelExecutor
+services/passage_embeddings/passage_embedder_executor.cc	144	HistoryModelExecutor::HistoryModelExecutor	new
+services/passage_embeddings/passage_embedder_executor.cc	144	HistoryModelExecutor::Execute	execute
+services/passage_embeddings/passage_embedder_executor.cc	144	HistoryModelExecutor::FormatInput	format_input
+services/passage_embeddings/passage_embedder_executor.cc	144	GemmaModelExecutor::ExtractSignatures	extract_signatures
+services/passage_embeddings/passage_embedder_executor.cc	144	GemmaModelExecutor::GemmaModelExecutor	new
+services/passage_embeddings/passage_embedder_executor.cc	144	GemmaModelExecutor::Execute	execute
+services/passage_embeddings/passage_embedder_executor.cc	144	GemmaModelExecutor::FormatInput	format_input
+services/passage_embeddings/passage_embedder_executor.cc	144	GemmaModelExecutor::GetSignature	get_signature

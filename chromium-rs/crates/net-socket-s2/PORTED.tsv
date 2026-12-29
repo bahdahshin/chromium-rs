@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+net/socket/datagram_server_socket.h	38	(file)	DatagramServerSocket
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::Listen	DatagramServerSocket::listen
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::RecvFrom	DatagramServerSocket::recv_from
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SendTo	DatagramServerSocket::send_to
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetReceiveBufferSize	DatagramServerSocket::set_receive_buffer_size
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetSendBufferSize	DatagramServerSocket::set_send_buffer_size
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::AllowAddressReuse	DatagramServerSocket::allow_address_reuse
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::AllowBroadcast	DatagramServerSocket::allow_broadcast
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::AllowAddressSharingForMulticast	DatagramServerSocket::allow_address_sharing_for_multicast
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::JoinGroup	DatagramServerSocket::join_group
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::LeaveGroup	DatagramServerSocket::leave_group
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetMulticastInterface	DatagramServerSocket::set_multicast_interface
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetMulticastTimeToLive	DatagramServerSocket::set_multicast_time_to_live
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetMulticastLoopbackMode	DatagramServerSocket::set_multicast_loopback_mode
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::SetDiffServCodePoint	DatagramServerSocket::set_diff_serv_code_point
+net/socket/datagram_server_socket.h	38	DatagramServerSocket::DetachFromThread	DatagramServerSocket::detach_from_thread
+net/socket/tcp_socket.h	18	(file)	TcpSocket
+net/socket/tcp_client_socket.h	131	(file)	TcpClientSocket
+net/socket/tcp_client_socket.cc	412	(file)	CONNECT_ATTEMPT_LATENCY_SUCCESS
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::new_with_socket_factory
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::from_connected_socket
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::from_unconnected_socket
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::~TCPClientSocket	builtin Drop (disconnects; the power observer is removed by the caller)
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::CreateFromBoundSocket	TcpClientSocket::create_from_bound_socket
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::Bind	TransportClientSocket::bind
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SetKeepAlive	TransportClientSocket::set_keep_alive
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SetNoDelay	TransportClientSocket::set_no_delay
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SetBeforeConnectCallback	StreamSocket::set_before_connect_callback
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::Connect	StreamSocket::connect
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::TCPClientSocket	TcpClientSocket::new_internal
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::ReadCommon	TcpClientSocket::read_common
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DoConnectLoop	do_connect_loop
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DoConnect	do_connect
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DoConnectComplete	do_connect_complete
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::ConnectInternal	connect_internal
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::Disconnect	StreamSocket::disconnect
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DoDisconnect	do_disconnect
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::IsConnected	StreamSocket::is_connected
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::IsConnectedAndIdle	StreamSocket::is_connected_and_idle
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::GetPeerAddress	StreamSocket::get_peer_address
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::GetLocalAddress	StreamSocket::get_local_address
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::NetLog	StreamSocket::net_log
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::WasEverUsed	StreamSocket::was_ever_used
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::GetNegotiatedProtocol	StreamSocket::get_negotiated_protocol
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::GetSSLInfo	StreamSocket::get_ssl_info
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::Read	Socket::read
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::ReadIfReady	Socket::read_if_ready
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::CancelReadIfReady	Socket::cancel_read_if_ready
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::Write	Socket::write
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SetReceiveBufferSize	Socket::set_receive_buffer_size
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SetSendBufferSize	Socket::set_send_buffer_size
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::SocketDescriptorForTesting	TcpClientSocket::socket_descriptor_for_testing
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::GetTotalReceivedBytes	StreamSocket::get_total_received_bytes
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::ApplySocketTag	StreamSocket::apply_socket_tag
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::OnSuspend	TcpClientSocket::on_suspend
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DidCompleteConnect	did_complete_connect
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DidCompleteRead	did_complete_read
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DidCompleteWrite	did_complete_write
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::DidCompleteReadWrite	did_complete_read_write
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::OpenSocket	open_socket
+net/socket/tcp_client_socket.cc	412	TCPClientSocket::EmitConnectAttemptHistograms	emit_connect_attempt_histograms
+net/socket/tcp_server_socket.h	47	(file)	TCPServerSocket
+net/socket/tcp_server_socket.cc	112	(file)	TCPServerSocket
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::TCPServerSocket	TCPServerSocket::with_socket_factory
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::TCPServerSocket	TCPServerSocket::new
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::AdoptSocket	TCPServerSocket::adopt_socket
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::Listen	TCPServerSocket::listen (ServerSocket)
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::GetLocalAddress	TCPServerSocket::get_local_address (ServerSocket)
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::Accept	ServerSocket::accept for TCPServerSocket (peer address always returned)
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::Accept	ServerSocket::accept for TCPServerSocket (peer address always returned)
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::DetachFromThread	TCPServerSocket::detach_from_thread
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::ConvertAcceptedSocket	convert_accepted
+net/socket/tcp_server_socket.cc	112	TCPServerSocket::OnAcceptCompleted	TCPServerSocket::accept (closure)
+net/socket/udp_socket.h	16	(file)	UdpSocket
+net/socket/udp_server_socket.h	57	(file)	UDPServerSocket
+net/socket/udp_server_socket.cc	117	(file)	UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::UDPServerSocket	UDPServerSocket::with_socket_factory
+net/socket/udp_server_socket.cc	117	UDPServerSocket::Listen	DatagramServerSocket::listen for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::RecvFrom	DatagramServerSocket::recv_from for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SendTo	DatagramServerSocket::send_to for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetReceiveBufferSize	DatagramServerSocket::set_receive_buffer_size for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetSendBufferSize	DatagramServerSocket::set_send_buffer_size for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetDoNotFragment	DatagramSocket::set_do_not_fragment for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetRecvTos	DatagramSocket::set_recv_tos for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetMsgConfirm	DatagramSocket::set_msg_confirm for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::Close	DatagramSocket::close for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::GetPeerAddress	DatagramSocket::get_peer_address for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::GetLocalAddress	DatagramSocket::get_local_address for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::NetLog	DatagramSocket::net_log for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::AllowAddressReuse	DatagramServerSocket::allow_address_reuse for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::AllowBroadcast	DatagramServerSocket::allow_broadcast for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::AllowAddressSharingForMulticast	DatagramServerSocket::allow_address_sharing_for_multicast for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::JoinGroup	DatagramServerSocket::join_group for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::LeaveGroup	DatagramServerSocket::leave_group for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetMulticastInterface	DatagramServerSocket::set_multicast_interface for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetMulticastTimeToLive	DatagramServerSocket::set_multicast_time_to_live for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetMulticastLoopbackMode	DatagramServerSocket::set_multicast_loopback_mode for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetDiffServCodePoint	DatagramServerSocket::set_diff_serv_code_point for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::SetTos	DatagramSocket::set_tos for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::DetachFromThread	DatagramServerSocket::detach_from_thread for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::GetLastTos	DatagramSocket::get_last_tos for UDPServerSocket
+net/socket/udp_server_socket.cc	117	UDPServerSocket::UseNonBlockingIO	DatagramSocket::use_non_blocking_io for UDPServerSocket
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	(file)	SqlTrackedSequenceBound
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	SqlTrackedSequenceBound::new
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::SqlTrackedSequenceBound	builtin move (Rust moves the value, so the moved-from object does not exist)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::operator=	builtin move assignment (Rust assignment moves the value; Reset is in Drop)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::~SqlTrackedSequenceBound	builtin Drop (SqlTrackedSequenceBound::reset)
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::is_null	SqlTrackedSequenceBound::is_null
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::operator bool	SqlTrackedSequenceBound::is_bound
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::Reset	SqlTrackedSequenceBound::reset
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	SqlTrackedSequenceBound::async_call
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::AsyncCall	SqlTrackedSequenceBound::async_call_with_args
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::CallProxy	SqlTrackedSequenceBound::make_proxy
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::~CallProxy	CallProxy::drop
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::WithArgs	CallProxy::with_args
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Then	CallProxy::then
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::CallProxy::Execute	CallProxy::execute
+net/disk_cache/sql/sql_tracked_sequence_bound.h	178	SqlTrackedSequenceBound::PostTrackingTask	SqlTrackedSequenceBound::post_tracking_task
+net/websockets/websocket_handshake_stream_base.h	95	(file)	HandshakeResult, NUM_HANDSHAKE_RESULT_TYPES, WebSocketExtensionParams, WebSocketHandshakeStreamBase (trait), WebSocketHandshakeStreamCreateHelper (trait)
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CreateHelper::CreateBasicStream	WebSocketHandshakeStreamCreateHelper::create_basic_stream
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CreateHelper::CreateHttp2Stream	WebSocketHandshakeStreamCreateHelper::create_http2_stream
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CreateHelper::CreateHttp3Stream	WebSocketHandshakeStreamCreateHelper::create_http3_stream
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::Upgrade	WebSocketHandshakeStreamBase::upgrade
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::CanReadFromStream	WebSocketHandshakeStreamBase::can_read_from_stream
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::SetRequestHeadersCallback	WebSocketHandshakeStreamBase::set_request_headers_callback
+net/websockets/websocket_handshake_stream_base.h	95	WebSocketHandshakeStreamBase::GetWeakPtr	WebSocketHandshakeStreamBase::get_weak_ptr
+net/websockets/websocket_handshake_stream_base.cc	137	(file)	HANDSHAKE_RESULT_HISTOGRAM, PROTOCOL_HEADER_SIZE_HISTOGRAM
+net/websockets/websocket_handshake_stream_base.cc	137	AddVectorHeaderIfNonEmpty	add_vector_header_if_non_empty
+net/websockets/websocket_handshake_stream_base.cc	137	WebSocketHandshakeStreamBase::MultipleHeaderValuesMessage	multiple_header_values_message
+net/websockets/websocket_handshake_stream_base.cc	137	WebSocketHandshakeStreamBase::AddVectorHeaders	add_vector_headers
+net/websockets/websocket_handshake_stream_base.cc	137	WebSocketHandshakeStreamBase::ValidateSubProtocol	validate_sub_protocol
+net/websockets/websocket_handshake_stream_base.cc	137	WebSocketHandshakeStreamBase::ValidateExtensions	validate_extensions
+net/websockets/websocket_handshake_stream_base.cc	137	WebSocketHandshakeStreamBase::RecordHandshakeResult	record_handshake_result
+ash/constants/ash_paths.h	41	(file)	PATH_START (the keys, PATH_START to PATH_END, as constants)
+ash/constants/ash_paths.cc	212	(file)	DEFAULT_APP_ORDER_FILE_NAME, ARC_DEFAULT_APPS_DIR, CRYPTOHOME_MOUNT_ROOT (feature chromeos-device), FAKE_CRYPTOHOME_MOUNT_ROOT_DIRNAME
+ash/constants/ash_paths.cc	212	PathProvider	path_provider
+ash/constants/ash_paths.cc	212	RegisterPathProvider	register_path_provider
+ash/constants/ash_paths.cc	212	RegisterStubPathOverrides	register_stub_path_overrides

@@ -1,0 +1,66 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/address_list_mojom_traits.h	24	(file)	addresses, dns_aliases
+services/network/public/cpp/address_list_mojom_traits.h	24	StructTraits<network::mojom::AddressListDataView, net::AddressList>::addresses	addresses
+services/network/public/cpp/address_list_mojom_traits.h	24	StructTraits<network::mojom::AddressListDataView, net::AddressList>::dns_aliases	dns_aliases
+services/network/public/cpp/address_list_mojom_traits.cc	16	(file)	no constants or types outside the functions
+services/network/public/cpp/address_list_mojom_traits.cc	16	StructTraits::Read	read
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.h	30	(file)	supported_protocol_alpns, ech_config_list, target_name
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.h	30	StructTraits<network::mojom::ConnectionEndpointMetadataDataView, net::ConnectionEndpointMetadata>::supported_protocol_alpns	supported_protocol_alpns
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.h	30	StructTraits<network::mojom::ConnectionEndpointMetadataDataView, net::ConnectionEndpointMetadata>::ech_config_list	ech_config_list
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.h	30	StructTraits<network::mojom::ConnectionEndpointMetadataDataView, net::ConnectionEndpointMetadata>::target_name	target_name
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.cc	15	(file)	no constants or types outside the functions
+services/network/public/cpp/connection_endpoint_metadata_mojom_traits.cc	15	StructTraits:: Read	read
+services/network/public/cpp/file_enumeration_entry_mojom_traits.h	31	(file)	path, size, last_accessed, last_modified, to_mojom
+services/network/public/cpp/file_enumeration_entry_mojom_traits.h	31	StructTraits<network::mojom::FileEnumerationEntryDataView, disk_cache::BackendFileOperations::FileEnumerationEntry>::path	path
+services/network/public/cpp/file_enumeration_entry_mojom_traits.h	31	StructTraits<network::mojom::FileEnumerationEntryDataView, disk_cache::BackendFileOperations::FileEnumerationEntry>::size	size
+services/network/public/cpp/file_enumeration_entry_mojom_traits.h	31	StructTraits<network::mojom::FileEnumerationEntryDataView, disk_cache::BackendFileOperations::FileEnumerationEntry>::last_accessed	last_accessed
+services/network/public/cpp/file_enumeration_entry_mojom_traits.h	31	StructTraits<network::mojom::FileEnumerationEntryDataView, disk_cache::BackendFileOperations::FileEnumerationEntry>::last_modified	last_modified
+services/network/public/cpp/file_enumeration_entry_mojom_traits.cc	20	(file)	no constants or types outside the functions
+services/network/public/cpp/file_enumeration_entry_mojom_traits.cc	20	StructTraits:: Read	read
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	(file)	key, value, headers, removed_headers, modified_headers, modified_cors_exempt_headers
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeaderKeyValuePairDataView, net::HttpRequestHeaders::HeaderKeyValuePair>::key	key
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeaderKeyValuePairDataView, net::HttpRequestHeaders::HeaderKeyValuePair>::value	value
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeadersDataView, net::HttpRequestHeaders>::headers	headers
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeadersUpdateParamsDataView, network::HttpRequestHeadersUpdateParams>::removed_headers	removed_headers
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeadersUpdateParamsDataView, network::HttpRequestHeadersUpdateParams>::modified_headers	modified_headers
+services/network/public/cpp/http_request_headers_mojom_traits.h	55	StructTraits<network::mojom::HttpRequestHeadersUpdateParamsDataView, network::HttpRequestHeadersUpdateParams>::modified_cors_exempt_headers	modified_cors_exempt_headers
+services/network/public/cpp/http_request_headers_mojom_traits.cc	49	(file)	no constants or types outside the functions
+services/network/public/cpp/http_request_headers_mojom_traits.cc	49	StructTraits:: Read	header_key_value_pair_from_mojom
+services/network/public/cpp/http_request_headers_mojom_traits.cc	49	StructTraits:: Read	http_request_headers_from_mojom
+services/network/public/cpp/http_request_headers_mojom_traits.cc	49	StructTraits:: Read	http_request_headers_update_params_from_mojom
+services/network/public/cpp/url_loader_factory_builder.h	108	(file)	URLLoaderFactoryBuilder, Terminal, CreateURLLoaderFactory, PendingSharedURLLoaderFactoryWithBuilder
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::target_network_for_testing	target_network_for_testing
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::Finish	finish
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::Finish	finish_into_receiver
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::num_interceptors	num_interceptors
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::WrapAs	finish_pending
+services/network/public/cpp/url_loader_factory_builder.h	108	URLLoaderFactoryBuilder::WrapAs	finish_pending
+services/network/public/cpp/url_loader_factory_builder.cc	100	(file)	ForwardingFactory, Chain, connect_terminal
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::Append	append
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::SetTargetNetwork	set_target_network
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::RequiresFreshFactory	requires_fresh_factory
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::IsEmpty	is_empty
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::ConnectTerminal	connect_terminal
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::ConnectTerminal	connect_terminal
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::ConnectTerminal	connect_terminal
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::ConnectTerminal	connect_terminal
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::WrapAs	finish
+services/network/public/cpp/url_loader_factory_builder.cc	100	URLLoaderFactoryBuilder::WrapAs	finish_pending
+services/network/public/cpp/url_loader_factory_builder.cc	100	PendingSharedURLLoaderFactoryWithBuilder:: PendingSharedURLLoaderFactoryWithBuilder	PendingSharedURLLoaderFactoryWithBuilder::new
+services/network/public/cpp/url_loader_factory_builder.cc	100	PendingSharedURLLoaderFactoryWithBuilder::CreateFactory	PendingSharedURLLoaderFactoryWithBuilder::create_factory
+services/network/public/cpp/websocket_utils.h	18	(file)	verify_websocket_connect_parameters
+services/network/public/cpp/websocket_utils.cc	59	(file)	is_valid_subprotocol_character, is_valid_subprotocol_string, is_valid_protocols
+services/network/public/cpp/websocket_utils.cc	59	IsValidSubprotocolCharacter	is_valid_subprotocol_character
+services/network/public/cpp/websocket_utils.cc	59	IsValidSubprotocolString	is_valid_subprotocol_string
+services/network/public/cpp/websocket_utils.cc	59	IsValidProtocols	is_valid_protocols
+services/network/public/cpp/websocket_utils.cc	59	VerifyWebSocketConnectParameters	verify_websocket_connect_parameters
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.h	46	(file)	SharedDictionaryDataPipeWriter, DataPipeConsumerEnd, DataPipeProducerEnd, DataPipeFactory
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	(file)	get_data_pipe_buffer_size, Completion, State, bind
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::GetDataPipeBufferSize	get_data_pipe_buffer_size
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::Create	SharedDictionaryDataPipeWriter::create
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::SharedDictionaryDataPipeWriter	SharedDictionaryDataPipeWriter::create
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::OnComplete	SharedDictionaryDataPipeWriter::on_complete
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::ContinueReadWrite	State::continue_read_write
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::OnPeerClosed	State::on_peer_closed
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::FinishDataPipeOperation	State::finish_data_pipe_operation
+services/network/shared_dictionary/shared_dictionary_data_pipe_writer.cc	147	SharedDictionaryDataPipeWriter::MaybeFinish	State::maybe_finish

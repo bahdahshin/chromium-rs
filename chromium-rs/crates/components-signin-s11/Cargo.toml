@@ -1,0 +1,33 @@
+[package]
+name = "components-signin-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/signin/public/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s2 = { path = "../components-signin-s2" }
+components-signin-s4 = { path = "../components-signin-s4" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-signin-s8 = { path = "../components-signin-s8" }
+components-signin-s9 = { path = "../components-signin-s9" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+chromium-proto = { path = "../chromium-proto" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }

@@ -1,0 +1,83 @@
+# C++ file	lines	function	in Rust
+services/tracing/public/cpp/perfetto/perfetto_config.h	28	(file)	constant METADATA_BUFFER_SIZE (kMetadataBufferSize, a ByteSize); the functions that this header declares are the rows of perfetto_config.cc
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	(file)	constants METADATA_BUFFER_SIZE and DEFAULT_INCREMENTAL_STATE_CLEAR_PERIOD_MS, IS_CHROMEOS and IS_CHROMEOS_OR_CASTOS (false on Linux); ChromeDataSourceOptions (struct of the options that the C++ passes one by one)
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AddDataSourceConfig	add_data_source_config
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AddDataSourceConfigs	add_data_source_configs
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AdaptBuiltinDataSourcesConfig	adapt_builtin_data_sources_config
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AdaptTrackEventConfig	adapt_track_event_config
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AdaptDataSourceConfig	adapt_data_source_config
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	GetDefaultTraceBufferSize	get_default_trace_buffer_size (with default_trace_buffer_size_from_limit for the value)
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	GetDefaultPerfettoConfig	get_default_perfetto_config
+services/tracing/public/cpp/perfetto/perfetto_config.cc	282	AdaptPerfettoConfigForChrome	adapt_perfetto_config_for_chrome
+services/tracing/public/cpp/trace_startup_config.h	73	(file)	SessionOwner and OutputFormat (enums), TraceStartupConfig (struct); kDefaultStartupDurationInSeconds is DEFAULT_STARTUP_DURATION_IN_SECONDS
+services/tracing/public/cpp/trace_startup_config.cc	468	(file)	constants TRACE_CONFIG_FILE_SIZE_LIMIT, TRACE_CONFIG_PARAM, STARTUP_DURATION_PARAM, RESULT_FILE_PARAM, RESULT_DIRECTORY_PARAM, DEFAULT_STARTUP_CATEGORIES (Linux list), DEFAULT_STARTUP_DURATION_IN_SECONDS; g_instance is the thread-local INSTANCE; kAndroidTraceConfigFile is Android only
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::InitializeFromCommandLine	initialize_from_command_line
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetInstance	get_instance
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::SetBackgroundStartupTracingEnabled	set_background_startup_tracing_enabled (Linux: no-op, as in the C++; the Android flag is not ported)
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetDefaultBackgroundStartupConfig	TraceStartupConfig::get_default_background_startup_config
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetProcessTrackUuid	get_process_track_uuid
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::TraceStartupConfig	TraceStartupConfig::new_without_command_line
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::TraceStartupConfig	TraceStartupConfig::new
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::~TraceStartupConfig	builtin Drop: the instance is dropped when the thread-local no longer holds it, so nothing is reset (see the crate documentation)
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::IsEnabled	is_enabled
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::ShouldAdoptBySessionOwner	should_adopt_by_session_owner
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetPerfettoConfig	get_perfetto_config
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetOutputFormat	get_output_format
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetResultFile	get_result_file
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetSessionOwner	get_session_owner
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetProcessTrackUuid	get_process_track_uuid
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetProcessType	get_process_type
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetTraceBufferHandle	get_trace_buffer_handle
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::GetDefaultTraceBufferSizeLimitInKb	get_default_trace_buffer_size_limit_in_kb
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::EnableFromCommandLine	enable_from_command_line
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::EnableFromConfigHandle	enable_from_config_handle
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::EnableFromJsonConfigFile	enable_from_json_config_file
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::EnableFromPerfettoConfig	enable_from_perfetto_config
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::EnableFromBackgroundTracing	enable_from_background_tracing (Linux: returns false, as the C++ does with no flag set; the Android flag is not ported)
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::ParseTraceJsonConfigFileContent	parse_trace_json_config_file_content
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::ParseSerializedPerfettoConfig	parse_serialized_perfetto_config
+services/tracing/public/cpp/trace_startup_config.cc	468	TraceStartupConfig::ParseEncodedPerfettoConfig	parse_encoded_perfetto_config
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	(file)	classes PerfettoTracedProcess (struct), DataSourceBase (trait, with DataSourceState for its name and ID), DataSourceProxy<T> (struct), PerfettoEnvironment (trait for the Perfetto client library, base::Thread, the platform, the backend and the mojo service); kSupportsMultipleInstances is DataSourceProxy::SUPPORTS_MULTIPLE_INSTANCES; the callback types are OnceClosure, RepeatingClosure, ConsumerConnectionFactory and CreateSocketCallback
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceBase::name	DataSourceBase::name
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceBase::data_source_id	DataSourceBase::data_source_id
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceBase::ClearIncrementalState	DataSourceBase::clear_incremental_state
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceBase::SetupStartupTracing	DataSourceBase::setup_startup_tracing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceBase::AbortStartupTracing	DataSourceBase::abort_startup_tracing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::SetupStartupTracing	missing declared in the header, with no definition anywhere in the source tree and no caller, so there is nothing to port
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::DataSourceProxy	DataSourceProxy::new
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::DataSourceProxy	DataSourceProxy::new_changing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::~DataSourceProxy	builtin Drop
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::OnSetup	DataSourceProxy::on_setup
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::OnStart	DataSourceProxy::on_start
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::OnStop	DataSourceProxy::on_stop
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::WillClearIncrementalState	DataSourceProxy::will_clear_incremental_state
+services/tracing/public/cpp/perfetto/perfetto_traced_process.h	198	PerfettoTracedProcess::DataSourceProxy::CanAdoptStartupSession	DataSourceProxy::can_adopt_startup_session
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	(file)	the globals g_instance (G_INSTANCE, per thread, weak), g_system_consumer_enabled_for_testing (G_SYSTEM_CONSUMER_ENABLED_FOR_TESTING) and the NoDestructor (G_MAYBE_CREATED); the perfetto calls are PerfettoEnvironment methods
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	OnPerfettoLogMessage	on_perfetto_log_message (its severity logic only; the LOG call is left out, as the porting rules say for logging)
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	ConnectProducerSocketViaMojo	connect_producer_socket_via_mojo
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	ConnectProducerSocketAsync	connect_producer_socket_async
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::DataSourceBase	DataSourceState::new
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::~DataSourceBase	builtin Drop
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::StartTracing	DataSourceBase::start_tracing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::StopTracing	DataSourceBase::stop_tracing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::StartTracingImpl	DataSourceBase::start_tracing_impl
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::StopTracingImpl	DataSourceBase::stop_tracing_impl
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::Flush	DataSourceBase::flush
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DataSourceBase::GetTaskRunner	DataSourceBase::get_task_runner
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::RestartThreadInSandbox	PerfettoTracedProcess::restart_thread_in_sandbox
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::GetTraceThread	PerfettoTracedProcess::get_trace_thread
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::MaybeCreateInstance	PerfettoTracedProcess::maybe_create_instance
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::Get	PerfettoTracedProcess::get
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::HasInstance	PerfettoTracedProcess::has_instance
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::PerfettoTracedProcess	PerfettoTracedProcess::with_trace_thread
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::PerfettoTracedProcess	PerfettoTracedProcess::with_task_runner
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::~PerfettoTracedProcess	builtin Drop (clears the instance, as the destructor does)
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::SetConsumerConnectionFactory	PerfettoTracedProcess::set_consumer_connection_factory
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::ConnectProducer	PerfettoTracedProcess::connect_producer
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::GetTaskRunner	PerfettoTracedProcess::get_task_runner
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::DeferOrConnectProducerSocket	PerfettoTracedProcess::defer_or_connect_producer_socket
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::SetupClientLibrary	PerfettoTracedProcess::setup_client_library
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::SetAllowSystemTracingConsumerCallback	PerfettoTracedProcess::set_allow_system_tracing_consumer_callback
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::SetAllowSystemTracingConsumerForTesting	PerfettoTracedProcess::set_allow_system_tracing_consumer_for_testing
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::ShouldAllowConsumerSession	PerfettoTracedProcess::should_allow_consumer_session
+services/tracing/public/cpp/perfetto/perfetto_traced_process.cc	292	PerfettoTracedProcess::ShouldAllowSystemConsumerSession	PerfettoTracedProcess::should_allow_system_consumer_session

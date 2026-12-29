@@ -1,0 +1,152 @@
+# C++ file	lines	function	in Rust
+net/http/http_cache.h	453	(file)	constants, types and traits of http_cache.rs
+net/http/http_cache.h	453	HttpCache::BackendFactory::CreateBackend	BackendFactory::create_backend
+net/http/http_cache.h	453	HttpCache::BackendFactory::SetAppStatusListenerGetter	other-system Android SetAppStatusListenerGetter
+net/http/http_cache.h	453	HttpCache::network_layer	HttpCache::with_network_layer
+net/http/http_cache.h	453	HttpCache::InvalidationFilter::operator==	builtin PartialEq
+net/http/http_cache.h	453	HttpCache::InvalidationFilter::operator<	builtin Ord
+net/http/http_cache.h	453	HttpCache::set_mode	HttpCache::set_mode
+net/http/http_cache.h	453	HttpCache::mode	HttpCache::mode
+net/http/http_cache.h	453	HttpCache::SetClockForTesting	HttpCache::set_clock_for_testing
+net/http/http_cache.h	453	HttpCache::clock	HttpCache::clock
+net/http/http_cache.h	453	HttpCache::GetInvalidationFilterCountForTesting	HttpCache::get_invalidation_filter_count_for_testing
+net/http/http_cache.h	453	HttpCache::invalidation_filters	HttpCache::invalidation_filters
+net/http/http_cache.h	453	HttpCache::SimulateCacheLockTimeoutForTesting	HttpCache::simulate_cache_lock_timeout_for_testing
+net/http/http_cache.h	453	HttpCache::set_compression_max_size_for_testing	HttpCache::set_compression_max_size_for_testing
+net/http/http_cache.h	453	HttpCache::compression_max_size_for_testing	HttpCache::compression_max_size_for_testing
+net/http/http_cache.h	453	HttpCache::SimulateCacheLockTimeoutAfterHeadersForTesting	HttpCache::simulate_cache_lock_timeout_after_headers_for_testing
+net/http/http_cache.h	453	HttpCache::DelayAddTransactionToEntryForTesting	HttpCache::delay_add_transaction_to_entry_for_testing
+net/http/http_cache.h	453	HttpCache::FailConditionalizationForTest	HttpCache::fail_conditionalization_for_test
+net/http/http_cache.h	453	HttpCache::GetWeakPtr	HttpCache::weak_handle
+net/http/http_cache.h	453	HttpCache::ActiveEntry::GetEntry	ActiveEntry::with_disk_entry
+net/http/http_cache.h	453	HttpCache::ActiveEntry::opened	ActiveEntry::opened
+net/http/http_cache.h	453	HttpCache::ActiveEntry::set_opened	ActiveEntry::set_opened
+net/http/http_cache.h	453	HttpCache::ActiveEntry::will_process_queued_transactions	ActiveEntry::will_process_queued_transactions
+net/http/http_cache.h	453	HttpCache::ActiveEntry::set_will_process_queued_transactions	ActiveEntry::set_will_process_queued_transactions
+net/http/http_cache.h	453	HttpCache::ActiveEntry::add_to_entry_queue	ActiveEntry::push_add_to_entry_queue
+net/http/http_cache.h	453	HttpCache::ActiveEntry::done_headers_queue	ActiveEntry::push_done_headers_queue
+net/http/http_cache.h	453	HttpCache::ActiveEntry::readers	ActiveEntry::insert_reader
+net/http/http_cache.h	453	HttpCache::ActiveEntry::headers_transaction	ActiveEntry::headers_transaction
+net/http/http_cache.h	453	HttpCache::ActiveEntry::ClearHeadersTransaction	ActiveEntry::clear_headers_transaction
+net/http/http_cache.h	453	HttpCache::ActiveEntry::HasWriters	ActiveEntry::has_writers
+net/http/http_cache.h	453	HttpCache::ActiveEntry::IsWritingInProgress	ActiveEntry::is_writing_in_progress
+net/http/http_cache.h	453	HttpCache::ActiveEntry::writers	ActiveEntry::writers
+net/http/http_cache.h	453	HttpCache::ActiveEntry::IsDoomed	ActiveEntry::is_doomed
+net/http/http_cache.cc	1548	(file)	constants, types and traits of http_cache.rs
+net/http/http_cache.cc	1548	GetHighestPriority	ActiveEntry::highest_priority
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::DefaultBackend	DefaultBackend::new
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::InMemory	DefaultBackend::in_memory
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::CreateBackend	DefaultBackend::create_backend
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::SetAppStatusListenerGetter	other-system Android SetAppStatusListenerGetter
+net/http/http_cache.cc	1548	HttpCache::BackendFactory::GetCacheType	BackendFactory::get_cache_type
+net/http/http_cache.cc	1548	HttpCache::BackendFactory::HasExistingFileToLoad	BackendFactory::has_existing_file_to_load
+net/http/http_cache.cc	1548	HttpCache::BackendFactory::SetMaxBytes	BackendFactory::set_max_bytes
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::GetCacheType	DefaultBackend::get_cache_type
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::HasExistingFileToLoad	DefaultBackend::has_existing_file_to_load
+net/http/http_cache.cc	1548	HttpCache::DefaultBackend::SetMaxBytes	DefaultBackend::set_max_bytes
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::ActiveEntry	ActiveEntry::new
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::~ActiveEntry	builtin Drop
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::FinalizeDoomed	ActiveEntry::finalize_doomed
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::Deactivate	ActiveEntry::deactivate
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::SlowDeactivate	ActiveEntry::slow_deactivate
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::TransactionInReaders	ActiveEntry::transaction_in_readers
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::ReleaseWriters	ActiveEntry::release_writers
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::AddTransactionToWriters	CacheState::add_transaction_to_writers
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::Doom	ActiveEntry::doom
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::RestartHeadersPhaseTransactions	ActiveEntry::restart_headers_phase_transactions
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::RestartHeadersTransaction	ActiveEntry::restart_headers_transaction
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::ProcessAddToEntryQueue	ActiveEntry::process_add_to_entry_queue
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::RemovePendingTransaction	ActiveEntry::remove_pending_transaction
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::TakeAllQueuedTransactions	ActiveEntry::take_all_queued_transactions
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::CanTransactionWriteResponseHeaders	ActiveEntry::can_transaction_write_response_headers
+net/http/http_cache.cc	1548	HttpCache::ActiveEntry::GetTaskRunner	CacheState::get_task_runner
+net/http/http_cache.cc	1548	HttpCache::WorkItem::WorkItem	WorkItem::for_transaction
+net/http/http_cache.cc	1548	HttpCache::WorkItem::WorkItem	WorkItem::for_callback
+net/http/http_cache.cc	1548	HttpCache::WorkItem::NotifyTransaction	WorkItem::notify_transaction
+net/http/http_cache.cc	1548	HttpCache::WorkItem::DoCallback	WorkItem::do_callback
+net/http/http_cache.cc	1548	HttpCache::WorkItem::operation	field operation
+net/http/http_cache.cc	1548	HttpCache::WorkItem::ClearTransaction	WorkItem::clear_transaction
+net/http/http_cache.cc	1548	HttpCache::WorkItem::ClearEntry	WorkItem::clear_entry
+net/http/http_cache.cc	1548	HttpCache::WorkItem::ClearCallback	WorkItem::clear_callback
+net/http/http_cache.cc	1548	HttpCache::WorkItem::Matches	WorkItem::matches
+net/http/http_cache.cc	1548	HttpCache::WorkItem::IsValid	WorkItem::is_valid
+net/http/http_cache.cc	1548	HttpCache::HttpCache	HttpCache::new
+net/http/http_cache.cc	1548	HttpCache::~HttpCache	builtin Drop
+net/http/http_cache.cc	1548	HttpCache::GetBackend	HttpCache::get_backend
+net/http/http_cache.cc	1548	HttpCache::ReportGetBackendResult	CacheState::report_get_backend_result
+net/http/http_cache.cc	1548	HttpCache::GetCurrentBackend	HttpCache::get_current_backend
+net/http/http_cache.cc	1548	HttpCache::ParseResponseInfo	HttpCache::parse_response_info
+net/http/http_cache.cc	1548	HttpCache::CloseAllConnections	HttpCache::close_all_connections
+net/http/http_cache.cc	1548	HttpCache::CloseIdleConnections	HttpCache::close_idle_connections
+net/http/http_cache.cc	1548	HttpCache::OnExternalCacheHit	HttpCache::on_external_cache_hit
+net/http/http_cache.cc	1548	HttpCache::OnExternalCacheHitForRequest	CacheState::on_external_cache_hit_for_request
+net/http/http_cache.cc	1548	HttpCache::ClearNoVarySearchCache	HttpCache::clear_no_vary_search_cache
+net/http/http_cache.cc	1548	HttpCache::CreateTransaction	HttpCache::create_transaction
+net/http/http_cache.cc	1548	HttpCache::GetCache	HttpCache::get_cache
+net/http/http_cache.cc	1548	HttpCache::GetSession	HttpCache::with_session
+net/http/http_cache.cc	1548	HttpCache::SetHttpNetworkTransactionFactoryForTesting	HttpCache::set_network_layer_for_testing
+net/http/http_cache.cc	1548	HttpCache::GetResourceURLFromHttpCacheKey	get_resource_url_from_http_cache_key
+net/http/http_cache.cc	1548	HttpCache::GenerateCacheKey	generate_cache_key
+net/http/http_cache.cc	1548	HttpCache::GenerateCacheKeyForRequest	generate_cache_key_for_request
+net/http/http_cache.cc	1548	HttpCache::GenerateCacheKeyInternal	generate_cache_key_internal
+net/http/http_cache.cc	1548	HttpCache::GenerateCachePartitionKeyForRequest	generate_cache_partition_key_for_request
+net/http/http_cache.cc	1548	HttpCache::SplitCacheFeatureEnableByDefault	split_cache_feature_enable_by_default
+net/http/http_cache.cc	1548	HttpCache::IsSplitCacheEnabled	is_split_cache_enabled
+net/http/http_cache.cc	1548	HttpCache::ClearGlobalsForTesting	clear_globals_for_testing
+net/http/http_cache.cc	1548	HttpCache::CreateAndSetWorkItem	CacheState::create_and_set_work_item
+net/http/http_cache.cc	1548	HttpCache::CreateBackend	CacheState::create_backend
+net/http/http_cache.cc	1548	HttpCache::GetBackendForTransaction	CacheState::get_backend_for_transaction
+net/http/http_cache.cc	1548	HttpCache::DoomActiveEntry	CacheState::doom_active_entry
+net/http/http_cache.cc	1548	HttpCache::DoomEntry	CacheState::doom_entry
+net/http/http_cache.cc	1548	HttpCache::AsyncDoomEntry	CacheState::async_doom_entry
+net/http/http_cache.cc	1548	HttpCache::DoomMainEntryForUrl	CacheState::doom_main_entry_for_url
+net/http/http_cache.cc	1548	HttpCache::HasActiveEntry	CacheState::has_active_entry
+net/http/http_cache.cc	1548	HttpCache::GetActiveEntry	CacheState::get_active_entry
+net/http/http_cache.cc	1548	HttpCache::ActivateEntry	CacheState::activate_entry
+net/http/http_cache.cc	1548	HttpCache::GetPendingOp	CacheState::get_pending_op
+net/http/http_cache.cc	1548	HttpCache::DeletePendingOp	CacheState::delete_pending_op
+net/http/http_cache.cc	1548	HttpCache::OpenOrCreateEntry	CacheState::open_or_create_entry
+net/http/http_cache.cc	1548	HttpCache::OpenEntry	CacheState::open_entry
+net/http/http_cache.cc	1548	HttpCache::CreateEntry	CacheState::create_entry
+net/http/http_cache.cc	1548	HttpCache::AddTransactionToEntry	CacheState::add_transaction_to_entry
+net/http/http_cache.cc	1548	HttpCache::DoneWithResponseHeaders	CacheState::done_with_response_headers
+net/http/http_cache.cc	1548	HttpCache::DoneWithEntry	CacheState::done_with_entry
+net/http/http_cache.cc	1548	HttpCache::WritersDoomEntryRestartTransactions	CacheState::writers_doom_entry_restart_transactions
+net/http/http_cache.cc	1548	HttpCache::WritersDoneWritingToEntry	CacheState::writers_done_writing_to_entry
+net/http/http_cache.cc	1548	HttpCache::DoomEntryValidationNoMatch	CacheState::doom_entry_validation_no_match
+net/http/http_cache.cc	1548	HttpCache::ProcessEntryFailure	CacheState::process_entry_failure
+net/http/http_cache.cc	1548	HttpCache::ProcessQueuedTransactions	CacheState::process_queued_transactions
+net/http/http_cache.cc	1548	HttpCache::ProcessAddToEntryQueue	CacheState::process_add_to_entry_queue_for
+net/http/http_cache.cc	1548	HttpCache::ProcessAddToEntryQueueImpl	CacheState::process_add_to_entry_queue_impl
+net/http/http_cache.cc	1548	HttpCache::CanTransactionJoinExistingWriters	CacheState::can_transaction_join_existing_writers
+net/http/http_cache.cc	1548	HttpCache::ProcessDoneHeadersQueue	CacheState::process_done_headers_queue
+net/http/http_cache.cc	1548	HttpCache::GetLoadStateForPendingTransaction	CacheState::get_load_state_for_pending_transaction
+net/http/http_cache.cc	1548	HttpCache::RemovePendingTransaction	CacheState::remove_pending_transaction
+net/http/http_cache.cc	1548	HttpCache::RemovePendingTransactionFromPendingOp	CacheState::remove_pending_transaction_from_pending_op
+net/http/http_cache.cc	1548	HttpCache::MarkKeyNoStore	CacheState::mark_key_no_store
+net/http/http_cache.cc	1548	HttpCache::DidKeyLeadToNoStoreResponse	CacheState::did_key_lead_to_no_store_response
+net/http/http_cache.cc	1548	HttpCache::MaybeLoadNoVarySearchCacheFromDisk	CacheState::maybe_load_no_vary_search_cache_from_disk
+net/http/http_cache.cc	1548	HttpCache::OnProcessQueuedTransactions	CacheState::on_process_queued_transactions
+net/http/http_cache.cc	1548	HttpCache::OnIOComplete	CacheState::on_io_complete
+net/http/http_cache.cc	1548	HttpCache::OnPendingOpComplete	CacheState::pending_op_callback
+net/http/http_cache.cc	1548	HttpCache::OnPendingCreationOpComplete	CacheState::on_pending_creation_op_complete
+net/http/http_cache.cc	1548	HttpCache::OnPendingBackendCreationOpComplete	CacheState::on_pending_backend_creation_op_complete
+net/http/http_cache.cc	1548	HttpCache::OnBackendCreated	CacheState::on_backend_created
+net/http/http_cache.cc	1548	HttpCache::OnNoVarySearchCacheLoadComplete	CacheState::on_no_vary_search_cache_load_complete
+net/http/http_cache.cc	1548	HttpCache::GetTaskRunner	CacheState::get_task_runner
+net/http/http_cache.cc	1548	HttpCache::InvalidationFilter::Matches	InvalidationFilter::matches
+net/http/http_cache.cc	1548	HttpCache::AddInvalidationFilter	HttpCache::add_invalidation_filter
+net/http/http_cache.cc	1548	HttpCache::RemoveInvalidationFilter	HttpCache::remove_invalidation_filter
+net/http/http_cache.cc	1548	HttpCache::IsInvalidated	HttpCache::is_invalidated
+net/http/http_cache.cc	1548	HttpCache::SetMaxBytes	HttpCache::set_max_bytes
+net/base/does_url_match_filter.h	18	(file)	types of does_url_match_filter.rs
+net/base/does_url_match_filter.cc	31	(file)	constants of does_url_match_filter.rs
+net/base/does_url_match_filter.cc	31	MatchesOriginOrDomain	matches_origin_or_domain
+net/base/does_url_match_filter.cc	31	DoesUrlMatchFilter	does_url_match_filter
+net/http/http_network_layer.h	25	(file)	types of http_network_layer.rs
+net/http/http_network_layer.cc	22	(file)	trait and type of http_network_layer.rs
+net/http/http_network_layer.cc	22	HttpNetworkLayer::HttpNetworkLayer	HttpNetworkLayer::new
+net/http/http_network_layer.cc	22	HttpNetworkLayer::~HttpNetworkLayer	builtin Drop
+net/http/http_network_layer.cc	22	HttpNetworkLayer::CreateTransaction	HttpNetworkLayer::create_transaction
+net/http/http_network_layer.cc	22	HttpNetworkLayer::GetCache	HttpNetworkLayer::get_cache
+net/http/http_network_layer.cc	22	HttpNetworkLayer::GetSession	HttpNetworkLayer::get_session

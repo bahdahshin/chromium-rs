@@ -1,0 +1,155 @@
+# C++ file	lines	function	in Rust
+gpu/config/gpu_driver_bug_workaround_type.h	16	(file)	the enum is the i32 constants of gpu_driver_bug_workarounds
+gpu/config/gpu_driver_bug_workaround_type.h	16	GpuDriverBugWorkaroundTypeToString	gpu_driver_bug_workaround_type_to_string
+gpu/config/gpu_driver_bug_workarounds.h	47	(file)	GpuDriverBugWorkarounds: the struct, its bool fields and the workaround constants (IDs from gpu_workaround_list.txt; the Skia list is not in the tree, see lib.rs)
+gpu/config/gpu_driver_bug_workarounds.cc	87	(file)	workaround constants, from_int_set, to_int_set, append and lower_max; the IDs come from gpu_workaround_list.txt only, see lib.rs
+gpu/config/gpu_driver_bug_workarounds.cc	87	IntSetToWorkarounds	from_int_set
+gpu/config/gpu_driver_bug_workarounds.cc	87	LowerMax	lower_max
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::GpuDriverBugWorkarounds	from_int_set (vector constructor); Default and Clone derives (default and copy constructors)
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::ToIntSet	to_int_set
+gpu/config/gpu_driver_bug_workarounds.cc	87	GpuDriverBugWorkarounds::Append	append
+gpu/config/gpu_feature_type.h	24	(file)	GpuFeatureType, NUMBER_OF_GPU_FEATURE_TYPES
+gpu/config/gpu_switches.h	56	(file)	GPU_* switch name constants in gpu_switches
+gpu/config/gpu_switches.cc	61	(file)	GPU_* switch name constants in gpu_switches
+gpu/config/gpu_feature_info.h	47	(file)	GpuFeatureInfo, GpuFeatureStatus
+gpu/config/gpu_feature_info.cc	32	(file)	builtin Clone
+gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::GpuFeatureInfo	builtin Default
+gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::ApplyToGLContext	GpuFeatureInfo::apply_to_gl_context
+gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsWorkaroundEnabled	GpuFeatureInfo::is_workaround_enabled
+gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsInitialized	GpuFeatureInfo::is_initialized
+gpu/config/gpu_feature_info.cc	32	GpuFeatureInfo::IsFeatureEnabled	GpuFeatureInfo::is_feature_enabled
+gpu/config/gpu_finch_features.h	316	(file)	gpu_finch_features: the features, the parameters, SkiaGraphiteFeatureParams without its Windows fields, and the Skia Graphite accessors
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnSkipValidation	skia_graphite_dawn_skip_validation
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnBackendValidation	skia_graphite_dawn_backend_validation
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnBackendDebugLabels	skia_graphite_dawn_backend_debug_labels
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnEnableAutoMap	skia_graphite_dawn_enable_auto_map
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxPendingRecordings	skia_graphite_max_pending_recordings
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxPendingCommands	skia_graphite_max_pending_commands
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteMaxTimeBetweenSubmits	skia_graphite_max_time_between_submits
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteEnableDeferredSubmit	skia_graphite_enable_deferred_submit
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteEnableMSAAOnNewerIntel	skia_graphite_enable_msaa_on_newer_intel
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnDumpWCOnD3DError	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnDisableD3DShaderOptimizations	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteDawnD3D11DelayFlush	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteFlushD3D11TileRasterCommandsToDriver	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteTripleBufferedDCompRootSurface	other-system Windows
+gpu/config/gpu_finch_features.h	316	SkiaGraphiteUseDrawForBuggyDepthClear	other-system Windows
+gpu/config/gpu_finch_features.cc	954	(file)	gpu_finch_features: all features, parameters and functions for Linux and ChromeOS; Android, Apple and Windows parts are other-system
+gpu/config/gpu_finch_features.cc	954	GetGraphiteParamsInitFlag	SkiaGraphiteParamsState::is_initialized
+gpu/config/gpu_finch_features.cc	954	InitSkiaGraphiteFeatureParams	SkiaGraphiteParamsState::init
+gpu/config/gpu_finch_features.cc	954	IsDeviceBlocked	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsShaderDiskCacheEnabled	is_shader_disk_cache_enabled
+gpu/config/gpu_finch_features.cc	954	SkiaGraphiteUsesPersistentCache	skia_graphite_uses_persistent_cache
+gpu/config/gpu_finch_features.cc	954	GetSkiaGraphiteFeatureParams	SkiaGraphiteParamsState::params
+gpu/config/gpu_finch_features.cc	954	InitSkiaGraphiteDefaultParamsForTesting	SkiaGraphiteParamsState::init_default_params_for_testing
+gpu/config/gpu_finch_features.cc	954	IsForceEnableWebGpuInterop	is_force_enable_web_gpu_interop
+gpu/config/gpu_finch_features.cc	954	IsUsingThreadSafeMediaForWebView	is_using_thread_safe_media_for_web_view
+gpu/config/gpu_finch_features.cc	954	NeedThreadSafeAndroidMedia	need_thread_safe_android_media
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteSupportedByDevice	is_skia_graphite_supported_by_device
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteEnabled	is_skia_graphite_enabled
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteWinIntelEnabled	is_skia_graphite_win_intel_enabled
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphiteWinQualcommEnabled	is_skia_graphite_win_qualcomm_enabled
+gpu/config/gpu_finch_features.cc	954	IsDrDcEnabled	is_dr_dc_enabled
+gpu/config/gpu_finch_features.cc	954	ShouldEnableDrDc	should_enable_dr_dc
+gpu/config/gpu_finch_features.cc	954	IsSkiaGraphitePrecompilationEnabled	is_skia_graphite_precompilation_enabled
+gpu/config/gpu_finch_features.cc	954	EnablePruneOldTransferCacheEntries	enable_prune_old_transfer_cache_entries
+gpu/config/gpu_finch_features.cc	954	IsLegacyIpcDisabled	is_legacy_ipc_disabled
+gpu/config/gpu_finch_features.cc	954	IsAndroidSurfaceControlEnabled	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsAndroidSandboxedGpuProcessEnabled	other-system Android
+gpu/config/gpu_finch_features.cc	954	LimitAImageReaderMaxSizeToOne	other-system Android
+gpu/config/gpu_finch_features.cc	954	IncreaseBufferCountForHighFrameRate	other-system Android
+gpu/config/gpu_finch_features.cc	954	IsSyncPointGraphValidationEnabled	is_sync_point_graph_validation_enabled
+gpu/config/gpu_finch_features.cc	954	IsGraphiteContextThreadSafe	is_graphite_context_thread_safe
+gpu/config/gpu_preferences.h	138	(file)	GpuPreferences, GrContextType, SkiaBackendType and other enums, DEFAULT_MAX_PROGRAM_CACHE_MEMORY_BYTES
+gpu/config/gpu_preferences.cc	106	(file)	builtin Clone
+gpu/config/gpu_preferences.cc	106	GetCustomGpuCacheSizeBytesIfExists	get_custom_gpu_cache_size_bytes_if_exists
+gpu/config/gpu_preferences.cc	106	GetDefaultGpuDiskCacheSize	get_default_gpu_disk_cache_size
+gpu/config/gpu_preferences.cc	106	GrContextTypeToString	gr_context_type_to_string
+gpu/config/gpu_preferences.cc	106	SkiaBackendTypeToString	skia_backend_type_to_string
+gpu/config/gpu_preferences.cc	106	GpuPreferences::ToSwitchValue	missing needs the mojo serializer of gpu.mojom.GpuPreferences, which no crate has
+gpu/config/gpu_preferences.cc	106	GpuPreferences::FromSwitchValue	missing needs the mojo deserializer of gpu.mojom.GpuPreferences, which no crate has
+ui/ozone/public/drm_modifiers_filter.h	17	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/drm_modifiers_filter.h	17	DrmModifiersFilter::Filter	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/native_pixmap_gl_binding.h	13	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/native_pixmap_gl_binding.cc	7	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::~GLOzone	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::InitializeStaticGLBindings	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::InitializeGLOneOffPlatform	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::SetDisabledExtensionsPlatform	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::InitializeExtensionSettingsOneOffPlatform	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::ShutdownGL	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::CanImportNativePixmap	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::ImportNativePixmap	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::GetGLWindowSystemBindingInfo	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::CreateGLContext	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::CreateViewGLSurface	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::CreateSurfacelessViewGLSurface	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/gl_ozone.h	68	GLOzone::CreateOffscreenGLSurface	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::GetSurfaceFactoryOzone	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::GetOverlayManager	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::GetCursorFactory	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::GetInputController	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::GetGpuPlatformSupportHost	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::CreateSystemInputInjector	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::CreatePlatformWindow	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::CreateNativeDisplayDelegate	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::CreateScreen	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::InitScreen	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::CreateInputMethod	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::IsWindowCompositingSupported	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::DumpState	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::has_initialized_ui	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::has_initialized_gpu	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::single_process	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::InitializeUI	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.h	169	OzonePlatform::InitializeGPU	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	EnsureInstance	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::OzonePlatform	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::PreSandboxStartup	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::InitializeForUI	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::InitializeForGPU	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetInstance	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::IsInitialized	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformNameForTest	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::RunningOnWaylandForTest	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::RunningOnX11ForTest	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformClipboard	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformGLEGLUtility	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformMenuUtils	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformUtils	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformGlobalShortcutListener	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::CreateKeyboardHook	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetSessionManager	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::IsNativePixmapConfigSupported	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::ShouldUseCustomFrame	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::RegisterCustomFramePrefDefaultChangedCallback	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::NotifyCustomFramePrefDefaultChanged	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformProperties	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::GetPlatformRuntimeProperties	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::AddInterfaces	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::AfterSandboxEntry	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::PostCreateMainMessageLoop	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::PostMainMessageLoopRun	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::ShouldFailInitializeUIForTest	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/ozone_platform.cc	152	OzonePlatform::SetFailInitializeUIForTest	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.h	92	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	(file)	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::GetAllowedGLImplementations	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::GetGLOzone	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::GetCurrentGLOzone	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateVulkanImplementation	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateNativePixmapForVulkan	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreatePlatformWindowSurface	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateOverlaySurface	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateCanvasForWidget	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateNativePixmap	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CanCreateNativePixmapForFormat	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateNativePixmapFromHandle	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::CreateNativePixmapForProtectedBufferHandle	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::SetGetProtectedNativePixmapDelegate	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::SupportsDrmModifiersFilter	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::SetDrmModifiersFilter	missing needs the Ozone platform classes (ui/ozone/public), which no crate has
+ui/ozone/public/surface_factory_ozone.cc	104	SurfaceFactoryOzone::IsFormatSupportedForTexturing	missing needs the Ozone platform classes (ui/ozone/public), which no crate has

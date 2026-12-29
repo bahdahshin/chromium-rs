@@ -1,0 +1,111 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/value_validator.h	59	(file)	value_validator (the module of this crate; the C++ has no types or constants outside the class)
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::ValueValidator	ValueValidator::new
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::AddValue	add_value
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::AddValues	add_values
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::RemoveValues	remove_values
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::IsValid	is_valid
+gpu/command_buffer/service/value_validator.h	59	ValueValidator::GetValues	get_values
+gpu/command_buffer/client/shared_image_pool.h	323	(file)	ImageInfo ClientImage SharedImagePool PoolInner
+gpu/command_buffer/client/shared_image_pool.h	323	ImageInfo::ImageInfo	ImageInfo::new
+gpu/command_buffer/client/shared_image_pool.h	323	ImageInfo::ImageInfo	ImageInfo::with_color_space
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::Create	SharedImagePool::create
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::~SharedImagePool	SharedImagePool::drop
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::GetImage	PoolInner::get_image
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::ReleaseImage	PoolInner::release_image
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::Clear	PoolInner::clear
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::Reconfigure	PoolInner::reconfigure
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::GetImageInfo	PoolInner::image_info
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::OnClearPool	on_clear_pool
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::EstimatedSizeInBytes	PoolInner::estimated_size_in_bytes
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::OnMemoryDump	PoolInner::on_memory_dump
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::GetWeakPtr	PoolInner::get_weak_ptr
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::SharedImagePool	SharedImagePool::create
+gpu/command_buffer/client/shared_image_pool.h	323	SharedImagePool::OnDisconnectedSharedImagePoolClientInterface	PoolInner::clear
+gpu/command_buffer/client/shared_image_pool.cc	220	(file)	ClientImage SharedImagePool PoolInner
+gpu/command_buffer/client/shared_image_pool.cc	220	GetImageInfo	get_image_info
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::ClientImage	ClientImage::new
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::~ClientImage	ClientImage::drop
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::GetSharedImage	ClientImage::shared_image
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::GetSyncToken	ClientImage::sync_token
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::SetReleaseSyncToken	ClientImage::set_release_sync_token
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::GetPoolIdForTesting	ClientImage::pool_id_for_testing
+gpu/command_buffer/client/shared_image_pool.cc	220	ClientImage::OnMemoryDump	ClientImage::on_memory_dump
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::SharedImagePoolBase	SharedImagePool::create
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::~SharedImagePoolBase	SharedImagePool::drop
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::GetPoolSizeForTesting	PoolInner::pool_size_for_testing
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::IsReclaimTimerRunningForTesting	PoolInner::is_reclaim_timer_running_for_testing
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::CreateSharedImageInternal	PoolInner::create_shared_image_internal
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::GetImageFromPoolInternal	PoolInner::get_image
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::ReleaseImageInternal	PoolInner::release_image
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::ClearInternal	PoolInner::clear
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::ReconfigureInternal	PoolInner::reconfigure
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::MaybePostUnusedResourcesReclaimTask	PoolInner::maybe_post_unused_resources_reclaim_task
+gpu/command_buffer/client/shared_image_pool.cc	220	SharedImagePoolBase::ClearOldUnusedResources	PoolInner::clear_old_unused_resources
+gpu/command_buffer/service/blocking_sequence_runner.h	78	(file)	BlockingSequenceRunner
+gpu/command_buffer/service/blocking_sequence_runner.h	78	BlockingSequenceRunner::lock	missing missing the lock accessor is the graph lock held by RunAllTasks; not ported with RunAllTasks
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	(file)	BlockingSequenceRunner
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::BlockingSequenceRunner	BlockingSequenceRunner::new
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::~BlockingSequenceRunner	BlockingSequenceRunner::drop
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::GetSequenceId	BlockingSequenceRunner::get_sequence_id
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::HasTasks	BlockingSequenceRunner::has_tasks
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::AddTask	BlockingSequenceRunner::add_task
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::AddTask	BlockingSequenceRunner::add_task_closure
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::CreateSyncPointClientState	BlockingSequenceRunner::create_sync_point_client_state
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::RunAllTasks	missing missing RunAllTasks needs the first wait fence of the graph Sequence (SyncToken, order number); gpu-command-buffer-s11 does not expose it
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::Sequence::Sequence	BlockingSequenceRunner::new
+gpu/command_buffer/service/blocking_sequence_runner.cc	140	BlockingSequenceRunner::Sequence::RunAllTasks	missing missing RunAllTasks needs the first wait fence of the graph Sequence (SyncToken, order number); gpu-command-buffer-s11 does not expose it
+gpu/command_buffer/service/dawn_caching_interface.h	171	(file)	DawnCachingInterface DawnInMemoryCache DawnCachingInterfaceFactory
+gpu/command_buffer/service/dawn_caching_interface.h	171	DawnCachingInterface::FindKey	DawnCachingInterface::find_key
+gpu/command_buffer/service/dawn_caching_interface.h	171	DawnCachingInterface::LoadData	DawnCachingInterface::load_data
+gpu/command_buffer/service/dawn_caching_interface.h	171	DawnCachingInterface::StoreData	DawnCachingInterface::store_data
+gpu/command_buffer/service/dawn_caching_interface.h	171	DawnInMemoryCache::memory_cache	DawnInMemoryCache::memory_cache
+gpu/command_buffer/service/dawn_caching_interface.cc	214	(file)	DawnInMemoryCache DawnCachingInterfaceFactory
+gpu/command_buffer/service/dawn_caching_interface.cc	214	LoadCacheDataConverter::Convert	missing missing the Dawn C callback glue converts raw pointers to spans; this crate has no unsafe code
+gpu/command_buffer/service/dawn_caching_interface.cc	214	StoreCacheDataConverter::Convert	missing missing the Dawn C callback glue converts raw pointers to spans; this crate has no unsafe code
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnInMemoryCache::DawnInMemoryCache	DawnInMemoryCache::new
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnInMemoryCache::FindKey	DawnCachingInterface::find_key
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnInMemoryCache::LoadData	DawnCachingInterface::load_data
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnInMemoryCache::StoreData	DawnCachingInterface::store_data
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::DawnCachingInterfaceFactory	DawnCachingInterfaceFactory::new
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::DawnCachingInterfaceFactory	DawnCachingInterfaceFactory::with_default_backend
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::~DawnCachingInterfaceFactory	missing missing memory dump and factory registration use base::trace_event and MemoryDumpManager; not ported in this crate
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::CreateInstance	DawnCachingInterfaceFactory::create_instance
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::CreateInstance	DawnCachingInterfaceFactory::create_instance_in_memory
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::GetOrCreateMemoryCache	DawnCachingInterfaceFactory::get_or_create_memory_cache
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::ReleaseHandle	DawnCachingInterfaceFactory::release_handle
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::OnUpdateMemoryLimit	DawnCachingInterfaceFactory::on_update_memory_limit
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::OnReleaseMemory	DawnCachingInterfaceFactory::on_release_memory
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::OnMemoryDump	DawnCachingInterfaceFactory::on_memory_dump
+gpu/command_buffer/service/dawn_caching_interface.cc	214	DawnCachingInterfaceFactory::CreateDefaultInMemoryBackend	DawnCachingInterfaceFactory::with_default_backend
+gpu/command_buffer/service/gr_shader_cache.h	161	(file)	GrShaderCache PersistentCache Client
+gpu/command_buffer/service/gr_shader_cache.h	161	GrShaderCache::Client::~Client	builtin Drop of the trait object
+gpu/command_buffer/service/gr_shader_cache.h	161	GrShaderCache::Client::StoreShader	Client::store_shader
+gpu/command_buffer/service/gr_shader_cache.h	161	GrShaderCache::CacheKeyHash::operator()	CacheKeyHash::hash
+gpu/command_buffer/service/gr_shader_cache.cc	359	(file)	CacheKey CacheData LruStore State NoHistograms
+gpu/command_buffer/service/gr_shader_cache.cc	359	MakeString	make_string
+gpu/command_buffer/service/gr_shader_cache.cc	359	MakeData	make_data
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::GrShaderCache	GrShaderCache::new
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::~GrShaderCache	builtin Drop
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::load	PersistentCache::load
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::store	PersistentCache::store
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::PopulateCache	GrShaderCache::populate_cache
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::AddToCache	State::add_to_cache
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::EraseFromCache	State::erase_from_cache
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::CacheClientIdOnDisk	GrShaderCache::cache_client_id_on_disk
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::OnMemoryDump	GrShaderCache::on_memory_dump
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::OnUpdateMemoryLimit	GrShaderCache::on_update_memory_limit
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::OnReleaseMemory	GrShaderCache::on_release_memory
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::num_cache_entries	GrShaderCache::num_cache_entries
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::curr_size_bytes_for_testing	GrShaderCache::curr_size_bytes_for_testing
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::WriteToDisk	State::write_to_disk
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::EnforceLimits	State::enforce_limits
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::GetCurrentCacheSizeLimit	GrShaderCache::current_size_limit
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::StoreVkPipelineCacheIfNeeded	GrShaderCache::store_vk_pipeline_cache_if_needed
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::current_client_id	State::current_client_id
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::ScopedCacheUse::ScopedCacheUse	ScopedCacheUse::new
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::ScopedCacheUse::~ScopedCacheUse	ScopedCacheUse::drop
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::CacheKey::CacheKey	builtin struct literal
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::CacheKey::operator==	builtin derive PartialEq
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::CacheData::CacheData	CacheData::new
+gpu/command_buffer/service/gr_shader_cache.cc	359	GrShaderCache::CacheData::operator==	CacheData::eq

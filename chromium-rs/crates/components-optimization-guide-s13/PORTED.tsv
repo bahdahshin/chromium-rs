@@ -1,0 +1,147 @@
+# C++ file	lines	function	in Rust
+components/optimization_guide/core/model_execution/model_broker_client.h	205	(file)	types ModelClient, ModelClient::Lease, ModelSubscriberImpl, ModelSubscriber and ModelBrokerClient; the callback types and the SessionEnv and SessionFactory it needs (the sessions are SessionImpl, not in this crate)
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::Lease::client	Lease::client
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::Lease::client	Lease::client
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::HasLeases	ModelClient::has_leases
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::GetWeakPtr	ModelClient::get_weak_ptr
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::solution	ModelClient::solution
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::feature_adapter	ModelClient::feature_adapter
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::capabilities	ModelClient::capabilities
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::token_limits	ModelClient::token_limits
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::GetSamplingParamsConfig	ModelClient::sampling_params_config
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::GetFeatureMetadata	ModelClient::feature_metadata
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::base_model	ModelClient::base_model
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelClient::supports_decision_sessions	ModelClient::supports_decision_sessions
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelSubscriberImpl::unavailable_info	ModelSubscriberImpl::unavailable_info
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelSubscriberImpl::unavailable_reason	ModelSubscriberImpl::unavailable_reason
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelSubscriberImpl::client	ModelSubscriberImpl::client
+components/optimization_guide/core/model_execution/model_broker_client.h	205	ModelBrokerClient::logger	ModelBrokerClient::logger
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	(file)	private functions get_base_model_from_versions, create_session_with_params, run_all and wrap_with_default_invoke; the struct OnDeviceOptionsClientImpl; the tests in model_broker_client::tests
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	GetBaseModelFromVersions	get_base_model_from_versions
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	CreateSessionWithParams	create_session_with_params
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	RunAll	run_all
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDeviceOptionsClient::OnDeviceOptionsClient	builtin struct literal OnDeviceOptionsClientImpl { lease }
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDeviceOptionsClient::Clone	OnDeviceOptionsClientImpl::clone_client (OnDeviceOptionsClient trait in components-optimization-guide-s12)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDeviceOptionsClient::ShouldUse	OnDeviceOptionsClientImpl::should_use
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDeviceOptionsClient::StartSession	OnDeviceOptionsClientImpl::start_session
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDeviceOptionsClient::OnResponseCompleted	OnDeviceOptionsClientImpl::on_response_completed
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Lease::Lease	Lease::default (derive Default)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Lease::~Lease	builtin impl Drop for Lease
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Lease::Lease	Lease::new
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Lease::operator=	builtin move assignment (Lease has no copy and drops the old lease)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Lease::Clone	Lease::clone_lease
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::ModelClient	ModelClient::new
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::AcquireLease	ModelClient::acquire_lease
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::Drain	ModelClient::drain
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::OnDisconnect	ModelClient::on_disconnect
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::AddLease	ModelClient::add_lease
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::ReleaseLease	ModelClient::release_lease
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelClient::CreateSession	ModelClient::create_session
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::~ModelSubscriberImpl	builtin Drop (Rc state; the tracing is not written)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::CreateSession	ModelSubscriberImpl::create_session
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::WaitForClient	ModelSubscriberImpl::wait_for_client
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::GetClientIfAvailable	ModelSubscriberImpl::get_client_if_available
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::Unavailable	ModelSubscriberImpl::unavailable (mojom trait impl)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::Available	ModelSubscriberImpl::available (mojom trait impl)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::OnClientDisconnected	ModelSubscriberImpl::on_client_disconnected
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::OnDrainingClientDone	ModelSubscriberImpl::on_draining_client_done
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::CapabilitiesUpdated	ModelSubscriberImpl::capabilities_updated (mojom trait impl)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriberImpl::FlushModelClientCallbacks	ModelSubscriberImpl::flush_model_client_callbacks
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriber::ModelSubscriber	ModelSubscriber::new
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelSubscriber::OnDisconnect	ModelSubscriber::new (the disconnect closure it sets on the receiver)
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::ModelBrokerClient	ModelBrokerClient::new
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::OnDisconnect	BrokerClientState::on_disconnect
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::OnCheckAvailabilityReply	BrokerClientState::on_check_availability_reply
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::GetSubscriber	ModelBrokerClient::get_subscriber
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::GetSubscriber	ModelBrokerClient::get_subscriber_for_feature
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::RequestAssetsFor	ModelBrokerClient::request_assets_for
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::RequestAssetsFor	ModelBrokerClient::request_assets_for_feature
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::HasSubscriber	ModelBrokerClient::has_subscriber
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::HasSubscriber	ModelBrokerClient::has_subscriber_for_feature
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::CheckAvailability	ModelBrokerClient::check_availability
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::CheckAvailability	ModelBrokerClient::check_availability_for_feature
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::CreateSession	ModelBrokerClient::create_session
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::CreateSession	ModelBrokerClient::create_session_for_feature
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::GetConfig	ModelBrokerClient::get_config
+components/optimization_guide/core/model_execution/model_broker_client.cc	404	ModelBrokerClient::AddModelDownloadProgressObserver	ModelBrokerClient::add_model_download_progress_observer
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	(file)	types SolutionId, SolutionIdGenerator, UsagePriority, the traits Solution and UsageTracker, ModelBrokerImpl, SolutionProvider and SolutionEntry (private)
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::Solution::id	Solution::id (trait method)
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::Solution::IsValid	Solution::is_valid (trait method)
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::Solution::MakeConfig	Solution::make_config (trait method)
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::Solution::GetCapabilities	Solution::get_capabilities (trait method)
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::SolutionProvider::eligibility	SolutionProvider::eligibility
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::SolutionProvider::HasValidSolution	SolutionProvider::has_valid_solution
+components/optimization_guide/core/model_execution/model_broker_impl.h	168	ModelBrokerImpl::SolutionProvider::local_subscriber	SolutionProvider::local_subscriber
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	(file)	private functions and types of the file: the to_usage_priority function (the priority type is components_omnibox_s2's Priority), and the SolutionEntry and SubscriberTarget structs; the tests in model_broker_impl::tests
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ToUsagePriority	to_usage_priority
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::ModelBrokerImpl	ModelBrokerImpl::new
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::~ModelBrokerImpl	builtin impl Drop (the destructor only starts a trace event)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::BindBroker	ModelBrokerImpl::bind_broker
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::Subscribe	BrokerState::subscribe (mojom trait method, through BrokerEndpoint)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SubscribeInternal	BrokerState::subscribe_internal
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::FinishSubscribe	BrokerState::subscribe_internal (the refresh continuation)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GetConfig	BrokerState::get_config (mojom trait method, through BrokerEndpoint)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GetConfigInternal	BrokerState::get_config_internal
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::CheckAvailability	BrokerState::check_availability (mojom trait method, through BrokerEndpoint)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::CheckAvailabilityInternal	BrokerState::check_availability_internal
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::OnCheckAvailabilityRefreshed	BrokerState::on_check_availability_refreshed
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::FinishCheckAvailability	BrokerState::finish_check_availability
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::EvaluateAvailability	BrokerState::evaluate_availability
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::RequestAssetsFor	BrokerState::request_assets_for (mojom trait method, through BrokerEndpoint)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::RequestAssetsForInternal	BrokerState::request_assets_for_internal
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GetSolutionProvider	ModelBrokerImpl::get_solution_provider
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GetSolutionProvider	ModelBrokerImpl::get_solution_provider_for_feature
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GenerateSolutionId	ModelBrokerImpl::generate_solution_id
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SetFeatureConfigs	ModelBrokerImpl::set_feature_configs
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::GetBrokerUseCaseInfo	ModelBrokerImpl::get_broker_use_case_info
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::AddModelDownloadProgressObserver	BrokerState::add_model_download_progress_observer (mojom trait method, through BrokerEndpoint)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::AddModelDownloadProgressObserverInternal	BrokerState::add_model_download_progress_observer (the continuation of the ensure-init callback)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::Solution::Solution	builtin no base class: a Solution implementation keeps its SolutionId
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::SolutionEntry::SolutionEntry	SolutionEntry::new
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::SolutionProvider	SolutionProvider::new
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::~SolutionProvider	builtin impl Drop (the destructor only starts a trace event)
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::IsRedundant	SolutionProvider::is_redundant
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::PruneDrainingSolutions	SolutionProvider::prune_draining_solutions
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::AddSubscriber	SolutionProvider::add_subscriber
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::Update	SolutionProvider::update
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::EvaluateAvailability	SolutionProvider::evaluate_availability
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::UpdateSubscribers	SolutionProvider::update_subscribers
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::UpdateSubscriber	SolutionProvider::update_subscriber
+components/optimization_guide/core/model_execution/model_broker_impl.cc	389	ModelBrokerImpl::SolutionProvider::UpdatePossibleCapabilities	SubscriberTarget::capabilities_updated (called by SolutionProvider::add_subscriber)
+components/zucchini/ensemble_matcher.h	33	(file)	trait EnsembleMatcher and struct EnsembleMatcherState
+components/zucchini/ensemble_matcher.h	33	EnsembleMatcher::RunMatch	EnsembleMatcher::run_match (trait method)
+components/zucchini/ensemble_matcher.h	33	EnsembleMatcher::matches	EnsembleMatcher::matches (trait method) and EnsembleMatcherState::matches
+components/zucchini/ensemble_matcher.h	33	EnsembleMatcher::num_identical	EnsembleMatcher::num_identical (trait method) and EnsembleMatcherState::num_identical
+components/zucchini/ensemble_matcher.h	33	EnsembleMatcher::set_matches	EnsembleMatcherState::set_matches
+components/zucchini/ensemble_matcher.h	33	EnsembleMatcher::set_num_identical	EnsembleMatcherState::set_num_identical
+components/zucchini/ensemble_matcher.cc	19	(file)	EnsembleMatcherState::new (the C++ constructors and destructor are Default)
+components/zucchini/ensemble_matcher.cc	19	EnsembleMatcher::Trim	EnsembleMatcherState::trim
+components/zucchini/heuristic_ensemble_matcher.h	21	(file)	struct HeuristicEnsembleMatcher
+components/zucchini/heuristic_ensemble_matcher.cc	294	(file)	constants ELEMENT_LIMIT and MAX_BLOAT, trait MatchingInfoOut, structs MatchingInfoOutTerse, MatchingInfoOutVerbose and Results
+components/zucchini/heuristic_ensemble_matcher.cc	294	FindEmbeddedElements	find_embedded_elements
+components/zucchini/heuristic_ensemble_matcher.cc	294	UnsafeDifference	unsafe_difference
+components/zucchini/heuristic_ensemble_matcher.cc	294	operator<<	format_element
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::InitSizes	MatchingInfoOut::init_sizes (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::DeclareTypeMismatch	MatchingInfoOut::declare_type_mismatch (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::DeclareUnsafeDistance	MatchingInfoOut::declare_unsafe_distance (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::DeclareCandidate	MatchingInfoOut::declare_candidate (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::DeclareMatch	MatchingInfoOut::declare_match (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::DeclareOutlier	MatchingInfoOut::declare_outlier (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::OutputCompare	MatchingInfoOut::output_compare (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::OutputMatch	MatchingInfoOut::output_match (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::OutputScores	MatchingInfoOut::output_scores (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOut::OutputTextGrid	MatchingInfoOut::output_text_grid (trait default)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutTerse::OutputScores	missing LOG(INFO) only, not written: logging is left out (see lib.rs)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::MatchingInfoOutVerbose	MatchingInfoOutVerbose::new
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::InitSizes	MatchingInfoOutVerbose::init_sizes (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::DeclareTypeMismatch	MatchingInfoOutVerbose::declare_type_mismatch (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::DeclareUnsafeDistance	MatchingInfoOutVerbose::declare_unsafe_distance (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::DeclareCandidate	MatchingInfoOutVerbose::declare_candidate (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::DeclareMatch	MatchingInfoOutVerbose::declare_match (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::DeclareOutlier	MatchingInfoOutVerbose::declare_outlier (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::OutputCompare	MatchingInfoOutVerbose::output_compare (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::OutputMatch	MatchingInfoOutVerbose::output_match (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::OutputScores	MatchingInfoOutVerbose::output_scores (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	MatchingInfoOutVerbose::OutputTextGrid	MatchingInfoOutVerbose::output_text_grid (trait impl)
+components/zucchini/heuristic_ensemble_matcher.cc	294	HeuristicEnsembleMatcher::HeuristicEnsembleMatcher	HeuristicEnsembleMatcher::new (takes the disassemblers as a parameter)
+components/zucchini/heuristic_ensemble_matcher.cc	294	HeuristicEnsembleMatcher::RunMatch	HeuristicEnsembleMatcher::run_match (trait impl of EnsembleMatcher)

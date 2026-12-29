@@ -1,0 +1,81 @@
+# C++ file	lines	function	in Rust
+components/omnibox/common/logger.h	104	(file)	Logger, Logger::Observer, Logger::LogMessageBuilder and the trait MessageLite are types. OMNIBOX_LOG and OMNIBOX_LOG_WITH_PROTO are macros, and the Rust names are omnibox_log and omnibox_log_with_proto.
+components/omnibox/common/logger.h	104	Logger::Observer::OnLogMessageAdded	on_log_message_added
+components/omnibox/common/logger.h	104	Logger::GetWeakPtr	get_weak_ptr
+components/omnibox/common/logger.cc	130	(file)	kMaxRecentLogMessages is MAX_RECENT_LOG_MESSAGES. The namespace and the includes have no code.
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::LogMessageBuilder	LogMessageBuilder::new
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::~LogMessageBuilder	builtin Drop
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::operator<<	LogMessageBuilder::stream
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::operator<<	LogMessageBuilder::stream
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::operator<<	LogMessageBuilder::stream
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::operator<<	LogMessageBuilder::stream
+components/omnibox/common/logger.cc	130	Logger::LogMessageBuilder::WithProto	LogMessageBuilder::with_proto
+components/omnibox/common/logger.cc	130	Logger::LogMessage::LogMessage	builtin struct literal
+components/omnibox/common/logger.cc	130	Logger::GetInstance	Logger::get_instance
+components/omnibox/common/logger.cc	130	Logger::Logger	Logger::new
+components/omnibox/common/logger.cc	130	Logger::AddObserver	Logger::add_observer
+components/omnibox/common/logger.cc	130	Logger::RemoveObserver	Logger::remove_observer
+components/omnibox/common/logger.cc	130	Logger::OnLogMessageAdded	Logger::on_log_message_added
+components/omnibox/common/logger.cc	130	Logger::ShouldEnableDebugLogs	Logger::should_enable_debug_logs
+components/omnibox/common/omnibox_feature_configs.h	301	(file)	The configs are the structs of this module, with Config as the trait of Get(). The macros DECLARE_FEATURE and the feature names are the const items of the module. Enum Arm is MobileContextualSuggestionsArm.
+components/omnibox/common/omnibox_feature_configs.h	301	Config::Get	Config::get
+components/omnibox/common/omnibox_feature_configs.h	301	ScopedConfigForTesting::ScopedConfigForTesting	ScopedConfigForTesting::new
+components/omnibox/common/omnibox_feature_configs.h	301	ScopedConfigForTesting::~ScopedConfigForTesting	builtin Drop
+components/omnibox/common/omnibox_feature_configs.h	301	ScopedConfigForTesting::Get	ScopedConfigForTesting::get
+components/omnibox/common/omnibox_feature_configs.h	301	ScopedConfigForTesting::Reset	ScopedConfigForTesting::reset
+components/omnibox/common/omnibox_feature_configs.cc	676	(file)	The features are const items of omnibox_feature_configs, and the parameters are read by the param helpers. kSuggestPathClient is SUGGEST_PATH_CLIENT. kEmbeddedPermissionEnabled and kOmniboxDedupeBySuggestTemplateBehavior are const items too. The anonymous namespace constants are IS_ANDROID, IS_IOS and DISABLED/ENABLED (as the defaults of the features).
+components/omnibox/common/omnibox_feature_configs.cc	676	enable_if	IS_DESKTOP
+components/omnibox/common/omnibox_feature_configs.cc	676	CalcProvider::CalcProvider	CalcProvider::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	AiMode::AiMode	AiMode::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	ContextualSearch::ContextualSearch	ContextualSearch::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	ContextualSearch::IsContextualSearchEnabled	ContextualSearch::is_contextual_search_enabled
+components/omnibox/common/omnibox_feature_configs.cc	676	ContextualSearch::IsEnabledWithPrefetch	ContextualSearch::is_enabled_with_prefetch
+components/omnibox/common/omnibox_feature_configs.cc	676	Toolbelt::Toolbelt	Toolbelt::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	DedupeBySuggestTemplateBehavior::DedupeBySuggestTemplateBehavior	DedupeBySuggestTemplateBehavior::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	DocumentProvider::DocumentProvider	DocumentProvider::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	ForceAllowedToBeDefault::ForceAllowedToBeDefault	ForceAllowedToBeDefault::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	SearchAggregatorProvider::SearchAggregatorProvider	SearchAggregatorProvider::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	SearchAggregatorProvider::AreMockEnginesValid	SearchAggregatorProvider::are_mock_engines_valid
+components/omnibox/common/omnibox_feature_configs.cc	676	SearchAggregatorProvider::CreateMockSearchEngines	SearchAggregatorProvider::create_mock_search_engines
+components/omnibox/common/omnibox_feature_configs.cc	676	SearchAggregatorProvider::CreateMockSearchAggregator	SearchAggregatorProvider::create_mock_search_aggregator
+components/omnibox/common/omnibox_feature_configs.cc	676	OmniboxZpsSuggestionLimit::OmniboxZpsSuggestionLimit	OmniboxZpsSuggestionLimit::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	OmniboxUrlSuggestionsOnFocus::OmniboxUrlSuggestionsOnFocus	OmniboxUrlSuggestionsOnFocus::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	OmniboxUrlSuggestionsOnFocus::MostVisitedPrefetchingEnabled	OmniboxUrlSuggestionsOnFocus::most_visited_prefetching_enabled
+components/omnibox/common/omnibox_feature_configs.cc	676	HappinessTrackingSurveyForOmniboxOnFocusZps:: HappinessTrackingSurveyForOmniboxOnFocusZps	HappinessTrackingSurveyForOmniboxOnFocusZps::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	ComposeboxSuggestionLimit::ComposeboxSuggestionLimit	ComposeboxSuggestionLimit::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	SuggestPathClientConfig::SuggestPathClientConfig	SuggestPathClientConfig::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	SuggestPathClientConfig::ShouldUseShortPath	SuggestPathClientConfig::should_use_short_path
+components/omnibox/common/omnibox_feature_configs.cc	676	MobileContextualSuggestions::MobileContextualSuggestions	MobileContextualSuggestions::from_features
+components/omnibox/common/omnibox_feature_configs.cc	676	MobileContextualSuggestions::ShowSectionTitle	MobileContextualSuggestions::show_section_title
+components/omnibox/common/omnibox_feature_configs.cc	676	MobileContextualSuggestions::AskShortcutFirst	MobileContextualSuggestions::ask_shortcut_first
+components/omnibox/common/omnibox_feature_configs.cc	676	MobileContextualSuggestions::EffectiveContextualSuggestionsLimit	MobileContextualSuggestions::effective_contextual_suggestions_limit
+components/omnibox/common/omnibox_feature_configs.cc	676	MobileContextualSuggestions::AskShortcutLimit	MobileContextualSuggestions::ask_shortcut_limit
+components/omnibox/common/string_cleaning.h	12	(file)	CleanUpUrlForMatching and CleanUpTitleForMatching are the functions of string_cleaning. The namespace has no other code.
+components/omnibox/common/string_cleaning.cc	47	(file)	kCleanedUpUrlMaxLength and kCleanedUpTitleMaxLength are the constants CLEANED_UP_URL_MAX_LENGTH and CLEANED_UP_TITLE_MAX_LENGTH.
+components/omnibox/common/string_cleaning.cc	47	TruncateUrl	truncate_url
+components/omnibox/common/string_cleaning.cc	47	CleanUpUrlForMatching	clean_up_url_for_matching
+components/omnibox/common/string_cleaning.cc	47	CleanUpTitleForMatching	clean_up_title_for_matching
+components/optimization_guide/core/model_execution/settings_enabled_observer.h	18	(file)	SettingsEnabledObserver is the struct of this module, with the trait OnChangeInFeatureCurrentlyEnabledState for the callback.
+components/optimization_guide/core/model_execution/settings_enabled_observer.h	18	SettingsEnabledObserver::OnChangeInFeatureCurrentlyEnabledState	on_change_in_feature_currently_enabled_state
+components/optimization_guide/core/model_execution/settings_enabled_observer.h	18	SettingsEnabledObserver::feature	feature
+components/optimization_guide/core/model_execution/settings_enabled_observer.cc	7	(file)	The file has no other code.
+components/optimization_guide/core/model_execution/settings_enabled_observer.cc	7	SettingsEnabledObserver::SettingsEnabledObserver	SettingsEnabledObserver::new
+components/optimization_guide/core/model_execution/usage_tracker.h	63	(file)	Priority, Observer and UsageTracker are types. The feature and the feature parameters are the const items ON_DEVICE_MODEL_USAGE_TRACKING, RECENT_USE_PERIOD, RETENTION_PERIOD and TRACKING_PERIOD.
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	(file)	kUninstallRequestedPrefValue is UNINSTALL_REQUESTED_PREF_VALUE. The feature and its parameters are constants of the module.
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	WasUsedWithin	was_used_within
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::Observer::OnPriorityIncrease	Observer::on_priority_increase
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::Observer::OnUserBlockingUsageRequested	Observer::on_user_blocking_usage_requested
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::UsageTracker	UsageTracker::new
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::RaisePriority	UsageTracker::raise_priority
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::GetPriority	UsageTracker::get_priority
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::HasUseCaseUsage	UsageTracker::has_use_case_usage
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::IsUninstallRequested	UsageTracker::is_uninstall_requested
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::RequestUninstall	UsageTracker::request_uninstall
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::AddObserver	UsageTracker::add_observer
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::RemoveObserver	UsageTracker::remove_observer
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::SetPriority	UsageTracker::set_priority
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::ClearAllUseCaseUsages	UsageTracker::clear_all_use_case_usages
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::PruneOldUsagePrefs	UsageTracker::prune_old_usage_prefs
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::RecordUseCaseUsage	UsageTracker::record_use_case_usage
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::GetLastUseTime	UsageTracker::get_last_use_time
+components/optimization_guide/core/model_execution/usage_tracker.cc	177	UsageTracker::WasUseCaseUsedWithin	UsageTracker::was_use_case_used_within

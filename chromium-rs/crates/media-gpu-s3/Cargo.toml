@@ -1,0 +1,25 @@
+[package]
+name = "media-gpu-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/gpu"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+h264-parser = { path = "../h264-parser" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s2 = { path = "../media-base-s2" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s5 = { path = "../media-base-s5" }
+media-gpu-s1 = { path = "../media-gpu-s1" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }

@@ -1,0 +1,164 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/p2p_socket_type.h	68	(file)	P2PSocketOption, P2PSocketType, P2P_SOCKET_TYPE_LAST, and the structs below
+services/network/public/cpp/p2p_socket_type.h	68	P2PHostAndIPEndPoint::P2PHostAndIPEndPoint	builtin Default
+services/network/public/cpp/p2p_socket_type.h	68	P2PHostAndIPEndPoint::P2PHostAndIPEndPoint	P2PHostAndIPEndPoint::new
+services/network/public/cpp/p2p_socket_type.h	68	P2PSendPacketMetrics::P2PSendPacketMetrics	builtin Default
+services/network/public/cpp/p2p_socket_type.h	68	P2PSendPacketMetrics::P2PSendPacketMetrics	P2PSendPacketMetrics::new
+services/network/public/cpp/p2p_socket_type.h	68	P2PPortRange::P2PPortRange	builtin Default
+services/network/public/cpp/p2p_socket_type.h	68	P2PPortRange::P2PPortRange	P2PPortRange::new
+services/network/public/cpp/p2p_socket_type.h	68	P2PPacketInfo::P2PPacketInfo	builtin Default
+services/network/public/cpp/p2p_socket_type.h	68	P2PPacketInfo::P2PPacketInfo	P2PPacketInfo::new
+services/network/public/cpp/shared_url_loader_factory.h	36	(file)	SharedURLLoaderFactory, PendingSharedURLLoaderFactory
+services/network/public/cpp/shared_url_loader_factory.h	36	SharedURLLoaderFactory::Clone	SharedURLLoaderFactory::clone_receiver
+services/network/public/cpp/shared_url_loader_factory.h	36	SharedURLLoaderFactory::Clone	SharedURLLoaderFactory::clone_pending
+services/network/public/cpp/shared_url_loader_factory.h	36	PendingSharedURLLoaderFactory::CreateFactory	PendingSharedURLLoaderFactory::create_factory
+services/network/public/cpp/shared_url_loader_factory.cc	14	(file)	trait and inherent impl on dyn SharedURLLoaderFactory
+services/network/public/cpp/shared_url_loader_factory.cc	14	SharedURLLoaderFactory::Create	SharedURLLoaderFactory::create
+services/network/public/cpp/shared_url_loader_factory.cc	14	SharedURLLoaderFactory::BypassRedirectChecks	SharedURLLoaderFactory::bypass_redirect_checks
+services/network/public/cpp/network_context_getter.h	11	(file)	NetworkContextGetter
+services/network/public/cpp/constants.h	16	(file)	DEFAULT_ACCEPT_HEADER_VALUE (declarations)
+services/network/public/cpp/constants.cc	32	(file)	DEFAULT_ACCEPT_HEADER_VALUE, get_*_network_restrictions_id
+services/network/public/cpp/constants.cc	32	CheckBrowserProcess	check_browser_process
+services/network/public/cpp/constants.cc	32	GetNoOpNetworkRestrictionsId	get_noop_network_restrictions_id
+services/network/public/cpp/constants.cc	32	GetTODONetworkRestrictionsId	get_todo_network_restrictions_id
+services/network/public/cpp/constants.cc	32	GetTestNetworkRestrictionsId	get_test_network_restrictions_id
+services/network/public/cpp/data_element.h	158	(file)	DataElementBytes, DataElementDataPipe, DataElementChunkedDataPipe, DataElementFile, DataElement, DataElementVariant
+services/network/public/cpp/data_element.h	158	DataElementBytes::bytes	DataElementBytes::bytes
+services/network/public/cpp/data_element.h	158	DataElementBytes::AsStringPiece	DataElementBytes::as_string_view
+services/network/public/cpp/data_element.h	158	DataElementChunkedDataPipe::chunked_data_pipe_getter	DataElementChunkedDataPipe::chunked_data_pipe_getter
+services/network/public/cpp/data_element.h	158	DataElementChunkedDataPipe::read_only_once	DataElementChunkedDataPipe::read_only_once
+services/network/public/cpp/data_element.h	158	DataElementFile::path	DataElementFile::path
+services/network/public/cpp/data_element.h	158	DataElementFile::offset	DataElementFile::offset
+services/network/public/cpp/data_element.h	158	DataElementFile::length	DataElementFile::length
+services/network/public/cpp/data_element.h	158	DataElementFile::expected_modification_time	DataElementFile::expected_modification_time
+services/network/public/cpp/data_element.h	158	DataElement::DataElement	builtin From
+services/network/public/cpp/data_element.h	158	DataElement::type	DataElement::r#type
+services/network/public/cpp/data_element.h	158	DataElement::As	DataElement::get
+services/network/public/cpp/data_element.h	158	DataElement::As	DataElement::get_mut
+services/network/public/cpp/data_element.h	158	DataElement::TryAs	DataElement::try_get
+services/network/public/cpp/data_element.h	158	DataElement::TryAs	DataElement::try_get_mut
+services/network/public/cpp/data_element.cc	102	(file)	DataElementVariant impls, From impls
+services/network/public/cpp/data_element.cc	102	DataElementBytes::DataElementBytes	DataElementBytes::new
+services/network/public/cpp/data_element.cc	102	DataElementBytes::AsStringView	DataElementBytes::as_string_view
+services/network/public/cpp/data_element.cc	102	DataElementBytes::Clone	builtin Clone
+services/network/public/cpp/data_element.cc	102	DataElementDataPipe::DataElementDataPipe	DataElementDataPipe::new
+services/network/public/cpp/data_element.cc	102	DataElementDataPipe::ReleaseDataPipeGetter	DataElementDataPipe::release_data_pipe_getter
+services/network/public/cpp/data_element.cc	102	DataElementDataPipe::CloneDataPipeGetter	DataElementDataPipe::clone_data_pipe_getter
+services/network/public/cpp/data_element.cc	102	DataElementDataPipe::Clone	DataElementDataPipe::clone_element
+services/network/public/cpp/data_element.cc	102	DataElementChunkedDataPipe::DataElementChunkedDataPipe	DataElementChunkedDataPipe::new
+services/network/public/cpp/data_element.cc	102	DataElementChunkedDataPipe::ReleaseChunkedDataPipeGetter	DataElementChunkedDataPipe::release_chunked_data_pipe_getter
+services/network/public/cpp/data_element.cc	102	DataElementFile::DataElementFile	DataElementFile::new
+services/network/public/cpp/data_element.cc	102	DataElement::Clone	DataElement::try_clone
+services/network/public/cpp/resource_request_body.h	80	(file)	ResourceRequestBody, ReadOnlyOnce; SetToReadOnceStream is declared with no definition in the C++ tree and is not ported
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::SetAllowHTTP1ForStreamingUpload	ResourceRequestBody::set_allow_http1_for_streaming_upload
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::AllowHTTP1ForStreamingUpload	ResourceRequestBody::allow_http1_for_streaming_upload
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::elements	ResourceRequestBody::elements
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::elements_mutable	ResourceRequestBody::elements_mutable
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::swap_elements	ResourceRequestBody::swap_elements
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::set_identifier	ResourceRequestBody::set_identifier
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::identifier	ResourceRequestBody::identifier
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::set_contains_sensitive_info	ResourceRequestBody::set_contains_sensitive_info
+services/network/public/cpp/resource_request_body.h	80	ResourceRequestBody::contains_sensitive_info	ResourceRequestBody::contains_sensitive_info
+services/network/public/cpp/resource_request_body.cc	72	(file)	ResourceRequestBody and its append functions
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::ResourceRequestBody	builtin Default
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::CreateFromCopyOfBytes	ResourceRequestBody::create_from_copy_of_bytes
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::CreateFromBytes	ResourceRequestBody::create_from_bytes
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::EnableToAppendElement	ResourceRequestBody::enable_to_append_element
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::AppendBytes	ResourceRequestBody::append_bytes
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::AppendCopyOfBytes	ResourceRequestBody::append_copy_of_bytes
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::AppendFileRange	ResourceRequestBody::append_file_range
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::AppendDataPipe	ResourceRequestBody::append_data_pipe
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::SetToChunkedDataPipe	ResourceRequestBody::set_to_chunked_data_pipe
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::GetReferencedFiles	ResourceRequestBody::get_referenced_files
+services/network/public/cpp/resource_request_body.cc	72	ResourceRequestBody::~ResourceRequestBody	builtin Drop
+services/network/chunked_data_pipe_upload_data_stream.h	66	(file)	ChunkedDataPipeUploadDataStream, DEFAULT_DESTINATION_WINDOW_SIZE, DEFAULT_DATA_PIPE_CAPACITY, CacheState
+services/network/chunked_data_pipe_upload_data_stream.cc	201	(file)	ChunkedDataPipeUploadDataStream and its helpers
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::ChunkedDataPipeUploadDataStream	ChunkedDataPipeUploadDataStream::new
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::~ChunkedDataPipeUploadDataStream	builtin Drop
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::AllowHTTP1	ChunkedDataPipeUploadDataStream::allow_http1
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::InitInternal	init_internal
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::ReadInternal	read_internal
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::ResetInternal	reset_internal
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::OnSizeReceived	on_size_received
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::OnHandleReadable	on_handle_readable
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::OnDataPipeGetterClosed	on_data_pipe_getter_closed
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::EnableCache	ChunkedDataPipeUploadDataStream::enable_cache
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::WriteToCacheIfNeeded	write_to_cache_if_needed
+services/network/chunked_data_pipe_upload_data_stream.cc	201	ChunkedDataPipeUploadDataStream::ReadFromCacheIfNeeded	read_from_cache_if_needed
+services/network/data_pipe_element_reader.h	51	(file)	DataPipeElementReader
+services/network/data_pipe_element_reader.cc	140	(file)	DataPipeElementReader and SanitizeDataPipeGetterError
+services/network/data_pipe_element_reader.cc	140	SanitizeDataPipeGetterError	sanitize_data_pipe_getter_error
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::DataPipeElementReader	DataPipeElementReader::new
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::~DataPipeElementReader	builtin Drop
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::Init	DataPipeElementReader::init
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::GetContentLength	DataPipeElementReader::get_content_length
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::BytesRemaining	DataPipeElementReader::bytes_remaining
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::Read	DataPipeElementReader::read
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::ReadCallback	read_callback
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::OnHandleReadable	on_handle_readable
+services/network/data_pipe_element_reader.cc	140	DataPipeElementReader::ReadInternal	read_internal
+services/network/devtools_durable_msg_accounting_delegate.h	15	(file)	DevtoolsDurableMessageAccountingDelegate
+services/network/devtools_durable_msg_accounting_delegate.h	15	DevtoolsDurableMessageAccountingDelegate::WillAddBytes	DevtoolsDurableMessageAccountingDelegate::will_add_bytes
+services/network/devtools_durable_msg_accounting_delegate.h	15	DevtoolsDurableMessageAccountingDelegate::WillRemoveBytes	DevtoolsDurableMessageAccountingDelegate::will_remove_bytes
+services/network/devtools_durable_msg_accounting_delegate.h	15	DevtoolsDurableMessageAccountingDelegate::WillDestroyMessage	DevtoolsDurableMessageAccountingDelegate::will_destroy_message
+services/network/devtools_durable_msg_writer.h	17	(file)	DevtoolsDurableMessageWriter
+services/network/devtools_durable_msg_writer.h	17	DevtoolsDurableMessageWriter::AddBytes	DevtoolsDurableMessageWriter::add_bytes
+services/network/devtools_durable_msg_writer.h	17	DevtoolsDurableMessageWriter::MarkComplete	DevtoolsDurableMessageWriter::mark_complete
+services/network/devtools_durable_msg_writer.h	17	DevtoolsDurableMessageWriter::SetClientDecodingTypes	DevtoolsDurableMessageWriter::set_client_decoding_types
+services/network/disk_cache/mojo_backend_file_operations.h	51	(file)	MojoBackendFileOperations, UnboundMojoBackendFileOperations, FILE_OK, HttpCacheBackendFileOperationsRemote, FileEnumeratorRemote, NextEntries
+services/network/disk_cache/mojo_backend_file_operations.cc	137	(file)	MojoBackendFileOperations, UnboundMojoBackendFileOperations, FileEnumeratorImpl
+services/network/disk_cache/mojo_backend_file_operations.cc	137	FileEnumeratorImpl::FileEnumeratorImpl	FileEnumeratorImpl::new
+services/network/disk_cache/mojo_backend_file_operations.cc	137	FileEnumeratorImpl::Next	FileEnumeratorImpl::next
+services/network/disk_cache/mojo_backend_file_operations.cc	137	FileEnumeratorImpl::HasError	FileEnumeratorImpl::has_error
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::MojoBackendFileOperations	MojoBackendFileOperations::new
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::CreateDirectory	MojoBackendFileOperations::create_directory
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::PathExists	MojoBackendFileOperations::path_exists
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::DirectoryExists	MojoBackendFileOperations::directory_exists
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::OpenFile	MojoBackendFileOperations::open_file
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::DeleteFile	MojoBackendFileOperations::delete_file
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::ReplaceFile	MojoBackendFileOperations::replace_file
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::GetFileInfo	MojoBackendFileOperations::get_file_info
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::EnumerateFiles	MojoBackendFileOperations::enumerate_files
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::CleanupDirectory	MojoBackendFileOperations::cleanup_directory
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::Unbind	MojoBackendFileOperations::unbind
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::IsEncrypted	MojoBackendFileOperations::is_encrypted
+services/network/disk_cache/mojo_backend_file_operations.cc	137	MojoBackendFileOperations::~MojoBackendFileOperations	builtin Drop
+services/network/disk_cache/mojo_backend_file_operations.cc	137	UnboundMojoBackendFileOperations::UnboundMojoBackendFileOperations	UnboundMojoBackendFileOperations::new
+services/network/disk_cache/mojo_backend_file_operations.cc	137	UnboundMojoBackendFileOperations::~UnboundMojoBackendFileOperations	builtin Drop
+services/network/disk_cache/mojo_backend_file_operations.cc	137	UnboundMojoBackendFileOperations::Bind	UnboundMojoBackendFileOperations::bind
+services/network/disk_cache/mojo_backend_file_operations_factory.h	29	(file)	MojoBackendFileOperationsFactory, HttpCacheBackendFileOperationsFactoryRemote
+services/network/disk_cache/mojo_backend_file_operations_factory.cc	26	(file)	MojoBackendFileOperationsFactory
+services/network/disk_cache/mojo_backend_file_operations_factory.cc	26	MojoBackendFileOperationsFactory::MojoBackendFileOperationsFactory	MojoBackendFileOperationsFactory::new
+services/network/disk_cache/mojo_backend_file_operations_factory.cc	26	MojoBackendFileOperationsFactory::~MojoBackendFileOperationsFactory	builtin Drop
+services/network/disk_cache/mojo_backend_file_operations_factory.cc	26	MojoBackendFileOperationsFactory::Create	MojoBackendFileOperationsFactory::create
+services/network/disk_cache/mojo_backend_file_operations_factory.cc	26	MojoBackendFileOperationsFactory::CreateUnbound	MojoBackendFileOperationsFactory::create_unbound
+services/network/dns_config_change_manager.h	28	(file)	DnsConfigChangeManager
+services/network/dns_config_change_manager.cc	22	(file)	DnsConfigChangeManager
+services/network/dns_config_change_manager.cc	22	DnsConfigChangeManager::DnsConfigChangeManager	DnsConfigChangeManager::new
+services/network/dns_config_change_manager.cc	22	DnsConfigChangeManager::~DnsConfigChangeManager	builtin Drop
+services/network/dns_config_change_manager.cc	22	DnsConfigChangeManager::AddReceiver	DnsConfigChangeManager::add_receiver
+services/network/dns_config_change_manager.cc	22	DnsConfigChangeManager::RequestNotifications	DnsConfigChangeManager::request_notifications
+services/network/dns_config_change_manager.cc	22	DnsConfigChangeManager::OnDNSChanged	DnsConfigChangeManager::on_dns_changed
+services/network/enterprise/encryption/chunked_encryptor.h	67	(file)	EncryptionContext
+services/network/enterprise/encryption/chunked_encryptor.cc	102	(file)	EncryptionError
+services/network/enterprise/encryption/chunked_encryptor.cc	102	EncryptionContext::EncryptionContext	EncryptionContext::new
+services/network/enterprise/encryption/chunked_encryptor.cc	102	CreateHeader	create_header
+services/network/enterprise/encryption/chunked_encryptor.cc	102	ParseHeader	parse_header
+services/network/enterprise/encryption/chunked_encryptor.cc	102	ChunkedEncryptor::ChunkedEncryptor	ChunkedEncryptor::new
+services/network/enterprise/encryption/chunked_encryptor.cc	102	ChunkedEncryptor::CreateNonce	ChunkedEncryptor::create_nonce
+services/network/enterprise/encryption/chunked_encryptor.cc	102	ChunkedEncryptor::EncryptChunk	ChunkedEncryptor::encrypt_chunk
+services/network/enterprise/encryption/chunked_encryptor.cc	102	ChunkedEncryptor::DecryptChunk	ChunkedEncryptor::decrypt_chunk
+services/network/enterprise/encryption/encrypted_cache_entry_hasher.h	19	(file)	EncryptedCacheEntryHasher
+services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	(file)	EncryptedCacheEntryHasher
+services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	EncryptedCacheEntryHasher::EncryptedCacheEntryHasher	EncryptedCacheEntryHasher::new
+services/network/enterprise/encryption/encrypted_cache_entry_hasher.cc	23	EncryptedCacheEntryHasher::GetEntryHashKey	EncryptedCacheEntryHasher::get_entry_hash_key
+services/network/host_resolver_mdns_listener.h	47	(file)	HostResolverMdnsListener (the class; its fields are in Shared)
+services/network/host_resolver_mdns_listener.cc	66	(file)	Shared, ListenerDelegate, update_type_to_mojom, query_type_to_mojom, ip_endpoint_to_mojom and host_port_pair_to_mojom
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::HostResolverMdnsListener	HostResolverMdnsListener::new
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::~HostResolverMdnsListener	HostResolverMdnsListener::drop
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::Start	HostResolverMdnsListener::start
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnAddressResult	ListenerDelegate::on_address_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnTextResult	ListenerDelegate::on_text_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnHostnameResult	ListenerDelegate::on_hostname_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnUnhandledResult	ListenerDelegate::on_unhandled_result
+services/network/host_resolver_mdns_listener.cc	66	HostResolverMdnsListener::OnConnectionError	on_connection_error

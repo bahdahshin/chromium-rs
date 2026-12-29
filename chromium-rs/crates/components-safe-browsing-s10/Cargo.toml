@@ -1,0 +1,44 @@
+[package]
+name = "components-safe-browsing-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/safe_browsing/core/browser/ping_manager"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromium-base = { path = "../chromium-base" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-safe-browsing-s9 = { path = "../components-safe-browsing-s9" }
+components-signin-s1 = { path = "../components-signin-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+ash-geolocation-1 = { path = "../ash-geolocation-1" }
+device-fido-s10 = { path = "../device-fido-s10" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromeos-ash-s11 = { path = "../chromeos-ash-s11" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+
+[dev-dependencies]
+services-network-s4 = { path = "../services-network-s4" }

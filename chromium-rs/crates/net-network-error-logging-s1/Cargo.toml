@@ -1,0 +1,26 @@
+[package]
+name = "net-network-error-logging-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/network_error_logging"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s8 = { path = "../net-http-s8" }
+url-parse-s1 = { path = "../url-parse-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-reporting-s1 = { path = "../net-reporting-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

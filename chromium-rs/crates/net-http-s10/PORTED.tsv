@@ -1,0 +1,129 @@
+# C++ file	lines	function	in Rust
+net/http/http_basic_stream.h	71	(file)	module http_basic_stream: traits HttpBasicState and HttpStreamParser, HttpBasicStream
+net/http/http_basic_stream.h	71	HttpBasicStream::parser	parser_mut
+net/http/http_basic_stream.cc	159	(file)	module http_basic_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::HttpBasicStream	HttpBasicStream::new
+net/http/http_basic_stream.cc	159	HttpBasicStream::RegisterRequest	register_request
+net/http/http_basic_stream.cc	159	HttpBasicStream::InitializeStream	initialize_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::SendRequest	send_request
+net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseHeaders	read_response_headers
+net/http/http_basic_stream.cc	159	HttpBasicStream::ReadResponseBody	read_response_body
+net/http/http_basic_stream.cc	159	HttpBasicStream::Close	close
+net/http/http_basic_stream.cc	159	HttpBasicStream::RenewStreamForAuth	renew_stream_for_auth
+net/http/http_basic_stream.cc	159	HttpBasicStream::IsResponseBodyComplete	is_response_body_complete
+net/http/http_basic_stream.cc	159	HttpBasicStream::IsConnectionReused	is_connection_reused
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetConnectionReused	set_connection_reused
+net/http/http_basic_stream.cc	159	HttpBasicStream::CanReuseConnection	can_reuse_connection
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalReceivedBytes	get_total_received_bytes
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetTotalSentBytes	get_total_sent_bytes
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetLoadTimingInfo	get_load_timing_info
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetAlternativeService	get_alternative_service
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetSSLInfo	get_ssl_info
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetRemoteEndpoint	get_remote_endpoint
+net/http/http_basic_stream.cc	159	HttpBasicStream::Drain	drain
+net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateNetErrorDetails	populate_net_error_details
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetPriority	set_priority
+net/http/http_basic_stream.cc	159	HttpBasicStream::SetRequestHeadersCallback	set_request_headers_callback
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetDnsAliases	get_dns_aliases
+net/http/http_basic_stream.cc	159	HttpBasicStream::GetAcceptChViaAlps	get_accept_ch_via_alps
+net/http/http_basic_stream.cc	159	HttpBasicStream::OnHandshakeConfirmed	HttpBasicStream::initialize_stream
+net/http/http_basic_stream.cc	159	HttpBasicStream::PopulateLoadTimingInternalInfo	populate_load_timing_internal_info
+net/http/http_cache_util.h	32	(file)	constants and the ValidationHeaders type (http_cache_util)
+net/http/http_cache_util.cc	114	(file)	constant header tables (http_cache_util)
+net/http/http_cache_util.cc	114	HeaderMatches	header_matches
+net/http/http_cache_util.cc	114	GetLoadFlagsForExtraHeaders	get_load_flags_for_extra_headers
+net/http/http_cache_util.cc	114	ValidationHeaders::MaybeCreate	ValidationHeaders::maybe_create
+net/http/http_cache_util.cc	114	ValidationHeaders::ValidationHeaders	builtin struct literal in ValidationHeaders::maybe_create
+net/http/http_cache_util.cc	114	ValidationHeaders::Match	ValidationHeaders::matches
+net/http/http_cache_writers.h	157	(file)	constants and types: the constants, HttpCacheWriters, WritersState, TransactionInfo, and the traits WriterTransaction, WriterEntry, WriterCache, WritersDeps and CacheBodyCompressor
+net/http/http_cache_writers.h	157	HttpCache::Writers::IsEmpty	is_empty
+net/http/http_cache_writers.h	157	HttpCache::Writers::HasTransaction	has_transaction
+net/http/http_cache_writers.h	157	HttpCache::Writers::IsExclusive	is_exclusive
+net/http/http_cache_writers.h	157	HttpCache::Writers::network_transaction	has_network_transaction
+net/http/http_cache_writers.h	157	HttpCache::Writers::network_read_only	network_read_only
+net/http/http_cache_writers.h	157	HttpCache::Writers::compressing_for_cache	compressing_for_cache
+net/http/http_cache_writers.h	157	HttpCache::Writers::did_use_shared_dictionary	did_use_shared_dictionary
+net/http/http_cache_writers.h	157	HttpCache::Writers::GetTransactionsCount	get_transactions_count
+net/http/http_cache_writers.h	157	HttpCache::Writers::priority	priority
+net/http/http_cache_writers.cc	761	(file)	constants and types: the constants, HttpCacheWriters, WritersState, TransactionInfo, and the traits WriterTransaction, WriterEntry, WriterCache, WritersDeps and CacheBodyCompressor
+net/http/http_cache_writers.cc	761	IsValidResponseForWriter	is_valid_response_for_writer
+net/http/http_cache_writers.cc	761	HttpCache::Writers::TransactionInfo::TransactionInfo	builtin struct literal of TransactionInfo
+net/http/http_cache_writers.cc	761	HttpCache::Writers::Writers	builtin HttpCacheWriters::new
+net/http/http_cache_writers.cc	761	HttpCache::Writers::Read	read
+net/http/http_cache_writers.cc	761	HttpCache::Writers::StopCaching	stop_caching
+net/http/http_cache_writers.cc	761	HttpCache::Writers::AddTransaction	add_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::SetNetworkTransaction	set_network_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::ResetNetworkTransaction	reset_network_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::RemoveTransaction	remove_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::EraseTransaction	erase_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::EraseTransaction	erase_transaction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::UpdatePriority	update_priority
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CloseConnectionOnDestruction	close_connection_on_destruction
+net/http/http_cache_writers.cc	761	HttpCache::Writers::ContainsOnlyIdleWriters	contains_only_idle_writers
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CanAddWriters	can_add_writers
+net/http/http_cache_writers.cc	761	HttpCache::Writers::ProcessFailure	process_failure
+net/http/http_cache_writers.cc	761	HttpCache::Writers::TruncateEntry	truncate_entry
+net/http/http_cache_writers.cc	761	HttpCache::Writers::UpdateEncodedBodySizeInCacheEntry	update_encoded_body_size_in_cache_entry
+net/http/http_cache_writers.cc	761	HttpCache::Writers::ShouldTruncate	should_truncate
+net/http/http_cache_writers.cc	761	HttpCache::Writers::GetLoadState	get_load_state
+net/http/http_cache_writers.cc	761	HttpCache::Writers::WaitingForRead::WaitingForRead	builtin WaitingForRead struct literal
+net/http/http_cache_writers.cc	761	HttpCache::Writers::GetPartial	get_partial
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoLoop	do_loop
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoNetworkRead	do_network_read
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoNetworkReadComplete	do_network_read_complete
+net/http/http_cache_writers.cc	761	HttpCache::Writers::OnNetworkReadFailure	on_network_read_failure
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteData	do_cache_write_data
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteDataComplete	do_cache_write_data_complete
+net/http/http_cache_writers.cc	761	HttpCache::Writers::OnDataReceived	on_data_received
+net/http/http_cache_writers.cc	761	HttpCache::Writers::OnCacheWriteFailure	on_cache_write_failure
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CompleteWaitingForReadTransactions	complete_waiting_for_read_transactions
+net/http/http_cache_writers.cc	761	HttpCache::Writers::RemoveIdleWriters	remove_idle_writers
+net/http/http_cache_writers.cc	761	HttpCache::Writers::SetCacheCallback	set_cache_callback
+net/http/http_cache_writers.cc	761	HttpCache::Writers::ShouldCompressForCache	should_compress_for_cache
+net/http/http_cache_writers.cc	761	HttpCache::Writers::InitCompression	init_compression
+net/http/http_cache_writers.cc	761	HttpCache::Writers::BlockCompression	block_compression
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CanJoin	can_join
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CompressAndWriteBlock	compress_and_write_block
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteCompressedFinalize	do_cache_write_compressed_finalize
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteCompressedFinalizeComplete	do_cache_write_compressed_finalize_complete
+net/http/http_cache_writers.cc	761	HttpCache::Writers::UpdateResponseInfoForCompression	update_response_info_for_compression
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteCompressedMetadata	do_cache_write_compressed_metadata
+net/http/http_cache_writers.cc	761	HttpCache::Writers::DoCacheWriteCompressedMetadataComplete	do_cache_write_compressed_metadata_complete
+net/http/http_cache_writers.cc	761	HttpCache::Writers::CompleteWritingAndNotifyTransactions	complete_writing_and_notify_transactions
+net/http/http_cache_writers.cc	761	HttpCache::Writers::OnIOComplete	on_io_complete
+extensions/browser/api/messaging/native_message_host.h	41	(file)	K_*_ERROR constants and the NativeMessageHost, Client and SingleThreadTaskRunner traits
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Client::PostMessageFromNativeHost	Client::post_message_from_native_host
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Client::CloseChannel	Client::close_channel
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::OnMessage	NativeMessageHost::on_message
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Start	NativeMessageHost::start
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::task_runner	NativeMessageHost::task_runner
+extensions/browser/api/messaging/native_message_host.h	41	NativeMessageHost::Create	create_process_host and create_built_in_host, with traits BrowserContext, NativeProcessLauncherFactory, NativeMessageProcessHostFactory, BuiltInHostTable
+extensions/browser/api/messaging/native_message_host.cc	14	(file)	K_*_ERROR constants (native_message_host)
+printing/print_settings_conversion_chromeos.h	14	(file)	module print_settings_conversion_chromeos
+printing/print_settings_conversion_chromeos.cc	53	(file)	module print_settings_conversion_chromeos
+printing/print_settings_conversion_chromeos.cc	53	GetClientInfoFromDict	get_client_info_from_dict
+printing/print_settings_conversion_chromeos.cc	53	ConvertClientInfoToJobSetting	convert_client_info_to_job_setting
+printing/print_settings_conversion_chromeos.cc	53	ConvertJobSettingToClientInfo	convert_job_setting_to_client_info
+net/url_request/url_request_context_getter.h	53	(file)	URLRequestContextGetter and URLRequestContextGetterObserver traits, URLRequestContextGetterBase
+net/url_request/url_request_context_getter.h	53	URLRequestContextGetter::GetURLRequestContext	URLRequestContextGetter::get_url_request_context
+net/url_request/url_request_context_getter.h	53	URLRequestContextGetter::GetNetworkTaskRunner	URLRequestContextGetter::get_network_task_runner
+net/url_request/url_request_context_getter.h	53	URLRequestContextGetterTraits::Destruct	on_destruct and NetworkThreadDrop (drop posted with SingleThreadTaskRunner::delete_soon)
+net/url_request/url_request_context_getter.cc	43	(file)	module url_request_context_getter
+net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::AddObserver	URLRequestContextGetterBase::add_observer
+net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::RemoveObserver	URLRequestContextGetterBase::remove_observer
+net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::OnDestruct	on_destruct (posted with delete_soon; leaked when the runner refuses)
+net/url_request/url_request_context_getter.cc	43	URLRequestContextGetter::NotifyContextShuttingDown	URLRequestContextGetterBase::notify_context_shutting_down
+third_party/blink/renderer/platform/audio/vector_math.h	44	(file)	module vector_math (the functions below)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	(file)	module vector_math (the functions below)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	PrepareFilterForConv	prepare_filter_for_conv (x86 code, every machine)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Conv	conv (x86 code: SSE and AVX lanes, scalar tail)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vadd	vadd (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsub	vsub (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vclip	vclip (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmaxmgv	vmaxmgv (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vmul	vmul (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsma	vsma (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsmul	vsmul (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsadd	vsadd (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Vsvesq	vsvesq (x86 code)
+third_party/blink/renderer/platform/audio/vector_math.cc	93	Zvmul	zvmul (x86 code)

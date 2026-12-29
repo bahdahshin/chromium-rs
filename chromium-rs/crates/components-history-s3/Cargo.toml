@@ -1,0 +1,35 @@
+[package]
+name = "components-history-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/history/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-bookmarks-s1 = { path = "../components-bookmarks-s1" }
+components-content-settings-s1 = { path = "../components-content-settings-s1" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-leveldb-proto-s2 = { path = "../components-leveldb-proto-s2" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-metrics-s4 = { path = "../components-metrics-s4" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+query-parser = { path = "../query-parser" }
+sql-s1 = { path = "../sql-s1" }
+sql-s2 = { path = "../sql-s2" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }

@@ -1,0 +1,188 @@
+# C++ file	lines	function	in Rust
+chromeos/dbus/common/dbus_callback.h	20	(file)	DBusMethodCallback VoidDBusMethodCallback ObjectPathCallback WaitForServiceToBeAvailableCallback
+chromeos/dbus/common/dbus_client.h	17	(file)	DBusClient
+chromeos/dbus/common/dbus_client.h	17	DBusClient::~DBusClient	builtin Drop
+chromeos/dbus/common/dbus_client.h	17	DBusClient::Init	DBusClient::init
+chromeos/dbus/power/power_manager_client.h	193	(file)	TimerId LidState TabletMode SwitchStates Observer RenderProcessManagerDelegate PowerManagerClient
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PowerManagerBecameAvailable	Observer::power_manager_became_available
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PowerManagerInitialized	Observer::power_manager_initialized
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PowerManagerRestarted	Observer::power_manager_restarted
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::ScreenBrightnessChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (BacklightBrightnessChange)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::AmbientLightSensorEnabledChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (AmbientLightSensorChange)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::KeyboardAmbientLightSensorEnabledChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (AmbientLightSensorChange)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::AmbientColorChanged	Observer::ambient_color_changed
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::KeyboardBrightnessChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (BacklightBrightnessChange)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::ScreenIdleStateChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (ScreenIdleState)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::InactivityDelaysChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerManagementPolicy_Delays)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::BatterySaverModeStateChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (BatterySaverModeState)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PeripheralBatteryStatusReceived	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PeripheralBatteryStatus_ChargeStatus)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PowerChanged	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerSupplyProperties)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::SuspendImminent	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SuspendImminent_Reason)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::SuspendDone	Observer::suspend_done
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::DarkSuspendImminent	Observer::dark_suspend_imminent
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::RestartRequested	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (RequestRestartReason)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::ShutdownRequested	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (RequestShutdownReason)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::PowerButtonEventReceived	Observer::power_button_event_received
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::LidEventReceived	Observer::lid_event_received
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::TabletModeEventReceived	Observer::tablet_mode_event_received
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::IdleActionImminent	Observer::idle_action_imminent
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::Observer::IdleActionDeferred	Observer::idle_action_deferred
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::AddObserver	PowerManagerClient::add_observer
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RemoveObserver	PowerManagerClient::remove_observer
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::HasObserver	PowerManagerClient::has_observer
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RenderProcessManagerDelegate::~RenderProcessManagerDelegate	builtin Drop
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RenderProcessManagerDelegate::SuspendImminent	RenderProcessManagerDelegate::suspend_imminent
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RenderProcessManagerDelegate::SuspendDone	RenderProcessManagerDelegate::suspend_done
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetRenderProcessManagerDelegate	PowerManagerClient::set_render_process_manager_delegate
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::DecreaseScreenBrightness	PowerManagerClient::decrease_screen_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::IncreaseScreenBrightness	PowerManagerClient::increase_screen_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetScreenBrightness	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SetBacklightBrightnessRequest)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetScreenBrightnessPercent	PowerManagerClient::get_screen_brightness_percent
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetAmbientLightSensorEnabled	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SetAmbientLightSensorEnabledRequest)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetAmbientLightSensorEnabled	PowerManagerClient::get_ambient_light_sensor_enabled
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::HasAmbientLightSensor	PowerManagerClient::has_ambient_light_sensor
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::HasKeyboardBacklight	PowerManagerClient::has_keyboard_backlight
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::DecreaseKeyboardBrightness	PowerManagerClient::decrease_keyboard_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::IncreaseKeyboardBrightness	PowerManagerClient::increase_keyboard_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetKeyboardBrightnessPercent	PowerManagerClient::get_keyboard_brightness_percent
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetKeyboardBrightness	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SetBacklightBrightnessRequest)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::ToggleKeyboardBacklight	PowerManagerClient::toggle_keyboard_backlight
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetKeyboardAmbientLightSensorEnabled	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SetAmbientLightSensorEnabledRequest)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetKeyboardAmbientLightSensorEnabled	PowerManagerClient::get_keyboard_ambient_light_sensor_enabled
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetLastStatus	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerSupplyProperties)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestStatusUpdate	PowerManagerClient::request_status_update
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestAllPeripheralBatteryUpdate	PowerManagerClient::request_all_peripheral_battery_update
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestThermalState	PowerManagerClient::request_thermal_state
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestSuspend	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (RequestSuspendFlavor)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestRestart	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (RequestRestartReason)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::RequestShutdown	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (RequestShutdownReason)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::NotifyUserActivity	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (UserActivityType)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::NotifyVideoActivity	PowerManagerClient::notify_video_activity
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::NotifyWakeNotification	PowerManagerClient::notify_wake_notification
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetPolicy	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerManagementPolicy)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetIsProjecting	PowerManagerClient::set_is_projecting
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetPowerSource	PowerManagerClient::set_power_source
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetBacklightsForcedOff	PowerManagerClient::set_backlights_forced_off
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetBacklightsForcedOff	PowerManagerClient::get_backlights_forced_off
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetBatterySaverModeState	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (BatterySaverModeState)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetBatterySaverModeState	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SetBatterySaverModeStateRequest)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetSwitchStates	PowerManagerClient::get_switch_states
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetInactivityDelays	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerManagementPolicy_Delays)
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::BlockSuspend	PowerManagerClient::block_suspend
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::UnblockSuspend	PowerManagerClient::unblock_suspend
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::CreateArcTimers	PowerManagerClient::create_arc_timers
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::StartArcTimer	PowerManagerClient::start_arc_timer
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::DeleteArcTimers	PowerManagerClient::delete_arc_timers
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetDarkSuspendDelayTimeout	PowerManagerClient::get_dark_suspend_delay_timeout
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::SetExternalDisplayALSBrightness	PowerManagerClient::set_external_display_als_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetExternalDisplayALSBrightness	PowerManagerClient::get_external_display_als_brightness
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::ChargeNowForAdaptiveCharging	PowerManagerClient::charge_now_for_adaptive_charging
+chromeos/dbus/power/power_manager_client.h	193	PowerManagerClient::GetChargeHistoryForAdaptiveCharging	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (ChargeHistoryState)
+chromeos/dbus/power/power_manager_client.cc	1446	(file)	missing PowerManagerClientImpl and the proto conversions, which need the power_manager protos and the D-Bus constants from cros_system_api; the constants kSuspendDelayTimeoutMs and kSuspendDelayDescription are SUSPEND_DELAY_TIMEOUT_MS and SUSPEND_DELAY_DESCRIPTION in power_manager_client.rs, and the anonymous callbacks are on_create_arc_timers_dbus_method and on_void_dbus_method
+chromeos/dbus/power/power_manager_client.cc	1446	SanitizePowerSupplyProperties	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (PowerSupplyProperties)
+chromeos/dbus/power/power_manager_client.cc	1446	GetLidStateFromProtoEnum	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SwitchStates_LidState)
+chromeos/dbus/power/power_manager_client.cc	1446	GetTabletModeFromProtoEnum	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SwitchStates_TabletMode)
+chromeos/dbus/power/power_manager_client.cc	1446	GetThermalStateFromProtoEnum	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (ThermalEvent_ThermalState) and base::PowerThermalObserver
+chromeos/dbus/power/power_manager_client.cc	1446	OnCreateArcTimersDBusMethod	on_create_arc_timers_dbus_method
+chromeos/dbus/power/power_manager_client.cc	1446	OnVoidDBusMethod	on_void_dbus_method
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::PowerManagerClientImpl	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::~PowerManagerClientImpl	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::Init	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::AddObserver	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RemoveObserver	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HasObserver	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetRenderProcessManagerDelegate	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::DecreaseScreenBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::IncreaseScreenBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HasKeyboardBacklight	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::DecreaseKeyboardBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::IncreaseKeyboardBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetLastStatus	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetScreenBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetScreenBrightnessPercent	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HasAmbientLightSensor	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetKeyboardBrightnessPercent	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetKeyboardBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestStatusUpdate	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestAllPeripheralBatteryUpdate	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestThermalState	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestSuspend	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestRestart	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RequestShutdown	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NotifyUserActivity	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NotifyVideoActivity	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NotifyWakeNotification	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetPolicy	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetIsProjecting	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetPowerSource	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetBacklightsForcedOff	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetBacklightsForcedOff	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::ToggleKeyboardBacklight	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetKeyboardAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetKeyboardAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetBatterySaverModeState	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetBatterySaverModeState	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetSwitchStates	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetInactivityDelays	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::BlockSuspend	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::UnblockSuspend	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::CreateArcTimers	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::StartArcTimer	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::DeleteArcTimers	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetDarkSuspendDelayTimeout	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SetExternalDisplayALSBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetExternalDisplayALSBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::ChargeNowForAdaptiveCharging	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::GetChargeHistoryForAdaptiveCharging	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnOriginThread	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SignalConnected	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SimpleMethodCallToPowerManager	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NotifyServiceBecameAvailable	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NameOwnerChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::NotifyInitialization	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::ScreenBrightnessChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::AmbientLightSensorEnabledChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::KeyboardAmbientLightSensorEnabledChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::AmbientColorTemperatureChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::KeyboardBrightnessChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::ScreenIdleStateChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::InactivityDelaysChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::BatterySaverModeStateChangedReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::PeripheralBatteryStatusReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::PowerSupplyPollReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetCurrentThermalStateMethod	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetPowerSupplyPropertiesMethod	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnRefreshAllPeripheralBatteryMethod	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetHasAmbientLightSensor	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetScreenOrKeyboardBrightnessPercent	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetHasKeyboardBacklight	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetKeyboardAmbientLightSensorEnabled	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetBacklightsForcedOff	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetBatterySaverModeState	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetSwitchStates	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetChargeHistory	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetInactivityDelays	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::OnGetExternalDisplayALSBrightness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HandlePowerSupplyProperties	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HandleRegisterSuspendDelayReply	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SuspendImminentReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::DarkSuspendImminentReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::HandleSuspendImminent	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::SuspendDoneReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::IdleActionImminentReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::IdleActionDeferredReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::InputEventReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::ThermalEventReceived	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RegisterSuspendDelayImpl	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::RegisterSuspendDelays	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClientImpl::MaybeReportSuspendReadiness	missing PowerManagerClientImpl needs power_manager protos, D-Bus constants and PowerMonitor, not in this checkout
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::PowerManagerClient	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported (the constructor sets the global instance)
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::~PowerManagerClient	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported (the destructor clears the global instance)
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::Initialize	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::InitializeFake	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::Shutdown	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::Get	missing needs PowerManagerClientImpl and FakePowerManagerClient, which are not ported
+chromeos/dbus/power/power_manager_client.cc	1446	PowerManagerClient::Observer::SuspendDoneEx	missing needs a power_manager protocol buffer, which is not in chromium-proto or this checkout (SuspendDone)

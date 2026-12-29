@@ -1,0 +1,115 @@
+# C++ file	lines	function	in Rust
+chrome/installer/setup/configure_app_container_sandbox.h	17	(file)	AppContainerApi and get_install_files_capability_sids, configure_app_container_sandbox
+chrome/installer/setup/configure_app_container_sandbox.cc	39	(file)	FILE_GENERIC_READ, FILE_GENERIC_EXECUTE, OBJECT_INHERIT_ACE, CONTAINER_INHERIT_ACE, the two SID strings, AppContainerApi
+chrome/installer/setup/configure_app_container_sandbox.cc	39	GetInstallFilesCapabilitySids	get_install_files_capability_sids
+chrome/installer/setup/configure_app_container_sandbox.cc	39	ConfigureAppContainerSandbox	configure_app_container_sandbox
+chrome/installer/setup/last_breaking_installer_version.h	6	(file)	LAST_BREAKING_INSTALLER_VERSION
+chrome/installer/setup/last_breaking_installer_version.cc	4	(file)	LAST_BREAKING_INSTALLER_VERSION
+chrome/installer/setup/modify_params.h	26	(file)	ModifyParams
+chrome/installer/setup/modify_params.h	26	ModifyParams::ModifyParams	ModifyParams::new
+chrome/installer/setup/scoped_thread_pool.h	10	(file)	ScopedThreadPool
+chrome/installer/setup/scoped_thread_pool.cc	8	(file)	ThreadPoolInstance, ScopedThreadPool
+chrome/installer/setup/scoped_thread_pool.cc	8	ScopedThreadPool::ScopedThreadPool	ScopedThreadPool::new
+chrome/installer/setup/scoped_thread_pool.cc	8	ScopedThreadPool::~ScopedThreadPool	builtin Drop
+chrome/installer/util/delete_after_reboot_helper.h	26	(file)	SESSION_MANAGER_KEY, PENDING_FILE_RENAME_OPS, PendingMove, Hresult
+chrome/installer/util/delete_after_reboot_helper.cc	295	(file)	SESSION_MANAGER_KEY, PENDING_FILE_RENAME_OPS, S_OK, E_INVALIDARG, E_UNEXPECTED, hresult_from_win32, read_nul_terminated, WindowsApi
+chrome/installer/util/delete_after_reboot_helper.cc	295	IsSafeDirectoryNameForDeletion	is_safe_directory_name_for_deletion
+chrome/installer/util/delete_after_reboot_helper.cc	295	ScheduleFileSystemEntityForDeletion	schedule_file_system_entity_for_deletion
+chrome/installer/util/delete_after_reboot_helper.cc	295	ScheduleDirectoryForDeletion	schedule_directory_for_deletion
+chrome/installer/util/delete_after_reboot_helper.cc	295	MultiSZBytesToStringArray	multi_sz_bytes_to_string_array
+chrome/installer/util/delete_after_reboot_helper.cc	295	StringArrayToMultiSZBytes	string_array_to_multi_sz_bytes
+chrome/installer/util/delete_after_reboot_helper.cc	295	GetShortPathName	get_short_path_name
+chrome/installer/util/delete_after_reboot_helper.cc	295	GetPendingMovesValue	get_pending_moves_value
+chrome/installer/util/delete_after_reboot_helper.cc	295	MatchPendingDeletePath	match_pending_delete_path
+chrome/installer/util/delete_after_reboot_helper.cc	295	RemoveFromMovesPendingReboot	remove_from_moves_pending_reboot
+chrome/installer/util/html_dialog.h	52	(file)	DialogResult, CustomizationCallback, HtmlDialog, EulaOutcome, EulaHtmlDialog, HtmlDialogFactory
+chrome/installer/util/html_dialog.h	52	HTMLDialog::CustomizationCallback::OnBeforeCreation	CustomizationCallback::on_before_creation
+chrome/installer/util/html_dialog.h	52	HTMLDialog::CustomizationCallback::OnBeforeDisplay	CustomizationCallback::on_before_display
+chrome/installer/util/html_dialog.h	52	HTMLDialog::ShowModal	HtmlDialog::show_modal
+chrome/installer/util/html_dialog.h	52	HTMLDialog::GetExtraResult	HtmlDialog::get_extra_result
+chrome/installer/util/registry_util.h	64	(file)	ConditionalDeleteResult, RegistryValuePredicate, ValueEquals, ProgramCompare
+chrome/installer/util/registry_util.h	64	RegistryValuePredicate::Evaluate	RegistryValuePredicate::evaluate
+chrome/installer/util/registry_util.h	64	ValueEquals::ValueEquals	ValueEquals::new
+chrome/installer/util/registry_util.cc	144	(file)	ProgramCompare, program_of_command_line, WindowsApi
+chrome/installer/util/registry_util.cc	144	DeleteRegistryKey	delete_registry_key
+chrome/installer/util/registry_util.cc	144	DeleteRegistryValue	delete_registry_value
+chrome/installer/util/registry_util.cc	144	DeleteRegistryKeyIf	delete_registry_key_if
+chrome/installer/util/registry_util.cc	144	DeleteRegistryValueIf	delete_registry_value_if
+chrome/installer/util/registry_util.cc	144	ValueEquals::Evaluate	ValueEquals::evaluate
+chrome/installer/util/registry_util.cc	144	ProgramCompare::OpenForInfo	open_for_info
+chrome/installer/util/registry_util.cc	144	ProgramCompare::GetInfo	get_info
+chrome/installer/util/registry_util.cc	144	ProgramCompare::ProgramCompare	ProgramCompare::new
+chrome/installer/util/registry_util.cc	144	ProgramCompare::Evaluate	ProgramCompare::evaluate
+chrome/installer/util/registry_util.cc	144	ProgramCompare::EvaluatePath	ProgramCompare::evaluate_path
+chrome/installer/util/self_cleaning_temp_dir.h	26	(file)	SelfCleaningTempDir
+chrome/installer/util/self_cleaning_temp_dir.h	26	SelfCleaningTempDir::path	SelfCleaningTempDir::path
+chrome/installer/util/self_cleaning_temp_dir.cc	81	(file)	dir_name, path_exists, delete_path_recursively
+chrome/installer/util/self_cleaning_temp_dir.cc	81	SelfCleaningTempDir::GetTopDirToCreate	get_top_dir_to_create
+chrome/installer/util/self_cleaning_temp_dir.cc	81	SelfCleaningTempDir::~SelfCleaningTempDir	builtin Drop
+chrome/installer/util/self_cleaning_temp_dir.cc	81	SelfCleaningTempDir::Initialize	SelfCleaningTempDir::initialize
+chrome/installer/util/self_cleaning_temp_dir.cc	81	SelfCleaningTempDir::Delete	SelfCleaningTempDir::delete
+chrome/services/readaloud/word_timing.h	14	(file)	WordTiming
+chrome/services/readaloud/decoded_audio_segment.h	42	(file)	DecodedAudioSegment
+chrome/services/readaloud/decoded_audio_segment.h	42	DecodedAudioSegment::audio_buffer	DecodedAudioSegment::audio_buffer
+chrome/services/readaloud/decoded_audio_segment.h	42	DecodedAudioSegment::sample_rate	DecodedAudioSegment::sample_rate
+chrome/services/readaloud/decoded_audio_segment.h	42	DecodedAudioSegment::duration	DecodedAudioSegment::duration
+chrome/services/readaloud/decoded_audio_segment.h	42	DecodedAudioSegment::word_timings	DecodedAudioSegment::word_timings
+chrome/services/readaloud/decoded_audio_segment.cc	18	(file)	DecodedAudioSegment
+chrome/services/readaloud/decoded_audio_segment.cc	18	DecodedAudioSegment::DecodedAudioSegment	DecodedAudioSegment::with_duration
+chrome/services/readaloud/decoded_audio_segment.cc	18	DecodedAudioSegment::DecodedAudioSegment	DecodedAudioSegment::with_audio_buffer
+chrome/services/speech/audio_source_consumer.h	13	(file)	AudioSourceConsumer
+chrome/services/speech/audio_source_consumer.h	13	AudioSourceConsumer::AddAudio	AudioSourceConsumer::add_audio
+chrome/services/speech/audio_source_consumer.h	13	AudioSourceConsumer::OnAudioCaptureEnd	AudioSourceConsumer::on_audio_capture_end
+chrome/services/speech/audio_source_consumer.h	13	AudioSourceConsumer::OnAudioCaptureError	AudioSourceConsumer::on_audio_capture_error
+device/fido/enclave/types.h	91	(file)	EnclaveIdentity, ClientKeyType, PinValidationResult, ClientSignature, SignedMessage, SigningCallback, UvKeyCreationCallback, PinResultCallback, SavePasskeyCallback, ClaimedPin, UserPresentAndVerifiedBits, CredentialRequest
+device/fido/enclave/types.cc	22	(file)	EnclaveIdentity, ClientSignature, ClaimedPin, CredentialRequest
+device/fido/enclave/types.cc	22	ClaimedPIN::ClaimedPIN	ClaimedPin::new
+device/fido/fido_discovery_base.h	66	(file)	FidoDiscoveryObserver, EventStream, FidoDiscoveryBase, FidoDiscovery
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::EventStream::New	EventStream::new
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::EventStream::Connect	EventStream::connect
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::EventStream::Transmit	EventStream::transmit
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::Observer::DiscoveryStarted	FidoDiscoveryObserver::discovery_started
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::Observer::AuthenticatorAdded	FidoDiscoveryObserver::authenticator_added
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::Observer::AuthenticatorRemoved	FidoDiscoveryObserver::authenticator_removed
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::Start	FidoDiscovery::start
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::observer	FidoDiscoveryBase::observer
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::set_observer	FidoDiscoveryBase::set_observer
+device/fido/fido_discovery_base.h	66	FidoDiscoveryBase::transport	FidoDiscoveryBase::transport
+device/fido/fido_discovery_base.cc	7	(file)	FidoDiscoveryBase
+device/fido/fido_discovery_base.cc	7	FidoDiscoveryBase::FidoDiscoveryBase	FidoDiscoveryBase::new
+device/fido/fido_discovery_base.cc	7	FidoDiscoveryBase::Stop	FidoDiscovery::stop
+device/fido/json_request.h	20	(file)	JsonRequest
+device/fido/json_request.cc	7	(file)	JsonRequest
+device/fido/json_request.cc	7	JSONRequest::JSONRequest	JsonRequest::new
+device/fido/public/authenticator_selection_criteria.h	29	(file)	AuthenticatorSelectionCriteria
+device/fido/public/authenticator_selection_criteria.cc	22	(file)	AuthenticatorSelectionCriteria
+device/fido/public/authenticator_selection_criteria.cc	22	AuthenticatorSelectionCriteria::AuthenticatorSelectionCriteria	AuthenticatorSelectionCriteria::new
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	(file)	BluetoothLEAdvertisingManagerClient, BluetoothLEAdvertisingManagerClientObserver, Properties, ErrorCallback
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::Observer::~Observer	builtin Drop
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::Observer::AdvertisingManagerAdded	BluetoothLEAdvertisingManagerClientObserver::advertising_manager_added
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::Observer::AdvertisingManagerRemoved	BluetoothLEAdvertisingManagerClientObserver::advertising_manager_removed
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::AddObserver	BluetoothLEAdvertisingManagerClient::add_observer
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::RemoveObserver	BluetoothLEAdvertisingManagerClient::remove_observer
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::RegisterAdvertisement	BluetoothLEAdvertisingManagerClient::register_advertisement
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::UnregisterAdvertisement	BluetoothLEAdvertisingManagerClient::unregister_advertisement
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::SetAdvertisingInterval	BluetoothLEAdvertisingManagerClient::set_advertising_interval
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::ResetAdvertising	BluetoothLEAdvertisingManagerClient::reset_advertising
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.h	66	BluetoothLEAdvertisingManagerClient::GetProperties	BluetoothLEAdvertisingManagerClient::get_properties
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	(file)	NO_RESPONSE_ERROR, BLUETOOTH_ADVERTISING_MANAGER_INTERFACE, REGISTER_ADVERTISEMENT, and the other BlueZ names, on_method_response
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothLEAdvertisingManagerClient::Properties::Properties	Properties::new
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::BluetoothAdvertisementManagerClientImpl	BluetoothAdvertisementManagerClientImpl::new
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::~BluetoothAdvertisementManagerClientImpl	builtin Drop
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::AddObserver	BluetoothAdvertisementManagerClientImpl::add_observer
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::RemoveObserver	BluetoothAdvertisementManagerClientImpl::remove_observer
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::CreateProperties	BluetoothAdvertisementManagerClientImpl::create_properties
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::GetProperties	BluetoothAdvertisementManagerClientImpl::get_properties
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::RegisterAdvertisement	BluetoothAdvertisementManagerClientImpl::register_advertisement
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::UnregisterAdvertisement	BluetoothAdvertisementManagerClientImpl::unregister_advertisement
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::SetAdvertisingInterval	BluetoothAdvertisementManagerClientImpl::set_advertising_interval
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::ResetAdvertising	BluetoothAdvertisementManagerClientImpl::reset_advertising
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::Init	BluetoothAdvertisementManagerClientImpl::init
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::CallObjectProxyMethod	BluetoothAdvertisementManagerClientImpl::call_object_proxy_method
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::ObjectAdded	BluetoothAdvertisementManagerClientImpl::object_added
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::ObjectRemoved	BluetoothAdvertisementManagerClientImpl::object_removed
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothAdvertisementManagerClientImpl::OnMethodResponse	on_method_response
+device/bluetooth/dbus/bluetooth_le_advertising_manager_client.cc	187	BluetoothLEAdvertisingManagerClient::Create	create

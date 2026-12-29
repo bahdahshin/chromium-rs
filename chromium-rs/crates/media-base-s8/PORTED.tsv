@@ -1,0 +1,114 @@
+# C++ file	lines	function	in Rust
+media/base/video_util.h	107	(file)	types and constants
+media/base/video_util.cc	803	(file)	types and constants
+media/base/video_util.cc	803	ReadbackFormat	missing needs GPU readback through gpu-command-buffer-client and shared memory; not ported yet
+media/base/video_util.cc	803	LetterboxPlane	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	LetterboxPlane	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	LetterboxPlane	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	CreateMemoryMappedFrame	missing needs base shared memory regions and VideoFrame constructors; not ported yet
+media/base/video_util.cc	803	ProcessAsyncMappingResult	missing needs GPU readback through gpu-command-buffer-client and shared memory; not ported yet
+media/base/video_util.cc	803	FillYUV	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	FillYUVA	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	LetterboxVideoFrame	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	RotateVideoFrameToI420	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	RoundedDivision	rounded_division
+media/base/video_util.cc	803	ScaleSizeToTarget	scale_size_to_target
+media/base/video_util.cc	803	ComputeLetterboxRegion	compute_letterbox_region
+media/base/video_util.cc	803	ComputeLetterboxRegionForI420	compute_letterbox_region_for_i420
+media/base/video_util.cc	803	MinimallyShrinkRectForI420	minimally_shrink_rect_for_i420
+media/base/video_util.cc	803	ScaleSizeToFitWithinTarget	scale_size_to_fit_within_target
+media/base/video_util.cc	803	ScaleSizeToEncompassTarget	scale_size_to_encompass_target
+media/base/video_util.cc	803	CropSizeForScalingToTarget	crop_size_for_scaling_to_target
+media/base/video_util.cc	803	GetRectSizeFromOrigin	get_rect_size_from_origin
+media/base/video_util.cc	803	PadToMatchAspectRatio	pad_to_match_aspect_ratio
+media/base/video_util.cc	803	ConvertToMemoryMappedFrame	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	ConvertToMemoryMappedFrameAsync	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	WrapAsI420VideoFrame	missing needs VideoFrame plane access from media-base-s7 and libyuv; not in this crate yet
+media/base/video_util.cc	803	ReadbackTextureBackedFrameToMemorySync	missing needs GPU readback through gpu-command-buffer-client and shared memory; not ported yet
+media/base/video_util.cc	803	ReadbackTexturePlaneToMemorySync	missing needs GPU readback through gpu-command-buffer-client and shared memory; not ported yet
+media/base/video_util.cc	803	VideoPixelFormatFromSkColorType	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/video_util.cc	803	GetSkInfoForFormat	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/video_util.cc	803	CreateFromSkImage	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/video_util.cc	803	ToSkYUVAPlaneConfig	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/video_util.cc	803	ToSkYUVASubsampling	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/video_util.cc	803	GetYuvContantsForColorSpace	missing needs Skia image and SkColorType types, which no ported crate provides
+media/base/media_tracks.h	51	(file)	types and constants
+media/base/media_tracks.h	51	MediaTracks::tracks	MediaTracks::tracks
+media/base/media_tracks.h	51	MediaTracks::GetAudioConfigs	MediaTracks::get_audio_configs
+media/base/media_tracks.h	51	MediaTracks::GetVideoConfigs	MediaTracks::get_video_configs
+media/base/media_tracks.cc	60	(file)	types and constants
+media/base/media_tracks.cc	60	MediaTracks::AddAudioTrack	MediaTracks::add_audio_track
+media/base/media_tracks.cc	60	MediaTracks::AddVideoTrack	MediaTracks::add_video_track
+media/base/media_tracks.cc	60	MediaTracks::getAudioConfig	MediaTracks::get_audio_config
+media/base/media_tracks.cc	60	MediaTracks::getVideoConfig	MediaTracks::get_video_config
+media/base/media_types.h	32	(file)	types and constants
+media/base/media_types.cc	46	(file)	types and constants
+media/base/media_types.cc	46	AudioType::FromDecoderConfig	AudioType::from_decoder_config
+media/base/media_types.cc	46	VideoType::FromDecoderConfig	VideoType::from_decoder_config
+media/base/media_types.cc	46	operator<	partial_cmp
+media/base/media_types.cc	46	operator==	eq
+media/base/media_types.cc	46	operator!=	builtin PartialEq
+media/base/mime_util.h	34	(file)	types and constants
+media/base/mime_util.cc	40	(file)	types and constants
+media/base/mime_util.cc	40	GetMimeUtil	missing the process-wide internal::MimeUtil singleton lives in mime_util_internal, which no crate ports; the caller passes an MimeUtilInternal impl instead
+media/base/mime_util.cc	40	IsSupportedMediaMimeType	is_supported_media_mime_type
+media/base/mime_util.cc	40	IsSupportedMediaFormat	is_supported_media_format
+media/base/mime_util.cc	40	IsSupportedEncryptedMediaFormat	is_supported_encrypted_media_format
+media/base/mime_util.cc	40	SplitCodecs	split_codecs
+media/base/mime_util.cc	40	StripCodecs	strip_codecs
+media/base/mime_util.cc	40	ParseVideoCodecString	parse_video_codec_string
+media/base/mime_util.cc	40	ParseAudioCodecString	parse_audio_codec_string
+media/base/supported_types.h	24	(file)	types and constants
+media/base/supported_types.cc	556	(file)	types and constants
+media/base/supported_types.cc	556	SupplementalProfileCache::UpdateCache	SupplementalProfileCache::update_cache
+media/base/supported_types.cc	556	SupplementalProfileCache::IsProfileSupported	SupplementalProfileCache::is_profile_supported
+media/base/supported_types.cc	556	GetSupplementalDecoderVideoProfileCache	DECODER_VIDEO_PROFILE_CACHE
+media/base/supported_types.cc	556	GetSupplementalDecoderAudioTypeCache	DECODER_AUDIO_TYPE_CACHE
+media/base/supported_types.cc	556	GetSupplementalEncoderVideoProfileCache	ENCODER_VIDEO_PROFILE_CACHE
+media/base/supported_types.cc	556	IsDecoderSupportedHdrMetadata	is_decoder_supported_hdr_metadata
+media/base/supported_types.cc	556	IsColorSpaceSupported	is_color_space_supported
+media/base/supported_types.cc	556	IsVideoCodecProprietary	is_video_codec_proprietary
+media/base/supported_types.cc	556	IsAudioCodecProprietary	is_audio_codec_proprietary
+media/base/supported_types.cc	556	IsDecoderHevcProfileSupported	is_decoder_hevc_profile_supported
+media/base/supported_types.cc	556	IsDecoderVp9ProfileSupported	is_decoder_vp9_profile_supported
+media/base/supported_types.cc	556	IsDecoderAV1Supported	is_decoder_av1_supported
+media/base/supported_types.cc	556	IsDecoderAV2Supported	is_decoder_av2_supported
+media/base/supported_types.cc	556	IsDecoderAACSupported	is_decoder_aac_supported
+media/base/supported_types.cc	556	IsDecoderDolbyVisionProfileSupported	is_decoder_dolby_vision_profile_supported
+media/base/supported_types.cc	556	IsDecoderDolbyAc3Eac3Supported	is_decoder_dolby_ac3_eac3_supported
+media/base/supported_types.cc	556	IsDecoderDolbyAc4Supported	is_decoder_dolby_ac4_supported
+media/base/supported_types.cc	556	IsEncoderH264BuiltInVideoType	is_encoder_h264_built_in_video_type
+media/base/supported_types.cc	556	IsEncoderVp8BuiltInVideoType	is_encoder_vp8_built_in_video_type
+media/base/supported_types.cc	556	IsEncoderVp9BuiltInVideoType	is_encoder_vp9_built_in_video_type
+media/base/supported_types.cc	556	IsEncoderAv1BuiltInVideoType	is_encoder_av1_built_in_video_type
+media/base/supported_types.cc	556	IsDecoderSupportedAudioType	is_decoder_supported_audio_type
+media/base/supported_types.cc	556	IsDecoderSupportedVideoType	is_decoder_supported_video_type
+media/base/supported_types.cc	556	IsEncoderSupportedVideoType	is_encoder_supported_video_type
+media/base/supported_types.cc	556	IsDefaultDecoderSupportedVideoType	is_default_decoder_supported_video_type
+media/base/supported_types.cc	556	IsDefaultDecoderSupportedAudioType	is_default_decoder_supported_audio_type
+media/base/supported_types.cc	556	IsDefaultEncoderSupportedVideoType	is_default_encoder_supported_video_type
+media/base/supported_types.cc	556	IsEncoderBuiltInVideoType	is_encoder_built_in_video_type
+media/base/supported_types.cc	556	IsEncoderOptionalVideoType	is_encoder_optional_video_type
+media/base/supported_types.cc	556	IsDecoderBuiltInVideoCodec	is_decoder_built_in_video_codec
+media/base/supported_types.cc	556	MayHaveAndAllowSelectOSSoftwareEncoder	may_have_and_allow_select_os_software_encoder
+media/base/supported_types.cc	556	UpdateDefaultDecoderSupportedVideoProfiles	update_default_decoder_supported_video_profiles
+media/base/supported_types.cc	556	UpdateDefaultDecoderSupportedAudioTypes	update_default_decoder_supported_audio_types
+media/base/supported_types.cc	556	UpdateDefaultEncoderSupportedVideoProfiles	update_default_encoder_supported_video_profiles
+media/base/svc_scalability_mode.h	61	(file)	types and constants
+media/base/video_decoder.h	41	(file)	types and constants
+media/base/video_decoder.h	41	VideoDecoder::Initialize	VideoDecoder::initialize
+media/base/video_decoder.h	41	VideoDecoder::Decode	VideoDecoder::decode
+media/base/video_decoder.h	41	VideoDecoder::Reset	VideoDecoder::reset
+media/base/video_decoder.h	41	VideoDecoder::GetDecoderType	VideoDecoder::get_decoder_type
+media/base/video_decoder.cc	37	(file)	types and constants
+media/base/video_decoder.cc	37	VideoDecoder::NeedsBitstreamConversion	VideoDecoder::needs_bitstream_conversion
+media/base/video_decoder.cc	37	VideoDecoder::CanReadWithoutStalling	VideoDecoder::can_read_without_stalling
+media/base/video_decoder.cc	37	VideoDecoder::GetMaxDecodeRequests	VideoDecoder::get_max_decode_requests
+media/base/video_decoder.cc	37	VideoDecoder::FramesHoldExternalResources	VideoDecoder::frames_hold_external_resources
+media/base/video_decoder.cc	37	VideoDecoder::GetRecommendedThreadCount	get_recommended_thread_count
+media/base/video_encoder.h	126	(file)	types and constants
+media/base/video_encoder.h	126	VideoEncoder::Initialize	VideoEncoder::initialize
+media/base/video_encoder.h	126	VideoEncoder::Encode	VideoEncoder::encode
+media/base/video_encoder.h	126	VideoEncoder::ChangeOptions	VideoEncoder::change_options
+media/base/video_encoder.h	126	VideoEncoder::Flush	VideoEncoder::flush
+media/base/video_encoder.h	126	VideoEncoder::BindCallbackToCurrentLoopIfNeeded	VideoEncoderBase::bind_once_to_current_loop_if_needed

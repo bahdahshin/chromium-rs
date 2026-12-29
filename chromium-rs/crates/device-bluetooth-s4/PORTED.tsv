@@ -1,0 +1,168 @@
+# C++ file	lines	function	in Rust
+device/bluetooth/bluetooth_device.h	344	(file)	constants UNKNOWN_POWER, APPEARANCE_NOT_PRESENT, VENDOR_ID_MAX_VALUE, NUM_CONNECT_ERROR_CODES and the enums
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::~PairingDelegate	builtin drop of the trait object
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::RequestPinCode	request_pin_code
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::RequestPasskey	request_passkey
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::DisplayPinCode	display_pin_code
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::DisplayPasskey	display_passkey
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::KeysEntered	keys_entered
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::ConfirmPasskey	confirm_passkey
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::PairingDelegate::AuthorizePairing	authorize_pairing
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetBluetoothClass	get_bluetooth_class
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetType	get_type
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetAddress	get_address
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetAddressType	get_address_type
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetVendorIDSource	get_vendor_id_source
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetVendorID	get_vendor_id
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetProductID	get_product_id
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetDeviceID	get_device_id
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetAppearance	get_appearance
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetName	get_name
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsPaired	is_paired
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsBonded	is_bonded
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsConnected	is_connected
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsGattConnected	is_gatt_connected
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsConnectable	is_connectable
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsConnecting	is_connecting
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ExpectingPinCode	expecting_pin_code
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ExpectingPasskey	expecting_passkey
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ExpectingConfirmation	expecting_confirmation
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetConnectionInfo	get_connection_info
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::SetConnectionLatency	set_connection_latency
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::Connect	connect
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ConnectClassic	connect_classic
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::SetPinCode	set_pin_code
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::SetPasskey	set_passkey
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ConfirmPairing	confirm_pairing
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::RejectPairing	reject_pairing
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::CancelPairing	cancel_pairing
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::Disconnect	disconnect
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::Forget	forget
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ConnectToService	connect_to_service
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ConnectToServiceInsecurely	connect_to_service_insecurely
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::DisconnectGatt	disconnect_gatt
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::IsLowEnergyDevice	other-system Apple
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::GetAdapter	get_adapter
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::ExecuteWrite	execute_write
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::AbortWrite	abort_write
+device/bluetooth/bluetooth_device.h	344	BluetoothDevice::CreateGattConnectionImpl	create_gatt_connection_impl
+device/bluetooth/bluetooth_device.cc	536	(file)	IS_CHROMEOS and the audio UUIDs, used by get_device_type
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::ReplaceAdvertisedUUIDs	replace_advertised_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::ClearAdvertisedUUIDs	clear_advertised_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::ReplaceServiceUUIDs	replace_service_uuids_from_gatt_services
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::ReplaceServiceUUIDs	replace_service_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::ClearServiceUUIDs	clear_service_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::GetUUIDs	get_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DeviceUUIDs::UpdateDeviceUUIDs	update_device_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::BluetoothDevice	builtin DeviceBase::new
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::~BluetoothDevice	builtin Drop for DeviceBase
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::ConnectionInfo::ConnectionInfo	builtin ConnectionInfo::new
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::ConnectionInfo::ConnectionInfo	builtin ConnectionInfo::new
+device/bluetooth/bluetooth_device.cc	536	BatteryInfo::BatteryInfo	builtin BatteryInfo::new
+device/bluetooth/bluetooth_device.cc	536	BatteryInfo::BatteryInfo	builtin BatteryInfo::with_percentage
+device/bluetooth/bluetooth_device.cc	536	BatteryInfo::BatteryInfo	builtin BatteryInfo::with_charge_state
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetNameForDisplay	get_name_for_display
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetAddressWithLocalizedDeviceTypeName	address_with_localized_device_type_name
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetDeviceType	get_device_type
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::IsPairable	is_pairable
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetUUIDs	get_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::SetIsBlockedByPolicy	set_is_blocked_by_policy
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::IsBlockedByPolicy	is_blocked_by_policy
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetServiceData	get_service_data
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetServiceDataUUIDs	get_service_data_uuids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetServiceDataForUUID	get_service_data_for_uuid
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetManufacturerData	get_manufacturer_data
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetManufacturerDataIDs	get_manufacturer_data_ids
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetManufacturerDataForID	get_manufacturer_data_for_id
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetInquiryRSSI	get_inquiry_rssi
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetAdvertisingDataFlags	get_advertising_data_flags
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetInquiryTxPower	get_inquiry_tx_power
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::CreateGattConnection	create_gatt_connection
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetMtu	get_mtu
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::SetGattServicesDiscoveryComplete	set_gatt_services_discovery_complete
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::IsGattServicesDiscoveryComplete	is_gatt_services_discovery_complete
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetGattServices	get_gatt_services
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetGattService	get_gatt_service
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetIdentifier	get_identifier
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetOuiPortionOfBluetoothAddress	get_oui_portion_of_bluetooth_address
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::UpdateAdvertisementData	update_advertisement_data
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::ClearAdvertisementData	clear_advertisement_data
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetPrimaryServices	get_primary_services
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetPrimaryServicesByUUID	get_primary_services_by_uuid
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::SetBatteryInfo	set_battery_info
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::RemoveBatteryInfo	remove_battery_info
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetBatteryInfo	get_battery_info
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetAvailableBatteryTypes	get_available_battery_types
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::supports_service_specific_discovery	supports_service_specific_discovery
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::UpgradeToFullDiscovery	upgrade_to_full_discovery
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::CreateBluetoothGattConnectionObject	create_bluetooth_gatt_connection_object
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DidConnectGatt	did_connect_gatt
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::DidDisconnectGatt	did_disconnect_gatt
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::AddGattConnection	add_gatt_connection
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::RemoveGattConnection	remove_gatt_connection
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::SetAsExpiredForTesting	set_as_expired_for_testing
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::Pair	pair
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::UpdateTimestamp	update_timestamp
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::GetLastUpdateTime	get_last_update_time
+device/bluetooth/bluetooth_device.cc	536	BluetoothDevice::ClampPower	clamp_power
+chrome/updater/branded_constants.h	15	(file)	missing the values are macros from the branding header chrome/updater/updater_branding.h, which is not in the tree
+chrome/updater/util/util.h	124	(file)	UnsignedIntegral, OptionalDisplay, EnumDisplay
+chrome/updater/util/util.h	124	operator<<	builtin Display for OptionalDisplay
+chrome/updater/util/util.h	124	ToSignedIntegral	to_signed_integral
+chrome/updater/util/util.h	124	operator<<	builtin Display for EnumDisplay
+chrome/updater/util/util.h	124	CeilingDivide	ceiling_divide
+chrome/updater/util/util.h	124	GetExecutableRelativePath	get_executable_relative_path
+chrome/updater/util/util.h	124	MigrateLegacyUpdaters	migrate_legacy_updaters
+chrome/updater/util/util.h	124	GetBundledEnterpriseCompanionExecutablePath	missing needs kUpdaterVersion (updater_version.h, a generated file not in the tree) and the executable name of chrome/enterprise_companion/installer_paths.h, which no crate ports
+chrome/updater/util/util.h	124	WrongUser	wrong_user (the effective user is a parameter, since geteuid is not called)
+chrome/updater/util/util.h	124	EulaAccepted	eula_accepted
+chrome/updater/util/util.h	124	CommandLineForLegacyFormat	other-system Windows
+chrome/updater/util/util.h	124	SetFilePermissionsRecursive	other-system Apple
+chrome/updater/util/util.h	124	GetUpdaterAppBundlePath	other-system Apple
+chrome/updater/util/util.cc	354	(file)	MAX_APP_ID_LENGTH; kLogRotateAtSize is used only by InitLogging, which is missing
+chrome/updater/util/util.cc	354	IsValidAppIdImpl	is_valid_app_id_impl
+chrome/updater/util/util.cc	354	GetVersionedInstallDirectory	get_versioned_install_directory (the install directory is a parameter)
+chrome/updater/util/util.cc	354	GetVersionedInstallDirectory	missing needs kUpdaterVersion, which is in updater_version.h, a generated file that is not in the tree
+chrome/updater/util/util.cc	354	GetUpdaterExecutablePath	get_updater_executable_path (the install directory is a parameter)
+chrome/updater/util/util.cc	354	GetCrxCacheDirectory	get_crx_cache_directory (the install directory is a parameter)
+chrome/updater/util/util.cc	354	GetUpdaterTempDir	get_updater_temp_dir
+chrome/updater/util/util.cc	354	GetUpdaterExecutablePath	missing needs kUpdaterVersion, which is in updater_version.h, a generated file that is not in the tree
+chrome/updater/util/util.cc	354	GetCrashDatabasePath	get_crash_database_path (the version and the install directory are parameters); the scope-only overload needs kUpdaterVersion and is not ported
+chrome/updater/util/util.cc	354	EnsureCrashDatabasePath	ensure_crash_database_path (the version and the install directory are parameters); the scope-only overload needs kUpdaterVersion and is not ported
+chrome/updater/util/util.cc	354	GetTagArgsForCommandLine	get_tag_args_for_command_line
+chrome/updater/util/util.cc	354	GetTagArgs	get_tag_args
+chrome/updater/util/util.cc	354	GetAppArgs	get_app_args
+chrome/updater/util/util.cc	354	GetTagLanguage	get_tag_language
+chrome/updater/util/util.cc	354	GetDecodedInstallDataFromAppArgs	get_decoded_install_data_from_app_args
+chrome/updater/util/util.cc	354	GetInstallDataIndexFromAppArgs	get_install_data_index_from_app_args
+chrome/updater/util/util.cc	354	InitLogging	init_logging (the log file path is a parameter, and LoggingSetup is the logging of base, which no crate ports; the Windows event tracing is not ported)
+chrome/updater/util/util.cc	354	GetUpdaterUserAgent	get_updater_user_agent (PRODUCT_FULLNAME_STRING is a parameter)
+chrome/updater/util/util.cc	354	AppendQueryParameter	append_query_parameter (the URL functions are a parameter)
+chrome/updater/util/util.cc	354	GetTaskNamePrefix	other-system Windows
+chrome/updater/util/util.cc	354	GetTaskDisplayName	other-system Windows
+chrome/updater/util/util.cc	354	GetCommandLineLegacyCompatible	other-system Windows
+chrome/updater/util/util.cc	354	WriteInstallerDataToTempFile	write_installer_data_to_temp_file
+chrome/updater/util/util.cc	354	InitializeThreadPool	initialize_thread_pool (ThreadPoolSetup is base's thread pool, which no crate has)
+chrome/updater/util/util.cc	354	DeleteExcept	delete_except
+chrome/updater/util/util.cc	354	GetDownloadProgress	get_download_progress
+chrome/updater/util/util.cc	354	GetFilesWithPredicate	get_files_with_predicate
+chrome/updater/util/util.cc	354	EnumerateUpdateClientTempDirectories	enumerate_update_client_temp_directories (kProdId is a parameter)
+chrome/updater/util/util.cc	354	IsValidAppId	is_valid_app_id
+chrome/updater/util/util.cc	354	IsValidAppId	is_valid_app_id_wide
+chrome/updater/get_updater_scope.h	12	(file)	declarations, see get_updater_scope
+chrome/updater/get_updater_scope.cc	80	(file)	constants and the anonymous namespace; the Windows branches are not ported
+chrome/updater/get_updater_scope.cc	80	IsSystemProcessForCommandLine	is_system_process_for_command_line
+chrome/updater/get_updater_scope.cc	80	NeedsAdminFromTagArgs	needs_admin_from_tag_args
+chrome/updater/get_updater_scope.cc	80	IsPrefersForCommandLine	is_prefers_for_command_line
+chrome/updater/get_updater_scope.cc	80	GetUpdaterScopeForCommandLine	get_updater_scope_for_command_line
+chrome/updater/get_updater_scope.cc	80	GetUpdaterScope	get_updater_scope
+chrome/updater/get_updater_scope.cc	80	IsSystemInstall	is_system_install_for_current_process
+chrome/updater/app/app.h	25	(file)	the App class, see app
+chrome/updater/app/app.h	25	App::Uninitialize	uninitialize
+chrome/updater/app/app.h	25	App::FirstTaskRun	first_task_run
+chrome/updater/app/app.cc	49	(file)	the App class, see app
+chrome/updater/app/app.cc	49	App::Initialize	initialize
+chrome/updater/app/app.cc	49	App::Run	run
+chrome/updater/app/app.cc	49	App::RunTasks	run_tasks
+chrome/updater/app/app.cc	49	App::Shutdown	shutdown
+chrome/updater/app/app.cc	49	App::updater_scope	updater_scope

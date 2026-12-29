@@ -1,0 +1,83 @@
+# C++ file	lines	function	in Rust
+google_apis/common/api_error_codes.h	39	(file)	ApiErrorCode (newtype with the enumerators as constants), MAX_VALUE
+google_apis/common/api_error_codes.cc	69	(file)	include only
+google_apis/common/api_error_codes.cc	69	ApiErrorCodeToString	api_error_code_to_string
+google_apis/common/api_error_codes.cc	69	IsSuccessfulDriveApiErrorCode	is_successful_drive_api_error_code
+google_apis/common/api_error_codes.cc	69	IsSuccessfulCalendarApiErrorCode	is_successful_calendar_api_error_code
+google_apis/common/base_requests.h	144	(file)	types, RequestSender trait, UrlFetchRequestHooks trait, HttpRequestMethod, callback type aliases
+google_apis/common/base_requests.h	144	AuthenticatedRequestInterface::~AuthenticatedRequestInterface	builtin Drop of the trait object (no destructor in the trait)
+google_apis/common/base_requests.h	144	AuthenticatedRequestInterface::Start	AuthenticatedRequestInterface::start
+google_apis/common/base_requests.h	144	AuthenticatedRequestInterface::OnAuthFailed	AuthenticatedRequestInterface::on_auth_failed
+google_apis/common/base_requests.h	144	AuthenticatedRequestInterface::GetWeakPtr	AuthenticatedRequestInterface::get_weak_ptr
+google_apis/common/base_requests.h	144	AuthenticatedRequestInterface::Cancel	AuthenticatedRequestInterface::cancel
+google_apis/common/base_requests.h	144	UrlFetchRequestBase::GetURL	UrlFetchRequestHooks::get_url
+google_apis/common/base_requests.h	144	UrlFetchRequestBase::MapReasonToError	UrlFetchRequestHooks::map_reason_to_error
+google_apis/common/base_requests.h	144	UrlFetchRequestBase::IsSuccessfulErrorCode	UrlFetchRequestHooks::is_successful_error_code
+google_apis/common/base_requests.h	144	UrlFetchRequestBase::ProcessURLFetchResults	UrlFetchRequestHooks::process_url_fetch_results
+google_apis/common/base_requests.h	144	UrlFetchRequestBase::RunCallbackOnPrematureFailure	UrlFetchRequestHooks::run_callback_on_premature_failure
+google_apis/common/base_requests.cc	464	(file)	constants, StreamConsumer (the base as SimpleURLLoaderStreamConsumer), ResponseHeadersDeps stand-in
+google_apis/common/base_requests.cc	464	GetResponseHeadersAsString	get_response_headers_as_string
+google_apis/common/base_requests.cc	464	ExtractReasonFromErrorDetails	extract_reason_from_error_details
+google_apis/common/base_requests.cc	464	MapJsonErrorToReason	map_json_error_to_reason
+google_apis/common/base_requests.cc	464	ParseJson	parse_json
+google_apis/common/base_requests.cc	464	HttpRequestMethodToString	http_request_method_to_string
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::UrlFetchRequestBase	UrlFetchRequestBase::new
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::Start	UrlFetchRequestBase::start
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::Prepare	UrlFetchRequestHooks::prepare
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::StartAfterPrepare	UrlFetchRequestBase::start_after_prepare
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnRedirect	UrlFetchRequestBase::on_redirect
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnDownloadProgress	UrlFetchRequestBase::on_download_progress
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnUploadProgress	UrlFetchRequestBase::on_upload_progress
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnResponseStarted	UrlFetchRequestBase::on_response_started
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::DownloadData::DownloadData	DownloadData::new
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::DownloadData::~DownloadData	builtin Drop (posts the file close to the blocking task queue)
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::WriteFileData	write_file_data (POSIX branch; the non-POSIX branch is not ported)
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnWriteComplete	UrlFetchRequestBase::on_write_complete
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnDataReceived	UrlFetchRequestBase::on_data_received
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnComplete	UrlFetchRequestBase::on_complete
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnOutputFileClosed	UrlFetchRequestBase::on_output_file_closed
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnRetry	StreamConsumer::on_retry
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetRequestType	UrlFetchRequestHooks::get_request_type
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetExtraCorsExemptRequestHeaders	UrlFetchRequestHooks::get_extra_cors_exempt_request_headers
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetExtraRequestHeaders	UrlFetchRequestHooks::get_extra_request_headers
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetContentData	UrlFetchRequestHooks::get_content_data
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetContentFile	UrlFetchRequestHooks::get_content_file
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetOutputFilePath	UrlFetchRequestHooks::get_output_file_path
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::Cancel	AuthenticatedRequestInterface::cancel
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetErrorCode	UrlFetchRequestBase::get_error_code
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::NetError	UrlFetchRequestBase::net_error
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::CalledOnValidThread	UrlFetchRequestBase::called_on_valid_thread
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::blocking_task_runner	UrlFetchRequestBase::blocking_task_runner
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnProcessURLFetchResultsComplete	UrlFetchRequestBase::on_process_url_fetch_results_complete
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::CompleteRequestWithError	UrlFetchRequestBase::complete_request_with_error
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::OnAuthFailed	AuthenticatedRequestInterface::on_auth_failed
+google_apis/common/base_requests.cc	464	UrlFetchRequestBase::GetWeakPtr	AuthenticatedRequestInterface::get_weak_ptr
+google_apis/common/time_util.h	16	(file)	LocalTimeZone trait, Exploded, calendar conversions (from_exploded, explode, utc_midnight)
+google_apis/common/time_util.cc	122	(file)	constants and the calendar helpers (days_from_civil, civil_from_days)
+google_apis/common/time_util.cc	122	SplitStringPiece	split_nonempty
+google_apis/common/time_util.cc	122	GetTimeFromString	get_time_from_string
+google_apis/common/time_util.cc	122	GetDateOnlyFromString	get_date_only_from_string
+google_apis/common/time_util.cc	122	FormatTimeAsString	format_time_as_string
+google_apis/common/time_util.cc	122	FormatTimeAsStringLocaltime	format_time_as_string_localtime
+google_apis/credentials_mode.h	9	(file)	include only
+google_apis/credentials_mode.cc	7	(file)	include only
+google_apis/credentials_mode.cc	7	GetOmitCredentialsModeForGaiaRequests	get_omit_credentials_mode_for_gaia_requests
+media/formats/mp4/avc.h	60	(file)	Feature constants, AvcDecoderConfigurationRecord, AvcError (from avc.rs)
+media/formats/mp4/avc.cc	460	(file)	constants (ANNEXB_START_CODE)
+media/formats/mp4/avc.cc	460	AVC::ConvertAVCToAnnexBInPlaceForLengthSize4	convert_avc_to_annexb_in_place_for_length_size4
+media/formats/mp4/avc.cc	460	FindSubsampleIndex	find_subsample_index
+media/formats/mp4/avc.cc	460	AVC::FindSubsampleIndexForTesting	find_subsample_index (the C++ test hook calls FindSubsampleIndex)
+media/formats/mp4/avc.cc	460	ShouldSkipDummyNALU	should_skip_dummy_nalu
+media/formats/mp4/avc.cc	460	ShouldSkipUnspecifiedNALU	should_skip_unspecified_nalu
+media/formats/mp4/avc.cc	460	ShouldSkipNALU	should_skip_nalu
+media/formats/mp4/avc.cc	460	IsRangeClear	is_range_clear
+media/formats/mp4/avc.cc	460	RemoveClearRange	remove_clear_range
+media/formats/mp4/avc.cc	460	ContainsSkippableNalu	contains_skippable_nalu
+media/formats/mp4/avc.cc	460	AVC::ConvertFrameToAnnexB	convert_frame_to_annexb
+media/formats/mp4/avc.cc	460	AVC::InsertParamSetsIntoBuffer	insert_param_sets_into_buffer
+media/formats/mp4/avc.cc	460	AVC::InsertParamSetsAnnexB	insert_param_sets_annexb
+media/formats/mp4/avc.cc	460	AVC::ConvertConfigToAnnexB	convert_config_to_annexb
+media/formats/mp4/avc.cc	460	AVC::AnalyzeAnnexB	analyze_annexb
+media/formats/mp4/avc.cc	460	AVCBitstreamConverter::AVCBitstreamConverter	AvcBitstreamConverter::new
+media/formats/mp4/avc.cc	460	AVCBitstreamConverter::ConvertAndAnalyzeFrame	AvcBitstreamConverter::convert_and_analyze_frame
+media/formats/mp4/avc.cc	460	AVCBitstreamConverter::Analyze	AvcBitstreamConverter::analyze

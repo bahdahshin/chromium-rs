@@ -1,0 +1,131 @@
+# C++ file	lines	function	in Rust
+sql/error_delegate_util.h	14	(file)	module error_delegate_util
+sql/error_delegate_util.cc	80	(file)	module error_delegate_util
+sql/error_delegate_util.cc	80	IsErrorCatastrophic	is_error_catastrophic
+sql/error_delegate_util.cc	80	GetCorruptFileDiagnosticsInfo	get_corrupt_file_diagnostics_info
+sql/init_status.h	11	(file)	module init_status
+sql/internal_api_token.h	34	(file)	module internal_api_token
+sql/internal_api_token.h	34	InternalApiToken::InternalApiToken	new
+sql/internal_api_token.h	34	test::CorruptSizeInHeader	missing defined in sql/test/test_helpers.cc, which uses files and sql::Database; not in this crate
+sql/internal_api_token.h	34	test::GetUncheckpointedFrameCount	missing defined in sql/test/test_helpers.cc, which uses sql::Database and SQLite; not in this crate
+sql/sqlite_result_code_values.h	315	(file)	module sqlite_result_code_values
+sql/sqlite_result_code_values.cc	198	(file)	module sqlite_result_code_values
+sql/sqlite_result_code.h	50	(file)	module sqlite_result_code
+sql/sqlite_result_code.h	50	ToSqliteResultCode	to_sqlite_result_code
+sql/sqlite_result_code.h	50	ToSqliteErrorCode	to_sqlite_error_code
+sql/sqlite_result_code.h	50	ToPrimaryResultCode	to_primary_result_code
+sql/sqlite_result_code.h	50	ToPrimaryErrorCode	to_primary_error_code
+sql/sqlite_result_code.cc	323	(file)	module sqlite_result_code
+sql/sqlite_result_code.cc	323	FindResultCode	find_result_code
+sql/sqlite_result_code.cc	323	ToSqliteResultCode	to_sqlite_result_code
+sql/sqlite_result_code.cc	323	ToSqliteErrorCode	to_sqlite_error_code
+sql/sqlite_result_code.cc	323	IsSqliteSuccessCode	is_sqlite_success_code
+sql/sqlite_result_code.cc	323	ToSqliteLoggedResultCode	to_sqlite_logged_result_code
+sql/sqlite_result_code.cc	323	UmaHistogramSqliteResult	uma_histogram_sqlite_result
+sql/sqlite_result_code.cc	323	operator<<	builtin Display impl for the code, as the number
+sql/sqlite_result_code.cc	323	operator<<	builtin Display impl for the error code, as the number
+sql/sqlite_result_code.cc	323	CheckSqliteLoggedResultCodeForTesting	check_sqlite_logged_result_code_for_testing
+sql/statement_id.h	12	(file)	module statement_id
+sql/streaming_blob_handle.h	33	(file)	module streaming_blob_handle
+sql/streaming_blob_handle.cc	71	(file)	module streaming_blob_handle
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::StreamingBlobHandle	new
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::~StreamingBlobHandle	builtin Drop impl, which closes the blob
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::StreamingBlobHandle	builtin move constructor (Rust moves)
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::operator=	builtin move assignment (Rust drops the old value first)
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::Read	read
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::Write	write
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::GetSize	get_size
+sql/streaming_blob_handle.cc	71	StreamingBlobHandle::Close	close
+storage/browser/blob/scoped_file.h	37	(file)	module scoped_file
+storage/browser/blob/scoped_file.h	37	ScopedFile::operator=	builtin move assignment (Rust drops the old value first)
+storage/browser/blob/scoped_file.h	37	ScopedFile::path	path
+storage/browser/blob/scoped_file.cc	50	(file)	module scoped_file
+storage/browser/blob/scoped_file.cc	50	ScopedFile::ScopedFile	new
+storage/browser/blob/scoped_file.cc	50	ScopedFile::ScopedFile	builtin move constructor (Rust moves)
+storage/browser/blob/scoped_file.cc	50	ScopedFile::~ScopedFile	builtin Drop impl, which resets the file
+storage/browser/blob/scoped_file.cc	50	ScopedFile::AddScopeOutCallback	add_scope_out_callback
+storage/browser/blob/scoped_file.cc	50	ScopedFile::Release	release
+storage/browser/blob/scoped_file.cc	50	ScopedFile::Reset	reset
+storage/browser/blob/scoped_file.cc	50	ScopedFile::MoveFrom	move_from
+storage/browser/file_system/file_observers.h	51	(file)	module file_observers
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::AddRef	add_ref
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::Release	release
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::Disable	disable
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::OnStartUpdate	on_start_update
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::OnUpdate	on_update
+storage/browser/file_system/file_observers.h	51	FileUpdateObserver::OnEndUpdate	on_end_update
+storage/browser/file_system/file_observers.h	51	FileAccessObserver::AddRef	add_ref
+storage/browser/file_system/file_observers.h	51	FileAccessObserver::Release	release
+storage/browser/file_system/file_observers.h	51	FileAccessObserver::Disable	disable
+storage/browser/file_system/file_observers.h	51	FileAccessObserver::OnAccess	on_access
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::AddRef	add_ref
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::Release	release
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::Disable	disable
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnCreateFile	on_create_file
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnCreateFileFrom	on_create_file_from
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnMoveFileFrom	on_move_file_from
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnRemoveFile	on_remove_file
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnModifyFile	on_modify_file
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnCreateDirectory	on_create_directory
+storage/browser/file_system/file_observers.h	51	FileChangeObserver::OnRemoveDirectory	on_remove_directory
+storage/browser/quota/quota_callbacks.h	57	(file)	module quota_callbacks
+storage/browser/quota/quota_callbacks.h	57	CallbackQueue::Add	add
+storage/browser/quota/quota_callbacks.h	57	CallbackQueue::HasCallbacks	has_callbacks
+storage/browser/quota/quota_callbacks.h	57	CallbackQueue::Run	run
+storage/browser/quota/quota_callbacks.h	57	CallbackQueue::Swap	swap
+storage/browser/quota/quota_callbacks.h	57	CallbackQueue::size	size
+storage/browser/quota/quota_client_type.h	16	(file)	module quota_client_type
+storage/browser/quota/quota_macros.h	7	(file)	module quota_macros
+storage/browser/quota/quota_task.h	48	(file)	module quota_task
+storage/browser/quota/quota_task.h	48	QuotaTask::Run	run
+storage/browser/quota/quota_task.h	48	QuotaTask::Completed	completed
+storage/browser/quota/quota_task.h	48	QuotaTask::Aborted	aborted
+storage/browser/quota/quota_task.h	48	QuotaTask::observer	observer
+storage/browser/quota/quota_task.cc	55	(file)	module quota_task
+storage/browser/quota/quota_task.cc	55	QuotaTask::Start	start
+storage/browser/quota/quota_task.cc	55	QuotaTask::QuotaTask	new
+storage/browser/quota/quota_task.cc	55	QuotaTask::CallCompleted	call_completed
+storage/browser/quota/quota_task.cc	55	QuotaTask::Abort	abort
+storage/browser/quota/quota_task.cc	55	QuotaTask::DeleteSoon	delete_soon
+storage/browser/quota/quota_task.cc	55	QuotaTaskObserver::~QuotaTaskObserver	builtin Drop impl, which aborts the running tasks
+storage/browser/quota/quota_task.cc	55	QuotaTaskObserver::RegisterTask	register_task
+storage/browser/quota/quota_task.cc	55	QuotaTaskObserver::UnregisterTask	unregister_task
+storage/browser/quota/special_storage_policy.h	51	(file)	module special_storage_policy
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::Observer::OnGranted	on_granted
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::Observer::OnRevoked	on_revoked
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::Observer::OnCleared	on_cleared
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::Observer::OnPolicyChanged	on_policy_changed
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::IsStorageProtected	is_storage_protected
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::IsStorageUnlimited	is_storage_unlimited
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::IsStoragePersistent	is_storage_persistent
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::HasIsolatedStorage	has_isolated_storage
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::IsStorageSessionOnly	is_storage_session_only
+storage/browser/quota/special_storage_policy.h	51	SpecialStoragePolicy::HasSessionOnlyOrigins	has_session_only_origins
+storage/browser/quota/special_storage_policy.cc	46	(file)	module special_storage_policy
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::SpecialStoragePolicy	builtin Default for the observer list
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::AddObserver	add_observer
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::RemoveObserver	remove_observer
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::NotifyGranted	notify_granted
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::NotifyRevoked	notify_revoked
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::NotifyCleared	notify_cleared
+storage/browser/quota/special_storage_policy.cc	46	SpecialStoragePolicy::NotifyPolicyChanged	notify_policy_changed
+storage/common/database/database_identifier.h	21	(file)	module database_identifier
+storage/common/database/database_identifier.cc	170	(file)	module database_identifier
+storage/common/database/database_identifier.cc	170	EscapeIPv6Hostname	escape_ipv6_hostname
+storage/common/database/database_identifier.cc	170	UnescapeIPv6Hostname	unescape_ipv6_hostname
+storage/common/database/database_identifier.cc	170	SchemeIsUnique	scheme_is_unique
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::UniqueFileIdentifier	unique_file_identifier
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::CreateFromOrigin	create_from_origin
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::Parse	parse
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::DatabaseIdentifier	from_parts
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::ToString	to_identifier
+storage/common/database/database_identifier.cc	170	DatabaseIdentifier::ToOrigin	to_origin
+storage/common/database/database_identifier.cc	170	GetIdentifierFromOrigin	get_identifier_from_gurl
+storage/common/database/database_identifier.cc	170	GetIdentifierFromOrigin	get_identifier_from_origin
+storage/common/database/database_identifier.cc	170	GetOriginFromIdentifier	get_origin_from_identifier
+storage/common/database/database_identifier.cc	170	GetOriginURLFromIdentifier	get_origin_url_from_identifier
+storage/common/database/database_identifier.cc	170	IsValidOriginIdentifier	is_valid_origin_identifier
+storage/common/file_system/file_system_mount_option.h	19	(file)	module file_system_mount_option
+storage/common/file_system/file_system_mount_option.h	19	FileSystemMountOption::FileSystemMountOption	builtin Default impl (no flushing)
+storage/common/file_system/file_system_mount_option.h	19	FileSystemMountOption::FileSystemMountOption	new
+storage/common/file_system/file_system_mount_option.h	19	FileSystemMountOption::flush_policy	flush_policy

@@ -13,6 +13,7 @@
 use std::collections::VecDeque;
 
 use chromium_base::time::{TimeDelta, TimeTicks};
+use chromium_mojom::services::network::public::mojom::web_transport::WebTransportStreamPriority;
 
 /// Most writables one session may hold at a time. `CreateDatagramWritable()`
 /// rejects the next one.
@@ -546,6 +547,40 @@ impl<C> DatagramScheduler<C> {
         }
     }
 
+    /// Test hook. Moves the first Datagram of the writable at `index` (in
+    /// creation order) to the in-flight state, as if the session had accepted
+    /// it. Returns false when there is no such writable or no queued Datagram.
+    /// The C++ CHECKs both cases instead.
+    pub fn move_pending_datagram_to_in_flight_for_testing(&mut self, index: usize) -> bool {
+        let Some((id, datagram)) = self.writables.get_mut(index).and_then(|entry| {
+            entry
+                .pending
+                .pop_front()
+                .map(|datagram| (entry.id, datagram))
+        }) else {
+            return false;
+        };
+        self.account_for_removed_pending_datagram(datagram.data.len());
+        self.in_flight_callbacks.push_back(datagram.callback);
+        self.in_flight_writable = Some(id);
+        true
+    }
+
+    /// Test hook. Gives the first queued Datagram of the writable at `index` a
+    /// queue time of zero, and then expires as `expire()` does. Returns `None`
+    /// when there is no such writable or no queued Datagram. The C++ CHECKs
+    /// both cases instead.
+    pub fn expire_next_datagram_for_testing(
+        &mut self,
+        index: usize,
+        now: TimeTicks,
+        min_rtt: Option<TimeDelta>,
+    ) -> Option<Outcome<C>> {
+        let front = self.writables.get_mut(index)?.pending.front_mut()?;
+        front.queued_at = TimeTicks::from_origin(TimeDelta::ZERO);
+        Some(self.expire(now, min_rtt))
+    }
+
     fn index_of(&self, writable: WritableId) -> Option<usize> {
         self.writables.iter().position(|entry| entry.id == writable)
     }
@@ -640,6 +675,15 @@ impl<C> DatagramScheduler<C> {
         }
         self.pump_scheduled = true;
         true
+    }
+}
+
+/// Converts the priority that the renderer sent. A missing send group becomes
+/// `0`, as in the C++ `ToStreamPriority()`.
+pub fn to_stream_priority(priority: &WebTransportStreamPriority) -> StreamPriority {
+    StreamPriority {
+        send_group_id: u64::from(priority.send_group_id.unwrap_or(0)),
+        send_order: priority.send_order,
     }
 }
 
@@ -1054,5 +1098,87 @@ mod tests {
             scheduler.set_outgoing_expiration_duration(TimeDelta::from_secs(1)),
             None
         );
+    }
+}
+
+#[cfg(test)]
+mod hook_tests {
+    use super::*;
+
+    fn now() -> TimeTicks {
+        TimeTicks::from_origin(TimeDelta::from_days(1))
+    }
+
+    #[test]
+    fn to_stream_priority_defaults_missing_group_to_zero() {
+        let converted = to_stream_priority(&WebTransportStreamPriority::default());
+        assert_eq!(converted, StreamPriority::default());
+        let explicit = to_stream_priority(&WebTransportStreamPriority {
+            send_group_id: Some(7),
+            send_order: -3,
+        });
+        assert_eq!(
+            explicit,
+            StreamPriority {
+                send_group_id: 7,
+                send_order: -3,
+            }
+        );
+    }
+
+    #[test]
+    fn move_to_in_flight_completes_when_processed() {
+        let mut scheduler: DatagramScheduler<u32> = DatagramScheduler::new();
+        let writable = scheduler
+            .create_writable(StreamPriority::default())
+            .expect("writable is created");
+        assert!(scheduler.queue_datagram(writable, b"abc", 1, now()).is_ok());
+        assert_eq!(scheduler.pending_count(), 1);
+        assert!(scheduler.move_pending_datagram_to_in_flight_for_testing(0));
+        assert_eq!(scheduler.pending_count(), 0);
+        assert_eq!(scheduler.pending_bytes(), 0);
+        let outcome = scheduler.on_datagram_processed(true);
+        assert_eq!(
+            outcome.completions,
+            vec![Completion {
+                callback: 1,
+                sent: true,
+            }]
+        );
+    }
+
+    #[test]
+    fn move_to_in_flight_refuses_missing_writable_or_datagram() {
+        let mut scheduler: DatagramScheduler<u32> = DatagramScheduler::new();
+        assert!(!scheduler.move_pending_datagram_to_in_flight_for_testing(0));
+        scheduler
+            .create_writable(StreamPriority::default())
+            .expect("writable is created");
+        assert!(!scheduler.move_pending_datagram_to_in_flight_for_testing(0));
+        assert!(!scheduler.move_pending_datagram_to_in_flight_for_testing(5));
+    }
+
+    #[test]
+    fn expire_next_datagram_expires_the_front_one() {
+        let mut scheduler: DatagramScheduler<u32> = DatagramScheduler::new();
+        let writable = scheduler
+            .create_writable(StreamPriority::default())
+            .expect("writable is created");
+        assert!(scheduler.queue_datagram(writable, b"x", 7, now()).is_ok());
+        let outcome = scheduler
+            .expire_next_datagram_for_testing(0, now() + TimeDelta::from_millis(10), None)
+            .expect("a datagram is queued");
+        assert_eq!(
+            outcome.completions,
+            vec![Completion {
+                callback: 7,
+                sent: false,
+            }]
+        );
+        assert_eq!(scheduler.pending_count(), 0);
+        assert_eq!(scheduler.expired_pending_datagram_count(), 1);
+        assert!(scheduler
+            .expire_next_datagram_for_testing(0, now(), None)
+            .is_none());
     }
 }

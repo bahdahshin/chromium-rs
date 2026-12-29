@@ -1,0 +1,90 @@
+# C++ file	lines	function	in Rust
+device/fido/large_blob.h	149	(file)	LARGE_BLOB_DEFAULT_MAX_FRAGMENT_LENGTH
+device/fido/large_blob.h	149	LargeBlobsResponse::config	LargeBlobsResponse::config
+device/fido/large_blob.h	149	LargeBlobArrayReader::size	LargeBlobArrayReader::size
+device/fido/large_blob.h	149	LargeBlobArrayWriter::size	LargeBlobArrayWriter::size
+device/fido/large_blob.h	149	LargeBlobArrayWriter::has_remaining_fragments	LargeBlobArrayWriter::has_remaining_fragments
+device/fido/large_blob.h	149	LargeBlobArrayWriter::set_bytes_for_testing	LargeBlobArrayWriter::set_bytes_for_testing
+device/fido/large_blob.cc	255	(file)	builtin Clone, Default and PartialEq
+device/fido/large_blob.cc	255	GenerateLargeBlobAdditionalData	generate_large_blob_additional_data
+device/fido/large_blob.cc	255	LargeBlob::LargeBlob	LargeBlob::new
+device/fido/large_blob.cc	255	LargeBlobArrayFragment::LargeBlobArrayFragment	LargeBlobArrayFragment::new
+device/fido/large_blob.cc	255	VerifyLargeBlobArrayIntegrity	verify_large_blob_array_integrity
+device/fido/large_blob.cc	255	LargeBlobsRequest::ForRead	LargeBlobsRequest::for_read
+device/fido/large_blob.cc	255	LargeBlobsRequest::ForWrite	LargeBlobsRequest::for_write
+device/fido/large_blob.cc	255	LargeBlobsRequest::SetPinParam	LargeBlobsRequest::set_pin_param
+device/fido/large_blob.cc	255	LargeBlobsResponse::ParseForRead	LargeBlobsResponse::parse_for_read
+device/fido/large_blob.cc	255	LargeBlobsResponse::ParseForWrite	LargeBlobsResponse::parse_for_write
+device/fido/large_blob.cc	255	LargeBlobsResponse::LargeBlobsResponse	builtin struct literal in LargeBlobsResponse::parse_for_read
+device/fido/large_blob.cc	255	AsCTAPRequestValuePair	as_ctap_request_value_pair
+device/fido/large_blob.cc	255	LargeBlobData::Parse	LargeBlobData::parse
+device/fido/large_blob.cc	255	LargeBlobData::LargeBlobData	builtin struct literal in LargeBlobData::parse
+device/fido/large_blob.cc	255	LargeBlobData::LargeBlobData	LargeBlobData::encrypt
+device/fido/large_blob.cc	255	LargeBlobData::Decrypt	LargeBlobData::decrypt
+device/fido/large_blob.cc	255	LargeBlobData::AsCBOR	LargeBlobData::as_cbor
+device/fido/large_blob.cc	255	LargeBlobArrayReader::Append	LargeBlobArrayReader::append
+device/fido/large_blob.cc	255	LargeBlobArrayReader::Materialize	LargeBlobArrayReader::materialize
+device/fido/large_blob.cc	255	LargeBlobArrayWriter::LargeBlobArrayWriter	LargeBlobArrayWriter::new
+device/fido/large_blob.cc	255	LargeBlobArrayWriter::Pop	LargeBlobArrayWriter::pop
+device/fido/authenticator_supported_options.h	67	(file)	AuthenticatorSupportedOptions
+device/fido/authenticator_supported_options.cc	97	(file)	builtin Clone and Default
+device/fido/authenticator_supported_options.cc	97	AsCBOR	as_cbor
+device/fido/authenticator_get_info_response.h	46	(file)	AuthenticatorGetInfoResponse
+device/fido/authenticator_get_info_response.cc	138	(file)	builtin move constructors and destructors
+device/fido/authenticator_get_info_response.cc	138	ToArrayValue	to_array_value
+device/fido/authenticator_get_info_response.cc	138	AuthenticatorGetInfoResponse::AuthenticatorGetInfoResponse	AuthenticatorGetInfoResponse::new
+device/fido/authenticator_get_info_response.cc	138	AuthenticatorGetInfoResponse::EncodeToCBOR	AuthenticatorGetInfoResponse::encode_to_cbor
+device/fido/authenticator_get_info_response.cc	138	AuthenticatorGetInfoResponse::SupportsAtLeast	AuthenticatorGetInfoResponse::supports_at_least
+device/fido/cable/pairing.h	42	(file)	Pairing
+device/fido/cable/pairing.cc	61	(file)	builtin Default
+device/fido/cable/pairing.cc	61	Pairing::Parse	Pairing::parse
+device/fido/cable/pairing.cc	61	Pairing::EqualPublicKeys	Pairing::equal_public_keys
+device/fido/cbor_util.h	26	(file)	path
+device/fido/cbor_util.h	26	RedactValueAtPaths	redact_value_at_paths
+device/fido/cbor_util.h	26	Path	path
+device/fido/cbor_util.cc	41	(file)	builtin namespaces
+device/fido/cbor_util.cc	41	RedactPath	redact_path
+device/fido/cbor_util.cc	41	RedactValueAtPathsImpl	redact_value_at_paths
+device/fido/prf_input.h	34	(file)	PrfInput
+device/fido/prf_input.cc	99	(file)	builtin Clone and Default
+device/fido/prf_input.cc	99	CBORToPRFValue	cbor_to_prf_value
+device/fido/prf_input.cc	99	HashPRFValue	hash_prf_value
+device/fido/prf_input.cc	99	PRFInput::FromCBOR	PrfInput::from_cbor
+device/fido/prf_input.cc	99	PRFInput::FromUnhashedInputs	PrfInput::from_unhashed_inputs
+device/fido/prf_input.cc	99	PRFInput::ToCBOR	PrfInput::to_cbor
+device/fido/prf_input.cc	99	PRFInput::HashInputsIntoSalts	PrfInput::hash_inputs_into_salts
+device/fido/prf_input.cc	99	PRFInput::EvaluateHMAC	PrfInput::evaluate_hmac_with_salts
+device/fido/prf_input.cc	99	PRFInput::EvaluateHMAC	PrfInput::evaluate_hmac
+device/fido/public/public_key_credential_params.h	37	(file)	PublicKeyCredentialParams
+device/fido/public/public_key_credential_params.h	37	PublicKeyCredentialParams::public_key_credential_params	PublicKeyCredentialParams::public_key_credential_params
+device/fido/public/public_key_credential_params.cc	62	(file)	builtin Clone, Default and PartialEq
+device/fido/public/public_key_credential_params.cc	62	PublicKeyCredentialParams::CreateFromCBORValue	PublicKeyCredentialParams::create_from_cbor_value
+device/fido/public/public_key_credential_params.cc	62	PublicKeyCredentialParams::PublicKeyCredentialParams	PublicKeyCredentialParams::new
+device/fido/public/public_key_credential_params.cc	62	AsCBOR	as_cbor
+device/fido/public/public_key_credential_rp_entity.h	29	(file)	PublicKeyCredentialRpEntity
+device/fido/public/public_key_credential_rp_entity.cc	57	(file)	builtin Default
+device/fido/public/public_key_credential_rp_entity.cc	57	PublicKeyCredentialRpEntity::CreateFromCBORValue	PublicKeyCredentialRpEntity::create_from_cbor_value
+device/fido/public/public_key_credential_rp_entity.cc	57	PublicKeyCredentialRpEntity::PublicKeyCredentialRpEntity	PublicKeyCredentialRpEntity::new
+device/fido/public/public_key_credential_rp_entity.cc	57	PublicKeyCredentialRpEntity::PublicKeyCredentialRpEntity	PublicKeyCredentialRpEntity::with_name
+device/fido/public/public_key_credential_rp_entity.cc	57	AsCBOR	as_cbor
+device/fido/large_blob_compression.h	31	(file)	Compression
+device/fido/large_blob_compression.cc	123	(file)	uma_histograms
+device/fido/large_blob_compression.cc	123	RecordDeflateMetrics	record_deflate_metrics
+device/fido/large_blob_compression.cc	123	RecordInflateMetrics	record_inflate_metrics
+device/fido/large_blob_compression.cc	123	OnDataDecoderDeflate	on_data_decoder_deflate
+device/fido/large_blob_compression.cc	123	OnDataDecoderInflate	on_data_decoder_inflate
+device/fido/large_blob_compression.cc	123	DeflateLargeBlobSync	deflate_large_blob_sync
+device/fido/large_blob_compression.cc	123	InflateLargeBlobSync	inflate_large_blob_sync
+device/fido/large_blob_compression.cc	123	DeflateLargeBlobWithDataDecoder	deflate_large_blob_with_data_decoder
+device/fido/large_blob_compression.cc	123	InflateLargeBlobWithDataDecoder	inflate_large_blob_with_data_decoder
+device/fido/virtual_u2f_device.h	36	(file)	VirtualU2fDevice
+device/fido/virtual_u2f_device.cc	195	(file)	U2F_REGISTRATION_RESPONSE_HEADER
+device/fido/virtual_u2f_device.cc	195	ErrorStatus	VirtualU2fDevice::error_status
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::IsTransportSupported	is_transport_supported
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::VirtualU2fDevice	VirtualU2fDevice::new
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::Cancel	VirtualU2fDevice::cancel
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::DeviceTransact	VirtualU2fDevice::device_transact
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::GetWeakPtr	missing FidoDevice::GetWeakPtr needs the FidoDevice base, which no crate has
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::DoRegister	VirtualU2fDevice::do_register
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::DoSign	VirtualU2fDevice::do_sign
+device/fido/virtual_u2f_device.cc	195	VirtualU2fDevice::VirtualU2fDevice	VirtualU2fDevice::new_default

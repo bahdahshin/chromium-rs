@@ -1,0 +1,105 @@
+# C++ file	lines	function	in Rust
+media/filters/decrypting_demuxer_stream.h	89	(file)	decrypting_demuxer_stream.rs: DecryptingDemuxerStream and the shared type aliases
+media/filters/decrypting_demuxer_stream.cc	375	(file)	decrypting_demuxer_stream.rs; decrypting_demuxer_stream/tests.rs holds the unit tests
+media/filters/decrypting_demuxer_stream.cc	375	IsStreamValid	is_stream_valid
+media/filters/decrypting_demuxer_stream.cc	375	GetTracingTrack	missing tracing: TRACE_EVENT is not ported; the trace is left out
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::DecryptingDemuxerStream	DecryptingDemuxerStream::new
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::GetDisplayName	DecryptingDemuxerStream::get_display_name
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::Initialize	DecryptingDemuxerStream::initialize
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::Read	DecryptingDemuxerStream::read
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::Reset	DecryptingDemuxerStream::reset
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::audio_decoder_config	DecryptingDemuxerStream::audio_decoder_config
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::video_decoder_config	DecryptingDemuxerStream::video_decoder_config
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::type	DecryptingDemuxerStream::stream_type
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::liveness	DecryptingDemuxerStream::liveness
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::EnableBitstreamConverter	DecryptingDemuxerStream::enable_bitstream_converter
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::SupportsConfigChanges	DecryptingDemuxerStream::supports_config_changes
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::HasClearLead	DecryptingDemuxerStream::has_clear_lead
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::~DecryptingDemuxerStream	builtin Drop impl
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::OnBuffersReadFromDemuxerStream	on_buffers_read_from_demuxer_stream
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::OnBufferReadFromDemuxerStream	on_buffer_read_from_demuxer_stream
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::DecryptPendingBuffer	decrypt_pending_buffer
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::OnBufferDecrypted	on_buffer_decrypted
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::OnCdmContextEvent	on_cdm_context_event
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::DoReset	do_reset
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::GetDecryptorStreamType	decryptor_stream_type
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::InitializeDecoderConfig	initialize_decoder_config
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::LogMetadata	missing video branch: VideoTracksProperty and VideoDecoderConfig media serialization are not in media-base-s6; the audio branch is log_metadata
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::CompletePendingDecrypt	missing tracing: TRACE_EVENT_END is not ported; the state check is complete_pending_decrypt
+media/filters/decrypting_demuxer_stream.cc	375	DecryptingDemuxerStream::CompleteWaitingForDecryptionKey	missing tracing: TRACE_EVENT_END is not ported; the state check is complete_waiting_for_decryption_key
+media/filters/decoder_selector.h	91	(file)	decoder_selector.rs: DecoderSelector, DecoderPriority, CdmHandle, the callback types and SelectorStreamTraits
+media/filters/decoder_selector.cc	321	(file)	decoder_selector.rs; decoder_selector/tests.rs holds the unit tests
+media/filters/decoder_selector.cc	321	GetTracingTrack	missing tracing: TRACE_EVENT is not ported; the trace is left out
+media/filters/decoder_selector.cc	321	GetTracingTrack	missing tracing: TRACE_EVENT is not ported; the trace is left out
+media/filters/decoder_selector.cc	321	SelectDecoderPriority	select_decoder_priority
+media/filters/decoder_selector.cc	321	SelectDecoderPriority	select_decoder_priority
+media/filters/decoder_selector.cc	321	DecoderSelector::DecoderSelector	DecoderSelector::new
+media/filters/decoder_selector.cc	321	DecoderSelector::~DecoderSelector	builtin Drop impl
+media/filters/decoder_selector.cc	321	DecoderSelector::Initialize	DecoderSelector::initialize
+media/filters/decoder_selector.cc	321	DecoderSelector::SelectDecoderInternal	DecoderSelector::select_decoder_internal
+media/filters/decoder_selector.cc	321	DecoderSelector::BeginDecoderSelection	DecoderSelector::begin_decoder_selection
+media/filters/decoder_selector.cc	321	DecoderSelector::ResumeDecoderSelection	DecoderSelector::resume_decoder_selection
+media/filters/decoder_selector.cc	321	DecoderSelector::FinalizeDecoderSelection	DecoderSelector::finalize_decoder_selection
+media/filters/decoder_selector.cc	321	DecoderSelector::PrependDecoder	DecoderSelector::prepend_decoder
+media/filters/decoder_selector.cc	321	DecoderSelector::CreateDecoders	DecoderSelector::create_decoders
+media/filters/decoder_selector.cc	321	DecoderSelector::GetAndInitializeNextDecoder	DecoderSelector::get_and_initialize_next_decoder
+media/filters/decoder_selector.cc	321	DecoderSelector::OnDecoderInitializeDone	DecoderSelector::on_decoder_initialize_done
+media/filters/decoder_selector.cc	321	DecoderSelector::ReturnSelectionError	DecoderSelector::return_selection_error
+media/filters/decoder_selector.cc	321	DecoderSelector::InitializeDecryptingDemuxerStream	DecoderSelector::initialize_decrypting_demuxer_stream
+media/filters/decoder_selector.cc	321	DecoderSelector::OnDecryptingDemuxerStreamInitializeDone	DecoderSelector::on_decrypting_demuxer_stream_initialize_done
+media/filters/decoder_selector.cc	321	DecoderSelector::DeliverSelectedDecoder	DecoderSelector::deliver_selected_decoder
+media/filters/decoder_selector.cc	321	DecoderSelector::EndSelectDecoderTrace	missing tracing: TRACE_EVENT_END is not ported; the trace is left out
+media/filters/decoder_selector.cc	321	DecoderSelector::FilterAndSortAvailableDecoders	DecoderSelector::filter_and_sort_available_decoders
+media/filters/source_buffer_range.h	111	(file)	source_buffer_range.rs: GapPolicy, BufferQueue, InterbufferDistanceCb and SourceBufferRange
+media/filters/source_buffer_range.h	111	SourceBufferRange::GetMemoryUsage	SourceBufferRange::get_memory_usage
+media/filters/source_buffer_range.cc	734	(file)	source_buffer_range.rs; the keyframe map is a sorted VecDeque in place of std::map
+media/filters/source_buffer_range.cc	734	SourceBufferRange::SourceBufferRange	SourceBufferRange::new
+media/filters/source_buffer_range.cc	734	SourceBufferRange::DeleteAll	SourceBufferRange::delete_all
+media/filters/source_buffer_range.cc	734	SourceBufferRange::SeekToStart	SourceBufferRange::seek_to_start
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetNextBuffer	SourceBufferRange::get_next_buffer
+media/filters/source_buffer_range.cc	734	SourceBufferRange::HasNextBuffer	SourceBufferRange::has_next_buffer
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetNextConfigId	SourceBufferRange::get_next_config_id
+media/filters/source_buffer_range.cc	734	SourceBufferRange::HasNextBufferPosition	SourceBufferRange::has_next_buffer_position
+media/filters/source_buffer_range.cc	734	SourceBufferRange::ResetNextBufferPosition	SourceBufferRange::reset_next_buffer_position
+media/filters/source_buffer_range.cc	734	SourceBufferRange::AppendRangeToEnd	missing needs StreamParserBuffer::set_duration (media-base-s6); a buffer shared through Arc cannot get a new duration
+media/filters/source_buffer_range.cc	734	SourceBufferRange::CanAppendRangeToEnd	SourceBufferRange::can_append_range_to_end
+media/filters/source_buffer_range.cc	734	SourceBufferRange::AppendBuffersToEnd	missing needs StreamParserBuffer::set_duration (media-base-s6); a buffer shared through Arc cannot get a new duration
+media/filters/source_buffer_range.cc	734	SourceBufferRange::AllowableAppendAfterEstimatedDuration	SourceBufferRange::allowable_append_after_estimated_duration
+media/filters/source_buffer_range.cc	734	SourceBufferRange::CanAppendBuffersToEnd	SourceBufferRange::can_append_buffers_to_end
+media/filters/source_buffer_range.cc	734	SourceBufferRange::Seek	SourceBufferRange::seek
+media/filters/source_buffer_range.cc	734	SourceBufferRange::CanSeekTo	SourceBufferRange::can_seek_to
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetConfigIdAtTime	SourceBufferRange::get_config_id_at_time
+media/filters/source_buffer_range.cc	734	SourceBufferRange::SameConfigThruRange	SourceBufferRange::same_config_thru_range
+media/filters/source_buffer_range.cc	734	SourceBufferRange::SplitRange	SourceBufferRange::split_range
+media/filters/source_buffer_range.cc	734	SourceBufferRange::TruncateAt	SourceBufferRange::truncate_at
+media/filters/source_buffer_range.cc	734	SourceBufferRange::DeleteGOPFromFront	SourceBufferRange::delete_gop_from_front
+media/filters/source_buffer_range.cc	734	SourceBufferRange::DeleteGOPFromBack	SourceBufferRange::delete_gop_from_back
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetRemovalGOP	SourceBufferRange::get_removal_gop
+media/filters/source_buffer_range.cc	734	SourceBufferRange::FirstGOPEarlierThanMediaTime	SourceBufferRange::first_gop_earlier_than_media_time
+media/filters/source_buffer_range.cc	734	SourceBufferRange::FirstGOPContainsNextBufferPosition	SourceBufferRange::first_gop_contains_next_buffer_position
+media/filters/source_buffer_range.cc	734	SourceBufferRange::LastGOPContainsNextBufferPosition	SourceBufferRange::last_gop_contains_next_buffer_position
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetNextTimestamp	SourceBufferRange::get_next_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetStartTimestamp	SourceBufferRange::get_start_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetEndTimestamp	SourceBufferRange::get_end_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetLastGOPKeyframeTimestamp	SourceBufferRange::get_last_gop_keyframe_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetBufferedEndTimestamp	SourceBufferRange::get_buffered_end_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::BelongsToRange	SourceBufferRange::belongs_to_range
+media/filters/source_buffer_range.cc	734	SourceBufferRange::FindHighestBufferedTimestampAtOrBefore	SourceBufferRange::find_highest_buffered_timestamp_at_or_before
+media/filters/source_buffer_range.cc	734	SourceBufferRange::NextKeyframeTimestamp	SourceBufferRange::next_keyframe_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::KeyframeBeforeTimestamp	SourceBufferRange::keyframe_before_timestamp
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetBuffersInRange	SourceBufferRange::get_buffers_in_range
+media/filters/source_buffer_range.cc	734	SourceBufferRange::AdjustEstimatedDurationForNewAppend	missing needs StreamParserBuffer::set_duration (media-base-s6); a buffer shared through Arc cannot get a new duration
+media/filters/source_buffer_range.cc	734	SourceBufferRange::FreeBufferRange	free_buffer_range
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetFudgeRoom	SourceBufferRange::get_fudge_room
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetApproximateDuration	SourceBufferRange::get_approximate_duration
+media/filters/source_buffer_range.cc	734	SourceBufferRange::UpdateEndTime	SourceBufferRange::update_end_time
+media/filters/source_buffer_range.cc	734	SourceBufferRange::IsNextInPresentationSequence	SourceBufferRange::is_next_in_presentation_sequence
+media/filters/source_buffer_range.cc	734	SourceBufferRange::IsNextInDecodeSequence	SourceBufferRange::is_next_in_decode_sequence
+media/filters/source_buffer_range.cc	734	SourceBufferRange::NextRangeStartTimeForAppendRangeToEnd	SourceBufferRange::next_range_start_time_for_append_range_to_end
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetBufferIndexAt	SourceBufferRange::get_buffer_index_at
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetBufferItrAt	SourceBufferRange::get_buffer_itr_at
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetFirstKeyframeAt	SourceBufferRange::get_first_keyframe_at
+media/filters/source_buffer_range.cc	734	SourceBufferRange::GetFirstKeyframeAtOrBefore	SourceBufferRange::get_first_keyframe_at_or_before
+media/filters/source_buffer_range.cc	734	SourceBufferRange::TruncateAt	SourceBufferRange::truncate_at_index
+media/filters/source_buffer_range.cc	734	SourceBufferRange::UpdateEndTimeUsingLastGOP	SourceBufferRange::update_end_time_using_last_gop
+media/filters/source_buffer_range.cc	734	SourceBufferRange::ToStringForDebugging	SourceBufferRange::to_string_for_debugging

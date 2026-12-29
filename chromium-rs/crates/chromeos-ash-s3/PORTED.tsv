@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/growth/campaigns_logger.h	46	(file)	LogLevel, Location, LogSink traits; from_here! and campaigns_log! macros
+chromeos/ash/components/growth/campaigns_logger.h	46	LogMessage::stream	LogMessage::stream
+chromeos/ash/components/growth/campaigns_logger.cc	84	(file)	CampaignsLogger, LogMessage; kMaxLogs as MAX_LOGS; g_instance as thread-local INSTANCE
+chromeos/ash/components/growth/campaigns_logger.cc	84	ToString	log_level_to_string
+chromeos/ash/components/growth/campaigns_logger.cc	84	SendToLog	CampaignsLogger::send_to_log
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::Get	CampaignsLogger::get
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::CampaignsLogger	CampaignsLogger::new
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::~CampaignsLogger	builtin Rc drop: the Weak in INSTANCE stops upgrading when the last owner is dropped
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::GetLogs	CampaignsLogger::get_logs
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::HasLogForTesting	CampaignsLogger::has_log_for_testing
+chromeos/ash/components/growth/campaigns_logger.cc	84	CampaignsLogger::Log	CampaignsLogger::log
+chromeos/ash/components/growth/campaigns_logger.cc	84	LogMessage::LogMessage	LogMessage::new
+chromeos/ash/components/growth/campaigns_logger.cc	84	LogMessage::~LogMessage	LogMessage::drop
+chromeos/ash/components/growth/campaigns_utils.h	31	(file)	declarations in campaigns_utils.rs; kCampaignsCountPerHistogram as CAMPAIGNS_COUNT_PER_HISTOGRAM
+chromeos/ash/components/growth/campaigns_utils.cc	113	(file)	constants and the OnceLock map
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetAppGroupIdMap	app_group_id_map
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetGrowthCampaignsEventNamePrefix	get_growth_campaigns_event_name_prefix
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetEventName	get_event_name
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetAppGroupId	get_app_group_id
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetAppGroupId	get_app_group_id_for_url
+chromeos/ash/components/growth/campaigns_utils.cc	113	CreateBasicConditionParams	create_basic_condition_params
+chromeos/ash/components/growth/campaigns_utils.cc	113	CreateConditionParamForCap	create_condition_param_for_cap
+chromeos/ash/components/growth/campaigns_utils.cc	113	GetHistogramMaxCampaignId	get_histogram_max_campaign_id
+chromeos/ash/components/growth/campaigns_utils.cc	113	ToString	to_string_bool
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	(file)	ChallengeResponseKey, SignatureAlgorithm, DeserializedChallengeResponseKey
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::public_key_spki_der	field public_key_spki_der
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::set_public_key_spki_der	field public_key_spki_der
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::signature_algorithms	field signature_algorithms
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::set_signature_algorithms	field signature_algorithms
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::extension_id	field extension_id
+chromeos/ash/components/login/auth/public/challenge_response_key.h	49	ChallengeResponseKey::set_extension_id	field extension_id
+chromeos/ash/components/login/auth/public/challenge_response_key.cc	14	(file)	derived constructors and destructor in ChallengeResponseKey
+chromeos/ash/components/login/auth/public/challenge_response_key.cc	14	ChallengeResponseKey::operator==	PartialEq::eq
+chromeos/ash/components/login/auth/public/challenge_response_key.cc	14	ChallengeResponseKey::operator!=	builtin (ne is the negation of PartialEq::eq)
+chromeos/ash/components/login/auth/challenge_response/key_label_utils.h	12	(file)	generate_challenge_response_key_label declaration
+chromeos/ash/components/login/auth/challenge_response/key_label_utils.cc	20	(file)	KEY_LABEL_PREFIX
+chromeos/ash/components/login/auth/challenge_response/key_label_utils.cc	20	GenerateLabelSpkiPart	generate_label_spki_part
+chromeos/ash/components/login/auth/challenge_response/key_label_utils.cc	20	GenerateChallengeResponseKeyLabel	generate_challenge_response_key_label
+chromeos/ash/components/login/auth/safe_mode_delegate.h	18	(file)	SafeModeDelegate trait; IsOwnerCallback type
+chromeos/ash/components/login/auth/safe_mode_delegate.h	18	SafeModeDelegate::IsSafeMode	SafeModeDelegate::is_safe_mode
+chromeos/ash/components/login/auth/safe_mode_delegate.h	18	SafeModeDelegate::CheckSafeModeOwnership	SafeModeDelegate::check_safe_mode_ownership
+chromeos/ash/components/mojo_proxy/mojo_core/core/atomic_flag.h	20	(file)	AtomicFlag struct
+chromeos/ash/components/mojo_proxy/mojo_core/core/atomic_flag.h	20	AtomicFlag::Set	AtomicFlag::set
+chromeos/ash/components/mojo_proxy/mojo_core/core/atomic_flag.h	20	AtomicFlag::Get	AtomicFlag::get
+chromeos/ash/components/mojo_proxy/mojo_core/core/atomic_flag.cc	6	(file)	no code outside AtomicFlag
+chromeos/ash/components/mojo_proxy/mojo_core/core/atomic_flag.cc	6	AtomicFlag::AtomicFlag	AtomicFlag::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/embedder/process_error_callback.h	11	(file)	ProcessErrorCallback type alias
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/platform_handle.h	102	(file)	constants, structs and PlatformHandleFunctions trait
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/invitation.h	148	(file)	constants, structs, callback types and InvitationFunctions trait
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	(file)	PlatformHandleType enum; the Windows, Fuchsia and Apple parts are other-system
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::type	PlatformHandle::handle_type
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_handle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_handle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_pseudo_handle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::GetHandle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakeHandle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleaseHandle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_handle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_handle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::GetHandle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakeHandle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleaseHandle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_mach_port	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_mach_send	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_mach_send	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::GetMachSendRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakeMachSendRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleaseMachSendRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_mach_receive	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_mach_receive	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::GetMachReceiveRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakeMachReceiveRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleaseMachReceiveRight	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid	PlatformHandle::is_valid
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_fd	PlatformHandle::is_valid_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_fd	PlatformHandle::is_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::GetFD	PlatformHandle::get_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakeFD	PlatformHandle::take_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleaseFD	PlatformHandle::release_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::is_valid_platform_file	PlatformHandle::is_valid_platform_file
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::TakePlatformFile	PlatformHandle::take_platform_file
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.h	191	PlatformHandle::ReleasePlatformFile	PlatformHandle::release_platform_file
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	(file)	PlatformHandleType; CloneFD inlined into PlatformHandle::clone_handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	CloneHandle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	CloneHandle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	CloneMachPort	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	CloneFD	PlatformHandle::clone_handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	builtin Move
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	other-system Windows
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	other-system Fuchsia
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	other-system Apple
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::PlatformHandle	PlatformHandle::from_fd
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::operator=	builtin move assignment
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::ToMojoPlatformHandle	PlatformHandle::to_mojo_platform_handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::FromMojoPlatformHandle	PlatformHandle::from_mojo_platform_handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::reset	PlatformHandle::reset
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::release	PlatformHandle::release
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle.cc	230	PlatformHandle::Clone	PlatformHandle::clone_handle
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.h	27	(file)	ScopedFdPair struct; declarations in platform_handle_utils.rs
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.cc	92	(file)	is_fd_handle helper
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.cc	92	ExtractPlatformHandlesFromSharedMemoryRegionHandle	extract_platform_handles_from_shared_memory_region_handle
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.cc	92	CreateSharedMemoryRegionHandleFromPlatformHandles	create_shared_memory_region_handle_from_platform_handles
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_handle_utils.cc	92	UnwrapAndClonePlatformProcessHandle	unwrap_and_clone_platform_process_handle
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.h	30	(file)	RegionMode, PlatformSharedMemoryMapping enum, SharedMemoryMapping and PlatformSharedMemoryRegionOps traits
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.cc	83	(file)	PlatformSharedMemoryMapping::new, is_valid, get_base and get_length; the region calls are in PlatformSharedMemoryRegionOps
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.cc	83	PlatformSharedMemoryMapping::PlatformSharedMemoryMapping	PlatformSharedMemoryMapping::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.cc	83	PlatformSharedMemoryMapping::IsValid	PlatformSharedMemoryMapping::is_valid
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.cc	83	PlatformSharedMemoryMapping::GetBase	PlatformSharedMemoryMapping::get_base (bytes; empty where C++ gives nullptr)
+chromeos/ash/components/mojo_proxy/mojo_core/core/platform_shared_memory_mapping.cc	83	PlatformSharedMemoryMapping::GetLength	PlatformSharedMemoryMapping::get_length
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.h	25	(file)	TypeInfo struct; UserMessage trait; BaseUserMessage
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.h	25	UserMessage::type_info	UserMessage::type_info
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.cc	15	(file)	BaseUserMessage
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.cc	15	UserMessage::UserMessage	BaseUserMessage::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.cc	15	UserMessage::WillBeRoutedExternally	UserMessage::will_be_routed_externally
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_message.cc	15	UserMessage::GetSizeIfSerialized	UserMessage::get_size_if_serialized
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_filter.h	15	(file)	MessageFilter trait
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_filter.h	15	MessageFilter::Match	MessageFilter::matches
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/user_data.h	15	(file)	UserData trait
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/buffer.h	69	(file)	missing MojoMapBuffer and MojoUnmapBuffer return raw pointers; the constants, structs and BufferFunctions trait are ported
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/message_pipe.h	166	(file)	missing MojoAppendMessageData and MojoGetMessageData return raw buffer pointers; the constants, structs and MessagePipeFunctions trait are ported
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/quota.h	41	(file)	constants, structs and QuotaFunctions trait
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/trap.h	109	(file)	constants, structs, MojoTrapEventHandler and TrapFunctions trait
+chromeos/ash/components/proximity_auth/messenger_observer.h	16	(file)	MessengerObserver trait
+chromeos/ash/components/proximity_auth/messenger_observer.h	16	MessengerObserver::OnUnlockEventSent	MessengerObserver::on_unlock_event_sent
+chromeos/ash/components/proximity_auth/messenger_observer.h	16	MessengerObserver::OnRemoteStatusUpdate	MessengerObserver::on_remote_status_update
+chromeos/ash/components/proximity_auth/messenger_observer.h	16	MessengerObserver::OnUnlockResponse	MessengerObserver::on_unlock_response
+chromeos/ash/components/proximity_auth/messenger_observer.h	16	MessengerObserver::OnDisconnected	MessengerObserver::on_disconnected

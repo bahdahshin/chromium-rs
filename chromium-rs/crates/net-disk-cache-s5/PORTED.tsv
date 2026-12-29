@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+net/disk_cache/simple/simple_file_enumerator.h	37	(file)	SimpleFileEnumerator, Entry
+net/disk_cache/simple/simple_file_enumerator.h	37	SimpleFileEnumerator::DirCloser::operator()	builtin Drop of std::fs::ReadDir, which closes the directory
+net/disk_cache/simple/simple_file_enumerator.cc	73	(file)	SimpleFileEnumerator (POSIX branch; the other branch is for Windows)
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::SimpleFileEnumerator	SimpleFileEnumerator::new
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::HasError	SimpleFileEnumerator::has_error
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::Next	SimpleFileEnumerator::next
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::SimpleFileEnumerator	other-system Windows
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::HasError	other-system Windows
+net/disk_cache/simple/simple_file_enumerator.cc	73	SimpleFileEnumerator::Next	other-system Windows
+net/disk_cache/simple/simple_file_tracker.h	101	(file)	SimpleFileTracker, SubFile, FileHandle, EntryFileKey, TrackedFiles and the SimpleSynchronousEntry trait
+net/disk_cache/simple/simple_file_tracker.h	101	SimpleFileTracker::EntryFileKey::EntryFileKey	EntryFileKey::new
+net/disk_cache/simple/simple_file_tracker.cc	291	(file)	SimpleFileTracker, TrackedFiles (Inner), FileHandle; the lock is a RefCell (see lib.rs)
+net/disk_cache/simple/simple_file_tracker.cc	291	RecordFileDescripterLimiterOp	record
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::TrackedFiles::InLRUList	in_lru
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::SimpleFileTracker	SimpleFileTracker::new
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::~SimpleFileTracker	builtin Drop, with debug assertions
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::TrackedFiles::RemoveIfLinked	remove_from_lru
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Register	register
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Acquire	acquire
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::TrackedFiles::TrackedFiles	TrackedFiles::new
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::TrackedFiles::Empty	is_empty
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::TrackedFiles::HasOpenFiles	has_open_files
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Release	release
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Close	close
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Doom	doom
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::IsEmptyForTesting	is_empty_for_testing
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::Find	find_mut
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::PrepareClose	prepare_close
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::CloseFilesIfTooManyOpen	close_files_if_too_many_open
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::ReopenFile	reopen_file
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::EnsureInFrontOfLRU	ensure_in_front_of_lru
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::FileHandle	FileHandle::new
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::FileHandle	builtin move constructor, which Rust does by itself
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::~FileHandle	builtin Drop, which releases the file
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::operator=	builtin move assignment, which Rust does by itself
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::operator->	get
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::get	get
+net/disk_cache/simple/simple_file_tracker.cc	291	SimpleFileTracker::FileHandle::IsOK	is_ok
+net/disk_cache/simple/simple_util.h	39	(file)	simple_util functions (declared here; defined in simple_util.rs)
+net/disk_cache/simple/simple_util.cc	98	(file)	constant kEntryHashKeyAsHexStringSize, as ENTRY_HASH_KEY_AS_HEX_STRING_SIZE
+net/disk_cache/simple/simple_util.cc	98	ConvertEntryHashKeyToHexString	convert_entry_hash_key_to_hex_string
+net/disk_cache/simple/simple_util.cc	98	GetEntryHashKeyAsHexString	get_entry_hash_key_as_hex_string
+net/disk_cache/simple/simple_util.cc	98	GetEntryHashKeyFromHexString	get_entry_hash_key_from_hex_string
+net/disk_cache/simple/simple_util.cc	98	Sha1ForEntryHashKey	sha1_for_entry_hash_key
+net/disk_cache/simple/simple_util.cc	98	GetEntryHashKey	get_entry_hash_key
+net/disk_cache/simple/simple_util.cc	98	GetFilenameFromEntryFileKeyAndFileIndex	get_filename_from_entry_file_key_and_file_index
+net/disk_cache/simple/simple_util.cc	98	GetSparseFilenameFromEntryFileKey	get_sparse_filename_from_entry_file_key
+net/disk_cache/simple/simple_util.cc	98	GetFilenameFromKeyAndFileIndex	get_filename_from_key_and_file_index
+net/disk_cache/simple/simple_util.cc	98	GetHeaderSize	get_header_size
+net/disk_cache/simple/simple_util.cc	98	GetDataSizeFromFileSize	get_data_size_from_file_size
+net/disk_cache/simple/simple_util.cc	98	GetFileSizeFromDataSize	get_file_size_from_data_size
+net/disk_cache/simple/simple_util.cc	98	GetFileIndexFromStreamIndex	get_file_index_from_stream_index
+net/disk_cache/simple/simple_util.cc	98	Crc32	crc32
+net/disk_cache/simple/simple_util.cc	98	IncrementalCrc32	incremental_crc32
+net/disk_cache/sql/sql_shared_cache_index_database_queries.h	50	(file)	SharedCacheIndexDatabaseQuery, the statements in internal
+net/disk_cache/sql/sql_shared_cache_index_database_queries.h	50	GetSharedCacheIndexDatabaseQuery	get_shared_cache_index_database_query
+net/http/oblivious_http_config.h	4	(file)	missing the quiche header oblivious_http_header_key_config.h, which this header only includes; no crate has it
+net/quic/web_transport_send_stream_stats.h	15	(file)	WebTransportSendStreamStats (builtin derives); the operator<< that the header declares is defined in net/quic/web_transport_client.cc and is ported as the Display impl
+net/cert/ct_log_verifier_util.h	9	(file)	hash_nodes is declared in the .cc port
+net/cert/ct_log_verifier_util.cc	16	(file)	module net::ct::internal
+net/cert/ct_log_verifier_util.cc	16	HashNodes	hash_nodes
+net/websockets/websocket_chunk_assembler.h	28	(file)	WebSocketChunkAssembler and AssemblyState
+net/websockets/websocket_chunk_assembler.cc	103	(file)	WebSocketChunkAssembler (see websocket_chunk_assembler.rs)
+net/websockets/websocket_chunk_assembler.cc	103	MakeWebSocketFrame	make_websocket_frame
+net/websockets/websocket_chunk_assembler.cc	103	WebSocketChunkAssembler::Reset	reset
+net/websockets/websocket_chunk_assembler.cc	103	WebSocketChunkAssembler::HandleChunk	handle_chunk
+net/websockets/websocket_deflater.h	56	(file)	WebSocketDeflater, ContextTakeOverMode, RawDeflate (the zlib calls); NUM_CONTEXT_TAKEOVER_MODE_TYPES is ContextTakeOverMode::NUM_CONTEXT_TAKEOVER_MODE_TYPES
+net/websockets/websocket_deflater.h	56	WebSocketDeflater::CurrentOutputSize	current_output_size
+net/websockets/websocket_deflater.h	56	WebSocketDeflater::zlib_error	zlib_error
+net/websockets/websocket_deflater.h	56	WebSocketDeflater::compression_time	compression_time
+net/websockets/websocket_deflater.h	56	WebSocketDeflater::uncompressed_bytes	uncompressed_bytes
+net/websockets/websocket_deflater.h	56	WebSocketDeflater::compressed_bytes	compressed_bytes
+net/websockets/websocket_deflater.cc	152	(file)	WebSocketDeflater, ContextTakeOverMode, RawDeflate, DeflateStep
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::WebSocketDeflater	WebSocketDeflater::new
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::~WebSocketDeflater	builtin Drop, which ends the stream if it was initialized
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::Initialize	initialize
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::AddBytes	add_bytes
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::Finish	finish
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::PushSyncMark	push_sync_mark
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::GetOutput	get_output
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::ResetContext	reset_context
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::Deflate	deflate
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::Compress	compress
+net/websockets/websocket_deflater.cc	152	WebSocketDeflater::CheckResult	check_result
+net/dns/https_record_rdata.h	91	(file)	HttpsRecordRdata enum, AliasFormHttpsRecordRdata, ServiceFormHttpsRecordRdata, HttpsRecordPriority
+net/dns/https_record_rdata.h	91	HttpsRecordRdata::IsEqual	is_equal_https
+net/dns/https_record_rdata.h	91	HttpsRecordRdata::IsAlias	is_alias
+net/dns/https_record_rdata.h	91	AliasFormHttpsRecordRdata::alias_name	alias_name
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::priority	priority
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::service_name	service_name
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::mandatory_keys	mandatory_keys
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::alpn_ids	alpn_ids
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::default_alpn	default_alpn
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::port	port
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::ipv4_hint	ipv4_hint
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::ech_config	ech_config
+net/dns/https_record_rdata.h	91	ServiceFormHttpsRecordRdata::ipv6_hint	ipv6_hint
+net/dns/https_record_rdata.cc	372	(file)	kSupportedKeys as SUPPORTED_KEYS, and the parse helpers
+net/dns/https_record_rdata.cc	372	ReadNextServiceParam	read_next_service_param
+net/dns/https_record_rdata.cc	372	ParseMandatoryKeys	parse_mandatory_keys
+net/dns/https_record_rdata.cc	372	ParseAlpnIds	parse_alpn_ids
+net/dns/https_record_rdata.cc	372	ParseIpAddresses	parse_ip_addresses
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::Parse	parse
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::IsEqual	is_equal
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::Type	rtype
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::AsAliasForm	as_alias_form
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::AsAliasForm	as_alias_form
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::AsServiceForm	as_service_form
+net/dns/https_record_rdata.cc	372	HttpsRecordRdata::AsServiceForm	as_service_form
+net/dns/https_record_rdata.cc	372	AliasFormHttpsRecordRdata::AliasFormHttpsRecordRdata	AliasFormHttpsRecordRdata::new
+net/dns/https_record_rdata.cc	372	AliasFormHttpsRecordRdata::Parse	AliasFormHttpsRecordRdata::parse
+net/dns/https_record_rdata.cc	372	AliasFormHttpsRecordRdata::IsEqual	is_equal
+net/dns/https_record_rdata.cc	372	AliasFormHttpsRecordRdata::IsAlias	is_alias
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::ServiceFormHttpsRecordRdata	ServiceFormHttpsRecordRdata::new
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::IsEqual	is_equal
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::IsAlias	is_alias
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::Parse	ServiceFormHttpsRecordRdata::parse
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::IsCompatible	is_compatible
+net/dns/https_record_rdata.cc	372	ServiceFormHttpsRecordRdata::IsSupportedKey	is_supported_key
+net/disk_cache/simple/simple_util_posix.cc	15	(file)	simple_util module (the POSIX definition)
+net/disk_cache/simple/simple_util_posix.cc	15	SimpleCacheDeleteFile	simple_cache_delete_file
+net/disk_cache/simple/simple_util_win.cc	45	(file)	other-system Windows
+net/disk_cache/simple/simple_util_win.cc	45	SimpleCacheDeleteFile	other-system Windows

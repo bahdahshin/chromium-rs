@@ -1,0 +1,59 @@
+[package]
+name = "chromeos-ash-s31"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/report/device_metrics/churn"
+
+[lints]
+workspace = true
+
+[dependencies]
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+crypto-s1 = { path = "../crypto-s1" }
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s11 = { path = "../chromeos-ash-s11" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s21 = { path = "../chromeos-ash-s21" }
+chromeos-ash-s22 = { path = "../chromeos-ash-s22" }
+chromeos-ash-s28 = { path = "../chromeos-ash-s28" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-variations-s2 = { path = "../components-variations-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+gpu-command-buffer-s6 = { path = "../gpu-command-buffer-s6" }
+net-base-s2 = { path = "../net-base-s2" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-base-s5 = { path = "../remoting-base-s5" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s10 = { path = "../remoting-host-s10" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-host-s18 = { path = "../remoting-host-s18" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s6 = { path = "../remoting-host-s6" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }
+remoting-signaling-s1 = { path = "../remoting-signaling-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }

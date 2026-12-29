@@ -1,0 +1,66 @@
+# C++ file	lines	function	in Rust
+media/filters/memory_data_source.h	33	(file)	MemoryDataSource and READ_ERROR, ABORTED
+media/filters/memory_data_source.cc	46	(file)	MemoryDataSource
+media/filters/memory_data_source.cc	46	MemoryDataSource::MemoryDataSource	MemoryDataSource::new
+media/filters/memory_data_source.cc	46	MemoryDataSource::MemoryDataSource	MemoryDataSource::from_vec
+media/filters/memory_data_source.cc	46	MemoryDataSource::Read	read
+media/filters/memory_data_source.cc	46	MemoryDataSource::Stop	stop
+media/filters/memory_data_source.cc	46	MemoryDataSource::Abort	abort
+media/filters/memory_data_source.cc	46	MemoryDataSource::GetSize	get_size
+media/filters/memory_data_source.cc	46	MemoryDataSource::IsStreaming	is_streaming
+media/filters/memory_data_source.cc	46	MemoryDataSource::SetBitrate	set_bitrate
+media/filters/memory_data_source.cc	46	MemoryDataSource::PassedTimingAllowOriginCheck	passed_timing_allow_origin_check
+media/filters/memory_data_source.cc	46	MemoryDataSource::WouldTaintOrigin	would_taint_origin
+media/filters/video_renderer_algorithm.h	104	(file)	VideoRendererAlgorithm and ResetFlag
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::effective_frames_queued	effective_frames_queued
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::set_time_stopped	set_time_stopped
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::frames_queued	frames_queued
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::average_frame_duration	average_frame_duration
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::last_frame_end_time	last_frame_end_time
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::last_frame	last_frame
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::render_interval	render_interval
+media/filters/video_renderer_algorithm.h	104	VideoRendererAlgorithm::disable_frame_dropping	disable_frame_dropping
+media/filters/video_renderer_algorithm.cc	560	(file)	ReadyFrame and VideoRendererAlgorithm consts
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::ReadyFrame::ReadyFrame	ReadyFrame::new
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::ReadyFrame::operator<	builtin ordering by timestamp, used by partition_point
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::VideoRendererAlgorithm	new
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::Render	render
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::RemoveExpiredFrames	remove_expired_frames
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::OnLastFrameDropped	on_last_frame_dropped
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::Reset	reset
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::GetMemoryUsage	get_memory_usage
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::EnqueueFrame	enqueue_frame
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::AccountForMissedIntervals	account_for_missed_intervals
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::UpdateFrameStatistics	update_frame_statistics
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::UpdateCadenceForFrames	update_cadence_for_frames
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::FindBestFrameByCadence	find_best_frame_by_cadence
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::FindBestFrameByCoverage	find_best_frame_by_coverage
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::FindBestFrameByDrift	find_best_frame_by_drift
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::CalculateAbsoluteDriftForFrame	calculate_absolute_drift_for_frame
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::UpdateEffectiveFramesQueued	update_effective_frames_queued
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::FindFirstGoodFrame	find_first_good_frame
+media/filters/video_renderer_algorithm.cc	560	VideoRendererAlgorithm::CountEffectiveFramesQueued	count_effective_frames_queued
+media/formats/webm/webm_stream_parser.h	106	(file)	WebMStreamParser, WebMStreamClients and State
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::WebMStreamParser	WebMStreamParser::new
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::~WebMStreamParser	builtin Drop
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::Init	StreamParser::init
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::Flush	StreamParser::flush
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::GetGenerateTimestampsFlag	StreamParser::get_generate_timestamps_flag
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::AppendToParseBuffer	StreamParser::append_to_parse_buffer
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::Parse	StreamParser::parse
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::ChangeState	WebMStreamParser::change_state
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::ParseInfoAndTracks	WebMStreamParser::parse_info_and_tracks
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::ParseCluster	WebMStreamParser::parse_cluster
+media/formats/webm/webm_stream_parser.h	106	WebMStreamParser::OnEncryptedMediaInitData	WebMStreamParser::on_encrypted_media_init_data
+media/formats/webm/webm_stream_parser.cc	344	(file)	WebMStreamParser and the helpers of webm_stream_parser.rs
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::WebMStreamParser	WebMStreamParser::new
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::~WebMStreamParser	builtin Drop
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::Init	StreamParser::init
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::Flush	StreamParser::flush
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::GetGenerateTimestampsFlag	StreamParser::get_generate_timestamps_flag
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::AppendToParseBuffer	StreamParser::append_to_parse_buffer
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::Parse	StreamParser::parse
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::ChangeState	WebMStreamParser::change_state
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::ParseInfoAndTracks	WebMStreamParser::parse_info_and_tracks
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::ParseCluster	WebMStreamParser::parse_cluster
+media/formats/webm/webm_stream_parser.cc	344	WebMStreamParser::OnEncryptedMediaInitData	WebMStreamParser::on_encrypted_media_init_data

@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/tether/active_host.h	100	(file)	tether::active_host
+chromeos/ash/components/tether/active_host.h	100	ActiveHost::Observer::OnActiveHostChanged	Observer::on_active_host_changed
+chromeos/ash/components/tether/active_host.cc	206	(file)	tether::active_host
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::StatusToString	status_to_string
+chromeos/ash/components/tether/active_host.cc	206	operator==	builtin PartialEq for ActiveHostChangeInfo
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::ActiveHostChangeInfo::ActiveHostChangeInfo	builtin Default for ActiveHostChangeInfo
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::ActiveHostChangeInfo::ActiveHostChangeInfo	builtin struct literal ActiveHostChangeInfo
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::ActiveHost	ActiveHost::new
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::RegisterPrefs	ActiveHost::register_prefs
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::SetActiveHostDisconnected	ActiveHost::set_active_host_disconnected
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::SetActiveHostConnecting	ActiveHost::set_active_host_connecting
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::SetActiveHostConnected	ActiveHost::set_active_host_connected
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::GetActiveHost	ActiveHost::get_active_host
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::GetActiveHostStatus	ActiveHost::get_active_host_status
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::GetActiveHostDeviceId	ActiveHost::get_active_host_device_id
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::GetWifiNetworkGuid	ActiveHost::get_wifi_network_guid
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::GetTetherNetworkGuid	ActiveHost::get_tether_network_guid
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::AddObserver	ActiveHost::add_observer
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::RemoveObserver	ActiveHost::remove_observer
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::SetActiveHost	ActiveHost::set_active_host
+chromeos/ash/components/tether/active_host.cc	206	ActiveHost::SendActiveHostChangedUpdate	ActiveHost::send_active_host_changed_update
+chromeos/ash/components/tether/message_wrapper.h	34	(file)	tether::message_wrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	(file)	tether::message_wrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	DecodedMessageToProto	decoded_message_to_proto
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::FromRawMessage	MessageWrapper::from_raw_message
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<ConnectTetheringRequest> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<ConnectTetheringResponse> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<DisconnectTetheringRequest> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<KeepAliveTickle> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<KeepAliveTickleResponse> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<TetherAvailabilityRequest> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin From<TetherAvailabilityResponse> for MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::MessageWrapper	builtin struct literal MessageWrapper
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::GetProto	MessageWrapper::proto
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::GetMessageType	MessageWrapper::message_type
+chromeos/ash/components/tether/message_wrapper.cc	138	MessageWrapper::ToRawMessage	MessageWrapper::to_raw_message
+chromeos/ash/components/tether/tether_host.h	30	(file)	tether::tether_host
+chromeos/ash/components/tether/tether_host.h	30	TetherHost::remote_device_ref	TetherHost::remote_device_ref
+chromeos/ash/components/tether/tether_host.h	30	TetherHost::presence_device	TetherHost::presence_device
+chromeos/ash/components/tether/tether_host.cc	47	(file)	tether::tether_host
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::TetherHost	TetherHost::from_remote_device_ref
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::TetherHost	TetherHost::from_presence_device
+chromeos/ash/components/tether/tether_host.cc	47	operator==	builtin PartialEq for TetherHost
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::GetDeviceId	TetherHost::get_device_id
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::GetName	TetherHost::get_name
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::GetTruncatedDeviceIdForLogs	TetherHost::get_truncated_device_id_for_logs
+chromeos/ash/components/tether/tether_host.cc	47	TetherHost::TruncateDeviceIdForLogs	TetherHost::truncate_device_id_for_logs
+chromeos/ash/components/tether/host_connection.h	52	(file)	tether::host_connection
+chromeos/ash/components/tether/host_connection.h	52	HostConnection::PayloadListener::OnMessageReceived	PayloadListener::on_message_received
+chromeos/ash/components/tether/host_connection.h	52	HostConnection::Factory::ScanForTetherHostAndCreateConnection	Factory::scan_for_tether_host_and_create_connection
+chromeos/ash/components/tether/host_connection.h	52	HostConnection::Factory::Create	Factory::create
+chromeos/ash/components/tether/host_connection.h	52	HostConnection::SendMessage	HostConnection::send_message
+chromeos/ash/components/tether/host_connection.cc	15	(file)	tether::host_connection
+chromeos/ash/components/tether/host_connection.cc	15	HostConnection::HostConnection	HostConnectionBase::new
+chromeos/ash/components/tether/host_connection.cc	15	HostConnection::ParseMessageAndNotifyListener	HostConnectionBase::parse_message_and_notify_listener
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	(file)	tether::asynchronous_shutdown_object_container
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::AsynchronousShutdownObjectContainer	builtin no constructor: an interface with no state
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::~AsynchronousShutdownObjectContainer	builtin no destructor: an interface with no state
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::Shutdown	AsynchronousShutdownObjectContainer::shutdown
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::tether_host_fetcher	AsynchronousShutdownObjectContainer::tether_host_fetcher
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::disconnect_tethering_request_sender	AsynchronousShutdownObjectContainer::disconnect_tethering_request_sender
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::network_configuration_remover	AsynchronousShutdownObjectContainer::network_configuration_remover
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::wifi_hotspot_disconnector	AsynchronousShutdownObjectContainer::wifi_hotspot_disconnector
+chromeos/ash/components/tether/asynchronous_shutdown_object_container.h	27	AsynchronousShutdownObjectContainer::host_connection_factory	AsynchronousShutdownObjectContainer::host_connection_factory
+chromeos/ash/components/tether/host_scan_cache_entry.h	47	(file)	tether::host_scan_cache_entry::HostScanCacheEntry
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	(file)	tether::host_scan_cache_entry::Builder
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::Build	Builder::build
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetTetherNetworkGuid	Builder::set_tether_network_guid
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetDeviceName	Builder::set_device_name
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetCarrier	Builder::set_carrier
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetBatteryPercentage	Builder::set_battery_percentage
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetSignalStrength	Builder::set_signal_strength
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::Builder::SetSetupRequired	Builder::set_setup_required
+chromeos/ash/components/tether/host_scan_cache_entry.cc	62	HostScanCacheEntry::HostScanCacheEntry	builtin struct literal HostScanCacheEntry
+chromeos/ash/components/tether/host_scan_cache.h	36	(file)	tether::host_scan_cache
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::Observer::OnCacheBecameEmpty	Observer::on_cache_became_empty
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::SetHostScanResult	HostScanCache::set_host_scan_result
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::ExistsInCache	HostScanCache::exists_in_cache
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::GetTetherGuidsInCache	HostScanCache::get_tether_guids_in_cache
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::DoesHostRequireSetup	HostScanCache::does_host_require_setup
+chromeos/ash/components/tether/host_scan_cache.h	36	HostScanCache::RemoveHostScanResultImpl	HostScanCache::remove_host_scan_result_impl
+chromeos/ash/components/tether/host_scan_cache.cc	23	(file)	tether::host_scan_cache
+chromeos/ash/components/tether/host_scan_cache.cc	23	HostScanCache::AddObserver	HostScanCache::add_observer
+chromeos/ash/components/tether/host_scan_cache.cc	23	HostScanCache::RemoveObserver	HostScanCache::remove_observer
+chromeos/ash/components/tether/host_scan_cache.cc	23	HostScanCache::RemoveHostScanResult	HostScanCache::remove_host_scan_result
+chromeos/ash/components/tether/host_scan_scheduler.h	15	(file)	tether::host_scan_scheduler::HostScanScheduler
+chromeos/ash/components/tether/host_scan_scheduler.h	15	HostScanScheduler::HostScanScheduler	builtin no constructor: an interface with no state
+chromeos/ash/components/tether/host_scan_scheduler.h	15	HostScanScheduler::~HostScanScheduler	builtin no destructor: an interface with no state
+chromeos/ash/components/tether/host_scan_scheduler.h	15	HostScanScheduler::AttemptScanIfOffline	HostScanScheduler::attempt_scan_if_offline
+chromeos/ash/components/tether/host_scanner.h	30	(file)	tether::host_scanner
+chromeos/ash/components/tether/host_scanner.h	30	HostScanner::Observer::ScanFinished	Observer::scan_finished
+chromeos/ash/components/tether/host_scanner.h	30	HostScanner::IsScanActive	HostScanner::is_scan_active
+chromeos/ash/components/tether/host_scanner.h	30	HostScanner::StartScan	HostScanner::start_scan
+chromeos/ash/components/tether/host_scanner.h	30	HostScanner::StopScan	HostScanner::stop_scan
+chromeos/ash/components/tether/host_scanner.cc	17	(file)	tether::host_scanner
+chromeos/ash/components/tether/host_scanner.cc	17	HostScanner::AddObserver	HostScanner::add_observer
+chromeos/ash/components/tether/host_scanner.cc	17	HostScanner::RemoveObserver	HostScanner::remove_observer
+chromeos/ash/components/tether/host_scanner.cc	17	HostScanner::NotifyScanFinished	HostScanner::notify_scan_finished
+chromeos/ash/components/tether/tether_host_response_recorder.h	45	(file)	tether::tether_host_response_recorder
+chromeos/ash/components/tether/tether_host_response_recorder.h	45	TetherHostResponseRecorder::Observer::OnPreviouslyConnectedHostIdsChanged	Observer::on_previously_connected_host_ids_changed
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	(file)	tether::tether_host_response_recorder
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::RegisterPrefs	TetherHostResponseRecorder::register_prefs
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::TetherHostResponseRecorder	TetherHostResponseRecorder::new
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::AddObserver	TetherHostResponseRecorder::add_observer
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::RemoveObserver	TetherHostResponseRecorder::remove_observer
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::RecordSuccessfulTetherAvailabilityResponse	TetherHostResponseRecorder::record_successful_tether_availability_response
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::GetPreviouslyAvailableHostIds	TetherHostResponseRecorder::get_previously_available_host_ids
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::RecordSuccessfulConnectTetheringResponse	TetherHostResponseRecorder::record_successful_connect_tethering_response
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::GetPreviouslyConnectedHostIds	TetherHostResponseRecorder::get_previously_connected_host_ids
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder:: NotifyObserversPreviouslyConnectedHostIdsChanged	TetherHostResponseRecorder::notify_observers_previously_connected_host_ids_changed
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::AddRecentResponse	TetherHostResponseRecorder::add_recent_response
+chromeos/ash/components/tether/tether_host_response_recorder.cc	80	TetherHostResponseRecorder::GetDeviceIdsForPref	TetherHostResponseRecorder::get_device_ids_for_pref
+chromeos/ash/components/tether/tether_session_completion_logger.h	34	(file)	tether::tether_session_completion_logger
+chromeos/ash/components/tether/tether_session_completion_logger.cc	14	(file)	tether::tether_session_completion_logger
+chromeos/ash/components/tether/tether_session_completion_logger.cc	14	TetherSessionCompletionLogger::RecordTetherSessionCompletion	TetherSessionCompletionLogger::record_tether_session_completion
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	(file)	wifi_p2p::wifi_p2p_group::WifiP2PGroup
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::shill_id	WifiP2PGroup::shill_id
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::frequency	WifiP2PGroup::frequency
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::network_id	WifiP2PGroup::network_id
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::ipv4_address	WifiP2PGroup::ipv4_address
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::ssid	WifiP2PGroup::ssid
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::passphrase	WifiP2PGroup::passphrase
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.h	36	WifiP2PGroup::is_owner	WifiP2PGroup::is_owner
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.cc	20	(file)	wifi_p2p::wifi_p2p_group
+chromeos/ash/components/wifi_p2p/wifi_p2p_group.cc	20	WifiP2PGroup::WifiP2PGroup	WifiP2PGroup::new
+remoting/host/polling_desktop_display_info_monitor.h	48	(file)	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	(file)	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::PollingDesktopDisplayInfoMonitor	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::~PollingDesktopDisplayInfoMonitor	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::Start	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::IsStarted	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::GetLatestDisplayInfo	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::AddCallback	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::GetWeakPtr	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::QueryDisplayInfo	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait
+remoting/host/polling_desktop_display_info_monitor.cc	78	PollingDesktopDisplayInfoMonitor::OnDisplayInfoLoaded	missing missing remoting polling monitor: its state is written by the reply of PostTaskAndReplyWithResult on the calling sequence, while DesktopDisplayInfoMonitor::GetLatestDisplayInfo returns a borrow of that state; no safe Rust version exists without changing remoting-host-s1's trait

@@ -1,0 +1,117 @@
+# C++ file	lines	function	in Rust
+components/policy/core/common/cloud/cloud_policy_validator.h	255	(file)	cloud_policy_validator.rs: Status, ValidateDmTokenOption, ValidateDeviceIdOption, ValidateTimestampOption, ValidationResult, CloudPolicyValidator<P>
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::status	CloudPolicyValidator::status
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::success	CloudPolicyValidator::success
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::policy_type	CloudPolicyValidator::policy_type
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::policy	CloudPolicyValidator::policy
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::policy_data	CloudPolicyValidator::policy_data
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::CheckPayload	CloudPolicyValidator::check_payload
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidatorBase::CheckValues	CloudPolicyValidator::check_values
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidator::CloudPolicyValidator	CloudPolicyValidator::new
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidator::ValidateValues	CloudPolicyValidator::validate_values
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidator::payload	CloudPolicyValidator::payload
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidator::CheckPayload	CloudPolicyValidator::check_payload
+components/policy/core/common/cloud/cloud_policy_validator.h	255	CloudPolicyValidator::CheckValues	CloudPolicyValidator::check_values
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	(file)	cloud_policy_validator.rs: the checks, the key and metric helpers, and start_validation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	IsDomainBlockedFromPolicyCache	is_domain_blocked_from_policy_cache
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::StatusToString	Status::to_str
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::GetValidationResult	CloudPolicyValidator::get_validation_result
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateTimestamp	CloudPolicyValidator::validate_timestamp
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateUser	CloudPolicyValidator::validate_user
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateUsernameAndGaiaId	CloudPolicyValidator::validate_username_and_gaia_id
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateUsername	CloudPolicyValidator::validate_username
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateDomain	CloudPolicyValidator::validate_domain
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateDMToken	CloudPolicyValidator::validate_dm_token
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateDeviceId	CloudPolicyValidator::validate_device_id
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidatePolicyType	CloudPolicyValidator::validate_policy_type
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateSettingsEntityId	CloudPolicyValidator::validate_settings_entity_id
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidatePayload	CloudPolicyValidator::validate_payload
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateCachedKey	CloudPolicyValidator::validate_cached_key
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateSignature	CloudPolicyValidator::validate_signature
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateSignatureAllowingRotation	CloudPolicyValidator::validate_signature_allowing_rotation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateInitialKey	CloudPolicyValidator::validate_initial_key
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ValidateAgainstCurrentPolicy	CloudPolicyValidator::validate_against_current_policy
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::VerifySignature	verify_signature
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CloudPolicyValidatorBase	CloudPolicyValidator::new
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::GetCurrentPolicyVerificationKey	current_policy_verification_key
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::StartValidation	start_validation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::PerformValidation	start_validation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ReportCompletion	start_validation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::RunValidation	CloudPolicyValidator::run_validation
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckProtoPayload	CloudPolicyValidator::check_payload
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::RunChecks	CloudPolicyValidator::run_checks
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckNewPublicKeyVerificationSignature	CloudPolicyValidator::check_new_public_key_verification_signature
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckVerificationKeySignatureDeprecated	CloudPolicyValidator::check_verification_key_signature_deprecated
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::ExtractDomainFromPolicy	CloudPolicyValidator::extract_domain_from_policy
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckPublicKeyVerificationData	CloudPolicyValidator::check_public_key_verification_data
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::set_owning_domain	CloudPolicyValidator::set_owning_domain
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckSignature	CloudPolicyValidator::check_signature
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckInitialKey	CloudPolicyValidator::check_initial_key
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckCachedKey	CloudPolicyValidator::check_cached_key
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckPolicyType	CloudPolicyValidator::check_policy_type
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckEntityId	CloudPolicyValidator::check_entity_id
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckTimestamp	CloudPolicyValidator::check_timestamp
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckDMToken	CloudPolicyValidator::check_dm_token
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckDeviceId	CloudPolicyValidator::check_device_id
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckUser	CloudPolicyValidator::check_user
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::CheckDomain	CloudPolicyValidator::check_domain
+components/policy/core/common/cloud/cloud_policy_validator.cc	739	CloudPolicyValidatorBase::GetSignatureType	CloudPolicyValidator::get_signature_type
+components/policy/core/common/cloud/resource_cache.h	58	(file)	resource_cache.rs: ResourceCache
+components/policy/core/common/cloud/resource_cache.cc	250	(file)	resource_cache.rs: the path helpers and the file operations
+components/policy/core/common/cloud/resource_cache.cc	250	Base64UrlEncode	encode_names
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::ResourceCache	ResourceCache::new
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::~ResourceCache	builtin drop
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::Store	ResourceCache::store
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::Load	ResourceCache::load
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::LoadAllSubkeys	ResourceCache::load_all_subkeys
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::Delete	ResourceCache::delete
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::Clear	ResourceCache::clear
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::FilterSubkeys	ResourceCache::filter_subkeys
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::PurgeOtherKeys	ResourceCache::purge_other_keys
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::PurgeOtherSubkeys	ResourceCache::purge_other_subkeys
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::VerifyKeyPath	ResourceCache::verify_key_path
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::VerifyKeyPathAndGetSubkeyPath	ResourceCache::verify_key_path_and_get_subkey_path
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::InitCurrentCacheSize	ResourceCache::new
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::WriteCacheFile	ResourceCache::write_cache_file
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::DeleteCacheFile	ResourceCache::delete_cache_file
+components/policy/core/common/cloud/resource_cache.cc	250	ResourceCache::GetCacheDirectoryOrFileSize	ResourceCache::cache_dir_or_file_size
+components/sync/engine/data_type_processor_proxy.h	38	(file)	data_type_processor_proxy.rs: DataTypeProcessorProxy
+components/sync/engine/data_type_processor_proxy.cc	74	(file)	data_type_processor_proxy.rs: the posted calls
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::DataTypeProcessorProxy	DataTypeProcessorProxy::new
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::ConnectSync	DataTypeProcessorProxy::connect_sync
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::DisconnectSync	DataTypeProcessorProxy::disconnect_sync
+components/sync/engine/data_type_processor_proxy.cc	74	ForwardGetLocalChangesCall	forward_get_local_changes
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::GetLocalChanges	DataTypeProcessorProxy::get_local_changes
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::OnCommitCompleted	DataTypeProcessorProxy::on_commit_completed
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::OnCommitFailed	DataTypeProcessorProxy::on_commit_failed
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::OnUpdateReceived	DataTypeProcessorProxy::on_update_received
+components/sync/engine/data_type_processor_proxy.cc	74	DataTypeProcessorProxy::StorePendingInvalidations	DataTypeProcessorProxy::store_pending_invalidations
+components/sync/engine/forwarding_data_type_processor.h	36	(file)	forwarding_data_type_processor.rs: ForwardingDataTypeProcessor
+components/sync/engine/forwarding_data_type_processor.cc	48	(file)	forwarding_data_type_processor.rs: the forwarded calls
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::ForwardingDataTypeProcessor	ForwardingDataTypeProcessor::new
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::ConnectSync	ForwardingDataTypeProcessor::connect_sync
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::DisconnectSync	ForwardingDataTypeProcessor::disconnect_sync
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::GetLocalChanges	ForwardingDataTypeProcessor::get_local_changes
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::OnCommitCompleted	ForwardingDataTypeProcessor::on_commit_completed
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::OnCommitFailed	ForwardingDataTypeProcessor::on_commit_failed
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::OnUpdateReceived	ForwardingDataTypeProcessor::on_update_received
+components/sync/engine/forwarding_data_type_processor.cc	48	ForwardingDataTypeProcessor::StorePendingInvalidations	ForwardingDataTypeProcessor::store_pending_invalidations
+components/visitedlink/common/visitedlink_common.h	103	(file)	visitedlink_common.rs: VisitedLinkCommon, Dependencies, the types and constants
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::ComputeURLFingerprint	VisitedLinkCommon::compute_url_fingerprint
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::GetUsageStatistics	VisitedLinkCommon::get_usage_statistics
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::FingerprintAt	VisitedLinkCommon::fingerprint_at
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::HashFingerprint	VisitedLinkCommon::hash_fingerprint
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::HashFingerprint	VisitedLinkCommon::hash_fingerprint_in_table
+components/visitedlink/common/visitedlink_common.h	103	VisitedLinkCommon::table_length	VisitedLinkCommon::table_length
+components/visitedlink/common/visitedlink_common.cc	124	(file)	visitedlink_common.rs: the lookups and fingerprints
+components/visitedlink/common/visitedlink_common.cc	124	ConvertDigestToFingerprint	convert_digest_to_fingerprint
+components/visitedlink/common/visitedlink_common.cc	124	MakeMd5HasherForVisitedLink	make_md5_hasher_for_visited_link
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::IsVisited	VisitedLinkCommon::is_visited
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::IsVisited	VisitedLinkCommon::is_visited_url
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::IsVisited	VisitedLinkCommon::is_visited_link
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::IsVisited	VisitedLinkCommon::is_visited_partitioned
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::IsVisited	VisitedLinkCommon::is_visited_fingerprint
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::ComputeURLFingerprint	VisitedLinkCommon::compute_url_fingerprint_with_salt
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::ComputePartitionedFingerprint	VisitedLinkCommon::compute_partitioned_fingerprint_for_link
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::ComputePartitionedFingerprint	VisitedLinkCommon::compute_partitioned_fingerprint
+components/visitedlink/common/visitedlink_common.cc	124	VisitedLinkCommon::ComputePseudoPartitionedFingerprint	VisitedLinkCommon::compute_pseudo_partitioned_fingerprint

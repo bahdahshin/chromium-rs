@@ -1,0 +1,130 @@
+# C++ file	lines	function	in Rust
+remoting/host/audio_injector.h	31	(file)	missing IsSupported and Create are declared in this header and not ported
+remoting/host/audio_injector.h	31	AudioInjector::Delegate::OnAudioInjectorConsumersChanged	on_audio_injector_consumers_changed
+remoting/host/audio_injector.h	31	AudioInjector::Start	start
+remoting/host/audio_injector.h	31	AudioInjector::SetSampleInfo	set_sample_info
+remoting/host/audio_injector.h	31	AudioInjector::GetWeakPtr	get_weak_ptr
+remoting/host/audio_injector.cc	25	(file)	IsSupported and Create are missing below
+remoting/host/audio_injector.cc	25	AudioInjector::IsSupported	missing Linux dispatches to PipewireAudioInjector, which is in no crate
+remoting/host/audio_injector.cc	25	AudioInjector::Create	missing Linux dispatches to PipewireAudioInjector, which is in no crate
+remoting/host/chromoting_host_services_client.h	60	(file)	missing default constructors and the server-name constructors take the named IPC connection, which is in no crate; the class and its trait are ported
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::AgentStatusArgs	AgentStatusArgs
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ParseAgentStatusArgs	parse_agent_status_args
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient()	missing needs the named IPC connection (ConnectToServer) and base::Environment::Create
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(ServerName)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(vector<ServerName>)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::ChromotingHostServicesClient(unique_ptr<Environment>, ConnectToServerCallback)	new
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::~ChromotingHostServicesClient	builtin Drop
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::GetSessionServices	ChromotingHostServicesProvider::get_session_services
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::set_disconnect_handler	ChromotingHostServicesProvider::set_disconnect_handler
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::EnsureConnection	ensure_connection
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::EnsureSessionServicesBinding	ensure_session_services_binding
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::OnDisconnected	on_disconnected
+remoting/host/chromoting_host_services_client.h	60	ChromotingHostServicesClient::OnSessionDisconnected	on_session_disconnected
+remoting/host/chromoting_host_services_client.cc	235	ParseAgentStateString	parse_agent_state_string
+remoting/host/chromoting_host_services_client.cc	235	ConnectToServer	missing needs mojo::IncomingInvitation::Accept and the named IPC endpoint, which are in no crate
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ParseAgentStatusArgs	parse_agent_status_args
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient()	missing needs the named IPC connection (ConnectToServer) and base::Environment::Create
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(ServerName)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(vector<ServerName>)	missing needs the named IPC connection (ConnectToServer)
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::ChromotingHostServicesClient(unique_ptr<Environment>, ConnectToServerCallback)	new
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::~ChromotingHostServicesClient	builtin Drop
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::GetSessionServices	ChromotingHostServicesProvider::get_session_services
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::set_disconnect_handler	ChromotingHostServicesProvider::set_disconnect_handler
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureConnection	ensure_connection
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::EnsureSessionServicesBinding	ensure_session_services_binding
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnDisconnected	on_disconnected
+remoting/host/chromoting_host_services_client.cc	235	ChromotingHostServicesClient::OnSessionDisconnected	on_session_disconnected
+remoting/host/input_pipeline.h	49	(file)	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.h	49	InputPipeline::disable_input_filter	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.h	49	InputPipeline::observing_input_filter	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.h	49	InputPipeline::remote_input_filter	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.h	49	InputPipeline::cursor_visibility_notifier	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.h	49	InputPipeline::input_tracker	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	(file)	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::InputPipeline	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::~InputPipeline	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::InjectKeyEvent	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::InjectTextEvent	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::InjectMouseEvent	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::InjectTouchEvent	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/input_pipeline.cc	42	InputPipeline::SetInputStub	missing RemoteInputFilter and FractionalInputFilter are in no crate
+remoting/host/keyboard_layout_monitor.h	29	(file)	missing Create is declared in this header and defined in the platform files, not ported
+remoting/host/keyboard_layout_monitor.h	29	KeyboardLayoutMonitor::Start	start
+remoting/host/keyboard_layout_monitor.cc	125	(file)	SUPPORTED_KEYS
+remoting/protocol/input_event_tracker.h	38	(file)	InputEventTracker
+remoting/protocol/input_event_tracker.h	38	InputEventTracker::set_input_stub	set_input_stub
+remoting/protocol/input_event_tracker.cc	121	(file)	InputEventTracker
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InputEventTracker	new
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InputEventTracker(InputStub*)	with_input_stub
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::~InputEventTracker	builtin Drop, the C++ destructor only destroys the members
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::IsKeyPressed	is_key_pressed
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::PressedKeyCount	pressed_key_count
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::ReleaseAll	release_all
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::ReleaseAllIfModifiersStuck	release_all_if_modifiers_stuck
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InjectKeyEvent	inject_key_event
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InjectTextEvent	inject_text_event
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InjectMouseEvent	inject_mouse_event
+remoting/protocol/input_event_tracker.cc	121	InputEventTracker::InjectTouchEvent	inject_touch_event
+remoting/protocol/jingle_session_manager.h	56	(file)	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.h	56	JingleSessionManager::iq_sender	missing IqSender is in no crate
+remoting/protocol/jingle_session_manager.cc	124	(file)	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::JingleSessionManager	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::~JingleSessionManager	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::AcceptIncoming	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::Connect	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::set_authenticator_factory	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::AddSessionObserver	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::RemoveSessionObserver	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::OnSignalingStateChanged	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::OnSignalingMessage	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::SendReply	missing JingleSession and IqSender are in no crate
+remoting/protocol/jingle_session_manager.cc	124	JingleSessionManager::SessionDestroyed	missing JingleSession and IqSender are in no crate
+remoting/protocol/transport_context.h	58	(file)	missing ForTests is declared in this header and not ported
+remoting/protocol/transport_context.h	58	TransportContext::port_allocator_factory	port_allocator_factory
+remoting/protocol/transport_context.h	58	TransportContext::socket_factory	socket_factory
+remoting/protocol/transport_context.h	58	TransportContext::role	role
+remoting/protocol/transport_context.h	58	TransportContext::preferred_video_format	preferred_video_format
+remoting/protocol/transport_context.h	58	TransportContext::set_preferred_video_format	set_preferred_video_format
+remoting/protocol/transport_context.cc	110	(file)	ice_config_request_cooldown
+remoting/protocol/transport_context.cc	110	PrintIceConfig	format_ice_config
+remoting/protocol/transport_context.cc	110	TransportContext::ForTests	missing needs the webrtc thread wrapper and the Chromium port allocator factory, which are in no crate
+remoting/protocol/transport_context.cc	110	TransportContext::TransportContext	new
+remoting/protocol/transport_context.cc	110	TransportContext::GetIceConfig	get_ice_config
+remoting/protocol/transport_context.cc	110	TransportContext::EnsureFreshIceConfig	ensure_fresh_ice_config
+remoting/protocol/transport_context.cc	110	TransportContext::OnIceConfig	on_ice_config
+remoting/protocol/transport_context.cc	110	TransportContext::GetTurnMaxRateKbps	get_turn_max_rate_kbps
+remoting/protocol/webrtc_video_encoder_factory.h	34	(file)	missing webrtc::VideoEncoderFactory and WebrtcVideoEncoderWrapper are in no crate
+remoting/protocol/webrtc_video_encoder_factory.h	34	WebrtcVideoEncoderFactory::video_stream_event_router	missing webrtc::VideoEncoderFactory is in no crate
+remoting/protocol/webrtc_video_encoder_factory.cc	40	(file)	missing the file is compiled only with USE_H264_ENCODER, and webrtc::VideoEncoderFactory is in no crate
+remoting/protocol/webrtc_video_encoder_factory.cc	40	WebrtcVideoEncoderFactory::WebrtcVideoEncoderFactory	missing webrtc::VideoEncoderFactory and WebrtcVideoEncoderWrapper are in no crate
+remoting/protocol/webrtc_video_encoder_factory.cc	40	WebrtcVideoEncoderFactory::Create	missing webrtc::VideoEncoderFactory and WebrtcVideoEncoderWrapper are in no crate
+remoting/protocol/webrtc_video_encoder_factory.cc	40	WebrtcVideoEncoderFactory::GetSupportedFormats	missing webrtc::VideoEncoderFactory and WebrtcVideoEncoderWrapper are in no crate
+remoting/protocol/webrtc_video_encoder_factory.cc	40	WebrtcVideoEncoderFactory::ApplySessionOptions	missing webrtc::VideoEncoderFactory and WebrtcVideoEncoderWrapper are in no crate
+remoting/signaling/signal_strategy.h	50	(file)	missing ParseStanzaXml is declared in this header and not ported
+remoting/signaling/signal_strategy.h	50	SignalStrategy::Listener::OnSignalingStateChanged	on_signaling_state_changed
+remoting/signaling/signal_strategy.h	50	SignalStrategy::Connect	connect
+remoting/signaling/signal_strategy.h	50	SignalStrategy::Disconnect	disconnect
+remoting/signaling/signal_strategy.h	50	SignalStrategy::GetState	get_state
+remoting/signaling/signal_strategy.h	50	SignalStrategy::GetError	get_error
+remoting/signaling/signal_strategy.h	50	SignalStrategy::GetLocalAddress	get_local_address
+remoting/signaling/signal_strategy.h	50	SignalStrategy::AddListener	add_listener
+remoting/signaling/signal_strategy.h	50	SignalStrategy::RemoveListener	remove_listener
+remoting/signaling/signal_strategy.h	50	SignalStrategy::SendMessage	send_message
+remoting/signaling/signal_strategy.h	50	SignalStrategy::SendReply	send_reply
+remoting/signaling/signal_strategy.h	50	SignalStrategy::GetNextId	get_next_id
+remoting/signaling/signal_strategy.cc	73	(file)	kMaxStanzaSize and kQNameId are in remoting-signaling-4 xmpp_constants
+remoting/signaling/signal_strategy.cc	73	SignalStrategy::ParseStanzaXml	missing needs the libjingle XML element and the Jingle message converters, which are in no crate
+remoting/signaling/signal_strategy.cc	73	SignalStrategy::Listener::OnSignalingMessage	on_signaling_message
+remoting/signaling/signal_strategy.cc	73	SignalStrategy::Listener::OnSignalingReply	on_signaling_reply
+remoting/signaling/signal_strategy.cc	73	SignalStrategy::IsSignInError	is_sign_in_error
+remoting/signaling/message_channel_strategy.h	21	(file)	ChannelClosedCallback
+remoting/signaling/message_channel_strategy.h	21	MessageChannelStrategy::set_on_channel_active	set_on_channel_active
+remoting/signaling/message_channel_strategy.h	21	MessageChannelStrategy::CreateChannel	create_channel
+remoting/signaling/message_channel_strategy.h	21	MessageChannelStrategy::GetInactivityTimeout	get_inactivity_timeout
+remoting/signaling/registration_manager.h	20	(file)	DoneCallback
+remoting/signaling/registration_manager.h	20	RegistrationManager::SignInGaia	sign_in_gaia
+remoting/signaling/registration_manager.h	20	RegistrationManager::SignOut	sign_out
+remoting/signaling/registration_manager.h	20	RegistrationManager::IsSignedIn	is_signed_in
+remoting/signaling/registration_manager.h	20	RegistrationManager::GetRegistrationId	get_registration_id
+remoting/signaling/registration_manager.h	20	RegistrationManager::GetFtlAuthToken	get_ftl_auth_token

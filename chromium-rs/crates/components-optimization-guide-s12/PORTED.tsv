@@ -1,0 +1,115 @@
+# C++ file	lines	function	in Rust
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	(file)	constants PREDICTION_MODEL_COMPONENT_DELIVERY, PREDICTION_MODEL_TARGETS; PredictionModelComponentConfig
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::component_name	PredictionModelComponentConfig::component_name
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::public_key_sha256	PredictionModelComponentConfig::public_key_sha256
+components/optimization_guide/core/delivery/prediction_model_component_configs.h	37	PredictionModelComponentConfig::component_id	PredictionModelComponentConfig::component_id
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	(file)	constants and the table CONFIGS with its public key hashes; GEOLOCATION_/NOTIFICATION_/CLIENT_SIDE_PHISHING_ key arrays
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	PredictionModelComponentConfig::PredictionModelComponentConfig	PredictionModelComponentConfig::new
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	FindConfigEntry	find_config_entry
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	ParseOptimizationTarget	parse_optimization_target
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	IsTargetEnabledForComponentDelivery	is_target_enabled_for_component_delivery
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	GetPredictionModelComponentConfig	get_prediction_model_component_config
+components/optimization_guide/core/delivery/prediction_model_component_configs.cc	138	GetPredictionModelTargets	get_prediction_model_targets
+components/optimization_guide/core/model_execution/substitution.h	25	(file)	types SubstitutionResult, functions on_device_input_to_string and create_substitutions
+components/optimization_guide/core/model_execution/substitution.cc	411	(file)	enums ConditionResult, Error; struct ResolutionContext; InputBuilder, as in the C++ anonymous namespace
+components/optimization_guide/core/model_execution/substitution.cc	411	AsResult	as_result
+components/optimization_guide/core/model_execution/substitution.cc	411	EvaluateCondition	evaluate_condition
+components/optimization_guide/core/model_execution/substitution.cc	411	AndConditions	and_conditions
+components/optimization_guide/core/model_execution/substitution.cc	411	OrConditions	or_conditions
+components/optimization_guide/core/model_execution/substitution.cc	411	DoConditionsApply	do_conditions_apply
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::InputBuilder	InputBuilder::new
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::result	InputBuilder::result
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::AddToken	InputBuilder::add_token
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::AddString	InputBuilder::add_string
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveProtoField	InputBuilder::resolve_proto_field
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveRangeExpr	InputBuilder::resolve_range_expr
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveIndexExpr	InputBuilder::resolve_index_expr
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveControlToken	InputBuilder::resolve_control_token
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveMediaField	InputBuilder::resolve_media_field
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveStringArg	InputBuilder::resolve_string_arg
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveSubstitution	InputBuilder::resolve_substitution
+components/optimization_guide/core/model_execution/substitution.cc	411	InputBuilder::ResolveSubstitutedString	InputBuilder::resolve_substituted_string
+components/optimization_guide/core/model_execution/substitution.cc	411	PlaceholderForToken	placeholder_for_token
+components/optimization_guide/core/model_execution/substitution.cc	411	WriteJsonForDisplay	write_json_for_display
+components/optimization_guide/core/model_execution/substitution.cc	411	OnDeviceInputPieceToString	on_device_input_piece_to_string
+components/optimization_guide/core/model_execution/substitution.cc	411	OnDeviceInputToString	on_device_input_to_string
+components/optimization_guide/core/model_execution/substitution.cc	411	SubstitutionResult::ToString	SubstitutionResult::to_string_for_display
+components/optimization_guide/core/model_execution/substitution.cc	411	CreateSubstitutions	create_substitutions
+components/optimization_guide/core/model_execution/on_device_context.h	71	(file)	OnDeviceOptions, OnDeviceOptionsClient, OnDeviceContext, SetInputCallback, BitmapToMojom (types of on_device_context); the UMA name is built in OnDeviceContext::on_complete
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::~Client	builtin Drop of the Box<dyn OnDeviceOptionsClient>
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::Clone	OnDeviceOptionsClient::clone_client
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::ShouldUse	OnDeviceOptionsClient::should_use
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::StartSession	OnDeviceOptionsClient::start_session
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceOptions::Client::OnResponseCompleted	OnDeviceOptionsClient::on_response_completed
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceContext::opts	OnDeviceContext::opts
+components/optimization_guide/core/model_execution/on_device_context.h	71	OnDeviceContext::CanUse	OnDeviceContext::can_use
+components/optimization_guide/core/model_execution/on_device_context.cc	225	(file)	(file) constants and helpers: match_bitmap, match_audio, match_piece, is_prefix, get_suffix (in on_device_context); to_mojom_capabilities
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_bitmap
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_audio
+components/optimization_guide/core/model_execution/on_device_context.cc	225	Match	match_piece
+components/optimization_guide/core/model_execution/on_device_context.cc	225	IsPrefix	is_prefix
+components/optimization_guide/core/model_execution/on_device_context.cc	225	GetSuffix	get_suffix
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceOptions::OnDeviceOptions	OnDeviceOptions::new
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceOptions::ShouldUse	OnDeviceOptions::should_use
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnDeviceContext	OnDeviceContext::new
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::SetInput	OnDeviceContext::set_input
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::GetOrCreateSession	OnDeviceContext::get_or_create_session
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::CloneSession	OnDeviceContext::clone_session
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::Clone	OnDeviceContext::clone_context
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::SetPriority	OnDeviceContext::set_priority
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::Append	OnDeviceContext::append
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnDisconnect	OnDeviceContext::on_disconnect
+components/optimization_guide/core/model_execution/on_device_context.cc	225	OnDeviceContext::OnComplete	OnDeviceContext::on_complete
+components/optimization_guide/core/model_execution/on_device_execution.h	83	(file)	class OnDeviceExecution (OnDeviceExecution<M>, State<M>); the mojo targets ResponderTarget and ContextTarget
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	(file)	constants and helpers in the anonymous namespace: log_request, log_raw_response, log_repeated_response, log_response_has_repeats, generate_execution_id, is_repetition_tracked_feature
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRequest	log_request
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRawResponse	log_raw_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogRepeatedResponse	log_repeated_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	LogResponseHasRepeats	log_response_has_repeats
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	GenerateExecutionId	generate_execution_id
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	IsRepetitionTrackedFeature	is_repetition_tracked_feature
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnDeviceExecution	OnDeviceExecution::new
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::~OnDeviceExecution	builtin Drop for State
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedRequest	mutable_logged_request
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MutableLoggedResponse	mutable_logged_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cancel	OnDeviceExecution::cancel
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::BeginExecution	OnDeviceExecution::begin_execution
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponse	State::on_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_streaming_complete
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnToolCalls	State::on_tool_calls
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnComplete	State::on_context_complete
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnResponderDisconnect	State::on_responder_disconnect
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::MaybeParseResponse	State::maybe_parse_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::OnParsedResponse	State::on_parsed_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::CancelPendingResponse	State::cancel_pending_response
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendPartialResponseCallback	State::send_partial_response_callback
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::SendSuccessCompletionCallback	State::send_success_completion_callback
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::Cleanup	State::cleanup
+components/optimization_guide/core/model_execution/on_device_execution.cc	368	OnDeviceExecution::AddExecutionDuration	State::add_execution_duration
+components/optimization_guide/core/model_execution/session_impl.h	84	(file)	class SessionImpl<M> with inherent methods (not the OnDeviceSession trait); AddContextResult; DefaultInvoke for the wrapped callbacks; SystemTicksClock
+components/optimization_guide/core/model_execution/session_impl.cc	292	(file)	the anonymous namespace: log_session_creation and log_session_termination
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionCreation	log_session_creation
+components/optimization_guide/core/model_execution/session_impl.cc	292	LogSessionTermination	log_session_termination
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::new
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SessionImpl	SessionImpl::without_options
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::~SessionImpl	builtin Drop for SessionImpl
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetTokenLimits	SessionImpl::get_token_limits
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetInput	SessionImpl::set_input
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContext	SessionImpl::add_context
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::AddContextImpl	SessionImpl::add_context_impl
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Score	SessionImpl::score
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModel	SessionImpl::execute_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ExecuteModelWithResponseConstraint	SessionImpl::execute_model_with_response_constraint
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::OnDeviceExecutionTerminated	on_device_execution_terminated
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::ShouldUseOnDeviceModel	SessionImpl::should_use_on_device_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::DestroyOnDeviceState	SessionImpl::destroy_on_device_state
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokens	SessionImpl::get_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetExecutionInputSizeInTokens	SessionImpl::get_execution_input_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetInputSizeInTokens	SessionImpl::get_input_size_in_tokens
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetOnDeviceFeatureMetadata	SessionImpl::get_on_device_feature_metadata
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSamplingParams	SessionImpl::get_sampling_params
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetCapabilities	SessionImpl::get_capabilities
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetBaseModel	SessionImpl::get_base_model
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::Clone	SessionImpl::clone_session
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::SetPriority	SessionImpl::set_priority
+components/optimization_guide/core/model_execution/session_impl.cc	292	SessionImpl::GetSizeInTokensForInput	SessionImpl::get_size_in_tokens_for_input

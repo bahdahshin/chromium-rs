@@ -1,0 +1,26 @@
+[package]
+name = "components-metrics-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/metrics"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-metrics-s1 = { path = "../components-metrics-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-metrics-s3 = { path = "../components-metrics-s3" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-ssl-s1 = { path = "../net-ssl-s1" }

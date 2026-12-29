@@ -1,0 +1,28 @@
+[package]
+name = "components-autofill-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/payments"
+
+[lints]
+workspace = true
+
+[dependencies]
+autofill-core-browser-data-model-addresses-3 = { path = "../autofill-core-browser-data-model-addresses-3" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s5 = { path = "../components-autofill-s5" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+net-base-s1 = { path = "../net-base-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

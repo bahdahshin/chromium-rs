@@ -1,0 +1,34 @@
+[package]
+name = "components-autofill-s19"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/data_model/identity_credential"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+components-autofill-s11 = { path = "../components-autofill-s11" }
+components-autofill-s12 = { path = "../components-autofill-s12" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-safe-browsing-s11 = { path = "../components-safe-browsing-s11" }
+components-search-engines-s1 = { path = "../components-search-engines-s1" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s3 = { path = "../net-base-s3" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

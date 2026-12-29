@@ -1,0 +1,29 @@
+[package]
+name = "services-network-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s5 = { path = "../net-base-s5" }
+net-cookies-s1 = { path = "../net-cookies-s1" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+net-disk-cache-s3 = { path = "../net-disk-cache-s3" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+url-s1 = { path = "../url-s1" }

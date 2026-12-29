@@ -1,0 +1,25 @@
+[package]
+name = "media-formats-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/formats/mp4"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s5 = { path = "../media-base-s5" }
+media-base-s6 = { path = "../media-base-s6" }
+media-base-s9 = { path = "../media-base-s9" }
+media-formats-mp4-1 = { path = "../media-formats-mp4-1" }
+media-formats-mp4-3 = { path = "../media-formats-mp4-3" }
+media-gpu-s2 = { path = "../media-gpu-s2" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+media-parsers-s2 = { path = "../media-parsers-s2" }
+media-gpu-s1 = { path = "../media-gpu-s1" }

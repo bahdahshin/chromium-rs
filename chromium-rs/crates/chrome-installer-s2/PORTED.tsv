@@ -1,0 +1,130 @@
+# C++ file	lines	function	in Rust
+chrome/installer/gcapi/google_update_util.h	9	(file)	missing Win32 only: the file includes windows.h and has no Linux branch (registry keys)
+chrome/installer/gcapi/google_update_util.cc	23	(file)	missing Win32 only: the file includes windows.h and has no Linux branch (registry keys)
+chrome/installer/gcapi/google_update_util.cc	23	GetBrand	missing Win32 only: the file includes windows.h and has no Linux branch (base::win::RegKey)
+chrome/installer/setup/component_interface.h	26	(file)	ComponentInterface
+chrome/installer/setup/component_interface.h	26	ComponentInterface::ReadManifest	read_manifest
+chrome/installer/setup/component_interface.h	26	ComponentInterface::DetermineDestinationRoot	determine_destination_root
+chrome/installer/setup/component_interface.h	26	ComponentInterface::InitializeDestinationRoot	initialize_destination_root
+chrome/installer/util/delete_old_versions.h	9	(file)	missing needs base::FileEnumerator, Windows file locks (FLAG_WIN_EXCLUSIVE_*) and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	(file)	missing needs base::FileEnumerator, Windows file locks (FLAG_WIN_EXCLUSIVE_*) and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	GetExecutableVersionDirName	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	GetOldVersionDirectories	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	GetOldExecutables	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	DeleteDirectoriesWithoutMatchingExecutable	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	DeleteExecutablesWithoutMatchingDirectory	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	GetFileLock	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	DeleteVersion	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	DeleteMatchingExecutablesAndDirectories	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/delete_old_versions.cc	181	DeleteOldVersions	missing needs base::FileEnumerator, Windows file locks and PE version info; not ported
+chrome/installer/util/unbuffered_file_writer.h	46	(file)	missing Win32 only: the file includes windows.h and has no Linux branch (CreateFileW, sector sizes); the 7 unit tests need Win32 file handles
+chrome/installer/util/unbuffered_file_writer.h	46	UnbufferedFileWriter::write_buffer	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	(file)	missing Win32 only: the file includes windows.h and has no Linux branch (CreateFileW, sector sizes); the 7 unit tests need Win32 file handles
+chrome/installer/util/unbuffered_file_writer.cc	290	ToString	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	RecordFailure	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	RoundUp	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	RoundDown	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	VirtualFreeDeleteFn	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	MakeEmptyBuffer	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	DeterminePhysicalSectorSize	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::Create	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::Advance	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::Checkpoint	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::Commit	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::UnbufferedFileWriter	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::Write	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/unbuffered_file_writer.cc	290	UnbufferedFileWriter::AllocateAligned	missing Win32 only: the file includes windows.h and has no Linux branch
+chrome/installer/util/lzma_util.h	51	(file)	missing 7-Zip archive reader (third-party library, no crate) and Win32 types (windows.h)
+chrome/installer/util/lzma_util.h	51	LzmaUtilImpl::GetErrorCode	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	(file)	missing 7-Zip archive reader (third-party library, no crate) and Win32 types (windows.h)
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::error_code	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::unpack_error	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::SevenZipDelegateImpl	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::CreateDirectory	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::OnOpenError	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::OnTempFileRequest	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::OnDirectory	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::OnEntry	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	SevenZipDelegateImpl::EntryDone	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	UnPackArchiveImpl	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	UnPackArchive	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	UnPackArchiveBuffer	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	LzmaUtilImpl::OpenArchive	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	LzmaUtilImpl::OpenArchive	missing 7-Zip archive reader (third-party library, no crate) and Win32 types (windows.h)
+chrome/installer/util/lzma_util.cc	270	LzmaUtilImpl::UnPack	missing Win32 only: 7-Zip decoder is not in any crate
+chrome/installer/util/lzma_util.cc	270	LzmaUtilImpl::UnPack	missing 7-Zip archive reader (third-party library, no crate) and Win32 types (windows.h)
+chrome/installer/util/lzma_util.cc	270	LzmaUtilImpl::CloseArchive	missing Win32 only: 7-Zip decoder is not in any crate
+components/zucchini/buffer_source.h	86	(file)	MAX_LEB128_SIZE BufferSource
+components/zucchini/buffer_source.h	86	BufferSource::FromRange	from_range
+components/zucchini/buffer_source.h	86	BufferSource::CheckNextValue	check_next_value
+components/zucchini/buffer_source.h	86	BufferSource::GetValue	get_value
+components/zucchini/buffer_source.h	86	BufferSource::GetPointer	get_pointer
+components/zucchini/buffer_source.h	86	BufferSource::GetArray	get_array
+components/zucchini/buffer_source.h	86	BufferSource::Remaining	remaining
+components/zucchini/buffer_source.cc	89	(file)	BufferSource
+components/zucchini/buffer_source.cc	89	BufferSource::BufferSource	BufferSource::new
+components/zucchini/buffer_source.cc	89	BufferSource::BufferSource	BufferSource::with_offset
+components/zucchini/buffer_source.cc	89	BufferSource::Skip	skip
+components/zucchini/buffer_source.cc	89	BufferSource::CheckNextBytes	check_next_bytes
+components/zucchini/buffer_source.cc	89	BufferSource::ConsumeBytes	consume_bytes
+components/zucchini/buffer_source.cc	89	BufferSource::GetRegion	get_region
+components/zucchini/buffer_source.cc	89	BufferSource::GetUleb128	get_uleb128
+components/zucchini/buffer_source.cc	89	BufferSource::GetSleb128	get_sleb128
+components/zucchini/buffer_source.cc	89	BufferSource::SkipLeb128	skip_leb128
+components/zucchini/disassembler.h	102	(file)	EmptyReferenceReader EmptyReferenceWriter ReferenceGroup Disassembler
+components/zucchini/disassembler.h	102	Disassembler::Make	make_disassembler
+components/zucchini/disassembler.h	102	Disassembler::GetExeType	exe_type
+components/zucchini/disassembler.h	102	Disassembler::GetExeTypeString	exe_type_string
+components/zucchini/disassembler.h	102	Disassembler::MakeReferenceGroups	make_reference_groups
+components/zucchini/disassembler.h	102	Disassembler::image	image
+components/zucchini/disassembler.h	102	Disassembler::size	size
+components/zucchini/disassembler.h	102	Disassembler::num_equivalence_iterations	num_equivalence_iterations
+components/zucchini/disassembler.h	102	Disassembler::Parse	parse
+components/zucchini/disassembler.h	102	Disassembler::set_image	set_image
+components/zucchini/disassembler.h	102	Disassembler::shrink_image	shrink_image
+components/zucchini/disassembler.h	102	ReferenceGroup::ReferenceGroup	ReferenceGroup::new
+components/zucchini/disassembler.h	102	ReferenceGroup::ReferenceGroup	ReferenceGroup::with_mixer
+components/zucchini/disassembler.h	102	ReferenceGroup::traits	traits
+components/zucchini/disassembler.h	102	ReferenceGroup::width	width
+components/zucchini/disassembler.h	102	ReferenceGroup::type_tag	type_tag
+components/zucchini/disassembler.h	102	ReferenceGroup::pool_tag	pool_tag
+components/zucchini/disassembler.cc	43	(file)	EmptyReferenceReader EmptyReferenceWriter ReferenceGroup Disassembler
+components/zucchini/disassembler.cc	43	EmptyReferenceReader::GetNext	get_next
+components/zucchini/disassembler.cc	43	EmptyReferenceWriter::PutNext	put_next
+components/zucchini/disassembler.cc	43	ReferenceGroup::GetReader	ReferenceGroup::get_reader
+components/zucchini/disassembler.cc	43	ReferenceGroup::GetReader	ReferenceGroup::get_reader_in
+components/zucchini/disassembler.cc	43	ReferenceGroup::GetWriter	get_writer
+components/zucchini/disassembler.cc	43	ReferenceGroup::GetMixer	get_mixer
+components/zucchini/disassembler.cc	43	Disassembler::Disassembler	DisassemblerBase::new
+components/zucchini/io_utils.h	103	(file)	LimitedOutputStream as_hex_u64 as_hex_i64 PrefixSep eat_char strict_uint TextInput
+components/zucchini/io_utils.h	103	LimitedOutputStream::full	full
+components/zucchini/io_utils.h	103	LimitedOutputStream::StreamBuf::full	LimitedOutputStream::full
+components/zucchini/io_utils.h	103	AsHex::AsHex	as_hex_u64
+components/zucchini/io_utils.h	103	operator<<	as_hex_i64
+components/zucchini/io_utils.h	103	PrefixSep::PrefixSep	PrefixSep::new
+components/zucchini/io_utils.h	103	EatChar::EatChar	eat_char
+components/zucchini/io_utils.h	103	EatChar::operator>>	eat_char
+components/zucchini/io_utils.h	103	StrictUInt::StrictUInt	strict_uint
+components/zucchini/io_utils.h	103	StrictUInt::operator>>	strict_uint
+components/zucchini/io_utils.cc	35	(file)	LimitedOutputStream PrefixSep
+components/zucchini/io_utils.cc	35	LimitedOutputStream::StreamBuf::StreamBuf	LimitedOutputStream::new
+components/zucchini/io_utils.cc	35	LimitedOutputStream::StreamBuf::~StreamBuf	LimitedOutputStream::drop
+components/zucchini/io_utils.cc	35	LimitedOutputStream::StreamBuf::sync	LimitedOutputStream::sync
+components/zucchini/io_utils.cc	35	LimitedOutputStream::LimitedOutputStream	LimitedOutputStream::new
+components/zucchini/io_utils.cc	35	operator<<	PrefixSep::next_prefix
+components/zucchini/patch_utils.h	96	(file)	PatchHeader PatchElementHeader RawDeltaUnit VarUnsigned VarSigned
+components/zucchini/patch_utils.h	96	EncodeVarUInt	encode_var_uint
+components/zucchini/patch_utils.h	96	EncodeVarInt	encode_var_int
+components/zucchini/patch_utils.h	96	DecodeVarUInt	decode_var_uint
+components/zucchini/patch_utils.h	96	DecodeVarInt	decode_var_int
+components/zucchini/suffix_array.h	307	(file)	SuffixKey SlType
+components/zucchini/suffix_array.h	307	NaiveSuffixSort::operator()	naive_suffix_sort
+components/zucchini/suffix_array.h	307	InducedSuffixSort::operator()	induced_suffix_sort
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::BuildSLPartition	build_sl_partition
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::FindLmsSuffixes	find_lms_suffixes
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::MakeBucketCount	make_bucket_count
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::InducedSort	induced_sort
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::LabelLmsSubstrings	label_lms_substrings
+components/zucchini/suffix_array.h	307	InducedSuffixSort::Implementation::SuffixSort	suffix_sort
+components/zucchini/suffix_array.h	307	MakeSuffixArray	induced_suffix_sort
+components/zucchini/suffix_array.h	307	SuffixLowerBound	suffix_lower_bound

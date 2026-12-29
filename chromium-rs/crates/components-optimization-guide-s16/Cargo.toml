@@ -1,0 +1,40 @@
+[package]
+name = "components-optimization-guide-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core/inference"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s23 = { path = "../chromeos-ash-s23" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-omnibox-s1 = { path = "../components-omnibox-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s13 = { path = "../components-optimization-guide-s13" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-optimization-guide-s5 = { path = "../components-optimization-guide-s5" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+components-optimization-guide-s7 = { path = "../components-optimization-guide-s7" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }
+components-trusted-vault-s3 = { path = "../components-trusted-vault-s3" }
+components-trusted-vault-s4 = { path = "../components-trusted-vault-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-variations-s3 = { path = "../components-variations-s3" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+components-optimization-guide-s12 = { path = "../components-optimization-guide-s12" }

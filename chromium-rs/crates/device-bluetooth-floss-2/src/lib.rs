@@ -12,6 +12,11 @@
 //!
 //! The Floss enums these files use are in [`types`].
 //!
+//! ## State
+//!
+//! This crate has not been accepted, because most of the device and service
+//! classes are not ported.
+//!
 //! ## Not ported
 //!
 //! - `bluetooth_device_floss.cc`: each D-Bus call is issued by the caller's
@@ -42,8 +47,10 @@
 //!   calls `GattConnection::disconnect` in the destructor.
 //! - `bluetooth_gatt_service_floss.cc`: the observer registration in the
 //!   constructor and the destructor, `GetAdapter`, and the base class
-//!   `BluetoothGattService`. The routing rules are ported, in
-//!   [`service::HandleRouter`]. The caller calls the observers it finds.
+//!   `BluetoothGattService`. The per-handle event dispatch is ported, in the
+//!   `service::dispatch_*` functions. The observer interfaces are the traits
+//!   `FlossGattClientObserver` and `FlossGattServerObserver`. The Floss
+//!   client registration that the constructor makes stays with the caller.
 //! - `bluetooth_gatt_characteristic_floss.cc`: nothing is left out. The base
 //!   class is only a type, and the constructors do nothing.
 //!
@@ -76,10 +83,12 @@
 //! - UUIDs. The base class's `UUIDSet` is modelled as a sorted set of
 //!   canonical UUID strings. `ReplaceServiceUUIDs` becomes a replacement of
 //!   the whole set. Floss reports only service UUIDs, so nothing else is lost.
-//! - Observers. The C++ stores raw pointers. The port stores a value the
-//!   caller chooses for each handle, in an [`service::ObserverTable`]. A
-//!   second observer on the same handle replaces the first, as the C++
-//!   assignment does. The C++ `DCHECK` on that case is not kept.
+//! - Observers. The C++ stores raw pointers that it does not own. The port
+//!   stores a boxed observer for each handle, in an
+//!   [`service::ObserverTable`], and the table owns it. A second observer on
+//!   the same handle replaces the first, as the C++ assignment does, and the
+//!   replaced observer is returned. The C++ `DCHECK` on that case is not
+//!   kept.
 //! - Device types. `IsConnectable` takes a [`types::DeviceType`] that
 //!   reduces the `device` enum to the cases it checks. All other types are
 //!   `Other`.

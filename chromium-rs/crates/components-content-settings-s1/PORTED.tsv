@@ -1,0 +1,118 @@
+# C++ file	lines	function	in Rust
+components/content_settings/core/browser/content_settings_type_set.h	26	(file)	constants and types of module content_settings_type_set
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::ContentSettingsTypeSet	ContentSettingsTypeSet::new
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::AllTypes	ContentSettingsTypeSet::all_types
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::Contains	ContentSettingsTypeSet::contains
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::ContainsAllTypes	ContentSettingsTypeSet::contains_all_types
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::GetType	ContentSettingsTypeSet::get_type
+components/content_settings/core/browser/content_settings_type_set.h	26	ContentSettingsTypeSet::GetTypeOrDefault	ContentSettingsTypeSet::get_type_or_default
+components/content_settings/core/common/content_settings_pattern.h	150	(file)	constants and types of module content_settings_pattern
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithPort	with_port
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithPortWildcard	with_port_wildcard
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithHost	with_host
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithDomainWildcard	with_domain_wildcard
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithScheme	with_scheme
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithSchemeWildcard	with_scheme_wildcard
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithPath	with_path
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::WithPathWildcard	with_path_wildcard
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::Invalid	invalid
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::BuilderInterface::Build	build
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::IsValid	ContentSettingsPattern::is_valid
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::operator==	builtin PartialEq
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::operator<=>	builtin Ord
+components/content_settings/core/common/content_settings_pattern.h	150	ContentSettingsPattern::PrintTo	ContentSettingsPattern::fmt
+components/content_settings/core/common/content_settings_pattern.cc	711	(file)	constants and types of module content_settings_pattern
+components/content_settings/core/common/content_settings_pattern.cc	711	GetDefaultPort	get_default_port
+components/content_settings/core/common/content_settings_pattern.cc	711	IsSubDomainOrEqual	is_sub_domain_or_equal
+components/content_settings/core/common/content_settings_pattern.cc	711	SplitDomainOnLastDot	split_domain_on_last_dot
+components/content_settings/core/common/content_settings_pattern.cc	711	CompareDomainNames	compare_domain_names
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::Builder	Builder::new
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithPort	with_port
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithPortWildcard	with_port_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithHost	with_host
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithDomainWildcard	with_domain_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithScheme	with_scheme
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithSchemeWildcard	with_scheme_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithPath	with_path
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::WithPathWildcard	with_path_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::Invalid	invalid
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::Build	build
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::Canonicalize	canonicalize
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::CanonicalizeHost	canonicalize_host
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Builder::Validate	validate
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::PatternParts::PatternParts	builtin Default
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::CreateBuilder	ContentSettingsPattern::create_builder
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Wildcard	ContentSettingsPattern::wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::FromURL	ContentSettingsPattern::from_url
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::FromURLNoWildcard	ContentSettingsPattern::from_url_no_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::FromURLToSchemefulSitePattern	ContentSettingsPattern::from_url_to_schemeful_site_pattern
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::FromString	ContentSettingsPattern::from_string
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::SetNonWildcardDomainNonPortSchemes	ContentSettingsPattern::set_non_wildcard_domain_non_port_schemes
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::IsNonWildcardDomainNonPortScheme	ContentSettingsPattern::is_non_wildcard_domain_non_port_scheme
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ToDomainWildcardPattern	ContentSettingsPattern::to_domain_wildcard_pattern
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ToHostOnlyPattern	ContentSettingsPattern::to_host_only_pattern
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::CompareDomains::operator()	CompareDomains::call
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ContentSettingsPattern	ContentSettingsPattern::new
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ContentSettingsPattern	builtin Clone
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Matches	ContentSettingsPattern::matches
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::MatchesAllHosts	ContentSettingsPattern::matches_all_hosts
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::MatchesSingleOrigin	ContentSettingsPattern::matches_single_origin
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::IsWildcard	ContentSettingsPattern::is_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::HasDomainWildcard	ContentSettingsPattern::has_domain_wildcard
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ToString	ContentSettingsPattern::fmt
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ToRepresentativeUrl	ContentSettingsPattern::to_representative_url
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::GetSchemeType	ContentSettingsPattern::get_scheme_type
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::GetScheme	ContentSettingsPattern::get_scheme
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::GetHost	ContentSettingsPattern::get_host
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::GetScope	ContentSettingsPattern::get_scope
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::Compare	ContentSettingsPattern::compare
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::CompareScheme	ContentSettingsPattern::compare_scheme
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::CompareHost	ContentSettingsPattern::compare_host
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ComparePort	ContentSettingsPattern::compare_port
+components/content_settings/core/common/content_settings_pattern.cc	711	ContentSettingsPattern::ComparePath	ContentSettingsPattern::compare_path
+components/content_settings/core/common/content_settings_pattern_parser.h	21	(file)	constants and types of module content_settings_pattern_parser
+components/content_settings/core/common/content_settings_pattern_parser.cc	215	(file)	constants and types of module content_settings_pattern_parser
+components/content_settings/core/common/content_settings_pattern_parser.cc	215	PatternParser::Parse	PatternParser::parse
+components/content_settings/core/common/content_settings_pattern_parser.cc	215	PatternParser::ToString	PatternParser::to_string
+components/content_settings/core/common/content_settings_pattern_parser.cc	215	PatternParser::ToRepresentativeUrl	PatternParser::to_representative_url
+components/content_settings/core/browser/content_settings_observer.h	21	(file)	constants and types of module content_settings_observer
+components/content_settings/core/browser/content_settings_observer.h	21	Observer::OnContentSettingChanged	Observer::on_content_setting_changed
+components/content_settings/core/browser/content_settings_observer.cc	10	(file)	constants and types of module content_settings_observer
+components/content_settings/core/browser/content_settings_observer.cc	10	Observer::OnContentSettingChanged	Observer::on_content_setting_changed
+components/content_settings/core/common/content_settings.h	146	(file)	constants and types of module content_settings
+components/content_settings/core/common/content_settings.h	146	SettingInfo::SetAttributes	SettingInfo::set_attributes_from_rule_entry
+components/content_settings/core/common/content_settings.h	146	SettingInfo::SetAttributes	SettingInfo::set_attributes_from_pattern_source
+components/content_settings/core/common/content_settings.h	146	GetSettingSourceFromProviderType	get_setting_source_from_provider_type
+components/content_settings/core/common/content_settings.cc	138	(file)	constants and types of module content_settings
+components/content_settings/core/common/content_settings.cc	138	FilterRulesForType	filter_rules_for_type
+components/content_settings/core/common/content_settings.cc	138	IsValidPermissionOption	is_valid_permission_option
+components/content_settings/core/common/content_settings.cc	138	IntToContentSetting	int_to_content_setting
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::ContentSettingPatternSource	ContentSettingPatternSource::new
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::ContentSettingPatternSource	builtin Clone
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::ContentSettingPatternSource	builtin Clone
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::operator=	builtin Clone
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::GetContentSetting	ContentSettingPatternSource::get_content_setting
+components/content_settings/core/common/content_settings.cc	138	ContentSettingPatternSource::IsExpired	ContentSettingPatternSource::is_expired
+components/content_settings/core/common/content_settings.cc	138	operator<<	builtin Display
+components/content_settings/core/common/content_settings.cc	138	RendererContentSettingRules::IsRendererContentSetting	RendererContentSettingRules::is_renderer_content_setting
+components/content_settings/core/common/content_settings.cc	138	RendererContentSettingRules::FilterRulesByOutermostMainFrameURL	RendererContentSettingRules::filter_rules_by_outermost_main_frame_url
+components/content_settings/core/common/content_settings.cc	138	content_settings::SettingInfo::Clone	builtin Clone
+components/content_settings/core/common/content_settings.cc	138	operator<<	builtin Display
+components/content_settings/core/common/content_settings.cc	138	operator<<	builtin Display
+components/content_settings/core/common/content_settings.cc	138	operator<<	builtin Display
+components/content_settings/core/common/content_settings_utils.h	24	(file)	constants and types of module content_settings_utils
+components/content_settings/core/common/content_settings_utils.cc	90	(file)	constants and types of module content_settings_utils
+components/content_settings/core/common/content_settings_utils.cc	90	ParseContentSettingValue	parse_content_setting_value
+components/content_settings/core/common/content_settings_utils.cc	90	ValueToContentSetting	value_to_content_setting
+components/content_settings/core/common/content_settings_utils.cc	90	ContentSettingToValue	content_setting_to_value
+components/content_settings/core/common/content_settings_utils.cc	90	ToNullableUniquePtrValue	to_nullable_unique_ptr_value
+components/content_settings/core/common/content_settings_utils.cc	90	FromNullableUniquePtrValue	from_nullable_unique_ptr_value
+components/content_settings/core/common/content_settings_utils.cc	90	PatternAppliesToSingleOrigin	pattern_applies_to_single_origin
+components/content_settings/core/common/content_settings_utils.cc	90	ToContentSetting	to_content_setting
+components/content_settings/core/common/content_settings_utils.cc	90	ToPermissionOption	to_permission_option
+components/content_settings/core/common/content_settings_utils.cc	90	GeolocationContentSettingsType	geolocation_content_settings_type
+components/cbor/diagnostic_writer.h	10	(file)	constants and types of module diagnostic_writer
+components/cbor/diagnostic_writer.cc	110	(file)	constants and types of module diagnostic_writer
+components/cbor/diagnostic_writer.cc	110	AppendHex	append_hex
+components/cbor/diagnostic_writer.cc	110	Serialize	serialize
+components/cbor/diagnostic_writer.cc	110	WriteDiagnostic	write_diagnostic

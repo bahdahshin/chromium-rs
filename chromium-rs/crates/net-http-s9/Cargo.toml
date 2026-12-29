@@ -1,0 +1,29 @@
+[package]
+name = "net-http-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/http"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s3 = { path = "../net-http-s3" }
+net-http-s4 = { path = "../net-http-s4" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+services-tracing-s1 = { path = "../services-tracing-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

@@ -1,0 +1,39 @@
+[package]
+name = "services-device-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device/generic_sensor"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-command-buffer-s12 = { path = "../gpu-command-buffer-s12" }
+gpu-command-buffer-s2 = { path = "../gpu-command-buffer-s2" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+media-base-s9 = { path = "../media-base-s9" }
+media-formats-s2 = { path = "../media-formats-s2" }
+media-formats-s3 = { path = "../media-formats-s3" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-device-s1 = { path = "../services-device-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s9 = { path = "../services-network-s9" }
+services-on-device-model-s2 = { path = "../services-on-device-model-s2" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+sql-s2 = { path = "../sql-s2" }
+url-4 = { path = "../url-4" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+storage-browser-s1 = { path = "../storage-browser-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+net/disk_cache/backend_experiment.h	18	(file)	none
+net/disk_cache/backend_experiment.h	18	IsSimpleBackendEnabledByDefaultPlatform	is_simple_backend_enabled_by_default_platform
+net/disk_cache/backend_experiment.cc	24	(file)	none
+net/disk_cache/backend_experiment.cc	24	InBackendExperiment	in_backend_experiment
+net/disk_cache/backend_experiment.cc	24	InSimpleBackendExperimentGroup	in_simple_backend_experiment_group
+net/disk_cache/backend_experiment.cc	24	InBlockfileBackendExperimentGroup	in_blockfile_backend_experiment_group
+net/disk_cache/backend_experiment.cc	24	InSqlBackendExperimentGroup	in_sql_backend_experiment_group
+net/disk_cache/basic_cache_file.h	27	(file)	BasicCacheFile type
+net/disk_cache/basic_cache_file.cc	35	(file)	FILE_OK and FILE_ERROR_* constants
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::BasicCacheFile	BasicCacheFile::new
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::IsValid	BasicCacheFile::is_valid
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::error_details	BasicCacheFile::error_details
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::Read	BasicCacheFile::read
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::Write	BasicCacheFile::write
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::GetInfo	BasicCacheFile::get_info
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::GetLength	BasicCacheFile::get_length
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::SetLength	BasicCacheFile::set_length
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::ReadAndCheck	BasicCacheFile::read_and_check
+net/disk_cache/basic_cache_file.cc	35	BasicCacheFile::WriteAndCheck	BasicCacheFile::write_and_check
+net/disk_cache/blockfile/disk_format_base.h	48	(file)	CacheAddr, BLOCK_* constants, AllocBitmap, BlockFileHeader, SparseHeader, SparseData, NUM_SPARSE_BITS, SPARSE_*_DISK_SIZE and BLOCK_FILE_HEADER_DISK_SIZE; to_bytes and from_bytes of BlockFileHeader, SparseHeader and SparseData (little-endian, checked sizes)
+net/disk_cache/blockfile/addr.h	117	(file)	FileType, Addr, MAX_BLOCK_SIZE, MAX_BLOCK_FILE, MAX_NUM_BLOCKS, FIRST_ADDITIONAL_BLOCK_FILE
+net/disk_cache/blockfile/addr.h	117	Addr::Addr	Addr::new
+net/disk_cache/blockfile/addr.h	117	Addr::Addr	Addr::from_cache_addr
+net/disk_cache/blockfile/addr.h	117	Addr::Addr	Addr::from_parts
+net/disk_cache/blockfile/addr.h	117	Addr::value	Addr::value
+net/disk_cache/blockfile/addr.h	117	Addr::set_value	Addr::set_value
+net/disk_cache/blockfile/addr.h	117	Addr::is_initialized	Addr::is_initialized
+net/disk_cache/blockfile/addr.h	117	Addr::is_separate_file	Addr::is_separate_file
+net/disk_cache/blockfile/addr.h	117	Addr::is_block_file	Addr::is_block_file
+net/disk_cache/blockfile/addr.h	117	Addr::file_type	Addr::file_type
+net/disk_cache/blockfile/addr.h	117	Addr::FileNumber	Addr::file_number
+net/disk_cache/blockfile/addr.h	117	Addr::BlockSize	Addr::block_size
+net/disk_cache/blockfile/addr.h	117	Addr::operator==	builtin PartialEq
+net/disk_cache/blockfile/addr.h	117	Addr::BlockSizeForFileType	Addr::block_size_for_file_type
+net/disk_cache/blockfile/addr.h	117	Addr::RequiredFileType	Addr::required_file_type
+net/disk_cache/blockfile/addr.h	117	Addr::RequiredBlocks	Addr::required_blocks
+net/disk_cache/blockfile/addr.h	117	Addr::reserved_bits	Addr::reserved_bits
+net/disk_cache/blockfile/addr.cc	42	(file)	none
+net/disk_cache/blockfile/addr.cc	42	Addr::start_block	Addr::start_block
+net/disk_cache/blockfile/addr.cc	42	Addr::num_blocks	Addr::num_blocks
+net/disk_cache/blockfile/addr.cc	42	Addr::SetFileNumber	Addr::set_file_number
+net/disk_cache/blockfile/addr.cc	42	Addr::SanityCheck	Addr::sanity_check
+net/disk_cache/blockfile/addr.cc	42	Addr::SanityCheckForEntry	Addr::sanity_check_for_entry
+net/disk_cache/blockfile/addr.cc	42	Addr::SanityCheckForRankings	Addr::sanity_check_for_rankings
+net/disk_cache/blockfile/bitmap.h	64	(file)	Bitmap type
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::Size	Bitmap::size
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::ArraySize	Bitmap::array_size
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::SetAll	Bitmap::set_all
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::Clear	Bitmap::clear
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::GetSpan	Bitmap::get_span
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::FindNextSetBitBeforeLimit	Bitmap::find_next_set_bit_before_limit
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::FindNextSetBit	Bitmap::find_next_set_bit
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::RequiredArraySize	required_array_size
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::GetMapForTesting	Bitmap::get_map_for_testing
+net/disk_cache/blockfile/bitmap.h	64	Bitmap::HasAllocatedMapForTesting	Bitmap::has_allocated_map_for_testing
+net/disk_cache/blockfile/bitmap.cc	210	(file)	none
+net/disk_cache/blockfile/bitmap.cc	210	FindLSBNonEmpty	find_lsb_non_empty
+net/disk_cache/blockfile/bitmap.cc	210	ToUint32Span	to_uint32_span
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Bitmap	builtin Default
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Bitmap	Bitmap::new
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Resize	Bitmap::resize
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Set	Bitmap::set
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Get	Bitmap::get
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::Toggle	Bitmap::toggle
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::SetMapElement	Bitmap::set_map_element
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::GetMapElement	Bitmap::get_map_element
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::SetMap	Bitmap::set_map
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::SetRange	Bitmap::set_range
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::TestRange	Bitmap::test_range
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::FindNextBit	Bitmap::find_next_bit
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::FindBits	Bitmap::find_bits
+net/disk_cache/blockfile/bitmap.cc	210	Bitmap::SetWordBits	Bitmap::set_word_bits
+net/disk_cache/blockfile/file_lock.h	19	(file)	FileLock type
+net/disk_cache/blockfile/file_lock.cc	33	(file)	none
+net/disk_cache/blockfile/file_lock.cc	33	Barrier	barrier
+net/disk_cache/blockfile/file_lock.cc	33	FileLock::FileLock	FileLock::new
+net/disk_cache/blockfile/file_lock.cc	33	FileLock::~FileLock	builtin Drop
+net/disk_cache/blockfile/file_lock.cc	33	FileLock::Lock	FileLock::lock
+net/disk_cache/blockfile/file_lock.cc	33	FileLock::Unlock	FileLock::unlock
+net/disk_cache/blockfile/file.h	64	(file)	File type, FileIoCallback trait
+net/disk_cache/blockfile/file.h	64	FileIOCallback::OnFileIOComplete	FileIoCallback::on_file_io_complete
+net/disk_cache/blockfile/file.cc	5	(file)	none
+net/disk_cache/blockfile/file.cc	5	File::File	builtin Default
+net/disk_cache/blockfile/file.cc	5	File::File	File::with_mixed_mode
+net/disk_cache/blockfile/file_block.h	13	(file)	FileBlock trait
+net/disk_cache/blockfile/file_block.h	13	FileBlock::as_span	FileBlock::as_span
+net/disk_cache/blockfile/file_block.h	13	FileBlock::offset	FileBlock::offset
+net/disk_cache/blockfile/file_posix.cc	130	(file)	none
+net/disk_cache/blockfile/file_posix.cc	130	File::File	File::from_file
+net/disk_cache/blockfile/file_posix.cc	130	File::Init	File::init
+net/disk_cache/blockfile/file_posix.cc	130	File::IsValid	File::is_valid
+net/disk_cache/blockfile/file_posix.cc	130	File::Read	File::read
+net/disk_cache/blockfile/file_posix.cc	130	File::Write	File::write
+net/disk_cache/blockfile/file_posix.cc	130	File::Read	File::read_async
+net/disk_cache/blockfile/file_posix.cc	130	File::Write	File::write_async
+net/disk_cache/blockfile/file_posix.cc	130	File::SetLength	File::set_length
+net/disk_cache/blockfile/file_posix.cc	130	File::GetLength	File::get_length
+net/disk_cache/blockfile/file_posix.cc	130	File::WaitForPendingIOForTesting	wait_for_pending_io_for_testing
+net/disk_cache/blockfile/file_posix.cc	130	File::DropPendingIO	drop_pending_io
+net/disk_cache/blockfile/file_posix.cc	130	File::platform_file	missing no OS file handle (PlatformFile) in safe Rust; the file is a CacheFile
+net/disk_cache/blockfile/file_posix.cc	130	File::DoRead	File::do_read
+net/disk_cache/blockfile/file_posix.cc	130	File::DoWrite	File::do_write
+net/disk_cache/blockfile/file_posix.cc	130	File::OnOperationComplete	post_callback
+net/disk_cache/blockfile/mapped_file.h	55	(file)	MappedFile type, ScopedFlush type
+net/disk_cache/blockfile/mapped_file.h	55	MappedFile::buffer	MappedFile::buffer
+net/disk_cache/blockfile/mapped_file.h	55	MappedFile::as_span	MappedFile::as_span
+net/disk_cache/blockfile/mapped_file.h	55	ScopedFlush::ScopedFlush	ScopedFlush::new
+net/disk_cache/blockfile/mapped_file.h	55	ScopedFlush::~ScopedFlush	builtin Drop
+net/disk_cache/blockfile/mapped_file.cc	24	(file)	none
+net/disk_cache/blockfile/mapped_file.cc	24	MappedFile::MappedFile	builtin Default
+net/disk_cache/blockfile/mapped_file.cc	24	MappedFile::Load	MappedFile::load
+net/disk_cache/blockfile/mapped_file.cc	24	MappedFile::Store	MappedFile::store
+net/disk_cache/blockfile/mapped_file.cc	24	MappedFile::Preload	MappedFile::preload
+net/disk_cache/blockfile/mapped_file_posix.cc	41	(file)	none
+net/disk_cache/blockfile/mapped_file_posix.cc	41	MappedFile::Init	MappedFile::init
+net/disk_cache/blockfile/mapped_file_posix.cc	41	MappedFile::Flush	MappedFile::flush
+net/disk_cache/blockfile/mapped_file_posix.cc	41	MappedFile::~MappedFile	builtin Drop
+net/disk_cache/blockfile/stress_support.h	13	(file)	stress_notreached and stress_dcheck macros
+net/disk_cache/cache_util.h	35	(file)	CHANGE_GENERATED_CODE_CACHE_SIZE_EXPERIMENT, DEFAULT_CACHE_SIZE, DiskSpace trait
+net/disk_cache/cache_util.cc	193	(file)	CHANGE_GENERATED_CODE_CACHE_SIZE_EXPERIMENT, DEFAULT_CACHE_SIZE, MAX_OLD_FOLDERS
+net/disk_cache/cache_util.cc	193	GetPrefixedName	get_prefixed_name
+net/disk_cache/cache_util.cc	193	GetTempCacheName	get_temp_cache_name
+net/disk_cache/cache_util.cc	193	CleanupTemporaryDirectories	cleanup_temporary_directories
+net/disk_cache/cache_util.cc	193	MoveDirectoryToTemporaryDirectory	move_directory_to_temporary_directory
+net/disk_cache/cache_util.cc	193	CleanupDirectoryInternal	cleanup_directory_internal
+net/disk_cache/cache_util.cc	193	PreferredCacheSizeInternal	preferred_cache_size_internal
+net/disk_cache/cache_util.cc	193	DeleteCache	delete_cache
+net/disk_cache/cache_util.cc	193	CleanupDirectory	cleanup_directory
+net/disk_cache/cache_util.cc	193	CleanupDirectorySync	cleanup_directory_sync
+net/disk_cache/cache_util.cc	193	PreferredCacheSize	preferred_cache_size
+net/disk_cache/cache_util.cc	193	PreferredCacheSizeForPath	preferred_cache_size_for_path
+net/disk_cache/cache_util_posix.cc	117	(file)	none
+net/disk_cache/cache_util_posix.cc	117	CloseDir::operator()	builtin Drop
+net/disk_cache/cache_util_posix.cc	117	DeleteEntryAt	delete_entry_at
+net/disk_cache/cache_util_posix.cc	117	DeleteDirectoryContents	delete_directory_contents
+net/disk_cache/cache_util_posix.cc	117	DeleteCacheContents	delete_cache_contents
+net/disk_cache/cache_util_posix.cc	117	MoveCache	move_cache
+net/disk_cache/blockfile/disk_format.h	91	(file)	INDEX_* and VERSION* constants, LruData, IndexHeader, Index, EntryStore, ENTRY_* and *_ENTRY constants, RankingsNode; to_bytes and from_bytes of IndexHeader, Index, EntryStore and RankingsNode (little-endian, 368, 256 and 36 bytes)
+net/disk_cache/blockfile/disk_format.cc	15	(file)	none
+net/disk_cache/blockfile/disk_format.cc	15	IndexHeader::IndexHeader	builtin Default
+net/disk_cache/blockfile/disk_format.cc	15	BlockFileHeader::BlockFileHeader	builtin Default
+net/disk_cache/blockfile/errors.h	24	(file)	ERR_* constants
+net/disk_cache/blockfile/experiments.h	16	(file)	EXPERIMENT_* constants
+net/disk_cache/blockfile/in_flight_io.h	64	(file)	BackgroundIo type, InFlightIo type, InFlightIoController trait
+net/disk_cache/blockfile/in_flight_io.h	64	BackgroundIO::result	BackgroundIo::result
+net/disk_cache/blockfile/in_flight_io.h	64	BackgroundIO::io_completed	BackgroundIo::is_io_completed
+net/disk_cache/blockfile/in_flight_io.h	64	BackgroundIO::did_notify_controller_io_signalled	BackgroundIo::did_notify_controller_io_signalled
+net/disk_cache/blockfile/in_flight_io.h	64	InFlightIO::OnOperationComplete	InFlightIoController::on_operation_complete
+net/disk_cache/blockfile/in_flight_io.cc	80	(file)	none
+net/disk_cache/blockfile/in_flight_io.cc	80	BackgroundIO::BackgroundIO	BackgroundIo::new
+net/disk_cache/blockfile/in_flight_io.cc	80	BackgroundIO::OnIOSignalled	on_io_signalled
+net/disk_cache/blockfile/in_flight_io.cc	80	BackgroundIO::Cancel	BackgroundIo::cancel
+net/disk_cache/blockfile/in_flight_io.cc	80	BackgroundIO::ClearController	BackgroundIo::clear_controller
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::InFlightIO	InFlightIo::new
+net/disk_cache/blockfile/in_flight_io.cc	80	BackgroundIO::NotifyController	notify_controller
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::WaitForPendingIO	wait_for_pending_io
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::DropPendingIO	drop_pending_io
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::OnIOComplete	on_io_complete
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::InvokeCallback	invoke_callback
+net/disk_cache/blockfile/in_flight_io.cc	80	InFlightIO::OnOperationPosted	on_operation_posted
+net/disk_cache/cache_entry_hasher.h	15	(file)	CacheEntryHasher trait (re-exported)
+net/disk_cache/cache_entry_hasher.h	15	CacheEntryHasher::GetEntryHashKey	missing here, it is in net-http-s4
+net/disk_cache/memory_entry_data_hints.h	8	(file)	HINT_* constants
+net/disk_cache/simple/simple_histogram_macros.h	37	(file)	simple_cache_histogram_name, record_simple_cache_histogram
+net/disk_cache/simple/simple_backend_version.h	11	(file)	SIMPLE_* version constants
+net/disk_cache/sql/sql_shared_cache_blob_handle.h	12	(file)	SqlSharedCacheBlobHandle trait

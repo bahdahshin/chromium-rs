@@ -1,0 +1,50 @@
+# C++ file	lines	function	in Rust
+media/formats/mp4/hevc.h	99	(file)	HEVCDecoderConfigurationRecord, HvccNalArray and parallelism_type: media_formats_mp4_3 (h265_annex_b_to_hevc_bitstream_converter); class HEVC: Hevc; class HEVCBitstreamConverter: HevcBitstreamConverter; HEVCDecoderConfigurationRecordExt trait for the box methods
+media/formats/mp4/hevc.cc	520	(file)	kAnnexBStartCode: ANNEX_B_START_CODE
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::BoxType	box_type
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::Parse	parse_box
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::Serialize	serialize
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::Parse	parse
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::ParseInternal	missing missing the parts built with ENABLE_HEVC_PARSER_AND_HW_DECODER (VPS, SPS and SEI parsing, HDR metadata); the other parts are ported as parse_internal
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::GetVideoProfile	get_video_profile
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::GetColorSpace	missing missing only built with ENABLE_HEVC_PARSER_AND_HW_DECODER, which is false in this workspace (media-base-s8)
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::GetChromaSampling	missing missing only built with ENABLE_HEVC_PARSER_AND_HW_DECODER, which is false in this workspace (media-base-s8)
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::GetHDRMetadata	missing missing only built with ENABLE_HEVC_PARSER_AND_HW_DECODER, which is false in this workspace (media-base-s8); needs a Skia HDR AGTM parser, and no crate implements the SkHdrAgtmParser trait of ui-gfx-s5 for Skia
+media/formats/mp4/hevc.cc	520	HEVCDecoderConfigurationRecord::GetAlphaMode	missing missing only built with ENABLE_HEVC_PARSER_AND_HW_DECODER, which is false in this workspace (media-base-s8)
+media/formats/mp4/hevc.cc	520	HEVC::InsertParamSetsAnnexB	insert_param_sets_annexb
+media/formats/mp4/hevc.cc	520	HEVC::ConvertConfigToAnnexB	convert_config_to_annexb
+media/formats/mp4/hevc.cc	520	HEVC::AnalyzeAnnexB	analyze_annexb
+media/formats/mp4/hevc.cc	520	HEVCBitstreamConverter::HEVCBitstreamConverter	HevcBitstreamConverter::new
+media/formats/mp4/hevc.cc	520	HEVCBitstreamConverter::ConvertAndAnalyzeFrame	convert_and_analyze_frame
+media/formats/mp4/hevc.cc	520	HEVCBitstreamConverter::Analyze	analyze
+media/formats/mp4/stream_parser_metadata_track.h	36	(file)	class StreamParserMetadataTrack: StreamParserMetadataTrack; struct RenderTrack: RenderTrack; trait MetadataTrack and IT35PrefixType: taken from media/base/metadata_track.h
+media/formats/mp4/stream_parser_metadata_track.cc	88	(file)	no constants
+media/formats/mp4/stream_parser_metadata_track.cc	88	StreamParserMetadataTrack::StreamParserMetadataTrack	StreamParserMetadataTrack::new
+media/formats/mp4/stream_parser_metadata_track.cc	88	StreamParserMetadataTrack::RenderTrack::RenderTrack	RenderTrack::new
+media/formats/mp4/stream_parser_metadata_track.cc	88	StreamParserMetadataTrack::AttachMetadataOrHoldBuffers	StreamParserMetadataTrack::attach_metadata_or_hold_buffers (with SharedBufferMetadataTrack::try_attach_metadata_shared for the shared buffers)
+media/formats/mp4/stream_parser_metadata_track.cc	88	StreamParserMetadataTrack::Reset	reset
+media/gpu/windows/d3d_status.h	80	(file)	enum D3DStatusCode: D3DStatusCode; struct D3DStatusTraits: D3DStatusTraits; using D3DStatus: D3DStatus
+media/gpu/windows/d3d_status.h	80	D3DStatusTraits::Group	group
+media/gpu/windows/d3d_status.h	80	D3DStatusTraits::OnCreateFrom	on_create_from
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	(file)	enum BufferType: BufferType; class D3DVideoDecoderWrapper: trait D3DVideoDecoderWrapper with D3DVideoDecoderWrapperState; DXVA slice structure: DxvaSliceShort
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::UseSingleTexture	use_single_texture
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::Reset	reset
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::SetPictureBuffers	set_picture_buffers
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::WaitForFrameBegins	wait_for_frame_begins
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::HasPendingBuffer	has_pending_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::SubmitSlice	submit_slice
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::SubmitDecode	submit_decode
+media/gpu/windows/d3d_video_decoder_wrapper.h	51	D3DVideoDecoderWrapper::GetBuffer	get_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	(file)	no constants; DXVA slice structures: DxvaSliceShort
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::D3DVideoDecoderWrapper	D3DVideoDecoderWrapperState::new
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::GetPictureParametersBuffer	get_picture_parameters_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::GetInverseQuantizationMatrixBuffer	get_inverse_quantization_matrix_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::GetSliceControlBuffer	get_slice_control_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::GetBitstreamBuffer	get_bitstream_buffer
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::AppendBitstreamAndSliceDataWithStartCode	append_bitstream_and_slice_data_with_start_code
+media/gpu/windows/d3d_video_decoder_wrapper.cc	104	D3DVideoDecoderWrapper::SubmitAndGetBitstreamBuffer	submit_and_get_bitstream_buffer
+media/gpu/windows/d3d_video_decoder_client.h	18	(file)	class D3DVideoDecoderClient: trait D3DVideoDecoderClient
+media/gpu/windows/d3d_video_decoder_client.h	18	D3DVideoDecoderClient::GetPicture	get_picture
+media/gpu/windows/d3d_video_decoder_client.h	18	D3DVideoDecoderClient::UpdateTimestamp	update_timestamp
+media/gpu/windows/d3d_video_decoder_client.h	18	D3DVideoDecoderClient::OutputResult	output_result
+media/gpu/windows/d3d_video_decoder_client.h	18	D3DVideoDecoderClient::GetWrapper	get_wrapper

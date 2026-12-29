@@ -1,0 +1,26 @@
+[package]
+name = "chrome-services-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/services/file_util"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-services-s2 = { path = "../chrome-services-s2" }
+chrome-services-s3 = { path = "../chrome-services-s3" }
+chrome-services-s5 = { path = "../chrome-services-s5" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+media-base-s10 = { path = "../media-base-s10" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-log-s1 = { path = "../net-log-s1" }

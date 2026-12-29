@@ -1,0 +1,19 @@
+[package]
+name = "chromeos-ash-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/tether"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }

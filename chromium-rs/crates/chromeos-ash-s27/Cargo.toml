@@ -1,0 +1,31 @@
+[package]
+name = "chromeos-ash-s27"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/osauth/impl"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s15 = { path = "../chromeos-ash-s15" }
+chromeos-ash-s19 = { path = "../chromeos-ash-s19" }
+chromeos-ash-s21 = { path = "../chromeos-ash-s21" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+
+[dev-dependencies]
+components-user-manager-s1 = { path = "../components-user-manager-s1" }

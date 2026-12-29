@@ -1,0 +1,32 @@
+[package]
+name = "components-segmentation-platform-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform/internal/execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-history-s1 = { path = "../components-history-s1" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-segmentation-platform-s8 = { path = "../components-segmentation-platform-s8" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-variations-s4 = { path = "../components-variations-s4" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s6 = { path = "../media-base-s6" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+webm-parser = { path = "../webm-parser" }

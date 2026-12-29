@@ -1,0 +1,93 @@
+# C++ file	lines	function	in Rust
+net/http/cache_body_compressor.h	46	(file)	module: constants and zstd traits (ZstdCompressionContext, ZstdCompressionContextFactory)
+net/http/cache_body_compressor.h	46	CacheBodyCompressor::output_buffer	CacheBodyCompressor::output_buffer
+net/http/cache_body_compressor.h	46	CacheBodyCompressor::output_length	CacheBodyCompressor::output_length
+net/http/cache_body_compressor.h	46	CacheBodyCompressor::total_input_bytes	CacheBodyCompressor::total_input_bytes
+net/http/cache_body_compressor.h	46	CacheBodyCompressor::set_max_uncompressed_size_for_testing	CacheBodyCompressor::set_max_uncompressed_size_for_testing
+net/http/cache_body_compressor.cc	135	(file)	module: DEFAULT_COMPRESS_INPUT_SIZE, COMPRESSION_LEVEL, zstd_compress_bound via factory
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::ZstdCCtxDeleter::operator()	builtin Drop (Box<dyn ZstdCompressionContext> drops the context)
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::~CacheBodyCompressor	builtin Drop for CacheBodyCompressor (calls reset)
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::Init	CacheBodyCompressor::init
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::Compress	CacheBodyCompressor::compress
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::Finalize	CacheBodyCompressor::finalize
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::Reset	CacheBodyCompressor::reset
+net/http/cache_body_compressor.cc	135	CacheBodyCompressor::GrowOutputBufferSizeByAtLeast	CacheBodyCompressor::grow_output_buffer
+net/http/http_auth_multi_round_parse.h	17	(file)	module: declarations only (file has no constants or types of its own)
+net/http/http_auth_multi_round_parse.cc	38	(file)	module http_auth_multi_round_parse
+net/http/http_auth_multi_round_parse.cc	38	SchemeIsValid	scheme_is_valid
+net/http/http_auth_multi_round_parse.cc	38	ParseFirstRoundChallenge	parse_first_round_challenge
+net/http/http_auth_multi_round_parse.cc	38	ParseLaterRoundChallenge	parse_later_round_challenge
+net/http/http_stream_parser.h	151	(file)	module: http_stream_parser.rs holds UploadBody, CHUNK_HEADER_FOOTER_SIZE and CompletionOnceCallback; IoState, Inner, SeekableBuffer, DrainableBuf and PendingFill are private
+net/http/http_stream_parser.h	151	HttpStreamParser::url	HttpStreamParser::url
+net/http/http_stream_parser.h	151	HttpStreamParser::method	HttpStreamParser::method
+net/http/http_stream_parser.h	151	HttpStreamParser::received_bytes	HttpStreamParser::received_bytes
+net/http/http_stream_parser.h	151	HttpStreamParser::sent_bytes	HttpStreamParser::sent_bytes
+net/http/http_stream_parser.h	151	HttpStreamParser::first_response_start_time	HttpStreamParser::first_response_start_time
+net/http/http_stream_parser.h	151	HttpStreamParser::non_informational_response_start_time	HttpStreamParser::non_informational_response_start_time
+net/http/http_stream_parser.h	151	HttpStreamParser::first_early_hints_time	HttpStreamParser::first_early_hints_time
+net/http/http_stream_parser.cc	823	(file)	module: http_stream_parser.rs holds the state machine (Inner) and the helpers below
+net/http/http_stream_parser.cc	823	GetResponseHeaderLines	get_response_header_lines
+net/http/http_stream_parser.cc	823	NetLogSendRequestBodyParams	net_log_send_request_body
+net/http/http_stream_parser.cc	823	NetLogSendRequestBody	net_log_send_request_body
+net/http/http_stream_parser.cc	823	ShouldTryReadingOnUploadError	should_try_reading_on_upload_error
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::SeekableIOBuffer	SeekableBuffer::new
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::DidConsume	SeekableBuffer::did_consume
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::BytesRemaining	SeekableBuffer::bytes_remaining
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::SetOffset	SeekableBuffer::set_offset
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::DidAppend	SeekableBuffer::did_append
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::Clear	SeekableBuffer::clear
+net/http/http_stream_parser.cc	823	HttpStreamParser::SeekableIOBuffer::capacity	SeekableBuffer::capacity
+net/http/http_stream_parser.cc	823	HttpStreamParser::HttpStreamParser	HttpStreamParser::new
+net/http/http_stream_parser.cc	823	HttpStreamParser::SendRequest	HttpStreamParser::send_request
+net/http/http_stream_parser.cc	823	HttpStreamParser::ConfirmHandshake	HttpStreamParser::confirm_handshake
+net/http/http_stream_parser.cc	823	HttpStreamParser::ReadResponseHeaders	HttpStreamParser::read_response_headers
+net/http/http_stream_parser.cc	823	HttpStreamParser::ReadResponseBody	HttpStreamParser::read_response_body
+net/http/http_stream_parser.cc	823	HttpStreamParser::OnIOComplete	on_io_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoLoop	Inner::do_loop
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendHeaders	Inner::do_send_headers
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendHeadersComplete	Inner::do_send_headers_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendBody	Inner::do_send_body
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendBodyComplete	Inner::do_send_body_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendRequestReadBodyComplete	Inner::do_send_request_read_body_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoSendRequestComplete	Inner::do_send_request_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoReadHeaders	Inner::do_read_headers
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoReadHeadersComplete	Inner::do_read_headers_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoReadBody	Inner::do_read_body
+net/http/http_stream_parser.cc	823	HttpStreamParser::DoReadBodyComplete	Inner::do_read_body_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::HandleReadHeaderResult	Inner::handle_read_header_result
+net/http/http_stream_parser.cc	823	HttpStreamParser::RunConfirmHandshakeCallback	HttpStreamParser::confirm_handshake
+net/http/http_stream_parser.cc	823	HttpStreamParser::FindAndParseResponseHeaders	Inner::find_and_parse_response_headers
+net/http/http_stream_parser.cc	823	HttpStreamParser::ParseResponseHeaders	Inner::parse_response_headers
+net/http/http_stream_parser.cc	823	HttpStreamParser::CalculateResponseBodySize	Inner::calculate_response_body_size
+net/http/http_stream_parser.cc	823	HttpStreamParser::IsResponseBodyComplete	HttpStreamParser::is_response_body_complete
+net/http/http_stream_parser.cc	823	HttpStreamParser::CanFindEndOfResponse	HttpStreamParser::can_find_end_of_response
+net/http/http_stream_parser.cc	823	HttpStreamParser::IsMoreDataBuffered	HttpStreamParser::is_more_data_buffered
+net/http/http_stream_parser.cc	823	HttpStreamParser::CanReuseConnection	HttpStreamParser::can_reuse_connection
+net/http/http_stream_parser.cc	823	HttpStreamParser::OnConnectionClose	HttpStreamParser::on_connection_close
+net/http/http_stream_parser.cc	823	HttpStreamParser::EncodeChunk	HttpStreamParser::encode_chunk
+net/http/http_stream_parser.cc	823	HttpStreamParser::ShouldMergeRequestHeadersAndBody	HttpStreamParser::should_merge_request_headers_and_body
+net/http/http_stream_parser.cc	823	HttpStreamParser::SendRequestBuffersEmpty	Inner::send_request_buffers_empty
+net/dns/host_resolver_mdns_listener_impl.h	44	(file)	module: declarations only (file has no constants or types of its own)
+net/dns/host_resolver_mdns_listener_impl.h	44	HostResolverMdnsListenerImpl::set_inner_listener	HostResolverMdnsListenerImpl::set_inner_listener
+net/dns/host_resolver_mdns_listener_impl.h	44	HostResolverMdnsListenerImpl::set_initialization_error	HostResolverMdnsListenerImpl::set_initialization_error
+net/dns/host_resolver_mdns_listener_impl.cc	93	(file)	module host_resolver_mdns_listener_impl
+net/dns/host_resolver_mdns_listener_impl.cc	93	ConvertUpdateType	convert_update_type
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::HostResolverMdnsListenerImpl	HostResolverMdnsListenerImpl::new
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::~HostResolverMdnsListenerImpl	builtin Drop
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::Start	MdnsListener::start (with start_listener)
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::OnRecordUpdate	MDnsListenerDelegate::on_record_update
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::OnNsecRecord	MDnsListenerDelegate::on_nsec_record
+net/dns/host_resolver_mdns_listener_impl.cc	93	HostResolverMdnsListenerImpl::OnCachePurged	MDnsListenerDelegate::on_cache_purged
+net/filter/gzip_source_stream.h	68	(file)	module: GzipSourceStream and its state types; the decoder is the Inflate trait
+net/filter/gzip_source_stream.cc	310	(file)	constants: HISTOGRAMS, MAX_ZLIB_HEADER_SNIFF_BYTES, MIN_BYTES_FOR_DECODING_THROUGHPUT
+net/filter/gzip_source_stream.cc	310	RecordWithEncodingVariant	record_with_encoding_variant
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::~GzipSourceStream	builtin Drop for GzipFilter (calls record_histograms; the decoder drops after)
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::Create	GzipSourceStream::create
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::GzipSourceStream	builtin GzipFilter struct literal in GzipSourceStream::create
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::Init	GzipSourceStream::create (decoder creation via InflateFactory)
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::GetTypeAsString	FilterSourceStreamImpl::get_type_as_string
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::FilterData	FilterSourceStreamImpl::filter_data (filter_data_slices)
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::Decompress	GzipFilter::decompress
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::InsertZlibHeader	GzipFilter::insert_zlib_header
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::DecodingFailed	GzipFilter::decoding_failed
+net/filter/gzip_source_stream.cc	310	GzipSourceStream::RecordHistograms	GzipFilter::record_histograms

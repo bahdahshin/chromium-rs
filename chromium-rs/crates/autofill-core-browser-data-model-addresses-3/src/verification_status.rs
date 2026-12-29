@@ -53,6 +53,13 @@ pub fn verification_status_to_str(status: VerificationStatus) -> &'static str {
     }
 }
 
+/// Prints the string representation of `status`, like C++ `operator<<`.
+impl std::fmt::Display for VerificationStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(verification_status_to_str(*self))
+    }
+}
+
 /// Returns true if `left` has a less significant verification status compared
 /// to `right`.
 pub fn is_less_significant_verification_status(
@@ -94,7 +101,7 @@ mod tests {
     use super::VerificationStatus::*;
     use super::*;
 
-    // Ports TestIsLessSignificantVerificationStatus.
+    // No C++ unit test covers this function. The expectations come from the C++ source.
     #[test]
     fn test_is_less_significant_verification_status() {
         assert!(is_less_significant_verification_status(Parsed, Formatted));
@@ -128,7 +135,7 @@ mod tests {
         ));
     }
 
-    // Ports GetMoreSignificantVerificationStatus.
+    // No C++ unit test covers this function. The expectations come from the C++ source.
     #[test]
     fn get_more_significant_verification_status_cases() {
         assert_eq!(

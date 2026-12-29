@@ -1,0 +1,20 @@
+[package]
+name = "components-autofill-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+net-base-s1 = { path = "../net-base-s1" }
+third-party-api = { path = "../third-party-api" }

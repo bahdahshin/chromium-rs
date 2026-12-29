@@ -1,0 +1,31 @@
+[package]
+name = "google-apis-common-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's google_apis/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+h264-parser = { path = "../h264-parser" }
+http-util = { path = "../http-util" }
+media-base-s2 = { path = "../media-base-s2" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s5 = { path = "../media-base-s5" }
+media-base-s9 = { path = "../media-base-s9" }
+media-formats-mp4-1 = { path = "../media-formats-mp4-1" }
+media-formats-mp4-3 = { path = "../media-formats-mp4-3" }
+net-base-s2 = { path = "../net-base-s2" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }

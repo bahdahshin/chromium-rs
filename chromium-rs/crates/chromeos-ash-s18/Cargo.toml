@@ -1,0 +1,22 @@
+[package]
+name = "chromeos-ash-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/kcer"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s17 = { path = "../chromeos-ash-s17" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+content-public-s1 = { path = "../content-public-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-ssl-s1 = { path = "../net-ssl-s1" }

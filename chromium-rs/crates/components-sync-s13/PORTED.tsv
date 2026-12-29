@@ -1,0 +1,98 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/loopback_server/persistent_tombstone_entity.h	52	(file)	module persistent_tombstone_entity
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	(file)	module persistent_tombstone_entity
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	CreateServerId	create_server_id
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::CreateFromEntity	PersistentTombstoneEntity::create_from_entity
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::CreateNewForTest	PersistentTombstoneEntity::create_new_for_test_with_id
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::CreateNewForTest	PersistentTombstoneEntity::create_new_for_test
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::CreateNewSharedForTest	PersistentTombstoneEntity::create_new_shared_for_test
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::CreateNewInternal	PersistentTombstoneEntity::create_new_internal
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::PersistentTombstoneEntity	PersistentTombstoneEntity::new
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::RequiresParentId	PersistentTombstoneEntity::requires_parent_id
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::GetParentId	PersistentTombstoneEntity::parent_id
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::SerializeAsProto	PersistentTombstoneEntity::serialize_as_proto
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::IsDeleted	PersistentTombstoneEntity::is_deleted
+components/sync/engine/loopback_server/persistent_tombstone_entity.cc	106	PersistentTombstoneEntity::GetLoopbackServerEntityType	PersistentTombstoneEntity::loopback_server_entity_type
+components/sync/engine/traffic_logger.h	11	(file)	module traffic_logger
+components/sync/engine/traffic_logger.cc	34	(file)	module traffic_logger
+components/sync/engine/traffic_logger.cc	34	LogData	log_data
+components/sync/engine/traffic_logger.cc	34	LogClientToServerMessage	log_client_to_server_message
+components/sync/engine/traffic_logger.cc	34	LogClientToServerResponse	log_client_to_server_response
+components/sync/engine/syncer_proto_util.h	65	(file)	module syncer_proto_util
+components/sync/engine/syncer_proto_util.cc	483	(file)	module syncer_proto_util
+components/sync/engine/syncer_proto_util.cc	483	ServerConnectionErrorAsSyncerError	server_connection_error_as_syncer_error
+components/sync/engine/syncer_proto_util.cc	483	PBErrorTypeToSyncProtocolErrorType	pb_error_type_to_sync_protocol_error_type
+components/sync/engine/syncer_proto_util.cc	483	PBActionToClientAction	pb_action_to_client_action
+components/sync/engine/syncer_proto_util.cc	483	IsVeryFirstGetUpdates	is_very_first_get_updates
+components/sync/engine/syncer_proto_util.cc	483	IsBirthdayRequired	is_birthday_required
+components/sync/engine/syncer_proto_util.cc	483	ErrorCodeToSyncProtocolError	error_code_to_sync_protocol_error
+components/sync/engine/syncer_proto_util.cc	483	ProcessResponseBirthday	process_response_birthday
+components/sync/engine/syncer_proto_util.cc	483	SaveBagOfChipsFromResponse	save_bag_of_chips_from_response
+components/sync/engine/syncer_proto_util.cc	483	ProcessClientCommand	process_client_command
+components/sync/engine/syncer_proto_util.cc	483	GetTypesToMigrate	get_types_to_migrate
+components/sync/engine/syncer_proto_util.cc	483	ConvertErrorPBToSyncProtocolError	convert_error_pb_to_sync_protocol_error
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::HandleClientToServerMessageResponse	SyncerProtoUtil::handle_client_to_server_message_response
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::IsSyncDisabledByAdmin	SyncerProtoUtil::is_sync_disabled_by_admin
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::GetProtocolErrorFromResponse	SyncerProtoUtil::get_protocol_error_from_response
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::SetProtocolVersion	SyncerProtoUtil::set_protocol_version
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::PostAndProcessHeaders	SyncerProtoUtil::post_and_process_headers
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::GetThrottleDelay	SyncerProtoUtil::get_throttle_delay
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::AddRequiredFieldsToClientToServerMessage	SyncerProtoUtil::add_required_fields_to_client_to_server_message
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::PostClientToServerMessage	SyncerProtoUtil::post_client_to_server_message
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::SyncEntityDebugString	SyncerProtoUtil::sync_entity_debug_string
+components/sync/engine/syncer_proto_util.cc	483	GetUpdatesResponseString	get_updates_response_string
+components/sync/engine/syncer_proto_util.cc	483	SyncerProtoUtil::ClientToServerResponseDebugString	SyncerProtoUtil::client_to_server_response_debug_string
+components/sync/model/string_ordinal.h	88	(file)	module string_ordinal
+components/sync/model/string_ordinal.cc	201	(file)	module string_ordinal
+components/sync/model/string_ordinal.cc	201	StringOrdinal::LessThanFn::operator()	LessThanFn::call
+components/sync/model/string_ordinal.cc	201	StringOrdinal::EqualsFn::operator()	EqualsFn::call
+components/sync/model/string_ordinal.cc	201	operator==	StringOrdinal::eq
+components/sync/model/string_ordinal.cc	201	StringOrdinal::StringOrdinal	StringOrdinal::new
+components/sync/model/string_ordinal.cc	201	StringOrdinal::StringOrdinal	StringOrdinal::invalid
+components/sync/model/string_ordinal.cc	201	StringOrdinal::CreateInitialOrdinal	StringOrdinal::create_initial_ordinal
+components/sync/model/string_ordinal.cc	201	StringOrdinal::IsValid	StringOrdinal::is_valid
+components/sync/model/string_ordinal.cc	201	StringOrdinal::EqualsOrBothInvalid	StringOrdinal::equals_or_both_invalid
+components/sync/model/string_ordinal.cc	201	StringOrdinal::ToDebugString	StringOrdinal::to_debug_string
+components/sync/model/string_ordinal.cc	201	StringOrdinal::LessThan	StringOrdinal::less_than
+components/sync/model/string_ordinal.cc	201	StringOrdinal::GreaterThan	StringOrdinal::greater_than
+components/sync/model/string_ordinal.cc	201	StringOrdinal::Equals	StringOrdinal::equals
+components/sync/model/string_ordinal.cc	201	StringOrdinal::CreateBetween	StringOrdinal::create_between
+components/sync/model/string_ordinal.cc	201	StringOrdinal::CreateBefore	StringOrdinal::create_before
+components/sync/model/string_ordinal.cc	201	StringOrdinal::CreateAfter	StringOrdinal::create_after
+components/sync/model/string_ordinal.cc	201	StringOrdinal::ToInternalValue	StringOrdinal::to_internal_value
+components/sync/model/string_ordinal.cc	201	StringOrdinal::IsValidOrdinalBytes	is_valid_ordinal_bytes
+components/sync/model/string_ordinal.cc	201	StringOrdinal::GetLengthWithoutTrailingZeroDigits	length_without_trailing_zero_digits
+components/sync/model/string_ordinal.cc	201	StringOrdinal::GetDigit	get_digit
+components/sync/model/string_ordinal.cc	201	StringOrdinal::GetDigitValue	get_digit_value
+components/sync/model/string_ordinal.cc	201	StringOrdinal::AddDigitValue	add_digit_value
+components/sync/model/string_ordinal.cc	201	StringOrdinal::GetProperLength	get_proper_length
+components/sync/model/string_ordinal.cc	201	StringOrdinal::ComputeMidpoint	compute_midpoint
+components/sync/model/string_ordinal.cc	201	StringOrdinal::CreateOrdinalBetween	create_ordinal_between
+components/sync/service/sync_internals_util.h	60	(file)	module sync_internals_util
+components/sync/service/sync_internals_util.cc	591	(file)	module sync_internals_util
+components/sync/service/sync_internals_util.cc	591	SeverityToString	severity_to_string
+components/sync/service/sync_internals_util.cc	591	TypeStatusMapToValueList	type_status_map_to_value_list
+components/sync/service/sync_internals_util.cc	591	StatBase::ToValue	Stat::to_value
+components/sync/service/sync_internals_util.cc	591	StatBase::StatBase	Stat::new
+components/sync/service/sync_internals_util.cc	591	StatBase::SetFromValue	Stat::set_from_value
+components/sync/service/sync_internals_util.cc	591	Stat::Stat	Stat::new
+components/sync/service/sync_internals_util.cc	591	Stat::Set	Stat::set
+components/sync/service/sync_internals_util.cc	591	Section::Section	SectionList::add_section
+components/sync/service/sync_internals_util.cc	591	Section::AddBoolStat	bool_stat
+components/sync/service/sync_internals_util.cc	591	Section::AddIntStat	int_stat
+components/sync/service/sync_internals_util.cc	591	Section::AddStringStat	string_stat
+components/sync/service/sync_internals_util.cc	591	Section::ToValue	Section::to_value
+components/sync/service/sync_internals_util.cc	591	Section::is_sensitive	field is_sensitive
+components/sync/service/sync_internals_util.cc	591	Section::AddStat	SectionList::add_stat
+components/sync/service/sync_internals_util.cc	591	SectionList::AddSection	SectionList::add_section
+components/sync/service/sync_internals_util.cc	591	SectionList::ToValue	SectionList::to_value
+components/sync/service/sync_internals_util.cc	591	GetUserActionableErrorString	get_user_actionable_error_string
+components/sync/service/sync_internals_util.cc	591	GetVersionString	get_version_string
+components/sync/service/sync_internals_util.cc	591	GetTimeStr	get_time_str
+components/sync/service/sync_internals_util.cc	591	GetTimeStrFromProto	get_time_str_from_proto
+components/sync/service/sync_internals_util.cc	591	GetTimeDeltaDebugString	get_time_delta_debug_string
+components/sync/service/sync_internals_util.cc	591	GetLastSyncedTimeString	get_last_synced_time_string
+components/sync/service/sync_internals_util.cc	591	GetConnectionStatus	get_connection_status
+components/sync/service/sync_internals_util.cc	591	GetDisableReasonsDebugString	get_disable_reasons_debug_string
+components/sync/service/sync_internals_util.cc	591	TransportStateStringToDebugString	transport_state_string_to_debug_string
+components/sync/service/sync_internals_util.cc	591	ConstructAboutInformation	construct_about_information

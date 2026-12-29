@@ -1,0 +1,108 @@
+# C++ file	lines	function	in Rust
+net/log/net_log_source_type_list.h	56	(file)	items NetLogSourceType and the list macro source_types
+net/log/net_log_source_type.h	12	(file)	items NetLogSourceType
+net/log/net_log_source.h	23	(file)	items NetLogSource
+net/log/net_log_source.cc	32	(file)	items NetLogSource::INVALID_ID
+net/log/net_log_source.cc	32	NetLogSource::NetLogSource	builtin Default
+net/log/net_log_source.cc	32	NetLogSource::NetLogSource	new
+net/log/net_log_source.cc	32	NetLogSource::NetLogSource	with_start_time
+net/log/net_log_source.cc	32	NetLogSource::IsValid	is_valid
+net/log/net_log_source.cc	32	NetLogSource::AddToEventParameters	add_to_event_parameters
+net/log/net_log_source.cc	32	NetLogSource::ToEventParameters	to_event_parameters
+net/log/net_log_event_type_list.h	659	(file)	items NetLogEventType and the list macro event_types
+net/log/net_log_event_type.h	20	(file)	items NetLogEventType, NetLogEventPhase
+net/log/net_log_event_type.cc	18	(file)	items net_log_event_type_to_string, Display for NetLogEventType
+net/log/net_log_event_type.cc	18	NetLogEventTypeToString	net_log_event_type_to_string
+net/log/net_log_event_type.cc	18	operator<<	builtin Display
+net/log/net_log_capture_mode.h	34	(file)	items NetLogCaptureMode, NetLogCaptureModeSet
+net/log/net_log_capture_mode.h	34	NetLogCaptureModeToBit	net_log_capture_mode_to_bit
+net/log/net_log_capture_mode.h	34	NetLogCaptureModeSetContains	net_log_capture_mode_set_contains
+net/log/net_log_capture_mode.h	34	NetLogCaptureModeSetAdd	net_log_capture_mode_set_add
+net/log/net_log_capture_mode.cc	20	(file)	items sanitize_url_for_net_log and the capture mode checks
+net/log/net_log_capture_mode.cc	20	NetLogCaptureIncludesSensitive	net_log_capture_includes_sensitive
+net/log/net_log_capture_mode.cc	20	NetLogCaptureIncludesSocketBytes	net_log_capture_includes_socket_bytes
+net/log/net_log_capture_mode.cc	20	SanitizeUrlForNetLog	sanitize_url_for_net_log
+net/log/net_log_values.h	25	(file)	items net_log_params_with_*, net_log_string_value, net_log_binary_value, net_log_number_value
+net/log/net_log_values.cc	67	(file)	items escape_non_ascii_and_percent and number_value_helper
+net/log/net_log_values.cc	67	NetLogNumberValueHelper	number_value_helper
+net/log/net_log_values.cc	67	NetLogStringValue	net_log_string_value
+net/log/net_log_values.cc	67	NetLogBinaryValue	net_log_binary_value
+net/log/net_log_values.cc	67	NetLogBinaryValue	net_log_binary_value
+net/log/net_log_values.cc	67	NetLogNumberValue	net_log_number_value
+net/log/net_log_values.cc	67	NetLogNumberValue	net_log_number_value
+net/log/net_log_values.cc	67	NetLogNumberValue	net_log_number_value
+net/log/net_log_values.cc	67	NetLogParamsWithInt	net_log_params_with_int
+net/log/net_log_values.cc	67	NetLogParamsWithInt64	net_log_params_with_int64
+net/log/net_log_values.cc	67	NetLogParamsWithBool	net_log_params_with_bool
+net/log/net_log_values.cc	67	NetLogParamsWithString	net_log_params_with_string
+net/log/net_log.h	151	(file)	items NetLog, ThreadSafeObserver, ThreadSafeCaptureModeObserver
+net/log/net_log.h	151	NetLog::ThreadSafeObserver::OnAddEntry	on_add_entry
+net/log/net_log.h	151	NetLog::ThreadSafeCaptureModeObserver::OnCaptureModeUpdated	on_capture_mode_updated
+net/log/net_log.h	151	NetLog::AddEntry	add_entry_with_params
+net/log/net_log.h	151	NetLog::AddEntry	add_entry_with_capture_mode
+net/log/net_log.h	151	NetLog::AddGlobalEntry	add_global_entry_with_params
+net/log/net_log.h	151	NetLog::IsCapturing	is_capturing
+net/log/net_log.h	151	NetLog::GetObserverCaptureModes	observer_capture_modes
+net/log/net_log.cc	253	(file)	items NetLog and heavily_redact_params
+net/log/net_log.cc	253	HeavilyRedactParams	heavily_redact_params
+net/log/net_log.cc	253	NetLog::ThreadSafeObserver::~ThreadSafeObserver	builtin Drop
+net/log/net_log.cc	253	NetLog::ThreadSafeObserver::capture_mode	observer_capture_mode
+net/log/net_log.cc	253	NetLog::ThreadSafeObserver::net_log	has_observer
+net/log/net_log.cc	253	NetLog::ThreadSafeCaptureModeObserver::GetObserverCaptureModes	observer_capture_modes
+net/log/net_log.cc	253	NetLog::ThreadSafeCaptureModeObserver:: AddEntryAtTimeWithMaterializedParams	add_entry_at_time_with_materialized_params
+net/log/net_log.cc	253	NetLog::Get	get
+net/log/net_log.cc	253	NetLog::NetLog	new
+net/log/net_log.cc	253	NetLog::NetLog	new
+net/log/net_log.cc	253	NetLog::AddEntry	add_entry
+net/log/net_log.cc	253	NetLog::AddGlobalEntry	add_global_entry
+net/log/net_log.cc	253	NetLog::AddGlobalEntryWithStringParams	add_global_entry_with_string_params
+net/log/net_log.cc	253	NetLog::NextID	next_id
+net/log/net_log.cc	253	NetLog::AddObserver	add_observer
+net/log/net_log.cc	253	NetLog::RemoveObserver	remove_observer
+net/log/net_log.cc	253	NetLog::AddCaptureModeObserver	add_capture_mode_observer
+net/log/net_log.cc	253	NetLog::RemoveCaptureModeObserver	remove_capture_mode_observer
+net/log/net_log.cc	253	NetLog::UpdateObserverCaptureModes	update_observer_capture_modes
+net/log/net_log.cc	253	NetLog::HasObserver	has_observer
+net/log/net_log.cc	253	NetLog::HasCaptureModeObserver	has_capture_mode_observer
+net/log/net_log.cc	253	NetLog::TickCountToString	tick_count_to_string
+net/log/net_log.cc	253	NetLog::TimeToString	time_to_string
+net/log/net_log.cc	253	NetLog::GetEventTypesAsValue	get_event_types_as_value
+net/log/net_log.cc	253	NetLog::SourceTypeToString	source_type_to_string
+net/log/net_log.cc	253	NetLog::GetSourceTypesAsValue	get_source_types_as_value
+net/log/net_log.cc	253	NetLog::EventPhaseToString	event_phase_to_string
+net/log/net_log.cc	253	NetLog::InitializeSourceIdPartition	initialize_source_id_partition
+net/log/net_log.cc	253	NetLog::AddEntryInternal	add_entry_internal
+net/log/net_log.cc	253	NetLog::AddEntryWithMaterializedParams	add_entry_with_materialized_params
+net/log/net_log.cc	253	NetLog::AddEntryAtTimeWithMaterializedParams	add_entry_at_time_with_materialized_params
+net/log/net_log_entry.h	29	(file)	items NetLogEntry
+net/log/net_log_entry.cc	43	(file)	items NetLogEntry
+net/log/net_log_entry.cc	43	NetLogEntry::NetLogEntry	new
+net/log/net_log_entry.cc	43	NetLogEntry::ToDict	to_dict
+net/log/net_log_entry.cc	43	NetLogEntry::Clone	clone
+net/log/net_log_entry.cc	43	NetLogEntry::HasParams	has_params
+net/traffic_annotation/network_traffic_annotation.h	209	(file)	items module internal, StringLiteralToHash, NetworkTrafficAnnotationTag, PartialNetworkTrafficAnnotationTag, Mutable tags, missing_traffic_annotation macro
+net/traffic_annotation/network_traffic_annotation.h	209	ComputeAnnotationHash	compute_annotation_hash
+net/traffic_annotation/network_traffic_annotation.h	209	StringLiteralToHash::StringLiteralToHash	StringLiteralToHash::new
+net/traffic_annotation/network_traffic_annotation.h	209	NetworkTrafficAnnotationTag::NotReached	NetworkTrafficAnnotationTag::not_reached
+net/traffic_annotation/network_traffic_annotation.h	209	NetworkTrafficAnnotationTag::NetworkTrafficAnnotationTag	NetworkTrafficAnnotationTag::new
+net/traffic_annotation/network_traffic_annotation.h	209	PartialNetworkTrafficAnnotationTag::PartialNetworkTrafficAnnotationTag	PartialNetworkTrafficAnnotationTag::new
+net/traffic_annotation/network_traffic_annotation.h	209	PartialNetworkTrafficAnnotationTag::PartialNetworkTrafficAnnotationTag	PartialNetworkTrafficAnnotationTag::new
+net/traffic_annotation/network_traffic_annotation.h	209	DefineNetworkTrafficAnnotation	define_network_traffic_annotation
+net/traffic_annotation/network_traffic_annotation.h	209	DefinePartialNetworkTrafficAnnotation	define_partial_network_traffic_annotation
+net/traffic_annotation/network_traffic_annotation.h	209	CompleteNetworkTrafficAnnotation	complete_network_traffic_annotation
+net/traffic_annotation/network_traffic_annotation.h	209	BranchedCompleteNetworkTrafficAnnotation	branched_complete_network_traffic_annotation
+net/traffic_annotation/network_traffic_annotation.h	209	MutableNetworkTrafficAnnotationTag::MutableNetworkTrafficAnnotationTag	builtin Default
+net/traffic_annotation/network_traffic_annotation.h	209	MutableNetworkTrafficAnnotationTag::MutableNetworkTrafficAnnotationTag	from
+net/traffic_annotation/network_traffic_annotation.h	209	MutableNetworkTrafficAnnotationTag::is_valid	MutableNetworkTrafficAnnotationTag::is_valid
+net/traffic_annotation/network_traffic_annotation.h	209	MutableNetworkTrafficAnnotationTag::reset	MutableNetworkTrafficAnnotationTag::reset
+net/traffic_annotation/network_traffic_annotation.h	209	MutableNetworkTrafficAnnotationTag::MutableNetworkTrafficAnnotationTag	MutableNetworkTrafficAnnotationTag::from_hash_code
+net/traffic_annotation/network_traffic_annotation.h	209	CreateMutableNetworkTrafficAnnotationTag	create_mutable_network_traffic_annotation_tag
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::MutablePartialNetworkTrafficAnnotationTag	builtin Default
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::MutablePartialNetworkTrafficAnnotationTag	from
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::is_valid	MutablePartialNetworkTrafficAnnotationTag::is_valid
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::reset	MutablePartialNetworkTrafficAnnotationTag::reset
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::MutablePartialNetworkTrafficAnnotationTag	builtin Default
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::MutablePartialNetworkTrafficAnnotationTag	from
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::is_valid	MutablePartialNetworkTrafficAnnotationTag::is_valid
+net/traffic_annotation/network_traffic_annotation.h	209	MutablePartialNetworkTrafficAnnotationTag::reset	MutablePartialNetworkTrafficAnnotationTag::reset
+net/storage_access_api/status.h	9	(file)	items StorageAccessApiStatus

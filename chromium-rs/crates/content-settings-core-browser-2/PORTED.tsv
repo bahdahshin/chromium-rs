@@ -1,0 +1,70 @@
+# C++ file	lines	function	in Rust
+components/content_settings/core/browser/content_settings_pref.cc	447	(file)	(file) constants, SessionModel, value_to_time, value_to_time_delta, PrefStore, ValueMap, RuleMetadata, PrefSettings, DefaultClock, time_to_value, update_pattern_entry
+components/content_settings/core/browser/content_settings_pref.cc	447	IsValueAllowedForType	is_value_allowed_for_type
+components/content_settings/core/browser/content_settings_pref.cc	447	GetTimeFromDictKey	time_from_dict_key
+components/content_settings/core/browser/content_settings_pref.cc	447	GetTimeDeltaFromDictKey	time_delta_from_dict_key
+components/content_settings/core/browser/content_settings_pref.cc	447	GetLastModified	get_last_modified
+components/content_settings/core/browser/content_settings_pref.cc	447	GetExpiration	get_expiration
+components/content_settings/core/browser/content_settings_pref.cc	447	GetLastUsed	get_last_used
+components/content_settings/core/browser/content_settings_pref.cc	447	GetLastVisit	get_last_visit
+components/content_settings/core/browser/content_settings_pref.cc	447	GetLifetime	get_lifetime
+components/content_settings/core/browser/content_settings_pref.cc	447	GetDecidedByRelatedWebsiteSets	get_decided_by_related_website_sets
+components/content_settings/core/browser/content_settings_pref.cc	447	GetAutorevocationBypassedByUser	get_autorevocation_bypassed_by_user
+components/content_settings/core/browser/content_settings_pref.cc	447	GetSessionModel	get_session_model
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::ContentSettingsPref	ContentSettingsPref::new
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::GetRuleIterator	ContentSettingsPref::get_rule_iterator
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::GetRule	ContentSettingsPref::get_rule
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::SetWebsiteSetting	ContentSettingsPref::set_website_setting
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::ClearAllContentSettingsRules	ContentSettingsPref::clear_all_content_settings_rules
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::OnShutdown	ContentSettingsPref::on_shutdown
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::GetNumExceptions	ContentSettingsPref::get_num_exceptions
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::TryLockForTesting	test only ContentSettingsPref::try_lock_for_testing
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::ReadContentSettingsFromPref	ContentSettingsPref::read_content_settings_from_pref
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::ReadSettingsFromDictionary	ContentSettingsPref::read_settings_from_dictionary
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::ShouldRemoveSetting	should_remove_setting
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::OnPrefChanged	ContentSettingsPref::on_pref_changed
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::UpdatePref	ContentSettingsPref::update_pref
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::AssertLockNotHeld	ContentSettingsPref::assert_lock_not_held
+components/content_settings/core/browser/content_settings_pref.cc	447	ContentSettingsPref::SetClockForTesting	ContentSettingsPref::set_clock_for_testing
+components/content_settings/core/browser/content_settings_pref.h	85	(file)	(file) ContentSettingsPref, in pref.rs. The registrar, the thread checker and the observer list belong to the owner
+components/content_settings/core/browser/content_settings_provider.cc	25	(file)	(file) the default GetRule of the interface, with the clock passed in
+components/content_settings/core/browser/content_settings_provider.cc	25	ProviderInterface::GetRule	ProviderInterface::get_rule
+components/content_settings/core/browser/content_settings_provider.h	32	(file)	(file) ProviderInterface, Rule, PatternMatch and RuleExpiry, in provider.rs
+components/content_settings/core/browser/content_settings_provider.h	32	ProviderInterface::GetRuleIterator	ProviderInterface::get_rule_iterator
+components/content_settings/core/browser/content_settings_provider.h	32	ProviderInterface::SetWebsiteSetting	ProviderInterface::set_website_setting
+components/content_settings/core/browser/content_settings_provider.h	32	ProviderInterface::ClearAllContentSettingsRules	ProviderInterface::clear_all_content_settings_rules
+components/content_settings/core/browser/content_settings_provider.h	32	ProviderInterface::ShutdownOnUIThread	ProviderInterface::shutdown_on_ui_thread
+components/content_settings/core/browser/content_settings_registry.cc	720	(file)	(file) constants, the Row table in ContentSettingsRegistry::init, and the sensors start value, in content_settings_registry.rs
+components/content_settings/core/browser/content_settings_registry.cc	720	Get	ContentSettingsRegistry::get
+components/content_settings/core/browser/content_settings_registry.cc	720	Register	ContentSettingsRegistry::register
+components/content_settings/core/browser/content_settings_registry.cc	720	Init	ContentSettingsRegistry::init
+components/content_settings/core/browser/content_settings_registry.cc	720	ContentSettingsRegistry::ContentSettingsRegistry	ContentSettingsRegistry::new (builds the website and permission registries that the C++ takes as arguments, then registers)
+components/content_settings/core/browser/content_settings_registry.cc	720	GetInstance	ContentSettingsRegistry::get_instance
+components/content_settings/core/browser/content_settings_registry.cc	720	begin	ContentSettingsRegistry::iter
+components/content_settings/core/browser/content_settings_registry.cc	720	end	ContentSettingsRegistry::iter
+components/content_settings/core/browser/content_settings_registry.cc	720	ContentSettingsRegistry::ContentSettingsRegistry	ContentSettingsRegistry::default
+components/content_settings/core/browser/content_settings_registry.cc	720	ResetForTest	ContentSettingsRegistry::reset_for_test
+components/content_settings/core/browser/content_settings_registry.h	56	(file)	(file) ContentSettingsRegistry in content_settings_registry.rs; the content settings info, delegate and core are in content_settings_info.rs
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	(file)	(file)
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::RegisterProfilePrefs	register_profile_prefs
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::PrefProvider	PrefProvider::new
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::~PrefProvider	PrefProvider::drop
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::GetRuleIterator	PrefProvider::get_rule_iterator
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::GetRule	PrefProvider::get_rule
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::SetWebsiteSetting	PrefProvider::set_website_setting
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::ValueForHandlingEphemeralGrant	PrefProvider::value_for_handling_ephemeral_grant
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::UpdateLastVisitTime	PrefProvider::update_last_visit_time
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::UpdateSetting	PrefProvider::update_setting
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::UpdateLastUsedTime	PrefProvider::update_last_used_time
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::SetAutorevocationBypassedByUser	PrefProvider::set_autorevocation_bypassed_by_user
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::RenewContentSetting	PrefProvider::renew_content_setting
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::ClearAllContentSettingsRules	PrefProvider::clear_all_content_settings_rules
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::ShutdownOnUIThread	PrefProvider::shutdown_on_ui_thread
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::GetPref	PrefProvider::get_pref
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::Notify	notify
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::DiscardOrMigrateObsoletePreferences	PrefProvider::discard_or_migrate_obsolete_preferences
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::MigrateGeolocationExceptions	PrefProvider::migrate_geolocation_exceptions
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::MigrateLocalNetworkAccessExceptions	PrefProvider::migrate_local_network_access_exceptions
+components/content_settings/core/browser/content_settings_pref_provider.cc	527	PrefProvider::SetClockForTesting	PrefProvider::set_clock_for_testing
+components/content_settings/core/browser/content_settings_pref_provider.h	94	(file)	(file) PrefProvider, in pref_provider.rs. ProfilePrefRegistry and PrefService are traits here
+components/content_settings/core/browser/content_settings_pref_provider.h	94	PrefProvider::supports_type	PrefProvider::supports_type

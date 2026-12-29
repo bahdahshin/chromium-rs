@@ -1,0 +1,33 @@
+[package]
+name = "net-socket-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/socket"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s8 = { path = "../net-http-s8" }
+net-log-s1 = { path = "../net-log-s1" }
+net-nqe-s1 = { path = "../net-nqe-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+websocket-frames = { path = "../websocket-frames" }
+
+[features]
+# BUILDFLAG(GOOGLE_CHROME_BRANDING) of ash/constants/ash_paths.cc.
+google-chrome-branding = []
+# BUILDFLAG(IS_CHROMEOS_DEVICE) of ash/constants/ash_paths.cc.
+chromeos-device = []

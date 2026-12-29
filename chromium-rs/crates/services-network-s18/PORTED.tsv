@@ -1,0 +1,152 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/isolation_info_mojom_traits.h	69	(file)	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::request_type	request_type_to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::top_frame_origin	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::frame_origin	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::nonce	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::network_isolation_partition	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::site_for_cookies	to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.h	69	StructTraits<network::mojom::IsolationInfoDataView, net::IsolationInfo>::frame_ancestor_relation	frame_ancestor_relation_to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	(file)	from_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	EnumTraits:: FromMojom	request_type_from_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	EnumTraits:: FromMojom	frame_ancestor_relation_from_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	EnumTraits::ToMojom	request_type_to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	EnumTraits:: ToMojom	frame_ancestor_relation_to_mojom
+services/network/public/cpp/isolation_info_mojom_traits.cc	102	StructTraits:: Read	from_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	(file)	to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	StructTraits<network::mojom::NonEmptyNetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::top_frame_site	non_empty_to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	StructTraits<network::mojom::NonEmptyNetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::is_cross_site	non_empty_to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	StructTraits<network::mojom::NonEmptyNetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::nonce	non_empty_to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	StructTraits<network::mojom::NonEmptyNetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::network_isolation_partition	non_empty_to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	UnionTraits<network::mojom::NetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::empty	to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.h	63	UnionTraits<network::mojom::NetworkAnonymizationKeyDataView, net::NetworkAnonymizationKey>::non_empty	non_empty_to_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.cc	53	(file)	from_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.cc	53	StructTraits:: Read	non_empty_from_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.cc	53	StructTraits:: Read	non_empty_from_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.cc	53	UnionTraits:: Read	from_mojom
+services/network/public/cpp/network_anonymization_key_mojom_traits.cc	53	UnionTraits::GetTag	from_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	(file)	to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	StructTraits<network::mojom::NonEmptyNetworkIsolationKeyDataView, net::NetworkIsolationKey>::top_frame_site	non_empty_to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	StructTraits<network::mojom::NonEmptyNetworkIsolationKeyDataView, net::NetworkIsolationKey>::frame_site	non_empty_to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	StructTraits<network::mojom::NonEmptyNetworkIsolationKeyDataView, net::NetworkIsolationKey>::nonce	non_empty_to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	StructTraits<network::mojom::NonEmptyNetworkIsolationKeyDataView, net::NetworkIsolationKey>::network_isolation_partition	non_empty_to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	UnionTraits<network::mojom::NetworkIsolationKeyDataView, net::NetworkIsolationKey>::empty	to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.h	67	UnionTraits<network::mojom::NetworkIsolationKeyDataView, net::NetworkIsolationKey>::non_empty	non_empty_to_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.cc	51	(file)	from_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.cc	51	StructTraits:: Read	non_empty_from_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.cc	51	StructTraits:: Read	non_empty_from_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.cc	51	UnionTraits:: Read	from_mojom
+services/network/public/cpp/network_isolation_key_mojom_traits.cc	51	UnionTraits::GetTag	from_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	(file)	to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::HttpVersionDataView, net::HttpVersion>::major_value	http_version_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::HttpVersionDataView, net::HttpVersion>::minor_value	http_version_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::ResolveErrorInfoDataView, net::ResolveErrorInfo>::error	resolve_error_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::ResolveErrorInfoDataView, net::ResolveErrorInfo>::is_secure_network_error	resolve_error_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::HostPortPairDataView, net::HostPortPair>::host	host_port_pair_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::HostPortPairDataView, net::HostPortPair>::port	host_port_pair_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::ProxyServerDataView, net::ProxyServer>::scheme	proxy_server_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::ProxyChainDataView, net::ProxyChain>::proxy_servers	proxy_chain_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::IsNull	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::SetToNull	ssl_cert_request_info_from_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::host_and_port	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::is_proxy	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::cert_authorities	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>::signature_algorithms	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::NetLogSourceDataView, net::NetLogSource>::source_id	net_log_source_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::NetLogSourceDataView, net::NetLogSource>::source_type	net_log_source_to_mojom
+services/network/public/cpp/network_param_mojom_traits.h	138	StructTraits<network::mojom::NetLogSourceDataView, net::NetLogSource>::start_time	net_log_source_to_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	(file)	from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits::Read	http_version_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits::Read	resolve_error_info_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits:: Read	host_port_pair_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	EnumTraits::ToMojom	proxy_scheme_to_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	EnumTraits::FromMojom	proxy_scheme_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits::host_and_port	ssl_cert_request_info_to_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits::Read	proxy_server_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits::Read	proxy_chain_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits<network::mojom::SSLCertRequestInfoDataView, scoped_refptr<net::SSLCertRequestInfo>>:: Read	ssl_cert_request_info_from_mojom
+services/network/public/cpp/network_param_mojom_traits.cc	174	StructTraits:: Read	net_log_source_from_mojom
+services/network/public/cpp/network_quality_tracker.h	89	(file)	(file) EffectiveConnectionTypeObserver
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::EffectiveConnectionTypeObserver::OnEffectiveConnectionTypeChanged	on_effective_connection_type_changed
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::EffectiveConnectionTypeObserver::EffectiveConnectionTypeObserver	builtin trait, no constructor
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::EffectiveConnectionTypeObserver::~EffectiveConnectionTypeObserver	builtin Drop
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::RTTAndThroughputEstimatesObserver::OnRTTOrThroughputEstimatesComputed	on_rtt_or_throughput_estimates_computed
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::RTTAndThroughputEstimatesObserver::~RTTAndThroughputEstimatesObserver	builtin Drop
+services/network/public/cpp/network_quality_tracker.h	89	NetworkQualityTracker::RTTAndThroughputEstimatesObserver::RTTAndThroughputEstimatesObserver	builtin trait, no constructor
+services/network/public/cpp/network_quality_tracker.cc	134	(file)	NetworkQualityTracker
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::NetworkQualityTracker	new
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::~NetworkQualityTracker	builtin Drop
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::GetEffectiveConnectionType	get_effective_connection_type
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::GetHttpRTT	get_http_rtt
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::GetTransportRTT	get_transport_rtt
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::GetDownstreamThroughputKbps	get_downstream_throughput_kbps
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::AddEffectiveConnectionTypeObserver	add_effective_connection_type_observer
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::RemoveEffectiveConnectionTypeObserver	remove_effective_connection_type_observer
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::AddRTTAndThroughputEstimatesObserver	add_rtt_and_throughput_estimates_observer
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::RemoveRTTAndThroughputEstimatesObserver	remove_rtt_and_throughput_estimates_observer
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::ReportEffectiveConnectionTypeForTesting	report_effective_connection_type_for_testing
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::ReportRTTsAndThroughputForTesting	report_rtts_and_throughput_for_testing
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::NetworkQualityTracker	new
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::OnNetworkQualityChanged	on_network_quality_changed
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::InitializeMojoChannel	initialize_mojo_channel
+services/network/public/cpp/network_quality_tracker.cc	134	NetworkQualityTracker::HandleNetworkServicePipeBroken	handle_network_service_pipe_broken
+services/network/public/cpp/originating_process_id_mojom_traits.h	36	(file)	to_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.h	36	UnionTraits<network::mojom::OriginatingProcessIdDataView, network::OriginatingProcessId>::GetTag	to_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.h	36	UnionTraits<network::mojom::OriginatingProcessIdDataView, network::OriginatingProcessId>::renderer_process_id	to_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.h	36	StructTraits<network::mojom::BrowserProcessIdDataView, network::mojom::BrowserProcessId>::Read	from_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.cc	35	(file)	from_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.cc	35	UnionTraits:: browser_process_id	to_mojom
+services/network/public/cpp/originating_process_id_mojom_traits.cc	35	UnionTraits:: Read	from_mojom
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.h	37	(file)	WebTransportKeyingMaterialParams
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.h	37	StructTraits<network::mojom::WebTransportKeyingMaterialParamsDataView, network::WebTransportKeyingMaterialParams>::label	to_mojom
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.h	37	StructTraits<network::mojom::WebTransportKeyingMaterialParamsDataView, network::WebTransportKeyingMaterialParams>::context	to_mojom
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.h	37	StructTraits<network::mojom::WebTransportKeyingMaterialParamsDataView, network::WebTransportKeyingMaterialParams>::output_length	to_mojom
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.cc	20	(file)	from_mojom
+services/network/public/cpp/web_transport_keying_material_params_mojom_traits.cc	20	StructTraits:: Read	from_mojom
+services/shape_detection/face_detection_provider_impl.h	22	(file)	FaceDetectionProviderImpl
+services/shape_detection/face_detection_provider_impl.h	22	FaceDetectionProviderImpl::Create	FaceDetectionProviderImpl::create
+services/shape_detection/face_detection_provider_impl.cc	10	(file)	FaceDetectionProviderImpl
+services/shape_detection/face_detection_provider_impl.cc	10	FaceDetectionProviderImpl::CreateFaceDetection	FaceDetectionProviderImpl::create_face_detection
+services/viz/privileged/cpp/context_lost_reason_mojom_traits.h	52	(file)	to_mojom
+services/viz/privileged/cpp/context_lost_reason_mojom_traits.h	52	EnumTraits<viz::mojom::ContextLostReason, gpu::error::ContextLostReason>::ToMojom	to_mojom
+services/viz/privileged/cpp/context_lost_reason_mojom_traits.h	52	EnumTraits<viz::mojom::ContextLostReason, gpu::error::ContextLostReason>::FromMojom	from_mojom
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.h	50	(file)	TracingObserverProto
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	(file)	TracePacket
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	OsDumpAsProtoInto	os_dump_as_proto_into
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	MemoryDumpLevelOfDetailToProto	level_of_detail_to_proto
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::GetInstance	TracingObserverProto::get_instance
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::ResetForTesting	TracingObserverProto::reset_for_testing
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::AddChromeDumpToTraceIfEnabled	TracingObserverProto::add_chrome_dump_to_trace_if_enabled
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::AddOsDumpToTraceIfEnabled	TracingObserverProto::add_os_dump_to_trace_if_enabled
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::MemoryMapsAsProtoInto	memory_maps_as_proto_into
+services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc	154	TracingObserverProto::SetOnChromeDumpCallbackForTesting	TracingObserverProto::set_on_chrome_dump_callback_for_testing
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	(file)	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	StructTraits<audio::mojom::AudioDeviceDescriptionDataView, media::AudioDeviceDescription>::device_name	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	StructTraits<audio::mojom::AudioDeviceDescriptionDataView, media::AudioDeviceDescription>::unique_id	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	StructTraits<audio::mojom::AudioDeviceDescriptionDataView, media::AudioDeviceDescription>::group_id	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	StructTraits<audio::mojom::AudioDeviceDescriptionDataView, media::AudioDeviceDescription>::is_system_default	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.h	33	StructTraits<audio::mojom::AudioDeviceDescriptionDataView, media::AudioDeviceDescription>::is_communications_device	to_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.cc	13	(file)	from_mojom
+services/audio/public/cpp/audio_device_description_mojom_traits.cc	13	StructTraits:: Read	from_mojom
+services/audio/public/cpp/audio_system_to_service_adapter.h	53	(file)	AudioSystemToServiceAdapter
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	(file)	Reply
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	ToTraceId	missing trace event helper; tracing is left out of this crate, as the porting rules allow
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	ParamsToString	missing trace event helper; tracing is left out of this crate, as the porting rules allow
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	GetTraceEvent	missing trace event helper; tracing is left out of this crate, as the porting rules allow
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	WrapGetStreamParametersReply	missing trace event helper; tracing is left out of this crate, as the porting rules allow; the callback is passed on by reply()
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	WrapHasDevicesReply	missing trace event helper; tracing is left out of this crate, as the porting rules allow; the callback is passed on by reply()
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	WrapGetDeviceDescriptionsReply	missing trace event helper; tracing is left out of this crate, as the porting rules allow; the callback is passed on by reply()
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	WrapGetAssociatedOutputDeviceIDReply	missing trace event helper; tracing is left out of this crate, as the porting rules allow; the callback is passed on by reply()
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	WrapGetInputDeviceInfoReply	missing trace event helper; tracing is left out of this crate, as the porting rules allow; the callback is passed on by reply()
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::AudioSystemToServiceAdapter	AudioSystemToServiceAdapter::new
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::AudioSystemToServiceAdapter	AudioSystemToServiceAdapter::new_without_disconnect_timeout
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::~AudioSystemToServiceAdapter	builtin Drop of Shared, which closes the pipe; the trace event is left out
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetInputStreamParameters	AudioSystemToServiceAdapter::get_input_stream_parameters
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetOutputStreamParameters	AudioSystemToServiceAdapter::get_output_stream_parameters
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::HasInputDevices	AudioSystemToServiceAdapter::has_input_devices
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::HasOutputDevices	AudioSystemToServiceAdapter::has_output_devices
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetDeviceDescriptions	AudioSystemToServiceAdapter::get_device_descriptions
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetAssociatedOutputDeviceID	AudioSystemToServiceAdapter::get_associated_output_device_id
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetInputDeviceInfo	AudioSystemToServiceAdapter::get_input_device_info
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::GetSystemInfo	Shared::system_info
+services/audio/public/cpp/audio_system_to_service_adapter.cc	266	AudioSystemToServiceAdapter::OnConnectionError	Shared::on_connection_error

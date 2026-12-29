@@ -1,0 +1,101 @@
+# C++ file	lines	function	in Rust
+remoting/host/linux/dbus_interfaces/gen_dbus_interface.cc	139	(file)	ArgInfo, MethodInfo, PropertyInfo, SignalInfo, InterfaceInfo, NodeInfo
+remoting/host/linux/dbus_interfaces/gen_dbus_interface.cc	139	HeaderGuard	header_guard
+remoting/host/linux/dbus_interfaces/gen_dbus_interface.cc	139	Namespace	namespace
+remoting/host/linux/dbus_interfaces/gen_dbus_interface.cc	139	WriteParameters	write_parameters
+remoting/host/linux/dbus_interfaces/gen_dbus_interface.cc	139	main	run
+remoting/host/linux/dbus_interfaces/org_gnome_Mutter_DisplayConfig.h	195	(file)	org_gnome_mutter_display_config
+remoting/host/linux/gnome_display_config_dbus_client.h	79	(file)	GnomeDisplayConfigDBusClient
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	(file)	gnome_display_config_dbus_client
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	VariantToString	variant_to_string
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::PendingSubscription::PendingSubscription	builtin struct PendingSubscription
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::GnomeDisplayConfigDBusClient	GnomeDisplayConfigDBusClient::new
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::~GnomeDisplayConfigDBusClient	builtin Drop; in-flight replies are ignored through Weak
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::Init	GnomeDisplayConfigDBusClient::init
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::GetMonitorsConfig	GnomeDisplayConfigDBusClient::get_monitors_config
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::ApplyMonitorsConfig	GnomeDisplayConfigDBusClient::apply_monitors_config
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::SubscribeMonitorsChanged	GnomeDisplayConfigDBusClient::subscribe_monitors_changed
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::FakeDisplayConfigForTest	GnomeDisplayConfigDBusClient::fake_display_config_for_test
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::GetWeakPtr	GnomeDisplayConfigDBusClient::get_weak_ptr
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnDBusGetReply	GnomeDisplayConfigDBusClient::init
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnDisplayConfigCurrentStateReply	call_dbus_get_current_state
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnApplyMonitorsConfigReply	GnomeDisplayConfigDBusClient::apply_monitors_config
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::CallDBusGetCurrentState	call_dbus_get_current_state
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnDBusGet	on_dbus_get
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::SubscribeDBusMonitorsChanged	subscribe_dbus_monitors_changed
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnDisplayConfigCurrentState	on_display_config_current_state
+remoting/host/linux/gnome_display_config_dbus_client.cc	264	GnomeDisplayConfigDBusClient::OnDisplayConfigCurrentStateError	on_display_config_current_state_error
+remoting/host/linux/gnome_display_config_monitor.h	54	(file)	GnomeDisplayConfigMonitor::Subscription
+remoting/host/linux/gnome_display_config_monitor.h	54	GnomeDisplayConfigMonitor::current_config	GnomeDisplayConfigMonitor::current_config
+remoting/host/linux/gnome_display_config_monitor.cc	74	(file)	Subscription
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::GnomeDisplayConfigMonitor	GnomeDisplayConfigMonitor::new
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::Start	start
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::QueryDisplayConfig	query_display_config
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::AddCallback	GnomeDisplayConfigMonitor::add_callback
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::GetWeakPtr	GnomeDisplayConfigMonitor::get_weak_ptr
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::OnGnomeDisplayConfigReceived	on_gnome_display_config_received
+remoting/host/linux/gnome_display_config_monitor.cc	74	GnomeDisplayConfigMonitor::CallWithCurrentConfig	run_pending_callbacks
+remoting/host/linux/systemd_user_env_setter.h	8	(file)	set_systemd_user_environment
+remoting/host/linux/systemd_user_env_setter.cc	168	(file)	EnvironmentMap
+remoting/host/linux/systemd_user_env_setter.cc	168	SdBusError::~SdBusError	builtin Drop: nothing to free
+remoting/host/linux/systemd_user_env_setter.cc	168	SdBusError::get	SdBusError::get
+remoting/host/linux/systemd_user_env_setter.cc	168	SdBusError::operator->	builtin operator->: the message is read with SdBusError::get
+remoting/host/linux/systemd_user_env_setter.cc	168	ParseEnvironment	parse_environment
+remoting/host/linux/systemd_user_env_setter.cc	168	GetPipeWireSocketPath	get_pipewire_socket_path
+remoting/host/linux/systemd_user_env_setter.cc	168	SetSystemdUserEnvironment	set_systemd_user_environment
+remoting/host/security_key/security_key_message.h	44	(file)	SecurityKeyMessageType, SecurityKeyMessageCallback
+remoting/host/security_key/security_key_message.h	44	SecurityKeyMessage::type	SecurityKeyMessage::type_
+remoting/host/security_key/security_key_message.h	44	SecurityKeyMessage::payload	SecurityKeyMessage::payload
+remoting/host/security_key/security_key_message.cc	58	(file)	HEADER_SIZE_BYTES
+remoting/host/security_key/security_key_message.cc	58	SecurityKeyMessage::IsValidMessageSize	SecurityKeyMessage::is_valid_message_size
+remoting/host/security_key/security_key_message.cc	58	SecurityKeyMessage::MessageTypeFromValue	SecurityKeyMessage::message_type_from_value
+remoting/host/security_key/security_key_message.cc	58	SecurityKeyMessage::CreateMessageForTest	SecurityKeyMessage::create_message_for_test
+remoting/host/security_key/security_key_message.cc	58	SecurityKeyMessage::ParseMessage	SecurityKeyMessage::parse_message
+remoting/host/security_key/security_key_socket.h	55	(file)	SecurityKeySocket
+remoting/host/security_key/security_key_socket.h	55	SecurityKeySocket::socket_read_error	SecurityKeySocket::socket_read_error
+remoting/host/security_key/security_key_socket.cc	180	(file)	MAX_REQUEST_LENGTH
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::SecurityKeySocket	SecurityKeySocket::new
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::~SecurityKeySocket	builtin Drop; the C++ destructor only checks the thread
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::GetAndClearRequestData	SecurityKeySocket::get_and_clear_request_data
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::SendResponse	SecurityKeySocket::send_response
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::SendSshError	SecurityKeySocket::send_ssh_error
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::StartReadingRequest	SecurityKeySocket::start_reading_request
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::OnDataWritten	on_data_written
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::DoWrite	do_write
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::OnDataRead	on_data_read
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::DoRead	do_read
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::IsRequestComplete	is_request_complete
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::IsRequestTooLarge	is_request_too_large
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::GetRequestLength	get_request_length
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::GetResponseLengthAsBytes	get_response_length_as_bytes
+remoting/host/security_key/security_key_socket.cc	180	SecurityKeySocket::ResetTimer	reset_timer
+remoting/host/setup/daemon_controller_delegate_linux_single_process.h	31	(file)	DaemonControllerDelegateLinuxSingleProcess
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	(file)	DAEMON_SCRIPT
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	GetScriptPath	get_script_path
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	RunHostScript	run_host_script
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::GetConfigPath	get_config_path
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::GetState	DaemonControllerDelegateLinuxSingleProcess::get_state
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::GetConfig	DaemonControllerDelegateLinuxSingleProcess::get_config
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::CheckPermission	DaemonControllerDelegateLinuxSingleProcess::check_permission
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::SetConfigAndStart	DaemonControllerDelegateLinuxSingleProcess::set_config_and_start
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::UpdateConfig	DaemonControllerDelegateLinuxSingleProcess::update_config
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::Stop	DaemonControllerDelegateLinuxSingleProcess::stop
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::GetUsageStatsConsent	DaemonControllerDelegateLinuxSingleProcess::get_usage_stats_consent
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::is_privileged	DaemonControllerDelegateLinuxSingleProcess::is_privileged
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::is_multi_process	DaemonControllerDelegateLinuxSingleProcess::is_multi_process
+remoting/host/setup/daemon_controller_delegate_linux_single_process.cc	223	DaemonControllerDelegateLinuxSingleProcess::set_start_host_after_setup	DaemonControllerDelegateLinuxSingleProcess::set_start_host_after_setup
+remoting/signaling/iq_sender.h	61	(file)	IqSender, IqRequest, IqMessage, IqReply
+remoting/signaling/iq_sender.cc	102	(file)	IqSignalStrategy
+remoting/signaling/iq_sender.cc	102	IqSender::IqSender	IqSender::new
+remoting/signaling/iq_sender.cc	102	IqSender::~IqSender	builtin Drop for IqSender: removes the listener
+remoting/signaling/iq_sender.cc	102	IqSender::SendIq	IqSender::send_iq
+remoting/signaling/iq_sender.cc	102	IqSender::RemoveRequest	SenderState::remove_request
+remoting/signaling/iq_sender.cc	102	IqSender::OnSignalingStateChanged	SenderListener::on_signaling_state_changed
+remoting/signaling/iq_sender.cc	102	IqSender::OnSignalingReply	SenderListener::on_signaling_reply
+remoting/signaling/iq_sender.cc	102	IqRequest::IqRequest	builtin struct literal in IqSender::send_iq
+remoting/signaling/iq_sender.cc	102	IqRequest::~IqRequest	builtin Drop for IqRequest
+remoting/signaling/iq_sender.cc	102	IqRequest::SetTimeout	IqRequest::set_timeout
+remoting/signaling/iq_sender.cc	102	IqRequest::CallCallback	RequestCore::call_callback
+remoting/signaling/iq_sender.cc	102	IqRequest::OnTimeout	RequestCore::on_timeout
+remoting/signaling/iq_sender.cc	102	IqRequest::OnResponse	RequestCore::on_response
+remoting/signaling/iq_sender.cc	102	IqRequest::DeliverResponse	RequestCore::deliver_response

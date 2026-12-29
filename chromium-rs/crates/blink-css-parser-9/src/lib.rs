@@ -92,8 +92,7 @@
 //!   versions do. The helpers in [`token`] follow that.
 //! - `DCHECK`s are dropped. Where a C++ `DCHECK` guards a value that the
 //!   parser can reach, the port returns a value instead. In the font-variant
-//!   parsers, a second `FinalizeValue` call returns `normal`, where the C++
-//!   code dereferences a null list.
+//!   parsers, a second `FinalizeValue` call returns `normal`.
 //! - `RestoringBlockGuard` is written as explicit save, enter, exit and restore
 //!   calls on the stream. The result is the same, because the guard restores
 //!   the position before the block on failure, and consumes the closing token

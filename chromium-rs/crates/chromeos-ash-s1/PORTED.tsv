@@ -1,0 +1,170 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/dbus/audio/audio_node.h	45	(file)	NUMBER_OF_VOLUME_STEPS_DEFAULT, AudioNode (fields), AudioNodeList, EFFECT_TYPE_* bits
+chromeos/ash/components/dbus/audio/audio_node.cc	74	(file)	AudioNode: derived Default and Clone; default constructor and copy constructor are derives
+chromeos/ash/components/dbus/audio/audio_node.cc	74	AudioNode::AudioNode	AudioNode::new
+chromeos/ash/components/dbus/audio/audio_node.cc	74	AudioNode::ToString	AudioNode::to_string_repr
+chromeos/ash/components/dbus/audio/audio_node.cc	74	AudioNode::StableDeviceIdVersion	AudioNode::stable_device_id_version
+chromeos/ash/components/dbus/audio/audio_node.cc	74	AudioNode::StableDeviceId	AudioNode::stable_device_id
+chromeos/ash/components/audio/audio_device.h	86	(file)	AudioDeviceType, AUDIO_DEVICE_TYPE_MAX_VALUE, USER_PRIORITY_*, AudioDevice (fields), AudioDeviceList, AudioDeviceMap, AudioDeviceCompare
+chromeos/ash/components/audio/audio_device.h	86	AudioDevice::is_for_simple_usage	AudioDevice::is_for_simple_usage
+chromeos/ash/components/audio/audio_device.h	86	AudioDevice::has_privilege	AudioDevice::has_privilege
+chromeos/ash/components/audio/audio_device.cc	213	(file)	AudioDevice: Default; copy and assignment are derived Clone
+chromeos/ash/components/audio/audio_device.cc	213	GetDevicePriority	get_device_priority
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::GetTypeString	AudioDevice::get_type_string
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::GetAudioType	AudioDevice::get_audio_type
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::AudioDevice	AudioDevice::from_node
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::ToString	AudioDevice::to_string_repr
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::IsExternalDevice	AudioDevice::is_external_device
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::IsInternalMic	AudioDevice::is_internal_mic
+chromeos/ash/components/audio/audio_device.cc	213	AudioDevice::IsInternalSpeaker	AudioDevice::is_internal_speaker
+chromeos/ash/components/audio/audio_device.cc	213	LessBuiltInPriority	less_built_in_priority
+chromeos/ash/components/audio/audio_device.cc	213	LessUserPriority	less_user_priority
+chromeos/ash/components/audio/audio_device.cc	213	AudioDeviceCompare::operator()	AudioDeviceCompare::compare
+chromeos/ash/components/audio/audio_device_encoding.h	12	(file)	encode_audio_device_set, encode_before_and_after_audio_device_sets
+chromeos/ash/components/audio/audio_device_encoding.cc	56	(file)	SINGLE_DEVICE_SET_BIT_SIZE (14) as const in the file
+chromeos/ash/components/audio/audio_device_encoding.cc	56	GetBitPositionFromDeviceType	get_bit_position_from_device_type
+chromeos/ash/components/audio/audio_device_encoding.cc	56	CountDevice	count_device
+chromeos/ash/components/audio/audio_device_encoding.cc	56	EncodeAudioDeviceSet	encode_audio_device_set
+chromeos/ash/components/audio/audio_device_encoding.cc	56	EncodeBeforeAndAfterAudioDeviceSets	encode_before_and_after_audio_device_sets
+chromeos/ash/components/audio/audio_device_id.h	15	(file)	get_versioned_device_id_string, get_device_id_string, parse_device_id, get_device_set_id_string
+chromeos/ash/components/audio/audio_device_id.cc	66	(file)	separator constants as private consts in the file
+chromeos/ash/components/audio/audio_device_id.cc	66	AudioDeviceIdListToString	audio_device_id_list_to_string
+chromeos/ash/components/audio/audio_device_id.cc	66	GetVersionedDeviceIdString	get_versioned_device_id_string
+chromeos/ash/components/audio/audio_device_id.cc	66	GetDeviceIdString	get_device_id_string
+chromeos/ash/components/audio/audio_device_id.cc	66	ParseDeviceId	parse_device_id
+chromeos/ash/components/audio/audio_device_id.cc	66	GetDeviceSetIdString	get_device_set_id_string
+chromeos/ash/components/audio/audio_pref_observer.h	14	(file)	AudioPrefObserver trait
+chromeos/ash/components/audio/audio_pref_observer.h	14	AudioPrefObserver::OnAudioPolicyPrefChanged	AudioPrefObserver::on_audio_policy_pref_changed
+chromeos/ash/components/audio/audio_pref_observer.h	14	AudioPrefObserver::OnVoiceIsolationPrefChanged	AudioPrefObserver::on_voice_isolation_pref_changed
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	(file)	AudioDevicesPrefHandler trait, DEFAULT_*_PERCENT consts
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetOutputVolumeValue	AudioDevicesPrefHandler::get_output_volume_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetInputGainValue	AudioDevicesPrefHandler::get_input_gain_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetVolumeGainValue	AudioDevicesPrefHandler::set_volume_gain_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetMuteValue	AudioDevicesPrefHandler::get_mute_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetMuteValue	AudioDevicesPrefHandler::set_mute_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetVoiceIsolationState	AudioDevicesPrefHandler::get_voice_isolation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetVoiceIsolationState	AudioDevicesPrefHandler::set_voice_isolation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetVoiceIsolationPreferredEffect	AudioDevicesPrefHandler::get_voice_isolation_preferred_effect
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetVoiceIsolationPreferredEffect	AudioDevicesPrefHandler::set_voice_isolation_preferred_effect
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetKrispNoiseCancellationState	AudioDevicesPrefHandler::get_krisp_noise_cancellation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetKrispNoiseCancellationState	AudioDevicesPrefHandler::set_krisp_noise_cancellation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetNoiseCancellationState	AudioDevicesPrefHandler::get_noise_cancellation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetNoiseCancellationState	AudioDevicesPrefHandler::set_noise_cancellation_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetStyleTransferState	AudioDevicesPrefHandler::get_style_transfer_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetStyleTransferState	AudioDevicesPrefHandler::set_style_transfer_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetDeviceActive	AudioDevicesPrefHandler::set_device_active
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetDeviceActive	AudioDevicesPrefHandler::get_device_active
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetUserPriorityHigherThan	AudioDevicesPrefHandler::set_user_priority_higher_than
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetUserPriority	AudioDevicesPrefHandler::get_user_priority
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetPreferredDeviceFromPreferenceSet	AudioDevicesPrefHandler::get_preferred_device_from_preference_set
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::UpdateDevicePreferenceSet	AudioDevicesPrefHandler::update_device_preference_set
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetMostRecentActivatedDeviceIdList	AudioDevicesPrefHandler::get_most_recent_activated_device_id_list
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::UpdateMostRecentActivatedDeviceIdList	AudioDevicesPrefHandler::update_most_recent_activated_device_id_list
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetAudioOutputAllowedValue	AudioDevicesPrefHandler::get_audio_output_allowed_value
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::AddAudioPrefObserver	AudioDevicesPrefHandler::add_audio_pref_observer
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::RemoveAudioPrefObserver	AudioDevicesPrefHandler::remove_audio_pref_observer
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::DropLeastRecentlySeenDevices	AudioDevicesPrefHandler::drop_least_recently_seen_devices
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetForceRespectUiGainsState	AudioDevicesPrefHandler::get_force_respect_ui_gains_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetForceRespectUiGainsState	AudioDevicesPrefHandler::set_force_respect_ui_gains_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetHfpMicSrState	AudioDevicesPrefHandler::get_hfp_mic_sr_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetHfpMicSrState	AudioDevicesPrefHandler::set_hfp_mic_sr_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::GetSpatialAudioState	AudioDevicesPrefHandler::get_spatial_audio_state
+chromeos/ash/components/audio/audio_devices_pref_handler.h	71	AudioDevicesPrefHandler::SetSpatialAudioState	AudioDevicesPrefHandler::set_spatial_audio_state
+chromeos/ash/components/audio/device_activate_type.h	12	(file)	DeviceActivateType, DEVICE_ACTIVATE_TYPE_MAX_VALUE
+chromeos/ash/components/boca/session_api/constants.h	124	(file)	constants (CREATE_SESSION_URL_TEMPLATE and the rest), TRAFFIC_ANNOTATION
+chromeos/ash/components/boca/session_api/constants.cc	30	(file)	TRAFFIC_ANNOTATION in boca_constants.rs
+chromeos/ash/components/cryptohome/error_types.h	35	(file)	ErrorWrapper, CryptohomeErrorTypes trait (stands for user_data_auth types)
+chromeos/ash/components/cryptohome/error_types.h	35	ErrorWrapper::code	ErrorWrapper::code
+chromeos/ash/components/cryptohome/error_types.cc	77	(file)	ErrorWrapper: Clone is the copy constructor and copy assignment
+chromeos/ash/components/cryptohome/error_types.cc	77	CloneInfo	clone_info
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::ErrorWrapper	ErrorWrapper::new
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::ErrorWrapper	builtin Clone
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::operator=	ErrorWrapper::clone_from
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::info	ErrorWrapper::info
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::success	ErrorWrapper::success
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::CreateFrom	ErrorWrapper::create_from
+chromeos/ash/components/cryptohome/error_types.cc	77	ErrorWrapper::CreateFromErrorCodeOnly	ErrorWrapper::create_from_error_code_only
+chromeos/ash/components/cryptohome/error_types.cc	77	operator<<	ErrorWrapper::fmt
+chromeos/ash/components/cryptohome/error_util.h	12	(file)	has_error, error_matches
+chromeos/ash/components/cryptohome/error_util.cc	12	(file)	has_error, error_matches
+chromeos/ash/components/cryptohome/error_util.cc	12	HasError	has_error
+chromeos/ash/components/cryptohome/error_util.cc	12	ErrorMatches	error_matches
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.h	21	(file)	VoiceIsolationUIAppearance (fields), PartialEq derived
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.cc	46	(file)	VoiceIsolationUIAppearance, audio_effect_types_to_string, audio_effect_type_to_string
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.cc	46	VoiceIsolationUIAppearance::VoiceIsolationUIAppearance	VoiceIsolationUIAppearance::new
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.cc	46	AudioEffectTypesToString	audio_effect_types_to_string
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.cc	46	AudioEffectTypeToString	audio_effect_type_to_string
+chromeos/ash/components/dbus/audio/voice_isolation_ui_appearance.cc	46	VoiceIsolationUIAppearance::ToString	VoiceIsolationUIAppearance::to_string_repr
+chromeos/ash/components/dbus/audio/volume_state.h	17	(file)	VolumeState (fields)
+chromeos/ash/components/dbus/audio/volume_state.cc	23	(file)	VolumeState: Default
+chromeos/ash/components/dbus/audio/volume_state.cc	23	VolumeState::VolumeState	builtin Default
+chromeos/ash/components/dbus/audio/volume_state.cc	23	VolumeState::ToString	VolumeState::to_string_repr
+chromeos/ash/components/dbus/shill/shill_property_changed_observer.h	15	(file)	ShillPropertyChangedObserver trait
+chromeos/ash/components/dbus/shill/shill_property_changed_observer.h	15	ShillPropertyChangedObserver::OnPropertyChanged	ShillPropertyChangedObserver::on_property_changed
+chromeos/ash/components/login/auth/public/auth_session_intent.h	14	(file)	AuthSessionIntent, AuthSessionIntents
+chromeos/ash/components/login/auth/public/cryptohome_key_constants.h	20	(file)	CRYPTOHOME_*_LABEL consts
+chromeos/ash/components/login/auth/public/cryptohome_key_constants.cc	10	(file)	CRYPTOHOME_*_LABEL consts
+chromeos/ash/components/mojo_proxy/mojo_core/core/embedder/configuration.h	17	(file)	Configuration (fields, Default)
+chromeos/ash/components/mojo_proxy/mojo_core/core/configuration.h	15	(file)	get_configuration, set_configuration
+chromeos/ash/components/mojo_proxy/mojo_core/core/configuration.h	15	GetConfiguration	get_configuration
+chromeos/ash/components/mojo_proxy/mojo_core/core/configuration.cc	8	(file)	g_configuration as a thread-local in configuration.rs
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	(file)	Name, PortName, NodeName, INVALID_PORT_NAME, INVALID_NODE_NAME
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	Name::Name	Name::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	operator<	builtin PartialOrd
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	PortName::PortName	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	PortName::PortName	PortName::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	NodeName::NodeName	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	NodeName::NodeName	NodeName::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	hash<mojo_legacy::core::ports::PortName>::operator()	PortName::hash_code
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.h	50	hash<mojo_legacy::core::ports::NodeName>::operator()	NodeName::hash_code
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.cc	18	(file)	INVALID_PORT_NAME, INVALID_NODE_NAME
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/name.cc	18	operator<<	Name::fmt
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/macros.h	28	(file)	is_struct_field_present; the rest are Rust attributes or not needed
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/types.h	113	(file)	MojoTimeTicks, MojoHandle, MojoResult and the constants, the option and signal structs
+chromeos/ash/components/mojo_proxy/mojo_core/public/c/system/data_pipe.h	107	(file)	data pipe option structs and flags; MojoDataPipeSystem trait
+chromeos/ash/components/multidevice/logging/log_buffer.h	46	(file)	LogMessage, LogBufferObserver trait, LogBuffer (fields)
+chromeos/ash/components/multidevice/logging/log_buffer.h	46	LogBuffer::Observer::OnLogMessageAdded	LogBufferObserver::on_log_message_added
+chromeos/ash/components/multidevice/logging/log_buffer.h	46	LogBuffer::Observer::OnLogBufferCleared	LogBufferObserver::on_log_buffer_cleared
+chromeos/ash/components/multidevice/logging/log_buffer.h	46	LogBuffer::logs	LogBuffer::logs
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	(file)	MAX_BUFFER_SIZE const; the lock is LogBuffer::get_lock
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	GetLock	LogBuffer::get_lock
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::LogMessage::LogMessage	LogMessage::new
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::LogBuffer	LogBuffer::new
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::~LogBuffer	builtin Drop
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::GetInstance	LogBuffer::get_instance
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::AddObserver	LogBuffer::add_observer
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::RemoveObserver	LogBuffer::remove_observer
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::AddLogMessage	LogBuffer::add_log_message
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::Clear	LogBuffer::clear
+chromeos/ash/components/multidevice/logging/log_buffer.cc	48	LogBuffer::MaxBufferSize	LogBuffer::max_buffer_size
+chromeos/ash/components/multidevice/logging/logging.h	33	(file)	pa_log! macro, ScopedLogMessage
+chromeos/ash/components/multidevice/logging/logging.h	33	ScopedLogMessage::stream	ScopedLogMessage::stream
+chromeos/ash/components/multidevice/logging/logging.cc	32	(file)	LOGGING_ENABLED and STANDARD_LOGGING thread-locals; now()
+chromeos/ash/components/multidevice/logging/logging.cc	32	ScopedDisableLoggingForTesting::ScopedDisableLoggingForTesting	ScopedDisableLoggingForTesting::new
+chromeos/ash/components/multidevice/logging/logging.cc	32	ScopedDisableLoggingForTesting::~ScopedDisableLoggingForTesting	ScopedDisableLoggingForTesting::drop
+chromeos/ash/components/multidevice/logging/logging.cc	32	ScopedLogMessage::ScopedLogMessage	ScopedLogMessage::new
+chromeos/ash/components/multidevice/logging/logging.cc	32	ScopedLogMessage::~ScopedLogMessage	ScopedLogMessage::drop
+chromeos/ash/components/network/network_connection_observer.h	26	(file)	ConnectToNetworkRequestVerdict, NetworkConnectionObserver trait
+chromeos/ash/components/network/network_connection_observer.cc	19	(file)	NetworkConnectionObserver default methods
+chromeos/ash/components/network/network_connection_observer.cc	19	NetworkConnectionObserver::ConnectToNetworkRequested	NetworkConnectionObserver::connect_to_network_requested
+chromeos/ash/components/network/network_connection_observer.cc	19	NetworkConnectionObserver::ConnectSucceeded	NetworkConnectionObserver::connect_succeeded
+chromeos/ash/components/network/network_connection_observer.cc	19	NetworkConnectionObserver::ConnectFailed	NetworkConnectionObserver::connect_failed
+chromeos/ash/components/network/network_connection_observer.cc	19	NetworkConnectionObserver::DisconnectRequested	NetworkConnectionObserver::disconnect_requested
+chromeos/ash/components/network/network_policy_observer.h	16	(file)	NetworkPolicyObserver trait
+chromeos/ash/components/network/network_policy_observer.h	16	NetworkPolicyObserver::PoliciesChanged	NetworkPolicyObserver::policies_changed
+chromeos/ash/components/network/network_policy_observer.h	16	NetworkPolicyObserver::PoliciesApplied	NetworkPolicyObserver::policies_applied
+chromeos/ash/components/network/network_policy_observer.h	16	NetworkPolicyObserver::PolicyAppliedToNetwork	NetworkPolicyObserver::policy_applied_to_network
+chromeos/ash/components/network/network_policy_observer.h	16	NetworkPolicyObserver::OnManagedNetworkConfigurationHandlerShuttingDown	NetworkPolicyObserver::on_managed_network_configuration_handler_shutting_down
+chromeos/ash/components/network/network_policy_observer.h	16	NetworkPolicyObserver::~NetworkPolicyObserver	builtin Drop
+chromeos/ash/components/network/network_profile.h	24	(file)	NetworkProfile (fields), ProfileType
+chromeos/ash/components/network/network_profile.h	24	NetworkProfile::NetworkProfile	NetworkProfile::new
+chromeos/ash/components/network/network_profile.h	24	NetworkProfile::type	NetworkProfile::profile_type
+chromeos/ash/components/network/network_profile.cc	16	(file)	NetworkProfile
+chromeos/ash/components/network/network_profile.cc	16	NetworkProfile::ToDebugString	NetworkProfile::to_debug_string
+chromeos/ash/components/network/network_profile_observer.h	14	(file)	NetworkProfileObserver trait
+chromeos/ash/components/network/network_profile_observer.h	14	NetworkProfileObserver::OnProfileAdded	NetworkProfileObserver::on_profile_added
+chromeos/ash/components/network/network_profile_observer.h	14	NetworkProfileObserver::OnProfileRemoved	NetworkProfileObserver::on_profile_removed
+chromeos/ash/components/network/network_profile_observer.h	14	NetworkProfileObserver::~NetworkProfileObserver	builtin Drop
+chromeos/ash/components/network/onc/onc_translator.h	25	(file)	OncTranslator trait (the functions are not ported here)
+chromeos/ash/components/network/tether_constants.h	14	(file)	TYPE_TETHER and the TETHER_* consts
+chromeos/ash/components/network/tether_constants.cc	10	(file)	TYPE_TETHER and the TETHER_* consts

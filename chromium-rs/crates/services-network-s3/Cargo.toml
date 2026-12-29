@@ -1,0 +1,31 @@
+[package]
+name = "services-network-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp/cors"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s1 = { path = "../net-cert-s1" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+url-s1 = { path = "../url-s1" }
+content-public-s1 = { path = "../content-public-s1" }
+net-base-s5 = { path = "../net-base-s5" }
+net-http-s1 = { path = "../net-http-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }

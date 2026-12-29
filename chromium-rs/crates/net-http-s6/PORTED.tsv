@@ -1,0 +1,49 @@
+# C++ file	lines	function	in Rust
+net/http/http_network_session.h	220	(file)	missing some members and methods are not ported, see the crate docs
+net/http/http_network_session.h	220	HttpNetworkSession::http_auth_cache	HttpNetworkSession::http_auth_cache
+net/http/http_network_session.h	220	HttpNetworkSession::ssl_client_context	missing owned by the not-ported pools
+net/http/http_network_session.h	220	HttpNetworkSession::cert_verifier	field cert_verifier
+net/http/http_network_session.h	220	HttpNetworkSession::proxy_resolution_service	field proxy_resolution_service
+net/http/http_network_session.h	220	HttpNetworkSession::ssl_config_service	HttpNetworkSession::ssl_config_service
+net/http/http_network_session.h	220	HttpNetworkSession::websocket_endpoint_lock_manager	HttpNetworkSession::websocket_endpoint_lock_manager
+net/http/http_network_session.h	220	HttpNetworkSession::spdy_session_pool	HttpNetworkSession::spdy_session_pool
+net/http/http_network_session.h	220	HttpNetworkSession::quic_session_pool	HttpNetworkSession::quic_session_pool
+net/http/http_network_session.h	220	HttpNetworkSession::http_auth_handler_factory	HttpNetworkSession::http_auth_handler_factory
+net/http/http_network_session.h	220	HttpNetworkSession::http_server_properties	field http_server_properties
+net/http/http_network_session.h	220	HttpNetworkSession::http_stream_pool	HttpNetworkSession::http_stream_pool
+net/http/http_network_session.h	220	HttpNetworkSession::http_stream_factory	missing HttpStreamFactory is not ported
+net/http/http_network_session.h	220	HttpNetworkSession::net_log	HttpNetworkSession::net_log
+net/http/http_network_session.h	220	HttpNetworkSession::host_resolver	field host_resolver
+net/http/http_network_session.h	220	HttpNetworkSession::reporting_service	missing ReportingService is not ported
+net/http/http_network_session.h	220	HttpNetworkSession::network_error_logging_service	missing NetworkErrorLoggingService is not ported
+net/http/http_network_session.h	220	HttpNetworkSession::params	field params
+net/http/http_network_session.h	220	HttpNetworkSession::context	field context
+net/http/http_network_session.h	220	HttpNetworkSession::GetAlpnProtos	get_alpn_protos
+net/http/http_network_session.h	220	HttpNetworkSession::GetApplicationSettings	get_application_settings
+net/http/http_network_session.h	220	HttpNetworkSession::power_suspended	field power_suspended
+net/http/http_network_session.cc	378	(file)	missing some functions are not ported, see the crate docs
+net/http/http_network_session.cc	378	AddDefaultHttp2Settings	add_default_http2_settings
+net/http/http_network_session.cc	378	OriginToForceQuicOnInternal	should_force_quic
+net/http/http_network_session.cc	378	HttpNetworkSessionParams::HttpNetworkSessionParams	HttpNetworkSessionParams::from_feature_list
+net/http/http_network_session.cc	378	HttpNetworkSessionContext::HttpNetworkSessionContext	missing has no default because its references are required
+net/http/http_network_session.cc	378	HttpNetworkSession::HttpNetworkSession	HttpNetworkSession::new
+net/http/http_network_session.cc	378	HttpNetworkSession::~HttpNetworkSession	builtin Drop
+net/http/http_network_session.cc	378	HttpNetworkSession::StartResponseDrainer	HttpNetworkSession::start_response_drainer
+net/http/http_network_session.cc	378	HttpNetworkSession::RemoveResponseDrainer	ResponseDrainers::remove_response_drainer
+net/http/http_network_session.cc	378	HttpNetworkSession::GetSocketPool	missing ClientSocketPool is not ported
+net/http/http_network_session.cc	378	HttpNetworkSession::SocketPoolInfoToValue	HttpNetworkSession::socket_pool_info_to_value
+net/http/http_network_session.cc	378	HttpNetworkSession::SpdySessionPoolInfoToValue	HttpNetworkSession::spdy_session_pool_info_to_value
+net/http/http_network_session.cc	378	HttpNetworkSession::QuicInfoToValue	HttpNetworkSession::quic_info_to_value
+net/http/http_network_session.cc	378	HttpNetworkSession::CloseAllConnections	HttpNetworkSession::close_all_connections
+net/http/http_network_session.cc	378	HttpNetworkSession::CloseIdleConnections	HttpNetworkSession::close_idle_connections
+net/http/http_network_session.cc	378	HttpNetworkSession::SetTLS13EarlyDataEnabled	HttpNetworkSession::set_tls13_early_data_enabled
+net/http/http_network_session.cc	378	HttpNetworkSession::IsQuicEnabled	HttpNetworkSession::is_quic_enabled
+net/http/http_network_session.cc	378	HttpNetworkSession::DisableQuic	HttpNetworkSession::disable_quic
+net/http/http_network_session.cc	378	HttpNetworkSession::ShouldForceQuic	HttpNetworkSession::should_force_quic
+net/http/http_network_session.cc	378	HttpNetworkSession::IgnoreCertificateErrorsForTesting	HttpNetworkSession::ignore_certificate_errors_for_testing
+net/http/http_network_session.cc	378	HttpNetworkSession::ClearSSLSessionCache	HttpNetworkSession::clear_ssl_session_cache
+net/http/http_network_session.cc	378	HttpNetworkSession::CreateCommonConnectJobParams	missing CommonConnectJobParams is not ported
+net/http/http_network_session.cc	378	HttpNetworkSession::ApplyTestingFixedPort	HttpNetworkSession::apply_testing_fixed_port
+net/http/http_network_session.cc	378	HttpNetworkSession::GetSocketPoolManager	HttpNetworkSession::get_socket_pool_manager
+net/http/http_network_session.cc	378	HttpNetworkSession::OnSuspend	HttpNetworkSession::on_suspend
+net/http/http_network_session.cc	378	HttpNetworkSession::OnResume	HttpNetworkSession::on_resume

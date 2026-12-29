@@ -1,0 +1,22 @@
+[package]
+name = "services-webnn-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/webnn/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-disk-cache-s1 = { path = "../net-disk-cache-s1" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+net-disk-cache-s6 = { path = "../net-disk-cache-s6" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+services-webnn-s2 = { path = "../services-webnn-s2" }

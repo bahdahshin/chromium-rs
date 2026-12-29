@@ -1,0 +1,28 @@
+[package]
+name = "components-segmentation-platform-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform/embedder/default_model"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-variations-s4 = { path = "../components-variations-s4" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+services-tracing-s4 = { path = "../services-tracing-s4" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+url-s2 = { path = "../url-s2" }

@@ -1,0 +1,95 @@
+# C++ file	lines	function	in Rust
+components/policy/core/common/features.h	57	(file)	features (statics)
+components/policy/core/common/features.cc	95	(file)	features (statics)
+components/policy/core/common/features.cc	95	IsMigrateSecureConnectApiToDmServerEnabled	is_migrate_secure_connect_api_to_dm_server_enabled
+components/policy/core/common/policy_pref_names.h	118	(file)	policy_pref_names
+components/policy/core/common/management/management_service.h	138	(file)	management::management_service
+components/policy/core/common/management/management_service.h	138	ManagementStatusProvider::FetchAuthority	ManagementStatusProvider::fetch_authority
+components/policy/core/common/management/management_service.h	138	ManagementStatusProvider::cache_pref_name	ManagementStatusProvider::cache_pref_name
+components/policy/core/common/management/management_service.h	138	ManagementService::Observer::OnEnterpriseLabelUpdated	ManagementServiceObserver::on_enterprise_label_updated
+components/policy/core/common/management/management_service.h	138	ManagementService::Observer::OnEnterpriseLogoUpdatedForBrowser	ManagementServiceObserver::on_enterprise_logo_updated_for_browser
+components/policy/core/common/management/management_service.h	138	ManagementService::management_authorities_for_testing	ManagementService::management_authorities_for_testing
+components/policy/core/common/management/management_service.h	138	ManagementService::TriggerPolicyStatusChangedForTesting	ManagementService::trigger_policy_status_changed_for_testing
+components/policy/core/common/management/management_service.h	138	ManagementService::SetBrowserManagementIconForTesting	ManagementService::set_browser_management_icon_for_testing
+components/policy/core/common/management/management_service.h	138	ManagementService::management_status_providers	ManagementService::management_status_providers
+components/policy/core/common/management/management_service.cc	341	(file)	management::management_service
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::ManagementStatusProvider	ProviderCache::new
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::GetAuthority	ManagementStatusProvider::get_authority
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::GetAuthorityOrFetchBlocking	ManagementStatusProvider::get_authority_or_fetch_blocking
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::GetCachedAuthority	ProviderCache::get_cached_authority
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::RequiresCache	ManagementStatusProvider::requires_cache
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::UpdateCache	ManagementStatusProvider::update_cache
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::UsePrefStoreAsCache	ManagementStatusProvider::use_pref_store_as_cache
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::UsePrefServiceAsCache	ManagementStatusProvider::use_pref_service_as_cache
+components/policy/core/common/management/management_service.cc	341	ManagementStatusProvider::FetchAuthorityAsync	ManagementStatusProvider::fetch_authority_async
+components/policy/core/common/management/management_service.cc	341	ManagementService::ManagementService	ManagementService::new
+components/policy/core/common/management/management_service.cc	341	ManagementService::~ManagementService	builtin no destructor: its DCHECK is left out
+components/policy/core/common/management/management_service.cc	341	ManagementService::UsePrefServiceAsCache	ManagementService::use_pref_service_as_cache
+components/policy/core/common/management/management_service.cc	341	ManagementService::UsePrefStoreAsCache	ManagementService::use_pref_store_as_cache
+components/policy/core/common/management/management_service.cc	341	ManagementService::RefreshCache	ManagementService::refresh_cache
+components/policy/core/common/management/management_service.cc	341	ManagementService::OnAuthFetched	ManagementService::on_auth_fetched
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementIconForProfile	ManagementService::get_management_icon_for_profile
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementIconForBrowser	ManagementService::get_management_icon_for_browser
+components/policy/core/common/management/management_service.cc	341	ManagementService::HasManagementAuthority	ManagementService::has_management_authority
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementAuthorityTrustworthiness	ManagementService::get_management_authority_trustworthiness
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementAuthorityTrustworthinessForPolicyLoading	ManagementService::get_management_authority_trustworthiness_for_policy_loading
+components/policy/core/common/management/management_service.cc	341	ManagementService:: GetOrFetchManagementAuthorityTrustworthinessForPolicyLoading	ManagementService::get_or_fetch_management_authority_trustworthiness_for_policy_loading
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementAuthorityTrustworthinessForPolicyLoadingImpl	ManagementService::get_management_authority_trustworthiness_for_policy_loading_impl
+components/policy/core/common/management/management_service.cc	341	ManagementService::GetManagementAuthorities	ManagementService::get_management_authorities
+components/policy/core/common/management/management_service.cc	341	ManagementService::SetManagementStatusProviderForTesting	ManagementService::set_management_status_provider_for_testing
+components/policy/core/common/management/management_service.cc	341	ManagementService::SetManagementAuthoritiesForTesting	ManagementService::set_management_authorities_for_testing
+components/policy/core/common/management/management_service.cc	341	ManagementService::ClearManagementAuthoritiesForTesting	ManagementService::clear_management_authorities_for_testing
+components/policy/core/common/management/management_service.cc	341	ManagementService::RegisterLocalStatePrefs	ManagementService::register_local_state_prefs
+components/policy/core/common/management/management_service.cc	341	ManagementService::IsManaged	ManagementService::is_managed
+components/policy/core/common/management/management_service.cc	341	ManagementService::IsAccountManaged	ManagementService::is_account_managed
+components/policy/core/common/management/management_service.cc	341	ManagementService::IsBrowserManaged	ManagementService::is_browser_managed
+components/policy/core/common/management/management_service.cc	341	ManagementService::AddObserver	ManagementService::add_observer
+components/policy/core/common/management/management_service.cc	341	ManagementService::RemoveObserver	ManagementService::remove_observer
+components/policy/core/common/management/management_service.cc	341	ManagementService::SetManagementStatusProvider	ManagementService::set_management_status_provider
+components/policy/core/common/management/management_service.cc	341	ManagementService::AddManagementStatusProvider	ManagementService::add_management_status_provider
+components/policy/core/common/management/management_service.cc	341	ManagementService::NotifyEnterpriseLabelUpdated	ManagementService::notify_enterprise_label_updated
+components/policy/core/common/management/management_service.cc	341	ManagementService::NotifyEnterpriseLogoForBrowserUpdated	ManagementService::notify_enterprise_logo_for_browser_updated
+components/policy/core/common/policy_scheduler.h	42	(file)	policy_scheduler
+components/policy/core/common/policy_scheduler.h	42	PolicyScheduler::interval	PolicyScheduler::interval
+components/policy/core/common/policy_scheduler.h	42	PolicyScheduler::last_refresh_attempt	PolicyScheduler::last_refresh_attempt
+components/policy/core/common/policy_scheduler.cc	54	(file)	policy_scheduler
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::PolicyScheduler	PolicyScheduler::new
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::~PolicyScheduler	builtin Drop
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::ScheduleTaskNow	PolicyScheduler::schedule_task_now
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::ScheduleDelayedTask	PolicyScheduler::schedule_delayed_task
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::ScheduleNextTask	PolicyScheduler::schedule_next_task
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::RunScheduledTask	PolicyScheduler::run_scheduled_task
+components/policy/core/common/policy_scheduler.cc	54	PolicyScheduler::OnTaskDone	PolicyScheduler::on_task_done
+components/policy/core/common/policy_types.h	71	(file)	policy_types
+components/policy/core/common/schema_internal.h	63	(file)	schema_internal
+components/policy/core/common/scoped_critical_policy_section.h	52	(file)	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	(file)	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	EnterSection	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::HandleDeleter::operator()	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::Enter	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::EnterWithEnterSectionCallback	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::ScopedCriticalPolicySection	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::Init	other-system Windows
+components/policy/core/common/scoped_critical_policy_section.cc	95	ScopedCriticalPolicySection::OnSectionEntered	other-system Windows
+components/policy/core/common/system_features_disable_list_constants.h	7	(file)	system_features_disable_list_constants
+components/policy/policy_export.h	16	(file)	builtin export macros only
+components/policy/proto/policy_proto_export.h	24	(file)	builtin export macros only
+components/search_engines/template_url_id.h	7	(file)	search_engines::template_url_id
+components/search_engines/choice_made_location.h	14	(file)	search_engines::choice_made_location
+components/search_engines/regulatory_extension_type.h	8	(file)	search_engines::regulatory_extension_type
+components/search_engines/search_engine_choice/search_engine_choice_switches.h	19	(file)	search_engines::search_engine_choice::search_engine_choice_switches
+components/search_engines/search_engine_choice/search_engine_choice_switches.cc	15	(file)	search_engines::search_engine_choice::search_engine_choice_switches
+components/search_engines/search_engine_type.h	101	(file)	search_engines::search_engine_type
+components/search_engines/search_engines_pref_names.h	39	(file)	search_engines::search_engines_pref_names
+components/search_engines/search_engines_switches.h	68	(file)	search_engines::search_engines_switches
+components/search_engines/search_engines_switches.cc	58	(file)	search_engines::search_engines_switches
+components/search_engines/search_engines_switches.cc	58	IsInvalidateSearchEngineChoiceOnDeviceRestoreDetectionEnabled	is_invalidate_search_engine_choice_on_device_restore_detection_enabled
+components/search_engines/template_url_service_client.h	18	(file)	search_engines::template_url_service_client
+components/search_engines/template_url_service_client.h	18	TemplateURLServiceClient::Shutdown	TemplateUrlServiceClient::shutdown
+components/search_engines/template_url_service_client.h	18	TemplateURLServiceClient::SetOwner	TemplateUrlServiceClient::set_owner
+components/search_engines/template_url_service_client.h	18	TemplateURLServiceClient::DeleteAllSearchTermsForKeyword	TemplateUrlServiceClient::delete_all_search_terms_for_keyword
+components/search_engines/template_url_service_client.h	18	TemplateURLServiceClient::SetKeywordSearchTermsForURL	TemplateUrlServiceClient::set_keyword_search_terms_for_url
+components/search_engines/template_url_service_client.h	18	TemplateURLServiceClient::AddKeywordGeneratedVisit	TemplateUrlServiceClient::add_keyword_generated_visit
+components/search_engines/template_url_service_observer.h	11	(file)	search_engines::template_url_service_observer
+components/search_engines/template_url_service_observer.h	11	TemplateURLServiceObserver::OnTemplateURLServiceChanged	TemplateUrlServiceObserver::on_template_url_service_changed
+components/search_engines/template_url_service_observer.h	11	TemplateURLServiceObserver::OnTemplateURLServiceShuttingDown	TemplateUrlServiceObserver::on_template_url_service_shutting_down

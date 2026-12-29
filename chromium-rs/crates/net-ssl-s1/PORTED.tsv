@@ -1,0 +1,32 @@
+# C++ file	lines	function	in Rust
+net/ssl/ssl_config.h	62	(file)	SSLConfig
+net/ssl/ssl_config.cc	35	(file)	DEFAULT_SSL_VERSION_MIN
+net/ssl/ssl_config.cc	35	SSLConfig::CertAndStatus::CertAndStatus	CertAndStatus::new
+net/ssl/ssl_config.cc	35	SSLConfig::IsAllowedBadCert	SSLConfig::is_allowed_bad_cert
+net/ssl/ssl_config.cc	35	SSLConfig::GetCertVerifyFlags	SSLConfig::get_cert_verify_flags
+net/ssl/ssl_info.h	52	(file)	SSLInfo
+net/ssl/ssl_info.h	52	SSLInfo::is_valid	SSLInfo::is_valid
+net/ssl/ssl_info.cc	10	(file)	builtin Clone
+net/dns/public/secure_dns_policy.h	11	(file)	SecureDnsPolicy
+net/dns/public/secure_dns_policy.cc	13	(file)	SecureDnsPolicy
+net/dns/public/secure_dns_policy.cc	13	SecureDnsPolicyToDebugString	secure_dns_policy_to_debug_string
+net/dns/public/resolution_details.h	33	(file)	ResolutionDetails
+net/ssl/ssl_cert_request_info.h	24	(file)	SSLCertRequestInfo
+net/cert/x509_certificate.h	167	(file)	missing only a trait with the accessors is here; parsing, verification and the file formats are not ported
+net/cert/x509_certificate.h	167	X509Certificate::serial_number	X509Certificate::serial_number
+net/cert/x509_certificate.h	167	X509Certificate::subject	X509Certificate::subject
+net/cert/x509_certificate.h	167	X509Certificate::issuer	X509Certificate::issuer
+net/cert/x509_certificate.h	167	X509Certificate::valid_start	X509Certificate::valid_start
+net/cert/x509_certificate.h	167	X509Certificate::valid_expiry	X509Certificate::valid_expiry
+net/cert/x509_certificate.h	167	X509Certificate::signature_algorithm	X509Certificate::signature_algorithm
+net/cert/x509_certificate.h	167	X509Certificate::set_valid_start_for_testing	X509Certificate::set_valid_start_for_testing
+net/cert/x509_certificate.h	167	X509Certificate::set_valid_expiry_for_testing	X509Certificate::set_valid_expiry_for_testing
+net/cert/x509_certificate.h	167	X509Certificate::cert_buffer	X509Certificate::cert_buffer
+net/cert/x509_certificate.h	167	X509Certificate::intermediate_buffers	X509Certificate::intermediate_buffers
+net/cert/x509_certificate.h	167	X509Certificate::cert_buffers	X509Certificate::cert_buffers
+net/socket/next_proto.h	26	(file)	NextProto
+net/socket/next_proto.cc	54	(file)	NextProtoSet
+net/socket/next_proto.cc	54	NextProtoFromString	next_proto_from_string
+net/socket/next_proto.cc	54	NextProtoToString	next_proto_to_string
+net/socket/next_proto.cc	54	NegotiatedProtocolToHistogramSuffix	negotiated_protocol_to_histogram_suffix
+net/socket/next_proto.cc	54	NegotiatedProtocolToHistogramSuffixCoalesced	negotiated_protocol_to_histogram_suffix_coalesced

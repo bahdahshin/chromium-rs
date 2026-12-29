@@ -50,8 +50,7 @@ impl FontVariantLigaturesParser {
     }
 
     /// Returns the keywords in the order given, then clears them. A second
-    /// call returns `normal`. The C++ code dereferences a null list in that
-    /// case, so this port has no equivalent.
+    /// call returns `normal`.
     pub fn finalize_value(&mut self) -> FinalizedValue {
         finalize_keywords(std::mem::take(&mut self.result))
     }

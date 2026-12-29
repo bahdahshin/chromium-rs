@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+net/url_request/url_request_context_builder.h	375	(file)	HttpCacheParams, HttpCacheType, URLRequestContextBuilder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_enable_brotli	URLRequestContextBuilder::set_enable_brotli
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_enable_zstd	URLRequestContextBuilder::set_enable_zstd
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::enable_stale_dns_resolver	other-system Android
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_enable_shared_dictionary	URLRequestContextBuilder::set_enable_shared_dictionary
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_enable_shared_zstd	URLRequestContextBuilder::set_enable_shared_zstd
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_check_cleartext_permitted	URLRequestContextBuilder::set_check_cleartext_permitted
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_require_network_anonymization_key	URLRequestContextBuilder::set_require_network_anonymization_key
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_network_quality_estimator	missing NetworkQualityEstimator has no Rust type yet
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_proxy_config_service	URLRequestContextBuilder::set_proxy_config_service
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_pac_quick_check_enabled	URLRequestContextBuilder::set_pac_quick_check_enabled
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_proxy_resolution_service	missing ProxyResolutionService has an associated type, so it cannot be boxed here
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_ssl_config_service	URLRequestContextBuilder::set_ssl_config_service
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_net_log	URLRequestContextBuilder::set_net_log
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_network_delegate	missing NetworkDelegate has associated types, and the C++ returns a raw pointer to the stored delegate
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_http_network_session_params	URLRequestContextBuilder::set_http_network_session_params
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_transport_security_persister_file_path	URLRequestContextBuilder::set_transport_security_persister_file_path
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_hsts_policy_bypass_list	URLRequestContextBuilder::set_hsts_policy_bypass_list
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_prepare_upload_request_callback	missing ReportingUploader callback is part of the reporting service, which is not wired here
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_network_error_logging_enabled	missing network error logging is not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::SetNetworkErrorLoggingServiceForTesting	missing network error logging is not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::SetHttpTransactionFactoryForTesting	missing HttpTransactionFactory is generic over its cache and session types
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_client_socket_factory_for_testing	missing it passes a raw pointer that the builder does not own
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_client_socket_factory	URLRequestContextBuilder::set_client_socket_factory
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_has_device_bound_session_service	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_device_bound_sessions_restricted_sites	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_device_bound_sessions_cookie_access_callback	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_unexportable_key_service	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_device_bound_sessions_file_path	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_device_bound_sessions_client_cert_handler	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::SuppressSettingSocketPerformanceWatcherFactoryForTesting	missing it is only read by Build()
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_dns_platform_attempt_factory	missing DnsPlatformAttemptFactory has an associated type, so it cannot be boxed here
+net/url_request/url_request_context_builder.h	375	URLRequestContextBuilder::set_client_socket_factory	missing the raw pointer setter, which the builder does not keep
+net/url_request/url_request_context_builder.cc	548	(file)	none
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetHttpNetworkSessionComponents	missing it fills an HttpNetworkSessionContext from a URLRequestContext, which is not ported
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_accept_language	URLRequestContextBuilder::set_accept_language
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_user_agent	URLRequestContextBuilder::set_user_agent
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_http_user_agent_settings	URLRequestContextBuilder::set_http_user_agent_settings
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::EnableHttpCache	URLRequestContextBuilder::enable_http_cache
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::DisableHttpCache	URLRequestContextBuilder::disable_http_cache
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetSpdyAndQuicEnabled	URLRequestContextBuilder::set_spdy_and_quic_enabled
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_sct_auditing_delegate	URLRequestContextBuilder::set_sct_auditing_delegate
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_quic_context	URLRequestContextBuilder::set_quic_context
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetCertVerifier	missing CertVerifier has an associated type, so it cannot be boxed here
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_reporting_policy	missing ReportingPolicy is not ported
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_reporting_service	missing ReportingService is not wired in this builder
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_persistent_reporting_and_nel_store	missing persistent reporting store is not wired in this builder
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetCookieStore	missing no CookieStore trait exists in Rust yet
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetProtocolHandler	missing the ProtocolHandler type is generic over the request and job types
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_host_resolver	URLRequestContextBuilder::set_host_resolver
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_host_mapping_rules	URLRequestContextBuilder::set_host_mapping_rules
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_host_resolver_manager	missing HostResolverManager is not a usable Rust type yet
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_host_resolver_factory	missing HostResolver::Factory is not ported
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_proxy_delegate	missing ProxyDelegate has associated types, so it cannot be boxed here
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetHttpAuthHandlerFactory	missing HttpAuthHandlerFactory has a lifetime parameter
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetHttpServerProperties	URLRequestContextBuilder::set_http_server_properties
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::SetWrapHttpNetworkLayerCallback	missing the callback is generic over the transaction factory types
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_device_bound_session_service	missing device bound sessions are not wired in this builder
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::set_cache_encryption_delegate	URLRequestContextBuilder::set_cache_encryption_delegate
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::BindToNetwork	missing it takes a HostResolver::ManagerOptions generic over the DNS configuration, and it only acts on Android
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::Build	missing it builds a URLRequestContext, which is not ported
+net/url_request/url_request_context_builder.cc	548	URLRequestContextBuilder::CreateProxyResolutionService	missing it builds a ConfiguredProxyResolutionService, which is not ported
+net/url_request/url_request_http_transaction_factory_override.h	48	(file)	HttpTransactionFactoryHandle, HttpTransactionFactoryHandleBase, HttpTransactionFactoryOverride, UserDataStore
+net/url_request/url_request_http_transaction_factory_override.h	48	HttpTransactionFactoryHandle::factory	HttpTransactionFactoryHandle::factory
+net/url_request/url_request_http_transaction_factory_override.h	48	HttpTransactionFactoryHandle::disables_network_quality_estimation	HttpTransactionFactoryHandle::disables_network_quality_estimation
+net/url_request/url_request_http_transaction_factory_override.h	48	HttpTransactionFactoryHandle::Reset	HttpTransactionFactoryHandle::reset
+net/url_request/url_request_http_transaction_factory_override.h	48	HttpTransactionFactoryOverride::factory	HttpTransactionFactoryOverride::factory
+net/url_request/url_request_http_transaction_factory_override.cc	44	(file)	none
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryHandle::HttpTransactionFactoryHandle	HttpTransactionFactoryHandle::new
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryHandle::~HttpTransactionFactoryHandle	builtin Drop
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryOverride::HttpTransactionFactoryOverride	HttpTransactionFactoryOverride::new
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryOverride::Set	HttpTransactionFactoryOverride::set
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryOverride::Get	HttpTransactionFactoryOverride::get
+net/url_request/url_request_http_transaction_factory_override.cc	44	HttpTransactionFactoryOverride::DisablesNetworkQualityEstimation	HttpTransactionFactoryOverride::disables_network_quality_estimation
+media/video/video_encoder_info.h	59	(file)	MAX_SPATIAL_LAYERS, ResolutionRateLimit, VideoEncoderInfo
+media/video/video_encoder_info.cc	58	(file)	none
+media/video/video_encoder_info.cc	58	ResolutionRateLimit::ResolutionRateLimit	ResolutionRateLimit::new
+media/video/video_encoder_info.cc	58	operator==	VideoEncoderInfo::eq
+media/video/video_encoder_info.cc	58	VideoEncoderInfo::DoesSupportGpuSharedImages	VideoEncoderInfo::does_support_gpu_shared_images
+media/video/video_encode_accelerator.h	269	(file)	DropFrameMetadata, H264Metadata, Vp8Metadata, Vp9Metadata, SvcGenericMetadata, YuvPsnr, BitstreamBufferMetadata, SupportedRateControlMode, SupportedProfile, Config, ContentType, StorageType, EncoderType, SpatialLayer, VideoEncodeAcceleratorClient, VideoEncodeAccelerator, DEFAULT_FRAMERATE, delete_video_encode_accelerator
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Client::RequireBitstreamBuffers	VideoEncodeAcceleratorClient::require_bitstream_buffers
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Client::BitstreamBufferReady	VideoEncodeAcceleratorClient::bitstream_buffer_ready
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Client::NotifyErrorStatus	VideoEncodeAcceleratorClient::notify_error_status
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Client::~Client	builtin Drop
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::GetSupportedProfiles	VideoEncodeAccelerator::get_supported_profiles
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Initialize	VideoEncodeAccelerator::initialize
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Encode	VideoEncodeAccelerator::encode
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::UseOutputBitstreamBuffer	VideoEncodeAccelerator::use_output_bitstream_buffer
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::RequestEncodingParametersChange	VideoEncodeAccelerator::request_encoding_parameters_change
+media/video/video_encode_accelerator.h	269	VideoEncodeAccelerator::Destroy	VideoEncodeAccelerator::destroy
+media/video/video_encode_accelerator.h	269	operator|	SupportedRateControlMode::bitor
+media/video/video_encode_accelerator.h	269	operator|=	SupportedRateControlMode::bitor_assign
+media/video/video_encode_accelerator.h	269	operator&	SupportedRateControlMode::bitand
+media/video/video_encode_accelerator.h	269	operator&=	SupportedRateControlMode::bitand_assign
+media/video/video_encode_accelerator.cc	311	(file)	none
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::BitstreamBufferMetadata	BitstreamBufferMetadata::default
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::BitstreamBufferMetadata	BitstreamBufferMetadata::new
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::CreateForDropFrame	BitstreamBufferMetadata::create_for_drop_frame
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::end_of_picture	BitstreamBufferMetadata::end_of_picture
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::dropped_frame	BitstreamBufferMetadata::dropped_frame
+media/video/video_encode_accelerator.cc	311	BitstreamBufferMetadata::spatial_idx	BitstreamBufferMetadata::spatial_idx
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Config::Config	Config::default
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Config::Config	Config::new
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Config::AsHumanReadableString	Config::as_human_readable_string
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Config::HasTemporalLayer	Config::has_temporal_layer
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Config::HasSpatialLayer	Config::has_spatial_layer
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Client::NotifyEncoderInfoChange	VideoEncodeAcceleratorClient::notify_encoder_info_change
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::SupportedProfile::SupportedProfile	SupportedProfile::default
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::SupportedProfile::SupportedProfile	SupportedProfile::new
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Encode	VideoEncodeAccelerator::encode_with_options
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::Flush	VideoEncodeAccelerator::flush
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::IsFlushSupported	VideoEncodeAccelerator::is_flush_supported
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::IsGpuFrameResizeSupported	missing the Linux answer (false) is in the trait default; ChromeOS and Windows return true in C++ and the Rust has no platform switch
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::SetCommandBufferHelperCB	VideoEncodeAccelerator::set_command_buffer_helper_cb
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::SetSharedImageInterfaceForTesting	VideoEncodeAccelerator::set_shared_image_interface_for_testing
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::RequestEncodingParametersChange	VideoEncodeAccelerator::request_encoding_parameters_change_allocation
+media/video/video_encode_accelerator.cc	311	VideoEncodeAccelerator::EstimateBitstreamBufferSize	estimate_bitstream_buffer_size
+media/video/video_encode_accelerator.cc	311	operator==	SupportedProfile::eq
+media/video/video_encode_accelerator.cc	311	operator==	Vp9Metadata::eq
+media/video/video_encode_accelerator.cc	311	operator==	BitstreamBufferMetadata::eq
+media/video/video_encode_accelerator.cc	311	operator==	Config::eq
+media/video/video_encode_accelerator.cc	311	default_delete::operator()	delete_video_encode_accelerator
+media/audio/audio_device_description.h	52	(file)	AudioDeviceDescription, AudioDeviceDescriptions, LocalizedAudioStrings, device id constants
+media/audio/audio_device_description.cc	158	(file)	device id constants
+media/audio/audio_device_description.cc	158	RedactDeviceName	redact_device_name
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::IsDefaultDevice	AudioDeviceDescription::is_default_device
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::IsCommunicationsDevice	AudioDeviceDescription::is_communications_device
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::IsLoopbackDevice	AudioDeviceDescription::is_loopback_device
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::IsApplicationLoopbackDevice	AudioDeviceDescription::is_application_loopback_device
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::UseSessionIdToSelectDevice	AudioDeviceDescription::use_session_id_to_select_device
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::GetDefaultDeviceName	AudioDeviceDescription::get_default_device_name
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::GetCommunicationsDeviceName	AudioDeviceDescription::get_communications_device_name
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::GetDefaultDeviceName	AudioDeviceDescription::get_default_device_name_for
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::GetCommunicationsDeviceName	AudioDeviceDescription::get_communications_device_name_for
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::LocalizeDeviceDescriptions	AudioDeviceDescription::localize_device_descriptions
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::AudioDeviceDescription	AudioDeviceDescription::new
+media/audio/audio_device_description.cc	158	AudioDeviceDescription::operator==	AudioDeviceDescription::eq

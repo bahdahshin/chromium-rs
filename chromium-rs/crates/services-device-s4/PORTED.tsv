@@ -1,0 +1,103 @@
+# C++ file	lines	function	in Rust
+services/device/generic_sensor/platform_sensor_fusion.h	61	(file)	platform_sensor_fusion (PlatformSensorFusion, FusionAlgorithm, FusionSources; traits in platform_sensor)
+services/device/generic_sensor/platform_sensor_fusion.h	61	PlatformSensorFusion::fusion_algorithm	PlatformSensorFusion::fusion_algorithm
+services/device/generic_sensor/platform_sensor_fusion.cc	223	(file)	platform_sensor_fusion
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::Factory::CreateSensorFusion	Factory::create_sensor_fusion
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::Factory::Factory	builtin struct literal in Factory::create_sensor_fusion
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::Factory::FetchSources	Factory::fetch_sources
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::Factory::SensorCreated	Factory::sensor_created
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::Create	PlatformSensorFusion::create
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::PlatformSensorFusion	PlatformSensorFusion::build
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::~PlatformSensorFusion	builtin Drop
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::IsVirtual	PlatformSensorFusion::is_virtual
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetReportingMode	PlatformSensorFusion::reporting_mode
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetDefaultConfiguration	PlatformSensorFusion::default_configuration
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::StartSensor	PlatformSensorFusion::start_sensor
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::StopSensor	PlatformSensorFusion::stop_sensor
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::CheckSensorConfiguration	PlatformSensorFusion::check_sensor_configuration
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetMaximumSupportedFrequency	PlatformSensorFusion::maximum_supported_frequency
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetMinimumSupportedFrequency	PlatformSensorFusion::minimum_supported_frequency
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::OnSensorReadingChanged	PlatformSensorFusion::on_sensor_reading_changed
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::OnSensorReadingUpdated	PlatformSensorFusion::on_sensor_reading_updated
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::OnSensorError	PlatformSensorFusion::on_sensor_error
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::IsSuspended	PlatformSensorFusion::is_suspended
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::GetSourceReading	PlatformSensorFusion::get_source_reading
+services/device/generic_sensor/platform_sensor_fusion.cc	223	PlatformSensorFusion::IsSignificantlyDifferent	PlatformSensorFusion::is_significantly_different
+services/device/serial/serial_port_impl.h	66	(file)	serial_port_impl (SerialPortImpl, OpenCallback, the traits DataPipeReader, DataPipeWriter, SimpleWatcher, PortRuntime, and the adapters ConsumerPipe, ProducerPipe)
+services/device/serial/serial_port_impl.cc	260	(file)	serial_port_impl (the whole file; see the functions below)
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Open	SerialPortImpl::open
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SerialPortImpl	SerialPortImpl::create
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::~SerialPortImpl	builtin Drop for SerialPortImpl (closes the handler)
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OpenPort	SerialPortImpl::open_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortOpened	SerialPortImpl::port_opened
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartWriting	SerialPortImpl::start_writing
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::StartReading	SerialPortImpl::start_reading
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Flush	SerialPortImpl::flush
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Drain	SerialPortImpl::drain
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetControlSignals	SerialPortImpl::get_control_signals
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::SetControlSignals	SerialPortImpl::set_control_signals
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ConfigurePort	SerialPortImpl::configure_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::GetPortInfo	SerialPortImpl::get_port_info
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::Close	SerialPortImpl::close
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToPort	SerialPortImpl::write_to_port
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::OnWriteToPortCompleted	SerialPortImpl::on_write_to_port_completed
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::ReadFromPortAndWriteOut	SerialPortImpl::read_from_port_and_write_out
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::WriteToOutStream	SerialPortImpl::write_to_out_stream
+services/device/serial/serial_port_impl.cc	260	SerialPortImpl::PortClosed	SerialPortImpl::port_closed
+services/network/public/cpp/shared_http_cache_util.h	11	(file)	shared_http_cache_util (declarations)
+services/network/public/cpp/shared_http_cache_util.cc	41	(file)	shared_http_cache_util
+services/network/public/cpp/shared_http_cache_util.cc	41	IsRequestEligibleForSharedHttpCacheWrite	is_request_eligible_for_shared_http_cache_write
+services/network/public/cpp/shared_http_cache_util.cc	41	IsRequestEligibleForSharedHttpCacheLookup	is_request_eligible_for_shared_http_cache_lookup
+services/network/trust_tokens/pending_trust_token_store.h	22	(file)	pending_trust_token_store::PendingTrustTokenStore
+services/network/trust_tokens/pending_trust_token_store.cc	27	(file)	pending_trust_token_store
+services/network/trust_tokens/pending_trust_token_store.cc	27	PendingTrustTokenStore::OnStoreReady	PendingTrustTokenStore::on_store_ready
+services/network/trust_tokens/pending_trust_token_store.cc	27	PendingTrustTokenStore::ExecuteOrEnqueue	PendingTrustTokenStore::execute_or_enqueue
+services/network/trust_tokens/pending_trust_token_store.cc	27	PendingTrustTokenStore::ExecuteAll	PendingTrustTokenStore::execute_all
+services/tracing/public/cpp/tracing_features.h	37	(file)	tracing_features (constants, features, FeatureParams)
+services/tracing/public/cpp/tracing_features.cc	69	(file)	tracing_features
+services/tracing/public/cpp/tracing_features.cc	69	ShouldSetupSystemTracing	should_setup_system_tracing
+services/tracing/public/cpp/tracing_features.cc	69	SystemBackgroundTracingEnabled	system_background_tracing_enabled
+services/webnn/gpu_task_scheduler.h	57	(file)	gpu_task_scheduler (GpuTaskScheduler, Scheduler, SingleThreadTaskRunner, Task)
+services/webnn/gpu_task_scheduler.h	57	GpuTaskScheduler::command_buffer_id	GpuTaskScheduler::command_buffer_id
+services/webnn/gpu_task_scheduler.h	57	GpuTaskScheduler::namespace_id	GpuTaskScheduler::namespace_id
+services/webnn/gpu_task_scheduler.h	57	GpuTaskScheduler::sequence_id	GpuTaskScheduler::sequence_id
+services/webnn/gpu_task_scheduler.cc	63	(file)	gpu_task_scheduler
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::GpuTaskScheduler	GpuTaskScheduler::new
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::~GpuTaskScheduler	builtin Drop
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::GetTaskRunner	GpuTaskScheduler::get_task_runner
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::DestroySequence	GpuTaskScheduler::destroy_sequence
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::ScheduleGpuTask	GpuTaskScheduler::schedule_gpu_task
+services/webnn/gpu_task_scheduler.cc	63	GpuTaskScheduler::ScheduleGpuTaskImpl	GpuTaskScheduler::schedule_gpu_task_impl
+media/formats/hls/media_segment.h	132	(file)	media_segment (MediaSegment, InitializationSegment, EncryptionData)
+media/formats/hls/media_segment.h	132	MediaSegment::InitializationSegment::GetUri	InitializationSegment::get_uri
+media/formats/hls/media_segment.h	132	MediaSegment::InitializationSegment::GetByteRange	InitializationSegment::get_byte_range
+media/formats/hls/media_segment.h	132	MediaSegment::EncryptionData::GetUri	EncryptionData::get_uri
+media/formats/hls/media_segment.h	132	MediaSegment::EncryptionData::GetMethod	EncryptionData::get_method
+media/formats/hls/media_segment.h	132	MediaSegment::EncryptionData::GetKey	EncryptionData::get_key
+media/formats/hls/media_segment.h	132	MediaSegment::EncryptionData::GetKeyFormat	EncryptionData::get_key_format
+media/formats/hls/media_segment.h	132	MediaSegment::EncryptionData::NeedsKeyFetch	EncryptionData::needs_key_fetch
+media/formats/hls/media_segment.h	132	MediaSegment::GetDuration	MediaSegment::get_duration
+media/formats/hls/media_segment.h	132	MediaSegment::GetMediaSequenceNumber	MediaSegment::get_media_sequence_number
+media/formats/hls/media_segment.h	132	MediaSegment::GetDiscontinuitySequenceNumber	MediaSegment::get_discontinuity_sequence_number
+media/formats/hls/media_segment.h	132	MediaSegment::GetUri	MediaSegment::get_uri
+media/formats/hls/media_segment.h	132	MediaSegment::GetManifestOrigin	MediaSegment::get_manifest_origin
+media/formats/hls/media_segment.h	132	MediaSegment::GetInitializationSegment	MediaSegment::get_initialization_segment
+media/formats/hls/media_segment.h	132	MediaSegment::HasNewInitSegment	MediaSegment::has_new_init_segment
+media/formats/hls/media_segment.h	132	MediaSegment::GetEncryptionData	MediaSegment::get_encryption_data
+media/formats/hls/media_segment.h	132	MediaSegment::HasNewEncryptionData	MediaSegment::has_new_encryption_data
+media/formats/hls/media_segment.h	132	MediaSegment::GetByteRange	MediaSegment::get_byte_range
+media/formats/hls/media_segment.h	132	MediaSegment::HasDiscontinuity	MediaSegment::has_discontinuity
+media/formats/hls/media_segment.h	132	MediaSegment::IsGap	MediaSegment::is_gap
+media/formats/hls/media_segment.h	132	MediaSegment::GetBitRate	MediaSegment::get_bit_rate
+media/formats/hls/media_segment.h	132	MediaSegment::GetProgramDateTime	MediaSegment::get_program_date_time
+media/formats/hls/media_segment.cc	130	(file)	media_segment
+media/formats/hls/media_segment.cc	130	KeyIsValidSize	key_is_valid_size
+media/formats/hls/media_segment.cc	130	MediaSegment::InitializationSegment::InitializationSegment	InitializationSegment::new
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::EncryptionData	EncryptionData::new
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::GetIV	EncryptionData::get_iv
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::GetIVStr	EncryptionData::get_iv_str
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::ImportKey	EncryptionData::import_key
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::ImportKeySecurity	EncryptionData::import_key_security
+media/formats/hls/media_segment.cc	130	MediaSegment::EncryptionData::GetSecurityMetadata	EncryptionData::get_security_metadata
+media/formats/hls/media_segment.cc	130	MediaSegment::MediaSegment	MediaSegment::new
+media/formats/hls/media_segment.cc	130	MediaSegment::GetPlaintextStreamSource	MediaSegment::get_plaintext_stream_source

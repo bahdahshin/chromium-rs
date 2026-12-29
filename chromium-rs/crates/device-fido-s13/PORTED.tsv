@@ -1,0 +1,63 @@
+# C++ file	lines	function	in Rust
+device/fido/appid_exclude_probe_task.h	42	(file)	AppIdExcludeProbeTask (types)
+device/fido/appid_exclude_probe_task.cc	76	(file)	AppIdExcludeProbeTask (types)
+device/fido/appid_exclude_probe_task.cc	76	AppIdExcludeProbeTask::AppIdExcludeProbeTask	AppIdExcludeProbeTask::new
+device/fido/appid_exclude_probe_task.cc	76	AppIdExcludeProbeTask::StartTask	start_task
+device/fido/appid_exclude_probe_task.cc	76	AppIdExcludeProbeTask::Cancel	cancel
+device/fido/appid_exclude_probe_task.cc	76	AppIdExcludeProbeTask::NextSilentSignOperation	next_silent_sign_operation
+device/fido/appid_exclude_probe_task.cc	76	AppIdExcludeProbeTask::HandleResponseToSilentSignRequest	handle_response_to_silent_sign_request
+device/fido/auth_token_requester.h	96	(file)	AuthTokenRequesterResult, Options, AuthTokenRequesterDelegate, Authenticator
+device/fido/auth_token_requester.h	96	AuthTokenRequester::Delegate::AuthenticatorSelectedForPINUVAuthToken	AuthTokenRequesterDelegate::authenticator_selected_for_pin_uv_auth_token
+device/fido/auth_token_requester.h	96	AuthTokenRequester::Delegate::CollectPIN	AuthTokenRequesterDelegate::collect_pin
+device/fido/auth_token_requester.h	96	AuthTokenRequester::Delegate::PromptForInternalUVRetry	AuthTokenRequesterDelegate::prompt_for_internal_uv_retry
+device/fido/auth_token_requester.h	96	AuthTokenRequester::Delegate::HavePINUVAuthTokenResultForAuthenticator	AuthTokenRequesterDelegate::have_pin_uv_auth_token_result_for_authenticator
+device/fido/auth_token_requester.h	96	AuthTokenRequester::authenticator	AuthTokenRequester::authenticator
+device/fido/auth_token_requester.cc	334	(file)	builtin Default and Clone for Options; Drop for the delegate; FIDO_LOG not written
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::AuthTokenRequester	AuthTokenRequester::new
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::ObtainPINUVAuthToken	AuthTokenRequester::obtain_pin_uv_auth_token
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::ObtainTokenFromInternalUV	Shared::obtain_token_from_internal_uv
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::OnGetUVRetries	Shared::on_get_uv_retries
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::OnGetUVToken	Shared::on_get_uv_token
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::ObtainTokenFromPIN	Shared::obtain_token_from_pin
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::OnGetPINRetries	Shared::on_get_pin_retries
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::HavePIN	Shared::have_pin
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::OnGetPINToken	Shared::on_get_pin_token
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::ObtainTokenFromNewPIN	Shared::obtain_token_from_new_pin
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::HaveNewPIN	Shared::have_new_pin
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::OnSetPIN	Shared::on_set_pin
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::NotifyAuthenticatorSelected	Shared::notify_authenticator_selected
+device/fido/auth_token_requester.cc	334	AuthTokenRequester::NotifyAuthenticatorSelectedAndFailWithResult	Shared::notify_authenticator_selected_and_fail_with_result
+device/fido/u2f_sign_operation.h	56	(file)	U2fSignOperation (types)
+device/fido/u2f_sign_operation.cc	202	(file)	U2fSignOperation (types)
+device/fido/u2f_sign_operation.cc	202	LogU2fSignOperationResult	log_u2f_sign_operation_result
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::U2fSignOperation	U2fSignOperation::new
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::Start	start
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::Cancel	cancel
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::WinkAndTrySign	wink_and_try_sign
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::TrySign	try_sign
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::OnSignResponseReceived	on_sign_response_received
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::WinkAndTryFakeEnrollment	wink_and_try_fake_enrollment
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::TryFakeEnrollment	try_fake_enrollment
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::OnEnrollmentResponseReceived	on_enrollment_response_received
+device/fido/u2f_sign_operation.cc	202	U2fSignOperation::key_handle	key_handle
+device/fido/get_assertion_task.h	79	(file)	GetAssertionTask (types)
+device/fido/get_assertion_task.cc	374	(file)	GetAssertionTask (types)
+device/fido/get_assertion_task.cc	374	MayFallbackToU2fWithAppIdExtension	may_fallback_to_u2f_with_app_id_extension
+device/fido/get_assertion_task.cc	374	SetResponseCredential	set_response_credential
+device/fido/get_assertion_task.cc	374	HasCredentialSpecificPRFInputs	has_credential_specific_prf_inputs
+device/fido/get_assertion_task.cc	374	GetDefaultPRFInput	get_default_prf_input
+device/fido/get_assertion_task.cc	374	GetPRFInputForCredential	get_prf_input_for_credential
+device/fido/get_assertion_task.cc	374	StringFixupPredicate	string_fixup_predicate
+device/fido/get_assertion_task.cc	374	GetAssertionTask::GetAssertionTask	GetAssertionTask::new
+device/fido/get_assertion_task.cc	374	GetAssertionTask::Cancel	cancel
+device/fido/get_assertion_task.cc	374	GetAssertionTask::StartTask	start_task
+device/fido/get_assertion_task.cc	374	GetAssertionTask::NextSilentRequest	next_silent_request
+device/fido/get_assertion_task.cc	374	GetAssertionTask::GetAssertion	get_assertion
+device/fido/get_assertion_task.cc	374	GetAssertionTask::U2fSign	u2f_sign
+device/fido/get_assertion_task.cc	374	GetAssertionTask::HandleResponse	handle_response
+device/fido/get_assertion_task.cc	374	GetAssertionTask::HandleNextResponse	handle_next_response
+device/fido/get_assertion_task.cc	374	GetAssertionTask::HandleResponseToSilentRequest	handle_response_to_silent_request
+device/fido/get_assertion_task.cc	374	GetAssertionTask::HandleDummyMakeCredentialComplete	handle_dummy_make_credential_complete
+device/fido/get_assertion_task.cc	374	GetAssertionTask::MaybeSetPRFParameters	set_prf_parameters
+device/fido/get_assertion_task.cc	374	GetAssertionTask::MaybeRevertU2fFallbackAndInvokeCallback	maybe_revert_u2f_fallback_and_invoke_callback
+device/fido/get_assertion_task.cc	374	GetAssertionTask::LogAndFail	log_and_fail

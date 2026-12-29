@@ -1,0 +1,35 @@
+[package]
+name = "device-fido-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/fido/cable"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-geolocation-1 = { path = "../ash-geolocation-1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+device-fido-cable-3 = { path = "../device-fido-cable-3" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s7 = { path = "../device-fido-s7" }
+device-fido-s5 = { path = "../device-fido-s5" }
+device-fido-s8 = { path = "../device-fido-s8" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }

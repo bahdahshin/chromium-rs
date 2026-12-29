@@ -1,0 +1,23 @@
+[package]
+name = "components-variations-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/variations"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-crash-s1 = { path = "../components-crash-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1" }

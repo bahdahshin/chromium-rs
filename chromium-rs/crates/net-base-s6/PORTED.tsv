@@ -1,0 +1,89 @@
+# C++ file	lines	function	in Rust
+net/base/bssl_refcounted.h	24	(file)	BsslRefcounted
+net/base/bssl_refcounted.h	24	BsslRefcounted::get	BsslRefcounted::get
+net/base/bssl_refcounted.cc	34	(file)	BsslRefcounted
+net/base/bssl_refcounted.cc	34	BsslRefcounted::BsslRefcounted	BsslRefcounted::new
+net/base/bssl_refcounted.cc	34	BsslRefcounted::BsslRefcounted	BsslRefcounted::from_unique
+net/base/bssl_refcounted.cc	34	BsslRefcounted::operator=	builtin Clone
+net/base/bssl_refcounted.cc	34	BsslRefcounted::reset	BsslRefcounted::reset
+net/base/net_string_util.h	23	(file)	NetStringUtil
+net/base/filename_util.h	41	(file)	filename_util
+net/base/filename_util.h	41	GetSuggestedFilename	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	GenerateFileName	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	GenerateFileName	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	IsSafePortablePathComponent	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.h	41	IsSafePortableRelativePath	missing defined in net/base/filename_util_icu.cc, which is in no slice
+net/base/filename_util.cc	118	(file)	filename_util
+net/base/filename_util.cc	118	FilePathToFileURL	file_path_to_file_url
+net/base/filename_util.cc	118	FileURLToFilePath	file_url_to_file_path
+net/base/filename_util.cc	118	GenerateSafeFileName	generate_safe_file_name (SafeExtension trait for EnsureSafeExtension)
+net/base/interval.h	147	(file)	Interval
+net/base/interval.h	147	Interval::Interval	builtin Default
+net/base/interval.h	147	Interval::Interval	Interval::new
+net/base/interval.h	147	Interval::min	Interval::min
+net/base/interval.h	147	Interval::max	Interval::max
+net/base/interval.h	147	Interval::SetMin	Interval::set_min
+net/base/interval.h	147	Interval::SetMax	Interval::set_max
+net/base/interval.h	147	Interval::Set	Interval::set
+net/base/interval.h	147	Interval::Clear	Interval::clear
+net/base/interval.h	147	Interval::CopyFrom	Interval::copy_from
+net/base/interval.h	147	Interval::Equals	Interval::equals
+net/base/interval.h	147	Interval::Empty	Interval::empty
+net/base/interval.h	147	Interval::Length	Interval::length
+net/base/interval.h	147	Interval::Contains	Interval::contains
+net/base/interval.h	147	Interval::Contains	Interval::contains_interval
+net/base/interval.h	147	Interval::Intersects	Interval::intersects
+net/base/interval.h	147	Interval::operator==	builtin PartialEq
+net/base/interval.h	147	Interval::operator<	Interval::less
+net/base/interval.h	147	Interval::operator<<	builtin Display
+net/base/interval.h	147	Interval::Intersects	Interval::intersects_into
+net/base/interval.h	147	Interval::IntersectWith	Interval::intersect_with
+net/base/interval.h	147	Interval::SpanningUnion	Interval::spanning_union
+net/base/interval.h	147	Interval::Difference	Interval::difference
+net/base/is_potentially_trustworthy.h	40	(file)	TrustworthyDeps, SecureOriginAllowlist, set_process_command_line
+net/base/is_potentially_trustworthy.cc	276	(file)	set_process_command_line, TrustworthyDeps, UNSAFELY_TREAT_INSECURE_ORIGIN_AS_SECURE, ProcessCommandLine
+net/base/is_potentially_trustworthy.cc	276	PatternCanMatchIpV4Host	pattern_can_match_ipv4_host
+net/base/is_potentially_trustworthy.cc	276	IsValidWildcardPattern	is_valid_wildcard_pattern
+net/base/is_potentially_trustworthy.cc	276	CanonicalizePatternComponents	canonicalize_pattern_components
+net/base/is_potentially_trustworthy.cc	276	CanonicalizeAllowlist	canonicalize_allowlist
+net/base/is_potentially_trustworthy.cc	276	ParseSecureOriginAllowlist	parse_secure_origin_allowlist
+net/base/is_potentially_trustworthy.cc	276	ParseSecureOriginAllowlistFromCmdline	parse_secure_origin_allowlist_from_cmdline
+net/base/is_potentially_trustworthy.cc	276	IsAllowlisted	is_allowlisted
+net/base/is_potentially_trustworthy.cc	276	IsSchemeConsideredAuthenticated	is_scheme_considered_authenticated
+net/base/is_potentially_trustworthy.cc	276	IsOriginPotentiallyTrustworthy	is_origin_potentially_trustworthy
+net/base/is_potentially_trustworthy.cc	276	IsUrlPotentiallyTrustworthy	is_url_potentially_trustworthy
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::GetInstance	SecureOriginAllowlist::get_instance
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::GetCurrentAllowlist	SecureOriginAllowlist::get_current_allowlist
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::SetAuxiliaryAllowlist	SecureOriginAllowlist::set_auxiliary_allowlist
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::ResetForTesting	SecureOriginAllowlist::reset_for_testing
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::IsOriginAllowlisted	SecureOriginAllowlist::is_origin_allowlisted
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::CanonicalizeAllowlistForTesting	SecureOriginAllowlist::canonicalize_allowlist_for_testing
+net/base/is_potentially_trustworthy.cc	276	SecureOriginAllowlist::ParseCmdlineIfNeeded	SecureOriginAllowlist::parse_cmdline_if_needed
+net/base/prioritized_task_runner.h	101	(file)	PrioritizedTaskRunner, ThreadPool, SequencedTaskRunner; the internal adapters are the closures of post_task_and_reply_with_result
+net/base/prioritized_task_runner.h	101	ReturnAsParamAdapter	PrioritizedTaskRunner::post_task_and_reply_with_result
+net/base/prioritized_task_runner.h	101	ReplyAdapter	PrioritizedTaskRunner::post_task_and_reply_with_result
+net/base/prioritized_task_runner.h	101	PrioritizedTaskRunner::PostTaskAndReplyWithResult	PrioritizedTaskRunner::post_task_and_reply_with_result
+net/base/prioritized_task_runner.h	101	PrioritizedTaskRunner::SetTaskRunnerForTesting	PrioritizedTaskRunner::set_task_runner_for_testing
+net/base/prioritized_task_runner.cc	76	(file)	Job, JobPriorityQueue; the job heap is a BinaryHeap with the order of Job::cmp
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::Job::Job	builtin struct literal of Job
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::PrioritizedTaskRunner	PrioritizedTaskRunner::new
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::PostTaskAndReply	PrioritizedTaskRunner::post_task_and_reply
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::RunTaskAndPostReply	PrioritizedTaskRunner::run_task_and_post_reply
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::RunReply	PrioritizedTaskRunner::run_reply
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::JobComparer::operator()	Job::cmp
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::JobPriorityQueue::Push	JobPriorityQueue::push
+net/base/prioritized_task_runner.cc	76	PrioritizedTaskRunner::JobPriorityQueue::Pop	JobPriorityQueue::pop
+dbus/dbus_result.h	62	(file)	DBusResult
+dbus/dbus_result.cc	155	(file)	DBusResult
+dbus/dbus_result.cc	155	GetResult	get_result
+dbus/values_util.h	23	(file)	values_util
+dbus/values_util.cc	272	(file)	values_util
+dbus/values_util.cc	272	IsExactlyRepresentableByDouble	is_exactly_representable_by_double
+dbus/values_util.cc	272	PopListElements	pop_list_elements
+dbus/values_util.cc	272	PopDictionaryEntries	pop_dictionary_entries
+dbus/values_util.cc	272	GetTypeSignature	get_type_signature
+dbus/values_util.cc	272	PopDataAsValue	pop_data_as_value
+dbus/values_util.cc	272	AppendBasicTypeValueData	append_basic_type_value_data
+dbus/values_util.cc	272	AppendBasicTypeValueDataAsVariant	append_basic_type_value_data_as_variant
+dbus/values_util.cc	272	AppendValueData	append_value_data
+dbus/values_util.cc	272	AppendValueDataAsVariant	append_value_data_as_variant

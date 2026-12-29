@@ -1,0 +1,30 @@
+[package]
+name = "components-autofill-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/payments/payments_requests"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-autofill-s11 = { path = "../components-autofill-s11" }
+components-autofill-s12 = { path = "../components-autofill-s12" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s5 = { path = "../components-autofill-s5" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+services-network-s8 = { path = "../services-network-s8" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+services-tracing-s4 = { path = "../services-tracing-s4" }

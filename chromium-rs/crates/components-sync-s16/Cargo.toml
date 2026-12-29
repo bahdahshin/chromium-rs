@@ -1,0 +1,33 @@
+[package]
+name = "components-sync-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/service"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-feed-s1 = { path = "../components-feed-s1" }
+components-omnibox-s3 = { path = "../components-omnibox-s3" }
+components-services-s1 = { path = "../components-services-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s14 = { path = "../components-sync-s14" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+
+[dev-dependencies]
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+third-party-api = { path = "../third-party-api" }

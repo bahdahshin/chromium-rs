@@ -1,0 +1,27 @@
+[package]
+name = "net-dns-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/dns/public"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+http-util = { path = "../http-util" }
+net-base-s5 = { path = "../net-base-s5" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+third-party-api = { path = "../third-party-api" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }

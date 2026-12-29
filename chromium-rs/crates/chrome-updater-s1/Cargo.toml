@@ -1,0 +1,16 @@
+[package]
+name = "chrome-updater-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/updater"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+url-s2 = { path = "../url-s2" }

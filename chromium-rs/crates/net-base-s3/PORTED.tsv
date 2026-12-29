@@ -1,0 +1,67 @@
+# C++ file	lines	function	in Rust
+net/base/features.h	466	(file)	module features
+net/base/features.cc	1010	(file)	module features, with the functions get_quic_preconnect_initial_rtt, get_preconnect_initial_priority and is_dns_platform_supported
+net/base/network_isolation_key.h	148	(file)	module network_isolation_key
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetTopFrameSite	get_top_frame_site
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetFrameSiteForTesting	get_frame_site_for_testing
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetFrameSiteForSerialization	get_frame_site_for_serialization
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetFrameSiteForCookiePartitionKey	get_frame_site_for_cookie_partition_key
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetFrameSiteForNetworkAnonymizationKey	get_frame_site_for_network_anonymization_key
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetNonce	get_nonce
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetNetworkIsolationPartition	get_network_isolation_partition
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::top_frame_site	field top_frame_site
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::frame_site	field frame_site
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::nonce	field nonce
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::network_isolation_partition	field network_isolation_partition
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::is_empty	is_empty
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::operator==	builtin PartialEq (derived on Data)
+net/base/network_isolation_key.h	148	NetworkIsolationKey::Data::operator<=>	builtin PartialOrd and Ord (derived on Data)
+net/base/network_isolation_key.h	148	NetworkIsolationKey::operator==	builtin PartialEq (derived)
+net/base/network_isolation_key.h	148	NetworkIsolationKey::operator<=>	builtin Ord (derived)
+net/base/network_isolation_key.h	148	NetworkIsolationKey::AbslHashValue	builtin Hash (derived)
+net/base/network_isolation_key.h	148	NetworkIsolationKey::GetFrameSite	get_frame_site
+net/base/network_isolation_key.cc	164	(file)	module network_isolation_key
+net/base/network_isolation_key.cc	164	GetNetworkIsolationPartitionStringForCacheKey	get_network_isolation_partition_string_for_cache_key
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::NetworkIsolationKey	NetworkIsolationKey::new
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::NetworkIsolationKey	NetworkIsolationKey::new
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::NetworkIsolationKey	builtin Default (NetworkIsolationKey::default)
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::CreateEmptyWithPartition	create_empty_with_partition
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::NetworkIsolationKey	NetworkIsolationKey::from_valid_data
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::CreateTransientForTesting	create_transient_for_testing
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::CreateWithNewFrameSite	create_with_new_frame_site
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::ToCacheKeyString	to_cache_key_string
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::ToDebugString	to_debug_string
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::IsTransient	is_transient
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::IsEmpty	is_empty
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::IsOpaque	is_opaque
+net/base/network_isolation_key.cc	164	operator<<	builtin Display (fmt::Display)
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::Data::GetEmptyData	empty_data
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::Data::Data	Data::empty
+net/base/network_isolation_key.cc	164	NetworkIsolationKey::Data::Data	Data::new
+net/base/backoff_entry.h	48	(file)	module backoff_entry
+net/base/backoff_entry.h	48	BackoffEntry::failure_count	failure_count
+net/base/backoff_entry.cc	109	(file)	module backoff_entry
+net/base/backoff_entry.cc	109	BackoffEntry::BackoffEntry	new
+net/base/backoff_entry.cc	109	BackoffEntry::BackoffEntry	with_clock
+net/base/backoff_entry.cc	109	BackoffEntry::~BackoffEntry	builtin Drop
+net/base/backoff_entry.cc	109	BackoffEntry::InformOfRequest	inform_of_request
+net/base/backoff_entry.cc	109	BackoffEntry::ShouldRejectRequest	should_reject_request
+net/base/backoff_entry.cc	109	BackoffEntry::GetTimeUntilRelease	get_time_until_release
+net/base/backoff_entry.cc	109	BackoffEntry::GetReleaseTime	get_release_time
+net/base/backoff_entry.cc	109	BackoffEntry::SetCustomReleaseTime	set_custom_release_time
+net/base/backoff_entry.cc	109	BackoffEntry::CanDiscard	can_discard
+net/base/backoff_entry.cc	109	BackoffEntry::Reset	reset
+net/base/backoff_entry.cc	109	BackoffEntry::GetTimeTicksNow	get_time_ticks_now
+net/base/backoff_entry.cc	109	BackoffEntry::CalculateReleaseTime	calculate_release_time
+net/base/backoff_entry.cc	109	BackoffEntry::BackoffDurationToReleaseTime	backoff_duration_to_release_time
+net/base/network_handle.h	17	(file)	module network_handle
+net/base/network_handle.cc	30	(file)	module network_handle
+net/base/network_handle.cc	30	SetEmulateNetworkBindingForTesting	set_emulate_network_binding_for_testing
+net/base/network_handle.cc	30	GetEmulateNetworkBindingForTesting	get_emulate_network_binding_for_testing
+net/base/network_handle.cc	30	MaybeTranslateEmulatedNetworkAddressForTesting	maybe_translate_emulated_network_address_for_testing
+net/base/idempotency.h	10	(file)	module idempotency
+net/base/load_states_list.h	16	(file)	module load_states, with LoadState
+net/base/load_states.h	18	(file)	module load_states, with LoadState and LoadStateWithParam
+net/base/load_states.h	18	LoadStateWithParam::LoadStateWithParam	builtin Default (LoadStateWithParam::default)
+net/base/load_states.h	18	LoadStateWithParam::LoadStateWithParam	LoadStateWithParam::new
+net/base/completion_once_callback.h	10	(file)	module completion_once_callback

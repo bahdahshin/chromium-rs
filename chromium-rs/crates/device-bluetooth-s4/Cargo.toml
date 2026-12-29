@@ -1,0 +1,25 @@
+[package]
+name = "device-bluetooth-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's device/bluetooth"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-6 = { path = "../chrome-updater-6" }
+chrome-updater-s1 = { path = "../chrome-updater-s1" }
+chromium-base = { path = "../chromium-base" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+device-bluetooth-1 = { path = "../device-bluetooth-1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

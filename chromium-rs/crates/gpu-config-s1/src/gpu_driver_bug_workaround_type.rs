@@ -1,0 +1,239 @@
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+//! `gpu/config/gpu_driver_bug_workaround_type.h`, and
+//! `GpuDriverBugWorkaroundTypeToString` from `gpu/config/gpu_driver_bug_list.cc`.
+//!
+//! The enum `GpuDriverBugWorkaroundType` is the set of `i32` constants of
+//! [`crate::gpu_driver_bug_workarounds`], so it is not repeated here. The
+//! names are the `#name` of each entry of `GPU_DRIVER_BUG_WORKAROUNDS`, in the
+//! order of the IDs. They are copied from `gpu/config/gpu_workaround_list.txt`.
+//! The Skia list is not in the source tree, see `crate::gpu_driver_bug_workarounds`.
+
+/// The workaround names, indexed by the workaround ID (`GpuDriverBugWorkaroundInfo::name`).
+const WORKAROUND_NAMES: [&str; 138] = [
+    "adjust_src_dst_region_for_blitframebuffer",
+    "avoid_one_component_egl_images",
+    "avoid_stencil_buffers",
+    "check_egl_fence_before_wait",
+    "check_graphics_reset_status_after_readback",
+    "check_ycbcr_studio_g22_left_p709_for_nv12_support",
+    "d3d12_encode_packed_format_dpb_sizing",
+    "d3d12_persistent_upload_buffer_map",
+    "disable_accelerated_av1_decode",
+    "disable_accelerated_h264_decode",
+    "disable_accelerated_h264_encode",
+    "disable_accelerated_hevc_decode",
+    "disable_accelerated_vp8_encode",
+    "disable_accelerated_vp9_decode",
+    "disable_accelerated_vp9_encode",
+    "disable_accelerated_vp9_profile2_decode",
+    "disable_android_zero_copy_video_capture",
+    "disable_async_readpixels",
+    "disable_blend_equation_advanced",
+    "disable_d3d11",
+    "disable_d3d11_update_subresource1",
+    "disable_d3d11_video_decoder",
+    "disable_d3d11_video_decoder_shared_handle",
+    "disable_d3d11_vp9_ksvc_decoding",
+    "disable_d3d12_av1_encoding",
+    "disable_d3d12_av1_multi_ref_encoding",
+    "disable_d3d12_h264_encoder_non_reference_frames",
+    "disable_d3d12_h264_encoding",
+    "disable_d3d12_h264_l1t3_encoding",
+    "disable_d3d12_hevc_encoding",
+    "disable_d3d12_hevc_l1t3_encoding",
+    "disable_d3d12_video_encoder",
+    "disable_dawn_vulkan_adapter_enumeration",
+    "disable_dcomp_texture",
+    "disable_decode_into_array_texture",
+    "disable_decode_swap_chain",
+    "disable_direct_composition_letterbox_video_optimization",
+    "disable_direct_composition_sw_video_overlays",
+    "disable_direct_composition_video_overlays",
+    "disable_discard_framebuffer",
+    "disable_dx12_info_collection",
+    "disable_dxgi_zero_copy_video",
+    "disable_egl_ext_image_dma_buf_import_modifiers",
+    "disable_ganesh_msaa",
+    "disable_h264_accelerator_sw_brc",
+    "disable_hevc_hmft_cbr_encoding",
+    "disable_media_foundation_clear_playback",
+    "disable_media_foundation_d3d_video_processing",
+    "disable_media_foundation_frame_size_change",
+    "disable_media_foundation_hardware_security",
+    "disable_nv12_dynamic_textures",
+    "disable_nv12_upload",
+    "disable_program_cache",
+    "disable_program_caching_for_transform_feedback",
+    "disable_program_disk_cache",
+    "disable_rgb_to_yuv_conversion",
+    "disable_sharing_nv12_from_d3d11_to_d3d12",
+    "disable_software_to_accelerated_canvas_upgrade",
+    "disable_svc_encoding",
+    "disable_timestamp_queries",
+    "disable_vaapi",
+    "disable_video_overlay_if_moving",
+    "disable_vp9_hmft_temporal_encoding",
+    "disable_vp_auto_hdr",
+    "disable_vp_scaling",
+    "disable_vp_super_resolution",
+    "disable_webgl_rgb_multisampling_usage",
+    "disable_webgpu_shared_images",
+    "disable_webnn_for_gpu",
+    "disallow_large_instanced_draw",
+    "dont_change_base_level_for_npot_immutable_textures",
+    "dont_delete_source_texture_for_egl_image",
+    "dont_invalidate_incomplete_fbos",
+    "dont_use_d3d11_initial_data",
+    "dont_use_loops_to_initialize_variables",
+    "enable_bgra8_overlays_with_yuv_overlay_support",
+    "enable_webgl_timer_query_extensions",
+    "ensure_previous_framebuffer_not_deleted",
+    "exit_on_context_lost",
+    "finish_before_blit_framebuffer_multi_attachment",
+    "finish_gl_before_dawn_vulkan_image_access",
+    "flush_before_create_fence",
+    "flush_queries_before_deleting_or_unbinding_fbo",
+    "force_cube_complete",
+    "force_cube_map_positive_x_allocation",
+    "force_dcomp_triple_buffer_video_swap_chain",
+    "force_enable_color_buffer_float",
+    "force_enable_color_buffer_float_except_rgb32f",
+    "force_high_performance_gpu",
+    "force_low_power_gpu",
+    "force_physical_gpu_for_testing",
+    "force_rgb10a2_overlay_support",
+    "gl_clear_broken",
+    "graphite_d3d11_depth_clear_is_buggy",
+    "init_gl_position_in_vertex_shader",
+    "limit_d3d12_av1_profile_to_main",
+    "limit_output_varyings_at_compile_time",
+    "lose_gl_context_when_increase_texture_3d_depth",
+    "max_msaa_sample_count_2",
+    "max_msaa_sample_count_4",
+    "max_num_hw_video_decoders_10",
+    "max_num_hw_video_decoders_15",
+    "max_texture_image_units_13",
+    "msaa_is_slow",
+    "msaa_is_slow_2",
+    "multisample_renderbuffer_resize_emulation",
+    "no_downscaled_overlay_promotion",
+    "pack_large_row_length_separately_pack_buffer",
+    "pack_parameters_workaround_with_pack_buffer",
+    "prefer_draw_to_copy",
+    "reattach_fbo_depth_stencil_on_reallocation",
+    "reattach_texture_to_fbo_after_layer_increase",
+    "recreate_mipmap_levels_before_generate",
+    "remove_dynamic_indexing_of_swizzled_vector",
+    "require_gpu_api_permission",
+    "reset_base_level_for_astc_image",
+    "reset_tex_storage_base_level",
+    "round_down_uniform_bind_buffer_range_size",
+    "round_up_3d_texture_size_to_pot_for_limit",
+    "split_level_0_pbo_full_sub_image_2d",
+    "supports_two_yuv_hardware_overlays",
+    "unbind_attachments_on_bound_render_fbo_delete",
+    "unbind_egl_context_to_flush_driver_caches",
+    "unbind_fbo_on_context_switch",
+    "unpack_alignment_workaround_with_unpack_buffer",
+    "unpack_overlapping_rows_separately_unpack_buffer",
+    "upload_oversized_mip_levels_via_unpack_buffer",
+    "use_copyteximage2d_instead_of_readpixels_on_multisampled_textures",
+    "use_eqaa_storage_samples_2",
+    "use_first_valid_ref_for_av1_invalid_ref",
+    "use_g22_topleft_color_space_for_yuv_vp",
+    "use_gpu_driver_workaround_for_testing",
+    "use_tex_sub_image_for_client_data_npot_uploads",
+    "use_virtualized_gl_contexts",
+    "validate_max_per_stage_uniform_blocks_at_compile_time",
+    "wake_up_gpu_before_drawing",
+    "webgl_or_caps_max_texture_size_limit_4096",
+    "webgl_or_caps_max_texture_size_limit_8192",
+];
+
+/// `GpuDriverBugWorkaroundTypeToString`: the name of the workaround with the
+/// given ID. An ID outside `0..NUMBER_OF_GPU_DRIVER_BUG_WORKAROUND_TYPES` gives
+/// `"unknown"`.
+pub fn gpu_driver_bug_workaround_type_to_string(workaround_type: i32) -> String {
+    usize::try_from(workaround_type)
+        .ok()
+        .and_then(|index| WORKAROUND_NAMES.get(index))
+        .map_or_else(|| "unknown".to_string(), |name| (*name).to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::gpu_driver_bug_workarounds::{
+        GpuDriverBugWorkarounds, ADJUST_SRC_DST_REGION_FOR_BLITFRAMEBUFFER, DISABLE_PROGRAM_CACHE,
+        DISABLE_VAAPI, FORCE_HIGH_PERFORMANCE_GPU, NUMBER_OF_GPU_DRIVER_BUG_WORKAROUND_TYPES,
+        USE_GPU_DRIVER_WORKAROUND_FOR_TESTING, WEBGL_OR_CAPS_MAX_TEXTURE_SIZE_LIMIT_8192,
+    };
+
+    #[test]
+    fn names_are_the_stringified_entries() {
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(ADJUST_SRC_DST_REGION_FOR_BLITFRAMEBUFFER),
+            "adjust_src_dst_region_for_blitframebuffer"
+        );
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(DISABLE_VAAPI),
+            "disable_vaapi"
+        );
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(DISABLE_PROGRAM_CACHE),
+            "disable_program_cache"
+        );
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(FORCE_HIGH_PERFORMANCE_GPU),
+            "force_high_performance_gpu"
+        );
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(USE_GPU_DRIVER_WORKAROUND_FOR_TESTING),
+            "use_gpu_driver_workaround_for_testing"
+        );
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(WEBGL_OR_CAPS_MAX_TEXTURE_SIZE_LIMIT_8192),
+            "webgl_or_caps_max_texture_size_limit_8192"
+        );
+    }
+
+    #[test]
+    fn values_outside_the_range_are_unknown() {
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(NUMBER_OF_GPU_DRIVER_BUG_WORKAROUND_TYPES),
+            "unknown"
+        );
+        assert_eq!(gpu_driver_bug_workaround_type_to_string(-1), "unknown");
+        assert_eq!(
+            gpu_driver_bug_workaround_type_to_string(i32::MAX),
+            "unknown"
+        );
+    }
+
+    #[test]
+    fn there_is_one_name_per_workaround_id() {
+        assert_eq!(
+            WORKAROUND_NAMES.len(),
+            usize::try_from(NUMBER_OF_GPU_DRIVER_BUG_WORKAROUND_TYPES).unwrap_or(0)
+        );
+        let mut names: Vec<&str> = WORKAROUND_NAMES.to_vec();
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), WORKAROUND_NAMES.len());
+    }
+
+    #[test]
+    fn each_name_is_the_name_of_the_id_it_sets() {
+        // Each ID sets exactly one flag, and the name of the ID is the one returned.
+        for (index, name) in WORKAROUND_NAMES.iter().enumerate() {
+            let id = i32::try_from(index).unwrap_or(-1);
+            let set = GpuDriverBugWorkarounds::from_int_set(&[id]);
+            assert_eq!(set.to_int_set(), vec![id]);
+            assert!(!name.is_empty());
+            assert_eq!(gpu_driver_bug_workaround_type_to_string(id), *name);
+        }
+    }
+}

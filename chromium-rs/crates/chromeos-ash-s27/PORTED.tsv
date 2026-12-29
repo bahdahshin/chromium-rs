@@ -1,0 +1,108 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	(file)	constants, enums, Owner trait: WATCHDOG_TIMEOUT, Stage, EngineAttemptStatus, Watchdog, ShutdownNotify
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::AsEngineObserver	Owner::as_engine_observer
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::OnAttemptStarted	Owner::on_attempt_started
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::OnAttemptCleanedUp	Owner::on_attempt_cleaned_up
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::OnAttemptFinished	Owner::on_attempt_finished
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::OnAttemptCancelled	Owner::on_attempt_cancelled
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.h	82	AuthHubVectorLifecycle::Owner::OnIdle	Owner::on_idle
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	(file)	constants and state: WATCHDOG_TIMEOUT, State, FactorAttemptState, Event, ObserverHandle, Shared; the lifecycle is AuthHubVectorLifecycle
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::AuthHubVectorLifecycle	AuthHubVectorLifecycle::new
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::StartAttempt	AuthHubVectorLifecycle::start_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::CancelAttempt	AuthHubVectorLifecycle::cancel_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::FinishAttempt	AuthHubVectorLifecycle::finish_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnCancelAttempt	Shared::on_cancel_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFinishAttempt	Shared::on_finish_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::IsIdle	AuthHubVectorLifecycle::is_idle
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::StartForTargetAttempt	Shared::start_for_target_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnAttemptStartWatchdog	Shared::on_attempt_start_watchdog
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::ProceedIfAllFactorsStarted	Shared::proceed_if_all_factors_started
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::ShutdownAttempt	Shared::shutdown_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorCleanedUp	Shared::on_factor_cleaned_up
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnAttemptCleanedUpWatchdog	Shared::on_attempt_cleaned_up_watchdog
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::FinishIfAllFactorsCleanedUp	Shared::finish_if_all_factors_cleaned_up
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorFinished	Shared::on_factor_finished
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnAttemptFinishWatchdog	Shared::on_attempt_finish_watchdog
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::ProceedIfAllFactorsFinished	Shared::proceed_if_all_factors_finished
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorPresenceChecked	Shared::on_factor_presence_checked
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorAttempt	AuthHubVectorLifecycle::on_factor_attempt
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorAttemptResult	AuthHubVectorLifecycle::on_factor_attempt_result
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnPolicyChanged	AuthHubVectorLifecycle::on_policy_changed
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnLockoutChanged	AuthHubVectorLifecycle::on_lockout_changed
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorSpecificRestrictionsChanged	AuthHubVectorLifecycle::on_factor_specific_restrictions_changed
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnFactorCustomSignal	AuthHubVectorLifecycle::on_factor_custom_signal
+chromeos/ash/components/osauth/impl/auth_hub_vector_lifecycle.cc	315	AuthHubVectorLifecycle::OnCriticalError	Shared::on_critical_error
+chromeos/ash/components/platform_keys/platform_keys.h	117	(file)	enums, structs and the traits CertificateBackend, PublicKeyBackend and KeyKind, with the calls of net and BoringSSL that the functions need
+chromeos/ash/components/platform_keys/platform_keys.cc	427	(file)	the keystore constants of chromeos-ash-s21 (kWebCrypto*) and the types used; no constants of its own
+chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectOnWorkerThread	intersect_on_worker_thread
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToString	status_to_string
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusToKeystoreError	status_to_keystore_error
+chromeos/ash/components/platform_keys/platform_keys.cc	427	StatusFromKeystoreError	status_from_keystore_error
+chromeos/ash/components/platform_keys/platform_keys.cc	427	KeystoreErrorToString	keystore_error_to_string
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetSubjectPublicKeyInfo	get_subject_public_key_info
+chromeos/ash/components/platform_keys/platform_keys.cc	427	VerifyRSAPublicExponent	verify_rsa_public_exponent
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKey	get_public_key
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyBySpki	get_public_key_by_spki
+chromeos/ash/components/platform_keys/platform_keys.cc	427	IntersectCertificates	intersect_certificates
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetPublicKeyAndAlgorithm	get_public_key_and_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	CheckKeyTypeAndAlgorithm	check_key_type_and_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	GetKeyTypeForAlgorithm	get_key_type_for_algorithm
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoAlgorithmDictionary	build_web_crypto_algorithm_dictionary
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoRSAAlgorithmDictionary	build_web_crypto_rsa_algorithm_dictionary
+chromeos/ash/components/platform_keys/platform_keys.cc	427	BuildWebCryptoEcdsaAlgorithmDictionary	build_web_crypto_ecdsa_algorithm_dictionary
+chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.h	18	(file)	ChromeOsImage trait (SysInfo::CrashIfChromeOSNonTestImage); the COMPONENT_EXPORT is dropped
+chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	(file)	ChromeOsImage trait; command line passed in instead of the process command line
+chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	GetDeviceBlockDevModePolicyValue	get_device_block_dev_mode_policy_value_from_fetch_response
+chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	GetDeviceBlockDevModePolicyValue	get_device_block_dev_mode_policy_value
+chromeos/ash/components/policy/dev_mode/dev_mode_policy_util.cc	43	IsDeviceBlockDevModePolicyAllowed	is_device_block_dev_mode_policy_allowed
+chromeos/ash/components/policy/device_local_account/device_local_account_type.h	31	(file)	DeviceLocalAccountType and GetDeviceLocalAccountTypeError enums
+chromeos/ash/components/policy/device_local_account/device_local_account_type.cc	71	(file)	DOMAIN_PREFIX_MAP and DEVICE_LOCAL_ACCOUNT_DOMAIN_SUFFIX constants
+chromeos/ash/components/policy/device_local_account/device_local_account_type.cc	71	IsValidDeviceLocalAccountType	is_valid_device_local_account_type
+chromeos/ash/components/policy/device_local_account/device_local_account_type.cc	71	GenerateDeviceLocalAccountUserId	generate_device_local_account_user_id
+chromeos/ash/components/policy/device_local_account/device_local_account_type.cc	71	GetDeviceLocalAccountType	get_device_local_account_type
+chromeos/ash/components/policy/device_local_account/device_local_account_type.cc	71	IsDeviceLocalAccountUser	is_device_local_account_user
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.h	29	(file)	PasswordComplexityResult and PinComplexityResult enums
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	(file)	validation rule structs and tables; CharClass enum; ICU classes taken from Rust char properties
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	GetPasswordComplexityValidationRules	get_password_complexity_validation_rules
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	GetPinComplexityValidationRules	get_pin_complexity_validation_rules
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	GetCharClass	get_char_class
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	ContainsTrivialSequence	contains_trivial_sequence
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	IsOrderedSequence	is_ordered_sequence
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	IsRepeatingDigits	is_repeating_digits
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	CheckPasswordComplexity	check_password_complexity
+chromeos/ash/components/policy/local_auth_factors/local_auth_factors_complexity.cc	166	CheckPinComplexity	check_pin_complexity
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.h	43	(file)	Day enum, DAY_OF_WEEK, MILLISECONDS_SINCE_MIDNIGHT, WEEK_DAYS and the Day numbers
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.h	43	WeeklyTimeChecked::day_of_week	WeeklyTimeChecked::day_of_week
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.h	43	WeeklyTimeChecked::milliseconds_since_midnight	WeeklyTimeChecked::milliseconds_since_midnight
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	(file)	constants kDayOfWeek, kMillisecondsSinceMidnight, kWeekDays; DAYS table
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::NextDay	WeeklyTimeChecked::next_day
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::WeeklyTimeChecked	WeeklyTimeChecked::new
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::FromDict	WeeklyTimeChecked::from_dict
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::FromExploded	WeeklyTimeChecked::from_exploded
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::FromTimeAsLocalTime	WeeklyTimeChecked::from_time_as_local_time
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::FromTimeDelta	WeeklyTimeChecked::from_time_delta
+chromeos/ash/components/policy/weekly_time/weekly_time_checked.cc	82	WeeklyTimeChecked::ToTimeDelta	WeeklyTimeChecked::to_time_delta
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.h	32	(file)	START and END keys
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.h	32	WeeklyTimeIntervalChecked::start	WeeklyTimeIntervalChecked::start
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.h	32	WeeklyTimeIntervalChecked::end	WeeklyTimeIntervalChecked::end
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	(file)	WEEK constant and the START and END keys
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	WeeklyTimeIntervalChecked::WeeklyTimeIntervalChecked	WeeklyTimeIntervalChecked::new
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	WeeklyTimeIntervalChecked::IntervalsOverlap	WeeklyTimeIntervalChecked::intervals_overlap
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	WeeklyTimeIntervalChecked::FromDict	WeeklyTimeIntervalChecked::from_dict
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	WeeklyTimeIntervalChecked::Duration	WeeklyTimeIntervalChecked::duration
+chromeos/ash/components/policy/weekly_time/weekly_time_interval_checked.cc	66	WeeklyTimeIntervalChecked::Contains	WeeklyTimeIntervalChecked::contains
+chromeos/ash/components/policy/weekly_time/checked_util.h	31	(file)	forward declarations only; the functions are in checked_util.rs
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	(file)	anonymous namespace functions; LocalTimeZone trait replaces the OS time zone
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	UTCToLocal	utc_to_local
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	LocalToUTC	local_to_utc
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	ExtractIntervalsFromList	extract_intervals_from_list
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	IntervalsContainTime	intervals_contain_time
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	GetNextEvent	get_next_event
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	GetDurationToNextEvent	get_duration_to_next_event
+chromeos/ash/components/policy/weekly_time/checked_util.cc	104	AddOffsetInLocalTime	add_offset_in_local_time
+chromeos/ash/components/scanning/scanner.h	42	(file)	ScanProtocol enum; ScannerDeviceName and Scanner structs; flat_map and flat_set as BTreeMap and BTreeSet
+chromeos/ash/components/scanning/scanner.cc	22	(file)	defaulted special members are derives
+chromeos/ash/components/scanning/scanner.cc	22	ScannerDeviceName::ScannerDeviceName	ScannerDeviceName::new
+chromeos/ash/components/scanning/scanner.cc	22	ScannerDeviceName::ScannerDeviceName	ScannerDeviceName::with_usable
+chromeos/ash/components/scanning/scanner.cc	22	ScannerDeviceName::operator<	builtin PartialOrd and Ord for ScannerDeviceName (by device_name)
+chromeos/ash/components/scanning/scanner.cc	22	ScannerDeviceName::operator==	builtin PartialEq and Eq for ScannerDeviceName (by device_name)

@@ -1,0 +1,67 @@
+[package]
+name = "components-password-manager-s15"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/leak_detection"
+
+[lints]
+workspace = true
+
+[dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s11 = { path = "../chromeos-ash-s11" }
+chromeos-ash-s31 = { path = "../chromeos-ash-s31" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-autofill-s14 = { path = "../components-autofill-s14" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s10 = { path = "../components-password-manager-s10" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-password-manager-s5 = { path = "../components-password-manager-s5" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-password-manager-s7 = { path = "../components-password-manager-s7" }
+components-password-manager-s8 = { path = "../components-password-manager-s8" }
+components-password-manager-s9 = { path = "../components-password-manager-s9" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s6 = { path = "../components-sync-s6" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+third-party-api = { path = "../third-party-api" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }

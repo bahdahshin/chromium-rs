@@ -1,0 +1,16 @@
+[package]
+name = "components-signin-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/signin/public/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-signin-s1 = { path = "../components-signin-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }

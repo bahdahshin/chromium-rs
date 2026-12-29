@@ -1,0 +1,29 @@
+[package]
+name = "services-network-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+services-network-s2 = { path = "../services-network-s2" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s4 = { path = "../services-network-s4" }
+services-service-manager-public-cpp-1 = { path = "../services-service-manager-public-cpp-1" }
+services-preferences-tracked-1 = { path = "../services-preferences-tracked-1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

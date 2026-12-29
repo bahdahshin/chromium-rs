@@ -1,0 +1,29 @@
+# C++ file	lines	function	in Rust
+media/base/media_client.h	41	(file)	traits ExternalMemoryAllocator, MediaClient
+media/base/media_client.h	41	ExternalMemoryAllocator::CopyFrom	ExternalMemoryAllocator::copy_from
+media/base/media_client.h	41	MediaClient::IsDecoderSupportedAudioType	MediaClient::is_decoder_supported_audio_type
+media/base/media_client.h	41	MediaClient::IsDecoderSupportedVideoType	MediaClient::is_decoder_supported_video_type
+media/base/media_client.h	41	MediaClient::IsEncoderSupportedVideoType	MediaClient::is_encoder_supported_video_type
+media/base/media_client.h	41	MediaClient::IsSupportedBitstreamAudioCodec	MediaClient::is_supported_bitstream_audio_codec
+media/base/media_client.h	41	MediaClient::ShouldSuppressAudioTracks	MediaClient::should_suppress_audio_tracks
+media/base/media_client.h	41	MediaClient::GetAudioRendererAlgorithmParameters	MediaClient::get_audio_renderer_algorithm_parameters
+media/base/media_client.h	41	MediaClient::GetMediaAllocator	MediaClient::get_media_allocator
+media/base/media_client.cc	12	(file)	MediaClientSlot
+media/base/media_client.cc	12	SetMediaClient	MediaClientSlot::set_media_client
+media/base/media_client.cc	12	GetMediaClient	MediaClientSlot::get_media_client
+media/base/media_export.h	5	(file)	no code: only export macros, which set symbol visibility
+media/base/key_system_info.h	39	(file)	traits KeySystemInfo, types KeySystemInfos and GetSupportedKeySystemsCb
+media/base/key_system_info.h	39	KeySystemInfo::~KeySystemInfo	builtin Drop
+media/base/key_system_info.h	39	KeySystemInfo::GetBaseKeySystemName	KeySystemInfo::get_base_key_system_name
+media/base/key_system_info.h	39	KeySystemInfo::IsSupportedInitDataType	KeySystemInfo::is_supported_init_data_type
+media/base/key_system_info.h	39	KeySystemInfo::GetEncryptionSchemeConfigRule	KeySystemInfo::get_encryption_scheme_config_rule
+media/base/key_system_info.h	39	KeySystemInfo::GetSupportedCodecs	KeySystemInfo::get_supported_codecs
+media/base/key_system_info.h	39	KeySystemInfo::GetRobustnessConfigRule	KeySystemInfo::get_robustness_config_rule
+media/base/key_system_info.h	39	KeySystemInfo::GetPersistentLicenseSessionSupport	KeySystemInfo::get_persistent_license_session_support
+media/base/key_system_info.h	39	KeySystemInfo::GetPersistentStateSupport	KeySystemInfo::get_persistent_state_support
+media/base/key_system_info.h	39	KeySystemInfo::GetDistinctiveIdentifierSupport	KeySystemInfo::get_distinctive_identifier_support
+media/base/key_system_info.cc	15	(file)	traits KeySystemInfo (the default methods are in the trait)
+media/base/key_system_info.cc	15	KeySystemInfo::IsSupportedKeySystem	KeySystemInfo::is_supported_key_system
+media/base/key_system_info.cc	15	KeySystemInfo::ShouldUseBaseKeySystemName	KeySystemInfo::should_use_base_key_system_name
+media/base/key_system_info.cc	15	KeySystemInfo::GetSupportedHwSecureCodecs	KeySystemInfo::get_supported_hw_secure_codecs
+media/base/key_system_info.cc	15	KeySystemInfo::UseAesDecryptor	KeySystemInfo::use_aes_decryptor

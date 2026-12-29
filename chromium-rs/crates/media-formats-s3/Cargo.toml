@@ -1,0 +1,20 @@
+[package]
+name = "media-formats-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/formats/hls"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+gpu-command-buffer-s9 = { path = "../gpu-command-buffer-s9" }
+media-base-s8 = { path = "../media-base-s8" }
+media-base-s9 = { path = "../media-base-s9" }
+media-formats-s2 = { path = "../media-formats-s2" }
+net-disk-cache-s3 = { path = "../net-disk-cache-s3" }
+sql-s2 = { path = "../sql-s2" }

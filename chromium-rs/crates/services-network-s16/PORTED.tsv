@@ -1,0 +1,104 @@
+# C++ file	lines	function	in Rust
+services/network/udp_socket.h	136	(file)	UDPSocket, SocketWrapper, MAX_PENDING_SEND_REQUESTS, NetUdpSocket
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::~SocketWrapper	builtin Drop of the boxed SocketWrapper
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::Connect	SocketWrapper::connect
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::Bind	SocketWrapper::bind
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::SendTo	SocketWrapper::send_to
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::Write	SocketWrapper::write
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::SetBroadcast	SocketWrapper::set_broadcast
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::SetSendBufferSize	SocketWrapper::set_send_buffer_size
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::SetReceiveBufferSize	SocketWrapper::set_receive_buffer_size
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::SetDiffServCodePoint	SocketWrapper::set_diff_serv_code_point
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::JoinGroup	SocketWrapper::join_group
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::LeaveGroup	SocketWrapper::leave_group
+services/network/udp_socket.h	136	UDPSocket::SocketWrapper::RecvFrom	SocketWrapper::recv_from
+services/network/udp_socket.cc	432	(file)	MAX_READ_SIZE, MAX_PACKET_SIZE, MAX_DSCP, ip_address_from_mojom, ip_endpoint_from_mojom, ip_endpoint_to_mojom, traffic_annotation_from_mojom
+services/network/udp_socket.cc	432	ClampUDPBufferSize	clamp_udp_buffer_size
+services/network/udp_socket.cc	432	SocketWrapperImpl::SocketWrapperImpl	SocketWrapperImpl::new
+services/network/udp_socket.cc	432	SocketWrapperImpl::~SocketWrapperImpl	builtin Drop
+services/network/udp_socket.cc	432	SocketWrapperImpl::Connect	SocketWrapperImpl::connect
+services/network/udp_socket.cc	432	SocketWrapperImpl::Bind	SocketWrapperImpl::bind
+services/network/udp_socket.cc	432	SocketWrapperImpl::SendTo	SocketWrapperImpl::send_to
+services/network/udp_socket.cc	432	SocketWrapperImpl::SetBroadcast	SocketWrapperImpl::set_broadcast
+services/network/udp_socket.cc	432	SocketWrapperImpl::SetSendBufferSize	SocketWrapperImpl::set_send_buffer_size
+services/network/udp_socket.cc	432	SocketWrapperImpl::SetReceiveBufferSize	SocketWrapperImpl::set_receive_buffer_size
+services/network/udp_socket.cc	432	SocketWrapperImpl::SetDiffServCodePoint	SocketWrapperImpl::set_diff_serv_code_point
+services/network/udp_socket.cc	432	SocketWrapperImpl::JoinGroup	SocketWrapperImpl::join_group
+services/network/udp_socket.cc	432	SocketWrapperImpl::LeaveGroup	SocketWrapperImpl::leave_group
+services/network/udp_socket.cc	432	SocketWrapperImpl::Write	SocketWrapperImpl::write
+services/network/udp_socket.cc	432	SocketWrapperImpl::RecvFrom	SocketWrapperImpl::recv_from
+services/network/udp_socket.cc	432	SocketWrapperImpl::ConfigureOptions	SocketWrapperImpl::configure_options
+services/network/udp_socket.cc	432	UDPSocket::PendingSendRequest::PendingSendRequest	builtin struct literal PendingSendRequest
+services/network/udp_socket.cc	432	UDPSocket::PendingSendRequest::~PendingSendRequest	builtin Drop
+services/network/udp_socket.cc	432	UDPSocket::UDPSocket	UDPSocket::new
+services/network/udp_socket.cc	432	UDPSocket::~UDPSocket	builtin Drop
+services/network/udp_socket.cc	432	UDPSocket::Connect	UDPSocket::connect
+services/network/udp_socket.cc	432	UDPSocket::Bind	UDPSocket::bind
+services/network/udp_socket.cc	432	UDPSocket::SetBroadcast	UDPSocket::set_broadcast_mojom
+services/network/udp_socket.cc	432	UDPSocket::SetSendBufferSize	UDPSocket::set_send_buffer_size_mojom
+services/network/udp_socket.cc	432	UDPSocket::SetReceiveBufferSize	UDPSocket::set_receive_buffer_size_mojom
+services/network/udp_socket.cc	432	UDPSocket::SetDiffServCodePoint	UDPSocket::set_diff_serv_code_point_mojom
+services/network/udp_socket.cc	432	UDPSocket::JoinGroup	UDPSocket::join_group
+services/network/udp_socket.cc	432	UDPSocket::LeaveGroup	UDPSocket::leave_group
+services/network/udp_socket.cc	432	UDPSocket::ReceiveMore	UDPSocket::receive_more
+services/network/udp_socket.cc	432	UDPSocket::ReceiveMoreWithBufferSize	UDPSocket::receive_more_with_buffer_size
+services/network/udp_socket.cc	432	UDPSocket::SendTo	UDPSocket::send_to
+services/network/udp_socket.cc	432	UDPSocket::Send	UDPSocket::send
+services/network/udp_socket.cc	432	UDPSocket::Close	UDPSocket::close
+services/network/udp_socket.cc	432	UDPSocket::CreateSocketWrapper	UDPSocket::create_socket_wrapper
+services/network/udp_socket.cc	432	UDPSocket::IsConnectedOrBound	State::is_connected_or_bound
+services/network/udp_socket.cc	432	UDPSocket::DoRecvFrom	UDPSocket::do_recv_from
+services/network/udp_socket.cc	432	UDPSocket::DoSendToOrWrite	UDPSocket::do_send_to_or_write
+services/network/udp_socket.cc	432	UDPSocket::DoSendToOrWriteBuffer	UDPSocket::do_send_to_or_write_buffer
+services/network/udp_socket.cc	432	UDPSocket::OnRecvFromCompleted	UDPSocket::on_recv_from_completed
+services/network/udp_socket.cc	432	UDPSocket::OnSendToCompleted	UDPSocket::on_send_to_completed
+services/network/restricted_udp_socket.h	57	(file)	RestrictedUDPSocket
+services/network/restricted_udp_socket.cc	140	(file)	multicast_send_refused, RestrictedUDPSocket::check_group_request, RestrictedUDPSocket::refuse_group_request
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::RestrictedUDPSocket	RestrictedUDPSocket::new
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::JoinGroup	RestrictedUDPSocket::join_group
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::LeaveGroup	RestrictedUDPSocket::leave_group
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::ReceiveMore	RestrictedUDPSocket::receive_more
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::Send	RestrictedUDPSocket::send
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::SendTo	RestrictedUDPSocket::send_to
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::AttachConnectionTracker	RestrictedUDPSocket::attach_connection_tracker
+services/network/restricted_udp_socket.cc	140	RestrictedUDPSocket::OnResolveCompleteForSendTo	RestrictedUDPSocket::send_to (the resolve callback)
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.h	31	(file)	TokenTraits, ModelBackendTypeTraits, ModelPerformanceHintTraits
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	(file)	TokenTraits, ModelBackendTypeTraits, ModelPerformanceHintTraits
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits::ToMojom	TokenTraits::to_mojom
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits::FromMojom	TokenTraits::from_mojom
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits::ToMojom	ModelBackendTypeTraits::to_mojom
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits:: FromMojom	ModelBackendTypeTraits::from_mojom
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits::ToMojom	ModelPerformanceHintTraits::to_mojom
+services/on_device_model/public/cpp/chrome_ml_types_mojom_traits.cc	93	EnumTraits:: FromMojom	ModelPerformanceHintTraits::from_mojom
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	(file)	model_assets_mojom_traits (module)
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::weights	weights
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::sp_model_path	sp_model_path
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::cache	cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::encoder_cache	encoder_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::adapter_cache	adapter_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::program_cache	program_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::encoder_program_cache	encoder_program_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::adapter_program_cache	adapter_program_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::mtp_drafter_cache	mtp_drafter_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.h	53	StructTraits<on_device_model::mojom::ModelAssetsDataView, on_device_model::ModelAssets>::mtp_drafter_program_cache	mtp_drafter_program_cache
+services/on_device_model/public/cpp/model_assets_mojom_traits.cc	32	(file)	read
+services/on_device_model/public/cpp/model_assets_mojom_traits.cc	32	StructTraits:: Read	read
+services/audio/device_notifier.h	31	(file)	DeviceNotifier
+services/audio/device_notifier.cc	42	(file)	DeviceNotifier
+services/audio/device_notifier.cc	42	DeviceNotifier::DeviceNotifier	DeviceNotifier::new
+services/audio/device_notifier.cc	42	DeviceNotifier::~DeviceNotifier	builtin Drop
+services/audio/device_notifier.cc	42	DeviceNotifier::Bind	DeviceNotifier::bind
+services/audio/device_notifier.cc	42	DeviceNotifier::RegisterListener	DeviceNotifier::register_listener
+services/audio/device_notifier.cc	42	DeviceNotifier::OnDevicesChanged	DeviceNotifier::on_devices_changed
+services/audio/device_notifier.cc	42	DeviceNotifier::UpdateListeners	DeviceNotifier::update_listeners
+services/audio/output_glitch_counter.h	47	(file)	OutputGlitchCounter, LogStats
+services/audio/output_glitch_counter.cc	109	(file)	AudioGlitchResult
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::OutputGlitchCounter	OutputGlitchCounter::new
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::~OutputGlitchCounter	builtin Drop
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::ReportMissedCallback	OutputGlitchCounter::report_missed_callback
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::GetLogStats	OutputGlitchCounter::get_log_stats
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::Counter::Counter	Counter::new
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::Counter::~Counter	builtin Drop
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::Counter::Report	Counter::report
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::Counter::Reset	Counter::reset
+services/audio/output_glitch_counter.cc	109	OutputGlitchCounter::Counter::HadGlitches	Counter::had_glitches

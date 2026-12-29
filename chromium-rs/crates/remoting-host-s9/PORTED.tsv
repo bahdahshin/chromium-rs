@@ -1,0 +1,91 @@
+# C++ file	lines	function	in Rust
+remoting/host/client_session_control.h	31	(file)	client_session_control.rs: the trait ClientSessionControl
+remoting/host/client_session_control.h	31	ClientSessionControl::client_jid	client_jid
+remoting/host/client_session_control.h	31	ClientSessionControl::DisconnectSession	disconnect_session
+remoting/host/client_session_control.h	31	ClientSessionControl::OnLocalPointerMoved	on_local_pointer_moved
+remoting/host/client_session_control.h	31	ClientSessionControl::OnLocalKeyPressed	on_local_key_pressed
+remoting/host/client_session_control.h	31	ClientSessionControl::SetDisableInputs	set_disable_inputs
+remoting/host/client_session_control.h	31	ClientSessionControl::OnDesktopDisplayChanged	on_desktop_display_changed
+remoting/host/client_session_control.h	31	ClientSessionControl::OnMicrophoneControl	on_microphone_control
+remoting/host/linux/gdbus_connection_ref.h	618	(file)	gdbus_connection_ref.rs: all items
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::raw	raw
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_returning_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_with_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_with_fds_returning_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::GetProperty	get_property
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SetProperty	set_property
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SignalSubscribe	signal_subscribe
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SignalSubscribe	signal_subscribe_detailed
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_method
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_method_returning_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_method_with_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::Call	call_method_with_fds_returning_fds
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::GetProperty	get_property_spec
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SetProperty	set_property_spec
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SignalSubscribe	signal_subscribe_spec
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::SignalSubscribe	signal_subscribe_spec_detailed
+remoting/host/linux/gdbus_connection_ref.h	618	GDBusConnectionRef::IgnoreFds	ignore_fds
+remoting/host/linux/gdbus_connection_ref.cc	147	(file)	gdbus_connection_ref.rs: all items, tests in tests.rs
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::GDBusConnectionRef	from_backend
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::is_initialized	is_initialized
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::CreateForSessionBus	create_for_session_bus
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::CreateForSystemBus	create_for_system_bus
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::CreateForBus	create_for_bus
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::CallInternal	call_internal
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::SignalSubscription::~SignalSubscription	drop
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::SignalSubscription::SignalSubscription	new
+remoting/host/linux/gdbus_connection_ref.cc	147	GDBusConnectionRef::SignalSubscription::OnSignal	on_signal
+remoting/host/linux/portal_utils.h	36	(file)	portal_utils.rs: all items
+remoting/host/linux/portal_utils.h	36	ReadGVariantDictValue	read_gvariant_dict_value
+remoting/host/linux/portal_utils.cc	23	(file)	portal_utils.rs: all items
+remoting/host/linux/portal_utils.cc	23	GeneratePortalToken	generate_portal_token
+remoting/host/linux/portal_utils.cc	23	GetPortalHandle	get_portal_handle
+remoting/protocol/authenticator.h	92	(file)	authenticator.rs: all items
+remoting/protocol/authenticator.h	92	Authenticator::RejectionDetails::is_null	is_null
+remoting/protocol/authenticator.h	92	Authenticator::credentials_type	credentials_type
+remoting/protocol/authenticator.h	92	Authenticator::implementing_authenticator	implementing_authenticator
+remoting/protocol/authenticator.h	92	Authenticator::state	state
+remoting/protocol/authenticator.h	92	Authenticator::started	started
+remoting/protocol/authenticator.h	92	Authenticator::rejection_reason	rejection_reason
+remoting/protocol/authenticator.h	92	Authenticator::rejection_details	rejection_details
+remoting/protocol/authenticator.h	92	Authenticator::ProcessMessage	process_message
+remoting/protocol/authenticator.h	92	Authenticator::GetNextMessage	get_next_message
+remoting/protocol/authenticator.h	92	Authenticator::GetAuthKey	get_auth_key
+remoting/protocol/authenticator.h	92	Authenticator::GetSessionPolicies	get_session_policies
+remoting/protocol/authenticator.h	92	Authenticator::set_state_change_after_accepted_callback	set_state_change_after_accepted_callback
+remoting/protocol/authenticator.h	92	AuthenticatorFactory::AuthenticatorFactory	builtin
+remoting/protocol/authenticator.h	92	AuthenticatorFactory::~AuthenticatorFactory	builtin
+remoting/protocol/authenticator.h	92	AuthenticatorFactory::CreateAuthenticator	create_authenticator
+remoting/protocol/authenticator.h	92	AuthenticatorFactory::Clone	clone_factory
+remoting/protocol/authenticator.cc	35	(file)	authenticator.rs: all items
+remoting/protocol/authenticator.cc	35	Authenticator::RejectionDetails::RejectionDetails	new
+remoting/protocol/authenticator.cc	35	Authenticator::NotifyStateChangeAfterAccepted	notify_state_change_after_accepted
+remoting/protocol/authenticator.cc	35	Authenticator::ChainStateChangeAfterAcceptedWithUnderlying	chain_state_change_after_accepted_with_underlying
+remoting/base/crash/crashpad_database_platform.h	13	(file)	crashpad_database_platform.rs: the trait CrashpadDatabasePlatform
+remoting/base/protobuf_http_request_base.h	59	(file)	protobuf_http_request_base.rs: all items
+remoting/base/protobuf_http_request_base.h	59	ProtobufHttpRequestBase::config	config
+remoting/base/protobuf_http_request_base.h	59	ProtobufHttpRequestBase::OnAuthFailed	on_auth_failed
+remoting/base/protobuf_http_request_base.h	59	ProtobufHttpRequestBase::StartRequestInternal	start_request_internal
+remoting/base/protobuf_http_request_base.h	59	ProtobufHttpRequestBase::GetRequestTimeoutDuration	get_request_timeout_duration
+remoting/base/protobuf_http_request_base.cc	109	(file)	protobuf_http_request_base.rs: all items
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::RetryEntry::RetryEntry	new
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::ProtobufHttpRequestBase	new
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::~ProtobufHttpRequestBase	builtin destructor; its only check is DCHECK_IS_ON(), see lib.rs
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::CreateScopedRequest	create_scoped_request
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::GetUrlLoaderStatus	get_url_loader_status
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::HandleRetry	handle_retry
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::StartRequest	start_request
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::DoRequest	do_request
+remoting/base/protobuf_http_request_base.cc	109	ProtobufHttpRequestBase::Invalidate	invalidate
+remoting/base/protobuf_http_request.h	49	(file)	protobuf_http_request.rs: all items
+remoting/base/protobuf_http_request.h	49	ProtobufHttpRequest::SetResponseCallback	set_response_callback
+remoting/base/protobuf_http_request.cc	73	(file)	protobuf_http_request.rs: all items
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::ProtobufHttpRequest	new
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::SetTimeoutDuration	set_timeout_duration
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::OnAuthFailed	on_auth_failed
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::StartRequestInternal	start_request_internal
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::GetRequestTimeoutDuration	get_request_timeout_duration
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::OnResponse	on_response
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::ParseResponse	parse_response
+remoting/base/protobuf_http_request.cc	73	ProtobufHttpRequest::RunResponseCallback	run_response_callback

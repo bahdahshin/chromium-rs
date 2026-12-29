@@ -1,0 +1,48 @@
+[package]
+name = "remoting-host-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+crypto-s2 = { path = "../crypto-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+gpu-command-buffer-s6 = { path = "../gpu-command-buffer-s6" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s5 = { path = "../net-base-s5" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-base-s5 = { path = "../remoting-base-s5" }
+remoting-base-s6 = { path = "../remoting-base-s6" }
+remoting-base-s7 = { path = "../remoting-base-s7" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s10 = { path = "../remoting-host-s10" }
+remoting-host-s14 = { path = "../remoting-host-s14" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s5 = { path = "../remoting-host-s5" }
+remoting-host-s7 = { path = "../remoting-host-s7" }
+remoting-host-s6 = { path = "../remoting-host-s6" }
+remoting-host-s8 = { path = "../remoting-host-s8" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+services-network-s1 = { path = "../services-network-s1" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

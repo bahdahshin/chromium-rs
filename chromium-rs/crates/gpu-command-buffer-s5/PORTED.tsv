@@ -1,0 +1,51 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/gles2_cmd_decoder_passthrough_doer_prototypes.h	1077	(file)	trait PassthroughDoers, one method per Do function (339), with DisjointValueSync as an associated type
+gpu/command_buffer/service/gpu_task_priority.h	28	(file)	enum GpuTaskPriority with DEFAULT and MAX_VALUE; declarations of the two Create functions
+gpu/command_buffer/service/gpu_task_priority.cc	56	(file)	PrioritySettings, SequenceManagerSettings, ProtoPriority, ProtoPriorityConverter (stand-ins for base::sequence_manager and perfetto)
+gpu/command_buffer/service/gpu_task_priority.cc	56	GpuTaskPriorityToProto	gpu_task_priority_to_proto
+gpu/command_buffer/service/gpu_task_priority.cc	56	CreateGpuPrioritySettings	create_gpu_priority_settings
+gpu/command_buffer/service/gpu_task_priority.cc	56	CreateGpuSequenceManagerSettings	create_gpu_sequence_manager_settings
+gpu/command_buffer/service/graphite_image_provider.h	55	(file)	struct GraphiteImageProvider, ImageKey, ImageHolder, LruCache, RequiredProperties, trait GraphiteImageBackend
+gpu/command_buffer/service/graphite_image_provider.h	55	GraphiteImageProvider::CurrentSizeInBytes	GraphiteImageProvider::current_size_in_bytes
+gpu/command_buffer/service/graphite_image_provider.h	55	GraphiteImageProvider::ImageKey::ImageKey	ImageKey::new
+gpu/command_buffer/service/graphite_image_provider.h	55	GraphiteImageProvider::ImageKey::operator==	builtin derived PartialEq
+gpu/command_buffer/service/graphite_image_provider.h	55	GraphiteImageProvider::ImageKey::operator<	builtin derived PartialOrd
+gpu/command_buffer/service/graphite_image_provider.cc	77	(file)	LruCache (base::LRUCache with NO_AUTO_EVICT); ImageHolder move and copy rules are builtin
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::ImageHolder::ImageHolder	ImageHolder::new
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::GraphiteImageProvider	GraphiteImageProvider::new
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::findOrCreate	GraphiteImageProvider::find_or_create
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::PurgeCacheIfNecessaryToAllowForNewImage	GraphiteImageProvider::purge_cache_if_necessary_to_allow_for_new_image
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::PurgeImagesNotUsedSince	GraphiteImageProvider::purge_images_not_used_since
+gpu/command_buffer/service/graphite_image_provider.cc	77	GraphiteImageProvider::ClearImageCache	GraphiteImageProvider::clear_image_cache
+gpu/command_buffer/service/graphite_precompile.h	13	(file)	trait PrecompileBackend, PaintOptions, BlendMode, TileMode, flag enums, DrawTypeFlags, ColorInfo, RenderPassProperties
+gpu/command_buffer/service/graphite_precompile.cc	306	(file)	helper functions named as in C++ (see rows below) and the case table inside graphite_perform_precompilation
+gpu/command_buffer/service/graphite_precompile.cc	306	solid_srcover	solid_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	linear_grad_sm_srcover	linear_grad_sm_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	linear_grad_SRGB_sm_med_srcover	linear_grad_srgb_sm_med_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	xparent_paint_image_premul_hw_and_clamp_srcover	xparent_paint_image_premul_hw_and_clamp_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	xparent_paint_image_premul_hw_only_srcover	xparent_paint_image_premul_hw_only_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	xparent_paint_srcover	xparent_paint_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	solid_clear_src_srcover	solid_clear_src_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	solid_src_srcover	solid_src_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_no_cubic_srcover	image_premul_no_cubic_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_hw_only_srcover	image_premul_hw_only_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_clamp_no_cubic_dstin	image_premul_clamp_no_cubic_dstin
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_hw_only_dstin	image_premul_hw_only_dstin
+gpu/command_buffer/service/graphite_precompile.cc	306	yuv_image_srgb_no_cubic_srcover	yuv_image_srgb_no_cubic_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	yuv_image_srgb_srcover2	yuv_image_srgb_srcover2
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_no_cubic_src_srcover	image_premul_no_cubic_src_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_srgb_no_cubic_src	image_srgb_no_cubic_src
+gpu/command_buffer/service/graphite_precompile.cc	306	blend_porter_duff_cf_srcover	blend_porter_duff_cf_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_alpha_hw_only_srcover	image_alpha_hw_only_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_alpha_no_cubic_src	image_alpha_no_cubic_src
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_hw_only_porter_duff_cf_srcover	image_premul_hw_only_porter_duff_cf_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_premul_hw_only_matrix_cf_srcover	image_premul_hw_only_matrix_cf_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	image_hw_only_srgb_srcover	image_hw_only_srgb_srcover
+gpu/command_buffer/service/graphite_precompile.cc	306	GraphitePerformPrecompilation	graphite_perform_precompilation
+gpu/command_buffer/service/logger.h	37	(file)	struct Logger, LogMessageCallback, MAX_LOG_MESSAGES
+gpu/command_buffer/service/logger.h	37	Logger::set_log_synthesized_gl_errors	set_log_synthesized_gl_errors
+gpu/command_buffer/service/logger.cc	49	(file)	Logger and MAX_LOG_MESSAGES
+gpu/command_buffer/service/logger.cc	49	Logger::Logger	Logger::new
+gpu/command_buffer/service/logger.cc	49	Logger::LogMessage	Logger::log_message
+gpu/command_buffer/service/logger.cc	49	Logger::GetLogPrefix	Logger::get_log_prefix
+gpu/command_buffer/service/logger.cc	49	Logger::SuppressPerformanceLogs	Logger::suppress_performance_logs

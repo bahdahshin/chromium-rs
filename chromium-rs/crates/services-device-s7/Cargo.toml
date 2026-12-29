@@ -1,0 +1,39 @@
+[package]
+name = "services-device-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device/generic_sensor"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+device-bluetooth-s3 = { path = "../device-bluetooth-s3" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s3 = { path = "../device-fido-s3" }
+device-fido-s8 = { path = "../device-fido-s8" }
+services-device-s1 = { path = "../services-device-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+services-device-s4 = { path = "../services-device-s4" }
+services-device-s5 = { path = "../services-device-s5" }
+services-device-s6 = { path = "../services-device-s6" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+services-webnn-s2 = { path = "../services-webnn-s2" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+device-fido-s4 = { path = "../device-fido-s4" }
+device-fido-s6 = { path = "../device-fido-s6" }

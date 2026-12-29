@@ -1,0 +1,56 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/settings/timezone_settings.h	37	(file)	UTC_TIMEZONE_NAME, TimezoneSettings, TimezoneObserver
+chromeos/ash/components/settings/timezone_settings.cc	377	(file)	(all definitions above, in timezone_settings)
+chromeos/ash/components/settings/timezone_settings.cc	377	GetTimezoneIDAsString	get_timezone_id_as_bytes
+chromeos/ash/components/settings/timezone_settings.cc	377	SetTimezoneIDFromString	set_timezone_id_from_string
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::GetTimezone	TimezoneSettings::get_timezone
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::GetCurrentTimezoneID	TimezoneSettings::get_current_timezone_id
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::SetTimezoneFromID	TimezoneSettings::set_timezone_from_id
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::AddObserver	TimezoneSettings::add_observer
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::RemoveObserver	TimezoneSettings::remove_observer
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::GetTimezoneList	TimezoneSettings::get_timezone_list
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::TimezoneSettingsBaseImpl	TimezoneSettingsBaseImpl::new
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsBaseImpl::GetKnownTimezoneOrNull	known_or
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsImpl::SetTimezone	TimezoneSettingsImpl::set_timezone
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsImpl::GetInstance	get_instance
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsImpl::TimezoneSettingsImpl	TimezoneSettingsImpl::new
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsStubImpl::SetTimezone	TimezoneSettingsStubImpl::set_timezone
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsStubImpl::GetInstance	get_instance
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettingsStubImpl::TimezoneSettingsStubImpl	TimezoneSettingsStubImpl::new
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettings::GetInstance	get_instance
+chromeos/ash/components/settings/timezone_settings.cc	377	TimezoneSettings::GetTimezoneID	get_timezone_id
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.h	76	(file)	PSM_USE_CASE, PSM_USE_CASE_NAME, ROLLING_WINDOW_SIZE, ImportDeviceMetadata, TwentyEightDayImpl, PsmClientMut, RequestSender, UrlLoader, FresnelRequest, Services
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	(file)	PSM_USE_CASE, PSM_USE_CASE_NAME, ROLLING_WINDOW_SIZE (the anonymous namespace), and the free functions of the logic
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::TwentyEightDayImpl	TwentyEightDayImpl::new
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::~TwentyEightDayImpl	builtin destructor: the fields are dropped with the object
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::Run	TwentyEightDayImpl::run
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GetWeakPtr	TwentyEightDayImpl::get_weak_ptr
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipOprf	TwentyEightDayImpl::check_membership_oprf
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipOprfComplete	TwentyEightDayImpl::on_check_membership_oprf_complete
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipQuery	TwentyEightDayImpl::check_membership_query
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipQueryComplete	TwentyEightDayImpl::on_check_membership_query_complete
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckIn	TwentyEightDayImpl::check_in
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckInComplete	TwentyEightDayImpl::on_check_in_complete
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckInCompleteCustom	TwentyEightDayImpl::on_check_in_complete_custom
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GetLastPingTimestamp	TwentyEightDayImpl::get_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::SetLastPingTimestamp	TwentyEightDayImpl::set_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GetPsmIdentifiersToQuery	TwentyEightDayImpl::get_psm_identifiers_to_query
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GenerateImportRequestBody	TwentyEightDayImpl::generate_import_request_body
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::IsDevicePingRequired	TwentyEightDayImpl::device_ping_required
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::LoadActivesCachePref	TwentyEightDayImpl::load_actives_cache_pref
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::SaveActivesCachePref	TwentyEightDayImpl::save_actives_cache_pref
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::FilterActivesCache	TwentyEightDayImpl::filter_actives_cache
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::FindLeftMostKnownMembership	TwentyEightDayImpl::find_left_most_known_membership
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::FindRightMostKnownNonMembership	find_right_most_known_non_membership
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::IsFirstPhaseComplete	TwentyEightDayImpl::is_first_phase_complete
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GetPsmIdentifiersToQueryPhaseOne	TwentyEightDayImpl::get_psm_identifiers_to_query_phase_one
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipOprfFirstPhase	TwentyEightDayImpl::check_membership_oprf_first_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipOprfCompleteFirstPhase	TwentyEightDayImpl::on_check_membership_oprf_complete_first_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipQueryFirstPhase	TwentyEightDayImpl::check_membership_query_first_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipQueryCompleteFirstPhase	TwentyEightDayImpl::on_check_membership_query_complete_first_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::IsSecondPhaseComplete	TwentyEightDayImpl::is_second_phase_complete
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::GetPsmIdentifiersToQueryPhaseTwo	TwentyEightDayImpl::get_psm_identifiers_to_query_phase_two
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipOprfSecondPhase	TwentyEightDayImpl::check_membership_oprf_second_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipOprfCompleteSecondPhase	TwentyEightDayImpl::on_check_membership_oprf_complete_second_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::CheckMembershipQuerySecondPhase	TwentyEightDayImpl::check_membership_query_second_phase
+chromeos/ash/components/report/device_metrics/actives/twenty_eight_day_impl.cc	906	TwentyEightDayImpl::OnCheckMembershipQueryCompleteSecondPhase	TwentyEightDayImpl::on_check_membership_query_complete_second_phase

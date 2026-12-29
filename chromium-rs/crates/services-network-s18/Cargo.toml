@@ -1,0 +1,46 @@
+[package]
+name = "services-network-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+media-base-s10 = { path = "../media-base-s10" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-nqe-s1 = { path = "../net-nqe-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+net-url-request-s2 = { path = "../net-url-request-s2" }
+services-network-s12 = { path = "../services-network-s12" }
+services-network-s13 = { path = "../services-network-s13" }
+services-network-s15 = { path = "../services-network-s15" }
+services-network-s2 = { path = "../services-network-s2" }
+services-network-s3 = { path = "../services-network-s3" }
+services-tracing-s2 = { path = "../services-tracing-s2" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+third-party-api = { path = "../third-party-api" }
+content-public-s1 = { path = "../content-public-s1" }
+media-base-s1 = { path = "../media-base-s1" }
+media-base-s2 = { path = "../media-base-s2" }
+services-tracing-s1 = { path = "../services-tracing-s1" }
+services-on-device-model-s5 = { path = "../services-on-device-model-s5" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

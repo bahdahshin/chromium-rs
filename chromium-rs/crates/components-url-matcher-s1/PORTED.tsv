@@ -1,0 +1,117 @@
+# C++ file	lines	function	in Rust
+components/url_matcher/regex_set_matcher.h	41	(file)	types: RegexSetMatcher, FilteredRe2 (trait for re2::FilteredRE2)
+components/url_matcher/regex_set_matcher.cc	82	(file)	see the functions above
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::AddPatterns	RegexSetMatcher::add_patterns
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::ClearPatterns	RegexSetMatcher::clear_patterns
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::Match	RegexSetMatcher::match_text
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::IsEmpty	RegexSetMatcher::is_empty
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::FindSubstringMatches	RegexSetMatcher::find_substring_matches
+components/url_matcher/regex_set_matcher.cc	82	RegexSetMatcher::RebuildMatcher	RegexSetMatcher::rebuild_matcher
+components/url_matcher/url_matcher.h	266	(file)	types: Criterion, URLMatcherCondition and the other classes; the inline getters are listed above
+components/url_matcher/url_matcher.h	266	URLMatcherCondition::criterion	URLMatcherCondition::criterion
+components/url_matcher/url_matcher.h	266	URLMatcherCondition::string_pattern	URLMatcherCondition::string_pattern
+components/url_matcher/url_matcher.h	266	URLQueryElementMatcherCondition::string_pattern	URLQueryElementMatcherCondition::string_pattern
+components/url_matcher/url_matcher.h	266	URLMatcherConditionSet::id	URLMatcherConditionSet::id
+components/url_matcher/url_matcher.h	266	URLMatcherConditionSet::conditions	URLMatcherConditionSet::conditions
+components/url_matcher/url_matcher.h	266	URLMatcherConditionSet::query_conditions	URLMatcherConditionSet::query_conditions
+components/url_matcher/url_matcher.h	266	URLMatcher::condition_factory	URLMatcher::condition_factory
+components/url_matcher/url_matcher.cc	802	(file)	constants (markers) and anonymous helpers, see the functions above
+components/url_matcher/url_matcher.cc	802	IsRegexCriterion	is_regex_criterion
+components/url_matcher/url_matcher.cc	802	IsOriginAndPathRegexCriterion	is_origin_and_path_regex_criterion
+components/url_matcher/url_matcher.cc	802	IsMatcherEmpty	non_empty
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::URLMatcherCondition	builtin Default
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::URLMatcherCondition	URLMatcherCondition::new
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::operator<	builtin Ord
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::IsFullURLCondition	URLMatcherCondition::is_full_url_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::IsRegexCondition	URLMatcherCondition::is_regex_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::IsOriginAndPathRegexCondition	URLMatcherCondition::is_origin_and_path_regex_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherCondition::IsMatch	URLMatcherCondition::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeURLForComponentSearches	URLMatcherConditionFactory::canonicalize_url_for_component_searches
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostPrefixCondition	URLMatcherConditionFactory::create_host_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostSuffixCondition	URLMatcherConditionFactory::create_host_suffix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostContainsCondition	URLMatcherConditionFactory::create_host_contains_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostEqualsCondition	URLMatcherConditionFactory::create_host_equals_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreatePathPrefixCondition	URLMatcherConditionFactory::create_path_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreatePathSuffixCondition	URLMatcherConditionFactory::create_path_suffix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreatePathContainsCondition	URLMatcherConditionFactory::create_path_contains_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreatePathEqualsCondition	URLMatcherConditionFactory::create_path_equals_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateQueryPrefixCondition	URLMatcherConditionFactory::create_query_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateQuerySuffixCondition	URLMatcherConditionFactory::create_query_suffix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateQueryContainsCondition	URLMatcherConditionFactory::create_query_contains_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateQueryEqualsCondition	URLMatcherConditionFactory::create_query_equals_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostSuffixPathPrefixCondition	URLMatcherConditionFactory::create_host_suffix_path_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateHostEqualsPathPrefixCondition	URLMatcherConditionFactory::create_host_equals_path_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeURLForFullSearches	URLMatcherConditionFactory::canonicalize_url_for_full_searches
+components/url_matcher/url_matcher.cc	802	CanonicalizeURLForRegexSearchesHelper	canonicalize_for_regex_searches_helper
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeURLForRegexSearches	URLMatcherConditionFactory::canonicalize_url_for_regex_searches
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeURLForOriginAndPathRegexSearches	URLMatcherConditionFactory::canonicalize_url_for_origin_and_path_regex_searches
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateURLPrefixCondition	URLMatcherConditionFactory::create_url_prefix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateURLSuffixCondition	URLMatcherConditionFactory::create_url_suffix_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateURLContainsCondition	URLMatcherConditionFactory::create_url_contains_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateURLEqualsCondition	URLMatcherConditionFactory::create_url_equals_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateURLMatchesCondition	URLMatcherConditionFactory::create_url_matches_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateOriginAndPathMatchesCondition	URLMatcherConditionFactory::create_origin_and_path_matches_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::ForgetUnusedPatterns	URLMatcherConditionFactory::forget_unused_patterns
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::IsEmpty	URLMatcherConditionFactory::is_empty
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CreateCondition	URLMatcherConditionFactory::create_condition
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeHostSuffix	canonicalize_host_suffix
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeHostPrefix	canonicalize_host_prefix
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeHostname	canonicalize_hostname
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::CanonicalizeQuery	canonicalize_query
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::GetNextID	URLMatcherConditionFactory::next_id
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionFactory::MatcherStringPatternPointerCompare::operator()	builtin Ord
+components/url_matcher/url_matcher.cc	802	URLQueryElementMatcherCondition::URLQueryElementMatcherCondition	URLQueryElementMatcherCondition::new
+components/url_matcher/url_matcher.cc	802	URLQueryElementMatcherCondition::operator<	builtin Ord
+components/url_matcher/url_matcher.cc	802	URLQueryElementMatcherCondition::IsMatch	URLQueryElementMatcherCondition::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherSchemeFilter::URLMatcherSchemeFilter	URLMatcherSchemeFilter::new
+components/url_matcher/url_matcher.cc	802	URLMatcherSchemeFilter::URLMatcherSchemeFilter	URLMatcherSchemeFilter::with_filters
+components/url_matcher/url_matcher.cc	802	URLMatcherSchemeFilter::IsMatch	URLMatcherSchemeFilter::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherPortFilter::URLMatcherPortFilter	URLMatcherPortFilter::new
+components/url_matcher/url_matcher.cc	802	URLMatcherPortFilter::IsMatch	URLMatcherPortFilter::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherPortFilter::CreateRange	URLMatcherPortFilter::create_range
+components/url_matcher/url_matcher.cc	802	URLMatcherPortFilter::CreateRange	URLMatcherPortFilter::create_port_range
+components/url_matcher/url_matcher.cc	802	URLMatcherCidrBlockFilter::URLMatcherCidrBlockFilter	URLMatcherCidrBlockFilter::new
+components/url_matcher/url_matcher.cc	802	URLMatcherCidrBlockFilter::IsMatch	URLMatcherCidrBlockFilter::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherCidrBlockFilter::CreateCidrBlock	URLMatcherCidrBlockFilter::create_cidr_block
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionSet::URLMatcherConditionSet	URLMatcherConditionSet::new
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionSet::URLMatcherConditionSet	URLMatcherConditionSet::with_filters
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionSet::URLMatcherConditionSet	URLMatcherConditionSet::with_query_conditions
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionSet::IsMatch	URLMatcherConditionSet::is_match
+components/url_matcher/url_matcher.cc	802	URLMatcherConditionSet::IsMatch	URLMatcherConditionSet::is_match_with_component_searches
+components/url_matcher/url_matcher.cc	802	URLMatcher::AddConditionSets	URLMatcher::add_condition_sets
+components/url_matcher/url_matcher.cc	802	URLMatcher::RemoveConditionSets	URLMatcher::remove_condition_sets
+components/url_matcher/url_matcher.cc	802	URLMatcher::ClearUnusedConditionSets	URLMatcher::clear_unused_condition_sets
+components/url_matcher/url_matcher.cc	802	URLMatcher::MatchURL	URLMatcher::match_url
+components/url_matcher/url_matcher.cc	802	URLMatcher::IsEmpty	URLMatcher::is_empty
+components/url_matcher/url_matcher.cc	802	URLMatcher::UpdateSubstringSetMatcher	URLMatcher::update_substring_set_matcher
+components/url_matcher/url_matcher.cc	802	URLMatcher::UpdateRegexSetMatcher	URLMatcher::update_regex_set_matcher
+components/url_matcher/url_matcher.cc	802	URLMatcher::UpdateTriggers	URLMatcher::update_triggers
+components/url_matcher/url_matcher.cc	802	URLMatcher::UpdateConditionFactory	URLMatcher::update_condition_factory
+components/url_matcher/url_matcher.cc	802	URLMatcher::UpdateInternalDatastructures	URLMatcher::update_internal_datastructures
+storage/browser/blob/blob_url_utils.h	10	(file)	module blob_url_utils
+storage/browser/blob/blob_url_utils.cc	13	(file)	see the functions above
+storage/browser/blob/blob_url_utils.cc	13	UrlHasFragment	url_has_fragment
+storage/browser/blob/blob_url_utils.cc	13	ClearUrlFragment	clear_url_fragment
+storage/browser/file_system/file_system_usage_cache.h	56	(file)	types and constants: FileSystemUsageCache, USAGE_FILE_NAME, USAGE_FILE_SIZE
+storage/browser/file_system/file_system_usage_cache.cc	255	(file)	constants kCloseDelay and kMaxHandleCacheSize, and the header, as Rust constants; see the functions above
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::FileSystemUsageCache	FileSystemUsageCache::new
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::~FileSystemUsageCache	builtin Drop
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::GetUsage	FileSystemUsageCache::get_usage
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::GetDirty	FileSystemUsageCache::get_dirty
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::IncrementDirty	FileSystemUsageCache::increment_dirty
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::DecrementDirty	FileSystemUsageCache::decrement_dirty
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::Invalidate	FileSystemUsageCache::invalidate
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::IsValid	FileSystemUsageCache::is_valid
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::AtomicUpdateUsageByDelta	FileSystemUsageCache::atomic_update_usage_by_delta
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::UpdateUsage	FileSystemUsageCache::update_usage
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::Exists	FileSystemUsageCache::exists
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::Delete	FileSystemUsageCache::delete
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::CloseCacheFiles	FileSystemUsageCache::close_cache_files
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::Read	FileSystemUsageCache::read
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::Write	FileSystemUsageCache::write
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::GetFile	FileSystemUsageCache::with_file
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::ReadBytes	FileSystemUsageCache::read_bytes
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::WriteBytes	FileSystemUsageCache::write_bytes
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::FlushFile	FileSystemUsageCache::flush_file
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::ScheduleCloseTimer	FileSystemUsageCache::schedule_close_timer
+storage/browser/file_system/file_system_usage_cache.cc	255	FileSystemUsageCache::HasCacheFileHandle	FileSystemUsageCache::has_cache_file_handle

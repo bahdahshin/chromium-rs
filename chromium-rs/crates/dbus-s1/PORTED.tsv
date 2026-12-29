@@ -1,0 +1,194 @@
+# C++ file	lines	function	in Rust
+dbus/error.h	21	(file)	struct Error
+dbus/error.h	21	Error::IsValid	is_valid
+dbus/error.h	21	Error::name	name
+dbus/error.h	21	Error::message	message
+dbus/error.cc	10	(file)	no constants or types
+dbus/error.cc	10	Error::Error	new
+dbus/object_path.h	21	(file)	struct ObjectPath
+dbus/object_path.h	21	ObjectPath::ObjectPath	new
+dbus/object_path.h	21	ObjectPath::value	value
+dbus/object_path.cc	15	(file)	no constants or types
+dbus/object_path.cc	15	ObjectPath::IsValid	is_valid
+dbus/object_path.cc	15	ObjectPath::operator<	builtin PartialOrd
+dbus/object_path.cc	15	PrintTo	print_to
+dbus/message.h	232	(file)	constants and classes: see message.rs and libdbus.rs
+dbus/message.h	232	Message::raw_message	raw_message
+dbus/message.cc	888	(file)	constants and anonymous helpers: see message.rs
+dbus/message.cc	888	AppendStringHeader	append_string_header
+dbus/message.cc	888	AppendUint32Header	append_uint32_header
+dbus/message.cc	888	IsDBusTypeUnixFdSupported	is_dbus_type_unix_fd_supported
+dbus/message.cc	888	Message::Message	new
+dbus/message.cc	888	Message::~Message	builtin Drop
+dbus/message.cc	888	Message::Init	init
+dbus/message.cc	888	Message::GetMessageType	get_message_type
+dbus/message.cc	888	Message::GetMessageTypeAsString	get_message_type_as_string
+dbus/message.cc	888	Message::ToStringInternal	to_string_internal
+dbus/message.cc	888	Message::ToString	debug_string
+dbus/message.cc	888	Message::SetDestination	set_destination
+dbus/message.cc	888	Message::SetPath	set_path
+dbus/message.cc	888	Message::SetInterface	set_interface
+dbus/message.cc	888	Message::SetMember	set_member
+dbus/message.cc	888	Message::SetErrorName	set_error_name
+dbus/message.cc	888	Message::SetSender	set_sender
+dbus/message.cc	888	Message::SetSerial	set_serial
+dbus/message.cc	888	Message::SetReplySerial	set_reply_serial
+dbus/message.cc	888	Message::SetAutoStart	set_auto_start
+dbus/message.cc	888	Message::GetDestination	get_destination
+dbus/message.cc	888	Message::GetPath	get_path
+dbus/message.cc	888	Message::GetInterface	get_interface
+dbus/message.cc	888	Message::GetMember	get_member
+dbus/message.cc	888	Message::GetErrorName	get_error_name
+dbus/message.cc	888	Message::GetSender	get_sender
+dbus/message.cc	888	Message::GetSignature	get_signature
+dbus/message.cc	888	Message::GetSerial	get_serial
+dbus/message.cc	888	Message::GetReplySerial	get_reply_serial
+dbus/message.cc	888	Message::GetAutoStart	get_auto_start
+dbus/message.cc	888	MethodCall::MethodCall	new
+dbus/message.cc	888	MethodCall::FromRawMessage	from_raw_message
+dbus/message.cc	888	Signal::Signal	new
+dbus/message.cc	888	Signal::FromRawMessage	from_raw_message
+dbus/message.cc	888	Response::FromRawMessage	from_raw_message
+dbus/message.cc	888	Response::FromMethodCall	from_method_call
+dbus/message.cc	888	Response::CreateEmpty	create_empty
+dbus/message.cc	888	ErrorResponse::FromRawMessage	from_raw_message
+dbus/message.cc	888	ErrorResponse::FromMethodCall	from_method_call
+dbus/message.cc	888	MessageWriter::MessageWriter	new
+dbus/message.cc	888	MessageWriter::AppendByte	append_byte
+dbus/message.cc	888	MessageWriter::AppendBool	append_bool
+dbus/message.cc	888	MessageWriter::AppendInt16	append_int16
+dbus/message.cc	888	MessageWriter::AppendUint16	append_uint16
+dbus/message.cc	888	MessageWriter::AppendInt32	append_int32
+dbus/message.cc	888	MessageWriter::AppendUint32	append_uint32
+dbus/message.cc	888	MessageWriter::AppendInt64	append_int64
+dbus/message.cc	888	MessageWriter::AppendUint64	append_uint64
+dbus/message.cc	888	MessageWriter::AppendDouble	append_double
+dbus/message.cc	888	MessageWriter::AppendString	append_string
+dbus/message.cc	888	MessageWriter::AppendObjectPath	append_object_path
+dbus/message.cc	888	MessageWriter::AppendSignature	append_signature
+dbus/message.cc	888	MessageWriter::OpenArray	open_array
+dbus/message.cc	888	MessageWriter::OpenVariant	open_variant
+dbus/message.cc	888	MessageWriter::OpenStruct	open_struct
+dbus/message.cc	888	MessageWriter::OpenDictEntry	open_dict_entry
+dbus/message.cc	888	MessageWriter::CloseContainer	close_container
+dbus/message.cc	888	MessageWriter::AppendArrayOfBytes	append_array_of_bytes
+dbus/message.cc	888	MessageWriter::AppendArrayOfInt32s	append_array_of_int32s
+dbus/message.cc	888	MessageWriter::AppendArrayOfUint32s	append_array_of_uint32s
+dbus/message.cc	888	MessageWriter::AppendArrayOfDoubles	append_array_of_doubles
+dbus/message.cc	888	MessageWriter::AppendArrayOfStrings	append_array_of_strings
+dbus/message.cc	888	MessageWriter::AppendArrayOfObjectPaths	append_array_of_object_paths
+dbus/message.cc	888	MessageWriter::AppendProtoAsArrayOfBytes	append_proto_as_array_of_bytes
+dbus/message.cc	888	MessageWriter::AppendVariantOfByte	append_variant_of_byte
+dbus/message.cc	888	MessageWriter::AppendVariantOfBool	append_variant_of_bool
+dbus/message.cc	888	MessageWriter::AppendVariantOfInt16	append_variant_of_int16
+dbus/message.cc	888	MessageWriter::AppendVariantOfUint16	append_variant_of_uint16
+dbus/message.cc	888	MessageWriter::AppendVariantOfInt32	append_variant_of_int32
+dbus/message.cc	888	MessageWriter::AppendVariantOfUint32	append_variant_of_uint32
+dbus/message.cc	888	MessageWriter::AppendVariantOfInt64	append_variant_of_int64
+dbus/message.cc	888	MessageWriter::AppendVariantOfUint64	append_variant_of_uint64
+dbus/message.cc	888	MessageWriter::AppendVariantOfDouble	append_variant_of_double
+dbus/message.cc	888	MessageWriter::AppendVariantOfString	append_variant_of_string
+dbus/message.cc	888	MessageWriter::AppendVariantOfObjectPath	append_variant_of_object_path
+dbus/message.cc	888	MessageWriter::AppendBasic	append_basic
+dbus/message.cc	888	MessageWriter::AppendVariantOfBasic	append_variant_of_basic
+dbus/message.cc	888	MessageWriter::AppendFileDescriptor	append_file_descriptor
+dbus/message.cc	888	MessageReader::MessageReader	new
+dbus/message.cc	888	MessageReader::HasMoreData	has_more_data
+dbus/message.cc	888	MessageReader::PopByte	pop_byte
+dbus/message.cc	888	MessageReader::PopBool	pop_bool
+dbus/message.cc	888	MessageReader::PopInt16	pop_int16
+dbus/message.cc	888	MessageReader::PopUint16	pop_uint16
+dbus/message.cc	888	MessageReader::PopInt32	pop_int32
+dbus/message.cc	888	MessageReader::PopUint32	pop_uint32
+dbus/message.cc	888	MessageReader::PopInt64	pop_int64
+dbus/message.cc	888	MessageReader::PopUint64	pop_uint64
+dbus/message.cc	888	MessageReader::PopDouble	pop_double
+dbus/message.cc	888	MessageReader::PopString	pop_string
+dbus/message.cc	888	MessageReader::PopObjectPath	pop_object_path
+dbus/message.cc	888	MessageReader::PopSignature	pop_signature
+dbus/message.cc	888	MessageReader::PopArray	pop_array
+dbus/message.cc	888	MessageReader::PopStruct	pop_struct
+dbus/message.cc	888	MessageReader::PopDictEntry	pop_dict_entry
+dbus/message.cc	888	MessageReader::PopVariant	pop_variant
+dbus/message.cc	888	MessageReader::PopArrayOfBytes	pop_array_of_bytes
+dbus/message.cc	888	MessageReader::PopArrayOfInt32s	pop_array_of_int32s
+dbus/message.cc	888	MessageReader::PopArrayOfUint32s	pop_array_of_uint32s
+dbus/message.cc	888	MessageReader::PopArrayOfDoubles	pop_array_of_doubles
+dbus/message.cc	888	MessageReader::PopArrayOfStrings	pop_array_of_strings
+dbus/message.cc	888	MessageReader::PopArrayOfObjectPaths	pop_array_of_object_paths
+dbus/message.cc	888	MessageReader::PopArrayOfBytesAsProto	pop_array_of_bytes_as_proto
+dbus/message.cc	888	MessageReader::PopVariantOfByte	pop_variant_of_byte
+dbus/message.cc	888	MessageReader::PopVariantOfBool	pop_variant_of_bool
+dbus/message.cc	888	MessageReader::PopVariantOfInt16	pop_variant_of_int16
+dbus/message.cc	888	MessageReader::PopVariantOfUint16	pop_variant_of_uint16
+dbus/message.cc	888	MessageReader::PopVariantOfInt32	pop_variant_of_int32
+dbus/message.cc	888	MessageReader::PopVariantOfUint32	pop_variant_of_uint32
+dbus/message.cc	888	MessageReader::PopVariantOfInt64	pop_variant_of_int64
+dbus/message.cc	888	MessageReader::PopVariantOfUint64	pop_variant_of_uint64
+dbus/message.cc	888	MessageReader::PopVariantOfDouble	pop_variant_of_double
+dbus/message.cc	888	MessageReader::PopVariantOfString	pop_variant_of_string
+dbus/message.cc	888	MessageReader::PopVariantOfObjectPath	pop_variant_of_object_path
+dbus/message.cc	888	MessageReader::GetDataType	get_data_type
+dbus/message.cc	888	MessageReader::GetDataSignature	get_data_signature
+dbus/message.cc	888	MessageReader::CheckDataType	check_data_type
+dbus/message.cc	888	MessageReader::PopBasic	pop_basic
+dbus/message.cc	888	MessageReader::PopContainer	pop_container
+dbus/message.cc	888	MessageReader::PopVariantOfBasic	pop_variant_of_basic
+dbus/message.cc	888	MessageReader::PopFileDescriptor	pop_file_descriptor
+dbus/exported_object.h	93	(file)	types and the ExportBus trait: see exported_object.rs
+dbus/exported_object.cc	288	(file)	constants and helpers: see exported_object.rs
+dbus/exported_object.cc	288	ResponseSenderWrapper::ResponseSenderWrapper	ResponseSenderWrapper::new
+dbus/exported_object.cc	288	ResponseSenderWrapper::~ResponseSenderWrapper	builtin Drop
+dbus/exported_object.cc	288	ResponseSenderWrapper::Create	ResponseSenderWrapper::create
+dbus/exported_object.cc	288	ResponseSenderWrapper::RunSender	ResponseSenderWrapper::run_sender
+dbus/exported_object.cc	288	ExportedObject::ExportedObject	ExportedObject::new
+dbus/exported_object.cc	288	ExportedObject::~ExportedObject	builtin Drop
+dbus/exported_object.cc	288	ExportedObject::ExportMethodAndBlock	ExportedObject::export_method_and_block
+dbus/exported_object.cc	288	ExportedObject::UnexportMethodAndBlock	ExportedObject::unexport_method_and_block
+dbus/exported_object.cc	288	ExportedObject::ExportMethod	ExportedObject::export_method
+dbus/exported_object.cc	288	ExportedObject::UnexportMethod	ExportedObject::unexport_method
+dbus/exported_object.cc	288	ExportedObject::SendSignal	ExportedObject::send_signal
+dbus/exported_object.cc	288	ExportedObject::Unregister	ExportedObject::unregister
+dbus/exported_object.cc	288	ExportedObject::ExportMethodInternal	ExportedObject::export_method_internal
+dbus/exported_object.cc	288	ExportedObject::UnexportMethodInternal	ExportedObject::unexport_method_internal
+dbus/exported_object.cc	288	ExportedObject::OnExported	ExportedObject::on_exported
+dbus/exported_object.cc	288	ExportedObject::OnUnexported	ExportedObject::on_unexported
+dbus/exported_object.cc	288	ExportedObject::SendSignalInternal	ExportedObject::send_signal_internal
+dbus/exported_object.cc	288	ExportedObject::Register	ExportedObject::register
+dbus/exported_object.cc	288	ExportedObject::HandleMessage	ExportedObject::handle_message
+dbus/exported_object.cc	288	ExportedObject::RunMethod	ExportedObject::run_method
+dbus/exported_object.cc	288	ExportedObject::SendResponse	ExportedObject::send_response
+dbus/exported_object.cc	288	ExportedObject::OnMethodCompleted	ExportedObject::on_method_completed
+dbus/exported_object.cc	288	ExportedObject::OnUnregistered	ExportedObject::on_unregistered
+dbus/exported_object.cc	288	ExportedObject::HandleMessageThunk	handle_message_thunk
+dbus/exported_object.cc	288	ExportedObject::OnUnregisteredThunk	on_unregistered_thunk
+skia/ext/skcolorspace_primaries.h	37	(file)	constants: see skcolorspace_primaries.rs
+skia/ext/skcolorspace_primaries.cc	92	(file)	constants: see skcolorspace_primaries::named
+skia/ext/skcolorspace_primaries.cc	92	operator==	builtin PartialEq
+skia/ext/skcolorspace_primaries.cc	92	operator!=	builtin PartialEq
+skia/ext/skcolorspace_primaries.cc	92	SkColorSpacePrimariesToString	sk_color_space_primaries_to_string
+skia/ext/skcolorspace_primaries.cc	92	GetD65PrimariesFromToXYZD50Matrix	get_d65_primaries_from_to_xyz_d50_matrix
+skia/ext/skcolorspace_primaries.cc	92	FractionGamutCovered	fraction_gamut_covered
+skia/ext/skcolorspace_primaries.cc	92	FractionGamutCovered	fraction_gamut_covered_from_color_space
+skia/ext/skia_utils_base.h	51	(file)	declarations: see skia_utils_base.rs
+skia/ext/skia_utils_base.cc	204	(file)	constants and helpers: see skia_utils_base.rs
+skia/ext/skia_utils_base.cc	204	ReadSkString	read_sk_string
+skia/ext/skia_utils_base.cc	204	ReadSkFontIdentity	read_sk_font_identity
+skia/ext/skia_utils_base.cc	204	ReadSkFontStyle	read_sk_font_style
+skia/ext/skia_utils_base.cc	204	WriteSkString	write_sk_string
+skia/ext/skia_utils_base.cc	204	WriteSkFontIdentity	write_sk_font_identity
+skia/ext/skia_utils_base.cc	204	WriteSkFontStyle	write_sk_font_style
+skia/ext/skia_utils_base.cc	204	SkBitmapToN32OpaqueOrPremul	sk_bitmap_to_n32_opaque_or_premul
+skia/ext/skia_utils_base.cc	204	SkColorToHexString	sk_color_to_hex_string
+skia/ext/skia_utils_base.cc	204	SkColorSpaceToString	sk_color_space_to_string
+skia/ext/skia_utils_base.cc	204	SkcmsTransferFunctionToString	skcms_transfer_function_to_string
+skia/ext/skia_utils_base.cc	204	SkcmsMatrix3x3ToString	skcms_matrix3x3_to_string
+skia/ext/skia_utils_base.cc	204	as_byte_span	as_byte_span_of_data
+skia/ext/skia_utils_base.cc	204	as_writable_byte_span	as_writable_byte_span_of_data
+skia/ext/skia_utils_base.cc	204	as_byte_span	as_byte_span_of_pixmap
+skia/ext/skia_utils_base.cc	204	MakeSkPixmap	make_sk_pixmap
+skia/ext/skia_utils_base.cc	204	as_writable_byte_span	as_writable_byte_span_of_pixmap
+skia/ext/skia_utils_base.cc	204	SkPixmapRow32	sk_pixmap_row32
+skia/ext/skia_utils_base.cc	204	SkPixmapWritableRow32	sk_pixmap_writable_row32
+skia/ext/skia_utils_base.cc	204	SkColorTypeWithAlpha	sk_color_type_with_alpha
+skia/ext/rgba_to_yuva.h	30	(file)	missing needs Skia pixmaps and YUVA planes, which are not in third-party-api

@@ -8,6 +8,8 @@
 //! each signal is set when the connection attempt finishes, and is never
 //! cleared by a name-owner change, as in the C++ client.
 
+const SIGNAL_COUNT: usize = 15;
+
 /// One signal that Cicerone sends and that the client connects to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SignalKind {
@@ -28,9 +30,26 @@ pub enum SignalKind {
     UninhibitScreensaver,
 }
 
-const SIGNAL_COUNT: usize = 15;
-
 impl SignalKind {
+    /// Every signal, in the order the C++ client connects to them.
+    pub const ALL: [SignalKind; SIGNAL_COUNT] = [
+        SignalKind::ContainerStarted,
+        SignalKind::ContainerShutdown,
+        SignalKind::LxdContainerCreated,
+        SignalKind::LxdContainerDeleted,
+        SignalKind::LxdContainerDownloading,
+        SignalKind::TremplinStarted,
+        SignalKind::LxdContainerStarting,
+        SignalKind::ExportLxdContainerProgress,
+        SignalKind::ImportLxdContainerProgress,
+        SignalKind::PendingAppListUpdates,
+        SignalKind::StartLxdProgress,
+        SignalKind::FileWatchTriggered,
+        SignalKind::LowDiskSpaceTriggered,
+        SignalKind::InhibitScreensaver,
+        SignalKind::UninhibitScreensaver,
+    ];
+
     /// Index of this signal in `ConnectedSignals`.
     const fn slot(self) -> usize {
         match self {
@@ -67,12 +86,14 @@ impl ConnectedSignals {
     /// Records the result of a connection attempt for `kind`. The C++ client
     /// also logs an error when `connected` is false. Logging is not ported.
     pub fn on_signal_connected(&mut self, kind: SignalKind, connected: bool) {
-        self.connected[kind.slot()] = connected;
+        if let Some(flag) = self.connected.get_mut(kind.slot()) {
+            *flag = connected;
+        }
     }
 
     /// Whether `kind` was connected by the last attempt.
     pub fn is_connected(&self, kind: SignalKind) -> bool {
-        self.connected[kind.slot()]
+        self.connected.get(kind.slot()).copied().unwrap_or(false)
     }
 }
 
@@ -80,28 +101,10 @@ impl ConnectedSignals {
 mod tests {
     use super::*;
 
-    const ALL: [SignalKind; SIGNAL_COUNT] = [
-        SignalKind::ContainerStarted,
-        SignalKind::ContainerShutdown,
-        SignalKind::LxdContainerCreated,
-        SignalKind::LxdContainerDeleted,
-        SignalKind::LxdContainerDownloading,
-        SignalKind::TremplinStarted,
-        SignalKind::LxdContainerStarting,
-        SignalKind::ExportLxdContainerProgress,
-        SignalKind::ImportLxdContainerProgress,
-        SignalKind::PendingAppListUpdates,
-        SignalKind::StartLxdProgress,
-        SignalKind::FileWatchTriggered,
-        SignalKind::LowDiskSpaceTriggered,
-        SignalKind::InhibitScreensaver,
-        SignalKind::UninhibitScreensaver,
-    ];
-
     #[test]
     fn all_signals_start_disconnected() {
         let s = ConnectedSignals::new();
-        for kind in ALL {
+        for kind in SignalKind::ALL {
             assert!(!s.is_connected(kind), "{kind:?}");
         }
     }
@@ -109,9 +112,15 @@ mod tests {
     #[test]
     fn slots_are_distinct_and_cover_every_signal() {
         let mut seen = [false; SIGNAL_COUNT];
-        for kind in ALL {
-            assert!(!seen[kind.slot()], "{kind:?} shares a slot");
-            seen[kind.slot()] = true;
+        for kind in SignalKind::ALL {
+            let slot = kind.slot();
+            assert!(
+                !seen.get(slot).copied().unwrap_or(true),
+                "{kind:?} shares a slot"
+            );
+            if let Some(flag) = seen.get_mut(slot) {
+                *flag = true;
+            }
         }
         assert!(seen.iter().all(|&b| b));
     }
@@ -121,7 +130,7 @@ mod tests {
         let mut s = ConnectedSignals::new();
         s.on_signal_connected(SignalKind::ContainerStarted, true);
         assert!(s.is_connected(SignalKind::ContainerStarted));
-        for kind in ALL.into_iter().skip(1) {
+        for kind in SignalKind::ALL.into_iter().skip(1) {
             assert!(!s.is_connected(kind), "{kind:?}");
         }
 

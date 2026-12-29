@@ -1,0 +1,112 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/process_snapshot/process_snapshot_server.h	53	(file)	ProcessSnapshotServer, ProcessSnapshotObserver, ProcessSnapshotSource and RepeatingTimer traits, observer handle type
+chromeos/ash/components/process_snapshot/process_snapshot_server.h	53	ProcessSnapshotServer::Observer::desired_refresh_time	ProcessSnapshotObserver::desired_refresh_time
+chromeos/ash/components/process_snapshot/process_snapshot_server.h	53	ProcessSnapshotServer::Observer::OnProcessSnapshotRefreshed	ProcessSnapshotObserver::on_process_snapshot_refreshed
+chromeos/ash/components/process_snapshot/process_snapshot_server.h	53	ProcessSnapshotServer::snapshot	ProcessSnapshotServer::snapshot
+chromeos/ash/components/process_snapshot/process_snapshot_server.h	53	ProcessSnapshotServer::GetTimerForTesting	ProcessSnapshotServer::timer_for_testing
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	(file)	the traits and types of the .h file; the thread-pool sequence and the timer are the RepeatingTimer and ProcessSnapshotSource traits
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	GetProcessSnapshot	ProcessSnapshotSource::snapshot
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::Observer::Observer	ObserverDelay::new
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::Get	get_process_snapshot_server (one server per thread, with ProcFsSnapshot and ManualTimer)
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::AddObserver	ProcessSnapshotServer::add_observer
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::RemoveObserver	ProcessSnapshotServer::remove_observer
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::ProcessSnapshotServer	ProcessSnapshotServer::new
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::RefreshSnapshot	ProcessSnapshotServer::refresh_snapshot
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::OnSnapshotRefreshed	ProcessSnapshotServer::on_snapshot_refreshed
+chromeos/ash/components/process_snapshot/process_snapshot_server.cc	71	ProcessSnapshotServer::RefreshTimer	ProcessSnapshotServer::refresh_timer
+chromeos/ash/components/proximity_auth/messenger_impl.h	52	(file)	MessengerImpl and the MessengerObserverCell type, see messenger_impl.rs
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	(file)	the message type and key constants of the .cc file
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	SerializeValueToJson	PendingMessage::from_dict
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	GetMessageType	get_message_type
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::MessengerImpl	MessengerImpl::new
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::AddObserver	MessengerImpl::add_observer
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::RemoveObserver	MessengerImpl::remove_observer
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::DispatchUnlockEvent	MessengerImpl::dispatch_unlock_event
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::RequestUnlock	MessengerImpl::request_unlock
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::GetChannel	MessengerImpl::get_channel
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::PendingMessage::PendingMessage	builtin derive Default
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::PendingMessage::PendingMessage	PendingMessage::from_dict
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::PendingMessage::PendingMessage (const std::string&)	PendingMessage::from_json_string
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::ProcessMessageQueue	Core::process_message_queue
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::HandleRemoteStatusUpdateMessage	Core::handle_remote_status_update_message
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::HandleUnlockResponseMessage	Core::handle_unlock_response_message
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::OnDisconnected	ChannelObserver::on_disconnected
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::OnMessageReceived	ChannelObserver::on_message_received
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::HandleMessage	Core::handle_message
+chromeos/ash/components/proximity_auth/messenger_impl.cc	169	MessengerImpl::OnSendMessageResult	Core::on_send_message_result
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.h	45	(file)	OneDayImpl, OneDayImplWeakPtr, is_device_ping_required and the UMA and PSM constants, see one_day_impl.rs
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	(file)	the UMA names and the PSM use case constants, and the PendingRequest enum
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::OneDayImpl	OneDayImpl::new
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::Run	run
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::GetWeakPtr	OneDayImpl::get_weak_ptr
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::CheckMembershipOprf	check_membership_oprf
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::OnCheckMembershipOprfComplete	on_check_membership_oprf_complete
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::CheckMembershipQuery	check_membership_query
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::OnCheckMembershipQueryComplete	on_check_membership_query_complete
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::CheckIn	check_in
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::OnCheckInComplete	on_check_in_complete
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::GetLastPingTimestamp	get_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::SetLastPingTimestamp	set_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::GetPsmIdentifiersToQuery	get_psm_identifiers_to_query
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::GenerateImportRequestBody	generate_import_request_body
+chromeos/ash/components/report/device_metrics/actives/one_day_impl.cc	316	OneDayImpl::IsDevicePingRequired	is_device_ping_required
+chromeos/ash/components/report/device_metrics/churn/active_status.h	53	(file)	ActiveStatus, LocalState trait, INCEPTION_YEAR and the bit constants (the inception date is an Exploded constant)
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	(file)	builtin std::bitset replaced by the u64 masks of active_status.rs
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ConvertBitsetToInteger	ActiveStatus::calculate_new_value
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ConvertIntegerToBitset	ActiveStatus::stored_bits
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::ActiveStatus	ActiveStatus::new
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::GetValue	ActiveStatus::get_value
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::SetValue	ActiveStatus::set_value
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::CalculateNewValue	ActiveStatus::calculate_new_value
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::GetCurrentActiveMonthTimestamp	ActiveStatus::get_current_active_month_timestamp
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::CalculateCohortMetadata	ActiveStatus::calculate_cohort_metadata
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::CalculateObservationMetadata	ActiveStatus::calculate_observation_metadata
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::GetInceptionMonthTimestamp	get_inception_month_timestamp
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::GetMonthsSinceInception	ActiveStatus::get_months_since_inception
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::GetActiveMonthBits	ActiveStatus::get_active_month_bits
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::IsDeviceActiveInMonth	ActiveStatus::is_device_active_in_month
+chromeos/ash/components/report/device_metrics/churn/active_status.cc	218	ActiveStatus::IsFirstActiveInCohort	ActiveStatus::is_first_active_in_cohort
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.h	47	(file)	CohortImpl, CohortImplWeakPtr, is_device_ping_required and the PSM constants, see cohort_impl.rs
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	(file)	the PSM use case constants, the PendingRequest enum and the response parsers
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::CohortImpl	CohortImpl::new
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::Run	run
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::GetWeakPtr	CohortImpl::get_weak_ptr
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::CheckMembershipOprf	check_membership_oprf
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::OnCheckMembershipOprfComplete	on_check_membership_oprf_complete
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::CheckMembershipQuery	check_membership_query
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::OnCheckMembershipQueryComplete	on_check_membership_query_complete
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::CheckIn	check_in
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::OnCheckInComplete	on_check_in_complete
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::GetLastPingTimestamp	get_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::SetLastPingTimestamp	set_last_ping_timestamp
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::GetPsmIdentifiersToQuery	get_psm_identifiers_to_query
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::GenerateImportRequestBody	generate_import_request_body
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::UpdateLocalStateOnCheckInSuccess	update_local_state_on_check_in_success
+chromeos/ash/components/report/device_metrics/churn/cohort_impl.cc	332	CohortImpl::IsDevicePingRequired	is_device_ping_required
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.h	71	(file)	StubPsmClientManagerDelegate and the RlweClientFactory trait, see stub_psm_client_manager.rs
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	(file)	the default ec_cipher_key and seed constants
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::StubPsmClientManagerDelegate	StubPsmClientManagerDelegate::new
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::SetPsmRlweClient	Delegate::set_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::GetPsmRlweClient	Delegate::get_psm_rlwe_client
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::Create	Delegate::create
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::CreateForTesting	Delegate::create_for_testing
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::CreateOprfRequest	Delegate::create_oprf_request
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::CreateQueryRequest	Delegate::create_query_request
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::ProcessQueryResponse	Delegate::process_query_response
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::set_ec_cipher_key	StubPsmClientManagerDelegate::set_ec_cipher_key
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::set_seed	StubPsmClientManagerDelegate::set_seed
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::set_oprf_request	StubPsmClientManagerDelegate::set_oprf_request
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::set_query_request	StubPsmClientManagerDelegate::set_query_request
+chromeos/ash/components/report/device_metrics/use_case/stub_psm_client_manager.cc	77	StubPsmClientManagerDelegate::set_membership_responses	StubPsmClientManagerDelegate::set_membership_responses
+chromeos/ash/components/report/utils/pref_utils.h	15	(file)	RestoreLocalStateWithPreservedFile and CreatePreservedFileContents, see pref_utils.rs
+chromeos/ash/components/report/utils/pref_utils.cc	164	(file)	the proto stand-ins of private_computing_service.proto, UtcTimeParser and HISTOGRAM_PRESERVED_FILE_READ
+chromeos/ash/components/report/utils/pref_utils.cc	164	WriteLocalStateTimestampIfValid	write_local_state_timestamp_if_valid
+chromeos/ash/components/report/utils/pref_utils.cc	164	WriteObservationLastPingTimestampIfValid	write_observation_last_ping_timestamp_if_valid
+chromeos/ash/components/report/utils/pref_utils.cc	164	RestoreLocalStateWithPreservedFile	restore_local_state_with_preserved_file
+chromeos/ash/components/report/utils/pref_utils.cc	164	CreatePreservedFileContents	create_preserved_file_contents
+chromeos/ash/components/supervised_user/supervised_user_service_provider.h	22	(file)	SupervisedUserServiceProvider trait and SupervisedUserServiceProviderSlot
+chromeos/ash/components/supervised_user/supervised_user_service_provider.h	22	SupervisedUserServiceProvider::Find	SupervisedUserServiceProvider::find
+chromeos/ash/components/supervised_user/supervised_user_service_provider.cc	20	(file)	the g_instance pointer is the slot's field
+chromeos/ash/components/supervised_user/supervised_user_service_provider.cc	20	SupervisedUserServiceProvider::SupervisedUserServiceProvider	register (thread singleton) and SupervisedUserServiceProviderSlot::register
+chromeos/ash/components/supervised_user/supervised_user_service_provider.cc	20	SupervisedUserServiceProvider::~SupervisedUserServiceProvider	unregister (thread singleton) and SupervisedUserServiceProviderSlot::unregister
+chromeos/ash/components/supervised_user/supervised_user_service_provider.cc	20	SupervisedUserServiceProvider::Get	get (thread singleton) and SupervisedUserServiceProviderSlot::get

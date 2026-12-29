@@ -1,0 +1,273 @@
+# C++ file	lines	function	in Rust
+ui/gl/gpu_preference.h	17	(file)	GpuPreference, DisplayKey
+ui/gl/gl_display.h	141	(file)	EglDisplayPlatform, DisplayType, DisplayPlatform, GlDisplayBase, GlDisplay, GlDisplayEgl
+ui/gl/gl_display.h	141	EGLDisplayPlatform::EGLDisplayPlatform	default
+ui/gl/gl_display.h	141	EGLDisplayPlatform::EGLDisplayPlatform	new
+ui/gl/gl_display.h	141	EGLDisplayPlatform::Valid	valid
+ui/gl/gl_display.h	141	EGLDisplayPlatform::GetPlatform	get_platform
+ui/gl/gl_display.h	141	EGLDisplayPlatform::GetDisplay	get_display
+ui/gl/gl_display.h	141	GLDisplay::system_device_id	system_device_id
+ui/gl/gl_display.h	141	GLDisplay::display_key	display_key
+ui/gl/gl_display.h	141	GLDisplay::type	display_type
+ui/gl/gl_display.h	141	GLDisplay::GetDisplay	get_display
+ui/gl/gl_display.h	141	GLDisplay::Shutdown	shutdown
+ui/gl/gl_display.h	141	GLDisplay::IsInitialized	is_initialized
+ui/gl/gl_display.h	141	GLDisplay::Initialize	initialize
+ui/gl/egl_timestamps.h	18	(file)	EglTimestampClient
+ui/gl/egl_timestamps.h	18	EGLTimestampClient::~EGLTimestampClient	builtin trait objects need no destructor
+ui/gl/egl_timestamps.h	18	EGLTimestampClient::IsEGLTimestampSupported	is_egl_timestamp_supported
+ui/gl/egl_timestamps.h	18	EGLTimestampClient::GetFrameTimestampInfoIfAvailable	get_frame_timestamp_info_if_available
+ui/gl/angle_implementation.h	18	(file)	ANGLEImplementation
+ui/gl/gl_state_restorer.h	31	(file)	GlStateRestorer
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::IsInitialized	is_initialized
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreState	restore_state
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreAllTextureUnitAndSamplerBindings	restore_all_texture_unit_and_sampler_bindings
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreActiveTexture	restore_active_texture
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreActiveTextureUnitBinding	restore_active_texture_unit_binding
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreAllExternalTextureBindingsIfNeeded	restore_all_external_texture_bindings_if_needed
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreFramebufferBindings	restore_framebuffer_bindings
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreProgramBindings	restore_program_bindings
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreBufferBinding	restore_buffer_binding
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::RestoreVertexAttribArray	restore_vertex_attrib_array
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::PauseTransformFeedback	pause_transform_feedback
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::PauseQueries	pause_queries
+ui/gl/gl_state_restorer.h	31	GLStateRestorer::ResumeQueries	resume_queries
+ui/gl/gl_state_restorer.cc	7	(file)	GlStateRestorer
+ui/gl/gl_state_restorer.cc	7	GLStateRestorer::GLStateRestorer	builtin trait objects have no constructor
+ui/gl/gl_state_restorer.cc	7	GLStateRestorer::~GLStateRestorer	builtin trait objects need no destructor
+ui/gl/gl_switches.h	131	(file)	switch and implementation name constants, features and VulkanPhysicalDeviceProperties in gl_switches.rs
+ui/gl/gl_version_info.h	49	(file)	GlVersionInfo, VersionStrings, InvalidVersionStringError
+ui/gl/gl_version_info.h	49	GLVersionInfo::IsAtLeastGLES	is_at_least_gles
+ui/gl/gl_version_info.h	49	GLVersionInfo::NeedsLuminanceAlphaEmulation	needs_luminance_alpha_emulation
+ui/gl/gl_version_info.cc	212	(file)	GlVersionInfo
+ui/gl/gl_version_info.cc	212	GLVersionInfo::GLVersionInfo	new
+ui/gl/gl_version_info.cc	212	GLVersionInfo::Initialize	initialize
+ui/gl/gl_version_info.cc	212	GLVersionInfo::ParseVersionString	parse_version_string
+ui/gl/gl_version_info.cc	212	GLVersionInfo::ParseDriverInfo	parse_driver_info
+ui/gl/gl_version_info.cc	212	GLVersionInfo::ExtractDriverVendorANGLE	extract_driver_vendor_angle
+ui/gl/gl_version_info.cc	212	GLVersionInfo::GetFakeVersionStrings	get_fake_version_strings
+ui/gl/gl_surface_format.h	16	(file)	GlSurfaceFormat
+ui/gl/gl_surface_format.cc	15	(file)	GlSurfaceFormat
+ui/gl/gl_surface_format.cc	15	GLSurfaceFormat::GLSurfaceFormat	builtin derived Default and new
+ui/gl/gl_surface_format.cc	15	GLSurfaceFormat::~GLSurfaceFormat	builtin no destructor needed
+ui/gl/gl_surface_format.cc	15	GLSurfaceFormat::SetRGB565	set_rgb565
+ui/gl/gl_surface_format.cc	15	GLSurfaceFormat::IsRGB565	is_rgb565
+ui/gl/gl_surface_overlay.h	29	(file)	GlSurfaceOverlay, OverlayPlaneDataFields
+ui/gl/gl_surface_overlay.h	29	GLSurfaceOverlay::gpu_fence	gpu_fence
+ui/gl/gl_surface_overlay.h	29	GLSurfaceOverlay::z_order	z_order
+ui/gl/gl_surface_overlay.h	29	GLSurfaceOverlay::overlay_type	overlay_type
+ui/gl/gl_surface_overlay.cc	19	(file)	GlSurfaceOverlay
+ui/gl/gl_surface_overlay.cc	19	GLSurfaceOverlay::GLSurfaceOverlay	new
+ui/gl/gl_surface_overlay.cc	19	GLSurfaceOverlay::~GLSurfaceOverlay	builtin Drop
+ui/gl/gl_surface_overlay.cc	19	GLSurfaceOverlay::ScheduleOverlayPlane	schedule_overlay_plane
+ui/gl/gl_implementation_wrapper.h	42	(file)	GlImplementationWrapper
+ui/gl/gl_implementation_wrapper.h	42	GLImplementationWrapper::GLImplementationWrapper	new
+ui/gl/gl_implementation_wrapper.h	42	GLImplementationWrapper::api	api
+ui/gl/gl_bindings.h	109	(file)	constants, GlClampd, DriverGl, DriverEgl, CurrentGl, DisplayExtensionsEgl, EglQueryString
+ui/gl/gl_bindings.cc	26	(file)	get_platform_extensions and get_client_extensions in gl_bindings.rs
+ui/gl/gl_bindings.cc	26	DisplayExtensionsEGL::UpdateConditionalExtensionSettings	update_conditional_extension_settings
+ui/gl/gl_bindings.cc	26	DisplayExtensionsEGL::GetPlatformExtensions	get_platform_extensions
+ui/gl/gl_bindings.cc	26	ClientExtensionsEGL::GetClientExtensions	get_client_extensions
+ui/gl/gl_share_group.h	29	(file)	GlShareGroup
+ui/gl/gl_share_group.h	29	GLShareGroup::shared_context	shared_context
+ui/gl/gl_share_group.cc	36	(file)	GlShareGroup
+ui/gl/gl_share_group.cc	36	GLShareGroup::AddContext	add_context
+ui/gl/gl_share_group.cc	36	GLShareGroup::RemoveContext	remove_context
+ui/gl/gl_share_group.cc	36	GLShareGroup::GetHandle	get_handle
+ui/gl/gl_share_group.cc	36	GLShareGroup::GetContext	get_context
+ui/gl/gl_share_group.cc	36	GLShareGroup::SetSharedContext	set_shared_context
+ui/gl/gl_share_group.cc	36	GLShareGroup::~GLShareGroup	builtin no destructor needed
+ui/gl/gl_context.h	203	(file)	GlContext, GlContextObserver, GlContextAttribs, GlContextImpl, GlContextRealState, GlPlatform, GlSurface
+ui/gl/gl_context.h	203	GLContext::GLContextObserver::OnGLContextLost	on_gl_context_lost
+ui/gl/gl_context.h	203	GLContext::GLContextObserver::OnGLContextWillDestroy	on_gl_context_will_destroy
+ui/gl/gl_context.h	203	GLContext::ReleaseCurrent	release_current
+ui/gl/gl_context.h	203	GLContext::IsCurrent	is_current
+ui/gl/gl_context.h	203	GLContext::GetHandle	get_handle
+ui/gl/gl_context.h	203	GLContext::CreateGPUTimingClient	create_gpu_timing_client
+ui/gl/gl_context.h	203	GLContext::GetExtensions	get_extensions
+ui/gl/gl_context.h	203	GLContext::SetVisibility	set_visibility
+ui/gl/gl_context.h	203	GLContext::default_surface	default_surface
+ui/gl/gl_context.h	203	GLContext::MakeCurrentImpl	make_current_impl
+ui/gl/gl_context.h	203	GLContext::ResetExtensions	reset_extensions
+ui/gl/gl_context.h	203	GLContext::InitializeImpl	initialize_impl
+ui/gl/gl_context.h	203	GLContext::gl_api	gl_api
+ui/gl/gl_context.h	203	GLContextReal::extension_string	extension_string
+ui/gl/gl_context.cc	381	(file)	GlContext, GlContextRealState, initialize_gl_context
+ui/gl/gl_context.cc	381	GLContext::ScopedReleaseCurrent::ScopedReleaseCurrent	new
+ui/gl/gl_context.cc	381	GLContext::ScopedReleaseCurrent::~ScopedReleaseCurrent	builtin Drop
+ui/gl/gl_context.cc	381	GLContext::ScopedReleaseCurrent::Cancel	cancel
+ui/gl/gl_context.cc	381	GLContext::GLContext	new
+ui/gl/gl_context.cc	381	GLContext::~GLContext	builtin Drop
+ui/gl/gl_context.cc	381	GLContext::TotalGLContexts	total_gl_contexts
+ui/gl/gl_context.cc	381	GLContext::Initialize	initialize
+ui/gl/gl_context.cc	381	GLContext::MakeCurrent	make_current
+ui/gl/gl_context.cc	381	GLContext::MakeCurrentDefault	make_current_default
+ui/gl/gl_context.cc	381	GLContext::AsWeakPtr	as_weak_ptr
+ui/gl/gl_context.cc	381	GLContext::AddObserver	add_observer
+ui/gl/gl_context.cc	381	GLContext::RemoveObserver	remove_observer
+ui/gl/gl_context.cc	381	GLContext::CanShareTexturesWithContext	can_share_textures_with_context
+ui/gl/gl_context.cc	381	GLContext::CreateGLApi	create_gl_api
+ui/gl/gl_context.cc	381	GLContext::SetSafeToForceGpuSwitch	set_safe_to_force_gpu_switch
+ui/gl/gl_context.cc	381	GLContext::ForceGpuSwitchIfNeeded	force_gpu_switch_if_needed
+ui/gl/gl_context.cc	381	GLContext::SetUnbindFboOnMakeCurrent	set_unbind_fbo_on_make_current
+ui/gl/gl_context.cc	381	GLContext::GetGLVersion	get_gl_version
+ui/gl/gl_context.cc	381	GLContext::GetGLRenderer	get_gl_renderer
+ui/gl/gl_context.cc	381	GLContext::GetCurrentGL	get_current_gl
+ui/gl/gl_context.cc	381	GLContext::ReinitializeDynamicBindings	reinitialize_dynamic_bindings
+ui/gl/gl_context.cc	381	GLContext::ForceReleaseVirtuallyCurrent	force_release_virtually_current
+ui/gl/gl_context.cc	381	GLContext::DirtyVirtualContextState	dirty_virtual_context_state
+ui/gl/gl_context.cc	381	GLContext::GetGLDisplayEGL	get_gl_display_egl
+ui/gl/gl_context.cc	381	GLContext::AsGLContextEGL	as_gl_context_egl
+ui/gl/gl_context.cc	381	GLContext::FlushForDriverCrashWorkaround	other-system Apple
+ui/gl/gl_context.cc	381	GLContext::HasExtension	has_extension
+ui/gl/gl_context.cc	381	GLContext::GetVersionInfo	get_version_info
+ui/gl/gl_context.cc	381	GLContext::share_group	share_group
+ui/gl/gl_context.cc	381	GLContext::LosesAllContextsOnContextLost	loses_all_contexts_on_context_lost
+ui/gl/gl_context.cc	381	GLContext::GetCurrent	get_current
+ui/gl/gl_context.cc	381	GLContext::GetRealCurrent	get_real_current
+ui/gl/gl_context.cc	381	GLContext::OnContextWillDestroy	on_context_will_destroy
+ui/gl/gl_context.cc	381	GLContext::GenerateGLVersionInfo	generate_gl_version_info
+ui/gl/gl_context.cc	381	GLContext::MarkContextLost	mark_context_lost
+ui/gl/gl_context.cc	381	GLContext::SetCurrent	set_current
+ui/gl/gl_context.cc	381	GLContext::SetDisabledGLExtensions	set_disabled_gl_extensions
+ui/gl/gl_context.cc	381	GLContext::GetGLStateRestorer	get_gl_state_restorer
+ui/gl/gl_context.cc	381	GLContext::SetGLStateRestorer	set_gl_state_restorer
+ui/gl/gl_context.cc	381	GLContext::CheckStickyGraphicsResetStatus	check_sticky_graphics_reset_status
+ui/gl/gl_context.cc	381	GLContext::CheckStickyGraphicsResetStatusImpl	check_sticky_graphics_reset_status_impl
+ui/gl/gl_context.cc	381	GLContext::InitializeDynamicBindings	initialize_dynamic_bindings
+ui/gl/gl_context.cc	381	GLContext::MakeVirtuallyCurrent	make_virtually_current
+ui/gl/gl_context.cc	381	GLContext::OnReleaseVirtuallyCurrent	on_release_virtually_current
+ui/gl/gl_context.cc	381	GLContext::BindGLApi	bind_gl_api
+ui/gl/gl_context.cc	381	GLContextReal::GLContextReal	new
+ui/gl/gl_context.cc	381	GLContextReal::CreateGPUTimingClient	create_gpu_timing_client
+ui/gl/gl_context.cc	381	GLContextReal::GetExtensions	get_extensions
+ui/gl/gl_context.cc	381	GLContextReal::~GLContextReal	builtin Drop, with the real-current reset in GlContext drop
+ui/gl/gl_context.cc	381	GLContextReal::SetCurrent	set_current
+ui/gl/gl_context.cc	381	InitializeGLContext	initialize_gl_context
+ui/gl/gl_context.cc	381	GLContextReal::SetExtensionsFromString	set_extensions_from_string
+ui/gl/gl_context.cc	381	GLContextReal::ResetExtensions	reset_extensions
+ui/gl/gl_utils.h	90	(file)	ScopedPixelStore and the functions of gl_utils.rs
+ui/gl/gl_utils.h	90	IsSwiftShaderDevice	is_swift_shader_device
+ui/gl/gl_utils.h	90	ScopedEnableTextureRectangleInShaderCompiler::ScopedEnableTextureRectangleInShaderCompiler	new
+ui/gl/gl_utils.cc	240	(file)	functions of gl_utils.rs
+ui/gl/gl_utils.cc	240	GetIntegerv	get_integerv
+ui/gl/gl_utils.cc	240	Crash	crash
+ui/gl/gl_utils.cc	240	Hang	hang
+ui/gl/gl_utils.cc	240	MergeFDs	other-system Android
+ui/gl/gl_utils.cc	240	DisableANGLE	other-system Android
+ui/gl/gl_utils.cc	240	DisableANGLEVulkan	disable_angle_vulkan
+ui/gl/gl_utils.cc	240	IsANGLEVulkanDisabled	is_angle_vulkan_disabled
+ui/gl/gl_utils.cc	240	SetANGLEVulkanDisabledForTesting	set_angle_vulkan_disabled_for_testing
+ui/gl/gl_utils.cc	240	UsePassthroughCommandDecoder	use_passthrough_command_decoder
+ui/gl/gl_utils.cc	240	GetGlWorkarounds	get_gl_workarounds
+ui/gl/gl_utils.cc	240	SetGlWorkarounds	set_gl_workarounds
+ui/gl/gl_utils.cc	240	LabelSwapChainBuffers	other-system Windows
+ui/gl/gl_utils.cc	240	LabelSwapChainAndBuffers	other-system Windows
+ui/gl/gl_utils.cc	240	GetDisplay	get_display
+ui/gl/gl_utils.cc	240	GetDisplay	get_display_with_key
+ui/gl/gl_utils.cc	240	GetDefaultDisplay	get_default_display
+ui/gl/gl_utils.cc	240	SetGpuPreferenceEGL	set_gpu_preference_egl
+ui/gl/gl_utils.cc	240	GetSystemDeviceIdEGLForTesting	get_system_device_id_egl_for_testing
+ui/gl/gl_utils.cc	240	RemoveGpuPreferenceEGL	remove_gpu_preference_egl
+ui/gl/gl_utils.cc	240	GetDefaultDisplayEGL	get_default_display_egl
+ui/gl/gl_utils.cc	240	GetDisplayEGL	get_display_egl
+ui/gl/gl_utils.cc	240	ScopedEnableTextureRectangleInShaderCompiler:: ScopedEnableTextureRectangleInShaderCompiler	other-system Apple
+ui/gl/gl_utils.cc	240	ScopedEnableTextureRectangleInShaderCompiler:: ~ScopedEnableTextureRectangleInShaderCompiler	other-system Apple
+ui/gl/gl_utils.cc	240	ScopedPixelStore::ScopedPixelStore	new
+ui/gl/gl_utils.cc	240	ScopedPixelStore::~ScopedPixelStore	builtin Drop
+ui/gl/gl_utils.cc	240	GetDebugSourceString	get_debug_source_string
+ui/gl/gl_utils.cc	240	GetDebugTypeString	get_debug_type_string
+ui/gl/gl_utils.cc	240	GetDebugSeverityString	get_debug_severity_string
+ui/gl/scoped_make_current.h	25	(file)	ScopedMakeCurrent
+ui/gl/scoped_make_current.h	25	ScopedMakeCurrent::IsContextCurrent	is_context_current
+ui/gl/scoped_make_current.cc	24	(file)	ScopedMakeCurrent
+ui/gl/scoped_make_current.cc	24	ScopedMakeCurrent::ScopedMakeCurrent	new
+ui/gl/scoped_make_current.cc	24	ScopedMakeCurrent::~ScopedMakeCurrent	builtin Drop
+ui/gl/dc_commit_error.h	44	(file)	CommitError, CommitErrorReason, HResult
+ui/gl/gl_enums.h	15	(file)	GlEnums
+ui/gl/gl_enums.cc	27	(file)	GlEnums and the tables of gl_enums_implementation_autogen.rs
+ui/gl/gl_enums.cc	27	GLEnums::GetStringEnum	get_string_enum
+ui/gl/gl_enums.cc	27	GLEnums::GetStringError	get_string_error
+ui/gl/gl_enums.cc	27	GLEnums::GetStringBool	get_string_bool
+ui/gl/progress_reporter.h	26	(file)	ProgressReporter, ScopedProgressReporter
+ui/gl/progress_reporter.h	26	ProgressReporter::ReportProgress	report_progress
+ui/gl/progress_reporter.h	26	ScopedProgressReporter::ScopedProgressReporter	new
+ui/gl/progress_reporter.h	26	ScopedProgressReporter::~ScopedProgressReporter	builtin Drop
+ui/gl/gpu_timing.h	165	(file)	gpu_timing.rs: GPUTiming, GPUTimer and GPUTimingClient, with the GL calls in GpuTimingGl
+ui/gl/gpu_timing.cc	662	(file)	gpu_timing.rs: the classes of the file; the GL calls are the trait GpuTimingGl
+ui/gl/gpu_timing.cc	662	NanoToMicro	nano_to_micro
+ui/gl/gpu_timing.cc	662	QueryTimestampBits	query_timestamp_bits
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GPUTimingImpl	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::~GPUTimingImpl	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::ForceTimeElapsedQuery	force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IsForceTimeElapsedQuery	is_force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetTimerType	get_timer_type
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetDisjointCount	get_disjoint_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::CalculateTimerOffset	calculate_timer_offset
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::BeginElapsedTimeQuery	begin_elapsed_time_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::EndElapsedTimeQuery	end_elapsed_time_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::DoTimeStampQuery	do_time_stamp_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetCurrentCPUTime	get_current_cpu_time
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::SetCpuTimeForTesting	set_cpu_time_for_testing
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetMaxTimeStamp	get_max_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::UpdateMaxTimeStamp	update_max_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetElapsedQueryCount	get_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IncElapsedQueryCount	inc_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::DecElapsedQueryCount	dec_elapsed_query_count
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::SetLastElapsedQuery	set_last_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::GetLastElapsedQuery	get_last_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::HandleBadQuery	handle_bad_query
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::IsGoodQueryID	is_good_query_id
+ui/gl/gpu_timing.cc	662	GPUTimingImpl::CreateGPUTimingClient	create_gpu_timing_client
+ui/gl/gpu_timing.cc	662	GPUTiming::CreateGPUTiming	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTiming::GPUTiming	create_gpu_timing
+ui/gl/gpu_timing.cc	662	GPUTiming::~GPUTiming	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimer::~GPUTimer	builtin Drop
+ui/gl/gpu_timing.cc	662	GPUTimer::Destroy	destroy
+ui/gl/gpu_timing.cc	662	GPUTimer::Reset	reset
+ui/gl/gpu_timing.cc	662	GPUTimer::QueryTimeStamp	query_time_stamp
+ui/gl/gpu_timing.cc	662	GPUTimer::Start	start
+ui/gl/gpu_timing.cc	662	GPUTimer::End	end
+ui/gl/gpu_timing.cc	662	GPUTimer::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	GPUTimer::GetStartEndTimestamps	get_start_end_timestamps
+ui/gl/gpu_timing.cc	662	GPUTimer::GetDeltaElapsed	get_delta_elapsed
+ui/gl/gpu_timing.cc	662	GPUTimer::GPUTimer	GpuTimer::new
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GPUTimingClient	GpuTimingClient::new
+ui/gl/gpu_timing.cc	662	GPUTimingClient::CreateGPUTimer	create_gpu_timer
+ui/gl/gpu_timing.cc	662	GPUTimingClient::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GetTimerTypeName	get_timer_type_name
+ui/gl/gpu_timing.cc	662	GPUTimingClient::CheckAndResetTimerErrors	check_and_reset_timer_errors
+ui/gl/gpu_timing.cc	662	GPUTimingClient::GetCurrentCPUTime	get_current_cpu_time
+ui/gl/gpu_timing.cc	662	GPUTimingClient::SetCpuTimeForTesting	set_cpu_time_for_testing
+ui/gl/gpu_timing.cc	662	GPUTimingClient::IsForceTimeElapsedQuery	is_force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingClient::ForceTimeElapsedQuery	force_time_elapsed_query
+ui/gl/gpu_timing.cc	662	GPUTimingClient::~GPUTimingClient	builtin Drop
+ui/gl/gpu_timing.cc	662	QueryResult::QueryResult	builtin Default
+ui/gl/gpu_timing.cc	662	QueryResult::~QueryResult	builtin Drop
+ui/gl/gpu_timing.cc	662	QueryResult::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	QueryResult::GetDelta	get_delta
+ui/gl/gpu_timing.cc	662	QueryResult::GetStartValue	get_start_value
+ui/gl/gpu_timing.cc	662	QueryResult::GetEndValue	get_end_value
+ui/gl/gpu_timing.cc	662	QueryResult::SetStartValue	set_start_value
+ui/gl/gpu_timing.cc	662	QueryResult::SetEndValue	set_end_value
+ui/gl/gpu_timing.cc	662	TimerQuery::TimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimerQuery::~TimerQuery	builtin Drop
+ui/gl/gpu_timing.cc	662	TimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimerQuery::PrepareNextUpdate	prepare_next_update
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::TimeElapsedTimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::StartQuery	start_query
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::EndQuery	end_query
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::PrepareNextUpdate	prepare_next_update
+ui/gl/gpu_timing.cc	662	TimeElapsedTimerQuery::~TimeElapsedTimerQuery	builtin Drop
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::TimeStampTimerQuery	TimerQuery::new
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::Destroy	destroy
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::DoQuery	do_query
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::IsAvailable	is_available
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::UpdateQueryResults	update_query_results
+ui/gl/gpu_timing.cc	662	TimeStampTimerQuery::~TimeStampTimerQuery	builtin Drop

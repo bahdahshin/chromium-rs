@@ -1,0 +1,14 @@
+[package]
+name = "ui-gfx-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/gfx/geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+third-party-api = { path = "../third-party-api" }

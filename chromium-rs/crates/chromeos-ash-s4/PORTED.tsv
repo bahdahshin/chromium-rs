@@ -1,0 +1,184 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	(file)	EventType, EventHeader, ScopedEvent, CastEvent, PortDescriptor sizes
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::Cast	Event::cast
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::type	Event::event_type
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::port_name	Event::port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::set_port_name	Event::set_port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::from_port	Event::from_port
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::set_from_port	Event::set_from_port
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::control_sequence_num	Event::control_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::set_control_sequence_num	Event::set_control_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::GetSerializedDataSize	Event::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	Event::SerializeData	Event::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::HasMessage	UserMessageEvent::has_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::GetMessage	UserMessageEvent::get_message_mut
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::GetMessage	UserMessageEvent::get_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::sequence_num	UserMessageEvent::sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::set_sequence_num	UserMessageEvent::set_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::num_ports	UserMessageEvent::num_ports
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::port_descriptors	UserMessageEvent::port_descriptors
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageEvent::ports	UserMessageEvent::ports
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveProxyEvent::proxy_node_name	ObserveProxyEvent::proxy_node_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveProxyEvent::proxy_port_name	ObserveProxyEvent::proxy_port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveProxyEvent::proxy_target_node_name	ObserveProxyEvent::proxy_target_node_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveProxyEvent::proxy_target_port_name	ObserveProxyEvent::proxy_target_port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveProxyAckEvent::last_sequence_num	ObserveProxyAckEvent::last_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveClosureEvent::last_sequence_num	ObserveClosureEvent::last_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	ObserveClosureEvent::set_last_sequence_num	ObserveClosureEvent::set_last_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	MergePortEvent::new_port_name	MergePortEvent::new_port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	MergePortEvent::new_port_descriptor	MergePortEvent::new_port_descriptor
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageReadAckRequestEvent::sequence_num_to_acknowledge	UserMessageReadAckRequestEvent::sequence_num_to_acknowledge
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UserMessageReadAckEvent::sequence_num_acknowledged	UserMessageReadAckEvent::sequence_num_acknowledged
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UpdatePreviousPeerEvent::new_node_name	UpdatePreviousPeerEvent::new_node_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.h	311	UpdatePreviousPeerEvent::new_port_name	UpdatePreviousPeerEvent::new_port_name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	(file)	constants, static_asserts as const assertions, anonymous-namespace helpers
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::PortDescriptor::PortDescriptor	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::Deserialize	Event::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::Event	EventHeader::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::GetSerializedSize	Event::serialized_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::Serialize	Event::serialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	Event::CloneForBroadcast	Event::clone_for_broadcast
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::UserMessageEvent	UserMessageEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::AttachMessage	UserMessageEvent::attach_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::ReservePorts	UserMessageEvent::reserve_ports
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::NotifyWillBeRoutedExternally	UserMessageEvent::notify_will_be_routed_externally
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::Deserialize	UserMessageEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::UserMessageEvent	UserMessageEvent::with_header
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::GetSizeIfSerialized	UserMessageEvent::get_size_if_serialized
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::GetSerializedDataSize	UserMessageEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageEvent::SerializeData	UserMessageEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	PortAcceptedEvent::PortAcceptedEvent	PortAcceptedEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	PortAcceptedEvent::Deserialize	PortAcceptedEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	PortAcceptedEvent::GetSerializedDataSize	PortAcceptedEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	PortAcceptedEvent::SerializeData	PortAcceptedEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyEvent::ObserveProxyEvent	ObserveProxyEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyEvent::Deserialize	ObserveProxyEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyEvent::GetSerializedDataSize	ObserveProxyEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyEvent::SerializeData	ObserveProxyEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyEvent::CloneForBroadcast	ObserveProxyEvent::clone_for_broadcast
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyAckEvent::ObserveProxyAckEvent	ObserveProxyAckEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyAckEvent::Deserialize	ObserveProxyAckEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyAckEvent::GetSerializedDataSize	ObserveProxyAckEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveProxyAckEvent::SerializeData	ObserveProxyAckEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveClosureEvent::ObserveClosureEvent	ObserveClosureEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveClosureEvent::Deserialize	ObserveClosureEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveClosureEvent::GetSerializedDataSize	ObserveClosureEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	ObserveClosureEvent::SerializeData	ObserveClosureEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	MergePortEvent::MergePortEvent	MergePortEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	MergePortEvent::Deserialize	MergePortEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	MergePortEvent::GetSerializedDataSize	MergePortEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	MergePortEvent::SerializeData	MergePortEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckRequestEvent::UserMessageReadAckRequestEvent	UserMessageReadAckRequestEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckRequestEvent::Deserialize	UserMessageReadAckRequestEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckRequestEvent::GetSerializedDataSize	UserMessageReadAckRequestEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckRequestEvent::SerializeData	UserMessageReadAckRequestEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckEvent::UserMessageReadAckEvent	UserMessageReadAckEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckEvent::Deserialize	UserMessageReadAckEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckEvent::GetSerializedDataSize	UserMessageReadAckEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UserMessageReadAckEvent::SerializeData	UserMessageReadAckEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UpdatePreviousPeerEvent::UpdatePreviousPeerEvent	UpdatePreviousPeerEvent::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UpdatePreviousPeerEvent::Deserialize	UpdatePreviousPeerEvent::deserialize
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UpdatePreviousPeerEvent::GetSerializedDataSize	UpdatePreviousPeerEvent::serialized_data_size
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/event.cc	491	UpdatePreviousPeerEvent::SerializeData	UpdatePreviousPeerEvent::serialize_data
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.h	43	(file)	INITIAL_SEQUENCE_NUM, INVALID_SEQUENCE_NUM
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.h	43	MessageQueue::set_signalable	MessageQueue::set_signalable
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.h	43	MessageQueue::next_sequence_num	MessageQueue::next_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.h	43	MessageQueue::queued_message_count	MessageQueue::queued_message_count
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.h	43	MessageQueue::queued_num_bytes	MessageQueue::queued_num_bytes
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	(file)	SequencedMessage, shrink constants
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	operator<	SequencedMessage::cmp
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::MessageQueue	builtin Default
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::MessageQueue	MessageQueue::with_next_sequence_num
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::~MessageQueue	builtin Drop (the DCHECK-only leak log is not ported)
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::HasNextMessage	MessageQueue::has_next_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::GetNextMessage	MessageQueue::get_next_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::AcceptMessage	MessageQueue::accept_message
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::TakeAllMessages	MessageQueue::take_all_messages
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/message_queue.cc	68	MessageQueue::MessageProcessed	MessageQueue::message_processed
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.h	73	(file)	State, SharedPort
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.h	73	Port::AssertLockAcquired	port::assert_lock_acquired (takes the MutexGuard of the port; does nothing, since a guard exists only while the lock is held)
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	(file)	SequencedEvent
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	operator<	SequencedEvent::cmp
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	Port::Port	Port::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	Port::IsNextEvent	Port::is_next_event
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	Port::NextEvent	Port::next_event
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	Port::BufferEvent	Port::buffer_event
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port.cc	77	Port::TakePendingMessages	Port::take_pending_messages
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.h	31	(file)	PortRef
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.h	31	PortRef::name	PortRef::name
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.h	31	PortRef::is_valid	PortRef::is_valid
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.h	31	PortRef::port	PortRef::port
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.cc	16	(file)	PortRef
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/port_ref.cc	16	PortRef::PortRef	PortRef::new
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/node_delegate.h	20	(file)	NodeDelegate
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/node_delegate.h	20	NodeDelegate::ForwardEvent	NodeDelegate::forward_event
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/node_delegate.h	20	NodeDelegate::BroadcastEvent	NodeDelegate::broadcast_event
+chromeos/ash/components/mojo_proxy/mojo_core/core/ports/node_delegate.h	20	NodeDelegate::PortStatusChanged	NodeDelegate::port_status_changed
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle_internal.h	21	(file)	PlatformHandleInternal
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle_internal.h	21	PlatformHandleInternal::MarshalUnguessableToken	PlatformHandleInternal::marshal_unguessable_token
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/platform/platform_handle_internal.h	21	PlatformHandleInternal::UnmarshalUnguessableToken	PlatformHandleInternal::unmarshal_unguessable_token
+chromeos/ash/components/multidevice/beacon_seed.h	51	(file)	BeaconSeed
+chromeos/ash/components/multidevice/beacon_seed.h	51	BeaconSeed::data	BeaconSeed::data
+chromeos/ash/components/multidevice/beacon_seed.h	51	BeaconSeed::start_time	BeaconSeed::start_time
+chromeos/ash/components/multidevice/beacon_seed.h	51	BeaconSeed::end_time	BeaconSeed::end_time
+chromeos/ash/components/multidevice/beacon_seed.cc	90	(file)	TimeFormatter, time helpers
+chromeos/ash/components/multidevice/beacon_seed.cc	90	BeaconSeed::BeaconSeed	BeaconSeed::new
+chromeos/ash/components/multidevice/beacon_seed.cc	90	FromCryptAuthSeed	from_cryptauth_seed
+chromeos/ash/components/multidevice/beacon_seed.cc	90	ToCryptAuthSeed	to_cryptauth_seed
+chromeos/ash/components/multidevice/beacon_seed.cc	90	FromCryptAuthV2Seed	from_cryptauth_v2_seed
+chromeos/ash/components/multidevice/beacon_seed.cc	90	ToCryptAuthV2Seed	to_cryptauth_v2_seed
+chromeos/ash/components/multidevice/beacon_seed.cc	90	ToCryptAuthSeedList	to_cryptauth_seed_list
+chromeos/ash/components/multidevice/beacon_seed.cc	90	FromCryptAuthSeedList	from_cryptauth_seed_list
+chromeos/ash/components/multidevice/beacon_seed.cc	90	FromCryptAuthV2SeedRepeatedPtrField	from_cryptauth_v2_seed_repeated_ptr_field
+chromeos/ash/components/multidevice/beacon_seed.cc	90	operator<<	BeaconSeed::log_string
+chromeos/ash/components/multidevice/software_feature.h	32	(file)	SoftwareFeature
+chromeos/ash/components/multidevice/software_feature.cc	136	(file)	SoftwareFeature enum, Display
+chromeos/ash/components/multidevice/software_feature.cc	136	FromCryptAuthFeature	from_cryptauth_feature
+chromeos/ash/components/multidevice/software_feature.cc	136	ToCryptAuthFeature	to_cryptauth_feature
+chromeos/ash/components/multidevice/software_feature.cc	136	operator<<	SoftwareFeature::fmt
+chromeos/ash/components/multidevice/software_feature_state.h	13	(file)	SoftwareFeatureState
+chromeos/ash/components/multidevice/software_feature_state.cc	18	(file)	SoftwareFeatureState
+chromeos/ash/components/multidevice/software_feature_state.cc	18	operator<<	SoftwareFeatureState::fmt
+chromeos/ash/components/multidevice/remote_device.h	43	(file)	RemoteDevice, RemoteDeviceList
+chromeos/ash/components/multidevice/remote_device.cc	46	(file)	RemoteDevice, RemoteDeviceList
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::GenerateDeviceId	RemoteDevice::generate_device_id
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::DerivePublicKey	RemoteDevice::derive_public_key
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::RemoteDevice	builtin Default
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::RemoteDevice	builtin struct literal of the ten fields
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::~RemoteDevice	builtin Drop
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::GetDeviceId	RemoteDevice::get_device_id
+chromeos/ash/components/multidevice/remote_device.cc	46	RemoteDevice::operator<	RemoteDevice::is_less_than
+chromeos/ash/components/multidevice/remote_device_ref.h	80	(file)	RemoteDeviceRef, RemoteDeviceRefList
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::user_email	user_email
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::instance_id	instance_id
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::name	name
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::pii_free_name	pii_free_name
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::public_key	public_key
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::persistent_symmetric_key	persistent_symmetric_key
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::last_update_time_millis	last_update_time_millis
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::beacon_seeds	beacon_seeds
+chromeos/ash/components/multidevice/remote_device_ref.h	80	RemoteDeviceRef::bluetooth_public_address	bluetooth_public_address
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	(file)	RemoteDeviceRef
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::TruncateDeviceIdForLogs	RemoteDeviceRef::truncate_device_id_for_logs
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::RemoteDeviceRef	RemoteDeviceRef::new
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::GetSoftwareFeatureState	RemoteDeviceRef::get_software_feature_state
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::GetDeviceId	RemoteDeviceRef::get_device_id
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::GetTruncatedDeviceIdForLogs	RemoteDeviceRef::get_truncated_device_id_for_logs
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::GetInstanceIdDeviceIdForLogs	RemoteDeviceRef::get_instance_id_device_id_for_logs
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::operator==	RemoteDeviceRef::eq
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::operator!=	builtin ne from PartialEq
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::operator<	RemoteDeviceRef::partial_cmp
+chromeos/ash/components/multidevice/remote_device_ref.cc	50	RemoteDeviceRef::GetRemoteDevice	RemoteDeviceRef::get_remote_device
+chromeos/ash/components/network/enterprise_managed_metadata_store.h	21	(file)	EnterpriseManagedMetadataStore
+chromeos/ash/components/network/enterprise_managed_metadata_store.h	21	EnterpriseManagedMetadataStore::set_is_enterprise_managed	EnterpriseManagedMetadataStore::set_is_enterprise_managed
+chromeos/ash/components/network/enterprise_managed_metadata_store.h	21	EnterpriseManagedMetadataStore::is_enterprise_managed	EnterpriseManagedMetadataStore::is_enterprise_managed
+chromeos/ash/components/network/enterprise_managed_metadata_store.cc	5	(file)	EnterpriseManagedMetadataStore::new and Default
+chromeos/ash/components/network/network_configuration_observer.h	27	(file)	NetworkConfigurationObserver
+chromeos/ash/components/network/network_configuration_observer.cc	18	(file)	NetworkConfigurationObserver
+chromeos/ash/components/network/network_configuration_observer.cc	18	NetworkConfigurationObserver::OnConfigurationCreated	NetworkConfigurationObserver::on_configuration_created
+chromeos/ash/components/network/network_configuration_observer.cc	18	NetworkConfigurationObserver::OnConfigurationModified	NetworkConfigurationObserver::on_configuration_modified
+chromeos/ash/components/network/network_configuration_observer.cc	18	NetworkConfigurationObserver::OnBeforeConfigurationRemoved	NetworkConfigurationObserver::on_before_configuration_removed
+chromeos/ash/components/network/network_configuration_observer.cc	18	NetworkConfigurationObserver::OnConfigurationRemoved	NetworkConfigurationObserver::on_configuration_removed
+chromeos/ash/components/network/network_configuration_observer.cc	18	NetworkConfigurationObserver::OnShuttingDown	NetworkConfigurationObserver::on_shutting_down
+chromeos/ash/components/timer_factory/timer_factory.h	18	(file)	TimerFactory::OneShotTimer
+chromeos/ash/components/timer_factory/timer_factory.h	18	TimerFactory::CreateOneShotTimer	TimerFactory::create_one_shot_timer

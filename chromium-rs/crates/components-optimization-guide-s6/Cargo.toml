@@ -1,0 +1,27 @@
+[package]
+name = "components-optimization-guide-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+third-party-api = { path = "../third-party-api" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }

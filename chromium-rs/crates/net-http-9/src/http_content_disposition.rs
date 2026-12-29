@@ -8,6 +8,7 @@
 //! The caller supplies them through `CharsetConverter`.
 
 use chromium_base::strings::base64_decode;
+use chromium_base::strings::is_string_utf8;
 use http_util::{is_token, trim_lws, NameValuePairsIterator, ValuesIterator};
 
 use crate::headers::ResponseHeaders;
@@ -335,7 +336,10 @@ fn decode_word(
 
     if !encoded_word.is_ascii() {
         // Try UTF-8, then the referrer charset, then the native charset.
-        let output = if let Ok(text) = std::str::from_utf8(encoded_word) {
+        let utf8 = std::str::from_utf8(encoded_word)
+            .ok()
+            .filter(|text| is_string_utf8(text));
+        let output = if let Some(text) = utf8 {
             text.to_owned()
         } else {
             let from_referrer = if referrer_charset.is_empty() {
@@ -428,10 +432,10 @@ fn decode_word(
     }
     // Other charsets could be tried here. IE does not support them, but some
     // servers send %-escaped text in the origin charset. This is not done.
-    match String::from_utf8(decoded) {
-        Ok(text) => Some((false, text)),
-        Err(_) => None,
-    }
+    let text = String::from_utf8(decoded)
+        .ok()
+        .filter(|text| is_string_utf8(text))?;
+    Some((false, text))
 }
 
 /// Decodes a "filename" or "name" value. It may be a token or a quoted-string.

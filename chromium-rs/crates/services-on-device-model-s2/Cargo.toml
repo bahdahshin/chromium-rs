@@ -1,0 +1,21 @@
+[package]
+name = "services-on-device-model-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/on_device_model/decision"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-lens-s1 = { path = "../components-lens-s1" }
+services-device-s1 = { path = "../services-device-s1" }
+services-device-s3 = { path = "../services-device-s3" }
+services-tracing-s1 = { path = "../services-tracing-s1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }

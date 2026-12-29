@@ -1,0 +1,40 @@
+[package]
+name = "components-autofill-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/form_parsing"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s5 = { path = "../components-autofill-s5" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-autofill-s11 = { path = "../components-autofill-s11" }
+components-autofill-s12 = { path = "../components-autofill-s12" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-feed-s2 = { path = "../components-feed-s2" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+components-trusted-vault-s3 = { path = "../components-trusted-vault-s3" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

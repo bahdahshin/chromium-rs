@@ -1,0 +1,16 @@
+[package]
+name = "chromeos-ash-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/mojo_proxy/mojo_core/core/ports"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s3 = { path = "../chromeos-ash-s3" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }

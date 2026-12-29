@@ -1,0 +1,169 @@
+# C++ file	lines	function	in Rust
+services/on_device_model/ml/chrome_ml_audio_buffer.h	21	(file)	AudioBuffer
+services/on_device_model/ml/chrome_ml_audio_buffer.cc	9	(file)	builtin Default, Clone (defaulted special members only)
+services/on_device_model/backend_session.h	46	(file)	BackendSession trait, ScoreTokensCallback, ProbabilitiesCallback
+services/on_device_model/backend_session.h	46	BackendSession::Append	BackendSession::append
+services/on_device_model/backend_session.h	46	BackendSession::Generate	BackendSession::generate
+services/on_device_model/backend_session.h	46	BackendSession::SizeInTokens	BackendSession::size_in_tokens
+services/on_device_model/backend_session.h	46	BackendSession::Score	BackendSession::score
+services/on_device_model/backend_session.h	46	BackendSession::ScoreTokens	BackendSession::score_tokens
+services/on_device_model/backend_session.h	46	BackendSession::GetProbabilitiesBlocking	BackendSession::get_probabilities_blocking
+services/on_device_model/backend_session.h	46	BackendSession::Clone	BackendSession::clone_session
+services/on_device_model/backend_session.h	46	BackendSession::AsrStream	BackendSession::asr_stream
+services/on_device_model/backend_session.h	46	BackendSession::AsrAddAudioChunk	BackendSession::asr_add_audio_chunk
+services/on_device_model/backend_session.h	46	BackendSession::AsrEndStream	BackendSession::asr_end_stream
+services/on_device_model/backend_session.h	46	BackendSession::Hint	BackendSession::hint
+services/on_device_model/backend_model.h	33	(file)	BackendModel trait, ScopedAdaptation
+services/on_device_model/backend_model.h	33	BackendModel::ScopedAdaptation::adaptation_id	ScopedAdaptation::adaptation_id
+services/on_device_model/backend_model.h	33	BackendModel::CreateSession	BackendModel::create_session
+services/on_device_model/backend_model.h	33	BackendModel::LoadAdaptation	BackendModel::load_adaptation
+services/on_device_model/backend_model.h	33	BackendModel::UnloadAdaptation	BackendModel::unload_adaptation
+services/on_device_model/backend_model.h	33	BackendModel::LoadPostProcessor	BackendModel::load_post_processor
+services/on_device_model/backend_model.cc	12	(file)	ScopedAdaptation::new, ScopedAdaptation::drop
+services/on_device_model/backend_model.cc	12	BackendModel::ScopedAdaptation::ScopedAdaptation	ScopedAdaptation::new
+services/on_device_model/backend_model.cc	12	BackendModel::ScopedAdaptation::~ScopedAdaptation	ScopedAdaptation::drop
+services/on_device_model/public/cpp/model_assets.h	95	(file)	ModelAssetPaths, ModelFile, ModelAssets, AdaptationAssetPaths, AdaptationAssets, get_cache_fingerprint_path, get_program_cache_fingerprint, load_model_assets, load_adaptation_assets
+services/on_device_model/public/cpp/model_assets.cc	240	(file)	DAWN_VERSION_SIZE, add_extension, FilePrefetch trait, BaseFile
+services/on_device_model/public/cpp/model_assets.cc	240	PrefetchFile	prefetch_file
+services/on_device_model/public/cpp/model_assets.cc	240	OpenAndValidateCache	open_and_validate_cache
+services/on_device_model/public/cpp/model_assets.cc	240	OpenWeightCache	open_weight_cache
+services/on_device_model/public/cpp/model_assets.cc	240	OpenAndValidateProgramCache	open_and_validate_program_cache
+services/on_device_model/public/cpp/model_assets.cc	240	GetCacheFingerprintPath	get_cache_fingerprint_path
+services/on_device_model/public/cpp/model_assets.cc	240	GetProgramCacheFingerprint	get_program_cache_fingerprint
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::ModelFile	ModelFile::from_file
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::ModelFile	ModelFile::from_path
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::ModelFile	builtin Default
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::ModelFile	ModelFile::clone
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::operator=	ModelFile::clone
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::~ModelFile	builtin Drop (closes the file on the calling thread)
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::file	ModelFile::file
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::file	ModelFile::file
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::path	ModelFile::path
+services/on_device_model/public/cpp/model_assets.cc	240	ModelFile::IsFile	ModelFile::is_file
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::FromFile	ModelAssets::from_file
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::FromPath	ModelAssets::from_path
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::ModelAssets	ModelAssets::new
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::ModelAssets	builtin Default
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::ModelAssets	ModelAssets::clone
+services/on_device_model/public/cpp/model_assets.cc	240	ModelAssets::operator=	ModelAssets::clone
+services/on_device_model/public/cpp/model_assets.cc	240	LoadModelAssets	load_model_assets
+services/on_device_model/public/cpp/model_assets.cc	240	AdaptationAssets::AdaptationAssets	AdaptationAssets::clone
+services/on_device_model/public/cpp/model_assets.cc	240	AdaptationAssets::operator=	AdaptationAssets::clone
+services/on_device_model/public/cpp/model_assets.cc	240	LoadAdaptationAssets	load_adaptation_assets
+services/on_device_model/public/cpp/service_client.h	59	(file)	ServiceClient, ServiceDisconnectReason, ModelDisconnectReason, ServiceRemote trait
+services/on_device_model/public/cpp/service_client.h	59	ServiceClient::GetWeakPtr	missing a WeakPtr needs the client owned by an Rc; here it is owned by value
+services/on_device_model/public/cpp/service_client.h	59	ServiceClient::GetSafeRef	missing a SafeRef needs the client owned by an Rc; here it is owned by value
+services/on_device_model/public/cpp/service_client.h	59	ServiceClient::is_bound	ServiceClient::is_bound
+services/on_device_model/public/cpp/service_client.h	59	ServiceClient::last_disconnect_reason	ServiceClient::last_disconnect_reason
+services/on_device_model/public/cpp/service_client.cc	66	(file)	ServiceClient::poll_disconnects, ServiceClient::add_on_disconnect_callback
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::ServiceClient	ServiceClient::new
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::AddOnDisconnectCallback	ServiceClient::add_on_disconnect_callback
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::Get	ServiceClient::get
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::OnDisconnect	ServiceClient::on_disconnect
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::AddPendingUsage	ServiceClient::add_pending_usage
+services/on_device_model/public/cpp/service_client.cc	66	ServiceClient::RemovePendingUsage	ServiceClient::remove_pending_usage
+services/on_device_model/backend.h	27	(file)	Backend trait
+services/on_device_model/backend.h	27	Backend::CanCreate	Backend::can_create
+services/on_device_model/backend.h	27	Backend::GetCapabilities	Backend::get_capabilities
+services/on_device_model/backend.h	27	Backend::CreateWithResult	Backend::create_with_result
+services/on_device_model/backend.h	27	Backend::GetDeviceAndPerformanceInfo	Backend::get_device_and_performance_info
+services/on_device_model/public/cpp/cpu.h	8	(file)	is_cpu_capable
+services/on_device_model/public/cpp/cpu.cc	38	(file)	RAM_THRESHOLD, PROCESSOR_THRESHOLD, REQUIRE_64_BIT_PROCESSOR
+services/on_device_model/public/cpp/cpu.cc	38	Is64BitProcessor	is_64_bit_processor
+services/on_device_model/public/cpp/cpu.cc	38	IsCpuCapable	is_cpu_capable
+services/webnn/ort/context_provider_ort.h	8	(file)	should_try_create_ort_context
+services/webnn/ort/context_provider_ort.cc	11	(file)	should_try_create_ort_context
+services/webnn/ort/context_provider_ort.cc	11	ShouldTryCreateOrtContext	should_try_create_ort_context
+services/webnn/ort/trivial_model.h	16	(file)	TRIVIAL_MODEL
+services/webnn/public/cpp/ml_tensor_usage.h	14	(file)	MLTensorUsageFlags, MLTensorUsage
+services/webnn/public/cpp/webgpu_context_properties.h	27	(file)	WebGpuContextProperties, WebGpuContextHelperOnceCallback, WebGPUContextHelperCallback
+services/webnn/public/cpp/webgpu_context_properties.h	27	WebGpuContextProperties::IsValid	WebGpuContextProperties::is_valid
+services/webnn/public/cpp/webnn_features.h	6	(file)	is_webnn_unsafe
+services/webnn/public/cpp/webnn_features.cc	18	(file)	is_webnn_unsafe
+services/webnn/public/cpp/webnn_features.cc	18	IsWebNNUnsafe	is_webnn_unsafe
+services/device/generic_sensor/generic_sensor_consts.h	8	(file)	EPSILON, MICROTESLA_IN_GAUSS, MICROTESLA_IN_MILLIGAUSS
+services/device/geolocation/geolocation_provider.h	23	(file)	GeolocationProvider trait, LocationUpdateCallback
+services/device/geolocation/geolocation_provider.h	23	GeolocationProvider::AddLocationUpdateCallback	GeolocationProvider::add_location_update_callback
+services/device/geolocation/geolocation_provider.h	23	GeolocationProvider::GetCachedPosition	GeolocationProvider::get_cached_position
+services/device/geolocation/geolocation_provider.h	23	GeolocationProvider::GetInstance	get_instance (fallback passed in)
+services/device/geolocation/geolocation_provider.h	23	GeolocationProvider::SetInstanceForTesting	set_instance_for_testing (per thread)
+services/device/geolocation/geolocation_provider.h	23	GeolocationProvider::OverrideLocationForTesting	GeolocationProvider::override_location_for_testing
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	(file)	SensorReadingField, SensorReadingBase, SensorReadingRaw, SensorReadingSingle, SensorReadingXYZ, SensorReadingQuat, SensorReading, SENSOR_READING_VALUES_COUNT
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReadingField::SensorReadingField	SensorReadingField::new
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReadingField::operator=	SensorReadingField::assign
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReadingField::value	SensorReadingField::value
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReadingField::value	SensorReadingField::value_mut
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReadingField::Storage::Storage	builtin Default
+services/device/public/cpp/generic_sensor/sensor_reading.h	86	SensorReading::timestamp	SensorReading::timestamp
+services/device/public/cpp/generic_sensor/sensor_reading.cc	12	(file)	builtin Default for each reading type
+services/device/public/cpp/generic_sensor/sensor_reading.cc	12	SensorReading::SensorReading	SensorReading::new
+services/device/public/cpp/geolocation/geoposition.h	9	(file)	validate_geoposition
+services/device/public/cpp/geolocation/geoposition.cc	8	(file)	validate_geoposition
+services/device/public/cpp/geolocation/geoposition.cc	8	ValidateGeoposition	validate_geoposition
+services/device/public/cpp/geolocation/location_provider.h	24	(file)	LocationProvider trait, LocationProviderUpdateCallback
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::~LocationProvider	builtin Drop (trait objects)
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::FillDiagnostics	LocationProvider::fill_diagnostics
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::SetUpdateCallback	LocationProvider::set_update_callback
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::StartProvider	LocationProvider::start_provider
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::StopProvider	LocationProvider::stop_provider
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::GetPosition	LocationProvider::get_position
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::OnPermissionGranted	LocationProvider::on_permission_granted
+services/device/public/cpp/geolocation/location_provider.h	24	LocationProvider::OnPermissionManagerShuttingDown	LocationProvider::on_permission_manager_shutting_down
+services/device/public/cpp/geolocation/location_system_permission_status.h	11	(file)	LocationSystemPermissionStatus
+services/device/usb/usb_error.h	7	(file)	convert_platform_usb_error_to_string
+services/device/usb/usb_error.cc	7	(file)	convert_platform_usb_error_to_string
+services/device/usb/usb_error.cc	7	ConvertPlatformUsbErrorToString	convert_platform_usb_error_to_string
+services/device/usb/usb_context.h	24	(file)	UsbContext, PlatformUsbContext, LibUsb trait
+services/device/usb/usb_context.h	24	UsbContext::context	UsbContext::context
+services/device/usb/usb_context.cc	54	(file)	UsbContext, UsbEventHandler (private), LibUsb trait
+services/device/usb/usb_context.cc	54	UsbContext::UsbEventHandler::UsbEventHandler	UsbEventHandler::start
+services/device/usb/usb_context.cc	54	UsbContext::UsbEventHandler::~UsbEventHandler	UsbEventHandler::drop
+services/device/usb/usb_context.cc	54	UsbContext::UsbEventHandler::Run	run
+services/device/usb/usb_context.cc	54	UsbContext::UsbEventHandler::Stop	UsbEventHandler::stop
+services/device/usb/usb_context.cc	54	UsbContext::UsbContext	UsbContext::new
+services/device/usb/usb_context.cc	54	UsbContext::~UsbContext	UsbContext::drop
+printing/backend/cups_deleters.h	24	(file)	HttpDeleter, DestinationDeleter, DestInfoDeleter, OptionDeleter (CupsDeleter trait), ScopedCupsPtr, ScopedHttpPtr, ScopedDestination, ScopedDestInfo, ScopedCupsOption, CupsFree trait
+printing/backend/cups_deleters.cc	15	(file)	HttpDeleter, DestinationDeleter, DestInfoDeleter, OptionDeleter (CupsDeleter trait), ScopedCupsPtr, ScopedHttpPtr, ScopedDestination, ScopedDestInfo, ScopedCupsOption, CupsFree trait
+printing/backend/cups_deleters.cc	15	HttpDeleter::operator()	HttpDeleter::delete
+printing/backend/cups_deleters.cc	15	DestinationDeleter::operator()	DestinationDeleter::delete
+printing/backend/cups_deleters.cc	15	DestInfoDeleter::operator()	DestInfoDeleter::delete
+printing/backend/cups_deleters.cc	15	OptionDeleter::operator()	OptionDeleter::delete
+printing/backend/print_backend.h	227	(file)	PrinterBasicInfo, AdvancedCapabilityValue, AdvancedCapability, PaperMargins, PrinterSemanticCapsAndDefaults, PrinterCapsAndDefaults, PrintBackend trait, SharedPrintBackend
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::display_name	Paper::display_name
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::vendor_id	Paper::vendor_id
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::size_um	Paper::size_um
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::printable_area_um	Paper::printable_area_um
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::max_height_um	Paper::max_height_um
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::has_borderless_variant	Paper::has_borderless_variant
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::set_display_name	Paper::set_display_name
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::set_vendor_id	Paper::set_vendor_id
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::set_has_borderless_variant	Paper::set_has_borderless_variant
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::set_printable_area_to_paper_size	Paper::set_printable_area_to_paper_size
+printing/backend/print_backend.h	227	PrinterSemanticCapsAndDefaults::Paper::supported_margins_um	Paper::supported_margins_um
+printing/backend/print_backend.h	227	PrintBackend::EnumeratePrinters	PrintBackend::enumerate_printers
+printing/backend/print_backend.h	227	PrintBackend::GetDefaultPrinterName	PrintBackend::get_default_printer_name
+printing/backend/print_backend.h	227	PrintBackend::GetPrinterBasicInfo	PrintBackend::get_printer_basic_info
+printing/backend/print_backend.h	227	PrintBackend::GetPrinterSemanticCapsAndDefaults	PrintBackend::get_printer_semantic_caps_and_defaults
+printing/backend/print_backend.h	227	PrintBackend::GetPrinterCapsAndDefaults	other-system Windows
+printing/backend/print_backend.h	227	PrintBackend::GetPaperPrintableArea	other-system Windows
+printing/backend/print_backend.h	227	PrintBackend::GetPrinterDriverInfo	PrintBackend::get_printer_driver_info
+printing/backend/print_backend.h	227	PrintBackend::IsValidPrinter	PrintBackend::is_valid_printer
+printing/backend/print_backend.cc	197	(file)	derived PartialEq and Default; Paper::new family; SharedPrintBackend
+printing/backend/print_backend.cc	197	PrinterBasicInfo::PrinterBasicInfo	PrinterBasicInfo::new
+printing/backend/print_backend.cc	197	AdvancedCapabilityValue::AdvancedCapabilityValue	AdvancedCapabilityValue::new
+printing/backend/print_backend.cc	197	AdvancedCapability::AdvancedCapability	AdvancedCapability::new
+printing/backend/print_backend.cc	197	AdvancedCapability::AdvancedCapability	AdvancedCapability::with_values
+printing/backend/print_backend.cc	197	PaperMargins::PaperMargins	builtin Default
+printing/backend/print_backend.cc	197	PaperMargins::PaperMargins	PaperMargins::new
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::Paper	Paper::new
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::Paper	Paper::with_printable_area
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::Paper	Paper::with_max_height
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::Paper	Paper::from_fields
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::operator==	Paper::eq (PartialEq)
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::SupportsCustomSize	Paper::supports_custom_size
+printing/backend/print_backend.cc	197	PrinterSemanticCapsAndDefaults::Paper::IsSizeWithinBounds	Paper::is_size_within_bounds
+printing/backend/print_backend.cc	197	operator==	PrinterSemanticCapsAndDefaults::eq (PartialEq)
+printing/backend/print_backend.cc	197	PrintBackend::CreateInstance	create_instance
+printing/backend/print_backend.cc	197	PrintBackend::SetPrintBackendForTesting	set_print_backend_for_testing
+printing/backend/print_backend_consts.h	25	(file)	CUPS_ENTERPRISE_PRINTER, VALUE_FALSE, VALUE_TRUE, PRINTER_STATUS, DRIVER_INFO_TAG_NAME, DRIVER_NAME_TAG_NAME, CUPS_OPT_DEVICE_URI, CUPS_OPT_PRINTER_INFO, CUPS_OPT_PRINTER_LOCATION, CUPS_OPT_PRINTER_MAKE_AND_MODEL, CUPS_OPT_PRINTER_TYPE, CUPS_OPT_PRINTER_URI_SUPPORTED
+printing/backend/print_backend_consts.cc	20	(file)	CUPS_ENTERPRISE_PRINTER, VALUE_FALSE, VALUE_TRUE, PRINTER_STATUS, DRIVER_INFO_TAG_NAME, DRIVER_NAME_TAG_NAME, CUPS_OPT_DEVICE_URI, CUPS_OPT_PRINTER_INFO, CUPS_OPT_PRINTER_LOCATION, CUPS_OPT_PRINTER_MAKE_AND_MODEL, CUPS_OPT_PRINTER_TYPE, CUPS_OPT_PRINTER_URI_SUPPORTED

@@ -1,0 +1,28 @@
+[package]
+name = "components-zucchini-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/zucchini"
+
+[lints]
+workspace = true
+
+[features]
+# `BUILDFLAG(IS_CHROMEOS)`: the larger temporary directory of ChromeOS.
+chromeos = []
+
+[dependencies]
+chrome-installer-s2 = { path = "../chrome-installer-s2" }
+chromium-base = { path = "../chromium-base" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }

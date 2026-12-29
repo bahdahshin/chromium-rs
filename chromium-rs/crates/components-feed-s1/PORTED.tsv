@@ -1,0 +1,133 @@
+# C++ file	lines	function	in Rust
+components/feed/core/v2/proto_util.h	55	(file)	module proto_util.rs
+components/feed/core/v2/proto_util.h	55	ContentIdCompareFunctor::operator()	ContentIdCompareFunctor::call
+components/feed/core/v2/proto_util.h	55	ContentCompareFunctor::operator()	ContentCompareFunctor::call
+components/feed/core/v2/proto_util.h	55	SetConsistencyToken	set_consistency_token
+components/feed/core/v2/proto_util.cc	328	(file)	module proto_util.rs
+components/feed/core/v2/proto_util.cc	328	GetBuildArchitecture	get_build_architecture
+components/feed/core/v2/proto_util.cc	328	GetSystemArchitecture	get_system_architecture
+components/feed/core/v2/proto_util.cc	328	GetBuildType	get_build_type
+components/feed/core/v2/proto_util.cc	328	GetPlatformVersionMessage	get_platform_version_message
+components/feed/core/v2/proto_util.cc	328	GetAppVersionMessage	get_app_version_message
+components/feed/core/v2/proto_util.cc	328	CreateFeedQueryRequest	create_feed_query_request
+components/feed/core/v2/proto_util.cc	328	SetNoticeCardAcknowledged	set_notice_card_acknowledged
+components/feed/core/v2/proto_util.cc	328	SetInfoCardTrackingStates	set_info_card_tracking_states
+components/feed/core/v2/proto_util.cc	328	SetChromeSignInStatus	set_chrome_sign_in_status
+components/feed/core/v2/proto_util.cc	328	SetDefaultSearchEngine	set_default_search_engine
+components/feed/core/v2/proto_util.cc	328	WriteDocIdsTable	write_doc_ids_table
+components/feed/core/v2/proto_util.cc	328	ContentIdString	content_id_string
+components/feed/core/v2/proto_util.cc	328	Equal	equal
+components/feed/core/v2/proto_util.cc	328	CompareContentId	compare_content_id
+components/feed/core/v2/proto_util.cc	328	CompareContent	compare_content
+components/feed/core/v2/proto_util.cc	328	CreateClientInfo	create_client_info
+components/feed/core/v2/proto_util.cc	328	CreateFeedQueryRefreshRequest	create_feed_query_refresh_request
+components/feed/core/v2/proto_util.cc	328	CreateFeedQueryLoadMoreRequest	create_feed_query_load_more_request
+components/feed/core/v2/types.h	122	(file)	module types.rs (constants and structs)
+components/feed/core/v2/types.h	122	LoadLatencyTimes::steps	LoadLatencyTimes::steps
+components/feed/core/v2/types.h	122	ContentHashSet::original_hashes	ContentHashSet::original_hashes
+components/feed/core/v2/types.h	122	ContentHashSet::sorted_hashes	ContentHashSet::sorted_hashes
+components/feed/core/v2/types.cc	242	(file)	module types.rs
+components/feed/core/v2/types.cc	242	PickleNetworkResponseInfo	pickle_network_response_info
+components/feed/core/v2/types.cc	242	UnpickleNetworkResponseInfo	unpickle_network_response_info
+components/feed/core/v2/types.cc	242	PickleOptionalNetworkResponseInfo	pickle_optional_network_response_info
+components/feed/core/v2/types.cc	242	UnpickleOptionalNetworkResponseInfo	unpickle_optional_network_response_info
+components/feed/core/v2/types.cc	242	PickleDebugStreamData	pickle_debug_stream_data
+components/feed/core/v2/types.cc	242	UnpickleDebugStreamData	unpickle_debug_stream_data
+components/feed/core/v2/types.cc	242	GetExpandedHashes	get_expanded_hashes
+components/feed/core/v2/types.cc	242	RequestMetadata::ToClientInfo	RequestMetadata::to_client_info
+components/feed/core/v2/types.cc	242	NetworkResponse::NetworkResponse	builtin struct literal
+components/feed/core/v2/types.cc	242	ToString	to_string_content_revision
+components/feed/core/v2/types.cc	242	ToContentRevision	to_content_revision
+components/feed/core/v2/types.cc	242	SerializeDebugStreamData	serialize_debug_stream_data
+components/feed/core/v2/types.cc	242	DeserializeDebugStreamData	deserialize_debug_stream_data
+components/feed/core/v2/types.cc	242	PersistentMetricsDataToDict	persistent_metrics_data_to_dict
+components/feed/core/v2/types.cc	242	PersistentMetricsDataFromDict	persistent_metrics_data_from_dict
+components/feed/core/v2/types.cc	242	LoadLatencyTimes::LoadLatencyTimes	LoadLatencyTimes::new
+components/feed/core/v2/types.cc	242	LoadLatencyTimes::StepComplete	LoadLatencyTimes::step_complete
+components/feed/core/v2/types.cc	242	ContentHashSet::ContentHashSet	ContentHashSet::new
+components/feed/core/v2/types.cc	242	ContentHashSet::ContainsAllOf	ContentHashSet::contains_all_of
+components/feed/core/v2/types.cc	242	ContentHashSet::Contains	ContentHashSet::contains
+components/feed/core/v2/types.cc	242	ContentHashSet::IsEmpty	ContentHashSet::is_empty
+components/feed/core/v2/types.cc	242	ContentHashSet::operator==	builtin PartialEq
+components/feed/core/v2/types.cc	242	operator<<	builtin Display
+components/feed/core/v2/types.cc	242	LaunchResult::LaunchResult	LaunchResult::new
+components/feed/core/v2/feed_network.h	153	(file)	module feed_network.rs
+components/feed/core/v2/feed_network.h	153	QueryInteractiveFeedDiscoverApi::Method	QueryInteractiveFeedDiscoverApi::method
+components/feed/core/v2/feed_network.h	153	QueryInteractiveFeedDiscoverApi::RequestPath	QueryInteractiveFeedDiscoverApi::request_path
+components/feed/core/v2/feed_network.h	153	QueryInteractiveFeedDiscoverApi::SendRequestMetadata	QueryInteractiveFeedDiscoverApi::send_request_metadata
+components/feed/core/v2/feed_network.h	153	QueryBackgroundFeedDiscoverApi::Method	QueryBackgroundFeedDiscoverApi::method
+components/feed/core/v2/feed_network.h	153	QueryBackgroundFeedDiscoverApi::RequestPath	QueryBackgroundFeedDiscoverApi::request_path
+components/feed/core/v2/feed_network.h	153	QueryBackgroundFeedDiscoverApi::SendRequestMetadata	QueryBackgroundFeedDiscoverApi::send_request_metadata
+components/feed/core/v2/feed_network.h	153	QueryNextPageDiscoverApi::Method	QueryNextPageDiscoverApi::method
+components/feed/core/v2/feed_network.h	153	QueryNextPageDiscoverApi::RequestPath	QueryNextPageDiscoverApi::request_path
+components/feed/core/v2/feed_network.h	153	QueryNextPageDiscoverApi::SendRequestMetadata	QueryNextPageDiscoverApi::send_request_metadata
+components/feed/core/v2/feed_network.h	153	UploadActionsDiscoverApi::Method	UploadActionsDiscoverApi::method
+components/feed/core/v2/feed_network.h	153	UploadActionsDiscoverApi::RequestPath	UploadActionsDiscoverApi::request_path
+components/feed/core/v2/feed_network.h	153	UploadActionsDiscoverApi::SendRequestMetadata	UploadActionsDiscoverApi::send_request_metadata
+components/feed/core/v2/feed_network.h	153	FeedNetwork::SendQueryRequest	FeedNetwork::send_query_request
+components/feed/core/v2/feed_network.h	153	FeedNetwork::SendApiRequest	FeedNetwork::send_api_request
+components/feed/core/v2/feed_network.h	153	FeedNetwork::SendAsyncDataRequest	FeedNetwork::send_async_data_request
+components/feed/core/v2/feed_network.h	153	FeedNetwork::CancelRequests	FeedNetwork::cancel_requests
+components/feed/core/v2/feed_network.h	153	FeedNetwork::SendDiscoverApiRequest	FeedNetwork::send_discover_api_request
+components/feed/core/v2/feed_network.h	153	FeedNetwork::ParseAndForwardApiResponse	parse_and_forward_api_response
+components/feed/core/v2/feed_network.cc	17	(file)	module feed_network.rs
+components/feed/core/v2/feed_network.cc	17	FeedNetwork::ParseAndForwardApiResponseStarted	parse_and_forward_api_response_started
+components/feed/core/v2/feedstore_util.h	75	(file)	module feedstore_util.rs
+components/feed/core/v2/feedstore_util.cc	206	(file)	module feedstore_util.rs
+components/feed/core/v2/feedstore_util.cc	206	StreamKey	stream_key
+components/feed/core/v2/feedstore_util.cc	206	StreamPrefix	stream_prefix
+components/feed/core/v2/feedstore_util.cc	206	StreamTypeFromKey	stream_type_from_key
+components/feed/core/v2/feedstore_util.cc	206	ToTimestampMillis	to_timestamp_millis
+components/feed/core/v2/feedstore_util.cc	206	FromTimestampMillis	from_timestamp_millis
+components/feed/core/v2/feedstore_util.cc	206	ToTimestampNanos	to_timestamp_nanos
+components/feed/core/v2/feedstore_util.cc	206	FromTimestampMicros	from_timestamp_micros
+components/feed/core/v2/feedstore_util.cc	206	SetLastAddedTime	set_last_added_time
+components/feed/core/v2/feedstore_util.cc	206	GetLastAddedTime	get_last_added_time
+components/feed/core/v2/feedstore_util.cc	206	GetSessionIdExpiryTime	get_session_id_expiry_time
+components/feed/core/v2/feedstore_util.cc	206	SetSessionId	set_session_id
+components/feed/core/v2/feedstore_util.cc	206	SetContentLifetime	set_content_lifetime
+components/feed/core/v2/feedstore_util.cc	206	MaybeUpdateSessionId	maybe_update_session_id
+components/feed/core/v2/feedstore_util.cc	206	MaybeUpdateConsistencyToken	maybe_update_consistency_token
+components/feed/core/v2/feedstore_util.cc	206	GetNextActionId	get_next_action_id
+components/feed/core/v2/feedstore_util.cc	206	FindMetadataForStream	find_metadata_for_stream
+components/feed/core/v2/feedstore_util.cc	206	MetadataForStream	metadata_for_stream
+components/feed/core/v2/feedstore_util.cc	206	SetStreamViewContentHashes	set_stream_view_content_hashes_in_place
+components/feed/core/v2/feedstore_util.cc	206	IsKnownStale	is_known_stale
+components/feed/core/v2/feedstore_util.cc	206	GetLastFetchTime	get_last_fetch_time
+components/feed/core/v2/feedstore_util.cc	206	SetLastFetchTime	set_last_fetch_time
+components/feed/core/v2/feedstore_util.cc	206	MakeMetadata	make_metadata
+components/feed/core/v2/feedstore_util.cc	206	CreateDocView	create_doc_view
+components/feed/core/v2/feedstore_util.cc	206	SetStreamViewContentHashes	set_stream_view_content_hashes
+components/feed/core/v2/feedstore_util.cc	206	GetContentIds	get_content_ids
+components/feed/core/v2/feedstore_util.cc	206	GetViewContentIds	get_view_content_ids
+components/feed/core/v2/feedstore_util.cc	206	SetLastServerResponseTime	set_last_server_response_time
+components/feed/core/v2/feedstore_util.cc	206	ContentHashFromPrefetchMetadata	content_hash_from_prefetch_metadata
+components/feed/core/v2/feedstore_util.cc	206	GetViewedContentHashes	get_viewed_content_hashes
+components/feed/core/v2/protocol_translator.h	63	(file)	module protocol_translator.rs
+components/feed/core/v2/protocol_translator.cc	334	(file)	module protocol_translator.rs
+components/feed/core/v2/protocol_translator.cc	334	TranslateOperationType	translate_operation_type
+components/feed/core/v2/protocol_translator.cc	334	TranslateNodeType	translate_node_type
+components/feed/core/v2/protocol_translator.cc	334	TranslateContentLifetime	translate_content_lifetime
+components/feed/core/v2/protocol_translator.cc	334	TranslateDuration	translate_duration
+components/feed/core/v2/protocol_translator.cc	334	TranslateRequestSchedule	translate_request_schedule
+components/feed/core/v2/protocol_translator.cc	334	TranslateFeature	translate_feature
+components/feed/core/v2/protocol_translator.cc	334	TranslateSharedState	translate_shared_state
+components/feed/core/v2/protocol_translator.cc	334	TranslatePayload	translate_payload
+components/feed/core/v2/protocol_translator.cc	334	TranslateDataOperationInternal	translate_data_operation_internal
+components/feed/core/v2/protocol_translator.cc	334	TranslateDataOperation	translate_data_operation
+components/feed/core/v2/protocol_translator.cc	334	TranslateWireResponse	translate_wire_response
+components/feed/core/v2/protocol_translator.cc	334	TranslateDismissData	translate_dismiss_data
+components/crash/core/app/breakpad_linux_impl.h	42	(file)	module breakpad_linux_impl.rs (BreakpadInfo struct)
+components/crash/core/app/breakpad_linux_impl.cc	4	(file)	module breakpad_linux_impl.rs
+components/crash/core/app/crash_export_thunks.h	27	(file)	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	(file)	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	RequestSingleCrashUpload_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	GetCrashReports_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	CrashForException_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	SetUploadConsent_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	GetUploadConsent_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	GetProductInfo_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	InjectDumpForHungInput_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	GetCrashpadDatabasePath_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	ClearReportsBetween_ExportThunk	other-system Windows
+components/crash/core/app/crash_export_thunks.cc	60	WriteUserStreamData_ExportThunk	other-system Windows

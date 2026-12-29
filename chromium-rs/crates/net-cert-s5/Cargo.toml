@@ -1,0 +1,29 @@
+[package]
+name = "net-cert-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/cert"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-cert-s4 = { path = "../net-cert-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

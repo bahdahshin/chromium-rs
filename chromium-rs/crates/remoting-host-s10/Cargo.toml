@@ -1,0 +1,24 @@
+[package]
+name = "remoting-host-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host/linux/dbus_interfaces"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s6 = { path = "../remoting-host-s6" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s4 = { path = "../remoting-protocol-s4" }
+crypto-s1 = { path = "../crypto-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

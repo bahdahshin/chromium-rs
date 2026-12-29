@@ -122,6 +122,11 @@ impl<T> ObserverTable<T> {
         self.by_handle.get(&handle)
     }
 
+    /// The observer for `handle` as a mutable reference, if there is one.
+    pub fn get_mut(&mut self, handle: i32) -> Option<&mut T> {
+        self.by_handle.get_mut(&handle)
+    }
+
     /// The number of observers.
     pub fn len(&self) -> usize {
         self.by_handle.len()
@@ -136,6 +141,11 @@ impl<T> ObserverTable<T> {
     /// `std::map` iteration gives.
     pub fn iter(&self) -> impl Iterator<Item = &T> {
         self.by_handle.values()
+    }
+
+    /// Every observer as a mutable reference, in the same order as `iter`.
+    pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
+        self.by_handle.values_mut()
     }
 }
 
@@ -168,9 +178,201 @@ impl<C, S> HandleRouter<C, S> {
     }
 }
 
+/// `floss::FlossGattClientObserver`. The client events that the service hands
+/// to the observer for a handle.
+pub trait FlossGattClientObserver {
+    /// `GattCharacteristicRead`.
+    fn gatt_characteristic_read(
+        &mut self,
+        address: &str,
+        status: GattStatus,
+        handle: i32,
+        data: &[u8],
+    );
+    /// `GattCharacteristicWrite`.
+    fn gatt_characteristic_write(&mut self, address: &str, status: GattStatus, handle: i32);
+    /// `GattDescriptorRead`.
+    fn gatt_descriptor_read(&mut self, address: &str, status: GattStatus, handle: i32, data: &[u8]);
+    /// `GattDescriptorWrite`.
+    fn gatt_descriptor_write(&mut self, address: &str, status: GattStatus, handle: i32);
+    /// `GattNotify`.
+    fn gatt_notify(&mut self, address: &str, handle: i32, data: &[u8]);
+}
+
+/// The arguments of a write request to the local GATT server.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ServerWriteRequest<'a> {
+    pub address: &'a str,
+    pub request_id: i32,
+    pub offset: i32,
+    pub length: i32,
+    pub is_prepared_write: bool,
+    pub needs_response: bool,
+    pub handle: i32,
+    pub value: &'a [u8],
+}
+
+/// `floss::FlossGattServerObserver`. The requests from a remote device to the
+/// local GATT server, which the service hands to the observer for a handle.
+pub trait FlossGattServerObserver {
+    /// `GattServerCharacteristicReadRequest`.
+    fn gatt_server_characteristic_read_request(
+        &mut self,
+        address: &str,
+        request_id: i32,
+        offset: i32,
+        is_long: bool,
+        handle: i32,
+    );
+    /// `GattServerDescriptorReadRequest`.
+    fn gatt_server_descriptor_read_request(
+        &mut self,
+        address: &str,
+        request_id: i32,
+        offset: i32,
+        is_long: bool,
+        handle: i32,
+    );
+    /// `GattServerCharacteristicWriteRequest`.
+    fn gatt_server_characteristic_write_request(&mut self, request: &ServerWriteRequest<'_>);
+    /// `GattServerDescriptorWriteRequest`.
+    fn gatt_server_descriptor_write_request(&mut self, request: &ServerWriteRequest<'_>);
+    /// `GattServerExecuteWrite`.
+    fn gatt_server_execute_write(&mut self, address: &str, request_id: i32, execute_write: bool);
+}
+
+/// `BluetoothGattServiceFloss::GattCharacteristicRead`. The event goes to the
+/// observer for `handle`. With none, it is dropped.
+pub fn dispatch_gatt_characteristic_read(
+    observers: &mut ObserverTable<Box<dyn FlossGattClientObserver>>,
+    address: &str,
+    status: GattStatus,
+    handle: i32,
+    data: &[u8],
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_characteristic_read(address, status, handle, data);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattCharacteristicWrite`.
+pub fn dispatch_gatt_characteristic_write(
+    observers: &mut ObserverTable<Box<dyn FlossGattClientObserver>>,
+    address: &str,
+    status: GattStatus,
+    handle: i32,
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_characteristic_write(address, status, handle);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattDescriptorRead`.
+pub fn dispatch_gatt_descriptor_read(
+    observers: &mut ObserverTable<Box<dyn FlossGattClientObserver>>,
+    address: &str,
+    status: GattStatus,
+    handle: i32,
+    data: &[u8],
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_descriptor_read(address, status, handle, data);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattDescriptorWrite`.
+pub fn dispatch_gatt_descriptor_write(
+    observers: &mut ObserverTable<Box<dyn FlossGattClientObserver>>,
+    address: &str,
+    status: GattStatus,
+    handle: i32,
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_descriptor_write(address, status, handle);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattNotify`.
+pub fn dispatch_gatt_notify(
+    observers: &mut ObserverTable<Box<dyn FlossGattClientObserver>>,
+    address: &str,
+    handle: i32,
+    data: &[u8],
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_notify(address, handle, data);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattServerCharacteristicReadRequest`.
+pub fn dispatch_gatt_server_characteristic_read_request(
+    observers: &mut ObserverTable<Box<dyn FlossGattServerObserver>>,
+    address: &str,
+    request_id: i32,
+    offset: i32,
+    is_long: bool,
+    handle: i32,
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer
+            .gatt_server_characteristic_read_request(address, request_id, offset, is_long, handle);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattServerDescriptorReadRequest`.
+pub fn dispatch_gatt_server_descriptor_read_request(
+    observers: &mut ObserverTable<Box<dyn FlossGattServerObserver>>,
+    address: &str,
+    request_id: i32,
+    offset: i32,
+    is_long: bool,
+    handle: i32,
+) {
+    if let Some(observer) = observers.get_mut(handle) {
+        observer.gatt_server_descriptor_read_request(address, request_id, offset, is_long, handle);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattServerCharacteristicWriteRequest`. The
+/// handle is taken from `request`.
+pub fn dispatch_gatt_server_characteristic_write_request(
+    observers: &mut ObserverTable<Box<dyn FlossGattServerObserver>>,
+    request: &ServerWriteRequest<'_>,
+) {
+    if let Some(observer) = observers.get_mut(request.handle) {
+        observer.gatt_server_characteristic_write_request(request);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattServerDescriptorWriteRequest`. The handle
+/// is taken from `request`.
+pub fn dispatch_gatt_server_descriptor_write_request(
+    observers: &mut ObserverTable<Box<dyn FlossGattServerObserver>>,
+    request: &ServerWriteRequest<'_>,
+) {
+    if let Some(observer) = observers.get_mut(request.handle) {
+        observer.gatt_server_descriptor_write_request(request);
+    }
+}
+
+/// `BluetoothGattServiceFloss::GattServerExecuteWrite`. This event is not tied
+/// to a handle, so it goes to every observer, in handle order.
+pub fn dispatch_gatt_server_execute_write(
+    observers: &mut ObserverTable<Box<dyn FlossGattServerObserver>>,
+    address: &str,
+    request_id: i32,
+    execute_write: bool,
+) {
+    for observer in observers.iter_mut() {
+        observer.gatt_server_execute_write(address, request_id, execute_write);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::RefCell;
+    use std::rc::Rc;
 
     #[test]
     fn status_to_error_maps_known_statuses() {
@@ -291,5 +493,178 @@ mod tests {
         let order: Vec<u32> = router.all_server_observers().copied().collect();
         // Handles 7, 12 and 30 hold the observers 7, 12 and 3, in that order.
         assert_eq!(order, vec![7, 12, 3]);
+    }
+
+    /// An observer that writes each event it gets to a shared log, with its
+    /// own id.
+    struct Recorder {
+        id: i32,
+        log: Rc<RefCell<Vec<String>>>,
+    }
+
+    impl Recorder {
+        fn note(&self, text: String) {
+            self.log.borrow_mut().push(format!("{}:{text}", self.id));
+        }
+    }
+
+    impl FlossGattClientObserver for Recorder {
+        fn gatt_characteristic_read(
+            &mut self,
+            address: &str,
+            status: GattStatus,
+            handle: i32,
+            data: &[u8],
+        ) {
+            self.note(format!("char_read:{address}:{status:?}:{handle}:{data:?}"));
+        }
+        fn gatt_characteristic_write(&mut self, address: &str, status: GattStatus, handle: i32) {
+            self.note(format!("char_write:{address}:{status:?}:{handle}"));
+        }
+        fn gatt_descriptor_read(
+            &mut self,
+            address: &str,
+            status: GattStatus,
+            handle: i32,
+            data: &[u8],
+        ) {
+            self.note(format!("desc_read:{address}:{status:?}:{handle}:{data:?}"));
+        }
+        fn gatt_descriptor_write(&mut self, address: &str, status: GattStatus, handle: i32) {
+            self.note(format!("desc_write:{address}:{status:?}:{handle}"));
+        }
+        fn gatt_notify(&mut self, address: &str, handle: i32, data: &[u8]) {
+            self.note(format!("notify:{address}:{handle}:{data:?}"));
+        }
+    }
+
+    impl FlossGattServerObserver for Recorder {
+        fn gatt_server_characteristic_read_request(
+            &mut self,
+            address: &str,
+            request_id: i32,
+            offset: i32,
+            is_long: bool,
+            handle: i32,
+        ) {
+            self.note(format!(
+                "srv_char_read:{address}:{request_id}:{offset}:{is_long}:{handle}"
+            ));
+        }
+        fn gatt_server_descriptor_read_request(
+            &mut self,
+            address: &str,
+            request_id: i32,
+            offset: i32,
+            is_long: bool,
+            handle: i32,
+        ) {
+            self.note(format!(
+                "srv_desc_read:{address}:{request_id}:{offset}:{is_long}:{handle}"
+            ));
+        }
+        fn gatt_server_characteristic_write_request(&mut self, request: &ServerWriteRequest<'_>) {
+            self.note(format!(
+                "srv_char_write:{}:{}",
+                request.handle, request.request_id
+            ));
+        }
+        fn gatt_server_descriptor_write_request(&mut self, request: &ServerWriteRequest<'_>) {
+            self.note(format!(
+                "srv_desc_write:{}:{}",
+                request.handle, request.request_id
+            ));
+        }
+        fn gatt_server_execute_write(
+            &mut self,
+            address: &str,
+            request_id: i32,
+            execute_write: bool,
+        ) {
+            self.note(format!("exec:{address}:{request_id}:{execute_write}"));
+        }
+    }
+
+    fn client(id: i32, log: &Rc<RefCell<Vec<String>>>) -> Box<dyn FlossGattClientObserver> {
+        Box::new(Recorder {
+            id,
+            log: Rc::clone(log),
+        })
+    }
+
+    fn server(id: i32, log: &Rc<RefCell<Vec<String>>>) -> Box<dyn FlossGattServerObserver> {
+        Box::new(Recorder {
+            id,
+            log: Rc::clone(log),
+        })
+    }
+
+    #[test]
+    fn client_events_reach_only_the_observer_for_their_handle() {
+        let log = Rc::new(RefCell::new(Vec::<String>::new()));
+        let mut table = ObserverTable::default();
+        table.insert(10, client(1, &log));
+        table.insert(11, client(2, &log));
+        dispatch_gatt_notify(&mut table, "aa", 10, &[1, 2]);
+        dispatch_gatt_notify(&mut table, "aa", 12, &[3]);
+        dispatch_gatt_characteristic_read(&mut table, "bb", GattStatus::Success, 11, &[9]);
+        assert_eq!(
+            *log.borrow(),
+            vec!["1:notify:aa:10:[1, 2]", "2:char_read:bb:Success:11:[9]"]
+        );
+    }
+
+    #[test]
+    fn client_events_on_a_handle_without_an_observer_are_dropped() {
+        let log = Rc::new(RefCell::new(Vec::<String>::new()));
+        let mut table: ObserverTable<Box<dyn FlossGattClientObserver>> = ObserverTable::default();
+        dispatch_gatt_characteristic_write(&mut table, "aa", GattStatus::Error, 4);
+        dispatch_gatt_descriptor_read(&mut table, "aa", GattStatus::Error, 4, &[]);
+        dispatch_gatt_descriptor_write(&mut table, "aa", GattStatus::Error, 4);
+        assert!(log.borrow().is_empty());
+    }
+
+    #[test]
+    fn server_execute_write_reaches_every_observer_in_handle_order() {
+        let log = Rc::new(RefCell::new(Vec::<String>::new()));
+        let mut table = ObserverTable::default();
+        table.insert(30, server(3, &log));
+        table.insert(7, server(7, &log));
+        table.insert(12, server(12, &log));
+        dispatch_gatt_server_execute_write(&mut table, "aa", 9, true);
+        assert_eq!(
+            *log.borrow(),
+            vec!["7:exec:aa:9:true", "12:exec:aa:9:true", "3:exec:aa:9:true"]
+        );
+    }
+
+    #[test]
+    fn server_write_request_is_routed_by_its_own_handle() {
+        let log = Rc::new(RefCell::new(Vec::<String>::new()));
+        let mut table = ObserverTable::default();
+        table.insert(5, server(5, &log));
+        let request = ServerWriteRequest {
+            address: "aa",
+            request_id: 2,
+            offset: 0,
+            length: 1,
+            is_prepared_write: false,
+            needs_response: true,
+            handle: 5,
+            value: &[7],
+        };
+        dispatch_gatt_server_characteristic_write_request(&mut table, &request);
+        dispatch_gatt_server_descriptor_write_request(
+            &mut table,
+            &ServerWriteRequest {
+                handle: 6,
+                ..request
+            },
+        );
+        dispatch_gatt_server_characteristic_read_request(&mut table, "aa", 3, 0, false, 5);
+        assert_eq!(
+            *log.borrow(),
+            vec!["5:srv_char_write:5:2", "5:srv_char_read:aa:3:0:false:5"]
+        );
     }
 }

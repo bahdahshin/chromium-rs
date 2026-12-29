@@ -1,0 +1,174 @@
+# C++ file	lines	function	in Rust
+remoting/host/agent_integration_configurator.h	25	(file)	trait AgentIntegrationConfigurator, const BINARY_NAME, callback type aliases
+remoting/host/agent_integration_configurator.h	25	AgentIntegrationConfigurator::IsAgentIntegrationEnabled	is_agent_integration_enabled
+remoting/host/agent_integration_configurator.h	25	AgentIntegrationConfigurator::SetAgentIntegrationEnabled	set_agent_integration_enabled
+remoting/host/agent_integration_configurator.cc	19	(file)	the constructor and destructor, which have nothing to do in Rust; IsSupported and Create are missing, see their rows
+remoting/host/agent_integration_configurator.cc	19	AgentIntegrationConfigurator::IsSupported	missing defined on Linux in agent_integration_configurator_linux.cc (CheckIsSupported on a thread pool), outside this slice and in no crate
+remoting/host/agent_integration_configurator.cc	19	AgentIntegrationConfigurator::Create	missing defined on Linux in agent_integration_configurator_linux.cc (returns AgentIntegrationConfiguratorLinux), outside this slice and in no crate
+remoting/host/audio_silence_detector.h	21	(file)	struct AudioSilenceDetector
+remoting/host/audio_silence_detector.cc	48	(file)	const SILENCE_PERIOD_THRESHOLD_SECONDS, impl AudioSilenceDetector, tests
+remoting/host/audio_silence_detector.cc	48	AudioSilenceDetector::AudioSilenceDetector	AudioSilenceDetector::new
+remoting/host/audio_silence_detector.cc	48	AudioSilenceDetector::Reset	reset
+remoting/host/audio_silence_detector.cc	48	AudioSilenceDetector::IsSilence	is_silence
+remoting/host/audio_silence_detector.cc	48	AudioSilenceDetector::channels	channels
+remoting/host/base/pointer_utils.h	69	(file)	DeleteFunction trait, DeleteFunc, RefCountOps trait, CRefCounted
+remoting/host/base/pointer_utils.h	69	DeleteFunc::operator()	DeleteFunc::call
+remoting/host/base/pointer_utils.h	69	CRefCounted::CRefCounted	builtin derive Clone (copy constructor)
+remoting/host/base/pointer_utils.h	69	CRefCounted::CRefCounted	builtin Rust move (move constructor)
+remoting/host/base/pointer_utils.h	69	CRefCounted::operator=	builtin Rust assignment (the old reference is dropped and unref'd)
+remoting/host/base/pointer_utils.h	69	CRefCounted::operator=	builtin Rust move assignment
+remoting/host/base/pointer_utils.h	69	CRefCounted::~CRefCounted	builtin Drop
+remoting/host/base/pointer_utils.h	69	CRefCounted::reset	reset
+remoting/host/base/pointer_utils.h	69	CRefCounted::get	get
+remoting/host/base/pointer_utils.h	69	CRefCounted::release	release
+remoting/host/base/pointer_utils.h	69	CRefCounted::operator*	missing needs a dereference of a raw C pointer, which is unsafe in Rust; get() returns the pointer
+remoting/host/base/pointer_utils.h	69	CRefCounted::operator->	missing needs a dereference of a raw C pointer, which is unsafe in Rust; get() returns the pointer
+remoting/host/base/pointer_utils.h	69	CRefCounted::Take	CRefCounted::take
+remoting/host/base/pointer_utils.h	69	CRefCounted::Ref	CRefCounted::r#ref
+remoting/host/base/pointer_utils.h	69	CRefCounted::RefSink	CRefCounted::ref_sink
+remoting/host/base/pointer_utils.h	69	CRefCounted::CRefCounted	CRefCounted::from_owned
+remoting/host/chromoting_host_services_provider.h	17	(file)	trait ChromotingHostServicesProvider
+remoting/host/chromoting_host_services_provider.h	17	ChromotingHostServicesProvider::GetSessionServices	get_session_services
+remoting/host/chromoting_host_services_provider.h	17	ChromotingHostServicesProvider::set_disconnect_handler	set_disconnect_handler
+remoting/host/clipboard.h	19	(file)	trait Clipboard; Clipboard::Create is missing, see its row
+remoting/host/clipboard.h	19	Clipboard::Create	missing Linux definition in clipboard_x11.cc (ClipboardX11) and ChromeOS definition in chromeos/clipboard_aura.cc; neither is in any crate
+remoting/host/clipboard.h	19	Clipboard::~Clipboard	builtin Drop (the trait has no destructor)
+remoting/host/clipboard.h	19	Clipboard::Start	start
+remoting/host/clipboard.h	19	Clipboard::InjectClipboardEvent	inject_clipboard_event
+remoting/host/cursor_visibility_notifier.h	25	(file)	struct CursorVisibilityNotifier, trait EventHandler
+remoting/host/cursor_visibility_notifier.h	25	CursorVisibilityNotifier::EventHandler::OnCursorVisibilityChanged	EventHandler::on_cursor_visibility_changed
+remoting/host/cursor_visibility_notifier.cc	23	(file)	impl InputStub for CursorVisibilityNotifier
+remoting/host/cursor_visibility_notifier.cc	23	CursorVisibilityNotifier::CursorVisibilityNotifier	CursorVisibilityNotifier::new
+remoting/host/cursor_visibility_notifier.cc	23	CursorVisibilityNotifier::InjectMouseEvent	inject_mouse_event
+remoting/host/cursor_visibility_notifier.cc	23	CursorVisibilityNotifier::OnLocalInput	on_local_input
+remoting/host/cursor_visibility_notifier.cc	23	CursorVisibilityNotifier::NotifyEventHandler	notify_event_handler
+remoting/host/desktop_resizer.h	24	(file)	trait DesktopResizer; DesktopResizer::Create is missing, see its row
+remoting/host/desktop_resizer.h	24	DesktopResizer::Create	missing Linux definition in linux/desktop_resizer_linux.cc (returns DesktopResizerX11), which is in no crate
+remoting/host/desktop_resizer.h	24	DesktopResizer::~DesktopResizer	builtin Drop (the trait has no destructor)
+remoting/host/desktop_resizer.h	24	DesktopResizer::GetCurrentResolution	get_current_resolution
+remoting/host/desktop_resizer.h	24	DesktopResizer::GetSupportedResolutions	get_supported_resolutions
+remoting/host/desktop_resizer.h	24	DesktopResizer::SetResolution	set_resolution
+remoting/host/desktop_resizer.h	24	DesktopResizer::RestoreResolution	restore_resolution
+remoting/host/desktop_resizer.h	24	DesktopResizer::SetVideoLayout	set_video_layout
+remoting/host/desktop_session_connector.h	29	(file)	trait DesktopSessionConnector with associated DesktopSessionProxy type
+remoting/host/desktop_session_connector.h	29	DesktopSessionConnector::ConnectTerminal	connect_terminal
+remoting/host/desktop_session_connector.h	29	DesktopSessionConnector::DisconnectTerminal	disconnect_terminal
+remoting/host/desktop_session_connector.h	29	DesktopSessionConnector::SetScreenResolution	set_screen_resolution
+remoting/host/desktop_session_connector.h	29	DesktopSessionConnector::SetRequiredUsername	set_required_username
+remoting/host/file_transfer/file_operations.h	55	(file)	enum State, traits Reader, Writer and FileOperations, callback aliases
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Reader::Open	Reader::open
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Reader::ReadChunk	Reader::read_chunk
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Reader::filename	Reader::filename
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Reader::size	Reader::size
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Reader::state	Reader::state
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Writer::Open	Writer::open
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Writer::WriteChunk	Writer::write_chunk
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Writer::Close	Writer::close
+remoting/host/file_transfer/file_operations.h	55	FileOperations::Writer::state	Writer::state
+remoting/host/file_transfer/file_operations.h	55	FileOperations::CreateReader	FileOperations::create_reader
+remoting/host/file_transfer/file_operations.h	55	FileOperations::CreateWriter	FileOperations::create_writer
+remoting/host/heartbeat_service_client.h	32	(file)	trait HeartbeatServiceClient, type HeartbeatResponseCallback
+remoting/host/heartbeat_service_client.h	32	HeartbeatServiceClient::SendFullHeartbeat	send_full_heartbeat
+remoting/host/heartbeat_service_client.h	32	HeartbeatServiceClient::SendLiteHeartbeat	send_lite_heartbeat
+remoting/host/heartbeat_service_client.h	32	HeartbeatServiceClient::CancelPendingRequests	cancel_pending_requests
+remoting/host/heartbeat_service_client.cc	16	(file)	fn on_error; the constructor and destructor have nothing to do in Rust
+remoting/host/heartbeat_service_client.cc	16	HeartbeatServiceClient::OnError	on_error
+remoting/host/host_status_monitor.h	21	(file)	struct HostStatusMonitor
+remoting/host/host_status_monitor.h	21	HostStatusMonitor::observers	observers
+remoting/host/host_status_monitor.cc	11	(file)	impl HostStatusMonitor; the reference counting is Rc at the callers
+remoting/host/host_status_monitor.cc	11	HostStatusMonitor::AddStatusObserver	add_status_observer
+remoting/host/host_status_monitor.cc	11	HostStatusMonitor::RemoveStatusObserver	remove_status_observer
+remoting/host/host_status_observer.h	44	(file)	re-export of the mojom HostStatusObserver, the multi-process form used on Linux
+remoting/host/host_window.h	32	(file)	trait HostWindow; the Create functions are missing or other-system, see their rows
+remoting/host/host_window.h	32	HostWindow::CreateContinueWindow	missing Linux definition in continue_window_linux.cc (GTK), which is in no crate
+remoting/host/host_window.h	32	HostWindow::CreateDisconnectWindow	missing Linux definition in disconnect_window_linux.cc (GTK), which is in no crate
+remoting/host/host_window.h	32	HostWindow::CreateAutoHidingDisconnectWindow	other-system Windows
+remoting/host/host_window.h	32	HostWindow::CreatePrivacyOverlay	other-system Windows
+remoting/host/host_window.h	32	HostWindow::Start	start
+remoting/host/host_window.h	32	HostWindow::HostWindow	builtin no state to construct (protected constructor of the trait)
+remoting/host/host_window.cc	56	(file)	is_capture_exclusion_supported, set_capture_exclusion_supported_for_testing, CaptureExclusionSupportedOverride
+remoting/host/host_window.cc	56	HostWindow::~HostWindow	builtin Drop (the trait has no destructor)
+remoting/host/host_window.cc	56	HostWindow::IsCaptureExclusionSupported	is_capture_exclusion_supported
+remoting/host/host_window.cc	56	HostWindow::SetCaptureExclusionSupportedForTesting	set_capture_exclusion_supported_for_testing
+remoting/host/ipc_constants.h	38	(file)	HOST_BINARY_NAME, LOGIN_SESSION_REPORTER_MESSAGE_PIPE_ID, LOGIN_SESSION_SERVER_MESSAGE_PIPE_ID, ServerName
+remoting/host/ipc_constants.cc	133	(file)	constants, and the Linux server names
+remoting/host/ipc_constants.cc	133	GetServerName	get_server_name
+remoting/host/ipc_constants.cc	133	GetInstalledBinaryPath	other-system Windows
+remoting/host/ipc_constants.cc	133	GetChromotingHostServicesServerName	get_chromoting_host_services_server_name
+remoting/host/ipc_constants.cc	133	GetLegacyChromotingHostServicesServerName	get_legacy_chromoting_host_services_server_name
+remoting/host/ipc_constants.cc	133	GetAgentProcessBrokerServerName	other-system Apple
+remoting/host/ipc_constants.cc	133	GetDesktopSessionServerName	other-system Apple
+remoting/host/ipc_constants.cc	133	GetLoginSessionReporterServerName	get_login_session_reporter_server_name
+remoting/host/ipc_constants.cc	133	GetLoginSessionServerName	get_login_session_server_name
+remoting/host/ipc_host_event_logger.h	36	(file)	struct IpcHostEventLogger (the observer is a private IpcObserver)
+remoting/host/ipc_host_event_logger.cc	49	(file)	impl HostEventLogger and the observer methods
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::IpcHostEventLogger	IpcHostEventLogger::new
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::~IpcHostEventLogger	builtin Drop (removes the observer from the monitor)
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnClientAccessDenied	on_client_access_denied
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnClientAuthenticated	on_client_authenticated
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnClientConnected	on_client_connected
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnClientDisconnected	on_client_disconnected
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnClientRouteChange	on_client_route_change
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnHostShutdown	on_host_shutdown
+remoting/host/ipc_host_event_logger.cc	49	IpcHostEventLogger::OnHostStarted	on_host_started
+remoting/host/it2me/it2me_confirmation_dialog.h	44	(file)	trait It2MeConfirmationDialog, enums Result and DialogStyle, struct It2MeConfirmationDialogFactory; Create is missing, see its row
+remoting/host/it2me/it2me_confirmation_dialog.h	44	It2MeConfirmationDialogFactory::Create	missing Linux definition in it2me/it2me_confirmation_dialog_linux.cc (returns It2MeConfirmationDialogLinux), which is in no crate
+remoting/host/it2me/it2me_confirmation_dialog.h	44	It2MeConfirmationDialog::Show	show
+remoting/host/it2me/it2me_confirmation_dialog.h	44	It2MeConfirmationDialog::SetDisableInputs	set_disable_inputs
+remoting/host/it2me/it2me_confirmation_dialog.h	44	It2MeConfirmationDialogFactory::It2MeConfirmationDialogFactory	It2MeConfirmationDialogFactory::new
+remoting/host/it2me/it2me_confirmation_dialog.h	44	It2MeConfirmationDialogFactory::It2MeConfirmationDialogFactory	It2MeConfirmationDialogFactory::with_auto_accept_timeout
+remoting/host/native_messaging/native_messaging_constants.h	11	(file)	constants
+remoting/host/native_messaging/native_messaging_constants.cc	9	(file)	constants
+remoting/host/it2me/it2me_constants.h	61	(file)	enum It2MeHostState and constants
+remoting/host/it2me/it2me_constants.cc	48	(file)	constants
+remoting/host/it2me/it2me_helpers.h	8	(file)	re-uses It2MeHostState from it2me_constants
+remoting/host/it2me/it2me_helpers.cc	24	(file)	constants used by the name table
+remoting/host/it2me/it2me_helpers.cc	24	It2MeHostStateToString	it2me_host_state_to_string
+remoting/host/it2me/reconnect_params.h	23	(file)	struct ReconnectParams with Clone, Default and PartialEq
+remoting/host/it2me/reconnect_params.cc	86	(file)	is_valid_lowercase_uuid, the base::Uuid check
+remoting/host/it2me/reconnect_params.cc	86	ReconnectParams::ToDict	ReconnectParams::to_dict
+remoting/host/it2me/reconnect_params.cc	86	ReconnectParams::FromDict	ReconnectParams::from_dict
+remoting/host/it2me/reconnect_params.cc	86	ReconnectParams::IsValid	is_valid
+remoting/host/linux/audio_pipe_reader.h	69	(file)	constants SAMPLING_RATE, BYTES_PER_SAMPLE, CHANNELS; trait StreamObserver; trait AudioPipeEnvironment
+remoting/host/linux/audio_pipe_reader.h	69	AudioPipeReader::StreamObserver::OnDataRead	StreamObserver::on_data_read
+remoting/host/linux/audio_pipe_reader.cc	153	(file)	impl AudioPipeReader, the sample byte rate
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::Create	AudioPipeReader::create
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::AudioPipeReader	AudioPipeReader::new
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::AddObserver	add_observer
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::RemoveObserver	remove_observer
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::StartOnAudioThread	start_on_audio_thread
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::OnDirectoryChanged	on_directory_changed
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::TryOpenPipe	try_open_pipe
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::StartTimer	start_timer
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::DoCapture	do_capture
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReader::WaitForPipeReadable	wait_for_pipe_readable
+remoting/host/linux/audio_pipe_reader.cc	153	AudioPipeReaderTraits::Destruct	AudioPipeReaderTraits::destruct
+remoting/host/linux/capture_stream_manager.h	54	(file)	traits CaptureStreamManager and Observer, struct Subscription
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::Observer::OnPipewireCaptureStreamAdded	Observer::on_pipewire_capture_stream_added
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::Observer::OnPipewireCaptureStreamRemoved	Observer::on_pipewire_capture_stream_removed
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::AddObserver	add_observer
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::GetStream	get_stream
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::GetStream	get_stream
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::AddVirtualStream	add_virtual_stream
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::RemoveVirtualStream	remove_virtual_stream
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::GetActiveStreams	get_active_streams
+remoting/host/linux/capture_stream_manager.h	54	CaptureStreamManager::GetActiveStreams	get_active_streams
+remoting/host/linux/dbus_interfaces/org_freedesktop_DBus_Properties.h	52	(file)	modules get, get_all, set, properties_changed with the interface names and types
+remoting/host/linux/session_routing_config.h	52	(file)	enum RoutingMode, struct SessionRoutingConfig
+remoting/host/linux/session_routing_config.h	52	SessionRoutingConfig::mode	mode
+remoting/host/linux/session_routing_config.h	52	SessionRoutingConfig::session_user	session_user
+remoting/host/linux/session_routing_config.h	52	SessionRoutingConfig::create_remote_user_sessions	create_remote_user_sessions
+remoting/host/linux/session_routing_config.h	52	SessionRoutingConfig::is_corp_host	is_corp_host
+remoting/host/linux/session_routing_config.cc	211	(file)	write_file_atomically
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::IsValidUsername	SessionRoutingConfig::is_valid_username
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::GetDefaultConfigFilePath	SessionRoutingConfig::get_default_config_file_path
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::LoadAndValidate	SessionRoutingConfig::load_and_validate
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::WriteToFile	SessionRoutingConfig::write_to_file
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::SessionRoutingConfig	SessionRoutingConfig::new
+remoting/host/linux/session_routing_config.cc	211	SessionRoutingConfig::ResolveSessionUser	resolve_session_user
+remoting/host/linux/remote_user_desktop_session_creator.h	16	(file)	trait RemoteUserDesktopSessionCreator, type Callback
+remoting/host/linux/remote_user_desktop_session_creator.h	16	RemoteUserDesktopSessionCreator::CreateSession	create_session
+remoting/host/pairing_registry_delegate.h	15	(file)	its result is an argument of create_pairing_registry; CreatePairingRegistryDelegate is missing, see its row
+remoting/host/pairing_registry_delegate.h	15	CreatePairingRegistryDelegate	missing Linux definition in pairing_registry_delegate_linux.cc (PairingRegistryDelegateLinux, about 300 lines), which is in no crate
+remoting/host/pairing_registry_delegate.cc	16	(file)	create_pairing_registry
+remoting/host/pairing_registry_delegate.cc	16	CreatePairingRegistry	create_pairing_registry

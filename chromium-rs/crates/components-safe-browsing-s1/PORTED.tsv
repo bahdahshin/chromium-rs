@@ -1,0 +1,171 @@
+# C++ file	lines	function	in Rust
+components/safe_browsing/core/browser/referrer_chain_provider.h	45	(file)	referrer_chain_provider: AttributionResult, ReferrerChain, trait ReferrerChainProvider
+components/safe_browsing/core/browser/referrer_chain_provider.h	45	ReferrerChainProvider::IdentifyReferrerChainByRenderFrameHost	identify_referrer_chain_by_render_frame_host
+components/safe_browsing/core/browser/referrer_chain_provider.h	45	ReferrerChainProvider::IdentifyReferrerChainByEventURL	identify_referrer_chain_by_event_url
+components/safe_browsing/core/browser/referrer_chain_provider.h	45	ReferrerChainProvider::IdentifyReferrerChainByEventURL	identify_referrer_chain_by_event_url_without_frame
+components/safe_browsing/core/browser/referrer_chain_provider.h	45	ReferrerChainProvider::IdentifyReferrerChainByPendingEventURL	identify_referrer_chain_by_pending_event_url
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.h	16	(file)	safe_browsing_navigation_observer_manager_util
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.cc	99	(file)	safe_browsing_navigation_observer_manager_util
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.cc	99	MaybeRemoveNonUserGestureReferrerEntries	maybe_remove_non_user_gesture_referrer_entries
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.cc	99	RemoveNonUserGestureReferrerEntries	remove_non_user_gesture_referrer_entries
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.cc	99	GetUserGestureNavigationEntriesIndices	get_user_gesture_navigation_entries_indices
+components/safe_browsing/content/browser/navigation_observer/safe_browsing_navigation_observer_manager_util.cc	99	RemoveExtraIndicesInReferrerChain	remove_extra_indices_in_referrer_chain
+components/safe_browsing/content/browser/notification_content_detection/notification_content_detection_constants.h	15	(file)	notification_content_detection::constants: ported as consts in notification_content_detection_constants.rs
+components/safe_browsing/content/browser/notification_content_detection/notification_content_detection_constants.cc	19	(file)	all constants in notification_content_detection_constants.rs
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	(file)	module request_canceler: trait CancelableRequest, WeakCancelableRequest, struct RequestCanceler
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	CancelableRequest::~CancelableRequest	builtin Drop (trait has no destructor; nothing to run)
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	CancelableRequest::Cancel	CancelableRequest::cancel
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	RequestCanceler::~RequestCanceler	builtin Drop (the Weak field is dropped)
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	RequestCanceler::CreateRequestCanceler	create_request_canceler (the content::WebContents overload; the function is in request_canceler_content)
+components/safe_browsing/core/browser/password_protection/request_canceler.h	32	RequestCanceler::CreateRequestCanceler	other-system Apple
+components/safe_browsing/core/browser/password_protection/request_canceler.cc	7	(file)	request_canceler: all functions of this file are below
+components/safe_browsing/core/browser/password_protection/request_canceler.cc	7	RequestCanceler::RequestCanceler	RequestCanceler::new
+components/safe_browsing/content/browser/password_protection/request_canceler_content.h	16	(file)	module request_canceler_content: struct RequestCancelerContent (a RequestCanceler and a WebContentsObserverBase), create_request_canceler
+components/safe_browsing/content/browser/password_protection/request_canceler_content.cc	17	(file)	request_canceler_content: all functions of this file are below
+components/safe_browsing/content/browser/password_protection/request_canceler_content.cc	17	RequestCanceler::CreateRequestCanceler	create_request_canceler
+components/safe_browsing/content/browser/password_protection/request_canceler_content.cc	17	RequestCancelerContent::RequestCancelerContent	RequestCancelerContent::new
+components/safe_browsing/content/browser/password_protection/request_canceler_content.cc	17	RequestCancelerContent::WebContentsDestroyed	RequestCancelerContent::web_contents_destroyed (WebContentsObserver<W> impl; calls cancel_on_web_contents_destroyed)
+components/safe_browsing/content/browser/web_contents_key.h	13	(file)	WebContentsKey: newtype over usize, in web_contents_key.rs
+components/safe_browsing/content/browser/web_contents_key.cc	6	(file)	no other code; the function is in web_contents_key.rs
+components/safe_browsing/content/browser/web_contents_key.cc	6	GetWebContentsKey	get_web_contents_key
+components/safe_browsing/content/common/file_type_policies/file_type_policies_prefs.h	10	(file)	module file_type_policies_prefs: mod prefs (the pref name constant)
+components/safe_browsing/content/common/file_type_policies/file_type_policies_prefs.cc	12	(file)	file_type_policies_prefs: all functions of this file are below
+components/safe_browsing/content/common/file_type_policies/file_type_policies_prefs.cc	12	RegisterProfilePrefs	register_profile_prefs
+components/safe_browsing/content/common/safe_browsing_mojom_traits.h	69	(file)	module safe_browsing_mojom_traits: four conversion functions below
+components/safe_browsing/content/common/safe_browsing_mojom_traits.h	69	EnumTraits<safe_browsing::mojom::WebRequestProtocolType, safe_browsing::ExtensionTelemetryReportRequest::SignalInfo:: RemoteHostContactedInfo::RemoteHostInfo::ProtocolType>::ToMojom	web_request_protocol_type_to_mojom
+components/safe_browsing/content/common/safe_browsing_mojom_traits.h	69	EnumTraits<safe_browsing::mojom::WebRequestProtocolType, safe_browsing::ExtensionTelemetryReportRequest::SignalInfo:: RemoteHostContactedInfo::RemoteHostInfo::ProtocolType>::FromMojom	web_request_protocol_type_from_mojom
+components/safe_browsing/content/common/safe_browsing_mojom_traits.h	69	EnumTraits< safe_browsing::mojom::WebRequestContactInitiatorType, safe_browsing::ExtensionTelemetryReportRequest::SignalInfo:: RemoteHostContactedInfo::RemoteHostInfo::ContactInitiator>::ToMojom	web_request_contact_initiator_type_to_mojom
+components/safe_browsing/content/common/safe_browsing_mojom_traits.h	69	EnumTraits< safe_browsing::mojom::WebRequestContactInitiatorType, safe_browsing::ExtensionTelemetryReportRequest::SignalInfo:: RemoteHostContactedInfo::RemoteHostInfo::ContactInitiator>::FromMojom	web_request_contact_initiator_type_from_mojom
+components/safe_browsing/core/browser/db/v5_rice.h	130	(file)	Uint256, V5Integer, V5BitReader and the decoder types in v5_rice.rs; namespace v5_rice_utils is flattened
+components/safe_browsing/core/browser/db/v5_rice.h	130	Uint256::Uint256	builtin Default
+components/safe_browsing/core/browser/db/v5_rice.h	130	Uint256::Uint256	Uint256::new
+components/safe_browsing/core/browser/db/v5_rice.cc	377	(file)	the namespace v5_rice_utils is flattened into v5_rice.rs
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator+=	Uint256::add_assign
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator+	Uint256::add
+components/safe_browsing/core/browser/db/v5_rice.cc	377	operator<<	builtin Display
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator<<=	Uint256::shl_assign
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator<<	Uint256::shl
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator>>=	Uint256::shr_assign
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator>>	Uint256::shr
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator|=	Uint256::bitor_assign
+components/safe_browsing/core/browser/db/v5_rice.cc	377	Uint256::operator|	Uint256::bitor
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::V5BitReader	V5BitReader::new
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::HasMore	V5BitReader::has_more
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::StreamHasMore	V5BitReader::stream_has_more
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::ReadSingleBit	V5BitReader::read_single_bit
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::ReadMultipleBits	V5BitReader::read_multiple_bits
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::FillBuffer	V5BitReader::fill_buffer
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::BitBuffer::HasBits	BitBuffer::has_bits
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::BitBuffer::NumBits	BitBuffer::num_bits
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::BitBuffer::HasRoomForOneByte	BitBuffer::has_room_for_one_byte
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::BitBuffer::AppendByte	BitBuffer::append_byte
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5BitReader::BitBuffer::ConsumeBits	BitBuffer::consume_bits
+components/safe_browsing/core/browser/db/v5_rice.cc	377	TryAdd	try_add
+components/safe_browsing/core/browser/db/v5_rice.cc	377	TryAdd	try_add
+components/safe_browsing/core/browser/db/v5_rice.cc	377	SerializationTraits<uint32_t>::SerializeToBigEndian	V5Integer::push_big_endian_bytes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	SerializationTraits<uint64_t>::SerializeToBigEndian	V5Integer::push_big_endian_bytes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	SerializationTraits<absl::uint128>::SerializeToBigEndian	V5Integer::push_big_endian_bytes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	SerializationTraits<Uint256>::SerializeToBigEndian	V5Integer::push_big_endian_bytes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	SerializeToBigEndianBytes	serialize_to_big_endian_bytes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5RiceInputValidator::Validate	V5RiceInputValidator::validate
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5RiceDecoder::DecodePrefixes	V5RiceDecoder::decode_prefixes
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5RiceDecoder::DecodeIntegers	V5RiceDecoder::decode_integers
+components/safe_browsing/core/browser/db/v5_rice.cc	377	V5RiceDecoder::DecodeNextValue	V5RiceDecoder::decode_next_value
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.h	18	(file)	decode and validate functions in v5_hash_list_rice_decoder.rs
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	(file)	no other code; the namespace is the module
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	DecodeAdditions	decode_additions
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	DecodeRemovals	decode_removals
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	ValidateAdditions	validate_additions
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	ValidateRemovals	validate_removals
+components/safe_browsing/core/browser/db/v5_hash_list_rice_decoder.cc	100	ValidateHashList	validate_hash_list
+components/safe_browsing/content/resources/real_time_url_checks_allowlist/v5_rice_decoder_tool.cc	76	(file)	module v5_rice_decoder_tool: the logic; the binary src/bin/v5_rice_decoder_tool.rs is the rest of main
+components/safe_browsing/content/resources/real_time_url_checks_allowlist/v5_rice_decoder_tool.cc	76	main	decode_gca_32b_prefixes (logic); src/bin/v5_rice_decoder_tool.rs main (stdin, stdout, exit status)
+components/safe_browsing/core/browser/client_side_detection/csd_model_type.h	6	(file)	CsdModelType enum in csd_model_type.rs
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	(file)	module intelligent_scan_delegate: ModelType, IntelligentScanResult (constants as associated consts), IntelligentScanDoneCallback, trait IntelligentScanDelegate
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::ShouldRequestIntelligentScan	should_request_intelligent_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::GetIntelligentScanModelType	get_intelligent_scan_model_type
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::StartIntelligentScan	start_intelligent_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::CancelIntelligentScan	cancel_intelligent_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::ShouldShowScamWarning	should_show_scam_warning
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::OnScamWarningShown	on_scam_warning_shown
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.h	63	IntelligentScanDelegate::RefundIntelligentScanQuota	refund_intelligent_scan_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.cc	55	(file)	intelligent_scan_delegate: all functions of this file are below
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.cc	55	IntelligentScanDelegate::IntelligentScanResult::Failure	IntelligentScanResult::failure
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.cc	55	IntelligentScanDelegate::IntelligentScanResult::Success	IntelligentScanResult::success
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.cc	55	IntelligentScanDelegate::IsIntelligentScanAvailable	is_intelligent_scan_available
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate.cc	55	IntelligentScanDelegate::IsAtIntelligentScanQuota	IntelligentScanDelegate::is_at_intelligent_scan_quota (trait default method)
+components/safe_browsing/core/browser/db/sb_protocol_config.h	21	(file)	SbProtocolConfig struct in sb_protocol_config.rs
+components/safe_browsing/core/browser/db/sb_protocol_config.cc	22	(file)	no other code; the copy constructor and destructor are builtin Clone and Drop
+components/safe_browsing/core/browser/db/sb_protocol_config.cc	22	SBProtocolConfig::SBProtocolConfig	SbProtocolConfig::new
+components/safe_browsing/core/browser/db/sb_protocol_config.cc	22	GetSBProtocolConfig	get_sb_protocol_config (version and API key passed in, see lib.rs)
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	(file)	SbStoreFileFormat struct in sb_store_file_format.rs
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::SBStoreFileFormat	SbStoreFileFormat::from_v4
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::SBStoreFileFormat	SbStoreFileFormat::from_v5
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::v4_file_format	SbStoreFileFormat::v4_file_format
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::v4_file_format_mutable	SbStoreFileFormat::v4_file_format_mutable
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::v5_file_format	SbStoreFileFormat::v5_file_format
+components/safe_browsing/core/browser/db/sb_store_file_format.h	35	SBStoreFileFormat::v5_file_format_mutable	SbStoreFileFormat::v5_file_format_mutable
+components/safe_browsing/core/browser/db/v4_rice.h	61	(file)	V4DecodeResult, V4RiceDecoder and DECODE_RESULT_MAX in v4_rice.rs
+components/safe_browsing/core/browser/db/v4_rice.cc	217	(file)	all functions in v4_rice.rs
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::ValidateInput	V4RiceDecoder::validate_input
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::DecodeIntegers	V4RiceDecoder::decode_integers
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::DecodePrefixes	V4RiceDecoder::decode_prefixes
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::V4RiceDecoder	V4RiceDecoder::new
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::HasAnotherValue	V4RiceDecoder::has_another_value
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::GetNextValue	V4RiceDecoder::get_next_value
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::GetNextWord	V4RiceDecoder::get_next_word
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::GetNextBits	V4RiceDecoder::get_next_bits
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::GetBitsFromCurrentWord	V4RiceDecoder::get_bits_from_current_word
+components/safe_browsing/core/browser/db/v4_rice.cc	217	V4RiceDecoder::DebugString	V4RiceDecoder::debug_string
+components/safe_browsing/core/browser/db/v4_rice.cc	217	operator<<	builtin Display
+components/safe_browsing/core/browser/download/download_check_result.h	32	(file)	DownloadCheckResult enum in download_check_result.rs
+components/safe_browsing/core/browser/download/download_check_result.cc	51	(file)	no other code; the match is exhaustive over the enum
+components/safe_browsing/core/browser/download/download_check_result.cc	51	DownloadCheckResultToString	download_check_result_to_string
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	(file)	module password_reuse_detection_manager_client: trait PasswordReuseDetectionManagerClient (interface)
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::MaybeLogPasswordReuseDetectedEvent	PasswordReuseDetectionManagerClient::maybe_log_password_reuse_detected_event
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::GetCurrentLogManager	PasswordReuseDetectionManagerClient::get_current_log_manager
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::GetPasswordReuseManager	PasswordReuseDetectionManagerClient::get_password_reuse_manager
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::IsHistorySyncAccountEmail	PasswordReuseDetectionManagerClient::is_history_sync_account_email
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::IsPasswordFieldDetectedOnPage	PasswordReuseDetectionManagerClient::is_password_field_detected_on_page
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::CheckProtectedPasswordEntry	PasswordReuseDetectionManagerClient::check_protected_password_entry
+components/safe_browsing/core/browser/password_protection/password_reuse_detection_manager_client.h	44	PasswordReuseDetectionManagerClient::OnPasswordSelected	other-system Android
+components/safe_browsing/core/browser/safe_browsing_sync_observer.h	12	(file)	module safe_browsing_sync_observer: trait SafeBrowsingSyncObserver (interface)
+components/safe_browsing/core/browser/safe_browsing_sync_observer.h	12	SafeBrowsingSyncObserver::ObserveHistorySyncStateChanged	SafeBrowsingSyncObserver::observe_history_sync_state_changed
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	33	(file)	module intelligent_scan_delegate_base: trait IntelligentScanPlatform (the virtual functions), struct IntelligentScanDelegateBase, fields in Shared
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	33	IntelligentScanDelegateBase::IntelligentScanDelegateBase	IntelligentScanDelegateBase::new
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	36	IntelligentScanDelegateBase::~IntelligentScanDelegateBase	builtin Drop
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	38	IntelligentScanDelegateBase::IntelligentScanDelegateBase	builtin not Clone (deleted copy constructor)
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	43	IntelligentScanDelegateBase::ShouldRequestIntelligentScan	should_request_intelligent_scan_for_verdict
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	44	IntelligentScanDelegateBase::GetIntelligentScanModelType	model_type_for_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	46	IntelligentScanDelegateBase::IsAtIntelligentScanQuota	is_at_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	47	IntelligentScanDelegateBase::StartIntelligentScan	start_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	52	IntelligentScanDelegateBase::CancelIntelligentScan	cancel_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	53	IntelligentScanDelegateBase::ShouldShowScamWarning	should_show_warning
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	55	IntelligentScanDelegateBase::OnScamWarningShown	on_warning_shown
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	56	IntelligentScanDelegateBase::RefundIntelligentScanQuota	refund_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	59	IntelligentScanDelegateBase::Shutdown	shutdown
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	61	IntelligentScanDelegateBase::GetAliveInquiryCountForTesting	get_alive_inquiry_count_for_testing
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	67	IntelligentScanDelegateBase::GetServerModelVersion	IntelligentScanPlatform::server_model_version
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	73	IntelligentScanDelegateBase::ShouldRequestIntelligentScanForPlatformTrigger	IntelligentScanPlatform::should_request_intelligent_scan_for_platform_trigger
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	79	IntelligentScanDelegateBase::OnPrefsUpdated	Shared::on_prefs_updated
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	80	IntelligentScanDelegateBase::ResetAllInquiries	Shared::reset_all_inquiries
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.h	83	IntelligentScanDelegateBase::AddIntelligentScanQuota	Shared::add_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	42	(file)	module intelligent_scan_delegate_base; kMaxIntelligentScansPerDay is MAX_INTELLIGENT_SCANS_PER_DAY; the Inquiry class is struct Inquiry
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	67	IntelligentScanDelegateBase::Inquiry::Inquiry	builtin struct literal in IntelligentScanDelegateBase::start_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	73	IntelligentScanDelegateBase::Inquiry::~Inquiry	builtin Drop
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	75	IntelligentScanDelegateBase::Inquiry::Start	Inquiry::start
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	103	IntelligentScanDelegateBase::Inquiry::RemoteExecutionCallback	Inquiry::on_remote_execution
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	149	IntelligentScanDelegateBase::IntelligentScanDelegateBase	IntelligentScanDelegateBase::new
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	166	IntelligentScanDelegateBase::~IntelligentScanDelegateBase	builtin Drop
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	168	IntelligentScanDelegateBase::ShouldRequestIntelligentScan	should_request_intelligent_scan_for_verdict
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	192	IntelligentScanDelegateBase::GetIntelligentScanModelType	model_type_for_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	200	IntelligentScanDelegateBase::IsAtIntelligentScanQuota	is_at_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	224	IntelligentScanDelegateBase::StartIntelligentScan	start_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	261	IntelligentScanDelegateBase::CancelIntelligentScan	cancel_scan
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	266	IntelligentScanDelegateBase::ShouldShowScamWarning	should_show_warning
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	290	IntelligentScanDelegateBase::OnScamWarningShown	on_warning_shown
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	299	IntelligentScanDelegateBase::RefundIntelligentScanQuota	refund_quota
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	310	IntelligentScanDelegateBase::Shutdown	shutdown
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	316	IntelligentScanDelegateBase::OnPrefsUpdated	Shared::on_prefs_updated
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	322	IntelligentScanDelegateBase::ResetAllInquiries	Shared::reset_all_inquiries
+components/safe_browsing/core/browser/client_side_detection/intelligent_scan_delegate/intelligent_scan_delegate_base.cc	326	IntelligentScanDelegateBase::AddIntelligentScanQuota	Shared::add_quota

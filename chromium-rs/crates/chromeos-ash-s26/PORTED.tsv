@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.h	54	(file)	cryptohome_recovery_service_client.rs: CryptohomeRecoveryServiceClient
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	(file)	cryptohome_recovery_service_client.rs: CryptohomeRecoveryServiceClient
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	GetResourceRequest	get_resource_request
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	GetStatusCode	get_status_code
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	shouldRetry	should_retry
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::CryptohomeRecoveryServiceClient	CryptohomeRecoveryServiceClient::new
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::~CryptohomeRecoveryServiceClient	builtin Drop
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::FetchEpoch	CryptohomeRecoveryServiceClient::fetch_epoch
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::FetchRecoveryResponse	CryptohomeRecoveryServiceClient::fetch_recovery_response
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::OnFetchEpochComplete	on_fetch_epoch_complete
+chromeos/ash/components/login/auth/recovery/cryptohome_recovery_service_client.cc	266	CryptohomeRecoveryServiceClient::OnFetchRecoveryResponseComplete	on_fetch_recovery_response_complete
+chromeos/ash/components/login/auth/stub_authenticator.h	59	(file)	stub_authenticator.rs: StubAuthenticator (key transform not ported)
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	(file)	stub_authenticator.rs: StubAuthenticator (key transform not ported)
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::StubAuthenticator	StubAuthenticator::new
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::CompleteLogin	Authenticator::complete_login
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::AuthenticateToLogin	Authenticator::authenticate_to_login
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::AuthenticateToUnlock	Authenticator::authenticate_to_unlock
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginOffTheRecord	Authenticator::login_off_the_record
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsPublicSession	Authenticator::login_as_public_session
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsKioskAccount	Authenticator::login_as_kiosk_account
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsWebKioskAccount	Authenticator::login_as_web_kiosk_account
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsIwaKioskAccount	Authenticator::login_as_iwa_kiosk_account
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsArcvmKioskAccount	Authenticator::login_as_arcvm_kiosk_account
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::OnAuthSuccess	Authenticator::on_auth_success
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::OnAuthFailure	Authenticator::on_auth_failure
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAuthenticated	Authenticator::login_authenticated
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::SetExpectedCredentials	StubAuthenticator::set_expected_credentials
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::ExpectedUserContextWithTransformedKey	StubAuthenticator::expected_user_context_for_login
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::OnPasswordChangeDetected	StubAuthenticator::on_password_change_detected
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::OnOldEncryptionDetected	StubAuthenticator::on_old_encryption_detected
+chromeos/ash/components/login/auth/stub_authenticator.cc	184	StubAuthenticator::LoginAsKioskAccountStub	StubAuthenticator::login_as_kiosk_account_stub (private)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.h	41	(file)	mojo_shared_buffer.rs: SharedBufferHandle (C calls via SharedBufferFunctions)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.h	41	Unmapper::operator()	MappedBuffer (Drop unmaps; the DCHECK is not ported)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.h	41	SharedBufferHandle::SharedBufferHandle	SharedBufferHandle::from_value / default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.h	41	SharedBufferHandle::SharedBufferHandle	SharedBufferHandle::from_value / default
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	(file)	mojo_shared_buffer.rs: SharedBufferHandle (C calls via SharedBufferFunctions)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	SharedBufferHandle::Create	SharedBufferHandle::create
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	SharedBufferHandle::Clone	SharedBufferHandle::clone_with_access
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	SharedBufferHandle::Map	SharedBufferHandle::map
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	SharedBufferHandle::MapAtOffset	SharedBufferHandle::map_at_offset
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/buffer.cc	44	SharedBufferHandle::GetSize	SharedBufferHandle::get_size
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.h	72	(file)	multidevice_mojom_traits.rs (wire serialization not used; see module docs)
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	(file)	multidevice_mojom_traits.rs (wire serialization not used; see module docs)
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: data	beacon_seed_data
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: start_time	beacon_seed_start_time
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: end_time	beacon_seed_end_time
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: Read	beacon_seed_read
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: device_id	remote_device_device_id
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: user_email	remote_device_user_email
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: instance_id	remote_device_instance_id
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: device_name	remote_device_device_name
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: pii_free_device_name	remote_device_pii_free_device_name
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: persistent_symmetric_key	remote_device_persistent_symmetric_key
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: last_update_time	remote_device_last_update_time
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: software_features	remote_device_software_features
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: beacon_seeds	remote_device_beacon_seeds
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: bluetooth_public_address	remote_device_bluetooth_public_address
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	StructTraits:: Read	remote_device_read
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	EnumTraits:: ToMojom	software_feature_to_mojom
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	EnumTraits:: FromMojom	software_feature_from_mojom
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	EnumTraits:: ToMojom	software_feature_state_to_mojom
+chromeos/ash/components/multidevice/mojom/multidevice_mojom_traits.cc	237	EnumTraits:: FromMojom	software_feature_state_from_mojom
+chromeos/ash/components/multidevice/stub_multidevice_util.h	9	(file)	stub_multidevice_util.rs
+chromeos/ash/components/multidevice/stub_multidevice_util.cc	98	(file)	stub_multidevice_util.rs: kStub* constants, see the module
+chromeos/ash/components/multidevice/stub_multidevice_util.cc	98	CreateStubHostPhone	create_stub_host_phone
+chromeos/ash/components/multidevice/stub_multidevice_util.cc	98	CreateStubClientComputer	create_stub_client_computer
+chromeos/ash/components/multidevice/stub_multidevice_util.cc	98	ShouldUseMultideviceStubs	should_use_multidevice_stubs
+chromeos/ash/components/network/network_config.h	32	(file)	network_config.rs: NetworkConfig, IpCidr, NetworkConfigPropertyNames (the shill key names are passed in)
+chromeos/ash/components/network/network_config.cc	129	(file)	network_config.rs
+chromeos/ash/components/network/network_config.cc	129	ParseCIDR	parse_cidr
+chromeos/ash/components/network/network_config.cc	129	ParseIPAddress	parse_ip_address
+chromeos/ash/components/network/network_config.cc	129	NetworkConfig::ParseFromServicePropertyValue	NetworkConfig::parse_from_service_property_value
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.h	53	(file)	auth_hub_mode_lifecycle.rs: AuthHubModeLifecycle, with its watchdogs (see module docs)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.h	53	AuthHubModeLifecycle::Owner::OnReadyForMode	Owner::on_ready_for_mode
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.h	53	AuthHubModeLifecycle::Owner::OnExitedMode	Owner::on_exited_mode
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.h	53	AuthHubModeLifecycle::Owner::OnModeShutdown	Owner::on_mode_shutdown
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	(file)	auth_hub_mode_lifecycle.rs: AuthHubModeLifecycle, with its watchdogs (see module docs)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	operator<<	EngineStatus (Display impl)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::AuthHubModeLifecycle	AuthHubModeLifecycle::new
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::SwitchToMode	AuthHubModeLifecycle::switch_to_mode
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::InitializeEnginesForMode	initialize_engines_for_mode (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::OnAuthEngineInitialized	on_auth_engine_initialized (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::OnInitializationWatchdog	on_initialization_watchdog (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::CheckInitializationStatus	check_initialization_status (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::ShutDownEngines	shut_down_engines (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::OnAuthEngineShutdown	on_auth_engine_shutdown (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::OnShutdownWatchdog	on_shutdown_watchdog (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::CheckShutdownStatus	check_shutdown_status (private)
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::IsReady	AuthHubModeLifecycle::is_ready
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::GetCurrentMode	AuthHubModeLifecycle::get_current_mode
+chromeos/ash/components/osauth/impl/auth_hub_mode_lifecycle.cc	240	AuthHubModeLifecycle::GetAvailableEngines	AuthHubModeLifecycle::with_available_engines (closure instead of a map)
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.h	30	(file)	legacy_auth_surface_registry.rs: LegacyAuthSurfaceRegistry, ShownCallback, Subscription; AuthSurface is chromeos_ash_s25::auth_surface_registry::AuthSurface
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.cc	23	(file)	legacy_auth_surface_registry.rs
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.cc	23	LegacyAuthSurfaceRegistry::NotifyLoginScreenAuthDialogShown	LegacyAuthSurfaceRegistry::notify_login_screen_auth_dialog_shown
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.cc	23	LegacyAuthSurfaceRegistry::NotifyLockScreenAuthDialogShown	LegacyAuthSurfaceRegistry::notify_lock_screen_auth_dialog_shown
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.cc	23	LegacyAuthSurfaceRegistry::NotifyInSessionAuthDialogShown	LegacyAuthSurfaceRegistry::notify_in_session_auth_dialog_shown
+chromeos/ash/components/osauth/impl/legacy_auth_surface_registry.cc	23	LegacyAuthSurfaceRegistry::RegisterShownCallback	LegacyAuthSurfaceRegistry::register_shown_callback
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	(file)	auth_session_storage.rs: traits AuthSessionStorage and ScopedSessionRefresher
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Get	missing no global AuthParts in this port; the convenience accessor is not ported
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Store	AuthSessionStorage::store
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::IsValid	AuthSessionStorage::is_valid
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::BorrowForTests	AuthSessionStorage::borrow_for_tests
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::BorrowAsync	AuthSessionStorage::borrow_async
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Withdraw	AuthSessionStorage::withdraw
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Peek	AuthSessionStorage::peek
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Return	AuthSessionStorage::return_context
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::Invalidate	AuthSessionStorage::invalidate
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::KeepAlive	AuthSessionStorage::keep_alive
+chromeos/ash/components/osauth/public/auth_session_storage.h	51	AuthSessionStorage::CheckHasKeepAliveForTesting	AuthSessionStorage::check_has_keep_alive_for_testing
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	(file)	cryptohome_core.rs: traits CryptohomeCore and CryptohomeCoreClient
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::Client::OnCryptohomeAuthSessionStarted	CryptohomeCoreClient::on_cryptohome_auth_session_started
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::Client::OnAuthSessionStartFailure	CryptohomeCoreClient::on_auth_session_start_failure
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::Client::OnAuthFactorUpdate	CryptohomeCoreClient::on_auth_factor_update
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::Client::OnCryptohomeAuthSessionFinished	CryptohomeCoreClient::on_cryptohome_auth_session_finished
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::Get	missing no global AuthParts in this port; the convenience accessor is not ported
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::WaitForService	CryptohomeCore::wait_for_service
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::StartAuthSession	CryptohomeCore::start_auth_session
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::EndAuthSession	CryptohomeCore::end_auth_session
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::GetAuthPerformer	CryptohomeCore::auth_performer
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::GetCurrentContext	CryptohomeCore::current_context
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::BorrowContext	CryptohomeCore::borrow_context
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::ReturnContext	CryptohomeCore::return_context
+chromeos/ash/components/osauth/public/cryptohome_core.h	40	CryptohomeCore::StoreAuthenticationContext	CryptohomeCore::store_authentication_context
+chromeos/ash/components/password_manager/password_reuse_manager_provider.h	22	(file)	password_reuse_manager_provider.rs: trait PasswordReuseManagerProvider; the singleton is get() and Registration
+chromeos/ash/components/password_manager/password_reuse_manager_provider.h	22	PasswordReuseManagerProvider::Find	PasswordReuseManagerProvider::find
+chromeos/ash/components/password_manager/password_reuse_manager_provider.cc	20	(file)	password_reuse_manager_provider.rs: g_instance is a thread_local slot
+chromeos/ash/components/password_manager/password_reuse_manager_provider.cc	20	PasswordReuseManagerProvider::PasswordReuseManagerProvider	Registration::new
+chromeos/ash/components/password_manager/password_reuse_manager_provider.cc	20	PasswordReuseManagerProvider::~PasswordReuseManagerProvider	builtin Drop for Registration
+chromeos/ash/components/password_manager/password_reuse_manager_provider.cc	20	PasswordReuseManagerProvider::Get	get
+chromeos/ash/components/phonehub/onboarding_ui_tracker.h	28	(file)	onboarding_ui_tracker.rs: traits OnboardingUiTracker and OnboardingUiObserver
+chromeos/ash/components/phonehub/onboarding_ui_tracker.h	28	OnboardingUiTracker::Observer::OnShouldShowOnboardingUiChanged	OnboardingUiObserver::on_should_show_onboarding_ui_changed
+chromeos/ash/components/phonehub/onboarding_ui_tracker.h	28	OnboardingUiTracker::ShouldShowOnboardingUi	OnboardingUiTracker::should_show_onboarding_ui
+chromeos/ash/components/phonehub/onboarding_ui_tracker.h	28	OnboardingUiTracker::DismissSetupUi	OnboardingUiTracker::dismiss_setup_ui
+chromeos/ash/components/phonehub/onboarding_ui_tracker.h	28	OnboardingUiTracker::HandleGetStarted	OnboardingUiTracker::handle_get_started
+chromeos/ash/components/phonehub/onboarding_ui_tracker.cc	15	(file)	onboarding_ui_tracker.rs
+chromeos/ash/components/phonehub/onboarding_ui_tracker.cc	15	OnboardingUiTracker::AddObserver	OnboardingUiTracker::add_observer
+chromeos/ash/components/phonehub/onboarding_ui_tracker.cc	15	OnboardingUiTracker::RemoveObserver	OnboardingUiTracker::remove_observer
+chromeos/ash/components/phonehub/onboarding_ui_tracker.cc	15	OnboardingUiTracker::NotifyShouldShowOnboardingUiChanged	OnboardingUiTracker::notify_should_show_onboarding_ui_changed

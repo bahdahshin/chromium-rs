@@ -1,0 +1,146 @@
+# C++ file	lines	function	in Rust
+sql/initialization.h	7	(file)	types and constants: SqliteInitializer trait in initialization.rs
+sql/initialization.cc	21	(file)	constants and statics: first-call flag as a Mutex in initialization.rs
+sql/initialization.cc	21	EnsureSqliteInitialized	ensure_sqlite_initialized
+sql/statement.h	105	(file)	types and constants: ColumnType, the Statement struct and its items in statement.rs
+sql/statement.h	105	Statement::is_valid	Statement::is_valid
+sql/statement.cc	448	(file)	types and constants: ColumnType::from_sqlite, the LIKE escape table in statement.rs
+sql/statement.cc	448	EscapeForLikeInternal	escape_for_like_internal
+sql/statement.cc	448	EscapeForLike	escape_for_like
+sql/statement.cc	448	EscapeForLike	escape_for_like_utf16
+sql/statement.cc	448	Statement::TimeToSqlValue	time_to_sql_value
+sql/statement.cc	448	GetSqlStatementStringForTracing	get_sql_statement_string_for_tracing
+sql/statement.cc	448	Statement::Statement	Statement::new
+sql/statement.cc	448	Statement::Statement	Statement::from_ref
+sql/statement.cc	448	Statement::~Statement	Statement::drop
+sql/statement.cc	448	Statement::Assign	Statement::assign
+sql/statement.cc	448	Statement::Clear	Statement::clear
+sql/statement.cc	448	Statement::CheckValid	Statement::check_valid
+sql/statement.cc	448	Statement::CheckCanReadColumn	Statement::check_can_read_column
+sql/statement.cc	448	Statement::StepInternal	Statement::step_internal
+sql/statement.cc	448	Statement::ReportQueryExecutionMetrics	Statement::report_query_execution_metrics
+sql/statement.cc	448	Statement::Run	Statement::run
+sql/statement.cc	448	Statement::Step	Statement::step
+sql/statement.cc	448	Statement::Reset	Statement::reset
+sql/statement.cc	448	Statement::Succeeded	Statement::succeeded
+sql/statement.cc	448	Statement::WillBindParameter	Statement::will_bind_parameter
+sql/statement.cc	448	Statement::BindNull	Statement::bind_null
+sql/statement.cc	448	Statement::BindBool	Statement::bind_bool
+sql/statement.cc	448	Statement::BindInt	Statement::bind_int
+sql/statement.cc	448	Statement::BindInt64	Statement::bind_int64
+sql/statement.cc	448	Statement::BindDouble	Statement::bind_double
+sql/statement.cc	448	Statement::BindTime	Statement::bind_time
+sql/statement.cc	448	Statement::BindTimeDelta	Statement::bind_time_delta
+sql/statement.cc	448	Statement::BindCString	Statement::bind_c_string
+sql/statement.cc	448	Statement::BindString	Statement::bind_string
+sql/statement.cc	448	Statement::BindString16	Statement::bind_string16
+sql/statement.cc	448	Statement::BindBlob	Statement::bind_blob
+sql/statement.cc	448	Statement::BindBlob	Statement::bind_blob
+sql/statement.cc	448	Statement::BindBlob	Statement::bind_blob_utf16
+sql/statement.cc	448	Statement::BindBlob	Statement::bind_blob
+sql/statement.cc	448	Statement::BindBlob	Statement::bind_blob
+sql/statement.cc	448	Statement::BindBlobForStreaming	Statement::bind_blob_for_streaming
+sql/statement.cc	448	Statement::ColumnCount	Statement::column_count
+sql/statement.cc	448	Statement::GetColumnType	Statement::get_column_type
+sql/statement.cc	448	Statement::ColumnBool	Statement::column_bool
+sql/statement.cc	448	Statement::ColumnInt	Statement::column_int
+sql/statement.cc	448	Statement::ColumnInt64	Statement::column_int64
+sql/statement.cc	448	Statement::ColumnDouble	Statement::column_double
+sql/statement.cc	448	Statement::ColumnTime	Statement::column_time
+sql/statement.cc	448	Statement::ColumnTimeDelta	Statement::column_time_delta
+sql/statement.cc	448	Statement::ColumnStringView	Statement::column_string_view
+sql/statement.cc	448	Statement::ColumnString	Statement::column_string
+sql/statement.cc	448	Statement::ColumnString16	Statement::column_string16
+sql/statement.cc	448	Statement::ColumnBlob	Statement::column_blob
+sql/statement.cc	448	Statement::ColumnBlobAsString	Statement::column_blob_as_string
+sql/statement.cc	448	Statement::ColumnBlobAsString16	Statement::column_blob_as_string16
+sql/statement.cc	448	Statement::ColumnBlobAsVector	Statement::column_blob_as_vector
+sql/statement.cc	448	Statement::GetSQLStatement	Statement::get_sql_statement
+sql/statement.cc	448	Statement::CheckSqliteResultCode	Statement::check_sqlite_result_code
+sql/transaction.h	36	(file)	types: Transaction struct in transaction.rs
+sql/transaction.h	36	Transaction::IsActiveForTesting	Transaction::is_active_for_testing
+sql/transaction.cc	65	(file)	no code outside functions
+sql/transaction.cc	65	Transaction::Transaction	Transaction::new
+sql/transaction.cc	65	Transaction::~Transaction	Transaction::drop
+sql/transaction.cc	65	Transaction::Begin	Transaction::begin
+sql/transaction.cc	65	Transaction::Rollback	Transaction::rollback
+sql/transaction.cc	65	Transaction::Commit	Transaction::commit
+sql/meta_table.h	58	(file)	types and constants: MetaTable, MetaValue, RazeIfIncompatibleResult in meta_table.rs
+sql/meta_table.h	58	InitializedMetaTable::InitializedMetaTable	InitializedMetaTable::new
+sql/meta_table.cc	189	(file)	constants and statements: SQL text of the set and get statements in meta_table.rs
+sql/meta_table.cc	189	PrepareSetStatement	prepare_set_statement
+sql/meta_table.cc	189	PrepareGetStatement	prepare_get_statement
+sql/meta_table.cc	189	MetaTable::MetaTable	MetaTable::new
+sql/meta_table.cc	189	MetaTable::DoesTableExist	MetaTable::does_table_exist
+sql/meta_table.cc	189	MetaTable::DeleteTableForTesting	MetaTable::delete_table_for_testing
+sql/meta_table.cc	189	MetaTable::GetMmapStatus	MetaTable::get_mmap_status
+sql/meta_table.cc	189	MetaTable::SetMmapStatus	MetaTable::set_mmap_status
+sql/meta_table.cc	189	MetaTable::RazeIfIncompatible	MetaTable::raze_if_incompatible
+sql/meta_table.cc	189	MetaTable::Init	MetaTable::init
+sql/meta_table.cc	189	MetaTable::Reset	MetaTable::reset
+sql/meta_table.cc	189	MetaTable::SetVersionNumber	MetaTable::set_version_number
+sql/meta_table.cc	189	MetaTable::GetVersionNumber	MetaTable::get_version_number
+sql/meta_table.cc	189	MetaTable::SetCompatibleVersionNumber	MetaTable::set_compatible_version_number
+sql/meta_table.cc	189	MetaTable::GetCompatibleVersionNumber	MetaTable::get_compatible_version_number
+sql/meta_table.cc	189	MetaTable::SetValue	MetaTable::set_value
+sql/meta_table.cc	189	MetaTable::SetValue	MetaTable::set_value
+sql/meta_table.cc	189	MetaTable::GetValue	MetaTable::get_value
+sql/meta_table.cc	189	MetaTable::GetValue	MetaTable::get_value
+sql/meta_table.cc	189	MetaTable::GetValue	MetaTable::get_value
+sql/meta_table.cc	189	MetaTable::DeleteKey	MetaTable::delete_key
+media/formats/hls/abr_algorithm.h	31	(file)	types: AbrAlgorithm trait in abr_algorithm.rs
+media/formats/hls/abr_algorithm.h	31	ABRAlgorithm::UpdateNetworkSpeed	AbrAlgorithm::update_network_speed
+media/formats/hls/abr_algorithm.h	31	ABRAlgorithm::GetABRSpeed	AbrAlgorithm::get_abr_speed
+media/formats/hls/abr_algorithm.cc	23	(file)	no code outside functions
+media/formats/hls/abr_algorithm.cc	23	EwmaAbrAlgorithm::UpdateNetworkSpeed	EwmaAbrAlgorithm::update_network_speed
+media/formats/hls/abr_algorithm.cc	23	EwmaAbrAlgorithm::GetABRSpeed	EwmaAbrAlgorithm::get_abr_speed
+media/formats/hls/abr_algorithm.cc	23	FixedAbrAlgorithm::FixedAbrAlgorithm	FixedAbrAlgorithm::new
+media/formats/hls/abr_algorithm.cc	23	FixedAbrAlgorithm::UpdateNetworkSpeed	FixedAbrAlgorithm::update_network_speed
+media/formats/hls/abr_algorithm.cc	23	FixedAbrAlgorithm::GetABRSpeed	FixedAbrAlgorithm::get_abr_speed
+media/formats/hls/security_metadata.h	25	(file)	types: SecurityMetadata struct in security_metadata.rs
+media/formats/hls/security_metadata.h	25	SecurityMetadata::HasIncompatibleRangeAndOrigin	SecurityMetadata::has_incompatible_range_and_origin
+media/formats/hls/security_metadata.cc	38	(file)	no code outside functions
+media/formats/hls/security_metadata.cc	38	SecurityMetadata::CreateForTesting	SecurityMetadata::create_for_testing
+media/formats/hls/security_metadata.cc	38	SecurityMetadata::CreateForTesting	SecurityMetadata::create_for_testing_gurl
+media/formats/hls/security_metadata.cc	38	SecurityMetadata::IsSafeLoadFromManifestOrigin	SecurityMetadata::is_safe_load_from_manifest_origin
+media/formats/hls/security_metadata.cc	38	SecurityMetadata::MergeFrom	SecurityMetadata::merge_from
+media/formats/hls/variable_dictionary.h	44	(file)	types: VariableDictionary and SubstitutionBuffer in variable_dictionary.rs; the status and source types it uses are in hls_parse_status.rs, hls_source_string.rs and hls_types.rs
+media/formats/hls/variable_dictionary.cc	97	(file)	constants: the reference delimiters are literal byte strings in variable_dictionary.rs
+media/formats/hls/variable_dictionary.cc	97	GetNextVariable	get_next_variable
+media/formats/hls/variable_dictionary.cc	97	VariableDictionary::Find	VariableDictionary::find
+media/formats/hls/variable_dictionary.cc	97	VariableDictionary::Insert	VariableDictionary::insert
+media/formats/hls/variable_dictionary.cc	97	VariableDictionary::Resolve	VariableDictionary::resolve
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.h	55	(file)	types: WebCodecsEncodedChunkStreamParser, its State and the WebCodecsEncodedChunk wrapper in webcodecs_encoded_chunk_stream_parser.rs
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	(file)	constants: track IDs 1 and 2 in webcodecs_encoded_chunk_stream_parser.rs
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::WebCodecsEncodedChunkStreamParser	WebCodecsEncodedChunkStreamParser::with_audio_config
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::WebCodecsEncodedChunkStreamParser	WebCodecsEncodedChunkStreamParser::with_video_config
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::Init	WebCodecsEncodedChunkStreamParser::init
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::Flush	WebCodecsEncodedChunkStreamParser::flush
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::GetGenerateTimestampsFlag	WebCodecsEncodedChunkStreamParser::get_generate_timestamps_flag
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::AppendToParseBuffer	WebCodecsEncodedChunkStreamParser::append_to_parse_buffer
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::Parse	WebCodecsEncodedChunkStreamParser::parse
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::ProcessChunks	WebCodecsEncodedChunkStreamParser::process_chunks
+media/formats/webcodecs/webcodecs_encoded_chunk_stream_parser.cc	129	WebCodecsEncodedChunkStreamParser::ChangeState	WebCodecsEncodedChunkStreamParser::change_state
+media/filters/audio_timestamp_validator.h	33	(file)	types: AudioTimestampValidator struct in audio_timestamp_validator.rs
+media/filters/audio_timestamp_validator.cc	95	(file)	no code outside functions
+media/filters/audio_timestamp_validator.cc	95	AudioTimestampValidator::AudioTimestampValidator	AudioTimestampValidator::new
+media/filters/audio_timestamp_validator.cc	95	AudioTimestampValidator::CheckForTimestampGap	AudioTimestampValidator::check_for_timestamp_gap
+media/filters/audio_timestamp_validator.cc	95	AudioTimestampValidator::RecordOutputDuration	AudioTimestampValidator::record_output_duration
+media/filters/video_cadence_estimator.h	56	(file)	types: VideoCadenceEstimator struct in video_cadence_estimator.rs
+media/filters/video_cadence_estimator.h	56	VideoCadenceEstimator::has_cadence	VideoCadenceEstimator::has_cadence
+media/filters/video_cadence_estimator.h	56	VideoCadenceEstimator::set_cadence_hysteresis_threshold_for_testing	VideoCadenceEstimator::set_cadence_hysteresis_threshold_for_testing
+media/filters/video_cadence_estimator.h	56	VideoCadenceEstimator::cadence_size_for_testing	VideoCadenceEstimator::cadence_size_for_testing
+media/filters/video_cadence_estimator.h	56	VideoCadenceEstimator::GetCadenceForTesting	VideoCadenceEstimator::get_cadence_for_testing
+media/filters/video_cadence_estimator.cc	222	(file)	constants: MINIMUM_CADENCE_DURATION_MS, VARIABLE_FPS_FACTOR and CONSTANT_FPS_FACTOR in video_cadence_estimator.rs
+media/filters/video_cadence_estimator.cc	222	HistogramCadenceChangeCount	histogram_cadence_change_count
+media/filters/video_cadence_estimator.cc	222	ConstructCadence	construct_cadence
+media/filters/video_cadence_estimator.cc	222	ConstructSimpleCadence	construct_simple_cadence
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::VideoCadenceEstimator	VideoCadenceEstimator::new
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::Reset	VideoCadenceEstimator::reset
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::UpdateCadenceEstimate	VideoCadenceEstimator::update_cadence_estimate
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::UpdateCadenceInternal	VideoCadenceEstimator::update_cadence_internal
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::GetCadenceForFrame	VideoCadenceEstimator::get_cadence_for_frame
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::HasSimpleCadence	VideoCadenceEstimator::has_simple_cadence
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::CalculateCadence	VideoCadenceEstimator::calculate_cadence
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::CadenceToString	cadence_to_string
+media/filters/video_cadence_estimator.cc	222	VideoCadenceEstimator::avg_cadence_for_testing	VideoCadenceEstimator::avg_cadence_for_testing

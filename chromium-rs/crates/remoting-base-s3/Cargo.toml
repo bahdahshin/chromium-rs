@@ -1,0 +1,21 @@
+[package]
+name = "remoting-base-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+gpu-command-buffer-s6 = { path = "../gpu-command-buffer-s6" }
+h264-parser = { path = "../h264-parser" }
+media-parsers-s1 = { path = "../media-parsers-s1" }
+mp2t-parser = { path = "../mp2t-parser" }
+net-base-s3 = { path = "../net-base-s3" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-host-s3 = { path = "../remoting-host-s3" }

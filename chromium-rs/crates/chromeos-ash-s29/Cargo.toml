@@ -1,0 +1,28 @@
+[package]
+name = "chromeos-ash-s29"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/attestation"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s14 = { path = "../chromeos-ash-s14" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s24 = { path = "../chromeos-ash-s24" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromeos-dbus-s1 = { path = "../chromeos-dbus-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+printing-backend-s1 = { path = "../printing-backend-s1" }

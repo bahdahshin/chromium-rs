@@ -1,0 +1,19 @@
+[package]
+name = "services-tracing-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/tracing/public/mojom"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-gfx-codec-s1 = { path = "../ui-gfx-codec-s1" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }

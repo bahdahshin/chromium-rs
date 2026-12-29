@@ -708,7 +708,7 @@ mod tests {
     }
 
     #[test]
-    fn merged_filter_with_one_regular_session_is_default() {
+    fn merged_filter_regular() {
         // GetMergedDiscoveryFilterRegular. The C++ test starts no session, so only
         // the empty case is checked here.
         let h = model_harness();

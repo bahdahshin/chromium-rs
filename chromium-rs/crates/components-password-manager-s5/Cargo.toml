@@ -1,0 +1,35 @@
+[package]
+name = "components-password-manager-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/form_parsing"
+
+[lints]
+workspace = true
+
+[dependencies]
+autofill-core-browser-1 = { path = "../autofill-core-browser-1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-password-manager-s4 = { path = "../components-password-manager-s4" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+services-metrics-s1 = { path = "../services-metrics-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }

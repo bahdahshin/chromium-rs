@@ -19,6 +19,6 @@ It provides the source for reference only. Building Chromium also requires
 
 See [`CONVERSION_PLAN.md`](CONVERSION_PLAN.md) for the plan to convert 10% of
 Chromium to Rust, and [`BASELINE.md`](BASELINE.md) for the current line counts.
-[`SWARM_PLAN.md`](SWARM_PLAN.md) plans a larger port with many agents, and
+[`SWARM_PLAN.md`](SWARM_PLAN.md) plans a larger port with 1,900 agents, and
 [`PILOT.md`](PILOT.md) has the results of its first stage. The ported components, and
 their status, are in [`crates`](crates/README.md).

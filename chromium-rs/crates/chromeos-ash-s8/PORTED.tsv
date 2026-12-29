@@ -1,0 +1,181 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/phonehub/browser_tabs_model.h	45	(file)	chromeos/ash/components/phonehub/browser_tabs_model.rs
+chromeos/ash/components/phonehub/browser_tabs_model.h	45	BrowserTabsModel::is_tab_sync_enabled	is_tab_sync_enabled
+chromeos/ash/components/phonehub/browser_tabs_model.h	45	BrowserTabsModel::most_recent_tabs	most_recent_tabs
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	(file)	chromeos/ash/components/phonehub/browser_tabs_model.rs
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	BrowserTabsModel::BrowserTabMetadata::BrowserTabMetadata	BrowserTabMetadata::new
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	BrowserTabsModel::BrowserTabMetadata::operator==	builtin operator==
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	BrowserTabsModel::BrowserTabMetadata::operator!=	builtin operator!=
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	BrowserTabsModel::BrowserTabMetadata::operator<	is_less_than
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	BrowserTabsModel::BrowserTabsModel	BrowserTabsModel::new
+chromeos/ash/components/phonehub/browser_tabs_model.cc	67	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/camera_roll_thumbnail_decoder.h	28	(file)	chromeos/ash/components/phonehub/camera_roll_thumbnail_decoder.rs
+chromeos/ash/components/phonehub/camera_roll_thumbnail_decoder.h	28	CameraRollThumbnailDecoder::BatchDecode	batch_decode
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	(file)	chromeos/ash/components/phonehub/do_not_disturb_controller.rs
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	DoNotDisturbController::Observer::OnDndStateChanged	on_dnd_state_changed
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	DoNotDisturbController::IsDndEnabled	is_dnd_enabled
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	DoNotDisturbController::CanRequestNewDndState	can_request_new_dnd_state
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	DoNotDisturbController::RequestNewDoNotDisturbState	request_new_do_not_disturb_state
+chromeos/ash/components/phonehub/do_not_disturb_controller.h	31	DoNotDisturbController::SetDoNotDisturbStateInternal	set_do_not_disturb_state_internal
+chromeos/ash/components/phonehub/do_not_disturb_controller.cc	15	(file)	chromeos/ash/components/phonehub/do_not_disturb_controller.rs
+chromeos/ash/components/phonehub/do_not_disturb_controller.cc	15	DoNotDisturbController::AddObserver	add_observer
+chromeos/ash/components/phonehub/do_not_disturb_controller.cc	15	DoNotDisturbController::RemoveObserver	remove_observer
+chromeos/ash/components/phonehub/do_not_disturb_controller.cc	15	DoNotDisturbController::NotifyDndStateChanged	notify_dnd_state_changed
+chromeos/ash/components/phonehub/feature_status.h	19	(file)	chromeos/ash/components/phonehub/feature_status.rs
+chromeos/ash/components/phonehub/feature_status.cc	35	(file)	chromeos/ash/components/phonehub/feature_status.rs
+chromeos/ash/components/phonehub/feature_status.cc	35	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/find_my_device_controller.h	36	(file)	chromeos/ash/components/phonehub/find_my_device_controller.rs
+chromeos/ash/components/phonehub/find_my_device_controller.h	36	FindMyDeviceController::Observer::OnPhoneRingingStateChanged	on_phone_ringing_state_changed
+chromeos/ash/components/phonehub/find_my_device_controller.h	36	FindMyDeviceController::RequestNewPhoneRingingState	request_new_phone_ringing_state
+chromeos/ash/components/phonehub/find_my_device_controller.h	36	FindMyDeviceController::GetPhoneRingingStatus	get_phone_ringing_status
+chromeos/ash/components/phonehub/find_my_device_controller.h	36	FindMyDeviceController::SetPhoneRingingStatusInternal	set_phone_ringing_status_internal
+chromeos/ash/components/phonehub/find_my_device_controller.cc	30	(file)	chromeos/ash/components/phonehub/find_my_device_controller.rs
+chromeos/ash/components/phonehub/find_my_device_controller.cc	30	FindMyDeviceController::AddObserver	add_observer
+chromeos/ash/components/phonehub/find_my_device_controller.cc	30	FindMyDeviceController::RemoveObserver	remove_observer
+chromeos/ash/components/phonehub/find_my_device_controller.cc	30	FindMyDeviceController::NotifyPhoneRingingStateChanged	notify_phone_ringing_state_changed
+chromeos/ash/components/phonehub/find_my_device_controller.cc	30	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_status_model.h	70	(file)	chromeos/ash/components/phonehub/phone_status_model.rs
+chromeos/ash/components/phonehub/phone_status_model.h	70	PhoneStatusModel::mobile_status	mobile_status
+chromeos/ash/components/phonehub/phone_status_model.h	70	PhoneStatusModel::mobile_connection_metadata	mobile_connection_metadata
+chromeos/ash/components/phonehub/phone_status_model.h	70	PhoneStatusModel::charging_state	charging_state
+chromeos/ash/components/phonehub/phone_status_model.h	70	PhoneStatusModel::battery_saver_state	battery_saver_state
+chromeos/ash/components/phonehub/phone_status_model.h	70	PhoneStatusModel::battery_percentage	battery_percentage
+chromeos/ash/components/phonehub/phone_status_model.cc	122	(file)	chromeos/ash/components/phonehub/phone_status_model.rs
+chromeos/ash/components/phonehub/phone_status_model.cc	122	PhoneStatusModel::PhoneStatusModel	PhoneStatusModel::new
+chromeos/ash/components/phonehub/phone_status_model.cc	122	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_status_model.cc	122	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_status_model.cc	122	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_status_model.cc	122	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_status_model.cc	122	operator<<	builtin operator<<
+chromeos/ash/components/phonehub/phone_model.h	40	(file)	chromeos/ash/components/phonehub/phone_model.rs
+chromeos/ash/components/phonehub/phone_model.h	40	PhoneModel::Observer::OnModelChanged	on_model_changed
+chromeos/ash/components/phonehub/phone_model.h	40	PhoneModel::phone_name	phone_name
+chromeos/ash/components/phonehub/phone_model.h	40	PhoneModel::phone_status_model	phone_status_model
+chromeos/ash/components/phonehub/phone_model.h	40	PhoneModel::browser_tabs_model	browser_tabs_model
+chromeos/ash/components/phonehub/phone_model.cc	15	(file)	chromeos/ash/components/phonehub/phone_model.rs
+chromeos/ash/components/phonehub/phone_model.cc	15	PhoneModel::AddObserver	add_observer
+chromeos/ash/components/phonehub/phone_model.cc	15	PhoneModel::RemoveObserver	remove_observer
+chromeos/ash/components/phonehub/phone_model.cc	15	PhoneModel::NotifyModelChanged	notify_model_changed
+chromeos/ash/components/phonehub/mutable_phone_model.h	16	(file)	chromeos/ash/components/phonehub/mutable_phone_model.rs
+chromeos/ash/components/phonehub/mutable_phone_model.cc	32	(file)	chromeos/ash/components/phonehub/mutable_phone_model.rs
+chromeos/ash/components/phonehub/mutable_phone_model.cc	32	MutablePhoneModel::SetPhoneName	set_phone_name
+chromeos/ash/components/phonehub/mutable_phone_model.cc	32	MutablePhoneModel::SetPhoneStatusModel	set_phone_status_model
+chromeos/ash/components/phonehub/mutable_phone_model.cc	32	MutablePhoneModel::SetBrowserTabsModel	set_browser_tabs_model
+chromeos/ash/components/phonehub/screen_lock_manager.h	33	(file)	chromeos/ash/components/phonehub/screen_lock_manager.rs
+chromeos/ash/components/phonehub/screen_lock_manager.h	33	ScreenLockManager::Observer::OnScreenLockChanged	on_screen_lock_changed
+chromeos/ash/components/phonehub/screen_lock_manager.h	33	ScreenLockManager::GetLockStatus	get_lock_status
+chromeos/ash/components/phonehub/screen_lock_manager.h	33	ScreenLockManager::SetLockStatusInternal	set_lock_status_internal
+chromeos/ash/components/phonehub/screen_lock_manager.cc	15	(file)	chromeos/ash/components/phonehub/screen_lock_manager.rs
+chromeos/ash/components/phonehub/screen_lock_manager.cc	15	ScreenLockManager::AddObserver	add_observer
+chromeos/ash/components/phonehub/screen_lock_manager.cc	15	ScreenLockManager::RemoveObserver	remove_observer
+chromeos/ash/components/phonehub/screen_lock_manager.cc	15	ScreenLockManager::NotifyScreenLockChanged	notify_screen_lock_changed
+chromeos/ash/components/phonehub/screen_lock_manager_impl.h	19	(file)	chromeos/ash/components/phonehub/screen_lock_manager_impl.rs
+chromeos/ash/components/phonehub/screen_lock_manager_impl.cc	22	(file)	chromeos/ash/components/phonehub/screen_lock_manager_impl.rs
+chromeos/ash/components/phonehub/screen_lock_manager_impl.cc	22	ScreenLockManagerImpl::RegisterPrefs	register_prefs
+chromeos/ash/components/phonehub/screen_lock_manager_impl.cc	22	ScreenLockManagerImpl::ScreenLockManagerImpl	ScreenLockManagerImpl::new
+chromeos/ash/components/phonehub/screen_lock_manager_impl.cc	22	ScreenLockManagerImpl::GetLockStatus	get_lock_status
+chromeos/ash/components/phonehub/screen_lock_manager_impl.cc	22	ScreenLockManagerImpl::SetLockStatusInternal	set_lock_status_internal
+chromeos/ash/components/phonehub/user_action_recorder.h	20	(file)	chromeos/ash/components/phonehub/user_action_recorder.rs
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordUiOpened	record_ui_opened
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordTetherConnectionAttempt	record_tether_connection_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordDndAttempt	record_dnd_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordFindMyDeviceAttempt	record_find_my_device_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordBrowserTabOpened	record_browser_tab_opened
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordNotificationDismissAttempt	record_notification_dismiss_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordNotificationReplyAttempt	record_notification_reply_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordCameraRollDownloadAttempt	record_camera_roll_download_attempt
+chromeos/ash/components/phonehub/user_action_recorder.h	20	UserActionRecorder::RecordAppStreamLauncherOpened	record_app_stream_launcher_opened
+chromeos/ash/components/phonehub/util/histogram_util.h	98	(file)	chromeos/ash/components/phonehub/util/histogram_util.rs
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	(file)	chromeos/ash/components/phonehub/util/histogram_util.rs
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	GetMessageResultHistogramName	get_message_result_histogram_name
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogFeatureOptInEntryPoint	log_feature_opt_in_entry_point
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogCameraRollFeatureOptInEntryPoint	log_camera_roll_feature_opt_in_entry_point
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogTetherConnectionResult	log_tether_connection_result
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogMessageResult	log_message_result
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogCameraRollDownloadResult	log_camera_roll_download_result
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogCameraRollAndroidHasStorageAccessPermission	log_camera_roll_android_has_storage_access_permission
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingPromoShown	log_permission_onboarding_promo_shown
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingPromoAction	log_permission_onboarding_promo_action
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingSettingsClicked	log_permission_onboarding_settings_clicked
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingDialogAction	log_permission_onboarding_dialog_action
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingSetupMode	log_permission_onboarding_setup_mode
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogPermissionOnboardingSetupResult	log_permission_onboarding_setup_result
+chromeos/ash/components/phonehub/util/histogram_util.cc	165	LogMultiDeviceSetupDialogEntryPoint	log_multi_device_setup_dialog_entry_point
+chromeos/ash/components/proximity_auth/metrics.h	20	(file)	chromeos/ash/components/proximity_auth/metrics.rs
+chromeos/ash/components/proximity_auth/metrics.cc	22	(file)	chromeos/ash/components/proximity_auth/metrics.rs
+chromeos/ash/components/proximity_auth/metrics.cc	22	RecordAuthProximityRollingRssi	record_auth_proximity_rolling_rssi
+chromeos/ash/components/proximity_auth/metrics.cc	22	RecordRemoteSecuritySettingsState	record_remote_security_settings_state
+chromeos/ash/components/proximity_auth/proximity_monitor_observer.h	12	(file)	chromeos/ash/components/proximity_auth/proximity_monitor_observer.rs
+chromeos/ash/components/proximity_auth/proximity_monitor_observer.h	12	ProximityMonitorObserver::OnProximityStateChanged	on_proximity_state_changed
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	(file)	chromeos/ash/components/proximity_auth/remote_device_life_cycle.rs
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::Observer::OnLifeCycleStateChanged	on_life_cycle_state_changed
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::~RemoteDeviceLifeCycle	builtin drop
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::Start	start
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::GetRemoteDevice	get_remote_device
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::GetChannel	get_channel
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::GetState	get_state
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::GetMessenger	get_messenger
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::AddObserver	add_observer
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.h	40	RemoteDeviceLifeCycle::RemoveObserver	remove_observer
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.cc	24	(file)	chromeos/ash/components/proximity_auth/remote_device_life_cycle.rs
+chromeos/ash/components/proximity_auth/remote_device_life_cycle.cc	24	operator<<	builtin operator<<
+chromeos/ash/components/proximity_auth/remote_status_update.h	31	(file)	chromeos/ash/components/proximity_auth/remote_status_update.rs
+chromeos/ash/components/proximity_auth/remote_status_update.cc	84	(file)	chromeos/ash/components/proximity_auth/remote_status_update.rs
+chromeos/ash/components/proximity_auth/remote_status_update.cc	84	RemoteStatusUpdate::Deserialize	deserialize
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.h	51	(file)	chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.rs
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	(file)	chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.rs
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::~SmartLockMetricsRecorder	builtin drop
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::RecordSmartLockUnlockAuthMethodChoice	record_smart_lock_unlock_auth_method_choice
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::RecordAuthResultUnlockSuccess	record_auth_result_unlock_success
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::RecordAuthResultUnlockFailure	record_auth_result_unlock_failure
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::RecordAuthMethodChoiceUnlockPasswordState	record_auth_method_choice_unlock_password_state
+chromeos/ash/components/proximity_auth/smart_lock_metrics_recorder.cc	27	SmartLockMetricsRecorder::RecordAuthResultSuccess	record_auth_result_success
+chromeos/ash/components/quick_start/logging.h	28	(file)	chromeos/ash/components/quick_start/logging.rs
+chromeos/ash/components/quick_start/logging.h	28	ScopedLogMessage::stream	stream
+chromeos/ash/components/quick_start/logging.cc	24	(file)	chromeos/ash/components/quick_start/logging.rs
+chromeos/ash/components/quick_start/logging.cc	24	ScopedLogMessage::ScopedLogMessage	ScopedLogMessage::new
+chromeos/ash/components/quick_start/logging.cc	24	ScopedLogMessage::~ScopedLogMessage	builtin drop
+chromeos/ash/components/quick_start/logging.cc	24	ScopedLogMessage::ShouldEmitToStandardLog	should_emit_to_standard_log
+chromeos/ash/components/quick_start/quick_start_message_type.h	15	(file)	chromeos/ash/components/quick_start/quick_start_message_type.rs
+chromeos/ash/components/quick_start/quick_start_message_type.cc	24	(file)	chromeos/ash/components/quick_start/quick_start_message_type.rs
+chromeos/ash/components/quick_start/quick_start_message_type.cc	24	operator<<	builtin operator<<
+chromeos/ash/components/quick_start/quick_start_response_type.h	18	(file)	chromeos/ash/components/quick_start/quick_start_response_type.rs
+chromeos/ash/components/quick_start/quick_start_response_type.cc	33	(file)	chromeos/ash/components/quick_start/quick_start_response_type.rs
+chromeos/ash/components/quick_start/quick_start_response_type.cc	33	operator<<	builtin operator<<
+chromeos/ash/components/signin/identity_manager_provider.h	19	(file)	chromeos/ash/components/signin/identity_manager_provider.rs
+chromeos/ash/components/signin/identity_manager_provider.h	19	IdentityManagerProvider::Find	find
+chromeos/ash/components/signin/identity_manager_provider.cc	20	(file)	chromeos/ash/components/signin/identity_manager_provider.rs
+chromeos/ash/components/signin/identity_manager_provider.cc	20	IdentityManagerProvider::IdentityManagerProvider	IdentityManagerProviderSingleton::register
+chromeos/ash/components/signin/identity_manager_provider.cc	20	IdentityManagerProvider::~IdentityManagerProvider	IdentityManagerProviderSingleton::unregister
+chromeos/ash/components/signin/identity_manager_provider.cc	20	IdentityManagerProvider::Get	IdentityManagerProviderSingleton::get
+chromeos/ash/components/sync_wifi/synced_network_updater.h	22	(file)	chromeos/ash/components/sync_wifi/synced_network_updater.rs
+chromeos/ash/components/sync_wifi/synced_network_updater.h	22	SyncedNetworkUpdater::AddOrUpdateNetwork	add_or_update_network
+chromeos/ash/components/sync_wifi/synced_network_updater.h	22	SyncedNetworkUpdater::RemoveNetwork	remove_network
+chromeos/ash/components/sync_wifi/synced_network_updater.h	22	SyncedNetworkUpdater::IsUpdateInProgress	is_update_in_progress
+chromeos/ash/components/system/kiosk_oem_manifest_parser.h	22	(file)	chromeos/ash/components/system/kiosk_oem_manifest_parser.rs
+chromeos/ash/components/system/kiosk_oem_manifest_parser.cc	47	(file)	chromeos/ash/components/system/kiosk_oem_manifest_parser.rs
+chromeos/ash/components/system/kiosk_oem_manifest_parser.cc	47	KioskOemManifestParser::Manifest::Manifest	Manifest::default
+chromeos/ash/components/system/kiosk_oem_manifest_parser.cc	47	KioskOemManifestParser::Load	load
+chromeos/ash/components/system/name_value_pairs_parser.h	44	(file)	chromeos/ash/components/system/name_value_pairs_parser.rs
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	(file)	chromeos/ash/components/system/name_value_pairs_parser.rs
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	GetUnquotedString	get_unquoted_string
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	ParseName	parse_name
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	ParseValue	parse_value
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	GetLoggingStringForValue	get_logging_string_for_value
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	GetNameValuePairsFormatName	format_name
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	NameValuePairsParser::NameValuePairsParser	NameValuePairsParser::new
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	NameValuePairsParser::ParseNameValuePairsFromFile	parse_name_value_pairs_from_file
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	NameValuePairsParser::ParseNameValuePairsFromString	parse_name_value_pairs_from_string
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	NameValuePairsParser::AddNameValuePair	add_name_value_pair
+chromeos/ash/components/system/name_value_pairs_parser.cc	113	NameValuePairsParser::ParseNameValuePairs	parse_name_value_pairs
+chromeos/ash/components/tether/pref_names.h	17	(file)	chromeos/ash/components/tether/pref_names.rs
+chromeos/ash/components/tether/connection_preserver.h	12	(file)	chromeos/ash/components/tether/connection_preserver.rs
+chromeos/ash/components/tether/connection_preserver.h	12	ConnectionPreserver::HandleSuccessfulTetherAvailabilityResponse	handle_successful_tether_availability_response
+chromeos/ash/components/tether/disconnect_tethering_request_sender.h	31	(file)	chromeos/ash/components/tether/disconnect_tethering_request_sender.rs
+chromeos/ash/components/tether/disconnect_tethering_request_sender.h	31	DisconnectTetheringRequestSender::Observer::OnPendingDisconnectRequestsComplete	on_pending_disconnect_requests_complete
+chromeos/ash/components/tether/disconnect_tethering_request_sender.h	31	DisconnectTetheringRequestSender::SendDisconnectRequestToDevice	send_disconnect_request_to_device
+chromeos/ash/components/tether/disconnect_tethering_request_sender.h	31	DisconnectTetheringRequestSender::HasPendingRequests	has_pending_requests
+chromeos/ash/components/tether/disconnect_tethering_request_sender.cc	18	(file)	chromeos/ash/components/tether/disconnect_tethering_request_sender.rs
+chromeos/ash/components/tether/disconnect_tethering_request_sender.cc	18	DisconnectTetheringRequestSender::AddObserver	add_observer
+chromeos/ash/components/tether/disconnect_tethering_request_sender.cc	18	DisconnectTetheringRequestSender::RemoveObserver	remove_observer
+chromeos/ash/components/tether/disconnect_tethering_request_sender.cc	18	DisconnectTetheringRequestSender:: NotifyPendingDisconnectRequestsComplete	notify_pending_disconnect_requests_complete

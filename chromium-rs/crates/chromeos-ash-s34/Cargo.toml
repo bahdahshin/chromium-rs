@@ -1,0 +1,44 @@
+[package]
+name = "chromeos-ash-s34"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/kcer"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromeos-ash-s13 = { path = "../chromeos-ash-s13" }
+chromeos-ash-s16 = { path = "../chromeos-ash-s16" }
+chromeos-ash-s2 = { path = "../chromeos-ash-s2" }
+chromeos-ash-s21 = { path = "../chromeos-ash-s21" }
+chromeos-ash-s26 = { path = "../chromeos-ash-s26" }
+chromeos-ash-s30 = { path = "../chromeos-ash-s30" }
+chromeos-ash-s32 = { path = "../chromeos-ash-s32" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }
+chromeos-ash-s6 = { path = "../chromeos-ash-s6" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-optimization-guide-s7 = { path = "../components-optimization-guide-s7" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-safe-browsing-s10 = { path = "../components-safe-browsing-s10" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+chromium-proto = { path = "../chromium-proto" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+
+[dev-dependencies]
+net-ssl-s1 = { path = "../net-ssl-s1" }

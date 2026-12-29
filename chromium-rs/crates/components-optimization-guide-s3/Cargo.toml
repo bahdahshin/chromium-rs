@@ -1,0 +1,26 @@
+[package]
+name = "components-optimization-guide-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core/model_execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+services-network-s1 = { path = "../services-network-s1" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+url-s3 = { path = "../url-s3" }

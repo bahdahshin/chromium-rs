@@ -1,0 +1,19 @@
+[package]
+name = "components-autofill-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

@@ -1,0 +1,79 @@
+# C++ file	lines	function	in Rust
+components/domain_reliability/uploader.h	46	(file)	missing Create and GetURLRequestUploadDepth are defined in uploader.cc, not in this slice; the rest is in uploader.rs
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::UploadResult::is_success	is_success
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::UploadResult::is_failure	is_failure
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::UploadResult::is_retry_after	is_retry_after
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::UploadReport	upload_report
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::Shutdown	shutdown
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::SetDiscardUploads	set_discard_uploads
+components/domain_reliability/uploader.h	46	DomainReliabilityUploader::GetDiscardedUploadCount	get_discarded_upload_count
+components/domain_reliability/util.h	65	(file)	missing GetDomainReliabilityBeaconStatus, GetDomainReliabilityProtocol, GetUploadResultFromResponseDetails, SanitizeURLForReport and ActualTime are defined in util.cc, not in this slice; the first two and SanitizeURLForReport are called through support.rs
+components/domain_reliability/util.h	65	MockableTime::Timer::Start	start
+components/domain_reliability/util.h	65	MockableTime::Timer::Stop	stop
+components/domain_reliability/util.h	65	MockableTime::Timer::IsRunning	is_running
+components/domain_reliability/util.h	65	MockableTime::Now	now
+components/domain_reliability/util.h	65	MockableTime::NowTicks	now_ticks
+components/domain_reliability/util.h	65	MockableTime::CreateTimer	create_timer
+components/domain_reliability/util.h	65	MockableTime::AsTickClock	missing base::TickClock has no counterpart in chromium-base
+components/domain_reliability/beacon.h	48	(file)	Outcome and the fields of DomainReliabilityBeacon
+components/domain_reliability/beacon.cc	57	(file)	histograms and HISTOGRAMS, the per-thread histogram sink
+components/domain_reliability/beacon.cc	57	DomainReliabilityBeacon::~DomainReliabilityBeacon	builtin Drop
+components/domain_reliability/beacon.cc	57	DomainReliabilityBeacon::ToValue	to_value
+components/domain_reliability/clear_mode.h	11	(file)	DomainReliabilityClearMode; MAX_CLEAR_MODE is not ported because the Rust enum needs no count
+components/domain_reliability/config.h	32	(file)	Config
+components/domain_reliability/config.cc	78	(file)	helpers convert_url, convert_origin and convert, in the same file
+components/domain_reliability/config.cc	78	ConvertURL	convert_url
+components/domain_reliability/config.cc	78	ConvertOrigin	convert_origin
+components/domain_reliability/config.cc	78	IsValidSampleRate	is_valid_sample_rate
+components/domain_reliability/config.cc	78	DomainReliabilityConfig::DomainReliabilityConfig	builtin Default
+components/domain_reliability/config.cc	78	DomainReliabilityConfig::FromJSON	from_json
+components/domain_reliability/config.cc	78	DomainReliabilityConfig::IsValid	is_valid
+components/domain_reliability/config.cc	78	DomainReliabilityConfig::GetSampleRate	get_sample_rate
+components/domain_reliability/config.cc	78	DomainReliabilityConfig::RegisterJSONConverter	missing JSONValueConverter registration is not ported; from_json converts the fields itself
+components/domain_reliability/scheduler.h	55	(file)	missing DomainReliabilityScheduler and Params::GetFromFieldTrialsOrDefaults are implemented in scheduler.cc, not in this slice; Params is ported
+components/domain_reliability/context.h	79	(file)	missing kMaxUploadDepthToSchedule and kMaxQueuedBeacons are defined in context.cc, not in this slice; the class is the trait DomainReliabilityContext
+components/domain_reliability/context.h	79	DomainReliabilityContext::config	config
+components/domain_reliability/context_manager.h	54	(file)	DomainReliabilityContextManager
+components/domain_reliability/context_manager.h	54	DomainReliabilityContextManager::contexts_size_for_testing	contexts_size_for_testing
+components/domain_reliability/context_manager.cc	112	(file)	host_key, matches, superdomain_key and add_context_key_for_config, helpers in the same file
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::DomainReliabilityContextManager	new
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::RouteBeacon	route_beacon
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::ClearBeacons	clear_beacons
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::AddContextForConfig	add_context_for_config
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::RemoveContexts	remove_contexts
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::GetContext	get_context
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::GetSuperdomainContext	get_superdomain_context
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::OnNetworkChanged	on_network_changed
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::SetUploader	set_uploader
+components/domain_reliability/context_manager.cc	112	DomainReliabilityContextManager::CreateContextForConfig	create_context_for_config
+components/domain_reliability/dispatcher.h	34	(file)	DomainReliabilityDispatcher
+components/domain_reliability/dispatcher.cc	106	(file)	Task, make_task_waiting, make_task_eligible and run_and_delete_task, in the same file
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::Task::Task	builtin struct literal in schedule_task
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::DomainReliabilityDispatcher	new
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::ScheduleTask	schedule_task
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::RunEligibleTasks	run_eligible_tasks
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::RunAllTasksForTesting	run_all_tasks_for_testing
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::MakeTaskWaiting	make_task_waiting
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::MakeTaskEligible	make_task_eligible
+components/domain_reliability/dispatcher.cc	106	DomainReliabilityDispatcher::RunAndDeleteTask	run_and_delete_task
+components/domain_reliability/monitor.h	90	(file)	RequestInfo, RequestView and DomainReliabilityMonitor
+components/domain_reliability/monitor.h	90	DomainReliabilityMonitor::contexts_size_for_testing	contexts_size_for_testing
+components/domain_reliability/monitor.cc	234	(file)	NetworkChangeForwarder and create_beacon_from_attempt
+components/domain_reliability/monitor.cc	234	CreateBeaconFromAttempt	create_beacon_from_attempt
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::DomainReliabilityMonitor	missing the constructor that creates ActualTime and the uploader from a URLRequestContext; the caller passes both
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::DomainReliabilityMonitor	new
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::~DomainReliabilityMonitor	builtin Drop
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::Shutdown	shutdown
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::AddBakedInConfigs	add_baked_in_configs
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::SetDiscardUploads	set_discard_uploads
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::OnBeforeRedirect	on_before_redirect
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::OnCompleted	on_completed
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::OnNetworkChanged	on_network_changed
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::ClearBrowsingData	clear_browsing_data
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::AddContextForTesting	add_context_for_testing
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::ForceUploadsForTesting	force_uploads_for_testing
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::OnRequestLegCompleteForTesting	on_request_leg_complete_for_testing
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::LookupContextForTesting	lookup_context_for_testing
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::RequestInfo::RequestInfo	new
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::RequestInfo::ShouldReportRequest	should_report_request
+components/domain_reliability/monitor.cc	234	DomainReliabilityMonitor::OnRequestLegComplete	on_request_leg_complete

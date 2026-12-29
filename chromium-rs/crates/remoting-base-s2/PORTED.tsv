@@ -1,0 +1,160 @@
+# C++ file	lines	function	in Rust
+remoting/base/result.h	400	(file)	Result, SuccessTag, ErrorTag, kSuccessTag, kErrorTag and kMonostate: the type and the tags; see the crate docs
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::ResultStorage	builtin enum with the variants Ok and Err: the stored value of Result
+remoting/base/result.h	400	ResultStorage::~ResultStorage	builtin Drop of the enum
+remoting/base/result.h	400	ResultStorage::operator=	builtin assignment of the enum
+remoting/base/result.h	400	ResultStorage::operator=	builtin assignment of the enum
+remoting/base/result.h	400	DefaultConstructible::DefaultConstructible	builtin Default bound on the impl of Default
+remoting/base/result.h	400	DefaultConstructible<false>::DefaultConstructible	Result::default
+remoting/base/result.h	400	Result::Result	builtin Default impl of Result, which needs Default for the success type
+remoting/base/result.h	400	Result::Result	builtin Result::from_success, the tagged success constructor
+remoting/base/result.h	400	Result::Result	builtin Result::from_error, the tagged error constructor
+remoting/base/result.h	400	Result::Result	builtin no implicit conversion; use Result::from_success
+remoting/base/result.h	400	Result::Result	builtin no implicit conversion; use Result::from_error
+remoting/base/result.h	400	Result::Result	builtin Clone, and moves; conversion between types is Result::convert
+remoting/base/result.h	400	Result::operator=	builtin assignment: Clone, moves and Result::convert
+remoting/base/result.h	400	Result::operator=	builtin assignment: Clone, moves and Result::convert
+remoting/base/result.h	400	Result::EmplaceSuccess	Result::emplace_success
+remoting/base/result.h	400	Result::EmplaceError	Result::emplace_error
+remoting/base/result.h	400	Result::Map	Result::map_ref
+remoting/base/result.h	400	Result::Map	Result::map
+remoting/base/result.h	400	Result::MapError	Result::map_error_ref
+remoting/base/result.h	400	Result::MapError	Result::map_error
+remoting/base/result.h	400	Result::AndThen	Result::and_then_ref
+remoting/base/result.h	400	Result::AndThen	Result::and_then
+remoting/base/result.h	400	Result::OrElse	Result::or_else_ref
+remoting/base/result.h	400	Result::OrElse	Result::or_else
+remoting/base/result.h	400	Result::Visit	Result::visit_ref
+remoting/base/result.h	400	Result::Visit	Result::visit_mut
+remoting/base/result.h	400	Result::Visit	Result::visit
+remoting/base/result.h	400	Result::is_success	Result::is_success
+remoting/base/result.h	626	Result::operator bool	Result::is_success
+remoting/base/result.h	400	Result::is_error	Result::is_error
+remoting/base/result.h	400	Result::success	Result::success
+remoting/base/result.h	400	Result::success	Result::success_mut
+remoting/base/result.h	400	Result::error	Result::error
+remoting/base/result.h	400	Result::error	Result::error_mut
+remoting/base/result.h	400	Result::operator*	Result::deref
+remoting/base/result.h	400	Result::operator*	Result::deref
+remoting/base/result.h	400	Result::operator->	Result::deref
+remoting/base/result.h	400	Result::operator->	Result::deref
+remoting/base/session_options.h	39	(file)	SessionOptions struct and its fields; the Mac and Windows fields are not ported
+remoting/base/session_options.cc	135	(file)	BOOL_KEYS and INT_KEYS, the sorted option keys, and the Linux option; the Mac and Windows keys are not ported
+remoting/base/session_options.cc	135	ParseBool	parse_bool
+remoting/base/session_options.cc	135	ParseInt	parse_int
+remoting/base/session_options.cc	135	PrintOptional	SessionOptions::fmt
+remoting/base/session_options.cc	135	SessionOptions::Parse	SessionOptions::parse
+remoting/base/session_options.cc	135	operator<<	SessionOptions::fmt
+remoting/base/source_location.h	45	(file)	SourceLocation struct, the source_location_here! macro (FROM_HERE); the backing store is the owned Cow names
+remoting/base/source_location.h	45	SourceLocation::is_null	SourceLocation::is_null
+remoting/base/source_location.h	45	SourceLocation::function_name	SourceLocation::function_name
+remoting/base/source_location.h	45	SourceLocation::file_name	SourceLocation::file_name
+remoting/base/source_location.h	45	SourceLocation::line_number	SourceLocation::line_number
+remoting/base/source_location.cc	92	(file)	the Mojo friend declaration is not ported; the backing store is the owned Cow names
+remoting/base/source_location.cc	92	SourceLocation::SourceLocation	builtin Default impl: the null location
+remoting/base/source_location.cc	92	SourceLocation::SourceLocation	builtin From<Location> impl; copy and move are Clone and the move
+remoting/base/source_location.cc	92	SourceLocation::operator=	builtin Clone and assignment
+remoting/base/source_location.cc	92	SourceLocation::operator==	SourceLocation::eq
+remoting/base/source_location.cc	92	SourceLocation::ToString	SourceLocation::fmt
+remoting/base/source_location.cc	92	SourceLocation::HasBackingStoreForTesting	SourceLocation::has_backing_store_for_testing
+remoting/base/source_location.cc	92	SourceLocation::CreateWithBackingStoreForTesting	SourceLocation::create_with_backing_store_for_testing
+remoting/base/source_location.cc	92	SourceLocation::InitializeWithBackingStore	SourceLocation::initialize_with_backing_store
+remoting/protocol/audio_source.h	17	(file)	PacketCapturedCallback type alias and the AudioSource trait
+remoting/protocol/audio_source.h	17	AudioSource::~AudioSource	builtin trait objects are dropped by Rust
+remoting/protocol/audio_source.h	17	AudioSource::Start	AudioSource::start
+remoting/protocol/coordinate_conversion.h	12	(file)	to_fractional_coordinate, declared in the header
+remoting/protocol/coordinate_conversion.cc	23	(file)	the anonymous namespace has no other constants
+remoting/protocol/coordinate_conversion.cc	23	CalculateFractionalCoordinate	calculate_fractional_coordinate
+remoting/protocol/coordinate_conversion.cc	23	ToFractionalCoordinate	to_fractional_coordinate
+remoting/protocol/desktop_capturer.h	26	(file)	DesktopCapturer trait with associated types for the webrtc types
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::Start	DesktopCapturer::start
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::SetSharedMemoryFactory	DesktopCapturer::set_shared_memory_factory
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::SelectSource	DesktopCapturer::select_source
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::CaptureFrame	DesktopCapturer::capture_frame
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::SetMaxFrameRate	DesktopCapturer::set_max_frame_rate
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::Pause	DesktopCapturer::pause
+remoting/protocol/desktop_capturer.h	26	DesktopCapturer::BoostCaptureRate	DesktopCapturer::boost_capture_rate
+remoting/protocol/desktop_capturer.cc	6	(file)	no other code
+remoting/protocol/desktop_capturer.cc	6	DesktopCapturer::GetLastFrameTraceId	DesktopCapturer::get_last_frame_trace_id
+remoting/protocol/mouse_cursor_monitor.h	23	(file)	MouseCursorMonitor trait and the MouseCursorCallback trait; the cursor type is a type parameter
+remoting/protocol/mouse_cursor_monitor.h	23	MouseCursorMonitor::Callback::OnMouseCursor	MouseCursorCallback::on_mouse_cursor
+remoting/protocol/mouse_cursor_monitor.h	23	MouseCursorMonitor::Callback::OnMouseCursorFractionalPosition	MouseCursorCallback::on_mouse_cursor_fractional_position
+remoting/protocol/mouse_cursor_monitor.h	23	MouseCursorMonitor::Init	MouseCursorMonitor::init
+remoting/protocol/mouse_cursor_monitor.h	23	MouseCursorMonitor::SetPreferredCaptureInterval	MouseCursorMonitor::set_preferred_capture_interval
+remoting/protocol/clipboard_stub.h	14	(file)	ClipboardStub trait
+remoting/protocol/clipboard_stub.h	14	ClipboardStub::InjectClipboardEvent	ClipboardStub::inject_clipboard_event
+remoting/protocol/input_stub.h	20	(file)	InputStub trait
+remoting/protocol/input_stub.h	20	InputStub::InjectKeyEvent	InputStub::inject_key_event
+remoting/protocol/input_stub.h	20	InputStub::InjectTextEvent	InputStub::inject_text_event
+remoting/protocol/input_stub.h	20	InputStub::InjectMouseEvent	InputStub::inject_mouse_event
+remoting/protocol/input_stub.h	20	InputStub::InjectTouchEvent	InputStub::inject_touch_event
+remoting/protocol/audio_sample_info.h	11	(file)	AudioSampleInfo struct
+remoting/protocol/capability_names.h	29	(file)	the capability name constants
+remoting/protocol/cursor_shape_stub.h	16	(file)	CursorShapeStub trait
+remoting/protocol/cursor_shape_stub.h	16	CursorShapeStub::SetCursorShape	CursorShapeStub::set_cursor_shape
+remoting/protocol/cursor_shape_stub.h	16	CursorShapeStub::SetHostCursorPosition	CursorShapeStub::set_host_cursor_position
+remoting/protocol/keyboard_layout_stub.h	15	(file)	KeyboardLayoutStub trait
+remoting/protocol/keyboard_layout_stub.h	15	KeyboardLayoutStub::SetKeyboardLayout	KeyboardLayoutStub::set_keyboard_layout
+remoting/protocol/microphone_stub.h	11	(file)	MicrophoneStub trait
+remoting/protocol/microphone_stub.h	11	MicrophoneStub::ControlMicrophone	MicrophoneStub::control_microphone
+remoting/protocol/client_stub.h	31	(file)	ClientStub trait, with the four stub traits as supertraits
+remoting/protocol/client_stub.h	31	ClientStub::SetCapabilities	ClientStub::set_capabilities
+remoting/protocol/client_stub.h	31	ClientStub::SetPairingResponse	ClientStub::set_pairing_response
+remoting/protocol/client_stub.h	31	ClientStub::DeliverHostMessage	ClientStub::deliver_host_message
+remoting/protocol/client_stub.h	31	ClientStub::SetVideoLayout	ClientStub::set_video_layout
+remoting/protocol/client_stub.h	31	ClientStub::SetTransportInfo	ClientStub::set_transport_info
+remoting/protocol/client_stub.h	31	ClientStub::SetActiveDisplay	ClientStub::set_active_display
+remoting/protocol/errors.h	9	(file)	re-exports of ErrorCode, error_code_to_string and parse_error_code from remoting-base-s1
+remoting/protocol/file_transfer_helpers.h	18	(file)	FileTransferResult type alias
+remoting/protocol/file_transfer_helpers.cc	27	(file)	no other code
+remoting/protocol/file_transfer_helpers.cc	27	MakeFileTransferError	make_file_transfer_error
+remoting/protocol/file_transfer_helpers.cc	27	operator<<	file_transfer_error_to_string
+remoting/protocol/host_stub.h	33	(file)	HostStub trait
+remoting/protocol/host_stub.h	33	HostStub::NotifyClientResolution	HostStub::notify_client_resolution
+remoting/protocol/host_stub.h	33	HostStub::ControlVideo	HostStub::control_video
+remoting/protocol/host_stub.h	33	HostStub::ControlAudio	HostStub::control_audio
+remoting/protocol/host_stub.h	33	HostStub::ControlPeerConnection	HostStub::control_peer_connection
+remoting/protocol/host_stub.h	33	HostStub::SetCapabilities	HostStub::set_capabilities
+remoting/protocol/host_stub.h	33	HostStub::RequestPairing	HostStub::request_pairing
+remoting/protocol/host_stub.h	33	HostStub::DeliverClientMessage	HostStub::deliver_client_message
+remoting/protocol/host_stub.h	33	HostStub::SelectDesktopDisplay	HostStub::select_desktop_display
+remoting/protocol/host_stub.h	33	HostStub::SetVideoLayout	HostStub::set_video_layout
+remoting/protocol/ice_config_fetcher.h	15	(file)	IceConfigFetcher trait; the config type is a type parameter
+remoting/protocol/ice_config_fetcher.h	15	IceConfigFetcher::GetIceConfig	IceConfigFetcher::get_ice_config
+remoting/protocol/message_pipe.h	30	(file)	MessageLite, MessagePipe and MessagePipeEventHandler; the buffer type is a type parameter
+remoting/protocol/message_pipe.h	30	MessagePipe::EventHandler::OnMessagePipeOpen	MessagePipeEventHandler::on_message_pipe_open
+remoting/protocol/message_pipe.h	30	MessagePipe::EventHandler::OnMessageReceived	MessagePipeEventHandler::on_message_received
+remoting/protocol/message_pipe.h	30	MessagePipe::EventHandler::OnMessagePipeClosed	MessagePipeEventHandler::on_message_pipe_closed
+remoting/protocol/message_pipe.h	30	MessagePipe::EventHandler::~EventHandler	builtin trait objects are dropped by Rust
+remoting/protocol/message_pipe.h	30	MessagePipe::~MessagePipe	builtin trait objects are dropped by Rust
+remoting/protocol/message_pipe.h	30	MessagePipe::Start	MessagePipe::start
+remoting/protocol/message_pipe.h	30	MessagePipe::Send	MessagePipe::send
+remoting/protocol/network_settings.h	29	(file)	NetworkSettings struct and its NAT traversal flags
+remoting/protocol/network_settings.cc	23	(file)	no other code
+remoting/protocol/network_settings.cc	23	NetworkSettings::NetworkSettings	NetworkSettings::with_flags
+remoting/protocol/network_settings.cc	23	NetworkSettings::NetworkSettings	NetworkSettings::from_session_policies
+remoting/protocol/peer_connection_controls.h	14	(file)	PeerConnectionControls trait
+remoting/protocol/peer_connection_controls.h	14	PeerConnectionControls::SetPreferredBitrates	PeerConnectionControls::set_preferred_bitrates
+remoting/protocol/peer_connection_controls.h	14	PeerConnectionControls::RequestIceRestart	PeerConnectionControls::request_ice_restart
+remoting/protocol/peer_connection_controls.h	14	PeerConnectionControls::RequestSdpRestart	PeerConnectionControls::request_sdp_restart
+remoting/protocol/transport.h	42	(file)	TransportRole, TransportRoute, RouteType and the Transport trait; JingleTransportInfo is an associated type
+remoting/protocol/transport.h	42	Transport::Start	Transport::start
+remoting/protocol/transport.h	42	Transport::ProcessTransportInfo	Transport::process_transport_info
+remoting/protocol/transport.cc	17	(file)	no other code
+remoting/protocol/transport.cc	17	TransportRoute::GetTypeString	TransportRoute::get_type_string
+remoting/protocol/transport.cc	17	TransportRoute::TransportRoute	builtin Default impl: a direct route
+remoting/protocol/session.h	46	(file)	Session trait, State and SessionEventHandler; the authenticator, plugin and transport types are associated types
+remoting/protocol/session.h	46	Session::EventHandler::OnSessionStateChange	SessionEventHandler::on_session_state_change
+remoting/protocol/session.h	46	Session::SetEventHandler	Session::set_event_handler
+remoting/protocol/session.h	46	Session::error	Session::error
+remoting/protocol/session.h	46	Session::jid	Session::jid
+remoting/protocol/session.h	46	Session::authenticator	Session::authenticator
+remoting/protocol/session.h	46	Session::SetTransport	Session::set_transport
+remoting/protocol/session.h	46	Session::Close	Session::close
+remoting/protocol/session.h	46	Session::AddPlugin	Session::add_plugin

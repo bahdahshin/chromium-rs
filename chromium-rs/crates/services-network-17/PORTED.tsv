@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+services/network/web_transport.cc	1323	(file)	missing the Mojo pipe creation in OnConnected(), the LNA check and the throttling controller are not ported; the scheduler, stream and session logic are in datagram, stream and session
+services/network/web_transport.cc	1323	CreateParameters	create_parameters
+services/network/web_transport.cc	1323	ToTimeDelta	missing absl::Duration is not in any crate; SessionStats already carries a TimeDelta
+services/network/web_transport.cc	1323	ToStreamPriority	to_stream_priority
+services/network/web_transport.cc	1323	StatsToMojom	stats_to_mojom
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::StreamVisitor	missing the QUIC visitor object is not ported; the session routes its events to on_stream_can_read and the other on_stream_* methods
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::~StreamVisitor	on_stream_destroyed
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::OnCanRead	on_stream_can_read
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::OnCanWrite	on_stream_can_write
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::OnResetStreamReceived	on_stream_reset_received
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::OnStopSendingReceived	on_stream_stop_sending_received
+services/network/web_transport.cc	1323	WebTransport::Stream::StreamVisitor::OnWriteSideInDataRecvdState	on_stream_write_side_in_data_recvd_state
+services/network/web_transport.cc	1323	WebTransport::Stream::Stream	Stream::new_bidirectional
+services/network/web_transport.cc	1323	WebTransport::Stream::Stream	Stream::new_outgoing
+services/network/web_transport.cc	1323	WebTransport::Stream::Stream	Stream::new_incoming
+services/network/web_transport.cc	1323	WebTransport::Stream::NotifyFinFromClient	notify_fin_from_client
+services/network/web_transport.cc	1323	WebTransport::Stream::SetPriority	set_priority
+services/network/web_transport.cc	1323	WebTransport::Stream::Abort	abort
+services/network/web_transport.cc	1323	WebTransport::Stream::StopSending	stop_sending
+services/network/web_transport.cc	1323	WebTransport::Stream::~Stream	drop_stream
+services/network/web_transport.cc	1323	WebTransport::Stream::bytes_received	bytes_received
+services/network/web_transport.cc	1323	WebTransport::Stream::FinalizeReceiveStats	finalize_receive_stats
+services/network/web_transport.cc	1323	WebTransport::Stream::Init	init
+services/network/web_transport.cc	1323	WebTransport::Stream::OnReadable	missing the Mojo watcher callback is not ported; the session runs send() as a posted task instead
+services/network/web_transport.cc	1323	WebTransport::Stream::Send	send
+services/network/web_transport.cc	1323	WebTransport::Stream::OnWritable	missing the Mojo watcher callback is not ported; the session runs receive() as a posted task instead
+services/network/web_transport.cc	1323	WebTransport::Stream::MaySendFin	may_send_fin
+services/network/web_transport.cc	1323	WebTransport::Stream::Receive	receive
+services/network/web_transport.cc	1323	WebTransport::Stream::OnResetStreamReceived	on_reset_stream_received
+services/network/web_transport.cc	1323	WebTransport::Stream::OnStopSendingReceived	on_stop_sending_received
+services/network/web_transport.cc	1323	WebTransport::Stream::OnWriteSideInDataRecvdState	on_write_side_in_data_recvd_state
+services/network/web_transport.cc	1323	WebTransport::Stream::Dispose	run_posted_task
+services/network/web_transport.cc	1323	WebTransport::Stream::MayDisposeLater	may_dispose_later
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::DatagramWritable	add_writable
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::DatagramWritable	missing binds the Mojo receiver, which the caller does; create_datagram_writable covers the rest
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::~DatagramWritable	missing closes the Mojo receiver, which the caller does
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::SendDatagram	missing Mojo method; the caller calls queue_datagram
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::SetPriority	set_writable_priority
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::Close	missing closes the Mojo pipe with a reason, which the caller does; writable_disconnected drops the queued Datagrams
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::priority	field priority
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::pending_datagrams	field pending
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::group_schedule_order	field group_schedule_order
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::set_group_schedule_order	field group_schedule_order
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::writable_schedule_order	field writable_schedule_order
+services/network/web_transport.cc	1323	WebTransport::DatagramWritable::set_writable_schedule_order	field writable_schedule_order
+services/network/web_transport.cc	1323	WebTransport::WebTransport	missing the caller creates the net client, the Mojo receiver and its disconnect handler; WebTransport::new takes the client and connects it
+services/network/web_transport.cc	1323	WebTransport::~WebTransport	builtin Drop sets torn_down
+services/network/web_transport.cc	1323	WebTransport::NetworkConditionsUpdated	missing needs the throttling controller, which no crate has
+services/network/web_transport.cc	1323	WebTransport::SendDatagram	send_datagram
+services/network/web_transport.cc	1323	WebTransport::CreateDatagramWritable	create_datagram_writable
+services/network/web_transport.cc	1323	WebTransport::QueueDatagram	queue_datagram
+services/network/web_transport.cc	1323	WebTransport::AccountForRemovedPendingDatagram	account_for_removed_pending_datagram
+services/network/web_transport.cc	1323	WebTransport::ScheduleDatagramWritable	schedule_writable
+services/network/web_transport.cc	1323	WebTransport::SelectNextDatagramWritable	select_next_writable
+services/network/web_transport.cc	1323	WebTransport::RescheduleDatagramGroup	reschedule_datagram_group
+services/network/web_transport.cc	1323	WebTransport::MaybeSendDatagrams	maybe_send_datagrams
+services/network/web_transport.cc	1323	WebTransport::CompleteNextDatagram	complete_next
+services/network/web_transport.cc	1323	WebTransport::ScheduleDatagramPump	schedule_pump
+services/network/web_transport.cc	1323	WebTransport::GetOutgoingDatagramExpirationDuration	expiration_duration
+services/network/web_transport.cc	1323	WebTransport::ResetDatagramExpirationTimer	reset_datagram_expiration_timer
+services/network/web_transport.cc	1323	WebTransport::ExpirePendingDatagrams	expire_pending_datagrams
+services/network/web_transport.cc	1323	WebTransport::OnDatagramWritableDisconnected	on_datagram_writable_disconnected
+services/network/web_transport.cc	1323	WebTransport::ClearDatagramState	clear_datagram_state
+services/network/web_transport.cc	1323	WebTransport::MovePendingDatagramToInFlightForTesting	move_pending_datagram_to_in_flight_for_testing
+services/network/web_transport.cc	1323	WebTransport::ExpireNextDatagramForTesting	expire_next_datagram_for_testing
+services/network/web_transport.cc	1323	WebTransport::ExportKeyingMaterial	export_keying_material
+services/network/web_transport.cc	1323	WebTransport::CreateStream	create_stream
+services/network/web_transport.cc	1323	WebTransport::AcceptBidirectionalStream	accept_bidirectional_stream
+services/network/web_transport.cc	1323	WebTransport::AcceptUnidirectionalStream	accept_unidirectional_stream
+services/network/web_transport.cc	1323	WebTransport::SendFin	send_fin
+services/network/web_transport.cc	1323	WebTransport::AbortStream	abort_stream
+services/network/web_transport.cc	1323	WebTransport::StopSending	stop_sending
+services/network/web_transport.cc	1323	WebTransport::SetStreamPriority	set_stream_priority
+services/network/web_transport.cc	1323	WebTransport::SetOutgoingDatagramExpirationDuration	set_outgoing_datagram_expiration_duration
+services/network/web_transport.cc	1323	WebTransport::Close	close
+services/network/web_transport.cc	1323	WebTransport::OnLocalNetworkAccessCheck	missing needs the Local Network Access checker and the URL loader observer, which no crate has
+services/network/web_transport.cc	1323	WebTransport::OnBeforeConnect	on_before_connect
+services/network/web_transport.cc	1323	WebTransport::OnConnected	on_connected
+services/network/web_transport.cc	1323	WebTransport::OnConnectionFailed	on_connection_failed
+services/network/web_transport.cc	1323	WebTransport::OnClosed	on_closed
+services/network/web_transport.cc	1323	WebTransport::OnError	on_error
+services/network/web_transport.cc	1323	WebTransport::OnDraining	on_draining
+services/network/web_transport.cc	1323	WebTransport::OnIncomingBidirectionalStreamAvailable	on_incoming_bidirectional_stream_available
+services/network/web_transport.cc	1323	WebTransport::OnIncomingUnidirectionalStreamAvailable	on_incoming_unidirectional_stream_available
+services/network/web_transport.cc	1323	WebTransport::OnDatagramReceived	on_datagram_received
+services/network/web_transport.cc	1323	WebTransport::OnCanCreateNewOutgoingBidirectionalStream	on_can_create_new_outgoing_bidirectional_stream
+services/network/web_transport.cc	1323	WebTransport::OnCanCreateNewOutgoingUnidirectionalStream	on_can_create_new_outgoing_unidirectional_stream
+services/network/web_transport.cc	1323	WebTransport::OnDatagramProcessed	on_datagram_processed
+services/network/web_transport.cc	1323	WebTransport::GetStats	get_stats
+services/network/web_transport.cc	1323	WebTransport::GetReceiveStreamStats	get_receive_stream_stats
+services/network/web_transport.cc	1323	WebTransport::GetSendStreamStats	get_send_stream_stats
+services/network/web_transport.cc	1323	WebTransport::RegisterSendStream	register_send_stream
+services/network/web_transport.cc	1323	WebTransport::TakeSendStreamStats	take_send_stream_stats
+services/network/web_transport.cc	1323	WebTransport::TearDown	tear_down
+services/network/web_transport.cc	1323	WebTransport::Dispose	dispose
+services/network/web_transport.h	193	(file)	the constants and PendingDatagram are in datagram; the class members are in session, and the Mojo receivers and remotes are the caller's
+services/network/web_transport.h	193	WebTransport::torn_down	torn_down
+services/network/web_transport.h	193	WebTransport::HasFinalReceiveStreamStatsForTesting	has_final_receive_stream_stats_for_testing

@@ -1,0 +1,22 @@
+[package]
+name = "chromeos-ash-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/audio"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+third-party-api = { path = "../third-party-api" }

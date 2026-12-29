@@ -1,0 +1,94 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/scheduler.h	285	(file)	Scheduler, SchedulerImpl and the Sequence types, in scheduler.rs
+gpu/command_buffer/service/scheduler.h	285	Scheduler::graph_validation_enabled	graph_validation_enabled
+gpu/command_buffer/service/scheduler.h	285	Scheduler::task_graph	task_graph
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::task_runner	field task_runner
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::default_priority	field default_priority
+gpu/command_buffer/service/scheduler.h	285	Scheduler::lock	lock
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::SchedulingState::RunsBefore	runs_before
+gpu/command_buffer/service/scheduler.h	285	Scheduler::CreateSequence	Scheduler::create_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::DestroySequence	Scheduler::destroy_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::GetTaskRunner	Scheduler::get_task_runner
+gpu/command_buffer/service/scheduler.h	285	Scheduler::CreateWaitSequence	Scheduler::create_wait_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::DestroyWaitSequence	Scheduler::destroy_wait_sequence
+gpu/command_buffer/service/scheduler.h	285	Scheduler::WaitForSyncTokens	Scheduler::wait_for_sync_tokens
+gpu/command_buffer/service/scheduler.h	285	Scheduler::ShouldYield	Scheduler::should_yield
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::enabled	field enabled
+gpu/command_buffer/service/scheduler.h	285	Scheduler::Sequence::current_priority	field priority
+gpu/command_buffer/service/scheduler.h	285	Scheduler::ScheduleTaskLocked	Scheduler::schedule_task_locked
+gpu/command_buffer/service/scheduler.h	285	Scheduler::OnSequenceEnabledChanged	Scheduler::set_enabled
+gpu/command_buffer/service/scheduler.h	285	Scheduler::OnSequencePriorityChanged	Scheduler::set_sequence_priority
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::scheduled	field running_state
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::running	field running_state
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::HasTasksAndEnabled	has_tasks_and_enabled
+gpu/command_buffer/service/scheduler.h	285	SchedulerImpl::Sequence::IsRunnable	is_runnable
+gpu/command_buffer/service/scheduler.cc	685	(file)	missing GetSchedulerTraceTrack and SchedulingState::WriteIntoTrace are not ported (perfetto tracing only); the rest is in scheduler.rs
+gpu/command_buffer/service/scheduler.cc	685	GetTaskFlowId	get_task_flow_id
+gpu/command_buffer/service/scheduler.cc	685	GetSchedulerTraceTrack	missing tracing only: the perfetto trace track and flow IDs are not ported
+gpu/command_buffer/service/scheduler.cc	685	RecordSchedulerTimeHistogram	record_scheduler_time_histogram
+gpu/command_buffer/service/scheduler.cc	685	RecordSchedulerPercentageHistogram	record_scheduler_percentage_histogram
+gpu/command_buffer/service/scheduler.cc	685	RunTaskWithOrderNumber	run_task_with_order_number
+gpu/command_buffer/service/scheduler.cc	685	ToWaitSequenceId	to_wait_sequence_id
+gpu/command_buffer/service/scheduler.cc	685	FromWaitSequenceId	from_wait_sequence_id
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Task::Task	Task::with_callback
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Task::Task	Task::with_closure
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Task::Task	builtin
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ScopedSetSequencePriority::ScopedSetSequencePriority	ScopedSetSequencePriority::new
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ScopedSetSequencePriority::~ScopedSetSequencePriority	builtin
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Sequence::Sequence	builtin
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Sequence::SetEnabled	set_enabled
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Create	create
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::Scheduler	with_clock_and_histograms
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::~Scheduler	builtin
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::CreateSequence	create_sequence
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::CreateSyncPointClientState	create_sync_point_client_state
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::GetSequence	sequence
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::EnableSequence	enable_sequence
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::DisableSequence	disable_sequence
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::GetSequenceDefaultPriority	get_sequence_default_priority
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::GetSequencePriority	get_sequence_priority
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::SetSequencePriority	set_sequence_priority
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ScheduleTask	schedule_task
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ScheduleTask	schedule_task_closure
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ScheduleTasks	schedule_tasks
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ContinueTask	continue_task
+gpu/command_buffer/service/scheduler.cc	685	Scheduler::ContinueTask	continue_task_closure
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::SchedulingState::WriteIntoTrace	missing tracing only: the perfetto trace track and flow IDs are not ported
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::Sequence	builtin
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::~Sequence	Scheduler::destroy_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::ShouldYieldTo	should_yield_to
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::SetScheduled	set_scheduled
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::UpdateRunningPriority	Scheduler::try_schedule_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::ContinueTask	continue_task
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::BeginTask	Scheduler::execute_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::FinishTask	Scheduler::execute_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::Sequence::OnFrontTaskUnblocked	on_front_task_unblocked
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::SchedulerImpl	with_clock_and_histograms
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::~SchedulerImpl	builtin
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::CreateSequence	create_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::DestroySequence	destroy_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::CreateWaitSequence	create_wait_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::DestroyWaitSequence	destroy_wait_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::WaitForSyncTokens	wait_for_sync_tokens
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetSequence	sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetThreadState	thread
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetTaskRunner	Scheduler::get_task_runner
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ScheduleTaskLocked	schedule_task_locked
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::OnSequenceEnabledChanged	set_enabled
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ShouldYield	should_yield
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::TryScheduleSequence	try_schedule_sequence
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::GetSortedRunnableSequences	get_sorted_runnable_sequences
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::HasAnyUnblockedTasksOnRunner	has_any_unblocked_tasks_on_runner
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::FindNextTaskFromRoot	find_next_task_from_root
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::FindNextTask	find_next_task
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::RunNextTask	run_next_task
+gpu/command_buffer/service/scheduler.cc	685	SchedulerImpl::ExecuteSequence	execute_sequence
+gpu/command_buffer/service/scheduler_task_runner.h	31	(file)	SchedulerTaskRunner: the class, in scheduler_task_runner.rs
+gpu/command_buffer/service/scheduler_task_runner.cc	53	(file)	SchedulerTaskRunner: the class and its ScheduleTaskSink trait, in scheduler_task_runner.rs
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::SchedulerTaskRunner	SchedulerTaskRunner::new
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::ShutDown	SchedulerTaskRunner::shut_down
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostDelayedTask	SchedulerTaskRunner::post_delayed_task
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::PostNonNestableDelayedTask	SchedulerTaskRunner::post_non_nestable_delayed_task
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::RunsTasksInCurrentSequence	SchedulerTaskRunner::runs_tasks_in_current_sequence
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::RunTask	SchedulerTaskRunner::run_task
+gpu/command_buffer/service/scheduler_task_runner.cc	53	SchedulerTaskRunner::~SchedulerTaskRunner	builtin

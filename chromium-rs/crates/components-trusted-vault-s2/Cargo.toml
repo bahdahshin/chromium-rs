@@ -1,0 +1,18 @@
+[package]
+name = "components-trusted-vault-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/trusted_vault"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }

@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	(file)	types and consts: sb_protocol_manager_util.rs (PrefixSize, SbThreatType, V4OperationResult, ListIdentifier, ListInfo, StoreAndHashPrefix)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	CreateSBThreatTypeSet	create_sb_threat_type_set
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::platform_type	ListIdentifier::platform_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::threat_entry_type	ListIdentifier::threat_entry_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::threat_type	ListIdentifier::threat_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::sb_threat_type	ListIdentifier::sb_threat_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::uses_v5_api	ListIdentifier::uses_v5_api
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListIdentifier::operator<	ListIdentifier::cmp
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::list_id	ListInfo::list_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::filename	ListInfo::filename
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::v4_filename	ListInfo::v4_filename
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::sb_threat_type	ListInfo::sb_threat_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::fetch_updates	ListInfo::fetch_updates
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	ListInfo::v5_prefix_size	ListInfo::v5_prefix_size
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	hash<safe_browsing::PlatformType>::operator()	builtin Hash (derived by chromium-proto for PlatformType)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	hash<safe_browsing::ThreatEntryType>::operator()	builtin Hash (derived by chromium-proto for ThreatEntryType)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	hash<safe_browsing::ThreatType>::operator()	builtin Hash (derived by chromium-proto for ThreatType)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.h	280	hash<safe_browsing::ListIdentifier>::operator()	ListIdentifier::hash_value
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	(file)	consts and helper types: sb_protocol_manager_util.rs (SB_V4_URL_PREFIX, SB_V5_URL_PREFIX, STORE_SUFFIX, SbProtocolManagerUtil)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	Unescape	unescape
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	Escape	escape
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GenerateHostVariantsToCheckV5	generate_host_variants_to_check_v5
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GenerateHostVariantsToCheckV4	generate_host_variants_to_check_v4
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SetSbV4UrlPrefixForTesting	set_sb_v4_url_prefix_for_testing
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SetSbV5UrlPrefixForTesting	set_sb_v5_url_prefix_for_testing
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetSbV5UrlPrefix	get_sb_v5_url_prefix
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetReportUrl	SbProtocolManagerUtil::get_report_url
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	operator<<	ListIdentifier::fmt
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetCurrentPlatformType	get_current_platform_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetChromeExtMalwareId	get_chrome_ext_malware_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetChromeUrlApiId	get_chrome_url_api_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlBillingId	get_url_billing_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlCsdDownloadAllowlistId	get_url_csd_download_allowlist_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlCsdAllowlistId	get_url_csd_allowlist_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlHighConfidenceAllowlistId	get_url_high_confidence_allowlist_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlMalwareId	get_url_malware_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlMalBinId	get_url_mal_bin_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlSocEngId	get_url_soc_eng_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlSubresourceFilterId	get_url_subresource_filter_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlSuspiciousSiteId	get_url_suspicious_site_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUrlUwsId	get_url_uws_id
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetUmaSuffixForStore	get_uma_suffix_for_store
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetV5ListPrefixSize	get_v5_list_prefix_size
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetV5PrefixSizeForThreatType	get_v5_prefix_size_for_threat_type
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetV5ListName	get_v5_list_name
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	GetSBThreatTypeForList	get_sb_threat_type_for_list
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	StoreAndHashPrefix::StoreAndHashPrefix	StoreAndHashPrefix::new
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	StoreAndHashPrefix::hash	StoreAndHashPrefix::hash_value
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBThreatTypeSetIsValidForCheckBrowseUrl	sb_threat_type_set_is_valid_for_check_browse_url
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::operator==	ListIdentifier::eq
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::operator!=	builtin PartialEq (ne is derived from eq)
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::hash	ListIdentifier::hash_value
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::ListIdentifier	ListIdentifier::new_v4
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::ListIdentifier	ListIdentifier::from_list_update_response
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListIdentifier::ListIdentifier	ListIdentifier::new_v5
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GetNextBackOffInterval	SbProtocolManagerUtil::get_next_back_off_interval
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GetRequestUrlAndHeaders	SbProtocolManagerUtil::get_request_url_and_headers
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::ComposeUrl	compose_url
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::UpdateHeaders	SbProtocolManagerUtil::update_headers
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::UrlToFullHashes	SbProtocolManagerUtil::url_to_full_hashes
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GetHashPrefix	SbProtocolManagerUtil::get_hash_prefix
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::FullHashToHashPrefix	SbProtocolManagerUtil::full_hash_to_hash_prefix
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::FullHashToSmallestHashPrefix	SbProtocolManagerUtil::full_hash_to_smallest_hash_prefix
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::FullHashMatchesHashPrefix	SbProtocolManagerUtil::full_hash_matches_hash_prefix
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GenerateHostsToCheck	SbProtocolManagerUtil::generate_hosts_to_check
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GeneratePathsToCheck	SbProtocolManagerUtil::generate_paths_to_check
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GeneratePatternsToCheck	SbProtocolManagerUtil::generate_patterns_to_check
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GetFullHash	SbProtocolManagerUtil::get_full_hash
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::CanonicalizeUrl	SbProtocolManagerUtil::canonicalize_url
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::RemoveConsecutiveChars	remove_consecutive_chars
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GenerateHostVariantsToCheck	SbProtocolManagerUtil::generate_host_variants_to_check
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GeneratePathVariantsToCheck	SbProtocolManagerUtil::generate_path_variants_to_check
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::SetClientInfoFromConfig	SbProtocolManagerUtil::set_client_info_from_config
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::SetV5UserAgentHeader	SbProtocolManagerUtil::set_v5_user_agent_header
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	SBProtocolManagerUtil::GetListClientStatesFromStoreStateMap	SbProtocolManagerUtil::get_list_client_states_from_store_state_map
+components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc	733	ListInfo::ListInfo	ListInfo::new
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	(file)	types and consts: prefix_iterator.rs (PrefixIterator)
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator*	PrefixIterator::value
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator[]	PrefixIterator::at
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator=	builtin Clone and Copy (assignment)
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator+=	PrefixIterator::add_assign_int
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator-=	PrefixIterator::sub_assign_int
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator++	PrefixIterator::increment
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator--	PrefixIterator::decrement
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator+	PrefixIterator::add_iter
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator-	PrefixIterator::diff
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator+	PrefixIterator::add_int
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator-	PrefixIterator::sub_int
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator==	PrefixIterator::eq
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator>	PrefixIterator::partial_cmp
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator<	PrefixIterator::partial_cmp
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator>=	PrefixIterator::partial_cmp
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::operator<=	PrefixIterator::partial_cmp
+components/safe_browsing/core/browser/db/prefix_iterator.h	77	PrefixIterator::GetPiece	PrefixIterator::get_piece
+components/safe_browsing/core/browser/db/prefix_iterator.cc	10	(file)	types: prefix_iterator.rs
+components/safe_browsing/core/browser/db/prefix_iterator.cc	10	PrefixIterator::PrefixIterator	PrefixIterator::new
+components/safe_browsing/core/browser/db/prefix_iterator.cc	10	PrefixIterator::PrefixIterator	builtin Clone (copy constructor)
+components/safe_browsing/core/browser/db/util.h	39	(file)	types: util.rs (ClientCallbackType, SubresourceFilterType, SubresourceFilterLevel, SubresourceFilterMatch, ThreatMetadata)
+components/safe_browsing/core/browser/db/util.cc	24	(file)	types: util.rs
+components/safe_browsing/core/browser/db/util.cc	24	ThreatMetadata::ToTracedValue	ThreatMetadata::to_traced_value
+components/variations/net/variations_http_headers.h	84	(file)	types and consts: variations_http_headers.rs (CLIENT_DATA_HEADER, Owner, InIncognito, SignedIn, VariationsHeaders, GoogleWebVisibility)
+components/variations/net/variations_http_headers.h	84	InIncognitoFromBool	in_incognito_from_bool
+components/variations/net/variations_http_headers.cc	284	(file)	types: variations_http_headers.rs (UrlValidationResult, RequestContextCategory)
+components/variations/net/variations_http_headers.cc	284	LogRequestContextHistogram	log_request_context_histogram
+components/variations/net/variations_http_headers.cc	284	GetUrlValidationResult	get_url_validation_result
+components/variations/net/variations_http_headers.cc	284	GetHeaderValue	get_header_value
+components/variations/net/variations_http_headers.cc	284	IsFirstPartyContextImpl	is_first_party_context_impl
+components/variations/net/variations_http_headers.cc	284	IsFirstPartyContext	is_first_party_context
+components/variations/net/variations_http_headers.cc	284	IsFirstPartyContext	is_first_party_context_for_url_request
+components/variations/net/variations_http_headers.cc	284	GetVariationsHeaderValueToAppend	get_variations_header_value_to_append
+components/variations/net/variations_http_headers.cc	284	AppendVariationsHeader	append_variations_header
+components/variations/net/variations_http_headers.cc	284	AppendVariationsHeader	append_variations_header_for_url_request
+components/variations/net/variations_http_headers.cc	284	AppendVariationsHeaderWithCustomValue	append_variations_header_with_custom_value
+components/variations/net/variations_http_headers.cc	284	AppendVariationsHeaderWithCustomValue	append_variations_header_with_custom_value_for_url_request
+components/variations/net/variations_http_headers.cc	284	ShouldAppendVariationsHeader	should_append_variations_header
+components/variations/net/variations_http_headers.cc	284	RemoveVariationsHeaderIfNeeded	remove_variations_header_if_needed
+components/variations/net/variations_http_headers.cc	284	SetVariationsRedirectCallback	missing the OnRedirectCallback of services-network-s7 gets no RedirectInfo, which the C++ callback needs for redirect_info.new_url
+components/variations/net/variations_http_headers.cc	284	CreateSimpleURLLoaderWithVariationsHeader	missing depends on SetVariationsRedirectCallback (row 118); the URL loader callback cannot be installed as the C++ one
+components/variations/net/variations_http_headers.cc	284	HasVariationsHeader	has_variations_header
+components/variations/net/variations_http_headers.cc	284	GetVariationsHeader	get_variations_header
+components/variations/net/variations_http_headers.cc	284	UpdateCorsExemptHeaderForVariations	update_cors_exempt_header_for_variations
+components/variations/synthetic_trials.h	60	(file)	types: synthetic_trials.rs (SyntheticTrialAnnotationMode, SyntheticTrialGroup, SyntheticTrialObserver)
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::active_group	SyntheticTrialGroup::active_group
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::trial_name	SyntheticTrialGroup::trial_name
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::group_name	SyntheticTrialGroup::group_name
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::id	SyntheticTrialGroup::id
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::start_time	SyntheticTrialGroup::start_time
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::annotation_mode	SyntheticTrialGroup::annotation_mode
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::external_experiment_id	SyntheticTrialGroup::external_experiment_id
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::SetStartTime	SyntheticTrialGroup::set_start_time
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::SetAnnotationMode	SyntheticTrialGroup::set_annotation_mode
+components/variations/synthetic_trials.h	60	SyntheticTrialGroup::set_external_experiment_id	SyntheticTrialGroup::set_external_experiment_id
+components/variations/synthetic_trials.h	60	SyntheticTrialObserver::OnSyntheticTrialsChanged	SyntheticTrialObserver::on_synthetic_trials_changed
+components/variations/synthetic_trials.cc	22	(file)	types: synthetic_trials.rs
+components/variations/synthetic_trials.cc	22	SyntheticTrialGroup::SyntheticTrialGroup	SyntheticTrialGroup::new
+components/variations/synthetic_trials.cc	22	SyntheticTrialGroup::SetTrialName	SyntheticTrialGroup::set_trial_name
+components/variations/synthetic_trials.cc	22	SyntheticTrialGroup::SetGroupName	SyntheticTrialGroup::set_group_name

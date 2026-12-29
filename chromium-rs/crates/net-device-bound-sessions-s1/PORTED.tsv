@@ -1,0 +1,280 @@
+# C++ file	lines	function	in Rust
+net/device_bound_sessions/refresh_result.h	18	(file)	types
+net/device_bound_sessions/session_key.h	18	(file)	types
+net/device_bound_sessions/session_key.h	18	SessionKey::AbslHashValue	builtin derive Hash
+net/device_bound_sessions/session_usage.h	22	(file)	types
+net/device_bound_sessions/session_usage.cc	16	(file)	types
+net/device_bound_sessions/session_usage.cc	16	IsInScope	is_in_scope
+net/device_bound_sessions/session_usage.cc	16	GetMaxUsage	get_max_usage
+net/device_bound_sessions/cookie_access_check_params.h	12	(file)	types
+net/device_bound_sessions/deletion_reason.h	23	(file)	types
+net/device_bound_sessions/deletion_reason.h	23	LogSessionDeletionReason	log_session_deletion_reason
+net/device_bound_sessions/session_access.h	27	(file)	types
+net/device_bound_sessions/session_access.cc	19	(file)	types
+net/device_bound_sessions/session_access.cc	19	SessionAccess::SessionAccess	new
+net/device_bound_sessions/session_access.cc	19	SessionAccess::SessionAccess	with_cookies
+net/device_bound_sessions/failed_request.h	20	(file)	types
+net/device_bound_sessions/failed_request.cc	9	(file)	types
+net/device_bound_sessions/session_error.h	110	(file)	types
+net/device_bound_sessions/inclusion_result.h	9	(file)	types
+net/device_bound_sessions/session_params.h	49	(file)	types
+net/device_bound_sessions/session_inclusion_rules.h	56	(file)	types
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::may_include_site_for_testing	may_include_site_for_testing
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::origin	origin
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::includes_site	includes_site
+net/device_bound_sessions/session_challenge_param.h	32	(file)	types
+net/device_bound_sessions/session_challenge_param.h	32	SessionChallengeParam::session_id	session_id
+net/device_bound_sessions/session_challenge_param.h	32	SessionChallengeParam::challenge	challenge
+net/device_bound_sessions/session_challenge_param.cc	74	(file)	types
+net/device_bound_sessions/session_challenge_param.cc	74	SessionChallengeParam::SessionChallengeParam	new
+net/device_bound_sessions/session_challenge_param.cc	74	SessionChallengeParam::ParseItem	parse_item
+net/device_bound_sessions/session_challenge_param.cc	74	SessionChallengeParam::CreateIfValid	create_if_valid
+net/device_bound_sessions/cookie_craving_display.h	30	(file)	types
+net/device_bound_sessions/cookie_craving_display.cc	25	(file)	types
+net/device_bound_sessions/cookie_craving_display.cc	25	CookieCravingDisplay::CookieCravingDisplay	new
+net/device_bound_sessions/url_rule_display.h	24	(file)	types
+net/device_bound_sessions/url_rule_display.cc	15	(file)	types
+net/device_bound_sessions/url_rule_display.cc	15	UrlRuleDisplay::UrlRuleDisplay	new
+net/device_bound_sessions/session_inclusion_rules_display.h	26	(file)	types
+net/device_bound_sessions/session_inclusion_rules_display.cc	20	(file)	types
+net/device_bound_sessions/session_inclusion_rules_display.cc	20	SessionInclusionRulesDisplay::SessionInclusionRulesDisplay	new
+net/device_bound_sessions/session_display.h	38	(file)	types
+net/device_bound_sessions/session_display.cc	24	(file)	types
+net/device_bound_sessions/session_display.cc	24	SessionDisplay::SessionDisplay	new
+net/device_bound_sessions/challenge_result.h	11	(file)	types
+net/device_bound_sessions/session_event.h	106	(file)	types
+net/device_bound_sessions/session_event.cc	110	(file)	types
+net/device_bound_sessions/session_event.cc	110	SessionEvent::SessionEvent	with_site
+net/device_bound_sessions/session_event.cc	110	ChallengeEventDetails::ChallengeEventDetails	new
+net/device_bound_sessions/session_event.cc	110	TerminationEventDetails::TerminationEventDetails	new
+net/device_bound_sessions/session_event.cc	110	SessionEvent::MakeCreationEvent	make_creation_event
+net/device_bound_sessions/session_event.cc	110	SessionEvent::MakeRefreshEvent	make_refresh_event
+net/device_bound_sessions/session_event.cc	110	SessionEvent::MakeChallengeEvent	make_challenge_event
+net/device_bound_sessions/session_event.cc	110	SessionEvent::MakeTerminationEvent	make_termination_event
+net/device_bound_sessions/dbsc_request.h	66	(file)	types
+net/device_bound_sessions/dbsc_request.h	66	DbscRequest::unnormalized_request	unnormalized_request
+net/device_bound_sessions/dbsc_request.cc	95	(file)	types
+net/device_bound_sessions/dbsc_request.cc	95	NormalizeUrl	normalize_url
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::DbscRequest	new
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::device_bound_session_usage	device_bound_session_usage
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::set_device_bound_session_usage	set_device_bound_session_usage
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::device_bound_session_deferrals	device_bound_session_deferrals
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::device_bound_session_access_callback	device_bound_session_access_callback
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::GetWeakPtr	get_weak_ptr
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::net_log	net_log
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::initiator	initiator
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::context	context
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::ShouldForceIgnoreSiteForCookies	should_force_ignore_site_for_cookies
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::site_for_cookies	site_for_cookies
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::isolation_info	isolation_info
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::force_main_frame_for_same_site_cookies	force_main_frame_for_same_site_cookies
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::method	method
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::ignore_unsafe_method_for_same_site_lax	ignore_unsafe_method_for_same_site_lax
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::maybe_sent_cookies	maybe_sent_cookies
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::network_delegate	network_delegate
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::device_bound_session_mode	device_bound_session_mode
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::load_flags	load_flags
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::url	url
+net/device_bound_sessions/dbsc_request.cc	95	DbscRequest::url_chain	url_chain
+net/device_bound_sessions/cookie_craving.h	72	(file)	types
+net/device_bound_sessions/session.h	135	(file)	types
+net/device_bound_sessions/session.h	135	Session::set_unexportable_key_id	set_unexportable_key_id
+net/device_bound_sessions/session.h	135	Session::unexportable_key_id	unexportable_key_id
+net/device_bound_sessions/session.h	135	Session::set_unexportable_attestation_key_id	set_unexportable_attestation_key_id
+net/device_bound_sessions/session.h	135	Session::maybe_unexportable_attestation_key_id	maybe_unexportable_attestation_key_id
+net/device_bound_sessions/session.h	135	Session::id	id
+net/device_bound_sessions/session.h	135	Session::refresh_url	refresh_url
+net/device_bound_sessions/session.h	135	Session::cached_challenge	cached_challenge
+net/device_bound_sessions/session.h	135	Session::creation_date	creation_date
+net/device_bound_sessions/session.h	135	Session::expiry_date	expiry_date
+net/device_bound_sessions/session.h	135	Session::should_defer_when_expired	should_defer_when_expired
+net/device_bound_sessions/session.h	135	Session::cookies	cookies
+net/device_bound_sessions/session.h	135	Session::attempted_proactive_refresh_since_last_success	attempted_proactive_refresh_since_last_success
+net/device_bound_sessions/session.h	135	Session::set_cached_challenge	set_cached_challenge
+net/device_bound_sessions/session.h	135	Session::set_creation_date	set_creation_date
+net/device_bound_sessions/session.h	135	Session::set_expiry_date	set_expiry_date
+net/device_bound_sessions/session.h	135	Session::origin	origin
+net/device_bound_sessions/session.h	135	Session::includes_site	includes_site
+net/device_bound_sessions/session.h	135	Session::allowed_refresh_initiators	allowed_refresh_initiators
+net/device_bound_sessions/session.h	135	Session::set_allowed_refresh_initiators	set_allowed_refresh_initiators
+net/device_bound_sessions/registration_fetcher_param.h	81	(file)	types
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::registration_endpoint	registration_endpoint
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::referring_origin	referring_origin
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::supported_algos	supported_algos
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::challenge	challenge
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::authorization	authorization
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::provider_params	provider_params
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::attestation_mode	attestation_mode
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::TakeRegistrationEndpoint	take_registration_endpoint
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::TakeReferringOrigin	take_referring_origin
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::TakeChallenge	take_challenge
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::TakeAuthorization	take_authorization
+net/device_bound_sessions/session_service.h	172	(file)	types
+net/device_bound_sessions/session_service.h	172	AbslStringify	fmt
+net/device_bound_sessions/session_service.h	172	SessionService::RegisterBoundSession	register_bound_session
+net/device_bound_sessions/session_service.h	172	SessionService::ShouldDefer	should_defer
+net/device_bound_sessions/session_service.h	172	SessionService::DeferRequestForRefresh	defer_request_for_refresh
+net/device_bound_sessions/session_service.h	172	SessionService::SetChallengeForBoundSession	set_challenge_for_bound_session
+net/device_bound_sessions/session_service.h	172	SessionService::GetAllSessionsAsync	get_all_sessions_async
+net/device_bound_sessions/session_service.h	172	SessionService::GetAllSessionDisplaysAsync	get_all_session_displays_async
+net/device_bound_sessions/session_service.h	172	SessionService::DeleteSessionAndNotify	delete_session_and_notify
+net/device_bound_sessions/session_service.h	172	SessionService::DeleteAllSessions	delete_all_sessions
+net/device_bound_sessions/session_service.h	172	SessionService::AddObserver	add_observer
+net/device_bound_sessions/session_service.h	172	SessionService::AddEventObserver	add_event_observer
+net/device_bound_sessions/session_service.h	172	SessionService::GetSession	get_session
+net/device_bound_sessions/session_service.h	172	SessionService::AddSession	add_session
+net/device_bound_sessions/session_service.h	172	SessionService::GetLatestSignedRefreshChallenge	get_latest_signed_refresh_challenge
+net/device_bound_sessions/session_service.h	172	SessionService::SetLatestSignedRefreshChallenge	set_latest_signed_refresh_challenge
+net/device_bound_sessions/session_service.h	172	SessionService::TryConsumeSigningQuota	try_consume_signing_quota
+net/device_bound_sessions/session_service.h	172	SessionService::HandleResponseHeaders	handle_response_headers
+net/device_bound_sessions/session_service.h	172	SessionService::HandleGenerateKeyHeader	handle_generate_key_header
+net/device_bound_sessions/session_service.h	172	SessionService::SelectClientCertificate	select_client_certificate
+net/device_bound_sessions/session_service.h	172	SessionService::PrewarmSessionsForUrl	prewarm_sessions_for_url
+net/device_bound_sessions/session_service.cc	48	(file)	types
+net/device_bound_sessions/session_service.cc	48	SessionService::DeferralParams::DeferralParams	pending
+net/device_bound_sessions/session_service.cc	48	SessionService::DeferralParams::DeferralParams	with_session_id
+net/device_bound_sessions/session_service.cc	48	SessionService::Create	create
+net/shared_dictionary/shared_dictionary.h	22	(file)	types
+net/shared_dictionary/shared_dictionary.h	22	SharedDictionary::ReadAll	read_all
+net/shared_dictionary/shared_dictionary.h	22	SharedDictionary::data	data
+net/shared_dictionary/shared_dictionary.h	22	SharedDictionary::size	size
+net/shared_dictionary/shared_dictionary.h	22	SharedDictionary::hash	hash
+net/shared_dictionary/shared_dictionary.h	22	SharedDictionary::id	id
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	(file)	types
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::frame_origin	frame_origin
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::top_frame_site	top_frame_site
+net/shared_dictionary/shared_dictionary_isolation_key.cc	65	(file)	types
+net/shared_dictionary/shared_dictionary_isolation_key.cc	65	SharedDictionaryIsolationKey::GetPervasiveIsolationKey	get_pervasive_isolation_key
+net/shared_dictionary/shared_dictionary_isolation_key.cc	65	SharedDictionaryIsolationKey::MaybeCreate	maybe_create
+net/shared_dictionary/shared_dictionary_isolation_key.cc	65	SharedDictionaryIsolationKey::MaybeCreate	maybe_create_from_network_isolation_key
+net/shared_dictionary/shared_dictionary_isolation_key.cc	65	SharedDictionaryIsolationKey::SharedDictionaryIsolationKey	new
+net/shared_dictionary/shared_dictionary_getter.h	16	(file)	types
+net/device_bound_sessions/session_key.h	18	SessionKey::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_key.h	18	SessionKey::operator<=>	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_access.h	27	SessionAccess::~SessionAccess	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_access.h	27	SessionAccess::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_access.h	27	SessionAccess::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_access.h	27	SessionAccess::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::FailedRequest	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::~FailedRequest	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::FailedRequest	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::FailedRequest	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/failed_request.h	20	FailedRequest::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_error.h	110	SessionError::SessionError	new
+net/device_bound_sessions/session_error.h	110	SessionError::~SessionError	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_error.h	110	SessionError::SessionError	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_error.h	110	SessionError::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_error.h	110	SessionError::GetDeletionReason	missing defined in session_error.cc, which is not in this slice
+net/device_bound_sessions/session_error.h	110	SessionError::IsServerError	missing defined in session_error.cc, which is not in this slice
+net/device_bound_sessions/session_error.h	110	SessionError::GetRefreshResult	missing defined in session_error.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::Create	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::SessionInclusionRules	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::~SessionInclusionRules	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::operator==	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::EvaluateRequestUrl	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::MayIncludeOrigin	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::AllowsRefreshForInitiator	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::num_url_rules_for_testing	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::ToProto	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::CreateFromProto	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::ToDisplay	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::DebugString	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::SessionInclusionRules	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::SetIncludeSite	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_inclusion_rules.h	56	SessionInclusionRules::AddUrlRuleIfValid	missing defined in session_inclusion_rules.cc, which is not in this slice
+net/device_bound_sessions/session_challenge_param.h	32	SessionChallengeParam::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_challenge_param.h	32	SessionChallengeParam::~SessionChallengeParam	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving_display.h	30	CookieCravingDisplay::~CookieCravingDisplay	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving_display.h	30	CookieCravingDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving_display.h	30	CookieCravingDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving_display.h	30	CookieCravingDisplay::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/url_rule_display.h	24	UrlRuleDisplay::~UrlRuleDisplay	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/url_rule_display.h	24	UrlRuleDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/url_rule_display.h	24	UrlRuleDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/url_rule_display.h	24	UrlRuleDisplay::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules_display.h	26	SessionInclusionRulesDisplay::~SessionInclusionRulesDisplay	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules_display.h	26	SessionInclusionRulesDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules_display.h	26	SessionInclusionRulesDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_inclusion_rules_display.h	26	SessionInclusionRulesDisplay::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_display.h	38	SessionDisplay::~SessionDisplay	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_display.h	38	SessionDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_display.h	38	SessionDisplay::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_display.h	38	SessionDisplay::operator==	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::CreationEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::CreationEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::~CreationEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::CreationEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	CreationEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::RefreshEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::RefreshEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::~RefreshEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::RefreshEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	RefreshEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	ChallengeEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	ChallengeEventDetails::~ChallengeEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	ChallengeEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	TerminationEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	TerminationEventDetails::~TerminationEventDetails	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	TerminationEventDetails::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	SessionEvent::~SessionEvent	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	SessionEvent::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session_event.h	106	SessionEvent::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/dbsc_request.h	66	DbscRequest::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/dbsc_request.h	66	DbscRequest::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/dbsc_request.h	66	DbscRequest::~DbscRequest	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::Create	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CookieCraving	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CookieCraving	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::~CookieCraving	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::IsValid	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::IsSatisfiedBy	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::DebugString	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::IsEqualForTesting	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CreateUnsafeForTesting	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::ToProto	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CreateFromProto	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::ToDisplay	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::ShouldIncludeForRequest	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CanSetBoundCookie	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CreateCanonicalCookieForRequest	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CookieCraving	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/cookie_craving.h	72	CookieCraving::CookieCraving	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/cookie_craving.h	72	operator<<	missing defined in cookie_craving.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::~Session	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/session.h	135	Session::CreateIfValid	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::CreateFromProto	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::ToProto	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::ToDisplay	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::IsInScope	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::MinimumBoundCookieLifetime	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::MinimumBoundCookieLifetime	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::IsEqualForTesting	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::RecordAccess	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::IncludesUrl	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::IsVisibleToOrigin	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::AllowedToInitiateRefresh	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::ShouldBackoff	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::InformOfRefreshResult	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::CanSetBoundCookie	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::TakeLastProactiveRefreshOpportunity	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::TakeLastProactiveRefreshOpportunityMinimumCookieLifetime	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::Session	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/session.h	135	Session::Session	missing defined in session.cc, which is not in this slice
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::RegistrationFetcherParam	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::operator=	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::~RegistrationFetcherParam	builtin derive, or = default in the C++ .cc
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::CreateIfValid	missing defined in registration_fetcher_param.cc, which is not in this slice
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::CreateInstanceForTesting	missing defined in registration_fetcher_param.cc, which is not in this slice
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::RegistrationFetcherParam	missing defined in registration_fetcher_param.cc, which is not in this slice
+net/device_bound_sessions/registration_fetcher_param.h	81	RegistrationFetcherParam::ParseItem	missing defined in registration_fetcher_param.cc, which is not in this slice
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::~SharedDictionaryIsolationKey	builtin derive, or = default in the C++ .cc
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::operator=	builtin derive, or = default in the C++ .cc
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::operator=	builtin derive, or = default in the C++ .cc
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::operator==	builtin derive, or = default in the C++ .cc
+net/shared_dictionary/shared_dictionary_isolation_key.h	38	SharedDictionaryIsolationKey::operator<=>	builtin derive, or = default in the C++ .cc

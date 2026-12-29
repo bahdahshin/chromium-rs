@@ -1,0 +1,84 @@
+# C++ file	lines	function	in Rust
+remoting/base/cloud_service_client.h	123	(file)	callback types of the client (GenerateHostTokenCallback and the others); the traffic annotations are in the .cc
+remoting/base/cloud_service_client.cc	471	(file)	traffic annotations (their text is not copied); the constants kFtlResourceSeparator and the paths are in the functions
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::CloudServiceClient	CloudServiceClient::new
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::ProvisionGceInstance	CloudServiceClient::provision_gce_instance
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::SendHeartbeat	CloudServiceClient::send_heartbeat
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::UpdateRemoteAccessHost	CloudServiceClient::update_remote_access_host
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::GenerateHostToken	CloudServiceClient::generate_host_token
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::GenerateIceConfig	CloudServiceClient::generate_ice_config
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::VerifySessionToken	CloudServiceClient::verify_session_token
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::ReauthorizeHost	CloudServiceClient::reauthorize_host
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::CancelPendingRequests	CloudServiceClient::cancel_pending_requests
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::ExecuteRequest	CloudServiceClient::execute_request
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::CreateForChromotingRobotAccount	CloudServiceClient::create_for_chromoting_robot_account
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::CreateForGcpProject	CloudServiceClient::create_for_gcp_project
+remoting/base/cloud_service_client.cc	471	CloudServiceClient::CreateForGceDefaultServiceAccount	CloudServiceClient::create_for_gce_default_service_account
+remoting/base/crash/crashpad_database_manager.h	71	(file)	the Logger interface is remoting-host-s9 Logger, re-exported; kDefaultCrashpadUploadUrl and kMaxCrashpadUploadUrlChars are DEFAULT_CRASHPAD_UPLOAD_URL and MAX_CRASHPAD_UPLOAD_URL_CHARS
+remoting/base/crash/crashpad_database_manager.h	71	CrashpadDatabaseManager::Logger::Log	Logger::log
+remoting/base/crash/crashpad_database_manager.h	71	CrashpadDatabaseManager::Logger::LogError	Logger::log_error
+remoting/base/crash/crashpad_database_manager.cc	357	(file)	constants kMaxReportsToLog, kMaxReportsToRetain and kMaxReportAgeDays; the per-thread cache of the database path
+remoting/base/crash/crashpad_database_manager.cc	357	FormatTime	format_time
+remoting/base/crash/crashpad_database_manager.cc	357	NormalizeCrashpadDatabasePath	normalize_crashpad_database_path
+remoting/base/crash/crashpad_database_manager.cc	357	GetCrashpadDatabasePath	get_crashpad_database_path
+remoting/base/crash/crashpad_database_manager.cc	357	GetCrashpadDatabasePathWithoutCreating	get_crashpad_database_path_without_creating
+remoting/base/crash/crashpad_database_manager.cc	357	IsValidCrashpadUploadUrlOverride	is_valid_crashpad_upload_url_override
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::CrashpadDatabaseManager	CrashpadDatabaseManager::new
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::InitializeCrashpadDatabase	CrashpadDatabaseManager::initialize_crashpad_database
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::InitializeCrashpadDatabaseAtResolvedPath	CrashpadDatabaseManager::initialize_crashpad_database_at_resolved_path
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::InitializeCrashpadDatabaseWithoutCreating	CrashpadDatabaseManager::initialize_crashpad_database_without_creating
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::InspectPreparedCrashpadDatabase	CrashpadDatabaseManager::inspect_prepared_crashpad_database
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::EnableReportUploads	CrashpadDatabaseManager::enable_report_uploads
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LogCompletedCrashpadReports	CrashpadDatabaseManager::log_completed_crashpad_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LogPendingCrashpadReports	CrashpadDatabaseManager::log_pending_crashpad_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::CleanupCompletedCrashpadReports	CrashpadDatabaseManager::cleanup_completed_crashpad_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::Reset	CrashpadDatabaseManager::reset
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LoadCompletedReports	CrashpadDatabaseManager::load_completed_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LoadPendingReports	CrashpadDatabaseManager::load_pending_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::SortCrashReports	sort_crash_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LogCrashReportInfo	CrashpadDatabaseManager::log_crash_report_info
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::LogCrashReports	CrashpadDatabaseManager::log_crash_reports
+remoting/base/crash/crashpad_database_manager.cc	357	CrashpadDatabaseManager::CleanupCrashReports	CrashpadDatabaseManager::cleanup_crash_reports
+remoting/base/crash/crashpad_database_posix.h	66	(file)	the Syscalls interface is the trait CredentialSyscalls; the declarations of the ScopedEffectiveCredentials class and the internal:: hooks are types and functions
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::GetEuid	CredentialSyscalls::get_euid
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::GetEgid	CredentialSyscalls::get_egid
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::GetThreadCount	CredentialSyscalls::get_thread_count
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::GetGroups	CredentialSyscalls::get_groups
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::SetGroups	CredentialSyscalls::set_groups
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::SetEgid	CredentialSyscalls::set_egid
+remoting/base/crash/crashpad_database_posix.h	66	ScopedEffectiveCredentials::Syscalls::SetEuid	CredentialSyscalls::set_euid
+remoting/base/crash/crashpad_database_posix.cc	301	(file)	the constant of the thread count and the helpers of internal:: are in the functions below; the Syscalls destructor is builtin (trait)
+remoting/base/crash/crashpad_database_posix.cc	301	IsSingleThreadCount	is_single_thread_count
+remoting/base/crash/crashpad_database_posix.cc	301	HasTrustedCrashpadDatabaseAncestorsImpl	has_trusted_crashpad_database_ancestors_impl
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::GetEuid	missing std cannot make the system call get_euid (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::GetEgid	missing std cannot make the system call get_egid (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::GetThreadCount	missing std cannot make the system call get_thread_count (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::GetGroups	missing std cannot make the system call get_groups (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::SetGroups	missing std cannot make the system call set_groups (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::SetEgid	missing std cannot make the system call set_egid (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	SystemCredentialSyscalls::SetEuid	missing std cannot make the system call set_euid (getegid, geteuid, getgroups, setgroups, setegid or seteuid); the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	GetSystemCredentialSyscalls	missing the process-wide system implementation needs the libc credential calls, which std does not have; the caller supplies a CredentialSyscalls
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::SwitchTo	ScopedEffectiveCredentials::switch_to
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::SwitchToForTesting	ScopedEffectiveCredentials::switch_to
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::SwitchToImpl	ScopedEffectiveCredentials::switch_to
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::ScopedEffectiveCredentials	ScopedEffectiveCredentials::no_switch
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::ScopedEffectiveCredentials	builtin struct literal in ScopedEffectiveCredentials::switch_to
+remoting/base/crash/crashpad_database_posix.cc	301	ScopedEffectiveCredentials::~ScopedEffectiveCredentials	builtin Drop for ScopedEffectiveCredentials
+remoting/base/crash/crashpad_database_posix.cc	301	IsSingleThreadedForTesting	is_single_threaded_for_testing
+remoting/base/crash/crashpad_database_posix.cc	301	IsSingleThreadCountForTesting	is_single_thread_count_for_testing
+remoting/base/crash/crashpad_database_posix.cc	301	IsTrustedCrashpadDatabaseOwnerAndMode	is_trusted_crashpad_database_owner_and_mode
+remoting/base/crash/crashpad_database_posix.cc	301	HasTrustedCrashpadDatabaseAncestors	has_trusted_crashpad_database_ancestors
+remoting/base/crash/crashpad_database_posix.cc	301	HasTrustedCrashpadDatabaseAncestorsForTesting	has_trusted_crashpad_database_ancestors_for_testing
+remoting/base/crash/crashpad_database_posix.cc	301	IsInitializedCrashpadDatabase	is_initialized_crashpad_database
+remoting/base/crash/crashpad_database_posix.cc	301	PrepareDatabaseForInspection	prepare_database_for_inspection
+remoting/base/directory_service_client.h	81	(file)	callback types of the client (DeleteHostCallback and the others)
+remoting/base/directory_service_client.cc	256	(file)	traffic annotations (their text is not copied)
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::DirectoryServiceClient	DirectoryServiceClient::new
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::DeleteHost	DirectoryServiceClient::delete_host
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::GetHostList	DirectoryServiceClient::get_host_list
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::GetManagedChromeOsHost	DirectoryServiceClient::get_managed_chrome_os_host
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::LegacyHeartbeat	DirectoryServiceClient::legacy_heartbeat
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::RegisterHost	DirectoryServiceClient::register_host
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::SendHeartbeat	DirectoryServiceClient::send_heartbeat
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::CancelPendingRequests	DirectoryServiceClient::cancel_pending_requests
+remoting/base/directory_service_client.cc	256	DirectoryServiceClient::ExecuteRequest	DirectoryServiceClient::execute_request

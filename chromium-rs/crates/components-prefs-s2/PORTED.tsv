@@ -1,0 +1,229 @@
+# C++ file	lines	function	in Rust
+components/prefs/pref_service.h	213	(file)	Preference PreferenceValueAndStore IncludeDefaults PrefInitializationStatus
+components/prefs/pref_service.h	213	PrefService::Preference::name	Preference::name
+components/prefs/pref_service.h	213	PrefService::Preference::GetType	Preference::get_type
+components/prefs/pref_service.h	213	PrefService::Preference::registration_flags	Preference::registration_flags
+components/prefs/pref_service.h	213	PrefService::Preference::pref_value_store	field pref_value_store
+components/prefs/pref_service.cc	580	(file)	PrefInitializationStatus IncludeDefaults PreferenceValueAndStore Preference PersistentPrefStoreLoadingObserver
+components/prefs/pref_service.cc	580	PrefService::PersistentPrefStoreLoadingObserver:: PersistentPrefStoreLoadingObserver	PersistentPrefStoreLoadingObserver
+components/prefs/pref_service.cc	580	PrefService::PersistentPrefStoreLoadingObserver::OnInitializationCompleted	on_initialization_completed
+components/prefs/pref_service.cc	580	PrefService::PrefService	PrefService::new
+components/prefs/pref_service.cc	580	PrefService::~PrefService	builtin Drop
+components/prefs/pref_service.cc	580	PrefService::InitFromStorage	PrefService::init_from_storage
+components/prefs/pref_service.cc	580	PrefService::CheckPrefsLoaded	PrefService::check_prefs_loaded
+components/prefs/pref_service.cc	580	PrefService::CommitPendingWrite	PrefService::commit_pending_write
+components/prefs/pref_service.cc	580	PrefService::SchedulePendingLossyWrites	PrefService::schedule_pending_lossy_writes
+components/prefs/pref_service.cc	580	PrefService::GetBoolean	PrefService::get_boolean
+components/prefs/pref_service.cc	580	PrefService::GetInteger	PrefService::get_integer
+components/prefs/pref_service.cc	580	PrefService::GetDouble	PrefService::get_double
+components/prefs/pref_service.cc	580	PrefService::GetString	PrefService::get_string
+components/prefs/pref_service.cc	580	PrefService::GetFilePath	PrefService::get_file_path
+components/prefs/pref_service.cc	580	PrefService::GetLanguageTag	missing base::i18n::LanguageTag is not in the crates, so the getter cannot return one
+components/prefs/pref_service.cc	580	PrefService::HasPrefPath	PrefService::has_pref_path
+components/prefs/pref_service.cc	580	PrefService::IteratePreferenceValues	PrefService::iterate_preference_values
+components/prefs/pref_service.cc	580	PrefService::GetPreferenceValues	PrefService::get_preference_values
+components/prefs/pref_service.cc	580	PrefService::GetPreferencesValueAndStore	PrefService::get_preferences_value_and_store
+components/prefs/pref_service.cc	580	PrefService::FindPreference	PrefService::find_preference
+components/prefs/pref_service.cc	580	PrefService::ReadOnly	PrefService::read_only
+components/prefs/pref_service.cc	580	PrefService::GetInitializationStatus	PrefService::get_initialization_status
+components/prefs/pref_service.cc	580	PrefService::GetAllPrefStoresInitializationStatus	PrefService::get_all_pref_stores_initialization_status
+components/prefs/pref_service.cc	580	PrefService::IsManagedPreference	PrefService::is_managed_preference
+components/prefs/pref_service.cc	580	PrefService::IsPreferenceManagedByCustodian	PrefService::is_preference_managed_by_custodian
+components/prefs/pref_service.cc	580	PrefService::IsUserModifiablePreference	PrefService::is_user_modifiable_preference
+components/prefs/pref_service.cc	580	PrefService::GetValue	PrefService::get_value
+components/prefs/pref_service.cc	580	PrefService::GetDict	PrefService::get_dict
+components/prefs/pref_service.cc	580	PrefService::GetList	PrefService::get_list
+components/prefs/pref_service.cc	580	PrefService::GetUserPrefValue	PrefService::get_user_pref_value
+components/prefs/pref_service.cc	580	PrefService::SetDefaultPrefValue	PrefService::set_default_pref_value
+components/prefs/pref_service.cc	580	PrefService::GetDefaultPrefValue	PrefService::get_default_pref_value
+components/prefs/pref_service.cc	580	PrefService::AddPrefObserver	PrefService::add_pref_observer
+components/prefs/pref_service.cc	580	PrefService::RemovePrefObserver	PrefService::remove_pref_observer
+components/prefs/pref_service.cc	580	PrefService::AddPrefInitObserver	PrefService::add_pref_init_observer
+components/prefs/pref_service.cc	580	PrefService::DeprecatedGetPrefRegistry	PrefService::deprecated_get_pref_registry
+components/prefs/pref_service.cc	580	PrefService::ClearPref	PrefService::clear_pref
+components/prefs/pref_service.cc	580	PrefService::ClearPrefsWithPrefixSilently	PrefService::clear_prefs_with_prefix_silently
+components/prefs/pref_service.cc	580	PrefService::ClearPrefsWithRegistrationFlag	PrefService::clear_prefs_with_registration_flag
+components/prefs/pref_service.cc	580	PrefService::OnStoreDeletionFromDisk	PrefService::on_store_deletion_from_disk
+components/prefs/pref_service.cc	580	PrefService::AddPrefObserverAllPrefs	PrefService::add_pref_observer_all_prefs
+components/prefs/pref_service.cc	580	PrefService::RemovePrefObserverAllPrefs	PrefService::remove_pref_observer_all_prefs
+components/prefs/pref_service.cc	580	PrefService::GetJavaObject	other-system Android
+components/prefs/pref_service.cc	580	PrefService::Set	PrefService::set
+components/prefs/pref_service.cc	580	PrefService::Set	PrefService::set
+components/prefs/pref_service.cc	580	PrefService::SetBoolean	PrefService::set_boolean
+components/prefs/pref_service.cc	580	PrefService::SetInteger	PrefService::set_integer
+components/prefs/pref_service.cc	580	PrefService::SetDouble	PrefService::set_double
+components/prefs/pref_service.cc	580	PrefService::SetString	PrefService::set_string
+components/prefs/pref_service.cc	580	PrefService::SetString	PrefService::set_string
+components/prefs/pref_service.cc	580	PrefService::SetString	PrefService::set_string
+components/prefs/pref_service.cc	580	PrefService::SetDict	PrefService::set_dict
+components/prefs/pref_service.cc	580	PrefService::SetList	PrefService::set_list
+components/prefs/pref_service.cc	580	PrefService::SetFilePath	PrefService::set_file_path
+components/prefs/pref_service.cc	580	PrefService::SetLanguageTag	PrefService::set_language_tag
+components/prefs/pref_service.cc	580	PrefService::SetInt64	PrefService::set_int64
+components/prefs/pref_service.cc	580	PrefService::GetInt64	PrefService::get_int64
+components/prefs/pref_service.cc	580	PrefService::SetUint64	PrefService::set_uint64
+components/prefs/pref_service.cc	580	PrefService::GetUint64	PrefService::get_uint64
+components/prefs/pref_service.cc	580	PrefService::SetTime	PrefService::set_time
+components/prefs/pref_service.cc	580	PrefService::GetTime	PrefService::get_time
+components/prefs/pref_service.cc	580	PrefService::SetTimeDelta	PrefService::set_time_delta
+components/prefs/pref_service.cc	580	PrefService::GetTimeDelta	PrefService::get_time_delta
+components/prefs/pref_service.cc	580	PrefService::GetMutableUserPref	PrefService::get_mutable_user_pref
+components/prefs/pref_service.cc	580	PrefService::ReportUserPrefChanged	PrefService::report_user_pref_changed
+components/prefs/pref_service.cc	580	PrefService::ReportUserPrefChanged	PrefService::report_user_pref_changed_sub_values
+components/prefs/pref_service.cc	580	PrefService::SetUserPrefValue	PrefService::set_user_pref_value
+components/prefs/pref_service.cc	580	PrefService::UpdateCommandLinePrefStore	PrefService::update_command_line_pref_store
+components/prefs/pref_service.cc	580	PrefService::UpdateExtensionPrefStore	PrefService::update_extension_pref_store
+components/prefs/pref_service.cc	580	PrefService::Preference::Preference	Preference::new
+components/prefs/pref_service.cc	580	PrefService::Preference::GetValue	Preference::get_value
+components/prefs/pref_service.cc	580	PrefService::Preference::GetRecommendedValue	Preference::get_recommended_value
+components/prefs/pref_service.cc	580	PrefService::Preference::IsManaged	Preference::is_managed
+components/prefs/pref_service.cc	580	PrefService::Preference::IsManagedByCustodian	Preference::is_managed_by_custodian
+components/prefs/pref_service.cc	580	PrefService::Preference::IsRecommended	Preference::is_recommended
+components/prefs/pref_service.cc	580	PrefService::Preference::HasExtensionSetting	Preference::has_extension_setting
+components/prefs/pref_service.cc	580	PrefService::Preference::HasUserSetting	Preference::has_user_setting
+components/prefs/pref_service.cc	580	PrefService::Preference::IsExtensionControlled	Preference::is_extension_controlled
+components/prefs/pref_service.cc	580	PrefService::Preference::IsUserControlled	Preference::is_user_controlled
+components/prefs/pref_service.cc	580	PrefService::Preference::IsDefaultValue	Preference::is_default_value
+components/prefs/pref_service.cc	580	PrefService::Preference::IsUserModifiable	Preference::is_user_modifiable
+components/prefs/pref_service.cc	580	PrefService::Preference::IsExtensionModifiable	Preference::is_extension_modifiable
+components/prefs/pref_service.cc	580	PrefService::GetPreferenceValue	PrefService::get_preference_value
+components/prefs/pref_service.cc	580	PrefService::GetWriteFlags	PrefService::get_write_flags
+components/prefs/pref_change_registrar.h	44	(file)	PrefChangeRegistrar NamedChangeCallback
+components/prefs/pref_change_registrar.cc	80	(file)	NamedChangeCallback RegistrarState copy_string_view
+components/prefs/pref_change_registrar.cc	80	CopyStringView	copy_string_view
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::PrefChangeRegistrar	builtin Default
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::~PrefChangeRegistrar	builtin Drop
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Init	PrefChangeRegistrar::init
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Reset	PrefChangeRegistrar::reset
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Add	PrefChangeRegistrar::add_closure
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Add	PrefChangeRegistrar::add
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Add	PrefChangeRegistrar::add
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::AddMultiple	PrefChangeRegistrar::add_multiple
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::Remove	PrefChangeRegistrar::remove
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::RemoveAll	PrefChangeRegistrar::remove_all
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::IsEmpty	PrefChangeRegistrar::is_empty
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::IsObserved	PrefChangeRegistrar::is_observed
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::OnServiceDestroyed	RegistrarState::on_service_destroyed
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::OnPreferenceChanged	RegistrarState::on_preference_changed
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::prefs	PrefChangeRegistrar::prefs
+components/prefs/pref_change_registrar.cc	80	PrefChangeRegistrar::prefs	PrefChangeRegistrar::prefs
+components/prefs/pref_member.h	206	(file)	PrefMemberValue PrefMember MemberCore Internal PrefMemberVectorStringUpdate
+components/prefs/pref_member.h	206	PrefMemberBase::prefs	MemberCore::prefs
+components/prefs/pref_member.h	206	PrefMemberBase::prefs	MemberCore::prefs
+components/prefs/pref_member.h	206	PrefMemberBase::Internal::IsManaged	field is_managed
+components/prefs/pref_member.h	206	PrefMemberBase::Internal::IsUserModifiable	field is_user_modifiable
+components/prefs/pref_member.h	206	PrefMemberBase::Internal::IsDefaultValue	field is_default_value
+components/prefs/pref_member.h	206	PrefMemberBase::Internal::CheckOnCorrectSequence	missing the port runs on one sequence, so there is no sequence to check
+components/prefs/pref_member.h	206	PrefMemberBase::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.h	206	PrefMemberBase::CreateInternal	MemberCore::internal
+components/prefs/pref_member.h	206	PrefMemberBase::VerifyValuePrefName	MemberCore::verify_value_pref_name
+components/prefs/pref_member.h	206	PrefMemberBase::pref_name	field pref_name
+components/prefs/pref_member.h	206	PrefMemberBase::internal	MemberCore::internal
+components/prefs/pref_member.h	206	PrefMember::Init	PrefMember::init
+components/prefs/pref_member.h	206	PrefMember::Init	PrefMember::init_closure
+components/prefs/pref_member.h	206	PrefMember::Init	PrefMember::init
+components/prefs/pref_member.h	206	PrefMember::Destroy	PrefMember::destroy
+components/prefs/pref_member.h	206	PrefMember::MoveToSequence	missing the port runs on one sequence, so members do not move
+components/prefs/pref_member.h	206	PrefMember::IsManaged	PrefMember::is_managed
+components/prefs/pref_member.h	206	PrefMember::IsUserModifiable	PrefMember::is_user_modifiable
+components/prefs/pref_member.h	206	PrefMember::IsDefaultValue	PrefMember::is_default_value
+components/prefs/pref_member.h	206	PrefMember::GetValue	PrefMember::get_value
+components/prefs/pref_member.h	206	PrefMember::operator*	missing Rust has no operator returning a copy; use PrefMember::get_value
+components/prefs/pref_member.h	206	PrefMember::SetValue	PrefMember::set_value
+components/prefs/pref_member.h	206	PrefMember::GetPrefName	PrefMember::get_pref_name
+components/prefs/pref_member.h	206	PrefMember::Internal::Internal	Internal::new
+components/prefs/pref_member.h	206	PrefMember::Internal::value	field value
+components/prefs/pref_member.h	206	PrefMember::internal	MemberCore::internal
+components/prefs/pref_member.h	206	PrefMember::CreateInternal	MemberCore::internal
+components/prefs/pref_member.cc	230	(file)	CopyStringView PrefMemberVectorStringUpdate
+components/prefs/pref_member.cc	230	CopyStringView	copy_string_view
+components/prefs/pref_member.cc	230	PrefMemberBase::PrefMemberBase	MemberCore::new
+components/prefs/pref_member.cc	230	PrefMemberBase::~PrefMemberBase	builtin Drop
+components/prefs/pref_member.cc	230	PrefMemberBase::Init	MemberCore::init
+components/prefs/pref_member.cc	230	PrefMemberBase::Init	MemberCore::init
+components/prefs/pref_member.cc	230	PrefMemberBase::Init	MemberCore::init
+components/prefs/pref_member.cc	230	PrefMemberBase::Destroy	MemberCore::destroy
+components/prefs/pref_member.cc	230	PrefMemberBase::MoveToSequence	missing the port runs on one sequence, so members do not move
+components/prefs/pref_member.cc	230	PrefMemberBase::OnServiceDestroyed	MemberCore::on_service_destroyed
+components/prefs/pref_member.cc	230	PrefMemberBase::OnPreferenceChanged	MemberCore::on_preference_changed
+components/prefs/pref_member.cc	230	PrefMemberBase::UpdateValueFromPref	MemberCore::update_value_from_pref
+components/prefs/pref_member.cc	230	PrefMemberBase::VerifyPref	MemberCore::verify_pref
+components/prefs/pref_member.cc	230	PrefMemberBase::InvokeUnnamedCallback	PrefMember::init_closure
+components/prefs/pref_member.cc	230	PrefMemberBase::Internal::Internal	Internal::new
+components/prefs/pref_member.cc	230	PrefMemberBase::Internal::IsOnCorrectSequence	missing the port runs on one sequence, so there is no owning sequence to compare
+components/prefs/pref_member.cc	230	PrefMemberBase::Internal::UpdateValue	missing only the same-sequence branch is ported, posting to the owning sequence is not
+components/prefs/pref_member.cc	230	PrefMemberBase::Internal::MoveToSequence	missing the port runs on one sequence, so members do not move
+components/prefs/pref_member.cc	230	PrefMemberVectorStringUpdate	pref_member_vector_string_update
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_member.cc	230	PrefMember::Internal::Internal	missing base::i18n::LanguageTag is not in the crates
+components/prefs/pref_member.cc	230	PrefMember::UpdatePref	missing base::i18n::LanguageTag is not in the crates
+components/prefs/pref_member.cc	230	PrefMember::Internal::UpdateValueInternal	missing base::i18n::LanguageTag is not in the crates
+components/prefs/pref_member.cc	230	PrefMember<std::vector<std::string> >::UpdatePref	PrefMemberValue::update_pref
+components/prefs/pref_member.cc	230	PrefMember<std::vector<std::string> >::Internal::UpdateValueInternal	PrefMemberValue::from_value
+components/prefs/pref_service_factory.h	62	(file)	PrefServiceFactory
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_managed_prefs	PrefServiceFactory::set_managed_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_supervised_user_prefs	PrefServiceFactory::set_supervised_user_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_extension_prefs	PrefServiceFactory::set_extension_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_command_line_prefs	PrefServiceFactory::set_command_line_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_user_prefs	PrefServiceFactory::set_user_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_recommended_prefs	PrefServiceFactory::set_recommended_prefs
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_read_error_callback	PrefServiceFactory::set_read_error_callback
+components/prefs/pref_service_factory.h	62	PrefServiceFactory::set_async	PrefServiceFactory::set_async
+components/prefs/pref_service_factory.cc	31	(file)	PrefServiceFactory
+components/prefs/pref_service_factory.cc	31	PrefServiceFactory::PrefServiceFactory	builtin Default
+components/prefs/pref_service_factory.cc	31	PrefServiceFactory::SetUserPrefsFile	PrefServiceFactory::set_user_prefs_file
+components/prefs/pref_service_factory.cc	31	PrefServiceFactory::Create	PrefServiceFactory::create
+components/prefs/scoped_user_pref_update.h	60	(file)	ScopedUserPrefUpdateBase ScopedDictPrefUpdate ScopedListPrefUpdate
+components/prefs/scoped_user_pref_update.h	60	ScopedDictPrefUpdate::ScopedDictPrefUpdate	ScopedDictPrefUpdate::new
+components/prefs/scoped_user_pref_update.h	60	ScopedDictPrefUpdate::ScopedDictPrefUpdate	ScopedDictPrefUpdate::new
+components/prefs/scoped_user_pref_update.h	60	ScopedDictPrefUpdate::operator*	missing the update lends the dictionary to a closure, see ScopedDictPrefUpdate::get
+components/prefs/scoped_user_pref_update.h	60	ScopedDictPrefUpdate::operator->	missing the update lends the dictionary to a closure, see ScopedDictPrefUpdate::get
+components/prefs/scoped_user_pref_update.h	60	ScopedListPrefUpdate::ScopedListPrefUpdate	ScopedListPrefUpdate::new
+components/prefs/scoped_user_pref_update.h	60	ScopedListPrefUpdate::ScopedListPrefUpdate	ScopedListPrefUpdate::new
+components/prefs/scoped_user_pref_update.h	60	ScopedListPrefUpdate::operator*	missing the update lends the list to a closure, see ScopedListPrefUpdate::get
+components/prefs/scoped_user_pref_update.h	60	ScopedListPrefUpdate::operator->	missing the update lends the list to a closure, see ScopedListPrefUpdate::get
+components/prefs/scoped_user_pref_update.cc	60	(file)	ScopedUserPrefUpdateBase
+components/prefs/scoped_user_pref_update.cc	60	ScopedUserPrefUpdateBase::ScopedUserPrefUpdateBase	ScopedUserPrefUpdateBase::new
+components/prefs/scoped_user_pref_update.cc	60	ScopedUserPrefUpdateBase::ScopedUserPrefUpdateBase	ScopedUserPrefUpdateBase::new
+components/prefs/scoped_user_pref_update.cc	60	ScopedUserPrefUpdateBase::~ScopedUserPrefUpdateBase	builtin Drop
+components/prefs/scoped_user_pref_update.cc	60	ScopedUserPrefUpdateBase::GetValueOfType	ScopedUserPrefUpdateBase::visit_value_of_type
+components/prefs/scoped_user_pref_update.cc	60	ScopedUserPrefUpdateBase::Notify	ScopedUserPrefUpdateBase::notify
+components/prefs/scoped_user_pref_update.cc	60	ScopedDictPrefUpdate::Get	ScopedDictPrefUpdate::get
+components/prefs/scoped_user_pref_update.cc	60	ScopedListPrefUpdate::Get	ScopedListPrefUpdate::get
+components/pref_registry/pref_registry_syncable.h	34	(file)	SYNCABLE_PREF SYNCABLE_PRIORITY_PREF SYNCABLE_OS_PREF SYNCABLE_OS_PRIORITY_PREF CLEAR_ON_SIGNOUT SyncableRegistrationCallback PrefRegistrySyncable
+components/pref_registry/pref_registry_syncable.cc	46	(file)	SYNCABLE_PREF_FLAGS SyncableHook
+components/pref_registry/pref_registry_syncable.cc	46	PrefRegistrySyncable::SetSyncableRegistrationCallback	PrefRegistrySyncable::set_syncable_registration_callback
+components/pref_registry/pref_registry_syncable.cc	46	PrefRegistrySyncable::OnPrefRegistered	SyncableHook::on_pref_registered
+components/pref_registry/pref_registry_syncable.cc	46	PrefRegistrySyncable::ForkForIncognito	missing components-prefs-s1 PrefRegistry cannot share another registry's defaults store, and its fields are private
+components/favicon_base/favicon_types.h	78	(file)	FaviconID IconType IconTypeSet FaviconImageResult FaviconRawBitmapResult FaviconRawBitmapData LargeIconResult LargeIconImageResult GoogleFaviconServerRequestStatus
+components/favicon_base/favicon_types.h	78	FaviconRawBitmapResult::is_valid	FaviconRawBitmapResult::is_valid
+components/favicon_base/favicon_types.cc	31	(file)	FaviconRawBitmapResult LargeIconResult LargeIconImageResult
+components/favicon_base/favicon_types.cc	31	FaviconRawBitmapResult::FaviconRawBitmapResult	builtin Default
+components/favicon_base/favicon_types.cc	31	LargeIconResult::LargeIconResult	LargeIconResult::from_bitmap
+components/favicon_base/favicon_types.cc	31	LargeIconResult::LargeIconResult	LargeIconResult::from_fallback_icon_style
+components/favicon_base/favicon_types.cc	31	LargeIconImageResult::LargeIconImageResult	LargeIconImageResult::new
+components/favicon_base/favicon_types.cc	31	LargeIconImageResult::LargeIconImageResult	LargeIconImageResult::from_fallback_icon_style
+components/favicon_base/favicon_usage_data.h	17	(file)	FaviconUsageData FaviconUsageDataList
+components/favicon_base/favicon_usage_data.cc	8	(file)	FaviconUsageData
+components/favicon_base/favicon_usage_data.cc	8	FaviconUsageData::FaviconUsageData	builtin Default
+components/favicon_base/favicon_usage_data.cc	8	FaviconUsageData::~FaviconUsageData	builtin Drop
+components/security_interstitials/core/unsafe_resource_locator.h	29	(file)	RenderProcessId RenderFrameToken FrameTreeNodeId NO_RENDER_PROCESS_ID NO_FRAME_TREE_NODE_ID UnsafeResourceLocator
+components/security_interstitials/core/unsafe_resource_locator.cc	28	(file)	UnsafeResourceLocator
+components/security_interstitials/core/unsafe_resource_locator.cc	28	UnsafeResourceLocator::CreateForRenderFrameToken	UnsafeResourceLocator::create_for_render_frame_token
+components/security_interstitials/core/unsafe_resource_locator.cc	28	UnsafeResourceLocator::CreateForFrameTreeNodeId	UnsafeResourceLocator::create_for_frame_tree_node_id
+components/security_interstitials/core/unsafe_resource_locator.cc	28	UnsafeResourceLocator::UnsafeResourceLocator	UnsafeResourceLocator::new
+components/security_interstitials/core/unsafe_resource.h	67	(file)	UnsafeResource UrlCheckResult UrlCheckCallback
+components/security_interstitials/core/unsafe_resource.cc	63	(file)	UrlCheckResult UnsafeResource
+components/security_interstitials/core/unsafe_resource.cc	63	UnsafeResource::UrlCheckResult::UrlCheckResult	UrlCheckResult::new
+components/security_interstitials/core/unsafe_resource.cc	63	UnsafeResource::UnsafeResource	builtin Default
+components/security_interstitials/core/unsafe_resource.cc	63	UnsafeResource::IsMainPageLoadPendingWithSyncCheck	UnsafeResource::is_main_page_load_pending_with_sync_check
+components/security_interstitials/core/unsafe_resource.cc	63	UnsafeResource::DispatchCallback	UnsafeResource::dispatch_callback

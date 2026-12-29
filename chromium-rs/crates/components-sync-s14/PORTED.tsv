@@ -1,0 +1,163 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/commit_util.h	26	(file)	declarations only; see commit_util.rs
+components/sync/engine/commit_util.cc	48	(file)	no constants or types; see commit_util.rs
+components/sync/engine/commit_util.cc	48	AddExtensionsActivityToMessage	add_extensions_activity_to_message
+components/sync/engine/commit_util.cc	48	AddClientConfigParamsToMessage	add_client_config_params_to_message
+components/sync/engine/events/commit_request_event.h	33	(file)	class CommitRequestEvent: struct CommitRequestEvent in commit_request_event.rs
+components/sync/engine/events/commit_request_event.cc	42	(file)	no code outside functions
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::CommitRequestEvent	CommitRequestEvent::new
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::Clone	CommitRequestEvent::clone_event
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::GetTimestamp	CommitRequestEvent::timestamp
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::GetType	CommitRequestEvent::event_type
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::GetDetails	CommitRequestEvent::details
+components/sync/engine/events/commit_request_event.cc	42	CommitRequestEvent::GetProtoMessage	CommitRequestEvent::proto_message
+components/sync/engine/events/get_updates_response_event.h	30	(file)	class GetUpdatesResponseEvent: struct in get_updates_response_event.rs
+components/sync/engine/events/get_updates_response_event.cc	47	(file)	no code outside functions
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::GetUpdatesResponseEvent	GetUpdatesResponseEvent::new
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::Clone	GetUpdatesResponseEvent::clone_event
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::GetTimestamp	GetUpdatesResponseEvent::timestamp
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::GetType	GetUpdatesResponseEvent::event_type
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::GetDetails	GetUpdatesResponseEvent::details
+components/sync/engine/events/get_updates_response_event.cc	47	GetUpdatesResponseEvent::GetProtoMessage	GetUpdatesResponseEvent::proto_message
+components/sync/engine/events/normal_get_updates_request_event.h	39	(file)	class NormalGetUpdatesRequestEvent: struct in normal_get_updates_request_event.rs
+components/sync/engine/events/normal_get_updates_request_event.cc	72	(file)	no code outside functions
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::NormalGetUpdatesRequestEvent	NormalGetUpdatesRequestEvent::new
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::NormalGetUpdatesRequestEvent	NormalGetUpdatesRequestEvent::from_nudge_tracker
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::Clone	NormalGetUpdatesRequestEvent::clone_event
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::GetTimestamp	NormalGetUpdatesRequestEvent::timestamp
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::GetType	NormalGetUpdatesRequestEvent::event_type
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::GetDetails	NormalGetUpdatesRequestEvent::details
+components/sync/engine/events/normal_get_updates_request_event.cc	72	NormalGetUpdatesRequestEvent::GetProtoMessage	NormalGetUpdatesRequestEvent::proto_message
+components/sync/engine/loopback_server/persistent_unique_client_entity.h	55	(file)	class PersistentUniqueClientEntity: struct in persistent_unique_client_entity.rs
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	(file)	no code outside functions
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::PersistentUniqueClientEntity	PersistentUniqueClientEntity::new
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::CreateFromEntity	PersistentUniqueClientEntity::create_from_entity
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::CreateFromSpecificsForTesting	PersistentUniqueClientEntity::create_from_specifics_for_testing
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::CreateFromSharedSpecificsForTesting	PersistentUniqueClientEntity::create_from_shared_specifics_for_testing
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::RequiresParentId	PersistentUniqueClientEntity::requires_parent_id
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::GetParentId	PersistentUniqueClientEntity::parent_id
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::GetLoopbackServerEntityType	PersistentUniqueClientEntity::loopback_server_entity_type
+components/sync/engine/loopback_server/persistent_unique_client_entity.cc	109	PersistentUniqueClientEntity::SerializeAsProto	PersistentUniqueClientEntity::serialize_as_proto
+components/sync/engine/sync_engine.h	85	(file)	interface SyncEngine: trait in sync_engine.rs; InitParams: struct in sync_engine.rs
+components/sync/engine/sync_engine.h	85	SyncEngine::Initialize	SyncEngine::initialize
+components/sync/engine/sync_engine.h	85	SyncEngine::IsInitialized	SyncEngine::is_initialized
+components/sync/engine/sync_engine.h	85	SyncEngine::TriggerRefresh	SyncEngine::trigger_refresh
+components/sync/engine/sync_engine.h	85	SyncEngine::UpdateCredentials	SyncEngine::update_credentials
+components/sync/engine/sync_engine.h	85	SyncEngine::InvalidateCredentials	SyncEngine::invalidate_credentials
+components/sync/engine/sync_engine.h	85	SyncEngine::OnCredentialsChanged	SyncEngine::on_credentials_changed
+components/sync/engine/sync_engine.h	85	SyncEngine::GetCacheGuid	SyncEngine::get_cache_guid
+components/sync/engine/sync_engine.h	85	SyncEngine::GetBirthday	SyncEngine::get_birthday
+components/sync/engine/sync_engine.h	85	SyncEngine::GetLastSyncedTimeForDebugging	SyncEngine::get_last_synced_time_for_debugging
+components/sync/engine/sync_engine.h	85	SyncEngine::StartConfiguration	SyncEngine::start_configuration
+components/sync/engine/sync_engine.h	85	SyncEngine::StartSyncingWithServer	SyncEngine::start_syncing_with_server
+components/sync/engine/sync_engine.h	85	SyncEngine::StartHandlingInvalidations	SyncEngine::start_handling_invalidations
+components/sync/engine/sync_engine.h	85	SyncEngine::SetEncryptionPassphrase	SyncEngine::set_encryption_passphrase
+components/sync/engine/sync_engine.h	85	SyncEngine::SetTrustedVaultEncryptionPassphrase	SyncEngine::set_trusted_vault_encryption_passphrase
+components/sync/engine/sync_engine.h	85	SyncEngine::SetDecryptionPassphrase	SyncEngine::set_decryption_passphrase
+components/sync/engine/sync_engine.h	85	SyncEngine::SetDecryptionBootstrapToken	SyncEngine::set_decryption_bootstrap_token
+components/sync/engine/sync_engine.h	85	SyncEngine::AddTrustedVaultDecryptionKeys	SyncEngine::add_trusted_vault_decryption_keys
+components/sync/engine/sync_engine.h	85	SyncEngine::StopSyncingForShutdown	SyncEngine::stop_syncing_for_shutdown
+components/sync/engine/sync_engine.h	85	SyncEngine::Shutdown	SyncEngine::shutdown
+components/sync/engine/sync_engine.h	85	SyncEngine::GetDetailedStatus	SyncEngine::get_detailed_status
+components/sync/engine/sync_engine.h	85	SyncEngine::HasUnsyncedItemsForTest	SyncEngine::has_unsynced_items_for_test
+components/sync/engine/sync_engine.h	85	SyncEngine::GetThrottledDataTypesForTest	SyncEngine::get_throttled_data_types_for_test
+components/sync/engine/sync_engine.h	85	SyncEngine::RequestBufferedProtocolEventsAndEnableForwarding	SyncEngine::request_buffered_protocol_events_and_enable_forwarding
+components/sync/engine/sync_engine.h	85	SyncEngine::DisableProtocolEventForwarding	SyncEngine::disable_protocol_event_forwarding
+components/sync/engine/sync_engine.h	85	SyncEngine::OnCookieJarChanged	SyncEngine::on_cookie_jar_changed
+components/sync/engine/sync_engine.h	85	SyncEngine::IsNextPollTimeInThePast	SyncEngine::is_next_poll_time_in_the_past
+components/sync/engine/sync_engine.h	85	SyncEngine::IsInitialInvalidationConnectionReady	SyncEngine::is_initial_invalidation_connection_ready
+components/sync/engine/sync_engine.cc	10	(file)	InitParams defaults: Default impl in sync_engine.rs
+components/sync/model/crypto/agile_symmetric_key.h	45	(file)	class AgileSymmetricKey and Cipher: struct and enum Cipher in agile_symmetric_key.rs
+components/sync/model/crypto/agile_symmetric_key.h	45	AgileSymmetricKey::Cipher::Encrypt	AgileSymmetricKey::encrypt (match on Cipher)
+components/sync/model/crypto/agile_symmetric_key.h	45	AgileSymmetricKey::Cipher::Decrypt	AgileSymmetricKey::decrypt (match on Cipher)
+components/sync/model/crypto/agile_symmetric_key.h	45	AgileSymmetricKey::Cipher::ToProto	AgileSymmetricKey::to_proto (match on Cipher)
+components/sync/model/crypto/agile_symmetric_key.h	45	AgileSymmetricKey::Cipher::GetLegacyNigoriKeyName	AgileSymmetricKey::get_legacy_nigori_key_name (match on Cipher)
+components/sync/model/crypto/agile_symmetric_key.cc	180	(file)	no constants or types; see agile_symmetric_key.rs
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::CreateFromAlgorithmAndKeyMaterial	AeadCipher::create_from_algorithm_and_key_material
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::Encrypt	AeadCipher::encrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::Decrypt	AeadCipher::decrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::ToProto	AeadCipher::to_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::GetLegacyNigoriKeyName	AgileSymmetricKey::get_legacy_nigori_key_name (Aead arm, empty name)
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AeadCipher::AeadCipher	builtin struct literal of AeadCipher in create_from_algorithm_and_key_material
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::Create	AgileSymmetricKey::from_legacy_nigori_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::Encrypt	LegacyNigoriCipher::encrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::Decrypt	LegacyNigoriCipher::decrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::ToProto	LegacyNigoriCipher::to_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::GetLegacyNigoriKeyName	AgileSymmetricKey::get_legacy_nigori_key_name (Legacy arm)
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::LegacyNigoriCipher::LegacyNigoriCipher	builtin struct literal of LegacyNigoriCipher in from_legacy_nigori_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::CreateRandom	AgileSymmetricKey::create_random
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::FromLegacyNigoriProto	AgileSymmetricKey::from_legacy_nigori_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::FromProto	AgileSymmetricKey::from_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::Encrypt	AgileSymmetricKey::encrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::Decrypt	AgileSymmetricKey::decrypt
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::ToProto	AgileSymmetricKey::to_proto
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::GetLegacyNigoriKeyName	AgileSymmetricKey::get_legacy_nigori_key_name
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::AgileSymmetricKey	builtin struct literal of AgileSymmetricKey
+components/sync/model/crypto/agile_symmetric_key.cc	180	AgileSymmetricKey::CreateFromCipherIfNotNull	AgileSymmetricKey::create_from_cipher_if_not_null
+components/sync/model/crypto/agile_symmetric_key_set.h	41	(file)	class AgileSymmetricKeySet: struct in agile_symmetric_key_set.rs
+components/sync/model/crypto/agile_symmetric_key_set.h	41	AgileSymmetricKeySet::size	size
+components/sync/model/crypto/agile_symmetric_key_set.h	41	AgileSymmetricKeySet::primary_key_id	primary_key_id
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	(file)	no constants or types; see agile_symmetric_key_set.rs
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::CreateEmpty	AgileSymmetricKeySet::create_empty
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::FromProto	AgileSymmetricKeySet::from_proto
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::ToProto	AgileSymmetricKeySet::to_proto
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::RotatePrimaryToNewlyGeneratedRandomKey	AgileSymmetricKeySet::rotate_primary_to_newly_generated_random_key
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::Encrypt	AgileSymmetricKeySet::encrypt
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::Decrypt	AgileSymmetricKeySet::decrypt
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::DecryptV2	AgileSymmetricKeySet::decrypt_v2
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::DecryptLegacy	AgileSymmetricKeySet::decrypt_legacy
+components/sync/model/crypto/agile_symmetric_key_set.cc	144	AgileSymmetricKeySet::AddKey	AgileSymmetricKeySet::add_key
+components/sync/model/data_type_store_base.h	40	(file)	class DataTypeStoreBase: Record struct, WriteBatch trait, aliases in data_type_store_base.rs
+components/sync/model/data_type_store_base.h	40	DataTypeStoreBase::Record::Record	Record::new
+components/sync/model/data_type_store_base.h	40	DataTypeStoreBase::WriteBatch::WriteData	WriteBatch::write_data
+components/sync/model/data_type_store_base.h	40	DataTypeStoreBase::WriteBatch::DeleteData	WriteBatch::delete_data
+components/sync/model/data_type_store_base.h	40	DataTypeStoreBase::WriteBatch::GetMetadataChangeList	WriteBatch::get_metadata_change_list
+components/sync/model/data_type_store_base.cc	16	(file)	no code outside functions
+components/sync/model/data_type_store_base.cc	16	DataTypeStoreBase::WriteBatch::CreateMetadataChangeList	create_metadata_change_list
+components/sync/model/data_type_store_base.cc	16	DataTypeStoreBase::WriteBatch::TakeMetadataChangesFrom	WriteBatch::take_metadata_changes_from
+components/sync/model/data_type_store_with_in_memory_cache.h	72	(file)	class DataTypeStoreWithInMemoryCache: struct, UnderlyingDataTypeStore trait, CacheWriteBatch and callback aliases
+components/sync/model/data_type_store_with_in_memory_cache.h	72	DataTypeStoreWithInMemoryCache::WriteBatch::WriteData	CacheWriteBatch::write_data
+components/sync/model/data_type_store_with_in_memory_cache.h	72	DataTypeStoreWithInMemoryCache::WriteBatch::DeleteData	CacheWriteBatch::delete_data
+components/sync/model/data_type_store_with_in_memory_cache.h	72	DataTypeStoreWithInMemoryCache::WriteBatch::GetMetadataChangeList	CacheWriteBatch::get_metadata_change_list
+components/sync/model/data_type_store_with_in_memory_cache.h	72	DataTypeStoreWithInMemoryCache::WriteBatch::TakeMetadataChangesFrom	CacheWriteBatch::take_metadata_changes_from
+components/sync/model/data_type_store_with_in_memory_cache.h	72	DataTypeStoreWithInMemoryCache::in_memory_data	DataTypeStoreWithInMemoryCache::in_memory_data
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	(file)	no code outside functions
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::CreateAndLoad	DataTypeStoreWithInMemoryCache::create_and_load
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::DataTypeStoreWithInMemoryCache	DataTypeStoreWithInMemoryCache::new
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::CreateWriteBatch	DataTypeStoreWithInMemoryCache::create_write_batch
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::CommitWriteBatch	DataTypeStoreWithInMemoryCache::commit_write_batch
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::DeleteAllDataAndMetadata	DataTypeStoreWithInMemoryCache::delete_all_data_and_metadata
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::ExtractUnderlyingStoreForTest	DataTypeStoreWithInMemoryCache::extract_underlying_store_for_test
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::WriteBatchImpl	CacheWriteBatch::new
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::ExtractUnderlying	CacheWriteBatch::extract_underlying
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::WriteData	CacheWriteBatch::write_data
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::DeleteData	CacheWriteBatch::delete_data
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::GetMetadataChangeList	CacheWriteBatch::get_metadata_change_list
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl:: TakeMetadataChangesFrom	CacheWriteBatch::take_metadata_changes_from
+components/sync/model/data_type_store_with_in_memory_cache.cc	146	DataTypeStoreWithInMemoryCache::WriteBatchImpl::ExtractChanges	CacheWriteBatch::extract_changes
+components/policy/core/common/remote_commands/remote_commands_queue.h	46	(file)	class RemoteCommandsQueue: struct; Observer: trait in remote_commands_queue.rs
+components/policy/core/common/remote_commands/remote_commands_queue.h	46	RemoteCommandsQueue::Observer::OnJobStarted	Observer::on_job_started
+components/policy/core/common/remote_commands/remote_commands_queue.h	46	RemoteCommandsQueue::Observer::OnJobFinished	Observer::on_job_finished
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	(file)	no code outside functions
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::RemoteCommandsQueue	RemoteCommandsQueue::new
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::~RemoteCommandsQueue	RemoteCommandsQueue::drop
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::AddObserver	RemoteCommandsQueue::add_observer
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::RemoveObserver	RemoteCommandsQueue::remove_observer
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::AddJob	RemoteCommandsQueue::add_job
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::SetClocksForTesting	RemoteCommandsQueue::set_clocks_for_testing
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::GetNowTicks	RemoteCommandsQueue::get_now_ticks
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::OnCommandTimeout	RemoteCommandsQueue::on_command_timeout
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::CurrentJobFinished	RemoteCommandsQueue::current_job_finished
+components/policy/core/common/remote_commands/remote_commands_queue.cc	81	RemoteCommandsQueue::ScheduleNextJob	RemoteCommandsQueue::schedule_next_job
+components/web_package/signed_web_bundles/signed_web_bundle_id.h	64	(file)	class SignedWebBundleId: struct and enum Type in signed_web_bundle_id.rs
+components/web_package/signed_web_bundles/signed_web_bundle_id.h	64	SignedWebBundleId::is_for_proxy_mode	SignedWebBundleId::is_for_proxy_mode
+components/web_package/signed_web_bundles/signed_web_bundle_id.h	64	SignedWebBundleId::type	SignedWebBundleId::type_
+components/web_package/signed_web_bundles/signed_web_bundle_id.h	64	SignedWebBundleId::id	SignedWebBundleId::id
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	(file)	no code outside functions
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::Create	SignedWebBundleId::create
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::CreateForPublicKey	SignedWebBundleId::create_for_ed25519_public_key
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::CreateForPublicKey	SignedWebBundleId::create_for_ecdsa_p256_public_key
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::CreateForProxyMode	SignedWebBundleId::create_for_proxy_mode
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::CreateRandomForProxyMode	SignedWebBundleId::create_random_for_proxy_mode
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	SignedWebBundleId::SignedWebBundleId	builtin struct literal (SignedWebBundleId::new is a private helper)
+components/web_package/signed_web_bundles/signed_web_bundle_id.cc	116	operator<<	SignedWebBundleId::fmt (Display impl)

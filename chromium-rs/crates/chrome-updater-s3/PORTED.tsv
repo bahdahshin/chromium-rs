@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+chrome/updater/net/fetcher_callback_adapter.h	22	(file)	declarations of the Make functions: make_post_request_observer and make_file_download_observer in fetcher_callback_adapter.rs
+chrome/updater/net/fetcher_callback_adapter.cc	136	(file)	include only; the anonymous namespace classes are in fetcher_callback_adapter.rs
+chrome/updater/net/fetcher_callback_adapter.cc	136	PostRequestObserverImpl::PostRequestObserverImpl	PostRequestObserverImpl::new
+chrome/updater/net/fetcher_callback_adapter.cc	136	PostRequestObserverImpl::OnResponseStarted	PostRequestObserverImpl::on_response_started
+chrome/updater/net/fetcher_callback_adapter.cc	136	PostRequestObserverImpl::OnProgress	PostRequestObserverImpl::on_progress
+chrome/updater/net/fetcher_callback_adapter.cc	136	PostRequestObserverImpl::OnRequestComplete	PostRequestObserverImpl::on_request_complete
+chrome/updater/net/fetcher_callback_adapter.cc	136	FileDownloadObserverImpl::FileDownloadObserverImpl	FileDownloadObserverImpl::new
+chrome/updater/net/fetcher_callback_adapter.cc	136	FileDownloadObserverImpl::OnResponseStarted	FileDownloadObserverImpl::on_response_started
+chrome/updater/net/fetcher_callback_adapter.cc	136	FileDownloadObserverImpl::OnDownloadComplete	FileDownloadObserverImpl::on_download_complete
+chrome/updater/net/fetcher_callback_adapter.cc	136	MakePostRequestObserver	make_post_request_observer
+chrome/updater/net/fetcher_callback_adapter.cc	136	MakeFileDownloadObserver	make_file_download_observer
+chrome/updater/net/network_fetcher_libcurl.h	50	(file)	class LibcurlNetworkFetcher and the traits CurlLibrary, CurlEasy, CurlInfo, CurlSink, CurlOpt in network_fetcher_libcurl.rs
+chrome/updater/net/network_fetcher_libcurl.cc	465	(file)	anonymous namespace and class declarations in network_fetcher_libcurl.rs; the CURL constants are associated constants of CurlEasy
+chrome/updater/net/network_fetcher_libcurl.cc	465	CurlDeleter::operator()	builtin Drop: the binding of CurlEasy calls curl_easy_cleanup in its Drop
+chrome/updater/net/network_fetcher_libcurl.cc	465	RestrictProtocolsToHttp	Worker::set_transfer_options
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::IsCancelled	Transfer::is_cancelled
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::GetHeaderValue	Transfer::header_value
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::LibcurlNetworkFetcherImpl	builtin struct literal of Worker and Transfer in LibcurlNetworkFetcher::start
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::PostRequest	Worker::post_request
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::DownloadToFile	Worker::download_to_file
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::OnTransferInfo	Transfer::on_transfer_info
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::ReportResponseStarted	Transfer::report_response_started
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::SetTransferOptions	Worker::set_transfer_options
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::CurlWriteStringCallback	Transfer::write (the Memory destination)
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::CurlHeaderCallback	Transfer::header
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::CurlWriteFileCallback	Transfer::write (the File destination)
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcherImpl::CurlTransferCallback	Transfer::xferinfo
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcher::Create	LibcurlNetworkFetcher::create
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcher::LibcurlNetworkFetcher	builtin struct literal in LibcurlNetworkFetcher::create
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcher::PostRequest	LibcurlNetworkFetcher::post_request
+chrome/updater/net/network_fetcher_libcurl.cc	465	LibcurlNetworkFetcher::DownloadToFile	LibcurlNetworkFetcher::download_to_file
+chrome/updater/policy/policy_manager.h	54	(file)	class declaration and constant names only, in policy/policy_manager.rs
+chrome/updater/policy/policy_manager.cc	198	(file)	constant names in policy/policy_manager.rs; the PolicyManager destructor is the Rust Drop
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::PolicyManager	PolicyManager::new
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::CloudPolicyOverridesPlatformPolicy	PolicyManager::cloud_policy_overrides_platform_policy
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::HasActiveDevicePolicies	PolicyManager::has_active_device_policies
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::source	PolicyManager::source
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetLastCheckPeriod	PolicyManager::get_last_check_period
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetUpdatesSuppressedTimes	PolicyManager::get_updates_suppressed_times
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetDownloadPreference	PolicyManager::get_download_preference
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetPackageCacheSizeLimitMBytes	PolicyManager::get_package_cache_size_limit_m_bytes
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetPackageCacheExpirationTimeDays	PolicyManager::get_package_cache_expiration_time_days
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetEffectivePolicyForAppInstalls	PolicyManager::get_effective_policy_for_app_installs
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetEffectivePolicyForAppUpdates	PolicyManager::get_effective_policy_for_app_updates
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetTargetChannel	PolicyManager::get_target_channel
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetTargetVersionPrefix	PolicyManager::get_target_version_prefix
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::IsRollbackToTargetVersionAllowed	PolicyManager::is_rollback_to_target_version_allowed
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetMajorVersionRolloutPolicy	PolicyManager::get_major_version_rollout_policy
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetMinorVersionRolloutPolicy	PolicyManager::get_minor_version_rollout_policy
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetProxyMode	PolicyManager::get_proxy_mode
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetProxyPacUrl	PolicyManager::get_proxy_pac_url
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetProxyServer	PolicyManager::get_proxy_server
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetForceInstallApps	PolicyManager::get_force_install_apps
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetAppsWithPolicy	PolicyManager::get_apps_with_policy
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetIntegerPolicy	PolicyManager::get_integer_policy
+chrome/updater/policy/policy_manager.cc	198	PolicyManager::GetStringPolicy	PolicyManager::get_string_policy
+chrome/updater/policy/policy_manager.cc	198	CreateDictPolicyManager	create_dict_policy_manager
+net/dns/host_resolver_mdns_task.h	48	(file)	class HostResolverMdnsTask and the Transaction state in host_resolver_mdns_task.rs
+net/dns/host_resolver_mdns_task.cc	253	(file)	constants and includes only; the anonymous namespace function is parse_hostname_result
+net/dns/host_resolver_mdns_task.cc	253	ParseHostnameResult	parse_hostname_result
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::Transaction	builtin struct literal in HostResolverMdnsTask::new
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::Start	start_transaction
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::IsDone	Transaction::is_done
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::IsError	is_error
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::result	field result
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::Cancel	complete (the loop that cancels the transactions that are not done)
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Transaction::OnComplete	on_complete
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::HostResolverMdnsTask	HostResolverMdnsTask::new
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::~HostResolverMdnsTask	builtin Drop: the transactions are dropped with the shared state, which cancels them
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Start	HostResolverMdnsTask::start
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::GetResults	HostResolverMdnsTask::get_results
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::ParseResult	parse_result
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::CheckCompletion	check_completion
+net/dns/host_resolver_mdns_task.cc	253	HostResolverMdnsTask::Complete	complete
+net/cert/merkle_audit_proof.h	22	(file)	struct and function in net/cert/merkle_audit_proof.rs
+net/cert/merkle_audit_proof.cc	24	(file)	include only
+net/cert/merkle_audit_proof.cc	24	CalculateAuditPathLength	calculate_audit_path_length
+net/cert/merkle_audit_proof.cc	24	MerkleAuditProof::MerkleAuditProof	MerkleAuditProof::new
+net/http/http_status_code_list.h	80	(file)	missing the X-macro list is covered by net_http_s1::http_status_code, not by this crate
+net/ssl/threaded_ssl_private_key.h	48	(file)	class declarations in net/ssl/threaded_ssl_private_key.rs
+net/ssl/threaded_ssl_private_key.h	48	ThreadedSSLPrivateKey::Delegate::GetProviderName	Delegate::get_provider_name
+net/ssl/threaded_ssl_private_key.h	48	ThreadedSSLPrivateKey::Delegate::GetAlgorithmPreferences	Delegate::get_algorithm_preferences
+net/ssl/threaded_ssl_private_key.h	48	ThreadedSSLPrivateKey::Delegate::Sign	Delegate::sign
+net/ssl/threaded_ssl_private_key.cc	59	(file)	include only
+net/ssl/threaded_ssl_private_key.cc	59	DoCallback	ThreadedSSLPrivateKey::sign
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::Core::Core	ThreadedSSLPrivateKey::new
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::Core::delegate	lock_delegate
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::Core::Sign	ThreadedSSLPrivateKey::sign
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::ThreadedSSLPrivateKey	ThreadedSSLPrivateKey::new
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::GetProviderName	ThreadedSSLPrivateKey::get_provider_name
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::GetAlgorithmPreferences	ThreadedSSLPrivateKey::get_algorithm_preferences
+net/ssl/threaded_ssl_private_key.cc	59	ThreadedSSLPrivateKey::Sign	ThreadedSSLPrivateKey::sign
+net/filter/gzip_header.h	56	(file)	enum Status, enum State and the flag constants that the C++ uses in net/filter/gzip_header.rs; FLAG_FTEXT and FLAG_RESERVED are not used by the C++ code and are left out
+net/filter/gzip_header.cc	152	(file)	constants GZIP_HEADER_BYTES and Z_DEFLATED in net/filter/gzip_header.rs
+net/filter/gzip_header.cc	152	GZipHeader::GZipHeader	GZipHeader::new
+net/filter/gzip_header.cc	152	GZipHeader::Reset	GZipHeader::reset
+net/filter/gzip_header.cc	152	GZipHeader::ReadMore	GZipHeader::read_more
+net/filter/gzip_header.cc	152	GZipHeader::HasGZipHeader	GZipHeader::has_gzip_header

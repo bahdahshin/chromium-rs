@@ -1,0 +1,164 @@
+# C++ file	lines	function	in Rust
+net/reporting/reporting_target_type.h	6	(file)	ReportingTargetType
+net/reporting/reporting_endpoint.h	111	(file)	ReportingEndpointGroupKey, ReportingEndpoint, EndpointInfo, Statistics, OriginSubdomains, ReportingEndpointGroup, CachedReportingEndpointGroup
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::IsDocumentEndpoint	ReportingEndpointGroupKey::is_document_endpoint
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::IsEnterpriseEndpoint	ReportingEndpointGroupKey::is_enterprise_endpoint
+net/reporting/reporting_endpoint.cc	120	(file)	EndpointInfo::DEFAULT_PRIORITY, EndpointInfo::DEFAULT_WEIGHT
+net/reporting/reporting_endpoint.cc	120	ReportingEndpointGroupKey::ReportingEndpointGroupKey	ReportingEndpointGroupKey::new
+net/reporting/reporting_endpoint.cc	120	ReportingEndpointGroupKey::ReportingEndpointGroupKey	ReportingEndpointGroupKey::new_with_source
+net/reporting/reporting_endpoint.cc	120	ReportingEndpointGroupKey::ReportingEndpointGroupKey	ReportingEndpointGroupKey::from_other_with_source
+net/reporting/reporting_endpoint.cc	120	operator<	builtin PartialOrd
+net/reporting/reporting_endpoint.cc	120	operator>	builtin PartialOrd
+net/reporting/reporting_endpoint.cc	120	ReportingEndpointGroupKey::ToString	Display::fmt
+net/reporting/reporting_endpoint.cc	120	ReportingEndpoint::ReportingEndpoint	ReportingEndpoint::new
+net/reporting/reporting_endpoint.cc	120	ReportingEndpoint::is_valid	ReportingEndpoint::is_valid
+net/reporting/reporting_endpoint.cc	120	CachedReportingEndpointGroup::CachedReportingEndpointGroup	CachedReportingEndpointGroup::new
+net/reporting/reporting_endpoint.cc	120	CachedReportingEndpointGroup::CachedReportingEndpointGroup	CachedReportingEndpointGroup::from_endpoint_group
+net/reporting/reporting_header_parser.h	36	(file)	ReportingHeaderParser
+net/reporting/reporting_report.h	58	(file)	ReportingReportStatus, ReportingReport
+net/reporting/reporting_report.cc	53	(file)	ReportingReport
+net/reporting/reporting_report.cc	53	ReportingReport::ReportingReport	ReportingReport::new
+net/reporting/reporting_report.cc	53	ReportingReport::GetGroupKey	ReportingReport::get_group_key
+net/reporting/reporting_report.cc	53	ReportingReport::IsUploadPending	ReportingReport::is_upload_pending
+net/reporting/reporting_cache.h	169	(file)	ReportingCache, PersistentReportingStore
+net/reporting/reporting_cache.h	169	ReportingCache::AddReport	ReportingCache::add_report
+net/reporting/reporting_cache.h	169	ReportingCache::GetReports	ReportingCache::get_reports
+net/reporting/reporting_cache.h	169	ReportingCache::GetReportsAsValue	ReportingCache::get_reports_as_value
+net/reporting/reporting_cache.h	169	ReportingCache::GetReportsToDeliver	ReportingCache::get_reports_to_deliver
+net/reporting/reporting_cache.h	169	ReportingCache::GetReportsToDeliverForSource	ReportingCache::get_reports_to_deliver_for_source
+net/reporting/reporting_cache.h	169	ReportingCache::ClearReportsPending	ReportingCache::clear_reports_pending
+net/reporting/reporting_cache.h	169	ReportingCache::IncrementReportsAttempts	ReportingCache::increment_reports_attempts
+net/reporting/reporting_cache.h	169	ReportingCache::IncrementEndpointDeliveries	ReportingCache::increment_endpoint_deliveries
+net/reporting/reporting_cache.h	169	ReportingCache::SetExpiredSource	ReportingCache::set_expired_source
+net/reporting/reporting_cache.h	169	ReportingCache::GetExpiredSources	ReportingCache::get_expired_sources
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveReports	ReportingCache::remove_reports
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveReports	ReportingCache::remove_reports_with_delivery_success
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveAllReports	ReportingCache::remove_all_reports
+net/reporting/reporting_cache.h	169	ReportingCache::GetFullReportCountForTesting	ReportingCache::get_full_report_count_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetReportCountWithStatusForTesting	ReportingCache::get_report_count_with_status_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::IsReportPendingForTesting	ReportingCache::is_report_pending_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::IsReportDoomedForTesting	ReportingCache::is_report_doomed_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::OnParsedHeader	ReportingCache::on_parsed_header
+net/reporting/reporting_cache.h	169	ReportingCache::OnParsedReportingEndpointsHeader	ReportingCache::on_parsed_reporting_endpoints_header
+net/reporting/reporting_cache.h	169	ReportingCache::GetAllOrigins	ReportingCache::get_all_origins
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveClient	ReportingCache::remove_client
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveClientsForOrigin	ReportingCache::remove_clients_for_origin
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveAllClients	ReportingCache::remove_all_clients
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveEndpointGroup	ReportingCache::remove_endpoint_group
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveEndpointsForUrl	ReportingCache::remove_endpoints_for_url
+net/reporting/reporting_cache.h	169	ReportingCache::RemoveSourceAndEndpoints	ReportingCache::remove_source_and_endpoints
+net/reporting/reporting_cache.h	169	ReportingCache::AddClientsLoadedFromStore	ReportingCache::add_clients_loaded_from_store
+net/reporting/reporting_cache.h	169	ReportingCache::GetCandidateEndpointsForDelivery	ReportingCache::get_candidate_endpoints_for_delivery
+net/reporting/reporting_cache.h	169	ReportingCache::GetClientsAsValue	ReportingCache::get_clients_as_value
+net/reporting/reporting_cache.h	169	ReportingCache::GetEndpointCount	ReportingCache::get_endpoint_count
+net/reporting/reporting_cache.h	169	ReportingCache::Flush	ReportingCache::flush
+net/reporting/reporting_cache.h	169	ReportingCache::GetV1ReportingEndpointsByOrigin	ReportingCache::get_v1_reporting_endpoints_by_origin
+net/reporting/reporting_cache.h	169	ReportingCache::GetV1EndpointForTesting	ReportingCache::get_v1_endpoint_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetEndpointForTesting	ReportingCache::get_endpoint_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::EndpointGroupExistsForTesting	ReportingCache::endpoint_group_exists_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::ClientExistsForTesting	ReportingCache::client_exists_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetEndpointGroupCountForTesting	ReportingCache::get_endpoint_group_count_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetClientCountForTesting	ReportingCache::get_client_count_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetReportingSourceCountForTesting	ReportingCache::get_reporting_source_count_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::SetEndpointForTesting	ReportingCache::set_endpoint_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::SetV1EndpointForTesting	ReportingCache::set_v1_endpoint_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::SetEnterpriseEndpointForTesting	ReportingCache::set_enterprise_endpoint_for_testing
+net/reporting/reporting_cache.h	169	ReportingCache::GetIsolationInfoForEndpoint	ReportingCache::get_isolation_info_for_endpoint
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::LoadReportingClients	PersistentReportingStore::load_reporting_clients
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::AddReportingEndpoint	PersistentReportingStore::add_reporting_endpoint
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::AddReportingEndpointGroup	PersistentReportingStore::add_reporting_endpoint_group
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::UpdateReportingEndpointGroupAccessTime	PersistentReportingStore::update_reporting_endpoint_group_access_time
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::UpdateReportingEndpointDetails	PersistentReportingStore::update_reporting_endpoint_details
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::UpdateReportingEndpointGroupDetails	PersistentReportingStore::update_reporting_endpoint_group_details
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::DeleteReportingEndpoint	PersistentReportingStore::delete_reporting_endpoint
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::DeleteReportingEndpointGroup	PersistentReportingStore::delete_reporting_endpoint_group
+net/reporting/reporting_cache.h	169	ReportingCache::PersistentReportingStore::Flush	PersistentReportingStore::flush
+net/reporting/reporting_cache.cc	10	(file)	ReportingCache
+net/reporting/reporting_cache.cc	10	ReportingCache::Create	missing ReportingCacheImpl is not in this crate, so the caller builds the cache
+net/reporting/reporting_cache_observer.h	23	(file)	ReportingCacheObserver
+net/reporting/reporting_cache_observer.cc	11	(file)	ReportingCacheObserver
+net/reporting/reporting_cache_observer.cc	11	ReportingCacheObserver::OnReportsUpdated	ReportingCacheObserver::on_reports_updated
+net/reporting/reporting_cache_observer.cc	11	ReportingCacheObserver::OnReportAdded	ReportingCacheObserver::on_report_added
+net/reporting/reporting_cache_observer.cc	11	ReportingCacheObserver::OnReportUpdated	ReportingCacheObserver::on_report_updated
+net/reporting/reporting_cache_observer.cc	11	ReportingCacheObserver::OnClientsUpdated	ReportingCacheObserver::on_clients_updated
+net/reporting/reporting_cache_observer.cc	11	ReportingCacheObserver::OnEndpointsUpdatedForOrigin	ReportingCacheObserver::on_endpoints_updated_for_origin
+net/reporting/reporting_uploader.h	37	(file)	Outcome, UploadCallback, PrepareUploadRequestCallback, ReportingUploader
+net/reporting/reporting_uploader.h	37	ReportingUploader::StartUpload	ReportingUploader::start_upload
+net/reporting/reporting_uploader.h	37	ReportingUploader::OnShutdown	ReportingUploader::on_shutdown
+net/reporting/reporting_uploader.h	37	ReportingUploader::GetPendingUploadCountForTesting	ReportingUploader::get_pending_upload_count_for_testing
+net/reporting/reporting_service.h	84	(file)	ReportingService
+net/reporting/reporting_service.h	84	ReportingService::QueueReport	ReportingService::queue_report
+net/reporting/reporting_service.h	84	ReportingService::ProcessReportToHeader	ReportingService::process_report_to_header
+net/reporting/reporting_service.h	84	ReportingService::SetDocumentReportingEndpoints	ReportingService::set_document_reporting_endpoints
+net/reporting/reporting_service.h	84	ReportingService::SendReportsAndRemoveSource	ReportingService::send_reports_and_remove_source
+net/reporting/reporting_service.h	84	ReportingService::SendReportsForSource	ReportingService::send_reports_for_source
+net/reporting/reporting_service.h	84	ReportingService::RemoveBrowsingData	ReportingService::remove_browsing_data
+net/reporting/reporting_service.h	84	ReportingService::RemoveAllBrowsingData	ReportingService::remove_all_browsing_data
+net/reporting/reporting_service.h	84	ReportingService::OnShutdown	ReportingService::on_shutdown
+net/reporting/reporting_service.h	84	ReportingService::GetPolicy	ReportingService::get_policy
+net/reporting/reporting_service.h	84	ReportingService::GetReports	ReportingService::get_reports
+net/reporting/reporting_service.h	84	ReportingService::GetV1ReportingEndpointsByOrigin	ReportingService::get_v1_reporting_endpoints_by_origin
+net/reporting/reporting_service.h	84	ReportingService::AddReportingCacheObserver	ReportingService::add_reporting_cache_observer
+net/reporting/reporting_service.h	84	ReportingService::RemoveReportingCacheObserver	ReportingService::remove_reporting_cache_observer
+net/reporting/reporting_service.h	84	ReportingService::GetContextForTesting	ReportingService::get_context_for_testing
+net/reporting/reporting_service.cc	293	(file)	MAX_JSON_SIZE, MAX_JSON_DEPTH, BacklogTask, ReportingServiceImpl
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::ReportingServiceImpl	ReportingServiceImpl::new
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::~ReportingServiceImpl	Drop::drop
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::SetDocumentReportingEndpoints	ReportingServiceImpl::set_document_reporting_endpoints
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::SendReportsAndRemoveSource	ReportingServiceImpl::send_reports_and_remove_source
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::SendReportsForSource	ReportingServiceImpl::send_reports_for_source
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::QueueReport	ReportingServiceImpl::queue_report
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::ProcessReportToHeader	ReportingServiceImpl::process_report_to_header
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::RemoveBrowsingData	ReportingServiceImpl::remove_browsing_data
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::RemoveAllBrowsingData	ReportingServiceImpl::remove_all_browsing_data
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::OnShutdown	ReportingServiceImpl::on_shutdown
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::GetPolicy	ReportingServiceImpl::get_policy
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::StatusAsValue	ReportingServiceImpl::status_as_value
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::GetReports	ReportingServiceImpl::get_reports
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::GetV1ReportingEndpointsByOrigin	ReportingServiceImpl::get_v1_reporting_endpoints_by_origin
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::AddReportingCacheObserver	ReportingServiceImpl::add_reporting_cache_observer
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::RemoveReportingCacheObserver	ReportingServiceImpl::remove_reporting_cache_observer
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::GetContextForTesting	ReportingServiceImpl::get_context_for_testing
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoSendReportsAndRemoveSource	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoSendReportsForSource	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoOrBacklogTask	ReportingServiceImpl::do_or_backlog_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoQueueReport	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoProcessReportToHeader	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoSetDocumentReportingEndpoints	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoRemoveBrowsingData	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::DoRemoveAllBrowsingData	ReportingServiceImpl::run_task
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::ExecuteBacklog	ReportingServiceImpl::execute_backlog
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::FetchAllClientsFromStoreIfNecessary	ReportingServiceImpl::fetch_all_clients_from_store_if_necessary
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::FetchAllClientsFromStore	ReportingServiceImpl::fetch_all_clients_from_store
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::OnClientsLoaded	ReportingServiceImpl::on_clients_loaded
+net/reporting/reporting_service.cc	293	ReportingServiceImpl::FixupNetworkAnonymizationKey	ReportingServiceImpl::fixup_network_anonymization_key
+net/reporting/reporting_service.cc	293	ReportingService::Create	missing ReportingContext::Create, ReportingPolicy and URLRequestContext are not in this crate
+net/reporting/reporting_service.cc	293	ReportingService::CreateForTesting	create_for_testing
+net/reporting/reporting_service.cc	293	ReportingService::StatusAsValue	ReportingService::status_as_value
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::operator=	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::operator=	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::~ReportingEndpointGroupKey	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::operator==	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroupKey::operator<=>	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpoint::operator=	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpoint::operator=	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpoint::operator==	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpoint::~ReportingEndpoint	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroup::ReportingEndpointGroup	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroup::ReportingEndpointGroup	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_endpoint.h	111	ReportingEndpointGroup::~ReportingEndpointGroup	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_header_parser.h	36	ParseReportingEndpoints	missing defined in reporting_header_parser.cc, which is not in this slice
+net/reporting/reporting_header_parser.h	36	ReportingHeaderParser::ParseReportToHeader	missing defined in reporting_header_parser.cc, which is not in this slice
+net/reporting/reporting_header_parser.h	36	ReportingHeaderParser::ProcessParsedReportingEndpointsHeader	missing defined in reporting_header_parser.cc, which is not in this slice
+net/reporting/reporting_report.h	58	ReportingReport::operator=	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_report.h	58	ReportingReport::~ReportingReport	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_report.h	58	ReportingReport::RecordReportDiscardedForNoURLRequestContext	missing declared only; the C++ source of this slice has no definition
+net/reporting/reporting_report.h	58	ReportingReport::RecordReportDiscardedForNoReportingService	missing declared only; the C++ source of this slice has no definition
+net/reporting/reporting_cache.h	169	ReportingCache::~ReportingCache	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_cache_observer.h	23	ReportingCacheObserver::ReportingCacheObserver	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_cache_observer.h	23	ReportingCacheObserver::~ReportingCacheObserver	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_uploader.h	37	ReportingUploader::~ReportingUploader	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_uploader.h	37	ReportingUploader::Create	missing defined in reporting_uploader.cc, which is not in this slice
+net/reporting/reporting_service.h	84	ReportingService::~ReportingService	builtin derive, or = default in the C++ .cc
+net/reporting/reporting_report.h	58	ReportingReport::ReportingReport	missing default constructor for mojo; it needs an empty UnguessableToken, which chromium-base cannot make
+net/reporting/reporting_report.h	58	ReportingReport::ReportingReport	builtin derive, or = default in the C++ .cc

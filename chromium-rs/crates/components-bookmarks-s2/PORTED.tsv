@@ -1,0 +1,142 @@
+# C++ file	lines	function	in Rust
+components/bookmarks/browser/bookmark_node.h	173	(file)	BookmarkNode Type FaviconState MetaInfoMap BAD_TASK_ID PermanentFolderNames
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::parent	BookmarkNode::parent
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::parent	BookmarkNode::parent
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_root	BookmarkNode::is_root
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::children	BookmarkNode::children
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::SortChildren	BookmarkNode::sort_children
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_permanent_node	BookmarkNode::is_permanent_node
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::GetTitle	BookmarkNode::get_title
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::id	BookmarkNode::id
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_id	BookmarkNode::set_id
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::uuid	BookmarkNode::uuid
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::url	BookmarkNode::url
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_url	BookmarkNode::set_url
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::icon_url	BookmarkNode::icon_url
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::type	BookmarkNode::node_type
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::date_added	BookmarkNode::date_added
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_date_added	BookmarkNode::set_date_added
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::date_folder_modified	BookmarkNode::date_folder_modified
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_date_folder_modified	BookmarkNode::set_date_folder_modified
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_folder	BookmarkNode::is_folder
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_url	BookmarkNode::is_url
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_favicon_loaded	BookmarkNode::is_favicon_loaded
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::is_favicon_loading	BookmarkNode::is_favicon_loading
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::date_last_used	BookmarkNode::date_last_used
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_date_last_used	BookmarkNode::set_date_last_used
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::SetNewRandomUuid	BookmarkNode::set_new_random_uuid
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_icon_url	BookmarkNode::set_icon_url
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::favicon	BookmarkNode::favicon
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_favicon	BookmarkNode::set_favicon
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::favicon_state	BookmarkNode::favicon_state
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_favicon_state	BookmarkNode::set_favicon_state
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::favicon_load_task_id	BookmarkNode::favicon_load_task_id
+components/bookmarks/browser/bookmark_node.h	173	BookmarkNode::set_favicon_load_task_id	BookmarkNode::set_favicon_load_task_id
+components/bookmarks/browser/bookmark_node.h	173	BookmarkPermanentNode::set_visibility	BookmarkNode::set_visibility
+components/bookmarks/browser/bookmark_node.h	173	BookmarkPermanentNode::is_account_node	BookmarkNode::is_account_node
+components/bookmarks/browser/bookmark_node.cc	248	(file)	BookmarkNode::sanitize_title (kInvalidChars) BookmarkNode Type constants
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::BookmarkNode	BookmarkNode::new
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::~BookmarkNode	builtin Drop: the children are dropped, and Weak parent links need no reset
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::Add	BookmarkNode::add_at
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::Add	BookmarkNode::add
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::Remove	BookmarkNode::remove
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::DeleteAll	BookmarkNode::delete_all
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetTotalNodeCount	BookmarkNode::get_total_node_count
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetIndexOf	BookmarkNode::get_index_of
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::HasAncestor	BookmarkNode::has_ancestor
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::ReorderChildren	BookmarkNode::reorder_children
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::SanitizeTitle	BookmarkNode::sanitize_title
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::SetTitle	BookmarkNode::set_title
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::IsVisible	BookmarkNode::is_visible
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetMetaInfo	BookmarkNode::get_meta_info
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::SetMetaInfo	BookmarkNode::set_meta_info
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::DeleteMetaInfo	BookmarkNode::delete_meta_info
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::SetMetaInfoMap	BookmarkNode::set_meta_info_map
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetMetaInfoMap	BookmarkNode::get_meta_info_map
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetTitledUrlNodeTitle	BookmarkNode::get_titled_url_node_title
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetTitledUrlNodeUrl	BookmarkNode::get_titled_url_node_url
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::GetTitledUrlNodeAncestorTitles	BookmarkNode::get_titled_url_node_ancestor_titles
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::BookmarkNode	BookmarkNode::with_type
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkNode::InvalidateFavicon	BookmarkNode::invalidate_favicon
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::CreateManagedBookmarks	BookmarkNode::create_managed_bookmarks
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::IsTypeVisibleWhenEmpty	BookmarkNode::is_type_visible_when_empty
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::CreateBookmarkBar	BookmarkNode::create_bookmark_bar
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::CreateOtherBookmarks	BookmarkNode::create_other_bookmarks
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::CreateMobileBookmarks	BookmarkNode::create_mobile_bookmarks
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::BookmarkPermanentNode	BookmarkNode::create_permanent
+components/bookmarks/browser/bookmark_node.cc	248	BookmarkPermanentNode::IsVisible	BookmarkNode::is_visible
+components/bookmarks/browser/bookmark_node_iterator.h	29	(file)	BookmarkNodeIterator PruneCallback
+components/bookmarks/browser/bookmark_node_iterator.h	29	BookmarkNodeIterator::has_next	BookmarkNodeIterator::has_next
+components/bookmarks/browser/bookmark_node_iterator.cc	42	(file)	BookmarkNodeIterator
+components/bookmarks/browser/bookmark_node_iterator.cc	42	BookmarkNodeIterator::BookmarkNodeIterator	BookmarkNodeIterator::new
+components/bookmarks/browser/bookmark_node_iterator.cc	42	BookmarkNodeIterator::BookmarkNodeIterator	BookmarkNodeIterator::with_prune
+components/bookmarks/browser/bookmark_node_iterator.cc	42	BookmarkNodeIterator::Next	BookmarkNodeIterator::next_node
+components/bookmarks/browser/bookmark_node_iterator.cc	42	BookmarkNodeIterator::AdvanceToNextValidPosition	BookmarkNodeIterator::advance_to_next_valid_position
+components/bookmarks/browser/history_bookmark_model.h	19	(file)	HistoryBookmarkModel
+components/bookmarks/browser/history_bookmark_model.h	19	HistoryBookmarkModel::IsBookmarked	HistoryBookmarkModel::is_bookmarked
+components/bookmarks/browser/history_bookmark_model.h	19	HistoryBookmarkModel::GetUniqueUrls	HistoryBookmarkModel::get_unique_urls
+components/bookmarks/browser/id_index.h	33	(file)	IdIndex
+components/bookmarks/browser/id_index.h	33	NodeIdEquality::operator()	NodeIdEquality::equal_nodes
+components/bookmarks/browser/id_index.h	33	NodeIdEquality::operator()	NodeIdEquality::equal_node_and_id
+components/bookmarks/browser/id_index.h	33	NodeIdEquality::operator()	NodeIdEquality::equal_id_and_node
+components/bookmarks/browser/id_index.h	33	NodeIdHash::operator()	builtin Hash of i64 in HashMap
+components/bookmarks/browser/id_index.h	33	NodeIdHash::operator()	builtin Hash of i64 in HashMap
+components/bookmarks/browser/url_index.h	65	(file)	UrlIndex RemovedUrls Entry
+components/bookmarks/browser/url_index.h	65	UrlIndex::root	UrlIndex::root
+components/bookmarks/browser/url_index.h	65	UrlIndex::NodeUrlComparator::operator()	UrlIndex::upper_bound (node, node)
+components/bookmarks/browser/url_index.h	65	UrlIndex::NodeUrlComparator::operator()	UrlIndex::lower_bound (node, url)
+components/bookmarks/browser/url_index.h	65	UrlIndex::NodeUrlComparator::operator()	UrlIndex::lower_bound (url, node)
+components/bookmarks/browser/url_index.cc	149	(file)	UrlIndex url_load_stats (constants) Entry
+components/bookmarks/browser/url_index.cc	149	AddTimeStatsForBookmark	add_time_stats_for_bookmark
+components/bookmarks/browser/url_index.cc	149	UrlIndex::UrlIndex	UrlIndex::new
+components/bookmarks/browser/url_index.cc	149	UrlIndex::Add	UrlIndex::add
+components/bookmarks/browser/url_index.cc	149	UrlIndex::RemoveChildAt	UrlIndex::remove_child_at
+components/bookmarks/browser/url_index.cc	149	UrlIndex::SetUrl	UrlIndex::set_url
+components/bookmarks/browser/url_index.cc	149	UrlIndex::SetTitle	UrlIndex::set_title
+components/bookmarks/browser/url_index.cc	149	UrlIndex::GetNodesWithIconUrl	UrlIndex::get_nodes_with_icon_url
+components/bookmarks/browser/url_index.cc	149	UrlIndex::GetNodesByUrl	UrlIndex::get_nodes_by_url
+components/bookmarks/browser/url_index.cc	149	UrlIndex::HasBookmarks	UrlIndex::has_bookmarks
+components/bookmarks/browser/url_index.cc	149	UrlIndex::ComputeStats	UrlIndex::compute_stats
+components/bookmarks/browser/url_index.cc	149	UrlIndex::IsBookmarked	HistoryBookmarkModel::is_bookmarked
+components/bookmarks/browser/url_index.cc	149	UrlIndex::GetUniqueUrls	HistoryBookmarkModel::get_unique_urls
+components/bookmarks/browser/url_index.cc	149	UrlIndex::IsBookmarkedNoLock	UrlIndex::is_bookmarked_no_lock
+components/bookmarks/browser/url_index.cc	149	UrlIndex::AddImpl	UrlIndex::add_impl
+components/bookmarks/browser/url_index.cc	149	UrlIndex::RemoveImpl	UrlIndex::remove_impl
+components/bookmarks/browser/uuid_index.h	36	(file)	UuidIndex
+components/bookmarks/browser/uuid_index.h	36	NodeUuidEquality::operator()	NodeUuidEquality::equal_nodes
+components/bookmarks/browser/uuid_index.h	36	NodeUuidEquality::operator()	NodeUuidEquality::equal_node_and_uuid
+components/bookmarks/browser/uuid_index.h	36	NodeUuidEquality::operator()	NodeUuidEquality::equal_uuid_and_node
+components/bookmarks/browser/uuid_index.h	36	NodeUuidHash::operator()	builtin Hash of Uuid in HashMap
+components/bookmarks/browser/uuid_index.h	36	NodeUuidHash::operator()	builtin Hash of Uuid in HashMap
+components/update_client/crx_downloader.h	98	(file)	CrxDownloader DownloadMetrics Result CrxDownloaderBackend
+components/update_client/crx_downloader.h	98	CrxDownloader::expected_hash	CrxDownloader::expected_hash
+components/update_client/crx_downloader.h	98	CrxDownloader::expected_size	CrxDownloader::expected_size
+components/update_client/crx_downloader.h	98	CrxDownloader::main_task_runner	CrxDownloader::main_task_runner
+components/update_client/crx_downloader.h	98	CrxDownloader::DoStartDownload	CrxDownloaderBackend::do_start_download
+components/update_client/crx_downloader.cc	244	(file)	CrxDownloader Downloader DownloadMetrics Result (constants and types)
+components/update_client/crx_downloader.cc	244	CrxDownloader::CrxDownloader	CrxDownloader::new
+components/update_client/crx_downloader.cc	244	CrxDownloader::~CrxDownloader	builtin Drop
+components/update_client/crx_downloader.cc	244	CrxDownloader::url	CrxDownloader::url
+components/update_client/crx_downloader.cc	244	CrxDownloader::download_metrics	CrxDownloader::download_metrics
+components/update_client/crx_downloader.cc	244	CrxDownloader::StartDownloadFromUrl	CrxDownloader::start_download_from_url
+components/update_client/crx_downloader.cc	244	CrxDownloader::StartDownload	CrxDownloader::start_download
+components/update_client/crx_downloader.cc	244	CrxDownloader::StartAttempt	CrxDownloader::start_attempt
+components/update_client/crx_downloader.cc	244	CrxDownloader::CancelDownload	CrxDownloader::cancel_download
+components/update_client/crx_downloader.cc	244	CrxDownloader::FinishDownload	CrxDownloader::finish_download
+components/update_client/crx_downloader.cc	244	CrxDownloader::OnDownloadComplete	CrxDownloader::on_download_complete
+components/update_client/crx_downloader.cc	244	CrxDownloader::OnDownloadProgress	CrxDownloader::on_download_progress
+components/update_client/crx_downloader.cc	244	CrxDownloader::HandleDownloadError	CrxDownloader::handle_download_error
+components/update_client/crx_downloader.cc	244	operator<<	builtin Display for Downloader
+components/update_client/crx_downloader.cc	244	operator<<	builtin Display for DownloadMetrics
+components/update_client/update_client_metrics.h	27	(file)	UrlFetcherResumeOutcome
+components/update_client/update_client_metrics.cc	90	(file)	histogram names of the record functions
+components/update_client/update_client_metrics.cc	90	DownloaderToVariant	downloader_to_variant
+components/update_client/update_client_metrics.cc	90	RecordCRXDownloadTime	record_crx_download_time
+components/update_client/update_client_metrics.cc	90	RecordCRXUnzipTime	record_crx_unzip_time
+components/update_client/update_client_metrics.cc	90	RecordCupValidationResult	record_cup_validation_result
+components/update_client/update_client_metrics.cc	90	RecordCupValidationTime	record_cup_validation_time
+components/update_client/update_client_metrics.cc	90	RecordCrxDownloadAttempt	record_crx_download_attempt
+components/update_client/update_client_metrics.cc	90	RecordCrxDownloadFinalDownloader	record_crx_download_final_downloader
+components/update_client/update_client_metrics.cc	90	RecordUrlFetcherResumeOutcome	record_url_fetcher_resume_outcome
+components/update_client/update_client_metrics.cc	90	RecordUrlFetcherResumedBytes	record_url_fetcher_resumed_bytes
+components/update_client/crx_update_item.h	32	(file)	CrxUpdateItem ComponentState InstallerResult

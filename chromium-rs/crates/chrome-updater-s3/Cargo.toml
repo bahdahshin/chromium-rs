@@ -1,0 +1,32 @@
+[package]
+name = "chrome-updater-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/updater/net"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-s1 = { path = "../chrome-updater-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+device-bluetooth-s4 = { path = "../device-bluetooth-s4" }
+device-fido-s7 = { path = "../device-fido-s7" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-dns-14 = { path = "../net-dns-14" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-dns-s3 = { path = "../net-dns-s3" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-http-s1 = { path = "../net-http-s1" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

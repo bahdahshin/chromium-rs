@@ -1,0 +1,32 @@
+[package]
+name = "components-autofill-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/autofill/core/browser/data_model/payments"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s1 = { path = "../components-autofill-s1" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-autofill-s2 = { path = "../components-autofill-s2" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+components-autofill-s5 = { path = "../components-autofill-s5" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-autofill-s9 = { path = "../components-autofill-s9" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-device-info-s1 = { path = "../components-sync-device-info-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+sql-s1 = { path = "../sql-s1" }
+sql-s2 = { path = "../sql-s2" }
+third-party-api = { path = "../third-party-api" }
+url-s3 = { path = "../url-s3" }

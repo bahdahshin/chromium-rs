@@ -1,0 +1,136 @@
+# C++ file	lines	function	in Rust
+net/nqe/effective_connection_type.h	29	(file)	EffectiveConnectionType, EFFECTIVE_CONNECTION_TYPE_LAST and the *_NAME constants
+net/nqe/effective_connection_type.cc	60	(file)	the *_NAME constants and the deprecated Slow2G name
+net/nqe/effective_connection_type.cc	60	GetNameForEffectiveConnectionType	get_name_for_effective_connection_type
+net/nqe/effective_connection_type.cc	60	GetEffectiveConnectionTypeForName	get_effective_connection_type_for_name
+net/nqe/effective_connection_type.cc	60	DeprecatedGetNameForEffectiveConnectionType	deprecated_get_name_for_effective_connection_type
+net/nqe/network_quality.h	58	(file)	INVALID_RTT_THROUGHPUT and the NetworkQuality struct
+net/nqe/network_quality.h	58	NetworkQuality::http_rtt	http_rtt
+net/nqe/network_quality.h	58	NetworkQuality::set_http_rtt	set_http_rtt
+net/nqe/network_quality.h	58	NetworkQuality::transport_rtt	transport_rtt
+net/nqe/network_quality.h	58	NetworkQuality::set_transport_rtt	set_transport_rtt
+net/nqe/network_quality.h	58	NetworkQuality::downstream_throughput_kbps	downstream_throughput_kbps
+net/nqe/network_quality.h	58	NetworkQuality::set_downstream_throughput_kbps	set_downstream_throughput_kbps
+net/nqe/network_quality.cc	60	(file)	INVALID_RTT_THROUGHPUT
+net/nqe/network_quality.cc	60	InvalidRTT	invalid_rtt
+net/nqe/network_quality.cc	60	NetworkQuality::NetworkQuality	builtin Default (default constructor)
+net/nqe/network_quality.cc	60	NetworkQuality::NetworkQuality	new
+net/nqe/network_quality.cc	60	NetworkQuality::NetworkQuality	builtin Clone (copy constructor)
+net/nqe/network_quality.cc	60	NetworkQuality::operator=	builtin Clone (copy assignment)
+net/nqe/network_quality.cc	60	NetworkQuality::operator==	builtin PartialEq
+net/nqe/network_quality.cc	60	NetworkQuality::IsFaster	is_faster
+net/nqe/network_quality.cc	60	NetworkQuality::VerifyValueCorrectness	verify_value_correctness
+net/nqe/cached_network_quality.h	31	(file)	CachedNetworkQuality struct
+net/nqe/cached_network_quality.h	31	CachedNetworkQuality::network_quality	network_quality
+net/nqe/cached_network_quality.h	31	CachedNetworkQuality::last_update_time	last_update_time
+net/nqe/cached_network_quality.h	31	CachedNetworkQuality::effective_connection_type	effective_connection_type
+net/nqe/cached_network_quality.cc	26	(file)	CachedNetworkQuality struct
+net/nqe/cached_network_quality.cc	26	CachedNetworkQuality::CachedNetworkQuality	builtin Default (default constructor)
+net/nqe/cached_network_quality.cc	26	CachedNetworkQuality::CachedNetworkQuality	from_effective_connection_type
+net/nqe/cached_network_quality.cc	26	CachedNetworkQuality::CachedNetworkQuality	new
+net/nqe/cached_network_quality.cc	26	CachedNetworkQuality::OlderThan	older_than
+net/nqe/effective_connection_type_observer.h	20	(file)	EffectiveConnectionTypeObserver trait
+net/nqe/effective_connection_type_observer.h	20	EffectiveConnectionTypeObserver::OnEffectiveConnectionTypeChanged	on_effective_connection_type_changed
+net/nqe/event_creator.h	30	(file)	EventCreator struct
+net/nqe/event_creator.cc	80	(file)	EventCreator and the net log parameters
+net/nqe/event_creator.cc	80	NetworkQualityChangedNetLogParams	network_quality_changed_net_log_params
+net/nqe/event_creator.cc	80	MetricChangedMeaningfully	metric_changed_meaningfully
+net/nqe/event_creator.cc	80	EventCreator::EventCreator	new
+net/nqe/event_creator.cc	80	EventCreator::~EventCreator	builtin Drop (the destructor only checks the sequence)
+net/nqe/event_creator.cc	80	EventCreator::MaybeAddNetworkQualityChangedEventToNetLog	maybe_add_network_quality_changed_event_to_net_log
+net/nqe/network_quality_observation_source.h	25	(file)	NetworkQualityObservationSource, ObservationCategory and their constants
+net/nqe/peer_to_peer_connections_count_observer.h	17	(file)	PeerToPeerConnectionsCountObserver trait
+net/nqe/peer_to_peer_connections_count_observer.h	17	PeerToPeerConnectionsCountObserver::OnPeerToPeerConnectionsCountChange	on_peer_to_peer_connections_count_change
+net/nqe/rtt_throughput_estimates_observer.h	23	(file)	RttAndThroughputEstimatesObserver trait
+net/nqe/rtt_throughput_estimates_observer.h	23	RTTAndThroughputEstimatesObserver::OnRTTOrThroughputEstimatesComputed	on_rtt_or_throughput_estimates_computed
+net/nqe/throughput_analyzer.h	89	(file)	ThroughputObservationCallback, AsyncNotifyStartTransactionInfo and the ThroughputAnalyzer declaration
+net/nqe/throughput_analyzer.h	89	ThroughputAnalyzer::disable_throughput_measurements_for_testing	disable_throughput_measurements_for_testing
+net/nqe/network_id.h	23	(file)	NetworkID struct
+net/nqe/network_id.cc	41	(file)	NetworkIDProto wire format, read and written directly
+net/nqe/network_id.cc	41	NetworkID::FromString	from_string
+net/nqe/network_id.cc	41	NetworkID::NetworkID	new
+net/nqe/network_id.cc	41	NetworkID::ToString	encode
+net/nqe/network_quality_estimator_params.h	162	(file)	missing the values of kForceEffectiveConnectionType and kEffectiveConnectionTypeSlow2GOnCellular are defined in network_quality_estimator_params.cc, which no crate has; the struct itself is ported with HTTP_RTT_EFFECTIVE_CONNECTION_TYPE_THRESHOLDS
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::weight_multiplier_per_second	weight_multiplier_per_second
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::SetForcedEffectiveConnectionType	set_forced_effective_connection_type
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::persistent_cache_reading_enabled	persistent_cache_reading_enabled
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::set_persistent_cache_reading_enabled	set_persistent_cache_reading_enabled
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::min_socket_watcher_notification_interval	min_socket_watcher_notification_interval
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::throughput_hanging_requests_cwnd_size_multiplier	throughput_hanging_requests_cwnd_size_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::lower_bound_http_rtt_transport_rtt_multiplier	lower_bound_http_rtt_transport_rtt_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::upper_bound_http_rtt_endtoend_rtt_multiplier	upper_bound_http_rtt_endtoend_rtt_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::hanging_request_http_rtt_upper_bound_transport_rtt_multiplier	hanging_request_http_rtt_upper_bound_transport_rtt_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::hanging_request_http_rtt_upper_bound_http_rtt_multiplier	hanging_request_http_rtt_upper_bound_http_rtt_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::hanging_request_upper_bound_min_http_rtt	hanging_request_upper_bound_min_http_rtt
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::http_rtt_transport_rtt_min_count	http_rtt_transport_rtt_min_count
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::increase_in_transport_rtt_logging_interval	increase_in_transport_rtt_logging_interval
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::recent_time_threshold	recent_time_threshold
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::historical_time_threshold	historical_time_threshold
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::hanging_request_duration_http_rtt_multiplier	hanging_request_duration_http_rtt_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::hanging_request_min_duration	hanging_request_min_duration
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::add_default_platform_observations	add_default_platform_observations
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::count_new_observations_received_compute_ect	count_new_observations_received_compute_ect
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::observation_buffer_size	observation_buffer_size
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::socket_watchers_min_notification_interval	socket_watchers_min_notification_interval
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::use_end_to_end_rtt	use_end_to_end_rtt
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::upper_bound_typical_kbps_multiplier	upper_bound_typical_kbps_multiplier
+net/nqe/network_quality_estimator_params.h	162	NetworkQualityEstimatorParams::adjust_rtt_based_on_rtt_counts	adjust_rtt_based_on_rtt_counts
+net/nqe/network_quality_estimator_util.h	23	(file)	IPHash, RequestForPrivateHostCheck trait and the private host functions
+net/nqe/network_quality_estimator_util.cc	58	(file)	IPHash and the private host functions
+net/nqe/network_quality_estimator_util.cc	58	IsPrivateHost	is_private_host
+net/nqe/network_quality_estimator_util.cc	58	IsRequestForPrivateHost	is_request_for_private_host
+net/nqe/network_quality_estimator_util.cc	58	IsPrivateHostForTesting	is_private_host_for_testing
+net/nqe/network_quality_observation.h	39	(file)	Observation struct
+net/nqe/network_quality_observation.h	39	Observation::value	value
+net/nqe/network_quality_observation.h	39	Observation::timestamp	timestamp
+net/nqe/network_quality_observation.h	39	Observation::signal_strength	signal_strength
+net/nqe/network_quality_observation.h	39	Observation::source	source
+net/nqe/network_quality_observation.h	39	Observation::host	host
+net/nqe/network_quality_observation.cc	55	(file)	Observation struct
+net/nqe/network_quality_observation.cc	55	Observation::Observation	new
+net/nqe/network_quality_observation.cc	55	Observation::Observation	with_host
+net/nqe/network_quality_observation.cc	55	Observation::GetObservationCategories	get_observation_categories
+net/nqe/network_quality_store.h	55	(file)	NetworkQualitiesCacheObserver trait, CachedNetworkQualities and MAXIMUM_NETWORK_QUALITY_CACHE_SIZE; the store class is in network_quality_store.cc, which no crate has
+net/nqe/network_quality_store.h	55	NetworkQualityStore::NetworkQualitiesCacheObserver::OnChangeInCachedNetworkQuality	on_change_in_cached_network_quality
+net/nqe/observation_buffer.h	63	(file)	ObservationBuffer struct and DeletedObservationSources; the other methods are in observation_buffer.cc, which no crate has
+net/nqe/observation_buffer.h	63	ObservationBuffer::Size	size
+net/nqe/observation_buffer.h	63	ObservationBuffer::Clear	clear
+net/nqe/observation_buffer.h	63	ObservationBuffer::SetTickClockForTesting	set_tick_clock_for_testing
+net/nqe/socket_watcher_factory.h	56	(file)	SocketWatcherFactory struct and the callback types
+net/nqe/socket_watcher_factory.h	56	SocketWatcherFactory::SetUseLocalHostRequestsForTesting	set_use_local_host_requests_for_testing
+net/nqe/socket_watcher_factory.cc	32	(file)	SocketWatcherFactory
+net/nqe/socket_watcher_factory.cc	32	SocketWatcherFactory::SocketWatcherFactory	new
+net/nqe/socket_watcher_factory.cc	32	SocketWatcherFactory::CreateSocketPerformanceWatcher	missing needs SocketWatcher (net/nqe/socket_watcher.h), which no crate has
+net/nqe/socket_watcher_factory.cc	32	SocketWatcherFactory::SetTickClockForTesting	set_tick_clock_for_testing
+net/socket/client_socket_handle.h	107	(file)	ClientSocketHandle struct without its pool fields
+net/socket/client_socket_handle.h	107	ClientSocketHandle::set_idle_time	set_idle_time
+net/socket/client_socket_handle.h	107	ClientSocketHandle::set_group_generation	set_group_generation
+net/socket/client_socket_handle.h	107	ClientSocketHandle::set_is_ssl_error	set_is_ssl_error
+net/socket/client_socket_handle.h	107	ClientSocketHandle::set_ssl_cert_request_info	set_ssl_cert_request_info
+net/socket/client_socket_handle.h	107	ClientSocketHandle::set_connection_attempts	set_connection_attempts
+net/socket/client_socket_handle.h	107	ClientSocketHandle::resolve_error_info	resolve_error_info
+net/socket/client_socket_handle.h	107	ClientSocketHandle::is_ssl_error	is_ssl_error
+net/socket/client_socket_handle.h	107	ClientSocketHandle::ssl_cert_request_info	ssl_cert_request_info
+net/socket/client_socket_handle.h	107	ClientSocketHandle::connection_attempts	connection_attempts
+net/socket/client_socket_handle.h	107	ClientSocketHandle::group_id	missing needs ClientSocketPool::GroupId, which no crate has
+net/socket/client_socket_handle.h	107	ClientSocketHandle::group_generation	group_generation
+net/socket/client_socket_handle.h	107	ClientSocketHandle::is_reused	is_reused
+net/socket/client_socket_handle.h	107	ClientSocketHandle::idle_time	idle_time
+net/socket/client_socket_handle.h	107	ClientSocketHandle::GetWeakPtr	missing needs the handle owned by an Rc, which the pool design is not yet ported to
+net/socket/client_socket_handle.cc	167	(file)	ClientSocketHandle state and accessors
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::ClientSocketHandle	new
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::~ClientSocketHandle	missing destructor calls Reset, which needs ClientSocketPool
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::Init	missing needs ClientSocketPool::RequestSocket, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::SetPriority	missing needs ClientSocketPool::ChangePriority, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::Reset	missing needs ClientSocketPool::ReleaseSocket, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::ResetAndCloseSocket	missing needs ClientSocketPool, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::GetLoadState	missing needs ClientSocketPool::GetLoadState, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::IsPoolStalled	missing needs ClientSocketPool::IsStalled, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::AddHigherLayeredPool	missing needs the pool that owns the higher layered pool list
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::RemoveHigherLayeredPool	missing needs the pool that owns the higher layered pool list
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::CloseIdleSocketsInGroup	missing needs ClientSocketPool, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::SetAdditionalErrorState	missing needs ConnectJob's connection attempts and error accessors, which are not ported
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::OnIOComplete	missing needs the pool callback and the handle's callback field
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::HandleInitCompletion	missing needs ClientSocketPool, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::ResetInternal	missing needs ClientSocketPool, which no crate has
+net/socket/client_socket_handle.cc	167	ClientSocketHandle::ResetErrorState	reset_error_state

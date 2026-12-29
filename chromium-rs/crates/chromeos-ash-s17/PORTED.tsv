@@ -1,0 +1,135 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	(file)	constants and the types, traits ChapsSlotSession, ChapsSlotSessionFactory and ChapsSlotSessionFactoryImpl in chaps_slot_session.rs
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSession::ReopenSession	ChapsSlotSession::reopen_session
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSession::CreateObject	ChapsSlotSession::create_object
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSession::GenerateKeyPair	ChapsSlotSession::generate_key_pair
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSession::GetAttributeValue	ChapsSlotSession::get_attribute_value
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSession::SetAttributeValue	ChapsSlotSession::set_attribute_value
+chromeos/ash/components/chaps_util/chaps_slot_session.h	43	ChapsSlotSessionFactory::CreateChapsSlotSession	ChapsSlotSessionFactory::create_chaps_slot_session
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	(file)	constants kChapsPath and kOpenSessionFlags, ErrorCode and the ChapsLibrary loading trait in chaps_slot_session.rs
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	LogError	log_error
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	LogError	log_error_with_pkcs11
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsFunctions::GetFunctions	ChapsFunctions::get_functions
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::Create	ChapsSlotSessionImpl::create
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::~ChapsSlotSessionImpl	builtin Drop for ChapsSlotSessionImpl
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::ReopenSession	ChapsSlotSessionImpl::reopen_session (trait impl)
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::CreateObject	ChapsSlotSessionImpl::create_object (trait impl)
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::GenerateKeyPair	ChapsSlotSessionImpl::generate_key_pair (trait impl)
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::GetAttributeValue	ChapsSlotSessionImpl::get_attribute_value (trait impl)
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::SetAttributeValue	ChapsSlotSessionImpl::set_attribute_value (trait impl)
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionImpl::ChapsSlotSessionImpl	builtin struct literal in ChapsSlotSessionImpl::create
+chromeos/ash/components/chaps_util/chaps_slot_session.cc	199	ChapsSlotSessionFactoryImpl::CreateChapsSlotSession	ChapsSlotSessionFactoryImpl::create_chaps_slot_session (trait impl)
+chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.h	21	(file)	constants, enum DeleteFlexOobeConfigDBusResult in oobe_configuration_metrics.rs
+chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.cc	26	(file)	constant DELETE_FLEX_OOBE_CONFIG_DBUS_RESULT_METRIC_NAME and the DBus error names in oobe_configuration_metrics.rs
+chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.cc	26	RecordDeleteFlexOobeConfigDBusResult	record_delete_flex_oobe_config_dbus_result
+chromeos/ash/components/dbus/oobe_config/oobe_configuration_metrics.cc	26	ConvertDeleteFlexOobeConfigDBusError	convert_delete_flex_oobe_config_dbus_error
+chromeos/ash/components/dbus/shill/shill_client_helper.h	97	(file)	ShillNames, the callback aliases and the ShillClientHelper struct in shill_client_helper.rs
+chromeos/ash/components/dbus/shill/shill_client_helper.h	97	ShillClientHelper::object_proxy	ShillClientHelper::object_proxy
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	(file)	the callback helpers and the methods of ShillClientHelper in shill_client_helper.rs
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::RefHolder::RefHolder	RefHolder::new
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::RefHolder::~RefHolder	builtin Drop for RefHolder
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnError	on_error
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnBooleanMethodWithErrorResponse	on_boolean_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnStringMethodWithErrorResponse	on_string_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnVoidMethod	on_void_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnObjectPathMethodWithoutStatus	on_object_path_method_without_status
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnValueMethod	on_value_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnDictValueMethod	on_dict_value_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnVoidMethodWithErrorResponse	on_void_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnDictValueMethodWithErrorResponse	on_dict_value_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnListValueMethodWithErrorResponse	on_list_value_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	OnBytesMethodWithErrorResponse	on_bytes_method_with_error_response
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::ShillClientHelper	ShillClientHelper::new
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::~ShillClientHelper	builtin Drop for Inner (logs active observers)
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::SetReleasedCallback	ShillClientHelper::set_released_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::AddPropertyChangedObserver	ShillClientHelper::add_property_changed_observer
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::RemovePropertyChangedObserver	ShillClientHelper::remove_property_changed_observer
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::MonitorPropertyChanged	ShillClientHelper::monitor_property_changed
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::MonitorPropertyChangedInternal	ShillClientHelper::monitor_property_changed_internal
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallVoidMethod	ShillClientHelper::call_void_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallObjectPathMethodWithErrorCallback	ShillClientHelper::call_object_path_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallValueMethod	ShillClientHelper::call_value_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallDictValueMethod	ShillClientHelper::call_dict_value_method
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallVoidMethodWithErrorCallback	ShillClientHelper::call_void_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallBooleanMethodWithErrorCallback	ShillClientHelper::call_boolean_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallStringMethodWithErrorCallback	ShillClientHelper::call_string_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallDictValueMethodWithErrorCallback	ShillClientHelper::call_dict_value_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallListValueMethodWithErrorCallback	ShillClientHelper::call_list_value_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::CallBytesMethodWithErrorCallback	ShillClientHelper::call_bytes_method_with_error_callback
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	AppendStringDictionary	append_string_dictionary
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	AppendValueDataAsVariantInternal	append_value_data_as_variant_internal
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::AppendValueDataAsVariant	ShillClientHelper::append_value_data_as_variant
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::AppendServiceProperties	ShillClientHelper::append_service_properties
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::AddRef	ShillClientHelper::add_ref
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::Release	ShillClientHelper::release
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::OnSignalConnected	ShillClientHelper::on_signal_connected
+chromeos/ash/components/dbus/shill/shill_client_helper.cc	530	ShillClientHelper::OnPropertyChanged	ShillClientHelper::on_property_changed
+chromeos/ash/components/file_manager/profile_mount_registry.h	33	(file)	the ProfileMountRegistry struct in profile_mount_registry.rs
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	(file)	the constant roots of the managed mount paths, and the static instance in profile_mount_registry.rs
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	IsManagedMountPath	is_managed_mount_path
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	ProfileMountRegistry::GetInstance	ProfileMountRegistry::get_instance
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	ProfileMountRegistry::SetAllowedMountPaths	ProfileMountRegistry::set_allowed_mount_paths
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	ProfileMountRegistry::ClearAllowedMountPaths	ProfileMountRegistry::clear_allowed_mount_paths
+chromeos/ash/components/file_manager/profile_mount_registry.cc	81	ProfileMountRegistry::IsMountPathAllowed	ProfileMountRegistry::is_mount_path_allowed
+chromeos/ash/components/hid_detection/hid_detection_utils.h	39	(file)	enums HidType, HidsMissing and HidDetectionBluetoothPairingResult in hid_detection_utils.rs
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	(file)	the enums and the histogram names in hid_detection_utils.rs
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	GetHidType	get_hid_type
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	IsDevicePointer	is_device_pointer
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	IsDeviceTouchscreen	is_device_touchscreen
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordHidConnected	record_hid_connected
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordHidDisconnected	record_hid_disconnected
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordBluetoothPairingAttempts	record_bluetooth_pairing_attempts
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordBluetoothPairingResult	record_bluetooth_pairing_result
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordPairingTimeoutExceeded	record_pairing_timeout_exceeded
+chromeos/ash/components/hid_detection/hid_detection_utils.cc	91	RecordInitialHidsMissing	record_initial_hids_missing
+chromeos/ash/components/kcer/token_key_finder.h	37	(file)	the callback aliases and the TokenKeyFinder struct in token_key_finder.rs
+chromeos/ash/components/kcer/token_key_finder.cc	57	(file)	the TokenKeyFinder methods in token_key_finder.rs
+chromeos/ash/components/kcer/token_key_finder.cc	57	TokenKeyFinder::Create	TokenKeyFinder::create
+chromeos/ash/components/kcer/token_key_finder.cc	57	TokenKeyFinder::TokenKeyFinder	TokenKeyFinder::new
+chromeos/ash/components/kcer/token_key_finder.cc	57	TokenKeyFinder::~TokenKeyFinder	builtin Drop for TokenKeyFinder
+chromeos/ash/components/kcer/token_key_finder.cc	57	TokenKeyFinder::GetCallback	TokenKeyFinder::get_callback
+chromeos/ash/components/kcer/token_key_finder.cc	57	TokenKeyFinder::HandleOneResult	TokenKeyFinder::handle_one_result
+chromeos/ash/components/kcer/token_results_merger.h	86	(file)	the callback aliases and the TokenResultsMerger struct in token_results_merger.rs
+chromeos/ash/components/kcer/token_results_merger.h	86	TokenResultsMerger::TokenResultsMerger	TokenResultsMerger::new
+chromeos/ash/components/kcer/token_results_merger.h	86	TokenResultsMerger::~TokenResultsMerger	builtin Drop for TokenResultsMerger
+chromeos/ash/components/kcer/token_results_merger.h	86	TokenResultsMerger::Create	TokenResultsMerger::create
+chromeos/ash/components/kcer/token_results_merger.h	86	TokenResultsMerger::GetCallback	TokenResultsMerger::get_callback
+chromeos/ash/components/kcer/token_results_merger.h	86	TokenResultsMerger::HandleOneResult	TokenResultsMerger::handle_one_result
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	(file)	the conversion functions of types_mojom_traits.rs
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ContentDataView, ash::local_search_service::Content>::id	content_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ContentDataView, ash::local_search_service::Content>::content	content_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ContentDataView, ash::local_search_service::Content>::weight	content_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::DataDataView, ash::local_search_service::Data>::id	data_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::DataDataView, ash::local_search_service::Data>::contents	data_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::DataDataView, ash::local_search_service::Data>::locale	data_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::SearchParamsDataView, ash::local_search_service::SearchParams>::relevance_threshold	search_params_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::SearchParamsDataView, ash::local_search_service::SearchParams>::prefix_threshold	search_params_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::SearchParamsDataView, ash::local_search_service::SearchParams>::fuzzy_threshold	search_params_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::PositionDataView, ash::local_search_service::Position>::content_id	position_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::PositionDataView, ash::local_search_service::Position>::start	position_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::PositionDataView, ash::local_search_service::Position>::length	position_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ResultDataView, ash::local_search_service::Result>::id	result_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ResultDataView, ash::local_search_service::Result>::score	result_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.h	123	StructTraits<ash::local_search_service::mojom::ResultDataView, ash::local_search_service::Result>::positions	result_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	(file)	the functions of types_mojom_traits.rs
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: ToMojom	index_id_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: FromMojom	index_id_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: ToMojom	backend_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: FromMojom	backend_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	StructTraits:: Read	content_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	StructTraits:: Read	data_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	StructTraits:: Read	search_params_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	StructTraits:: Read	position_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	StructTraits:: Read	result_from_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: ToMojom	response_status_to_mojom
+chromeos/ash/components/local_search_service/public/mojom/types_mojom_traits.cc	159	EnumTraits:: FromMojom	response_status_from_mojom
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/trap.h	21	(file)	the TrapHandle type and ScopedTrapHandle in mojo_legacy_trap.rs
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/trap.h	21	TrapHandle::TrapHandle	TrapHandle::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/trap.cc	13	(file)	the create_trap function in mojo_legacy_trap.rs
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/trap.cc	13	CreateTrap	create_trap
+chromeos/ash/components/multidevice/secure_message_delegate.h	55	(file)	the option types CreateOptions and UnwrapOptions and the callback aliases in secure_message_delegate.rs
+chromeos/ash/components/multidevice/secure_message_delegate.h	55	SecureMessageDelegate::GenerateKeyPair	SecureMessageDelegate::generate_key_pair
+chromeos/ash/components/multidevice/secure_message_delegate.h	55	SecureMessageDelegate::DeriveKey	SecureMessageDelegate::derive_key
+chromeos/ash/components/multidevice/secure_message_delegate.h	55	SecureMessageDelegate::CreateSecureMessage	SecureMessageDelegate::create_secure_message
+chromeos/ash/components/multidevice/secure_message_delegate.h	55	SecureMessageDelegate::UnwrapSecureMessage	SecureMessageDelegate::unwrap_secure_message
+chromeos/ash/components/multidevice/secure_message_delegate.cc	11	(file)	the Default impls of CreateOptions and UnwrapOptions in secure_message_delegate.rs

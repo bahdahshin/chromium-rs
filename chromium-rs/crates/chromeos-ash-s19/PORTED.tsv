@@ -1,0 +1,76 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.h	76	(file)	SimpleWatcher, ArmingPolicy, ReadyCallback, ReadyCallbackWithState, ReadyState, SequencedTaskRunner (types)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.h	76	SimpleWatcher::Watch	SimpleWatcher::watch
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.h	76	SimpleWatcher::handle	SimpleWatcher::handle
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.h	76	SimpleWatcher::ready_callback	SimpleWatcher::ready_callback
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.h	76	SimpleWatcher::DiscardReadyState	SimpleWatcher::watch_without_state
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	(file)	Context, CONTEXTS, WATCHERS, call_notify, lock_contexts, on_handle_ready, arm_core (types and functions)
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Context::Create	SimpleWatcher::watch
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Context::CallNotify	call_notify
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Context::value	field id
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Context::Context	builtin struct literal of Context in SimpleWatcher::watch
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Context::Notify	Context::notify
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::SimpleWatcher	SimpleWatcher::new
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::~SimpleWatcher	builtin Drop for SimpleWatcher
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::IsWatching	SimpleWatcher::is_watching
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Watch	SimpleWatcher::watch
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Cancel	SimpleWatcher::cancel
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::Arm	SimpleWatcher::arm
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::ArmOrNotify	SimpleWatcher::arm_or_notify
+chromeos/ash/components/mojo_proxy/mojo_core/public/cpp/system/simple_watcher.cc	219	SimpleWatcher::OnHandleReady	on_handle_ready
+chromeos/ash/components/network/hotspot_util.h	26	(file)	ShillTetheringNames (the shill constants, supplied by the caller)
+chromeos/ash/components/network/hotspot_util.cc	239	(file)	ShillTetheringNames (the shill constants, supplied by the caller), hex_string_to_bytes_partial, hex_digit, find_bool, find_string
+chromeos/ash/components/network/hotspot_util.cc	239	ShillBandToMojom	shill_band_to_mojom
+chromeos/ash/components/network/hotspot_util.cc	239	MojomBandToString	mojom_band_to_string
+chromeos/ash/components/network/hotspot_util.cc	239	MojomSecurityToString	mojom_security_to_string
+chromeos/ash/components/network/hotspot_util.cc	239	HexDecode	hex_decode_string
+chromeos/ash/components/network/hotspot_util.cc	239	ShillTetheringStateToMojomState	shill_tethering_state_to_mojom_state
+chromeos/ash/components/network/hotspot_util.cc	239	ShillTetheringIdleReasonToMojomState	shill_tethering_idle_reason_to_mojom_state
+chromeos/ash/components/network/hotspot_util.cc	239	ShillSecurityToMojom	shill_security_to_mojom
+chromeos/ash/components/network/hotspot_util.cc	239	ShillTetheringConfigToMojomConfig	shill_tethering_config_to_mojom_config
+chromeos/ash/components/network/hotspot_util.cc	239	MojomConfigToShillConfig	mojom_config_to_shill_config
+chromeos/ash/components/network/hotspot_util.cc	239	SetTetheringEnabledResultToMojom	set_tethering_enabled_result_to_mojom
+chromeos/ash/components/phonehub/notification_access_setup_operation.h	44	(file)	Status, Delegate, NotificationAccessSetupOperation (struct and types)
+chromeos/ash/components/phonehub/notification_access_setup_operation.h	44	NotificationAccessSetupOperation::Delegate::OnNotificationStatusChange	Delegate::on_notification_status_change
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	(file)	Status, Delegate, NotificationAccessSetupOperation, FINISHED statuses (OPERATION_FINISHED_STATUS)
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	NotificationAccessSetupOperation::IsFinalStatus	NotificationAccessSetupOperation::is_final_status
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	NotificationAccessSetupOperation::NotificationAccessSetupOperation	NotificationAccessSetupOperation::new
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	NotificationAccessSetupOperation::~NotificationAccessSetupOperation	builtin Drop for NotificationAccessSetupOperation
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	NotificationAccessSetupOperation::NotifyNotificationStatusChanged	NotificationAccessSetupOperation::notify_notification_status_changed
+chromeos/ash/components/phonehub/notification_access_setup_operation.cc	78	operator<<	builtin Display for Status
+chromeos/ash/components/platform_keys/keystore_types.h	131	(file)	KeystoreType, KeystoreRsaParams, KeystoreEcdsaParams, RsassaPkcs115Params, RsaOaepParams, KeystoreAlgorithm, KeystoreAlgorithmName, KeystoreKeyAttributeType, KeystoreSigningScheme, KeystoreError, GetPublicKeySuccessResult, KeyTag and the result type aliases
+chromeos/ash/components/platform_keys/keystore_types.cc	45	(file)	the defaulted special members of the parameter structs: builtin derives Clone, Default, Debug and PartialEq
+chromeos/ash/components/quick_start/quick_start_metrics.h	235	(file)	QuickStartMetrics, MetricsSink, StructuredEvent and the enums of QuickStartMetrics (ScreenName, ScreenClosedReason, ExitReason, AuthenticationMethod, the error codes, MessageType, AbortFlowReason, EntryPoint)
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	(file)	the constant histogram names, the structured event names and the map functions in quick_start_metrics.rs
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	MapMessageTypeToMetric	map_message_type_to_metric
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	MapScreenNameToMetric	map_screen_name_to_metric
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::MapResponseToMessageType	QuickStartMetrics::map_response_to_message_type
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::MapAbortFlowReasonToScreenClosedReason	QuickStartMetrics::map_abort_flow_reason_to_screen_closed_reason
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordWifiTransferResult	QuickStartMetrics::record_wifi_transfer_result
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordAbortFlowReason	QuickStartMetrics::record_abort_flow_reason
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordGaiaTransferStarted	QuickStartMetrics::record_gaia_transfer_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordGaiaTransferResult	QuickStartMetrics::record_gaia_transfer_result
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordEntryPoint	QuickStartMetrics::record_entry_point
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordEntryPointVisible	QuickStartMetrics::record_entry_point_visible
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordAuthenticationMethod	QuickStartMetrics::record_authentication_method
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordUpdateStarted	QuickStartMetrics::record_update_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordConsumerUpdateCancelled	QuickStartMetrics::record_consumer_update_cancelled
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordEstablishConnection	QuickStartMetrics::record_establish_connection
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordSetupComplete	QuickStartMetrics::record_setup_complete
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordScreenOpened	QuickStartMetrics::record_screen_opened
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordScreenClosed	QuickStartMetrics::record_screen_closed
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordChallengeBytesRequested	QuickStartMetrics::record_challenge_bytes_requested
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordChallengeBytesRequestEnded	QuickStartMetrics::record_challenge_bytes_request_ended
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordAttestationCertificateRequested	QuickStartMetrics::record_attestation_certificate_requested
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordAttestationCertificateRequestEnded	QuickStartMetrics::record_attestation_certificate_request_ended
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordGaiaAuthenticationStarted	QuickStartMetrics::record_gaia_authentication_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordGaiaAuthenticationRequestEnded	QuickStartMetrics::record_gaia_authentication_request_ended
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordFastPairAdvertisementStarted	QuickStartMetrics::record_fast_pair_advertisement_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordFastPairAdvertisementEnded	QuickStartMetrics::record_fast_pair_advertisement_ended
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordNearbyConnectionsAdvertisementStarted	QuickStartMetrics::record_nearby_connections_advertisement_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordNearbyConnectionsAdvertisementEnded	QuickStartMetrics::record_nearby_connections_advertisement_ended
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordHandshakeStarted	QuickStartMetrics::record_handshake_started
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordHandshakeResult	QuickStartMetrics::record_handshake_result
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordMessageSent	QuickStartMetrics::record_message_sent
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	QuickStartMetrics::RecordMessageReceived	QuickStartMetrics::record_message_received
+chromeos/ash/components/quick_start/quick_start_metrics.cc	626	operator<<	builtin Display for QuickStartMetrics::ScreenName

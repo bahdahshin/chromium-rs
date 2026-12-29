@@ -1,0 +1,20 @@
+[package]
+name = "media-base-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+ui-gfx-s4 = { path = "../ui-gfx-s4" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+chromium-mojom = { path = "../chromium-mojom" }
+
+[features]
+# The ChromeOS build (`USE_CRAS`, `IS_CHROMEOS`) branches. Off for Linux.
+chromeos = []

@@ -1,0 +1,26 @@
+[package]
+name = "services-on-device-model-s5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/on_device_model/ml"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+services-device-s1 = { path = "../services-device-s1" }
+services-on-device-model-s1 = { path = "../services-on-device-model-s1" }
+services-on-device-model-s2 = { path = "../services-on-device-model-s2" }
+services-on-device-model-s3 = { path = "../services-on-device-model-s3" }
+services-on-device-model-s4 = { path = "../services-on-device-model-s4" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+third-party-api = { path = "../third-party-api" }

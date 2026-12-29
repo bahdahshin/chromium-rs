@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+net/dns/dns_attempt.h	39	(file)	dns_attempt::traffic_annotation, DnsAttempt trait
+net/dns/dns_attempt.h	39	DnsAttempt::Start	DnsAttempt::start
+net/dns/dns_attempt.h	39	DnsAttempt::GetQuery	DnsAttempt::get_query
+net/dns/dns_attempt.h	39	DnsAttempt::GetResponse	DnsAttempt::get_response
+net/dns/dns_attempt.h	39	DnsAttempt::GetRawResponseBufferForLog	DnsAttempt::get_raw_response_buffer_for_log
+net/dns/dns_attempt.h	39	DnsAttempt::GetSocketNetLog	DnsAttempt::get_socket_net_log_source (returns the source only)
+net/dns/dns_attempt.h	39	DnsAttempt::IsPending	DnsAttempt::is_pending
+net/dns/dns_attempt.h	39	DnsAttempt::~DnsAttempt	builtin the trait has no destructor; each implementor drops its own fields
+net/dns/dns_attempt.cc	100	(file)	dns_attempt::traffic_annotation (kTrafficAnnotation)
+net/dns/dns_attempt.cc	100	DnsAttempt::FailureRcodeToNetError	failure_rcode_to_net_error
+net/dns/dns_attempt.cc	100	DnsAttempt::NetLogStartParams	net_log_start_params
+net/dns/dns_attempt.cc	100	DnsAttempt::DnsAttempt	builtin each implementor stores server_index
+net/dns/dns_attempt.cc	100	DnsAttempt::server_index	DnsAttempt::server_index
+net/dns/dns_attempt.cc	100	DnsAttempt::GetDohResolutionDetails	DnsAttempt::get_doh_resolution_details
+net/dns/dns_attempt.cc	100	DnsAttempt::NetLogResponseParams	DnsAttempt::net_log_response_params
+net/dns/dns_config_service.h	109	(file)	CallbackType, HostsParserFactory, Watch, DnsConfigServicePlatform, WeakDnsConfigService, DnsConfigService
+net/dns/dns_config_service.h	109	DnsConfigService::set_watch_failed_for_testing	DnsConfigService::set_watch_failed_for_testing
+net/dns/dns_config_service.h	109	DnsConfigService::TriggerOnConfigChangedForTesting	DnsConfigService::trigger_on_config_changed_for_testing
+net/dns/dns_config_service.h	109	DnsConfigService::Watcher::Watch	Watch::watch
+net/dns/dns_config_service.h	109	DnsConfigService::ReadConfigNow	DnsConfigServicePlatform::read_config_now
+net/dns/dns_config_service.h	109	DnsConfigService::StartWatching	DnsConfigServicePlatform::start_watching
+net/dns/dns_config_service.cc	216	(file)	DnsConfigService::INVALIDATION_TIMEOUT, file_parser_factory
+net/dns/dns_config_service.cc	216	DnsConfigService::DnsConfigService	DnsConfigService::new
+net/dns/dns_config_service.cc	216	DnsConfigService::~DnsConfigService	builtin Drop for Core, which stops the timer and the HOSTS reader
+net/dns/dns_config_service.cc	216	DnsConfigService::ReadConfig	DnsConfigService::read_config
+net/dns/dns_config_service.cc	216	DnsConfigService::WatchConfig	DnsConfigService::watch_config
+net/dns/dns_config_service.cc	216	DnsConfigService::RefreshConfig	DnsConfigService::refresh_config
+net/dns/dns_config_service.cc	216	DnsConfigService::Watcher::Watcher	Watcher::new
+net/dns/dns_config_service.cc	216	DnsConfigService::Watcher::~Watcher	builtin Watcher holds no state to free
+net/dns/dns_config_service.cc	216	DnsConfigService::Watcher::OnConfigChanged	Watcher::on_config_changed
+net/dns/dns_config_service.cc	216	DnsConfigService::Watcher::OnHostsChanged	Watcher::on_hosts_changed
+net/dns/dns_config_service.cc	216	DnsConfigService::Watcher::CheckOnCorrectSequence	Watcher::check_on_correct_sequence
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::HostsReader	HostsReader::new
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::WorkItem::WorkItem	HostsWorkItem::new
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::WorkItem::ReadHosts	HostsWorkItem::read_hosts
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::WorkItem::AddAdditionalHostsTo	HostsWorkItem::add_additional_hosts_to
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::WorkItem::DoWork	HostsWorkItem::do_work
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::CreateWorkItem	HostsReaderHooks::create_work_item
+net/dns/dns_config_service.cc	216	DnsConfigService::HostsReader::OnWorkFinished	HostsReaderHooks::on_work_finished
+net/dns/dns_config_service.cc	216	DnsConfigService::ReadHostsNow	DnsConfigService::read_hosts_now_default
+net/dns/dns_config_service.cc	216	DnsConfigService::InvalidateConfig	DnsConfigService::invalidate_config
+net/dns/dns_config_service.cc	216	DnsConfigService::InvalidateHosts	DnsConfigService::invalidate_hosts
+net/dns/dns_config_service.cc	216	DnsConfigService::OnConfigRead	DnsConfigService::on_config_read
+net/dns/dns_config_service.cc	216	DnsConfigService::OnHostsRead	DnsConfigService::on_hosts_read
+net/dns/dns_config_service.cc	216	DnsConfigService::StartTimer	DnsConfigService::start_timer
+net/dns/dns_config_service.cc	216	DnsConfigService::OnTimeout	DnsConfigService::on_timeout
+net/dns/dns_config_service.cc	216	DnsConfigService::OnCompleteConfig	DnsConfigService::on_complete_config
+net/dns/dns_config_service.cc	216	DnsConfigService::OnConfigChanged	DnsConfigService::on_config_changed
+net/dns/dns_config_service.cc	216	DnsConfigService::OnHostsChanged	DnsConfigService::on_hosts_changed
+net/dns/dns_config_service.cc	216	DnsConfigService::OnConfigChangedDelayed	DnsConfigService::on_config_changed_delayed
+net/dns/dns_reloader.h	8	(file)	ensure_dns_reloader_init, dns_reloader_maybe_reload
+net/dns/dns_reloader.cc	72	(file)	ensure_dns_reloader_init, dns_reloader_maybe_reload
+net/dns/dns_reloader.cc	72	DnsReloader::OnDNSChanged	DnsObserverHandle::on_dns_changed
+net/dns/dns_reloader.cc	72	DnsReloader::MaybeReload	DnsReloader::maybe_reload
+net/dns/dns_reloader.cc	72	DnsReloader::ReloadState::~ReloadState	builtin Drop for ReloadState
+net/dns/dns_reloader.cc	72	DnsReloader::DnsReloader	ensure_dns_reloader_init (registers this thread's observer)
+net/dns/dns_reloader.cc	72	DnsReloader::~DnsReloader	builtin the shared state is never dropped (OnceLock)
+net/dns/dns_reloader.cc	72	GetDnsReloader	shared_reloader
+net/dns/dns_reloader.cc	72	EnsureDnsReloaderInit	ensure_dns_reloader_init
+net/dns/dns_reloader.cc	72	DnsReloaderMaybeReload	dns_reloader_maybe_reload
+net/dns/dns_reloader.cc	72	EnsureDnsReloaderInit	other-system Apple
+net/dns/dns_reloader.cc	72	DnsReloaderMaybeReload	other-system Apple
+net/dns/dns_tcp_attempt.h	67	(file)	DnsTcpAttempt, State in Inner
+net/dns/dns_tcp_attempt.cc	220	(file)	DnsTcpAttempt struct, Inner, QueryView
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DnsTCPAttempt::DnsTCPAttempt	DnsTcpAttempt::new
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::~DnsTCPAttempt	builtin Drop of the fields (socket, query, buffers) with DnsTcpAttempt
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::Start	DnsAttempt::start (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::GetQuery	DnsAttempt::get_query (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::GetResponse	DnsAttempt::get_response (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::GetRawResponseBufferForLog	DnsAttempt::get_raw_response_buffer_for_log (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::GetSocketNetLog	DnsAttempt::get_socket_net_log_source (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::IsPending	DnsAttempt::is_pending (DnsTcpAttempt)
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoLoop	Inner::do_loop
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoConnectComplete	Inner::do_connect_complete
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoSendLength	Inner::do_send_length
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoSendQuery	Inner::do_send_query
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoReadLength	Inner::do_read_length
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoReadLengthComplete	Inner::do_read_length_complete
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoReadResponse	Inner::do_read_response
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::DoReadResponseComplete	Inner::do_read_response_complete
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::OnIOComplete	complete_io
+net/dns/dns_tcp_attempt.cc	220	DnsTCPAttempt::ReadIntoBuffer	Inner::read_into_buffer
+net/dns/system_dns_config_change_notifier.h	36	(file)	Observer, SystemDnsConfigChangeNotifier
+net/dns/system_dns_config_change_notifier.h	36	SystemDnsConfigChangeNotifier::Observer::OnSystemDnsConfigChanged	Observer::on_system_dns_config_changed
+net/dns/system_dns_config_change_notifier.cc	168	(file)	WrappedObserver, Core, SystemDnsConfigChangeNotifier
+net/dns/system_dns_config_change_notifier.cc	168	WrappedObserver::WrappedObserver	builtin struct literal in Core::add_observer
+net/dns/system_dns_config_change_notifier.cc	168	WrappedObserver::~WrappedObserver	builtin Drop, which only checks the sequence in C++
+net/dns/system_dns_config_change_notifier.cc	168	WrappedObserver::OnNotifyThreadsafe	WrappedObserver::on_notify_threadsafe
+net/dns/system_dns_config_change_notifier.cc	168	WrappedObserver::OnNotify	WrappedObserver::on_notify
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::Core	Core::new
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::~Core	builtin Drop, which only checks the sequence and the observers in C++
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::AddObserver	Core::add_observer
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::RemoveObserver	Core::remove_observer
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::RefreshConfig	Core::refresh_config
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::SetDnsConfigServiceForTesting	Core::set_dns_config_service_for_testing
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::SetAndStartDnsConfigService	Core::set_and_start_dns_config_service
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::OnConfigChanged	Core::on_config_changed
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::Core::TriggerRefreshConfig	Core::trigger_refresh_config
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::SystemDnsConfigChangeNotifier	missing the default constructor needs CreateSystemService, which is defined only in the platform .cc files, and those are in no slice
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::SystemDnsConfigChangeNotifier	SystemDnsConfigChangeNotifier::new
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::AddObserver	SystemDnsConfigChangeNotifier::add_observer
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::RemoveObserver	SystemDnsConfigChangeNotifier::remove_observer
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::RefreshConfig	SystemDnsConfigChangeNotifier::refresh_config
+net/dns/system_dns_config_change_notifier.cc	168	SystemDnsConfigChangeNotifier::SetDnsConfigServiceForTesting	SystemDnsConfigChangeNotifier::set_dns_config_service_for_testing
+net/http/bidirectional_stream_impl.h	63	(file)	bidirectional_stream_impl::Delegate and BidirectionalStreamImpl traits
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnStreamReady	Delegate::on_stream_ready
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnHeadersReceived	Delegate::on_headers_received
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnDataRead	Delegate::on_data_read
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnDataSent	Delegate::on_data_sent
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnTrailersReceived	Delegate::on_trailers_received
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Delegate::OnFailed	Delegate::on_failed
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::Start	BidirectionalStreamImpl::start
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::SendRequestHeaders	BidirectionalStreamImpl::send_request_headers
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::ReadData	BidirectionalStreamImpl::read_data
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::SendvData	BidirectionalStreamImpl::sendv_data
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::GetProtocol	BidirectionalStreamImpl::get_protocol
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::GetTotalReceivedBytes	BidirectionalStreamImpl::get_total_received_bytes
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::GetTotalSentBytes	BidirectionalStreamImpl::get_total_sent_bytes
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::GetLoadTimingInfo	BidirectionalStreamImpl::get_load_timing_info
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::GetSSLInfo	BidirectionalStreamImpl::get_ssl_info
+net/http/bidirectional_stream_impl.h	63	BidirectionalStreamImpl::PopulateNetErrorDetails	BidirectionalStreamImpl::populate_net_error_details
+net/http/bidirectional_stream_impl.cc	7	(file)	builtin empty constructors and destructors
+net/dns/dns_config_service.h	109	DnsConfigService::CreateSystemService	missing defined only in the platform .cc files (dns_config_service_linux.cc and the others), which are in no slice

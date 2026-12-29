@@ -1,0 +1,114 @@
+# C++ file	lines	function	in Rust
+components/history/core/browser/url_database.h	141	(file)	UrlDatabase
+components/history/core/browser/url_database.h	141	URLDatabase::AddURL	add_url
+components/history/core/browser/url_database.h	141	URLDatabase::AddTemporaryURL	add_temporary_url
+components/history/core/browser/url_database.h	141	URLDatabase::GetDB	get_db
+components/history/core/browser/url_database.cc	715	(file)	UrlDatabase
+components/history/core/browser/url_database.cc	715	URLDatabase::URLEnumeratorBase::URLEnumeratorBase	builtin URLEnumeratorBase::new and Default
+components/history/core/browser/url_database.cc	715	URLDatabase::URLEnumerator::GetNextURL	URLEnumerator::get_next_url
+components/history/core/browser/url_database.cc	715	URLDatabase::URLDatabase	builtin the implementing struct of UrlDatabase
+components/history/core/browser/url_database.cc	715	URLDatabase::FillURLRow	fill_url_row
+components/history/core/browser/url_database.cc	715	URLDatabase::MigrateKeywordsSearchTermsLowerTermColumn	migrate_keywords_search_terms_lower_term_column
+components/history/core/browser/url_database.cc	715	URLDatabase::GetURLRow	get_url_row
+components/history/core/browser/url_database.cc	715	URLDatabase::GetURLRows	get_url_rows
+components/history/core/browser/url_database.cc	715	URLDatabase::GetRowForURL	get_row_for_url
+components/history/core/browser/url_database.cc	715	URLDatabase::UpdateURLRow	update_url_row
+components/history/core/browser/url_database.cc	715	URLDatabase::AddURLInternal	add_url_internal
+components/history/core/browser/url_database.cc	715	URLDatabase::URLTableContainsAutoincrement	url_table_contains_autoincrement
+components/history/core/browser/url_database.cc	715	URLDatabase::InsertOrUpdateURLRowByID	insert_or_update_url_row_by_id
+components/history/core/browser/url_database.cc	715	URLDatabase::DeleteURLRow	delete_url_row
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateTemporaryURLTable	create_temporary_url_table
+components/history/core/browser/url_database.cc	715	URLDatabase::CommitTemporaryURLTable	commit_temporary_url_table
+components/history/core/browser/url_database.cc	715	URLDatabase::InitURLEnumeratorForEverything	init_url_enumerator_for_everything
+components/history/core/browser/url_database.cc	715	URLDatabase::InitURLEnumeratorForTypedOrSearched	init_url_enumerator_for_typed_or_searched
+components/history/core/browser/url_database.cc	715	URLDatabase::InitURLEnumeratorForSignificant	init_url_enumerator_for_significant
+components/history/core/browser/url_database.cc	715	URLDatabase::AutocompleteForPrefix	autocomplete_for_prefix
+components/history/core/browser/url_database.cc	715	URLDatabase::IsTypedHost	is_typed_host
+components/history/core/browser/url_database.cc	715	URLDatabase::FindShortestURLFromBase	find_shortest_url_from_base
+components/history/core/browser/url_database.cc	715	URLDatabase::GetURLCountAndLastVisitForPrefix	get_url_count_and_last_visit_for_prefix
+components/history/core/browser/url_database.cc	715	URLDatabase::GetTextMatches	get_text_matches
+components/history/core/browser/url_database.cc	715	URLDatabase::GetTextMatchesWithAlgorithm	get_text_matches_with_algorithm
+components/history/core/browser/url_database.cc	715	URLDatabase::InitKeywordSearchTermsTable	init_keyword_search_terms_table
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateKeywordSearchTermsIndices	create_keyword_search_terms_indices
+components/history/core/browser/url_database.cc	715	URLDatabase::DropKeywordSearchTermsTable	drop_keyword_search_terms_table
+components/history/core/browser/url_database.cc	715	URLDatabase::SetKeywordSearchTermsForURL	set_keyword_search_terms_for_url
+components/history/core/browser/url_database.cc	715	URLDatabase::InsertKeywordSearchTermRow	insert_keyword_search_term_row
+components/history/core/browser/url_database.cc	715	URLDatabase::GetAggregateURLDataForKeywordSearchTerm	get_aggregate_url_data_for_keyword_search_term
+components/history/core/browser/url_database.cc	715	URLDatabase::GetKeywordSearchTermRow	get_keyword_search_term_row
+components/history/core/browser/url_database.cc	715	URLDatabase::GetKeywordSearchTermRows	get_keyword_search_term_rows
+components/history/core/browser/url_database.cc	715	URLDatabase::DeleteAllSearchTermsForKeyword	delete_all_search_terms_for_keyword
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateKeywordSearchTermVisitEnumerator	create_keyword_search_term_visit_enumerator_with_prefix
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateKeywordSearchTermVisitEnumerator	create_keyword_search_term_visit_enumerator
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateKeywordSearchTermRowEnumerator	create_keyword_search_term_row_enumerator
+components/history/core/browser/url_database.cc	715	URLDatabase::DeleteKeywordSearchTerm	delete_keyword_search_term
+components/history/core/browser/url_database.cc	715	URLDatabase::DeleteKeywordSearchTermForNormalizedTerm	delete_keyword_search_term_for_normalized_term
+components/history/core/browser/url_database.cc	715	URLDatabase::DeleteKeywordSearchTermForURL	delete_keyword_search_term_for_url
+components/history/core/browser/url_database.cc	715	URLDatabase::DropStarredIDFromURLs	drop_starred_id_from_urls
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateURLTable	create_url_table
+components/history/core/browser/url_database.cc	715	URLDatabase::CreateMainURLIndex	create_main_url_index
+components/history/core/browser/url_database.cc	715	URLDatabase::RecreateURLTableWithAllContents	recreate_url_table_with_all_contents
+components/history/core/browser/url_database.cc	715	AutocompleteAgeThreshold	autocomplete_age_threshold
+components/history/core/browser/url_database.cc	715	RowQualifiesAsSignificant	row_qualifies_as_significant
+components/history/core/browser/visit_tracker.h	52	(file)	VisitTracker
+components/history/core/browser/visit_tracker.h	52	VisitTracker::IsEmpty	VisitTracker::is_empty
+components/history/core/browser/visit_tracker.h	52	VisitTracker::TransitionVisitIdComparator::operator()	TransitionVisitIdComparator::less
+components/history/core/browser/visit_tracker.h	52	VisitTracker::are_transition_lists_sorted	VisitTracker::are_transition_lists_sorted
+components/history/core/browser/visit_tracker.cc	107	(file)	MAX_ITEMS_IN_TRANSITION_LIST
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::GetLastVisit	VisitTracker::get_last_visit
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::AddVisit	VisitTracker::add_visit
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::RemoveVisitById	VisitTracker::remove_visit_by_id
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::Clear	VisitTracker::clear
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::ClearCachedDataForContextID	VisitTracker::clear_cached_data_for_context_id
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::CleanupTransitionList	VisitTracker::cleanup_transition_list
+components/history/core/browser/visit_tracker.cc	107	VisitTracker::FindTransitionListIteratorByVisitId	VisitTracker::find_transition_list_position
+components/content_settings/core/common/content_settings_mojom_traits.h	153	(file)	builtin no code outside the traits; the mojom traits are the structs and functions listed in the file
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::scheme	PatternPartsTraits::scheme
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::is_scheme_wildcard	PatternPartsTraits::is_scheme_wildcard
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::host	PatternPartsTraits::host
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::has_domain_wildcard	PatternPartsTraits::has_domain_wildcard
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::port	PatternPartsTraits::port
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::is_port_wildcard	PatternPartsTraits::is_port_wildcard
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::path	PatternPartsTraits::path
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::PatternPartsDataView, ContentSettingsPattern::PatternParts>::is_path_wildcard	PatternPartsTraits::is_path_wildcard
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::ContentSettingsPatternDataView, ContentSettingsPattern>::parts	ContentSettingsPatternTraits::parts
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::ContentSettingsPatternDataView, ContentSettingsPattern>::is_valid	ContentSettingsPatternTraits::is_valid
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::last_modified	RuleMetaDataTraits::last_modified
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::last_used	RuleMetaDataTraits::last_used
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::last_visited	RuleMetaDataTraits::last_visited
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::expiration	RuleMetaDataTraits::expiration
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::session_model	RuleMetaDataTraits::session_model
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::lifetime	RuleMetaDataTraits::lifetime
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::tpcd_metadata_rule_source	RuleMetaDataTraits::tpcd_metadata_rule_source
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::tpcd_metadata_cohort	RuleMetaDataTraits::tpcd_metadata_cohort
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits<content_settings::mojom::RuleMetaDataDataView, content_settings::RuleMetaData>::autorevocation_bypassed_by_user	RuleMetaDataTraits::autorevocation_bypassed_by_user
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::primary_pattern	ContentSettingPatternSourceTraits::primary_pattern
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::secondary_pattern	ContentSettingPatternSourceTraits::secondary_pattern
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::setting_value	ContentSettingPatternSourceTraits::setting_value
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::metadata	ContentSettingPatternSourceTraits::metadata
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::source	ContentSettingPatternSourceTraits::source
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::ContentSettingPatternSourceDataView, ContentSettingPatternSource>::incognito	ContentSettingPatternSourceTraits::incognito
+components/content_settings/core/common/content_settings_mojom_traits.h	153	StructTraits< content_settings::mojom::RendererContentSettingRulesDataView, RendererContentSettingRules>::mixed_content_rules	RendererContentSettingRulesTraits::mixed_content_rules
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	(file)	builtin no code outside the traits
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	StructTraits:: Read	PatternPartsTraits::from_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	StructTraits:: Read	ContentSettingsPatternTraits::from_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	EnumTraits::ToMojom	ContentSettingEnumTraits::to_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	EnumTraits::FromMojom	ContentSettingEnumTraits::from_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	StructTraits:: Read	RuleMetaDataTraits::from_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	StructTraits:: Read	ContentSettingPatternSourceTraits::from_mojom
+components/content_settings/core/common/content_settings_mojom_traits.cc	99	StructTraits:: Read	RendererContentSettingRulesTraits::from_mojom
+components/metrics/structured/external_metrics.h	41	(file)	MetricsCollectedCallback
+components/metrics/structured/external_metrics.cc	243	(file)	builtin namespace-scope code is the free functions below
+components/metrics/structured/external_metrics.cc	243	FilterEvents	filter_events
+components/metrics/structured/external_metrics.cc	243	DeleteFileAndUnlock	delete_file_and_unlock
+components/metrics/structured/external_metrics.cc	243	Platform2ProjectName	platform2_project_name
+components/metrics/structured/external_metrics.cc	243	ProcessEventProtosProjectCounts	process_event_protos_project_counts
+components/metrics/structured/external_metrics.cc	243	FilterProto	filter_proto
+components/metrics/structured/external_metrics.cc	243	ReadAndDeleteEvents	read_and_delete_events
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::ExternalMetrics	ExternalMetrics::new
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::CollectEventsAndReschedule	collect_events_and_reschedule
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::ScheduleCollector	schedule_collector
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::CollectEvents	collect_events
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::CacheDisallowedProjectsSet	cache_disallowed_projects_set
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::AddDisallowedProjectForTest	ExternalMetrics::add_disallowed_project_for_test
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::EnableRecording	ExternalMetrics::enable_recording
+components/metrics/structured/external_metrics.cc	243	ExternalMetrics::DisableRecording	ExternalMetrics::disable_recording

@@ -1,0 +1,22 @@
+[package]
+name = "remoting-host-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+net-base-s3 = { path = "../net-base-s3" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s3 = { path = "../remoting-base-s3" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }

@@ -20,9 +20,9 @@ pub enum PhishingProcessStatus {
 /// The parts of a frame that the check reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FrameState<'a> {
-    /// The scheme of the document URL, in the canonical lowercase form that
-    /// `GURL` produces. For example, `"https"`.
-    pub document_url_scheme: &'a str,
+    /// The URL of the document, as its spec string. It is parsed with
+    /// `url_parse_s1::gurl`, as the C++ `GURL` is.
+    pub document_url: &'a str,
     /// The HTTP method of the document loader, or `None` if the frame has no
     /// document loader.
     pub document_loader_http_method: Option<&'a str>,
@@ -40,9 +40,8 @@ pub fn can_perform_phishing_detection(frame: Option<&FrameState<'_>>) -> Phishin
         return PhishingProcessStatus::InvalidDomLoader;
     };
 
-    // `GURL::SchemeIsHTTPOrHTTPS` compares against the canonical lowercase
-    // scheme. The caller must pass the scheme in that form.
-    if frame.document_url_scheme != "http" && frame.document_url_scheme != "https" {
+    let url = url_parse_s1::gurl(frame.document_url);
+    if !url.scheme_is_http_or_https() {
         return PhishingProcessStatus::InvalidUrlFormat;
     }
 
@@ -67,9 +66,21 @@ mod tests {
     }
 
     #[test]
+    fn scheme_is_compared_case_insensitively_as_gurl_does() {
+        let frame = FrameState {
+            document_url: "HTTPS://EXAMPLE.com/",
+            document_loader_http_method: Some("GET"),
+        };
+        assert_eq!(
+            can_perform_phishing_detection(Some(&frame)),
+            PhishingProcessStatus::Valid
+        );
+    }
+
+    #[test]
     fn non_http_scheme_is_invalid_url_even_without_loader() {
         let frame = FrameState {
-            document_url_scheme: "file",
+            document_url: "file:///tmp/a.html",
             document_loader_http_method: None,
         };
         assert_eq!(
@@ -80,9 +91,9 @@ mod tests {
 
     #[test]
     fn http_and_https_with_get_are_valid() {
-        for scheme in ["http", "https"] {
+        for url in ["http://example.com/", "https://example.com/"] {
             let frame = FrameState {
-                document_url_scheme: scheme,
+                document_url: url,
                 document_loader_http_method: Some("GET"),
             };
             assert_eq!(
@@ -95,7 +106,7 @@ mod tests {
     #[test]
     fn missing_loader_or_non_get_method_is_invalid_dom_loader() {
         let no_loader = FrameState {
-            document_url_scheme: "https",
+            document_url: "https://example.com/",
             document_loader_http_method: None,
         };
         assert_eq!(
@@ -105,7 +116,7 @@ mod tests {
 
         for method in ["POST", "get", "HEAD"] {
             let frame = FrameState {
-                document_url_scheme: "https",
+                document_url: "https://example.com/",
                 document_loader_http_method: Some(method),
             };
             assert_eq!(

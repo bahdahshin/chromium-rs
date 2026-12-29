@@ -1,0 +1,119 @@
+# C++ file	lines	function	in Rust
+components/search_engines/search_terms_data.h	36	(file)	types: SearchTermsData trait, RequestSource, HOMEPAGE_URL_FOR_LENS
+components/search_engines/search_terms_data.cc	126	(file)	constants and anonymous namespace: DefaultSearchTermsData, SearchTermsDataSnapshot
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::SearchTermsDataSnapshot	SearchTermsDataSnapshot::new
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GoogleBaseURLValue	SearchTermsDataSnapshot::google_base_url_value
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GoogleBaseSuggestURLValue	SearchTermsDataSnapshot::google_base_suggest_url_value
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GetApplicationLocale	SearchTermsDataSnapshot::get_application_locale
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GetRlzParameterValue	SearchTermsDataSnapshot::get_rlz_parameter_value
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GetSearchClient	SearchTermsDataSnapshot::get_search_client
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::GoogleImageSearchSource	SearchTermsDataSnapshot::google_image_search_source
+components/search_engines/search_terms_data.cc	126	SearchTermsDataSnapshot::EstimateMemoryUsage	SearchTermsDataSnapshot::estimate_memory_usage
+components/search_engines/search_terms_data.cc	126	SearchTermsData::MakeSnapshot	make_snapshot
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GoogleBaseURLValue	SearchTermsData::google_base_url_value
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GoogleBaseSearchByImageURLValue	SearchTermsData::google_base_search_by_image_url_value
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GoogleBaseSuggestURLValue	SearchTermsData::google_base_suggest_url_value
+components/search_engines/search_terms_data.cc	126	SearchTermsData::ConvertBaseURLToSuggestURL	convert_base_url_to_suggest_url
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GetApplicationLocale	SearchTermsData::get_application_locale
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GetRlzParameterValue	SearchTermsData::get_rlz_parameter_value
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GetSearchClient	SearchTermsData::get_search_client
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GoogleImageSearchSource	SearchTermsData::google_image_search_source
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GetYandexReferralID	SearchTermsData::get_yandex_referral_id
+components/search_engines/search_terms_data.cc	126	SearchTermsData::GetMailRUReferralID	SearchTermsData::get_mail_ru_referral_id
+components/search_engines/search_terms_data.cc	126	SearchTermsData::EstimateMemoryUsage	SearchTermsData::estimate_memory_usage
+components/search_engines/template_url_data.h	120	(file)	types: TemplateURLData, RegulatoryExtension, PolicyOrigin, ActiveStatus, PrepopulatedArgs
+components/search_engines/template_url_data.h	120	TemplateURLData::short_name	short_name
+components/search_engines/template_url_data.h	120	TemplateURLData::keyword	keyword
+components/search_engines/template_url_data.h	120	TemplateURLData::url	url
+components/search_engines/template_url_data.cc	198	(file)	anonymous namespace: generate_guid, random_guid, whitespace table; constants
+components/search_engines/template_url_data.cc	198	GenerateGUID	generate_guid
+components/search_engines/template_url_data.cc	198	TemplateURLData::TemplateURLData	TemplateURLData::new
+components/search_engines/template_url_data.cc	198	TemplateURLData::TemplateURLData	TemplateURLData::from_prepopulated
+components/search_engines/template_url_data.cc	198	TemplateURLData::SetShortName	TemplateURLData::set_short_name
+components/search_engines/template_url_data.cc	198	TemplateURLData::SetKeyword	TemplateURLData::set_keyword
+components/search_engines/template_url_data.cc	198	TemplateURLData::SetURL	TemplateURLData::set_url
+components/search_engines/template_url_data.cc	198	TemplateURLData::GenerateHash	TemplateURLData::generate_hash
+components/search_engines/template_url_data.cc	198	TemplateURLData::GenerateSyncGUID	TemplateURLData::generate_sync_guid
+components/search_engines/template_url_data.cc	198	TemplateURLData::EstimateMemoryUsage	TemplateURLData::estimate_memory_usage
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedByPolicy	TemplateURLData::created_by_policy
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedByDefaultSearchProviderPolicy	TemplateURLData::created_by_default_search_provider_policy
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedByNonDefaultSearchProviderPolicy	TemplateURLData::created_by_non_default_search_provider_policy
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedByEnterpriseSearchAggregatorPolicy	TemplateURLData::created_by_enterprise_search_aggregator_policy
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedBySiteSearchPolicy	TemplateURLData::created_by_site_search_policy
+components/search_engines/template_url_data.cc	198	TemplateURLData::CreatedByRegulatoryProgram	TemplateURLData::created_by_regulatory_program
+components/search_engines/template_url_starter_pack_data.h	46	(file)	types and constants: StarterPackId, StarterPackEngine, the six engines
+components/search_engines/template_url_starter_pack_data.cc	93	(file)	constants: CURRENT_DATA_VERSION, FIRST_COMPATIBLE_DATA_VERSION, the engines
+components/search_engines/template_url_starter_pack_data.cc	93	GetDataVersion	get_data_version
+components/search_engines/template_url_starter_pack_data.cc	93	GetFirstCompatibleDataVersion	get_first_compatible_data_version
+components/search_engines/template_url_starter_pack_data.cc	93	GetStarterPackEngines	get_starter_pack_engines
+components/search_engines/template_url_starter_pack_data.cc	93	GetDestinationUrlForStarterPackId	get_destination_url_for_starter_pack_id
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.h	118	(file)	types and constants: OtpTarget, OtpTokenIdentity, OtpCandidate, OtpSuggestionData, enums
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.h	118	OtpSuggestionData::value	OtpSuggestionData::value
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.h	118	OtpSuggestionData::source	OtpSuggestionData::source
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.h	118	OtpSuggestionData::sender_for_display	OtpSuggestionData::sender_for_display
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	(file)	constants: GMAIL_OTP_CACHE_DURATION
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpTarget::OtpTarget	OtpTarget::new
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpTokenIdentity::OtpTokenIdentity	OtpTokenIdentity::new
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpTokenIdentity::FromOneTimeToken	OtpTokenIdentity::from_one_time_token
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpTokenIdentity::IsStrictlyNewerThan	OtpTokenIdentity::is_strictly_newer_than
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpTokenIdentity::CacheDuration	OtpTokenIdentity::cache_duration
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpCandidate::OtpCandidate	OtpCandidate::new
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OtpSuggestionData::OtpSuggestionData	OtpSuggestionData::new
+components/autofill/core/browser/integrators/one_time_tokens/otp_types.cc	99	OneTimeTokensPhishGuardVerdictToStringView	one_time_tokens_phish_guard_verdict_to_string_view
+components/autofill/core/browser/integrators/one_time_tokens/otp_phish_guard_delegate.h	16	(file)	types: OtpPhishGuardDelegate, VerdictCallback
+components/autofill/core/browser/integrators/one_time_tokens/otp_phish_guard_delegate.h	16	OtpPhishGuardDelegate::StartOtpPhishGuardCheck	OtpPhishGuardDelegate::start_otp_phish_guard_check
+components/autofill/core/browser/logging/log_buffer_submitter.h	23	(file)	re-export of components-autofill-s9 log_buffer_submitter
+components/autofill/core/browser/logging/log_buffer_submitter.h	23	LogBufferSubmitter::buffer	missing ported in components-autofill-s9 (log_buffer_submitter.rs), re-exported by this crate
+components/autofill/core/browser/logging/log_buffer_submitter.cc	31	(file)	re-export of components-autofill-s9 log_buffer_submitter
+components/autofill/core/browser/logging/log_buffer_submitter.cc	31	LogBufferSubmitter::LogBufferSubmitter	missing ported in components-autofill-s9 (log_buffer_submitter.rs), re-exported by this crate
+components/autofill/core/browser/logging/log_buffer_submitter.cc	31	LogBufferSubmitter::LogBufferSubmitter	missing ported in components-autofill-s9 (log_buffer_submitter.rs), re-exported by this crate
+components/autofill/core/browser/logging/log_buffer_submitter.cc	31	LogBufferSubmitter::operator=	missing ported in components-autofill-s9 (log_buffer_submitter.rs), re-exported by this crate
+components/autofill/core/browser/logging/log_buffer_submitter.cc	31	LogBufferSubmitter::~LogBufferSubmitter	missing ported in components-autofill-s9 (log_buffer_submitter.rs), re-exported by this crate
+components/autofill/core/browser/logging/stub_log_manager.h	22	(file)	type: StubLogManager
+components/autofill/core/browser/logging/stub_log_manager.cc	16	(file)	impl blocks of LogManager and RoutingLogManager for StubLogManager
+components/autofill/core/browser/logging/stub_log_manager.cc	16	StubLogManager::OnLogRouterAvailabilityChanged	StubLogManager::on_log_router_availability_changed
+components/autofill/core/browser/logging/stub_log_manager.cc	16	StubLogManager::SetSuspended	StubLogManager::set_suspended
+components/autofill/core/browser/logging/stub_log_manager.cc	16	StubLogManager::IsLoggingActive	StubLogManager::is_logging_active
+components/autofill/core/browser/logging/stub_log_manager.cc	16	StubLogManager::Log	StubLogManager::log
+components/autofill/core/browser/logging/stub_log_manager.cc	16	StubLogManager::ProcessLog	StubLogManager::process_log
+components/autofill/core/browser/metrics/payments/payments_rpc_metrics.h	14	(file)	types: PaymentsRpcResultMetric
+components/autofill/core/browser/metrics/payments/payments_rpc_metrics.cc	22	(file)	none (the function is below)
+components/autofill/core/browser/metrics/payments/payments_rpc_metrics.cc	22	GetPaymentsRpcResultMetric	get_payments_rpc_result_metric
+components/autofill/core/browser/payments/account_info_getter.h	13	(file)	trait AccountInfoGetter
+components/autofill/core/browser/payments/account_info_getter.h	13	AccountInfoGetter::GetAccountInfoForPaymentsServer	AccountInfoGetter::get_account_info_for_payments_server
+components/autofill/core/browser/payments/account_info_getter.h	13	AccountInfoGetter::IsSyncFeatureEnabledForPaymentsServerMetrics	AccountInfoGetter::is_sync_feature_enabled_for_payments_server_metrics
+components/autofill/core/browser/webdata/autofill_change.h	99	(file)	types: AutocompleteChange, AutofillDataModelChange, ChangeKey, the aliases for the ported types
+components/autofill/core/browser/webdata/autofill_change.h	99	AutocompleteChange::type	AutocompleteChange::type_
+components/autofill/core/browser/webdata/autofill_change.h	99	AutocompleteChange::key	AutocompleteChange::key
+components/autofill/core/browser/webdata/autofill_change.h	99	AutofillDataModelChange::AutofillDataModelChange	AutofillDataModelChange::new
+components/autofill/core/browser/webdata/autofill_change.h	99	AutofillDataModelChange::type	AutofillDataModelChange::type_
+components/autofill/core/browser/webdata/autofill_change.h	99	AutofillDataModelChange::key	AutofillDataModelChange::key
+components/autofill/core/browser/webdata/autofill_change.h	99	AutofillDataModelChange::data_model	AutofillDataModelChange::data_model
+components/autofill/core/browser/webdata/autofill_change.h	99	AutofillDataModelChange::operator==	builtin PartialEq
+components/autofill/core/browser/webdata/autofill_change.cc	7	(file)	none (the functions are below)
+components/autofill/core/browser/webdata/autofill_change.cc	7	AutocompleteChange::AutocompleteChange	AutocompleteChange::new
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	(file)	trait AutofillWebDataBackend
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::GetDatabase	AutofillWebDataBackend::get_database
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::AddObserver	AutofillWebDataBackend::add_observer_on_db_sequence
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::RemoveObserver	AutofillWebDataBackend::remove_observer_on_db_sequence
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::AddObserver	AutofillWebDataBackend::add_observer_on_ui_sequence
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::RemoveObserver	AutofillWebDataBackend::remove_observer_on_ui_sequence
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::CommitChanges	AutofillWebDataBackend::commit_changes
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOfAutofillProfileChanged	missing needs AutofillProfile (autofill_profile.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOfCreditCardChanged	AutofillWebDataBackend::notify_of_credit_card_changed
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOfIbanChanged	AutofillWebDataBackend::notify_of_iban_changed
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOnAutofillChangedBySync	AutofillWebDataBackend::notify_on_autofill_changed_by_sync
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOnServerCvcChanged	AutofillWebDataBackend::notify_on_server_cvc_changed
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOnEntityInstanceChanged	missing needs the entity instance classes (entity_instance.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOnServerEntityMetadataChanged	missing needs the entity instance metadata (entity_instance.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_backend.h	39	AutofillWebDataBackend::NotifyOnValuableMetadataChanged	AutofillWebDataBackend::notify_on_valuable_metadata_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	(file)	traits: AutofillWebDataServiceObserverOnDBSequence, AutofillWebDataServiceObserverOnUISequence
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::AutocompleteEntriesChanged	AutofillWebDataServiceObserverOnDBSequence::autocomplete_entries_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::AutofillProfileChanged	missing needs AutofillProfile (autofill_profile.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::CreditCardChanged	AutofillWebDataServiceObserverOnDBSequence::credit_card_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::IbanChanged	AutofillWebDataServiceObserverOnDBSequence::iban_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::ServerCvcChanged	AutofillWebDataServiceObserverOnDBSequence::server_cvc_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::EntityInstanceChanged	missing needs the entity instance classes (entity_instance.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::ServerEntityInstanceMetadataChanged	missing needs the entity instance metadata (entity_instance.h, not ported in this crate)
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnDBSequence::ValuableMetadataChanged	AutofillWebDataServiceObserverOnDBSequence::valuable_metadata_changed
+components/autofill/core/browser/webdata/autofill_webdata_service_observer.h	32	AutofillWebDataServiceObserverOnUISequence::OnAutofillChangedBySync	AutofillWebDataServiceObserverOnUISequence::on_autofill_changed_by_sync

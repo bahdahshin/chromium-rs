@@ -1,0 +1,46 @@
+[package]
+name = "components-sync-s18"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/engine/net"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s17 = { path = "../components-sync-s17" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-update-client-s3 = { path = "../components-update-client-s3" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+google-apis-common-s1 = { path = "../google-apis-common-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+components-signin-s5 = { path = "../components-signin-s5" }
+crypto-s1 = { path = "../crypto-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s7 = { path = "../components-sync-s7" }

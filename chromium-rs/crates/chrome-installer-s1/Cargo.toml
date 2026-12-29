@@ -1,0 +1,26 @@
+[package]
+name = "chrome-installer-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/installer/setup"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-s1 = { path = "../crypto-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+dbus-s3 = { path = "../dbus-s3" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-fido-s1 = { path = "../device-fido-s1" }
+media-base-s3 = { path = "../media-base-s3" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+media-base-s1 = { path = "../media-base-s1" }

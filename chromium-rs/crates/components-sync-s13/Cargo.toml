@@ -1,0 +1,35 @@
+[package]
+name = "components-sync-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/engine/loopback_server"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s12 = { path = "../components-sync-s12" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s6 = { path = "../components-sync-s6" }
+components-sync-s7 = { path = "../components-sync-s7" }
+components-sync-s8 = { path = "../components-sync-s8" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+services-on-device-model-s3 = { path = "../services-on-device-model-s3" }
+sync-engine-loopback-server-1 = { path = "../sync-engine-loopback-server-1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

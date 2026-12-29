@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+remoting/host/action_message_handler.h	28	(file)	ACTION_DATA_CHANNEL_PREFIX, ActionMessageHandler, ActionMessageHooks
+remoting/host/action_message_handler.cc	43	(file)	action_message_handler module
+remoting/host/action_message_handler.cc	43	ActionMessageHandler::ActionMessageHandler	ActionMessageHandler::new
+remoting/host/action_message_handler.cc	43	ActionMessageHandler::OnIncomingMessage	ActionMessageHooks::on_incoming_message
+remoting/host/agent_integration_configurator_linux.h	29	(file)	AgentIntegrationConfiguratorLinux, DEFAULT_COMMAND_TIMEOUT
+remoting/host/agent_integration_configurator_linux.cc	159	(file)	agent_integration_configurator_linux module; BINARY_NAME in remoting-host-s2
+remoting/host/agent_integration_configurator_linux.cc	159	GetBinaryPath	get_binary_path
+remoting/host/agent_integration_configurator_linux.cc	159	CheckIsSupported	check_is_supported
+remoting/host/agent_integration_configurator_linux.cc	159	RunCommandWithTimeout	run_command_with_timeout
+remoting/host/agent_integration_configurator_linux.cc	159	QueryAgentIntegrationStatus	query_agent_integration_status
+remoting/host/agent_integration_configurator_linux.cc	159	ExecuteSetAgentIntegrationState	execute_set_agent_integration_state
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfiguratorLinux::AgentIntegrationConfiguratorLinux	AgentIntegrationConfiguratorLinux::new
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfiguratorLinux::IsAgentIntegrationEnabled	AgentIntegrationConfiguratorLinux::is_agent_integration_enabled
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfiguratorLinux::SetAgentIntegrationEnabled	AgentIntegrationConfiguratorLinux::set_agent_integration_enabled
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfiguratorLinux::SetCommandTimeoutForTesting	AgentIntegrationConfiguratorLinux::set_command_timeout_for_testing
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfigurator::IsSupported	is_supported
+remoting/host/agent_integration_configurator_linux.cc	159	AgentIntegrationConfigurator::Create	create
+remoting/host/desktop_resizer_proxy.h	25	(file)	DesktopResizerProxy
+remoting/host/desktop_resizer_proxy.cc	43	(file)	desktop_resizer_proxy module
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::DesktopResizerProxy	DesktopResizerProxy::new
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::GetCurrentResolution	DesktopResizerProxy::get_current_resolution
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::GetSupportedResolutions	DesktopResizerProxy::get_supported_resolutions
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::SetResolution	DesktopResizerProxy::set_resolution
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::RestoreResolution	DesktopResizerProxy::restore_resolution
+remoting/host/desktop_resizer_proxy.cc	43	DesktopResizerProxy::SetVideoLayout	DesktopResizerProxy::set_video_layout
+remoting/host/disconnect_window_base.h	72	(file)	DISCONNECT_CLICKED_REASON, DISCONNECT_HOTKEY_REASON, DISCONNECT_DELETED_REASON, TOGGLE_COOLDOWN, MAX_REPOSITION_ATTEMPTS, SESSION_TEARDOWN_TIMEOUT, WindowAnchor, DisconnectWindowBase, DisconnectSessionControl
+remoting/host/disconnect_window_base.cc	144	(file)	disconnect_window_base module (g_current_anchor is CURRENT_ANCHOR, a thread_local)
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::~DisconnectWindowBase	builtin Drop of Shared (stops both timers)
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::Start	HostWindow::start
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSession	DisconnectWindowBase::disconnect_session_with_error
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::DisconnectSessionAndAwaitTeardown	DisconnectWindowBase::disconnect_session_and_await_teardown
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::ToggleAlignment	DisconnectWindowBase::toggle_alignment
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::OnCooldownExpired	DisconnectWindowBase::set_on_cooldown_expired (the hook; the C++ default does nothing)
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::HandleCooldownExpired	handle_cooldown_expired
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::OnSessionTeardownTimeout	on_session_teardown_timeout
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::SetExpectedPosition	DisconnectWindowBase::set_expected_position
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::ShouldRepositionOnDisplacement	DisconnectWindowBase::should_reposition_on_displacement
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::ResetRepositionAttempts	DisconnectWindowBase::reset_reposition_attempts
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::current_anchor	DisconnectWindowBase::current_anchor
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::is_cooldown_active	DisconnectWindowBase::is_cooldown_active
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::client_jid	DisconnectWindowBase::client_jid
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::email	DisconnectWindowBase::email
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::formatted_email	DisconnectWindowBase::formatted_email
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::expected_x	DisconnectWindowBase::expected_x
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::expected_y	DisconnectWindowBase::expected_y
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::consecutive_reposition_attempts	DisconnectWindowBase::consecutive_reposition_attempts
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::client_session_control	DisconnectWindowBase::client_session_control
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::is_awaiting_session_teardown	DisconnectWindowBase::is_awaiting_session_teardown
+remoting/host/disconnect_window_base.cc	144	DisconnectWindowBase::ResetCurrentAnchorForTesting	DisconnectWindowBase::reset_current_anchor_for_testing
+remoting/host/file_transfer/buffered_file_writer.h	46	(file)	BufferedFileWriter, State (private)
+remoting/host/file_transfer/buffered_file_writer.cc	104	(file)	file_transfer::buffered_file_writer module
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::BufferedFileWriter	BufferedFileWriter::new
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::Start	BufferedFileWriter::start
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::Write	BufferedFileWriter::write
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::Close	BufferedFileWriter::close
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::WriteNextChunk	write_next_chunk
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::OnOperationResult	on_operation_result
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::DoClose	do_close
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::OnCloseResult	on_close_result
+remoting/host/file_transfer/buffered_file_writer.cc	104	BufferedFileWriter::SetState	set_state
+remoting/host/linux/clipboard_gnome.h	50	(file)	ClipboardGnome, ClipboardEnvironment (read_handle_reply stands for the h mapping of GDBusFdList::Handle, which gvariant_ref does not have yet)
+remoting/host/linux/clipboard_gnome.cc	180	(file)	clipboard_gnome module: REMOTE_DESKTOP_BUS_NAME (kRemoteDesktopBusName); kMimeTypeTextUtf8 and kTextMimeTypes are remoting-base-s1 constants; the method and signal specs are local marker types
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::ClipboardGnome	ClipboardGnome::new
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::~ClipboardGnome	builtin Drop (the State drops the signal subscriptions, the reader and the writer)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::Start	ClipboardGnome::start (Clipboard trait)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::InjectClipboardEvent	ClipboardGnome::inject_clipboard_event (Clipboard trait)
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionOwnerChanged	ClipboardGnome::on_selection_owner_changed
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionTransfer	ClipboardGnome::on_selection_transfer
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionRead	ClipboardGnome::selection_read
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionReadReply	ClipboardGnome::on_selection_read_reply
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataRead	ClipboardGnome::on_selection_data_read
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::SelectionWrite	ClipboardGnome::selection_write
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionWriteReply	ClipboardGnome::on_selection_write_reply
+remoting/host/linux/clipboard_gnome.cc	180	ClipboardGnome::OnSelectionDataWritten	ClipboardGnome::on_selection_data_written
+remoting/host/linux/clipboard_portal.h	75	(file)	ClipboardPortal (ClientProxy is private; ClipboardEnvironment is shared with clipboard_gnome)
+remoting/host/linux/clipboard_portal.cc	293	(file)	clipboard_portal module: the ClientProxy struct; kPortalBusName and kPortalObjectPath are K_PORTAL_BUS_NAME and K_PORTAL_OBJECT_PATH of portal_utils
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::ClientProxy	builtin struct literal in ClipboardPortal::create_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::~ClientProxy	builtin Drop (the stub is dropped with the slot, so the portal weak pointer fails)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::Start	ClientProxy::start (Clipboard trait)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::InjectClipboardEvent	ClientProxy::inject_clipboard_event (Clipboard trait)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClientProxy::DeliverHostClipboardEvent	ClientProxy::deliver_host_clipboard_event
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CreateClientProxy	ClipboardPortal::create_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::ClipboardPortal	ClipboardPortal::new
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::~ClipboardPortal	builtin Drop (reports each open transfer as failed, then the State is dropped)
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SetClientProxy	ClipboardPortal::set_client_proxy
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::InjectClipboardEvent	ClipboardPortal::inject_clipboard_event
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::GetWeakPtr	ClipboardPortal::get_weak_ptr
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionOwnerChanged	ClipboardPortal::on_selection_owner_changed
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionTransfer	ClipboardPortal::on_selection_transfer
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::CancelPendingRead	ClipboardPortal::cancel_pending_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionRead	ClipboardPortal::selection_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionReadReply	ClipboardPortal::on_selection_read_reply
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataRead	ClipboardPortal::on_selection_data_read
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWrite	ClipboardPortal::selection_write
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionWriteReply	ClipboardPortal::on_selection_write_reply
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::OnSelectionDataWritten	ClipboardPortal::on_selection_data_written
+remoting/host/linux/clipboard_portal.cc	293	ClipboardPortal::SelectionWriteDone	ClipboardPortal::selection_write_done
+remoting/host/linux/gnome_desktop_display_info_monitor.h	37	(file)	GnomeDesktopDisplayInfoMonitor
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	(file)	linux::gnome_desktop_display_info_monitor module
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::GnomeDesktopDisplayInfoMonitor	GnomeDesktopDisplayInfoMonitor::new
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::Start	GnomeDesktopDisplayInfoMonitor::start
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::IsStarted	GnomeDesktopDisplayInfoMonitor::is_started
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::GetLatestDisplayInfo	GnomeDesktopDisplayInfoMonitor::with_latest_display_info
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::AddCallback	GnomeDesktopDisplayInfoMonitor::add_callback
+remoting/host/linux/gnome_desktop_display_info_monitor.cc	76	GnomeDesktopDisplayInfoMonitor::OnGnomeDisplayConfigReceived	on_gnome_display_config_received
+remoting/host/linux/screen_saver_inhibitor.h	25	(file)	ScreenSaverInhibitor, State (private)
+remoting/host/linux/screen_saver_inhibitor.cc	53	(file)	linux::screen_saver_inhibitor module; bus name and object path constants
+remoting/host/linux/screen_saver_inhibitor.cc	53	ScreenSaverInhibitor::ScreenSaverInhibitor	ScreenSaverInhibitor::new
+remoting/host/linux/screen_saver_inhibitor.cc	53	ScreenSaverInhibitor::~ScreenSaverInhibitor	builtin Drop
+remoting/host/linux/screen_saver_inhibitor.cc	53	ScreenSaverInhibitor::OnInhibited	ScreenSaverInhibitor::on_inhibited
+remoting/host/persistent_display_layout_manager.h	60	(file)	PersistentDisplayLayoutManager, Inner (private)
+remoting/host/persistent_display_layout_manager.cc	161	(file)	persistent_display_layout_manager module; WRITE_DISPLAY_LAYOUT_DELAY
+remoting/host/persistent_display_layout_manager.cc	161	IsLayoutValid	is_layout_valid
+remoting/host/persistent_display_layout_manager.cc	161	CreateDefaultLayout	create_default_layout
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::PersistentDisplayLayoutManager	PersistentDisplayLayoutManager::new
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::~PersistentDisplayLayoutManager	builtin Drop
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::Start	PersistentDisplayLayoutManager::start
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::OnDisplayLayoutFileLoaded	on_display_layout_file_loaded
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::OnDisplayInfoReceived	on_display_info_received
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::ApplyDisplayLayout	apply_display_layout
+remoting/host/persistent_display_layout_manager.cc	161	PersistentDisplayLayoutManager::WriteDisplayLayout	write_display_layout

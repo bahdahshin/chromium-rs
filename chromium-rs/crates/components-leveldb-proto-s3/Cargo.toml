@@ -1,0 +1,22 @@
+[package]
+name = "components-leveldb-proto-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/leveldb_proto/internal"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s10 = { path = "../components-autofill-s10" }
+components-history-s1 = { path = "../components-history-s1" }
+components-leveldb-proto-s1 = { path = "../components-leveldb-proto-s1" }
+components-leveldb-proto-s2 = { path = "../components-leveldb-proto-s2" }
+components-metrics-s2 = { path = "../components-metrics-s2" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }

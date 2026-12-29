@@ -1,0 +1,30 @@
+[package]
+name = "components-variations-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/variations and components/segmentation_platform/internal"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-history-s1 = { path = "../components-history-s1" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s4 = { path = "../components-segmentation-platform-s4" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-trusted-vault-s2 = { path = "../components-trusted-vault-s2" }
+components-variations-s1 = { path = "../components-variations-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }

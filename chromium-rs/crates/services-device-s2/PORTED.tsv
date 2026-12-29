@@ -1,0 +1,174 @@
+# C++ file	lines	function	in Rust
+services/device/binder_overrides.h	45	(file)	types GeolocationContextBinder, HapticsServiceBinder, PressureManagerBinder, TimeZoneMonitorBinder, UsbDeviceManagerBinder (NFCProviderBinder is Android only)
+services/device/binder_overrides.cc	33	(file)	statics as thread-local slots; NFC provider binder is Android only
+services/device/binder_overrides.cc	33	GetGeolocationContextBinderOverride	geolocation_context_binder_override
+services/device/binder_overrides.cc	33	GetHapticsServiceBinderOverride	haptics_service_binder_override
+services/device/binder_overrides.cc	33	GetPressureManagerBinderOverride	pressure_manager_binder_override
+services/device/binder_overrides.cc	33	GetTimeZoneMonitorBinderOverride	time_zone_monitor_binder_override
+services/device/binder_overrides.cc	33	GetNFCProviderBinderOverride	other-system Android
+services/device/binder_overrides.cc	33	GetUsbDeviceManagerBinderOverride	usb_device_manager_binder_override
+services/device/public/cpp/generic_sensor/sensor_traits.h	24	(file)	SensorTraits constants per type (in sensor_traits.rs)
+services/device/public/cpp/generic_sensor/sensor_traits.cc	65	(file)	per-type constants in frequency_limits
+services/device/public/cpp/generic_sensor/sensor_traits.cc	65	GetSensorMaxAllowedFrequency	get_sensor_max_allowed_frequency
+services/device/public/cpp/generic_sensor/sensor_traits.cc	65	GetSensorDefaultFrequency	get_sensor_default_frequency
+services/device/public/cpp/generic_sensor/sensor_traits.cc	65	IsValidSensorFrequency	is_valid_sensor_frequency
+services/device/generic_sensor/linux/sensor_data_linux.h	42	(file)	struct SensorPathsLinux, SensorInfoLinux
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	(file)	file name tables and scaling functions
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	InitAmbientLightSensorData	init_ambient_light_sensor_data
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	InitAccelerometerSensorData	init_accelerometer_sensor_data
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	InitGyroscopeSensorData	init_gyroscope_sensor_data
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	InitMagnetometerSensorData	init_magnetometer_sensor_data
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	InitSensorData	init_sensor_data
+services/device/generic_sensor/linux/sensor_data_linux.cc	119	SensorInfoLinux::SensorInfoLinux	SensorInfoLinux::new
+services/device/generic_sensor/platform_sensor_util.h	23	(file)	rounding multiples as constants
+services/device/generic_sensor/platform_sensor_util.cc	113	(file)	rounding functions
+services/device/generic_sensor/platform_sensor_util.cc	113	square	square
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundToMultiple	round_to_multiple
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundAccelerometerReading	round_accelerometer_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundGyroscopeReading	round_gyroscope_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundIlluminanceReading	round_illuminance_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundOrientationQuaternionReading	round_orientation_quaternion_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundOrientationEulerReading	round_orientation_euler_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundMagnetometerReading	round_magnetometer_reading
+services/device/generic_sensor/platform_sensor_util.cc	113	RoundSensorReading	round_sensor_reading
+services/device/geolocation/wifi_polling_policy.h	88	(file)	trait WifiPollingPolicy, GenericWifiPollingPolicy
+services/device/geolocation/wifi_polling_policy.h	88	WifiPollingPolicy::UpdatePollingInterval	WifiPollingPolicy::update_polling_interval
+services/device/geolocation/wifi_polling_policy.h	88	WifiPollingPolicy::InitialInterval	WifiPollingPolicy::initial_interval
+services/device/geolocation/wifi_polling_policy.h	88	WifiPollingPolicy::PollingInterval	WifiPollingPolicy::polling_interval
+services/device/geolocation/wifi_polling_policy.h	88	WifiPollingPolicy::NoWifiInterval	WifiPollingPolicy::no_wifi_interval
+services/device/geolocation/wifi_polling_policy.h	88	WifiPollingPolicy::FillDiagnostics	WifiPollingPolicy::fill_diagnostics
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::UpdatePollingInterval	GenericWifiPollingPolicy::update_polling_interval
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::InitialInterval	GenericWifiPollingPolicy::initial_interval
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::PollingInterval	GenericWifiPollingPolicy::polling_interval
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::NoWifiInterval	GenericWifiPollingPolicy::no_wifi_interval
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::FillDiagnostics	GenericWifiPollingPolicy::fill_diagnostics
+services/device/geolocation/wifi_polling_policy.h	88	GenericWifiPollingPolicy::ComputeInterval	GenericWifiPollingPolicy::compute_interval
+services/device/geolocation/wifi_polling_policy.cc	22	(file)	thread-local global policy
+services/device/geolocation/wifi_polling_policy.cc	22	WifiPollingPolicy::Initialize	initialize
+services/device/geolocation/wifi_polling_policy.cc	22	WifiPollingPolicy::Shutdown	shutdown
+services/device/geolocation/wifi_polling_policy.cc	22	WifiPollingPolicy::Get	get
+services/device/geolocation/wifi_polling_policy.cc	22	WifiPollingPolicy::IsInitialized	is_initialized
+services/device/geolocation/wifi_data_provider_common.h	45	(file)	traits WlanApiInterface and WifiCommonPlatform
+services/device/geolocation/wifi_data_provider_common.h	45	WifiDataProviderCommon::WlanApiInterface::~WlanApiInterface	builtin Drop
+services/device/geolocation/wifi_data_provider_common.h	45	WifiDataProviderCommon::WlanApiInterface::GetAccessPointData	WlanApiInterface::get_access_point_data
+services/device/geolocation/wifi_data_provider_common.h	45	WifiDataProviderCommon::CreateWlanApi	WifiCommonPlatform::create_wlan_api
+services/device/geolocation/wifi_data_provider_common.h	45	WifiDataProviderCommon::CreatePollingPolicy	WifiCommonPlatform::create_polling_policy
+services/device/geolocation/wifi_data_provider_common.cc	79	(file)	WifiDataProviderCommon scanner
+services/device/geolocation/wifi_data_provider_common.cc	79	MacAddressAsString	mac_address_as_string
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::StartDataProvider	WifiDataProviderCommon::start_data_provider
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::StopDataProvider	WifiDataProviderCommon::stop_data_provider
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::DelayedByPolicy	WifiDataProviderCommon::delayed_by_policy
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::GetData	WifiDataProviderCommon::get_data
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::ForceRescan	WifiDataProviderCommon::force_rescan
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::DoWifiScanTask	do_wifi_scan_task
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::OnWifiScanTaskDone	on_wifi_scan_task_done
+services/device/geolocation/wifi_data_provider_common.cc	79	WifiDataProviderCommon::ScheduleNextScan	schedule_next_scan
+services/device/geolocation/wifi_data_provider_handle.h	38	(file)	WifiDataProviderHandle, WifiDataProviderInstance
+services/device/geolocation/wifi_data_provider_handle.h	38	WifiDataProviderHandle::DefaultFactoryFunction	missing platform factory, defined in wifi_data_provider_linux.cc (it returns WifiDataProviderLinux, which is not in the slice); no default is installed
+services/device/geolocation/wifi_data_provider_handle.cc	74	(file)	thread-local weak provider and factory
+services/device/geolocation/wifi_data_provider_handle.cc	74	GetProviderStorage	PROVIDER_STORAGE
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::SetFactoryForTesting	set_factory_for_testing
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::GetOrCreateProvider	get_or_create_provider
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::ResetFactoryForTesting	reset_factory_for_testing
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::CreateHandle	WifiDataProviderHandle::create_handle
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::WifiDataProviderHandle	WifiDataProviderHandle::create_handle
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::~WifiDataProviderHandle	WifiDataProviderHandle::drop
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::DelayedByPolicy	WifiDataProviderHandle::delayed_by_policy
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::GetData	WifiDataProviderHandle::get_data
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::ForceRescan	WifiDataProviderHandle::force_rescan
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::AddCallback	WifiDataProviderInstance::add_callback
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::RemoveCallback	WifiDataProviderInstance::remove_callback
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::has_callbacks	WifiDataProviderInstance::has_callbacks
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::StartDataProvider	WifiDataProviderInstance::start_data_provider
+services/device/geolocation/wifi_data_provider_handle.cc	74	WifiDataProviderHandle::StopDataProvider	WifiDataProviderInstance::stop_data_provider
+services/device/power_monitor/power_monitor_message_broadcaster.h	34	(file)	PowerMonitorMessageBroadcaster, traits PowerMonitorSource, PowerStateObserver, PowerSuspendObserver
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	(file)	broadcaster logic
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::PowerMonitorMessageBroadcaster	PowerMonitorMessageBroadcaster::new
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::~PowerMonitorMessageBroadcaster	PowerMonitorMessageBroadcaster::drop
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::Bind	PowerMonitorMessageBroadcaster::bind
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::AddClient	add_client
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::OnBatteryPowerStatusChange	on_battery_power_status_change
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::OnSuspend	on_suspend
+services/device/power_monitor/power_monitor_message_broadcaster.cc	53	PowerMonitorMessageBroadcaster::OnResume	on_resume
+services/device/public/cpp/hid/hid_report_type.h	10	(file)	enum HidReportType
+services/device/public/cpp/hid/hid_switches.h	7	(file)	constants DISABLE_HID_BLOCKLIST, GCPW_SIGNIN_SWITCH
+services/device/public/cpp/hid/hid_switches.cc	5	(file)	constants DISABLE_HID_BLOCKLIST, GCPW_SIGNIN_SWITCH
+services/device/time_zone_monitor/time_zone_monitor.h	45	(file)	TimeZoneMonitor, traits IcuTimeZone and IcuRuntime; Create() is missing
+services/device/time_zone_monitor/time_zone_monitor.h	45	TimeZoneMonitor::Create	missing platform factory, defined in time_zone_monitor_linux.cc, which is not in the slice
+services/device/time_zone_monitor/time_zone_monitor.cc	52	(file)	monitor logic
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::TimeZoneMonitor	TimeZoneMonitor::new
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::~TimeZoneMonitor	builtin Drop
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::Bind	TimeZoneMonitor::bind
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::NotifyClients	notify_clients
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::UpdateIcuAndNotifyClients	update_icu_and_notify_clients
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::DetectHostTimeZoneFromIcu	detect_host_time_zone_from_icu
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::GetTimeZoneId	get_time_zone_id
+services/device/time_zone_monitor/time_zone_monitor.cc	52	TimeZoneMonitor::AddClient	add_client
+services/device/usb/usb_device_handle.h	82	(file)	trait UsbDeviceHandle, UsbDeviceHandleBase, callback types
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::GetDevice	UsbDeviceHandle::get_device
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::Close	UsbDeviceHandle::close
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::SetConfiguration	UsbDeviceHandle::set_configuration
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::ClaimInterface	UsbDeviceHandle::claim_interface
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::ReleaseInterface	UsbDeviceHandle::release_interface
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::SetInterfaceAlternateSetting	UsbDeviceHandle::set_interface_alternate_setting
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::ResetDevice	UsbDeviceHandle::reset_device
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::ClearHalt	UsbDeviceHandle::clear_halt
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::ControlTransfer	UsbDeviceHandle::control_transfer
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::IsochronousTransferIn	UsbDeviceHandle::isochronous_transfer_in
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::IsochronousTransferOut	UsbDeviceHandle::isochronous_transfer_out
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::GenericTransfer	UsbDeviceHandle::generic_transfer
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::FindInterfaceByEndpoint	UsbDeviceHandle::find_interface_by_endpoint
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::set_allow_unrestricted_detach	UsbDeviceHandle::set_allow_unrestricted_detach
+services/device/usb/usb_device_handle.h	82	UsbDeviceHandle::allow_unrestricted_detach	UsbDeviceHandle::allow_unrestricted_detach
+services/device/usb/usb_device_handle.cc	5	(file)	constructor and destructor are default; builtin
+services/device/vibration/vibration_manager_impl.h	29	(file)	VibrationManagerImpl, trait VibrationPlatform
+services/device/vibration/vibration_manager_impl.cc	37	(file)	vibration logic; statics as thread-local
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::VibrationManagerImpl	VibrationManagerImpl::new
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::Vibrate	VibrationManagerImpl::vibrate
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::Cancel	VibrationManagerImpl::cancel
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::PlatformVibrate	VibrationPlatform::platform_vibrate
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::PlatformCancel	VibrationPlatform::platform_cancel
+services/device/vibration/vibration_manager_impl.cc	37	VibrationManagerImpl::Create	VibrationManagerImpl::create
+services/device/wake_lock/wake_lock_features.h	7	(file)	constant REMOVE_WAKE_LOCK_IN_DESTRUCTOR
+services/device/wake_lock/wake_lock_features.cc	4	(file)	constant REMOVE_WAKE_LOCK_IN_DESTRUCTOR
+services/preferences/public/cpp/tracked/pref_names.h	8	(file)	constants PREFERENCE_RESET_TIME, TRACKED_PREFERENCES_RESET, SCHEDULE_TO_FLUSH_TO_DISK
+services/preferences/public/cpp/tracked/pref_names.cc	6	(file)	constants PREFERENCE_RESET_TIME, TRACKED_PREFERENCES_RESET, SCHEDULE_TO_FLUSH_TO_DISK
+services/preferences/tracked/temp_scoped_dir_cleaner.h	10	(file)	trait TempScopedDirCleaner
+services/preferences/tracked/temp_scoped_dir_cleaner.h	10	TempScopedDirCleaner::~TempScopedDirCleaner	builtin Drop
+services/preferences/tracked/tracked_preference.h	35	(file)	trait TrackedPreference, enum TrackedPreferenceType
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::~TrackedPreference	builtin Drop
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::GetType	TrackedPreference::get_type
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::GetReportingId	TrackedPreference::get_reporting_id
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::OnNewValue	TrackedPreference::on_new_value_with_encryptor
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::EnforceAndReport	TrackedPreference::enforce_and_report_with_encryptor
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::OnNewValue	TrackedPreference::on_new_value
+services/preferences/tracked/tracked_preference.h	35	TrackedPreference::EnforceAndReport	TrackedPreference::enforce_and_report
+services/on_device_model/ml/chrome_ml_holder.h	30	(file)	ChromeMLHolder
+services/on_device_model/ml/chrome_ml_holder.h	30	ChromeMLHolder::api	ChromeMLHolder::api
+services/on_device_model/ml/chrome_ml_holder.cc	72	(file)	library loading through traits
+services/on_device_model/ml/chrome_ml_holder.cc	72	GetChromeMLPath	get_chrome_ml_path
+services/on_device_model/ml/chrome_ml_holder.cc	72	ChromeMLHolder::ChromeMLHolder	ChromeMLHolder::new
+services/on_device_model/ml/chrome_ml_holder.cc	72	ChromeMLHolder::Create	ChromeMLHolder::create
+services/service_manager/catalog.h	23	(file)	Catalog
+services/service_manager/catalog.cc	47	(file)	path maps (see Catalog)
+services/service_manager/catalog.cc	47	CreateManifestMap	create_manifest_map
+services/service_manager/catalog.cc	47	CreateParentManifestMap	create_parent_manifest_map
+services/service_manager/catalog.cc	47	Catalog::Catalog	Catalog::new
+services/service_manager/catalog.cc	47	Catalog::GetManifest	Catalog::get_manifest
+services/service_manager/catalog.cc	47	Catalog::GetParentManifest	Catalog::get_parent_manifest
+services/service_manager/public/cpp/service_executable/switches.h	9	(file)	constants SERVICE_NAME, SERVICE_REQUEST_ATTACHMENT_NAME
+services/service_manager/public/cpp/service_executable/switches.cc	7	(file)	constants SERVICE_NAME, SERVICE_REQUEST_ATTACHMENT_NAME
+services/service_manager/service_process_launcher_delegate.h	17	(file)	trait ServiceProcessLauncherDelegate
+services/service_manager/service_process_launcher_delegate.h	17	ServiceProcessLauncherDelegate::AdjustCommandLineArgumentsForTarget	ServiceProcessLauncherDelegate::adjust_command_line_arguments_for_target
+services/service_manager/service_process_launcher_delegate.h	17	ServiceProcessLauncherDelegate::~ServiceProcessLauncherDelegate	builtin Drop
+services/service_manager/switches.h	9	(file)	constants ENABLE_TRACING, SERVICE_REQUEST_ATTACHMENT_NAME
+services/service_manager/switches.cc	6	(file)	constants ENABLE_TRACING, SERVICE_REQUEST_ATTACHMENT_NAME
+services/tracing/public/cpp/perfetto/perfetto_session.h	46	(file)	structs BufferStats, TraceStats, callback args; traits TracingSession and TracingServiceStateParser
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	(file)	functions of the Perfetto session results
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	GetTraceBufferUsage	get_trace_buffer_usage
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	HasLostData	has_lost_data
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	ReadTraceStats	read_trace_stats
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	ReadTraceAsJson	read_trace_as_json
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	ReadTraceAsProtobuf	read_trace_as_protobuf
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	GetTrackEventCategoriesFromData	get_track_event_categories_from_data
+services/tracing/public/cpp/perfetto/perfetto_session.cc	167	QueryTrackEventCategories	query_track_event_categories

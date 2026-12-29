@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+services/network/accept_ch_frame_interceptor.h	71	(file)	enum NeedsObserverCheckReason
+services/network/accept_ch_frame_interceptor.h	71	AcceptCHFrameInterceptor::IsObserverConnectedForTesting	AcceptCHFrameInterceptor::is_observer_connected_for_testing
+services/network/accept_ch_frame_interceptor.cc	172	(file)	builtin no code outside functions
+services/network/accept_ch_frame_interceptor.cc	172	ComputeAcceptCHFrameHints	compute_accept_ch_frame_hints
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::MaybeCreate	AcceptCHFrameInterceptor::maybe_create
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::CreateForTesting	AcceptCHFrameInterceptor::create_for_testing
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::AcceptCHFrameInterceptor	AcceptCHFrameInterceptor::new
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::OnConnected	AcceptCHFrameInterceptor::on_connected
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::NeedsObserverCheckForTesting	AcceptCHFrameInterceptor::needs_observer_check_for_testing
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::NeedsObserverCheck	AcceptCHFrameInterceptor::needs_observer_check
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::OnAcceptCHFrameReceivedReply	on_accept_ch_frame_received_reply
+services/network/accept_ch_frame_interceptor.cc	172	AcceptCHFrameInterceptor::OnObserverDisconnected	on_observer_disconnected
+services/network/cookie_access_delegate_impl.h	36	(file)	struct CookieAccessDelegateImpl
+services/network/cookie_access_delegate_impl.cc	48	(file)	(file) impl CookieAccessDelegate
+services/network/cookie_access_delegate_impl.cc	48	CookieAccessDelegateImpl::CookieAccessDelegateImpl	CookieAccessDelegateImpl::new
+services/network/cookie_access_delegate_impl.cc	48	CookieAccessDelegateImpl::ShouldTreatUrlAsTrustworthy	should_treat_url_as_trustworthy
+services/network/cookie_access_delegate_impl.cc	48	CookieAccessDelegateImpl::GetAccessSemantics	get_access_semantics
+services/network/cookie_access_delegate_impl.cc	48	CookieAccessDelegateImpl::GetScopeSemantics	get_scope_semantics
+services/network/cookie_access_delegate_impl.cc	48	CookieAccessDelegateImpl::ShouldIgnoreSameSiteRestrictions	should_ignore_same_site_restrictions
+services/network/partial_decoder.h	84	(file)	type ReadRawDataCallback
+services/network/partial_decoder.h	84	PartialDecoderResult::completion_status	PartialDecoderResult::completion_status
+services/network/partial_decoder.h	84	PartialDecoder::RecordingStream::completion_status	field completion_status
+services/network/partial_decoder.cc	142	(file)	builtin no code outside functions
+services/network/partial_decoder.cc	142	PartialDecoderResult::PartialDecoderResult	PartialDecoderResult::new
+services/network/partial_decoder.cc	142	PartialDecoderResult::HasRawData	PartialDecoderResult::has_raw_data
+services/network/partial_decoder.cc	142	PartialDecoderResult::ConsumeRawData	PartialDecoderResult::consume_raw_data
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::RecordingStream	builtin RecordingStream struct literal in PartialDecoder::new
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::Read	RecordingStream::read
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::Description	RecordingStream::description
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::MayHaveMoreBytes	RecordingStream::may_have_more_bytes
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::OnReadCompleted	complete_raw_read
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::TakeRawBuffers	take_raw_buffers
+services/network/partial_decoder.cc	142	PartialDecoder::RecordingStream::HandleReadCompleted	record_read_result
+services/network/partial_decoder.cc	142	PartialDecoder::PartialDecoder	PartialDecoder::new
+services/network/partial_decoder.cc	142	PartialDecoder::ReadDecodedDataMore	PartialDecoder::read_decoded_data_more
+services/network/partial_decoder.cc	142	PartialDecoder::OnReadDecodedDataAsyncComplete	complete_decoded_read
+services/network/partial_decoder.cc	142	PartialDecoder::OnReadRawDataCompleted	PartialDecoder::on_read_raw_data_completed
+services/network/partial_decoder.cc	142	PartialDecoder::read_in_progress	PartialDecoder::read_in_progress
+services/network/partial_decoder.cc	142	PartialDecoder::HasRemainingBuffer	PartialDecoder::has_remaining_buffer
+services/network/partial_decoder.cc	142	PartialDecoder::decoded_data	PartialDecoder::decoded_data
+services/network/partial_decoder.cc	142	PartialDecoder::TakeResult	PartialDecoder::take_result
+services/network/public/cpp/address_family_mojom_traits.h	17	(file)	fn to_mojom
+services/network/public/cpp/address_family_mojom_traits.cc	32	(file)	fn from_mojom
+services/network/public/cpp/address_family_mojom_traits.cc	32	EnumTraits::FromMojom	from_mojom
+services/network/public/cpp/address_family_mojom_traits.cc	32	EnumTraits::ToMojom	to_mojom
+services/network/public/cpp/cache_storage_side_data_writer_mojom_traits.h	38	(file)	enum CacheStorageSideDataWriterTag
+services/network/public/cpp/cache_storage_side_data_writer_mojom_traits.h	38	EnumTraits<network::mojom::CacheStorageSideDataWriterTag, network::CacheStorageSideDataWriterTag>::ToMojom	to_mojom
+services/network/public/cpp/cache_storage_side_data_writer_mojom_traits.h	38	EnumTraits<network::mojom::CacheStorageSideDataWriterTag, network::CacheStorageSideDataWriterTag>::FromMojom	from_mojom
+services/network/public/cpp/cache_storage_side_data_writer_mojom_traits.h	38	CloneTraits<PendingRemote<network::mojom::CacheStorageSideDataWriter>>::Clone	clone_pending_remote
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	(file)	fn request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::RequestParamsDataView, net::CertVerifier::RequestParams>::certificate	request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::RequestParamsDataView, net::CertVerifier::RequestParams>::hostname	request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::RequestParamsDataView, net::CertVerifier::RequestParams>::flags	request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::RequestParamsDataView, net::CertVerifier::RequestParams>::ocsp_response	request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::RequestParamsDataView, net::CertVerifier::RequestParams>::sct_list	request_params_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::CertVerifierConfigDataView, net::CertVerifier::Config>::enable_rev_checking	config_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.h	47	StructTraits<cert_verifier::mojom::CertVerifierConfigDataView, net::CertVerifier::Config>::require_rev_checking_local_anchors	config_to_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.cc	31	(file)	fn config_from_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.cc	31	StructTraits:: Read	request_params_from_mojom
+services/network/public/cpp/cert_verifier/cert_verifier_mojom_traits.cc	31	StructTraits:: Read	config_from_mojom
+services/network/public/cpp/content_decoding_util.h	22	(file)	fn decode
+services/network/public/cpp/content_decoding_util.cc	91	(file)	const DEFAULT_BUFFER_SIZE
+services/network/public/cpp/content_decoding_util.cc	91	SpanSourceStream::SpanSourceStream	SpanSourceStream::new
+services/network/public/cpp/content_decoding_util.cc	91	SpanSourceStream::Read	SpanSourceStream::read
+services/network/public/cpp/content_decoding_util.cc	91	SpanSourceStream::Description	SpanSourceStream::description
+services/network/public/cpp/content_decoding_util.cc	91	SpanSourceStream::MayHaveMoreBytes	SpanSourceStream::may_have_more_bytes
+services/network/public/cpp/content_decoding_util.cc	91	ContentDecodingUtil::Decode	decode
+services/network/public/cpp/cors/cors_mojom_traits.h	42	(file)	fn to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::cors_error	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::failed_parameter	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::resource_address_space	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::inconsistent_address_space	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::has_authorization_covered_by_wildcard_on_preflight	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.h	42	StructTraits<network::mojom::CorsErrorStatusDataView, network::CorsErrorStatus>::issue_id	to_mojom
+services/network/public/cpp/cors/cors_mojom_traits.cc	19	(file)	fn from_mojom
+services/network/public/cpp/cors/cors_mojom_traits.cc	19	StructTraits:: Read	from_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.h	34	(file)	fn to_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.h	34	StructTraits<network::mojom::CrossOriginEmbedderPolicyDataView, network::CrossOriginEmbedderPolicy>::value	to_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.h	34	StructTraits<network::mojom::CrossOriginEmbedderPolicyDataView, network::CrossOriginEmbedderPolicy>::reporting_endpoint	to_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.h	34	StructTraits<network::mojom::CrossOriginEmbedderPolicyDataView, network::CrossOriginEmbedderPolicy>::report_only_value	to_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.h	34	StructTraits<network::mojom::CrossOriginEmbedderPolicyDataView, network::CrossOriginEmbedderPolicy>::report_only_reporting_endpoint	to_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.cc	18	(file)	fn from_mojom
+services/network/public/cpp/cross_origin_embedder_policy_mojom_traits.cc	18	StructTraits:: Read	from_mojom
+services/network/public/cpp/cross_origin_resource_policy.h	67	(file)	struct CrossOriginResourcePolicy
+services/network/public/cpp/cross_origin_resource_policy.cc	262	(file)	const HEADER_NAME
+services/network/public/cpp/cross_origin_resource_policy.cc	262	ParseHeaderByString	parse_header_by_string
+services/network/public/cpp/cross_origin_resource_policy.cc	262	ParseHeaderByHttpResponseHeaders	parse_header_by_http_response_headers
+services/network/public/cpp/cross_origin_resource_policy.cc	262	ShouldAllowSameSite	should_allow_same_site
+services/network/public/cpp/cross_origin_resource_policy.cc	262	IsBlockedInternal	is_blocked_internal
+services/network/public/cpp/cross_origin_resource_policy.cc	262	IsBlockedInternalWithReporting	is_blocked_internal_with_reporting
+services/network/public/cpp/cross_origin_resource_policy.cc	262	CrossOriginResourcePolicy::IsBlocked	CrossOriginResourcePolicy::is_blocked
+services/network/public/cpp/cross_origin_resource_policy.cc	262	CrossOriginResourcePolicy::IsBlockedByHeaderValue	CrossOriginResourcePolicy::is_blocked_by_header_value
+services/network/public/cpp/cross_origin_resource_policy.cc	262	CrossOriginResourcePolicy::IsNavigationBlocked	CrossOriginResourcePolicy::is_navigation_blocked
+services/network/public/cpp/cross_origin_resource_policy.cc	262	CrossOriginResourcePolicy::ParseHeaderForTesting	CrossOriginResourcePolicy::parse_header_for_testing
+services/network/public/cpp/cross_origin_resource_policy.cc	262	CrossOriginResourcePolicy::ShouldAllowSameSiteForTesting	CrossOriginResourcePolicy::should_allow_same_site_for_testing
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.h	23	(file)	type CrossThreadPendingSharedURLLoaderFactory
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	(file)	struct State, struct CrossThreadSharedURLLoaderFactory
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::task_runner	State::task_runner
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::base_factory	State::base_factory
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::StateDeleterTraits::Destruct	missing the State is deleted by posting it to its thread. The post needs a Send closure, but the State holds the base factory (Rc) and the mojom pipe ends are Rc-based and not Send (chromium-mojom bindings)
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadSharedURLLoaderFactory::CrossThreadSharedURLLoaderFactory	CrossThreadSharedURLLoaderFactory::new
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadSharedURLLoaderFactory::~CrossThreadSharedURLLoaderFactory	builtin Drop of CrossThreadSharedURLLoaderFactory
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadSharedURLLoaderFactory::CreateLoaderAndStart	missing the branch that posts for a caller on another thread. The post needs a Send closure that carries the PendingReceiver, PendingRemote and URLRequest, and chromium-mojom pipe ends are Rc-based and not Send; the same-thread forwarding is the URLLoaderFactory impl
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadSharedURLLoaderFactory::Clone	missing the branch that posts Clone(receiver) for a caller on another thread. The post needs a Send closure that carries the PendingReceiver, and chromium-mojom pipe ends are Rc-based and not Send; the same-thread forwarding is the URLLoaderFactory impl
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadSharedURLLoaderFactory::Clone	CrossThreadSharedURLLoaderFactory::clone_pending
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory:: CrossThreadPendingSharedURLLoaderFactory	CrossThreadPendingSharedURLLoaderFactory::new
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::CreateFactory	CrossThreadPendingSharedURLLoaderFactory::create_factory
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory:: CrossThreadPendingSharedURLLoaderFactory	CrossThreadPendingSharedURLLoaderFactory::from_state
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::State	State::new
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::~State	builtin Drop of State
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::DeleteOnCorrectThread	missing the State is deleted on its own thread by posting. The post needs a Send closure, but the State holds Rc values (base factory) that are not Send
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::CreateLoaderAndStart	State::create_loader_and_start
+services/network/public/cpp/cross_thread_pending_shared_url_loader_factory.cc	147	CrossThreadPendingSharedURLLoaderFactory::State::Clone	State::clone_receiver
+services/network/public/cpp/document_isolation_policy_mojom_traits.h	34	(file)	fn to_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.h	34	StructTraits<network::mojom::DocumentIsolationPolicyDataView, network::DocumentIsolationPolicy>::value	to_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.h	34	StructTraits<network::mojom::DocumentIsolationPolicyDataView, network::DocumentIsolationPolicy>::reporting_endpoint	to_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.h	34	StructTraits<network::mojom::DocumentIsolationPolicyDataView, network::DocumentIsolationPolicy>::report_only_value	to_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.h	34	StructTraits<network::mojom::DocumentIsolationPolicyDataView, network::DocumentIsolationPolicy>::report_only_reporting_endpoint	to_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.cc	18	(file)	fn from_mojom
+services/network/public/cpp/document_isolation_policy_mojom_traits.cc	18	StructTraits:: Read	from_mojom
+services/network/public/cpp/headers_matcher.h	38	(file)	struct MismatchedHttpRequestHeader
+services/network/public/cpp/headers_matcher.cc	109	(file)	fn match_http_request_headers
+services/network/public/cpp/headers_matcher.cc	109	GetNormalizedHeaders	get_normalized_headers
+services/network/public/cpp/headers_matcher.cc	109	AreValuesMatching	are_values_matching
+services/network/public/cpp/headers_matcher.cc	109	MismatchedHttpRequestHeader::MismatchedHttpRequestHeader	MismatchedHttpRequestHeader::new
+services/network/public/cpp/headers_matcher.cc	109	MismatchedHttpRequestHeader::EqualsForTesting	MismatchedHttpRequestHeader::equals_for_testing
+services/network/public/cpp/headers_matcher.cc	109	MatchHttpRequestHeaders	match_http_request_headers
+services/network/public/cpp/integrity_policy_mojom_traits.h	33	(file)	fn to_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.h	33	StructTraits<network::mojom::IntegrityPolicyDataView, network::IntegrityPolicy>::blocked_destinations	to_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.h	33	StructTraits<network::mojom::IntegrityPolicyDataView, network::IntegrityPolicy>::sources	to_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.h	33	StructTraits<network::mojom::IntegrityPolicyDataView, network::IntegrityPolicy>::endpoints	to_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.h	33	StructTraits<network::mojom::IntegrityPolicyDataView, network::IntegrityPolicy>::parsing_errors	to_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.cc	13	(file)	fn from_mojom
+services/network/public/cpp/integrity_policy_mojom_traits.cc	13	StructTraits:: Read	from_mojom
+services/network/public/cpp/sct_status_flags_mojom_traits.h	16	(file)	fn to_mojom
+services/network/public/cpp/sct_status_flags_mojom_traits.cc	38	(file)	fn from_mojom
+services/network/public/cpp/sct_status_flags_mojom_traits.cc	38	EnumTraits::ToMojom	to_mojom
+services/network/public/cpp/sct_status_flags_mojom_traits.cc	38	EnumTraits:: FromMojom	from_mojom

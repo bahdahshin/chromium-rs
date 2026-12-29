@@ -1,0 +1,124 @@
+# C++ file	lines	function	in Rust
+chrome/services/file_util/single_file_zstd_file_extractor.h	18	(file)	module constants and types, see lib.rs
+chrome/services/file_util/single_file_zstd_file_extractor.cc	93	(file)	module constants and types, see lib.rs
+chrome/services/file_util/single_file_zstd_file_extractor.cc	93	ZstdDecompressionContextDeleter::operator()	builtin Drop of the ZstdDecoder implementation
+chrome/services/file_util/single_file_zstd_file_extractor.cc	93	ExtractZstdStream	extract_zstd_stream
+chrome/services/file_util/single_file_zstd_file_extractor.cc	93	SingleFileZstdFileExtractor::Extract	SingleFileZstdFileExtractor::extract
+chrome/services/sharing/nearby/platform/scheduled_executor.h	27	(file)	module constants and types, see lib.rs
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	(file)	module constants and types, see lib.rs
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::Core	Core::new
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	CancelableTask::CancelableTask	builtin struct literal in Core::schedule
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	CancelableTask::Cancel	CancelableTask::cancel
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::Schedule	Core::schedule
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::Shutdown	Core::shutdown
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::ShutdownAndRunPendingTasks	Core::shutdown_and_run_pending_tasks
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::CancelTask	Core::cancel_task
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Core::RunTask	Core::run_task
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::ScheduledExecutor	ScheduledExecutor::new
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::~ScheduledExecutor	builtin Drop
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Execute	ScheduledExecutor::execute
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Shutdown	ScheduledExecutor::shutdown
+chrome/services/sharing/nearby/platform/scheduled_executor.cc	139	ScheduledExecutor::Schedule	ScheduledExecutor::schedule
+chrome/services/sharing/webrtc/ipc_network_manager.h	44	(file)	module constants and types, see lib.rs
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	(file)	module constants and types, see lib.rs
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	ConvertConnectionTypeToAdapterType	convert_connection_type_to_adapter_type
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::IpcNetworkManager	IpcNetworkManager::new
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::~IpcNetworkManager	builtin no destructor needed, the state is not freed by it
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::StartUpdating	IpcNetworkManager::start_updating
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::StopUpdating	IpcNetworkManager::stop_updating
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::NetworkListChanged	IpcNetworkManager::network_list_changed
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::GetMdnsResponder	IpcNetworkManager::get_mdns_responder
+chrome/services/sharing/webrtc/ipc_network_manager.cc	129	IpcNetworkManager::SendNetworksChangedSignal	IpcNetworkManager::send_networks_changed_signal
+chrome/services/sharing/webrtc/mdns_responder_adapter.h	24	(file)	module constants and types, see lib.rs
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	(file)	module constants and types, see lib.rs
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	OnNameCreatedForAddress	MdnsResponderAdapter::create_name_for_address
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	OnNameRemovedForAddress	MdnsResponderAdapter::remove_name_for_address
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	MdnsResponderAdapter::MdnsResponderAdapter	MdnsResponderAdapter::new
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	MdnsResponderAdapter::CreateNameForAddress	MdnsResponderAdapter::create_name_for_address
+chrome/services/sharing/webrtc/mdns_responder_adapter.cc	54	MdnsResponderAdapter::RemoveNameForAddress	MdnsResponderAdapter::remove_name_for_address
+chrome/services/sharing/nearby/platform/webrtc.h	85	(file)	module constants and types, see lib.rs
+chrome/services/sharing/nearby/platform/webrtc.cc	484	(file)	module constants and types, see lib.rs
+chrome/services/sharing/nearby/platform/webrtc.cc	484	GetCurrentCountryCode	WebRtcMedium::get_default_country_code
+chrome/services/sharing/nearby/platform/webrtc.cc	484	ProxyAsyncDnsResolverFactory::ProxyAsyncDnsResolverFactory	ProxyAsyncDnsResolverFactory::new
+chrome/services/sharing/nearby/platform/webrtc.cc	484	ProxyAsyncDnsResolverFactory::Create	ProxyAsyncDnsResolverFactory::create
+chrome/services/sharing/nearby/platform/webrtc.cc	484	ProxyAsyncDnsResolverFactory::CreateAndResolve	ProxyAsyncDnsResolverFactory::create_and_resolve
+chrome/services/sharing/nearby/platform/webrtc.cc	484	ProxyAsyncDnsResolverFactory::CreateAndResolve	ProxyAsyncDnsResolverFactory::create_and_resolve_with_family
+chrome/services/sharing/nearby/platform/webrtc.cc	484	IncomingMessageListener::IncomingMessageListener	IncomingMessageListener::new
+chrome/services/sharing/nearby/platform/webrtc.cc	484	IncomingMessageListener::OnMessage	IncomingMessageListener::on_message
+chrome/services/sharing/nearby/platform/webrtc.cc	484	IncomingMessageListener::OnComplete	IncomingMessageListener::on_complete
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::WebRtcSignalingMessengerImpl	WebRtcSignalingMessengerImpl::new
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::~WebRtcSignalingMessengerImpl	builtin Drop
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::CreateLocationHint	WebRtcSignalingMessengerImpl::create_location_hint
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::SendMessage	WebRtcSignalingMessengerImpl::send_message
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::BindIncomingReceiver	bind_incoming_receiver (free fn), posted by WebRtcSignalingMessengerImpl::post_bind_incoming_receiver
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::StartReceivingMessages	WebRtcSignalingMessengerImpl::start_receiving_messages
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcSignalingMessengerImpl::StopReceivingMessages	WebRtcSignalingMessengerImpl::stop_receiving_messages
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::PeerConnectionObserverWrapper	PeerConnectionObserverWrapper::new
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnSignalingChange	PeerConnectionObserverWrapper::on_signaling_change
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnDataChannel	PeerConnectionObserverWrapper::on_data_channel
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnIceCandidate	PeerConnectionObserverWrapper::on_ice_candidate
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnIceGatheringChange	PeerConnectionObserverWrapper::on_ice_gathering_change
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnConnectionChange	PeerConnectionObserverWrapper::on_connection_change
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnRenegotiationNeeded	PeerConnectionObserverWrapper::on_renegotiation_needed
+chrome/services/sharing/nearby/platform/webrtc.cc	484	PeerConnectionObserverWrapper::OnIceSelectedCandidatePairChanged	PeerConnectionObserverWrapper::on_ice_selected_candidate_pair_changed
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::WebRtcMedium	WebRtcMedium::new (takes WebRtcMediumParts)
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::~WebRtcMedium	builtin Drop
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::GetDefaultCountryCode	WebRtcMedium::get_default_country_code
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::CreatePeerConnection	WebRtcMedium::create_peer_connection
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::CreatePeerConnection	WebRtcMedium::create_peer_connection_with_options
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::FetchIceServers	WebRtcMedium::fetch_ice_servers
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::InitWebRTCThread	WebRtcMedium::init_webrtc_thread
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::InitPeerConnectionFactory	WebRtcMedium::init_peer_connection_factory
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::InitNetworkThread	WebRtcMedium::init_network_thread
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::ShutdownNetworkManager	WebRtcMedium::shutdown_network_manager
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::InitSignalingThread	WebRtcMedium::init_signaling_thread
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::OnIceServersFetched	WebRtcMedium::on_ice_servers_fetched
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::GetSignalingMessenger	WebRtcMedium::get_signaling_messenger
+chrome/services/sharing/nearby/platform/webrtc.cc	484	WebRtcMedium::CreatePeerConnectionObserverWrapperForTesting	WebRtcMedium::create_peer_connection_observer_wrapper_for_testing
+chrome/updater/ipc/update_service_dialer_posix.h	22	(file)	module constants and types, see lib.rs
+chrome/updater/ipc/update_service_dialer_posix.cc	70	(file)	module constants and types, see lib.rs
+chrome/updater/ipc/update_service_dialer_posix.cc	70	ConnectMojoImpl	connect_mojo_impl
+chrome/updater/ipc/update_service_dialer_posix.cc	70	ConnectMojo	connect_mojo
+net/cert/coalescing_cert_verifier.h	47	(file)	module constants and types, see lib.rs
+net/cert/coalescing_cert_verifier.h	47	CoalescingCertVerifier::requests_for_testing	CoalescingCertVerifier::requests_for_testing
+net/cert/coalescing_cert_verifier.h	47	CoalescingCertVerifier::inflight_joins_for_testing	CoalescingCertVerifier::inflight_joins_for_testing
+net/cert/coalescing_cert_verifier.cc	284	(file)	module constants and types, see lib.rs
+net/cert/coalescing_cert_verifier.cc	284	CertVerifierParams	missing the NetLog parameters of the job begin event are not built; the Rust alias CertVerifierParams is only the RequestParams key type
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::params	field params
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::verify_result	field result
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Request::net_log	missing CertVerifier::verify returns Box<dyn Request> without a lifetime, so the borrowed NetLog cannot be kept; see lib.rs
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::Job	builtin struct literal in CoalescingCertVerifier::verify
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::~Job	builtin Drop: the waiters and their callbacks are dropped; the CANCELLED and end events are not emitted
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::AddRequest	attach_request
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::AbortRequest	CoalescedRequest::drop
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::Start	CoalescingCertVerifier::verify
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::OnVerifyComplete	complete_job
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Job::LogMetrics	log_metrics
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Request::Request	builtin struct literal in attach_request
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Request::~Request	CoalescedRequest::drop
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Request::Complete	complete_job (the loop that copies the result and runs each callback)
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Request::OnJobAbort	CoalescingCertVerifier::drop (clears the attached ids; the callbacks are dropped with the job)
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::CoalescingCertVerifier	CoalescingCertVerifier::new
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::~CoalescingCertVerifier	builtin Drop
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Verify	CoalescingCertVerifier::verify
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::Verify2QwacBinding	CoalescingCertVerifier::verify_2qwac_binding
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::SetConfig	CoalescingCertVerifier::set_config
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::AddObserver	CoalescingCertVerifier::add_observer
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::RemoveObserver	CoalescingCertVerifier::remove_observer
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::FindJob	CoalescingCertVerifier::find_job
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::RemoveJob	remove_job
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::IncrementGenerationAndMakeCurrentJobsUnjoinable	make_current_jobs_unjoinable
+net/cert/coalescing_cert_verifier.cc	284	CoalescingCertVerifier::OnCertVerifierChanged	GenerationObserver::on_cert_verifier_changed
+net/cert/ct_objects_extractor.h	19	(file)	module constants and types, see lib.rs
+net/cert/ct_objects_extractor.cc	187	(file)	module constants and types, see lib.rs
+net/cert/ct_objects_extractor.cc	187	SkipElements	skip_elements
+net/cert/ct_objects_extractor.cc	187	SkipOptionalElement	skip_optional_element
+net/cert/ct_objects_extractor.cc	187	SplitAround	split_around
+net/cert/ct_objects_extractor.cc	187	CopyBefore	split_around
+net/cert/ct_objects_extractor.cc	187	CopyAfter	split_around
+net/cert/ct_objects_extractor.cc	187	SkipTBSCertificateToExtensions	skip_tbs_certificate_to_extensions
+net/cert/ct_objects_extractor.cc	187	FindExtensionElement	find_extension_element
+net/cert/ct_objects_extractor.cc	187	ParseSCTListFromExtensions	parse_sct_list_from_extensions
+net/cert/ct_objects_extractor.cc	187	ExtractEmbeddedSCTList	extract_embedded_sct_list
+net/cert/ct_objects_extractor.cc	187	GetPrecertSignedEntry	get_precert_signed_entry
+net/cert/ct_objects_extractor.cc	187	GetX509SignedEntry	get_x509_signed_entry

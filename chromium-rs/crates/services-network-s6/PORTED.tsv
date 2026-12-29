@@ -1,0 +1,93 @@
+# C++ file	lines	function	in Rust
+services/network/public/cpp/resource_request.h	221	(file)	types and constants: ResourceRequest, TrustedParams, WebBundleTokenParams, EnabledClientHints, SharedDataPipeProducerHandle (module resource_request)
+services/network/public/cpp/resource_request.cc	416	(file)	all functions in resource_request.cc, see the rows below (module resource_request)
+services/network/public/cpp/resource_request.cc	416	SharedDataPipeProducerHandle::SharedDataPipeProducerHandle	SharedDataPipeProducerHandle::new
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::TrustedParams::EnabledClientHints::operator==	builtin PartialEq
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	Clone	clone_observer
+services/network/public/cpp/resource_request.cc	416	OptionalTrustedParamsEqualsForTesting	optional_trusted_params_equals_for_testing
+services/network/public/cpp/resource_request.cc	416	OptionalWebBundleTokenParamsEqualsForTesting	optional_web_bundle_equals_for_testing
+services/network/public/cpp/resource_request.cc	416	OptionalNetLogInfoEqualsForTesting	optional_net_log_info_equals_for_testing
+services/network/public/cpp/resource_request.cc	416	GetRequestUrlCrashKey	REQUEST_URL_CRASH_KEY
+services/network/public/cpp/resource_request.cc	416	GetRequestInitiatorCrashKey	REQUEST_INITIATOR_CRASH_KEY
+services/network/public/cpp/resource_request.cc	416	GetRequestResourceTypeCrashKey	REQUEST_RESOURCE_TYPE_CRASH_KEY
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::TrustedParams::TrustedParams	TrustedParams::copy_with
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::TrustedParams::operator=	TrustedParams::assign_from
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::TrustedParams::EqualsForTesting	TrustedParams::equals_for_testing
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::WebBundleTokenParams	WebBundleTokenParams::copy_with
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::operator=	WebBundleTokenParams::copy_with
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::WebBundleTokenParams	WebBundleTokenParams::new_with_handle
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::WebBundleTokenParams	WebBundleTokenParams::new_with_render_process_id
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::EqualsForTesting	WebBundleTokenParams::equals_for_testing
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::WebBundleTokenParams::CloneHandle	WebBundleTokenParams::clone_handle
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::ResourceRequest	ResourceRequest::copy_with
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::EqualsForTesting	ResourceRequest::equals_for_testing
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::SendsCookies	ResourceRequest::sends_cookies
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::SavesCookies	ResourceRequest::saves_cookies
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::IsRevalidating	ResourceRequest::is_revalidating
+services/network/public/cpp/resource_request.cc	416	ResourceRequest::UpdateOnRedirect	ResourceRequest::update_on_redirect
+services/network/public/cpp/resource_request.cc	416	ReferrerPolicyForUrlRequest	referrer_policy_for_url_request
+services/network/public/cpp/resource_request.cc	416	GetAllowedLoadFlagsForUntrustedRequests	get_allowed_load_flags_for_untrusted_requests
+services/network/public/cpp/resource_request.cc	416	ScopedResourceRequestCrashKeys::ScopedResourceRequestCrashKeys	ScopedResourceRequestCrashKeys::new
+services/network/public/cpp/data_buffer_factory.h	58	(file)	types and constants: DataBuffer, DataBufferList, DataBufferFactory, DataBufferListIterator (module data_buffer_factory)
+services/network/public/cpp/data_buffer_factory.h	58	DataBuffer::data	DataBuffer::data
+services/network/public/cpp/data_buffer_factory.h	58	DataBuffer::data	DataBuffer::data_mut
+services/network/public/cpp/data_buffer_factory.h	58	DataBuffer::Shrink	DataBuffer::shrink
+services/network/public/cpp/data_buffer_factory.h	58	DataBuffer::GetClassIdentifier	DataBuffer::class_identifier
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferList::Append	DataBufferList::append
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferList::empty	DataBufferList::is_empty
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferList::size	DataBufferList::size
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferList::Get	DataBufferList::get
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferList::GetClassIdentifier	DataBufferList::class_identifier
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferFactory::CreateDataBuffer	DataBufferFactory::create_data_buffer
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferFactory::AllocateDataBuffer	DataBufferFactory::allocate_data_buffer
+services/network/public/cpp/data_buffer_factory.h	58	DataBufferFactory::CreateDataBufferList	DataBufferFactory::create_data_buffer_list
+services/network/public/cpp/data_buffer_factory.cc	39	(file)	(file) see data_buffer_factory.rs; the iterator is DataBufferListIterator
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::Iterator::Iterator	DataBufferList::begin
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::Iterator::operator++	DataBufferListIterator::advance
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::Iterator::operator++	DataBufferListIterator::advance
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::Iterator::operator*	DataBufferListIterator::current
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::begin	DataBufferList::begin
+services/network/public/cpp/data_buffer_factory.cc	39	DataBufferList::end	DataBufferList::end
+services/network/public/cpp/document_isolation_policy.h	30	(file)	types and constants: DocumentIsolationPolicy (module document_isolation_policy)
+services/network/public/cpp/document_isolation_policy.cc	31	(file)	(file) see document_isolation_policy.rs
+services/network/public/cpp/document_isolation_policy.cc	31	DocumentIsolationPolicy::DocumentIsolationPolicy	builtin From
+services/network/public/cpp/document_isolation_policy.cc	31	DIPCompatibleWithCrossOriginIsolated	dip_compatible_with_cross_origin_isolated_policy
+services/network/public/cpp/document_isolation_policy.cc	31	DIPCompatibleWithCrossOriginIsolated	dip_compatible_with_cross_origin_isolated
+services/network/public/cpp/features.h	243	(file)	constants: all features as FeatureParam and Feature statics (module features)
+services/network/public/cpp/features.cc	293	(file)	(file) see features.rs
+services/network/public/cpp/features.cc	293	ShouldBindNetworkContextDirectReceiver	should_bind_network_context_direct_receiver
+services/network/public/cpp/integrity_policy.h	22	(file)	types: IntegrityPolicy (module integrity_policy)
+services/network/public/cpp/integrity_policy.cc	10	(file)	(file) see integrity_policy.rs
+services/network/public/cpp/is_potentially_trustworthy.h	9	(file)	missing net/base/is_potentially_trustworthy.h is not in any crate, and the functions it declares are net code
+services/network/public/cpp/request_header_to_enum.h	78	(file)	RequestHeader enum (module request_header_to_enum)
+services/network/public/cpp/request_header_to_enum.cc	90	(file)	(file) see request_header_to_enum.rs
+services/network/public/cpp/request_header_to_enum.cc	90	LowerCaseRequestHeaderToEnum	lower_case_request_header_to_enum
+services/network/public/cpp/request_header_to_enum.cc	90	LogLowerCaseRequestHeaderToUma	log_lower_case_request_header_to_uma
+services/network/shared_dictionary/shared_dictionary_in_memory.h	31	(file)	types: SharedDictionaryInMemory (module shared_dictionary_in_memory)
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	(file)	(file) see shared_dictionary_in_memory.rs
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::SharedDictionaryInMemory	SharedDictionaryInMemory::new
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::ReadAll	read_all
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::data	data
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::size	size
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::hash	hash
+services/network/shared_dictionary/shared_dictionary_in_memory.cc	33	SharedDictionaryInMemory::id	id
+services/network/shared_dictionary/shared_dictionary_on_disk.h	50	(file)	types: SharedDictionaryOnDisk (module shared_dictionary_on_disk)
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	(file)	(file) see shared_dictionary_on_disk.rs
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::SharedDictionaryOnDisk	SharedDictionaryOnDisk::new
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::ReadAll	read_all
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::data	data
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::size	size
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::hash	hash
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::id	id
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::OnEntry	on_entry
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::OnDataRead	on_data_read
+services/network/shared_dictionary/shared_dictionary_on_disk.cc	111	SharedDictionaryOnDisk::SetState	set_state
+services/network/trust_tokens/operating_system_matching.h	7	(file)	constants and declarations: the enum is in the mojom crate (module operating_system_matching)
+services/network/trust_tokens/operating_system_matching.cc	11	(file)	(file) see operating_system_matching.rs
+services/network/trust_tokens/operating_system_matching.cc	11	IsCurrentOperatingSystem	is_current_operating_system

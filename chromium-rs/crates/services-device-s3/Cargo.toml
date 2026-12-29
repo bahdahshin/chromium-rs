@@ -1,0 +1,22 @@
+[package]
+name = "services-device-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/device/usb"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-lens-s1 = { path = "../components-lens-s1" }
+services-data-decoder-s1 = { path = "../services-data-decoder-s1" }
+services-device-s2 = { path = "../services-device-s2" }
+services-webnn-s1 = { path = "../services-webnn-s1" }
+services-webnn-s2 = { path = "../services-webnn-s2" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-metrics-s2 = { path = "../components-metrics-s2" }

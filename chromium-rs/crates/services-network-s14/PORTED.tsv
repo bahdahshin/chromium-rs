@@ -1,0 +1,114 @@
+# C++ file	lines	function	in Rust
+services/network/conditional_cache_deletion_helper.h	42	(file)	ConditionalCacheDeletionHelper (struct, with its fields)
+services/network/conditional_cache_deletion_helper.cc	72	(file)	entry_predicate_from_urls_and_time and notify_completion (free functions); struct in conditional_cache_deletion_helper.rs
+services/network/conditional_cache_deletion_helper.cc	72	EntryPredicateFromURLsAndTime	entry_predicate_from_urls_and_time
+services/network/conditional_cache_deletion_helper.cc	72	ConditionalCacheDeletionHelper::CreateAndStart	ConditionalCacheDeletionHelper::create_and_start
+services/network/conditional_cache_deletion_helper.cc	72	ConditionalCacheDeletionHelper::ConditionalCacheDeletionHelper	builtin struct literal in ConditionalCacheDeletionHelper::create_and_start
+services/network/conditional_cache_deletion_helper.cc	72	ConditionalCacheDeletionHelper::IterateOverEntries	iterate_over_entries
+services/network/conditional_cache_deletion_helper.cc	72	ConditionalCacheDeletionHelper::NotifyCompletion	notify_completion
+services/network/disk_cache/mojo_shared_http_cache_client_remote.h	37	(file)	MojoSharedHttpCacheClientRemote (struct, with its fields)
+services/network/disk_cache/mojo_shared_http_cache_client_remote.h	37	MojoSharedHttpCacheClientRemote::is_factory_connected_for_testing	MojoSharedHttpCacheClientRemote::is_factory_connected_for_testing
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	(file)	on_disconnected (free function); struct in mojo_shared_http_cache_client_remote.rs
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	MojoSharedHttpCacheClientRemote::MojoSharedHttpCacheClientRemote	MojoSharedHttpCacheClientRemote::new
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	MojoSharedHttpCacheClientRemote::Initialize	MojoSharedHttpCacheClientRemote::initialize (SharedCacheClientRemote impl)
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	MojoSharedHttpCacheClientRemote::OnResourcesAdded	MojoSharedHttpCacheClientRemote::on_resources_added (SharedCacheClientRemote impl)
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	MojoSharedHttpCacheClientRemote::SetDisconnectHandler	MojoSharedHttpCacheClientRemote::set_disconnect_handler (SharedCacheClientRemote impl)
+services/network/disk_cache/mojo_shared_http_cache_client_remote.cc	51	MojoSharedHttpCacheClientRemote::OnDisconnected	on_disconnected
+services/network/mdns_responder.h	157	(file)	mdns_responder/mod.rs (types, MdnsResponderManager, MdnsResponder)
+services/network/mdns_responder.h	157	MdnsResponderManager::NameGenerator::CreateName	NameGenerator::create_name (trait in mdns_responder/mod.rs)
+services/network/mdns_responder.h	157	MdnsResponderManager::AddName	MdnsResponderManager::add_name
+services/network/mdns_responder.h	157	MdnsResponderManager::RemoveName	MdnsResponderManager::remove_name
+services/network/mdns_responder.h	157	MdnsResponderManager::name_generator	MdnsResponderManager::name_generator
+services/network/mdns_responder.h	157	MdnsResponder::SetNameGeneratorForTesting	MdnsResponder::set_name_generator_for_testing
+services/network/mdns_responder.cc	780	(file)	mdns_responder/mod.rs, helper.rs, socket_handler.rs
+services/network/mdns_responder.cc	780	RandomUuidNameGenerator::CreateName	RandomUuidNameGenerator::create_name
+services/network/mdns_responder.cc	780	QueryTypeAndAddressFamilyAreCompatible	helper::query_type_and_address_family_are_compatible
+services/network/mdns_responder.cc	780	CreateAddressResourceRecords	helper::create_address_resource_records
+services/network/mdns_responder.cc	780	CreateNsecRdata	helper::create_nsec_rdata
+services/network/mdns_responder.cc	780	CreateNsecResourceRecords	helper::create_nsec_resource_records
+services/network/mdns_responder.cc	780	IsProbeQuery	helper::is_probe_query
+services/network/mdns_responder.cc	780	PendingPacket::PendingPacket	socket_handler::PendingPacket (struct literal)
+services/network/mdns_responder.cc	780	PendingPacket::operator<	builtin Ord::cmp (impl Ord for PendingPacket)
+services/network/mdns_responder.cc	780	CreateResolutionResponse	mdns_helper::create_resolution_response
+services/network/mdns_responder.cc	780	CreateNegativeResponse	mdns_helper::create_negative_response
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::Start	SocketHandler::start
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::id	SocketHandler::id
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::DoReadLoop	SocketHandler::do_read_loop
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::OnRead	SocketHandler::on_read
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::ResponseScheduler	ResponseScheduler::new
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::~ResponseScheduler	builtin Drop (impl Drop for ResponseScheduler)
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::OnResponseSent	ResponseScheduler::on_response_sent
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::SetTickClockForTesting	ResponseScheduler::set_tick_clock_for_testing
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::GetWeakPtr	ResponseScheduler::get_weak_ptr
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::GetRateLimitSchemeForClass	get_rate_limit_scheme_for_class
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::CanBeRetriedAfterSendFailure	ResponseScheduler::can_be_retried_after_send_failure
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::SocketHandler	SocketHandler::new (Rc::new_cyclic)
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::Send	SocketHandler::send
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::DoSend	SocketHandler::do_send
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::SetTickClockForTesting	SocketHandler::set_tick_clock_for_testing
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler::ScheduleNextSend	ResponseScheduler::schedule_next_send
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler:: ResponseScheduler::ComputeResponseDelayAndUpdateNextAvailableTime	ResponseScheduler::compute_response_delay_and_update_next_available_time
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::ResponseScheduler:: DispatchPendingPackets	ResponseScheduler::dispatch_pending_packets
+services/network/mdns_responder.cc	780	MdnsResponderManager::MdnsResponderManager	MdnsResponderManager::new
+services/network/mdns_responder.cc	780	MdnsResponderManager::MdnsResponderManager	MdnsResponderManager::new
+services/network/mdns_responder.cc	780	MdnsResponderManager::~MdnsResponderManager	builtin Drop (impl Drop for MdnsResponderManager)
+services/network/mdns_responder.cc	780	MdnsResponderManager::StartIfNeeded	ManagerCore::start_if_needed
+services/network/mdns_responder.cc	780	MdnsResponderManager::CreateMdnsResponder	MdnsResponderManager::create_mdns_responder
+services/network/mdns_responder.cc	780	MdnsResponderManager::Send	MdnsResponderManager::send
+services/network/mdns_responder.cc	780	MdnsResponderManager::OnMojoConnectionError	ManagerCore::on_mojo_connection_error (via MdnsResponder drop)
+services/network/mdns_responder.cc	780	MdnsResponderManager::SetNameGeneratorForTesting	MdnsResponderManager::set_name_generator_for_testing
+services/network/mdns_responder.cc	780	MdnsResponderManager::SetTickClockForTesting	MdnsResponderManager::set_tick_clock_for_testing
+services/network/mdns_responder.cc	780	MdnsResponderManager::HandleAddressNameConflictIfAny	ManagerCore::handle_address_name_conflict_if_any
+services/network/mdns_responder.cc	780	MdnsResponderManager::OnMdnsQueryReceived	ManagerCore::on_mdns_query_received
+services/network/mdns_responder.cc	780	MdnsResponderManager::OnSocketHandlerReadError	ManagerCore::on_socket_handler_read_error
+services/network/mdns_responder.cc	780	MdnsResponderManager::IsFatalError	ManagerCore::is_fatal_error
+services/network/mdns_responder.cc	780	MdnsResponderManager::SocketHandler::HandlePacket	SocketHandler::handle_packet
+services/network/mdns_responder.cc	780	MdnsResponder::MdnsResponder	MdnsResponder::new
+services/network/mdns_responder.cc	780	MdnsResponder::~MdnsResponder	builtin Drop (impl Drop for MdnsResponder)
+services/network/mdns_responder.cc	780	MdnsResponder::CreateNameForAddress	MdnsResponder::create_name_for_address
+services/network/mdns_responder.cc	780	MdnsResponder::RemoveNameForAddress	MdnsResponder::remove_name_for_address
+services/network/mdns_responder.cc	780	MdnsResponder::OnMdnsQueryReceived	MdnsResponder::on_mdns_query_received
+services/network/mdns_responder.cc	780	MdnsResponder::HasConflictWithExternalResolution	MdnsResponder::has_conflict_with_external_resolution
+services/network/mdns_responder.cc	780	MdnsResponder::SendMdnsResponse	MdnsResponder::send_mdns_response
+services/network/mdns_responder.cc	780	MdnsResponder::SendGoodbyePacketForNameAddressMap	MdnsResponder::send_goodbye_packet_for_name_address_map
+services/network/mdns_responder.cc	780	MdnsResponder::FindNameCreatedForAddress	MdnsResponder::find_name_created_for_address
+services/network/public/cpp/alternate_protocol_usage_mojom_traits.h	17	(file)	none: the header declares only the EnumTraits specialization, ported as to_mojom and from_mojom
+services/network/public/cpp/alternate_protocol_usage_mojom_traits.cc	51	(file)	to_mojom and from_mojom (free functions)
+services/network/public/cpp/alternate_protocol_usage_mojom_traits.cc	51	EnumTraits::ToMojom	to_mojom
+services/network/public/cpp/alternate_protocol_usage_mojom_traits.cc	51	EnumTraits:: FromMojom	from_mojom
+services/network/public/cpp/auth_mojom_traits.h	58	(file)	none: the header declares the StructTraits; the Read functions are in auth_mojom_traits.rs
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::is_proxy	auth_mojom_traits::is_proxy (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::challenger	auth_mojom_traits::challenger (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::scheme	auth_mojom_traits::scheme (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::realm	auth_mojom_traits::realm (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::challenge	auth_mojom_traits::challenge (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthChallengeInfoDataView, net::AuthChallengeInfo>::path	auth_mojom_traits::path (getter; the Read is read_auth_challenge_info)
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthCredentialsDataView, net::AuthCredentials>::username	auth_mojom_traits::username
+services/network/public/cpp/auth_mojom_traits.h	58	StructTraits<network::mojom::AuthCredentialsDataView, net::AuthCredentials>::password	auth_mojom_traits::password
+services/network/public/cpp/auth_mojom_traits.cc	30	(file)	read_auth_challenge_info and read_auth_credentials; SchemeHostPort read is in auth_mojom_traits.rs
+services/network/public/cpp/auth_mojom_traits.cc	30	StructTraits:: Read	read_auth_challenge_info
+services/network/public/cpp/auth_mojom_traits.cc	30	StructTraits::Read	read_auth_credentials
+services/network/public/cpp/content_decoding_interceptor.h	84	(file)	ClientType, DataPipePair, InterceptPipes, SetIsNetworkServiceRunningInTheCurrentProcessKey (types); ContentDecodingNetworkService (trait); ContentDecodingInterceptor (struct, with the state that the C++ reads from globals)
+services/network/public/cpp/content_decoding_interceptor.cc	332	(file)	ClientType::metrics_suffix (kClientTypeToMetricsSuffix); Interceptor, DecodeResult, DestinationUrlLoader and SourceUrlLoaderClient (in content_decoding_interceptor.rs); wrap_with_default_invoke; the ContentDecodingNetworkService impl for Remote<NetworkService>
+services/network/public/cpp/content_decoding_interceptor.cc	332	GetRendererSideContentDecodingPipeSize	ContentDecodingInterceptor::renderer_side_pipe_size
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::CreateAndStart	create_and_start (free function)
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Interceptor	builtin (struct literal in create_and_start)
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::Start	Interceptor::start
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveEarlyHints	SourceUrlLoaderClient::on_receive_early_hints
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveResponse	SourceUrlLoaderClient::on_receive_response
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnReceiveRedirect	SourceUrlLoaderClient::on_receive_redirect
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnUploadProgress	SourceUrlLoaderClient::on_upload_progress
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnTransferSizeUpdated	SourceUrlLoaderClient::on_transfer_size_updated
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnComplete	SourceUrlLoaderClient::on_complete
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::FollowRedirect	DestinationUrlLoader::follow_redirect
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::SetPriority	DestinationUrlLoader::set_priority
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::OnFinishDecode	Interceptor::on_finish_decode
+services/network/public/cpp/content_decoding_interceptor.cc	332	Interceptor::MaybeSendOnComplete	Interceptor::maybe_send_on_complete
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::CreateDataPipePair	ContentDecodingInterceptor::create_data_pipe_pair
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept_with_swap
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::Intercept	ContentDecodingInterceptor::intercept_pipes
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::InterceptOnNetworkService	ContentDecodingInterceptor::intercept_on_network_service
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::DecodeOnNetworkService	ContentDecodingInterceptor::decode_on_network_service
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::SetIsNetworkServiceRunningInTheCurrentProcess	ContentDecodingInterceptor::set_is_network_service_running_in_the_current_process
+services/network/public/cpp/content_decoding_interceptor.cc	332	ContentDecodingInterceptor::IsInContentDecodingAllowedProcess	ContentDecodingInterceptor::is_in_content_decoding_allowed_process

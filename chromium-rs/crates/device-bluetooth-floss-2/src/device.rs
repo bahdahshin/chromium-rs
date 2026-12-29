@@ -336,6 +336,16 @@ impl BluetoothDeviceFloss {
         self.cod
     }
 
+    /// `UsingReliableWrite()`.
+    pub fn using_reliable_write(&self) -> bool {
+        self.using_reliable_write
+    }
+
+    /// `GetBondState()`.
+    pub fn bond_state(&self) -> BondState {
+        self.bond_state
+    }
+
     /// `GetType()`.
     pub fn transport(&self) -> BluetoothTransport {
         self.transport

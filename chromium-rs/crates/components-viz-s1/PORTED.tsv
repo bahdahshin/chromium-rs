@@ -1,0 +1,68 @@
+# C++ file	lines	function	in Rust
+components/viz/common/resources/shared_image_format.h	285	(file)	SharedImageFormat
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::MultiPlane	multi_plane
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::plane_config	plane_config
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::subsampling	subsampling
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::channel_format	channel_format
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::is_single_plane	is_single_plane
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::is_multi_plane	is_multi_plane
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::PrefersExternalSampler	prefers_external_sampler
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SetPrefersExternalSampler	set_prefers_external_sampler
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::ClearPrefersExternalSampler	clear_prefers_external_sampler
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::operator==	builtin operator
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::operator<=>	builtin operator
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormatUnion::MultiplanarFormat::operator==	builtin operator
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormatUnion::MultiplanarFormat::operator<=>	builtin operator
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormatUnion::SharedImageFormatUnion	builtin enum variant
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormatUnion::SharedImageFormatUnion	builtin enum variant
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormatUnion::SharedImageFormatUnion	builtin enum variant
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormat	single_plane
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::SharedImageFormat	multi_plane
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::plane_type	plane_type
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::multiplanar_format	multiplanar_format
+components/viz/common/resources/shared_image_format.h	285	SharedImageFormat::singleplanar_format	singleplanar_format
+components/viz/common/resources/shared_image_format.cc	347	(file)	SharedImageFormat
+components/viz/common/resources/shared_image_format.cc	347	SinglePlaneFormatToString	single_plane_format_to_string
+components/viz/common/resources/shared_image_format.cc	347	PlaneConfigToString	plane_config_to_string
+components/viz/common/resources/shared_image_format.cc	347	SubsamplingToString	subsampling_to_string
+components/viz/common/resources/shared_image_format.cc	347	ChannelFormatToString	channel_format_to_string
+components/viz/common/resources/shared_image_format.cc	347	PrefersExternalSamplerToString	prefers_external_sampler_to_string
+components/viz/common/resources/shared_image_format.cc	347	IsUVPlane	is_uv_plane
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::NumberOfPlanes	number_of_planes
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::IsValidPlaneIndex	is_valid_plane_index
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::MaybeEstimatedPlaneSizeInBytes	maybe_estimated_plane_size_in_bytes
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::MaybeEstimatedSizeInBytes	maybe_estimated_size_in_bytes
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::EstimatedSizeInBytes	estimated_size_in_bytes
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::VerifySizeInBytes	verify_size_in_bytes
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::GetSubsamplingScale	get_subsampling_scale
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::GetPlaneSize	get_plane_size
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::NumChannelsInPlane	num_channels_in_plane
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::MultiplanarStorageBytesPerChannel	multiplanar_storage_bytes_per_channel
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::MultiplanarBitDepth	multiplanar_bit_depth
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::ToString	fmt
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::ToTestParamString	to_test_param_string
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::HasAlpha	has_alpha
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::IsCompressed	is_compressed
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::IsPackedYUV	is_packed_yuv
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::BytesPerPixel	bytes_per_pixel
+components/viz/common/resources/shared_image_format.cc	347	SharedImageFormat::N32Format	n32_format
+components/viz/common/resources/shared_image_format_utils.h	84	(file)	SharedImageFormatUma
+components/viz/common/resources/shared_image_format_utils.cc	327	(file)	SkColorType
+components/viz/common/resources/shared_image_format_utils.cc	327	GetSharedImageFormatUMA	get_shared_image_format_uma
+components/viz/common/resources/shared_image_format_utils.cc	327	ToClosestSkColorType	to_closest_sk_color_type
+components/viz/common/resources/shared_image_format_utils.cc	327	ToClosestSkColorType	to_closest_sk_color_type_for_plane
+components/viz/common/resources/shared_image_format_utils.cc	327	SkColorTypeToSinglePlaneSharedImageFormat	sk_color_type_to_single_plane_shared_image_format
+components/viz/common/resources/shared_image_format_utils.cc	327	CanCreateNativeBufferForFormat	can_create_native_buffer_for_format
+components/viz/common/resources/shared_image_format_utils.cc	327	SharedMemoryOffsetForSharedImageFormat	shared_memory_offset_for_shared_image_format
+components/viz/common/resources/shared_image_format_utils.cc	327	SharedMemoryRowSizeForSharedImageFormat	shared_memory_row_size_for_shared_image_format
+components/viz/common/resources/shared_image_format_utils.cc	327	SharedMemoryPlaneSizeForSharedImageFormat	shared_memory_plane_size_for_shared_image_format
+components/viz/common/resources/shared_image_format_utils.cc	327	SharedMemorySizeForSharedImageFormat	shared_memory_size_for_shared_image_format
+components/viz/common/resources/shared_image_format_utils.cc	327	IsOddSizeMultiPlanarBuffersAllowed	is_odd_size_multi_planar_buffers_allowed
+components/viz/common/resources/shared_image_format_utils.cc	327	GetMappableSharedImageFormatForTesting	get_mappable_shared_image_format_for_testing
+components/viz/common/vertical_scroll_direction.h	6	(file)	VerticalScrollDirection
+components/onc/onc_constants.h	534	(file)	OncSource
+components/onc/onc_constants.cc	18	(file)	onc_constants
+components/onc/onc_constants.cc	18	CellularProperty	cellular_property
+components/onc/onc_constants.cc	18	TetherProperty	tether_property
+components/onc/onc_constants.cc	18	VpnProperty	vpn_property
+components/onc/onc_constants.cc	18	WifiProperty	wifi_property

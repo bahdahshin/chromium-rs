@@ -1,0 +1,127 @@
+# C++ file	lines	function	in Rust
+components/history/core/browser/history_types.h	663	(file)	types: VisitRow, VisitedURLInfo, QueryResults, QueryOptions and the other structs and enums of history_types.rs
+components/history/core/browser/history_types.h	663	VisitRow::operator<	VisitRow::visit_time_lt
+components/history/core/browser/history_types.h	663	QueryResults::set_has_more_results	QueryResults::set_has_more_results
+components/history/core/browser/history_types.h	663	QueryResults::has_more_results	QueryResults::has_more_results
+components/history/core/browser/history_types.h	663	QueryResults::size	QueryResults::size
+components/history/core/browser/history_types.h	663	QueryResults::empty	QueryResults::empty
+components/history/core/browser/history_types.h	663	QueryResults::back	QueryResults::back
+components/history/core/browser/history_types.h	663	QueryResults::back	QueryResults::back_mut
+components/history/core/browser/history_types.h	663	QueryResults::operator[]	QueryResults::index
+components/history/core/browser/history_types.h	663	QueryResults::operator[]	QueryResults::index_mut
+components/history/core/browser/history_types.h	663	QueryResults::begin	QueryResults::iter
+components/history/core/browser/history_types.h	663	QueryResults::end	QueryResults::iter
+components/history/core/browser/history_types.h	663	QueryResults::rbegin	QueryResults::reverse_iter
+components/history/core/browser/history_types.h	663	QueryResults::rend	QueryResults::reverse_iter
+components/history/core/browser/history_types.h	663	MostVisitedURL::operator==	MostVisitedURL::eq
+components/history/core/browser/history_types.h	663	DomainMetricCountType::DomainMetricCountType	DomainMetricCountType::new
+components/history/core/browser/history_types.h	663	DeletionTimeRange::DeletionTimeRange	DeletionTimeRange::new
+components/history/core/browser/history_types.h	663	DeletionTimeRange::begin	DeletionTimeRange::begin
+components/history/core/browser/history_types.h	663	DeletionTimeRange::end	DeletionTimeRange::end
+components/history/core/browser/history_types.h	663	DeletionTimeRange::DeletionTimeRange	DeletionTimeRange::invalid_range
+components/history/core/browser/history_types.h	663	DeletionInfo::IsAllHistory	DeletionInfo::is_all_history
+components/history/core/browser/history_types.h	663	DeletionInfo::time_range	DeletionInfo::time_range
+components/history/core/browser/history_types.h	663	DeletionInfo::restrict_urls	DeletionInfo::restrict_urls
+components/history/core/browser/history_types.h	663	DeletionInfo::is_from_expiration	DeletionInfo::is_from_expiration
+components/history/core/browser/history_types.h	663	DeletionInfo::deletion_reason	DeletionInfo::deletion_reason
+components/history/core/browser/history_types.h	663	DeletionInfo::deleted_rows	DeletionInfo::deleted_rows
+components/history/core/browser/history_types.h	663	DeletionInfo::deleted_visit_ids	DeletionInfo::deleted_visit_ids
+components/history/core/browser/history_types.h	663	DeletionInfo::favicon_urls	DeletionInfo::favicon_urls
+components/history/core/browser/history_types.h	663	DeletionInfo::deleted_urls_origin_map	DeletionInfo::deleted_urls_origin_map
+components/history/core/browser/history_types.h	663	DeletionInfo::set_deleted_urls_origin_map	DeletionInfo::set_deleted_urls_origin_map
+components/history/core/browser/history_types.h	663	DomainVisit::DomainVisit	DomainVisit::new
+components/history/core/browser/history_types.h	663	DomainVisit::domain	DomainVisit::domain
+components/history/core/browser/history_types.h	663	DomainVisit::visit_time	DomainVisit::visit_time
+components/history/core/browser/history_types.cc	446	(file)	functions and constants: see history_types.rs (the Default impls and derives stand for the C++ constructors)
+components/history/core/browser/history_types.cc	446	VisitRow::VisitRow	VisitRow::new
+components/history/core/browser/history_types.cc	446	VisitedURLInfo::VisitedURLInfo	VisitedURLInfo::new
+components/history/core/browser/history_types.cc	446	QueryResults::QueryResults	builtin Default
+components/history/core/browser/history_types.cc	446	QueryResults::operator=	builtin move assignment
+components/history/core/browser/history_types.cc	446	QueryResults::MatchesForURL	QueryResults::matches_for_url
+components/history/core/browser/history_types.cc	446	QueryResults::Swap	QueryResults::swap
+components/history/core/browser/history_types.cc	446	QueryResults::SetURLResults	QueryResults::set_url_results
+components/history/core/browser/history_types.cc	446	QueryResults::DeleteURL	QueryResults::delete_url
+components/history/core/browser/history_types.cc	446	QueryResults::DeleteRange	QueryResults::delete_range
+components/history/core/browser/history_types.cc	446	QueryResults::AddURLUsageAtIndex	QueryResults::add_url_usage_at_index
+components/history/core/browser/history_types.cc	446	QueryResults::AdjustResultMap	QueryResults::adjust_result_map
+components/history/core/browser/history_types.cc	446	QueryOptions::SetRecentDayRange	QueryOptions::set_recent_day_range
+components/history/core/browser/history_types.cc	446	QueryOptions::EffectiveBeginTime	QueryOptions::effective_begin_time
+components/history/core/browser/history_types.cc	446	QueryOptions::EffectiveEndTime	QueryOptions::effective_end_time
+components/history/core/browser/history_types.cc	446	QueryOptions::EffectiveMaxCount	QueryOptions::effective_max_count
+components/history/core/browser/history_types.cc	446	MostVisitedURL::MostVisitedURL	MostVisitedURL::new
+components/history/core/browser/history_types.cc	446	FilteredURL::FilteredURL	FilteredURL::new
+components/history/core/browser/history_types.cc	446	Opener::Opener	builtin Default
+components/history/core/browser/history_types.cc	446	Opener::Opener	Opener::new
+components/history/core/browser/history_types.cc	446	HistoryAddPageArgs::HistoryAddPageArgs	HistoryAddPageArgs::default
+components/history/core/browser/history_types.cc	446	HistoryAddPageArgs::HistoryAddPageArgs	HistoryAddPageArgs::new
+components/history/core/browser/history_types.cc	446	ExpireHistoryArgs::SetTimeRangeForOneDay	ExpireHistoryArgs::set_time_range_for_one_day
+components/history/core/browser/history_types.cc	446	DeletionTimeRange::Invalid	DeletionTimeRange::invalid
+components/history/core/browser/history_types.cc	446	DeletionTimeRange::AllTime	DeletionTimeRange::all_time
+components/history/core/browser/history_types.cc	446	DeletionTimeRange::IsValid	DeletionTimeRange::is_valid
+components/history/core/browser/history_types.cc	446	DeletionTimeRange::IsAllTime	DeletionTimeRange::is_all_time
+components/history/core/browser/history_types.cc	446	DeletionInfo::ForAllHistory	DeletionInfo::for_all_history
+components/history/core/browser/history_types.cc	446	DeletionInfo::ForUrls	DeletionInfo::for_urls
+components/history/core/browser/history_types.cc	446	DeletionInfo::DeletionInfo	DeletionInfo::new
+components/history/core/browser/history_types.cc	446	DeletionInfo::DeletionInfo	DeletionInfo::new_with_reason
+components/history/core/browser/history_types.cc	446	DeletedVisit::DeletedVisit	DeletedVisit::new
+components/history/core/browser/history_types.cc	446	DeletedVisit::DeletedVisit	DeletedVisit::with_deleted_visited_link
+components/history/core/browser/history_types.cc	446	AnnotatedVisit::AnnotatedVisit	AnnotatedVisit::new
+components/history/core/browser/history_types.cc	446	ClusterVisit::InteractionStateToInt	ClusterVisit::interaction_state_to_int
+components/history/core/browser/history_types.cc	446	ClusterKeywordData::ClusterKeywordData	ClusterKeywordData::new
+components/history/core/browser/history_types.cc	446	ClusterKeywordData::operator==	ClusterKeywordData::eq
+components/history/core/browser/history_types.cc	446	ClusterKeywordData::ToString	ClusterKeywordData::to_string_form
+components/history/core/browser/history_types.cc	446	operator<<	ClusterKeywordData::fmt
+components/history/core/browser/history_types.cc	446	ClusterKeywordData::MaybeUpdateKeywordType	ClusterKeywordData::maybe_update_keyword_type
+components/history/core/browser/history_types.cc	446	Cluster::Cluster	Cluster::new
+components/history/core/browser/history_types.cc	446	Cluster::GetMostRecentVisit	Cluster::get_most_recent_visit
+components/history/core/browser/history_types.cc	446	Cluster::GetKeywords	Cluster::get_keywords
+components/history/core/browser/history_backend_notifier.h	23	(file)	traits: HistoryBackendNotifier (history_backend_notifier.rs)
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyFaviconsChanged	HistoryBackendNotifier::notify_favicons_changed
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyURLVisited	HistoryBackendNotifier::notify_url_visited
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyURLsModified	HistoryBackendNotifier::notify_urls_modified
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyDeletions	HistoryBackendNotifier::notify_deletions
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyVisitUpdated	HistoryBackendNotifier::notify_visit_updated
+components/history/core/browser/history_backend_notifier.h	23	HistoryBackendNotifier::NotifyVisitsDeleted	HistoryBackendNotifier::notify_visits_deleted
+components/history/core/browser/history_backend_observer.h	28	(file)	trait: HistoryBackendObserver (history_backend_observer.rs)
+components/history/core/browser/history_backend_observer.h	28	HistoryBackendObserver::OnURLVisited	HistoryBackendObserver::on_url_visited
+components/history/core/browser/history_backend_observer.h	28	HistoryBackendObserver::OnURLsModified	HistoryBackendObserver::on_urls_modified
+components/history/core/browser/history_backend_observer.h	28	HistoryBackendObserver::OnHistoryDeletions	HistoryBackendObserver::on_history_deletions
+components/history/core/browser/history_backend_observer.h	28	HistoryBackendObserver::OnVisitUpdated	HistoryBackendObserver::on_visit_updated
+components/history/core/browser/history_backend_observer.h	28	HistoryBackendObserver::OnVisitDeleted	HistoryBackendObserver::on_visit_deleted
+components/history/core/browser/history_service_observer.h	32	(file)	trait: HistoryServiceObserver (history_service_observer.rs)
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnURLVisited	HistoryServiceObserver::on_url_visited
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnURLVisitedWithNavigationId	HistoryServiceObserver::on_url_visited_with_navigation_id
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnURLsModified	HistoryServiceObserver::on_urls_modified
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnHistoryDeletions	HistoryServiceObserver::on_history_deletions
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnHistoryServiceLoaded	HistoryServiceObserver::on_history_service_loaded
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::HistoryServiceBeingDeleted	HistoryServiceObserver::history_service_being_deleted
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnKeywordSearchTermUpdated	HistoryServiceObserver::on_keyword_search_term_updated
+components/history/core/browser/history_service_observer.h	32	HistoryServiceObserver::OnKeywordSearchTermDeleted	HistoryServiceObserver::on_keyword_search_term_deleted
+components/history/core/browser/keyword_search_term.h	59	(file)	types: KeywordSearchTermVisit, KeywordSearchTermRow, KeywordSearchTermVisitEnumerator, KeywordSearchTermRowEnumerator (keyword_search_term.rs)
+components/history/core/browser/keyword_search_term.cc	36	(file)	functions: see keyword_search_term.rs
+components/history/core/browser/keyword_search_term.cc	36	KeywordSearchTermVisitFromStatement	keyword_search_term_visit_from_statement
+components/history/core/browser/keyword_search_term.cc	36	KeywordSearchTermVisitEnumerator::GetNextVisit	KeywordSearchTermVisitEnumerator::get_next_visit
+components/history/core/browser/keyword_search_term.cc	36	KeywordSearchTermRowEnumerator::GetNextRow	KeywordSearchTermRowEnumerator::get_next_row
+components/sync/base/sync_util.h	24	(file)	constants and namespace internal: see base/sync_util.rs
+components/sync/base/sync_util.cc	106	(file)	functions: see base/sync_util.rs
+components/sync/base/sync_util.cc	106	GetSystemString	SyncSystem::system_string
+components/sync/base/sync_util.cc	106	FormatUserAgentForSync	internal::format_user_agent_for_sync
+components/sync/base/sync_util.cc	106	GetSyncServiceURL	get_sync_service_url
+components/sync/base/sync_util.cc	106	MakeUserAgentForSync	make_user_agent_for_sync
+components/sync/base/sync_util.cc	106	IsIgsaSyncUserAgent	is_igsa_sync_user_agent
+components/sync/model/entity_change.h	41	(file)	types: EntityChange, ChangeType, EntityChangeList (model/entity_change.rs)
+components/sync/model/entity_change.h	41	EntityChange::storage_key	EntityChange::storage_key
+components/sync/model/entity_change.h	41	EntityChange::type	EntityChange::change_type
+components/sync/model/entity_change.h	41	EntityChange::data	EntityChange::data
+components/sync/model/entity_change.h	41	EntityChange::is_deleted_collaboration_membership	EntityChange::is_deleted_collaboration_membership
+components/sync/model/entity_change.cc	36	(file)	functions: see model/entity_change.rs
+components/sync/model/entity_change.cc	36	EntityChange::CreateAdd	EntityChange::create_add
+components/sync/model/entity_change.cc	36	EntityChange::CreateUpdate	EntityChange::create_update
+components/sync/model/entity_change.cc	36	EntityChange::CreateDelete	EntityChange::create_delete
+components/sync/model/entity_change.cc	36	EntityChange::CreateDeletedCollaborationMembership	EntityChange::create_deleted_collaboration_membership
+components/sync/model/entity_change.cc	36	EntityChange::EntityChange	EntityChange::new
+components/sync/model/mutable_data_batch.h	25	(file)	types: MutableDataBatch (model/mutable_data_batch.rs)
+components/sync/model/mutable_data_batch.cc	18	(file)	functions: see model/mutable_data_batch.rs
+components/sync/model/mutable_data_batch.cc	18	MutableDataBatch::Put	MutableDataBatch::put
+components/sync/model/mutable_data_batch.cc	18	MutableDataBatch::HasNext	MutableDataBatch::has_next
+components/sync/model/mutable_data_batch.cc	18	MutableDataBatch::Next	MutableDataBatch::next

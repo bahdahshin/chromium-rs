@@ -1,0 +1,25 @@
+[package]
+name = "components-update-client-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/update_client"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-leveldb-proto-s1 = { path = "../components-leveldb-proto-s1" }
+components-safe-browsing-s2 = { path = "../components-safe-browsing-s2" }
+components-safe-browsing-s4 = { path = "../components-safe-browsing-s4" }
+components-safe-browsing-s6 = { path = "../components-safe-browsing-s6" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+crypto-s1 = { path = "../crypto-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

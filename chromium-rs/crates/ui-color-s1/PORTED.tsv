@@ -1,0 +1,52 @@
+# C++ file	lines	function	in Rust
+ui/color/color_id.h	707	(file)	constants in color_id.rs; Linux and ChromeOS ids in color_id::linux and color_id::chromeos
+ui/color/color_variant.h	42	(file)	ColorVariant in color_variant.rs
+ui/color/color_variant.h	42	ColorVariant::operator=	builtin From<Color> (assign with ColorVariant::from)
+ui/color/color_variant.h	42	ColorVariant::operator=	builtin From<ColorId> (assign with ColorVariant::from)
+ui/color/color_variant.h	42	ColorVariant::operator==	builtin PartialEq<Color>
+ui/color/color_variant.h	42	ColorVariant::operator==	builtin PartialEq<ColorId>
+ui/color/color_variant.cc	46	(file)	ColorVariant in color_variant.rs
+ui/color/color_variant.cc	46	ColorVariant::ColorVariant	builtin From<Color>
+ui/color/color_variant.cc	46	ColorVariant::ColorVariant	builtin From<ColorId>
+ui/color/color_variant.cc	46	ColorVariant::IsLogical	is_logical
+ui/color/color_variant.cc	46	ColorVariant::IsPhysical	is_physical
+ui/color/color_variant.cc	46	ColorVariant::GetSkColor	sk_color
+ui/color/color_variant.cc	46	ColorVariant::ResolveToSkColor	resolve_to_sk_color
+ui/color/color_variant.cc	46	ColorVariant::ToString	to_string_with
+ui/color/color_variant.cc	46	ColorVariant::GetColorId	color_id
+ui/color/system_theme.h	16	(file)	SystemTheme in system_theme.rs
+ui/color/color_provider_key.h	105	(file)	ColorProviderKey in color_provider_key.rs
+ui/color/color_provider_key.h	105	ColorProviderKey::InitializerSupplier::AddColorMixers	add_color_mixers
+ui/color/color_provider_key.h	105	ColorProviderKey::ThemeInitializerSupplier::GetColor	get_color
+ui/color/color_provider_key.h	105	ColorProviderKey::ThemeInitializerSupplier::GetTint	get_tint
+ui/color/color_provider_key.h	105	ColorProviderKey::ThemeInitializerSupplier::GetDisplayProperty	get_display_property
+ui/color/color_provider_key.h	105	ColorProviderKey::ThemeInitializerSupplier::HasCustomImage	has_custom_image
+ui/color/color_provider_key.h	105	ColorProviderKey::ThemeInitializerSupplier::get_theme_type	get_theme_type
+ui/color/color_provider_key.cc	32	(file)	ColorProviderKey in color_provider_key.rs
+ui/color/color_provider_key.cc	32	ColorProviderKey::ThemeInitializerSupplier::ThemeInitializerSupplier	ThemeInitializerBase::new
+ui/color/color_provider_key.cc	32	ColorProviderKey::operator<	builtin PartialOrd (fields compared in C++ order)
+ui/accessibility/ax_node_id_forward.h	22	(file)	constants and AXNodeID in ax_node_id_forward.rs
+ui/accessibility/ax_node_id_forward.h	22	IsValidAXNodeIDFromRenderer	is_valid_ax_node_id_from_renderer
+ui/accessibility/platform/inspect/ax_api_type.h	35	(file)	TypeConstant and AxApiType in ax_api_type.rs
+ui/accessibility/platform/inspect/ax_api_type.h	35	AXApiType::Type::Type	builtin From<TypeConstant> for AxApiType
+ui/accessibility/platform/inspect/ax_api_type.cc	58	(file)	TypeConstant and AxApiType in ax_api_type.rs
+ui/accessibility/platform/inspect/ax_api_type.cc	58	AXApiType::From	from_name
+ui/accessibility/ax_mode.h	126	(file)	AXMode, flags as associated consts, mode histogram enums and named sets in ax_mode.rs
+ui/accessibility/ax_mode.h	126	AXMode::AXMode	builtin Default
+ui/accessibility/ax_mode.h	126	AXMode::AXMode	from_flags
+ui/accessibility/ax_mode.h	126	AXMode::AXMode	with_filter_flags
+ui/accessibility/ax_mode.h	126	AXMode::has_mode	has_mode
+ui/accessibility/ax_mode.h	126	AXMode::set_mode	set_mode
+ui/accessibility/ax_mode.h	126	AXMode::flags	flags
+ui/accessibility/ax_mode.h	126	AXMode::filter_flags	filter_flags
+ui/accessibility/ax_mode.h	126	AXMode::is_mode_off	is_mode_off
+ui/accessibility/ax_mode.h	126	AXMode::operator|=	builtin BitOrAssign
+ui/accessibility/ax_mode.h	126	AXMode::operator&=	builtin BitAndAssign
+ui/accessibility/ax_mode.h	126	AXMode::operator~	builtin Not
+ui/accessibility/ax_mode.h	126	operator|	builtin BitOr
+ui/accessibility/ax_mode.h	126	operator&	builtin BitAnd
+ui/accessibility/ax_mode.cc	79	(file)	AXMode Display impl and tables in ax_mode.rs
+ui/accessibility/ax_mode.cc	79	operator<<	builtin Display
+ui/accessibility/ax_mode.cc	79	AXMode::HasFilterFlags	has_filter_flags
+ui/accessibility/ax_mode.cc	79	AXMode::SetFilterFlags	set_filter_flags
+ui/accessibility/ax_mode.cc	79	AXMode::ToString	fmt

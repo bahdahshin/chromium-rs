@@ -8,12 +8,20 @@
 //! The C++ registry is one global object. It is kept here the same way, in a
 //! `Mutex`. Reading a list gives back a copy, because a guard cannot be
 //! returned from these functions.
+//!
+//! [`ScopedSchemeRegistryForTests`] differs from the C++: the changes that it
+//! allows are seen only by its own thread. Rust runs the tests of a crate on
+//! several threads, and with one shared registry a test that parses a URL can
+//! lock the registry before another test has added its scheme.
 
 use crate::url_constants::{
     ABOUT_SCHEME, DATA_SCHEME, FILE_SCHEME, FILE_SYSTEM_SCHEME, FTP_SCHEME, HTTPS_SCHEME,
     HTTP_SCHEME, JAVASCRIPT_SCHEME, WSS_SCHEME, WS_SCHEME,
 };
-use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
+use std::cell::RefCell;
+use std::marker::PhantomData;
+use std::rc::Rc;
+use std::sync::{Mutex, OnceLock, PoisonError};
 
 /// How the authority part of a URL is laid out for a scheme. These match
 /// the `SchemeType` values in `url/url_canon.h`.
@@ -137,26 +145,40 @@ struct RegistryState {
 
 static STATE: OnceLock<Mutex<RegistryState>> = OnceLock::new();
 
-fn lock_state() -> MutexGuard<'static, RegistryState> {
-    STATE
-        .get_or_init(|| {
-            Mutex::new(RegistryState {
-                registry: SchemeRegistry::default(),
-                locked: false,
-                used: false,
+thread_local! {
+    /// The registries of the test scopes of this thread, the innermost last.
+    static TEST_STATES: RefCell<Vec<RegistryState>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Runs `f` on the registry of the innermost test scope of this thread, or on
+/// the registry of the process when there is none.
+fn with_state<R>(f: impl FnOnce(&mut RegistryState) -> R) -> R {
+    TEST_STATES.with_borrow_mut(|states| {
+        if let Some(state) = states.last_mut() {
+            return f(state);
+        }
+        let mut state = STATE
+            .get_or_init(|| {
+                Mutex::new(RegistryState {
+                    registry: SchemeRegistry::default(),
+                    locked: false,
+                    used: false,
+                })
             })
-        })
-        .lock()
-        // A panic while the lock was held cannot leave the lists half-written
-        // in a way that matters here, so the data is used as it is.
-        .unwrap_or_else(PoisonError::into_inner)
+            .lock()
+            // A panic while the lock was held cannot leave the lists half-written
+            // in a way that matters here, so the data is used as it is.
+            .unwrap_or_else(PoisonError::into_inner);
+        f(&mut state)
+    })
 }
 
 /// Reads the registry. This marks it as used, so later changes are refused.
 fn with_registry<R>(f: impl FnOnce(&SchemeRegistry) -> R) -> R {
-    let mut state = lock_state();
-    state.used = true;
-    f(&state.registry)
+    with_state(|state| {
+        state.used = true;
+        f(&state.registry)
+    })
 }
 
 /// Checks the flags that apply before any change. The C++ checks `used`
@@ -185,15 +207,16 @@ fn add_plain_scheme(
     new_scheme: &str,
     select: fn(&mut SchemeRegistry) -> &mut Vec<String>,
 ) -> Result<(), SchemeRegistryError> {
-    let mut state = lock_state();
-    check_modification(&state)?;
-    check_new_scheme(new_scheme)?;
-    let list = select(&mut state.registry);
-    if list.iter().any(|s| s == new_scheme) {
-        return Err(SchemeRegistryError::Duplicate);
-    }
-    list.push(new_scheme.to_owned());
-    Ok(())
+    with_state(|state| {
+        check_modification(state)?;
+        check_new_scheme(new_scheme)?;
+        let list = select(&mut state.registry);
+        if list.iter().any(|s| s == new_scheme) {
+            return Err(SchemeRegistryError::Duplicate);
+        }
+        list.push(new_scheme.to_owned());
+        Ok(())
+    })
 }
 
 fn add_typed_scheme(
@@ -201,18 +224,19 @@ fn add_typed_scheme(
     scheme_type: SchemeType,
     select: fn(&mut SchemeRegistry) -> &mut Vec<SchemeWithType>,
 ) -> Result<(), SchemeRegistryError> {
-    let mut state = lock_state();
-    check_modification(&state)?;
-    check_new_scheme(new_scheme)?;
-    let list = select(&mut state.registry);
-    if list.iter().any(|s| s.scheme == new_scheme) {
-        return Err(SchemeRegistryError::Duplicate);
-    }
-    list.push(SchemeWithType {
-        scheme: new_scheme.to_owned(),
-        scheme_type,
-    });
-    Ok(())
+    with_state(|state| {
+        check_modification(state)?;
+        check_new_scheme(new_scheme)?;
+        let list = select(&mut state.registry);
+        if list.iter().any(|s| s.scheme == new_scheme) {
+            return Err(SchemeRegistryError::Duplicate);
+        }
+        list.push(SchemeWithType {
+            scheme: new_scheme.to_owned(),
+            scheme_type,
+        });
+        Ok(())
+    })
 }
 
 /// Returns the type of the scheme when it is in `schemes`. An empty or
@@ -227,10 +251,11 @@ fn find_scheme_type(scheme: Option<&str>, schemes: &[SchemeWithType]) -> Option<
 
 /// Enables non-standard schemes for Android WebView. This is not thread-safe.
 pub fn enable_non_standard_schemes_for_android_web_view() -> Result<(), SchemeRegistryError> {
-    let mut state = lock_state();
-    check_modification(&state)?;
-    state.registry.allow_non_standard_schemes = true;
-    Ok(())
+    with_state(|state| {
+        check_modification(state)?;
+        state.registry.allow_non_standard_schemes = true;
+        Ok(())
+    })
 }
 
 /// True when non-standard schemes are allowed (see the function above).
@@ -333,24 +358,25 @@ pub fn add_predefined_handler_scheme(
     new_scheme: &str,
     handler: &str,
 ) -> Result<(), SchemeRegistryError> {
-    let mut state = lock_state();
-    check_modification(&state)?;
-    if new_scheme.is_empty() {
-        return Err(SchemeRegistryError::EmptyScheme);
-    }
-    if handler.is_empty() {
-        return Err(SchemeRegistryError::EmptyHandler);
-    }
-    check_new_scheme(new_scheme)?;
-    let list = &mut state.registry.predefined_handler_schemes;
-    if list.iter().any(|s| s.scheme == new_scheme) {
-        return Err(SchemeRegistryError::Duplicate);
-    }
-    list.push(SchemeWithHandler {
-        scheme: new_scheme.to_owned(),
-        handler: handler.to_owned(),
-    });
-    Ok(())
+    with_state(|state| {
+        check_modification(state)?;
+        if new_scheme.is_empty() {
+            return Err(SchemeRegistryError::EmptyScheme);
+        }
+        if handler.is_empty() {
+            return Err(SchemeRegistryError::EmptyHandler);
+        }
+        check_new_scheme(new_scheme)?;
+        let list = &mut state.registry.predefined_handler_schemes;
+        if list.iter().any(|s| s.scheme == new_scheme) {
+            return Err(SchemeRegistryError::Duplicate);
+        }
+        list.push(SchemeWithHandler {
+            scheme: new_scheme.to_owned(),
+            handler: handler.to_owned(),
+        });
+        Ok(())
+    })
 }
 
 /// The `(scheme, handler)` pairs, in the order they were added.
@@ -365,16 +391,17 @@ pub fn get_predefined_handler_schemes() -> Vec<(String, String)> {
 
 /// Stops later changes to the lists. Call this once the schemes are set up.
 pub fn lock_scheme_registries() {
-    lock_state().locked = true;
+    with_state(|state| state.locked = true);
 }
 
 /// Resets all lists to their defaults. Tests only, and only when nothing has
 /// read or locked the lists. Use `ScopedSchemeRegistryForTests` otherwise.
 pub fn clear_schemes_for_tests() -> Result<(), SchemeRegistryError> {
-    let mut state = lock_state();
-    check_modification(&state)?;
-    state.registry = SchemeRegistry::default();
-    Ok(())
+    with_state(|state| {
+        check_modification(state)?;
+        state.registry = SchemeRegistry::default();
+        Ok(())
+    })
 }
 
 /// True for a scheme that is in the standard list. An empty or missing scheme
@@ -404,26 +431,27 @@ pub fn is_android_web_view_hack_enabled_scheme(scheme: &str) -> bool {
     allow_non_standard_schemes_for_android_web_view() && !is_standard_scheme(scheme)
 }
 
-#[cfg(test)]
-pub(crate) fn test_lock() -> MutexGuard<'static, ()> {
-    static TEST_LOCK: Mutex<()> = Mutex::new(());
-    TEST_LOCK.lock().unwrap_or_else(PoisonError::into_inner)
-}
-
-/// Saves the registry and resets the flags, the same as the C++
-/// `ScopedSchemeRegistryForTests`. The saved lists come back when this value
-/// is dropped.
+/// Gives this thread its own copy of the registry, which can be changed until
+/// this value is dropped. The C++ `ScopedSchemeRegistryForTests` changes the
+/// registry of the process and puts it back.
 pub struct ScopedSchemeRegistryForTests {
-    saved: Option<SchemeRegistry>,
+    /// The scope belongs to the thread that made it.
+    _not_send: PhantomData<Rc<()>>,
 }
 
 impl ScopedSchemeRegistryForTests {
     pub fn new() -> Self {
-        let mut state = lock_state();
-        let saved = state.registry.clone();
-        state.used = false;
-        state.locked = false;
-        Self { saved: Some(saved) }
+        let registry = with_state(|state| state.registry.clone());
+        TEST_STATES.with_borrow_mut(|states| {
+            states.push(RegistryState {
+                registry,
+                locked: false,
+                used: false,
+            });
+        });
+        Self {
+            _not_send: PhantomData,
+        }
     }
 }
 
@@ -435,12 +463,11 @@ impl Default for ScopedSchemeRegistryForTests {
 
 impl Drop for ScopedSchemeRegistryForTests {
     fn drop(&mut self) {
-        let mut state = lock_state();
-        if let Some(saved) = self.saved.take() {
-            state.registry = saved;
-        }
-        state.used = true;
-        state.locked = true;
+        TEST_STATES.with_borrow_mut(|states| states.pop());
+        with_state(|state| {
+            state.used = true;
+            state.locked = true;
+        });
     }
 }
 
@@ -448,12 +475,37 @@ impl Drop for ScopedSchemeRegistryForTests {
 mod tests {
     use super::*;
 
-    /// Each test takes the lock first. The registry is global, so tests that
-    /// change it must not run together.
-    fn fixture() -> (MutexGuard<'static, ()>, ScopedSchemeRegistryForTests) {
-        let lock = test_lock();
-        let scope = ScopedSchemeRegistryForTests::new();
-        (lock, scope)
+    fn fixture() -> ScopedSchemeRegistryForTests {
+        ScopedSchemeRegistryForTests::new()
+    }
+
+    #[test]
+    fn a_scope_is_not_seen_by_other_threads() {
+        let _f = fixture();
+        std::thread::spawn(|| {
+            // Marks the registry of the process as used.
+            assert!(is_standard(Some("http")));
+        })
+        .join()
+        .expect("the thread ends");
+        assert_eq!(Ok(()), add_standard_scheme("foo", SchemeType::WithHost));
+        assert!(is_standard(Some("foo")));
+        std::thread::spawn(|| assert!(!is_standard(Some("foo"))))
+            .join()
+            .expect("the thread ends");
+    }
+
+    #[test]
+    fn changes_are_refused_after_a_scope() {
+        {
+            let _f = fixture();
+            assert_eq!(Ok(()), add_secure_scheme("foo"));
+        }
+        assert_eq!(
+            Err(SchemeRegistryError::AlreadyUsed),
+            add_secure_scheme("foo")
+        );
+        assert!(!get_secure_schemes().contains(&"foo".to_owned()));
     }
 
     #[test]
@@ -475,7 +527,6 @@ mod tests {
 
     #[test]
     fn add_referrer_scheme_is_visible_until_scope_ends() {
-        let _lock = test_lock();
         assert!(!is_referrer_scheme(Some("foo")));
         {
             let _scope = ScopedSchemeRegistryForTests::new();
@@ -523,7 +574,6 @@ mod tests {
 
     #[test]
     fn modifications_are_refused_after_a_read() {
-        let _lock = test_lock();
         let _scope = ScopedSchemeRegistryForTests::new();
         assert!(is_standard(Some("http")));
         assert_eq!(
@@ -534,7 +584,6 @@ mod tests {
 
     #[test]
     fn modifications_are_refused_after_lock() {
-        let _lock = test_lock();
         let _scope = ScopedSchemeRegistryForTests::new();
         lock_scheme_registries();
         assert_eq!(Err(SchemeRegistryError::Locked), add_local_scheme("foo"));

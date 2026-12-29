@@ -1,0 +1,33 @@
+[package]
+name = "net-dns-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/dns"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s5 = { path = "../net-cert-s5" }
+net-dns-14 = { path = "../net-dns-14" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-dns-s3 = { path = "../net-dns-s3" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-dns-s5 = { path = "../net-dns-s5" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+third-party-api = { path = "../third-party-api" }
+net-url-request-s3 = { path = "../net-url-request-s3" }
+url-s2 = { path = "../url-s2" }

@@ -1,0 +1,25 @@
+[package]
+name = "chromeos-ash-s11"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/phonehub"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s10 = { path = "../chromeos-ash-s10" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromeos-ash-s7 = { path = "../chromeos-ash-s7" }
+chromeos-ash-s8 = { path = "../chromeos-ash-s8" }
+chromeos-ash-s9 = { path = "../chromeos-ash-s9" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+
+[dev-dependencies]
+chromeos-ash-s5 = { path = "../chromeos-ash-s5" }

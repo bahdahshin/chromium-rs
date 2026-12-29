@@ -1,0 +1,119 @@
+# C++ file	lines	function	in Rust
+components/affiliations/core/browser/affiliation_service.h	63	(file)	ChangePasswordUrlMatch, the callback types, the AffiliationService trait and as_weak_ptr (affiliation_service.rs)
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::ChangePasswordUrlMatch::has_change_password_url	ChangePasswordUrlMatch::has_change_password_url
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::FetchChangePasswordURL	fetch_change_password_url
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::GetAffiliationsAndBranding	get_affiliations_and_branding
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::Prefetch	prefetch
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::CancelPrefetch	cancel_prefetch
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::KeepPrefetchForFacets	keep_prefetch_for_facets
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::TrimUnusedCache	trim_unused_cache
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::GetGroupingInfo	get_grouping_info
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::GetPSLExtensions	get_psl_extensions
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::UpdateAffiliationsAndBranding	update_affiliations_and_branding
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::RegisterSource	register_source
+components/affiliations/core/browser/affiliation_service.h	63	AffiliationService::AsWeakPtr	as_weak_ptr
+components/affiliations/core/browser/affiliation_service.cc	26	(file)	ChangePasswordUrlMatch constructor and defaulted special members (affiliation_service.rs)
+components/affiliations/core/browser/affiliation_service.cc	26	AffiliationService::ChangePasswordUrlMatch::ChangePasswordUrlMatch	ChangePasswordUrlMatch::new
+components/affiliations/core/browser/match_type.h	21	(file)	MatchType and its constants (match_type.rs)
+components/affiliations/core/browser/match_type.h	21	operator&	builtin BitAnd for MatchType
+components/affiliations/core/browser/match_type.h	21	operator|	builtin BitOr for MatchType
+components/affiliations/core/browser/match_type.h	21	operator|=	or_assign_optional
+components/affiliations/core/browser/sql_table_builder.h	62	(file)	SQLTableBuilder, INVALID_VERSION and the Column and Index structs (sql_table_builder.rs)
+components/affiliations/core/browser/sql_table_builder.cc	432	(file)	Column and Index structs, and the Rust tests of the builder (sql_table_builder.rs)
+components/affiliations/core/browser/sql_table_builder.cc	432	Append	append
+components/affiliations/core/browser/sql_table_builder.cc	432	CheckForeignKeyConstraints	check_foreign_key_constraints
+components/affiliations/core/browser/sql_table_builder.cc	432	ComputeColumnSuffix	compute_column_suffix
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::SQLTableBuilder	SQLTableBuilder::new
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AddColumn	SQLTableBuilder::add_column
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AddPrimaryKeyColumn	SQLTableBuilder::add_primary_key_column
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AddColumnToUniqueKey	SQLTableBuilder::add_column_to_unique_key
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AddColumnToUniqueKey	SQLTableBuilder::add_column_to_unique_key_with_parent
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::RenameColumn	SQLTableBuilder::rename_column
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::DropColumn	SQLTableBuilder::drop_column
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AddIndex	SQLTableBuilder::add_index
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::ComputeConstraints	SQLTableBuilder::compute_constraints
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::SealVersion	SQLTableBuilder::seal_version
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::MigrateFrom	SQLTableBuilder::migrate_from
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::CreateTable	SQLTableBuilder::create_table
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::ListAllColumnNames	SQLTableBuilder::list_all_column_names
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::ListAllNonuniqueKeyNames	SQLTableBuilder::list_all_nonunique_key_names
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::ListAllUniqueKeyNames	SQLTableBuilder::list_all_unique_key_names
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::AllPrimaryKeyNames	SQLTableBuilder::all_primary_key_names
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::NumberOfColumns	SQLTableBuilder::number_of_columns
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::TableName	SQLTableBuilder::table_name
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::MigrateToNextFrom	SQLTableBuilder::migrate_to_next_from
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::MigrateIndicesToNextFrom	SQLTableBuilder::migrate_indices_to_next_from
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::FindLastColumnByName	SQLTableBuilder::find_last_column_by_name
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::FindLastIndexByName	SQLTableBuilder::find_last_index_by_name
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::IsVersionLastAndSealed	SQLTableBuilder::is_version_last_and_sealed
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::IsColumnInLastVersion	SQLTableBuilder::is_column_in_last_version
+components/affiliations/core/browser/sql_table_builder.cc	432	SQLTableBuilder::IsIndexInLastVersion	SQLTableBuilder::is_index_in_last_version
+components/zucchini/type_win_pe.h	146	(file)	ImageDosHeader, ImageSectionHeader, ImageDataDirectory, ImageFileHeader, ImageOptionalHeader, ImageOptionalHeader64, RelocHeader and the constants (type_win_pe.rs)
+components/client_update_protocol/cup.h	33	(file)	Cup and MlDsa44Verifier (cup.rs)
+components/client_update_protocol/cup.cc	114	(file)	SHA-256 size, signature size and the constants (cup.rs)
+components/client_update_protocol/cup.cc	114	GetKeyIdForVersion	get_key_id_for_version
+components/client_update_protocol/cup.cc	114	GetPublicKeyFromSPKI	get_public_key_from_spki
+components/client_update_protocol/cup.cc	114	Cup::Cup	Cup::new
+components/client_update_protocol/cup.cc	114	Cup::ParseETagHeader	parse_etag_header
+components/client_update_protocol/cup.cc	114	Cup::OverrideNonceForTesting	Cup::override_nonce_for_testing
+components/client_update_protocol/cup.cc	114	Cup::PrepareRequestParameters	Cup::prepare_request_parameters
+components/client_update_protocol/cup.cc	114	Cup::ValidateResponse	Cup::validate_response
+components/contextual_search/contextual_search_types.h	90	(file)	ContextUploadStatus, ContextUploadErrorType, ContextualTasksRemovedContextReason, ContextualSearchErrorPage, FileInfo, ContextualInputData (contextual_search_types.rs)
+components/contextual_search/contextual_search_types.cc	61	(file)	constants and the MimeType of lens (lens_overlay_mime_type.rs)
+components/contextual_search/contextual_search_types.cc	61	IsTerminalContextStatus	is_terminal_context_status
+components/contextual_search/contextual_search_types.cc	61	IsValidContextUploadStatusForMultimodalRequest	is_valid_context_upload_status_for_multimodal_request
+components/contextual_search/contextual_search_types.cc	61	FileInfo::FileInfo	builtin Default for FileInfo
+components/contextual_search/contextual_search_types.cc	61	FileInfo::operator=	builtin Clone for FileInfo (derived, same fields)
+components/contextual_search/contextual_search_types.cc	61	FileInfo::GetContextId	get_context_id
+components/contextual_search/contextual_search_types.cc	61	FileInfo::GetInjectedInputId	get_injected_input_id
+components/tracing/common/background_tracing_state_manager.h	36	(file)	BackgroundTracingStateManager (background_tracing_state_manager.rs)
+components/tracing/common/background_tracing_state_manager.h	36	BackgroundTracingStateManager::enabled_scenarios	enabled_scenarios
+components/tracing/common/background_tracing_state_manager.h	36	BackgroundTracingStateManager::privacy_filter_enabled	privacy_filter_enabled
+components/tracing/common/background_tracing_state_manager.cc	88	(file)	BACKGROUND_TRACING_SESSION_STATE, copied from pref_names.cc (background_tracing_state_manager.rs)
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::BackgroundTracingStateManager	BackgroundTracingStateManager::new
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::~BackgroundTracingStateManager	builtin Drop (the Weak in the thread-local stops upgrading)
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::CreateInstance	BackgroundTracingStateManager::create_instance
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::GetInstance	BackgroundTracingStateManager::get_instance
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::Initialize	BackgroundTracingStateManager::initialize
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::SaveState	BackgroundTracingStateManager::save_state
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::UpdateEnabledScenarios	BackgroundTracingStateManager::update_enabled_scenarios
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::UpdatePrivacyFilter	BackgroundTracingStateManager::update_privacy_filter
+components/tracing/common/background_tracing_state_manager.cc	88	BackgroundTracingStateManager::ResetForTesting	BackgroundTracingStateManager::reset_for_testing
+components/tracing/common/tracing_switches.h	26	(file)	switch names (tracing_switches.rs)
+components/tracing/common/tracing_switches.cc	24	(file)	switch names (tracing_switches.rs)
+components/named_mojo_ipc_server/connection_info.h	31	(file)	ConnectionInfo and Ucred for Linux (connection_info.rs)
+components/named_mojo_ipc_server/connection_info.cc	5	(file)	ConnectionInfo, derived Default (connection_info.rs)
+components/named_mojo_ipc_server/endpoint_options.h	53	(file)	EndpointOptions and MessagePipeId for Linux (endpoint_options.rs)
+components/named_mojo_ipc_server/endpoint_options.cc	31	(file)	EndpointOptions defaults (endpoint_options.rs)
+components/named_mojo_ipc_server/endpoint_options.cc	31	EndpointOptions::EndpointOptions	EndpointOptions::new
+components/named_mojo_ipc_server/endpoint_options.cc	31	EndpointOptions::EndpointOptions	EndpointOptions::with_flags
+components/named_mojo_ipc_server/endpoint_options.cc	31	EndpointOptions::EndpointOptions	other-system Windows
+components/named_mojo_ipc_server/named_mojo_ipc_server_client_util.h	11	(file)	NamedPlatformChannelConnector, ClientOptions (named_mojo_ipc_server_client_util.rs)
+components/named_mojo_ipc_server/named_mojo_ipc_server_client_util.cc	54	(file)	no constants (named_mojo_ipc_server_client_util.rs)
+components/named_mojo_ipc_server/named_mojo_ipc_server_client_util.cc	54	ConnectToServer	connect_to_server
+components/named_mojo_ipc_server/named_mojo_ipc_server_client_util.cc	54	ConnectToServer	connect_to_server_by_name
+components/apdu/apdu_command.h	62	(file)	ApduCommand and APDU_MAX_RESPONSE_LENGTH (apdu_command.rs)
+components/apdu/apdu_command.h	62	ApduCommand::set_cla	set_cla
+components/apdu/apdu_command.h	62	ApduCommand::set_ins	set_ins
+components/apdu/apdu_command.h	62	ApduCommand::set_p1	set_p1
+components/apdu/apdu_command.h	62	ApduCommand::set_p2	set_p2
+components/apdu/apdu_command.h	62	ApduCommand::set_data	set_data
+components/apdu/apdu_command.h	62	ApduCommand::set_response_length	set_response_length
+components/apdu/apdu_command.h	62	ApduCommand::cla	cla
+components/apdu/apdu_command.h	62	ApduCommand::ins	ins
+components/apdu/apdu_command.h	62	ApduCommand::p1	p1
+components/apdu/apdu_command.h	62	ApduCommand::p2	p2
+components/apdu/apdu_command.h	62	ApduCommand::response_length	response_length
+components/apdu/apdu_command.h	62	ApduCommand::data	data
+components/apdu/apdu_command.cc	98	(file)	constants of ApduCommand (apdu_command.rs)
+components/apdu/apdu_command.cc	98	ParseMessageLength	parse_message_length
+components/apdu/apdu_command.cc	98	ApduCommand::CreateFromMessage	ApduCommand::create_from_message
+components/apdu/apdu_command.cc	98	ApduCommand::ApduCommand	ApduCommand::new
+components/apdu/apdu_command.cc	98	ApduCommand::GetEncodedCommand	ApduCommand::get_encoded_command
+components/apdu/apdu_response.h	37	(file)	ApduResponse and Status (apdu_response.rs)
+components/apdu/apdu_response.h	37	ApduResponse::data	data
+components/apdu/apdu_response.h	37	ApduResponse::status	status
+components/apdu/apdu_response.cc	28	(file)	no constants (apdu_response.rs)
+components/apdu/apdu_response.cc	28	ApduResponse::CreateFromMessage	ApduResponse::create_from_message
+components/apdu/apdu_response.cc	28	ApduResponse::ApduResponse	ApduResponse::new
+components/apdu/apdu_response.cc	28	ApduResponse::GetEncodedResponse	ApduResponse::get_encoded_response

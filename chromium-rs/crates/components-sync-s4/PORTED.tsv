@@ -1,0 +1,198 @@
+# C++ file	lines	function	in Rust
+components/sync/base/attachment_id.h	8	(file)	constants and types: see lib.rs and the modules
+components/sync/base/collaboration_id.h	9	(file)	constants and types: see lib.rs and the modules
+components/sync/base/legacy_directory_deletion.h	8	(file)	constants and types: see lib.rs and the modules
+components/sync/base/legacy_directory_deletion.cc	19	(file)	constants and types: see lib.rs and the modules
+components/sync/base/legacy_directory_deletion.cc	19	DeleteLegacyDirectoryFilesAndNigoriStorage	delete_legacy_directory_files_and_nigori_storage
+components/sync/base/page_transition_conversion.h	13	(file)	constants and types: see lib.rs and the modules
+components/sync/base/page_transition_conversion.cc	80	(file)	constants and types: see lib.rs and the modules
+components/sync/base/page_transition_conversion.cc	80	ToSyncPageTransition	to_sync_page_transition
+components/sync/base/page_transition_conversion.cc	80	FromSyncPageTransition	from_sync_page_transition
+components/sync/base/storage_type.h	9	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/model_neutral_state.h	23	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/model_neutral_state.cc	13	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/model_neutral_state.cc	13	HasSyncerError	has_syncer_error
+components/sync/engine/backoff_delay_provider.h	26	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/backoff_delay_provider.cc	75	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/backoff_delay_provider.cc	75	GetDelayImpl	get_delay_impl
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::FromDefaults	BackoffDelayProvider::from_defaults
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::WithShortInitialRetryOverride	BackoffDelayProvider::with_short_initial_retry_override
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::BackoffDelayProvider	BackoffDelayProvider::new
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::GetDelay	BackoffDelayProvider::get_delay
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::GetInitialDelay	BackoffDelayProvider::get_initial_delay
+components/sync/engine/backoff_delay_provider.cc	75	BackoffDelayProvider::GetDelayForTesting	BackoffDelayProvider::get_delay_for_testing
+components/sync/engine/cycle/commit_quota.h	24	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/commit_quota.cc	57	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/commit_quota.cc	57	CommitQuota::CommitQuota	CommitQuota::with_clock
+components/sync/engine/cycle/commit_quota.cc	57	CommitQuota::SetParams	CommitQuota::set_params
+components/sync/engine/cycle/commit_quota.cc	57	CommitQuota::HasTokensAvailable	CommitQuota::has_tokens_available
+components/sync/engine/cycle/commit_quota.cc	57	CommitQuota::ConsumeToken	CommitQuota::consume_token
+components/sync/engine/cycle/commit_quota.cc	57	CommitQuota::RefillTokens	CommitQuota::refill_tokens
+components/sync/engine/cycle/data_type_tracker.h	79	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/data_type_tracker.cc	353	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/data_type_tracker.cc	353	GetDefaultLocalChangeNudgeDelay	get_default_local_change_nudge_delay
+components/sync/engine/cycle/data_type_tracker.cc	353	CanGetCommitsFromExtensions	can_get_commits_from_extensions
+components/sync/engine/cycle/data_type_tracker.cc	353	WaitInterval::WaitInterval	WaitInterval::new
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::DataTypeTracker	DataTypeTracker::with_clock
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordLocalChange	DataTypeTracker::record_local_change
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordLocalRefreshRequest	DataTypeTracker::record_local_refresh_request
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordInitialSyncRequired	DataTypeTracker::record_initial_sync_required
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordCommitConflict	DataTypeTracker::record_commit_conflict
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordSuccessfulCommitMessage	DataTypeTracker::record_successful_commit_message
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordSuccessfulSyncCycleIfNotBlocked	DataTypeTracker::record_successful_sync_cycle_if_not_blocked
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::RecordInitialSyncDone	DataTypeTracker::record_initial_sync_done
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::IsSyncRequired	DataTypeTracker::is_sync_required
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::IsGetUpdatesRequired	DataTypeTracker::is_get_updates_required
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::HasLocalChangePending	DataTypeTracker::has_local_change_pending
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::HasRefreshRequestPending	DataTypeTracker::has_refresh_request_pending
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::HasPendingInvalidation	DataTypeTracker::has_pending_invalidation
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::IsInitialSyncRequired	DataTypeTracker::is_initial_sync_required
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::IsSyncRequiredToResolveConflict	DataTypeTracker::is_sync_required_to_resolve_conflict
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::FillGetUpdatesTriggersMessage	DataTypeTracker::fill_get_updates_triggers_message
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::IsBlocked	DataTypeTracker::is_blocked
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::GetTimeUntilUnblock	DataTypeTracker::get_time_until_unblock
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::GetLastBackoffInterval	DataTypeTracker::get_last_backoff_interval
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::ThrottleType	DataTypeTracker::throttle_type
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::BackOffType	DataTypeTracker::back_off_type
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::UpdateThrottleOrBackoffState	DataTypeTracker::update_throttle_or_backoff_state
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::SetHasPendingInvalidations	DataTypeTracker::set_has_pending_invalidations
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::UpdateLocalChangeNudgeDelay	DataTypeTracker::update_local_change_nudge_delay
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::GetLocalChangeNudgeDelay	DataTypeTracker::get_local_change_nudge_delay
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::GetRemoteInvalidationDelay	DataTypeTracker::get_remote_invalidation_delay
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::GetBlockingMode	DataTypeTracker::get_blocking_mode
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::SetLocalChangeNudgeDelayIgnoringMinForTest	DataTypeTracker::set_local_change_nudge_delay_ignoring_min_for_test
+components/sync/engine/cycle/data_type_tracker.cc	353	DataTypeTracker::SetQuotaParamsIfExtensionType	DataTypeTracker::set_quota_params_if_extension_type
+components/sync/engine/cycle/nudge_tracker.h	71	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/nudge_tracker.cc	232	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::NudgeTracker	NudgeTracker::with_clock
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::IsSyncRequired	NudgeTracker::is_sync_required
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::IsGetUpdatesRequired	NudgeTracker::is_get_updates_required
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordSuccessfulCommitMessage	NudgeTracker::record_successful_commit_message
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordSuccessfulSyncCycleIfNotBlocked	NudgeTracker::record_successful_sync_cycle_if_not_blocked
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordInitialSyncDone	NudgeTracker::record_initial_sync_done
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordLocalChange	NudgeTracker::record_local_change
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordLocalRefreshRequest	NudgeTracker::record_local_refresh_request
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetRemoteInvalidationDelay	NudgeTracker::get_remote_invalidation_delay
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordInitialSyncRequired	NudgeTracker::record_initial_sync_required
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::RecordCommitConflict	NudgeTracker::record_commit_conflict
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::OnInvalidationsEnabled	NudgeTracker::on_invalidations_enabled
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::OnInvalidationsDisabled	NudgeTracker::on_invalidations_disabled
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::SetTypesThrottledUntil	NudgeTracker::set_types_throttled_until
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::SetTypeBackedOff	NudgeTracker::set_type_backed_off
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::UpdateTypeThrottlingAndBackoffState	NudgeTracker::update_type_throttling_and_backoff_state
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::SetHasPendingInvalidations	NudgeTracker::set_has_pending_invalidations
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::IsAnyTypeBlocked	NudgeTracker::is_any_type_blocked
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::IsTypeBlocked	NudgeTracker::is_type_blocked
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetTypeBlockingMode	NudgeTracker::get_type_blocking_mode
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetTimeUntilNextUnblock	NudgeTracker::get_time_until_next_unblock
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetTypeLastBackoffInterval	NudgeTracker::get_type_last_backoff_interval
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetBlockedTypes	NudgeTracker::get_blocked_types
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetNudgedTypes	NudgeTracker::get_nudged_types
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetNotifiedTypes	NudgeTracker::get_notified_types
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetRefreshRequestedTypes	NudgeTracker::get_refresh_requested_types
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::GetOrigin	NudgeTracker::get_origin
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::FillProtoMessage	NudgeTracker::fill_proto_message
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::UpdateLocalChangeDelay	NudgeTracker::update_local_change_delay
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::SetLocalChangeDelayIgnoringMinForTest	NudgeTracker::set_local_change_delay_ignoring_min_for_test
+components/sync/engine/cycle/nudge_tracker.cc	232	NudgeTracker::SetQuotaParamsForExtensionTypes	NudgeTracker::set_quota_params_for_extension_types
+components/sync/engine/cycle/status_controller.h	38	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/status_controller.h	38	StatusController::sync_start_time	StatusController::sync_start_time
+components/sync/engine/cycle/status_controller.h	38	StatusController::poll_finish_time	StatusController::poll_finish_time
+components/sync/engine/cycle/status_controller.h	38	StatusController::model_neutral_state	StatusController::model_neutral_state
+components/sync/engine/cycle/status_controller.cc	54	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/cycle/status_controller.cc	54	StatusController::get_updated_types	StatusController::get_updated_types
+components/sync/engine/cycle/status_controller.cc	54	StatusController::add_updated_type	StatusController::add_updated_type
+components/sync/engine/cycle/status_controller.cc	54	StatusController::clear_updated_types	StatusController::clear_updated_types
+components/sync/engine/cycle/status_controller.cc	54	StatusController::increment_num_updates_downloaded_by	StatusController::increment_num_updates_downloaded_by
+components/sync/engine/cycle/status_controller.cc	54	StatusController::increment_num_tombstone_updates_downloaded_by	StatusController::increment_num_tombstone_updates_downloaded_by
+components/sync/engine/cycle/status_controller.cc	54	StatusController::UpdateStartTime	StatusController::update_start_time
+components/sync/engine/cycle/status_controller.cc	54	StatusController::UpdatePollTime	StatusController::update_poll_time
+components/sync/engine/cycle/status_controller.cc	54	StatusController::increment_num_successful_bookmark_commits	StatusController::increment_num_successful_bookmark_commits
+components/sync/engine/cycle/status_controller.cc	54	StatusController::increment_num_successful_commits	StatusController::increment_num_successful_commits
+components/sync/engine/cycle/status_controller.cc	54	StatusController::increment_num_server_conflicts	StatusController::increment_num_server_conflicts
+components/sync/engine/cycle/status_controller.cc	54	StatusController::set_last_get_key_failed	StatusController::set_last_get_key_failed
+components/sync/engine/cycle/status_controller.cc	54	StatusController::set_last_download_updates_result	StatusController::set_last_download_updates_result
+components/sync/engine/cycle/status_controller.cc	54	StatusController::set_commit_result	StatusController::set_commit_result
+components/sync/engine/cycle/status_controller.cc	54	StatusController::last_get_key_failed	StatusController::last_get_key_failed
+components/sync/engine/cycle/status_controller.cc	54	StatusController::num_server_conflicts	StatusController::num_server_conflicts
+components/sync/engine/net/http_post_provider.h	28	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::SetExtraRequestHeaders	HttpPostProvider::set_extra_request_headers
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::SetURL	HttpPostProvider::set_url
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::SetPostPayload	HttpPostProvider::set_post_payload
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::MakeSynchronousPost	HttpPostProvider::make_synchronous_post
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::GetResponseContentLength	HttpPostProvider::get_response_content_length
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::GetResponseContent	HttpPostProvider::get_response_content
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::GetResponseHeaderValue	HttpPostProvider::get_response_header_value
+components/sync/engine/net/http_post_provider.h	28	HttpPostProvider::Abort	HttpPostProvider::abort
+components/sync/engine/sync_engine_event_listener.h	24	(file)	constants and types: see lib.rs and the modules
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnSyncCycleEvent	SyncEngineEventListener::on_sync_cycle_event
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnActionableProtocolError	SyncEngineEventListener::on_actionable_protocol_error
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnRetryTimeChanged	SyncEngineEventListener::on_retry_time_changed
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnThrottledTypesChanged	SyncEngineEventListener::on_throttled_types_changed
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnBackedOffTypesChanged	SyncEngineEventListener::on_backed_off_types_changed
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnMigrationRequested	SyncEngineEventListener::on_migration_requested
+components/sync/engine/sync_engine_event_listener.h	24	SyncEngineEventListener::OnProtocolEvent	SyncEngineEventListener::on_protocol_event
+components/sync/model/forwarding_data_type_controller_delegate.h	30	(file)	constants and types: see lib.rs and the modules
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	(file)	constants and types: see lib.rs and the modules
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::ForwardingDataTypeControllerDelegate	ForwardingDataTypeControllerDelegate::new
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::OnSyncStarting	ForwardingDataTypeControllerDelegate::on_sync_starting
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::OnSyncStopping	ForwardingDataTypeControllerDelegate::on_sync_stopping
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::GetUnsyncedDataCount	ForwardingDataTypeControllerDelegate::get_unsynced_data_count
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::GetAllNodesForDebugging	ForwardingDataTypeControllerDelegate::get_all_nodes_for_debugging
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::GetTypeEntitiesCountForDebugging	ForwardingDataTypeControllerDelegate::get_type_entities_count_for_debugging
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::RecordMemoryUsageAndCountsHistograms	ForwardingDataTypeControllerDelegate::record_memory_usage_and_counts_histograms
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::ClearMetadataIfStopped	ForwardingDataTypeControllerDelegate::clear_metadata_if_stopped
+components/sync/model/forwarding_data_type_controller_delegate.cc	50	ForwardingDataTypeControllerDelegate::ReportBridgeErrorForTest	ForwardingDataTypeControllerDelegate::report_bridge_error_for_test
+components/sync/nigori/cross_user_sharing_public_private_key_pair.h	42	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::GenerateNewKeyPair	CrossUserSharingPublicPrivateKeyPair::generate_new_key_pair
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::CrossUserSharingPublicPrivateKeyPair	CrossUserSharingPublicPrivateKeyPair::from_raw_private_key
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::CrossUserSharingPublicPrivateKeyPair	CrossUserSharingPublicPrivateKeyPair::generate_new_key_pair
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::GetRawPrivateKey	CrossUserSharingPublicPrivateKeyPair::get_raw_private_key
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::GetRawPublicKey	CrossUserSharingPublicPrivateKeyPair::get_raw_public_key
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::HpkeAuthEncrypt	CrossUserSharingPublicPrivateKeyPair::hpke_auth_encrypt
+components/sync/nigori/cross_user_sharing_public_private_key_pair.cc	68	CrossUserSharingPublicPrivateKeyPair::HpkeAuthDecrypt	CrossUserSharingPublicPrivateKeyPair::hpke_auth_decrypt
+components/sync/nigori/cross_user_sharing_keys.h	33	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_keys.cc	84	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_keys.cc	84	KeyPairToPrivateKeyProto	CrossUserSharingKeys::to_proto
+components/sync/nigori/cross_user_sharing_keys.cc	84	CloneKeyPair	CrossUserSharingKeys::clone_keys
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::CreateEmpty	CrossUserSharingKeys::create_empty
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::CreateFromProto	CrossUserSharingKeys::create_from_proto
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::ToProto	CrossUserSharingKeys::to_proto
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::Clone	CrossUserSharingKeys::clone_keys
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::size	CrossUserSharingKeys::size
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::HasKeyPair	CrossUserSharingKeys::has_key_pair
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::AddKeyPairFromProto	CrossUserSharingKeys::add_key_pair_from_proto
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::SetKeyPair	CrossUserSharingKeys::set_key_pair
+components/sync/nigori/cross_user_sharing_keys.cc	84	CrossUserSharingKeys::GetKeyPair	CrossUserSharingKeys::get_key_pair
+components/sync/nigori/cross_user_sharing_public_key.h	26	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_public_key.cc	31	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/cross_user_sharing_public_key.cc	31	CrossUserSharingPublicKey::CrossUserSharingPublicKey	builtin struct literal in create_by_import
+components/sync/nigori/cross_user_sharing_public_key.cc	31	CrossUserSharingPublicKey::CreateByImport	CrossUserSharingPublicKey::create_by_import
+components/sync/nigori/cross_user_sharing_public_key.cc	31	CrossUserSharingPublicKey::GetRawPublicKey	CrossUserSharingPublicKey::get_raw_public_key
+components/sync/nigori/cross_user_sharing_public_key.cc	31	CrossUserSharingPublicKey::Clone	CrossUserSharingPublicKey::clone_key
+components/sync/nigori/nigori_key_bag.h	43	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/nigori_key_bag.cc	113	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/nigori_key_bag.cc	113	NigoriToProto	nigori_to_proto
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::CreateEmpty	NigoriKeyBag::create_empty
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::CreateFromProto	NigoriKeyBag::create_from_proto
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::ToProto	NigoriKeyBag::to_proto
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::Clone	NigoriKeyBag::clone_bag
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::size	NigoriKeyBag::size
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::HasKey	NigoriKeyBag::has_key
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::ExportKey	NigoriKeyBag::export_key
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::AddKey	NigoriKeyBag::add_key
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::AddKey	NigoriKeyBag::add_nigori
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::AddKeyFromProto	NigoriKeyBag::add_key_from_proto
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::AddAllUnknownKeysFrom	NigoriKeyBag::add_all_unknown_keys_from
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::CloneNigori	clone_nigori
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::EncryptWithKey	NigoriKeyBag::encrypt_with_key
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::CanDecrypt	NigoriKeyBag::can_decrypt
+components/sync/nigori/nigori_key_bag.cc	113	NigoriKeyBag::Decrypt	NigoriKeyBag::decrypt
+components/sync/nigori/nigori_storage.h	19	(file)	constants and types: see lib.rs and the modules
+components/sync/nigori/nigori_storage.h	19	NigoriStorage::StoreData	NigoriStorage::store_data
+components/sync/nigori/nigori_storage.h	19	NigoriStorage::RestoreData	NigoriStorage::restore_data
+components/sync/nigori/nigori_storage.h	19	NigoriStorage::ClearData	NigoriStorage::clear_data
+components/sync/service/active_devices_provider.h	17	(file)	constants and types: see lib.rs and the modules
+components/sync/service/active_devices_provider.h	17	ActiveDevicesProvider::CalculateInvalidationInfo	ActiveDevicesProvider::calculate_invalidation_info
+components/sync/service/active_devices_provider.h	17	ActiveDevicesProvider::SetActiveDevicesChangedCallback	ActiveDevicesProvider::set_active_devices_changed_callback

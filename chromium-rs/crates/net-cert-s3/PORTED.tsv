@@ -1,0 +1,56 @@
+# C++ file	lines	function	in Rust
+net/cert/x509_util.h	137	(file)	types DigestAlgorithm, KeyType, Extension, BsslDigestAlgorithm, ParseCertificateOptions, SerialNumberType, RdnAttributeOrder and RSA_PKCS1_SHA1_SIGNATURE in x509_util.rs
+net/cert/x509_util.cc	692	(file)	constants in x509_util.rs
+net/cert/x509_util.cc	692	AddSignatureAlgorithm	add_signature_algorithm_oid
+net/cert/x509_util.cc	692	AddSignatureAlgorithm	add_signature_algorithm
+net/cert/x509_util.cc	692	ToEVP	to_hash_kind
+net/cert/x509_util.cc	692	ParseOidComponent	parse_oid_component
+net/cert/x509_util.cc	692	AddName	add_name
+net/cert/x509_util.cc	692	ConvertToX509CertificatesIgnoreErrors	convert_to_x509_certificates_ignore_errors
+net/cert/x509_util.cc	692	ParseAllValidCerts	parse_all_valid_certs
+net/cert/x509_util.cc	692	CBBAddTime	cbb_add_time
+net/cert/x509_util.cc	692	GetTLSServerEndPointChannelBinding	get_tls_server_end_point_channel_binding
+net/cert/x509_util.cc	692	CreateUnusableCert	create_unusable_cert
+net/cert/x509_util.cc	692	Extension::Extension	Extension::new
+net/cert/x509_util.cc	692	CreateCert	create_cert
+net/cert/x509_util.cc	692	CreateSelfSignedCert	create_self_signed_cert
+net/cert/x509_util.cc	692	GetBufferPool	missing CRYPTO_BUFFER_POOL is a BoringSSL object, and no crate has it
+net/cert/x509_util.cc	692	CreateCryptoBuffer	missing needs the CRYPTO_BUFFER pool, and the CryptoBuffer trait has no constructor
+net/cert/x509_util.cc	692	CreateCryptoBuffer	missing needs the CRYPTO_BUFFER pool, and the CryptoBuffer trait has no constructor
+net/cert/x509_util.cc	692	CreateCryptoBufferFromStaticDataUnsafe	missing needs the CRYPTO_BUFFER pool, and the CryptoBuffer trait has no constructor
+net/cert/x509_util.cc	692	DupCryptoBuffers	dup_crypto_buffers
+net/cert/x509_util.cc	692	CryptoBufferEqual	crypto_buffer_equal
+net/cert/x509_util.cc	692	CryptoBufferAsStringPiece	crypto_buffer_as_string_piece
+net/cert/x509_util.cc	692	CryptoBufferAsSpan	crypto_buffer_as_span
+net/cert/x509_util.cc	692	CreateX509CertificateFromBuffers	create_x509_certificate_from_buffers
+net/cert/x509_util.cc	692	CreateCertBuffersFromPKCS7Bytes	create_cert_buffers_from_pkcs7_bytes
+net/cert/x509_util.cc	692	DefaultParseCertificateOptions	default_parse_certificate_options
+net/cert/x509_util.cc	692	GetRdnAttributeOrder	get_rdn_attribute_order
+net/cert/x509_util.cc	692	CreateParsedCertificate	create_parsed_certificate
+net/cert/x509_util.cc	692	CalculateSha256SpkiHash	calculate_sha256_spki_hash
+net/cert/x509_util.cc	692	CreateSignatureVerifierWithCertificate	missing needs the BoringSSL extension parser and crypto::keypair::PublicKey, which no crate has here
+net/cert/x509_util.cc	692	HasRsaPkcs1Sha1Signature	has_rsa_pkcs1_sha1_signature
+net/cert/x509_util.cc	692	AppendOidComponent	append_oid_component
+net/cert/x509_util.cc	692	LastOidComponentFromBase	last_oid_component_from_base
+net/cert/x509_util.cc	692	SplitLastOidComponent	split_last_oid_component
+net/cert/x509_util.cc	692	RelativeOidToString	relative_oid_to_string
+net/cert/x509_util.cc	692	ParseTlsTrustAnchorIDs	parse_tls_trust_anchor_ids
+net/cert/x509_util.cc	692	TrustAnchorIDsToString	trust_anchor_ids_to_string
+net/cert/x509_util.cc	692	CreateMtcLandmarkGroupTrustAnchorID	create_mtc_landmark_group_trust_anchor_id
+net/cert/x509_util.cc	692	EncodeTlsRequestedTrustAnchorIDList	encode_tls_requested_trust_anchor_id_list
+net/cert/x509_util.cc	692	ExtractMtcTrustAnchorIdFromDERCert	missing needs the BoringSSL pki parser (ParsedCertificate::Create and mtc_ca_info), which no crate has
+net/ssl/client_cert_identity.h	39	(file)	trait ClientCertIdentity and ClientCertIdentityData in client_cert_identity.rs, ClientCertIdentityList
+net/ssl/client_cert_identity.h	39	ClientCertIdentity::certificate	ClientCertIdentity::certificate
+net/ssl/client_cert_identity.h	39	ClientCertIdentity::AcquirePrivateKey	ClientCertIdentity::acquire_private_key
+net/ssl/client_cert_identity.cc	54	(file)	PrivateKeyCallback in client_cert_identity.rs
+net/ssl/client_cert_identity.cc	54	IdentityOwningPrivateKeyCallback	identity_owning_private_key_callback
+net/ssl/client_cert_identity.cc	54	ClientCertIdentity::ClientCertIdentity	ClientCertIdentityData::new
+net/ssl/client_cert_identity.cc	54	ClientCertIdentity::SelfOwningAcquirePrivateKey	self_owning_acquire_private_key
+net/ssl/client_cert_identity.cc	54	ClientCertIdentity::SetIntermediates	ClientCertIdentityData::set_intermediates
+net/ssl/client_cert_identity.cc	54	ClientCertIdentitySorter::ClientCertIdentitySorter	ClientCertIdentitySorter::new
+net/ssl/client_cert_identity.cc	54	ClientCertIdentitySorter::operator()	ClientCertIdentitySorter::less
+net/ssl/client_cert_store.h	24	(file)	trait ClientCertStore in client_cert_store.rs
+net/ssl/client_cert_store.h	24	ClientCertStore::GetClientCerts	ClientCertStore::get_client_certs
+net/ssl/ech_mode_getter.h	13	(file)	trait EchModeGetter in ech_mode_getter.rs
+net/ssl/ech_mode_getter.h	13	EchModeGetter::GetEchMode	EchModeGetter::get_ech_mode
+net/ssl/ssl_handshake_details.h	16	(file)	enum SSLHandshakeDetails in ssl_handshake_details.rs

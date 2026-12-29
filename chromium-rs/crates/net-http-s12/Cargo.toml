@@ -1,0 +1,53 @@
+[package]
+name = "net-http-s12"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/http"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-bluetooth-s11 = { path = "../device-bluetooth-s11" }
+device-bluetooth-s4 = { path = "../device-bluetooth-s4" }
+device-bluetooth-s6 = { path = "../device-bluetooth-s6" }
+device-bluetooth-s8 = { path = "../device-bluetooth-s8" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s12 = { path = "../device-fido-s12" }
+http-util = { path = "../http-util" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-base-s6 = { path = "../net-base-s6" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-dns-s4 = { path = "../net-dns-s4" }
+net-dns-s6 = { path = "../net-dns-s6" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s10 = { path = "../net-http-s10" }
+net-http-s11 = { path = "../net-http-s11" }
+net-http-s4 = { path = "../net-http-s4" }
+net-http-s6 = { path = "../net-http-s6" }
+net-http-s7 = { path = "../net-http-s7" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+url-s2 = { path = "../url-s2" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }

@@ -1,73 +1,124 @@
-// Copyright 2026 The Chromium Authors
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 //! The platform-independent core of Chromium's Bluetooth adapter, ported from
 //! `device/bluetooth/bluetooth_adapter.{h,cc}`.
 //!
 //! Ported files:
 //!
 //! - `device/bluetooth/bluetooth_adapter.h` and `.cc`, in part: the adapter
-//!   state, observers, power requests and their callbacks
-//!   ([`adapter`]), the discovery queue and sessions ([`discovery`]), the
-//!   default pairing delegates ([`pairing`]), and the device list and the
-//!   device timeout ([`devices`]).
+//!   state, observers, power requests and their callbacks ([`adapter`]), the
+//!   discovery queue and sessions ([`discovery`]), the default pairing
+//!   delegates ([`pairing`]), the device list and the device timeout
+//!   ([`devices`]), the GATT notifications ([`gatt`] and the `Notify*` methods
+//!   of [`adapter`]), and the platform methods of [`platform::Platform`].
+//! - `device/bluetooth/bluetooth_adapter_factory.h` and `.cc`: the factory, its
+//!   waiting callbacks, its override values, and `Get()` as a handle to the
+//!   factory of the current thread ([`factory`]).
+//! - `device/bluetooth/advertisement.h` and `.cc`: the Mojo
+//!   `bluetooth::Advertisement` ([`advertisement`]).
+//! - `device/bluetooth/adapter.h` and `.cc`, in part: the Mojo
+//!   `bluetooth::Adapter` ([`mojo_adapter`]). It forwards the observer
+//!   notifications, `GetInfo`, `GetDevices`, `AddObserver`,
+//!   `RegisterAdvertisement`, `SetDiscoverable`, `SetName`,
+//!   `StartDiscoverySession` with its session object,
+//!   `AllowConnectionsForUuid` and `IsLeScatternetDualRoleSupported`. The rest
+//!   is under "Not ported".
+//! - `device/bluetooth/bluetooth_adapter_stub.cc`: `BluetoothAdapter::create_adapter`
+//!   in [`adapter`].
 //!
 //! The platform parts of the C++ class are the pure virtual methods and the
 //! defaults that only the platform overrides. They are the [`platform::Platform`]
-//! trait. Each platform implements it for its own adapter state.
+//! trait. Each platform implements it for its own adapter state. The GATT
+//! objects that the adapter reports are the traits of [`gatt`].
 //!
-//! The crate has no dependencies beyond `chromium-base`, and no `unsafe` code.
+//! The crate depends on `chromium-base`, on `device-bluetooth-s1` for the scan
+//! session and the UUID types, and on `device-bluetooth-s2` for the scan filter.
+//! It has no `unsafe` code.
+//!
+//! ## State
+//!
+//! This crate has not been accepted, because the connection part of the
+//! Bluetooth adapter and 19 of its 27 C++ tests are not ported, and most files
+//! have not been compared with the C++.
 //!
 //! ## Not ported
 //!
-//! - `device/bluetooth/adapter.{h,cc}` (the Mojo `bluetooth::Adapter`) and
-//!   `device/bluetooth/advertisement.{h,cc}` (the Mojo `bluetooth::Advertisement`).
-//!   They are Mojo glue: each method forwards to the platform adapter and wraps
-//!   the result in a Mojo message. The Mojo types and the platform
-//!   `BluetoothAdvertisement`, `BluetoothSocket` and `BluetoothLocalGattService`
-//!   are not in this slice.
-//! - `device/bluetooth/bluetooth_adapter_factory.{h,cc}`. It is a process-wide
-//!   singleton that creates the platform adapter through `CreateAdapter()`. It
-//!   also owns the Windows classic adapter and the macOS permission check, so it
-//!   depends on code for each platform.
-//! - `device/bluetooth/bluetooth_adapter_stub.cc`. It holds one
-//!   `CreateAdapter()` that aborts. Each platform supplies that function, so
-//!   there is nothing to port here.
-//! - `BluetoothAdapter::RetrieveGattConnectedDevicesWithDiscoveryFilter`,
-//!   `CreateRfcommService`, `CreateL2capService`, `RegisterAdvertisement`,
-//!   `SetAdvertisingInterval`, `ResetAdvertising`, `ConnectDevice`,
-//!   `GetGattService`, `CreateLocalGattService`, `SetServiceAllowList`,
-//!   `SetSimpleSecurePairingEnabled`, `StartLowEnergyScanSession`,
-//!   `GetSupportedRoles`, `SetStandardChromeOSAdapterName` and the
-//!   `Notify*` methods for GATT, MTU, battery, pairing and blocking. They need
-//!   the GATT, socket, advertisement or low-energy scan types, which are not in
-//!   this slice. The C++ forwarders to the observers are not ported with them.
-//! - `GetSystemName`, `Shutdown` and the logging calls. They are platform
-//!   details or logging, not logic.
-//! - `BluetoothAdapter::GetPendingAdvertisementsForTesting`. It returns an empty
-//!   list, and the advertisement type is not in this slice.
+//! - `device/bluetooth/adapter.{h,cc}`, in part. These methods are missing, and
+//!   the `mojom::Adapter` trait is not implemented, because it has them:
+//!   - `ConnectToDevice` and `OnGattConnect`: they need a device connection
+//!     (`CreateGattConnection`) and a Mojo `Device` object, which this crate
+//!     does not have.
+//!   - `ConnectToServiceInsecurely`, `CreateRfcommServiceInsecurely` and their
+//!     callbacks, and the `ConnectToService` request map with
+//!     `DeviceChanged`, `DeviceRemoved` and `GattServicesDiscovered` (their
+//!     notification part is ported, see [`mojo_adapter`]). They need the device
+//!     and the Mojo `Socket` and `ServerSocket` objects.
+//!   - `CreateLocalGattService` and `OnGattServiceInvalidated`: they need the
+//!     Mojo `GattService` object and the map of local services.
+//!   - The metrics of the destructor, `Bluetooth.Mojo.PendingConnectAtShutdown`.
+//!   - The `ReportBadMessage` calls of the three methods above, with their
+//!     requests. The `RegisterAdvertisement` call is ported, see the differences
+//!     below.
+//! - `BluetoothAdapter::Observer::DeviceAdvertisementReceived` is ported in
+//!   two forms. The form that takes the parsed values is
+//!   [`Observer::device_advertisement_received_with_data`](platform::Observer::device_advertisement_received_with_data),
+//!   with the UUID and data types of [`devices`]. The form that takes the device,
+//!   RSSI and EIR is
+//!   [`Observer::device_advertisement_received`](platform::Observer::device_advertisement_received).
+//! - Differences of the Mojo adapter ([`mojo_adapter`]):
+//!   - The C++ `mojo::ReportBadMessage` reports the message and closes the
+//!     client's pipe. The port records the message (see
+//!     [`mojo_adapter::Adapter::bad_messages`]), replies with an empty result,
+//!     and keeps the pipe open, because a bindings receiver cannot be closed
+//!     from its own call.
+//!   - The ChromeOS-only fields of `AdapterInfo`, `floss` and
+//!     `extended_advertisement_support`, are left unset on every platform.
+//!   - `IsLeScatternetDualRoleSupported` uses the ChromeOS branch of the C++ on
+//!     every platform, so on Linux the platform's supported roles decide.
+//!   - Replies are posted to the task queue, as C++ Mojo replies arrive as
+//!     messages after the call.
+//!   - The observers are forwarded through a `Forwarder` that holds a weak
+//!     pointer, so the platform adapter does not keep the Mojo adapter alive.
+//!   - Dropping a `DiscoverySession` stops it if the adapter is free, and
+//!     leaves it if the adapter is busy.
+//! - `BluetoothAdapterFactory::GetClassicAdapter` on Windows, and
+//!   `ClassicAdapterInitialized`. Windows only.
+//! - `BluetoothAdapterFactory::GetOsPermissionStatus` on macOS. The port
+//!   always reports that the status is allowed, as on Linux and ChromeOS.
+//! - `BluetoothAdapter::CreateAdapter` is ported as `BluetoothAdapter::create_adapter`,
+//!   the same function as `bluetooth_adapter_stub.cc`. The C++ definition in
+//!   `bluetooth_adapter.cc` is compiled only where the guard leaves out Android,
+//!   ChromeOS, Apple, Windows and Linux. The Rust function panics on every system.
+//! - The logging calls. They are not ported.
 //! - `BluetoothAdapter::CanonicalizeBluetoothAddress` is not in this slice, in
 //!   `device/bluetooth/public/cpp/bluetooth_address.cc`. The platform supplies
 //!   it through [`platform::Platform::canonicalize_address`].
+//! - The socket, advertisement and device types of the pure virtual methods
+//!   below are not in this crate. They are associated types of
+//!   [`platform::Platform`], which each platform defines.
 //!
 //! ## Tests not ported
 //!
-//! Each C++ test is listed here by name, unless it is ported under the same
-//! name in a Rust test. The Rust tests that port a C++ test say so in their
-//! doc comments.
+//! Each C++ test is listed here by name, unless it is ported in a Rust test
+//! whose doc comment names the C++ test.
 //!
-//! - `device/bluetooth/advertisement_unittest.cc` (2 tests). They test the
-//!   Mojo `bluetooth::Advertisement`, which is not ported.
-//! - `device/bluetooth/adapter_unittest.cc` (27 tests). They test the Mojo
-//!   `bluetooth::Adapter`, and the platform advertisement, socket, GATT and
-//!   supported-roles code that the adapter forwards to. Not ported:
-//!   `TestRegisterAdvertisement_*` (6), `TestConnectToServiceInsecurely_*`
-//!   (11), `CreateLocalGattService` and `CreateLocalGattService_DisallowedUuid`,
-//!   `MemoryCleanUp_ResetGattServiceMojoRemote`,
-//!   `TestCreateRfcommServiceInsecurely_*` (3),
-//!   `TestIsLeScatternetDualRoleSupported_*` (2, need `GetSupportedRoles`),
-//!   and `TestMetricsOnShutdown_*` (2, need `Shutdown`, which is not ported).
+//! - `device/bluetooth/advertisement_unittest.cc`: both tests are ported in
+//!   [`advertisement`], as `test_unregister` and `test_on_destroy_calls_unregister`.
+//! - `device/bluetooth/adapter_unittest.cc` (27 tests). Ported in
+//!   [`mojo_adapter`], each Rust test named after its C++ test in its doc
+//!   comment: `TestRegisterAdvertisement_Success`, `_Error`,
+//!   `_ScanResponseData`, `_NotConnectable`, `_Connectable` and
+//!   `_DisallowedUuid`, and `TestIsLeScatternetDualRoleSupported_Suppported` and
+//!   `_NotSupported`, which are ChromeOS only in C++. The other 19 are not
+//!   ported:
+//!   - `TestConnectToServiceInsecurely_*` (11 tests, including
+//!     `_UnknownDevice_Error_DeviceRemoved`). They need device connections and
+//!     Mojo sockets, see above.
+//!   - `CreateLocalGattService`, `CreateLocalGattService_DisallowedUuid` and
+//!     `MemoryCleanUp_ResetGattServiceMojoRemote`. They need the Mojo
+//!     `GattService`, see above.
+//!   - `TestCreateRfcommServiceInsecurely_*` (3). They need the Mojo
+//!     `ServerSocket`, see above.
+//!   - `TestMetricsOnShutdown_*` (2). They check the histograms of the
+//!     destructor, and metrics are not ported.
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothAdapterTest`
 //!   (14 tests):
 //!   - Ported under the same behaviour: `NoDefaultPairingDelegate`,
@@ -84,25 +135,41 @@
 //!     method of the adapter cannot drop the adapter it runs in, so the Rust
 //!     tests drop the adapter after the callback.
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothTest`
-//!   fixture (30 tests): `MAYBE_ConstructDefaultAdapter`,
-//!   `MAYBE_ConstructWithoutDefaultAdapter`, `MAYBE_ConstructFakeAdapter`,
-//!   `MAYBE_DiscoverySession`, `AdapterIllegalStateBeforeStartScan`,
-//!   `AdapterIllegalStateBeforeStopScan`, `MAYBE_NoPermissions`,
-//!   `NoLocationServices`, the `MAYBE_DiscoverLowEnergyDevice*` tests (4),
-//!   the `MAYBE_TogglePowerFakeAdapter*` tests (5),
-//!   `MAYBE_TogglePowerBeforeScan`, `MAYBE_TurnOffAdapterWithConnectedDevice`,
-//!   `MAYBE_RegisterLocalGattServices`, `MAYBE_RegisterMultipleServices`,
-//!   `MAYBE_DeleteServices`, `MAYBE_EnsureUpdatedTimestamps`,
-//!   `MAYBE_RemoveOutdatedDevices`, `MAYBE_RemoveOutdatedDeviceGattConnect`,
-//!   and the `DiscoverConnectedLowEnergyDevice*` tests (5). These run the
-//!   adapter with a platform fake, real timers and GATT objects. The Rust
-//!   tests cover the same behaviours (power, device timeout, discovery) in
-//!   [`adapter`], [`devices`] and [`discovery`], but not these tests.
+//!   fixture (30 tests). Each test is listed with the reason it is not ported:
+//!   - Compiled only for Android, Apple or Windows, so not on Linux or
+//!     ChromeOS: `AdapterIllegalStateBeforeStartScan`,
+//!     `AdapterIllegalStateBeforeStopScan`, `NoLocationServices` (Android), and
+//!     the `DiscoverConnectedLowEnergyDevice*` tests (5, Apple).
+//!   - Disabled on Linux and ChromeOS (`DISABLED_` in the C++): the
+//!     `MAYBE_ConstructDefaultAdapter`, `MAYBE_ConstructWithoutDefaultAdapter` and
+//!     `MAYBE_ConstructFakeAdapter` tests, `MAYBE_DiscoverySession`,
+//!     `MAYBE_NoPermissions`, the `MAYBE_DiscoverLowEnergyDevice*` tests (3),
+//!     `MAYBE_DiscoverMultipleLowEnergyDevices`, the
+//!     `MAYBE_TogglePowerFakeAdapter_*` tests except the one ported below (4),
+//!     `MAYBE_TogglePowerBeforeScan`, `MAYBE_TurnOffAdapterWithConnectedDevice`,
+//!     `MAYBE_EnsureUpdatedTimestamps`, `MAYBE_RemoveOutdatedDevices` and
+//!     `MAYBE_RemoveOutdatedDeviceGattConnect`.
+//!   - Ported: `MAYBE_TogglePowerFakeAdapter`, enabled on Linux, as
+//!     `toggle_power_fake_adapter` in [`adapter`].
+//!   - Ported in [`adapter`]: `MAYBE_RegisterLocalGattServices`, as
+//!     `register_local_gatt_services`, `MAYBE_RegisterMultipleServices`, as
+//!     `register_multiple_services`, and `MAYBE_DeleteServices`, as
+//!     `delete_services`. The fake platform keeps the list of services that it
+//!     has made, and the registered set is read from that list. The C++ fixture
+//!     `BluetoothTestBase::RegisteredGattServices()` is not in any slice, so the
+//!     test reads the set from the fake instead. `RegisterLocalGattServices`
+//!     also creates a characteristic and a descriptor and checks nothing about
+//!     them. They are not created, because the local service trait has no
+//!     characteristic methods.
 //! - `device/bluetooth/bluetooth_adapter_unittest.cc`, `BluetoothTestWinrt`
 //!   (28 `TEST_P` tests). They run only on Windows, on the WinRT adapter.
 //!
 //! ## Differences from the C++
 //!
+//! - The adapter is shared as a [`adapter::SharedAdapter`], an
+//!   `Rc<RefCell<BluetoothAdapter>>`. The weak pointer of C++ is
+//!   [`adapter::BluetoothAdapter::get_weak_ptr`], which takes that handle, since
+//!   a method on `&self` cannot make a weak pointer.
 //! - Callbacks are `Box<dyn FnOnce>`. A scan result is not delivered by a
 //!   callback the platform holds. The platform reports it by calling
 //!   [`BluetoothAdapter::on_discovery_change_complete`], which the host calls
@@ -112,8 +179,14 @@
 //!   stops itself when it is destroyed. Here the caller stops the session with
 //!   [`BluetoothAdapter::stop_discovery_session`], and an unstarted session
 //!   whose start request fails is stopped by the adapter.
-//! - The device and filter types are trait parameters of [`platform::Platform`]
-//!   and [`filter::DiscoveryFilter`]. They are not in this crate.
+//! - The device type is a trait parameter of [`platform::Platform`]. The
+//!   discovery filter is the trait [`filter::DiscoveryFilter`]. The low energy
+//!   scan filter is `BluetoothLowEnergyScanFilter` of `device-bluetooth-s2`.
+//! - The UUIDs that `Platform` methods take and return are canonical strings, as
+//!   [`platform::Platform::get_uuids`] returns them. The observer's long form of
+//!   `DeviceAdvertisementReceived` takes `BluetoothUuid` values, as the C++ does.
+//!   `device-bluetooth-s4` has the same `ServiceDataMap` and `ManufacturerDataMap`
+//!   types, and it can use the ones of [`devices`].
 //! - Sessions are kept in a `BTreeMap` by creation order. The C++ set is
 //!   ordered by pointer value, which is not defined. The merged filter is
 //!   built from sessions in that order.
@@ -125,9 +198,10 @@
 //!   C++ each device is removed as it is checked. The observers cannot tell
 //!   the difference, because they cannot reach the adapter.
 //! - The observers do not receive the adapter pointer. The C++ `DCHECK`s on
-//!   the adapter pointer are not ported.
+//!   the adapter pointer and on `device->GetAdapter()` are not ported.
 //! - `AddObserver` does not add an observer that is already added. The C++
-//!   `ObserverList` is assumed to do the same. This is not checked in this slice.
+//!   `ObserverList::AddObserver` does the same, and only reports the repeat with
+//!   a log line, which is not ported.
 //! - `RemoveDiscoverySession` for a session that is not in the adapter still
 //!   queues the request, as the C++ does when its `DCHECK` is not fatal. The
 //!   `DCHECK` is not ported.
@@ -140,11 +214,55 @@
 //!   `testing.rs`, which is test code that follows
 //!   `bluetooth_discovery_filter.cc` for RSSI, pathloss, transport and UUIDs.
 //!   Device-name filters are not modelled.
+//! - `Platform::initialize` runs its callback at once by default. The factory
+//!   calls `initialize` only for an adapter that is not initialized. For an
+//!   initialized adapter it runs the waiting callbacks itself, with no borrow of
+//!   the adapter held. A callback given to `get_adapter` may therefore call the
+//!   factory, but it must not borrow the adapter while `initialize` is running.
+//! - [`gatt::LocalGattService`] has `register`, `unregister` and `delete` as
+//!   required methods, for the local GATT tests. No other crate implements
+//!   this trait, so no implementation outside this crate changes.
+//! - `CreateLocalGattService` takes no delegate, because the delegate of the C++
+//!   method is not part of [`platform::Platform`]. It returns the service, or
+//!   `None` where C++ returns a null pointer.
+//! - `RetrieveGattConnectedDevicesWithDiscoveryFilter` returns a list of pairs,
+//!   a device and its UUIDs, in place of the C++ `unordered_map`.
+//! - `CreateRfcommService`, `CreateL2capService`, `RegisterAdvertisement`,
+//!   `SetAdvertisingInterval`, `ResetAdvertising` and `ConnectDevice` are the
+//!   methods of [`platform::Platform`] of the same snake-case names.
+//!   `GetPendingAdvertisementsForTesting` is
+//!   [`platform::Platform::pending_advertisements_for_testing`]. The C++ callbacks
+//!   take the platform's socket, advertisement and device, as the associated
+//!   types `Socket`, `Advertisement`, `AdvertisementData` and `Device`. The
+//!   error callbacks take the message as a `&str`, or the advertisement's
+//!   `ErrorCode`. The C++ base class has none of these bodies, so the trait has
+//!   no default except for `GetPendingAdvertisementsForTesting`, which is empty.
+//!   The test doubles of this crate create no sockets or advertisements and
+//!   refuse `ConnectDevice`.
+//! - `AddressType` of `BluetoothDevice` is defined in [`devices`].
+//! - The GATT notifications take the traits of [`gatt`]. The C++ check that
+//!   stops the value-changed loop when an observer destroys the characteristic
+//!   is not needed here, because the characteristic is borrowed for the whole
+//!   loop.
+//! - `BatteryType` is defined in [`devices`]. `device-bluetooth-s4` has its own
+//!   copy of the same enum, because it depends on this crate.
+//! - `BluetoothAdapterFactory` is generic over the platform. `get()` gives the
+//!   factory of the current thread, not one for the whole process, so each thread
+//!   has its own adapter. A clone of the handle shares the factory's state.
+//!   `IsBluetoothSupported` and the other static methods are methods of the
+//!   factory. Linux and ChromeOS support Bluetooth, as the C++
+//!   `kBluetoothSupportedByPlatform` does there.
+//! - The factory's methods take `&self`. The factory's state is not borrowed
+//!   while its callbacks run, so a callback may call the factory again.
 
 pub mod adapter;
+pub mod advertisement;
 pub mod devices;
 pub mod discovery;
+pub mod factory;
 pub mod filter;
+pub mod gatt;
+pub mod mojo_adapter;
 pub mod pairing;
 pub mod platform;
 

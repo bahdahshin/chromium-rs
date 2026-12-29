@@ -1,0 +1,107 @@
+# C++ file	lines	function	in Rust
+ui/base/l10n/localized_strings.h	80	(file)	module localized_strings
+ui/base/models/image_model.h	92	(file)	module image_model
+ui/base/models/image_model.h	92	VectorIconModel::is_empty	VectorIconModel::is_empty
+ui/base/models/image_model.h	92	VectorIconModel::vector_icon	VectorIconModel::vector_icon
+ui/base/models/image_model.h	92	VectorIconModel::icon_size	VectorIconModel::icon_size
+ui/base/models/image_model.h	92	VectorIconModel::color	VectorIconModel::color
+ui/base/models/image_model.h	92	VectorIconModel::badge_icon	VectorIconModel::badge_icon
+ui/base/resource/resource_scale_factor.h	46	(file)	module resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	(file)	module resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	GetScaleForResourceScaleFactor	get_scale_for_resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	SetSupportedResourceScaleFactors	set_supported_resource_scale_factors
+ui/base/resource/resource_scale_factor.cc	113	GetSupportedResourceScaleFactors	get_supported_resource_scale_factors
+ui/base/resource/resource_scale_factor.cc	113	GetSupportedResourceScaleFactor	get_supported_resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	GetSupportedResourceScaleFactorForRescale	get_supported_resource_scale_factor_for_rescale
+ui/base/resource/resource_scale_factor.cc	113	GetMaxSupportedResourceScaleFactor	get_max_supported_resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	GetScaleForMaxSupportedResourceScaleFactor	get_scale_for_max_supported_resource_scale_factor
+ui/base/resource/resource_scale_factor.cc	113	IsScaleFactorSupported	is_scale_factor_supported
+ui/base/resource/resource_scale_factor.cc	113	ScopedSetSupportedResourceScaleFactors::ScopedSetSupportedResourceScaleFactors	ScopedSetSupportedResourceScaleFactors::new
+ui/base/resource/resource_scale_factor.cc	113	ScopedSetSupportedResourceScaleFactors:: ~ScopedSetSupportedResourceScaleFactors	ScopedSetSupportedResourceScaleFactors::drop
+ui/base/page_transition_types.h	64	(file)	module page_transition_types
+ui/base/page_transition_types.cc	78	(file)	module page_transition_types
+ui/base/page_transition_types.cc	78	PageTransitionCoreTypeIs	page_transition_core_type_is
+ui/base/page_transition_types.cc	78	PageTransitionTypeIncludingQualifiersIs	page_transition_type_including_qualifiers_is
+ui/base/page_transition_types.cc	78	PageTransitionStripQualifier	page_transition_strip_qualifier
+ui/base/page_transition_types.cc	78	IsValidPageTransitionType	is_valid_page_transition_type
+ui/base/page_transition_types.cc	78	PageTransitionFromInt	page_transition_from_int
+ui/base/page_transition_types.cc	78	PageTransitionIsMainFrame	page_transition_is_main_frame
+ui/base/page_transition_types.cc	78	PageTransitionIsRedirect	page_transition_is_redirect
+ui/base/page_transition_types.cc	78	PageTransitionIsNewNavigation	page_transition_is_new_navigation
+ui/base/page_transition_types.cc	78	PageTransitionGetQualifier	page_transition_get_qualifier
+ui/base/page_transition_types.cc	78	PageTransitionIsWebTriggerable	page_transition_is_web_triggerable
+ui/base/page_transition_types.cc	78	PageTransitionGetCoreTransitionString	page_transition_get_core_transition_string
+ui/base/ime/text_input_type.h	26	(file)	module text_input_type
+ui/base/ui_base_types.h	87	(file)	module ui_base_types
+ui/base/class_property.h	239	(file)	module class_property
+ui/base/class_property.h	239	PropertyHandler::AfterPropertyChange	PropertyHandler::set_after_property_change
+ui/base/class_property.h	239	ClassPropertyCaster::ToInt64	PropertyCaster::to_int64
+ui/base/class_property.h	239	ClassPropertyCaster::FromInt64	PropertyCaster::from_int64
+ui/base/class_property.h	239	ClassPropertyCaster<T*>::ToInt64	missing raw pointers need unsafe code
+ui/base/class_property.h	239	ClassPropertyCaster<T*>::FromInt64	missing raw pointers need unsafe code
+ui/base/class_property.h	239	ClassPropertyCaster<base::TimeDelta>::ToInt64	PropertyCaster::to_int64
+ui/base/class_property.h	239	ClassPropertyCaster<base::TimeDelta>::FromInt64	PropertyCaster::from_int64
+ui/base/class_property.h	239	ClassPropertyCaster<base::TimeTicks>::ToInt64	PropertyCaster::to_int64
+ui/base/class_property.h	239	ClassPropertyCaster<base::TimeTicks>::FromInt64	PropertyCaster::from_int64
+ui/base/class_property.h	239	ClassPropertyCaster<float>::ToInt64	PropertyCaster::to_int64
+ui/base/class_property.h	239	ClassPropertyCaster<float>::FromInt64	PropertyCaster::from_int64
+ui/base/class_property.h	239	PropertyHelper::Set	PropertyHandler::set_property
+ui/base/class_property.h	239	PropertyHelper::Get	PropertyHandler::get_property
+ui/base/class_property.h	239	PropertyHelper::Clear	PropertyHandler::clear_property
+ui/base/class_property.h	239	PropertyHandler::SetProperty	PropertyHandler::set_property
+ui/base/class_property.h	239	PropertyHandler::SetProperty	PropertyHandler::set_property_from
+ui/base/class_property.h	239	PropertyHandler::SetProperty	missing raw pointers need unsafe code
+ui/base/class_property.h	239	PropertyHandler::GetProperty	PropertyHandler::get_property
+ui/base/class_property.h	239	PropertyHandler::ClearProperty	PropertyHandler::clear_property
+ui/base/class_property.cc	73	(file)	module class_property
+ui/base/class_property.cc	73	PropertyHandler::~PropertyHandler	builtin Drop
+ui/base/class_property.cc	73	PropertyHandler::AcquireAllPropertiesFrom	PropertyHandler::acquire_all_properties_from
+ui/base/class_property.cc	73	PropertyHandler::GetAllPropertyKeys	PropertyHandler::get_all_property_keys
+ui/base/class_property.cc	73	PropertyHandler::GetParentHandler	PropertyHandler::get_property_with_parents
+ui/base/class_property.cc	73	PropertyHandler::ClearProperties	PropertyHandler::clear_properties
+ui/base/class_property.cc	73	PropertyHandler::SetPropertyInternal	PropertyHandler::set_property_internal
+ui/base/class_property.cc	73	PropertyHandler::GetPropertyInternal	PropertyHandler::get_property_internal
+ui/base/device_form_factor.h	25	(file)	module device_form_factor
+ui/base/device_form_factor.cc	22	(file)	module device_form_factor
+ui/base/device_form_factor.cc	22	DeviceFormFactorToString	device_form_factor_to_string
+ui/base/ui_base_features.h	260	(file)	module ui_base_features
+ui/base/ui_base_features.cc	360	(file)	module ui_base_features
+ui/base/ui_base_features.cc	360	IsMacDirectTouchEventsEnabled	other-system Apple
+ui/base/ui_base_features.cc	360	IgnoreMacOSVersionForMacDirectTouchEventsForTesting	other-system Apple
+ui/base/ui_base_features.cc	360	IsDeprecateAltClickEnabled	is_deprecate_alt_click_enabled
+ui/base/ui_base_features.cc	360	IsNotificationsIgnoreRequireInteractionEnabled	is_notifications_ignore_require_interaction_enabled
+ui/base/ui_base_features.cc	360	IsSystemCursorSizeSupported	is_system_cursor_size_supported
+ui/base/ui_base_features.cc	360	ShouldUseCursorEventHook	should_use_cursor_event_hook
+ui/base/ui_base_features.cc	360	IsUiGpuRasterizationEnabled	is_ui_gpu_rasterization_enabled
+ui/base/ui_base_features.cc	360	IsImprovedKeyboardShortcutsEnabled	is_improved_keyboard_shortcuts_enabled
+ui/base/ui_base_features.cc	360	IsTouchTextEditingRedesignEnabled	is_touch_text_editing_redesign_enabled
+ui/base/ui_base_features.cc	360	IsTouchDragAndDropEnabled	is_touch_drag_and_drop_enabled
+ui/base/ui_base_features.cc	360	IsForcedColorsEnabled	is_forced_colors_enabled
+ui/base/ui_base_features.cc	360	IsEyeDropperEnabled	is_eye_dropper_enabled
+ui/base/ui_base_features.cc	360	IsKeyboardAccessibleTooltipEnabled	is_keyboard_accessible_tooltip_enabled
+ui/base/ui_base_features.cc	360	IsSynchronousPageFlipTestingEnabled	is_synchronous_page_flip_testing_enabled
+ui/base/ui_base_features.cc	360	IsSwipeToMoveCursorEnabled	is_swipe_to_move_cursor_enabled
+ui/base/ui_base_features.cc	360	IsVariableRefreshRateAlwaysOn	is_variable_refresh_rate_always_on
+ui/base/ui_base_features.cc	360	IsPixelCanvasRecordingEnabled	is_pixel_canvas_recording_enabled
+ui/base/ui_base_features.cc	360	IsHandleIMESpanChangesOnUpdateCompositionEnabled	is_handle_ime_span_changes_on_update_composition_enabled
+ui/base/ui_base_features.cc	360	IsTSFHonorAutocorrectOffEnabled	is_tsf_honor_autocorrect_off_enabled
+ui/base/ui_base_features.cc	360	IsGlassFrameEnabled	is_glass_frame_enabled
+ui/base/ui_base_features.cc	360	IsRoundedIconsEnabled	is_rounded_icons_enabled
+ui/base/ui_base_features.cc	360	IsWebUIRoundedIconsEnabled	is_web_ui_rounded_icons_enabled
+ui/base/ui_base_features.cc	360	IsColorIdCssStyleSheetOptimizationEnabled	is_color_id_css_style_sheet_optimization_enabled
+ui/base/ui_base_features.cc	360	IsColorIdCssStyleSheetCacheEnabled	is_color_id_css_style_sheet_cache_enabled
+ui/base/ui_base_features.cc	360	IsThemeChangeOptimizationV2Enabled	is_theme_change_optimization_v2_enabled
+ui/display/types/display_constants.h	223	(file)	module display_constants
+ui/display/types/display_constants.h	223	GetMinimumDisplaySize	get_minimum_display_size
+ui/display/types/display_constants.cc	25	(file)	module display_constants
+ui/display/types/display_constants.cc	25	DisplayConnectionTypeString	display_connection_type_string
+ui/display/screen_info.h	42	(file)	module screen_info
+ui/display/screen_info.h	42	ScreenInfo::IsValidDeviceScaleFactor	ScreenInfo::is_valid_device_scale_factor
+ui/display/screen_info.cc	37	(file)	module screen_info
+ui/display/screen_info.cc	37	ToOrientationString	to_orientation_string
+ui/display/screen_info.cc	37	ScreenInfo::ToString	ScreenInfo::to_debug_string
+ui/display/screen_infos.h	20	(file)	module screen_infos
+ui/display/screen_infos.cc	20	(file)	module screen_infos
+ui/display/screen_infos.cc	20	ScreenInfos::ScreenInfos	ScreenInfos::from_screen_info
+ui/display/screen_infos.cc	20	ScreenInfos::mutable_current	ScreenInfos::mutable_current
+ui/display/screen_infos.cc	20	ScreenInfos::current	ScreenInfos::current

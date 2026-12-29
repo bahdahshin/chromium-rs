@@ -1,0 +1,26 @@
+[package]
+name = "components-omnibox-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/omnibox/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-omnibox-s1 = { path = "../components-omnibox-s1" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+components-url-formatter-s2 = { path = "../components-url-formatter-s2" }
+third-party-api = { path = "../third-party-api" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-sync-s3 = { path = "../components-sync-s3" }
+net-base-s1 = { path = "../net-base-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }

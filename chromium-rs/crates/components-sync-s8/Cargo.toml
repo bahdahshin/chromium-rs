@@ -1,0 +1,20 @@
+[package]
+name = "components-sync-s8"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-sync-s5 = { path = "../components-sync-s5" }
+url-s2 = { path = "../url-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+components-prefs-s1 = { path = "../components-prefs-s1" }

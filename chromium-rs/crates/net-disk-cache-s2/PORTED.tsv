@@ -1,0 +1,109 @@
+# C++ file	lines	function	in Rust
+net/disk_cache/net_log_parameters.h	38	(file)	types and constants
+net/disk_cache/net_log_parameters.cc	102	(file)	helper functions and constants
+net/disk_cache/net_log_parameters.cc	102	NetLogReadWriteDataParams	net_log_read_write_data_params
+net/disk_cache/net_log_parameters.cc	102	NetLogReadWriteCompleteParams	net_log_read_write_complete_params
+net/disk_cache/net_log_parameters.cc	102	NetLogSparseOperationParams	net_log_sparse_operation_params
+net/disk_cache/net_log_parameters.cc	102	NetLogSparseReadWriteParams	net_log_sparse_read_write_params
+net/disk_cache/net_log_parameters.cc	102	CreateNetLogParametersEntryCreationParams	create_net_log_parameters_entry_creation_params
+net/disk_cache/net_log_parameters.cc	102	NetLogReadWriteData	net_log_read_write_data
+net/disk_cache/net_log_parameters.cc	102	NetLogReadWriteComplete	net_log_read_write_complete
+net/disk_cache/net_log_parameters.cc	102	NetLogSparseOperation	net_log_sparse_operation
+net/disk_cache/net_log_parameters.cc	102	NetLogSparseReadWrite	net_log_sparse_read_write
+net/disk_cache/net_log_parameters.cc	102	CreateNetLogGetAvailableRangeResultParams	create_net_log_get_available_range_result_params
+net/disk_cache/simple/simple_entry_format.h	43	(file)	types and constants
+net/disk_cache/simple/simple_entry_format.cc	17	(file)	helper functions and constants
+net/disk_cache/simple/simple_entry_format.cc	17	SimpleFileHeader::SimpleFileHeader	builtin Default
+net/disk_cache/simple/simple_entry_format.cc	17	SimpleFileEOF::SimpleFileEOF	builtin Default
+net/disk_cache/simple/simple_entry_format.cc	17	SimpleFileSparseRangeHeader::SimpleFileSparseRangeHeader	builtin Default
+net/disk_cache/simple/simple_histogram_enums.h	59	(file)	types and constants
+net/disk_cache/sql/sql_backend_aliases.h	24	(file)	types and constants
+net/disk_cache/sql/cache_entry_key.h	47	(file)	types and constants
+net/disk_cache/sql/cache_entry_key.h	47	hash<disk_cache::CacheEntryKey>::operator()	builtin Hash
+net/disk_cache/sql/cache_entry_key.cc	61	(file)	helper functions and constants
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::HashFromString	hash_from_string
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::Data::Data	CacheEntryKey::new
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::CacheEntryKey	CacheEntryKey::new
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::operator<	CacheEntryKey::cmp
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::operator==	CacheEntryKey::eq
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::string	CacheEntryKey::string
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::hash	CacheEntryKey::hash
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::resource_url	CacheEntryKey::resource_url
+net/disk_cache/sql/cache_entry_key.cc	61	CacheEntryKey::resource_url_hash	CacheEntryKey::resource_url_hash
+net/disk_cache/sql/entry_write_buffer.h	26	(file)	types and constants
+net/disk_cache/sql/entry_write_buffer.cc	27	(file)	helper functions and constants
+net/disk_cache/sql/entry_write_buffer.cc	27	EntryWriteBuffer::EntryWriteBuffer	builtin Default
+net/disk_cache/sql/entry_write_buffer.cc	27	EntryWriteBuffer::EntryWriteBuffer	EntryWriteBuffer::new
+net/disk_cache/sql/entry_write_buffer.cc	27	EntryWriteBuffer::operator=	builtin move
+net/disk_cache/sql/sql_backend_constants.h	42	(file)	types and constants
+net/disk_cache/sql/sql_read_cache_memory_monitor.h	33	(file)	types and constants
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	(file)	helper functions and constants
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	SqlReadCacheMemoryMonitor::SqlReadCacheMemoryMonitor	SqlReadCacheMemoryMonitor::new
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	SqlReadCacheMemoryMonitor::Allocate	SqlReadCacheMemoryMonitor::allocate
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	SqlReadCacheMemoryMonitor::ReleaseBytes	SqlReadCacheMemoryMonitor::release_bytes
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	MonitoredVectorIOBuffer::MonitoredVectorIOBuffer	MonitoredVectorIOBuffer::new_zeroed
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	MonitoredVectorIOBuffer::MonitoredVectorIOBuffer	MonitoredVectorIOBuffer::from_span
+net/disk_cache/sql/sql_read_cache_memory_monitor.cc	40	MonitoredVectorIOBuffer::~MonitoredVectorIOBuffer	MonitoredVectorIOBuffer::drop
+net/cookies/cookie_access_delegate.h	29	(file)	types and constants
+net/cookies/cookie_access_delegate.h	29	CookieAccessDelegate::GetAccessSemantics	CookieAccessDelegate::get_access_semantics
+net/cookies/cookie_access_delegate.h	29	CookieAccessDelegate::GetScopeSemantics	CookieAccessDelegate::get_scope_semantics
+net/cookies/cookie_access_delegate.h	29	CookieAccessDelegate::ShouldIgnoreSameSiteRestrictions	CookieAccessDelegate::should_ignore_same_site_restrictions
+net/cookies/cookie_access_delegate.cc	9	(file)	helper functions and constants
+net/cookies/cookie_access_delegate.cc	9	CookieAccessDelegate::ShouldTreatUrlAsTrustworthy	CookieAccessDelegate::should_treat_url_as_trustworthy
+net/cookies/cookie_partition_key_collection.h	48	(file)	types and constants
+net/cookies/cookie_partition_key_collection.h	48	CookiePartitionKeyCollection::ContainsAll	CookiePartitionKeyCollection::contains_all
+net/cookies/cookie_partition_key_collection.h	48	CookiePartitionKeyCollection::IsEmpty	CookiePartitionKeyCollection::is_empty
+net/cookies/cookie_partition_key_collection.h	48	CookiePartitionKeyCollection::ContainsAllKeys	CookiePartitionKeyCollection::contains_all_keys
+net/cookies/cookie_partition_key_collection.h	48	CookiePartitionKeyCollection::PartitionKeys	CookiePartitionKeyCollection::partition_keys
+net/cookies/cookie_partition_key_collection.cc	72	(file)	helper functions and constants
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::CookiePartitionKeyCollection	CookiePartitionKeyCollection::default
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::CookiePartitionKeyCollection	CookiePartitionKeyCollection::from_key
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::CookiePartitionKeyCollection	CookiePartitionKeyCollection::from_keys
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::CookiePartitionKeyCollection	field state
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::CookiePartitionKeyCollection	CookiePartitionKeyCollection::from_optional_key
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::Contains	CookiePartitionKeyCollection::contains
+net/cookies/cookie_partition_key_collection.cc	72	CookiePartitionKeyCollection::MatchesSite	CookiePartitionKeyCollection::matches_site
+net/cookies/cookie_partition_key_collection.cc	72	operator<<	fmt
+net/cookies/cookie_deletion_info.h	56	(file)	types and constants
+net/cookies/cookie_deletion_info.h	56	CookieDeletionInfo::TimeRange::start	TimeRange::start
+net/cookies/cookie_deletion_info.h	56	CookieDeletionInfo::TimeRange::end	TimeRange::end
+net/cookies/cookie_deletion_info.cc	122	(file)	helper functions and constants
+net/cookies/cookie_deletion_info.cc	122	GetEffectiveDomainOrHost	get_effective_domain_or_host
+net/cookies/cookie_deletion_info.cc	122	DomainMatchesDomains	domain_matches_domains
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::TimeRange::TimeRange	TimeRange::new
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::TimeRange::Contains	TimeRange::contains
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::TimeRange::SetStart	TimeRange::set_start
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::TimeRange::SetEnd	TimeRange::set_end
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::CookieDeletionInfo	CookieDeletionInfo::default
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::CookieDeletionInfo	CookieDeletionInfo::new
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::Matches	CookieDeletionInfo::matches
+net/cookies/cookie_deletion_info.cc	122	CookieDeletionInfo::SingleMatchingRegistrableDomain	CookieDeletionInfo::single_matching_registrable_domain
+net/cookies/cookie_store.h	82	(file)	types and constants
+net/cookies/cookie_store.h	82	CookieStore::SetCanonicalCookieAsync	CookieStore::set_canonical_cookie_async
+net/cookies/cookie_store.h	82	CookieStore::SetUnsafeCanonicalCookieForTestAsync	CookieStore::set_unsafe_canonical_cookie_for_test_async
+net/cookies/cookie_store.h	82	CookieStore::GetCookieListWithOptionsAsync	CookieStore::get_cookie_list_with_options_async
+net/cookies/cookie_store.h	82	CookieStore::GetAllCookiesAsync	CookieStore::get_all_cookies_async
+net/cookies/cookie_store.h	82	CookieStore::DeleteCanonicalCookieAsync	CookieStore::delete_canonical_cookie_async
+net/cookies/cookie_store.h	82	CookieStore::DeleteAllCreatedInTimeRangeAsync	CookieStore::delete_all_created_in_time_range_async
+net/cookies/cookie_store.h	82	CookieStore::DeleteAllMatchingInfoAsync	CookieStore::delete_all_matching_info_async
+net/cookies/cookie_store.h	82	CookieStore::DeleteSessionCookiesAsync	CookieStore::delete_session_cookies_async
+net/cookies/cookie_store.h	82	CookieStore::DeleteMatchingCookiesAsync	CookieStore::delete_matching_cookies_async
+net/cookies/cookie_store.h	82	CookieStore::FlushStore	CookieStore::flush_store
+net/cookies/cookie_store.h	82	CookieStore::SetForceKeepSessionState	CookieStore::set_force_keep_session_state
+net/cookies/cookie_store.h	82	CookieStore::GetChangeDispatcher	CookieStore::get_change_dispatcher
+net/cookies/cookie_store.h	82	CookieStore::SetCookieableSchemes	CookieStore::set_cookieable_schemes
+net/cookies/cookie_store.h	82	CookieStore::cookie_access_delegate	CookieStore::cookie_access_delegate
+net/cookies/cookie_store.cc	42	(file)	helper functions and constants
+net/cookies/cookie_store.cc	42	CookieStore::CookieStore	missing the constructor only reads kCookieProcessBoundEncryptOnlyImportant to assign the field-trial group; this port has no field trials
+net/cookies/cookie_store.cc	42	CookieStore::GetAllCookiesWithAccessSemanticsAsync	CookieStore::get_all_cookies_with_access_semantics_async
+net/cookies/cookie_store.cc	42	CookieStore::DeleteAllAsync	CookieStore::delete_all_async
+net/cookies/cookie_store.cc	42	CookieStore::SetCookieAccessDelegate	CookieStore::set_cookie_access_delegate
+net/cookies/cookie_store.cc	42	CookieStore::SiteHasCookieInOtherPartition	CookieStore::site_has_cookie_in_other_partition
+net/cookies/cookie_store.cc	42	CookieStore::OnPreconnect	CookieStore::on_preconnect
+net/cookies/static_cookie_policy.h	26	(file)	types and constants
+net/cookies/static_cookie_policy.h	26	StaticCookiePolicy::StaticCookiePolicy	StaticCookiePolicy::default
+net/cookies/static_cookie_policy.h	26	StaticCookiePolicy::StaticCookiePolicy	StaticCookiePolicy::new
+net/cookies/static_cookie_policy.h	26	StaticCookiePolicy::set_type	StaticCookiePolicy::set_type
+net/cookies/static_cookie_policy.h	26	StaticCookiePolicy::type	StaticCookiePolicy::r#type
+net/cookies/static_cookie_policy.cc	21	(file)	helper functions and constants
+net/cookies/static_cookie_policy.cc	21	StaticCookiePolicy::CanAccessCookies	StaticCookiePolicy::can_access_cookies

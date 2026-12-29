@@ -1,0 +1,29 @@
+[package]
+name = "components-sync-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/engine"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-policy-s1 = { path = "../components-policy-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-policy-s3 = { path = "../components-policy-s3" }
+components-policy-s4 = { path = "../components-policy-s4" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-sync-s11 = { path = "../components-sync-s11" }
+components-sync-s3 = { path = "../components-sync-s3" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+third-party-api = { path = "../third-party-api" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-s7 = { path = "../components-sync-s7" }

@@ -1,0 +1,60 @@
+# C++ file	lines	function	in Rust
+components/sync/service/device_statistics_tracker.h	206	(file)	DeviceStatisticsTracker, its enums with MAX_VALUE constants, DeviceData, RequestFailed, OtherDevicesByGaia, RequestFactory, and the seam traits IdentityManager and TaskPoster, in device_statistics_tracker; the public enums are named as in C++ with Rust variant names
+components/sync/service/device_statistics_tracker.h	206	DeviceStatisticsTracker::DeviceData::DeviceData	builtin DeviceData struct literal (public fields)
+components/sync/service/device_statistics_tracker.cc	706	(file)	the anonymous-namespace constant kDeviceActivityTimeRange as DEVICE_ACTIVITY_TIME_RANGE; the free functions and methods below in device_statistics_tracker
+components/sync/service/device_statistics_tracker.cc	706	GenerateCacheGUID	generate_cache_guid
+components/sync/service/device_statistics_tracker.cc	706	ShouldRecordOutcomeMetrics	should_record_outcome_metrics
+components/sync/service/device_statistics_tracker.cc	706	PlatformFromProto	platform_from_proto
+components/sync/service/device_statistics_tracker.cc	706	PlatformAndFormFactorFromProto	platform_and_form_factor_from_proto
+components/sync/service/device_statistics_tracker.cc	706	GetLocalPlatform	get_local_platform (takes LocalBuild, which says the build's operating system)
+components/sync/service/device_statistics_tracker.cc	706	IsOptedInToHistory	is_opted_in_to_history
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetPlatform	get_platform
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::DeviceStatisticsTracker	DeviceStatisticsTracker::new
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::Start	DeviceStatisticsTracker::start
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RequestDoneForGaiaId	request_done_for_gaia_id
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::AllRequestsDone	all_requests_done
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordDevicesOutcomeMetrics	record_devices_outcome_metrics
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordPlatformsOutcomeMetrics	Inner::record_platforms_outcome_metrics
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordOverallDevicesOutcome	record_overall_devices_outcome
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordOverallPlatformsOutcome	Inner::record_overall_platforms_outcome
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordPrimaryAccountMultiDeviceReadiness	record_primary_account_multi_device_readiness
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RecordPrimaryAccountMultiPlatformReadiness	Inner::record_primary_account_multi_platform_readiness
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetOverallSuccess	Inner::get_overall_success
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetOverallDevicesOutcome	get_overall_devices_outcome
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetOverallPlatformsOutcome	Inner::get_overall_platforms_outcome
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetPrimaryAccountMultiDeviceReadiness	get_primary_account_multi_device_readiness
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetPrimaryAccountMultiPlatformReadiness	Inner::get_primary_account_multi_platform_readiness
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetHistoryOptInDevicesSummary	get_history_opt_in_devices_summary
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::GetHistoryOptInPlatformsSummary	Inner::get_history_opt_in_platforms_summary
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::DeduplicateEntities	deduplicate_entities
+components/sync/service/device_statistics_tracker.cc	706	DeviceStatisticsTracker::RunCallback	post_run_callback
+components/signin/public/identity_manager/objc/identity_manager_observer_bridge.h	55	(file)	other-system Apple
+components/signin/public/webdata/token_service_table.h	55	(file)	TokenDbResult, TokenWithBindingInfo (struct) and TokenServiceTable (struct) in token_service_table; the Result enum is named TokenDbResult
+components/signin/public/webdata/token_service_table.cc	245	(file)	enums ReadOneTokenResult, SetTokenResult and GetAllWrappedBindingKeysResult (private) in token_service_table
+components/signin/public/webdata/token_service_table.cc	245	GetKey	get_key
+components/signin/public/webdata/token_service_table.cc	245	RecordRemoveOtherTokensHistogram	TokenServiceTable::record_remove_other_tokens_histogram
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::TokenWithBindingInfo::TokenWithBindingInfo	TokenWithBindingInfo::new (the default and copy constructors are builtin Default and Clone)
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::FromWebDatabase	from_web_database
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::GetTypeKey	TokenServiceTable::get_type_key
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::CreateTablesIfNecessary	TokenServiceTable::create_tables_if_necessary
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::MigrateToVersion	TokenServiceTable::migrate_to_version
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::RemoveAllTokens	TokenServiceTable::remove_all_tokens
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::RemoveTokenForService	TokenServiceTable::remove_token_for_service
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::RemoveOtherTokens	TokenServiceTable::remove_other_tokens
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::SetTokenForService	TokenServiceTable::set_token_for_service
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::GetAllTokens	TokenServiceTable::get_all_tokens
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::GetAllWrappedBindingKeys	TokenServiceTable::get_all_wrapped_binding_keys
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::MigrateToVersion130AddBindingKeyColumn	TokenServiceTable::migrate_to_version_130_add_binding_key_column
+components/signin/public/webdata/token_service_table.cc	245	TokenServiceTable::MigrateToVersion150AddMtlsTokenBindingColumn	TokenServiceTable::migrate_to_version_150_add_mtls_token_binding_column
+printing/print_settings_conversion.h	17	(file)	the three functions are public in print_settings_conversion (get_page_ranges_from_job_settings, print_settings_from_job_settings, print_settings_to_job_settings_debug); the types are in printing_s1 and printing_s2
+printing/print_settings_conversion.cc	340	(file)	kNonJobAttributes set, as a match in print_settings_from_job_settings; the enum casts are color_model_from_setting, duplex_mode_from_setting and printer_status_reason_from_setting
+printing/print_settings_conversion.cc	340	GetCustomMarginsFromJobSettings	get_custom_margins_from_job_settings
+printing/print_settings_conversion.cc	340	SetMarginsToJobSettings	set_margins_to_job_settings
+printing/print_settings_conversion.cc	340	SetSizeToJobSettings	set_size_to_job_settings
+printing/print_settings_conversion.cc	340	SetRectToJobSettings	set_rect_to_job_settings
+printing/print_settings_conversion.cc	340	SetPrintableAreaIfValid	set_printable_area_if_valid
+printing/print_settings_conversion.cc	340	GetPageRangesFromJobSettings	get_page_ranges_from_job_settings
+printing/print_settings_conversion.cc	340	PrintSettingsFromJobSettings	print_settings_from_job_settings
+printing/print_settings_conversion.cc	340	PrintSettingsToJobSettingsDebug	print_settings_to_job_settings_debug
+printing/backend/printing_restrictions.h	31	(file)	constants K_ALLOWED_* and K_DEFAULT_* (ChromeOS, kept on every platform), BackgroundGraphicsModeRestriction, K_PAPER_SIZE_* and the ColorModeRestriction/DuplexModeRestriction/PinModeRestriction re-exports
+printing/backend/printing_restrictions.cc	17	(file)	the constant values of the .h file, in the same module

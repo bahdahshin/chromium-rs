@@ -1,0 +1,69 @@
+# C++ file	lines	function	in Rust
+device/fido/cable/v2_authenticator.h	124	(file)	Status Error Update Output TunnelOutput types and constants; Platform and Transport are not traits; Transaction is replaced by the constructors
+device/fido/cable/v2_authenticator.h	124	Platform::MakeCredential	missing Platform is not a trait here: the processors return Output values and the caller makes these platform calls
+device/fido/cable/v2_authenticator.h	124	Platform::GetAssertion	missing Platform is not a trait here: the processors return Output values and the caller makes these platform calls
+device/fido/cable/v2_authenticator.h	124	Platform::OnStatus	missing Platform is not a trait here: the processors return Output values and the caller makes these platform calls
+device/fido/cable/v2_authenticator.h	124	Platform::OnCompleted	missing Platform is not a trait here: the processors return Output values and the caller makes these platform calls
+device/fido/cable/v2_authenticator.h	124	Platform::SendBLEAdvert	missing Platform is not a trait here: the processors return Output values and the caller makes these platform calls
+device/fido/cable/v2_authenticator.h	124	Transport::StartReading	TunnelTransport::start_reading
+device/fido/cable/v2_authenticator.h	124	Transport::Write	TunnelTransport::write
+device/fido/cable/v2_authenticator.cc	845	(file)	types and constants; the Transact functions are the public constructors
+device/fido/cable/v2_authenticator.cc	845	BuildGetInfoResponse	build_get_info_response
+device/fido/cable/v2_authenticator.cc	845	RandomNonce	random_nonce
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::TunnelTransport	TunnelTransport::new_fresh
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::TunnelTransport	TunnelTransport::new_paired
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::StartReading	TunnelTransport::start_reading
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::Write	TunnelTransport::write
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::StartWebSocket	missing Mojo CreateWebSocket and its 250ms delayed start are the caller's job; start_reading returns the URL to open
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::OnTunnelReady	TunnelTransport::on_tunnel_ready
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::OnTunnelData	TunnelTransport::on_tunnel_data
+device/fido/cable/v2_authenticator.cc	845	TunnelTransport::ToCBOR	features_to_cbor
+device/fido/cable/v2_authenticator.cc	845	CTAP2Processor::CTAP2Processor	Ctap2Processor::new
+device/fido/cable/v2_authenticator.cc	845	CTAP2Processor::OnTransportUpdate	Ctap2Processor::on_transport_update
+device/fido/cable/v2_authenticator.cc	845	CTAP2Processor::ProcessCTAPMessage	Ctap2Processor::process_ctap_message
+device/fido/cable/v2_authenticator.cc	845	CTAP2Processor::OnMakeCredentialResponse	Ctap2Processor::on_make_credential_response
+device/fido/cable/v2_authenticator.cc	845	CTAP2Processor::OnGetAssertionResponse	Ctap2Processor::on_get_assertion_response
+device/fido/cable/v2_authenticator.cc	845	DigitalIdentityProcessor::DigitalIdentityProcessor	DigitalIdentityProcessor::new
+device/fido/cable/v2_authenticator.cc	845	DigitalIdentityProcessor::OnTransportUpdate	DigitalIdentityProcessor::on_transport_update
+device/fido/cable/v2_authenticator.cc	845	DerivePairedSecret	derive_paired_secret
+device/fido/cable/v2_authenticator.cc	845	PairingDataGenerator::GetClosure	PairingDataGenerator::new
+device/fido/cable/v2_authenticator.cc	845	PairingDataGenerator::PairingDataGenerator	PairingDataGenerator::new
+device/fido/cable/v2_authenticator.cc	845	PairingDataGenerator::Generate	PairingDataGenerator::generate
+device/fido/cable/v2_authenticator.cc	845	TransactWithPlaintextTransport	transact_with_plaintext_transport
+device/fido/cable/v2_authenticator.cc	845	TransactFromQRCode	transact_from_qr_code
+device/fido/cable/v2_authenticator.cc	845	TransactDigitalIdentityFromQRCodeForTesting	transact_digital_identity_from_qr_code_for_testing
+device/fido/cable/v2_authenticator.cc	845	TransactFromQRCodeDeprecated	transact_from_qr_code_deprecated
+device/fido/cable/v2_authenticator.cc	845	TransactFromFCM	transact_from_fcm
+device/fido/cable/v2_authenticator.cc	845	TransactFromFCMDeprecated	transact_from_fcm_deprecated
+device/fido/enclave/attestation.h	18	(file)	types and constants; the public API is process_attestation and AttestationSignatures
+device/fido/enclave/attestation.cc	574	(file)	types and constants; the public API is process_attestation
+device/fido/enclave/attestation.cc	574	ProcessAttestation	process_attestation
+device/fido/enclave/attestation.cc	574	VerifySignatureFromEC_KEY	verify_signature_from_ec_key
+device/fido/enclave/attestation.cc	574	VerifyConcatSignatureFromEC_KEY	verify_concat_signature_from_ec_key
+device/fido/enclave/attestation.cc	574	VerifyDERSignatureFromEC_KEY	verify_der_signature_from_ec_key
+device/fido/enclave/attestation.cc	574	VerifyHandshakeHash	verify_handshake_hash
+device/fido/enclave/attestation.cc	574	EC_KEYFromX962	ec_key_from_x962
+device/fido/enclave/attestation.cc	574	EC_KEYFromCOSE	ec_key_from_cose
+device/fido/enclave/attestation.cc	574	ProcessCWT	process_cwt
+device/fido/enclave/attestation.cc	574	CheckLeafPublicKey	check_leaf_public_key
+device/fido/enclave/attestation.cc	574	ConvertDottedOidToContentBytes	convert_dotted_oid_to_content_bytes
+device/fido/enclave/attestation.cc	574	ParseAsn1Integer	parse_asn1_integer
+device/fido/enclave/attestation.cc	574	ExtractVCEKCertificateExtensions	extract_vcek_certificate_extensions
+device/fido/enclave/attestation.cc	574	VerifyExtensions	verify_extensions
+device/fido/enclave/attestation.cc	574	CheckRootKeyHash	check_root_key_hash
+device/fido/enclave/attestation.cc	574	VerifyAttestationReportSignature	verify_attestation_report_signature
+device/fido/enclave/attestation.cc	574	ParseVcekCertificate	parse_vcek_certificate
+device/fido/enclave/attestation.cc	574	VerifyVcekSignature	verify_vcek_signature
+device/fido/enclave/attestation.cc	574	GetAttestationValues	get_attestation_values
+device/fido/u2f_command_constructor.h	46	(file)	types and constants; the public API is the convert and construct functions
+device/fido/u2f_command_constructor.cc	133	(file)	types and constants; the public API is the convert and construct functions
+device/fido/u2f_command_constructor.cc	133	IsEs256PreferredCommonAlgorithm	is_es256_preferred_common_algorithm
+device/fido/u2f_command_constructor.cc	133	IsConvertibleToU2fRegisterCommand	is_convertible_to_u2f_register_command
+device/fido/u2f_command_constructor.cc	133	ShouldPreferCTAP2EvenIfItNeedsAPIN	should_prefer_ctap2_even_if_it_needs_apin
+device/fido/u2f_command_constructor.cc	133	IsConvertibleToU2fSignCommand	is_convertible_to_u2f_sign_command
+device/fido/u2f_command_constructor.cc	133	ConvertToU2fRegisterCommand	convert_to_u2f_register_command
+device/fido/u2f_command_constructor.cc	133	ConvertToU2fSignCommandWithBogusChallenge	convert_to_u2f_sign_command_with_bogus_challenge
+device/fido/u2f_command_constructor.cc	133	ConvertToU2fSignCommand	convert_to_u2f_sign_command
+device/fido/u2f_command_constructor.cc	133	ConstructU2fRegisterCommand	construct_u2f_register_command
+device/fido/u2f_command_constructor.cc	133	ConstructU2fSignCommand	construct_u2f_sign_command
+device/fido/u2f_command_constructor.cc	133	ConstructBogusU2fRegistrationCommand	construct_bogus_u2f_registration_command

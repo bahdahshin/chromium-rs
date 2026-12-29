@@ -1,0 +1,31 @@
+[package]
+name = "remoting-host-s9"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-sync-s6 = { path = "../components-sync-s6" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-http-s1 = { path = "../net-http-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+services-network-s7 = { path = "../services-network-s7" }
+
+[dev-dependencies]
+net-log-s1 = { path = "../net-log-s1" }

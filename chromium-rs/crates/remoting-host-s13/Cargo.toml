@@ -1,0 +1,29 @@
+[package]
+name = "remoting-host-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host/linux/dbus_interfaces"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-sync-s6 = { path = "../components-sync-s6" }
+gpu-command-buffer-s14 = { path = "../gpu-command-buffer-s14" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+net-socket-s1 = { path = "../net-socket-s1" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s3 = { path = "../remoting-host-s3" }
+remoting-host-s4 = { path = "../remoting-host-s4" }
+remoting-host-s5 = { path = "../remoting-host-s5" }
+remoting-host-s6 = { path = "../remoting-host-s6" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-host-s12 = { path = "../remoting-host-s12" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }

@@ -1,0 +1,94 @@
+# C++ file	lines	function	in Rust
+net/disk_cache/blockfile/block_files.h	77	(file)	consts and types: see the block_files module
+net/disk_cache/blockfile/block_files.cc	500	(file)	consts and types: see the block_files module
+net/disk_cache/blockfile/block_files.cc	500	GetMapBlockType	get_map_block_type
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::BlockHeader	missing BlockHeader() makes a null header, which the Rust type cannot hold; callers use Option
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::BlockHeader	BlockHeader::from_header
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::BlockHeader	BlockHeader::from_file
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::CreateMapBlock	BlockHeader::create_map_block
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::DeleteMapBlock	BlockHeader::delete_map_block
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::UsedMapBlock	BlockHeader::used_map_block
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::FixAllocationCounters	BlockHeader::fix_allocation_counters
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::NeedToGrowBlockFile	BlockHeader::need_to_grow_block_file
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::CanAllocate	BlockHeader::can_allocate
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::EmptyBlocks	BlockHeader::empty_blocks
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::MinimumAllocations	BlockHeader::minimum_allocations
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::Capacity	BlockHeader::capacity
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::ValidateCounters	BlockHeader::validate_counters
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::FileId	BlockHeader::file_id
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::NextFileId	BlockHeader::next_file_id
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::Size	BlockHeader::size
+net/disk_cache/blockfile/block_files.cc	500	BlockHeader::Header	BlockHeader::header
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::BlockFiles	BlockFiles::new
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::~BlockFiles	builtin Drop, which calls close_files
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::Init	BlockFiles::init
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::GetFile	BlockFiles::get_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::CreateBlock	BlockFiles::create_block
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::DeleteBlock	BlockFiles::delete_block
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::CloseFiles	BlockFiles::close_files
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::IsValid	BlockFiles::is_valid
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::CreateBlockFile	BlockFiles::create_block_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::OpenBlockFile	BlockFiles::open_block_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::GrowBlockFile	grow_block_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::FileForNewBlock	BlockFiles::file_for_new_block
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::NextFile	BlockFiles::next_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::CreateNextBlockFile	BlockFiles::create_next_block_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::RemoveEmptyFile	BlockFiles::remove_empty_file
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::FixBlockFileHeader	fix_block_file_header
+net/disk_cache/blockfile/block_files.cc	500	BlockFiles::Name	BlockFiles::name
+net/disk_cache/blockfile/stats.h	65	(file)	consts and types: see the stats module
+net/disk_cache/blockfile/stats.cc	187	(file)	consts and types: see the stats module
+net/disk_cache/blockfile/stats.cc	187	VerifyStats	verify_stats
+net/disk_cache/blockfile/stats.cc	187	Stats::Init	Stats::init
+net/disk_cache/blockfile/stats.cc	187	Stats::InitSizeHistogram	Stats::init_size_histogram
+net/disk_cache/blockfile/stats.cc	187	Stats::StorageSize	Stats::storage_size
+net/disk_cache/blockfile/stats.cc	187	Stats::ModifyStorageStats	Stats::modify_storage_stats
+net/disk_cache/blockfile/stats.cc	187	Stats::OnEvent	Stats::on_event
+net/disk_cache/blockfile/stats.cc	187	Stats::SetCounter	Stats::set_counter
+net/disk_cache/blockfile/stats.cc	187	Stats::GetCounter	Stats::get_counter
+net/disk_cache/blockfile/stats.cc	187	Stats::GetItems	Stats::get_items
+net/disk_cache/blockfile/stats.cc	187	Stats::ResetRatios	Stats::reset_ratios
+net/disk_cache/blockfile/stats.cc	187	Stats::GetLargeEntriesSize	Stats::get_large_entries_size
+net/disk_cache/blockfile/stats.cc	187	Stats::SerializeStats	Stats::serialize_stats
+net/disk_cache/blockfile/stats.cc	187	Stats::GetBucketRange	Stats::get_bucket_range
+net/disk_cache/blockfile/stats.cc	187	Stats::GetStatsBucket	Stats::get_stats_bucket
+net/disk_cache/blockfile/stats.cc	187	Stats::GetRatio	Stats::get_ratio
+net/disk_cache/simple/simple_version_upgrade.h	69	(file)	consts and types: see the simple_version_upgrade module
+net/disk_cache/simple/simple_version_upgrade.h	69	IsOK	is_ok
+net/disk_cache/simple/simple_version_upgrade.cc	152	(file)	consts and types: see the simple_version_upgrade module
+net/disk_cache/simple/simple_version_upgrade.cc	152	GetExpectedExperimentValue	get_expected_experiment_value
+net/disk_cache/simple/simple_version_upgrade.cc	152	LogMessageFailedUpgradeFromVersion	missing LOG(ERROR) is not ported; the failure is returned as a result
+net/disk_cache/simple/simple_version_upgrade.cc	152	WriteFakeIndexFile	write_fake_index_file
+net/disk_cache/simple/simple_version_upgrade.cc	152	FakeIndexData::FakeIndexData	builtin Default
+net/disk_cache/simple/simple_version_upgrade.cc	152	UpgradeSimpleCacheOnDisk	upgrade_simple_cache_on_disk
+net/disk_cache/simple/simple_version_upgrade.cc	152	DeleteIndexFilesIfCacheIsEmpty	delete_index_files_if_cache_is_empty
+net/disk_cache/sql/exclusive_operation_coordinator.h	76	(file)	consts and types: see the exclusive_operation_coordinator module
+net/disk_cache/sql/exclusive_operation_coordinator.h	76	ExclusiveOperationCoordinator::GetHasPendingTaskFlag	ExclusiveOperationCoordinator::get_has_pending_task_flag
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	(file)	consts and types: see the exclusive_operation_coordinator module
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	WrapOperation	wrap_operation
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::OperationHandle::OperationHandle	OperationHandle::new
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::OperationHandle::~OperationHandle	builtin Drop, which calls on_operation_finished
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::ExclusiveOperationCoordinator	ExclusiveOperationCoordinator::new
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::PostOrRunExclusiveOperation	ExclusiveOperationCoordinator::post_or_run_exclusive_operation
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::PostOrRunNormalOperation	ExclusiveOperationCoordinator::post_or_run_normal_operation
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::OnOperationFinished	on_operation_finished
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::TryToRunNextOperation	try_to_run_next_operation_with
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::MaybeIncrementPendingTaskCount	maybe_increment_pending_task_count
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::DecrementPendingTaskCount	decrement_pending_task_count
+net/disk_cache/sql/exclusive_operation_coordinator.cc	176	ExclusiveOperationCoordinator::MaybeTakeAndResetPendingOperation	maybe_take_and_reset_pending_operation
+net/disk_cache/sql/sql_shared_cache_isolated_database_queries.h	67	(file)	consts: see the sql_shared_cache_isolated_database_queries module
+net/disk_cache/sql/sql_shared_cache_isolated_database_queries.h	67	GetSharedCacheIsolatedDatabaseQuery	get_shared_cache_isolated_database_query
+net/quic/quic_address_mismatch.h	23	(file)	consts: see the quic_address_mismatch module
+net/quic/quic_address_mismatch.cc	36	(file)	consts: see the quic_address_mismatch module
+net/quic/quic_address_mismatch.cc	36	GetAddressMismatch	get_address_mismatch
+net/ssl/ssl_key_logger_impl.h	26	(file)	consts: see the ssl_key_logger_impl module
+net/ssl/ssl_key_logger_impl.cc	103	(file)	consts: see the ssl_key_logger_impl module
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::Core	SSLKeyLoggerImpl::start
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::SetFile	run_worker
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::OpenFile	run_worker
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::WriteLine	Buffer::push_line
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::OpenFileImpl	run_worker
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::Core::Flush	flush
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::SSLKeyLoggerImpl	SSLKeyLoggerImpl::new
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::SSLKeyLoggerImpl	SSLKeyLoggerImpl::from_file
+net/ssl/ssl_key_logger_impl.cc	103	SSLKeyLoggerImpl::WriteLine	SSLKeyLoggerImpl::write_line

@@ -1,0 +1,99 @@
+# C++ file	lines	function	in Rust
+remoting/base/cloud_session_authz_service_client_factory.h	36	(file)	class as CloudSessionAuthzServiceClientFactory (struct with trait impl)
+remoting/base/cloud_session_authz_service_client_factory.cc	272	(file)	anonymous-namespace aliases and client class as private items in the module
+remoting/base/cloud_session_authz_service_client_factory.cc	272	fromProtoDuration	from_proto_duration
+remoting/base/cloud_session_authz_service_client_factory.cc	272	FromProtoAudioMode	from_proto_audio_mode
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::CloudSessionAuthzServiceClient	CloudSessionAuthzServiceClient::new
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::GenerateHostToken	CloudSessionAuthzServiceClient::generate_host_token
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::GenerateHostTokenWithIdToken	generate_host_token_with_id_token
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::VerifySessionToken	CloudSessionAuthzServiceClient::verify_session_token
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::VerifySessionTokenWithIdToken	verify_session_token_with_id_token
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::ReauthorizeHost	CloudSessionAuthzServiceClient::reauthorize_host
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::ReauthorizeHostWithIdToken	reauthorize_host_with_id_token
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::OnGenerateHostTokenResponse	generate_host_token_response
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::OnVerifySessionTokenResponse	verify_session_token_response
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClient::OnReauthorizeHostResponse	reauthorize_host_response
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClientFactory::CloudSessionAuthzServiceClientFactory	CloudSessionAuthzServiceClientFactory::new
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClientFactory::Create	CloudSessionAuthzServiceClientFactory::create
+remoting/base/cloud_session_authz_service_client_factory.cc	272	CloudSessionAuthzServiceClientFactory::method	CloudSessionAuthzServiceClientFactory::method
+remoting/base/environment_details.h	9	(file)	declarations as free functions in the module
+remoting/base/environment_details.cc	35	(file)	includes and namespace only
+remoting/base/environment_details.cc	35	GetBuildVersion	get_build_version
+remoting/base/environment_details.cc	35	GetOperatingSystemName	get_operating_system_name
+remoting/base/environment_details.cc	35	GetOperatingSystemVersion	get_operating_system_version
+remoting/base/perfetto_trace_producer.h	37	(file)	types as traits Session and PerfettoBackend, and the producer struct
+remoting/base/perfetto_trace_producer.h	37	PerfettoTraceProducer::Session::StopAndFlush	Session::stop_and_flush
+remoting/base/perfetto_trace_producer.h	37	PerfettoTraceProducer::Session::Cancel	Session::cancel
+remoting/base/perfetto_trace_producer.cc	301	(file)	constants as private consts; ActiveSessionImpl and SessionHandle as private structs
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::ActiveSessionImpl	ActiveSessionImpl::new
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::GetWeakPtr	ActiveSessionImpl::get_weak_ptr
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::Start	ActiveSessionImpl::start
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::StopAndFlush	ActiveSessionImpl::stop_and_flush
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::Cancel	ActiveSessionImpl::cancel
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::CancelIfRecording	ActiveSessionImpl::cancel_if_recording
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::OnTracingError	ActiveSessionImpl::on_tracing_error
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::OnFlushComplete	ActiveSessionImpl::on_flush_complete
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::OnStopComplete	ActiveSessionImpl::on_stop_complete
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::StartReading	ActiveSessionImpl::start_reading
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::OnTraceChunk	ActiveSessionImpl::on_trace_chunk
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::OnReadTimedOut	ActiveSessionImpl::on_read_timed_out
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ActiveSessionImpl::FinishAndNotify	ActiveSessionImpl::finish_and_notify
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::SessionHandle::SessionHandle	builtin struct literal in start_tracing
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::SessionHandle::~SessionHandle	SessionHandle::drop
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::SessionHandle::StopAndFlush	SessionHandle::stop_and_flush
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::SessionHandle::Cancel	SessionHandle::cancel
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::PerfettoTraceProducer	PerfettoTraceProducer::new
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::~PerfettoTraceProducer	builtin Drop: the C++ destructor only checks the sequence
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::StartTracing	PerfettoTraceProducer::start_tracing
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::IsTracing	PerfettoTraceProducer::is_tracing
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::SetReadTimeoutForTesting	PerfettoTraceProducer::set_read_timeout_for_testing
+remoting/base/perfetto_trace_producer.cc	301	PerfettoTraceProducer::ClearActiveSession	clear_active_session
+remoting/protocol/named_message_pipe_handler.h	42	(file)	class as the generic NamedMessagePipeHandler with the NamedMessagePipeHooks trait
+remoting/protocol/named_message_pipe_handler.h	42	NamedMessagePipeHandler::pipe_name	NamedMessagePipeHandler::pipe_name
+remoting/protocol/named_message_pipe_handler.h	42	NamedMessagePipeHandler::connected	NamedMessagePipeHandler::connected
+remoting/protocol/named_message_pipe_handler.cc	48	(file)	includes and namespace only
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::NamedMessagePipeHandler	NamedMessagePipeHandler::new
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::Close	NamedMessagePipeHandler::close
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::Send	NamedMessagePipeHandler::send
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnIncomingMessage	NamedMessagePipeHooks::on_incoming_message
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnConnected	NamedMessagePipeHooks::on_connected
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnDisconnecting	NamedMessagePipeHooks::on_disconnecting
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnMessagePipeOpen	NamedMessagePipeHandler::on_message_pipe_open
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnMessageReceived	NamedMessagePipeHandler::on_message_received
+remoting/protocol/named_message_pipe_handler.cc	48	NamedMessagePipeHandler::OnMessagePipeClosed	NamedMessagePipeHandler::on_message_pipe_closed
+remoting/signaling/jingle_message_struct_converter.h	62	(file)	declarations as free functions in the module, CandidateCodec trait for webrtc::Candidate
+remoting/signaling/jingle_message_struct_converter.cc	518	(file)	anonymous-namespace helpers as pub free functions; using-declarations as imports
+remoting/signaling/jingle_message_struct_converter.cc	518	ToSdpTypeStruct	to_sdp_type_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	FromSdpTypeStruct	from_sdp_type_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	ToTerminateReasonStruct	to_terminate_reason_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	FromTerminateReasonStruct	from_terminate_reason_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	ToErrorConditionStruct	to_error_condition_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	FromErrorConditionStruct	from_error_condition_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	SignalingAddressToJabberIdStruct	signaling_address_to_jabber_id_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	JabberIdStructToSignalingAddress	jabber_id_struct_to_signaling_address
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionDescriptionToStruct	missing the signature is bytes in C++, and messaging_service::SessionDescriptionStruct keeps it as String
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionDescriptionFromStruct	missing the signature is bytes in C++, and messaging_service::SessionDescriptionStruct keeps it as String
+remoting/signaling/jingle_message_struct_converter.cc	518	IceCandidateToStruct	ice_candidate_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	IceCandidateFromStruct	ice_candidate_from_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	TransportInfoToStruct	missing carries a session description, whose signature is bytes that the String field cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	TransportInfoFromStruct	missing carries a session description, whose signature is bytes that the String field cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	HostAttributesToStruct	host_attributes_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	HostAttributesFromStruct	host_attributes_from_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	HostConfigToStruct	host_config_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	HostConfigFromStruct	host_config_from_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	AttachmentToStruct	attachment_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	AttachmentFromStruct	attachment_from_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	AuthenticationToStruct	missing spake_message and verification_hash are bytes in C++, and AuthenticationStruct keeps them as String
+remoting/signaling/jingle_message_struct_converter.cc	518	AuthenticationFromStruct	missing spake_message and verification_hash are bytes in C++, and AuthenticationStruct keeps them as String
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionInitiateToStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionInitiateFromStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionAcceptToStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionAcceptFromStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionInfoToStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionInfoFromStruct	missing carries an authentication, whose binary fields the String fields cannot hold
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionTerminateToStruct	session_terminate_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	SessionTerminateFromStruct	session_terminate_from_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	JingleMessageToStruct	missing needs the session and authentication conversions, which carry binary data in String fields
+remoting/signaling/jingle_message_struct_converter.cc	518	JingleMessageFromStruct	missing needs the session and authentication conversions, which carry binary data in String fields
+remoting/signaling/jingle_message_struct_converter.cc	518	JingleMessageReplyToStruct	jingle_message_reply_to_struct
+remoting/signaling/jingle_message_struct_converter.cc	518	JingleMessageReplyFromStruct	jingle_message_reply_from_struct

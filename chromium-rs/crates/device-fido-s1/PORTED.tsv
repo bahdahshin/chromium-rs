@@ -1,0 +1,29 @@
+# C++ file	lines	function	in Rust
+device/fido/cable/v2_constants.h	51	(file)	ported: cable_v2_constants.rs
+device/fido/fido_parsing_utils.h	0	(file)	ported: the C++ file is empty, nothing to port
+device/fido/network_context_factory.h	11	(file)	ported: network_context_factory.rs
+device/fido/public/features.h	99	(file)	ported: features.rs, the Linux and ChromeOS declarations
+device/fido/public/features.h	99	kWebAuthUseNativeWinApi	other-system Windows
+device/fido/public/features.h	99	kWebAuthnWinApiCacheBindingFailures	other-system Windows
+device/fido/public/features.h	99	kPasskeyUnlockICloudRecovery	other-system Apple
+device/fido/public/features.h	99	kWebAuthnPublishPrelinkingInfo	other-system Android
+device/fido/public/features.cc	105	(file)	ported: features.rs, the Linux and ChromeOS definitions
+device/fido/public/features.cc	105	kWebAuthUseNativeWinApi	other-system Windows
+device/fido/public/features.cc	105	kWebAuthnWinApiCacheBindingFailures	other-system Windows
+device/fido/public/features.cc	105	kWebAuthnWinPrfOnCreate	other-system Windows
+device/fido/public/features.cc	105	kPasskeyUnlockICloudRecovery	other-system Apple
+device/fido/public/features.cc	105	kWebAuthnPublishPrelinkingInfo	other-system Android
+device/fido/public/fido_types.h	58	(file)	ported: fido_types.rs
+device/fido/public/fido_constants.h	370	(file)	ported: fido_constants.rs
+device/fido/public/fido_constants.h	370	GetFidoHidDeviceCommandList	get_fido_hid_device_command_list
+device/fido/public/fido_constants.cc	240	(file)	ported: fido_constants.rs
+device/fido/public/fido_constants.cc	240	CtapRequestCommandName	ctap_request_command_name
+device/fido/public/fido_constants.cc	240	CtapDeviceResponseCodeName	ctap_device_response_code_name
+device/fido/public/fido_constants.cc	240	CredentialTypeToString	credential_type_to_string
+device/fido/public/fido_constants.cc	240	operator<<	CtapRequestCommand::fmt
+device/fido/public/fido_constants.cc	240	operator<<	CtapDeviceResponseCode::fmt
+device/fido/public/fido_transport_protocol.h	36	(file)	ported: fido_transport_protocol.rs
+device/fido/public/fido_transport_protocol.cc	55	(file)	ported: fido_transport_protocol.rs
+device/fido/public/fido_transport_protocol.cc	55	ConvertToFidoTransportProtocol	convert_to_fido_transport_protocol
+device/fido/public/fido_transport_protocol.cc	55	ToString	to_string
+device/fido/public/fido_transport_protocol.cc	55	AuthenticatorAttachmentFromTransport	authenticator_attachment_from_transport

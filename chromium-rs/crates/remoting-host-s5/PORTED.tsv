@@ -1,0 +1,149 @@
+# C++ file	lines	function	in Rust
+remoting/host/crash/crashpad_tester.h	23	(file)	missing the functions it declares are defined in crashpad_tester_main.cc, outside this slice; the constants are ported
+remoting/host/curtain_mode.h	25	(file)	missing the Create factory is per platform (Linux, Windows, Apple) and is defined outside this slice
+remoting/host/curtain_mode.h	25	CurtainMode::Activate	CurtainMode::activate
+remoting/host/delegating_desktop_display_info_monitor.h	32	(file)	module delegating_desktop_display_info_monitor
+remoting/host/delegating_desktop_display_info_monitor.cc	57	(file)	missing the trait method returns a reference into the underlying monitor, which is behind a RefCell, so it cannot be returned; with_latest_display_info gives the same value to a closure
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::DelegatingDesktopDisplayInfoMonitor	DelegatingDesktopDisplayInfoMonitor::new
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::Start	DelegatingDesktopDisplayInfoMonitor::start
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::IsStarted	DelegatingDesktopDisplayInfoMonitor::is_started
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::GetLatestDisplayInfo	missing the trait method returns a reference into the underlying monitor, which is behind a RefCell, so it cannot be returned; with_latest_display_info gives the same value to a closure
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::AddCallback	DelegatingDesktopDisplayInfoMonitor::add_callback
+remoting/host/delegating_desktop_display_info_monitor.cc	57	DelegatingDesktopDisplayInfoMonitor::OnUnderlyingDisplayInfoChanged	on_underlying_display_info_changed
+remoting/host/desktop_display_info_loader.h	18	(file)	missing the Create factory is per platform and is defined outside this slice
+remoting/host/desktop_display_info_loader.h	18	DesktopDisplayInfoLoader::Init	DesktopDisplayInfoLoader::init
+remoting/host/desktop_display_info_loader.h	18	DesktopDisplayInfoLoader::GetCurrentDisplayInfo	DesktopDisplayInfoLoader::get_current_display_info
+remoting/host/file_transfer/ensure_user.h	9	(file)	module file_transfer::ensure_user
+remoting/host/file_transfer/ensure_user_no_op.cc	19	(file)	module file_transfer::ensure_user
+remoting/host/file_transfer/ensure_user_no_op.cc	19	EnsureUserContext	ensure_user_context
+remoting/host/file_transfer/ensure_user_no_op.cc	19	DisableUserContextCheckForTesting	disable_user_context_check_for_testing
+remoting/host/file_transfer/file_chooser.h	23	(file)	missing the Create factory is per platform and is defined outside this slice
+remoting/host/file_transfer/file_chooser.h	23	FileChooser::Show	FileChooser::show
+remoting/host/file_transfer/rtc_log_file_operations.h	22	(file)	module file_transfer::rtc_log_file_operations
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	(file)	module file_transfer::rtc_log_file_operations
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::RtcLogFileReader	RtcLogFileReader::new
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::Open	RtcLogFileReader::open
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::ReadChunk	RtcLogFileReader::read_chunk
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::filename	RtcLogFileReader::filename
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::size	RtcLogFileReader::size
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::state	RtcLogFileReader::state
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::DoOpen	RtcLogFileReader::do_open
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::DoReadChunk	RtcLogFileReader::do_read_chunk
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileReader::ReadPartially	RtcLogFileReader::read_partially
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileOperations::RtcLogFileOperations	RtcLogFileOperations::new
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileOperations::CreateReader	RtcLogFileOperations::create_reader
+remoting/host/file_transfer/rtc_log_file_operations.cc	143	RtcLogFileOperations::CreateWriter	RtcLogFileOperations::create_writer
+remoting/host/host_event_reporter.h	20	(file)	missing the Create factory is per platform and is defined outside this slice
+remoting/host/host_secret.h	7	(file)	module host_secret
+remoting/host/host_secret.cc	26	(file)	module host_secret
+remoting/host/host_secret.cc	26	CryptoRandomInt	crypto_random_int
+remoting/host/host_secret.cc	26	GenerateSupportHostSecret	generate_support_host_secret
+remoting/host/it2me/it2me_confirmation_dialog_proxy.h	29	(file)	module it2me::it2me_confirmation_dialog_proxy
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	(file)	module it2me::it2me_confirmation_dialog_proxy
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::ui_task_runner	field ui_task_runner
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::caller_task_runner	field caller_task_runner
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::Core	Core::new
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::~Core	builtin Drop
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::Show	Core::show
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::ShowAfterDrain	Core::show_after_drain
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::SetDisableInputs	Core::set_disable_inputs
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::UpdateDialogInputs	Core::update_dialog_inputs
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Core::ReportResult	Core::report_result
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::It2MeConfirmationDialogProxy	It2MeConfirmationDialogProxy::new
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::~It2MeConfirmationDialogProxy	It2MeConfirmationDialogProxy::drop
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::Show	It2MeConfirmationDialogProxy::show
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::SetDisableInputs	It2MeConfirmationDialogProxy::set_disable_inputs
+remoting/host/it2me/it2me_confirmation_dialog_proxy.cc	117	It2MeConfirmationDialogProxy::ReportResult	ProxyState::report_result
+remoting/host/linux/capture_stream.h	55	(file)	module linux::capture_stream
+remoting/host/linux/capture_stream.h	55	CaptureStream::CursorObserver::OnCursorShapeChanged	CursorObserver::on_cursor_shape_changed
+remoting/host/linux/capture_stream.h	55	CaptureStream::CursorObserver::OnCursorPositionChanged	CursorObserver::on_cursor_position_changed
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetPipeWireStream	CaptureStream::set_pipewire_stream
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetPipeWireStream	CaptureStream::set_pipewire_stream_default
+remoting/host/linux/capture_stream.h	55	CaptureStream::StartVideoCapture	CaptureStream::start_video_capture
+remoting/host/linux/capture_stream.h	55	CaptureStream::StopVideoCapture	CaptureStream::stop_video_capture
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetCallback	CaptureStream::set_callback
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetUseDamageRegion	CaptureStream::set_use_damage_region
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetResolution	CaptureStream::set_resolution
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetMaxFrameRate	CaptureStream::set_max_frame_rate
+remoting/host/linux/capture_stream.h	55	CaptureStream::SetSharedMemoryFactory	CaptureStream::set_shared_memory_factory
+remoting/host/linux/capture_stream.h	55	CaptureStream::CaptureCursor	CaptureStream::capture_cursor
+remoting/host/linux/capture_stream.h	55	CaptureStream::CaptureCursorPosition	CaptureStream::capture_cursor_position
+remoting/host/linux/capture_stream.h	55	CaptureStream::AddCursorObserver	CaptureStream::add_cursor_observer
+remoting/host/linux/capture_stream.h	55	CaptureStream::mapping_id	CaptureStream::mapping_id
+remoting/host/linux/capture_stream.h	55	CaptureStream::resolution	CaptureStream::resolution
+remoting/host/linux/capture_stream.h	55	CaptureStream::set_screen_id	CaptureStream::set_screen_id
+remoting/host/linux/capture_stream.h	55	CaptureStream::screen_id	CaptureStream::screen_id
+remoting/host/linux/capture_stream.h	55	CaptureStream::GetWeakPtr	missing a Rust value has no weak pointer to itself; the streams are held in an Rc, and the caller makes the Weak from it
+remoting/host/linux/certificate_watcher.h	44	(file)	module linux::certificate_watcher
+remoting/host/linux/certificate_watcher.cc	181	(file)	module linux::certificate_watcher
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::CertDbContentWatcher	CertDbContentWatcher::new
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::~CertDbContentWatcher	builtin Drop
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::StartWatching	CertDbContentWatcher::start_watching
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::OnCertDirectoryChanged	CertDbContentWatcher::on_cert_directory_changed
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::OnTimer	CertDbContentWatcher::on_timer
+remoting/host/linux/certificate_watcher.cc	181	CertDbContentWatcher::ComputeHash	compute_hash
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::CertificateWatcher	CertificateWatcher::new
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::~CertificateWatcher	CertificateWatcher::drop
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::Start	CertificateWatcher::start
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::SetMonitor	CertificateWatcher::set_monitor
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::OnClientConnected	CertificateWatcher::on_client_connected
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::OnClientDisconnected	CertificateWatcher::on_client_disconnected
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::SetDelayForTests	CertificateWatcher::set_delay_for_tests
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::SetWatchPathForTests	CertificateWatcher::set_watch_path_for_tests
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::is_started	CertificateWatcher::is_started
+remoting/host/linux/certificate_watcher.cc	181	CertificateWatcher::DatabaseChanged	CertificateWatcher::database_changed
+remoting/host/linux/dbus_interfaces/org_freedesktop_portal_Clipboard.h	89	(file)	module linux::dbus_interfaces::org_freedesktop_portal_clipboard (the names and types; the proxy class needs a D-Bus library)
+remoting/host/linux/dbus_interfaces/org_gnome_Mutter_ScreenCast.h	135	(file)	module linux::dbus_interfaces::org_gnome_mutter_screen_cast (the names and types; the proxy class needs a D-Bus library)
+remoting/host/linux/fd_string_reader.h	36	(file)	module linux::fd_string_reader
+remoting/host/linux/fd_string_reader.cc	88	(file)	module linux::fd_string_reader
+remoting/host/linux/fd_string_reader.cc	88	ReadContentsOfFile	read_contents_of_file
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::ReadFromPipe	FdStringReader::read_from_pipe
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::ReadFromFile	FdStringReader::read_from_file
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::FdStringReader	FdStringReader::read_from_pipe
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::FdStringReader	FdStringReader::read_from_pipe
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::OnFdReadable	FdStringReader::on_fd_readable
+remoting/host/linux/fd_string_reader.cc	88	FdStringReader::OnReadComplete	FdStringReader::on_read_complete
+remoting/host/linux/scoped_glib.h	14	(file)	missing GLib GVariant ownership; GLib is not in any crate
+remoting/host/linux/scoped_glib.cc	14	(file)	missing needs GVariant, from GLib, which no crate has
+remoting/host/linux/scoped_glib.cc	14	GVariantDeleter::operator()	missing needs GVariant, from GLib, which no crate has
+remoting/host/linux/scoped_glib.cc	14	TakeGVariant	missing needs GVariant, from GLib, which no crate has
+remoting/host/linux/gnome_display_config.h	91	(file)	module linux::gnome_display_config
+remoting/host/linux/gnome_display_config.cc	328	(file)	module linux::gnome_display_config
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::GetScreenId	GnomeDisplayConfig::get_screen_id
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::MonitorInfo::GetCurrentMode	MonitorInfo::get_current_mode
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::AddMonitorFromVariant	GnomeDisplayConfig::add_monitor_from_variant
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::AddLogicalMonitorFromVariant	GnomeDisplayConfig::add_logical_monitor_from_variant
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::BuildMonitorsConfigParameters	GnomeDisplayConfig::build_monitors_config_parameters
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::FindMonitor	GnomeDisplayConfig::find_monitor_mut
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::SwitchLayoutMode	GnomeDisplayConfig::switch_layout_mode
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::Relayout	GnomeDisplayConfig::relayout
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::RemoveInvalidMonitors	GnomeDisplayConfig::remove_invalid_monitors
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::GetLayoutInfo	GnomeDisplayConfig::get_layout_info
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::GetLayoutDirection	GnomeDisplayConfig::get_layout_direction
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::GetLayoutAlignment	GnomeDisplayConfig::get_layout_alignment
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::PackVertically	GnomeDisplayConfig::pack_vertically
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::Transpose	GnomeDisplayConfig::transpose
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::NormalizeMonitorOffsets	GnomeDisplayConfig::normalize_monitor_offsets
+remoting/host/linux/gnome_display_config.cc	328	GnomeDisplayConfig::GetLayoutSize	GnomeDisplayConfig::get_layout_size
+remoting/host/linux/input_injector_constants_linux.h	10	(file)	module linux::input_injector_constants_linux
+remoting/host/linux/lock_state_tracker.h	14	(file)	module linux::lock_state_tracker
+remoting/host/linux/lock_state_tracker.h	14	LockStateTracker::Start	LockStateTracker::start
+remoting/host/linux/lock_state_tracker.h	14	LockStateTracker::GetCapsLockState	LockStateTracker::get_caps_lock_state
+remoting/host/linux/lock_state_tracker.h	14	LockStateTracker::GetNumLockState	LockStateTracker::get_num_lock_state
+remoting/host/linux/lock_state_tracker.h	14	LockStateTracker::SetExpectedCapsLockState	LockStateTracker::set_expected_caps_lock_state
+remoting/host/linux/lock_state_tracker.h	14	LockStateTracker::SetExpectedNumLockState	LockStateTracker::set_expected_num_lock_state
+remoting/host/linux/portal_desktop_resizer.h	29	(file)	module linux::portal_desktop_resizer
+remoting/host/linux/portal_desktop_resizer.cc	50	(file)	missing a Rust value has no weak pointer to itself; a caller that needs one keeps the resizer in an Rc
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::PortalDesktopResizer	PortalDesktopResizer::new
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::GetCurrentResolution	PortalDesktopResizer::get_current_resolution
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::GetSupportedResolutions	PortalDesktopResizer::get_supported_resolutions
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::SetResolution	PortalDesktopResizer::set_resolution
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::RestoreResolution	PortalDesktopResizer::restore_resolution
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::SetVideoLayout	PortalDesktopResizer::set_video_layout
+remoting/host/linux/portal_desktop_resizer.cc	50	PortalDesktopResizer::GetWeakPtr	missing a Rust value has no weak pointer to itself; a caller that needs one keeps the resizer in an Rc
+remoting/host/mojo_video_capturer_list.h	29	(file)	module mojo_video_capturer_list
+remoting/host/mojo_video_capturer_list.cc	32	(file)	module mojo_video_capturer_list
+remoting/host/mojo_video_capturer_list.cc	32	MojoVideoCapturerList::CreateVideoCapturer	MojoVideoCapturerList::create_video_capturer
+remoting/host/mojo_video_capturer_list.cc	32	MojoVideoCapturerList::IsEmpty	MojoVideoCapturerList::is_empty
+remoting/host/mojo_video_capturer_list.cc	32	MojoVideoCapturerList::Clear	MojoVideoCapturerList::clear
+remoting/host/resources.h	7	(file)	missing LoadResources is defined in resources_linux.cc, which is not in this slice

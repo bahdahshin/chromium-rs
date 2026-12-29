@@ -1,0 +1,85 @@
+# C++ file	lines	function	in Rust
+net/cert/ev_root_ca_metadata.h	55	(file)	EVRootCAMetadata
+net/cert/ev_root_ca_metadata.cc	113	(file)	EVRootCAMetadata
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::GetInstance	EVRootCAMetadata::with_instance
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::CreateForTesting	EVRootCAMetadata::from_metadata_list
+net/cert/ev_root_ca_metadata.cc	113	OIDStringToDER	oid_string_to_der
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::IsEVPolicyOID	EVRootCAMetadata::is_ev_policy_oid
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::HasEVPolicyOID	EVRootCAMetadata::has_ev_policy_oid
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::AddEVCA	EVRootCAMetadata::add_ev_ca
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::RemoveEVCA	EVRootCAMetadata::remove_ev_ca
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::IsEVPolicyOID	other-system Android
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::HasEVPolicyOID	other-system Android
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::AddEVCA	other-system Android
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::RemoveEVCA	other-system Android
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::EVRootCAMetadata	EVRootCAMetadata::from_generated_metadata
+net/cert/ev_root_ca_metadata.cc	113	EVRootCAMetadata::EVRootCAMetadata	EVRootCAMetadata::from_metadata_list
+net/cert/internal/cert_issuer_source_aia.h	22	(file)	CertIssuerSourceAia, ParsedCertificate, CertificateParser, PemTokenizer, CertIssuerSource, CertIssuerSourceRequest
+net/cert/internal/cert_issuer_source_aia.cc	140	(file)	TIMEOUT_MILLISECONDS, MAX_RESPONSE_BYTES, MAX_FETCHES_PER_CERT, AiaParsing, create_crypto_buffer
+net/cert/internal/cert_issuer_source_aia.cc	140	ParseCertFromDer	parse_cert_from_der
+net/cert/internal/cert_issuer_source_aia.cc	140	ParseCertsFromCms	parse_certs_from_cms
+net/cert/internal/cert_issuer_source_aia.cc	140	ParseCertFromPem	parse_cert_from_pem
+net/cert/internal/cert_issuer_source_aia.cc	140	AiaRequest::GetNext	CertIssuerSourceRequest::get_next
+net/cert/internal/cert_issuer_source_aia.cc	140	AiaRequest::AddCertFetcherRequest	AiaRequest::add_cert_fetcher_request
+net/cert/internal/cert_issuer_source_aia.cc	140	AiaRequest::AddCompletedFetchToResults	AiaRequest::add_completed_fetch_to_results
+net/cert/internal/cert_issuer_source_aia.cc	140	CertIssuerSourceAia::CertIssuerSourceAia	CertIssuerSourceAia::new
+net/cert/internal/cert_issuer_source_aia.cc	140	CertIssuerSourceAia::SyncGetIssuersOf	CertIssuerSource::sync_get_issuers_of
+net/cert/internal/cert_issuer_source_aia.cc	140	CertIssuerSourceAia::AsyncGetIssuersOf	CertIssuerSource::async_get_issuers_of
+net/cert/qwac.h	64	(file)	CABF_BR_EV_OID, QcStatement, QwacQcStatementsStatus, QwacPoliciesStatus, QwacEkuStatus, ExtendedKeyUsage
+net/cert/qwac.cc	119	(file)	OID constants of qwac.h, with the other OID constants
+net/cert/qwac.cc	119	ParseQcStatements	parse_qc_statements
+net/cert/qwac.cc	119	ParseQcTypeInfo	parse_qc_type_info
+net/cert/qwac.cc	119	HasQwacQcStatements	has_qwac_qc_statements
+net/cert/qwac.cc	119	Has1QwacPolicies	has_1_qwac_policies
+net/cert/qwac.cc	119	Has2QwacPolicies	has_2_qwac_policies
+net/cert/qwac.cc	119	Has2QwacEku	has_2_qwac_eku
+net/cert/two_qwac.h	49	(file)	JwsSigAlg, Jades2QwacHeader, TwoQwacCertBinding, X509CertFactory, JwsCrypto, SpkiKeyKind
+net/cert/two_qwac.h	49	TwoQwacCertBinding::header	TwoQwacCertBinding::header
+net/cert/two_qwac.h	49	TwoQwacCertBinding::header_string	TwoQwacCertBinding::header_string
+net/cert/two_qwac.cc	281	(file)	ETSI_HASH_OBJECT_ID_BY_URI_HASH, list_contains_string
+net/cert/two_qwac.cc	281	ParseJades2QwacHeader	parse_jades2_qwac_header
+net/cert/two_qwac.cc	281	TwoQwacCertBinding::TwoQwacCertBinding	TwoQwacCertBinding::new
+net/cert/two_qwac.cc	281	TwoQwacCertBinding::Parse	TwoQwacCertBinding::parse
+net/cert/two_qwac.cc	281	TwoQwacCertBinding::VerifySignature	TwoQwacCertBinding::verify_signature
+net/cert/two_qwac.cc	281	TwoQwacCertBinding::BindsTlsCert	TwoQwacCertBinding::binds_tls_cert
+net/dns/dns_udp_tracker.h	45	(file)	DnsUdpTracker, DefaultTickClock
+net/dns/dns_udp_tracker.h	45	DnsUdpTracker::low_entropy	DnsUdpTracker::low_entropy
+net/dns/dns_udp_tracker.h	45	DnsUdpTracker::set_tick_clock_for_testing	DnsUdpTracker::set_tick_clock_for_testing
+net/dns/dns_udp_tracker.cc	116	(file)	LowEntropyReason, LOW_ENTROPY_REASON_HISTOGRAM, QueryData
+net/dns/dns_udp_tracker.cc	116	RecordLowEntropyUma	DnsUdpTracker::record_low_entropy_uma
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::RecordQuery	DnsUdpTracker::record_query
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::RecordResponseId	DnsUdpTracker::record_response_id
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::RecordConnectionError	DnsUdpTracker::record_connection_error
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::PurgeOldRecords	DnsUdpTracker::purge_old_records
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::SaveQuery	DnsUdpTracker::save_query
+net/dns/dns_udp_tracker.cc	116	DnsUdpTracker::SaveIdMismatch	DnsUdpTracker::save_id_mismatch
+net/dns/public/scoped_res_state.h	21	(file)	ScopedResState, ResState, ResolvLibrary, MAXNS, RES_INIT, NS_DEFAULTPORT
+net/dns/public/scoped_res_state.cc	37	(file)	ResState
+net/dns/public/scoped_res_state.cc	37	ScopedResState::ScopedResState	ScopedResState::new
+net/dns/public/scoped_res_state.cc	37	ScopedResState::~ScopedResState	builtin Drop
+net/dns/public/scoped_res_state.cc	37	ScopedResState::IsValid	ScopedResState::is_valid
+net/dns/public/scoped_res_state.cc	37	ScopedResState::state	ScopedResState::state
+net/dns/public/resolv_reader.h	20	(file)	ResolvReader
+net/dns/public/resolv_reader.cc	98	(file)	ResolvReader
+net/dns/public/resolv_reader.cc	98	ResolvReader::GetResState	ResolvReader::get_res_state
+net/dns/public/resolv_reader.cc	98	ResolvReader::IsLikelySystemdResolved	ResolvReader::is_likely_systemd_resolved
+net/dns/public/resolv_reader.cc	98	GetNameservers	get_nameservers
+net/dns/serial_worker.h	56	(file)	WorkItem, ThreadPool, QueueThreadPool, SerialWorkerHooks, SerialWorker
+net/dns/serial_worker.h	56	SerialWorker::WorkItem::DoWork	WorkItem::do_work
+net/dns/serial_worker.h	56	SerialWorker::IsCancelled	SerialWorker::is_cancelled
+net/dns/serial_worker.h	56	SerialWorker::CreateWorkItem	SerialWorkerHooks::create_work_item
+net/dns/serial_worker.h	56	SerialWorker::OnWorkFinished	SerialWorkerHooks::on_work_finished
+net/dns/serial_worker.cc	137	(file)	DEFAULT_BACKOFF_POLICY, State, Inner
+net/dns/serial_worker.cc	137	DoWork	post_do_work
+net/dns/serial_worker.cc	137	SerialWorker::WorkItem::FollowupWork	WorkItem::followup_work
+net/dns/serial_worker.cc	137	SerialWorker::SerialWorker	SerialWorker::new
+net/dns/serial_worker.cc	137	SerialWorker::WorkNow	SerialWorker::work_now
+net/dns/serial_worker.cc	137	SerialWorker::WorkNowInternal	work_now_internal
+net/dns/serial_worker.cc	137	SerialWorker::Cancel	SerialWorker::cancel
+net/dns/serial_worker.cc	137	SerialWorker::OnDoWorkFinished	on_do_work_finished
+net/dns/serial_worker.cc	137	SerialWorker::OnFollowupWorkFinished	on_followup_work_finished
+net/dns/serial_worker.cc	137	SerialWorker::RerunWork	rerun_work
+net/dns/serial_worker.cc	137	SerialWorker::GetBackoffEntryForTesting	SerialWorker::backoff_entry_for_testing
+net/dns/serial_worker.cc	137	SerialWorker::GetRetryTimerForTesting	SerialWorker::retry_timer_is_running
+net/dns/serial_worker.cc	137	SerialWorker::GetFailureCount	SerialWorker::failure_count
+net/dns/serial_worker.cc	137	SerialWorker::AsWeakPtr	SerialWorker::as_weak_ptr

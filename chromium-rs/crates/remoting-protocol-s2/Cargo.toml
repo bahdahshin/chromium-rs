@@ -1,0 +1,19 @@
+[package]
+name = "remoting-protocol-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/protocol"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-lens-s1 = { path = "../components-lens-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-codec-s1 = { path = "../remoting-codec-s1" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }

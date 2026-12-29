@@ -1,0 +1,132 @@
+# C++ file	lines	function	in Rust
+printing/pdf_render_settings.h	45	(file)	Mode, LAST and PdfRenderSettings; the Windows modes are left out
+printing/pdf_render_settings.h	45	PdfRenderSettings::PdfRenderSettings	builtin Default
+printing/pdf_render_settings.h	45	PdfRenderSettings::PdfRenderSettings	PdfRenderSettings::new
+printing/pdf_render_settings.h	45	PdfRenderSettings::~PdfRenderSettings	builtin Drop
+printing/print_job_constants.h	175	(file)	constants and the position and scaling enums
+printing/print_job_constants.cc	92	(file)	all string, int and float constants
+printing/pwg_raster_settings.h	21	(file)	PwgRasterTransformType and PwgRasterSettings
+printing/client_info_helpers.h	14	(file)	size constants
+printing/client_info_helpers.cc	34	(file)	no file-level code
+printing/client_info_helpers.cc	34	ValidateClientType	validate_client_type
+printing/client_info_helpers.cc	34	IsValidChar	is_valid_char
+printing/client_info_helpers.cc	34	ValidateStringMember	validate_string_member
+printing/client_info_helpers.cc	34	ValidateClientInfoItem	validate_client_info_item
+printing/cups_printer_status_reason_ash.h	32	(file)	CupsPrinterStatusReason and CupsPrinterStatusSeverity
+printing/image.h	26	(file)	no file-level code
+printing/image.h	26	Image::size	Image::size
+printing/image.h	26	Image::Color	Image::color
+printing/image.cc	20	(file)	no file-level code
+printing/image.cc	20	Image::Image	Image::new
+printing/image.cc	20	Image::pixel_at	Image::pixel_at
+printing/native_drawing_context.h	18	(file)	Linux type only; Windows and Apple left out
+printing/metafile.h	79	(file)	MetafilePlayer and Metafile interfaces
+printing/metafile.h	79	MetafilePlayer::SafePlayback	other-system Windows
+printing/metafile.h	79	MetafilePlayer::RenderPage	other-system Apple
+printing/metafile.h	79	MetafilePlayer::GetDataAsVector	MetafilePlayer::get_data_as_vector
+printing/metafile.h	79	MetafilePlayer::GetDataAsSharedMemoryRegion	MetafilePlayer::get_data_as_shared_memory_region
+printing/metafile.h	79	MetafilePlayer::ShouldCopySharedMemoryRegionData	MetafilePlayer::should_copy_shared_memory_region_data
+printing/metafile.h	79	MetafilePlayer::GetDataType	MetafilePlayer::get_data_type
+printing/metafile.h	79	MetafilePlayer::SaveToFileDescriptor	other-system Android
+printing/metafile.h	79	MetafilePlayer::SaveTo	MetafilePlayer::save_to
+printing/metafile.h	79	Metafile::Init	Metafile::init
+printing/metafile.h	79	Metafile::InitFromData	Metafile::init_from_data
+printing/metafile.h	79	Metafile::StartPage	Metafile::start_page
+printing/metafile.h	79	Metafile::FinishPage	Metafile::finish_page
+printing/metafile.h	79	Metafile::FinishDocument	Metafile::finish_document
+printing/metafile.h	79	Metafile::GetDataSize	Metafile::get_data_size
+printing/metafile.h	79	Metafile::GetData	Metafile::get_data
+printing/metafile.h	79	Metafile::GetPageBounds	Metafile::get_page_bounds
+printing/metafile.h	79	Metafile::GetPageCount	Metafile::get_page_count
+printing/metafile.h	79	Metafile::context	Metafile::context
+printing/metafile.h	79	Metafile::Playback	other-system Windows
+printing/metafile.cc	55	(file)	Metafile overrides of MetafilePlayer; constructors are defaults
+printing/metafile.cc	55	Metafile::GetDataAsVector	metafile_get_data_as_vector
+printing/metafile.cc	55	Metafile::GetDataAsSharedMemoryRegion	metafile_get_data_as_shared_memory_region
+printing/metafile.cc	55	Metafile::SaveTo	metafile_save_to
+printing/metafile_agent.h	10	(file)	no file-level code
+printing/metafile_agent.cc	17	(file)	no file-level code
+printing/metafile_agent.cc	17	GetAgentImpl	get_agent_impl
+printing/metafile_agent.cc	17	SetAgent	set_agent
+printing/metafile_agent.cc	17	GetAgent	get_agent
+printing/page_range.h	21	(file)	PageRange struct, PageRanges and kMaxPage
+printing/page_range.h	21	PageRange::operator<	builtin PartialOrd
+printing/page_range.cc	24	(file)	no file-level code
+printing/page_range.cc	24	PageRange::Normalize	PageRange::normalize
+printing/page_setup.h	63	(file)	PageMargins and PageSetup
+printing/page_setup.h	63	PageSetup::physical_size	physical_size
+printing/page_setup.h	63	PageSetup::overlay_area	overlay_area
+printing/page_setup.h	63	PageSetup::content_area	content_area
+printing/page_setup.h	63	PageSetup::printable_area	printable_area
+printing/page_setup.h	63	PageSetup::effective_margins	effective_margins
+printing/page_setup.h	63	PageSetup::requested_margins	requested_margins
+printing/page_setup.h	63	PageSetup::forced_margins	forced_margins
+printing/page_setup.h	63	PageSetup::text_height	text_height
+printing/page_setup.cc	160	(file)	no file-level code
+printing/page_setup.cc	160	IsValidPrintableArea	is_valid_printable_area
+printing/page_setup.cc	160	PageMargins::PageMargins	builtin Default
+printing/page_setup.cc	160	PageMargins::PageMargins	PageMargins::new
+printing/page_setup.cc	160	PageMargins::Clear	PageMargins::clear
+printing/page_setup.cc	160	PageMargins::ToString	PageMargins::fmt
+printing/page_setup.cc	160	PageMargins::IsEmpty	PageMargins::is_empty
+printing/page_setup.cc	160	PageSetup::PageSetup	builtin Default
+printing/page_setup.cc	160	PageSetup::PageSetup	PageSetup::new
+printing/page_setup.cc	160	PageSetup::GetSymmetricalPrintableArea	PageSetup::get_symmetrical_printable_area
+printing/page_setup.cc	160	PageSetup::Clear	PageSetup::clear
+printing/page_setup.cc	160	PageSetup::Init	PageSetup::init
+printing/page_setup.cc	160	PageSetup::SetRequestedMargins	PageSetup::set_requested_margins
+printing/page_setup.cc	160	PageSetup::ForceRequestedMargins	PageSetup::force_requested_margins
+printing/page_setup.cc	160	PageSetup::FlipOrientation	PageSetup::flip_orientation
+printing/page_setup.cc	160	PageSetup::SetRequestedMarginsAndCalculateSizes	PageSetup::set_requested_margins_and_calculate_sizes
+printing/page_setup.cc	160	PageSetup::CalculateSizesWithinRect	PageSetup::calculate_sizes_within_rect
+printing/print_job_constants_cups.h	87	(file)	CUPS constants; PpdColorSetting is macOS only
+printing/print_job_constants_cups.h	87	PpdColorSetting::PpdColorSetting	other-system Apple
+printing/print_job_constants_cups.cc	83	(file)	CUPS constants
+printing/print_job_constants_cups.cc	83	GetKnownPpdColorSettings	other-system Apple
+printing/printing_features.h	35	(file)	features and feature parameters; Windows features left out
+printing/printing_features.cc	38	(file)	features and feature parameters; Windows features left out
+printing/units.h	33	(file)	constants; kDefaultMacDpi is macOS only
+printing/units.cc	19	(file)	no file-level code
+printing/units.cc	19	ConvertUnit	convert_unit
+printing/units.cc	19	ConvertUnitFloat	convert_unit_float
+printing/nup_parameters.h	19	(file)	NupParameters class
+printing/nup_parameters.h	19	NupParameters::landscape	NupParameters::landscape
+printing/nup_parameters.h	19	NupParameters::num_pages_on_x_axis	NupParameters::num_pages_on_x_axis
+printing/nup_parameters.h	19	NupParameters::num_pages_on_y_axis	NupParameters::num_pages_on_y_axis
+printing/nup_parameters.cc	54	(file)	no file-level code
+printing/nup_parameters.cc	54	NupParameters::NupParameters	NupParameters::new
+printing/nup_parameters.cc	54	NupParameters::IsSupported	NupParameters::is_supported
+printing/nup_parameters.cc	54	NupParameters::SetParameters	NupParameters::set_parameters
+printing/page_number.h	39	(file)	PageNumber class
+printing/page_number.h	39	PageNumber::ToUint	PageNumber::to_uint
+printing/page_number.h	39	PageNumber::npos	PageNumber::npos
+printing/page_number.h	39	operator<<	PageNumber::fmt
+printing/page_number.cc	73	(file)	no file-level code
+printing/page_number.cc	73	PageNumber::PageNumber	PageNumber::new
+printing/page_number.cc	73	PageNumber::PageNumber	builtin Default
+printing/page_number.cc	73	PageNumber::Init	PageNumber::init
+printing/page_number.cc	73	PageNumber::operator++	PageNumber::increment
+printing/page_number.cc	73	PageNumber::operator==	PageNumber::eq
+printing/page_number.cc	73	PageNumber::operator!=	builtin PartialEq
+printing/page_number.cc	73	PageNumber::GetPages	PageNumber::get_pages
+printing/printer_query_result.h	13	(file)	PrinterQueryResult enum
+printing/printer_status.h	69	(file)	PrinterStatus, PrinterReason, Reason and Severity
+printing/printer_status.cc	106	(file)	no file-level code
+printing/printer_status.cc	106	PrinterStatus::PrinterReason::ReasonName	PrinterReason::reason_name
+printing/printer_status.cc	106	PrinterStatus::PrinterReason::SeverityName	PrinterReason::severity_name
+printing/printer_status.cc	106	PrinterStatus::AllReasonsAsString	PrinterStatus::all_reasons_as_string
+printing/windows_types.h	5	(file)	constants and types: see the module docs
+content/browser/indexed_db/indexed_db_data_loss_info.h	11	(file)	IndexedDBDataLossInfo struct
+content/browser/indexed_db/indexed_db_database_error.h	23	(file)	DatabaseError class
+content/browser/indexed_db/indexed_db_database_error.h	23	DatabaseError::code	DatabaseError::code
+content/browser/indexed_db/indexed_db_database_error.h	23	DatabaseError::message	DatabaseError::message
+content/browser/indexed_db/indexed_db_database_error.cc	14	(file)	no file-level code
+content/browser/indexed_db/indexed_db_database_error.cc	14	DatabaseError::DatabaseError	DatabaseError::from_code
+content/browser/indexed_db/indexed_db_database_error.cc	14	DatabaseError::DatabaseError	DatabaseError::from_utf8
+content/browser/indexed_db/indexed_db_database_error.cc	14	DatabaseError::DatabaseError	DatabaseError::from_utf16
+content/browser/indexed_db/instance/blob_endpoint.h	19	(file)	BlobEndpoint trait
+content/browser/indexed_db/instance/blob_endpoint.h	19	BlobEndpoint::AddReceiver	BlobEndpoint::add_receiver
+content/browser/indexed_db/instance/blob_endpoint.h	19	BlobEndpoint::ReleaseDatabaseResources	BlobEndpoint::release_database_resources
+content/browser/indexed_db/instance/lock_request_data.h	15	(file)	LockRequestData struct; the key is LockRequestData::key
+content/browser/indexed_db/instance/lock_request_data.cc	8	(file)	no file-level code
+content/browser/indexed_db/instance/lock_request_data.cc	8	LockRequestData::LockRequestData	LockRequestData::new

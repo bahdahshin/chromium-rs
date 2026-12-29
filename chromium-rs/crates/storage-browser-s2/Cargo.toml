@@ -1,0 +1,16 @@
+[package]
+name = "storage-browser-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's storage/browser/file_system"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-url-matcher-s1 = { path = "../components-url-matcher-s1" }
+storage-browser-s1 = { path = "../storage-browser-s1" }

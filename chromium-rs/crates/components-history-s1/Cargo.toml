@@ -1,0 +1,24 @@
+[package]
+name = "components-history-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/history/core/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-viz-s1 = { path = "../components-viz-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+query-parser = { path = "../query-parser" }
+url-s2 = { path = "../url-s2" }
+url-s1 = { path = "../url-s1" }
+url-s3 = { path = "../url-s3" }
+url-4 = { path = "../url-4" }
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -1,0 +1,27 @@
+[package]
+name = "components-omnibox-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/omnibox/browser"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-feed-s1 = { path = "../components-feed-s1" }
+components-history-s1 = { path = "../components-history-s1" }
+components-history-s2 = { path = "../components-history-s2" }
+components-segmentation-platform-s5 = { path = "../components-segmentation-platform-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-trusted-vault-s1 = { path = "../components-trusted-vault-s1" }
+sql-s1 = { path = "../sql-s1" }
+sql-s2 = { path = "../sql-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }

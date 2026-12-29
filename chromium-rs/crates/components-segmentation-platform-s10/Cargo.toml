@@ -1,0 +1,29 @@
+[package]
+name = "components-segmentation-platform-s10"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/segmentation_platform/embedder/default_model"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s2 = { path = "../chrome-installer-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-optimization-guide-s13 = { path = "../components-optimization-guide-s13" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-segmentation-platform-s1 = { path = "../components-segmentation-platform-s1" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+components-segmentation-platform-s3 = { path = "../components-segmentation-platform-s3" }
+components-segmentation-platform-s6 = { path = "../components-segmentation-platform-s6" }
+components-segmentation-platform-s8 = { path = "../components-segmentation-platform-s8" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-sync-s8 = { path = "../components-sync-s8" }
+components-update-client-s3 = { path = "../components-update-client-s3" }
+components-variations-s3 = { path = "../components-variations-s3" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }

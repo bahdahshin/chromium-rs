@@ -1,0 +1,16 @@
+[package]
+name = "components-policy-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/policy/core/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-policy-s1 = { path = "../components-policy-s1" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-prefs-s1 = { path = "../components-prefs-s1" }

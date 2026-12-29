@@ -1,0 +1,98 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/attestation/attestation_flow.h	156	(file)	ServerProxy, AttestationFlow, FlowEnv, EnrollState, messages (proto types), CertProfileSpecificData; the callback types are aliases
+chromeos/ash/components/attestation/attestation_flow.h	156	ServerProxy::SendEnrollRequest	ServerProxy::send_enroll_request
+chromeos/ash/components/attestation/attestation_flow.h	156	ServerProxy::SendCertificateRequest	ServerProxy::send_certificate_request
+chromeos/ash/components/attestation/attestation_flow.h	156	ServerProxy::CheckIfAnyProxyPresent	ServerProxy::check_if_any_proxy_present
+chromeos/ash/components/attestation/attestation_flow.h	156	AttestationFlow::GetCertificate	AttestationFlow::get_certificate
+chromeos/ash/components/attestation/attestation_flow.h	156	AttestationFlowLegacy::set_ready_timeout	AttestationFlowLegacy::set_ready_timeout
+chromeos/ash/components/attestation/attestation_flow.h	156	AttestationFlowLegacy::ready_timeout	AttestationFlowLegacy::ready_timeout
+chromeos/ash/components/attestation/attestation_flow.h	156	AttestationFlowLegacy::set_retry_delay	AttestationFlowLegacy::set_retry_delay
+chromeos/ash/components/attestation/attestation_flow.h	156	AttestationFlowLegacy::retry_delay	AttestationFlowLegacy::retry_delay
+chromeos/ash/components/attestation/attestation_flow.cc	385	(file)	READY_TIMEOUT_IN_SECONDS, RETRY_DELAY_IN_MILLISECONDS (constants); AttestationFlowLegacy; to_proto_profile; device_setup_metadata; is_attestation_prepared
+chromeos/ash/components/attestation/attestation_flow.cc	385	ProfileToAttestationProtoEnum	to_proto_profile
+chromeos/ash/components/attestation/attestation_flow.cc	385	ToAcaType	to_aca_type
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlow::GetKeyTypeForProfile	get_key_type_for_profile
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::AttestationFlowLegacy	AttestationFlowLegacy::new
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::GetCertificate	AttestationFlow::get_certificate
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnEnrollmentCheckComplete	LegacyInner::on_enrollment_check_complete
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::GetFeatures	LegacyInner::get_features
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnGetFeaturesComplete	LegacyInner::on_get_features_complete
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::WaitForAttestationPrepared	LegacyInner::wait_for_attestation_prepared
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnPreparedCheckComplete	LegacyInner::on_prepared_check_complete
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::SendEnrollRequestToPCA	LegacyInner::send_enroll_request_to_pca
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::SendEnrollResponseToDaemon	LegacyInner::send_enroll_response_to_daemon
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnEnrollComplete	LegacyInner::on_enroll_complete
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::StartCertificateRequest	LegacyInner::start_certificate_request
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnGetKeyInfoComplete	LegacyInner::on_get_key_info_complete
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::SendCertificateRequestToPCA	LegacyInner::send_certificate_request_to_pca
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::SendCertificateResponseToDaemon	LegacyInner::send_certificate_response_to_daemon
+chromeos/ash/components/attestation/attestation_flow.cc	385	AttestationFlowLegacy::OnCertRequestFinished	LegacyInner::on_cert_request_finished
+chromeos/ash/components/attestation/attestation_flow.cc	385	ServerProxy::GetType	ServerProxy::get_type
+chromeos/ash/components/attestation/attestation_flow_integrated.h	78	(file)	AttestationFlowIntegrated; ACA server switch name as ATTESTATION_SERVER_SWITCH (from chromeos-ash-s14)
+chromeos/ash/components/attestation/attestation_flow_integrated.h	78	AttestationFlowIntegrated::set_ready_timeout_for_testing	AttestationFlowIntegrated::set_ready_timeout_for_testing
+chromeos/ash/components/attestation/attestation_flow_integrated.h	78	AttestationFlowIntegrated::set_retry_delay_for_testing	AttestationFlowIntegrated::set_retry_delay_for_testing
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	(file)	READY_TIMEOUT_SECONDS, RETRY_DELAY_MILLISECONDS, GET_CERTIFICATE_STATUS_NAME (constants); IntegratedInner
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	GetConfiguredACAType	aca_type_from_switch_value (the switch value is passed in)
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	IsPreparedWith	is_prepared_with
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	ProfileToAttestationProtoEnum	to_proto_profile
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::AttestationFlowIntegrated	AttestationFlowIntegrated::new
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::AttestationFlowIntegrated	AttestationFlowIntegrated::new
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::GetCertificate	AttestationFlow::get_certificate
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::GetFeatures	IntegratedInner::get_features
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::OnGetFeaturesComplete	IntegratedInner::on_get_features_complete
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::WaitForAttestationPrepared	IntegratedInner::wait_for_attestation_prepared
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::OnPreparedCheckComplete	IntegratedInner::on_prepared_check_complete
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::StartCertificateRequest	IntegratedInner::start_certificate_request
+chromeos/ash/components/attestation/attestation_flow_integrated.cc	228	AttestationFlowIntegrated::OnCertRequestFinished	IntegratedInner::on_cert_request_finished
+chromeos/ash/components/attestation/attestation_flow_factory.h	29	(file)	AttestationFlowFactory
+chromeos/ash/components/attestation/attestation_flow_factory.cc	31	(file)	no code outside functions
+chromeos/ash/components/attestation/attestation_flow_factory.cc	31	AttestationFlowFactory::Initialize	AttestationFlowFactory::initialize
+chromeos/ash/components/attestation/attestation_flow_factory.cc	31	AttestationFlowFactory::GetDefault	AttestationFlowFactory::get_default
+chromeos/ash/components/attestation/attestation_flow_factory.cc	31	AttestationFlowFactory::GetFallback	AttestationFlowFactory::get_fallback
+chromeos/ash/components/boca/babelorca/tachyon_registrar.h	35	(file)	TachyonRegistrar, SharedAuthedClient
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	(file)	TRAFFIC_ANNOTATION, MAX_RETRIES, UMA_NAME, on_response (private)
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::TachyonRegistrar	TachyonRegistrar::new
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::~TachyonRegistrar	builtin Drop
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::Register	TachyonRegistrar::register
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::GetTachyonToken	TachyonRegistrar::get_tachyon_token
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::ResetToken	TachyonRegistrar::reset_token
+chromeos/ash/components/boca/babelorca/tachyon_registrar.cc	98	TachyonRegistrar::OnResponse	on_response
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.h	65	(file)	SpeechRecognitionTranscript, Options, TranscriptSenderImpl
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	(file)	TRAFFIC_ANNOTATION, State, Shared, bytes_to_text, random_uuid_v4 (private)
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	GetTranscriptPartIndex	get_transcript_part_index
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	CreateRequestString	create_request_string
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::TranscriptSenderImpl	TranscriptSenderImpl::new
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::~TranscriptSenderImpl	builtin Drop
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::SendTranscriptionUpdate	TranscriptSender::send_transcription_update
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::GenerateMessage	TranscriptSenderImpl::generate_message
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::UpdateTranscripts	TranscriptSenderImpl::update_transcripts
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::Send	send
+chromeos/ash/components/boca/babelorca/transcript_sender_impl.cc	237	TranscriptSenderImpl::OnSendResponse	on_send_response
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.h	40	(file)	Options, TranscriptSenderRateLimiter, FinalResult
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.cc	56	(file)	TranscriptData, Inner, start_timer (private)
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.cc	56	TranscriptSenderRateLimiter::TranscriptSenderRateLimiter	TranscriptSenderRateLimiter::new
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.cc	56	TranscriptSenderRateLimiter::TranscriptSenderRateLimiter	TranscriptSenderRateLimiter::new
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.cc	56	TranscriptSenderRateLimiter::Send	TranscriptSenderRateLimiter::send
+chromeos/ash/components/boca/babelorca/transcript_sender_rate_limiter.cc	56	TranscriptSenderRateLimiter::DoSend	do_send
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.h	37	(file)	TRAFFIC_ANNOTATION, ResponseCallback, GetKioskReceiverRequest
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	(file)	replace_placeholders (private)
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::GetKioskReceiverRequest	GetKioskReceiverRequest::new
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::GetRelativeUrl	GetKioskReceiverRequest::get_relative_url
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::GetRequestBody	GetKioskReceiverRequest::get_request_body
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::OnSuccess	GetKioskReceiverRequest::on_success
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::OnError	GetKioskReceiverRequest::on_error
+chromeos/ash/components/boca/receiver/get_kiosk_receiver_request.cc	97	GetKioskReceiverRequest::GetRequestType	GetKioskReceiverRequest::get_request_type
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.h	43	(file)	UpdateKioskReceiverStateRequest, ResponseCallback, RELATIVE_URL_TEMPLATE
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	(file)	TRAFFIC_ANNOTATION, STATE_KEY
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::UpdateKioskReceiverStateRequest	UpdateKioskReceiverStateRequest::new
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::GetRelativeUrl	UpdateKioskReceiverStateRequest::get_relative_url
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::GetRequestBody	UpdateKioskReceiverStateRequest::get_request_body
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::OnSuccess	UpdateKioskReceiverStateRequest::on_success
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::OnError	UpdateKioskReceiverStateRequest::on_error
+chromeos/ash/components/boca/receiver/update_kiosk_receiver_state_request.cc	93	UpdateKioskReceiverStateRequest::GetRequestType	UpdateKioskReceiverStateRequest::get_request_type
+chromeos/ash/components/desks_storage/desk_sync_service_provider.h	18	(file)	DeskSyncService, DeskSyncServiceProvider
+chromeos/ash/components/desks_storage/desk_sync_service_provider.h	18	DeskSyncServiceProvider::Find	DeskSyncServiceProvider::find
+chromeos/ash/components/desks_storage/desk_sync_service_provider.cc	20	(file)	INSTANCE, DeskSyncServiceProviderRegistration
+chromeos/ash/components/desks_storage/desk_sync_service_provider.cc	20	DeskSyncServiceProvider::DeskSyncServiceProvider	DeskSyncServiceProviderRegistration::new
+chromeos/ash/components/desks_storage/desk_sync_service_provider.cc	20	DeskSyncServiceProvider::~DeskSyncServiceProvider	DeskSyncServiceProviderRegistration::drop
+chromeos/ash/components/desks_storage/desk_sync_service_provider.cc	20	DeskSyncServiceProvider::Get	get

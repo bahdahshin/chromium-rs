@@ -1,0 +1,29 @@
+[package]
+name = "components-password-manager-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/password_manager/core/browser/actor_login/internal"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-autofill-s3 = { path = "../components-autofill-s3" }
+components-autofill-s6 = { path = "../components-autofill-s6" }
+components-autofill-s8 = { path = "../components-autofill-s8" }
+components-feature-engagement-s1 = { path = "../components-feature-engagement-s1" }
+components-password-manager-s1 = { path = "../components-password-manager-s1" }
+components-password-manager-s2 = { path = "../components-password-manager-s2" }
+components-signin-s1 = { path = "../components-signin-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }

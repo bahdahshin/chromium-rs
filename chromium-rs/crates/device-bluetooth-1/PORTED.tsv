@@ -1,0 +1,207 @@
+# C++ file	lines	function	in Rust
+device/bluetooth/adapter.cc	552	(file)	missing the Mojo adapter is only partly ported: the device, socket, ConnectToService, rfcomm and local GATT service methods are missing (see the rows)
+device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceRequestDetails::ConnectToServiceRequestDetails	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::Adapter	Adapter::new
+device/bluetooth/adapter.cc	552	Adapter::~Adapter	Adapter::drop (the histograms of pending connects are not ported: metrics)
+device/bluetooth/adapter.cc	552	Adapter::ConnectToDevice	missing needs the device connection (Device::CreateGattConnection) and the Mojo Device object, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::GetDevices	Adapter::get_devices
+device/bluetooth/adapter.cc	552	Adapter::GetInfo	Adapter::get_info
+device/bluetooth/adapter.cc	552	Adapter::AddObserver	Adapter::add_observer
+device/bluetooth/adapter.cc	552	Adapter::RegisterAdvertisement	Adapter::register_advertisement
+device/bluetooth/adapter.cc	552	Adapter::SetDiscoverable	Adapter::set_discoverable
+device/bluetooth/adapter.cc	552	Adapter::SetName	Adapter::set_name
+device/bluetooth/adapter.cc	552	Adapter::StartDiscoverySession	Adapter::start_discovery_session
+device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceInsecurely	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::CreateRfcommServiceInsecurely	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::CreateLocalGattService	missing needs the local GATT service map and the Mojo GattService object, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::IsLeScatternetDualRoleSupported	Adapter::is_le_scatternet_dual_role_supported
+device/bluetooth/adapter.cc	552	Adapter::AdapterPresentChanged	Forwarder::adapter_present_changed
+device/bluetooth/adapter.cc	552	Adapter::AdapterPoweredChanged	Forwarder::adapter_powered_changed
+device/bluetooth/adapter.cc	552	Adapter::AdapterDiscoverableChanged	Forwarder::adapter_discoverable_changed
+device/bluetooth/adapter.cc	552	Adapter::AdapterDiscoveringChanged	Forwarder::adapter_discovering_changed
+device/bluetooth/adapter.cc	552	Adapter::DeviceAdded	Forwarder::device_added
+device/bluetooth/adapter.cc	552	Adapter::DeviceChanged	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows); the notification part is Forwarder::device_changed
+device/bluetooth/adapter.cc	552	Adapter::DeviceRemoved	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows); the notification part is Forwarder::device_removed
+device/bluetooth/adapter.cc	552	Adapter::GattServicesDiscovered	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::AllowConnectionsForUuid	Adapter::allow_connections_for_uuid
+device/bluetooth/adapter.cc	552	Adapter::OnGattServiceInvalidated	missing needs the local GATT service map and the Mojo GattService object, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnDeviceFetchedForInsecureServiceConnection	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::ProcessDeviceForInsecureServiceConnection	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::ProcessPendingInsecureServiceConnectionRequest	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::OnGattConnect	missing needs the device connection (Device::CreateGattConnection) and the Mojo Device object, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnRegisterAdvertisement	Adapter::register_advertisement
+device/bluetooth/adapter.cc	552	Adapter::OnRegisterAdvertisementError	Adapter::register_advertisement
+device/bluetooth/adapter.cc	552	Adapter::OnSetDiscoverable	Adapter::set_discoverable
+device/bluetooth/adapter.cc	552	Adapter::OnSetDiscoverableError	Adapter::set_discoverable
+device/bluetooth/adapter.cc	552	Adapter::OnSetName	Adapter::set_name
+device/bluetooth/adapter.cc	552	Adapter::OnSetNameError	Adapter::set_name
+device/bluetooth/adapter.cc	552	Adapter::OnStartDiscoverySession	Adapter::start_discovery_session
+device/bluetooth/adapter.cc	552	Adapter::OnDiscoverySessionError	Adapter::start_discovery_session
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToService	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceError	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceInsecurelyError	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurely	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurelyError	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::ExecuteConnectToServiceCallback	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.h	139	(file)	missing the mojom::Adapter trait is not implemented, because some of its methods are missing (see adapter.cc); the class is in mojo_adapter::Adapter
+device/bluetooth/advertisement.cc	36	(file)	Advertisement in advertisement.rs; the logging of the error code is not ported
+device/bluetooth/advertisement.cc	36	Advertisement::Advertisement	Advertisement::new
+device/bluetooth/advertisement.cc	36	Advertisement::~Advertisement	Advertisement::drop
+device/bluetooth/advertisement.cc	36	Advertisement::Unregister	Advertisement::unregister
+device/bluetooth/advertisement.cc	36	Advertisement::OnUnregister	on_unregister
+device/bluetooth/advertisement.cc	36	Advertisement::OnUnregisterError	on_unregister
+device/bluetooth/advertisement.h	23	(file)	Advertisement in advertisement.rs, which implements the Mojo trait
+device/bluetooth/bluetooth_adapter.cc	590	(file)	BluetoothAdapter in adapter.rs, discovery.rs, devices.rs, pairing.rs, platform.rs and gatt.rs; the socket, advertisement and device connection methods are Platform methods; CreateAdapter is BluetoothAdapter::create_adapter, the same function as bluetooth_adapter_stub.cc, which is compiled for the systems that the C++ guard excludes (Android, ChromeOS, Apple, Windows and Linux are left out)
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::CreateAdapter	BluetoothAdapter::create_adapter
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetWeakPtrForTesting	BluetoothAdapter::get_weak_ptr_for_testing
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::Shutdown	BluetoothAdapter::shutdown
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::AddObserver	BluetoothAdapter::add_observer
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RemoveObserver	BluetoothAdapter::remove_observer
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetSystemName	BluetoothAdapter::get_system_name
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::HasObserver	BluetoothAdapter::has_observer
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::CanPower	BluetoothAdapter::can_power
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetOsPermissionStatus	BluetoothAdapter::os_permission_status
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RequestSystemPermission	BluetoothAdapter::request_system_permission
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::SetPowered	BluetoothAdapter::set_powered
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::IsPeripheralRoleSupported	BluetoothAdapter::is_peripheral_role_supported
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RetrieveGattConnectedDevicesWithDiscoveryFilter	BluetoothAdapter::retrieve_gatt_connected_devices_with_discovery_filter
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::StartDiscoverySession	BluetoothAdapter::start_discovery_session
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::StartDiscoverySessionWithFilter	BluetoothAdapter::start_discovery_session_with_filter
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::MaybeUpdateFilter	BluetoothAdapter::maybe_update_filter
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RemoveDiscoverySession	BluetoothAdapter::remove_discovery_session
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetMergedDiscoveryFilter	BluetoothAdapter::get_merged_discovery_filter
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetDevices	BluetoothAdapter::get_devices
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetDevices	BluetoothAdapter::get_devices
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetDevice	BluetoothAdapter::get_device
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetDevice	BluetoothAdapter::get_device
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::AddPairingDelegate	BluetoothAdapter::add_pairing_delegate
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RemovePairingDelegate	BluetoothAdapter::remove_pairing_delegate
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::DefaultPairingDelegate	BluetoothAdapter::default_pairing_delegate
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::IsExtendedAdvertisementsAvailable	BluetoothAdapter::is_extended_advertisements_available
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::GetPendingAdvertisementsForTesting	Platform::pending_advertisements_for_testing (default: empty)
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::CreateLocalGattService	BluetoothAdapter::create_local_gatt_service
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyAdapterPresentChanged	BluetoothAdapter::notify_adapter_present_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyAdapterPoweredChanged	BluetoothAdapter::notify_adapter_powered_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceChanged	BluetoothAdapter::notify_device_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyAdapterDiscoveryChangeCompletedForTesting	BluetoothAdapter::notify_discovery_change_completed_for_testing
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDevicePairedChanged	BluetoothAdapter::notify_device_paired_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceConnectedStateChanged	BluetoothAdapter::notify_device_connected_state_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceBatteryChanged	BluetoothAdapter::notify_device_battery_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceBondedChanged	BluetoothAdapter::notify_device_bonded_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceIsBlockedByPolicyChanged	BluetoothAdapter::notify_device_is_blocked_by_policy_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattNeedsDiscovery	BluetoothAdapter::notify_gatt_needs_discovery
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDeviceMTUChanged	BluetoothAdapter::notify_device_mtu_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattServiceAdded	BluetoothAdapter::notify_gatt_service_added
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattServiceRemoved	BluetoothAdapter::notify_gatt_service_removed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattServiceChanged	BluetoothAdapter::notify_gatt_service_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NumDiscoverySessions	BluetoothAdapter::num_discovery_sessions
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NumScanningDiscoverySessions	BluetoothAdapter::num_scanning_discovery_sessions
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::ClearAllDevices	BluetoothAdapter::clear_all_devices
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattServicesDiscovered	BluetoothAdapter::notify_gatt_services_discovered
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattDiscoveryComplete	BluetoothAdapter::notify_gatt_discovery_complete
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattCharacteristicAdded	BluetoothAdapter::notify_gatt_characteristic_added
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattCharacteristicRemoved	BluetoothAdapter::notify_gatt_characteristic_removed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattDescriptorAdded	BluetoothAdapter::notify_gatt_descriptor_added
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattDescriptorRemoved	BluetoothAdapter::notify_gatt_descriptor_removed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattCharacteristicValueChanged	BluetoothAdapter::notify_gatt_characteristic_value_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyGattDescriptorValueChanged	BluetoothAdapter::notify_gatt_descriptor_value_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter:: NotifyLowEnergyScanSessionHardwareOffloadingStatusChanged	BluetoothAdapter::notify_low_energy_scan_session_hardware_offloading_status_changed
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::StartOrStopDiscoveryCallback::StartOrStopDiscoveryCallback	StartOrStopDiscoveryCallback::for_start
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::StartOrStopDiscoveryCallback::StartOrStopDiscoveryCallback	StartOrStopDiscoveryCallback::for_stop
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::BluetoothAdapter	BluetoothAdapter::new
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::~BluetoothAdapter	BluetoothAdapter::drop
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::ServiceOptions::ServiceOptions	builtin Default: ServiceOptions derives Default
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::ServiceOptions::~ServiceOptions	builtin nothing to drop: ServiceOptions has no Drop
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::SetPoweredCallbacks::SetPoweredCallbacks	builtin struct literal in BluetoothAdapter::set_powered
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::SetPoweredCallbacks::~SetPoweredCallbacks	builtin dropped with set_powered_callbacks
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::StartOrStopDiscoveryCallback::~StartOrStopDiscoveryCallback	builtin dropped with its Closure fields
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RunPendingPowerCallbacks	BluetoothAdapter::run_pending_power_callbacks
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::OnDiscoveryChangeComplete	BluetoothAdapter::on_discovery_change_complete
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::UpdateDiscoveryState	BluetoothAdapter::update_discovery_state
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::ProcessDiscoveryQueue	BluetoothAdapter::process_discovery_queue
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::NotifyDiscoveryError	BluetoothAdapter::notify_discovery_error
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::MarkDiscoverySessionsAsInactive	BluetoothAdapter::mark_discovery_sessions_as_inactive
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::DeleteDeviceForTesting	BluetoothAdapter::delete_device_for_testing
+device/bluetooth/bluetooth_adapter.cc	590	BluetoothAdapter::RemoveTimedOutDevices	BluetoothAdapter::remove_timed_out_devices
+device/bluetooth/bluetooth_adapter.h	440	(file)	Platform, Observer, AdapterDevice and the GATT traits in platform.rs and gatt.rs; the socket, advertisement and device connection methods are Platform methods, and the scan session is Platform::start_low_energy_scan_session
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::~Observer	builtin trait objects drop by themselves
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::AdapterPresentChanged	Observer::adapter_present_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::AdapterPoweredChanged	Observer::adapter_powered_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::AdapterDiscoverableChanged	Observer::adapter_discoverable_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::AdapterDiscoveringChanged	Observer::adapter_discovering_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceAdded	Observer::device_added
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DiscoveryChangeCompletedForTesting	Observer::discovery_change_completed_for_testing
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceChanged	Observer::device_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceAddressChanged	Observer::device_address_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceAdvertisementReceived	Observer::device_advertisement_received_with_data
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceBondedChanged	Observer::device_bonded_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DevicePairedChanged	Observer::device_paired_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceMTUChanged	Observer::device_mtu_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceAdvertisementReceived	Observer::device_advertisement_received
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceConnectedStateChanged	Observer::device_connected_state_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceBlockedByPolicyChanged	Observer::device_blocked_by_policy_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceBatteryChanged	Observer::device_battery_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::DeviceRemoved	Observer::device_removed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattServiceAdded	Observer::gatt_service_added
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattServiceRemoved	Observer::gatt_service_removed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattServicesDiscovered	Observer::gatt_services_discovered
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattDiscoveryCompleteForService	Observer::gatt_discovery_complete_for_service
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattNeedsDiscovery	Observer::gatt_needs_discovery
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattServiceChanged	Observer::gatt_service_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattCharacteristicAdded	Observer::gatt_characteristic_added
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattCharacteristicRemoved	Observer::gatt_characteristic_removed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattDescriptorAdded	Observer::gatt_descriptor_added
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattDescriptorRemoved	Observer::gatt_descriptor_removed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattCharacteristicValueChanged	Observer::gatt_characteristic_value_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::GattDescriptorValueChanged	Observer::gatt_descriptor_value_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Observer::LowEnergyScanSessionHardwareOffloadingStatusChanged	Observer::low_energy_scan_session_hardware_offloading_status_changed
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::Initialize	Platform::initialize
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetAddress	Platform::get_address
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetName	Platform::get_name
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetName	Platform::set_name
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::IsInitialized	Platform::is_initialized
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::IsPresent	Platform::is_present
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::IsPowered	Platform::is_powered
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::IsDiscoverable	Platform::is_discoverable
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetDiscoverable	Platform::set_discoverable
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetDiscoverableTimeout	Platform::get_discoverable_timeout
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::IsDiscovering	Platform::is_discovering
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetUUIDs	Platform::get_uuids
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::CreateRfcommService	BluetoothAdapter::create_rfcomm_service (Platform)
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::CreateL2capService	BluetoothAdapter::create_l2cap_service (Platform)
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::RegisterAdvertisement	Platform::register_advertisement
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetAdvertisingInterval	Platform::set_advertising_interval
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::ResetAdvertising	Platform::reset_advertising
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::ConnectDevice	Platform::connect_device
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetGattService	Platform::get_gatt_service
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetServiceAllowList	Platform::set_service_allow_list
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetSimpleSecurePairingEnabled	Platform::set_simple_secure_pairing_enabled
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetLowEnergyScanSessionHardwareOffloadingStatus	Platform::get_low_energy_scan_session_hardware_offloading_status
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::StartLowEnergyScanSession	Platform::start_low_energy_scan_session
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetSupportedRoles	Platform::get_supported_roles
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetStandardChromeOSAdapterName	Platform::set_standard_chromeos_adapter_name
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::GetWeakPtr	BluetoothAdapter::get_weak_ptr
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::SetPoweredImpl	Platform::set_powered_impl
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::StartScanWithFilter	Platform::start_scan_with_filter
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::UpdateFilter	Platform::update_filter
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::StopScan	Platform::stop_scan
+device/bluetooth/bluetooth_adapter.h	440	BluetoothAdapter::RemovePairingDelegateInternal	Platform::remove_pairing_delegate_internal
+device/bluetooth/bluetooth_adapter_factory.cc	150	(file)	BluetoothAdapterFactory in factory.rs, with get() for each platform; ClassicAdapterInitialized is other-system Windows
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::Get	BluetoothAdapterFactory::get (a thread-local handle for each platform)
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::IsBluetoothSupported	BluetoothAdapterFactory::is_bluetooth_supported
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::GetOsPermissionStatus	BluetoothAdapterFactory::get_os_permission_status
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::IsLowEnergySupported	BluetoothAdapterFactory::is_low_energy_supported
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::GetAdapter	BluetoothAdapterFactory::get_adapter
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::GetClassicAdapter	BluetoothAdapterFactory::get_classic_adapter
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::Shutdown	BluetoothAdapterFactory::shutdown
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::SetAdapterForTesting	BluetoothAdapterFactory::set_adapter_for_testing
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::HasSharedInstanceForTesting	BluetoothAdapterFactory::has_shared_instance_for_testing
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::GlobalOverrideValues::GetWeakPtr	GlobalOverrideValues::get_weak_ptr
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::InitGlobalOverrideValues	BluetoothAdapterFactory::init_global_override_values
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::AdapterInitialized	BluetoothAdapterFactory::adapter_initialized
+device/bluetooth/bluetooth_adapter_factory.cc	150	BluetoothAdapterFactory::ClassicAdapterInitialized	other-system Windows
+device/bluetooth/bluetooth_adapter_factory.h	61	(file)	BluetoothAdapterFactory and GlobalOverrideValues in factory.rs, with get() (see the row of the .cc file)
+device/bluetooth/bluetooth_adapter_factory.h	61	BluetoothAdapterFactory::GlobalOverrideValues::SetLESupported	GlobalOverrideValues::set_le_supported
+device/bluetooth/bluetooth_adapter_factory.h	61	BluetoothAdapterFactory::GlobalOverrideValues::GetLESupported	GlobalOverrideValues::get_le_supported
+device/bluetooth/bluetooth_adapter_stub.cc	6	(file)	create_adapter in adapter.rs
+device/bluetooth/bluetooth_adapter_stub.cc	6	BluetoothAdapter::CreateAdapter	BluetoothAdapter::create_adapter

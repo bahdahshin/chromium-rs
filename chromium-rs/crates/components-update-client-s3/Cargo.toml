@@ -1,0 +1,38 @@
+[package]
+name = "components-update-client-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/update_client/net"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s2 = { path = "../chrome-installer-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+crypto-s1 = { path = "../crypto-s1" }
+components-bookmarks-s2 = { path = "../components-bookmarks-s2" }
+components-optimization-guide-s13 = { path = "../components-optimization-guide-s13" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-update-client-s1 = { path = "../components-update-client-s1" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+components-zucchini-s2 = { path = "../components-zucchini-s2" }
+http-util = { path = "../http-util" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s6 = { path = "../net-base-s6" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+net-base-s1 = { path = "../net-base-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

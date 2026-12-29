@@ -1,0 +1,31 @@
+[package]
+name = "gpu-command-buffer-s16"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's gpu/command_buffer/client"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-updater-s2 = { path = "../chrome-updater-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-viz-s1 = { path = "../components-viz-s1" }
+dbus-s1 = { path = "../dbus-s1" }
+gpu-command-buffer-client-s1 = { path = "../gpu-command-buffer-client-s1" }
+gpu-command-buffer-s1 = { path = "../gpu-command-buffer-s1" }
+gpu-command-buffer-s11 = { path = "../gpu-command-buffer-s11" }
+gpu-command-buffer-s12 = { path = "../gpu-command-buffer-s12" }
+gpu-command-buffer-s14 = { path = "../gpu-command-buffer-s14" }
+gpu-command-buffer-s2 = { path = "../gpu-command-buffer-s2" }
+gpu-command-buffer-s3 = { path = "../gpu-command-buffer-s3" }
+gpu-command-buffer-s9 = { path = "../gpu-command-buffer-s9" }
+gpu-config-s1 = { path = "../gpu-config-s1" }
+net-base-s4 = { path = "../net-base-s4" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+gpu-vulkan-s1 = { path = "../gpu-vulkan-s1" }
+third-party-api = { path = "../third-party-api" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }

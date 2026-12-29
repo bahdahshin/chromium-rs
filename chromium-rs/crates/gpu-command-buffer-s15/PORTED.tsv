@@ -1,0 +1,146 @@
+# C++ file	lines	function	in Rust
+gpu/command_buffer/service/transfer_buffer_manager.h	36	(file)	TransferBufferManager
+gpu/command_buffer/service/transfer_buffer_manager.h	36	TransferBufferManager::shared_memory_bytes_allocated	TransferBufferManager::shared_memory_bytes_allocated
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	(file)	TransferBufferManager
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::TransferBufferManager	TransferBufferManager::new
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::~TransferBufferManager	builtin Drop
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::RegisterTransferBuffer	TransferBufferManager::register_transfer_buffer
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::DestroyTransferBuffer	TransferBufferManager::destroy_transfer_buffer
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::GetTransferBuffer	TransferBufferManager::get_transfer_buffer
+gpu/command_buffer/service/transfer_buffer_manager.cc	109	TransferBufferManager::OnMemoryDump	MemoryDumpProvider::on_memory_dump
+gpu/command_buffer/service/command_buffer_direct.h	55	(file)	CommandBufferDirect
+gpu/command_buffer/service/command_buffer_direct.h	55	CommandBufferDirect::set_handler	CommandBufferDirect::set_handler
+gpu/command_buffer/service/command_buffer_direct.h	55	CommandBufferDirect::service	CommandBufferDirect::service
+gpu/command_buffer/service/command_buffer_direct.h	55	CommandBufferDirect::ScheduleGrContextCleanup	DecoderClient::schedule_gr_context_cleanup
+gpu/command_buffer/service/command_buffer_direct.h	55	CommandBufferDirect::SetGetOffsetForTest	CommandBufferDirect::set_get_offset_for_test
+gpu/command_buffer/service/command_buffer_direct.cc	83	(file)	CommandBufferDirect
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::CommandBufferDirect	CommandBufferDirect::new
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::GetLastState	CommandBuffer::get_last_state
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::WaitForTokenInRange	CommandBuffer::wait_for_token_in_range
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::WaitForGetOffsetInRange	CommandBuffer::wait_for_get_offset_in_range
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::Flush	CommandBuffer::flush
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OrderingBarrier	CommandBuffer::ordering_barrier
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::SetGetBuffer	CommandBuffer::set_get_buffer
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::CreateTransferBuffer	CommandBuffer::create_transfer_buffer
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::DestroyTransferBuffer	CommandBuffer::destroy_transfer_buffer
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::ForceLostContext	CommandBuffer::force_lost_context
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnCommandBatchProcessed	CommandBufferDirect::on_command_batch_processed
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnParseError	CommandBufferDirect::on_parse_error
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnConsoleMessage	DecoderClient::on_console_message
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::CacheBlob	DecoderClient::cache_blob
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnFenceSyncRelease	DecoderClient::on_fence_sync_release
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnDescheduleUntilFinished	DecoderClient::on_deschedule_until_finished
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::OnRescheduleAfterFinished	DecoderClient::on_reschedule_after_finished
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::CreateTransferBufferWithId	CommandBufferDirect::create_transfer_buffer_with_id
+gpu/command_buffer/service/command_buffer_direct.cc	83	CommandBufferDirect::HandleReturnData	DecoderClient::handle_return_data
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	(file)	CommandBufferDirectLocked
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::LockFlush	CommandBufferDirectLocked::lock_flush
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::UnlockFlush	CommandBufferDirectLocked::unlock_flush
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::FlushCount	CommandBufferDirectLocked::flush_count
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::GetServicePutOffset	CommandBufferDirectLocked::get_service_put_offset
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::set_fail_create_transfer_buffer	CommandBufferDirectLocked::set_fail_create_transfer_buffer
+gpu/command_buffer/client/command_buffer_direct_locked.h	42	CommandBufferDirectLocked::DoFlush	CommandBufferDirectLocked::do_flush
+gpu/command_buffer/client/command_buffer_direct_locked.cc	48	(file)	CommandBufferDirectLocked
+gpu/command_buffer/client/command_buffer_direct_locked.cc	48	CommandBufferDirectLocked::Flush	CommandBuffer::flush
+gpu/command_buffer/client/command_buffer_direct_locked.cc	48	CommandBufferDirectLocked::WaitForTokenInRange	CommandBuffer::wait_for_token_in_range
+gpu/command_buffer/client/command_buffer_direct_locked.cc	48	CommandBufferDirectLocked::WaitForGetOffsetInRange	CommandBuffer::wait_for_get_offset_in_range
+gpu/command_buffer/client/command_buffer_direct_locked.cc	48	CommandBufferDirectLocked::CreateTransferBuffer	CommandBuffer::create_transfer_buffer
+gpu/command_buffer/service/dawn_service_memory_transfer_service.h	20	(file)	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	(file)	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	GetHandleInfo	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleImpl::MemoryHandleImpl	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleImpl::GetSource	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleImpl::GetSerializeDataUpdateSize	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleImpl::SerializeDataUpdate	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleImpl::DeserializeDataUpdate	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleWithSharedMemoryImpl::~MemoryHandleWithSharedMemoryImpl	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleWithSharedMemoryImpl::TryWrapInBuffer	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	MemoryHandleWithSharedMemoryImpl::ReleaseWGPUObjects	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	DawnServiceMemoryTransferService::DawnServiceMemoryTransferService	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/dawn_service_memory_transfer_service.cc	193	DawnServiceMemoryTransferService::DeserializeMemoryHandle	missing the Dawn wire server (gpu-command-buffer-s3) and the memory handle (gpu-command-buffer-s1) are ported, but the WebGPU shared buffer memory calls it needs are in no crate
+gpu/command_buffer/service/passthrough_program_cache.h	90	(file)	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.h	90	PassthroughProgramCache::ProgramCacheValue::data	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	(file)	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	BlobCacheExtensionAvailable	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::PassthroughProgramCache	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::~PassthroughProgramCache	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::ClearBackend	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::LoadLinkedProgram	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::SaveLinkedProgram	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::LoadProgram	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::Trim	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::OnUpdateMemoryLimit	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::OnReleaseMemory	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::CacheEnabled	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::Set	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::Get	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::BlobCacheGetImpl	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::BlobCacheSetImpl	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::TrimLocked	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::GetCurrentMaxSizeBytes	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::BlobCacheSet	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::BlobCacheGet	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::ProgramCacheValue::ProgramCacheValue	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::ProgramCacheValue::~ProgramCacheValue	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::ProgramCacheValue::ProgramCacheValue	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/passthrough_program_cache.cc	253	PassthroughProgramCache::ProgramCacheValue::operator=	missing the ProgramCache base is ported (gpu-command-buffer-s10), but the memory coordinator (base::MemoryConsumer) and the EGL blob cache callbacks are in no crate
+gpu/command_buffer/service/single_task_sequence.h	38	(file)	SingleTaskSequence
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::~SingleTaskSequence	builtin Drop
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::GetSequenceId	SingleTaskSequence::get_sequence_id
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ShouldYield	SingleTaskSequence::should_yield
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ScheduleTask	SingleTaskSequence::schedule_task_callback
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ScheduleTask	SingleTaskSequence::schedule_task
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ScheduleOrRetainTask	SingleTaskSequence::schedule_or_retain_task
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ContinueTask	SingleTaskSequence::continue_task_callback
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::ContinueTask	SingleTaskSequence::continue_task
+gpu/command_buffer/service/single_task_sequence.h	38	SingleTaskSequence::CreateSyncPointClientState	SingleTaskSequence::create_sync_point_client_state
+gpu/command_buffer/service/scheduler_sequence.h	78	(file)	ScopedAllowScheduleGpuTask, SchedulerSequence
+gpu/command_buffer/service/scheduler_sequence.cc	91	(file)	SCHEDULE_TASK_DISALLOWED
+gpu/command_buffer/service/scheduler_sequence.cc	91	ScopedAllowScheduleGpuTask::ScopedAllowScheduleGpuTask	ScopedAllowScheduleGpuTask::new
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::DefaultDisallowScheduleTaskOnCurrentThread	SchedulerSequence::default_disallow_schedule_task_on_current_thread
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::SchedulerSequence	SchedulerSequence::new
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::~SchedulerSequence	builtin Drop
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::GetSequenceId	SchedulerSequence::get_sequence_id
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ShouldYield	SchedulerSequence::should_yield
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ScheduleTask	SchedulerSequence::schedule_task_callback
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ScheduleTask	SchedulerSequence::schedule_task
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ScheduleOrRetainTask	SchedulerSequence::schedule_or_retain_task
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ContinueTask	SchedulerSequence::continue_task_callback
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ContinueTask	SchedulerSequence::continue_task
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::CreateSyncPointClientState	SchedulerSequence::create_sync_point_client_state
+gpu/command_buffer/service/scheduler_sequence.cc	91	SchedulerSequence::ScheduleTaskImpl	SchedulerSequence::schedule_task_impl
+content/browser/indexed_db/file_stream_reader_to_data_pipe.h	42	(file)	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	(file)	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::FileStreamReaderToDataPipe	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::~FileStreamReaderToDataPipe	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::Start	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::ReadMore	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::OnDataPipeSignaled	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/file_stream_reader_to_data_pipe.cc	100	FileStreamReaderToDataPipe::OnComplete	missing SimpleWatcher is ported (chromeos-ash-s19), but net's file stream reader and NetToMojoPendingBuffer are in no crate
+content/browser/indexed_db/instance/blob_reader.h	69	(file)	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	(file)	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::Clone	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::AsDataPipeGetter	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::ClampReadLength	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::ReadRange	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::ReadAll	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::GetMetadata	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::GetInternalUUID	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::Clone	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::Read	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::Read	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::ReadFile	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::BlobReader	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::BindRegistryBlob	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::AddReceiver	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/blob_reader.cc	155	BlobReader::OnMojoDisconnect	missing needs FileStreamReaderToDataPipe, which is not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.h	49	(file)	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.h	49	BlobWriter::OnCalculatedSize	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	(file)	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::WriteBlobIntoDatabase	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::Start	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::OnDataAvailable	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::OnDataComplete	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::OnComplete	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::MaybeComplete	missing not ported yet
+content/browser/indexed_db/instance/sqlite/blob_writer.cc	97	BlobWriter::OnError	missing not ported yet

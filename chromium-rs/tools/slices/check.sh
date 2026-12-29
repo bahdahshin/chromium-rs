@@ -4,7 +4,8 @@
 # found in the LICENSE file.
 #
 # Checks one ported crate: formatting, Clippy, tests, no unsafe code, no
-# ignored tests, no unfinished code, no outside dependencies.
+# ignored tests, no unfinished code, no outside dependencies, and that PORTED.tsv
+# matches the code.
 #
 # Usage: check.sh CRATE
 
@@ -13,6 +14,8 @@ cd "$(dirname "$0")/../../crates" || exit 2
 crate=$1
 # One build directory per crate, so that parallel runs do not wait for each other.
 export CARGO_TARGET_DIR=$PWD/target/slices/$crate
+# Without these the build directories fill the disk.
+export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0
 [[ -f $crate/Cargo.toml ]] || { echo "no such crate: $crate"; exit 2; }
 failed=0
 run() {
@@ -39,6 +42,9 @@ forbid "ignored or relaxed checks" '#\[ignore|allow\((unsafe|dead_code|unused|cl
 if sed -n '/^\[.*dependencies\]/,/^$/p' "$crate/Cargo.toml" | grep '=' | grep -v 'path = "\.\./'; then
   echo "FAILED: outside dependency"
   failed=1
+fi
+if [[ -f $crate/PORTED.tsv ]]; then
+  PYTHONDONTWRITEBYTECODE=1 python3 ../tools/slices/functions.py check "$crate" || failed=1
 fi
 tests=$(grep -rhE --include='*.rs' '^\s*#\[test\]' "$crate" | wc -l)
 echo "tests: $tests"

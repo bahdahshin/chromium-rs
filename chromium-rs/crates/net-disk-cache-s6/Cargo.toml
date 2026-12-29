@@ -1,0 +1,25 @@
+[package]
+name = "net-disk-cache-s6"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's net/disk_cache/sql"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-disk-cache-s1 = { path = "../net-disk-cache-s1" }
+net-disk-cache-s2 = { path = "../net-disk-cache-s2" }
+net-disk-cache-s3 = { path = "../net-disk-cache-s3" }
+net-dns-s2 = { path = "../net-dns-s2" }
+net-http-s1 = { path = "../net-http-s1" }
+net-http-s4 = { path = "../net-http-s4" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+net-base-s2 = { path = "../net-base-s2" }

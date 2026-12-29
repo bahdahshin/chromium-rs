@@ -1,0 +1,68 @@
+# C++ file	lines	function	in Rust
+crypto/obsolete/sha1.h	287	(file)	SHA1_SIZE and the Sha1 struct in sha1.rs; the declarations in other namespaces are not ported (see lib.rs)
+crypto/obsolete/sha1.cc	83	(file)	none: the file only defines the members below
+crypto/obsolete/sha1.cc	83	Sha1::Hash	Sha1::hash
+crypto/obsolete/sha1.cc	83	Sha1::Hash	Sha1::hash
+crypto/obsolete/sha1.cc	83	Sha1::SignHmac	Sha1::sign_hmac
+crypto/obsolete/sha1.cc	83	Sha1::VerifyHmac	Sha1::verify_hmac
+crypto/obsolete/sha1.cc	83	Sha1::Sha1	Sha1::new
+crypto/obsolete/sha1.cc	83	Sha1::Sha1	builtin copy constructor, Clone
+crypto/obsolete/sha1.cc	83	Sha1::Sha1	builtin move constructor, Rust moves
+crypto/obsolete/sha1.cc	83	Sha1::operator=	builtin copy assignment, Clone
+crypto/obsolete/sha1.cc	83	Sha1::operator=	builtin move assignment, Rust moves
+crypto/obsolete/sha1.cc	83	Sha1::MakeSha1HasherForTesting	Sha1::make_sha1_hasher_for_testing
+crypto/obsolete/sha1.cc	83	Sha1::HashForTesting	Sha1::hash_for_testing
+crypto/obsolete/sha1.cc	83	Sha1::SignHmacForTesting	Sha1::sign_hmac_for_testing
+crypto/obsolete/sha1.cc	83	Sha1::VerifyHmacForTesting	Sha1::verify_hmac_for_testing
+crypto/obsolete/sha1.cc	83	Sha1::Update	Sha1::update
+crypto/obsolete/sha1.cc	83	Sha1::Update	Sha1::update
+crypto/obsolete/sha1.cc	83	Sha1::Finish	Sha1::finish_into
+crypto/obsolete/sha1.cc	83	Sha1::Finish	Sha1::finish
+crypto/obsolete/md5.h	190	(file)	MD5_SIZE and the Md5 struct in md5.rs; the declarations in other namespaces are not ported (see lib.rs)
+crypto/obsolete/md5.cc	54	(file)	none: the file only defines the members below
+crypto/obsolete/md5.cc	54	Md5::Hash	Md5::hash
+crypto/obsolete/md5.cc	54	Md5::Hash	Md5::hash
+crypto/obsolete/md5.cc	54	Md5::Md5	Md5::new
+crypto/obsolete/md5.cc	54	Md5::Md5	builtin copy constructor, Clone
+crypto/obsolete/md5.cc	54	Md5::Md5	builtin move constructor, Rust moves
+crypto/obsolete/md5.cc	54	Md5::operator=	builtin copy assignment, Clone
+crypto/obsolete/md5.cc	54	Md5::operator=	builtin move assignment, Rust moves
+crypto/obsolete/md5.cc	54	Md5::MakeMd5HasherForTesting	Md5::make_md5_hasher_for_testing
+crypto/obsolete/md5.cc	54	Md5::HashForTesting	Md5::hash_for_testing
+crypto/obsolete/md5.cc	54	Md5::Update	Md5::update
+crypto/obsolete/md5.cc	54	Md5::Update	Md5::update
+crypto/obsolete/md5.cc	54	Md5::Finish	Md5::finish_into
+crypto/obsolete/md5.cc	54	Md5::Finish	Md5::finish
+crypto/nss_key_util.h	38	(file)	PublicKeyType, SecOidTag, RSA_PUBLIC_EXPONENT and the NssKeyLibrary trait in nss_key_util.rs
+crypto/nss_key_util.cc	172	(file)	the kNssMldsaKey constant is PublicKeyType::Mldsa; NssSeckeyMldsaPublicKey is read through NssKeyLibrary::mldsa_public_value
+crypto/nss_key_util.cc	172	MakeNssIdFromPublicKey	make_nss_id_from_public_key
+crypto/nss_key_util.cc	172	MakeNssIdFromSpki	make_nss_id_from_spki
+crypto/nss_key_util.cc	172	GenerateRSAKeyPairNSS	generate_rsa_key_pair_nss
+crypto/nss_key_util.cc	172	GenerateECKeyPairNSS	generate_ec_key_pair_nss
+crypto/nss_key_util.cc	172	ImportNSSKeyFromPrivateKeyInfo	import_nss_key_from_private_key_info
+crypto/nss_key_util.cc	172	FindNSSKeyFromPublicKeyInfo	find_nss_key_from_public_key_info
+crypto/nss_key_util.cc	172	FindNSSKeyFromPublicKeyInfoInSlot	find_nss_key_from_public_key_info_in_slot
+crypto/nss_key_util.cc	172	DecodeSubjectPublicKeyInfoNSS	decode_subject_public_key_info_nss
+crypto/scoped_capi_types.h	73	(file)	other-system Windows
+crypto/scoped_capi_types.h	73	CAPITraits::InvalidValue	other-system Windows
+crypto/scoped_capi_types.h	73	CAPITraits::Free	other-system Windows
+crypto/scoped_capi_types.h	73	CAPITraitsWithFlags::InvalidValue	other-system Windows
+crypto/scoped_capi_types.h	73	CAPITraitsWithFlags::Free	other-system Windows
+crypto/scoped_capi_types.h	73	ChainEngineTraits::InvalidValue	other-system Windows
+crypto/scoped_capi_types.h	73	ChainEngineTraits::Free	other-system Windows
+crypto/scoped_capi_types.h	73	FreeCertContextFunctor::operator()	other-system Windows
+crypto/scoped_capi_types.h	73	FreeCertChainContextFunctor::operator()	other-system Windows
+crypto/scoped_capi_types.h	73	FreeCtlContextFunctor::operator()	other-system Windows
+crypto/sign.h	60	(file)	SignatureKind, Signer and Verifier in sign.rs; the key types are generic (see lib.rs)
+crypto/sign.cc	170	(file)	the anonymous-namespace SignatureMode is sign::SignatureMode
+crypto/sign.cc	170	CanUseKeyForSignatureKind	can_use_key_for_signature_kind
+crypto/sign.cc	170	DigestForSignatureKind	digest_for_signature_kind
+crypto/sign.cc	170	ConfigurePkeyCtx	configure_pkey_ctx
+crypto/sign.cc	170	Sign	sign
+crypto/sign.cc	170	Verify	verify
+crypto/sign.cc	170	Signer::Signer	Signer::new
+crypto/sign.cc	170	Signer::Update	Signer::update
+crypto/sign.cc	170	Signer::Finish	Signer::finish
+crypto/sign.cc	170	Verifier::Verifier	Verifier::new
+crypto/sign.cc	170	Verifier::Update	Verifier::update
+crypto/sign.cc	170	Verifier::Finish	Verifier::finish

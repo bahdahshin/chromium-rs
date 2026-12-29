@@ -1,0 +1,30 @@
+[package]
+name = "remoting-host-s12"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's remoting/host"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-affiliations-s1 = { path = "../components-affiliations-s1" }
+components-lens-s1 = { path = "../components-lens-s1" }
+components-sync-s6 = { path = "../components-sync-s6" }
+net-http-s10 = { path = "../net-http-s10" }
+remoting-base-s1 = { path = "../remoting-base-s1" }
+remoting-base-s2 = { path = "../remoting-base-s2" }
+remoting-base-s4 = { path = "../remoting-base-s4" }
+remoting-host-s1 = { path = "../remoting-host-s1" }
+remoting-host-s2 = { path = "../remoting-host-s2" }
+remoting-host-s9 = { path = "../remoting-host-s9" }
+remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
+remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
+remoting-protocol-s3 = { path = "../remoting-protocol-s3" }
+remoting-signaling-4 = { path = "../remoting-signaling-4" }
+services-network-s1 = { path = "../services-network-s1" }

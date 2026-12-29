@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+components/sync/engine/commit_contribution.h	27	(file)	trait CommitContribution, in engine::commit_contribution
+components/sync/engine/commit_contribution.h	27	CommitContribution::AddToCommitMessage	CommitContribution::add_to_commit_message
+components/sync/engine/commit_contribution.h	27	CommitContribution::ProcessCommitResponse	CommitContribution::process_commit_response
+components/sync/engine/commit_contribution.h	27	CommitContribution::ProcessCommitFailure	CommitContribution::process_commit_failure
+components/sync/engine/commit_contribution.h	27	CommitContribution::GetNumEntries	CommitContribution::get_num_entries
+components/sync/engine/commit_contribution.h	27	CommitContribution::GetPostEncryptionSpecificsByteSize	CommitContribution::get_post_encryption_specifics_byte_size
+components/sync/engine/commit_contribution.h	27	CommitContribution::HasMoreLocalChanges	CommitContribution::has_more_local_changes
+components/sync/engine/commit_contribution_impl.h	56	(file)	struct CommitContributionImpl and its callback types, in engine::commit_contribution_impl
+components/sync/engine/commit_contribution_impl.cc	254	(file)	constants and types: UNCOMMITTED_VERSION comes from components_sync_s7; histograms are passed in
+components/sync/engine/commit_contribution_impl.cc	254	BuildCommitResponseData	build_commit_response_data
+components/sync/engine/commit_contribution_impl.cc	254	BuildFailedCommitResponseData	build_failed_commit_response_data
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::CommitContributionImpl	CommitContributionImpl::new
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::AddToCommitMessage	CommitContributionImpl::add_to_commit_message
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::ProcessCommitResponse	CommitContributionImpl::process_commit_response
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::ProcessCommitFailure	CommitContributionImpl::process_commit_failure
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::GetNumEntries	CommitContributionImpl::get_num_entries
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::GetPostEncryptionSpecificsByteSize	CommitContributionImpl::get_post_encryption_specifics_byte_size
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::HasMoreLocalChanges	CommitContributionImpl::has_more_local_changes
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::PopulateCommitProto	CommitContributionImpl::populate_commit_proto
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::AdjustCommitProto	CommitContributionImpl::adjust_commit_proto
+components/sync/engine/commit_contribution_impl.cc	254	CommitContributionImpl::ValidateCommitResponse	CommitContributionImpl::validate_commit_response
+components/sync/engine/commit_queue.h	12	(file)	trait CommitQueue, in engine::commit_queue
+components/sync/engine/commit_queue.h	12	CommitQueue::NudgeForCommit	CommitQueue::nudge_for_commit
+components/sync/protocol/proto_memory_estimations.h	8	(file)	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	(file)	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::memory_usage	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::VisitBytes	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::VisitBytes	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::VisitSecret	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::VisitEnum	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	MemoryUsageVisitor::Visit	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/protocol/proto_memory_estimations.cc	106	EstimateMemoryUsage	missing ported in components-sync-s5 (src/proto_memory_estimations.rs), not in this crate
+components/sync/engine/sync_cycle_event.h	17	(file)	enum SyncCycleEvent::EventCause and struct SyncCycleEvent, in engine::sync_cycle_event
+components/sync/engine/sync_cycle_event.cc	5	(file)	constructor and destructor only
+components/sync/engine/sync_cycle_event.cc	5	SyncCycleEvent::SyncCycleEvent	SyncCycleEvent::new
+components/sync/engine/data_type_connector_proxy.h	24	(file)	struct DataTypeConnectorProxy, in engine::data_type_connector_proxy
+components/sync/engine/data_type_connector_proxy.cc	26	(file)	no other code
+components/sync/engine/data_type_connector_proxy.cc	26	DataTypeConnectorProxy::DataTypeConnectorProxy	DataTypeConnectorProxy::new
+components/sync/engine/data_type_connector_proxy.cc	26	DataTypeConnectorProxy::ConnectDataType	DataTypeConnectorProxy::connect_data_type
+components/sync/engine/data_type_connector_proxy.cc	26	DataTypeConnectorProxy::DisconnectDataType	DataTypeConnectorProxy::disconnect_data_type
+components/sync/engine/debug_info_event_listener.h	66	(file)	struct DebugInfoEventListener and max_events (kMaxEvents), in engine::debug_info_event_listener
+components/sync/engine/debug_info_event_listener.cc	131	(file)	no other code
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::InitializationComplete	DebugInfoEventListener::initialization_complete
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnSyncCycleCompleted	DebugInfoEventListener::on_sync_cycle_completed
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnConnectionStatusChange	DebugInfoEventListener::on_connection_status_change
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnPassphraseRequired	DebugInfoEventListener::on_passphrase_required
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnPassphraseAccepted	DebugInfoEventListener::on_passphrase_accepted
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnTrustedVaultKeyRequired	DebugInfoEventListener::on_trusted_vault_key_required
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnTrustedVaultKeyAccepted	DebugInfoEventListener::on_trusted_vault_key_accepted
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnKeystoreKeysRequired	DebugInfoEventListener::on_keystore_keys_required
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnKeystoreKeysAccepted	DebugInfoEventListener::on_keystore_keys_accepted
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnEncryptedTypesChanged	DebugInfoEventListener::on_encrypted_types_changed
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnCryptographerStateChanged	DebugInfoEventListener::on_cryptographer_state_changed
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnPassphraseTypeChanged	DebugInfoEventListener::on_passphrase_type_changed
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnActionableProtocolError	DebugInfoEventListener::on_actionable_protocol_error
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnMigrationRequested	DebugInfoEventListener::on_migration_requested
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnProtocolEvent	DebugInfoEventListener::on_protocol_event
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnSyncStatusChanged	DebugInfoEventListener::on_sync_status_changed
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::OnNudgeFromDatatype	DebugInfoEventListener::on_nudge_from_datatype
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::GetDebugInfo	DebugInfoEventListener::get_debug_info
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::ClearDebugInfo	DebugInfoEventListener::clear_debug_info
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::CreateAndAddEvent	DebugInfoEventListener::create_and_add_event
+components/sync/engine/debug_info_event_listener.cc	131	DebugInfoEventListener::AddEventToQueue	DebugInfoEventListener::add_event_to_queue
+components/sync/engine/sync_status_tracker.h	54	(file)	struct SyncStatusTracker, in engine::sync_status_tracker
+components/sync/engine/sync_status_tracker.cc	144	(file)	no other code
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SyncStatusTracker	SyncStatusTracker::new
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::~SyncStatusTracker	builtin Drop: the C++ destructor only checks the sequence
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::CreateBlankStatus	SyncStatusTracker::create_blank_status
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::CalcSyncing	SyncStatusTracker::calc_syncing
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnSyncCycleEvent	SyncStatusTracker::on_sync_cycle_event
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnActionableProtocolError	SyncStatusTracker::on_actionable_protocol_error
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnRetryTimeChanged	SyncStatusTracker::on_retry_time_changed
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnThrottledTypesChanged	SyncStatusTracker::on_throttled_types_changed
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnBackedOffTypesChanged	SyncStatusTracker::on_backed_off_types_changed
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnMigrationRequested	SyncStatusTracker::on_migration_requested
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::OnProtocolEvent	SyncStatusTracker::on_protocol_event
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetNotificationsEnabled	SyncStatusTracker::set_notifications_enabled
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::IncrementNotificationsReceived	SyncStatusTracker::increment_notifications_received
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetEncryptedTypes	SyncStatusTracker::set_encrypted_types
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetCryptographerCanEncrypt	SyncStatusTracker::set_cryptographer_can_encrypt
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetCryptoHasPendingKeys	SyncStatusTracker::set_crypto_has_pending_keys
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetPassphraseType	SyncStatusTracker::set_passphrase_type
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetHasKeystoreKey	SyncStatusTracker::set_has_keystore_key
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetKeystoreMigrationTime	SyncStatusTracker::set_keystore_migration_time
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetTrustedVaultDebugInfo	SyncStatusTracker::set_trusted_vault_debug_info
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetCacheGuid	SyncStatusTracker::set_cache_guid
+components/sync/engine/sync_status_tracker.cc	144	SyncStatusTracker::SetHasPendingInvalidations	SyncStatusTracker::set_has_pending_invalidations
+components/policy/core/common/schema_map.h	36	(file)	ComponentMap and DomainMap types, struct SchemaMap, trait PolicyMapFilter, in schema_map
+components/policy/core/common/schema_map.cc	111	(file)	no other code
+components/policy/core/common/schema_map.cc	111	SchemaMap::SchemaMap	SchemaMap::new
+components/policy/core/common/schema_map.cc	111	SchemaMap::GetDomains	SchemaMap::get_domains
+components/policy/core/common/schema_map.cc	111	SchemaMap::GetComponents	SchemaMap::get_components
+components/policy/core/common/schema_map.cc	111	SchemaMap::GetSchema	SchemaMap::get_schema
+components/policy/core/common/schema_map.cc	111	SchemaMap::FilterBundle	SchemaMap::filter_bundle
+components/policy/core/common/schema_map.cc	111	SchemaMap::HasComponents	SchemaMap::has_components
+components/policy/core/common/schema_map.cc	111	SchemaMap::GetChanges	SchemaMap::get_changes
+components/policy/core/common/schema_map.cc	111	SchemaMap::GetNamespacesNotInOther	SchemaMap::get_namespaces_not_in_other
+components/policy/core/common/schema_registry.h	98	(file)	traits SchemaRegistryObserver, SchemaRegistryInternalObserver and SchemaRegistryApi, in schema_registry
+components/policy/core/common/schema_registry.h	98	SchemaRegistry::Observer::OnSchemaRegistryUpdated	SchemaRegistryObserver::on_schema_registry_updated
+components/policy/core/common/schema_registry.h	98	SchemaRegistry::Observer::OnSchemaRegistryReady	SchemaRegistryObserver::on_schema_registry_ready
+components/policy/core/common/schema_registry.h	98	SchemaRegistry::InternalObserver::OnSchemaRegistryShuttingDown	SchemaRegistryInternalObserver::on_schema_registry_shutting_down
+components/policy/core/common/schema_registry.h	98	SchemaRegistry::schema_map	SchemaRegistry::schema_map
+components/policy/core/common/schema_registry.cc	219	(file)	no other code
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::SchemaRegistry	SchemaRegistry::new
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::~SchemaRegistry	SchemaRegistry::drop
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::RegisterComponent	SchemaRegistryApi::register_component
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::RegisterComponents	SchemaRegistry::register_components_base
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::UnregisterComponent	SchemaRegistry::unregister_component_base
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::IsReady	SchemaRegistry::is_ready
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::SetDomainReady	SchemaRegistry::set_domain_ready
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::SetAllDomainsReady	SchemaRegistry::set_all_domains_ready
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::SetExtensionsDomainsReady	SchemaRegistry::set_extensions_domains_ready
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::AddObserver	SchemaRegistry::add_observer
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::RemoveObserver	SchemaRegistry::remove_observer
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::AddInternalObserver	SchemaRegistry::add_internal_observer
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::RemoveInternalObserver	SchemaRegistry::remove_internal_observer
+components/policy/core/common/schema_registry.cc	219	SchemaRegistry::Notify	SchemaRegistry::notify
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::CombinedSchemaRegistry	CombinedSchemaRegistry::new
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::~CombinedSchemaRegistry	CombinedSchemaRegistry::drop
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::Track	CombinedSchemaRegistry::track
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::RegisterComponents	CombinedSchemaRegistry::register_components
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::UnregisterComponent	CombinedSchemaRegistry::unregister_component
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::OnSchemaRegistryUpdated	CombinedSchemaRegistry::on_schema_registry_updated
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::OnSchemaRegistryShuttingDown	CombinedSchemaRegistry::on_schema_registry_shutting_down
+components/policy/core/common/schema_registry.cc	219	CombinedSchemaRegistry::Combine	CombinedSchemaRegistry::combine
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::ForwardingSchemaRegistry	ForwardingSchemaRegistry::new
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::~ForwardingSchemaRegistry	ForwardingSchemaRegistry::drop
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::RegisterComponents	ForwardingSchemaRegistry::register_components
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::UnregisterComponent	ForwardingSchemaRegistry::unregister_component
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::OnSchemaRegistryUpdated	ForwardingSchemaRegistry::on_schema_registry_updated
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::OnSchemaRegistryReady	ForwardingSchemaRegistry::on_schema_registry_ready
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::OnSchemaRegistryShuttingDown	ForwardingSchemaRegistry::on_schema_registry_shutting_down
+components/policy/core/common/schema_registry.cc	219	ForwardingSchemaRegistry::UpdateReadiness	ForwardingSchemaRegistry::update_readiness

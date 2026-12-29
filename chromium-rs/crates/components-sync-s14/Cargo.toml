@@ -1,0 +1,35 @@
+[package]
+name = "components-sync-s14"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/engine"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+third-party-api = { path = "../third-party-api" }
+crypto-obsolete-s1 = { path = "../crypto-obsolete-s1" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-autofill-s7 = { path = "../components-autofill-s7" }
+components-password-manager-s6 = { path = "../components-password-manager-s6" }
+components-policy-s2 = { path = "../components-policy-s2" }
+components-services-s1 = { path = "../components-services-s1" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s5 = { path = "../components-sync-s5" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+services-on-device-model-s3 = { path = "../services-on-device-model-s3" }
+sync-engine-loopback-server-1 = { path = "../sync-engine-loopback-server-1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

@@ -1,0 +1,123 @@
+# C++ file	lines	function	in Rust
+components/password_manager/core/browser/actor_login/actor_login_types.h	156	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/actor_login_types.h	156	ActionSequenceDelegate::RegisterActionSequenceEnded	register_action_sequence_ended
+components/password_manager/core/browser/actor_login/actor_login_types.h	156	ActionSequenceDelegate::OnFederatedLoginOutcome	on_federated_login_outcome
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	GenerateCredentialId	generate_credential_id
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	Credential::Credential	builtin Default for the default constructor
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	OutcomeEnumToProtoType	outcome_enum_to_proto_type
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	PermissionEnumToProtoType	permission_enum_to_proto_type
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	OutcomeEnumToProtoType	attempt_login_outcome_enum_to_proto_type
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	LoginErrorToActorResult	login_error_to_actor_result
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	LoginResultToActorResult	login_result_to_actor_result
+components/password_manager/core/browser/actor_login/actor_login_types.cc	216	IsSuccessfulPasswordCredentialFilling	is_successful_password_credential_filling
+components/password_manager/core/browser/actor_login/federated_permission.h	26	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/federated_permission.cc	14	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/federated_permission.cc	14	FederatedPermission::MatchesFederatedCredential	matches_federated_credential
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	ActorLoginPermissionService::ListPermissions	list_permissions
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	ActorLoginPermissionService::ListPermissions	list_permissions_for_embedder_origin
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	ActorLoginPermissionService::ListAllPermissions	list_all_permissions
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	ActorLoginPermissionService::DeletePermission	delete_permission
+components/password_manager/core/browser/actor_login/actor_login_permission_service.h	33	ActorLoginPermissionService::GrantPermission	grant_permission
+components/password_manager/core/browser/actor_login/internal/actor_login_credentials_fetcher.h	21	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/internal/actor_login_credentials_fetcher.h	21	ActorLoginCredentialsFetcher::Fetch	fetch
+components/password_manager/core/browser/actor_login/internal/actor_login_permission_cleaning_service.h	20	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/internal/actor_login_permission_cleaning_service.h	20	ActorLoginPermissionCleaningService::ClearConflictingPermissions	clear_conflicting_permissions
+components/password_manager/core/browser/actor_login/internal/actor_login_web_content_interface.h	11	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/actor_login/internal/actor_login_web_content_interface.h	11	ActorLoginWebContentInterface::OnPrimaryPageChanged	on_primary_page_changed
+components/password_manager/core/browser/actor_login/internal/actor_login_web_content_interface.h	11	ActorLoginWebContentInterface::OnContextDestroyed	on_context_destroyed
+components/password_manager/core/browser/generation/password_requirements_spec_fetcher.h	15	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/generation/password_requirements_spec_fetcher.h	15	PasswordRequirementsSpecFetcher::Fetch	fetch
+components/password_manager/core/browser/generation/password_requirements_spec_printer.h	12	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/generation/password_requirements_spec_printer.cc	52	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/generation/password_requirements_spec_printer.cc	52	operator<<	write_character_class
+components/password_manager/core/browser/generation/password_requirements_spec_printer.cc	52	operator<<	write_spec
+components/password_manager/core/browser/password_hash_data.h	35	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_hash_data.cc	83	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_hash_data.cc	83	MakeCryptoPassKeyForPasswordHash	make_crypto_pass_key_for_password_hash
+components/password_manager/core/browser/password_hash_data.cc	83	PasswordHashData::PasswordHashData	new
+components/password_manager/core/browser/password_hash_data.cc	83	PasswordHashData::MatchesPassword	matches_password
+components/password_manager/core/browser/password_hash_data.cc	83	CalculatePasswordHash	calculate_password_hash
+components/password_manager/core/browser/password_hash_data.cc	83	CanonicalizeUsername	canonicalize_username
+components/password_manager/core/browser/password_hash_data.cc	83	AreUsernamesSame	are_usernames_same
+components/password_manager/core/browser/password_hash_data.cc	83	CreateRandomSalt	create_random_salt
+components/password_manager/core/browser/hash_password_manager.h	68	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/hash_password_manager.h	68	HashPasswordManager::set_prefs	set_prefs
+components/password_manager/core/browser/hash_password_manager.h	68	HashPasswordManager::set_local_prefs	set_local_prefs
+components/password_manager/core/browser/hash_password_manager.cc	342	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/hash_password_manager.cc	342	LengthAndSaltToString	length_and_salt_to_string
+components/password_manager/core/browser/hash_password_manager.cc	342	StringToLengthAndSalt	string_to_length_and_salt
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::HashPasswordManager	new
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::SavePasswordHash	save_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::SavePasswordHash	save_password_hash_data
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::ClearSavedPasswordHash	clear_saved_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::ClearAllPasswordHash	clear_all_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::ClearAllNonGmailPasswordHash	clear_all_non_gmail_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::RetrieveAllPasswordHashes	retrieve_all_password_hashes
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::RetrieveAllPasswordHashesInternal	retrieve_all_password_hashes_internal
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::RetrievePasswordHash	retrieve_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::HasPasswordHash	has_password_hash
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::RegisterStateCallback	register_state_callback
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::EncryptAndSave	encrypt_and_save
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::GetPrefList	get_pref_list
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::GetScopedListPrefUpdate	with_list_update
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::CheckPrefs	check_prefs
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::DecryptBase64String	decrypt_base64_string
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::EncryptString	encrypt_string
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::GetAndDecryptField	get_and_decrypt_field
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::IsGaiaPassword	is_gaia_password
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::ConvertToPasswordHashData	convert_to_password_hash_data
+components/password_manager/core/browser/hash_password_manager.cc	342	HashPasswordManager::MigrateEnterprisePasswordHashes	migrate_enterprise_password_hashes
+components/password_manager/core/browser/hsts_query.h	20	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/hsts_query.cc	49	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/hsts_query.cc	49	HSTSCallbackHelper::HSTSCallbackHelper	builtin struct literal of HstsReply
+components/password_manager/core/browser/hsts_query.cc	49	HSTSCallbackHelper::ReportResult	report_result
+components/password_manager/core/browser/hsts_query.cc	49	HSTSCallbackHelper::ReportError	drop
+components/password_manager/core/browser/hsts_query.cc	49	PostHSTSQueryForHostAndNetworkContext	post_hsts_query_for_host_and_network_context
+components/password_manager/core/browser/http_auth_manager.h	19	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/http_auth_manager.h	19	HttpAuthManager::SetObserverAndDeliverCredentials	set_observer_and_deliver_credentials
+components/password_manager/core/browser/http_auth_manager.h	19	HttpAuthManager::DetachObserver	detach_observer
+components/password_manager/core/browser/http_auth_manager.h	19	HttpAuthManager::OnPasswordFormSubmitted	on_password_form_submitted
+components/password_manager/core/browser/http_auth_manager.h	19	HttpAuthManager::OnPasswordFormDismissed	on_password_form_dismissed
+components/password_manager/core/browser/import/csv_field_parser.h	26	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_field_parser.cc	51	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_field_parser.cc	51	CSVFieldParser::CSVFieldParser	new
+components/password_manager/core/browser/import/csv_field_parser.cc	51	CSVFieldParser::NextField	next_field
+components/password_manager/core/browser/import/csv_password.h	49	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_password.h	49	CSVPassword::GetParseStatus	parse_status
+components/password_manager/core/browser/import/csv_password.h	49	CSVPassword::GetPassword	password
+components/password_manager/core/browser/import/csv_password.h	49	CSVPassword::GetUsername	username
+components/password_manager/core/browser/import/csv_password.h	49	CSVPassword::GetNote	note
+components/password_manager/core/browser/import/csv_password.h	49	CSVPassword::GetURL	url
+components/password_manager/core/browser/import/csv_password.cc	43	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_password.cc	43	CSVPassword::CSVPassword	builtin Default for the default constructor
+components/password_manager/core/browser/import/csv_password.cc	43	CSVPassword::CSVPassword	new
+components/password_manager/core/browser/import/csv_password.cc	43	CSVPassword::CSVPassword	with_url
+components/password_manager/core/browser/import/csv_password.cc	43	CSVPassword::CSVPassword	with_invalid_url
+components/password_manager/core/browser/import/csv_password_sequence.h	33	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	UnescapeCSVField	unescape_csv_field
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	NameToLabel	name_to_label
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	GetNoteHeaderPriority	note_header_priority
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	ConsumeCSVLine	consume_csv_line
+components/password_manager/core/browser/import/csv_password_sequence.cc	185	CSVPasswordSequence::Create	create
+components/password_manager/core/browser/import/import_results.h	62	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/import/import_results.cc	15	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/leak_detection/bulk_leak_check_delegate_interface.h	25	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/leak_detection/bulk_leak_check_delegate_interface.h	25	BulkLeakCheckDelegateInterface::OnFinishedCredential	on_finished_credential
+components/password_manager/core/browser/leak_detection/bulk_leak_check_delegate_interface.h	25	BulkLeakCheckDelegateInterface::OnError	on_error
+components/password_manager/core/browser/leak_detection/leak_detection_check.h	39	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/leak_detection/leak_detection_check.h	39	LeakDetectionCheck::Start	start
+components/password_manager/core/browser/leak_detection/leak_detection_check.h	39	LeakDetectionCheck::CanStartLeakCheck	missing defined in leak_detection_check.cc, which is not in the source tree; the trait declares can_start_leak_check without a body
+components/password_manager/core/browser/leak_detection/leak_detection_check.h	39	LeakDetectionCheck::IsURLBlockedByPolicy	missing defined in leak_detection_check.cc, which is not in the source tree
+components/password_manager/core/browser/leak_detection/single_lookup_response.h	19	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/leak_detection/single_lookup_response.cc	13	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_change/password_change_credentials_provider.h	19	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_change/password_change_credentials_provider.h	19	PasswordChangeCredentialsProvider::GetOldPassword	get_old_password
+components/password_manager/core/browser/password_change/password_change_credentials_provider.h	19	PasswordChangeCredentialsProvider::GetNewPassword	get_new_password
+components/password_manager/core/browser/password_manager_setting.h	11	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_manager_settings_service.h	15	(file)	ported as Rust items; see lib.rs
+components/password_manager/core/browser/password_manager_settings_service.h	15	PasswordManagerSettingsService::IsSettingEnabled	is_setting_enabled
+components/password_manager/core/browser/password_manager_settings_service.h	15	PasswordManagerSettingsService::RequestSettingsFromBackend	request_settings_from_backend
+components/password_manager/core/browser/password_manager_settings_service.h	15	PasswordManagerSettingsService::TurnOffAutoSignIn	turn_off_auto_sign_in

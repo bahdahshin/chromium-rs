@@ -1,0 +1,53 @@
+# C++ file	lines	function	in Rust
+components/autofill/core/browser/field_types.h	423	(file)	FieldType (with ALL), FieldTypeGroup, FieldTypeBounds, HtmlFieldTypeBounds, the set aliases, TYPE_NAMES in field_types.rs
+components/autofill/core/browser/field_types.h	423	DenseSetTraits<FieldType>::is_valid	FieldTypeBounds::is_valid
+components/autofill/core/browser/field_types.h	423	DenseSetTraits<HtmlFieldType>::is_valid	HtmlFieldTypeBounds::is_valid
+components/autofill/core/browser/field_types.h	423	ToSafeFieldType	to_safe_field_type
+components/autofill/core/browser/field_types.h	423	ToSafeHtmlFieldType	to_safe_html_field_type
+components/autofill/core/browser/field_types.h	423	GroupTypeOfFieldType	group_type_of_field_type
+components/autofill/core/browser/field_types.h	423	FieldTypesOfGroup	field_types_of_group
+components/autofill/core/browser/field_types.cc	768	(file)	TYPE_NAMES (the name table of kTypeNameToFieldType) in field_types.rs
+components/autofill/core/browser/field_types.cc	768	operator<<	write_field_type_set
+components/autofill/core/browser/field_types.cc	768	IsFillableFieldTypeImpl	is_fillable_field_type (the match is the impl; the set of IsFillableFieldType is computed from it)
+components/autofill/core/browser/field_types.cc	768	IsFillableFieldType	is_fillable_field_type
+components/autofill/core/browser/field_types.cc	768	FieldTypeToStringView	field_type_to_string_view
+components/autofill/core/browser/field_types.cc	768	FieldTypeToString	field_type_to_string
+components/autofill/core/browser/field_types.cc	768	FieldTypeSetToString	field_type_set_to_string
+components/autofill/core/browser/field_types.cc	768	TypeNameToFieldType	type_name_to_field_type
+components/autofill/core/browser/field_types.cc	768	FieldTypeToDeveloperRepresentationString	field_type_to_developer_representation_string
+components/autofill/core/browser/field_types.cc	768	GroupTypeOfHtmlFieldType	group_type_of_html_field_type
+components/autofill/core/browser/field_types.cc	768	HtmlFieldTypeToBestCorrespondingFieldType	html_field_type_to_best_corresponding_field_type
+components/autofill/core/browser/payments/card_unmask_challenge_option.h	56	(file)	CardUnmaskChallengeOptionType, CvcPosition, Vcn3dsChallengeOptionMetadata, ChallengeOptionId, CardUnmaskChallengeOption in card_unmask_challenge_option.rs
+components/autofill/core/browser/payments/card_unmask_challenge_option.cc	32	(file)	derived special members of Vcn3dsChallengeOptionMetadata and CardUnmaskChallengeOption (builtin Clone, Default, Debug, PartialEq)
+components/autofill/core/browser/payments/card_unmask_challenge_option.cc	32	CardUnmaskChallengeOption::CardUnmaskChallengeOption	CardUnmaskChallengeOption::new
+components/autofill/core/browser/payments/legal_message_line.h	40	(file)	LegalMessageLines and Links aliases, LegalMessageLine, Link in legal_message_line.rs
+components/autofill/core/browser/payments/legal_message_line.h	40	LegalMessageLine::text	LegalMessageLine::text
+components/autofill/core/browser/payments/legal_message_line.h	40	LegalMessageLine::links	LegalMessageLine::links
+components/autofill/core/browser/payments/legal_message_line.cc	110	(file)	MessageFormat trait and replace_string_placeholders (base/strings) in legal_message_line.rs
+components/autofill/core/browser/payments/legal_message_line.cc	110	ReplaceTemplatePlaceholders	replace_template_placeholders
+components/autofill/core/browser/payments/legal_message_line.cc	110	LegalMessageLine::Link::Link	Link::new
+components/autofill/core/browser/payments/legal_message_line.cc	110	LegalMessageLine::Link::Link	Link::from_url
+components/autofill/core/browser/payments/legal_message_line.cc	110	LegalMessageLine::Parse	LegalMessageLine::parse
+components/autofill/core/browser/payments/legal_message_line.cc	110	LegalMessageLine::ParseLine	LegalMessageLine::parse_line
+components/autofill/core/browser/payments/virtual_card_enrollment_flow.h	18	(file)	VirtualCardEnrollmentSource, VirtualCardEnrollmentRequestType in virtual_card_enrollment_flow.rs
+components/autofill/core/browser/suggestions/suggestion_hiding_reason.h	37	(file)	SuggestionHidingReason in suggestion_hiding_reason.rs
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	(file)	AutocompleteKey and AutocompleteEntry in autocomplete_entry.rs
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	AutocompleteKey::name	AutocompleteKey::name
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	AutocompleteKey::value	AutocompleteKey::value
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	AutocompleteEntry::key	AutocompleteEntry::key
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	AutocompleteEntry::date_created	AutocompleteEntry::date_created
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.h	41	AutocompleteEntry::date_last_used	AutocompleteEntry::date_last_used
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.cc	26	(file)	derived special members of AutocompleteKey and AutocompleteEntry (builtin Default, Clone, PartialEq)
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.cc	26	AutocompleteKey::AutocompleteKey	AutocompleteKey::new
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.cc	26	AutocompleteKey::AutocompleteKey	AutocompleteKey::from_utf8
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.cc	26	AutocompleteKey::AutocompleteKey	builtin Clone derive on AutocompleteKey
+components/autofill/core/browser/webdata/autocomplete/autocomplete_entry.cc	26	AutocompleteEntry::AutocompleteEntry	AutocompleteEntry::new
+components/autofill/core/browser/webdata/payments/server_cvc.h	15	(file)	ServerCvc in server_cvc.rs
+components/autofill/core/common/aliases.h	15	(file)	AutoselectFirstSuggestion, AutofillSuggestionsIgnoreFocusLoss, AutofillSuggestionTriggerSource (re-export), IsAsync, IsSensitiveValue in aliases.rs
+components/autofill/core/common/autofill_debug_features.h	61	(file)	features and FeatureParams as statics in autofill_debug_features.rs
+components/autofill/core/common/autofill_debug_features.cc	85	(file)	features and FeatureParams as statics in autofill_debug_features.rs
+components/autofill/core/common/autofill_switches.h	17	(file)	switch names as consts in autofill_switches.rs
+components/autofill/core/common/autofill_switches.cc	19	(file)	switch names as consts in autofill_switches.rs
+components/autofill/core/common/credit_card_network_identifiers.h	17	(file)	icon identifiers as consts in credit_card_network_identifiers.rs
+components/autofill/core/common/language_code.h	8	(file)	LanguageCode in language_code.rs
+components/autofill/core/common/metrics_enums.h	12	(file)	AutofillDataListEvents in metrics_enums.rs

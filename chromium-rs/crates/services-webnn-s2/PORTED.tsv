@@ -1,0 +1,120 @@
+# C++ file	lines	function	in Rust
+services/webnn/public/cpp/context_properties.h	34	(file)	ContextProperties
+services/webnn/public/cpp/context_properties.h	34	operator==	ContextProperties::eq
+services/webnn/public/cpp/context_properties.cc	23	(file)	ContextProperties
+services/webnn/public/cpp/context_properties.cc	23	ContextProperties::ContextProperties	ContextProperties::default_construct
+services/webnn/public/cpp/context_properties.cc	23	ContextProperties::ContextProperties	ContextProperties::new
+services/webnn/public/cpp/operand_descriptor.h	122	(file)	MAX_TENSOR_RANK
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::ValidateAndGetByteLength	OperandDescriptor::validate_and_get_byte_length
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::data_type	OperandDescriptor::data_type
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::shape	OperandDescriptor::shape
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::pending_permutation	OperandDescriptor::pending_permutation
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::Rank	OperandDescriptor::rank
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::operator<=>	OperandDescriptor::cmp
+services/webnn/public/cpp/operand_descriptor.h	122	OperandDescriptor::operator==	OperandDescriptor::eq
+services/webnn/public/cpp/operand_descriptor.cc	135	(file)	OperandDescriptor
+services/webnn/public/cpp/operand_descriptor.cc	135	IsValidPermutation	is_valid_permutation
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::Create	OperandDescriptor::create
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::CreateForDeserialization	OperandDescriptor::create_for_deserialization
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::UnsafeCreateForTesting	OperandDescriptor::unsafe_create_for_testing
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::GetBitsPerElement	OperandDescriptor::get_bits_per_element
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::OperandDescriptor	OperandDescriptor::default_construct
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::OperandDescriptor	builtin derive Default
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::OperandDescriptor	OperandDescriptor::from_parts
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::OperandDescriptor	OperandDescriptor::from_parts
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::PackedByteLength	OperandDescriptor::packed_byte_length
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::NumberOfElements	OperandDescriptor::number_of_elements
+services/webnn/public/cpp/operand_descriptor.cc	135	OperandDescriptor::SetPendingPermutation	OperandDescriptor::set_pending_permutation
+services/webnn/ort/model_editor.h	81	(file)	ModelEditor
+services/webnn/ort/model_editor.cc	255	(file)	ORT_DEFAULT_DOMAIN
+services/webnn/ort/model_editor.cc	255	GetOrtApi	OrtBackend
+services/webnn/ort/model_editor.cc	255	GetOrtModelEditorApi	OrtBackend
+services/webnn/ort/model_editor.cc	255	CreateOrtValueInfo	create_ort_value_info
+services/webnn/ort/model_editor.cc	255	ModelEditor::ModelInfo::ModelInfo	ModelInfo::new
+services/webnn/ort/model_editor.cc	255	ModelEditor::ModelEditor	ModelEditor::new
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddInput	ModelEditor::add_input
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddOutput	ModelEditor::add_output
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddInitializer	ModelEditor::add_initializer_constant
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddInitializer	ModelEditor::add_initializer
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddInitializerAsRawData	ModelEditor::add_initializer_as_raw_data
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddInitializerAsExternalData	ModelEditor::add_initializer_as_external_data
+services/webnn/ort/model_editor.cc	255	ModelEditor::CreateAttribute	ModelEditor::create_attribute
+services/webnn/ort/model_editor.cc	255	ModelEditor::AddNode	ModelEditor::add_node
+services/webnn/ort/model_editor.cc	255	ModelEditor::DependsOnGraphInput	ModelEditor::depends_on_graph_input
+services/webnn/ort/model_editor.cc	255	ModelEditor::BuildAndTakeModelInfo	ModelEditor::build_and_take_model_info
+services/webnn/public/cpp/supported_data_types.h	41	(file)	SupportedDataTypes
+services/webnn/public/cpp/supported_tensors.h	58	(file)	SupportedTensors
+services/webnn/public/cpp/supported_tensors.h	58	SupportedRanks::Exactly	SupportedRanks::exactly
+services/webnn/public/cpp/supported_tensors.h	58	SupportedRanks::UpTo	SupportedRanks::up_to
+services/webnn/public/cpp/supported_tensors.h	58	SupportedRanks::NonScalarUpTo	SupportedRanks::non_scalar_up_to
+services/webnn/public/cpp/supported_tensors.h	58	SupportedRanks::IntersectWith	SupportedRanks::intersect_with
+services/webnn/public/cpp/supported_tensors.h	58	SupportedRanks::Supports	SupportedRanks::supports
+services/webnn/public/cpp/supported_tensors.h	58	SupportedTensors::IntersectWith	SupportedTensors::intersect_with
+services/webnn/public/cpp/supported_tensors.h	58	SupportedTensors::Supports	SupportedTensors::supports
+services/webnn/public/cpp/supported_tensors.h	58	SupportedTensors::SupportsAll	SupportedTensors::supports_all
+services/webnn/sequence_deleter.h	26	(file)	OnTaskRunnerDeleter
+services/webnn/sequence_deleter.h	26	OnTaskRunnerDeleter::operator()	OnTaskRunnerDeleter::call
+services/webnn/sequence_deleter.cc	10	(file)	OnTaskRunnerDeleter
+services/webnn/sequence_deleter.cc	10	OnTaskRunnerDeleter::OnTaskRunnerDeleter	OnTaskRunnerDeleter::new
+services/webnn/tflite/buffer_content_tflite.h	53	(file)	BufferContent
+services/webnn/tflite/buffer_content_tflite.h	53	BufferContent::IsGpu	BufferContent::is_gpu
+services/webnn/tflite/buffer_content_tflite.h	53	BufferContent::size	BufferContent::size
+services/webnn/tflite/buffer_content_tflite.h	53	BufferContent::wgpu_buffer	BufferContent::wgpu_buffer
+services/webnn/tflite/buffer_content_tflite.cc	337	(file)	READ_SYNC_TIMEOUT_NS
+services/webnn/tflite/buffer_content_tflite.cc	337	AddPaddingIfNecessary	add_padding_if_necessary
+services/webnn/tflite/buffer_content_tflite.cc	337	AlignForConverter	align_for_converter
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::ReadState	ReadState::new
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::BeginRead	ReadState::begin_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::ReadSync	ReadState::read_sync
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::PendingRead::PendingRead	builtin struct literal
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::MapUserData::MapUserData	builtin closure capture
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::~ReadState	ReadState::drop
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::OnMapped	ReadState::complete_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::OnSyncMapped	ReadState::read_sync
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::TakeStagingBuffer	ReadState::take_staging_buffer
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::SubmitCopy	ReadState::submit_copy
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::CompleteRead	ReadState::complete_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::FailRead	ReadState::fail_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::FinishRead	ReadState::finish_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::KeepStagingBuffer	ReadState::keep_staging_buffer
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadState::DestroyStagingBuffer	ReadState::destroy_staging_buffer
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::BufferContent	BufferContent::new
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::BufferContent	BufferContent::create_on_webgpu_device
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::CreateOnWebGpuDevice	BufferContent::create_on_webgpu_device
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::~BufferContent	BufferContent::drop
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::AsSpan	BufferContent::as_span
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::AllocatedSize	BufferContent::allocated_size
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::Write	BufferContent::write
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::BeginRead	BufferContent::begin_read
+services/webnn/tflite/buffer_content_tflite.cc	337	BufferContent::ReadSync	BufferContent::read_sync
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.h	40	(file)	SharedDictionaryWriterInMemory
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.cc	62	(file)	DICTIONARY_SIZE_HISTOGRAM
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.cc	62	SharedDictionaryWriterInMemory::SharedDictionaryWriterInMemory	SharedDictionaryWriterInMemory::new
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.cc	62	SharedDictionaryWriterInMemory::~SharedDictionaryWriterInMemory	SharedDictionaryWriterInMemory::drop
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.cc	62	SharedDictionaryWriterInMemory::Append	SharedDictionaryWriterInMemory::Append
+services/network/shared_dictionary/shared_dictionary_writer_in_memory.cc	62	SharedDictionaryWriterInMemory::Finish	SharedDictionaryWriterInMemory::Finish
+services/network/stringify_enum.h	187	(file)	MAX_MAX_VALUE
+services/network/stringify_enum.h	187	MaxValue	missing the names are written by hand; the compiler function name is not in Rust (see lib.rs)
+services/network/stringify_enum.h	187	GetEnumName	missing the names are written by hand; the compiler function name is not in Rust (see lib.rs)
+services/network/stringify_enum.h	187	ExtractStringView::ExtractStringView	missing names are &'static str in the table written by hand; nothing to copy (see lib.rs)
+services/network/stringify_enum.h	187	ExtractStringView::AsStringView	missing names are &'static str in the table written by hand; nothing to copy (see lib.rs)
+services/network/stringify_enum.h	187	EnumTable::GetNameForValue	get_name_for_value
+services/network/stringify_enum.h	187	EnumTable::ValueName	missing the names are written by hand; the compiler function name is not in Rust (see lib.rs)
+services/network/stringify_enum.h	187	EnumTable::MakeExtractStringViewTuple	missing the names are written by hand; the compiler function name is not in Rust (see lib.rs)
+services/network/stringify_enum.h	187	EnumTable::MakeStringViewArrayFromTuple	missing the names are written by hand; the compiler function name is not in Rust (see lib.rs)
+services/network/stringify_enum.h	187	GetEnumValueName	get_enum_value_name
+services/network/stringify_enum.h	187	GetEnumValueNameForGenericCode	get_enum_value_name_for_generic_code
+services/network/stringify_enum.h	187	StreamEnumValueTo	missing the operator<< branch is not reproducible; only the table branch is in stream_enum_value_to (see lib.rs)
+services/network/throttling/throttling_upload_data_stream.h	34	(file)	missing most of the functions it declares; see the rows of the .cc file
+services/network/throttling/throttling_upload_data_stream.cc	83	(file)	ThrottlingUploadDataStream
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::ThrottlingUploadDataStream	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::~ThrottlingUploadDataStream	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::SetInterceptor	ThrottlingUploadDataStream::set_interceptor
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::IsInMemory	ThrottlingUploadDataStream::is_in_memory
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::InitInternal	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::StreamInitCallback	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::ReadInternal	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::StreamReadCallback	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::ThrottleRead	ThrottlingUploadDataStream::throttle_read
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::ThrottleCallback	missing needs the owning stream, which its callbacks complete; see lib.rs
+services/network/throttling/throttling_upload_data_stream.cc	83	ThrottlingUploadDataStream::ResetInternal	missing needs the owning stream, which its callbacks complete; see lib.rs

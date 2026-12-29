@@ -1,0 +1,28 @@
+[package]
+name = "components-optimization-guide-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/optimization_guide/core/model_execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+chrome-installer-s2 = { path = "../chrome-installer-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-omnibox-s2 = { path = "../components-omnibox-s2" }
+components-optimization-guide-s1 = { path = "../components-optimization-guide-s1" }
+components-optimization-guide-s12 = { path = "../components-optimization-guide-s12" }
+components-optimization-guide-s2 = { path = "../components-optimization-guide-s2" }
+components-optimization-guide-s3 = { path = "../components-optimization-guide-s3" }
+components-optimization-guide-s4 = { path = "../components-optimization-guide-s4" }
+components-optimization-guide-s6 = { path = "../components-optimization-guide-s6" }
+components-optimization-guide-s9 = { path = "../components-optimization-guide-s9" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-zucchini-s1 = { path = "../components-zucchini-s1" }
+components-zucchini-s3 = { path = "../components-zucchini-s3" }
+services-webnn-s1 = { path = "../services-webnn-s1" }

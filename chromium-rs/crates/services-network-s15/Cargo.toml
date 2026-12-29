@@ -1,0 +1,40 @@
+[package]
+name = "services-network-s15"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network/public/cpp"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+net-cert-s6 = { path = "../net-cert-s6" }
+net-log-s1 = { path = "../net-log-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-reporting-s1 = { path = "../net-reporting-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+services-network-s2 = { path = "../services-network-s2" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+services-webnn-s2 = { path = "../services-webnn-s2" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+url-parse-s1 = { path = "../url-parse-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+services-network-s5 = { path = "../services-network-s5" }
+
+[dev-dependencies]
+net-cookies-s1 = { path = "../net-cookies-s1" }
+services-network-s10 = { path = "../services-network-s10" }
+third-party-api = { path = "../third-party-api" }
+url-4 = { path = "../url-4" }
