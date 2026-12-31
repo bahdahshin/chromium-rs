@@ -24,8 +24,8 @@
 //!   not through the trait.
 //! - `ModelFileLoader` is the caller's form of `ReadModelContents` for the
 //!   `ReadOnlyFile` of the mojom call.
-//! - `BindReceiver` takes an `Rc<Self>`, because the mojom receiver owns a
-//!   shared reference to the manager.
+//! - `BindReceiver` takes an `Rc<Self>`, because the target of the mojom receiver
+//!   holds a `Weak` to the manager.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -183,7 +183,7 @@ impl MlModelManagerImpl {
         if self.receiver.borrow().is_some() {
             return false;
         }
-        let target: Rc<dyn MojomMlModelManager> = Rc::clone(self) as Rc<dyn MojomMlModelManager>;
+        let target: Rc<dyn MojomMlModelManager> = Rc::new(ReceiverTarget(Rc::downgrade(self)));
         *self.receiver.borrow_mut() = Some(receiver.bind(target));
         true
     }
@@ -201,6 +201,24 @@ impl MlModelManagerImpl {
     fn served(&self, model_type: MlModelType) -> Rc<RefCell<ServedModel>> {
         let mut models = self.models.borrow_mut();
         Rc::clone(models.entry(model_type as i32).or_default())
+    }
+}
+
+/// The target of `receiver_`. It passes the calls on to the manager, and does
+/// not keep it: the manager owns its receiver.
+struct ReceiverTarget(Weak<MlModelManagerImpl>);
+
+impl MojomMlModelManager for ReceiverTarget {
+    fn set_model(&self, model_type: MlModelType, tflite_file: ReadOnlyFile) {
+        if let Some(manager) = self.0.upgrade() {
+            manager.set_model(model_type, tflite_file);
+        }
+    }
+
+    fn stop_serving_model(&self, model_type: MlModelType) {
+        if let Some(manager) = self.0.upgrade() {
+            manager.stop_serving_model(model_type);
+        }
     }
 }
 
@@ -674,5 +692,39 @@ mod tests {
             fixture.manager.InvalidateModel(model_type, Some(handle));
             assert!(fixture.get(model_type).is_none());
         }
+    }
+
+    #[test]
+    fn bound_receiver_passes_calls_on_and_does_not_keep_the_manager() {
+        let fixture = Fixture::new();
+        let file = fixture.model_file("model.tflite");
+        let state = Rc::clone(&fixture.state);
+        let manager = Rc::new(MlModelManagerImpl::new(Box::new(FakeLoader(state))));
+        let pipe_queue = TaskQueue::default();
+        let (remote, receiver) =
+            chromium_mojom::bindings::pipe::<dyn MojomMlModelManager>(&pipe_queue);
+        let remote = remote.bind();
+        assert!(manager.bind_receiver(receiver));
+
+        let model_type = MlModelType::kResidualEchoEstimation;
+        remote.call(move |target| target.set_model(model_type, file));
+        pipe_queue.run_until_idle();
+        manager.task_queue().run_until_idle();
+        assert!(manager.GetModel(model_type).is_some());
+
+        remote.call(move |target| target.stop_serving_model(model_type));
+        pipe_queue.run_until_idle();
+        assert!(manager.GetModel(model_type).is_none());
+
+        // The receiver does not own the manager, so the manager is released, and
+        // the pipe is closed with it.
+        let weak = Rc::downgrade(&manager);
+        let disconnected = Rc::new(std::cell::Cell::new(false));
+        let seen = Rc::clone(&disconnected);
+        remote.set_disconnect_handler(move || seen.set(true));
+        drop(manager);
+        assert!(weak.upgrade().is_none());
+        pipe_queue.run_until_idle();
+        assert!(disconnected.get());
     }
 }
