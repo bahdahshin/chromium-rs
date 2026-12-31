@@ -6,8 +6,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because `webrtc_connection_to_host` is
-//! not ported, and most files have not been compared with the C++.
+//! This crate has not been accepted, because two tests of the video renderer
+//! do not reach the parallel conversion that the C++ tests force.
 //!
 //! ## Files ported
 //!
@@ -25,21 +25,29 @@
 //!   [`stream_packet_socket::AsyncPacketSocket`] of this crate.
 //! - `remoting/protocol/webrtc_video_renderer_adapter.{h,cc}`:
 //!   [`webrtc_video_renderer_adapter`].
+//! - `remoting/protocol/webrtc_connection_to_host.{h,cc}`:
+//!   [`webrtc_connection_to_host`]. The WebRTC transport is the trait
+//!   [`webrtc_connection_to_host::WebrtcTransportHandle`], which
+//!   `WebrtcTransport` of `remoting-protocol-s5` implements.
 //! - `remoting/signaling/ftl_message_channel_strategy.{h,cc}`:
 //!   [`ftl_message_channel_strategy`].
+//! - `remoting/signaling/message_channel.{h,cc}`: [`message_channel`]. The
+//!   channel uses the backoff of `net::BackoffEntry` with the policy of
+//!   `FtlServicesContext::GetBackoffPolicy()`, and the timers of
+//!   `chromium_base::task::TaskQueue`.
 //!
 //! ## Not ported
 //!
-//! - `remoting/protocol/webrtc_connection_to_host.{h,cc}`: not in this crate
-//!   yet. Its constructor needs an environment for `WebrtcTransport::new` (the
-//!   WebRTC library and the primitives), which `ConnectionToHost::connect` does
-//!   not take. `Session::set_transport` takes a `Weak<RefCell<Transport>>`, and
-//!   the stub setters of `ClientControlDispatcher` take `Rc`, where the
-//!   `ConnectionToHost` trait passes `Weak`. The audio adapter is
-//!   `WebrtcAudioSinkAdapter` of `chromeos-ash-s31`.
+//! No function that a C++ file of this crate defines is left out. The
+//! `OnFrameRendered()` method of `webrtc_connection_to_host` is only declared
+//! in the header, and is not ported (see Differences).
 //!
 //! ## Tests not ported
 //!
+//! - `remoting/protocol/webrtc_connection_to_host.cc` has no unit test in the C++
+//!   tree. The tests in `webrtc_connection_to_host/tests.rs` are written for
+//!   its states, its two channels, a failed channel, the media streams and the
+//!   session, with a fake transport and a fake session.
 //! - `sql/sql_memory_dump_provider_unittest.cc` `OnMemoryDump`: ported with the
 //!   fake [`sql_memory_dump_provider::SqliteStatus`] in place of the real
 //!   SQLite database that the C++ test opens.
@@ -50,28 +58,51 @@
 //!   `ReadCallbackDestroyingSocketStopsProcessing` destroys the socket inside
 //!   its own callback. A Rust caller cannot drop the handle that a notification
 //!   runs under, so the Rust test closes the socket there instead, and checks
-//!   that processing stops and no further packet is delivered.
+//!   that processing stops and that the second complete packet of the read is
+//!   not delivered. The C++ final check `EXPECT_EQ(socket_, nullptr)` is not
+//!   ported, since the Rust socket is not destroyed there.
 //! - `remoting/protocol/webrtc_video_renderer_adapter_unittest.cc`: all 7
 //!   `TEST_F` cases are ported in `webrtc_video_renderer_adapter/tests.rs`.
 //!   The fixture's `FakeVideoRenderer` and `ScopedParallelConversionCpuCapForTesting`
 //!   are written for the tests or taken from `remoting-codec-s1`. The expected
 //!   values come from the test's own `Libyuv`, not from libyuv.
-//! - `remoting/signaling/ftl_message_channel_strategy_unittest.cc`: 11
-//!   `TEST_F` cases are not ported: `TestStartReceivingMessages_StoppedImmediately`,
-//!   `TestStartReceivingMessages_NotAuthenticated`,
-//!   `TestStartReceivingMessages_StreamStarted`,
-//!   `TestStartReceivingMessages_RecoverableStreamError`,
-//!   `TestStartReceivingMessages_MultipleCalls`, `StreamsTwoMessages`,
-//!   `ReceivedOnePong_OnSignalingActiveTwice`, `NoPongWithinTimeout_ResetsStream`,
-//!   `ServerClosesStream_ResetsStream`, `TimeoutIncreasesToMaximum`, and
-//!   `StartStreamFailsWithUnRecoverableErrorAndRetry_TimeoutApplied`. They drive
-//!   `MessageChannel`, the reconnect state machine. `message_channel.cc` is
-//!   partly ported in `remoting-signaling-4`, and no Rust type `MessageChannel`
-//!   exists yet, so the tests cannot run the strategy through it. The 7 `#[test]`
-//!   cases of `ftl_message_channel_strategy.rs` test the strategy alone, and
-//!   they are not these 11 tests.
+//! - `remoting/signaling/ftl_message_channel_strategy_unittest.cc`: all 11
+//!   `TEST_F` cases are ported in `ftl_message_channel_strategy/channel_tests.rs`,
+//!   with the [`message_channel`] of this crate. The stream opener is a fake
+//!   that posts each open to the mock-time queue, as the C++ `StartStream`
+//!   does. The 7 other `#[test]` cases of `ftl_message_channel_strategy.rs`
+//!   test the strategy alone.
 //!
 //! ## Differences from the C++
+//!
+//! - `MessageChannel` shares its state through `Rc`, and its timers are tasks
+//!   of the `TaskQueue`. A strategy must not run a callback from inside
+//!   `create_channel()`, because the channel borrows the strategy while it
+//!   runs.
+//! - `webrtc_connection_to_host`: `OnFrameRendered()` is declared in the header
+//!   and has no definition in the `.cc`, so it is not ported.
+//! - `webrtc_connection_to_host`: the constructor takes the WebRTC library, the
+//!   primitives, the `TaskQueue`, the `Libyuv` and the `disable-authentication`
+//!   switch, since the C++ takes them from globals. Each `connect()` builds the
+//!   `WebrtcTransportEnvironment` from them. The C++ `ThreadWrapper::current()`
+//!   is not needed.
+//! - `webrtc_connection_to_host`: the stubs and the renderer are held as
+//!   `Weak`, as the trait `ConnectionToHost` gives them. The control channel
+//!   gets a stub that forwards to the one it was given at its creation, as the
+//!   C++ raw pointer does.
+//! - `webrtc_connection_to_host`: `host_stub()` is a stub that does nothing
+//!   until the control channel exists. The C++ returns a null pointer then.
+//! - `webrtc_connection_to_host`: `Disconnect()` with no session does nothing.
+//!   While the session closes, the session is taken out of the connection, so
+//!   a `Failed` state change reports the error that `Disconnect()` was given.
+//! - `webrtc_connection_to_host`: when the transport gives no outgoing channel,
+//!   the event dispatcher is not started. The C++ passes the null pipe on.
+//! - `webrtc_connection_to_host`: `error_` is not stored. Only the callback
+//!   reads the error, and it is given with the state.
+//! - `webrtc_connection_to_host`: `SetVideoDecoderFactoryForTesting` panics if a
+//!   transport exists, as the C++ `CHECK` does.
+//! - `webrtc_connection_to_host`: `LOG(WARNING)` and `LOG(ERROR)` write to
+//!   standard error, as elsewhere in this crate.
 //!
 //! - `stream_packet_socket`: the socket is a handle to shared state, and its
 //!   notifications go to one [`stream_packet_socket::AsyncPacketSocketListener`].
@@ -79,10 +110,17 @@
 //!   produced them, outside any borrow of the state.
 //! - `stream_packet_socket`: `GetLocalAddress` and `GetRemoteAddress` return
 //!   `None` where the C++ returns an empty address. The sent-packet and the
-//!   received-packet notifications carry a send time and an arrival time of 0,
-//!   where the C++ reads the clock. The socket is not bound to a sequence: it
-//!   runs on the thread that calls it. The close notification is posted to the
-//!   `TaskQueue` that `StreamPacketSocket::new` takes.
+//!   received-packet notifications carry the time of the process clock
+//!   ([`system_clock::SystemClock`]) in milliseconds and microseconds, where
+//!   the C++ reads `webrtc::TimeMillis()` and `webrtc::TimeMicros()`. The
+//!   socket is not bound to a sequence: it runs on the thread that calls it.
+//!   The close notification is posted to the `TaskQueue` that
+//!   `StreamPacketSocket::new` takes.
+//! - `stream_packet_socket`: `init_client_tcp` returns false for an address
+//!   that is neither IPv4 nor IPv6, as `webrtc::SocketAddressToIPEndPoint`
+//!   does. `send()` tells whether its own packet is unsent from the state of
+//!   that packet, so a packet that is written before a later close is counted
+//!   as sent.
 //! - `stream_packet_socket`: the `errno` values are the Linux values. The
 //!   WebRTC option values and the TLS and STUN option bits come from the trait
 //!   [`stream_packet_socket::PacketSocketOptionValues`].
@@ -106,6 +144,13 @@
 //!   of `remoting-codec-s1` has no mutable updated region.
 //! - `webrtc_video_renderer_adapter`: tracing is not ported, so the trace flow
 //!   ids are computed (`make_trace_flow_id`) but nothing is traced.
+//! - `webrtc_video_renderer_adapter`: the C++ null check of
+//!   `GetFrameStatsConsumer()` is not in the Rust. The trait
+//!   `VideoRenderer::get_frame_stats_consumer` of `remoting-protocol-s2` returns
+//!   a consumer, so a renderer without one returns a consumer that does nothing.
+//! - `webrtc_video_renderer_adapter`: the `done` callback of `DrawFrame()` posts
+//!   `FrameRendered()` to the queue of the adapter, instead of running it inside
+//!   the consumer's call. The renderer is borrowed during that call.
 //! - `webrtc_video_renderer_adapter`: a failed `CHECK` on the worker thread ends
 //!   that thread, not the process, and the frames after it are not converted.
 //! - `webrtc_video_renderer_adapter`: `ScopedParallelConversionCpuCapForTesting`
@@ -129,15 +174,12 @@
 //!   [`ice_config_fetcher_cloud::GenerateIceConfigService`]. Its tests use a fake
 //!   service, so the HTTP request itself is not exercised. A response without a
 //!   body, and a max bitrate that does not fit in an `int`, give the error
-//!   result. The C++ reads the response without a check, and stops the process
-//!   for the bitrate.
+//!   result.
 //! - The ICE fetcher's callbacks do not run after the fetcher is dropped, as
 //!   the C++ weak pointers do. A token getter that is already gone gives the
 //!   error result.
 //! - The FTL strategy's `create_channel` panics when `initialize` has not been
-//!   called, where the C++ runs a null callback, which is a failed CHECK. Its
-//!   `on_channel_active` callback does nothing when it is not set, where the C++
-//!   runs a null callback.
+//!   called. Its `on_channel_active` callback does nothing when it is not set.
 //! - The host dispatcher keeps the input stub as a `Weak`. Messages received
 //!   after the stub is dropped are dropped, as they are when no stub is set.
 
@@ -146,9 +188,11 @@ pub mod ftl_message_channel_strategy;
 pub mod host_event_dispatcher;
 pub mod ice_config_fetcher_cloud;
 pub mod logging_audio_stream_consumer;
+pub mod message_channel;
 pub mod sql_memory_dump_provider;
 pub mod stream_packet_socket;
 pub mod system_clock;
+pub mod webrtc_connection_to_host;
 pub mod webrtc_video_renderer_adapter;
 
 #[cfg(test)]

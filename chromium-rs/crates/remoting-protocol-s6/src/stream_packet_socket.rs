@@ -17,7 +17,7 @@
 //! notifications are queued and run in the order of the C++ code, before the
 //! call that produced them returns.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::rc::{Rc, Weak};
 
@@ -31,6 +31,10 @@ use net_socket_s1::stream_socket::StreamSocket;
 use remoting_protocol_s3::stream_packet_processor::StreamPacketProcessor;
 use remoting_protocol_s3::stun_tcp_packet_processor::StunTcpPacketProcessor;
 use remoting_protocol_s5::webrtc_api::SocketAddress;
+
+use chromium_base::time::Clock;
+
+use crate::system_clock::SystemClock;
 
 /// The traffic annotation of the writes. It only names the request for the
 /// network stack.
@@ -214,7 +218,11 @@ pub trait BindableStreamSocket: StreamSocket {
 
 /// A packet that waits to be written.
 struct PendingPacket {
-    seq: u64,
+    /// The bytes that are still unsent. It is shared with the `send()` call
+    /// that queued the packet, and is kept up to date when the packet is
+    /// written, so that the call can tell the state of its own packet after
+    /// the packet has left the queue.
+    remaining: Rc<Cell<i32>>,
     base: Rc<dyn IOBuffer>,
     data: DrainableIOBuffer,
     options: AsyncSocketPacketOptions,
@@ -233,9 +241,6 @@ enum Event {
 struct Inner {
     packet_processor: Option<Rc<dyn StreamPacketProcessor>>,
     send_queue: VecDeque<PendingPacket>,
-    next_seq: u64,
-    /// The sequence number of the last packet that was written completely.
-    last_written_seq: Option<u64>,
     send_pending: bool,
     in_do_write: bool,
     /// The read buffer. Its length is the capacity of the C++ growable buffer.
@@ -268,8 +273,6 @@ impl StreamPacketSocket {
             inner: Rc::new(RefCell::new(Inner {
                 packet_processor: None,
                 send_queue: VecDeque::new(),
-                next_seq: 0,
-                last_written_seq: None,
                 send_pending: false,
                 in_do_write: false,
                 read_buffer: Vec::new(),
@@ -338,8 +341,12 @@ impl StreamPacketSocket {
             return false;
         }
 
-        let local_endpoint = socket_address_to_ip_endpoint(local_address);
-        let remote_endpoint = socket_address_to_ip_endpoint(remote_address);
+        let Some(local_endpoint) = socket_address_to_ip_endpoint(local_address) else {
+            return false;
+        };
+        let Some(remote_endpoint) = socket_address_to_ip_endpoint(remote_address) else {
+            return false;
+        };
 
         let mut socket = factory.create(remote_endpoint);
         let result = socket.bind(local_endpoint);
@@ -481,14 +488,14 @@ impl StreamPacketSocket {
                 return false;
             };
             front.data.did_consume(result);
+            front.remaining.set(front.data.bytes_remaining());
             if front.data.bytes_remaining() == 0 {
                 let info = SentPacketInfo {
                     packet_id: front.options.packet_id,
-                    send_time_ms: 0,
+                    // `webrtc::TimeMillis()`.
+                    send_time_ms: SystemClock.now_ticks().since_origin().in_millis(),
                 };
-                let seq = front.seq;
                 inner.send_queue.pop_front();
-                inner.last_written_seq = Some(seq);
                 Some(info)
             } else {
                 None
@@ -622,7 +629,8 @@ impl StreamPacketSocket {
                     .push_back(Event::PacketReceived(ReceivedIpPacket {
                         payload,
                         source_address: source.unwrap_or_else(empty_address),
-                        arrival_time_us: 0,
+                        // `webrtc::TimeMicros()`, read when the packet arrives.
+                        arrival_time_us: SystemClock.now_ticks().since_origin().in_micros(),
                     }));
                 self.flush_events();
                 if !self.is_connected() {
@@ -733,30 +741,18 @@ impl AsyncPacketSocket for StreamPacketSocket {
         };
         let size = packet.span().len();
         let base: Rc<dyn IOBuffer> = packet;
-        let seq = {
-            let mut inner = self.inner.borrow_mut();
-            let seq = inner.next_seq;
-            inner.next_seq += 1;
-            inner.send_queue.push_back(PendingPacket {
-                seq,
-                base: base.clone(),
-                data: DrainableIOBuffer::new(base, size),
-                options,
-            });
-            seq
-        };
+        let remaining = Rc::new(Cell::new(i32::try_from(size).unwrap_or(i32::MAX)));
+        self.inner.borrow_mut().send_queue.push_back(PendingPacket {
+            remaining: remaining.clone(),
+            base: base.clone(),
+            data: DrainableIOBuffer::new(base, size),
+            options,
+        });
         self.do_write();
         // The packet is still queued, or was written, or was dropped by a
-        // close. The last one leaves some bytes unsent.
-        let remaining = {
-            let inner = self.inner.borrow();
-            match inner.send_queue.iter().find(|p| p.seq == seq) {
-                Some(pending) => pending.data.bytes_remaining(),
-                None if inner.last_written_seq == Some(seq) => 0,
-                None => i32::try_from(size).unwrap_or(i32::MAX),
-            }
-        };
-        if remaining > 0 && !self.is_connected() {
+        // close. Its own state tells how many bytes are unsent, as the C++
+        // `BytesRemaining()` of the buffer does.
+        if remaining.get() > 0 && !self.is_connected() {
             return -1;
         }
         data.len() as i64
@@ -832,8 +828,15 @@ fn empty_address() -> SocketAddress {
 }
 
 /// `webrtc::SocketAddressToIPEndPoint`.
-fn socket_address_to_ip_endpoint(address: &SocketAddress) -> IPEndPoint {
-    IPEndPoint::new(*address.ip(), address.port(), None)
+///
+/// Returns `None` where `webrtc::SocketAddressToIPEndPoint` fails: an address
+/// that is neither IPv4 nor IPv6, such as an empty one.
+fn socket_address_to_ip_endpoint(address: &SocketAddress) -> Option<IPEndPoint> {
+    let ip = address.ip();
+    if !(ip.is_ipv4() || ip.is_ipv6()) {
+        return None;
+    }
+    Some(IPEndPoint::new(*ip, address.port(), None))
 }
 
 /// `webrtc::IPEndPointToSocketAddress`.

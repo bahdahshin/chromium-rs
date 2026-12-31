@@ -781,8 +781,9 @@ impl<C: DavXdCodec> DavXdVideoDecoder<C> {
     }
 
     /// `DavXdVideoDecoderBase::CloseDecoder`: releases the codec and clears the
-    /// state.
-    fn close_decoder(&mut self) {
+    /// state. The owner calls it when it is dropped, as the C++ destructors of
+    /// the decoders do.
+    pub fn close_decoder(&mut self) {
         self.codec.close_codec();
         self.base.clear_decoder_state();
     }

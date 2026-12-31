@@ -27,7 +27,7 @@ use chromium_proto::wire::{self, Message};
 use components_history_s1::proto_database::{
     create_simple_options, DestroyCallback, GetCallback, InitStatus, KeyFilter,
     KeyIteratorController, LoadCallback, LoadKeysAndEntriesCallback, LoadKeysCallback,
-    ProtoDatabase, UpdateCallback,
+    ProtoDatabase, SimpleOptions, UpdateCallback,
 };
 use components_leveldb_proto_s1::leveldb::{
     Db as LevelDbHandle, DbEnv, MemoryEnv, Options, ReadOptions, Status,
@@ -38,7 +38,9 @@ use components_leveldb_proto_s3::proto_database_selector::{
     Client, GetClientCallback, GetDbInstanceCallback, ProtoDatabaseSelector, SelectedDatabase,
     SharedClient, SharedDatabase, SharedDatabaseProvider,
 };
-use components_trusted_vault_s2::shared_proto_database_client_list::ProtoDbType;
+use components_trusted_vault_s2::shared_proto_database_client_list::{
+    ProtoDbType, PROTO_DB_SHARED_MIGRATION,
+};
 
 use crate::proto_database_impl::{ProtoConvert, ProtoDatabaseImpl};
 
@@ -1240,4 +1242,205 @@ fn init_with_options_test_proto() {
 #[test]
 fn init_with_options_client_struct() {
     init_with_options::<ClientStruct>();
+}
+
+// The four `TYPED_TEST` cases that open two databases through a
+// `ProtoDatabaseProvider`. They need `GetDB`, which gives the database with the
+// shared provider, and the profile's shared database.
+
+/// `SharedProtoDatabase` client name of `proto_database_provider.cc`.
+const SHARED_PROTO_DATABASE_CLIENT_NAME: &str = "SharedProtoDB";
+/// Directory of the profile's shared database, `kSharedProtoDatabaseDirectory`.
+const SHARED_PROTO_DATABASE_DIRECTORY: &str = "shared_proto_db";
+/// The profile directory of the `ProtoDatabaseProvider` in these tests.
+const PROFILE_DIR: &str = "/profile";
+
+/// `ProtoDatabaseProvider` of `public/proto_database_provider.cc`, for the
+/// tests of this file. Its `get_db` is the C++ `GetDB`: the database gets the
+/// shared provider, and the profile's shared database is created on the first
+/// call, in `profile_dir/shared_proto_db`, as `GetSharedDBInstance` does.
+///
+/// It is written here because the `ProtoDatabaseProvider` of
+/// `components-segmentation-platform-s6` gives a `SharedProtoDatabase` that has
+/// no `get_client_async`, and the selector of this crate needs that method.
+struct ProviderForTests {
+    profile_dir: PathBuf,
+    queue: TaskQueue,
+    context: DbContext,
+    shared: RefCell<Option<Rc<SharedStore>>>,
+}
+
+impl ProviderForTests {
+    fn new(profile_dir: PathBuf, queue: TaskQueue, context: DbContext) -> Self {
+        Self {
+            profile_dir,
+            queue,
+            context,
+            shared: RefCell::new(None),
+        }
+    }
+
+    /// `GetSharedDBInstance`: the profile's shared database, created once.
+    fn shared_store(&self) -> Rc<SharedStore> {
+        let mut shared = self.shared.borrow_mut();
+        let store = shared.get_or_insert_with(|| {
+            let dir = self.profile_dir.join(SHARED_PROTO_DATABASE_DIRECTORY);
+            let storage = Rc::new(RefCell::new(UniqueProtoDatabase::with_directory(
+                dir,
+                Options::from(create_simple_options(false)),
+                self.queue.clone(),
+                self.context.clone(),
+            )));
+            storage
+                .borrow_mut()
+                .init(SHARED_PROTO_DATABASE_CLIENT_NAME, Box::new(|_| {}));
+            Rc::new(SharedStore {
+                storage,
+                migration: Cell::new(MigrationStatus::MIGRATION_NOT_ATTEMPTED),
+            })
+        });
+        Rc::clone(store)
+    }
+
+    /// `GetDB<P, T>(db_type, unique_db_dir, task_runner)` of the provider that
+    /// is not in memory. The database runs on the queue of the provider.
+    fn get_db<T: TestData>(
+        &self,
+        db_type: ProtoDbType,
+        unique_db_dir: &Path,
+    ) -> Box<dyn ProtoDatabase<TestProto, T, ReadOptions = ReadOptions, DbOptions = SimpleOptions>>
+    {
+        let handle = SharedHandle {
+            store: self.shared_store(),
+            no_client: None,
+        };
+        Box::new(ProtoDatabaseImpl::<TestProto, T>::new_with_shared(
+            db_type,
+            unique_db_dir,
+            self.queue.clone(),
+            Box::new(FakeProvider(handle)),
+            self.context.clone(),
+        ))
+    }
+}
+
+/// The feature list of `SetUpExperimentParams`: the shared migration is
+/// enabled with the parameters `migrate_TestDatabase1` and
+/// `migrate_TestDatabase2`.
+fn experiment_features(migrate_1: &str, migrate_2: &str) -> FeatureList {
+    let mut features = FeatureList::default();
+    features.set_enabled(&PROTO_DB_SHARED_MIGRATION, true);
+    features.set_param(
+        &PROTO_DB_SHARED_MIGRATION,
+        "migrate_TestDatabase1",
+        migrate_1,
+    );
+    features.set_param(
+        &PROTO_DB_SHARED_MIGRATION,
+        "migrate_TestDatabase2",
+        migrate_2,
+    );
+    features
+}
+
+/// `GetDbAndWait`: opens a database of `db_type` in `unique_db_dir`, expects
+/// its init to give OK, and then destroys the database.
+fn get_db_and_wait<T: TestData>(
+    provider: &ProviderForTests,
+    db_type: ProtoDbType,
+    unique_db_dir: &str,
+) {
+    let mut db = provider.get_db::<T>(db_type, Path::new(unique_db_dir));
+    let status = Rc::new(Cell::new(None));
+    let status_for_callback = Rc::clone(&status);
+    db.init(Box::new(move |s| status_for_callback.set(Some(s))));
+    provider.queue.run_until_idle();
+    assert_eq!(status.get(), Some(InitStatus::Ok));
+
+    // Destroy the db and run all tasks, as the C++ test does before the
+    // directory is cleaned up.
+    drop(db);
+    provider.queue.run_until_idle();
+}
+
+/// Runs the body of the four cases: two databases of the provider, one after
+/// the other, each with its own directory.
+fn open_two_databases<T: TestData>(migrate_1: &str, migrate_2: &str) {
+    let env = Rc::new(TestEnv::default());
+    let context = DbContext {
+        env,
+        features: experiment_features(migrate_1, migrate_2),
+    };
+    let queue = TaskQueue::default();
+    let provider = ProviderForTests::new(PathBuf::from(PROFILE_DIR), queue.clone(), context);
+
+    get_db_and_wait::<T>(&provider, ProtoDbType::TestDatabase1, "/unique-1");
+    get_db_and_wait::<T>(&provider, ProtoDbType::TestDatabase2, "/unique-2");
+
+    // Destroy the db provider and run all tasks, as the C++ test does before
+    // the profile directory is cleaned up.
+    drop(provider);
+    queue.run_until_idle();
+}
+
+/// `InitUniqueTwiceShouldSucceed`. Both migration parameters are `false`.
+fn init_unique_twice_should_succeed<T: TestData>() {
+    open_two_databases::<T>("false", "false");
+}
+
+#[test]
+fn init_unique_twice_should_succeed_test_proto() {
+    init_unique_twice_should_succeed::<TestProto>();
+}
+
+#[test]
+fn init_unique_twice_should_succeed_client_struct() {
+    init_unique_twice_should_succeed::<ClientStruct>();
+}
+
+/// `InitUniqueThenSharedShouldSucceed`. The first parameter is `false` and the
+/// second is `true`.
+fn init_unique_then_shared_should_succeed<T: TestData>() {
+    open_two_databases::<T>("false", "true");
+}
+
+#[test]
+fn init_unique_then_shared_should_succeed_test_proto() {
+    init_unique_then_shared_should_succeed::<TestProto>();
+}
+
+#[test]
+fn init_unique_then_shared_should_succeed_client_struct() {
+    init_unique_then_shared_should_succeed::<ClientStruct>();
+}
+
+/// `InitSharedThenUniqueShouldSucceed`. The first parameter is `true` and the
+/// second is `false`.
+fn init_shared_then_unique_should_succeed<T: TestData>() {
+    open_two_databases::<T>("true", "false");
+}
+
+#[test]
+fn init_shared_then_unique_should_succeed_test_proto() {
+    init_shared_then_unique_should_succeed::<TestProto>();
+}
+
+#[test]
+fn init_shared_then_unique_should_succeed_client_struct() {
+    init_shared_then_unique_should_succeed::<ClientStruct>();
+}
+
+/// `InitSharedTwiceShouldSucceed`. Both migration parameters are `true`.
+fn init_shared_twice_should_succeed<T: TestData>() {
+    open_two_databases::<T>("true", "true");
+}
+
+#[test]
+fn init_shared_twice_should_succeed_test_proto() {
+    init_shared_twice_should_succeed::<TestProto>();
+}
+
+#[test]
+fn init_shared_twice_should_succeed_client_struct() {
+    init_shared_twice_should_succeed::<ClientStruct>();
 }

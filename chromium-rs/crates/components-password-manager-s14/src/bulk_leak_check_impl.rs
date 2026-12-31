@@ -602,6 +602,9 @@ mod tests {
         }
     }
 
+    /// `kUniqueString`: the key of the data that the tests attach.
+    const UNIQUE_STRING: &str = "unique";
+
     fn credential(username: &str) -> LeakCheckCredential {
         LeakCheckCredential::new(
             username.encode_utf16().collect(),
@@ -745,7 +748,22 @@ mod tests {
     /// Starts the check of `username` and answers its access token. Returns the
     /// lookup that the request makes.
     fn lookup_for(fixture: &mut Fixture, username: &str) -> Lookup {
-        check_one(fixture, username);
+        lookup_for_credential(fixture, credential(username))
+    }
+
+    /// [`credential`] with the data that the C++ tests attach to it.
+    fn credential_with_data(username: &str) -> LeakCheckCredential {
+        let mut credential = credential(username);
+        credential.set_user_data(UNIQUE_STRING, Box::new(String::from("custom")));
+        credential
+    }
+
+    /// [`lookup_for`] with a given credential.
+    fn lookup_for_credential(fixture: &mut Fixture, credential: LeakCheckCredential) -> Lookup {
+        fixture.check.check_credentials(
+            LeakDetectionInitiator::BulkSyncedPasswordsCheck,
+            vec![credential],
+        );
         fixture.queue.run_until_idle();
         fixture
             .identity
@@ -822,7 +840,7 @@ mod tests {
     #[test]
     fn not_leaked_credential_is_reported_as_not_leaked() {
         let mut fixture = fixture();
-        let lookup = lookup_for(&mut fixture, "user@gmail.com");
+        let lookup = lookup_for_credential(&mut fixture, credential_with_data("user@gmail.com"));
         let response = server_reply(&lookup.payload, "another_username", TEST_PASSWORD);
         assert_eq!(fixture.check.get_pending_checks_count(), 1);
         (lookup.callback)(Some(response), None);
@@ -834,6 +852,18 @@ mod tests {
             delegate.finished[0].0.username(),
             utf16("user@gmail.com").as_slice()
         );
+        assert_eq!(
+            delegate.finished[0].0.password().value(),
+            utf16(TEST_PASSWORD)
+        );
+        assert_eq!(
+            delegate.finished[0]
+                .0
+                .get_user_data(UNIQUE_STRING)
+                .and_then(|data| data.downcast_ref::<String>())
+                .map(String::as_str),
+            Some("custom")
+        );
         assert_eq!(delegate.finished[0].1, IsLeaked(false));
         drop(delegate);
         assert_eq!(fixture.check.get_pending_checks_count(), 0);
@@ -842,7 +872,7 @@ mod tests {
     #[test]
     fn leaked_credential_is_reported_as_leaked() {
         let mut fixture = fixture();
-        let lookup = lookup_for(&mut fixture, "abc");
+        let lookup = lookup_for_credential(&mut fixture, credential_with_data("abc"));
         let response = server_reply(&lookup.payload, "abc", TEST_PASSWORD);
         assert_eq!(fixture.check.get_pending_checks_count(), 1);
         (lookup.callback)(Some(response), None);
@@ -851,6 +881,18 @@ mod tests {
         let delegate = fixture.delegate.borrow();
         assert_eq!(delegate.finished.len(), 1);
         assert_eq!(delegate.finished[0].0.username(), utf16("abc").as_slice());
+        assert_eq!(
+            delegate.finished[0].0.password().value(),
+            utf16(TEST_PASSWORD)
+        );
+        assert_eq!(
+            delegate.finished[0]
+                .0
+                .get_user_data(UNIQUE_STRING)
+                .and_then(|data| data.downcast_ref::<String>())
+                .map(String::as_str),
+            Some("custom")
+        );
         assert_eq!(delegate.finished[0].1, IsLeaked(true));
         drop(delegate);
         assert_eq!(fixture.check.get_pending_checks_count(), 0);

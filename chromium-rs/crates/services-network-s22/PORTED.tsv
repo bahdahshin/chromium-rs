@@ -1,0 +1,153 @@
+# C++ file	lines	function	in Rust
+services/network/ignore_errors_cert_verifier.h	45	(file)	module ignore_errors_cert_verifier
+services/network/ignore_errors_cert_verifier.cc	102	(file)	module ignore_errors_cert_verifier
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::MaybeWrapCertVerifier	maybe_wrap_cert_verifier
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::IgnoreErrorsCertVerifier	IgnoreErrorsCertVerifier::new
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::~IgnoreErrorsCertVerifier	builtin Drop
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::Verify	CertVerifier::verify
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::Verify2QwacBinding	CertVerifier::verify_2qwac_binding
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::SetConfig	CertVerifier::set_config
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::AddObserver	CertVerifier::add_observer
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::RemoveObserver	CertVerifier::remove_observer
+services/network/ignore_errors_cert_verifier.cc	102	IgnoreErrorsCertVerifier::SetAllowlistForTesting	set_allowlist_for_testing
+services/network/mojo_host_resolver_impl.h	40	(file)	module mojo_host_resolver_impl
+services/network/mojo_host_resolver_impl.h	40	MojoHostResolverImpl::request_in_progress	MojoHostResolverImpl::request_in_progress
+services/network/mojo_host_resolver_impl.cc	119	(file)	module mojo_host_resolver_impl
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Job::set_iter	Job::set_iter
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::MojoHostResolverImpl	MojoHostResolverImpl::new
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::~MojoHostResolverImpl	Drop::drop
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Resolve	MojoHostResolverImpl::resolve
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::DeleteJob	PendingJobs::delete_job
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Job::Job	Job::new
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Job::Start	Job::start
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Job::OnResolveDone	Job::on_resolve_done
+services/network/mojo_host_resolver_impl.cc	119	MojoHostResolverImpl::Job::OnMojoDisconnect	Job::on_mojo_disconnect
+services/network/multiple_durable_message_writer_impl.h	25	(file)	module multiple_durable_message_writer_impl
+services/network/multiple_durable_message_writer_impl.cc	31	(file)	module multiple_durable_message_writer_impl
+services/network/multiple_durable_message_writer_impl.cc	31	MultipleDurableMessageWriterImpl::MultipleDurableMessageWriterImpl	MultipleDurableMessageWriterImpl::new
+services/network/multiple_durable_message_writer_impl.cc	31	MultipleDurableMessageWriterImpl::AddBytes	DevtoolsDurableMessageWriter::add_bytes
+services/network/multiple_durable_message_writer_impl.cc	31	MultipleDurableMessageWriterImpl::MarkComplete	DevtoolsDurableMessageWriter::mark_complete
+services/network/multiple_durable_message_writer_impl.cc	31	MultipleDurableMessageWriterImpl::SetClientDecodingTypes	DevtoolsDurableMessageWriter::set_client_decoding_types
+services/network/proxy_config_service_mojo.h	51	(file)	module proxy_config_service_mojo
+services/network/proxy_config_service_mojo.cc	74	(file)	module proxy_config_service_mojo
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::ProxyConfigServiceMojo	ProxyConfigServiceMojo::new
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::~ProxyConfigServiceMojo	builtin Drop
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::OnProxyConfigUpdated	apply_proxy_config
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::FlushProxyConfig	ProxyConfigClient::flush_proxy_config
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::AddObserver	ProxyConfigServiceMojo::add_observer
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::RemoveObserver	ProxyConfigServiceMojo::remove_observer
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::GetLatestProxyConfig	ProxyConfigServiceMojo::latest_proxy_config
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::OnLazyPoll	ProxyConfigServiceMojo::on_lazy_poll
+services/network/proxy_config_service_mojo.cc	74	ProxyConfigServiceMojo::FlushPollerForTesting	ProxyConfigServiceMojo::flush_poller_for_testing
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	(file)	module cert_verify_result_mojom_traits
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::verified_cert	verified_cert
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::cert_status	cert_status
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::public_key_hashes	public_key_hashes
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::is_issued_by_known_root	is_issued_by_known_root
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::ocsp_result	ocsp_result
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::scts	scts
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::policy_compliance	policy_compliance
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::ct_requirement_status	ct_requirement_status
+services/network/public/cpp/cert_verify_result_mojom_traits.h	59	StructTraits<network::mojom::CertVerifyResultDataView, net::CertVerifyResult>::crs_root_id	crs_root_id
+services/network/public/cpp/cert_verify_result_mojom_traits.cc	23	(file)	module cert_verify_result_mojom_traits
+services/network/public/cpp/cert_verify_result_mojom_traits.cc	23	StructTraits::Read	read
+services/network/public/cpp/content_language_parser.h	12	(file)	module content_language_parser
+services/network/public/cpp/content_language_parser.cc	29	(file)	module content_language_parser
+services/network/public/cpp/content_language_parser.cc	29	ParseContentLanguages	parse_content_languages
+services/network/public/cpp/cross_origin_embedder_policy_parser.h	13	(file)	module cross_origin_embedder_policy_parser
+services/network/public/cpp/cross_origin_embedder_policy_parser.cc	62	(file)	module cross_origin_embedder_policy_parser
+services/network/public/cpp/cross_origin_embedder_policy_parser.cc	62	Parse	parse
+services/network/public/cpp/cross_origin_embedder_policy_parser.cc	62	ParseCrossOriginEmbedderPolicy	parse_cross_origin_embedder_policy
+services/network/public/cpp/cross_origin_opener_policy_parser.h	13	(file)	module cross_origin_opener_policy_parser
+services/network/public/cpp/cross_origin_opener_policy_parser.cc	92	(file)	module cross_origin_opener_policy_parser
+services/network/public/cpp/cross_origin_opener_policy_parser.cc	92	ParseHeader	parse_header
+services/network/public/cpp/cross_origin_opener_policy_parser.cc	92	ParseCrossOriginOpenerPolicy	parse_cross_origin_opener_policy
+services/network/public/cpp/document_isolation_policy_parser.h	13	(file)	module document_isolation_policy_parser
+services/network/public/cpp/document_isolation_policy_parser.cc	62	(file)	module document_isolation_policy_parser
+services/network/public/cpp/document_isolation_policy_parser.cc	62	Parse	parse
+services/network/public/cpp/document_isolation_policy_parser.cc	62	ParseDocumentIsolationPolicy	parse_document_isolation_policy
+services/network/public/cpp/hash_value_mojom_traits.h	18	(file)	module hash_value_mojom_traits
+services/network/public/cpp/hash_value_mojom_traits.h	18	StructTraits<network::mojom::SHA256HashValueDataView, net::SHA256HashValue>::data	data
+services/network/public/cpp/hash_value_mojom_traits.cc	17	(file)	module hash_value_mojom_traits
+services/network/public/cpp/hash_value_mojom_traits.cc	17	StructTraits::Read	read
+services/network/public/cpp/host_resolver_endpoint_result_mojom_traits.h	26	(file)	module host_resolver_endpoint_result_mojom_traits
+services/network/public/cpp/host_resolver_endpoint_result_mojom_traits.h	26	StructTraits<network::mojom::HostResolverEndpointResultDataView, net::HostResolverEndpointResult>::ip_endpoints	ip_endpoints
+services/network/public/cpp/host_resolver_endpoint_result_mojom_traits.h	26	StructTraits<network::mojom::HostResolverEndpointResultDataView, net::HostResolverEndpointResult>::metadata	metadata
+services/network/public/cpp/host_resolver_endpoint_result_mojom_traits.cc	15	(file)	module host_resolver_endpoint_result_mojom_traits
+services/network/public/cpp/host_resolver_endpoint_result_mojom_traits.cc	15	StructTraits:: Read	read
+services/network/public/cpp/ip_address_mojom_traits.h	18	(file)	module ip_address_mojom_traits
+services/network/public/cpp/ip_address_mojom_traits.h	18	StructTraits<network::mojom::IPAddressDataView, net::IPAddress>::address_bytes	address_bytes
+services/network/public/cpp/ip_address_mojom_traits.cc	16	(file)	module ip_address_mojom_traits
+services/network/public/cpp/ip_address_mojom_traits.cc	16	StructTraits::Read	read
+services/network/public/cpp/mutable_partial_network_traffic_annotation_tag_mojom_traits.h	36	(file)	module mutable_partial_network_traffic_annotation_tag_mojom_traits
+services/network/public/cpp/mutable_partial_network_traffic_annotation_tag_mojom_traits.h	36	StructTraits< network::mojom::MutablePartialNetworkTrafficAnnotationTagDataView, net::MutablePartialNetworkTrafficAnnotationTag>::unique_id_hash_code	unique_id_hash_code
+services/network/public/cpp/mutable_partial_network_traffic_annotation_tag_mojom_traits.h	36	StructTraits< network::mojom::MutablePartialNetworkTrafficAnnotationTagDataView, net::MutablePartialNetworkTrafficAnnotationTag>::completing_id_hash_code	completing_id_hash_code
+services/network/public/cpp/mutable_partial_network_traffic_annotation_tag_mojom_traits.h	36	StructTraits< network::mojom::MutablePartialNetworkTrafficAnnotationTagDataView, net::MutablePartialNetworkTrafficAnnotationTag>::Read	read
+services/network/public/cpp/renderer_process_id_mojom_traits.h	16	(file)	module renderer_process_id_mojom_traits
+services/network/public/cpp/renderer_process_id_mojom_traits.h	16	StructTraits<network::mojom::RendererProcessIdDataView, network::RendererProcessId>::process_id	process_id
+services/network/public/cpp/renderer_process_id_mojom_traits.cc	18	(file)	module renderer_process_id_mojom_traits
+services/network/public/cpp/renderer_process_id_mojom_traits.cc	18	StructTraits:: Read	read
+services/network/public/cpp/shared_dictionary_isolation_key_mojom_traits.h	24	(file)	module shared_dictionary_isolation_key_mojom_traits
+services/network/public/cpp/shared_dictionary_isolation_key_mojom_traits.h	24	StructTraits<network::mojom::SharedDictionaryIsolationKeyDataView, net::SharedDictionaryIsolationKey>::frame_origin	frame_origin
+services/network/public/cpp/shared_dictionary_isolation_key_mojom_traits.h	24	StructTraits<network::mojom::SharedDictionaryIsolationKeyDataView, net::SharedDictionaryIsolationKey>::top_frame_site	top_frame_site
+services/network/public/cpp/shared_dictionary_isolation_key_mojom_traits.cc	26	(file)	module shared_dictionary_isolation_key_mojom_traits
+services/network/public/cpp/shared_dictionary_isolation_key_mojom_traits.cc	26	StructTraits:: Read	read_wire
+services/network/public/cpp/x_frame_options_parser.h	12	(file)	module x_frame_options_parser
+services/network/public/cpp/x_frame_options_parser.cc	30	(file)	module x_frame_options_parser
+services/network/public/cpp/x_frame_options_parser.cc	30	ParseXFrameOptions	parse_x_frame_options
+services/network/trust_tokens/trust_token_client_data_canonicalization.h	13	(file)	module trust_token_client_data_canonicalization
+services/network/trust_tokens/trust_token_client_data_canonicalization.cc	23	(file)	module trust_token_client_data_canonicalization
+services/network/trust_tokens/trust_token_client_data_canonicalization.cc	23	CanonicalizeTrustTokenClientDataForRedemption	canonicalize_trust_token_client_data_for_redemption
+services/metrics/ukm_recorder_factory_impl.h	21	(file)	module ukm_recorder_factory_impl
+services/metrics/ukm_recorder_factory_impl.cc	19	(file)	module ukm_recorder_factory_impl
+services/metrics/ukm_recorder_factory_impl.cc	19	UkmRecorderFactoryImpl::UkmRecorderFactoryImpl	UkmRecorderFactoryImpl::new
+services/metrics/ukm_recorder_factory_impl.cc	19	UkmRecorderFactoryImpl::Create	UkmRecorderFactoryImpl::create
+services/metrics/ukm_recorder_factory_impl.cc	19	UkmRecorderFactoryImpl::CreateUkmRecorder	UkmRecorderFactoryImpl::create_ukm_recorder
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	(file)	module context_properties_mojom_traits
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::input_operand_layout	input_operand_layout_to_mojom
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::resample_2d_axes	resample_2d_axes_to_mojom
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::batch_normalization_axis	batch_normalization_axis_to_mojom
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::tensor_byte_length_limit	field tensor_byte_length_limit
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::data_type_limits	field data_type_limits
+services/webnn/public/mojom/context_properties_mojom_traits.h	82	StructTraits<webnn::mojom::ContextPropertiesDataView, webnn::ContextProperties>::Read	context_properties_from_mojom
+services/audio/ml_model_manager_impl.cc	140	(file)	module ml_model_manager_impl
+services/audio/ml_model_manager_impl.cc	140	MlModelHandleImpl::MlModelHandleImpl	MlModelHandleImpl::new
+services/audio/ml_model_manager_impl.cc	140	MlModelHandleImpl::Get	MlModelHandleImpl::get
+services/audio/ml_model_manager_impl.cc	140	ReadModelContents	read_model_contents
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::ServedModel::ServedModel	builtin Default
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::ServedModel::~ServedModel	builtin Drop
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::ServedModel::Set	ServedModel::set
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::MlModelManagerImpl	MlModelManagerImpl::new
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::~MlModelManagerImpl	builtin Drop
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::BindReceiver	MlModelManagerImpl::bind_receiver
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::SetModel	MojomMlModelManager::set_model
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::StopServingModel	MojomMlModelManager::stop_serving_model
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::GetModel	MlModelManager::GetModel
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::InvalidateModel	MlModelManager::InvalidateModel
+services/audio/ml_model_manager_impl.cc	140	MlModelManagerImpl::HasPendingTasksForTesting	MlModelManagerImpl::has_pending_tasks_for_testing
+device/fido/cable/noise.h	40	(file)	module noise
+device/fido/cable/noise.cc	113	(file)	module noise
+device/fido/cable/noise.cc	113	HKDF2	hkdf2
+device/fido/cable/noise.cc	113	ProtocolNameForHandshakeType	protocol_name
+device/fido/cable/noise.cc	113	Noise::Init	Noise::init
+device/fido/cable/noise.cc	113	Noise::MixHash	Noise::mix_hash
+device/fido/cable/noise.cc	113	Noise::MixKey	Noise::mix_key
+device/fido/cable/noise.cc	113	Noise::MixKeyAndHash	Noise::mix_key_and_hash
+device/fido/cable/noise.cc	113	Noise::EncryptAndHash	Noise::encrypt_and_hash
+device/fido/cable/noise.cc	113	Noise::DecryptAndHash	Noise::decrypt_and_hash
+device/fido/cable/noise.cc	113	Noise::handshake_hash	Noise::handshake_hash
+device/fido/cable/noise.cc	113	Noise::MixHashPoint	Noise::mix_hash_point
+device/fido/cable/noise.cc	113	Noise::traffic_keys	Noise::traffic_keys
+device/fido/cable/noise.cc	113	Noise::InitializeKey	Noise::initialize_key
+device/fido/fido_user_verification_requirement.h	14	(file)	module fido_user_verification_requirement
+device/fido/fido_user_verification_requirement.cc	17	(file)	module fido_user_verification_requirement
+device/fido/fido_user_verification_requirement.cc	17	ToString	to_string
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.h	29	(file)	module wrapper_functions
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	(file)	module wrapper_functions
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	UuidListBuilderForTest::add_uuid	UuidListBuilderForTest::add_uuid
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	set_advertising_flags	set_advertising_flags
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	set_tx_power	set_tx_power
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	set_advertisement_name	set_advertisement_name
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	add_service_uuid	add_service_uuid
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	add_service_data	add_service_data
+device/bluetooth/bluez/ble_scan_parser/wrapper_functions.cc	38	add_manufacturer_data	add_manufacturer_data

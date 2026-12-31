@@ -69,7 +69,7 @@ impl TrackedPreferenceHelper {
     ///
     /// # Panics
     ///
-    /// Panics for `UNSUPPORTED`, which the C++ does not allow here (NOTREACHED).
+    /// Panics for `UNSUPPORTED`.
     pub fn get_action(&self, value_state: ValueState) -> ResetAction {
         match value_state {
             ValueState::UNCHANGED_HMAC
@@ -121,7 +121,7 @@ impl TrackedPreferenceHelper {
     ///
     /// # Panics
     ///
-    /// Panics for `UNSUPPORTED`, which the C++ does not allow here (NOTREACHED).
+    /// Panics for `UNSUPPORTED`.
     pub fn report_validation_result(&self, value_state: ValueState, validation_type_suffix: &str) {
         let histogram_name = match value_state {
             ValueState::UNCHANGED_HMAC => names::TRACKED_PREF_HISTOGRAM_UNCHANGED,

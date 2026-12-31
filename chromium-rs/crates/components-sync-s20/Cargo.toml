@@ -1,0 +1,53 @@
+[package]
+name = "components-sync-s20"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/sync/nigori"
+
+[lints]
+workspace = true
+
+[dependencies]
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
+ui-gfx-s5 = { path = "../ui-gfx-s5" }
+chrome-services-s1 = { path = "../chrome-services-s1" }
+chrome-services-s6 = { path = "../chrome-services-s6" }
+chrome-services-s7 = { path = "../chrome-services-s7" }
+chromium-base = { path = "../chromium-base" }
+net-base-s2 = { path = "../net-base-s2" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+third-party-api = { path = "../third-party-api" }
+components-feed-s1 = { path = "../components-feed-s1" }
+components-password-manager-s3 = { path = "../components-password-manager-s3" }
+components-safe-browsing-s1 = { path = "../components-safe-browsing-s1" }
+components-safe-browsing-s13 = { path = "../components-safe-browsing-s13" }
+components-signin-s1 = { path = "../components-signin-s1" }
+components-signin-s3 = { path = "../components-signin-s3" }
+components-signin-s5 = { path = "../components-signin-s5" }
+components-signin-s6 = { path = "../components-signin-s6" }
+components-sync-s1 = { path = "../components-sync-s1" }
+components-sync-s2 = { path = "../components-sync-s2" }
+components-sync-s3 = { path = "../components-sync-s3" }
+components-sync-s4 = { path = "../components-sync-s4" }
+components-sync-s5 = { path = "../components-sync-s5" }
+components-sync-base-2 = { path = "../components-sync-base-2" }
+components-sync-s6 = { path = "../components-sync-s6" }
+crypto-s2 = { path = "../crypto-s2" }
+components-viz-s1 = { path = "../components-viz-s1" }
+google-apis-gaia-s1 = { path = "../google-apis-gaia-s1" }
+gpu-command-buffer-s13 = { path = "../gpu-command-buffer-s13" }
+gpu-command-buffer-s14 = { path = "../gpu-command-buffer-s14" }
+gpu-config-s1 = { path = "../gpu-config-s1" }
+gpu-vulkan-s1 = { path = "../gpu-vulkan-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s20 = { path = "../services-network-s20" }
+services-network-s7 = { path = "../services-network-s7" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

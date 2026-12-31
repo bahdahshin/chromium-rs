@@ -79,8 +79,8 @@ const HTTP_TOO_MANY_REQUESTS: i32 = 429;
 /// The response code that is used when there is no response (`-1`).
 pub const NO_RESPONSE_CODE: i32 = -1;
 
-/// `kRequestedDataTypes`. The `Extensions` type is included when DICE is
-/// supported, which is the case on desktop Linux.
+/// `kRequestedDataTypes`. The C++ header includes `Extensions` only when
+/// `ENABLE_DICE_SUPPORT` is set; this port always includes it.
 pub const REQUESTED_DATA_TYPES: &[DataType] = &[
     DataType::Passwords,
     DataType::Bookmarks,

@@ -78,7 +78,8 @@ fn value_as_string(value: Option<&Value>) -> String {
 
 /// `PrefHashCalculator`.
 pub struct PrefHashCalculator {
-    seed: String,
+    /// Any bytes. The seed of a branded build is not text.
+    seed: Vec<u8>,
     device_id: String,
     primitives: Rc<dyn Primitives>,
 }
@@ -116,9 +117,9 @@ impl PrefHashCalculator {
     /// Constructs a calculator with `seed` and `device_id`. The same values
     /// must be used to validate hashes that were generated. `device_id` may be
     /// empty.
-    pub fn new(seed: &str, device_id: &str, primitives: Rc<dyn Primitives>) -> Self {
+    pub fn new(seed: impl AsRef<[u8]>, device_id: &str, primitives: Rc<dyn Primitives>) -> Self {
         Self {
-            seed: seed.to_owned(),
+            seed: seed.as_ref().to_vec(),
             device_id: device_id.to_owned(),
             primitives,
         }
@@ -242,11 +243,7 @@ impl PrefHashCalculator {
     /// HMAC of `device_id`, `path` and `value` with the key `seed`, as
     /// uppercase hex.
     fn hmac_sign(&self, path: &str, value: &str) -> String {
-        let mut signer = HmacSigner::new(
-            self.primitives.as_ref(),
-            HashKind::Sha256,
-            self.seed.as_bytes(),
-        );
+        let mut signer = HmacSigner::new(self.primitives.as_ref(), HashKind::Sha256, &self.seed);
         signer.update(self.device_id.as_bytes());
         signer.update(path.as_bytes());
         signer.update(value.as_bytes());
@@ -263,11 +260,8 @@ impl PrefHashCalculator {
         if sig.len() != SHA256_SIZE {
             return false;
         }
-        let mut verifier = HmacVerifier::new(
-            self.primitives.as_ref(),
-            HashKind::Sha256,
-            self.seed.as_bytes(),
-        );
+        let mut verifier =
+            HmacVerifier::new(self.primitives.as_ref(), HashKind::Sha256, &self.seed);
         verifier.update(self.device_id.as_bytes());
         verifier.update(path.as_bytes());
         verifier.update(value.as_bytes());
@@ -277,7 +271,7 @@ impl PrefHashCalculator {
     /// SHA-256 of `seed`, `path` and `value`, as the raw digest bytes.
     fn hash(&self, path: &str, value: &str) -> Vec<u8> {
         let mut hasher = Hasher::new(self.primitives.as_ref(), HashKind::Sha256);
-        hasher.update(self.seed.as_bytes());
+        hasher.update(&self.seed);
         hasher.update(path.as_bytes());
         hasher.update(value.as_bytes());
         let mut digest = [0u8; SHA256_SIZE];
@@ -289,6 +283,7 @@ impl PrefHashCalculator {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_cipher::FakeCipher;
     use chromium_base::metrics::Histograms;
     use chromium_mojom::components::os_crypt::r#async::common::algorithm::Algorithm;
     use components_services_s1::os_crypt_async::browser::key_provider::{
@@ -298,83 +293,12 @@ mod tests {
         OSCryptAsync, Precedence,
     };
     use components_services_s1::os_crypt_async::common::encryptor::{Cipher, Key, KeyRing};
-    use crypto_s1::reference::{digest, hmac, Alg, ReferencePrimitives};
-    use crypto_s1::secure_util::secure_mem_equal;
+    use crypto_s1::reference::{digest, Alg, ReferencePrimitives};
     use std::cell::RefCell;
-    use std::sync::atomic::{AtomicU64, Ordering};
     use std::sync::Arc;
 
     const SEED: &str = "test_seed_for_calculator";
     const DEVICE_ID: &str = "test_device_id_calc";
-    const TAG_LEN: usize = 16;
-    const BLOCK_LEN: usize = 32;
-
-    /// A stand-in for AES-256-GCM, for the tests only. It is NOT cryptography:
-    /// a keystream from SHA-256 and a truncated HMAC-SHA-256 tag. It has the
-    /// properties that the encryptor relies on: a wrong key, nonce or tag fails
-    /// to open, and random bytes differ between calls.
-    struct FakeCipher;
-
-    static RANDOM_COUNTER: AtomicU64 = AtomicU64::new(1);
-
-    fn xor_keystream(key: &[u8], nonce: &[u8], data: &[u8]) -> Vec<u8> {
-        let mut out = Vec::with_capacity(data.len());
-        for (index, chunk) in data.chunks(BLOCK_LEN).enumerate() {
-            let mut input = Vec::new();
-            input.extend_from_slice(key);
-            input.extend_from_slice(nonce);
-            input.extend_from_slice(&(index as u64).to_le_bytes());
-            let stream = digest(Alg::Sha256, &input);
-            out.extend(chunk.iter().zip(stream.iter()).map(|(a, b)| a ^ b));
-        }
-        out
-    }
-
-    fn fake_tag(key: &[u8], nonce: &[u8], body: &[u8]) -> Vec<u8> {
-        let mut input = Vec::new();
-        input.extend_from_slice(nonce);
-        input.extend_from_slice(body);
-        hmac(Alg::Sha256, key, &input)[..TAG_LEN].to_vec()
-    }
-
-    impl Cipher for FakeCipher {
-        fn aes_256_gcm_seal(&self, key: &[u8], nonce: &[u8], plaintext: &[u8]) -> Vec<u8> {
-            let mut out = xor_keystream(key, nonce, plaintext);
-            let tag = fake_tag(key, nonce, &out);
-            out.extend_from_slice(&tag);
-            out
-        }
-
-        fn aes_256_gcm_open(&self, key: &[u8], nonce: &[u8], ciphertext: &[u8]) -> Option<Vec<u8>> {
-            let split = ciphertext.len().checked_sub(TAG_LEN)?;
-            let (body, tag) = ciphertext.split_at(split);
-            if !secure_mem_equal(tag, &fake_tag(key, nonce, body)) {
-                return None;
-            }
-            Some(xor_keystream(key, nonce, body))
-        }
-
-        fn aes_128_cbc_encrypt(&self, _key: &[u8], _iv: &[u8], _plaintext: &[u8]) -> Vec<u8> {
-            Vec::new()
-        }
-
-        fn aes_128_cbc_decrypt(
-            &self,
-            _key: &[u8],
-            _iv: &[u8],
-            _ciphertext: &[u8],
-        ) -> Option<Vec<u8>> {
-            None
-        }
-
-        fn random_bytes(&self, out: &mut [u8]) {
-            for chunk in out.chunks_mut(BLOCK_LEN) {
-                let n = RANDOM_COUNTER.fetch_add(1, Ordering::Relaxed);
-                let block = digest(Alg::Sha256, &n.to_le_bytes());
-                chunk.copy_from_slice(&block[..chunk.len()]);
-            }
-        }
-    }
 
     fn random_key(cipher: &FakeCipher) -> Key {
         let mut bytes = vec![0u8; Key::AES256_GCM_KEY_SIZE];
@@ -454,6 +378,20 @@ mod tests {
         }));
         let encryptor = slot.borrow_mut().take();
         encryptor.expect("get_instance must answer")
+    }
+
+    /// The seed of a branded build is binary, so it need not be UTF-8.
+    #[test]
+    fn seed_can_be_any_bytes() {
+        let new =
+            |seed: &[u8]| PrefHashCalculator::new(seed, DEVICE_ID, Rc::new(ReferencePrimitives));
+        let value = Value::Int(1);
+        let hmac = new(b"\xff\x01").calculate_hmac("path", Some(&value));
+        assert_ne!(hmac, new(b"\xfe\x01").calculate_hmac("path", Some(&value)));
+        assert_eq!(
+            new(b"\xff\x01").validate_hmac("path", Some(&value), &hmac),
+            ValidationResult::ValidHmac
+        );
     }
 
     #[test]

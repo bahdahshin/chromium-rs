@@ -29,7 +29,7 @@ use crate::discovery::SessionId;
 use crate::filter::DiscoveryFilter;
 use crate::gatt::LocalGattService;
 use crate::gatt::{GattCharacteristic, GattDescriptor, GattService};
-use crate::mojo_adapter::{AdvertisementDataBuilder, MojoDevice};
+use crate::mojo_adapter::{AdvertisementDataBuilder, BluetoothSocketOps, MojoDevice};
 use crate::platform::{
     AdapterDevice, BluetoothRole, DiscoverySessionOutcome,
     LowEnergyScanSessionHardwareOffloadingStatus, Observer, Platform,
@@ -37,6 +37,7 @@ use crate::platform::{
 use device_bluetooth_s1::bluetooth_low_energy_scan_session::{
     BluetoothLowEnergyScanSession, Delegate as LowEnergyScanSessionDelegate, ErrorCode,
 };
+use device_bluetooth_s1::bluetooth_uuid::BluetoothUuid;
 use device_bluetooth_s1::not_in_slice::BluetoothDevice as ScanDevice;
 use device_bluetooth_s2::bluetooth_low_energy_scan_filter::BluetoothLowEnergyScanFilter;
 
@@ -270,8 +271,27 @@ impl DiscoveryFilter for ModelFilter {
     }
 }
 
-/// The socket of the platform doubles. They create none.
-pub struct FakeSocket;
+/// A call that a test makes at a set point of a platform call.
+pub type Hook = Box<dyn FnOnce()>;
+
+/// The answers of a `connect_device()` or `ConnectToServiceInsecurely()` script.
+pub type SocketAnswers = VecDeque<Result<Rc<FakeSocket>, String>>;
+
+/// The answers of a `connect_device()` script: the device, or the error message.
+pub type DeviceAnswers = VecDeque<Result<Rc<FakeDevice>, String>>;
+
+/// The socket of the doubles. It counts its disconnects.
+#[derive(Debug, Default)]
+pub struct FakeSocket {
+    pub disconnects: Cell<u32>,
+}
+
+impl BluetoothSocketOps for FakeSocket {
+    fn disconnect(&self, callback: Box<dyn FnOnce()>) {
+        self.disconnects.set(self.disconnects.get() + 1);
+        callback();
+    }
+}
 
 /// The advertisement of the platform doubles. They register none.
 pub struct FakeAdvertisement;
@@ -573,6 +593,19 @@ pub struct FakePlatform {
     /// unset, the platform has no GATT server and creates no service, as the
     /// base class does.
     pub local_gatt_services: Option<LocalGattServices>,
+    /// The answers of `connect_device()`, one per call: the device, or the error
+    /// message. The test keeps its own `Rc` to a device that it gives.
+    pub connect_device_answers: Rc<RefCell<DeviceAnswers>>,
+    /// The addresses that `connect_device()` was called with.
+    pub connect_device_requests: Rc<RefCell<Vec<String>>>,
+    /// The answers of `create_rfcomm_service()`, one per call: the socket, or the
+    /// error message.
+    pub rfcomm_answers: Rc<RefCell<SocketAnswers>>,
+    /// The UUIDs and options that `create_rfcomm_service()` was called with.
+    pub rfcomm_requests: Rc<RefCell<Vec<(String, ServiceOptions)>>>,
+    /// Runs once at the start of the next `connect_device()`, before its answer,
+    /// as a mock device that changes during the call would.
+    pub connect_device_hook: Rc<RefCell<Option<Hook>>>,
 }
 
 /// The local GATT services that a [`FakePlatform`] has made, in creation order.
@@ -634,12 +667,20 @@ impl Platform for FakePlatform {
 
     fn create_rfcomm_service(
         &mut self,
-        _uuid: &str,
-        _options: &ServiceOptions,
-        _callback: Box<dyn FnOnce(Rc<FakeSocket>)>,
+        uuid: &str,
+        options: &ServiceOptions,
+        callback: Box<dyn FnOnce(Rc<FakeSocket>)>,
         error_callback: Box<dyn FnOnce(&str)>,
     ) {
-        error_callback("the fake platform creates no sockets");
+        self.rfcomm_requests
+            .borrow_mut()
+            .push((uuid.to_string(), options.clone()));
+        let answer = self.rfcomm_answers.borrow_mut().pop_front();
+        match answer {
+            Some(Ok(socket)) => callback(socket),
+            Some(Err(message)) => error_callback(&message),
+            None => error_callback("the fake platform creates no sockets"),
+        }
     }
 
     fn create_l2cap_service(
@@ -692,12 +733,24 @@ impl Platform for FakePlatform {
 
     fn connect_device(
         &mut self,
-        _address: &str,
+        address: &str,
         _address_type: Option<AddressType>,
-        _callback: Box<dyn FnOnce(&FakeDevice)>,
+        callback: Box<dyn FnOnce(&FakeDevice)>,
         error_callback: Box<dyn FnOnce(&str)>,
     ) {
-        error_callback("the fake platform connects to no devices");
+        self.connect_device_requests
+            .borrow_mut()
+            .push(address.to_string());
+        let hook = self.connect_device_hook.borrow_mut().take();
+        if let Some(hook) = hook {
+            hook();
+        }
+        let answer = self.connect_device_answers.borrow_mut().pop_front();
+        match answer {
+            Some(Ok(device)) => callback(&device),
+            Some(Err(message)) => error_callback(&message),
+            None => error_callback("the fake platform connects to no devices"),
+        }
     }
 
     fn get_address(&self) -> String {
@@ -772,8 +825,15 @@ impl Platform for FakePlatform {
 
     fn set_standard_chromeos_adapter_name(&mut self) {}
 
-    fn get_gatt_service(&self, _identifier: &str) -> Option<Rc<dyn LocalGattService>> {
-        None
+    fn get_gatt_service(&self, identifier: &str) -> Option<Rc<dyn LocalGattService>> {
+        // The service is found by its identifier, which is its UUID. A deleted
+        // service is no longer found, as `GetGattService()` gives nullptr then.
+        let services = self.local_gatt_services.as_ref()?;
+        let services = services.borrow();
+        services
+            .iter()
+            .find(|service| service.identifier() == identifier && !service.is_deleted())
+            .map(|service| service.clone() as Rc<dyn LocalGattService>)
     }
 
     fn get_low_energy_scan_session_hardware_offloading_status(
@@ -882,6 +942,11 @@ impl FakeLocalGattService {
     pub fn is_registered(&self) -> bool {
         self.registered.get()
     }
+
+    /// Whether `Delete` has been called on the service.
+    pub fn is_deleted(&self) -> bool {
+        self.deleted.get()
+    }
 }
 
 impl LocalGattService for FakeLocalGattService {
@@ -928,6 +993,11 @@ pub fn registered_gatt_service_ids(services: &LocalGattServices) -> BTreeSet<usi
         .collect()
 }
 
+/// A device double. Its service calls follow scripts that a test sets: the
+/// answers of `IsGattServicesDiscoveryComplete()` and of
+/// `ConnectToServiceInsecurely()`. The calls that are not scripted give the
+/// defaults of a gmock `NiceMock`: `false` for the first, and no callback for the
+/// second.
 #[derive(Clone, Debug)]
 pub struct FakeDevice {
     pub address: String,
@@ -935,6 +1005,17 @@ pub struct FakeDevice {
     pub connected: bool,
     pub gatt_connected: bool,
     pub last_update: Time,
+    /// `GetInquiryRSSI()`.
+    pub rssi: Cell<Option<i16>>,
+    /// The answers of `IsGattServicesDiscoveryComplete()`, one per call.
+    pub discovery_answers: RefCell<VecDeque<bool>>,
+    /// The answer of `IsGattServicesDiscoveryComplete()` once the answers run out.
+    pub discovery_default: Cell<bool>,
+    /// The answers of `ConnectToServiceInsecurely()`, one per call: a socket, or
+    /// the error message.
+    pub connect_answers: RefCell<SocketAnswers>,
+    /// The canonical UUIDs that `ConnectToServiceInsecurely()` was called with.
+    pub connect_requests: RefCell<Vec<String>>,
 }
 
 impl FakeDevice {
@@ -945,6 +1026,11 @@ impl FakeDevice {
             connected: false,
             gatt_connected: false,
             last_update,
+            rssi: Cell::new(None),
+            discovery_answers: RefCell::new(VecDeque::new()),
+            discovery_default: Cell::new(false),
+            connect_answers: RefCell::new(VecDeque::new()),
+            connect_requests: RefCell::new(Vec::new()),
         }
     }
 }
@@ -957,6 +1043,35 @@ impl MojoDevice for FakeDevice {
             address: self.address.clone(),
             is_gatt_connected: self.gatt_connected,
             ..DeviceInfo::default()
+        }
+    }
+
+    fn inquiry_rssi(&self) -> Option<i16> {
+        self.rssi.get()
+    }
+
+    fn is_gatt_services_discovery_complete(&self) -> bool {
+        let answer = self.discovery_answers.borrow_mut().pop_front();
+        answer.unwrap_or_else(|| self.discovery_default.get())
+    }
+
+    fn connect_to_service_insecurely(
+        &self,
+        service_uuid: &BluetoothUuid,
+        on_socket: Box<dyn FnOnce(Rc<dyn BluetoothSocketOps>)>,
+        on_error: Box<dyn FnOnce(String)>,
+    ) {
+        self.connect_requests
+            .borrow_mut()
+            .push(service_uuid.canonical_value().to_string());
+        let answer = self.connect_answers.borrow_mut().pop_front();
+        match answer {
+            Some(Ok(socket)) => {
+                let socket: Rc<dyn BluetoothSocketOps> = socket;
+                on_socket(socket);
+            }
+            Some(Err(message)) => on_error(message),
+            None => {}
         }
     }
 }

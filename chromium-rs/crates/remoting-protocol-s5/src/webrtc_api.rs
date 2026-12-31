@@ -21,6 +21,9 @@ use net_base_s1::ip_address::IPAddress;
 use net_base_s2::ip_endpoint::IPEndPoint;
 use remoting_host_s11::protocol::webrtc_data_stream_adapter::DataChannelInterface;
 use remoting_protocol_s2::webrtc_audio_module::AudioDeviceModule;
+use remoting_protocol_s3::webrtc_audio_fifo_sink_adapter::AudioTrack;
+
+use crate::webrtc_video_api::VideoTrack;
 
 pub use remoting_host_s11::protocol::webrtc_data_stream_adapter::{
     DataBuffer, DataChannelObserver, DataState,
@@ -381,8 +384,16 @@ pub trait RtpTransceiver {
     fn sender(&self) -> Rc<dyn RtpSender>;
 }
 
-/// `webrtc::MediaStreamInterface`. The transport only passes streams on.
-pub trait MediaStreamInterface {}
+/// `webrtc::MediaStreamInterface`. The transport only passes streams on. The
+/// client reads the ID and the tracks of a stream.
+pub trait MediaStreamInterface {
+    /// `id()`.
+    fn id(&self) -> String;
+    /// `GetVideoTracks()`.
+    fn get_video_tracks(&self) -> Vec<Rc<dyn VideoTrack>>;
+    /// `GetAudioTracks()`.
+    fn get_audio_tracks(&self) -> Vec<Rc<dyn AudioTrack>>;
+}
 
 /// `webrtc::PortAllocator`. The transport only passes the allocator on to the
 /// library.

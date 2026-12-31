@@ -402,6 +402,11 @@ where
 
     /// `ActOnPasswordStoreChanges`: tells the processor about the changes of the
     /// password store. The caller calls it in the transaction of the change.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `init` was not called, or if a change has no primary key, as
+    /// the C++ `CHECK` and `value()` calls do.
     pub fn act_on_password_store_changes(
         &mut self,
         location: Location,
@@ -420,8 +425,9 @@ where
         let mut pending = InMemoryMetadataChangeList::new();
         for change in local_changes {
             let Some(primary_key) = change.credential().primary_key else {
-                debug_assert!(false, "a change must have a primary key");
-                continue;
+                // The C++ code reads `primary_key.value()` here, which fails
+                // for an empty optional, so the process ends as well.
+                panic!("a password store change must have a primary key");
             };
             let storage_key = primary_key.value().to_string();
             match change.change_type() {
@@ -636,8 +642,7 @@ where
                 debug_assert_eq!(changes[1].change_type(), ChangeType::Add);
             }
             let Some(last_key) = changes.last().and_then(|c| c.credential().primary_key) else {
-                debug_assert!(false, "an added credential must have a primary key");
-                continue;
+                panic!("an added credential must have a primary key");
             };
             self.change_processor.update_storage_key(
                 entity_change.data(),
@@ -753,8 +758,7 @@ where
                     }
                     let Some(last_key) = changes.last().and_then(|c| c.credential().primary_key)
                     else {
-                        debug_assert!(false, "an added credential must have a primary key");
-                        continue;
+                        panic!("an added credential must have a primary key");
                     };
                     self.change_processor.update_storage_key(
                         entity_change.data(),

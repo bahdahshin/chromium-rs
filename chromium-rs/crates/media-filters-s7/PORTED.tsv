@@ -1,0 +1,43 @@
+# C++ file	lines	function	in Rust
+media/filters/decrypting_media_resource.h	41	(file)	DecryptingMediaResource, SharedStreams, DecryptorSource and InitCb in decrypting_media_resource.rs; it is not a MediaResource trait impl, see lib.rs
+media/filters/decrypting_media_resource.cc	69	(file)	DecryptingMediaResource, SharedStreams, DecryptorSource and InitCb in decrypting_media_resource.rs; it is not a MediaResource trait impl, see lib.rs
+media/filters/decrypting_media_resource.cc	69	DecryptingMediaResource::DecryptingMediaResource	DecryptingMediaResource::new
+media/filters/decrypting_media_resource.cc	69	DecryptingMediaResource::GetAllStreams	DecryptingMediaResource::get_all_streams
+media/filters/decrypting_media_resource.cc	69	DecryptingMediaResource::Initialize	DecryptingMediaResource::initialize
+media/filters/decrypting_media_resource.cc	69	DecryptingMediaResource::DecryptingDemuxerStreamCountForTesting	DecryptingMediaResource::decrypting_demuxer_stream_count_for_testing
+media/filters/decrypting_media_resource.cc	69	DecryptingMediaResource::OnDecryptingDemuxerInitialized	on_decrypting_demuxer_initialized
+media/parsers/h265_poc.h	26	(file)	H265Poc
+media/parsers/h265_poc.cc	58	(file)	H265Poc
+media/parsers/h265_poc.cc	58	H265POC::H265POC	H265Poc::new
+media/parsers/h265_poc.cc	58	H265POC::Reset	H265Poc::reset
+media/parsers/h265_poc.cc	58	H265POC::ComputePicOrderCnt	H265Poc::compute_pic_order_cnt
+media/filters/dav1d_video_decoder.h	51	(file)	Dav1dVideoDecoder, Dav1dCodec, Dav1dLibrary, the DavXdCodec adapter and OffloadingDav1dVideoDecoder in dav1d_video_decoder.rs
+media/filters/dav1d_video_decoder.h	51	OffloadingDav1dVideoDecoder::OffloadingDav1dVideoDecoder	OffloadingDav1dVideoDecoder::new
+media/filters/dav1d_video_decoder.cc	171	(file)	Dav1dVideoDecoder, Dav1dCodec and Dav1dLibrary in dav1d_video_decoder.rs
+media/filters/dav1d_video_decoder.cc	171	ScopedDav1dDataFree::operator()	Dav1dLibrary::data_unref
+media/filters/dav1d_video_decoder.cc	171	ScopedDav1dPictureFree::operator()	Dav1dLibrary::picture_unref
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::AllocPicture	alloc_picture
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::Dav1dVideoDecoder	Dav1dVideoDecoder::new
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::~Dav1dVideoDecoder	Dav1dVideoDecoder::drop
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::GetDecoderType	Dav1dVideoDecoder::get_decoder_type
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::GetSupportedCodec	Dav1dCodec::get_supported_codec
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::OpenDecoder	Dav1dCodec::open_decoder
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::CloseCodec	Dav1dCodec::close_codec
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::FlushCodec	Dav1dCodec::flush_codec
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::Dav1dContextDeleter::operator()	Dav1dLibrary::close
+media/filters/dav1d_video_decoder.cc	171	Dav1dVideoDecoder::DecodeBuffer	Dav1dCodec::decode_buffer
+media/filters/dav2d_video_decoder.h	51	(file)	Dav2dVideoDecoder, Dav2dCodec, Dav2dLibrary, the DavXdCodec adapter and OffloadingDav2dVideoDecoder in dav2d_video_decoder.rs
+media/filters/dav2d_video_decoder.h	51	OffloadingDav2dVideoDecoder::OffloadingDav2dVideoDecoder	OffloadingDav2dVideoDecoder::new
+media/filters/dav2d_video_decoder.cc	229	(file)	Dav2dVideoDecoder, Dav2dCodec and Dav2dLibrary in dav2d_video_decoder.rs
+media/filters/dav2d_video_decoder.cc	229	ScopedDav2dDataFree::operator()	Dav2dLibrary::data_unref
+media/filters/dav2d_video_decoder.cc	229	ScopedDav2dPictureFree::operator()	Dav2dLibrary::picture_unref
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::AllocPicture	alloc_picture
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::Dav2dVideoDecoder	Dav2dVideoDecoder::new
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::~Dav2dVideoDecoder	Dav2dVideoDecoder::drop
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::GetDecoderType	Dav2dVideoDecoder::get_decoder_type
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::GetSupportedCodec	Dav2dCodec::get_supported_codec
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::OpenDecoder	Dav2dCodec::open_decoder
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::CloseCodec	Dav2dCodec::close_codec
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::FlushCodec	Dav2dCodec::flush_codec
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::Dav2dContextDeleter::operator()	Dav2dLibrary::close
+media/filters/dav2d_video_decoder.cc	229	Dav2dVideoDecoder::DecodeBuffer	Dav2dCodec::decode_buffer

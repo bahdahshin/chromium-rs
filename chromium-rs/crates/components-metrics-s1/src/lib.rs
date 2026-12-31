@@ -15,8 +15,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the values in two of its larger
-//! test files have not been compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Not ported
 //!
@@ -87,6 +87,10 @@
 //!   is passed explicitly, so that each test has its own state.
 //! - `CallStackProfileMetricsProvider::GetSuccessfullyCollectedCounts` and the
 //!   received-profile counts are kept on every platform, not only on ChromeOS.
+//! - `ticks_now()` in `call_stacks/call_stack_profile_metrics_provider.rs` counts
+//!   microseconds from the first call of the process and adds one, so that no
+//!   reading is the null `TimeTicks`. Both sides of each comparison come from
+//!   this function, so the offset does not change any result.
 //! - `base::MetadataRecorder` is not in any crate. The `metadata_recorder`
 //!   module has a trait and an `Item` for it, without the thread ID of the C++
 //!   item.

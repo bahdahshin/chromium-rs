@@ -137,8 +137,9 @@ impl<C: AccountCapabilitiesApi + 'static, I: NotifierIdentityManager<C> + 'stati
     }
 
     fn on_identity_manager_shutdown(&self) {
-        // The observer list of the identity manager is shut down with it, so the
-        // observation is dropped without removing the observer from the list.
+        // Unlike the C++ `ScopedObservation::Reset()`, the observer is not removed
+        // from the identity manager's list here: the identity manager is still
+        // notifying its observers when this runs. Only the `Weak` is dropped.
         self.observation.borrow_mut().take();
         self.identity_manager.borrow_mut().take();
     }

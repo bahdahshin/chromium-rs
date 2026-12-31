@@ -203,6 +203,7 @@ fn metadata_recorder_set_thread_item() {
     assert_eq!(1, name_hashes.len());
     assert_eq!(100, name_hashes[0]);
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(Some(10), items[0].value);
 }
@@ -243,6 +244,7 @@ fn metadata_recorder_modified_item() {
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, name_hashes.len());
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(Some(11), items[0].value);
 }
@@ -258,6 +260,7 @@ fn metadata_recorder_modified_keyed_item() {
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, name_hashes.len());
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(Some(50), items[0].key);
     assert_eq!(Some(11), items[0].value);
 }
@@ -307,6 +310,7 @@ fn metadata_recorder_removed_item() {
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, name_hashes.len());
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(None, items[0].value);
 }
@@ -322,6 +326,7 @@ fn metadata_recorder_removed_keyed_item() {
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, name_hashes.len());
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(Some(50), items[0].key);
     assert_eq!(None, items[0].value);
 }
@@ -337,6 +342,7 @@ fn metadata_recorder_removed_thread_item() {
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, name_hashes.len());
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(None, items[0].value);
 }
@@ -350,6 +356,7 @@ fn metadata_recorder_set_mixed_unkeyed_and_keyed_items() {
     recorder.set(100, Some(50), None, 10);
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(2, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(Some(20), items[0].value);
     assert_eq!(0, items[1].name_hash_index());
@@ -368,6 +375,7 @@ fn metadata_recorder_remove_mixed_unkeyed_and_keyed_items() {
     recorder.remove(100, None, None);
     let items = sample_metadata(&mut metadata, &recorder, &mut name_hashes);
     assert_eq!(1, items.len());
+    assert_eq!(0, items[0].name_hash_index());
     assert_eq!(None, items[0].key);
     assert_eq!(None, items[0].value);
 }

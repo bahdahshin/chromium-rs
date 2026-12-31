@@ -16,9 +16,12 @@ chromium-mojom = { path = "../chromium-mojom" }
 chromium-proto = { path = "../chromium-proto" }
 components-autofill-s13 = { path = "../components-autofill-s13" }
 components-lens-s1 = { path = "../components-lens-s1" }
+components-sync-s6 = { path = "../components-sync-s6" }
 components-sync-s9 = { path = "../components-sync-s9" }
+crypto-s1 = { path = "../crypto-s1" }
 net-base-s1 = { path = "../net-base-s1" }
 net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
 net-base-s4 = { path = "../net-base-s4" }
 net-log-s1 = { path = "../net-log-s1" }
 net-socket-s1 = { path = "../net-socket-s1" }
@@ -29,6 +32,7 @@ remoting-base-s3 = { path = "../remoting-base-s3" }
 remoting-base-s4 = { path = "../remoting-base-s4" }
 remoting-base-s5 = { path = "../remoting-base-s5" }
 remoting-codec-s1 = { path = "../remoting-codec-s1" }
+remoting-host-s11 = { path = "../remoting-host-s11" }
 remoting-host-s12 = { path = "../remoting-host-s12" }
 remoting-protocol-s1 = { path = "../remoting-protocol-s1" }
 remoting-protocol-s2 = { path = "../remoting-protocol-s2" }
@@ -40,6 +44,6 @@ services-network-s1 = { path = "../services-network-s1" }
 sql-s1 = { path = "../sql-s1" }
 
 [dev-dependencies]
-net-base-s3 = { path = "../net-base-s3" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
 net-extras-s1 = { path = "../net-extras-s1" }
 net-ssl-s1 = { path = "../net-ssl-s1" }

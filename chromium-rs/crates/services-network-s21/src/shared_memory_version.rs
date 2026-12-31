@@ -21,7 +21,9 @@
 //! - The `UMA` histogram `Mojo.SharedMemoryVersion.SharedMemoryAllocationSucceeded`
 //!   is not recorded.
 
-use std::cell::Cell;
+use chromium_mojom::bindings::Handle;
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
 use std::rc::Rc;
 
 /// `mojo::VersionType`.
@@ -166,6 +168,37 @@ impl SharedMemoryVersionClient {
     }
 }
 
+/// The handles of the version regions, as the mojo layer hands out handle
+/// numbers for the shared memory it carries.
+#[derive(Default)]
+struct RegionTable {
+    last: u64,
+    regions: BTreeMap<u64, ReadOnlyVersionRegion>,
+}
+
+thread_local! {
+    static REGION_TABLE: RefCell<RegionTable> = RefCell::new(RegionTable::default());
+}
+
+/// Puts `region` in the handle table and returns its handle. Each call makes a
+/// new handle, as a mojo handle is a new one for each transfer.
+pub fn region_into_handle(region: ReadOnlyVersionRegion) -> Handle {
+    REGION_TABLE.with(|table| {
+        let mut table = table.borrow_mut();
+        table.last += 1;
+        let id = table.last;
+        table.regions.insert(id, region);
+        Handle(id)
+    })
+}
+
+/// Takes the region of `handle` out of the table, as the receiver of a mojo
+/// handle becomes its owner. `None` for a handle that the table does not hold,
+/// or whose region was taken already.
+pub fn region_from_handle(handle: &Handle) -> Option<ReadOnlyVersionRegion> {
+    REGION_TABLE.with(|table| table.borrow_mut().regions.remove(&handle.0))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -263,5 +296,16 @@ mod tests {
         let controller = SharedMemoryVersionController::new();
         controller.set_version(5);
         controller.set_version(4);
+    }
+
+    #[test]
+    fn region_is_taken_from_its_handle_once() {
+        let controller = SharedMemoryVersionController::new();
+        let first = region_into_handle(controller.get_shared_memory_region());
+        let second = region_into_handle(controller.get_shared_memory_region());
+        assert_ne!(first.0, second.0);
+        assert!(region_from_handle(&first).is_some());
+        assert!(region_from_handle(&first).is_none());
+        assert!(region_from_handle(&second).is_some());
     }
 }

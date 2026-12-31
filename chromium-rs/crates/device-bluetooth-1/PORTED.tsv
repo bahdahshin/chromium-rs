@@ -1,8 +1,8 @@
 # C++ file	lines	function	in Rust
-device/bluetooth/adapter.cc	552	(file)	missing the Mojo adapter is only partly ported: the device, socket, ConnectToService, rfcomm and local GATT service methods are missing (see the rows)
-device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceRequestDetails::ConnectToServiceRequestDetails	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	(file)	missing the Mojo adapter is only partly ported: ConnectToDevice and OnGattConnect are missing; CreateLocalGattService is in mojo_gatt.rs, the destructor metrics and the connection requests are in mojo_adapter.rs and mojo_service.rs (see the rows)
+device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceRequestDetails::ConnectToServiceRequestDetails	builtin ConnectRequest in mojo_adapter.rs: time_requested is read from the platform adapter's clock when the request is made
 device/bluetooth/adapter.cc	552	Adapter::Adapter	Adapter::new
-device/bluetooth/adapter.cc	552	Adapter::~Adapter	Adapter::drop (the histograms of pending connects are not ported: metrics)
+device/bluetooth/adapter.cc	552	Adapter::~Adapter	Adapter::drop
 device/bluetooth/adapter.cc	552	Adapter::ConnectToDevice	missing needs the device connection (Device::CreateGattConnection) and the Mojo Device object, which this crate does not have
 device/bluetooth/adapter.cc	552	Adapter::GetDevices	Adapter::get_devices
 device/bluetooth/adapter.cc	552	Adapter::GetInfo	Adapter::get_info
@@ -11,23 +11,23 @@ device/bluetooth/adapter.cc	552	Adapter::RegisterAdvertisement	Adapter::register
 device/bluetooth/adapter.cc	552	Adapter::SetDiscoverable	Adapter::set_discoverable
 device/bluetooth/adapter.cc	552	Adapter::SetName	Adapter::set_name
 device/bluetooth/adapter.cc	552	Adapter::StartDiscoverySession	Adapter::start_discovery_session
-device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceInsecurely	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::CreateRfcommServiceInsecurely	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::CreateLocalGattService	missing needs the local GATT service map and the Mojo GattService object, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::ConnectToServiceInsecurely	Adapter::connect_to_service_insecurely
+device/bluetooth/adapter.cc	552	Adapter::CreateRfcommServiceInsecurely	Adapter::create_rfcomm_service_insecurely
+device/bluetooth/adapter.cc	552	Adapter::CreateLocalGattService	Adapter::create_local_gatt_service in mojo_gatt.rs: the GattService object is device-bluetooth-s10's GattService, bound to a Mojo pipe by mojo_gatt.rs; the platform's GATT server calls are the LocalGattService trait, whose defaults create no characteristic and report kFailed
 device/bluetooth/adapter.cc	552	Adapter::IsLeScatternetDualRoleSupported	Adapter::is_le_scatternet_dual_role_supported
 device/bluetooth/adapter.cc	552	Adapter::AdapterPresentChanged	Forwarder::adapter_present_changed
 device/bluetooth/adapter.cc	552	Adapter::AdapterPoweredChanged	Forwarder::adapter_powered_changed
 device/bluetooth/adapter.cc	552	Adapter::AdapterDiscoverableChanged	Forwarder::adapter_discoverable_changed
 device/bluetooth/adapter.cc	552	Adapter::AdapterDiscoveringChanged	Forwarder::adapter_discovering_changed
 device/bluetooth/adapter.cc	552	Adapter::DeviceAdded	Forwarder::device_added
-device/bluetooth/adapter.cc	552	Adapter::DeviceChanged	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows); the notification part is Forwarder::device_changed
-device/bluetooth/adapter.cc	552	Adapter::DeviceRemoved	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows); the notification part is Forwarder::device_removed
-device/bluetooth/adapter.cc	552	Adapter::GattServicesDiscovered	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::DeviceChanged	Forwarder::device_changed and Adapter::on_device_changed_for_connect
+device/bluetooth/adapter.cc	552	Adapter::DeviceRemoved	Forwarder::device_removed and Adapter::on_device_removed_for_connect
+device/bluetooth/adapter.cc	552	Adapter::GattServicesDiscovered	Forwarder::gatt_services_discovered and Adapter::on_gatt_services_discovered_for_connect
 device/bluetooth/adapter.cc	552	Adapter::AllowConnectionsForUuid	Adapter::allow_connections_for_uuid
-device/bluetooth/adapter.cc	552	Adapter::OnGattServiceInvalidated	missing needs the local GATT service map and the Mojo GattService object, which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::OnDeviceFetchedForInsecureServiceConnection	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
-device/bluetooth/adapter.cc	552	Adapter::ProcessDeviceForInsecureServiceConnection	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
-device/bluetooth/adapter.cc	552	Adapter::ProcessPendingInsecureServiceConnectionRequest	missing the pending ConnectToService requests, which are not ported (see the ConnectToService rows)
+device/bluetooth/adapter.cc	552	Adapter::OnGattServiceInvalidated	Adapter::create_local_gatt_service in mojo_gatt.rs: its invalidation closure removes the service from the map when the Mojo remote disconnects
+device/bluetooth/adapter.cc	552	Adapter::OnDeviceFetchedForInsecureServiceConnection	Adapter::on_device_fetched_for_insecure_service_connection
+device/bluetooth/adapter.cc	552	Adapter::ProcessDeviceForInsecureServiceConnection	Adapter::process_device_for_insecure_service_connection
+device/bluetooth/adapter.cc	552	Adapter::ProcessPendingInsecureServiceConnectionRequest	Adapter::process_pending_insecure_service_connection_request
 device/bluetooth/adapter.cc	552	Adapter::OnGattConnect	missing needs the device connection (Device::CreateGattConnection) and the Mojo Device object, which this crate does not have
 device/bluetooth/adapter.cc	552	Adapter::OnRegisterAdvertisement	Adapter::register_advertisement
 device/bluetooth/adapter.cc	552	Adapter::OnRegisterAdvertisementError	Adapter::register_advertisement
@@ -37,12 +37,12 @@ device/bluetooth/adapter.cc	552	Adapter::OnSetName	Adapter::set_name
 device/bluetooth/adapter.cc	552	Adapter::OnSetNameError	Adapter::set_name
 device/bluetooth/adapter.cc	552	Adapter::OnStartDiscoverySession	Adapter::start_discovery_session
 device/bluetooth/adapter.cc	552	Adapter::OnDiscoverySessionError	Adapter::start_discovery_session
-device/bluetooth/adapter.cc	552	Adapter::OnConnectToService	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceError	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceInsecurelyError	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurely	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurelyError	missing needs the platform socket and its Mojo object (Socket or ServerSocket), which this crate does not have
-device/bluetooth/adapter.cc	552	Adapter::ExecuteConnectToServiceCallback	missing ConnectToService requests need device connections and Mojo sockets, which this crate does not have
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToService	Adapter::on_connect_to_service
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceError	Adapter::on_connect_to_service_error
+device/bluetooth/adapter.cc	552	Adapter::OnConnectToServiceInsecurelyError	Adapter::on_connect_to_service_insecurely_error
+device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurely	Adapter::create_rfcomm_service_insecurely
+device/bluetooth/adapter.cc	552	Adapter::OnCreateRfcommServiceInsecurelyError	Adapter::create_rfcomm_service_insecurely
+device/bluetooth/adapter.cc	552	Adapter::ExecuteConnectToServiceCallback	Adapter::execute_connect_to_service_callback
 device/bluetooth/adapter.h	139	(file)	missing the mojom::Adapter trait is not implemented, because some of its methods are missing (see adapter.cc); the class is in mojo_adapter::Adapter
 device/bluetooth/advertisement.cc	36	(file)	Advertisement in advertisement.rs; the logging of the error code is not ported
 device/bluetooth/advertisement.cc	36	Advertisement::Advertisement	Advertisement::new

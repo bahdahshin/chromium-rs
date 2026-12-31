@@ -38,7 +38,7 @@ services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::AddCh
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::SetCookieFromString	RestrictedCookieManagerInner::set_cookie_from_string
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetCookiesString	RestrictedCookieManagerInner::get_cookies_string
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::CookiesEnabledFor	RestrictedCookieManagerInner::cookies_enabled_for
-services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::InstallReceiver	install_receiver
+services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::InstallReceiver	missing the feature kBindRestrictedCookieManagerToHighPriorityTaskRunner chooses a task queue for the receiver, and the mojo pipe of chromium-mojom has no queue per receiver; install_receiver binds on the default queue in both cases
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::RemoveChangeListener	RestrictedCookieManagerInner::remove_change_listener
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::ValidateAccessToCookiesAt	RestrictedCookieManagerInner::validate_access_to_cookies_at
 services/network/restricted_cookie_manager.cc	957	RestrictedCookieManager::GetCookieSettingOverrides	RestrictedCookieManagerInner::get_cookie_setting_overrides

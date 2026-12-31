@@ -18,14 +18,15 @@
 //! The requests that create a device connection, a service socket or a local
 //! GATT service are not here yet, see `lib.rs`.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::{Rc, Weak};
 
 use chromium_base::task::TaskQueue;
+use chromium_base::time::{Clock, Time, TimeDelta};
 use chromium_mojom::bindings::{self, PendingRemote, RemoteSet};
 use chromium_mojom::device::bluetooth::public::mojom::adapter::{
-    AdapterInfo, AdapterObserver, Advertisement as MojomAdvertisement,
+    AdapterInfo, AdapterObserver, Advertisement as MojomAdvertisement, ConnectToServiceResult,
     DiscoverySession as MojomDiscoverySession,
 };
 use chromium_mojom::device::bluetooth::public::mojom::device::DeviceInfo;
@@ -41,6 +42,27 @@ use crate::platform::{AdapterDevice, BluetoothRole, Observer, Platform};
 pub trait MojoDevice: AdapterDevice {
     /// `Device::ConstructDeviceInfoStruct()`: the Mojo description of the device.
     fn device_info(&self) -> DeviceInfo;
+    /// `GetInquiryRSSI()`: the RSSI of the last inquiry, if the device has one.
+    fn inquiry_rssi(&self) -> Option<i16>;
+    /// `IsGattServicesDiscoveryComplete()`: whether all services of the device,
+    /// including SDP, are resolved.
+    fn is_gatt_services_discovery_complete(&self) -> bool;
+    /// `BluetoothDevice::ConnectToServiceInsecurely()`. `on_socket` gets the
+    /// socket of the connection, and `on_error` the message of the failure. The
+    /// device calls exactly one of them, or neither if the request is dropped.
+    fn connect_to_service_insecurely(
+        &self,
+        service_uuid: &BluetoothUuid,
+        on_socket: Box<dyn FnOnce(Rc<dyn BluetoothSocketOps>)>,
+        on_error: Box<dyn FnOnce(String)>,
+    );
+}
+
+/// The calls that the Mojo adapter makes on a `BluetoothSocket`. The platform
+/// implements it for its socket type.
+pub trait BluetoothSocketOps {
+    /// `BluetoothSocket::Disconnect()`: closes the socket, then calls `callback`.
+    fn disconnect(&self, callback: Box<dyn FnOnce()>);
 }
 
 /// The advertisement data that the Mojo adapter fills in before it registers an
@@ -70,6 +92,10 @@ type ReplyFn<A> = Box<dyn Fn(A)>;
 /// service id.
 const SERVICE_DATA_AD_TYPE: u8 = 0x16;
 
+/// Whether the build is for ChromeOS. This crate is built for Linux, so the
+/// ChromeOS branch of `IsLeScatternetDualRoleSupported()` is not taken.
+const IS_CHROMEOS: bool = false;
+
 /// `bluetooth::Adapter`. It is shared as an `Rc`, see [`Adapter::new`].
 pub struct Adapter<P: Platform + 'static>
 where
@@ -77,21 +103,52 @@ where
     P::AdvertisementData: AdvertisementDataBuilder,
 {
     /// `adapter_`: the current Bluetooth adapter.
-    adapter: SharedAdapter<P>,
+    pub(crate) adapter: SharedAdapter<P>,
     /// `observers_`: the adapter observers that listen to this service.
-    observers: RemoteSet<dyn AdapterObserver>,
+    pub(crate) observers: RemoteSet<dyn AdapterObserver>,
     /// `allowed_uuids_`: the UUIDs that untrusted clients may use, in canonical
     /// form. Set by [`Adapter::allow_connections_for_uuid`].
-    allowed_uuids: RefCell<BTreeSet<String>>,
+    pub(crate) allowed_uuids: RefCell<BTreeSet<String>>,
     /// The messages of `mojo::ReportBadMessage()`, in the order they were made.
     /// See [`Adapter::report_bad_message`].
     bad_messages: RefCell<Vec<String>>,
     /// The forwarder that the platform adapter notifies. It is kept so that the
     /// same `Rc` can be removed in `Drop`.
-    forwarder: Rc<dyn Observer<P::Device>>,
+    pub(crate) forwarder: Rc<dyn Observer<P::Device>>,
     /// Used for the pipes of the objects that the adapter hands out, and for the
     /// replies.
-    queue: TaskQueue,
+    pub(crate) queue: TaskQueue,
+    /// The adapter itself, for the callbacks that the platform calls later.
+    pub(crate) weak_self: Weak<Self>,
+    /// `connect_to_service_request_map_`: the pending `ConnectToServiceInsecurely`
+    /// requests, by request id. See `mojo_service`.
+    pub(crate) connect_requests: RefCell<BTreeMap<i32, ConnectRequest>>,
+    /// `connect_to_service_requests_pending_discovery_`: the ids of the requests
+    /// that wait for the service discovery of their device, oldest first.
+    pub(crate) pending_discovery: RefCell<Vec<i32>>,
+    /// `next_request_id_`.
+    pub(crate) next_request_id: Cell<i32>,
+    /// `uuid_to_local_gatt_service_map_`: the local GATT services that
+    /// `CreateLocalGattService()` made, by canonical UUID. See `mojo_gatt`.
+    pub(crate) local_gatt_services:
+        RefCell<BTreeMap<String, Rc<crate::mojo_gatt::LocalService<P>>>>,
+    /// The clock of the platform adapter. `time_requested` and the shutdown
+    /// metrics read it, as C++ reads `base::Time::Now()`.
+    pub(crate) clock: Rc<dyn Clock>,
+}
+
+/// A pending `ConnectToServiceInsecurely` request: `ConnectToServiceRequestDetails`.
+/// The reply is posted when it is taken out of the map, see `mojo_service`.
+pub(crate) struct ConnectRequest {
+    /// `address`: the address that the client asked for, as given.
+    pub(crate) address: String,
+    /// `service_uuid`.
+    pub(crate) service_uuid: BluetoothUuid,
+    /// `time_requested`: when the client made the request. The shutdown metric
+    /// measures the time since then.
+    pub(crate) time_requested: Time,
+    /// `callback`: the reply of the request.
+    pub(crate) callback: Box<dyn FnOnce(Option<ConnectToServiceResult>)>,
 }
 
 /// Forwards the platform adapter's notifications to the Mojo adapter. It holds a
@@ -152,6 +209,7 @@ where
 
     fn device_changed(&self, device: &P::Device) {
         if let Some(adapter) = self.target.upgrade() {
+            adapter.on_device_changed_for_connect(device);
             let info = device.device_info();
             adapter
                 .observers
@@ -161,10 +219,17 @@ where
 
     fn device_removed(&self, device: &P::Device) {
         if let Some(adapter) = self.target.upgrade() {
+            adapter.on_device_removed_for_connect(device);
             let info = device.device_info();
             adapter
                 .observers
                 .call_all(move |o| o.device_removed(info.clone()));
+        }
+    }
+
+    fn gatt_services_discovered(&self, device: &P::Device) {
+        if let Some(adapter) = self.target.upgrade() {
+            adapter.on_gatt_services_discovered_for_connect(device);
         }
     }
 }
@@ -174,20 +239,51 @@ where
     P::Device: MojoDevice,
     P::AdvertisementData: AdvertisementDataBuilder,
 {
-    /// `Adapter::~Adapter()`: removes the forwarder. If the platform adapter is
-    /// busy, the forwarder stays. It then holds a weak pointer that no longer
-    /// upgrades, so it does nothing.
+    /// `Adapter::~Adapter()`: records the pending connects, then removes the
+    /// forwarder. If the platform adapter is busy, the forwarder stays. It then
+    /// holds a weak pointer that no longer upgrades, so it does nothing.
     fn drop(&mut self) {
+        let now = self.clock.now();
+        for request in self.connect_requests.borrow().values() {
+            let waited = now - request.time_requested;
+            uma_histogram_medium_times(
+                "Bluetooth.Mojo.PendingConnectAtShutdown.DurationWaiting",
+                waited,
+            );
+        }
+        uma_histogram_counts100(
+            "Bluetooth.Mojo.PendingConnectAtShutdown.NumberOfServiceDiscoveriesInProgress",
+            self.pending_discovery.borrow().len(),
+        );
         if let Ok(mut adapter) = self.adapter.try_borrow_mut() {
             adapter.remove_observer(&self.forwarder);
         }
     }
 }
 
+/// `base::UmaHistogramMediumTimes(name, latency)`. The latency is recorded in
+/// milliseconds. The C++ buckets (1 ms to 3 minutes, 50 buckets) are not kept by
+/// the stand-in histograms, which keep the raw sample.
+fn uma_histogram_medium_times(name: &str, latency: TimeDelta) {
+    chromeos_ash_s8::uma::uma_histogram_enumeration(name, latency.in_millis());
+}
+
+/// `base::UmaHistogramCounts100(name, sample)`. The C++ buckets (1 to 100, 50
+/// buckets) are not kept by the stand-in histograms, which keep the raw sample.
+fn uma_histogram_counts100(name: &str, sample: usize) {
+    chromeos_ash_s8::uma::uma_histogram_enumeration(
+        name,
+        i64::try_from(sample).unwrap_or(i64::MAX),
+    );
+}
+
 /// Makes a pipe whose receiver is owned by the pipe itself, as
 /// `mojo::MakeSelfOwnedReceiver()` does: the receiver, and the object it
 /// serves, live until the remote is dropped.
-fn self_owned<T: ?Sized + 'static>(queue: &TaskQueue, target: Rc<T>) -> PendingRemote<T> {
+pub(crate) fn self_owned<T: ?Sized + 'static>(
+    queue: &TaskQueue,
+    target: Rc<T>,
+) -> PendingRemote<T> {
     let (remote, receiver) = bindings::pipe::<T>(queue);
     let slot = Rc::new(RefCell::new(Some(receiver.bind(target))));
     let owner = slot.clone();
@@ -208,6 +304,7 @@ where
 {
     /// `Adapter::Adapter()`. Adds the forwarder to the platform adapter.
     pub fn new(adapter: SharedAdapter<P>, queue: TaskQueue) -> Rc<Self> {
+        let clock = adapter.borrow().clock.clone();
         let this = Rc::new_cyclic(|weak: &Weak<Self>| {
             let forwarder: Rc<dyn Observer<P::Device>> = Rc::new(Forwarder::<P> {
                 target: weak.clone(),
@@ -219,6 +316,12 @@ where
                 bad_messages: RefCell::new(Vec::new()),
                 forwarder,
                 queue,
+                weak_self: weak.clone(),
+                connect_requests: RefCell::new(BTreeMap::new()),
+                pending_discovery: RefCell::new(Vec::new()),
+                next_request_id: Cell::new(0),
+                local_gatt_services: RefCell::new(BTreeMap::new()),
+                clock,
             }
         });
         this.adapter
@@ -399,17 +502,25 @@ where
     P::Device: MojoDevice,
     P::AdvertisementData: AdvertisementDataBuilder,
 {
-    /// `IsLeScatternetDualRoleSupported()`: whether the platform's roles include
-    /// the central and peripheral role. This is the ChromeOS branch of the C++.
+    /// `IsLeScatternetDualRoleSupported()`. The C++ answers `true` only when the
+    /// build is for ChromeOS and the platform's roles include the central and
+    /// peripheral role. Every other build answers `false`.
     pub fn is_le_scatternet_dual_role_supported(&self, callback: Box<dyn FnOnce(bool)>) {
-        let supported = self
-            .adapter
+        callback(self.le_scatternet_dual_role_supported(IS_CHROMEOS));
+    }
+
+    /// The answer of `IsLeScatternetDualRoleSupported()` for a build that is
+    /// ChromeOS when `chromeos` is true. The platform's roles are read only then.
+    fn le_scatternet_dual_role_supported(&self, chromeos: bool) -> bool {
+        if !chromeos {
+            return false;
+        }
+        self.adapter
             .borrow_mut()
             .platform_mut()
             .get_supported_roles()
             .iter()
-            .any(|role| matches!(role, BluetoothRole::CentralPeripheral));
-        callback(supported);
+            .any(|role| matches!(role, BluetoothRole::CentralPeripheral))
     }
 }
 
@@ -694,27 +805,33 @@ mod tests {
     }
 
     /// `TestIsLeScatternetDualRoleSupported_Suppported`, ChromeOS only in C++.
+    /// The ChromeOS branch is run with `chromeos` set to true.
     #[test]
     fn test_is_le_scatternet_dual_role_supported_supported() {
         let fixture = fixture(FakePlatform {
             supported_roles: Some(vec![BluetoothRole::CentralPeripheral]),
             ..FakePlatform::default()
         });
-        let reply = Rc::new(Cell::new(None));
-        let sink = reply.clone();
-        fixture
-            .mojo
-            .is_le_scatternet_dual_role_supported(Box::new(move |supported| {
-                sink.set(Some(supported))
-            }));
-        assert_eq!(reply.get(), Some(true));
+        assert!(fixture.mojo.le_scatternet_dual_role_supported(true));
     }
 
     /// `TestIsLeScatternetDualRoleSupported_NotSupported`, ChromeOS only in C++.
+    /// The ChromeOS branch is run with `chromeos` set to true.
     #[test]
     fn test_is_le_scatternet_dual_role_supported_not_supported() {
         let fixture = fixture(FakePlatform {
             supported_roles: Some(vec![BluetoothRole::Central, BluetoothRole::Peripheral]),
+            ..FakePlatform::default()
+        });
+        assert!(!fixture.mojo.le_scatternet_dual_role_supported(true));
+    }
+
+    /// The build for Linux answers `false` without reading the roles, as the
+    /// C++ does outside ChromeOS, even when the platform supports both roles.
+    #[test]
+    fn is_le_scatternet_dual_role_supported_is_false_off_chromeos() {
+        let fixture = fixture(FakePlatform {
+            supported_roles: Some(vec![BluetoothRole::CentralPeripheral]),
             ..FakePlatform::default()
         });
         let reply = Rc::new(Cell::new(None));

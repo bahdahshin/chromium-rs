@@ -1,0 +1,60 @@
+[package]
+name = "services-network-s22"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's services/network"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s32 = { path = "../chromeos-ash-s32" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s18 = { path = "../components-autofill-s18" }
+components-cbor-s1 = { path = "../components-cbor-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+crypto-s2 = { path = "../crypto-s2" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-fido-s1 = { path = "../device-fido-s1" }
+media-base-s10 = { path = "../media-base-s10" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-base-s5 = { path = "../net-base-s5" }
+net-cert-s1 = { path = "../net-cert-s1" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-cert-s3 = { path = "../net-cert-s3" }
+net-device-bound-sessions-s1 = { path = "../net-device-bound-sessions-s1" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-extras-s1 = { path = "../net-extras-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+net-log-s1 = { path = "../net-log-s1" }
+net-proxy-resolution-s1 = { path = "../net-proxy-resolution-s1" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s12 = { path = "../services-network-s12" }
+services-network-s15 = { path = "../services-network-s15" }
+services-network-s18 = { path = "../services-network-s18" }
+url-s2 = { path = "../url-s2" }
+services-network-s19 = { path = "../services-network-s19" }
+services-network-s20 = { path = "../services-network-s20" }
+services-network-s21 = { path = "../services-network-s21" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s4 = { path = "../services-network-s4" }
+services-network-s6 = { path = "../services-network-s6" }
+services-network-s8 = { path = "../services-network-s8" }
+services-webnn-s2 = { path = "../services-webnn-s2" }
+url-s3 = { path = "../url-s3" }
+
+device-fido-cable-3 = { path = "../device-fido-cable-3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }
+url-4 = { path = "../url-4" }
+third-party-api = { path = "../third-party-api" }
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }
+services-webnn-s3 = { path = "../services-webnn-s3" }

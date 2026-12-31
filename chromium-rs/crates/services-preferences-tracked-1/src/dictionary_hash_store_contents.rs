@@ -74,8 +74,7 @@ impl HashStoreContents for DictionaryHashStoreContents<'_> {
     }
 
     /// # Panics
-    /// Always panics: this store does not support copies, as in C++ where
-    /// `MakeCopy` is `NOTREACHED`.
+    /// Always panics: this store does not support copies.
     fn make_copy(&self) -> Box<dyn HashStoreContents> {
         unreachable!("DictionaryHashStoreContents does not support MakeCopy")
     }
@@ -98,8 +97,8 @@ impl HashStoreContents for DictionaryHashStoreContents<'_> {
     fn get_split_pref_authenticators(&self, path: &str) -> Option<BTreeMap<String, String>> {
         let authenticators = self.get_contents()?;
         let split = find_dict(authenticators, path)?;
-        // The C++ reaches `NOTREACHED()` for a value that is not a string.
-        // Here the whole read fails instead, so no partial map is returned.
+        // A value that is not a string makes the whole read fail, so no partial
+        // map is returned.
         let mut out = BTreeMap::new();
         for (key, value) in split {
             out.insert(key.clone(), value.as_str()?.to_owned());

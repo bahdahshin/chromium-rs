@@ -1209,6 +1209,22 @@ fn should_not_forward_local_changes_to_the_processor_if_sync_disabled() {
     );
 }
 
+/// A change without a primary key ends the process, as the C++ `value()` call
+/// on its empty optional does.
+#[test]
+#[should_panic(expected = "must have a primary key")]
+fn act_on_change_without_primary_key_panics() {
+    let mut fixture = Fixture::with_wipe_behavior(WipeModelUponSyncDisabledBehavior::Never);
+    fixture.tracking.set(true);
+
+    let mut cred = make_stored_credential(SIGNON_REALM_1, 1);
+    cred.primary_key = None;
+    let changes = vec![change(ChangeType::Add, cred)];
+    fixture
+        .bridge
+        .act_on_password_store_changes(here!(), &changes);
+}
+
 /// `ShouldApplyEmptySyncChangesWithoutError`.
 #[test]
 fn should_apply_empty_sync_changes_without_error() {

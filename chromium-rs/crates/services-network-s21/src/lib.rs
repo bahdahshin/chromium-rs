@@ -6,17 +6,16 @@
 //! lists: the restricted cookie manager, UKM and trace helpers, WebNN and viz
 //! mojom traits, remoting host helpers, and one generated D-Bus interface.
 //!
-//! The slice is NOT complete. The restricted cookie manager is ported except
-//! for the functions listed under "Not ported". Most of its unit tests are not
-//! ported (see below). The tests of `install_receiver`, of the cookie access
-//! set and of the shared version are in this crate.
-//! `PORTED.tsv` says which rows are missing.
+//! The slice is NOT complete. The restricted cookie manager is ported in full,
+//! with its unit tests except for two of the three
+//! `RestrictedCookieManagerInstallReceiverTest` tests (see "Tests not ported").
+//! The trace parser test that runs Perfetto is only partly ported. `PORTED.tsv`
+//! says which rows are missing.
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the 72 C++ tests of the
-//! restricted cookie manager are not ported, and the class has not been
-//! compared with the C++.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## C++ files covered
 //!
@@ -38,21 +37,6 @@
 //!
 //! ## Not ported
 //!
-//! - `services/network/restricted_cookie_manager.{h,cc}`:
-//!   - `GetCookiesString` through the mojo interface: its callback gets `None`
-//!     where the C++ one gets the shared memory region, because a mojo handle
-//!     holds no memory in this crate. The region itself is returned by
-//!     [`restricted_cookie_manager::RestrictedCookieManagerInner::get_and_prepare_shared_memory_region`]
-//!     and by `get_cookies_string_with_region`, as a
-//!     [`shared_memory_version::ReadOnlyVersionRegion`].
-//!   - `CookieAccesses` is a `Vec` kept in the order of `RefUniqueKey()`, and
-//!     searched by binary search with
-//!     [`restricted_cookie_manager::cookie_with_access_result_cmp_key`] and
-//!     [`restricted_cookie_manager::cookie_key_cmp_with_access_result`], as the
-//!     C++ `std::set` is. The one-argument comparison
-//!     [`restricted_cookie_manager::cookie_with_access_result_less`] has no
-//!     environment, so it compares name, domain and path only; the set does not
-//!     use it.
 //! - `remoting/host/crash/crashpad_db_tool.cc`, `main`. The C++ `main` is
 //!   ported as [`crashpad_db_tool::crashpad_db_tool_main`], which takes the
 //!   platform, the Crashpad library and the output streams. The binary's own
@@ -60,23 +44,45 @@
 //!
 //! ## Tests not ported
 //!
-//! - `services/network/restricted_cookie_manager_unittest.cc`: all 72 tests,
-//!   `RestrictedCookieManagerTest` (69) and
-//!   `RestrictedCookieManagerInstallReceiverTest` (3). Each one
-//!   drives `net::CookieMonster` (`net/cookies/cookie_monster.cc`): the fixture
-//!   holds a `cookie_monster_`, and the install-receiver tests construct one.
-//!   That implementation file is in no slice, so a test cannot check this
-//!   class without it. The tests run against this crate's cookie store trait
-//!   (`RcmCookieStore`), so a fake of that trait can stand in for
-//!   `CookieMonster`; that fake is not written yet, so these tests are open and
-//!   the crate is not complete until they are ported. The names: `RestrictedCookieManagerTest.GetAllForUrlFromMismatchingIsolationInfoFrameOrigin`, `RestrictedCookieManagerTest.CookieVersion`, `RestrictedCookieManagerTest.GetAllForUrlBlankFilter`, `RestrictedCookieManagerTest.GetAllForUrlEmptyFilter`, `RestrictedCookieManagerTest.GetAllForUrlEqualsMatch`, `RestrictedCookieManagerTest.GetAllForUrlEqualsMatch_WithStorageAccess`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsGetAllForUrl`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsGetCookiesString`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsSetCanonicalCookie`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsSetCookieFromString`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsAddChangeListener`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_RejectsCookiesEnabledFor`, `RestrictedCookieManagerTest.StorageAccessNotPotentiallyAllowed_FeatureDisabledAllowsAccess`, `RestrictedCookieManagerTest.StripsStorageAccessGrantEligibleOverride`, `RestrictedCookieManagerTest.GetAllForUrlStartsWithMatch`, `RestrictedCookieManagerTest.GetAllForUrlHttpOnly`, `RestrictedCookieManagerTest.GetAllForUrlFromWrongOrigin`, `RestrictedCookieManagerTest.GetAllForUrlFromOpaqueOrigin`, `RestrictedCookieManagerTest.GetAllForUrlSkipAccessNotification`, `RestrictedCookieManagerTest.GetAllForUrlCantSkipAccessNotificationForTooManyCookies`, `RestrictedCookieManagerTest.GetCookiesStringFromWrongOrigin`, `RestrictedCookieManagerTest.GetCookiesStringFromOpaqueOrigin`, `RestrictedCookieManagerTest.GetAllAdTagged`, `RestrictedCookieManagerTest.SetCookieAdTagged`, `RestrictedCookieManagerTest.GetAllForUrlPolicy`, `RestrictedCookieManagerTest.FilteredCookieAccessEvents`, `RestrictedCookieManagerTest.GetAllForUrlPolicyWarnActual`, `RestrictedCookieManagerTest.SetCanonicalCookie`, `RestrictedCookieManagerTest.SetCanonicalCookie_WithStorageAccess`, `RestrictedCookieManagerTest.SetCanonicalCookieHttpOnly`, `RestrictedCookieManagerTest.SetCookieFromString`, `RestrictedCookieManagerTest.SetCookieFromStringCrossOrigin`, `RestrictedCookieManagerTest.SetCanonicalCookieFromWrongOrigin`, `RestrictedCookieManagerTest.SetCookieFromStringWithMismatchingDomain`, `RestrictedCookieManagerTest.SetCookieFromStringWithPublicSuffixDomain`, `RestrictedCookieManagerTest.SetCookieFromStringWithNonStandardSchemeUppercaseHost`, `RestrictedCookieManagerTest.SetCookieFromStringWithNonStandardSchemeUppercaseHost_UnrelatedErrorRecorded`, `RestrictedCookieManagerTest.SetCanonicalCookieFromOpaqueOrigin`, `RestrictedCookieManagerTest.SetCanonicalCookieWithMismatchingDomain`, `RestrictedCookieManagerTest.SetCanonicalCookieWithPublicSuffixDomain`, `RestrictedCookieManagerTest.SetCanonicalCookieFromPublicSuffixOrigin`, `RestrictedCookieManagerTest.SetCanonicalCookieWithInvalidDomain`, `RestrictedCookieManagerTest.SetCanonicalCookieFromIpAddressOrigin`, `RestrictedCookieManagerTest.SetCanonicalCookieRejectEmptyNameAmbiguous`, `RestrictedCookieManagerTest.SetCookieFromStringRejectEmptyNameAmbiguous`, `RestrictedCookieManagerTest.SetCookieFromStringWrongOrigin`, `RestrictedCookieManagerTest.SetCookieFromStringInvalidCookieAndWrongOrigin`, `RestrictedCookieManagerTest.SetCookieFromStringInvalidCookieAndWrongOriginNoObserver`, `RestrictedCookieManagerTest.PreferBoundCookieContextForScriptGet`, `RestrictedCookieManagerTest.PreferBoundCookieContextForScriptSet`, `RestrictedCookieManagerTest.PreferBoundCookieContextForCookieStoreSet`, `RestrictedCookieManagerTest.PreferBoundCookieContextForCookiesEnabledFor`, `RestrictedCookieManagerTest.PreferBoundCookieContextForTopFrameOrigin`, `RestrictedCookieManagerTest.PreferBoundCookieContextForChangeListener`, `RestrictedCookieManagerTest.SetCanonicalCookiePolicy`, `RestrictedCookieManagerTest.SetCanonicalCookiePolicyWarnActual`, `RestrictedCookieManagerTest.CookiesEnabledFor`, `RestrictedCookieManagerTest.CookiesEnabledFor_WithStorageAccess`, `RestrictedCookieManagerTest.SameSiteCookiesSpecialScheme`, `RestrictedCookieManagerTest.ChangeDispatch`, `RestrictedCookieManagerTest.ChangeSettings`, `RestrictedCookieManagerTest.AddChangeListenerFromWrongOrigin`, `RestrictedCookieManagerTest.AddChangeListenerFromOpaqueOrigin`, `RestrictedCookieManagerTest.ChangeNotificationIncludesAccessSemantics`, `RestrictedCookieManagerTest.NoChangeNotificationForNonlegacyCookie`, `RestrictedCookieManagerTest.PartitionedCookies`, `RestrictedCookieManagerTest.PartitionKeyFromScript`, `RestrictedCookieManagerTest.PartitionKeyWithNonce_SetUnpartitionedCookie`, `RestrictedCookieManagerTest.PartitionKeyWithNonce_SetPartitionedCookie`, `RestrictedCookieManagerInstallReceiverTest.BindsToHighPriorityTaskRunnerWhenFeatureEnabled`, `RestrictedCookieManagerInstallReceiverTest.UsesDefaultTaskRunnerWhenFeatureDisabled`, `RestrictedCookieManagerInstallReceiverTest.FallsBackToDefaultWithoutNetTaskScheduler`.
+//! - `services/network/restricted_cookie_manager_unittest.cc`: all 69
+//!   `RestrictedCookieManagerTest` tests are ported, each for the four parameter
+//!   sets of the C++ instantiation, and one of the three
+//!   `RestrictedCookieManagerInstallReceiverTest` tests. The ported tests are in
+//!   `restricted_cookie_manager_unittest.rs` and its `part_*` modules. They use a
+//!   fake cookie store (`FakeCookieStore`) that stands in for `net::CookieMonster`.
+//!   The fake stores the cookies, checks them with the rules of `net-cookies-s1`,
+//!   and dispatches the changes through `net-cert-s6`'s
+//!   `CookieMonsterChangeDispatcher`. It deletes by deletion info and by predicate,
+//!   and it leaves a cookie in an unpartitioned read only if the collection of
+//!   keys allows unpartitioned access. The change listeners are synchronous, so
+//!   the C++ `WaitForChange()` is a flush of the queued notifications. The
+//!   fixture rebuilds the manager when the settings change, and it hands the
+//!   access cache of the old manager to the new one.
+//!   The two `RestrictedCookieManagerInstallReceiverTest` tests that are not
+//!   ported are:
+//!   - `BindsToHighPriorityTaskRunnerWhenFeatureEnabled`. The C++ binds the
+//!     receiver to the highest-priority net task runner (`net::GetTaskRunner`).
+//!     The mojo pipe of `chromium-mojom` keeps the one task queue it was created
+//!     with, so the receiver cannot move to another queue. The test needs a pipe
+//!     whose receiver side is bound to a queue given at bind time. That is a
+//!     change to `chromium-mojom`, not to this crate.
+//!   - `UsesDefaultTaskRunnerWhenFeatureDisabled`. In the pipe of
+//!     `chromium-mojom`, binding the receiver checks whether the remote is closed,
+//!     and that check runs in the first queued slot. So the disconnect handler
+//!     runs before a default-priority task that was posted earlier, where the C++
+//!     runs it after. The test needs that check to run only when the remote closes.
+//!     That is a change to `chromium-mojom`, not to this crate.
+//!
+//!   The ported one is `falls_back_to_default_without_net_task_scheduler`.
+//!
 //! - `services/tracing/public/cpp/trace_json_event_parser_unittest.cc`:
-//!   `ParsesRealPerfettoExportJsonOutput`. It runs Perfetto's trace processor
-//!   and `ExportJson`, which are third-party code that no crate has. The Rust
-//!   test `parses_exported_events_in_any_chunk_size` uses a fixture written by
-//!   hand, with the same kind of events: a thread name, a name with a quote and
-//!   a newline, and a debug annotation with braces. It checks the same chunk
-//!   parity, at one byte and at the whole text.
+//!   `ParsesRealPerfettoExportJsonOutput`. The C++ test builds a trace with the
+//!   Perfetto protos, runs the Perfetto trace processor and `ExportJson`. Perfetto
+//!   is not in the source tree, so those steps are not ported. The Rust test
+//!   `parses_exported_events_in_any_chunk_size` runs the rest of the C++ test: the
+//!   reference parse of the export, the three event checks, and the chunk parity
+//!   at one byte and at the whole text. The export it parses is a fixture written
+//!   from the C++ expectations, not the output of Perfetto.
 //!
 //! `mojo/public/cpp/base/shared_memory_version_unittest.cc` (not in this slice,
 //! its class is [`shared_memory_version`]): its four tests are ported in
@@ -131,11 +137,37 @@
 //!   which holds the methods. The cookie store is `Rc<RefCell<dyn RcmCookieStore>>`.
 //!   The 100 ms batching and the expiry of the shared version are run by the
 //!   caller (`flush_cookie_access_notifications`, `run_shared_memory_invalidation_timer`).
-//!   The six `Net.RestrictedCookieManager.*` UMA histograms of the C++ class
-//!   are not recorded; only the two `Cookie.ScriptExpirationInHours*` samples
-//!   are. Bad messages are returned by `take_bad_messages`. Times have one-second
-//!   precision, because `chromium_base` has no system clock with finer steps.
-//!   IDNA is not available, so a host that is not ASCII is not converted.
+//!   The UMA samples are recorded under the C++ names, each gated by a
+//!   subsampling draw at `HISTOGRAM_SAMPLE_PROBABILITY`. The draw is the std
+//!   hash seed, not `base::ShouldRecordSubsampledMetric`'s shared sampler. The
+//!   C++ bucket limits are not kept: `chromium_base::metrics::Histograms`
+//!   stores the samples only. Durations are microseconds from `std::time::Instant`.
+//!   Bad messages are returned by `take_bad_messages`. The current time has
+//!   microsecond precision. IDNA is not available (see `NoIdna`): ICU's UTS 46
+//!   tables are not in the source tree, so a host that must be converted is
+//!   rejected, and a non-ASCII host is not converted.
+//! - `install_receiver` binds the receiver to the queue of the pending receiver.
+//!   It does not read `kBindRestrictedCookieManagerToHighPriorityTaskRunner`, so
+//!   the feature has no effect here (see the tests above).
+//! - The access cache holds `kCookieAccessCacheSize` entries (100 by default)
+//!   while `kIncreaseCookieAccessCacheSize` is on, read from the feature list of
+//!   the cookie settings. Otherwise it holds 32.
+//! - `AddChangeListener` asks the cookie access delegate whether the URL is
+//!   trustworthy once, when the listener is added. The C++ asks at each change.
+//! - The region of `GetCookiesString` is kept in a per-thread table in
+//!   [`shared_memory_version`], and the mojo callback gets its handle number.
+//!   `region_from_handle` takes the region out of the table, so the receiver of
+//!   the handle calls it once.
+//! - `bound_top_frame_origin` gives the opaque origin when the isolation info has
+//!   no top frame origin.
+//! - `CookieAccesses` is a `Vec` kept in the order of `RefUniqueKey()`, and
+//!   searched by binary search with
+//!   [`restricted_cookie_manager::cookie_with_access_result_cmp_key`] and
+//!   [`restricted_cookie_manager::cookie_key_cmp_with_access_result`], as the C++
+//!   `std::set` is. The one-argument comparison
+//!   [`restricted_cookie_manager::cookie_with_access_result_less`] has no
+//!   environment, so it compares name, domain and path only; the set does not
+//!   use it.
 
 pub mod audio_volume_filter;
 pub mod crashpad_db_tool;
@@ -143,6 +175,8 @@ pub mod ecdh_key_exchange;
 pub mod org_freedesktop_systemd1_manager;
 pub mod package_version_mojom_traits;
 pub mod restricted_cookie_manager;
+#[cfg(test)]
+mod restricted_cookie_manager_unittest;
 pub mod shared_memory_version;
 pub mod tensor_usage_mojom_traits;
 pub mod trace_json_event_parser;

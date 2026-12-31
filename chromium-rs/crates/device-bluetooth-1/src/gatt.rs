@@ -14,6 +14,9 @@
 //! characteristic belongs to. Each platform implements these traits for its own
 //! objects.
 
+use device_bluetooth_s1::bluetooth_gatt_characteristic::{Permissions, Properties};
+use device_bluetooth_s1::bluetooth_gatt_service::GattErrorCode;
+
 /// `BluetoothRemoteGattService`, with the calls that the adapter makes.
 pub trait GattService<D> {
     /// `GetDevice()`: the device that has the service.
@@ -39,9 +42,41 @@ pub trait LocalGattService {
     fn uuid(&self) -> String;
     /// `IsPrimary()`.
     fn is_primary(&self) -> bool;
+    /// `GetIdentifier()`: the key that `GetGattService()` finds the service by.
+    /// The default is the UUID, which is unique among the services of one
+    /// adapter. A platform that keys its services differently overrides this.
+    fn identifier(&self) -> String {
+        self.uuid()
+    }
+    /// `CreateCharacteristic(uuid, properties, permissions)`: whether the
+    /// characteristic was created. The default creates none, so the Mojo
+    /// `CreateCharacteristic` replies `false`. A platform with a GATT server
+    /// overrides this.
+    fn create_characteristic(
+        &self,
+        _uuid: &str,
+        _properties: Properties,
+        _permissions: Permissions,
+    ) -> bool {
+        false
+    }
     /// `Register()`. Runs `callback` when the service is registered, or
     /// `error_callback` when it is already registered or cannot be.
     fn register(&self, callback: Box<dyn FnOnce()>, error_callback: Box<dyn FnOnce()>);
+    /// `Register()` with the error code of a failed registration, which the
+    /// Mojo `GattService::Register` replies with. The default gives
+    /// `GattErrorCode::Failed` for every failure, so a platform that reports
+    /// codes overrides this.
+    fn register_with_error_code(
+        &self,
+        callback: Box<dyn FnOnce()>,
+        error_callback: Box<dyn FnOnce(GattErrorCode)>,
+    ) {
+        self.register(
+            callback,
+            Box::new(move || error_callback(GattErrorCode::Failed)),
+        );
+    }
     /// `Unregister()`. Runs `callback` when the service is unregistered, or
     /// `error_callback` when it is not registered.
     fn unregister(&self, callback: Box<dyn FnOnce()>, error_callback: Box<dyn FnOnce()>);

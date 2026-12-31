@@ -244,7 +244,6 @@ fn cpu_profile_not_provided_without_finch() {
 fn heap_churn_profile_provided_without_finch() {
     let store = ProfileStore::new(Some(disabled_features()));
     let mut provider = CallStackProfileMetricsProvider::new(store.clone());
-    provider.on_recording_enabled();
     let profile_start_time = ticks_now();
     let churn_profile =
         profile_with_trigger(SampledProfile_TriggerEvent::PERIODIC_HEAP_CHURN_COLLECTION);

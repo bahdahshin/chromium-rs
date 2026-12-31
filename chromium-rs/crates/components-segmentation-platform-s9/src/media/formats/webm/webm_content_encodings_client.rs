@@ -113,7 +113,6 @@ impl WebMContentEncodingsClient {
         }
     }
 
-
     /// `WebMContentEncodingsClient::content_encodings`. `None` until the
     /// ContentEncodings element has been read.
     pub fn content_encodings(&self) -> Option<&[ContentEncoding]> {
@@ -158,7 +157,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
                 return false;
             }
             if self.content_encryption_encountered {
-                log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncryption.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple ContentEncryption.",
+                );
                 return false;
             }
             self.content_encryption_encountered = true;
@@ -167,7 +169,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
         if id == ID_CONTENT_ENC_AES_SETTINGS {
             return self.cur_content_encoding.is_some();
         }
-        log_error(self.media_log.as_ref(), &format!("Unsupported element {id}"));
+        log_error(
+            self.media_log.as_ref(),
+            &format!("Unsupported element {id}"),
+        );
         false
     }
 
@@ -216,7 +221,8 @@ impl WebMParserClient for WebMContentEncodingsClient {
                 return false;
             }
             if !self.content_encryption_encountered {
-                log_error(self.media_log.as_ref(), 
+                log_error(
+                    self.media_log.as_ref(),
                     "ContentEncodingType is encryption but ContentEncryption is missing.",
                 );
                 return false;
@@ -247,7 +253,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
             }
             return true;
         }
-        log_error(self.media_log.as_ref(), &format!("Unsupported element {id}"));
+        log_error(
+            self.media_log.as_ref(),
+            &format!("Unsupported element {id}"),
+        );
         false
     }
 
@@ -260,7 +269,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
 
         if id == ID_CONTENT_ENCODING_ORDER {
             if cur.order != ORDER_INVALID {
-                log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncodingOrder.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple ContentEncodingOrder.",
+                );
                 return false;
             }
             // The order starts with 0 and counts upwards.
@@ -273,7 +285,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
         }
         if id == ID_CONTENT_ENCODING_SCOPE {
             if cur.scope != SCOPE_INVALID {
-                log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncodingScope.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple ContentEncodingScope.",
+                );
                 return false;
             }
             if value == SCOPE_INVALID || value > SCOPE_MAX {
@@ -281,7 +296,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
                 return false;
             }
             if value & SCOPE_NEXT_CONTENT_ENCODING_DATA != 0 {
-                log_error(self.media_log.as_ref(), "Encoded next ContentEncoding is not supported.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Encoded next ContentEncoding is not supported.",
+                );
                 return false;
             }
             cur.scope = value;
@@ -289,7 +307,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
         }
         if id == ID_CONTENT_ENCODING_TYPE {
             if cur.encoding_type != Type::Invalid {
-                log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncodingType.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple ContentEncodingType.",
+                );
                 return false;
             }
             // The compression type is not supported.
@@ -298,7 +319,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
                 return false;
             }
             if value != Type::Encryption as i64 {
-                log_error(self.media_log.as_ref(), &format!("Unexpected ContentEncodingType {value}."));
+                log_error(
+                    self.media_log.as_ref(),
+                    &format!("Unexpected ContentEncodingType {value}."),
+                );
                 return false;
             }
             cur.encoding_type = Type::Encryption;
@@ -306,7 +330,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
         }
         if id == ID_CONTENT_ENC_ALGO {
             if cur.encryption_algo != EncryptionAlgo::Invalid {
-                log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncAlgo.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple ContentEncAlgo.",
+                );
                 return false;
             }
             let algo = match value {
@@ -317,7 +344,10 @@ impl WebMParserClient for WebMContentEncodingsClient {
                 4 => EncryptionAlgo::Blowfish,
                 5 => EncryptionAlgo::Aes,
                 _ => {
-                    log_error(self.media_log.as_ref(), &format!("Unexpected ContentEncAlgo {value}."));
+                    log_error(
+                        self.media_log.as_ref(),
+                        &format!("Unexpected ContentEncAlgo {value}."),
+                    );
                     return false;
                 }
             };
@@ -326,17 +356,26 @@ impl WebMParserClient for WebMContentEncodingsClient {
         }
         if id == ID_AES_SETTINGS_CIPHER_MODE {
             if cur.cipher_mode != CipherMode::Invalid {
-                log_error(self.media_log.as_ref(), "Unexpected multiple AESSettingsCipherMode.");
+                log_error(
+                    self.media_log.as_ref(),
+                    "Unexpected multiple AESSettingsCipherMode.",
+                );
                 return false;
             }
             if value != CipherMode::Ctr as i64 {
-                log_error(self.media_log.as_ref(), &format!("Unexpected AESSettingsCipherMode {value}."));
+                log_error(
+                    self.media_log.as_ref(),
+                    &format!("Unexpected AESSettingsCipherMode {value}."),
+                );
                 return false;
             }
             cur.cipher_mode = CipherMode::Ctr;
             return true;
         }
-        log_error(self.media_log.as_ref(), &format!("Unsupported element {id}"));
+        log_error(
+            self.media_log.as_ref(),
+            &format!("Unsupported element {id}"),
+        );
         false
     }
 
@@ -346,11 +385,17 @@ impl WebMParserClient for WebMContentEncodingsClient {
             return false;
         };
         if id != ID_CONTENT_ENC_KEY_ID {
-            log_error(self.media_log.as_ref(), &format!("Unsupported element {id}"));
+            log_error(
+                self.media_log.as_ref(),
+                &format!("Unsupported element {id}"),
+            );
             return false;
         }
         if !cur.encryption_key_id.is_empty() {
-            log_error(self.media_log.as_ref(), "Unexpected multiple ContentEncKeyID");
+            log_error(
+                self.media_log.as_ref(),
+                "Unexpected multiple ContentEncKeyID",
+            );
             return false;
         }
         if data.is_empty() {
@@ -630,7 +675,10 @@ mod tests {
                   //     ContentEncryption missing
         ];
         assert_eq!(parse(&mut client, &content_encodings), None);
-        expect_message(&messages, "ContentEncodingType is encryption but ContentEncryption is missing.");
+        expect_message(
+            &messages,
+            "ContentEncodingType is encryption but ContentEncryption is missing.",
+        );
     }
 
     #[test]
@@ -660,7 +708,10 @@ mod tests {
             assert!(!client.on_uint(ID_CONTENT_ENCODING_SCOPE, rejected));
         }
         assert!(client.on_uint(ID_CONTENT_ENCODING_SCOPE, 3));
-        let cur = client.cur_content_encoding.take().expect("the encoding is open");
+        let cur = client
+            .cur_content_encoding
+            .take()
+            .expect("the encoding is open");
         assert_eq!(cur.scope(), 3);
     }
 }

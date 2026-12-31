@@ -127,7 +127,7 @@ impl MessageChannelStrategy for FtlMessageChannelStrategy {
     /// # Panics
     ///
     /// Panics if [`FtlMessageChannelStrategy::initialize`] has not been called.
-    /// The C++ runs a null stream opener, which is a failed CHECK.
+    /// Panics if no stream opener was given.
     fn create_channel(
         &mut self,
         on_channel_ready: Box<dyn FnOnce()>,
@@ -317,3 +317,6 @@ mod tests {
         let _request = strategy.create_channel(Box::new(|| {}), Box::new(|_status| {}));
     }
 }
+
+#[cfg(test)]
+mod channel_tests;

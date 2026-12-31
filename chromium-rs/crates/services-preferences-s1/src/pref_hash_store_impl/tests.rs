@@ -221,7 +221,7 @@ fn store_with(
     histograms: Histograms,
 ) -> PrefHashStoreImpl {
     PrefHashStoreImpl::new(
-        &null_seed(),
+        null_seed(),
         use_super_hmac,
         use_super_encrypted_hash,
         Rc::new(ReferencePrimitives),

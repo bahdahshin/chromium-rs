@@ -1786,14 +1786,16 @@ impl FormDataParser {
 }
 
 /// `ClassifyAsPasswordForm()`. Classifies `renderer_form` with the server
-/// predictions `form_predictions`.
+/// predictions `form_predictions`. The histogram samples of the parse are recorded
+/// in `histograms`.
 pub fn classify_as_password_form(
     regex: Arc<dyn RegexEngine>,
     text: Arc<dyn TextServices>,
+    histograms: &Histograms,
     renderer_form: &FormData,
     form_predictions: &FormPredictions,
 ) -> PasswordFormClassification {
-    let mut parser = FormDataParser::new(regex, text, Histograms::default());
+    let mut parser = FormDataParser::new(regex, text, histograms.clone());
     parser.set_server_predictions(form_predictions.clone());
     // The parser can use stored usernames to identify a filled username field by
     // the value it contains. Here it remains empty.
@@ -1825,3 +1827,6 @@ pub fn classify_as_password_form(
 pub fn get_signon_realm(url: &GURL) -> String {
     components_password_manager_s8::password_manager_util::get_signon_realm(url)
 }
+
+#[cfg(test)]
+mod tests;

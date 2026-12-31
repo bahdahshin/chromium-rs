@@ -7,8 +7,8 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because 84 of the 199 C++ tests of the
-//! SQL store are not ported.
+//! This crate has been accepted. Files with missing rows in `PORTED.tsv` do
+//! not count as ported.
 //!
 //! ## Files covered
 //!
@@ -17,9 +17,9 @@
 //! - `net/disk_cache/sql/sql_shared_cache_handle.h` and `.cc`:
 //!   [`sql_shared_cache_handle`].
 //! - `net/disk_cache/sql/sql_persistent_store.h` and `.cc`:
-//!   [`sql_persistent_store`]. The class and its nested types are ported. 115 of
-//!   the 199 tests of `sql_persistent_store_unittest.cc` are ported (see
-//!   "Tests not ported").
+//!   [`sql_persistent_store`]. The class and its nested types are ported. 151 of
+//!   the 199 tests of `sql_persistent_store_unittest.cc` are ported in full,
+//!   and one in part (see "Tests not ported").
 //! - `net/proxy_resolution/proxy_resolve_dns_operation.h`:
 //!   [`proxy_resolve_dns_operation`].
 //! - `content/public/common/content_descriptors.h`: [`content_descriptors`].
@@ -56,13 +56,13 @@
 //! entries in memory and answers the store's calls as `BackendShard` does. Its
 //! table is `MemoryDb`.
 //!
-//! 115 of the 199 tests are ported under their C++ names. Ten of them are the
+//! 151 of the 199 tests are ported in full under their C++ names. Ten of them are the
 //! tests of `SqlPersistentStoreWriteEntryTest`, which have the names
 //! `write_entry_data_and_metadata_*` in Rust. Seventeen of them are the
 //! `*CallbackNotRunOnStoreDestruction` tests: the shard queues its callbacks
 //! while the test sets `set_defer`, and the queue is dropped with the shard.
 //!
-//! The following 84 tests are not ported. `StaticResourceSizeEstimation` is
+//! The following 47 tests are not ported. `StaticResourceSizeEstimation` is
 //! ported in part, as `static_resource_size_estimation`: its first half checks
 //! the size that the store calculates, and the second half measures the
 //! database file, which the fake does not have. Each group says what the fake
@@ -88,43 +88,20 @@
 //!   `TruncateExistingBlobsInvalidDataRangeOverflow`. The fake keeps no
 //!   checksums, no blob sizes apart from the data, and no meta table, so it
 //!   cannot hold the damaged rows these tests write.
-//! - Eviction (32 tests): `ShouldStartEvictionReturnsTrueWhenSizeExceedsHighWatermark`,
-//!   `StartEvictionReducesSizeToLowWatermark`,
-//!   `StartEvictionWithConsolidatedInMemoryIndexDoesNotCorruptSize`,
-//!   `StartEvictionExcludesGivenKeys`, `ShouldStartEvictionReturnsFalseWhileInProgress`,
-//!   `IdleTimeEviction`, `IdleTimeEvictionAbortsDuringEviction`,
-//!   `EvictionPausesOnAbortFlagSet`, `ResumeEvictionCanBePaused`,
-//!   `ResumeEvictionRespectsExcludedResIds`, `ResumeEvictionHandlesModifiedEntrySize`,
-//!   `ResumeEvictionDatabaseError`, `ResumePendingEvictionInternalNotFound`,
-//!   `ResumePendingEvictionDoomedEntry`,
-//!   `ResumeEvictionWithMultipleShardsBiasedToShardZero`,
-//!   `ResumeEvictionWithMultipleShards`, `IdleTimeResumeEvictionAbortsDuringEviction`,
-//!   `ResumeEvictionSyncFinishOnAbortFlagSet`, `InMemoryIndexDuringResumePendingEviction`,
-//!   `DoomEntryDbFailureEvictionRace`, `DoomedEntryDuringEvictionRemovedFromIndexAfterReturn`,
-//!   `StartEvictionEvictsLargerEntriesFirst`,
-//!   `StartEvictionEvictsOlderEntriesFirstSizeAndPriorityAwareEviction`,
-//!   `StartEvictionEvictsOlderEntriesFirstLeastRecentlyUsedEviction`,
-//!   `StartEvictionPrioritizesHighPriorityEntries`,
-//!   `StartEvictionPrioritizesHighPriorityEntriesWithConsolidatedIndex`,
-//!   `EvictionCollectsMetadata`, `SecondEvictionUsesInMemoryIndex`,
-//!   `InMemoryEvictionRespectsPriority`, `InMemoryEvictionRespectsExcludedResIds`,
+//! - Eviction (6 tests): `EvictionCollectsMetadata`,
+//!   `SecondEvictionUsesInMemoryIndex`, `InMemoryEvictionRespectsPriority`,
+//!   `InMemoryEvictionRespectsExcludedResIds`,
 //!   `DetectAndFixEntryCountMetadataInconsistency` and
-//!   `DetectAndFixTotalSizeMetadataInconsistency`. The fake has no eviction:
-//!   `StartEviction` and `ResumePendingEviction` stop with a panic, except
-//!   when the database is failed or closed. The tests need the candidate
-//!   aggregator, the abort flag, the in-memory index and the eviction order.
-//! - Index while it loads, and in-memory hints (5 tests): `DoomEntryWhileIndexLoading`,
-//!   `DoomedEntryBeforeIndexLoadNotIncorrectlyCleanedUp`,
-//!   `DoomEntryRecoversIndexOnDbFailure`, `DoomEntryRecoversIndexOnNotFound`,
-//!   `SetAndGetEntryInMemoryData`. The fake loads the index at once and does
-//!   not keep the hints.
+//!   `DetectAndFixTotalSizeMetadataInconsistency`. The first four check the
+//!   `Net.SqlDiskCache.Backend.RunEviction.TimeToSelectEntries.*` histograms,
+//!   which `sql_persistent_store_backend.cc` records (its `.cc` is in no
+//!   slice), and `EvictionCollectsMetadata` also reads the in-memory index
+//!   metadata, which the fake does not keep. The last two are compiled only
+//!   with `DCHECK_IS_ON`, and they write the entry count and total size
+//!   metadata, which the fake has no table for.
 //! - WAL checkpoints (4 tests): `WalCheckpoint`, `WalCheckpointSerial`,
 //!   `WalCheckpointMultipleShards`, `WalCheckpointSerialMultipleShards`. They
 //!   read the SQLite WAL file, which the fake does not have.
-//! - Incremental vacuum (5 tests): `EnableIncrementalVacuum`,
-//!   `RunIncrementalVacuum`, `DoNotRunIncrementalVacuumWhenActive`,
-//!   `AbortIncrementalVacuum`, `RunIncrementalVacuumPreservesRemainingEntries`.
-//!   They read the free pages and the file size of SQLite.
 //! - Shared cache (13 tests): `MoveBlobsToSharedCache`,
 //!   `DeleteDoomedEntryDeletesSharedCacheResource`,
 //!   `MaybeRunCleanupDoomedEntriesDeletesSharedCacheResource`,
@@ -166,6 +143,10 @@
 //!   unless the test has set its deferral. Then it queues the callback, and the
 //!   test runs the queue with `flush_pending`. A queued callback is dropped
 //!   with the shard, so it never runs after the store is destroyed.
+//! - Eviction runs on the fake shard as the C++ does, but the fake's callbacks
+//!   run at once unless deferred. While an eviction holds the in-memory index
+//!   (from its start until its callback), the index reads as `NotReady`, as it
+//!   does in C++ when the index is in the background work.
 //! - `SqlSharedCacheManager::init` gives a `bool`: whether the index database
 //!   opened. The store uses only that, as it uses `has_value()` in C++.
 //! - `SqlSharedCacheManager::get_cache_by_db_id` gives the handle together with
@@ -174,6 +155,16 @@
 //! - The eviction aggregator's shard ID is the local type
 //!   [`sql_persistent_store::EvictionShardId`], so that it can implement the
 //!   aggregator's `ShardId` trait.
+//! - The fake's freelist (`PRAGMA freelist_count`) counts one page of 4096
+//!   bytes for each deleted row, rounded up per row. The fake has no SQLite
+//!   pages, so this count is the fake's own. `MaybeRunIncrementalVacuum` gives
+//!   back `kSqlDiskCacheIncrementalVacuumPageCount` pages in each step, while
+//!   the browser is idle and the abort flag is not set. A page count below 1
+//!   is read as 1. A new fake database has `auto_vacuum` 2 when
+//!   `kSqlDiskCacheIncrementalVacuum` is on. The fake has no WAL mode, so no
+//!   test runs once for each value of the WAL parameter, as the C++ fixtures
+//!   do. The write-entry tests run the 8 combinations of hints, body and
+//!   header, not the 16 that also vary the WAL parameter.
 //! - `GetShardForTesting(ShardId)` returns `None` for an index that is not a
 //!   shard, where C++ indexes the vector. The overload that takes a hash is
 //!   `get_shard_for_testing_by_hash`, and `GetShard(key)` is
