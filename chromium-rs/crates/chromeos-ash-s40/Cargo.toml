@@ -1,0 +1,31 @@
+[package]
+name = "chromeos-ash-s40"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/services/bluetooth_config"
+
+[lints]
+workspace = true
+
+[dependencies]
+components-prefs-s2 = { path = "../components-prefs-s2" }
+ash-constants-s1 = { path = "../ash-constants-s1" }
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s36 = { path = "../chromeos-ash-s36" }
+chromeos-ash-s37 = { path = "../chromeos-ash-s37" }
+chromeos-ash-s39 = { path = "../chromeos-ash-s39" }
+chromeos-ash-s4 = { path = "../chromeos-ash-s4" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-lens-s1 = { path = "../components-lens-s1" }
+crypto-s1 = { path = "../crypto-s1" }
+device-bluetooth-s1 = { path = "../device-bluetooth-s1" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+device-bluetooth-s4 = { path = "../device-bluetooth-s4" }
+net-log-s1 = { path = "../net-log-s1" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

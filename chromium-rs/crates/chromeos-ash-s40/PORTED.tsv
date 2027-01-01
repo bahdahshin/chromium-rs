@@ -1,0 +1,155 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	(file)	OPERATION_TIMEOUT is not a constant of the header; the header gives DeviceOperationDelegate (virtual methods), OperationTimer, Operation, PendingOperation, DeviceOperationHandler
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::PerformConnect	DeviceOperationDelegate::perform_connect
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::PerformDisconnect	DeviceOperationDelegate::perform_disconnect
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::PerformForget	DeviceOperationDelegate::perform_forget
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::HandleOperationTimeout	DeviceOperationDelegate::handle_operation_timeout
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::FindDevice	DeviceOperationDelegate::find_device_transport
+chromeos/ash/services/bluetooth_config/device_operation_handler.h	76	DeviceOperationHandler::RecordUserInitiatedReconnectionMetrics	DeviceOperationDelegate::record_user_initiated_reconnection_metrics
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	(file)	OPERATION_TIMEOUT, OperationCallback, Operation with Display, PendingOperation, DeviceOperationHandler, AdapterObserver; BLUETOOTH_LOG lines not ported
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::PendingOperation::PendingOperation	builtin PendingOperation struct literal
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::PendingOperation::PendingOperation	builtin PendingOperation struct literal
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::PendingOperation::operator=	builtin move and assignment of PendingOperation
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::DeviceOperationHandler	DeviceOperationHandler::new
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::Connect	DeviceOperationHandler::connect
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::Disconnect	DeviceOperationHandler::disconnect
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::Forget	DeviceOperationHandler::forget
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::HandleFinishedOperation	DeviceOperationHandler::handle_finished_operation
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::OnAdapterStateChanged	AdapterObserver::on_adapter_state_changed
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::EnqueueOperation	enqueue_operation
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::ProcessQueue	process_queue
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::PerformNextOperation	perform_next_operation
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::OnOperationTimeout	DeviceOperationHandler::on_operation_timeout
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	DeviceOperationHandler::IsBluetoothEnabled	is_bluetooth_enabled
+chromeos/ash/services/bluetooth_config/device_operation_handler.cc	162	operator<<	Operation::fmt
+chromeos/ash/services/device_sync/cryptauth_client.h	154	(file)	CryptAuthClient trait with associated request and response types, ErrorCallback, CryptAuthClientFactory trait
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::~CryptAuthClient	builtin Drop of CryptAuthClient
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::GetMyDevices	CryptAuthClient::get_my_devices
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::FindEligibleUnlockDevices	CryptAuthClient::find_eligible_unlock_devices
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::FindEligibleForPromotion	CryptAuthClient::find_eligible_for_promotion
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::SendDeviceSyncTickle	CryptAuthClient::send_device_sync_tickle
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::ToggleEasyUnlock	CryptAuthClient::toggle_easy_unlock
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::SetupEnrollment	CryptAuthClient::setup_enrollment
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::FinishEnrollment	CryptAuthClient::finish_enrollment
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::SyncKeys	CryptAuthClient::sync_keys
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::EnrollKeys	CryptAuthClient::enroll_keys
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::SyncMetadata	CryptAuthClient::sync_metadata
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::ShareGroupPrivateKey	CryptAuthClient::share_group_private_key
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::BatchNotifyGroupDevices	CryptAuthClient::batch_notify_group_devices
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::BatchGetFeatureStatuses	CryptAuthClient::batch_get_feature_statuses
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::BatchSetFeatureStatuses	CryptAuthClient::batch_set_feature_statuses
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::GetDevicesActivityStatus	CryptAuthClient::get_devices_activity_status
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClient::GetAccessTokenUsed	CryptAuthClient::get_access_token_used
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClientFactory::~CryptAuthClientFactory	builtin Drop of CryptAuthClientFactory
+chromeos/ash/services/device_sync/cryptauth_client.h	154	CryptAuthClientFactory::CreateInstance	CryptAuthClientFactory::create_instance
+chromeos/ash/services/device_sync/value_string_encoding.h	32	(file)	decode_proto_message_from_value_string
+chromeos/ash/services/device_sync/value_string_encoding.h	32	DecodeProtoMessageFromValueString	decode_proto_message_from_value_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	(file)	encode_as_string, decode_from_string, encode_as_value_string, decode_from_value_string, encode_proto_message_as_value_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	EncodeAsString	encode_as_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	DecodeFromString	decode_from_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	EncodeAsValueString	encode_as_value_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	DecodeFromValueString	decode_from_value_string
+chromeos/ash/services/device_sync/value_string_encoding.cc	36	EncodeProtoMessageAsValueString	encode_proto_message_as_value_string
+chromeos/ash/services/device_sync/cryptauth_device.h	48	(file)	CryptAuthDevice struct
+chromeos/ash/services/device_sync/cryptauth_device.h	48	CryptAuthDevice::instance_id	instance_id
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	(file)	CryptAuthDevice methods and private feature-state helpers; readable_json for operator<<
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	FeatureStatesFromDictionary	feature_states_from_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	FeatureStatesToDictionary	feature_states_to_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	FeatureStatesToReadableDictionary	feature_states_to_readable_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::FromDictionary	CryptAuthDevice::from_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::CryptAuthDevice	CryptAuthDevice::new
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::CryptAuthDevice	CryptAuthDevice::new
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::AsDictionary	CryptAuthDevice::as_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::AsReadableDictionary	CryptAuthDevice::as_readable_dictionary
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::operator==	PartialEq::eq for CryptAuthDevice
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	CryptAuthDevice::operator!=	builtin ne from PartialEq
+chromeos/ash/services/device_sync/cryptauth_device.cc	183	operator<<	CryptAuthDevice::readable_json
+chromeos/ash/services/device_sync/cryptauth_device_registry.h	32	(file)	CryptAuthDeviceRegistry struct with the hook closure of its constructor; InstanceIdToDeviceMap
+chromeos/ash/services/device_sync/cryptauth_device_registry.h	32	CryptAuthDeviceRegistry::OnDeviceRegistryUpdated	CryptAuthDeviceRegistry::new
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	(file)	CryptAuthDeviceRegistry methods; readable_json for operator<<
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::instance_id_to_device_map	CryptAuthDeviceRegistry::instance_id_to_device_map
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::GetDevice	CryptAuthDeviceRegistry::get_device
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::AddDevice	CryptAuthDeviceRegistry::add_device
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::DeleteDevice	CryptAuthDeviceRegistry::delete_device
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::SetRegistry	CryptAuthDeviceRegistry::set_registry
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	CryptAuthDeviceRegistry::AsReadableDictionary	CryptAuthDeviceRegistry::as_readable_dictionary
+chromeos/ash/services/device_sync/cryptauth_device_registry.cc	60	operator<<	CryptAuthDeviceRegistry::readable_json
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	(file)	CryptAuthEnrollmentManager trait, EnrollmentManagerObserver trait, EnrollmentManagerObservers struct
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::Observer::OnEnrollmentStarted	EnrollmentManagerObserver::on_enrollment_started
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::Observer::OnEnrollmentFinished	EnrollmentManagerObserver::on_enrollment_finished
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::Start	CryptAuthEnrollmentManager::start
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::ForceEnrollmentNow	CryptAuthEnrollmentManager::force_enrollment_now
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::IsEnrollmentValid	CryptAuthEnrollmentManager::is_enrollment_valid
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::GetLastEnrollmentTime	CryptAuthEnrollmentManager::get_last_enrollment_time
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::GetTimeToNextAttempt	CryptAuthEnrollmentManager::get_time_to_next_attempt
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::IsEnrollmentInProgress	CryptAuthEnrollmentManager::is_enrollment_in_progress
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::IsRecoveringFromFailure	CryptAuthEnrollmentManager::is_recovering_from_failure
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::GetUserPublicKey	CryptAuthEnrollmentManager::get_user_public_key
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.h	46	CryptAuthEnrollmentManager::GetUserPrivateKey	CryptAuthEnrollmentManager::get_user_private_key
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.cc	21	(file)	EnrollmentManagerObservers methods and CryptAuthEnrollmentManager observer methods
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.cc	21	CryptAuthEnrollmentManager::AddObserver	CryptAuthEnrollmentManager::add_observer
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.cc	21	CryptAuthEnrollmentManager::RemoveObserver	CryptAuthEnrollmentManager::remove_observer
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.cc	21	CryptAuthEnrollmentManager::NotifyEnrollmentStarted	EnrollmentManagerObservers::notify_enrollment_started
+chromeos/ash/services/device_sync/cryptauth_enrollment_manager.cc	21	CryptAuthEnrollmentManager::NotifyEnrollmentFinished	EnrollmentManagerObservers::notify_enrollment_finished
+chromeos/ash/services/device_sync/cryptauth_feature_type.h	70	(file)	CryptAuthFeatureType enum, CryptAuthFeatureTypeSet, constants kMinValue and kMaxValue
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	(file)	feature-type functions; Display for CryptAuthFeatureType is operator<<
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	GetAllCryptAuthFeatureTypes	get_all_cryptauth_feature_types
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	GetSupportedCryptAuthFeatureTypes	get_supported_cryptauth_feature_types
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	GetEnabledCryptAuthFeatureTypes	get_enabled_cryptauth_feature_types
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	GetAllCryptAuthFeatureTypeStrings	get_all_cryptauth_feature_type_strings
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeToString	cryptauth_feature_type_to_string
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeFromString	cryptauth_feature_type_from_string
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeToGcmHash	cryptauth_feature_type_to_gcm_hash
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeFromGcmHash	cryptauth_feature_type_from_gcm_hash
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeToSoftwareFeature	cryptauth_feature_type_to_software_feature
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	CryptAuthFeatureTypeFromSoftwareFeature	cryptauth_feature_type_from_software_feature
+chromeos/ash/services/device_sync/cryptauth_feature_type.cc	395	operator<<	CryptAuthFeatureType::fmt
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	(file)	CryptAuthScheduler trait, EnrollmentDelegate and DeviceSyncDelegate traits, SchedulerDelegates struct
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::EnrollmentDelegate::OnEnrollmentRequested	EnrollmentDelegate::on_enrollment_requested
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::DeviceSyncDelegate::OnDeviceSyncRequested	DeviceSyncDelegate::on_device_sync_requested
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::RequestEnrollment	CryptAuthScheduler::request_enrollment
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::RequestDeviceSync	CryptAuthScheduler::request_device_sync
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::HandleEnrollmentResult	CryptAuthScheduler::handle_enrollment_result
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::HandleDeviceSyncResult	CryptAuthScheduler::handle_device_sync_result
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetLastSuccessfulEnrollmentTime	CryptAuthScheduler::get_last_successful_enrollment_time
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetLastSuccessfulDeviceSyncTime	CryptAuthScheduler::get_last_successful_device_sync_time
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetRefreshPeriod	CryptAuthScheduler::get_refresh_period
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetTimeToNextEnrollmentRequest	CryptAuthScheduler::get_time_to_next_enrollment_request
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetTimeToNextDeviceSyncRequest	CryptAuthScheduler::get_time_to_next_device_sync_request
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::IsWaitingForEnrollmentResult	CryptAuthScheduler::is_waiting_for_enrollment_result
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::IsWaitingForDeviceSyncResult	CryptAuthScheduler::is_waiting_for_device_sync_result
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetNumConsecutiveEnrollmentFailures	CryptAuthScheduler::get_num_consecutive_enrollment_failures
+chromeos/ash/services/device_sync/cryptauth_scheduler.h	76	CryptAuthScheduler::GetNumConsecutiveDeviceSyncFailures	CryptAuthScheduler::get_num_consecutive_device_sync_failures
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	(file)	CryptAuthScheduler provided methods and SchedulerDelegates notify methods
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::StartEnrollmentScheduling	CryptAuthScheduler::start_enrollment_scheduling
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::StartDeviceSyncScheduling	CryptAuthScheduler::start_device_sync_scheduling
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::HasEnrollmentSchedulingStarted	CryptAuthScheduler::has_enrollment_scheduling_started
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::HasDeviceSyncSchedulingStarted	CryptAuthScheduler::has_device_sync_scheduling_started
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::OnEnrollmentSchedulingStarted	CryptAuthScheduler::on_enrollment_scheduling_started
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::OnDeviceSyncSchedulingStarted	CryptAuthScheduler::on_device_sync_scheduling_started
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::NotifyEnrollmentRequested	SchedulerDelegates::notify_enrollment_requested
+chromeos/ash/services/device_sync/cryptauth_scheduler.cc	44	CryptAuthScheduler::NotifyDeviceSyncRequested	SchedulerDelegates::notify_device_sync_requested
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.h	33	(file)	CryptAuthAsyncTaskResult and CryptAuthApiCallResult enums
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	(file)	metrics functions; Histograms recorder stands for UMA
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	CryptAuthApiCallResultFromNetworkRequestError	cryptauth_api_call_result_from_network_request_error
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	LogCryptAuthAsyncTaskSuccessMetric	log_cryptauth_async_task_success_metric
+chromeos/ash/services/device_sync/cryptauth_task_metrics_logger.cc	33	LogCryptAuthApiCallSuccessMetric	log_cryptauth_api_call_success_metric
+chromeos/ash/services/device_sync/cryptauth_v2_enroller.h	38	(file)	CryptAuthV2Enroller trait, CryptAuthV2EnrollerState struct, EnrollmentAttemptFinishedCallback
+chromeos/ash/services/device_sync/cryptauth_v2_enroller.h	38	CryptAuthV2Enroller::OnAttemptStarted	CryptAuthV2Enroller::on_attempt_started
+chromeos/ash/services/device_sync/cryptauth_v2_enroller.cc	25	(file)	CryptAuthV2Enroller::enroll and CryptAuthV2EnrollerState::on_attempt_finished
+chromeos/ash/services/device_sync/cryptauth_v2_enroller.cc	25	CryptAuthV2Enroller::Enroll	CryptAuthV2Enroller::enroll
+chromeos/ash/services/device_sync/cryptauth_v2_enroller.cc	25	CryptAuthV2Enroller::OnAttemptFinished	CryptAuthV2EnrollerState::on_attempt_finished
+chromeos/ash/services/device_sync/device_sync_base.h	31	(file)	DeviceSyncBase::new takes the Shutdown closure
+chromeos/ash/services/device_sync/device_sync_base.h	31	DeviceSyncBase::Shutdown	DeviceSyncBase::new (Shutdown closure)
+chromeos/ash/services/device_sync/device_sync_base.cc	38	(file)	DeviceSyncBase methods
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::DeviceSyncBase	DeviceSyncBase::new
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::AddObserver	DeviceSyncBase::add_observer
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::BindReceiver	DeviceSyncBase::bind_receiver
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::CloseAllReceivers	DeviceSyncBase::close_all_receivers
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::NotifyOnEnrollmentFinished	DeviceSyncBase::notify_on_enrollment_finished
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::NotifyOnNewDevicesSynced	DeviceSyncBase::notify_on_new_devices_synced
+chromeos/ash/services/device_sync/device_sync_base.cc	38	DeviceSyncBase::OnDisconnection	DeviceSyncBase::on_disconnection
+chromeos/ash/services/device_sync/pref_names.h	25	(file)	CRYPTAUTH_* string constants
+chromeos/ash/services/device_sync/pref_names.cc	36	(file)	CRYPTAUTH_* string constants
+chromeos/ash/services/ime/constants.h	17	(file)	input_methods_dir_name, bundled_input_methods_dir_path, user_input_methods_dir_path, language_data_dir_name
+chromeos/ash/services/ime/constants.cc	26	(file)	ime_constants functions; IME_DIR_STRING and GOOGLE_CHROME_BRANDING are parameters

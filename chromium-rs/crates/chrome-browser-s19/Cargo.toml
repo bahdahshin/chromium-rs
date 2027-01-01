@@ -1,0 +1,26 @@
+[package]
+name = "chrome-browser-s19"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ui/extensions"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-public-s3 = { path = "../ash-public-s3" }
+ash-system-s1 = { path = "../ash-system-s1" }
+chrome-browser-s17 = { path = "../chrome-browser-s17" }
+chrome-browser-s8 = { path = "../chrome-browser-s8" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s4 = { path = "../components-autofill-s4" }
+content-public-s7 = { path = "../content-public-s7" }
+ui-base-s1 = { path = "../ui-base-s1" }
+ui-base-s3 = { path = "../ui-base-s3" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+ui-gfx-s2 = { path = "../ui-gfx-s2" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s2 = { path = "../url-s2" }

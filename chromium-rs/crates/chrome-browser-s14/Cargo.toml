@@ -1,0 +1,28 @@
+[package]
+name = "chrome-browser-s14"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chrome/browser/ash/policy/status_collector"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+content-public-s7 = { path = "../content-public-s7" }
+chromeos-ash-s12 = { path = "../chromeos-ash-s12" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+content-public-s3 = { path = "../content-public-s3" }
+device-bluetooth-s10 = { path = "../device-bluetooth-s10" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-parse-s1 = { path = "../url-parse-s1" }
+url-s1 = { path = "../url-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+components-prefs-s1 = { path = "../components-prefs-s1" }

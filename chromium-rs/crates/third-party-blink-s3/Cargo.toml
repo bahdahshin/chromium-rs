@@ -1,0 +1,27 @@
+[package]
+name = "third-party-blink-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's third_party/blink/public/common/storage_key"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-base-s3 = { path = "../net-base-s3" }
+net-base-s4 = { path = "../net-base-s4" }
+net-cookies-s2 = { path = "../net-cookies-s2" }
+services-network-s1 = { path = "../services-network-s1" }
+services-network-s15 = { path = "../services-network-s15" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

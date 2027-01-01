@@ -1,0 +1,87 @@
+# C++ file	lines	function	in Rust
+media/gpu/v4l2/mt21/mt21_util.h	782	(file)	consts and structs in mt21_util.rs
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::MT21BitstreamReader	MT21BitstreamReader::new
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::MaybeRefillAccumulator	MT21BitstreamReader::maybe_refill_accumulator
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::PeekNBits	MT21BitstreamReader::peek_n_bits
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::DiscardNBits	MT21BitstreamReader::discard_n_bits
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::ReadNBits	MT21BitstreamReader::read_n_bits
+media/gpu/v4l2/mt21/mt21_util.h	782	MT21BitstreamReader::GetConsumedBits	MT21BitstreamReader::get_consumed_bits
+media/gpu/v4l2/mt21/mt21_util.h	782	ReadGolombRiceSymbol	read_golomb_rice_symbol
+media/gpu/v4l2/mt21/mt21_util.h	782	PopulateGolombRiceCache	populate_golomb_rice_cache
+media/gpu/v4l2/mt21/mt21_util.h	782	FastReadGolombRiceSymbol	fast_read_golomb_rice_symbol
+media/gpu/v4l2/mt21/mt21_util.h	782	FirstRowPrediction	first_row_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	LastColPrediction	last_col_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	FirstColPrediction	first_col_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	BodyPrediction	body_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	DecompressSubblock	decompress_subblock
+media/gpu/v4l2/mt21/mt21_util.h	782	DecompressSubblockHelper	decompress_subblock_helper
+media/gpu/v4l2/mt21/mt21_util.h	782	InterleaveUVSubblock	interleave_uv_subblock
+media/gpu/v4l2/mt21/mt21_util.h	782	DecompressSubblockHelper	decompress_y_subblock
+media/gpu/v4l2/mt21/mt21_util.h	782	NarrowToU8	narrow_to_u8
+media/gpu/v4l2/mt21/mt21_util.h	782	LoadUnalignedDword	load_unaligned_dword
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorManageAccumulator	vector_manage_accumulator
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorReadGolombRiceSymbol	vector_read_golomb_rice_symbol
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorInitializeAccumulator	vector_initialize_accumulator
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorReadCompressedHeader	vector_read_compressed_header
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorFirstRowPrediction	vector_first_row_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorLastColPrediction	vector_last_col_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorFirstColPrediction	vector_first_col_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorBodyPrediction	vector_body_prediction
+media/gpu/v4l2/mt21/mt21_util.h	782	SubblockGather	subblock_gather
+media/gpu/v4l2/mt21/mt21_util.h	782	SubblockTransposeScatter	subblock_transpose_scatter
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorDecompressSubblock	vector_decompress_subblock
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorDecompressSubblockHelper	vector_decompress_subblock_helper
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorDecompressSubblockHelper	vector_decompress_y_helper
+media/gpu/v4l2/mt21/mt21_util.h	782	VectorDecompressSubblockHelper	vector_decompress_uv_helper
+media/gpu/v4l2/mt21/mt21_util.h	782	ComputeFooterOffset	compute_footer_offset
+media/gpu/v4l2/mt21/mt21_util.h	782	ParseBlockMetadata	parse_block_metadata
+media/gpu/v4l2/mt21/mt21_util.h	782	BinSubblocks	bin_subblocks
+media/gpu/v4l2/vp9/vp9_bool_decoder.h	33	(file)	Vp9BoolDecoder struct in vp9_bool_decoder.rs
+media/gpu/v4l2/vp9/vp9_bool_decoder.h	33	Vp9BoolDecoder::IsValid	Vp9BoolDecoder::is_valid
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	(file)	COUNT_TO_SHIFT_TO_128 in vp9_bool_decoder.rs
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	Vp9BoolDecoder::Initialize	Vp9BoolDecoder::initialize
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	Vp9BoolDecoder::Fill	Vp9BoolDecoder::fill
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	Vp9BoolDecoder::ReadBool	Vp9BoolDecoder::read_bool
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	Vp9BoolDecoder::ReadLiteral	Vp9BoolDecoder::read_literal
+media/gpu/v4l2/vp9/vp9_bool_decoder.cc	125	Vp9BoolDecoder::ConsumePaddingBits	Vp9BoolDecoder::consume_padding_bits
+media/video/video_encoder_fallback.h	60	(file)	types in video_encoder_fallback.rs
+media/video/video_encoder_fallback.cc	235	(file)	helpers in video_encoder_fallback.rs
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::VideoEncoderFallback	VideoEncoderFallback::new
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::Initialize	VideoEncoderFallback::initialize
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::MakePendingEncode	VideoEncoderFallback::encode (PendingEncode built inline)
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::Encode	VideoEncoderFallback::encode
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::ChangeOptions	VideoEncoderFallback::change_options
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::Flush	VideoEncoderFallback::flush
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::OnEncoderFlushDone	on_encoder_flush_done
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::FallbackInitCompleted	fallback_init_completed
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::FallbackInitialize	fallback_initialize
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::FallbackEncode	fallback_encode
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::CallInfo	call_info
+media/video/video_encoder_fallback.cc	235	VideoEncoderFallback::CallOutput	call_output
+third_party/blink/renderer/platform/text/character_property_data.h	82	(file)	missing kSerializedCharacterData, a build-generated trie; tables in character_property_data.rs
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	(file)	UChar32, GeneralCategory and CharacterCategories in hanging_punctuation.rs
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator|	builtin BitOr::bitor
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator|=	builtin BitOrAssign::bitor_assign
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator^	builtin BitXor::bitxor
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator^=	builtin BitXorAssign::bitxor_assign
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator&	builtin BitAnd::bitand
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator&=	builtin BitAndAssign::bitand_assign
+third_party/blink/renderer/platform/text/hanging_punctuation.h	44	operator~	builtin Not::not
+third_party/blink/renderer/platform/text/hanging_punctuation.cc	52	(file)	CharacterCategories trait replaces ICU u_charType
+third_party/blink/renderer/platform/text/hanging_punctuation.cc	52	IsHangingPunctuation	is_hanging_punctuation
+third_party/blink/renderer/platform/text/writing_mode.h	43	(file)	WritingMode enum in writing_mode.rs
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsHorizontalWritingMode	is_horizontal_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsVerticalWritingMode	is_vertical_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsFlippedLinesWritingMode	is_flipped_lines_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	ToLineWritingMode	to_line_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsFlippedBlocksWritingMode	is_flipped_blocks_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsParallelWritingMode	is_parallel_writing_mode
+third_party/blink/renderer/platform/text/writing_mode.h	43	IsHorizontalTypographicMode	is_horizontal_typographic_mode
+third_party/blink/renderer/platform/text/writing_mode.cc	19	(file)	CSS names in the Display impl
+third_party/blink/renderer/platform/text/writing_mode.cc	19	operator<<	builtin fmt::Display::fmt
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	(file)	ConvertTo8BitHashReader constants
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	ConvertTo8BitHashReader::Read64	ConvertTo8BitHashReader::read64
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	ConvertTo8BitHashReader::Read64	ConvertTo8BitHashReader::read64_from_slice
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	ConvertTo8BitHashReader::Read32	ConvertTo8BitHashReader::read32
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	ConvertTo8BitHashReader::Read32	ConvertTo8BitHashReader::read32_from_slice
+third_party/blink/renderer/platform/wtf/text/convert_to_8bit_hash_reader.h	81	ConvertTo8BitHashReader::ReadSmall	ConvertTo8BitHashReader::read_small

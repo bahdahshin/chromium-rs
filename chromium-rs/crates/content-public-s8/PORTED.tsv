@@ -1,0 +1,192 @@
+# C++ file	lines	function	in Rust
+content/public/browser/permission_status_subscription.h	23	(file)	PermissionResultSubscription
+content/public/browser/permission_status_subscription.cc	7	(file)	no code outside functions
+content/public/browser/permission_status_subscription.cc	7	PermissionResultSubscription::PermissionResultSubscription	PermissionResultSubscription::new
+content/public/browser/permission_controller.h	84	(file)	PermissionController, PermissionSubscription (traits), SubscriptionId
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionStatusForWorker	PermissionController::get_permission_status_for_worker
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionResultForWorker	PermissionController::get_permission_result_for_worker
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionStatusForCurrentDocument	PermissionController::get_permission_status_for_current_document
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionResultForCurrentDocument	PermissionController::get_permission_result_for_current_document
+content/public/browser/permission_controller.h	84	PermissionController::GetCombinedPermissionAndDeviceStatus	PermissionController::get_combined_permission_and_device_status
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionResultForOriginWithoutContext	PermissionController::get_permission_result_for_origin_without_context
+content/public/browser/permission_controller.h	84	PermissionController::GetPermissionResultForOriginWithoutContext	PermissionController::get_permission_result_for_origin_without_context_with_embedding
+content/public/browser/permission_controller.h	84	PermissionController::RequestPermissionFromCurrentDocument	PermissionController::request_permission_from_current_document
+content/public/browser/permission_controller.h	84	PermissionController::RequestPermissionsFromCurrentDocument	PermissionController::request_permissions_from_current_document
+content/public/browser/permission_controller.h	84	PermissionController::ResetPermission	PermissionController::reset_permission
+content/public/browser/permission_controller.h	84	PermissionController::SubscribeToPermissionResultChange	PermissionController::subscribe_to_permission_result_change
+content/public/browser/permission_controller.h	84	PermissionController::IsSubscribedToPermissionChangeEvent	PermissionController::is_subscribed_to_permission_change_event
+content/public/browser/permission_controller.h	84	PermissionController::NotifyExclusionAreaChanged	PermissionController::notify_exclusion_area_changed
+content/public/browser/plugin_service.h	44	(file)	PluginService (trait); the class-level statics GetInstance and PurgePluginListCache are not ported
+content/public/browser/plugin_service.h	44	PluginService::~PluginService	builtin Drop
+content/public/browser/plugin_service.h	44	PluginService::Init	PluginService::init
+content/public/browser/plugin_service.h	44	PluginService::GetPluginInfoArray	PluginService::get_plugin_info_array
+content/public/browser/plugin_service.h	44	PluginService::HasPlugin	PluginService::has_plugin
+content/public/browser/plugin_service.h	44	PluginService::GetPluginInfoByPathForTesting	PluginService::get_plugin_info_by_path_for_testing
+content/public/browser/plugin_service.h	44	PluginService::GetPlugins	PluginService::get_plugins
+content/public/browser/plugin_service.h	44	PluginService::SetFilter	PluginService::set_filter
+content/public/browser/plugin_service.h	44	PluginService::GetFilter	PluginService::get_filter
+content/public/browser/plugin_service.h	44	PluginService::RegisterInternalPlugin	PluginService::register_internal_plugin
+content/public/browser/plugin_service.h	44	PluginService::UnregisterInternalPlugin	PluginService::unregister_internal_plugin
+content/public/browser/plugin_service.h	44	PluginService::GetInternalPluginsForTesting	PluginService::get_internal_plugins_for_testing
+content/public/browser/process_selection_user_data.h	36	(file)	ProcessSelectionUserData; from_process_selection_user_data and from_process_selection_user_data_ref replace Data<T>
+content/public/browser/process_selection_user_data.h	36	ProcessSelectionUserData::Data::FromProcessSelectionUserData	from_process_selection_user_data
+content/public/browser/process_selection_user_data.h	36	ProcessSelectionUserData::Data::FromProcessSelectionUserData	from_process_selection_user_data_ref
+content/public/browser/process_selection_user_data.h	36	ProcessSelectionUserData::Data::UserDataKey	user_data_key
+content/public/browser/process_selection_user_data.cc	8	(file)	no code outside functions
+content/public/browser/process_selection_user_data.cc	8	ProcessSelectionUserData::GetSafeRef	ProcessSelectionUserData::get_safe_ref
+content/public/browser/service_process_host_passkeys.h	47	(file)	ServiceProcessHostPreloadLibrariesPassKey, ServiceProcessHostGpuClientPassKey
+content/public/browser/service_process_host_passkeys.h	47	ServiceProcessHostPreloadLibraries::GetPassKey	ServiceProcessHostPreloadLibraries::get_pass_key
+content/public/browser/service_process_host_passkeys.h	47	ServiceProcessHostGpuClient::GetPassKey	ServiceProcessHostGpuClient::get_pass_key
+content/public/browser/service_process_info.h	52	(file)	ServiceProcessId, ServiceProcessIdTypeMarker, ProcessHandle, ServiceInterface, ServiceProcessInfo
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::IsService	ServiceProcessInfo::is_service
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::service_process_id	ServiceProcessInfo::service_process_id
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::service_interface_name	ServiceProcessInfo::service_interface_name
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::site	ServiceProcessInfo::site
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::GetProcess	ServiceProcessInfo::get_process
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::crashed_pre_ipc	ServiceProcessInfo::crashed_pre_ipc
+content/public/browser/service_process_info.h	52	ServiceProcessInfo::set_crashed_pre_ipc	ServiceProcessInfo::set_crashed_pre_ipc
+content/public/browser/service_process_info.cc	24	(file)	no code outside functions
+content/public/browser/service_process_info.cc	24	ServiceProcessInfo::ServiceProcessInfo	ServiceProcessInfo::new
+content/public/browser/service_process_info.cc	24	ServiceProcessInfo::Duplicate	ServiceProcessInfo::duplicate
+content/public/browser/sms_fetcher.h	51	(file)	SmsFetchFailureType, UserConsent, SmsFetcherSubscriber, SmsFetcher; SmsFetcher::Get is not ported
+content/public/browser/sms_fetcher.h	51	SmsFetcher::Subscriber::OnReceive	SmsFetcherSubscriber::on_receive
+content/public/browser/sms_fetcher.h	51	SmsFetcher::Subscriber::OnFailure	SmsFetcherSubscriber::on_failure
+content/public/browser/sms_fetcher.h	51	SmsFetcher::Subscribe	SmsFetcher::subscribe
+content/public/browser/sms_fetcher.h	51	SmsFetcher::Subscribe	SmsFetcher::subscribe_for_frame
+content/public/browser/sms_fetcher.h	51	SmsFetcher::Unsubscribe	SmsFetcher::unsubscribe
+content/public/browser/sms_fetcher.h	51	SmsFetcher::HasSubscribers	SmsFetcher::has_subscribers
+content/public/browser/speech_recognition_audio_forwarder_config.h	22	(file)	SpeechRecognitionAudioForwarderConfig struct
+content/public/browser/speech_recognition_audio_forwarder_config.cc	19	(file)	no code outside functions
+content/public/browser/speech_recognition_audio_forwarder_config.cc	19	SpeechRecognitionAudioForwarderConfig::SpeechRecognitionAudioForwarderConfig	SpeechRecognitionAudioForwarderConfig::new
+content/public/browser/speech_recognition_audio_forwarder_config.cc	19	SpeechRecognitionAudioForwarderConfig::SpeechRecognitionAudioForwarderConfig	SpeechRecognitionAudioForwarderConfig::take_from
+content/public/browser/speech_recognition_manager.h	49	(file)	SpeechRecognitionManager (trait), SESSION_ID_INVALID, set_manager_for_testing, get_instance (per-thread); the process-wide GetInstance is not ported
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::CreateSession	SpeechRecognitionManager::create_session
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::CreateSession	SpeechRecognitionManager::create_session_with_pipes
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::StartSession	SpeechRecognitionManager::start_session
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::AbortSession	SpeechRecognitionManager::abort_session
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::AbortAllSessionsForRenderFrame	SpeechRecognitionManager::abort_all_sessions_for_render_frame
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::StopAudioCaptureForSession	SpeechRecognitionManager::stop_audio_capture_for_session
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::UpdateRecognitionContextForSession	SpeechRecognitionManager::update_recognition_context_for_session
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::GetSessionConfig	SpeechRecognitionManager::get_session_config
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::GetSessionContext	SpeechRecognitionManager::get_session_context
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::UseOnDeviceSpeechRecognition	SpeechRecognitionManager::use_on_device_speech_recognition
+content/public/browser/speech_recognition_manager.h	49	SpeechRecognitionManager::~SpeechRecognitionManager	builtin Drop
+content/public/browser/touch_selection_controller_client_manager.h	40	(file)	TouchSelectionControllerClientManager and TouchSelectionControllerClientManagerObserver (traits)
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::~TouchSelectionControllerClientManager	builtin Drop
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::DidStopFlinging	TouchSelectionControllerClientManager::did_stop_flinging
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::OnSwipeToMoveCursorBegin	TouchSelectionControllerClientManager::on_swipe_to_move_cursor_begin
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::OnSwipeToMoveCursorEnd	TouchSelectionControllerClientManager::on_swipe_to_move_cursor_end
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::OnClientHitTestRegionUpdated	TouchSelectionControllerClientManager::on_client_hit_test_region_updated
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::Observer::OnManagerWillDestroy	TouchSelectionControllerClientManagerObserver::on_manager_will_destroy
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::UpdateClientSelectionBounds	TouchSelectionControllerClientManager::update_client_selection_bounds
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::InvalidateClient	TouchSelectionControllerClientManager::invalidate_client
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::GetTouchSelectionController	TouchSelectionControllerClientManager::get_touch_selection_controller
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::AddObserver	TouchSelectionControllerClientManager::add_observer
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::RemoveObserver	TouchSelectionControllerClientManager::remove_observer
+content/public/browser/touch_selection_controller_client_manager.h	40	TouchSelectionControllerClientManager::ShowContextMenu	TouchSelectionControllerClientManager::show_context_menu
+content/public/browser/trust_token_access_details.h	26	(file)	TrustTokenAccessDetails struct
+content/public/browser/trust_token_access_details.cc	38	(file)	no code outside functions
+content/public/browser/trust_token_access_details.cc	38	TrustTokenAccessDetails::TrustTokenAccessDetails	TrustTokenAccessDetails::new
+content/public/browser/trust_token_access_details.cc	38	TrustTokenAccessDetails::TrustTokenAccessDetails	TrustTokenAccessDetails::from_mojom
+content/public/browser/tts_controller_delegate_chromeos.h	39	(file)	PreferredVoiceId, PreferredVoiceIds, TtsControllerDelegate (trait)
+content/public/browser/tts_controller_delegate_chromeos.h	39	TtsControllerDelegate::GetPreferredVoiceIdsForUtterance	TtsControllerDelegate::get_preferred_voice_ids_for_utterance
+content/public/browser/tts_controller_delegate_chromeos.h	39	TtsControllerDelegate::UpdateUtteranceDefaultsFromPrefs	TtsControllerDelegate::update_utterance_defaults_from_prefs
+content/public/browser/tts_controller_delegate_chromeos.h	39	TtsControllerDelegate::~TtsControllerDelegate	builtin Drop
+content/public/browser/tts_controller_delegate_chromeos.cc	21	(file)	no code outside functions
+content/public/browser/tts_controller_delegate_chromeos.cc	21	TtsControllerDelegate::PreferredVoiceId::PreferredVoiceId	PreferredVoiceId::new
+content/public/browser/tts_controller_delegate_chromeos.cc	21	TtsControllerDelegate::IsFallbackEngine	TtsControllerDelegate::is_fallback_engine
+content/public/browser/usb_delegate.h	78	(file)	UsbDelegateObserver, UsbDelegate (traits)
+content/public/browser/usb_delegate.h	78	UsbDelegate::Observer::OnDeviceAdded	UsbDelegateObserver::on_device_added
+content/public/browser/usb_delegate.h	78	UsbDelegate::Observer::OnDeviceRemoved	UsbDelegateObserver::on_device_removed
+content/public/browser/usb_delegate.h	78	UsbDelegate::Observer::OnDeviceManagerConnectionError	UsbDelegateObserver::on_device_manager_connection_error
+content/public/browser/usb_delegate.h	78	UsbDelegate::Observer::OnPermissionRevoked	UsbDelegateObserver::on_permission_revoked
+content/public/browser/usb_delegate.h	78	UsbDelegate::AdjustProtectedInterfaceClasses	UsbDelegate::adjust_protected_interface_classes
+content/public/browser/usb_delegate.h	78	UsbDelegate::RunChooser	UsbDelegate::run_chooser
+content/public/browser/usb_delegate.h	78	UsbDelegate::PageMayUseUsb	UsbDelegate::page_may_use_usb
+content/public/browser/usb_delegate.h	78	UsbDelegate::CanRequestDevicePermission	UsbDelegate::can_request_device_permission
+content/public/browser/usb_delegate.h	78	UsbDelegate::RevokeDevicePermissionWebInitiated	UsbDelegate::revoke_device_permission_web_initiated
+content/public/browser/usb_delegate.h	78	UsbDelegate::GetDeviceInfo	UsbDelegate::get_device_info
+content/public/browser/usb_delegate.h	78	UsbDelegate::HasDevicePermission	UsbDelegate::has_device_permission
+content/public/browser/usb_delegate.h	78	UsbDelegate::GetDevices	UsbDelegate::get_devices
+content/public/browser/usb_delegate.h	78	UsbDelegate::GetDevice	UsbDelegate::get_device
+content/public/browser/usb_delegate.h	78	UsbDelegate::AddObserver	UsbDelegate::add_observer
+content/public/browser/usb_delegate.h	78	UsbDelegate::RemoveObserver	UsbDelegate::remove_observer
+content/public/browser/usb_delegate.h	78	UsbDelegate::IsServiceWorkerAllowedForOrigin	UsbDelegate::is_service_worker_allowed_for_origin
+content/public/browser/usb_delegate.h	78	UsbDelegate::IncrementConnectionCount	UsbDelegate::increment_connection_count
+content/public/browser/usb_delegate.h	78	UsbDelegate::DecrementConnectionCount	UsbDelegate::decrement_connection_count
+content/public/browser/web_ui_url_loader_factory.h	76	(file)	WebUIURLLoaderFactoryPasskey, PassKey, WebUIURLLoaderFactoryProvider (trait)
+content/public/browser/web_ui_url_loader_factory.h	76	WebUIURLLoaderFactoryPasskey::GetPassKey	WebUIURLLoaderFactoryPasskey::pass_key
+content/public/browser/webrtc_diagnostics.h	77	(file)	MAX_FILTER_ORIGINS, StartCaptureResult, StopCaptureResult, GetSnapshotResult, WebRtcDiagnosticsObserver, WebRtcDiagnostics (traits); GetInstance is not ported
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::Observer::OnPeerConnectionAdded	WebRtcDiagnosticsObserver::on_peer_connection_added
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::Observer::OnPeerConnectionRemoved	WebRtcDiagnosticsObserver::on_peer_connection_removed
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::Observer::OnSnapshotTruncated	WebRtcDiagnosticsObserver::on_snapshot_truncated
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::Observer::OnCaptureStopped	WebRtcDiagnosticsObserver::on_capture_stopped
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::StartCaptureForClient	WebRtcDiagnostics::start_capture_for_client
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::StopCaptureForClient	WebRtcDiagnostics::stop_capture_for_client
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::GetSnapshot	WebRtcDiagnostics::get_snapshot
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::IsCapturingForClient	WebRtcDiagnostics::is_capturing_for_client
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::GetCapturingClients	WebRtcDiagnostics::get_capturing_clients
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::GetFilterOriginsForClient	WebRtcDiagnostics::get_filter_origins_for_client
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::GetOriginForPeerConnection	WebRtcDiagnostics::get_origin_for_peer_connection
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::GetRenderProcessIdForPeerConnection	WebRtcDiagnostics::get_render_process_id_for_peer_connection
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::AddObserver	WebRtcDiagnostics::add_observer
+content/public/browser/webrtc_diagnostics.h	77	WebRtcDiagnostics::RemoveObserver	WebRtcDiagnostics::remove_observer
+content/public/browser/webui_config.h	64	(file)	WebUIConfig, WebUIConfigBehavior, DefaultWebUIController, DefaultWebUIConfig
+content/public/browser/webui_config.h	64	WebUIConfig::scheme	WebUIConfig::scheme
+content/public/browser/webui_config.h	64	WebUIConfig::host	WebUIConfig::host
+content/public/browser/webui_config.h	64	WebUIConfig::process_lock_host	WebUIConfig::process_lock_host
+content/public/browser/webui_config.h	64	WebUIConfig::CreateWebUIController	WebUIConfigBehavior::create_web_ui_controller
+content/public/browser/webui_config.h	64	WebUIConfig::RegisterURLDataSource	WebUIConfigBehavior::register_url_data_source
+content/public/browser/webui_config.h	64	DefaultWebUIConfig::DefaultWebUIConfig	DefaultWebUIConfig::new
+content/public/browser/webui_config.h	64	DefaultWebUIConfig::CreateWebUIController	WebUIConfigBehavior::create_web_ui_controller
+content/public/browser/webui_config.cc	38	(file)	no code outside functions
+content/public/browser/webui_config.cc	38	WebUIConfig::WebUIConfig	WebUIConfig::new
+content/public/browser/webui_config.cc	38	WebUIConfig::IsWebUIEnabled	WebUIConfigBehavior::is_web_ui_enabled
+content/public/browser/webui_config.cc	38	WebUIConfig::ShouldHandleURL	WebUIConfigBehavior::should_handle_url
+content/public/browser/webui_config.cc	38	WebUIConfig::ShouldCrashOnJavascriptErrorInDevelopmentBuild	WebUIConfigBehavior::should_crash_on_javascript_error_in_development_build
+content/public/browser/webui_config.cc	38	WebUIConfig::SupportsInProcessResourceLoadingV2	WebUIConfigBehavior::supports_in_process_resource_loading_v2
+content/public/browser/webui_config.cc	38	WebUIConfig::IsInitialWebUI	WebUIConfigBehavior::is_initial_web_ui
+content/public/common/profiling.h	20	(file)	PROFILING_AT_START, PROFILING_FILE, PROFILING_FLUSH, PROCESS_TYPE, ProfilerBackend (trait)
+content/public/common/profiling.cc	120	(file)	PROFILING_FLUSH_SECONDS, ProfilingThreadControl, Profiling
+content/public/common/profiling.cc	120	GetProfileName	get_profile_name
+content/public/common/profiling.cc	120	FlushProfilingData	flush_profiling_data
+content/public/common/profiling.cc	120	ProfilingThreadControl::ProfilingThreadControl	builtin Default
+content/public/common/profiling.cc	120	ProfilingThreadControl::Start	ProfilingThreadControl::start
+content/public/common/profiling.cc	120	ProfilingThreadControl::Stop	ProfilingThreadControl::stop
+content/public/common/profiling.cc	120	GetProfilingThreadControl	get_profiling_thread_control
+content/public/common/profiling.cc	120	Profiling::ProcessStarted	Profiling::process_started
+content/public/common/profiling.cc	120	Profiling::Start	Profiling::start
+content/public/common/profiling.cc	120	Profiling::Stop	Profiling::stop
+content/public/common/profiling.cc	120	Profiling::BeingProfiled	Profiling::being_profiled
+content/public/common/profiling.cc	120	Profiling::Toggle	Profiling::toggle
+net/http/http_no_vary_search_data.h	86	(file)	ParseErrorEnum, HttpNoVarySearchData struct, MAGIC_NUMBER
+net/http/http_no_vary_search_data.h	86	HttpNoVarySearchData::vary_on_key_order	HttpNoVarySearchData::vary_on_key_order
+net/http/http_no_vary_search_data.h	86	HttpNoVarySearchData::vary_by_default	HttpNoVarySearchData::vary_by_default
+net/http/http_no_vary_search_data.h	86	HttpNoVarySearchData::AbslHashValue	builtin derive Hash
+net/http/http_no_vary_search_data.cc	296	(file)	KEY_ORDER, PARAMS, EXCEPT, VALID_KEYS constants
+net/http/http_no_vary_search_data.cc	296	ParseStringList	parse_string_list
+net/http/http_no_vary_search_data.cc	296	ToParameterizedItems	to_parameterized_items
+net/http/http_no_vary_search_data.cc	296	ExtractBaseUrl	extract_base_url
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::GetAffectedParams	HttpNoVarySearchData::get_affected_params
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::ApplyRulesToParams	HttpNoVarySearchData::apply_rules_to_params
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::AreEquivalent	HttpNoVarySearchData::are_equivalent
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::CanonicalizeQuery	HttpNoVarySearchData::canonicalize_query
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::CreateFromNoVaryParams	HttpNoVarySearchData::create_from_no_vary_params
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::CreateFromVaryParams	HttpNoVarySearchData::create_from_vary_params
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::ParseFromHeaderValue	HttpNoVarySearchData::parse_from_header_value
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::ParseFromHeaders	HttpNoVarySearchData::parse_from_headers
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::HasBooleanParamsMember	HttpNoVarySearchData::has_boolean_params_member
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::ParseNoVarySearchDictionary	HttpNoVarySearchData::parse_no_vary_search_dictionary
+net/http/http_no_vary_search_data.cc	296	PickleTraits::Serialize	HttpNoVarySearchData::serialize_to_pickle
+net/http/http_no_vary_search_data.cc	296	PickleTraits::Deserialize	HttpNoVarySearchData::deserialize_from_pickle
+net/http/http_no_vary_search_data.cc	296	PickleTraits::PickleSize	HttpNoVarySearchData::pickle_size
+net/http/http_no_vary_search_data.cc	296	operator<<	builtin Display
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::DescribeForLog	HttpNoVarySearchData::describe_for_log
+net/http/http_no_vary_search_data.cc	296	HttpNoVarySearchData::SerializeToString	HttpNoVarySearchData::serialize_to_string
+net/device_bound_sessions/session_json_utils.h	17	(file)	no code outside functions
+net/device_bound_sessions/session_json_utils.cc	209	(file)	no code outside functions
+net/device_bound_sessions/session_json_utils.cc	209	FindStringWithDefault	find_string_with_default
+net/device_bound_sessions/session_json_utils.cc	209	ParseScope	parse_scope
+net/device_bound_sessions/session_json_utils.cc	209	ParseCredentials	parse_credentials
+net/device_bound_sessions/session_json_utils.cc	209	ParseSessionInstructionJson	parse_session_instruction_json
+net/device_bound_sessions/session_json_utils.cc	209	ParseWellKnownJson	parse_well_known_json

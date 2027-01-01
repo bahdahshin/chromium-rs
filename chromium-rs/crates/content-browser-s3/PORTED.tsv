@@ -1,0 +1,167 @@
+# C++ file	lines	function	in Rust
+content/browser/download/save_types.h	52	(file)	(file) SaveFileCreateInfo, SaveFileSource, SavePackageId, SaveItemId, FinalNamesMap, and the tags SavePackage and SaveItem
+content/browser/download/save_types.cc	46	(file)	(file) the constructors of SaveFileCreateInfo, see their rows
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	SaveFileCreateInfo::new
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	SaveFileCreateInfo::new_from_net
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::SaveFileCreateInfo	builtin Clone
+content/browser/download/save_types.cc	46	SaveFileCreateInfo::~SaveFileCreateInfo	builtin Drop
+content/browser/embedder_isolation_info.h	49	(file)	(file) EmbedderIsolationInfo and its Mode
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::mode	EmbedderIsolationInfo::mode
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_none	EmbedderIsolationInfo::is_none
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_pdf	EmbedderIsolationInfo::is_pdf
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_unique_instance	EmbedderIsolationInfo::is_unique_instance
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::is_privileged	EmbedderIsolationInfo::is_privileged
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::instance_id	EmbedderIsolationInfo::instance_id
+content/browser/embedder_isolation_info.h	49	EmbedderIsolationInfo::privileged_feature_id	EmbedderIsolationInfo::privileged_feature_id
+content/browser/embedder_isolation_info.cc	44	(file)	(file) the factory functions of EmbedderIsolationInfo, see their rows
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateNone	EmbedderIsolationInfo::create_none
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForPdf	EmbedderIsolationInfo::create_for_pdf
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForUniqueInstance	EmbedderIsolationInfo::create_for_unique_instance
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::CreateForPrivileged	EmbedderIsolationInfo::create_for_privileged
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::EmbedderIsolationInfo	EmbedderIsolationInfo::from_parts
+content/browser/embedder_isolation_info.cc	44	EmbedderIsolationInfo::ToDebugString	EmbedderIsolationInfo::to_debug_string
+content/browser/handwriting/handwriting_recognizer_impl_cros.h	40	(file)	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	(file)	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CreateEnglishModelDescriptor	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CreateGestureModelDescriptor	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	LanguageTagsAreMatching	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	GetModelIdentifier	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	OnModelBinding	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	OnRecognitionResult	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::Create	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::SupportsLanguageTag	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::CrOSHandwritingRecognizerImpl	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::GetPrediction	missing not ported yet: this run stopped before this file
+content/browser/handwriting/handwriting_recognizer_impl_cros.cc	233	CrOSHandwritingRecognizerImpl::GetModelDescriptor	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.h	41	(file)	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	(file)	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	IsDatabaseFile	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	ShouldUseLegacyFilePath	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetBlobStoreFileName	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetLevelDBFileName	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetBlobDirectoryName	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetBlobDirectoryNameForKey	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetBlobFileNameForKey	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	IsPathTooLong	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	GetSqliteDbDirectory	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	DatabaseNameToFileName	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	DoesAnyDatabaseExistInDirectory	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/file_path_util.cc	134	EnumerateDatabasesInDirectory	missing not ported yet: this run stopped before this file
+content/browser/indexed_db/instance/record.h	52	(file)	(file) the trait Record
+content/browser/indexed_db/instance/record.h	52	Record::key	Record::key
+content/browser/indexed_db/instance/record.h	52	Record::primary_key	Record::primary_key
+content/browser/indexed_db/instance/record.h	52	Record::value	Record::value
+content/browser/indexed_db/instance/record.cc	47	(file)	(file) the four record classes, see their rows
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::ObjectStoreRecord	ObjectStoreRecord::new
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::key	ObjectStoreRecord::key
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::primary_key	ObjectStoreRecord::primary_key
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreRecord::value	ObjectStoreRecord::value
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreKeyOnlyRecord::ObjectStoreKeyOnlyRecord	ObjectStoreKeyOnlyRecord::new
+content/browser/indexed_db/instance/record.cc	47	ObjectStoreKeyOnlyRecord::value	ObjectStoreKeyOnlyRecord::value
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::IndexRecord	IndexRecord::new
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::key	IndexRecord::key
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::primary_key	IndexRecord::primary_key
+content/browser/indexed_db/instance/record.cc	47	IndexRecord::value	IndexRecord::value
+content/browser/indexed_db/instance/record.cc	47	IndexKeyOnlyRecord::IndexKeyOnlyRecord	IndexKeyOnlyRecord::new
+content/browser/indexed_db/instance/record.cc	47	IndexKeyOnlyRecord::value	IndexKeyOnlyRecord::value
+content/browser/isolated_origin_util.h	55	(file)	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::operator==	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::origin	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::isolate_all_subdomains	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::pattern	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.h	55	IsolatedOriginPattern::is_valid	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	(file)	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::IsolatedOriginPattern	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::IsolatedOriginPattern	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginPattern::Parse	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::DoesOriginMatchIsolatedOrigin	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidIsolatedOrigin	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidOriginForOriginAgentClusterOptIn	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidOriginForOriginAgentClusterOptOut	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::IsValidIsolatedOriginImpl	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::RemoveTrailingDotFromUrlIfNecessary	missing not ported yet: this run stopped before this file
+content/browser/isolated_origin_util.cc	134	IsolatedOriginUtil::CreateOriginWithDefaultPortIfNecessary	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.h	19	(file)	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	(file)	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	FileEnumerator::FileEnumerator	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	FileEnumerator::GetNext	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::HttpCacheBackendFileOperations	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::CreateDirectory	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::PathExists	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::DirectoryExists	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::OpenFile	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::DeleteFile	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::RenameFile	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::GetFileInfo	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::EnumerateFiles	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::CleanupDirectory	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperations::IsValid	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperationsFactory::HttpCacheBackendFileOperationsFactory	missing not ported yet: this run stopped before this file
+content/browser/network/http_cache_backend_file_operations_factory.cc	226	HttpCacheBackendFileOperationsFactory::Create	missing not ported yet: this run stopped before this file
+content/browser/preloading/prefetch/prefetch_status.h	57	(file)	missing not ported yet: this run stopped before this file
+content/browser/preloading/prefetch/prefetch_status.h	57	ToPreloadingFailureReason	missing not ported yet: this run stopped before this file
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.h	69	(file)	missing not ported yet: this run stopped before this file
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.cc	14	(file)	missing not ported yet: this run stopped before this file
+content/browser/preloading/prefetch/prefetch_streaming_url_loader_common_types.cc	14	operator<<	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.h	32	(file)	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	(file)	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::MediaStreamTrackMetricsHost	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::~MediaStreamTrackMetricsHost	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::BindReceiver	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::AddTrack	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::RemoveTrack	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/media_stream_track_metrics_host.cc	54	MediaStreamTrackMetricsHost::ReportDuration	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	(file)	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnCaptureConfigurationChanged	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnError	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnNewBuffer	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnBufferDestroyed	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnBufferReady	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnFrameDropped	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnNewCaptureVersion	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnFrameWithEmptyRegionCapture	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnEnded	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnStarted	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::OnStartedUsingGpuDecode	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.h	45	VideoCaptureControllerEventHandler::~VideoCaptureControllerEventHandler	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	(file)	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::ReadyBuffer	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::ReadyBuffer	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/media/video_capture_controller_event_handler.cc	15	ReadyBuffer::operator=	missing not ported yet: this run stopped before this file
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.h	21	(file)	(file) RenderFrameHostLifecycleStateImpl, the enum
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	(file)	(file) the names of the enum, see their rows
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	RenderFrameHostLifecycleStateImplToString	RenderFrameHostLifecycleStateImpl::as_str
+content/browser/renderer_host/render_frame_host_lifecycle_state_impl.cc	27	operator<<	RenderFrameHostLifecycleStateImpl::fmt
+content/browser/scheduler/browser_task_priority.h	21	(file)	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	(file)	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	ToProtoPriority	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	TaskPriorityToProto	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	ToThreadType	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	TaskPriorityToThreadType	missing not ported yet: this run stopped before this file
+content/browser/scheduler/browser_task_priority.cc	68	CreateBrowserTaskPrioritySettings	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.h	49	(file)	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnReceiveResponse	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnReceiveRedirect	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::Proxy::OnUploadProgress	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.h	49	URLLoaderClientCheckedRemote::operator->	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	(file)	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::URLLoaderClientCheckedRemote	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::Proxy	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnReceiveEarlyHints	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnTransferSizeUpdated	missing not ported yet: this run stopped before this file
+content/browser/service_worker/url_loader_client_checker.cc	33	URLLoaderClientCheckedRemote::Proxy::OnComplete	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	(file)	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnCreateContext	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnListReaders	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnGetStatusChange	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnCancel	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnConnect	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnDisconnect	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnControl	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnGetAttrib	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnTransmit	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnStatus	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnSetAttrib	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnBeginTransaction	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnEndTransaction	missing not ported yet: this run stopped before this file
+content/browser/smart_card/emulation/smart_card_emulation_manager.h	68	SmartCardEmulationManager::OnReleaseContext	missing not ported yet: this run stopped before this file

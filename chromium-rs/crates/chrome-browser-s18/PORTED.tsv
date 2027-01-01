@@ -1,0 +1,204 @@
+# C++ file	lines	function	in Rust
+chrome/browser/pwc/pwc_content_settings_policy.h	11	(file)	pwc_content_settings_policy::PwcContentSettingPolicy
+chrome/browser/pwc/pwc_content_settings_policy.cc	129	(file)	pwc_content_settings_policy (module, the match table)
+chrome/browser/pwc/pwc_content_settings_policy.cc	129	GetPwcContentSettingPolicy	get_pwc_content_setting_policy
+chrome/browser/safe_browsing/incident_reporting/incident.h	35	(file)	safe_browsing_incident::Incident trait, IncidentType, NUM_TYPES
+chrome/browser/safe_browsing/incident_reporting/incident.h	35	Incident::GetType	get_type
+chrome/browser/safe_browsing/incident_reporting/incident.h	35	Incident::GetKey	get_key
+chrome/browser/safe_browsing/incident_reporting/incident.h	35	Incident::ComputeDigest	compute_digest
+chrome/browser/safe_browsing/incident_reporting/incident.cc	23	(file)	safe_browsing_incident::IncidentBase
+chrome/browser/safe_browsing/incident_reporting/incident.cc	23	Incident::TakePayload	take_payload
+chrome/browser/safe_browsing/incident_reporting/incident.cc	23	Incident::Incident	new
+chrome/browser/safe_browsing/incident_reporting/incident.cc	23	Incident::payload	payload
+chrome/browser/safe_browsing/incident_reporting/incident.cc	23	Incident::payload	payload_mut
+chrome/browser/search_integrity/search_integrity_allowlist.h	23	(file)	search_integrity_allowlist::SearchEngineAllowlist
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	(file)	search_integrity_allowlist (thread-local instance)
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	NormalizeUrlHelper	normalize_url_helper
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::GetInstance	with_instance
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::BuildAllowlist	build_allowlist
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::Initialize	initialize
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::ResetForTesting	reset_for_testing
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::NormalizeUrl	normalize_url
+chrome/browser/search_integrity/search_integrity_allowlist.cc	76	SearchEngineAllowlist::IsAllowed	is_allowed
+chrome/browser/selection/features.h	17	(file)	selection_features statics
+chrome/browser/selection/features.cc	33	(file)	selection_features statics
+chrome/browser/speech/extension_api/tts_extension_api_constants.h	61	(file)	tts_extension_api_constants (50 constants)
+chrome/browser/sync_file_system/drive_backend/drive_backend_constants.h	31	(file)	drive_backend_constants (constants)
+chrome/browser/sync_file_system/drive_backend/drive_backend_constants.cc	28	(file)	drive_backend_constants (constants)
+chrome/browser/sync_file_system/subtree_set.h	33	(file)	subtree_set::SubtreeSet
+chrome/browser/sync_file_system/subtree_set.h	33	SubtreeSet::empty	empty
+chrome/browser/sync_file_system/subtree_set.cc	84	(file)	subtree_set::SubtreeSet
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::Node::Node	new
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::Node::Node	builtin Default
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::IsDisjointWith	is_disjoint_with
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::insert	insert
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::erase	erase
+chrome/browser/sync_file_system/subtree_set.cc	84	SubtreeSet::size	size
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.h	40	(file)	task_dependency_manager::TaskBlocker, TaskDependencyManager
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	(file)	task_dependency_manager (module)
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	EraseContainer	erase_container
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	InsertAllOrNone	insert_all_or_none
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	InsertPaths	insert_paths
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	TaskBlocker::TaskBlocker	builtin Default
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	TaskDependencyManager::TaskDependencyManager	new
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	TaskDependencyManager::~TaskDependencyManager	builtin Drop
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	TaskDependencyManager::Insert	insert
+chrome/browser/sync_file_system/drive_backend/task_dependency_manager.cc	113	TaskDependencyManager::Erase	erase
+chrome/browser/tab/storage_id.h	15	(file)	tab_storage_id::StorageId, constants and TokenProto trait
+chrome/browser/tab/storage_id.cc	40	(file)	tab_storage_id (module)
+chrome/browser/tab/storage_id.cc	40	StorageIdToBlob	storage_id_to_blob
+chrome/browser/tab/storage_id.cc	40	StorageIdFromBlob	storage_id_from_blob
+chrome/browser/tab/storage_id.cc	40	StorageIdToTokenProto	storage_id_to_token_proto
+chrome/browser/tab/storage_id.cc	40	StorageIdFromTokenProto	storage_id_from_token_proto
+chrome/browser/tab_contents/web_contents_collection.h	36	(file)	tab_contents_web_contents_collection::WebContentsCollectionObserver
+chrome/browser/tab_contents/web_contents_collection.h	36	WebContentsCollection::Observer::WebContentsDestroyed	web_contents_destroyed
+chrome/browser/tab_contents/web_contents_collection.h	36	WebContentsCollection::Observer::RenderProcessGone	render_process_gone
+chrome/browser/tab_contents/web_contents_collection.h	36	WebContentsCollection::Observer::DidFinishNavigation	did_finish_navigation
+chrome/browser/tab_contents/web_contents_collection.h	36	WebContentsCollection::Observer::DidStartLoading	did_start_loading
+chrome/browser/tab_contents/web_contents_collection.cc	52	(file)	tab_contents_web_contents_collection (module)
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::ForwardingWebContentsObserver::ForwardingWebContentsObserver	ForwardingWebContentsObserver::new
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::ForwardingWebContentsObserver::WebContentsDestroyed	ForwardingWebContentsObserver::web_contents_destroyed
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::ForwardingWebContentsObserver::PrimaryMainFrameRenderProcessGone	ForwardingWebContentsObserver::primary_main_frame_render_process_gone
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::ForwardingWebContentsObserver::DidFinishNavigation	ForwardingWebContentsObserver::did_finish_navigation
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::ForwardingWebContentsObserver::DidStartLoading	ForwardingWebContentsObserver::did_start_loading
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::WebContentsCollection	WebContentsCollection::new
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::StartObserving	WebContentsCollection::start_observing
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::StopObserving	WebContentsCollection::stop_observing
+chrome/browser/tab_contents/web_contents_collection.cc	52	WebContentsCollection::WebContentsDestroyed	Shared::web_contents_destroyed
+chrome/browser/text_selection/selection_classifier.h	86	(file)	text_selection_selection_classifier::SelectionCategory, SelectionPayload, ClassifiedSelection, DetectedSpan, SelectionDetector, SelectionClassifier
+chrome/browser/text_selection/selection_classifier.h	86	ClassifiedSelection::category	ClassifiedSelection::category
+chrome/browser/text_selection/selection_classifier.h	86	DetectedSpan::category	DetectedSpan::category
+chrome/browser/text_selection/selection_classifier.h	86	SelectionDetector::GetSupportedCategories	SelectionDetector::get_supported_categories
+chrome/browser/text_selection/selection_classifier.h	86	SelectionDetector::Detect	SelectionDetector::detect
+chrome/browser/text_selection/selection_classifier.h	86	SelectionClassifier::ClassifySelection	SelectionClassifier::classify_selection
+chrome/browser/text_selection/selection_classifier.cc	43	(file)	text_selection_selection_classifier (module)
+chrome/browser/text_selection/selection_classifier.cc	43	CategoryForPayload	category_for_payload
+chrome/browser/text_selection/selection_classifier.cc	43	ClassifiedSelection::ClassifiedSelection	ClassifiedSelection::new
+chrome/browser/text_selection/selection_classifier.cc	43	DetectedSpan::DetectedSpan	DetectedSpan::new
+chrome/browser/tips/core/tips_types.h	42	(file)	tips_types (types, enums, SignalDefinition)
+chrome/browser/tips/core/tips_types.cc	15	(file)	tips_types (module)
+chrome/browser/tips/core/tips_types.cc	15	UserAction	user_action
+chrome/browser/tips/core/tips_types.cc	15	HistogramSum	histogram_sum
+chrome/browser/tips/core/tips_types.cc	15	HistogramEnum	histogram_enum
+chrome/browser/ttc/app/public/audio_controller.h	44	(file)	ttc_app_audio_controller::AudioController and AudioControllerObserver traits
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnCapturedAudio	on_captured_audio
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnCaptureStarted	on_capture_started
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnCaptureStopped	on_capture_stopped
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnCaptureMuted	on_capture_muted
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnModelAudioEnvelopeReady	on_model_audio_envelope_ready
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnPlaybackProgress	on_playback_progress
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnAudioError	on_audio_error
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::Observer::OnPlaybackError	on_playback_error
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::AddObserver	add_observer
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::RemoveObserver	remove_observer
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::StartCapture	start_capture
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::StopCapture	stop_capture
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::is_capturing	is_capturing
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::PlayAudio	play_audio_with_params
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::PlayAudio	play_audio
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::ClearPlaybackQueue	clear_playback_queue
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::StopPlayback	stop_playback
+chrome/browser/ttc/app/public/audio_controller.h	44	AudioController::is_playing	is_playing
+chrome/browser/ttc/app/public/audio_controller.cc	13	(file)	ttc_app_audio_controller (module)
+chrome/browser/ttc/app/public/audio_controller.cc	13	AudioController::FramesToCeilingTimeDelta	frames_to_ceiling_time_delta
+chrome/browser/ttc/core/eval_audio_controller.h	41	(file)	ttc_core_eval_audio_controller::EvalAudioController
+chrome/browser/ttc/core/eval_audio_controller.h	41	EvalAudioController::recorded_audio	recorded_audio
+chrome/browser/ttc/core/eval_audio_controller.h	41	EvalAudioController::GetWeakPtr	get_weak_ptr
+chrome/browser/ttc/core/eval_audio_controller.cc	88	(file)	ttc_core_eval_audio_controller (module)
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::StartCapture	start_capture
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::StopCapture	stop_capture
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::is_capturing	is_capturing
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::AddObserver	add_observer
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::RemoveObserver	remove_observer
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::PlayAudio	play_audio_with_params
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::PlayAudio	play_audio
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::ClearPlaybackQueue	clear_playback_queue
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::StopPlayback	stop_playback
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::is_playing	is_playing
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::InjectCapturedAudio	inject_captured_audio
+chrome/browser/ttc/core/eval_audio_controller.cc	88	EvalAudioController::TakeRecordedAudio	take_recorded_audio
+chrome/browser/ttc/core/features.h	47	(file)	ttc_core_features statics
+chrome/browser/ttc/core/features.cc	12	(file)	ttc_core_features statics
+chrome/browser/ttc/core/speech/speech_source.h	42	(file)	ttc_core_speech_source::SpeechSource trait
+chrome/browser/ttc/core/speech/speech_source.h	42	SpeechSource::Start	start
+chrome/browser/ttc/core/speech/speech_source.h	42	SpeechSource::Stop	stop
+chrome/browser/ttc/core/speech/speech_source.h	42	SpeechSource::PushAudioChunk	push_audio_chunk
+chrome/browser/ttc/core/states.h	28	(file)	ttc_core_states types
+chrome/browser/ttc/core/states.cc	27	(file)	ttc_core_states (Display impls)
+chrome/browser/ttc/core/states.cc	27	operator<<	builtin Display::fmt
+chrome/browser/ttc/core/states.cc	27	operator<<	builtin Display::fmt
+chrome/browser/ttc/core/voice_focused_contents_tracker.h	37	(file)	ttc_core_voice_focused_contents_tracker::VoiceFocusedContentsObserver, ActiveTabSource, VoiceFocusedContentsTracker
+chrome/browser/ttc/core/voice_focused_contents_tracker.h	37	VoiceFocusedContentsTracker::Observer::OnVoiceFocusedContentsChanged	on_voice_focused_contents_changed
+chrome/browser/ttc/core/voice_focused_contents_tracker.h	37	VoiceFocusedContentsTracker::GetActiveWebContents	VoiceFocusedContentsTracker::get_active_web_contents
+chrome/browser/ttc/core/voice_focused_contents_tracker.h	37	VoiceFocusedContentsTracker::GetActiveBrowserWindow	VoiceFocusedContentsTracker::get_active_browser_window
+chrome/browser/ttc/core/voice_focused_contents_tracker.cc	29	(file)	ttc_core_voice_focused_contents_tracker (module)
+chrome/browser/ttc/core/voice_focused_contents_tracker.cc	29	VoiceFocusedContentsTracker::VoiceFocusedContentsTracker	VoiceFocusedContentsTracker::new
+chrome/browser/ttc/core/voice_focused_contents_tracker.cc	29	VoiceFocusedContentsTracker::AddObserver	VoiceFocusedContentsTracker::add_observer
+chrome/browser/ttc/core/voice_focused_contents_tracker.cc	29	VoiceFocusedContentsTracker::RemoveObserver	VoiceFocusedContentsTracker::remove_observer
+chrome/browser/ttc/core/voice_focused_contents_tracker.cc	29	VoiceFocusedContentsTracker::NotifyVoiceFocusedContentsChanged	VoiceFocusedContentsTracker::notify_voice_focused_contents_changed
+chrome/browser/ui/ash/input_method/input_method_menu_item.h	22	(file)	input_method_menu_item::InputMethodMenuItem
+chrome/browser/ui/ash/input_method/input_method_menu_item.cc	23	(file)	input_method_menu_item (module)
+chrome/browser/ui/ash/input_method/input_method_menu_item.cc	23	InputMethodMenuItem::InputMethodMenuItem	new
+chrome/browser/ui/ash/input_method/input_method_menu_item.cc	23	InputMethodMenuItem::InputMethodMenuItem	builtin Default
+chrome/browser/ui/ash/input_method/input_method_menu_item.cc	23	InputMethodMenuItem::ToString	to_string_debug
+chrome/browser/ui/autofill/bubble_controller_base.h	39	(file)	ui_autofill_bubble_controller_base::BubbleType, BubbleControllerBase
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::ShowBubble	show_bubble
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::HideBubble	hide_bubble
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::OnBubbleDiscarded	on_bubble_discarded
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::GetBubbleType	get_bubble_type
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::IsShowingBubble	is_showing_bubble
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::IsMouseHovered	is_mouse_hovered
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::CanBeReshown	can_be_reshown
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::ShouldReshowOnTabVisible	should_reshow_on_tab_visible
+chrome/browser/ui/autofill/bubble_controller_base.h	39	BubbleControllerBase::GetBubbleControllerBaseWeakPtr	get_bubble_controller_base_weak_ptr
+chrome/browser/ui/autofill/payments/payments_view_factory.h	62	(file)	ui_autofill_payments_payments_view_factory::PaymentsViewFactory
+chrome/browser/ui/download/download_display.h	52	(file)	ui_download_download_display::DownloadDisplay, IconState, IconActive, ProgressInfo, IconUpdateInfo
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::Show	show
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::Hide	hide
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::IsShowing	is_showing
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::Enable	enable
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::Disable	disable
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::UpdateDownloadIcon	update_download_icon
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::ShowDetails	show_details
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::HideDetails	hide_details
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::IsShowingDetails	is_showing_details
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::OnOfflineItemsInitialized	on_offline_items_initialized
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::AnnounceAccessibleAlertNow	announce_accessible_alert_now
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::IsFullscreenWithParentViewHidden	is_fullscreen_with_parent_view_hidden
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::ShouldShowExclusiveAccessBubble	should_show_exclusive_access_bubble
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::OpenSecuritySubpage	open_security_subpage
+chrome/browser/ui/download/download_display.h	52	DownloadDisplay::GetIconState	get_icon_state
+chrome/browser/ui/download/download_display.cc	7	(file)	ui_download_download_display (module)
+chrome/browser/ui/download/download_display.cc	7	DownloadDisplay::ProgressInfo::FieldsEqualExceptPercentage	ProgressInfo::fields_equal_except_percentage
+chrome/browser/ui/find_bar/find_bar.h	60	(file)	ui_find_bar_find_bar::FindBar, FindBarTesting
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::~FindBar	builtin Drop
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::GetFindBarController	get_find_bar_controller
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::SetFindBarController	set_find_bar_controller
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::Show	show
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::Hide	hide
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::SetFocusAndSelection	set_focus_and_selection
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::ClearResults	clear_results
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::StopAnimation	stop_animation
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::MoveWindowIfNecessary	move_window_if_necessary
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::SetFindTextAndSelectedRange	set_find_text_and_selected_range
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::GetFindText	get_find_text
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::GetSelectedRange	get_selected_range
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::IsMatchCase	is_match_case
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::SetMatchCase	set_match_case
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::UpdateUIForFindResult	update_ui_for_find_result
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::AudibleAlert	audible_alert
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::IsFindBarVisible	is_find_bar_visible
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::RestoreSavedFocus	restore_saved_focus
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::HasGlobalFindPasteboard	has_global_find_pasteboard
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::UpdateFindBarForChangedWebContents	update_find_bar_for_changed_web_contents
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::CanPopulateFromSelectedText	can_populate_from_selected_text
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::GetFindBarTesting	get_find_bar_testing
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::HasFocus	has_focus
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::CloseOverlappingBubbles	close_overlapping_bubbles
+chrome/browser/ui/find_bar/find_bar.h	60	FindBar::GetHostWidget	get_host_widget
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::~FindBarTesting	builtin Drop
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::GetFindBarWindowInfo	get_find_bar_window_info
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::GetFindSelectedText	get_find_selected_text
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::GetMatchCountText	get_match_count_text
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::GetContentsWidth	get_contents_width
+chrome/browser/ui/find_bar/find_bar.h	60	FindBarTesting::GetAudibleAlertCount	get_audible_alert_count

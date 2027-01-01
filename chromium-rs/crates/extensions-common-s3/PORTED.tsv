@@ -1,0 +1,137 @@
+# C++ file	lines	function	in Rust
+extensions/common/api/declarative/declarative_constants.h	24	(file)	constants
+extensions/common/api/declarative/declarative_constants.cc	18	(file)	constants
+extensions/common/api/messaging/port_id.h	32	(file)	types
+extensions/common/api/messaging/port_id.h	32	PortId::GetChannelId	PortId::get_channel_id
+extensions/common/api/messaging/port_id.h	32	PortId::GetOppositePortId	PortId::get_opposite_port_id
+extensions/common/api/messaging/port_id.cc	16	(file)	constants
+extensions/common/api/messaging/port_id.cc	16	PortId::PortId	PortId::new
+extensions/common/error_utils.h	31	(file)	ErrorUtils
+extensions/common/error_utils.h	31	ErrorUtils::FormatErrorMessage	ErrorUtils::format_error_message
+extensions/common/error_utils.h	31	ErrorUtils::FormatErrorMessageUTF16	ErrorUtils::format_error_message_utf16
+extensions/common/error_utils.cc	43	(file)	ErrorUtils
+extensions/common/error_utils.cc	43	FormatErrorMessageInternal	format_error_message_internal
+extensions/common/error_utils.cc	43	ErrorUtils::FormatErrorMessage	ErrorUtils::format_error_message
+extensions/common/error_utils.cc	43	ErrorUtils::FormatErrorMessageUTF16	ErrorUtils::format_error_message_utf16
+extensions/common/feature_switch.h	57	(file)	types
+extensions/common/feature_switch.cc	105	(file)	types and constants
+extensions/common/feature_switch.cc	105	CommonSwitches::CommonSwitches	CommonSwitches::new
+extensions/common/feature_switch.cc	105	FeatureSwitch::prompt_for_external_extensions	CommonSwitches::prompt_for_external_extensions
+extensions/common/feature_switch.cc	105	FeatureSwitch::embedded_extension_options	CommonSwitches::embedded_extension_options
+extensions/common/feature_switch.cc	105	FeatureSwitch::trace_app_source	CommonSwitches::trace_app_source
+extensions/common/feature_switch.cc	105	FeatureSwitch::ScopedOverride::ScopedOverride	ScopedOverride::new
+extensions/common/feature_switch.cc	105	FeatureSwitch::ScopedOverride::~ScopedOverride	builtin Drop
+extensions/common/feature_switch.cc	105	FeatureSwitch::FeatureSwitch	FeatureSwitch::new
+extensions/common/feature_switch.cc	105	FeatureSwitch::FeatureSwitch	FeatureSwitch::new
+extensions/common/feature_switch.cc	105	FeatureSwitch::IsEnabled	FeatureSwitch::is_enabled
+extensions/common/feature_switch.cc	105	FeatureSwitch::ComputeValue	FeatureSwitch::compute_value
+extensions/common/feature_switch.cc	105	FeatureSwitch::HasValue	FeatureSwitch::has_value
+extensions/common/feature_switch.cc	105	FeatureSwitch::GetLegacyEnableFlag	FeatureSwitch::get_legacy_enable_flag
+extensions/common/feature_switch.cc	105	FeatureSwitch::GetLegacyDisableFlag	FeatureSwitch::get_legacy_disable_flag
+extensions/common/feature_switch.cc	105	FeatureSwitch::SetOverrideValue	FeatureSwitch::set_override_value
+extensions/common/feature_switch.cc	105	FeatureSwitch::GetOverrideValue	FeatureSwitch::get_override_value
+extensions/common/features/feature_channel.h	22	(file)	types
+extensions/common/features/feature_channel.h	22	ScopedCurrentChannel::channel	ScopedCurrentChannel::channel
+extensions/common/features/feature_channel.cc	33	(file)	constants
+extensions/common/features/feature_channel.cc	33	GetCurrentChannel	get_current_channel
+extensions/common/features/feature_channel.cc	33	SetCurrentChannel	set_current_channel
+extensions/common/features/feature_channel.cc	33	ScopedCurrentChannel::ScopedCurrentChannel	ScopedCurrentChannel::new
+extensions/common/features/feature_channel.cc	33	ScopedCurrentChannel::~ScopedCurrentChannel	builtin Drop
+extensions/common/features/feature_session_type.h	12	(file)	FeatureSessionType
+extensions/common/features/feature_session_type.cc	26	(file)	FeatureSessionType
+extensions/common/features/feature_session_type.cc	26	GetCurrentFeatureSessionType	get_current_feature_session_type
+extensions/common/features/feature_session_type.cc	26	SetCurrentFeatureSessionType	set_current_feature_session_type
+extensions/common/features/feature_session_type.cc	26	ScopedCurrentFeatureSessionType	ScopedCurrentFeatureSessionType::new
+extensions/common/icons/extension_icon_set.h	35	(file)	types
+extensions/common/icons/extension_icon_set.h	35	ExtensionIconSet::map	ExtensionIconSet::map
+extensions/common/icons/extension_icon_set.h	35	ExtensionIconSet::empty	ExtensionIconSet::empty
+extensions/common/icons/extension_icon_set.h	35	ExtensionIconSet::any	ExtensionIconSet::any
+extensions/common/icons/extension_icon_set.cc	69	(file)	constants
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::Clear	ExtensionIconSet::clear
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::Add	ExtensionIconSet::add
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::SetAny	ExtensionIconSet::set_any
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::Get	ExtensionIconSet::get
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::ContainsPath	ExtensionIconSet::contains_path
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::GetIconSizeFromPath	ExtensionIconSet::get_icon_size_from_path
+extensions/common/icons/extension_icon_set.cc	69	ExtensionIconSet::GetPaths	ExtensionIconSet::get_paths
+extensions/common/permissions/base_set_operators.h	204	(file)	types
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::const_iterator	BaseSetOperators::iter
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::const_iterator	BaseSetOperators::iter
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::operator++	builtin Iterator::next
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::operator++	builtin Iterator::next
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::operator*	builtin Iterator::next
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::const_iterator::operator->	builtin Iterator::next
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::BaseSetOperators	BaseSetOperators::new
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::operator==	builtin PartialEq
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::operator!=	builtin PartialEq
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Clone	BaseSetOperators::clone_set
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Equal	BaseSetOperators::equal
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Contains	BaseSetOperators::contains
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Difference	BaseSetOperators::difference
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Intersection	BaseSetOperators::intersection
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::Union	BaseSetOperators::union
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::begin	BaseSetOperators::iter
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::end	builtin Iterator
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::find	BaseSetOperators::find
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::count	BaseSetOperators::count
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::empty	BaseSetOperators::is_empty
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::erase	BaseSetOperators::erase
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::insert	BaseSetOperators::insert
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::size	BaseSetOperators::size
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::map	BaseSetOperators::map
+extensions/common/permissions/base_set_operators.h	204	BaseSetOperators::clear	BaseSetOperators::clear
+extensions/common/url_pattern.h	123	(file)	types
+extensions/common/url_pattern.h	123	URLPattern::operator<=>	builtin Ord
+extensions/common/url_pattern.h	123	URLPattern::operator==	builtin PartialEq
+extensions/common/url_pattern.h	123	URLPattern::valid_schemes	UrlPattern::valid_schemes
+extensions/common/url_pattern.h	123	URLPattern::host	UrlPattern::host
+extensions/common/url_pattern.h	123	URLPattern::match_subdomains	UrlPattern::match_subdomains
+extensions/common/url_pattern.h	123	URLPattern::path	UrlPattern::path
+extensions/common/url_pattern.h	123	URLPattern::match_all_urls	UrlPattern::match_all_urls
+extensions/common/url_pattern.h	123	URLPattern::scheme	UrlPattern::scheme
+extensions/common/url_pattern.h	123	URLPattern::port	UrlPattern::port
+extensions/common/url_pattern.h	123	URLPattern::EffectiveHostCompare	UrlPattern::effective_host_compare
+extensions/common/url_pattern.h	123	URLPattern::EffectiveHostCompareFunctor::operator()	EffectiveHostCompareFunctor::call
+extensions/common/url_pattern.cc	682	(file)	constants
+extensions/common/url_pattern.cc	682	IsStandardScheme	is_standard_scheme
+extensions/common/url_pattern.cc	682	IsValidPortForScheme	is_valid_port_for_scheme
+extensions/common/url_pattern.cc	682	StripTrailingWildcard	strip_trailing_wildcard
+extensions/common/url_pattern.cc	682	CanonicalizeHostForMatching	canonicalize_host_for_matching
+extensions/common/url_pattern.cc	682	URLPattern::IsValidSchemeForExtensions	UrlPattern::is_valid_scheme_for_extensions
+extensions/common/url_pattern.cc	682	URLPattern::GetValidSchemeMaskForExtensions	UrlPattern::get_valid_scheme_mask_for_extensions
+extensions/common/url_pattern.cc	682	URLPattern::URLPattern	builtin Default
+extensions/common/url_pattern.cc	682	URLPattern::URLPattern	UrlPattern::new
+extensions/common/url_pattern.cc	682	URLPattern::URLPattern	UrlPattern::with_pattern
+extensions/common/url_pattern.cc	682	operator<<	builtin Display
+extensions/common/url_pattern.cc	682	URLPattern::Parse	UrlPattern::parse
+extensions/common/url_pattern.cc	682	URLPattern::SetValidSchemes	UrlPattern::set_valid_schemes
+extensions/common/url_pattern.cc	682	URLPattern::SetHost	UrlPattern::set_host
+extensions/common/url_pattern.cc	682	URLPattern::SetMatchAllURLs	UrlPattern::set_match_all_urls
+extensions/common/url_pattern.cc	682	URLPattern::SetMatchSubdomains	UrlPattern::set_match_subdomains
+extensions/common/url_pattern.cc	682	URLPattern::SetScheme	UrlPattern::set_scheme
+extensions/common/url_pattern.cc	682	URLPattern::IsValidScheme	UrlPattern::is_valid_scheme
+extensions/common/url_pattern.cc	682	URLPattern::SetPath	UrlPattern::set_path
+extensions/common/url_pattern.cc	682	URLPattern::SetPort	UrlPattern::set_port
+extensions/common/url_pattern.cc	682	URLPattern::MatchesURL	UrlPattern::matches_url
+extensions/common/url_pattern.cc	682	URLPattern::MatchesURL	UrlPattern::matches_url_with_case
+extensions/common/url_pattern.cc	682	URLPattern::MatchesSecurityOrigin	UrlPattern::matches_security_origin
+extensions/common/url_pattern.cc	682	URLPattern::MatchesScheme	UrlPattern::matches_scheme
+extensions/common/url_pattern.cc	682	URLPattern::MatchesHost	UrlPattern::matches_host
+extensions/common/url_pattern.cc	682	URLPattern::MatchesHost	UrlPattern::matches_host_url
+extensions/common/url_pattern.cc	682	URLPattern::MatchesEffectiveTld	UrlPattern::matches_effective_tld
+extensions/common/url_pattern.cc	682	URLPattern::MatchesSingleOrigin	UrlPattern::matches_single_origin
+extensions/common/url_pattern.cc	682	URLPattern::MatchesPath	UrlPattern::matches_path
+extensions/common/url_pattern.cc	682	URLPattern::MatchesPath	UrlPattern::matches_path_with_case
+extensions/common/url_pattern.cc	682	URLPattern::GetAsString	UrlPattern::get_as_string
+extensions/common/url_pattern.cc	682	URLPattern::OverlapsWith	UrlPattern::overlaps_with
+extensions/common/url_pattern.cc	682	URLPattern::Contains	UrlPattern::contains
+extensions/common/url_pattern.cc	682	URLPattern::CreateIntersection	UrlPattern::create_intersection
+extensions/common/url_pattern.cc	682	URLPattern::MatchesAnyScheme	UrlPattern::match_any_scheme
+extensions/common/url_pattern.cc	682	URLPattern::MatchesAllSchemes	UrlPattern::match_all_schemes
+extensions/common/url_pattern.cc	682	URLPattern::MatchesSecurityOriginHelper	UrlPattern::matches_security_origin_helper
+extensions/common/url_pattern.cc	682	URLPattern::MatchesPortPattern	UrlPattern::matches_port_pattern
+extensions/common/url_pattern.cc	682	URLPattern::GetExplicitSchemes	UrlPattern::get_explicit_schemes
+extensions/common/url_pattern.cc	682	URLPattern::ConvertToExplicitSchemes	UrlPattern::convert_to_explicit_schemes
+extensions/common/url_pattern.cc	682	URLPattern::GetParseResultString	UrlPattern::get_parse_result_string
+ipc/param_traits_macros.h	40	(file)	missing IPC macros only, legacy IPC traits not ported
+gin/public/gin_embedders.h	53	(file)	GinEmbedder

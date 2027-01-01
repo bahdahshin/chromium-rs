@@ -8,10 +8,9 @@
 //!
 //! ## State
 //!
-//! This crate has not been accepted, because the throttling URL loader with
-//! its 34 C++ tests, the 19 tests of the manifest and the checks of language
-//! tags are not ported, and some of its files have not been compared with the
-//! C++.
+//! This crate has not been accepted, because the 34 C++ tests of the
+//! throttling URL loader and the language tags are not ported, and some of its
+//! files have not been compared with the C++.
 //!
 //! ## Ported
 //!
@@ -41,6 +40,14 @@
 //! - `third_party/blink/common/manifest/manifest.cc` and
 //!   `manifest_invariants.cc`: the functions of those files, in
 //!   [`manifest_builder`] and `manifest_invariants.rs`.
+//! - `third_party/blink/common/manifest/manifest_unittest.cc`: all 19 tests
+//!   (`ManifestInvariantsTest` Invariant1 to Invariant14, and `ManifestTest`
+//!   CreateDefault, GetDefaultScope, ToBuilderRoundTrip,
+//!   SharedDataCopyAndBuilderIsolation and Equality), in `manifest_unittest.rs`.
+//!   The helpers are a fake, whose MIME type, control character, scheme and
+//!   display mode rules follow the C++ helpers (see that file). The language
+//!   tags are kept as written, so the tests use `LanguageTag` without
+//!   validation (see below).
 //! - `third_party/blink/public/common/messaging/message_port_descriptor.h` and
 //!   `message_port_descriptor.cc`: the descriptor, its pair, the instrumentation
 //!   delegate and the serialization states.
@@ -55,13 +62,18 @@
 //! ## Not ported
 //!
 //! - `third_party/blink/common/loader/throttling_url_loader.cc`: the class
-//!   `ThrottlingURLLoader` is not ported. It holds a mojo `Receiver` that must be
-//!   unbound, paused and reset with a reason. `chromium-mojom` has none of these
-//!   (it has `set_disconnect_handler` and `unbind` only on `Remote`), and the
-//!   redirect path needs a mojom-to-net `SiteForCookies` conversion that no crate
-//!   provides. So `ThrottlingURLLoader::DidRestartForCriticalClientHint` is
-//!   `missing` in PORTED.tsv. The file `throttling_url_loader.rs` holds only the
-//!   `ClientReceiverDelegate` trait and the `FOLLOW_REDIRECT_REASON` constant.
+//!   `ThrottlingURLLoader` is ported in [`throttling_url_loader`]. It differs
+//!   from C++ in these ways. `chromium-mojom` has no `Receiver` that can be
+//!   unbound, paused or reset with a reason, so the client side is a
+//!   `ClientTarget` of this crate that queues messages while paused and forwards
+//!   to a `Remote` after unbind. The reset reason of
+//!   `ResetWithReason` is not sent, since pipes carry no reason. The
+//!   `DCHECK_IS_ON()` check `CheckThrottleWillNotCauseCorsPreflight` and the
+//!   `TRACE_EVENT` calls are not ported. The `DeleteSoon` of throttles is
+//!   replaced by `Rc` lifetimes. The body that is absent is replaced by a closed
+//!   data pipe. A header name that is not UTF-8 closes the URL loader pipe. The
+//!   factory, the redirect computation and the header conversion are supplied
+//!   through the traits `ThrottlingUrlLoaderEnv` and `ThrottlingUrlLoaderFactory`.
 //! - The blink helpers that `manifest.cc` and `manifest_invariants.cc` call,
 //!   `IsValidFileHandlerMimeType` and `IsValidManifestDisplayMode`
 //!   (`manifest/manifest_util.cc`), `IsValidCustomHandlerScheme`
@@ -84,8 +96,9 @@
 //! ## Tests not ported
 //!
 //! - `third_party/blink/common/loader/throttling_url_loader_unittest.cc`, 34
-//!   tests, is not ported. Each one drives `ThrottlingURLLoader`, which is not
-//!   ported (see above).
+//!   tests, is not ported yet. The class they drive is ported, see above.
+//! - `third_party/blink/common/manifest/manifest_unittest.cc`: all its tests are
+//!   ported in `manifest_unittest.rs`, see above.
 //! - `third_party/blink/common/messaging/message_port_descriptor_unittest.cc` is
 //!   ported in `message_port_descriptor.rs`. Its three death tests are compiled
 //!   in debug builds only, since the C++ `DCHECK`s they check are `debug_assert!`s.
@@ -123,6 +136,8 @@ pub mod manifest;
 pub mod manifest_builder;
 pub mod manifest_invariants;
 pub mod manifest_types;
+#[cfg(test)]
+mod manifest_unittest;
 pub mod message_port_descriptor;
 pub mod permission_utils;
 pub mod safe_url_pattern;

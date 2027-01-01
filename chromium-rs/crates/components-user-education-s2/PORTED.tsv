@@ -1,0 +1,173 @@
+# C++ file	lines	function	in Rust
+components/user_education/common/help_bubble/help_bubble.h	64	(file)	HelpBubble, CloseReason, ClosingCallback, ClosedCallback, HelpBubbleBase
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::ToggleFocusForAccessibility	HelpBubble::toggle_focus_for_accessibility
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::Close	HelpBubble::close
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::GetContext	HelpBubble::get_context
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::is_open	HelpBubble::is_open
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::GetWeakPtr	HelpBubble::get_weak_ptr
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::ScopedNotifyOnClosed::is_valid	ScopedNotifyOnClosed::is_valid
+components/user_education/common/help_bubble/help_bubble.h	64	HelpBubble::is_closed	HelpBubble::is_closed
+components/user_education/common/help_bubble/help_bubble.cc	48	(file)	HelpBubbleBase
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::ScopedNotifyOnClosed::ScopedNotifyOnClosed	ScopedNotifyOnClosed::new
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::ScopedNotifyOnClosed::~ScopedNotifyOnClosed	ScopedNotifyOnClosed::drop
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::HelpBubble	HelpBubbleBase::default
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::~HelpBubble	HelpBubbleBase::drop
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::BeginClose	HelpBubble::begin_close
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::OnAnchorBoundsChanged	HelpBubble::on_anchor_bounds_changed
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::GetBoundsInScreen	HelpBubble::get_bounds_in_screen
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::AddOnClosingCallback	HelpBubble::add_on_closing_callback
+components/user_education/common/help_bubble/help_bubble.cc	48	HelpBubble::AddOnClosedCallback	HelpBubble::add_on_closed_callback
+components/user_education/common/help_bubble/custom_help_bubble.h	49	(file)	CustomHelpBubbleUi, CustomHelpBubble, IsCustomHelpBubble, UserAction
+components/user_education/common/help_bubble/custom_help_bubble.h	49	CustomHelpBubble::custom_bubble_ui	CustomHelpBubble::custom_bubble_ui
+components/user_education/common/help_bubble/custom_help_bubble.h	49	CustomHelpBubble::custom_bubble_ui	CustomHelpBubble::custom_bubble_ui
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	(file)	CustomHelpBubbleUi
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	CustomHelpBubbleUi::CustomHelpBubbleUi	CustomHelpBubbleUi::new
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	CustomHelpBubbleUi::AddUserActionCallback	CustomHelpBubbleUi::add_user_action_callback
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	CustomHelpBubbleUi::NotifyUserAction	CustomHelpBubbleUi::notify_user_action
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	CustomHelpBubbleUi::GetCustomUiAsWeakPtr	CustomHelpBubbleUi::get_custom_ui_as_weak_ptr
+components/user_education/common/help_bubble/custom_help_bubble.cc	27	CustomHelpBubble::CustomHelpBubble	CustomHelpBubble::new
+components/user_education/common/user_education_metadata.h	37	(file)	Metadata
+components/user_education/common/user_education_metadata.cc	20	(file)	Metadata
+components/user_education/common/user_education_metadata.cc	20	Metadata::Metadata	Metadata::new
+components/user_education/webui/whats_new_storage_service.h	30	(file)	WhatsNewStorageService
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::ReadModuleData	WhatsNewStorageService::read_module_data
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::ReadEditionData	WhatsNewStorageService::read_edition_data
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::ReadVersionData	WhatsNewStorageService::read_version_data
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::GetUsedVersion	WhatsNewStorageService::get_used_version
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::FindEditionForCurrentVersion	WhatsNewStorageService::find_edition_for_current_version
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::GetModuleQueuePosition	WhatsNewStorageService::get_module_queue_position
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::IsUsedEdition	WhatsNewStorageService::is_used_edition
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::WasVersionPageUsedForCurrentMilestone	WhatsNewStorageService::was_version_page_used_for_current_milestone
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::SetModuleEnabled	WhatsNewStorageService::set_module_enabled
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::SetEditionUsed	WhatsNewStorageService::set_edition_used
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::SetVersionUsed	WhatsNewStorageService::set_version_used
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::ClearModules	WhatsNewStorageService::clear_modules
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::ClearEditions	WhatsNewStorageService::clear_editions
+components/user_education/webui/whats_new_storage_service.h	30	WhatsNewStorageService::Reset	WhatsNewStorageService::reset
+components/user_education/webui/whats_new_registry.h	102	(file)	K_CUSTOMIZATION_PARAM, K_SURVEY_PARAM, BrowserCommand
+components/user_education/webui/whats_new_registry.h	102	WhatsNewModule::WhatsNewModule	WhatsNewModule::new
+components/user_education/webui/whats_new_registry.h	102	WhatsNewModule::WhatsNewModule	WhatsNewModule::new_default_enabled
+components/user_education/webui/whats_new_registry.h	102	WhatsNewModule::browser_command	WhatsNewModule::browser_command
+components/user_education/webui/whats_new_registry.h	102	WhatsNewModule::unique_name	WhatsNewModule::unique_name
+components/user_education/webui/whats_new_registry.h	102	WhatsNewEdition::browser_commands	WhatsNewEdition::browser_commands
+components/user_education/webui/whats_new_registry.h	102	WhatsNewEdition::unique_name	WhatsNewEdition::unique_name
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::version_override	WhatsNewRegistry::version_override
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::set_version_override	WhatsNewRegistry::set_version_override
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::storage_service	WhatsNewRegistry::storage_service
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::modules	WhatsNewRegistry::modules
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::editions	WhatsNewRegistry::editions
+components/user_education/webui/whats_new_registry.h	102	WhatsNewRegistry::GetMutableStorageServiceForTesting	WhatsNewRegistry::get_mutable_storage_service_for_testing
+components/user_education/webui/whats_new_registry.cc	241	(file)	K_REQUEST_ENTROPY_LIMIT
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::HasFeature	WhatsNewModule::has_feature
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::HasActiveFeature	WhatsNewModule::has_active_feature
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::HasRolledFeature	WhatsNewModule::has_rolled_feature
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::IsFeatureEnabled	WhatsNewModule::is_feature_enabled
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::GetFeatureName	WhatsNewModule::get_feature_name
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewModule::GetCustomization	WhatsNewModule::get_customization
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewEdition::WhatsNewEdition	WhatsNewEdition::new
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewEdition::IsFeatureEnabled	WhatsNewEdition::is_feature_enabled
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewEdition::GetFeatureName	WhatsNewEdition::get_feature_name
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewEdition::GetCustomization	WhatsNewEdition::get_customization
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewEdition::GetSurvey	WhatsNewEdition::get_survey
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::RegisterModule	WhatsNewRegistry::register_module
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::RegisterEdition	WhatsNewRegistry::register_edition
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::GetActiveCommands	WhatsNewRegistry::get_active_commands
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::GetActiveFeatureNames	WhatsNewRegistry::get_active_feature_names
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::GetRolledFeatureNames	WhatsNewRegistry::get_rolled_feature_names
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::GetCustomizations	WhatsNewRegistry::get_customizations
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::GetActiveEditionSurvey	WhatsNewRegistry::get_active_edition_survey
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::SetEditionUsed	WhatsNewRegistry::set_edition_used
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::SetVersionUsed	WhatsNewRegistry::set_version_used
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::ClearUnregisteredModules	WhatsNewRegistry::clear_unregistered_modules
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::ClearUnregisteredEditions	WhatsNewRegistry::clear_unregistered_editions
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::ResetData	WhatsNewRegistry::reset_data
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::ClearModuleData	WhatsNewRegistry::clear_module_data
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::ClearEditionData	WhatsNewRegistry::clear_edition_data
+components/user_education/webui/whats_new_registry.cc	241	WhatsNewRegistry::WhatsNewRegistry	WhatsNewRegistry::new
+components/one_time_tokens/core/browser/one_time_token_backend_notification.h	42	(file)	OneTimeTokenBackendNotification, EncryptedMessageReference
+components/one_time_tokens/core/browser/one_time_token_backend_notification.h	42	OneTimeTokenBackendNotification::EncryptedMessageReferenceProjection::operator()	EncryptedMessageReferenceProjection::call
+components/one_time_tokens/core/browser/one_time_token_backend_notification.cc	34	(file)	OneTimeTokenBackendNotification
+components/one_time_tokens/core/browser/one_time_token_backend_notification.cc	34	OneTimeTokenBackendNotification::OneTimeTokenBackendNotification	OneTimeTokenBackendNotification::new
+components/one_time_tokens/core/browser/one_time_token_backend_notification.cc	34	OneTimeTokenBackendNotification::OneTimeTokenBackendNotification	OneTimeTokenBackendNotification::with_timestamps
+components/one_time_tokens/core/browser/one_time_token_log_sink.h	47	(file)	LogMessageBuffer, OneTimeTokenLogSink, log_ott
+components/one_time_tokens/core/browser/one_time_token_log_sink.h	47	LogMessageBuffer::operator<<	LogMessageBuffer::push
+components/one_time_tokens/core/browser/one_time_token_log_sink.h	47	Voidify::operator&	log_ott
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	(file)	OneTimeTokenLogSink
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	OneTimeTokenLogSink::AddLogHandler	OneTimeTokenLogSink::add_log_handler
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	OneTimeTokenLogSink::IsActive	OneTimeTokenLogSink::is_active
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	OneTimeTokenLogSink::Emit	OneTimeTokenLogSink::emit
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	LogMessageBuffer::LogMessageBuffer	LogMessageBuffer::new
+components/one_time_tokens/core/browser/one_time_token_log_sink.cc	21	LogMessageBuffer::~LogMessageBuffer	LogMessageBuffer::drop
+components/one_time_tokens/core/common/one_time_token_features.h	17	(file)	K_GMAIL_OTP_RETRIEVAL_SERVICE
+components/one_time_tokens/core/common/one_time_token_features.cc	20	(file)	K_USER_DATA_PROCESSING_CONSENT_FETCH_TIMEOUT_PARAM
+components/notebooks/internal/notebooks_traffic_annotations.h	9	(file)	create_notebook_traffic_annotation, create_notebook_source_traffic_annotation, list_notebooks_for_user_traffic_annotation
+components/notebooks/internal/notebooks_traffic_annotations.cc	173	(file)	AnnotationSource, CREATE_NOTEBOOK, CREATE_NOTEBOOK_SOURCE, LIST_NOTEBOOKS_FOR_USER
+components/notebooks/internal/notebooks_traffic_annotations.cc	173	GetCreateNotebookTrafficAnnotation	create_notebook_traffic_annotation
+components/notebooks/internal/notebooks_traffic_annotations.cc	173	GetCreateNotebookSourceTrafficAnnotation	create_notebook_source_traffic_annotation
+components/notebooks/internal/notebooks_traffic_annotations.cc	173	GetListNotebooksForUserTrafficAnnotation	list_notebooks_for_user_traffic_annotation
+components/history_clusters/core/cluster_metrics_utils.h	43	(file)	ScopedFilterClusterMetricsRecorder, ClusterAction, RelatedSearchAction, VisitAction, VisitType
+components/history_clusters/core/cluster_metrics_utils.h	43	ScopedFilterClusterMetricsRecorder::ScopedFilterClusterMetricsRecorder	ScopedFilterClusterMetricsRecorder::new
+components/history_clusters/core/cluster_metrics_utils.h	43	ScopedFilterClusterMetricsRecorder::~ScopedFilterClusterMetricsRecorder	ScopedFilterClusterMetricsRecorder::drop
+components/history_clusters/core/cluster_metrics_utils.h	43	ScopedFilterClusterMetricsRecorder::set_was_filtered	ScopedFilterClusterMetricsRecorder::set_was_filtered
+components/history_clusters/core/cluster_metrics_utils.cc	44	(file)	cluster_action_to_string, visit_action_to_string, visit_type_to_string, related_search_action_to_string
+components/history_clusters/core/cluster_metrics_utils.cc	44	ClusterActionToString	cluster_action_to_string
+components/history_clusters/core/cluster_metrics_utils.cc	44	VisitActionToString	visit_action_to_string
+components/history_clusters/core/cluster_metrics_utils.cc	44	VisitTypeToString	visit_type_to_string
+components/history_clusters/core/cluster_metrics_utils.cc	44	RelatedSearchActionToString	related_search_action_to_string
+components/history_clusters/core/history_clusters_types.h	79	(file)	ClusteringRequestSource, QueryClustersFilterParams, QueryClustersContinuationParams, QueryClustersCallback, RecordingStatus, IncompleteVisitContextAnnotations, IncompleteVisitMap
+components/history_clusters/core/history_clusters_types.h	79	QueryClustersContinuationParams::QueryClustersContinuationParams	QueryClustersContinuationParams::new
+components/history_clusters/core/history_clusters_types.h	79	QueryClustersContinuationParams::DoneParams	QueryClustersContinuationParams::done_params
+components/history_clusters/core/history_clusters_types.cc	19	(file)	QueryClustersFilterParams, IncompleteVisitContextAnnotations
+components/contextual_tasks/public/contextual_task.h	80	(file)	ThreadType, ResourceType, Thread, UrlResource, ContextualTask
+components/contextual_tasks/public/contextual_task.h	80	ContextualTask::IsEphemeral	ContextualTask::is_ephemeral
+components/contextual_tasks/public/contextual_task.cc	106	(file)	Thread, UrlResource, ContextualTask
+components/contextual_tasks/public/contextual_task.cc	106	Thread::Thread	Thread::new
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::ContextualTask	ContextualTask::new
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::GetTaskId	ContextualTask::get_task_id
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::SetTitle	ContextualTask::set_title
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::GetTitle	ContextualTask::get_title
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::AddThread	ContextualTask::add_thread
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::RemoveThread	ContextualTask::remove_thread
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::GetThread	ContextualTask::get_thread
+components/contextual_tasks/public/contextual_task.cc	106	UrlResource::UrlResource	UrlResource::new
+components/contextual_tasks/public/contextual_task.cc	106	UrlResource::UrlResource	UrlResource::with_url_id
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::AddUrlResource	ContextualTask::add_url_resource
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::SetUrlResourcesFromServer	ContextualTask::set_url_resources_from_server
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::GetUrlResources	ContextualTask::get_url_resources
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::RemoveUrl	ContextualTask::remove_url
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::GetTabIds	ContextualTask::get_tab_ids
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::AddTabId	ContextualTask::add_tab_id
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::RemoveTabId	ContextualTask::remove_tab_id
+components/contextual_tasks/public/contextual_task.cc	106	ContextualTask::ClearTabIds	ContextualTask::clear_tab_ids
+components/ukm/app_source_url_recorder.h	53	(file)	AppSourceUrlRecorder, K_UKM_APP_LOGGING
+components/ukm/app_source_url_recorder.cc	64	(file)	AppSourceUrlRecorder
+components/ukm/app_source_url_recorder.cc	64	AssignNewAppId	assign_new_app_id
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetURLForChromeApp	AppSourceUrlRecorder::get_url_for_chrome_app
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetSourceIdForArcPackageName	AppSourceUrlRecorder::get_source_id_for_arc_package_name
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetURLForArcPackageName	AppSourceUrlRecorder::get_url_for_arc_package_name
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetSourceIdForPWA	AppSourceUrlRecorder::get_source_id_for_pwa
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetURLForPWA	AppSourceUrlRecorder::get_url_for_pwa
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetURLForBorealis	AppSourceUrlRecorder::get_url_for_borealis
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetURLForCrostini	AppSourceUrlRecorder::get_url_for_crostini
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::GetSourceIdForUrl	AppSourceUrlRecorder::get_source_id_for_url
+components/ukm/app_source_url_recorder.cc	64	AppSourceUrlRecorder::MarkSourceForDeletion	AppSourceUrlRecorder::mark_source_for_deletion
+components/ukm/bitset.h	26	(file)	BitSet
+components/ukm/bitset.h	26	BitSet::set_size	BitSet::set_size
+components/ukm/bitset.cc	43	(file)	BitSet
+components/ukm/bitset.cc	43	BitSet::BitSet	BitSet::new
+components/ukm/bitset.cc	43	BitSet::BitSet	BitSet::new_from_serialized
+components/ukm/bitset.cc	43	BitSet::Add	BitSet::add
+components/ukm/bitset.cc	43	BitSet::Contains	BitSet::contains
+components/ukm/bitset.cc	43	BitSet::Serialize	BitSet::serialize
+components/ukm/bitset.cc	43	BitSet::ToInternalIndex	BitSet::to_internal_index
+components/ukm/bitset.cc	43	BitSet::ToBitmask	BitSet::to_bitmask
+components/feedback/redaction_tool/url_canon_internal.h	46	(file)	K_SHARED_CHAR_TYPE_TABLE, SharedCharTypes
+components/feedback/redaction_tool/url_canon_internal.h	46	IsCharOfType	is_char_of_type
+components/feedback/redaction_tool/url_canon_internal.h	46	IsQueryChar	is_query_char
+components/feedback/redaction_tool/url_canon_internal.h	46	IsIPv4Char	is_ipv4_char
+components/feedback/redaction_tool/url_canon_internal.h	46	IsHexChar	is_hex_char
+components/feedback/redaction_tool/url_canon_internal.h	46	IsComponentChar	is_component_char
+components/feedback/redaction_tool/url_canon_internal.h	46	_itoa_s	itoa_s
+components/feedback/redaction_tool/url_canon_internal.h	46	_strtoui64	strtoui64
+components/feedback/redaction_tool/url_canon_internal.cc	145	(file)	K_SHARED_CHAR_TYPE_TABLE, SharedCharTypes
+components/feedback/redaction_tool/url_canon_internal.cc	145	_itoa_s	itoa_s

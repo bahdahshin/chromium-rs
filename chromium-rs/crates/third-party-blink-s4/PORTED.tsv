@@ -1,0 +1,180 @@
+# C++ file	lines	function	in Rust
+third_party/blink/public/common/messaging/web_message_port.h	80	(file)	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::HasReceiver	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::receiver	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::is_closed	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::is_errored	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::is_transferable	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::MessageReceiver::OnPipeError	missing the class needs the Mojo connector and the message pipe of the descriptor, and the task runner; the .cc is in the source tree and not in this slice; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::CreatePair	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::Create	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::SetReceiver	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::ClearReceiver	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::GetTaskRunner	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::CanPostMessage	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::PostMessage	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::IsValid	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::Close	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::Reset	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::PassPort	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::GetEmbedderAgentClusterID	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/messaging/web_message_port.h	80	WebMessagePort::MessageReceiver::OnMessage	missing defined in web_message_port.cc (in the source tree, not in this slice), which needs the Mojo connector and the message pipe; not ported yet
+third_party/blink/public/common/metrics/document_update_reason.h	46	(file)	DocumentUpdateReason
+third_party/blink/public/common/page/content_to_visible_time_request.h	48	(file)	VisibleTimeEvent and RecordContentToVisibleTimeRequest
+third_party/blink/public/common/page/content_to_visible_time_request.h	48	RecordContentToVisibleTimeRequest::ExtractAllTabSwitchEvents	RecordContentToVisibleTimeRequest::extract_all_tab_switch_events
+third_party/blink/public/common/page/content_to_visible_time_request.h	48	RecordContentToVisibleTimeRequest::ExtractTabSwitchEventsWithSavedFrame	RecordContentToVisibleTimeRequest::extract_tab_switch_events_with_saved_frame
+third_party/blink/public/common/page/content_to_visible_time_request.h	48	RecordContentToVisibleTimeRequest::AllEventsAreTabSwitches	RecordContentToVisibleTimeRequest::all_events_are_tab_switches
+third_party/blink/public/common/page/content_to_visible_time_request.h	48	RecordContentToVisibleTimeRequest::AllEventsAreTabSwitchesWithSavedFrame	RecordContentToVisibleTimeRequest::all_events_are_tab_switches_with_saved_frame
+third_party/blink/public/common/page_state/page_state.h	45	(file)	missing the state is encoded in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::operator==	missing the state is encoded in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::CreateFromEncodedData	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::CreateFromURL	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::CreateForTesting	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::CreateForTestingWithSequenceNumbers	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::IsValid	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::Equals	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::ToEncodedData	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::GetReferencedFiles	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::RemovePasswordData	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::RemoveScrollOffset	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::RemoveReferrer	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/page_state/page_state.h	45	PageState::WriteIntoTrace	missing defined in page_state.cc (in the source tree, not in this slice); not ported yet
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	(file)	LargestContentfulPaintType
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	operator&	builtin BitAnd
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	operator|	builtin BitOr
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	operator&=	builtin BitAndAssign
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	operator|=	builtin BitOrAssign
+third_party/blink/public/common/performance/largest_contentful_paint_type.h	46	LargestContentfulPaintTypeToUKMFlags	largest_contentful_paint_type_to_ukm_flags
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	(file)	TaskAttributionId
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::IsValidValue	TaskAttributionId::is_valid_value
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::TaskAttributionId	TaskAttributionId::new
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::value	TaskAttributionId::value
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::IsValid	TaskAttributionId::is_valid
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::operator<=>	builtin Ord
+third_party/blink/public/common/scheduler/task_attribution_id.h	37	TaskAttributionId::NextId	TaskAttributionId::next_id
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	(file)	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	EnumTraits< blink::mojom::ServiceWorkerRouterRunningStatusEnum, blink::ServiceWorkerRouterRunningStatusCondition::RunningStatusEnum>::ToMojom	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	EnumTraits< blink::mojom::ServiceWorkerRouterRunningStatusEnum, blink::ServiceWorkerRouterRunningStatusCondition::RunningStatusEnum>::FromMojom	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits< blink::mojom::ServiceWorkerRouterRunningStatusConditionDataView, blink::ServiceWorkerRouterRunningStatusCondition>::status	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRequestConditionDataView, blink::ServiceWorkerRouterRequestCondition>::method	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRequestConditionDataView, blink::ServiceWorkerRouterRequestCondition>::mode	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRequestConditionDataView, blink::ServiceWorkerRouterRequestCondition>::destination	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterOrConditionDataView, blink::ServiceWorkerRouterOrCondition>::conditions	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterNotConditionDataView, blink::ServiceWorkerRouterNotCondition>::condition	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterConditionDataView, blink::ServiceWorkerRouterCondition>::url_pattern	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterConditionDataView, blink::ServiceWorkerRouterCondition>::request	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterConditionDataView, blink::ServiceWorkerRouterCondition>::running_status	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterConditionDataView, blink::ServiceWorkerRouterCondition>::or_condition	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterConditionDataView, blink::ServiceWorkerRouterCondition>::not_condition	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterNetworkSourceDataView, blink::ServiceWorkerRouterNetworkSource>::Read	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterFetchEventSourceDataView, blink::ServiceWorkerRouterFetchEventSource>::Read	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterCacheSourceDataView, blink::ServiceWorkerRouterCacheSource>::cache_name	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits< blink::mojom::ServiceWorkerRouterRaceNetworkAndCacheSourceDataView, blink::ServiceWorkerRouterRaceNetworkAndCacheSource>::cache_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	UnionTraits<blink::mojom::ServiceWorkerRouterSourceDataView, blink::ServiceWorkerRouterSource>::network_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	UnionTraits<blink::mojom::ServiceWorkerRouterSourceDataView, blink::ServiceWorkerRouterSource>::race_network_and_fetch_event_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	UnionTraits<blink::mojom::ServiceWorkerRouterSourceDataView, blink::ServiceWorkerRouterSource>::fetch_event_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	UnionTraits<blink::mojom::ServiceWorkerRouterSourceDataView, blink::ServiceWorkerRouterSource>::cache_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	UnionTraits<blink::mojom::ServiceWorkerRouterSourceDataView, blink::ServiceWorkerRouterSource>::race_network_and_cache_source	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRuleDataView, blink::ServiceWorkerRouterRule>::condition	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRuleDataView, blink::ServiceWorkerRouterRule>::sources	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/service_worker/service_worker_router_rule_mojom_traits.h	239	StructTraits<blink::mojom::ServiceWorkerRouterRulesDataView, blink::ServiceWorkerRouterRules>::rules	missing the ServiceWorkerRouter mojom types are not in chromium-mojom, and the traits are not ported yet
+third_party/blink/public/common/switches.h	62	(file)	the 43 constants of the switches, see lib.rs
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	(file)	UniqueNameHelper and FrameAdapter
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::IsMainFrame	FrameAdapter::is_main_frame
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::IsCandidateUnique	FrameAdapter::is_candidate_unique
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::GetSiblingCount	FrameAdapter::get_sibling_count
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::GetChildCount	FrameAdapter::get_child_count
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::CollectAncestorNames	FrameAdapter::collect_ancestor_names
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::FrameAdapter::GetFramePosition	FrameAdapter::get_frame_position
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::value	UniqueNameHelper::value
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::set_propagated_name	UniqueNameHelper::set_propagated_name
+third_party/blink/public/common/unique_name/unique_name_helper.h	58	UniqueNameHelper::Freeze	UniqueNameHelper::freeze
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	(file)	UserAgentMetadata and the form factor constants
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentBrandVersion::UserAgentBrandVersion	UserAgentBrandVersion::new
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentBrandVersion::operator==	builtin PartialEq
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::SerializeBrandFullVersionList	UserAgentMetadata::serialize_brand_full_version_list
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::SerializeBrandMajorVersionList	UserAgentMetadata::serialize_brand_major_version_list
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::SerializeFormFactors	UserAgentMetadata::serialize_form_factors
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::Marshal	UserAgentMetadata::marshal
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::Demarshal	UserAgentMetadata::demarshal
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentMetadata::IsValidFormFactor	UserAgentMetadata::is_valid_form_factor
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	operator==	builtin PartialEq
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	UserAgentOverride::UserAgentOnly	UserAgentOverride::user_agent_only
+third_party/blink/public/common/user_agent/user_agent_metadata.h	56	operator==	builtin PartialEq
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	(file)	authenticator_mojom_traits module: the traits and functions of this header, see the rows below
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialParametersDataView, device::PublicKeyCredentialParams::CredentialInfo>::type	credential_info_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialParametersDataView, device::PublicKeyCredentialParams::CredentialInfo>::algorithm_identifier	credential_info_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialDescriptorDataView, device::PublicKeyCredentialDescriptor>::type	public_key_credential_descriptor_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialDescriptorDataView, device::PublicKeyCredentialDescriptor>::id	public_key_credential_descriptor_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialDescriptorDataView, device::PublicKeyCredentialDescriptor>::transports	public_key_credential_descriptor_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::AuthenticatorSelectionCriteriaDataView, device::AuthenticatorSelectionCriteria>::authenticator_attachment	authenticator_selection_criteria_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::AuthenticatorSelectionCriteriaDataView, device::AuthenticatorSelectionCriteria>::resident_key	authenticator_selection_criteria_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::AuthenticatorSelectionCriteriaDataView, device::AuthenticatorSelectionCriteria>::user_verification	authenticator_selection_criteria_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialRpEntityDataView, device::PublicKeyCredentialRpEntity>::id	public_key_credential_rp_entity_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialRpEntityDataView, device::PublicKeyCredentialRpEntity>::name	public_key_credential_rp_entity_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialUserEntityDataView, device::PublicKeyCredentialUserEntity>::id	public_key_credential_user_entity_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialUserEntityDataView, device::PublicKeyCredentialUserEntity>::name	public_key_credential_user_entity_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.h	169	StructTraits<blink::mojom::PublicKeyCredentialUserEntityDataView, device::PublicKeyCredentialUserEntity>::display_name	public_key_credential_user_entity_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	(file)	authenticator_mojom_traits module: the traits and functions of this file, see the rows below
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::ToMojom	transport_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	transport_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::ToMojom	credential_type_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	credential_type_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	StructTraits:: Read	credential_info_read
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	StructTraits:: Read	public_key_credential_descriptor_read
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::ToMojom	authenticator_attachment_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	authenticator_attachment_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::ToMojom	resident_key_requirement_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	resident_key_requirement_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: ToMojom	user_verification_requirement_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	user_verification_requirement_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::ToMojom	large_blob_support_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits::FromMojom	large_blob_support_from_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	StructTraits:: Read	authenticator_selection_criteria_read
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	StructTraits:: Read	public_key_credential_rp_entity_read
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	StructTraits:: Read	public_key_credential_user_entity_read
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: ToMojom	attestation_conveyance_preference_to_mojom
+third_party/blink/public/mojom/authenticator_mojom_traits.cc	279	EnumTraits:: FromMojom	attestation_conveyance_preference_from_mojom
+third_party/blink/public/platform/child_url_loader_factory_bundle.h	131	(file)	missing needs PendingURLLoaderFactoryBundle of url_loader_factory_bundle.h, and the network URLLoaderFactory remotes; not ported yet
+third_party/blink/public/platform/child_url_loader_factory_bundle.h	131	ChildPendingURLLoaderFactoryBundle::CreateFromDefaultFactoryImpl	missing needs PendingURLLoaderFactoryBundle of url_loader_factory_bundle.h, and the network URLLoaderFactory remotes; not ported yet
+third_party/blink/public/platform/child_url_loader_factory_bundle.h	131	ChildPendingURLLoaderFactoryBundle::pending_subresource_proxying_loader_factory	missing needs PendingURLLoaderFactoryBundle of url_loader_factory_bundle.h, and the network URLLoaderFactory remotes; not ported yet
+third_party/blink/public/platform/child_url_loader_factory_bundle.h	131	ChildPendingURLLoaderFactoryBundle::pending_keep_alive_loader_factory	missing needs PendingURLLoaderFactoryBundle of url_loader_factory_bundle.h, and the network URLLoaderFactory remotes; not ported yet
+third_party/blink/public/platform/child_url_loader_factory_bundle.h	131	ChildPendingURLLoaderFactoryBundle::pending_fetch_later_loader_factory	missing needs PendingURLLoaderFactoryBundle of url_loader_factory_bundle.h, and the network URLLoaderFactory remotes; not ported yet
+third_party/blink/public/platform/tracked_child_url_loader_factory_bundle.h	110	(file)	missing needs the host and tracked bundles on the main thread with their observers, and the network remotes; not ported yet
+third_party/blink/public/platform/tracked_child_url_loader_factory_bundle.h	110	TrackedChildPendingURLLoaderFactoryBundle::main_thread_host_bundle	missing needs the host and tracked bundles on the main thread with their observers, and the network remotes; not ported yet
+third_party/blink/public/platform/web_content_settings_client.h	37	(file)	WebContentSettingsClient and StorageType
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::Clone	WebContentSettingsClient::clone_client
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::AllowStorageAccess	WebContentSettingsClient::allow_storage_access
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::AllowStorageAccessSync	WebContentSettingsClient::allow_storage_access_sync
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::AllowRunningInsecureContent	WebContentSettingsClient::allow_running_insecure_content
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::AllowReadFromClipboard	WebContentSettingsClient::allow_read_from_clipboard
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::AllowWriteToClipboard	WebContentSettingsClient::allow_write_to_clipboard
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::PassiveInsecureContentFound	WebContentSettingsClient::passive_insecure_content_found
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::DidNotAllowScript	WebContentSettingsClient::did_not_allow_script
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::DidNotAllowImage	WebContentSettingsClient::did_not_allow_image
+third_party/blink/public/platform/web_content_settings_client.h	37	WebContentSettingsClient::ShouldAutoupgradeMixedContent	WebContentSettingsClient::should_autoupgrade_mixed_content
+third_party/blink/public/platform/web_text_input_type.h	42	(file)	WebTextInputType and the WEB_TEXT_INPUT_FLAG_ constants
+third_party/blink/renderer/bindings/core/v8/serialization/serialization_tag.h	72	(file)	SerializationTag
+third_party/blink/renderer/core/css/container_state.h	72	(file)	ContainerStuckLogical and the other enums
+third_party/blink/renderer/core/css/container_state.h	72	Flip	flip_container_stuck_logical
+third_party/blink/renderer/core/css/container_state.h	72	Flip	flip_container_scrollable_flags
+third_party/blink/renderer/core/css/container_state.h	72	Flip	flip_container_scrolled
+third_party/blink/renderer/core/css/css_anchor_query_enums.h	37	(file)	CssAnchorQueryType
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	(file)	InvalidationFlags
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::WholeSubtreeInvalid	InvalidationFlags::whole_subtree_invalid
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetWholeSubtreeInvalid	InvalidationFlags::set_whole_subtree_invalid
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::TreeBoundaryCrossing	InvalidationFlags::tree_boundary_crossing
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetTreeBoundaryCrossing	InvalidationFlags::set_tree_boundary_crossing
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::InsertionPointCrossing	InvalidationFlags::insertion_point_crossing
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetInsertionPointCrossing	InvalidationFlags::set_insertion_point_crossing
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::InvalidatesSlotted	InvalidationFlags::invalidates_slotted
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetInvalidatesSlotted	InvalidationFlags::set_invalidates_slotted
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::InvalidatesParts	InvalidationFlags::invalidates_parts
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetInvalidatesParts	InvalidationFlags::set_invalidates_parts
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::InvalidatesTreeCounting	InvalidationFlags::invalidates_tree_counting
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetInvalidatesTreeCounting	InvalidationFlags::set_invalidates_tree_counting
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::InvalidatesFocused	InvalidationFlags::invalidates_focused
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.h	37	InvalidationFlags::SetInvalidatesFocused	InvalidationFlags::set_invalidates_focused
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.cc	23	(file)	InvalidationFlags
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.cc	23	InvalidationFlags::Merge	InvalidationFlags::merge
+third_party/blink/renderer/core/css/invalidation/invalidation_flags.cc	23	InvalidationFlags::operator==	builtin PartialEq

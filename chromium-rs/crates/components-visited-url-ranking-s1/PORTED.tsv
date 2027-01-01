@@ -1,0 +1,116 @@
+# C++ file	lines	function	in Rust
+components/visited_url_ranking/public/decoration.h	25	(file)	decoration::DecorationType, decoration::Decoration
+components/visited_url_ranking/public/decoration.h	25	Decoration::GetType	Decoration::get_type
+components/visited_url_ranking/public/decoration.h	25	Decoration::GetDisplayString	Decoration::get_display_string
+components/visited_url_ranking/public/decoration.cc	7	(file)	decoration.rs: the file is covered by decoration::Decoration
+components/visited_url_ranking/public/decoration.cc	7	Decoration::Decoration	Decoration::new
+components/visited_url_ranking/public/tab_metadata.h	31	(file)	tab_metadata::TabMetadata and tab_metadata::TabOrigin
+components/visited_url_ranking/public/tab_metadata.cc	7	(file)	builtin Default and Clone for TabMetadata
+components/visited_url_ranking/public/url_visit.h	124	(file)	url_visit::Fetcher, url_visit::URLVisitSource, url_visit::URLVisit, url_visit::URLType, url_visit::URLVisitAggregate
+components/visited_url_ranking/public/url_visit.cc	174	(file)	url_visit.rs: the file is covered by url_visit::URLVisit
+components/visited_url_ranking/public/url_visit.cc	174	URLVisit::URLVisit	URLVisit::new
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::URLVisitAggregate	URLVisitAggregate::new
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::GetAssociatedTitles	URLVisitAggregate::get_associated_titles
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::GetAssociatedURLs	URLVisitAggregate::get_associated_urls
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::GetLastVisitTime	URLVisitAggregate::get_last_visit_time
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::GetURLTypes	URLVisitAggregate::get_url_types
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::Tab::Tab	URLVisitAggregateTab::new
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::TabData::TabData	URLVisitAggregateTabData::new
+components/visited_url_ranking/public/url_visit.cc	174	URLVisitAggregate::HistoryData::HistoryData	URLVisitAggregateHistoryData::new
+components/visited_url_ranking/public/fetch_options.h	59	(file)	fetch_options::FetchOptions, fetch_options::URLVisitAggregatesTransformType, fetch_options::ResultOption
+components/visited_url_ranking/public/fetch_options.cc	139	(file)	fetch_options.rs: the file is covered by fetch_options::FetchOptions
+components/visited_url_ranking/public/fetch_options.cc	139	GetDefaultAgeLimit	default_age_limit
+components/visited_url_ranking/public/fetch_options.cc	139	AsURLTypeSet	as_url_type_set
+components/visited_url_ranking/public/fetch_options.cc	139	FetchOptions::FetchOptions	FetchOptions::new
+components/visited_url_ranking/public/fetch_options.cc	139	FetchOptions::GetFetchResultURLTypes	FetchOptions::get_fetch_result_url_types
+components/visited_url_ranking/public/fetch_options.cc	139	FetchOptions::CreateDefaultFetchOptionsForTabResumption	FetchOptions::create_default_fetch_options_for_tab_resumption
+components/visited_url_ranking/public/fetch_options.cc	139	FetchOptions::CreateFetchOptionsForTabResumption	FetchOptions::create_fetch_options_for_tab_resumption
+components/push_messaging/app_identifier.h	72	(file)	app_identifier::AppIdentifier
+components/push_messaging/app_identifier.h	72	AppIdentifier::is_null	AppIdentifier::is_null
+components/push_messaging/app_identifier.h	72	AppIdentifier::app_id	AppIdentifier::app_id
+components/push_messaging/app_identifier.h	72	AppIdentifier::origin	AppIdentifier::origin
+components/push_messaging/app_identifier.h	72	AppIdentifier::service_worker_registration_id	AppIdentifier::service_worker_registration_id
+components/push_messaging/app_identifier.h	72	AppIdentifier::expiration_time	AppIdentifier::expiration_time
+components/push_messaging/app_identifier.h	72	AppIdentifier::user_visible_only	AppIdentifier::user_visible_only
+components/push_messaging/app_identifier.cc	155	(file)	app_identifier.rs: the file is covered by app_identifier::AppIdentifier
+components/push_messaging/app_identifier.cc	155	FromTimeToString	from_time_to_string
+components/push_messaging/app_identifier.cc	155	FromStringToTime	from_string_to_time
+components/push_messaging/app_identifier.cc	155	AppIdentifier::UseInstanceID	AppIdentifier::use_instance_id
+components/push_messaging/app_identifier.cc	155	AppIdentifier::Generate	AppIdentifier::generate
+components/push_messaging/app_identifier.cc	155	AppIdentifier::GenerateInvalid	AppIdentifier::generate_invalid
+components/push_messaging/app_identifier.cc	155	AppIdentifier::GenerateInternal	AppIdentifier::generate_internal
+components/push_messaging/app_identifier.cc	155	AppIdentifier::AppIdentifier	builtin Default
+components/push_messaging/app_identifier.cc	155	AppIdentifier::AppIdentifier	builtin Clone
+components/push_messaging/app_identifier.cc	155	AppIdentifier::DCheckValid	AppIdentifier::dcheck_valid
+components/push_messaging/app_identifier.cc	155	AppIdentifier::ToPrefValue	AppIdentifier::to_pref_value
+components/push_messaging/app_identifier.cc	155	AppIdentifier::FromPrefValue	AppIdentifier::from_pref_value
+components/upload_list/text_log_upload_list.h	30	(file)	text_log_upload_list::TextLogUploadList
+components/upload_list/text_log_upload_list.h	30	TextLogUploadList::upload_log_path	TextLogUploadList::upload_log_path
+components/upload_list/text_log_upload_list.cc	208	(file)	text_log_upload_list.rs: the file is covered by text_log_upload_list::TextLogUploadList
+components/upload_list/text_log_upload_list.cc	208	SplitIntoComponents	split_into_components
+components/upload_list/text_log_upload_list.cc	208	CheckCsvUploadListOutOfRange	check_csv_upload_list_out_of_range
+components/upload_list/text_log_upload_list.cc	208	CheckFieldOutOfRange	check_field_out_of_range
+components/upload_list/text_log_upload_list.cc	208	CheckJsonUploadListOutOfRange	check_json_upload_list_out_of_range
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::SplitIntoLines	split_into_lines
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::TextLogUploadList	TextLogUploadList::new
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::LoadUploadList	TextLogSource::load_upload_list
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::ClearUploadList	TextLogSource::clear_upload_list
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::TryParseCsvLogEntry	try_parse_csv_log_entry
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::TryParseJsonLogEntry	try_parse_json_log_entry
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::ParseLogEntries	parse_log_entries
+components/upload_list/text_log_upload_list.cc	208	TextLogUploadList::RequestSingleUpload	TextLogSource::request_single_upload
+components/translate/core/browser/translate_browser_metrics.h	46	(file)	translate_browser_metrics::HrefTranslateStatus, translate_browser_metrics::TargetLanguageOrigin, translate_browser_metrics::MenuTranslationUnavailableReason
+components/translate/core/browser/translate_browser_metrics.cc	36	(file)	translate_browser_metrics.rs: the file is covered by the report_* functions
+components/translate/core/browser/translate_browser_metrics.cc	36	ReportMenuTranslationUnavailableReason	report_menu_translation_unavailable_reason
+components/translate/core/browser/translate_browser_metrics.cc	36	ReportLanguageDetectionContentLength	report_language_detection_content_length
+components/translate/core/browser/translate_browser_metrics.cc	36	ReportTranslateHrefHintStatus	report_translate_href_hint_status
+components/translate/core/browser/translate_browser_metrics.cc	36	ReportPdfSourceLanguage	report_pdf_source_language
+components/translate/core/browser/translate_browser_metrics.cc	36	ReportPdfTargetLanguage	report_pdf_target_language
+components/translate/core/browser/translate_trigger_decision.h	62	(file)	translate_trigger_decision::TranslateTriggerDecision, translate_trigger_decision::LanguageTag
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::PreventPredefinedLanguageAutoTranslate	TranslateTriggerDecision::prevent_predefined_language_auto_translate
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::can_auto_translate_for_predefined_language	TranslateTriggerDecision::can_auto_translate_for_predefined_language
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::SetIsInLanguageBlocklist	TranslateTriggerDecision::set_is_in_language_blocklist
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::is_in_language_blocklist	TranslateTriggerDecision::is_in_language_blocklist
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::SetIsInSiteBlocklist	TranslateTriggerDecision::set_is_in_site_blocklist
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::is_in_site_blocklist	TranslateTriggerDecision::is_in_site_blocklist
+components/translate/core/browser/translate_trigger_decision.h	62	TranslateTriggerDecision::will_force_auto_translate	TranslateTriggerDecision::will_force_auto_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	(file)	translate_trigger_decision.rs: the file is covered by TranslateTriggerDecision
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventAllTriggering	TranslateTriggerDecision::prevent_all_triggering
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventAutoTranslate	TranslateTriggerDecision::prevent_auto_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::ForceAutoTranslate	TranslateTriggerDecision::force_auto_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::can_auto_translate	TranslateTriggerDecision::can_auto_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventShowingUI	TranslateTriggerDecision::prevent_showing_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::can_show_ui	TranslateTriggerDecision::can_show_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventAutoHrefTranslate	TranslateTriggerDecision::prevent_auto_href_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::can_auto_href_translate	TranslateTriggerDecision::can_auto_href_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventShowingHrefTranslateUI	TranslateTriggerDecision::prevent_showing_href_translate_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::can_show_href_translate_ui	TranslateTriggerDecision::can_show_href_translate_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::PreventShowingPredefinedLanguageTranslateUI	TranslateTriggerDecision::prevent_showing_predefined_language_translate_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::can_show_predefined_language_translate_ui	TranslateTriggerDecision::can_show_predefined_language_translate_ui
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::SuppressFromRanker	TranslateTriggerDecision::suppress_from_ranker
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::should_suppress_from_ranker	TranslateTriggerDecision::should_suppress_from_ranker
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::IsTriggeringPossible	TranslateTriggerDecision::is_triggering_possible
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::ShouldAutoTranslate	TranslateTriggerDecision::should_auto_translate
+components/translate/core/browser/translate_trigger_decision.cc	64	TranslateTriggerDecision::ShouldShowUI	TranslateTriggerDecision::should_show_ui
+components/translate/core/common/translate_features.h	17	(file)	translate_features.rs: feature constants
+components/translate/core/common/translate_features.cc	28	(file)	translate_features.rs: the file is covered by is_translate_trigger_enabled
+components/translate/core/common/translate_features.cc	28	IsTranslateTriggerEnabled	is_translate_trigger_enabled
+components/payments/content/initialization_task.h	26	(file)	initialization_task::InitializationTask, initialization_task::InitializationTaskObserver, initialization_task::IsInitialized
+components/payments/content/initialization_task.h	26	InitializationTask::Observer::OnInitialized	InitializationTaskObserver::on_initialized
+components/payments/content/initialization_task.h	26	InitializationTask::IsInitialized	IsInitialized::is_initialized
+components/payments/content/initialization_task.cc	20	(file)	initialization_task.rs: the file is covered by InitializationTask
+components/payments/content/initialization_task.cc	20	InitializationTask::AddInitializationObserver	InitializationTask::add_initialization_observer
+components/payments/content/initialization_task.cc	20	InitializationTask::RemoveInitializationObserver	InitializationTask::remove_initialization_observer
+components/payments/content/initialization_task.cc	20	InitializationTask::NotifyInitialized	InitializationTask::notify_initialized
+components/payments/content/payment_details_converter.h	22	(file)	payment_details_converter::PaymentDetailsConverter
+components/payments/content/payment_details_converter.cc	47	(file)	payment_details_converter.rs: the file is covered by PaymentDetailsConverter
+components/payments/content/payment_details_converter.cc	47	PaymentDetailsConverter::ConvertToPaymentRequestDetailsUpdate	PaymentDetailsConverter::convert_to_payment_request_details_update
+components/payments/core/browser_bound_key_metadata.h	35	(file)	browser_bound_key_metadata::BrowserBoundKeyMetadata, browser_bound_key_metadata::RelyingPartyAndCredentialId
+components/payments/core/browser_bound_key_metadata.cc	36	(file)	browser_bound_key_metadata.rs: the file is covered by BrowserBoundKeyMetadata
+components/payments/core/browser_bound_key_metadata.cc	36	BrowserBoundKeyMetadata::RelyingPartyAndCredentialId:: RelyingPartyAndCredentialId	RelyingPartyAndCredentialId::new
+components/payments/core/error_strings.cc	41	(file)	error_strings.rs: the constants and ALL
+components/payments/core/secure_payment_confirmation_credential.h	24	(file)	secure_payment_confirmation_credential::SecurePaymentConfirmationCredential
+components/payments/core/secure_payment_confirmation_credential.cc	22	(file)	secure_payment_confirmation_credential.rs: the file is covered by SecurePaymentConfirmationCredential
+components/payments/core/secure_payment_confirmation_credential.cc	22	SecurePaymentConfirmationCredential::SecurePaymentConfirmationCredential	SecurePaymentConfirmationCredential::new
+components/payments/core/secure_payment_confirmation_credential.cc	22	SecurePaymentConfirmationCredential::IsValid	SecurePaymentConfirmationCredential::is_valid
+components/payments/core/secure_payment_confirmation_credential.cc	22	SecurePaymentConfirmationCredential::IsValidNewCredential	SecurePaymentConfirmationCredential::is_valid_new_credential

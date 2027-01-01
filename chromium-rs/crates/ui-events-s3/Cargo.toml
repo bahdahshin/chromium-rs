@@ -1,0 +1,16 @@
+[package]
+name = "ui-events-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ui/events/ash"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+components-crash-s1 = { path = "../components-crash-s1" }
+ui-events-s1 = { path = "../ui-events-s1" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }

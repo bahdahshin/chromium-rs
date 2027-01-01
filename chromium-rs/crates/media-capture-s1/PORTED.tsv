@@ -1,0 +1,138 @@
+# C++ file	lines	function	in Rust
+media/capture/video/chromeos/mojo_service_manager_observer.h	34	(file)	MojoServiceManagerObserver, RepeatingClosure
+media/capture/video/chromeos/mojo_service_manager_observer.cc	82	(file)	includes and the service manager glue in mojo_service_manager_observer
+media/capture/video/chromeos/mojo_service_manager_observer.cc	82	MojoServiceManagerObserver::Create	MojoServiceManagerObserver::create
+media/capture/video/chromeos/mojo_service_manager_observer.cc	82	MojoServiceManagerObserver::MojoServiceManagerObserver	builtin struct construction in create
+media/capture/video/chromeos/mojo_service_manager_observer.cc	82	MojoServiceManagerObserver::OnServiceEvent	Inner::on_service_event
+media/capture/video/chromeos/mojo_service_manager_observer.cc	82	MojoServiceManagerObserver::QueryCallback	Inner::query_callback
+media/capture/video/chromeos/token_manager.h	46	(file)	CameraClientType, TokenManager struct, TokenSystem trait
+media/capture/video/chromeos/token_manager.cc	129	(file)	TokenManager::SERVER_TOKEN_PATH, TEST_CLIENT_TOKEN_PATH, TRUSTED_CLIENT_TYPES
+media/capture/video/chromeos/token_manager.cc	129	GetArcCameraGid	TokenSystem::arc_camera_gid
+media/capture/video/chromeos/token_manager.cc	129	EnsureTokenDirectoryExists	ensure_token_directory_exists
+media/capture/video/chromeos/token_manager.cc	129	WriteTokenToFile	write_token_to_file
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::GenerateServerToken	TokenManager::generate_server_token
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::GenerateTestClientToken	TokenManager::generate_test_client_token
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::GetTokenForTrustedClient	TokenManager::get_token_for_trusted_client
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::RegisterPluginVmToken	TokenManager::register_plugin_vm_token
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::UnregisterPluginVmToken	TokenManager::unregister_plugin_vm_token
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::AuthenticateServer	TokenManager::authenticate_server
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::AuthenticateClient	TokenManager::authenticate_client
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::AssignServerTokenForTesting	TokenManager::assign_server_token_for_testing
+media/capture/video/chromeos/token_manager.cc	129	TokenManager::AssignClientTokenForTesting	TokenManager::assign_client_token_for_testing
+media/capture/video/chromeos/video_capture_features_chromeos.h	17	(file)	switches and features modules
+media/capture/video/chromeos/video_capture_features_chromeos.cc	19	(file)	switches and features modules
+media/capture/video/chromeos/video_capture_features_chromeos.cc	19	ShouldEnableAutoFraming	should_enable_auto_framing
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	(file)	CameraClientObserverState, CameraClientObserver, CameraActiveClientObserver, CameraPrivacySwitchObserver, CameraEffectObserver, ScopedObservationTraits
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraClientObserver::CameraClientObserver	CameraClientObserverState::new
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraClientObserver::OnChannelCreated	CameraClientObserver::on_channel_created
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraClientObserver::GetType	CameraClientObserver::get_type
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraClientObserver::GetAuthToken	CameraClientObserver::get_auth_token
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraActiveClientObserver::OnActiveClientChange	CameraActiveClientObserver::on_active_client_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraPrivacySwitchObserver::OnCameraHWPrivacySwitchStateChanged	CameraPrivacySwitchObserver::on_camera_hw_privacy_switch_state_changed
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraPrivacySwitchObserver::OnCameraSWPrivacySwitchStateChanged	CameraPrivacySwitchObserver::on_camera_sw_privacy_switch_state_changed
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	CameraEffectObserver::OnCameraEffectChanged	CameraEffectObserver::on_camera_effect_changed
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	ScopedObservationTraits<media::CameraHalDispatcherImpl, media::CameraEffectObserver>::AddObserver	ScopedObservationTraits::add_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.h	244	ScopedObservationTraits<media::CameraHalDispatcherImpl, media::CameraEffectObserver>::RemoveObserver	ScopedObservationTraits::remove_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	(file)	CameraServiceNames, CameraHalDispatcherDeps, CameraFileSystem, CameraHalDispatcherImpl, Core, ProxyState, ObserverListThreadSafe, VcdInfoObserverImpl, file-path constants
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CreateEnableDisableFile	create_enable_disable_file
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	HasCrosCameraTest	Core::has_cros_camera_test
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	MojoCameraClientObserver::MojoCameraClientObserver	MojoCameraClientObserver::new
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	MojoCameraClientObserver::OnChannelCreated	MojoCameraClientObserver::on_channel_created
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	MojoCameraClientObserver::client	MojoCameraClientObserver::set_client_disconnect_handler
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraClientObserver::Authenticate	CameraClientObserver::authenticate
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::VCDInfoObserverImpl::VCDInfoObserverImpl	VcdInfoObserverImpl::new
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::VCDInfoObserverImpl::~VCDInfoObserverImpl	builtin fields dropped with VcdInfoObserverImpl
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::VCDInfoObserverImpl::OnGetCameraIdToDeviceIdMapping	VcdInfoObserverTarget::on_get_camera_id_to_device_id_mapping
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::VCDInfoObserverImpl::ConnectToVCDInfoMonitorService	VcdInfoObserverImpl::connect_to_vcd_info_monitor_service
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::VCDInfoObserverImpl::ResetMojoInterface	VcdInfoObserverImpl::reset_mojo_interface
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetInstance	CameraHalDispatcherImpl::get_instance
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::StartThreads	Core::start_threads
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::BindCameraServiceOnProxyThread	Core::bind_camera_service_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::TryConnectToCameraService	Core::try_connect_to_camera_service
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::Start	CameraHalDispatcherImpl::start
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddClientObserver	CameraHalDispatcherImpl::add_client_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::IsStarted	CameraHalDispatcherImpl::is_started
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddActiveClientObserver	CameraHalDispatcherImpl::add_active_client_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RemoveActiveClientObserver	CameraHalDispatcherImpl::remove_active_client_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddCameraPrivacySwitchObserver	CameraHalDispatcherImpl::add_camera_privacy_switch_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RemoveCameraPrivacySwitchObserver	CameraHalDispatcherImpl::remove_camera_privacy_switch_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddCameraEffectObserver	CameraHalDispatcherImpl::add_camera_effect_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RemoveCameraEffectObserver	CameraHalDispatcherImpl::remove_camera_effect_observer
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetCameraSWPrivacySwitchState	CameraHalDispatcherImpl::get_camera_sw_privacy_switch_state
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetCameraSWPrivacySwitchState	CameraHalDispatcherImpl::set_camera_sw_privacy_switch_state
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RegisterPluginVmToken	CameraHalDispatcherImpl::register_plugin_vm_token
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::UnregisterPluginVmToken	CameraHalDispatcherImpl::unregister_plugin_vm_token
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddCameraIdToDeviceIdEntry	CameraHalDispatcherImpl::add_camera_id_to_device_id_entry
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CameraHalDispatcherImpl	CameraHalDispatcherImpl::new
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::~CameraHalDispatcherImpl	CameraHalDispatcherImpl::drop
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RegisterClientWithToken	CameraHalDispatcherImpl::register_client_with_token
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CameraDeviceActivityChange	CameraHalDispatcherImpl::camera_device_activity_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CameraPrivacySwitchStateChange	CameraHalDispatcherImpl::camera_privacy_switch_state_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CameraSWPrivacySwitchStateChange	CameraHalDispatcherImpl::camera_sw_privacy_switch_state_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CameraEffectChange	CameraHalDispatcherImpl::camera_effect_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AutoFramingStateChange	CameraHalDispatcherImpl::auto_framing_state_change
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetTokenForTrustedClient	CameraHalDispatcherImpl::get_token_for_trusted_client
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetCameraSWPrivacySwitchStateOnProxyThread	Core::get_camera_sw_privacy_switch_state_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetCameraSWPrivacySwitchStateOnProxyThread	Core::set_camera_sw_privacy_switch_state_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RegisterClientWithTokenOnProxyThread	Core::register_client_with_token_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::AddClientObserverOnProxyThread	Core::add_client_observer_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::EstablishMojoChannel	Core::establish_mojo_channel
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::OnGetCameraModule	Core::on_get_camera_module
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::OnPeerConnected	missing the calls on the pipe are not served: chromium-mojom has no conversion from a raw Handle to a typed PendingReceiver, and no CameraHalDispatcher trait
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::OnCameraServiceConnectionError	Core::on_camera_service_connection_error
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::OnCameraHalClientConnectionError	Core::on_camera_hal_client_connection_error
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::CleanupClientOnProxyThread	Core::cleanup_client_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RemoveClientObserversOnProxyThread	Core::remove_client_observers_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::RemoveClientObservers	CameraHalDispatcherImpl::remove_client_observers
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::StopOnProxyThread	Core::stop_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetAutoFramingState	CameraHalDispatcherImpl::set_auto_framing_state
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetAutoFramingStateOnProxyThread	Core::set_auto_framing_state_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetAutoFramingSupported	CameraHalDispatcherImpl::get_auto_framing_supported
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetAutoFramingSupportedOnProxyThread	Core::get_auto_framing_supported_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetCameraEffects	CameraHalDispatcherImpl::set_camera_effects
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::SetCameraEffectsOnProxyThread	Core::set_camera_effects_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::OnSetCameraEffectsCompleteOnProxyThread	Core::on_set_camera_effects_complete_on_proxy_thread
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetDeviceIdFromCameraId	Core::get_device_id_from_camera_id
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetDeviceIdsFromCameraIds	Core::get_device_ids_from_camera_ids
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::GetTokenManagerForTesting	CameraHalDispatcherImpl::get_token_manager_for_testing
+media/capture/video/chromeos/camera_hal_dispatcher_impl.cc	748	CameraHalDispatcherImpl::Request	CameraHalDispatcherImpl::request
+media/capture/video/video_capture_buffer_handle.h	24	(file)	VideoCaptureBufferHandle trait
+media/capture/video/video_capture_buffer_handle.h	24	VideoCaptureBufferHandle::~VideoCaptureBufferHandle	builtin Drop
+media/capture/video/video_capture_buffer_handle.h	24	VideoCaptureBufferHandle::mapped_size	mapped_size
+media/capture/video/video_capture_buffer_handle.h	24	VideoCaptureBufferHandle::data	data
+media/capture/video/video_capture_buffer_handle.h	24	VideoCaptureBufferHandle::const_data	const_data
+media/capture/video/video_capture_buffer_handle.cc	16	(file)	NullHandle struct
+media/capture/video/video_capture_buffer_handle.cc	16	NullHandle::mapped_size	NullHandle::mapped_size
+media/capture/video/video_capture_buffer_handle.cc	16	NullHandle::data	NullHandle::data
+media/capture/video/video_capture_buffer_handle.cc	16	NullHandle::const_data	NullHandle::const_data
+media/capture/video/video_capture_feedback.h	35	(file)	VideoCaptureFeedback struct and VideoCaptureFeedbackCB
+media/capture/video/video_capture_feedback.cc	54	(file)	VideoCaptureFeedback struct defaults
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::VideoCaptureFeedback	VideoCaptureFeedback::new
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::Combine	VideoCaptureFeedback::combine
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::Empty	VideoCaptureFeedback::empty
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::WithUtilization	VideoCaptureFeedback::with_utilization
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::WithMaxFramerate	VideoCaptureFeedback::with_max_framerate
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::WithMaxPixels	VideoCaptureFeedback::with_max_pixels
+media/capture/video/video_capture_feedback.cc	54	VideoCaptureFeedback::RequireMapped	VideoCaptureFeedback::require_mapped
+media/audio/agc_audio_stream.h	77	(file)	INTERVAL_BETWEEN_VOLUME_UPDATES, Shared, interval_as_duration
+media/audio/agc_audio_stream.h	77	AgcAudioStream::AgcAudioStream	AgcAudioStream::new
+media/audio/agc_audio_stream.h	77	AgcAudioStream::~AgcAudioStream	AgcAudioStream::drop
+media/audio/agc_audio_stream.h	77	AgcAudioStream::StartAgc	AgcAudioStream::start_agc
+media/audio/agc_audio_stream.h	77	AgcAudioStream::StopAgc	AgcAudioStream::stop_agc
+media/audio/agc_audio_stream.h	77	AgcAudioStream::UpdateAgcVolume	AgcAudioStream::update_agc_volume
+media/audio/agc_audio_stream.h	77	AgcAudioStream::GetAgcVolume	AgcAudioStream::get_agc_volume
+media/audio/agc_audio_stream.h	77	AgcAudioStream::GetAutomaticGainControl	AgcAudioStream::get_automatic_gain_control
+media/audio/agc_audio_stream.h	77	AgcAudioStream::SetAutomaticGainControl	AgcAudioStream::set_automatic_gain_control
+media/audio/agc_audio_stream.h	77	AgcAudioStream::QueryAndStoreNewMicrophoneVolume	Shared::query_and_store_new_microphone_volume
+media/webrtc/audio_delay_stats_reporter.h	23	(file)	AudioDelayStatsReporter struct
+media/webrtc/audio_delay_stats_reporter.cc	62	(file)	histogram name constants
+media/webrtc/audio_delay_stats_reporter.cc	62	CalculateVariance	calculate_variance
+media/webrtc/audio_delay_stats_reporter.cc	62	AudioDelayStatsReporter::AudioDelayStatsReporter	AudioDelayStatsReporter::new
+media/webrtc/audio_delay_stats_reporter.cc	62	AudioDelayStatsReporter::~AudioDelayStatsReporter	builtin Drop
+media/webrtc/audio_delay_stats_reporter.cc	62	AudioDelayStatsReporter::ReportDelay	AudioDelayStatsReporter::report_delay
+media/capabilities/bucket_utility.h	11	(file)	get_size_bucket, get_fps_bucket, get_webrtc_pixels_bucket, get_webrtc_pixels_bucket_index
+media/capabilities/bucket_utility.cc	79	(file)	bucket tables and boundaries
+media/capabilities/bucket_utility.cc	79	GetSizeBucket	get_size_bucket
+media/capabilities/bucket_utility.cc	79	GetFpsBucket	get_fps_bucket
+media/capabilities/bucket_utility.cc	79	GetWebrtcPixelsBucket	get_webrtc_pixels_bucket
+media/capabilities/bucket_utility.cc	79	GetWebrtcPixelsBucketIndex	get_webrtc_pixels_bucket_index

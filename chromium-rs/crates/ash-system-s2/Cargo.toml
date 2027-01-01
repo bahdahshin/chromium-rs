@@ -1,0 +1,19 @@
+[package]
+name = "ash-system-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's ash/system"
+
+[lints]
+workspace = true
+
+[dependencies]
+ash-public-s2 = { path = "../ash-public-s2" }
+ash-public-s4 = { path = "../ash-public-s4" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+ui-accessibility-s2 = { path = "../ui-accessibility-s2" }
+ui-gfx-s1 = { path = "../ui-gfx-s1" }
+url-s2 = { path = "../url-s2" }

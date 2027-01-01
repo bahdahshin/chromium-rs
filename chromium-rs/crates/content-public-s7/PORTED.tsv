@@ -1,0 +1,331 @@
+# C++ file	lines	function	in Rust
+content/public/browser/web_ui.h	113	(file)	WebUI (trait), TypeID, NO_WEB_UI, MessageCallback, and the GetValue helpers
+content/public/browser/web_ui.h	113	WebUI::~WebUI	builtin Drop
+content/public/browser/web_ui.h	113	WebUI::GetWebContents	get_web_contents
+content/public/browser/web_ui.h	113	WebUI::GetController	get_controller
+content/public/browser/web_ui.h	113	WebUI::SetController	set_controller
+content/public/browser/web_ui.h	113	WebUI::GetRenderFrameHost	get_render_frame_host
+content/public/browser/web_ui.h	113	WebUI::GetDeviceScaleFactor	get_device_scale_factor
+content/public/browser/web_ui.h	113	WebUI::GetOverriddenTitle	get_overridden_title
+content/public/browser/web_ui.h	113	WebUI::OverrideTitle	override_title
+content/public/browser/web_ui.h	113	WebUI::GetBindings	get_bindings
+content/public/browser/web_ui.h	113	WebUI::SetBindings	set_bindings
+content/public/browser/web_ui.h	113	WebUI::GetRequestableSchemes	get_requestable_schemes
+content/public/browser/web_ui.h	113	WebUI::AddRequestableScheme	add_requestable_scheme
+content/public/browser/web_ui.h	113	WebUI::AddMessageHandler	add_message_handler
+content/public/browser/web_ui.h	113	WebUI::RegisterMessageCallback	register_message_callback
+content/public/browser/web_ui.h	113	WebUI::RegisterHandlerCallback	register_handler_callback
+content/public/browser/web_ui.h	113	WebUI::ProcessWebUIMessage	process_web_ui_message
+content/public/browser/web_ui.h	113	WebUI::CanCallJavascript	can_call_javascript
+content/public/browser/web_ui.h	113	WebUI::CallJavascriptFunctionUnsafe	WebUI::call_javascript_function_unsafe
+content/public/browser/web_ui.h	113	WebUI::CallJavascriptFunctionUnsafe	WebUI::call_javascript_function_unsafe
+content/public/browser/web_ui.h	113	WebUI::CallJavascriptFunctionUnsafe	WebUI::call_javascript_function_unsafe
+content/public/browser/web_ui.h	113	WebUI::GetHandlersForTesting	get_handlers_for_testing
+content/public/browser/web_ui.h	113	WebUI::Call<std::index_sequence<Is...>, Args...>::Impl	Call::call_impl
+content/public/browser/web_ui.h	113	WebUI::GetValue<bool>	get_value_bool
+content/public/browser/web_ui.h	113	WebUI::GetValue<int>	get_value_int
+content/public/browser/web_ui.h	113	WebUI::GetValue<const std::string&>	get_value_string
+content/public/browser/web_ui.h	113	WebUI::GetValue<const base::DictValue&>	get_value_dict
+content/public/browser/web_ui.h	113	WebUI::GetValue<const base::ListValue&>	get_value_list
+content/public/browser/web_ui.h	113	WebUI::kNoWebUI	NO_WEB_UI
+content/public/browser/web_ui.h	113	WebUI::GetJavascriptCall	missing defined in content/browser/webui/web_ui_impl.cc which is not in this slice
+content/public/browser/web_ui.h	113	WebUI::GetJavascriptCall	missing defined in content/browser/webui/web_ui_impl.cc which is not in this slice
+content/public/browser/web_ui_message_handler.h	57	(file)	WebUIMessageHandler (trait) and WebUIMessageHandlerState
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::RegisterMessages	register_messages
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::OnJavascriptAllowed	on_javascript_allowed
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::OnJavascriptDisallowed	on_javascript_disallowed
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::FireWebUIListener	fire_web_ui_listener
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::CallJavascriptFunction	call_javascript_function
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::web_ui	web_ui
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::set_web_ui	set_web_ui
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::AllowJavascript	allow_javascript
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::AllowJavascriptForTesting	allow_javascript_for_testing
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::DisallowJavascript	disallow_javascript
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::IsJavascriptAllowed	is_javascript_allowed
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::ResolveJavascriptCallback	resolve_javascript_callback
+content/public/browser/web_ui_message_handler.h	57	WebUIMessageHandler::RejectJavascriptCallback	reject_javascript_callback
+content/public/browser/background_fetch_delegate.h	101	(file)	BackgroundFetchDelegate (trait), BackgroundFetchDelegateClient (trait), BackgroundFetchPermission
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::~Client	builtin Drop
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnJobCancelled	on_job_cancelled
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnDownloadStarted	on_download_started
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnDownloadUpdated	on_download_updated
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnDownloadComplete	on_download_complete
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnUIActivated	on_ui_activated
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::OnUIUpdated	on_ui_updated
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Client::GetUploadData	get_upload_data
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::GetIconDisplaySize	get_icon_display_size
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::CreateDownloadJob	create_download_job
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::DownloadUrl	download_url
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::Abort	abort
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::MarkJobComplete	mark_job_complete
+content/public/browser/background_fetch_delegate.h	101	BackgroundFetchDelegate::UpdateUI	update_ui
+content/public/browser/background_fetch_delegate.cc	14	(file)	GetUploadDataResponse (struct; its special members are defaults)
+content/public/browser/background_fetch_description.h	44	(file)	BackgroundFetchDescription (struct)
+content/public/browser/background_fetch_description.cc	31	(file)	(file) only the constructor, the rest is defaulted
+content/public/browser/background_fetch_description.cc	31	BackgroundFetchDescription::BackgroundFetchDescription	BackgroundFetchDescription::new
+content/public/browser/audio_stream_broker.h	97	(file)	AudioStreamBroker, LoopbackSink, LoopbackSource (traits), AudioStreamBrokerFactory (trait)
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::LoopbackSink::OnSourceGone	LoopbackSink::on_source_gone
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::LoopbackSource::AddLoopbackSink	LoopbackSource::add_loopback_sink
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::LoopbackSource::RemoveLoopbackSink	LoopbackSource::remove_loopback_sink
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::LoopbackSource::GetGroupID	LoopbackSource::get_group_id
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::CreateStream	AudioStreamBroker::create_stream
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::render_process_id	AudioStreamBroker::render_process_id
+content/public/browser/audio_stream_broker.h	97	AudioStreamBroker::render_frame_id	AudioStreamBroker::render_frame_id
+content/public/browser/audio_stream_broker.h	97	AudioStreamBrokerFactory::CreateAudioInputStreamBroker	AudioStreamBrokerFactory::create_audio_input_stream_broker
+content/public/browser/audio_stream_broker.h	97	AudioStreamBrokerFactory::CreateAudioLoopbackStreamBroker	AudioStreamBrokerFactory::create_audio_loopback_stream_broker
+content/public/browser/audio_stream_broker.h	97	AudioStreamBrokerFactory::CreateAudioOutputStreamBroker	AudioStreamBrokerFactory::create_audio_output_stream_broker
+content/public/browser/audio_stream_broker.h	97	AudioStreamBrokerFactory::CreateImpl	missing defined in content/browser/media/audio_stream_broker_impl.cc (it returns AudioStreamBrokerFactoryImpl) which is not in this slice
+content/public/browser/audio_stream_broker.cc	14	(file)	AudioStreamBrokerState (the data of the base class)
+content/public/browser/audio_stream_broker.cc	14	AudioStreamBroker::AudioStreamBroker	AudioStreamBrokerState::new
+content/public/browser/authenticator_common.h	51	(file)	AuthenticatorCommon (trait) and its callback types
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::MakeCredential	make_credential
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::GetCredential	get_credential
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::IsUserVerifyingPlatformAuthenticatorAvailable	is_user_verifying_platform_authenticator_available
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::IsConditionalMediationAvailable	is_conditional_mediation_available
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::Cancel	cancel
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::Cleanup	cleanup
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::DisableUI	disable_ui
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::DisableTLSCheck	disable_tls_check
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::GetRenderFrameHost	get_render_frame_host
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::EnableRequestProxyExtensionsAPISupport	enable_request_proxy_extensions_api_support
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::IsGetMatchingCredentialIdsSupported	is_get_matching_credential_ids_supported
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::GetMatchingCredentialIds	get_matching_credential_ids
+content/public/browser/authenticator_common.h	51	AuthenticatorCommon::Create	missing defined in content/browser/webauth/authenticator_common_impl.cc which is not in this slice
+content/public/browser/background_fetch_response.h	54	(file)	BackgroundFetchResponse and BackgroundFetchResult (structs), BackgroundFetchResult::FailureReason
+content/public/browser/background_fetch_response.cc	35	(file)	(file) only the constructors, the rest is defaulted
+content/public/browser/background_fetch_response.cc	35	BackgroundFetchResponse::BackgroundFetchResponse	BackgroundFetchResponse::new
+content/public/browser/background_fetch_response.cc	35	BackgroundFetchResult::BackgroundFetchResult	BackgroundFetchResult::new_failed
+content/public/browser/background_fetch_response.cc	35	BackgroundFetchResult::BackgroundFetchResult	BackgroundFetchResult::new_file
+content/public/browser/background_fetch_response.cc	35	BackgroundFetchResult::BackgroundFetchResult	BackgroundFetchResult::new_in_memory
+content/public/browser/background_sync_registration.h	57	(file)	BackgroundSyncRegistration (struct with accessors)
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::options	BackgroundSyncRegistration::options
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::options	BackgroundSyncRegistration::options_mut
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::sync_state	sync_state
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_sync_state	set_sync_state
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::num_attempts	num_attempts
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_num_attempts	set_num_attempts
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::max_attempts	max_attempts
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_max_attempts	set_max_attempts
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::delay_until	delay_until
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_delay_until	set_delay_until
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::resolved	resolved
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_resolved	set_resolved
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::sync_type	sync_type
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::origin	origin
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::set_origin	set_origin
+content/public/browser/background_sync_registration.h	57	BackgroundSyncRegistration::is_suspended	is_suspended
+content/public/browser/background_sync_registration.cc	23	(file)	(file) the constructors are defaults
+content/public/browser/background_sync_registration.cc	23	BackgroundSyncRegistration::Equals	BackgroundSyncRegistration::equals
+content/public/browser/background_sync_registration.cc	23	BackgroundSyncRegistration::IsFiring	BackgroundSyncRegistration::is_firing
+content/public/browser/bluetooth_chooser.h	36	(file)	BluetoothChooser (trait), BluetoothChooserEvent, AdapterPresence, DiscoveryState, EventHandler
+content/public/browser/bluetooth_chooser.h	36	BluetoothChooser::BluetoothChooser	builtin Default (the trait has no state)
+content/public/browser/bluetooth_chooser.h	36	BluetoothChooser::SetAdapterPresence	set_adapter_presence
+content/public/browser/bluetooth_chooser.h	36	BluetoothChooser::ShowDiscoveryState	show_discovery_state
+content/public/browser/bluetooth_chooser.h	36	BluetoothChooser::AddOrUpdateDevice	add_or_update_device
+content/public/browser/bluetooth_chooser.cc	7	(file)	(file) the default bodies are trait default methods
+content/public/browser/bluetooth_chooser.cc	7	BluetoothChooser::~BluetoothChooser	builtin Drop
+content/public/browser/bluetooth_chooser.cc	7	BluetoothChooser::CanAskForScanningPermission	BluetoothChooser::can_ask_for_scanning_permission
+content/public/browser/child_process_security_policy.h	93	(file)	ChildProcessSecurityPolicy (trait) and IsolatedOriginSource
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::~ChildProcessSecurityPolicy	builtin Drop
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::RegisterWebSafeScheme	register_web_safe_scheme
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::RegisterWebSafeIsolatedScheme	register_web_safe_isolated_scheme
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::IsWebSafeScheme	is_web_safe_scheme
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantReadFile	grant_read_file
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCreateReadWriteFile	grant_create_read_write_file
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCopyInto	grant_copy_into
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantDeleteFrom	grant_delete_from
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanRequestURL	can_request_url
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanReadFile	can_read_file
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanCreateReadWriteFile	can_create_read_write_file
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantReadFileSystem	grant_read_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantWriteFileSystem	grant_write_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCreateFileForFileSystem	grant_create_file_for_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCreateReadWriteFileSystem	grant_create_read_write_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCopyIntoFileSystem	grant_copy_into_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantDeleteFromFileSystem	grant_delete_from_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCommitOrigin	grant_commit_origin
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantRequestOrigin	grant_request_origin
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantCommitScheme	grant_commit_scheme
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantRequestScheme	grant_request_scheme
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanReadFileSystem	can_read_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanReadWriteFileSystem	can_read_write_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanCopyIntoFileSystem	can_copy_into_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanDeleteFromFileSystem	can_delete_from_file_system
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::HasWebUIBindings	has_web_ui_bindings
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantSendMidiMessage	grant_send_midi_message
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GrantSendMidiSysExMessage	grant_send_midi_sys_ex_message
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::CanAccessDataForOrigin	can_access_data_for_origin
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::HostsOrigin	hosts_origin
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::AddFutureIsolatedOrigins	ChildProcessSecurityPolicy::add_future_isolated_origins
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::AddFutureIsolatedOrigins	ChildProcessSecurityPolicy::add_future_isolated_origins_str
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::IsGloballyIsolatedOriginForTesting	is_globally_isolated_origin_for_testing
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GetIsolatedOrigins	get_isolated_origins
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::IsIsolatedSiteFromSource	is_isolated_site_from_source
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::ClearIsolatedOriginsForTesting	clear_isolated_origins_for_testing
+content/public/browser/child_process_security_policy.h	93	ChildProcessSecurityPolicy::GetInstance	missing defined in content/browser/security/cpsp/child_process_security_policy_impl.cc which is not in this slice
+content/public/browser/console_message.h	31	(file)	ConsoleMessage (struct), LOGGING_* severities
+content/public/browser/console_message.h	31	ConsoleMessage::ConsoleMessage	ConsoleMessage::new
+content/public/browser/console_message.cc	54	(file)	message_source_to_string, console_message_level_to_log_severity
+content/public/browser/console_message.cc	54	ConsoleMessageLevelToLogSeverity	console_message_level_to_log_severity
+content/public/browser/console_message.cc	54	MessageSourceToString	message_source_to_string
+content/public/browser/devtools_agent_host_client.h	41	(file)	DevToolsAgentHostClient (trait), PeerMetadata, TransportType
+content/public/browser/devtools_agent_host_client.h	41	DevToolsAgentHostClient::DispatchProtocolMessage	dispatch_protocol_message
+content/public/browser/devtools_agent_host_client.h	41	DevToolsAgentHostClient::AgentHostClosed	agent_host_closed
+content/public/browser/devtools_agent_host_client.cc	39	(file)	(file) the defaults are default trait methods
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::MayAttachToRenderFrameHost	may_attach_to_render_frame_host
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::MayAttachToWorker	may_attach_to_worker
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::MayAttachToURL	may_attach_to_url
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::IsTrusted	is_trusted
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::MayReadLocalFiles	may_read_local_files
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::MayWriteLocalFiles	may_write_local_files
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::UsesBinaryProtocol	uses_binary_protocol
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::AllowUnsafeOperations	allow_unsafe_operations
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::GetNavigationInitiatorOrigin	get_navigation_initiator_origin
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::GetTypeForMetrics	get_type_for_metrics
+content/public/browser/devtools_agent_host_client.cc	39	DevToolsAgentHostClient::GetPeerMetadata	get_peer_metadata
+content/public/browser/devtools_agent_host_observer.h	21	(file)	DevToolsAgentHostObserver (trait)
+content/public/browser/devtools_agent_host_observer.cc	27	(file)	TerminationStatus (enum)
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::~DevToolsAgentHostObserver	builtin Drop
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::ShouldForceDevToolsAgentHostCreation	should_force_dev_tools_agent_host_creation
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostCreated	dev_tools_agent_host_created
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostNavigated	dev_tools_agent_host_navigated
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostProcessChanged	dev_tools_agent_host_process_changed
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostAttached	dev_tools_agent_host_attached
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostDetached	dev_tools_agent_host_detached
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostDestroyed	dev_tools_agent_host_destroyed
+content/public/browser/devtools_agent_host_observer.cc	27	DevToolsAgentHostObserver::DevToolsAgentHostCrashed	dev_tools_agent_host_crashed
+content/public/browser/devtools_agent_host.h	127	(file)	DevToolsAgentHost (trait), RemoteDebuggingServerMode, TYPE_* constants, READ_FD, WRITE_FD
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::CreateIOStreamFromData	create_io_stream_from_data
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::AttachClient	attach_client
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::DetachClient	detach_client
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::IsAttached	is_attached
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::DispatchProtocolMessage	dispatch_protocol_message
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::InspectElement	inspect_element
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetId	get_id
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetParentId	get_parent_id
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetOpenerId	get_opener_id
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::CanAccessOpener	can_access_opener
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetOpenerFrameId	get_opener_frame_id
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetParentFrameId	get_parent_frame_id
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetWebContents	get_web_contents
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetBrowserContext	get_browser_context
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::DisconnectWebContents	disconnect_web_contents
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::ConnectWebContents	connect_web_contents
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetType	get_type
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetTitle	get_title
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetDescription	get_description
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetURL	get_url
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetFaviconURL	get_favicon_url
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetFrontendURL	get_frontend_url
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::Activate	activate
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::Reload	reload
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::Close	close
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetLastActivityTime	get_last_activity_time
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::ForceDetachAllSessions	force_detach_all_sessions
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetProcessHost	get_process_host
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::GetStoragePartition	get_storage_partition
+content/public/browser/devtools_agent_host.h	127	DevToolsAgentHost::~DevToolsAgentHost	builtin Drop
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeTab	TYPE_TAB
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypePage	TYPE_PAGE
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeFrame	TYPE_FRAME
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeDedicatedWorker	TYPE_DEDICATED_WORKER
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeSharedWorker	TYPE_SHARED_WORKER
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeServiceWorker	TYPE_SERVICE_WORKER
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeWorklet	TYPE_WORKLET
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeBrowser	TYPE_BROWSER
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeGuest	TYPE_GUEST
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeOther	TYPE_OTHER
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeAuctionWorklet	TYPE_AUCTION_WORKLET
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeAssistiveTechnology	TYPE_ASSISTIVE_TECHNOLOGY
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kTypeBrowserUI	TYPE_BROWSER_UI
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kReadFD	READ_FD
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::kWriteFD	WRITE_FD
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetProtocolVersion	get_protocol_version
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::IsSupportedProtocolVersion	is_supported_protocol_version
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetForId	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetOrCreateFor	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetForTab	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetOrCreateForTab	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::HasFor	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetForServiceWorker	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::Forward	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::CreateForBrowser	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::CreateForDiscovery	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::IsDebuggerAttached	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetAll	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetOrCreateAll	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::StartRemoteDebuggingServer	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::StopRemoteDebuggingServer	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::GetRemoteDebuggingServerAddress	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::StartRemoteDebuggingPipeHandler	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::StopRemoteDebuggingPipeHandler	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::AddObserver	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::RemoveObserver	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_agent_host.h	273	DevToolsAgentHost::DetachAllClients	missing defined in content/browser/devtools/devtools_agent_host_impl.cc (the global DevTools registry) which is not in this slice
+content/public/browser/devtools_background_services_context.h	38	(file)	DevToolsBackgroundService (enum), DevToolsBackgroundServicesContext (trait)
+content/public/browser/devtools_background_services_context.h	38	DevToolsBackgroundServicesContext::IsRecording	is_recording
+content/public/browser/devtools_background_services_context.h	38	DevToolsBackgroundServicesContext::LogBackgroundServiceEvent	log_background_service_event
+content/public/browser/file_system_access_permission_grant.h	59	(file)	FileSystemAccessPermissionGrant (trait), PermissionRequestOutcome, UserActivationState, FileSystemAccessPermissionGrantObserver (trait)
+content/public/browser/file_system_access_permission_grant.h	59	FileSystemAccessPermissionGrant::GetStatus	get_status
+content/public/browser/file_system_access_permission_grant.h	59	FileSystemAccessPermissionGrant::GetPath	get_path
+content/public/browser/file_system_access_permission_grant.h	59	FileSystemAccessPermissionGrant::GetDisplayName	get_display_name
+content/public/browser/file_system_access_permission_grant.h	59	FileSystemAccessPermissionGrant::RequestPermission	request_permission
+content/public/browser/file_system_access_permission_grant.h	59	FileSystemAccessPermissionGrant::Observer::OnPermissionStatusChanged	FileSystemAccessPermissionGrantObserver::on_permission_status_changed
+content/public/browser/file_system_access_permission_grant.cc	24	(file)	(file) the constructors are defaults
+content/public/browser/file_system_access_permission_grant.cc	24	FileSystemAccessPermissionGrant:: RequestPermissionForPickerAcceptedByDevTools	FileSystemAccessPermissionGrant::request_permission_for_picker_accepted_by_dev_tools
+content/public/browser/file_system_access_permission_grant.cc	24	FileSystemAccessPermissionGrant::AddObserver	add_observer
+content/public/browser/file_system_access_permission_grant.cc	24	FileSystemAccessPermissionGrant::RemoveObserver	remove_observer
+content/public/browser/file_system_access_permission_grant.cc	24	FileSystemAccessPermissionGrant::NotifyPermissionStatusChanged	notify_permission_status_changed
+content/public/browser/file_system_access_write_item.h	33	(file)	FileSystemAccessWriteItem (struct)
+content/public/browser/file_system_access_write_item.cc	5	(file)	(file) the constructor and destructor are defaults
+content/public/browser/file_system_access_permission_context.h	142	(file)	PathType, PathInfo, AccessTrigger, HandleType, SensitiveEntryResult, AfterWriteCheckResult, FileSystemAccessPermissionContext (trait)
+content/public/browser/file_system_access_permission_context.h	142	PathInfo::PathInfo	PathInfo::from_path
+content/public/browser/file_system_access_permission_context.h	142	PathInfo::PathInfo	PathInfo::from_path_bytes
+content/public/browser/file_system_access_permission_context.h	142	PathInfo::PathInfo	PathInfo::with_type
+content/public/browser/file_system_access_permission_context.h	142	PathInfo::PathInfo	PathInfo::with_display_name
+content/public/browser/file_system_access_permission_context.h	142	PathInfo::PathInfo	PathInfo::with_type_and_display_name
+content/public/browser/file_system_access_permission_context.h	142	operator<<	builtin Display (prints the type, path and display name)
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::GetReadPermissionGrant	get_read_permission_grant
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::GetWritePermissionGrant	get_write_permission_grant
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::ConfirmSensitiveEntryAccess	confirm_sensitive_entry_access
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::PerformAfterWriteChecks	perform_after_write_checks
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::IsFileTypeDangerous	is_file_type_dangerous
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::CanShowFilePicker	can_show_file_picker
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::CanObtainReadPermission	can_obtain_read_permission
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::CanObtainWritePermission	can_obtain_write_permission
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::SetLastPickedDirectory	set_last_picked_directory
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::GetLastPickedDirectory	get_last_picked_directory
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::GetWellKnownDirectoryPath	get_well_known_directory_path
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::GetPickerTitle	get_picker_title
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::NotifyEntryMoved	notify_entry_moved
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::NotifyEntryModified	notify_entry_modified
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::NotifyEntryRemovalAttempted	notify_entry_removal_attempted
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::OnFileCreatedFromShowSaveFilePicker	on_file_created_from_show_save_file_picker
+content/public/browser/file_system_access_permission_context.h	142	FileSystemAccessPermissionContext::CheckPathsAgainstEnterprisePolicy	check_paths_against_enterprise_policy
+content/public/browser/installability_error.h	29	(file)	InstallabilityErrorArgument and InstallabilityError (structs)
+content/public/browser/installability_error.cc	26	(file)	(file) the special members are defaults
+content/public/browser/installability_error.cc	26	InstallabilityErrorArgument::InstallabilityErrorArgument	InstallabilityErrorArgument::new
+content/public/browser/installability_error.cc	26	InstallabilityError::InstallabilityError	InstallabilityError::new
+content/public/browser/installability_error.cc	26	operator<<	builtin Display (prints the ID and the arguments)
+content/public/browser/mojo_binder_policy_map.h	37	(file)	MojoBinderNonAssociatedPolicy, MojoBinderAssociatedPolicy, MojoBinderPolicyMap (trait), MojoInterfaceName
+content/public/browser/mojo_binder_policy_map.h	37	MojoBinderPolicyMap::SetAssociatedPolicy	set_associated_policy
+content/public/browser/mojo_binder_policy_map.h	37	MojoBinderPolicyMap::SetNonAssociatedPolicy	set_non_associated_policy
+content/public/browser/mojo_binder_policy_map.h	37	MojoBinderPolicyMap::SetPolicyByName	MojoBinderPolicyMap::set_policy_by_name_associated
+content/public/browser/mojo_binder_policy_map.h	37	MojoBinderPolicyMap::SetPolicyByName	MojoBinderPolicyMap::set_policy_by_name_non_associated
+content/public/browser/page_manifest_manager.h	37	(file)	PageManifestManager (trait)
+content/public/browser/page_manifest_manager.h	37	PageManifestManager::GetSpecifiedManifest	get_specified_manifest
+content/public/browser/page_manifest_manager.h	37	PageManifestManager::GetAllSpecifiedManifests	get_all_specified_manifests
+content/public/browser/page_manifest_manager.h	37	PageManifestManager::ParseManifestFromString	parse_manifest_from_string
+content/public/browser/page_manifest_manager.h	95	PageManifestManager::GetOrCreate	missing defined in content/browser/manifest/manifest_manager_host.cc which is not in this slice
+content/public/browser/permission_request_description.h	36	(file)	PermissionRequestDescription (struct)
+content/public/browser/permission_request_description.cc	47	(file)	(file) the move and destructor are defaults
+content/public/browser/permission_request_description.cc	47	PermissionRequestDescription::PermissionRequestDescription	PermissionRequestDescription::new
+content/public/browser/permission_request_description.cc	47	PermissionRequestDescription::PermissionRequestDescription	PermissionRequestDescription::from_permission
+content/public/browser/permission_request_description.cc	47	PermissionRequestDescription::PermissionRequestDescription	PermissionRequestDescription::with_embedded_descriptor
+content/public/browser/permission_request_description.cc	47	PermissionRequestDescription::PermissionRequestDescription	builtin Clone (derived, copies the same fields)
+content/public/browser/permission_request_description.cc	47	PermissionRequestDescription::operator==	builtin PartialEq (compares the user gesture, permissions and embedded descriptor)
+content/public/browser/permission_result.h	40	(file)	PermissionStatusSource (enum), PermissionResult (struct), PermissionStatus (alias)
+content/public/browser/permission_result.cc	24	(file)	(file) the move and destructor are defaults
+content/public/browser/permission_result.cc	24	PermissionResult::PermissionResult	builtin Default (status ASK, source UNSPECIFIED)
+content/public/browser/permission_result.cc	24	PermissionResult::PermissionResult	PermissionResult::new
+content/public/browser/permission_result.cc	24	PermissionResult::PermissionResult	builtin Clone (derived)

@@ -1,0 +1,91 @@
+# C++ file	lines	function	in Rust
+components/device_event_log/device_event_log_impl.h	78	(file)	DeviceEventLogImpl
+components/device_event_log/device_event_log_impl.h	78	DeviceEventLogImpl::max_entries	DeviceEventLogImpl::max_entries
+components/device_event_log/device_event_log_impl.h	78	DeviceEventLogImpl::set_max_entries_for_test	DeviceEventLogImpl::set_max_entries_for_test
+components/device_event_log/device_event_log_impl.cc	460	(file)	LogEntry
+components/device_event_log/device_event_log_impl.cc	460	GetLogTypeString	get_log_type_string
+components/device_event_log/device_event_log_impl.cc	460	GetLogTypeFromString	get_log_type_from_string
+components/device_event_log/device_event_log_impl.cc	460	DateAndTimeWithMicroseconds	date_and_time_with_microseconds
+components/device_event_log/device_event_log_impl.cc	460	TimeWithSeconds	time_with_seconds
+components/device_event_log/device_event_log_impl.cc	460	TimeWithMillieconds	time_with_milliseconds
+components/device_event_log/device_event_log_impl.cc	460	UnixTime	time_format_unix
+components/device_event_log/device_event_log_impl.cc	460	LogEntryToString	log_entry_to_string
+components/device_event_log/device_event_log_impl.cc	460	LogEntryToDictionary	log_entry_to_dictionary
+components/device_event_log/device_event_log_impl.cc	460	LogEntryAsJSON	log_entry_as_json
+components/device_event_log/device_event_log_impl.cc	460	SendLogEntryToVLogOrErrorLog	send_log_entry_to_vlog_or_error_log
+components/device_event_log/device_event_log_impl.cc	460	LogEntryMatches	log_entry_matches
+components/device_event_log/device_event_log_impl.cc	460	LogEntryMatchesTypes	log_entry_matches_types
+components/device_event_log/device_event_log_impl.cc	460	GetFormat	get_format
+components/device_event_log/device_event_log_impl.cc	460	GetLogTypes	get_log_types
+components/device_event_log/device_event_log_impl.cc	460	IncreaseLogEntryCount	increase_log_entry_count
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::SendToVLogOrErrorLog	DeviceEventLogImpl::send_to_vlog_or_error_log
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::DeviceEventLogImpl	DeviceEventLogImpl::new
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::AddEntry	DeviceEventLogImpl::add_entry
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::AddEntryWithTimestampForTesting	DeviceEventLogImpl::add_entry_with_timestamp_for_testing
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::AddLogEntry	DeviceEventLogImpl::add_log_entry
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::RemoveEntry	DeviceEventLogImpl::remove_entry
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::GetAsString	DeviceEventLogImpl::get_as_string
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::ClearAll	DeviceEventLogImpl::clear_all
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::Clear	DeviceEventLogImpl::clear
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::GetCountByLevelForTesting	DeviceEventLogImpl::get_count_by_level_for_testing
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::LogEntry::LogEntry	LogEntry::new
+components/device_event_log/device_event_log_impl.cc	460	DeviceEventLogImpl::LogEntry::LogEntry	LogEntry::new
+components/webauthn/core/browser/client_data_json.h	34	(file)	ClientDataRequestType, ClientDataJsonParams
+components/webauthn/core/browser/client_data_json.cc	90	(file)	builtin no code outside functions
+components/webauthn/core/browser/client_data_json.cc	90	ClientDataJsonParams::ClientDataJsonParams	ClientDataJsonParams::new
+components/webauthn/core/browser/client_data_json.cc	90	ToJSONString	to_json_string
+components/webauthn/core/browser/client_data_json.cc	90	BuildClientDataJson	build_client_data_json (and build_client_data_json_with_random)
+components/webauthn/core/browser/webauthn_request_outcome_enums.h	87	(file)	GetAssertionOutcome, MakeCredentialOutcome, AuthenticationRequestMode, CredentialRequestResult, CredentialRequestResult::MAX_VALUE
+components/webauthn/core/browser/webauthn_metrics_util.h	37	(file)	GpmMakeCredentialEvents, GpmGetAssertionEvents, PasskeyUpgradeResult
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	(file)	PASSKEY_COUNT_EXCLUSIVE_MAX (kPasskeyCountMax), GpmMakeCredentialEvents, GpmGetAssertionEvents, PasskeyUpgradeResult
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordConditionalUiPasskeyCount	record_conditional_ui_passkey_count
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordGPMMakeCredentialEvent	record_gpm_make_credential_event
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordGPMGetAssertionEvent	record_gpm_get_assertion_event
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordPasskeyUpgradeResultHistogram	record_passkey_upgrade_result_histogram
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordGetAssertionResult	record_get_assertion_result
+components/webauthn/core/browser/webauthn_metrics_util.cc	28	RecordMakeCredentialResult	record_make_credential_result
+components/fcm/crypto/fcm_decryption_result.h	22	(file)	FcmDecryptionResult, ENUM_SIZE
+components/fcm/crypto/fcm_decryption_result.cc	40	(file)	builtin no code outside functions
+components/fcm/crypto/fcm_decryption_result.cc	40	ToFcmDecryptionResultDetailsString	to_fcm_decryption_result_details_string
+components/fcm/engine/chrome_build_info.h	37	(file)	ChromePlatform, ChromeChannel, ChromeBuildInfo, ChromeBuildProto (trait), ChromeBuildProtoPlatform, ChromeBuildProtoChannel, VersionInfoChannel
+components/fcm/engine/chrome_build_info.cc	109	(file)	constant BUILD_IS_CHROMEOS (false: the Linux build)
+components/fcm/engine/chrome_build_info.cc	109	GetPlatform	get_platform (Linux and ChromeOS branches; the Windows, Apple, iOS and Android branches are not compiled in this port)
+components/fcm/engine/chrome_build_info.cc	109	GetChannel	get_channel
+components/fcm/engine/chrome_build_info.cc	109	GetVersion	BaseVersionInfo::version_number
+components/fcm/engine/chrome_build_info.cc	109	GetChromeBuildInfo	get_chrome_build_info
+components/fcm/engine/chrome_build_info.cc	109	ToCheckinProtoVersion	to_checkin_proto_version
+components/fcm/fcm_activity.h	59	(file)	Activity, ConnectionActivity, CheckinActivity, RegistrationActivity, ReceivingActivity, SendingActivity, DecryptionFailureActivity, RecordedActivities
+components/fcm/fcm_activity.cc	21	(file)	builtin no code outside functions
+components/fcm/fcm_activity.cc	21	Activity::Activity	builtin Default for Activity
+components/fcm/fcm_activity.cc	21	ReceivingActivity::ReceivingActivity	builtin derive Default for ReceivingActivity
+components/multistep_filter/core/data_models/filter_suggestion_candidate.h	50	(file)	Uuid, FilterSuggestionCandidateAttribute, FilterSuggestionCandidate
+components/multistep_filter/core/data_models/filter_suggestion_candidate.cc	63	(file)	builtin no code outside functions
+components/multistep_filter/core/data_models/filter_suggestion_candidate.cc	63	FilterSuggestionCandidateAttribute::FilterSuggestionCandidateAttribute	FilterSuggestionCandidateAttribute::new
+components/multistep_filter/core/data_models/filter_suggestion_candidate.cc	63	FilterSuggestionCandidateAttribute::ToString	FilterSuggestionCandidateAttribute::to_string_repr
+components/multistep_filter/core/data_models/filter_suggestion_candidate.cc	63	FilterSuggestionCandidate::FilterSuggestionCandidate	FilterSuggestionCandidate::new
+components/multistep_filter/core/data_models/filter_suggestion_candidate.cc	63	FilterSuggestionCandidate::ToString	FilterSuggestionCandidate::to_string_repr
+components/multistep_filter/core/features.h	21	(file)	MULTISTEP_FILTER, MULTISTEP_FILTER_SUGGESTION_MAX_CANDIDATES, MULTISTEP_FILTER_MAX_FACETS_SHOWN_UKM_CLAMPING_LIMIT, MULTISTEP_FILTER_SESSION_DURATION, SAME_DOMAIN_SUGGESTION_SUPPRESSION_DURATION, MULTISTEP_FILTER_POST_APPLICATION_SESSION_DURATION, MULTISTEP_FILTER_SEND_FEEDBACK, MULTISTEP_FILTER_SEND_FEEDBACK_URL
+components/multistep_filter/core/features.cc	36	(file)	statics: the definitions of the names of features.h
+components/multistep_filter/core/logging/log_entry.h	51	(file)	LogEventType, LogEntry
+components/multistep_filter/core/logging/log_entry.cc	85	(file)	builtin no code outside functions
+components/multistep_filter/core/logging/log_entry.cc	85	LogEventTypeToString	log_event_type_to_string
+components/multistep_filter/core/logging/log_entry.cc	85	LogEntry::LogEntry	LogEntry::new
+components/multistep_filter/core/logging/log_entry.cc	85	LogEntry::LogEntry	LogEntry::new
+components/multistep_filter/core/logging/log_entry.cc	85	LogEntry::Clone	LogEntry::clone_entry
+components/multistep_filter/core/logging/log_entry.cc	85	LogEntry::ToValue	LogEntry::to_value
+components/sync_device_info/device_info_proto_enum_util.h	39	(file)	builtin no code outside functions (the enums are in components-sync-device-info-s1)
+components/sync_device_info/device_info_proto_enum_util.cc	268	(file)	builtin no code outside functions
+components/sync_device_info/device_info_proto_enum_util.cc	268	DeriveOsFromDeviceType	derive_os_from_device_type
+components/sync_device_info/device_info_proto_enum_util.cc	268	DeriveFormFactorFromDeviceType	derive_form_factor_from_device_type
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoFormFactor	to_device_info_form_factor
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceFormFactorProto	to_device_form_factor_proto
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoOsType	to_device_info_os_type
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToOsTypeProto	to_os_type_proto
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoDeviceType	to_device_info_device_type
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceTypeProto	to_device_type_proto
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoSendTabReceivingType	to_device_info_send_tab_receiving_type
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToSendTabReceivingTypeProto	to_send_tab_receiving_type_proto
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoGlicExperimentalTriggeringState	to_device_info_glic_experimental_triggering_state
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToGlicExperimentalTriggeringStateProto	to_glic_experimental_triggering_state_proto
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToDeviceInfoSharingFeature	to_device_info_sharing_feature
+components/sync_device_info/device_info_proto_enum_util.cc	268	ToSharingFeatureProto	to_sharing_feature_proto

@@ -1,0 +1,188 @@
+# C++ file	lines	function	in Rust
+cc/raster/lcd_text_disallowed_reason.h	27	(file)	LcdTextDisallowedReason
+cc/raster/lcd_text_disallowed_reason.cc	35	(file)	LcdTextDisallowedReason lcd_text_disallowed_reason_to_string
+cc/raster/lcd_text_disallowed_reason.cc	35	LCDTextDisallowedReasonToString	lcd_text_disallowed_reason_to_string
+cc/raster/lcd_text_disallowed_reason.cc	35	operator<<	LcdTextDisallowedReason::fmt
+cc/raster/task.h	92	(file)	Task TaskBase TaskGraph TaskGraphNode TaskGraphEdge TaskVector
+cc/raster/task.h	92	Task::state	Task::state
+cc/raster/task.h	92	Task::set_frame_number	Task::set_frame_number
+cc/raster/task.h	92	Task::frame_number	Task::frame_number
+cc/raster/task.h	92	Task::trace_task_id	Task::trace_task_id
+cc/raster/task.h	92	Task::RunOnWorkerThread	Task::run_on_worker_thread
+cc/raster/task.h	92	TaskGraph::Edge::Edge	TaskGraphEdge::new
+cc/raster/task.cc	96	(file)	TaskBase TaskState TaskGraph
+cc/raster/task.cc	96	TaskState::TaskState	TaskState::new
+cc/raster/task.cc	96	TaskState::~TaskState	TaskState::drop
+cc/raster/task.cc	96	TaskState::IsNew	TaskState::is_new
+cc/raster/task.cc	96	TaskState::IsScheduled	TaskState::is_scheduled
+cc/raster/task.cc	96	TaskState::IsRunning	TaskState::is_running
+cc/raster/task.cc	96	TaskState::IsFinished	TaskState::is_finished
+cc/raster/task.cc	96	TaskState::IsCanceled	TaskState::is_canceled
+cc/raster/task.cc	96	TaskState::Reset	TaskState::reset
+cc/raster/task.cc	96	TaskState::ToString	TaskState::fmt
+cc/raster/task.cc	96	TaskState::DidSchedule	TaskState::did_schedule
+cc/raster/task.cc	96	TaskState::DidStart	TaskState::did_start
+cc/raster/task.cc	96	TaskState::DidFinish	TaskState::did_finish
+cc/raster/task.cc	96	TaskState::DidCancel	TaskState::did_cancel
+cc/raster/task.cc	96	Task::Task	TaskBase::new
+cc/raster/task.cc	96	TaskGraph::Node::Node	TaskGraphNode::new
+cc/raster/task.cc	96	TaskGraph::Swap	TaskGraph::swap
+cc/raster/task.cc	96	TaskGraph::Reset	TaskGraph::reset
+cc/raster/task_graph_runner.h	31	(file)	NamespaceToken TaskGraphRunner
+cc/raster/task_graph_runner.h	31	NamespaceToken::NamespaceToken	builtin Default
+cc/raster/task_graph_runner.h	31	NamespaceToken::~NamespaceToken	builtin Drop
+cc/raster/task_graph_runner.h	31	NamespaceToken::IsValid	NamespaceToken::is_valid
+cc/raster/task_graph_runner.h	31	NamespaceToken::NamespaceToken	NamespaceToken::new
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::~TaskGraphRunner	builtin Drop
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::GenerateNamespaceToken	TaskGraphRunner::generate_namespace_token
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::ScheduleTasks	TaskGraphRunner::schedule_tasks
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::ExternalDependencyCompletedForTask	TaskGraphRunner::external_dependency_completed_for_task
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::WaitForTasksToFinishRunning	TaskGraphRunner::wait_for_tasks_to_finish_running
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::CollectCompletedTasks	TaskGraphRunner::collect_completed_tasks
+cc/raster/task_graph_runner.h	31	TaskGraphRunner::RunTasksUntilIdleForTest	TaskGraphRunner::run_tasks_until_idle_for_test
+cc/raster/task_graph_work_queue.h	152	(file)	TaskGraphWorkQueue TaskNamespace ReadyNamespaces PrioritizedTask
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::GetNamespaceForToken	TaskGraphWorkQueue::get_namespace_for_token
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasReadyToRunTasksInNamespace	TaskGraphWorkQueue::has_ready_to_run_tasks_in_namespace
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasTasksBlockedOnExternalDependencyInNamespace	TaskGraphWorkQueue::has_tasks_blocked_on_external_dependency_in_namespace
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasFinishedRunningTasksInNamespace	TaskGraphWorkQueue::has_finished_running_tasks_in_namespace
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasReadyToRunTasks	TaskGraphWorkQueue::has_ready_to_run_tasks
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasReadyToRunTasksForCategory	TaskGraphWorkQueue::has_ready_to_run_tasks_for_category
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasAnyNamespaces	TaskGraphWorkQueue::has_any_namespaces
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::HasFinishedRunningTasksInAllNamespaces	TaskGraphWorkQueue::has_finished_running_tasks_in_all_namespaces
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::ready_to_run_namespaces	TaskGraphWorkQueue::ready_to_run_namespaces
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::NumRunningTasks	TaskGraphWorkQueue::num_running_tasks
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::NumRunningTasksForCategory	TaskGraphWorkQueue::num_running_tasks_for_category
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::NumReadyTasksForCategory	TaskGraphWorkQueue::num_ready_tasks_for_category
+cc/raster/task_graph_work_queue.h	152	TaskGraphWorkQueue::CompareToken::operator()	builtin Ord
+cc/raster/task_graph_work_queue.cc	306	(file)	heap helpers in heap.rs
+cc/raster/task_graph_work_queue.cc	306	CompareTaskPriority	compare_task_priority
+cc/raster/task_graph_work_queue.cc	306	CompareTaskNamespacePriority::CompareTaskNamespacePriority	namespace_less
+cc/raster/task_graph_work_queue.cc	306	CompareTaskNamespacePriority::operator()	namespace_less
+cc/raster/task_graph_work_queue.cc	306	DependentIterator::DependentIterator	dependent_node_indices
+cc/raster/task_graph_work_queue.cc	306	DependentIterator::operator->	dependent_node_indices
+cc/raster/task_graph_work_queue.cc	306	DependentIterator::operator*	dependent_node_indices
+cc/raster/task_graph_work_queue.cc	306	DependentIterator::operator++	dependent_node_indices
+cc/raster/task_graph_work_queue.cc	306	RebuildNamespaceHeaps	rebuild_namespace_heaps
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::TaskGraphWorkQueue	TaskGraphWorkQueue::new
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::PrioritizedTask::PrioritizedTask	PrioritizedTask
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::GenerateNamespaceToken	TaskGraphWorkQueue::generate_namespace_token
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::ScheduleTasks	TaskGraphWorkQueue::schedule_tasks
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::GetNextTaskToRun	TaskGraphWorkQueue::get_next_task_to_run
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::ExternalDependencyCompletedForTask	TaskGraphWorkQueue::external_dependency_completed_for_task
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::DecrementNodeDependencies	decrement_node_dependencies
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::CompleteTask	TaskGraphWorkQueue::complete_task
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::CollectCompletedTasks	TaskGraphWorkQueue::collect_completed_tasks
+cc/raster/task_graph_work_queue.cc	306	TaskGraphWorkQueue::DependencyMismatch	TaskGraphWorkQueue::dependency_mismatch
+cc/raster/single_thread_task_graph_runner.h	43	(file)	SingleThreadTaskGraphRunner
+cc/raster/single_thread_task_graph_runner.cc	131	(file)	Shared State and lock helpers
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::SingleThreadTaskGraphRunner	SingleThreadTaskGraphRunner::new
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::Start	SingleThreadTaskGraphRunner::start
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::Shutdown	SingleThreadTaskGraphRunner::shutdown
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::GenerateNamespaceToken	SingleThreadTaskGraphRunner::generate_namespace_token
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::ScheduleTasks	SingleThreadTaskGraphRunner::schedule_tasks
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::ExternalDependencyCompletedForTask	SingleThreadTaskGraphRunner::external_dependency_completed_for_task
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::WaitForTasksToFinishRunning	SingleThreadTaskGraphRunner::wait_for_tasks_to_finish_running
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::CollectCompletedTasks	SingleThreadTaskGraphRunner::collect_completed_tasks
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::RunTasksUntilIdleForTest	SingleThreadTaskGraphRunner::run_tasks_until_idle_for_test
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::Run	run
+cc/raster/single_thread_task_graph_runner.cc	131	SingleThreadTaskGraphRunner::RunTaskWithLockAcquired	next_task
+cc/layers/video_frame_provider.h	38	(file)	VideoFrameProvider VideoFrameProviderClient
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::StopUsingProvider	VideoFrameProviderClient::stop_using_provider
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::StartRendering	VideoFrameProviderClient::start_rendering
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::StopRendering	VideoFrameProviderClient::stop_rendering
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::DidReceiveFrame	VideoFrameProviderClient::did_receive_frame
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::IsDrivingFrameUpdates	VideoFrameProviderClient::is_driving_frame_updates
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::Client::~Client	VideoFrameProviderClient
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::SetVideoFrameProviderClient	VideoFrameProvider::set_video_frame_provider_client
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::UpdateCurrentFrame	VideoFrameProvider::update_current_frame
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::HasCurrentFrame	VideoFrameProvider::has_current_frame
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::GetCurrentFrame	VideoFrameProvider::get_current_frame
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::PutCurrentFrame	VideoFrameProvider::put_current_frame
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::OnFramePresented	VideoFrameProvider::on_frame_presented
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::GetPreferredRenderInterval	VideoFrameProvider::get_preferred_render_interval
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::OnContextLost	VideoFrameProvider::on_context_lost
+cc/layers/video_frame_provider.h	38	VideoFrameProvider::~VideoFrameProvider	VideoFrameProvider
+cc/resources/memory_history.h	32	(file)	RingBuffer RingBufferIterator Entry RingBufferType MemoryHistory
+cc/resources/memory_history.h	32	MemoryHistory::HistorySize	MemoryHistory::history_size
+cc/resources/memory_history.h	32	MemoryHistory::Entry::Entry	builtin Default
+cc/resources/memory_history.h	32	MemoryHistory::Begin	MemoryHistory::begin
+cc/resources/memory_history.h	32	MemoryHistory::End	MemoryHistory::end
+cc/resources/memory_history.cc	12	(file)	MemoryHistory::new
+cc/resources/memory_history.cc	12	MemoryHistory::Create	MemoryHistory::create
+cc/resources/memory_history.cc	12	MemoryHistory::SaveEntry	MemoryHistory::save_entry
+cc/animation/animation_id_provider.h	15	(file)	AnimationIdProvider
+cc/animation/animation_id_provider.cc	34	(file)	AnimationIdProvider statics
+cc/animation/animation_id_provider.cc	34	GetNextId	get_next_id
+cc/animation/animation_id_provider.cc	34	AnimationIdProvider::NextKeyframeModelId	AnimationIdProvider::next_keyframe_model_id
+cc/animation/animation_id_provider.cc	34	AnimationIdProvider::NextGroupId	AnimationIdProvider::next_group_id
+cc/animation/animation_id_provider.cc	34	AnimationIdProvider::NextTimelineId	AnimationIdProvider::next_timeline_id
+cc/animation/animation_id_provider.cc	34	AnimationIdProvider::NextAnimationId	AnimationIdProvider::next_animation_id
+cc/animation/animation_id_provider.cc	34	AnimationIdProvider::NextAnimationTriggerId	AnimationIdProvider::next_animation_trigger_id
+cc/metrics/scroll_jank_v4_result.h	59	(file)	JankReason JankReasonArray ScrollJankV4Result VsyncIntervalType
+cc/benchmarks/micro_benchmark_impl.h	33	(file)	MicroBenchmarkImpl MicroBenchmarkImplHooks DoneCallback
+cc/benchmarks/micro_benchmark_impl.cc	27	(file)	MicroBenchmarkImpl
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::MicroBenchmarkImpl	MicroBenchmarkImpl::new
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::IsDone	MicroBenchmarkImpl::is_done
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::DidCompleteCommit	MicroBenchmarkImplHooks::did_complete_commit
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::NotifyDone	MicroBenchmarkImpl::notify_done
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::RunOnLayer	MicroBenchmarkImplHooks::run_on_layer
+cc/benchmarks/micro_benchmark_impl.cc	27	MicroBenchmarkImpl::RunOnLayer	MicroBenchmarkImplHooks::run_on_picture_layer
+cc/input/scroll_utils.h	34	(file)	ScrollUtils PIXELS_PER_LINE_STEP MIN_FRACTION_TO_STEP_WHEN_SNAP_PAGING MIN_FRACTION_TO_STEP_WHEN_PAGING MAX_OVERLAP_BETWEEN_PAGES
+cc/input/scroll_utils.cc	51	(file)	ScrollUtils cpp_max cpp_min
+cc/input/scroll_utils.cc	51	ScrollUtils::ResolveScrollPercentageToPixels	ScrollUtils::resolve_scroll_percentage_to_pixels
+cc/input/scroll_utils.cc	51	ScrollUtils::CalculateMinPageSnap	ScrollUtils::calculate_min_page_snap
+cc/input/scroll_utils.cc	51	ScrollUtils::CalculateMaxPageSnap	ScrollUtils::calculate_max_page_snap
+cc/input/scroll_utils.cc	51	ScrollUtils::CalculatePageStep	ScrollUtils::calculate_page_step
+cc/input/scroll_utils.cc	51	ScrollUtils::CalculateScrollbarThumbLength	ScrollUtils::calculate_scrollbar_thumb_length
+cc/debug/layer_tree_debug_state.h	48	(file)	DebugBorderType DebugBorderTypes LayerTreeDebugState LAST_DEBUG_BORDER_TYPE
+cc/debug/layer_tree_debug_state.cc	38	(file)	LayerTreeDebugState
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::SetRecordRenderingStats	LayerTreeDebugState::set_record_rendering_stats
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::RecordRenderingStats	LayerTreeDebugState::record_rendering_stats
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::ShouldCreateHudLayer	LayerTreeDebugState::should_create_hud_layer
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::ShowDebugRects	LayerTreeDebugState::show_debug_rects
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::ShowMemoryStats	LayerTreeDebugState::show_memory_stats
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::ShouldDrawHudInfo	LayerTreeDebugState::should_draw_hud_info
+cc/debug/layer_tree_debug_state.cc	38	LayerTreeDebugState::TurnOffHudInfoDisplay	LayerTreeDebugState::turn_off_hud_info_display
+cc/paint/skottie_resource_metadata.h	39	(file)	SkottieResourceMetadataMap ImageAssetMetadata SkottieResourceIdHash Storage
+cc/paint/skottie_resource_metadata.h	39	SkottieResourceMetadataMap::asset_storage	SkottieResourceMetadataMap::asset_storage
+cc/paint/skottie_resource_metadata.cc	50	(file)	FilePath persistent_hash
+cc/paint/skottie_resource_metadata.cc	50	SkottieResourceMetadataMap::ImageAssetMetadata::ImageAssetMetadata	ImageAssetMetadata::new
+cc/paint/skottie_resource_metadata.cc	50	SkottieResourceMetadataMap::RegisterAsset	SkottieResourceMetadataMap::register_asset
+cc/paint/skottie_resource_metadata.cc	50	HashSkottieResourceId	hash_skottie_resource_id
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	(file)	LayerTreeDebugStateDataView struct_traits
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::debugger_paused	struct_traits::debugger_paused
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_fps_counter	struct_traits::show_fps_counter
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_render_pass_borders	struct_traits::show_render_pass_borders
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_surface_borders	struct_traits::show_surface_borders
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_layer_borders	struct_traits::show_layer_borders
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_contentful_paint_rects	struct_traits::show_contentful_paint_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_layout_shift_regions	struct_traits::show_layout_shift_regions
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_paint_rects	struct_traits::show_paint_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_property_changed_rects	struct_traits::show_property_changed_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_surface_damage_rects	struct_traits::show_surface_damage_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_screen_space_rects	struct_traits::show_screen_space_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_touch_event_handler_rects	struct_traits::show_touch_event_handler_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_wheel_event_handler_rects	struct_traits::show_wheel_event_handler_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_scroll_event_handler_rects	struct_traits::show_scroll_event_handler_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_main_thread_scroll_hit_test_rects	struct_traits::show_main_thread_scroll_hit_test_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_main_thread_scroll_repaint_rects	struct_traits::show_main_thread_scroll_repaint_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_raster_inducing_scroll_rects	struct_traits::show_raster_inducing_scroll_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::show_layer_animation_bounds_rects	struct_traits::show_layer_animation_bounds_rects
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::slow_down_raster_scale_factor	struct_traits::slow_down_raster_scale_factor
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::rasterize_only_visible_content	struct_traits::rasterize_only_visible_content
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::record_rendering_stats	struct_traits::record_rendering_stats
+cc/mojom/layer_tree_debug_state_mojom_traits.h	121	StructTraits<cc::mojom::LayerTreeDebugStateDataView, cc::LayerTreeDebugState>::Read	struct_traits::read
+cc/trees/low_latency_decider.h	48	(file)	LowLatencyDeadlineState LowLatencyDecider
+cc/trees/low_latency_decider.cc	104	(file)	DefaultTickClock
+cc/trees/low_latency_decider.cc	104	ToDeadlineMicroseconds	to_deadline_microseconds
+cc/trees/low_latency_decider.cc	104	LowLatencyDeadlineState::SetUntil	LowLatencyDeadlineState::set_until
+cc/trees/low_latency_decider.cc	104	LowLatencyDeadlineState::Clear	LowLatencyDeadlineState::clear
+cc/trees/low_latency_decider.cc	104	LowLatencyDeadlineState::LoadUntil	LowLatencyDeadlineState::load_until
+cc/trees/low_latency_decider.cc	104	LowLatencyDeadlineState::ClearIfEquals	LowLatencyDeadlineState::clear_if_equals
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::LowLatencyDecider	LowLatencyDecider::new
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::SetDeadlineState	LowLatencyDecider::set_deadline_state
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::SetUntilForTesting	LowLatencyDecider::set_until_for_testing
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::OnInputEvent	LowLatencyDecider::on_input_event
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::SetLowLatencyUntilFromClient	LowLatencyDecider::set_low_latency_until_from_client
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::SetTickClockForTesting	LowLatencyDecider::set_tick_clock_for_testing
+cc/trees/low_latency_decider.cc	104	LowLatencyDecider::UpdateAndQueryLowLatencyUntil	LowLatencyDecider::update_and_query_low_latency_until

@@ -1,0 +1,140 @@
+# C++ file	lines	function	in Rust
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.h	28	(file)	enums SmartTabSharingToggleState, SmartTabSharingPromoAction, SmartTabSharingFilterReason
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	(file)	the five log functions of the module
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	LogMenuOptionClicked	log_menu_option_clicked
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	LogPromoInteraction	log_promo_interaction
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	LogTabFilterReason	log_tab_filter_reason
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	LogThreadWithTabsSubmitted	log_thread_with_tabs_submitted
+chrome/browser/contextual_tasks/smart_tab_sharing_metrics.cc	24	LogOptOutMidThread	log_opt_out_mid_thread
+chrome/browser/desktop_to_mobile_promos/promos_pref_names.h	58	(file)	constants DESKTOP_TO_IOS_* in promos_pref_names
+chrome/browser/devtools/device/adb/adb_client_socket.h	45	(file)	adb_client_socket::AdbClientSocket, CommandCallback, SocketCallback, AdbSocketFactory
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	(file)	constants, Flow (the state of AdbTransportSocket and AdbQuerySocket), SplitOnce, and the functions below
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	EncodeMessage	encode_message
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::AdbTransportSocket	transport_query
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::~AdbTransportSocket	builtin drop of the Rc (the C++ DCHECK on callback_ is not ported)
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::OnConnected	transport_on_connected
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::SendLocalAbstract	transport_send_local_abstract
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::OnSocketAvailable	transport_on_socket_available
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbTransportSocket::CheckNetResultOrDie	check_net_result_or_die
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbQuerySocket::AdbQuerySocket	adb_query
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbQuerySocket::~AdbQuerySocket	builtin drop of the Rc (the C++ DCHECK on callback_ is not ported)
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbQuerySocket::SendNextQuery	query_send_next
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbQuerySocket::OnResponse	query_on_response
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbQuerySocket::CheckNetResultOrDie	check_net_result_or_die
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::AdbQuery	adb_query
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::TransportQuery	transport_query
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::AdbClientSocket	new_socket
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::RunConnectCallback	run_connect_callback
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::Connect	connect
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::SendCommand	send_command
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::ReadResponse	read_response
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::OnResponseHeader	on_response_header
+chrome/browser/devtools/device/adb/adb_client_socket.cc	286	AdbClientSocket::OnResponseData	on_response_data
+chrome/browser/devtools/devtools_toggle_action.h	48	(file)	struct DevToolsToggleAction and RevealParams, enum DevToolsToggleActionType
+chrome/browser/devtools/devtools_toggle_action.h	48	DevToolsToggleAction::type	action_type
+chrome/browser/devtools/devtools_toggle_action.h	48	DevToolsToggleAction::params	params
+chrome/browser/devtools/devtools_toggle_action.cc	48	(file)	the methods of the module
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::RevealParams::RevealParams	RevealParams::new
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::DevToolsToggleAction	of_type
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::DevToolsToggleAction	reveal
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::DevToolsToggleAction	builtin Clone::clone
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::operator=	builtin Clone::clone_from
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::Show	show
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::ShowConsolePanel	show_console_panel
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::ShowElementsPanel	show_elements_panel
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::PauseInDebugger	pause_in_debugger
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::Inspect	inspect
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::Toggle	toggle
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::Reveal	reveal
+chrome/browser/devtools/devtools_toggle_action.cc	48	DevToolsToggleAction::NoOp	no_op
+chrome/browser/dictation/features.h	24	(file)	feature flags and params of the module
+chrome/browser/dictation/features.cc	31	(file)	feature flags and params of the module
+chrome/browser/dictation/stream_provider.h	45	(file)	enums DictationStreamEndTrigger, StreamErrorReason and StreamState, trait StreamProvider
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::BindToTargetAndConnect	bind_to_target_and_connect
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::DetachTarget	detach_target
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::Stop	stop
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::OnTranscriptionUpdated	on_transcription_updated
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::OnStreamStateChanged	on_stream_state_changed
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::GetState	get_state
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::GetTarget	get_target
+chrome/browser/dictation/stream_provider.h	45	StreamProvider::GetTarget	get_target_ref
+chrome/browser/enterprise/connectors/device_trust/key_management/core/persistence/metrics_utils.h	33	(file)	enums KeyPersistenceError and KeyPersistenceOperation
+chrome/browser/enterprise/connectors/device_trust/key_management/core/persistence/metrics_utils.cc	27	(file)	the functions of the module
+chrome/browser/enterprise/connectors/device_trust/key_management/core/persistence/metrics_utils.cc	27	OperationToVariant	operation_to_variant
+chrome/browser/enterprise/connectors/device_trust/key_management/core/persistence/metrics_utils.cc	27	RecordError	record_error
+chrome/browser/enterprise/profile_management/profile_management_features.h	26	(file)	feature flags and params of the module
+chrome/browser/enterprise/profile_management/profile_management_features.cc	33	(file)	feature flags and params of the module
+chrome/browser/enterprise/signin/oidc_metrics_utils.h	52	(file)	enums of the OIDC metrics, and the record functions
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	(file)	the functions of the module
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	GetIdentityTypeSuffix	identity_type_suffix
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	GetSuccessSuffix	success_suffix
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcInterceptionFunnelStep	record_oidc_interception_funnel_step
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcInterceptionResult	record_oidc_interception_result
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcProfileCreationFunnelStep	record_oidc_profile_creation_funnel_step
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcProfileCreationResult	record_oidc_profile_creation_result
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcEnrollmentRegistrationLatency	record_oidc_enrollment_registration_latency
+chrome/browser/enterprise/signin/oidc_metrics_utils.cc	62	RecordOidcEnrollmentPolicyFetchLatency	record_oidc_enrollment_policy_fetch_latency
+chrome/browser/extensions/activity_log/activity_log_task_runner.h	14	(file)	ActivityLogTaskRunner (the handle that stands for scoped_refptr<SingleThreadTaskRunner>)
+chrome/browser/extensions/activity_log/activity_log_task_runner.cc	24	(file)	SHARED_TASK_RUNNER (the lazily started shared runner) and TASK_RUNNER_FOR_TESTING (per thread)
+chrome/browser/extensions/activity_log/activity_log_task_runner.cc	24	GetActivityLogTaskRunner	get_activity_log_task_runner
+chrome/browser/extensions/activity_log/activity_log_task_runner.cc	24	SetActivityLogTaskRunnerForTesting	set_activity_log_task_runner_for_testing
+chrome/browser/extensions/api/declarative_content/content_predicate.h	36	(file)	traits ContentPredicate and ContentPredicateFactory
+chrome/browser/extensions/api/declarative_content/content_predicate.h	36	ContentPredicate::GetEvaluator	evaluator
+chrome/browser/extensions/api/declarative_content/content_predicate.h	36	ContentPredicateFactory::CreatePredicate	create_predicate
+chrome/browser/extensions/api/declarative_content/content_predicate.cc	12	(file)	the default methods of the traits
+chrome/browser/extensions/api/declarative_content/content_predicate.cc	12	ContentPredicate::IsIgnored	is_ignored
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	(file)	traits ContentPredicateEvaluator and ContentPredicateEvaluatorDelegate
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::GetPredicateApiAttributeName	predicate_api_attribute_name
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::TrackPredicates	track_predicates
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::StopTrackingPredicates	stop_tracking_predicates
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::TrackForWebContents	track_for_web_contents
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::OnWebContentsNavigation	on_web_contents_navigation
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::OnWatchedPageChanged	on_watched_page_changed
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::EvaluatePredicate	evaluate_predicate
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::Delegate::NotifyPredicateStateUpdated	notify_predicate_state_updated
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.h	51	ContentPredicateEvaluator::Delegate::ShouldManagePredicatesForBrowserContext	should_manage_predicates_for_browser_context
+chrome/browser/extensions/api/declarative_content/content_predicate_evaluator.cc	9	(file)	constructors and destructors of the traits
+chrome/browser/extensions/api/identity/identity_constants.h	45	(file)	constants in identity_constants
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.h	50	(file)	enum State and struct IdentityGetAuthTokenError
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	(file)	the methods of IdentityGetAuthTokenError
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::FromMintTokenAuthError	from_mint_token_auth_error
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::FromGetAccessTokenAuthError	from_get_access_token_auth_error
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::IdentityGetAuthTokenError	builtin Default::default
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::IdentityGetAuthTokenError	new
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::state	state
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::ToString	Display::fmt
+chrome/browser/extensions/api/identity/identity_get_auth_token_error.cc	70	IdentityGetAuthTokenError::IdentityGetAuthTokenError	with_message
+chrome/browser/extensions/api/tabs/tabs_constants.h	104	(file)	constants in tabs_constants, without the Android messages
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.h	37	(file)	struct XdgSchemeHandlerCache and the Backend, with the Environment and FilePathWatcher traits
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	(file)	the functions of the module
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	AppendUnique	append_unique
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	GetXdgHomeDir	get_xdg_home_dir
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	GetXdgSearchDirs	get_xdg_search_dirs
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	GetXdgDirs	get_xdg_dirs
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	GetAssociationFiles	get_association_files
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	ReadAssociationFile	read_association_file
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	IsContainedRelativePath	is_contained_relative_path
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	DesktopFileExists	desktop_file_exists
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::Backend::Backend	Backend::new
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::Backend::OnFileChanged	Backend::take_rescan_pending
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::Backend::Scan	Backend::scan
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::GetOrCreate	XdgSchemeHandlerCache::get_or_create
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::XdgSchemeHandlerCache	builtin the constructor is get_or_create, which runs no scan
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::~XdgSchemeHandlerCache	builtin Drop
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::HasHandler	has_handler
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::SetOnUpdatedCallbackForTesting	set_on_updated_callback_for_testing
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::OnScanned	on_scanned
+chrome/browser/external_protocol/xdg_scheme_handler_cache_linux.cc	312	XdgSchemeHandlerCache::ScanForSchemeHandlers	scan_for_scheme_handlers
+chrome/browser/feedback/public/feedback_source.h	48	(file)	enum FeedbackSource and FEEDBACK_SOURCE_COUNT
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	(file)	traits and timing struct of the module
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::Delegate::OnUIClosed	GlicExperimentalOptInUiHostDelegate::on_ui_closed
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::Show	show
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::Close	close
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::OpenLinkInNewTab	open_link_in_new_tab
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::GetOrCreateSuitableWebContents	get_or_create_suitable_web_contents
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::SetTickClockForTesting	GlicExperimentalOptInUiHostTiming::set_tick_clock_for_testing
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::GetWidgetForTesting	get_widget_for_testing
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::GetWebViewForTesting	get_web_view_for_testing
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::OnDialogOpened	GlicExperimentalOptInUiHostTiming::on_dialog_opened
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::RecordShowDurationOnClose	GlicExperimentalOptInUiHostTiming::record_show_duration_on_close
+chrome/browser/glic/experimental_opt_in/glic_experimental_opt_in_ui_host.h	61	GlicExperimentalOptInUIHost::Create	missing the platform host implementations (glic_experimental_opt_in_ui_host_desktop.cc and glic_experimental_opt_in_ui_host_android.cc) are not in this slice

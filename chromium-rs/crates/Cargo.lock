@@ -92,6 +92,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "ash-public-s3"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s16",
+ "chromeos-ash-s2",
+ "chromeos-components-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-user-manager-s1",
+ "content-public-s3",
+ "content-public-s7",
+ "device-bluetooth-s10",
+ "google-apis-gaia-s1",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-s2",
+]
+
+[[package]]
+name = "ash-public-s4"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s3",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-user-manager-s1",
+ "google-apis-gaia-s1",
+ "third-party-api",
+ "ui-gfx-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "ash-system-s1"
 version = "0.1.0"
 dependencies = [
@@ -104,6 +144,34 @@ dependencies = [
  "third-party-blink-s2",
  "ui-gfx-s1",
  "ui-gfx-s2",
+ "url-s2",
+]
+
+[[package]]
+name = "ash-system-s2"
+version = "0.1.0"
+dependencies = [
+ "ash-public-s2",
+ "ash-public-s4",
+ "chromium-base",
+ "chromium-mojom",
+ "ui-accessibility-s2",
+ "ui-gfx-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "ash-webui-s1"
+version = "0.1.0"
+dependencies = [
+ "ash-public-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "google-apis-gaia-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
  "url-s2",
 ]
 
@@ -144,6 +212,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "cc-base-s2"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s37",
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s2",
+ "ui-gfx-s2",
+ "ui-gfx-s4",
+]
+
+[[package]]
+name = "cc-raster-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "ui-gfx-s1",
+]
+
+[[package]]
 name = "chrome-browser-s1"
 version = "0.1.0"
 dependencies = [
@@ -169,6 +258,176 @@ dependencies = [
 ]
 
 [[package]]
+name = "chrome-browser-s11"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "chrome-browser-s1",
+ "chrome-browser-s2",
+ "chromeos-components-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-enterprise-s1",
+ "components-optimization-guide-s2",
+ "components-optimization-guide-s3",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "net-base-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "chrome-browser-s12"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s1",
+ "chrome-browser-s11",
+ "chrome-browser-s2",
+ "chrome-browser-s3",
+ "chromium-base",
+ "components-services-s2",
+ "storage-browser-s1",
+]
+
+[[package]]
+name = "chrome-browser-s13"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "ash-constants-s2",
+ "chrome-browser-s4",
+ "chromeos-ash-s16",
+ "chromium-base",
+ "chromium-mojom",
+ "components-prefs-s1",
+ "components-viz-s3",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chrome-browser-s14"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s1",
+ "chromeos-ash-s12",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "content-public-s3",
+ "content-public-s7",
+ "device-bluetooth-s10",
+ "ui-gfx-s1",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chrome-browser-s15"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-extras-s1",
+ "net-log-s1",
+ "net-socket-s1",
+ "net-socket-s2",
+ "net-ssl-s1",
+]
+
+[[package]]
+name = "chrome-browser-s16"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s5",
+ "chrome-browser-s6",
+ "chrome-browser-s7",
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s1",
+ "content-public-s2",
+ "net-base-s1",
+ "net-base-s2",
+ "net-cert-s2",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chrome-browser-s17"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s16",
+ "chrome-browser-s7",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-autofill-s14",
+ "components-autofill-s9",
+ "components-domain-reliability-s2",
+ "components-optimization-guide-s4",
+ "components-password-manager-s7",
+ "components-password-manager-s8",
+ "components-performance-manager-s1",
+ "components-prefs-s2",
+ "content-public-s2",
+ "content-public-s5",
+ "printing-s1",
+ "printing-s2",
+ "ui-gfx-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chrome-browser-s18"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s8",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-critical-actions-s1",
+ "components-history-s1",
+ "content-public-s2",
+ "content-public-s3",
+ "media-base-s1",
+ "storage-browser-s1",
+ "ui-gfx-s1",
+]
+
+[[package]]
+name = "chrome-browser-s19"
+version = "0.1.0"
+dependencies = [
+ "ash-public-s3",
+ "ash-system-s1",
+ "chrome-browser-s17",
+ "chrome-browser-s8",
+ "chromium-base",
+ "chromium-mojom",
+ "components-autofill-s4",
+ "content-public-s7",
+ "ui-base-s1",
+ "ui-base-s3",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "chrome-browser-s2"
 version = "0.1.0"
 dependencies = [
@@ -178,6 +437,41 @@ dependencies = [
  "components-services-s2",
  "printing-backend-s1",
  "storage-browser-s1",
+]
+
+[[package]]
+name = "chrome-browser-s20"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s9",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "content-public-s1",
+ "content-public-s7",
+ "printing-s1",
+ "printing-s2",
+ "third-party-blink-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chrome-browser-s21"
+version = "0.1.0"
+dependencies = [
+ "chrome-browser-s10",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "google-apis-common-s1",
+ "google-apis-youtube-music-s1",
+ "net-base-s2",
+ "printing-backend-s1",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -449,6 +743,26 @@ dependencies = [
  "net-log-s1",
  "net-ssl-s1",
  "third-party-api",
+]
+
+[[package]]
+name = "chrome-services-s9"
+version = "0.1.0"
+dependencies = [
+ "chromeos-components-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-services-s1",
+ "components-variations-s1",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "sql-s1",
+ "storage-browser-s1",
+ "third-party-blink-s3",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -1314,6 +1628,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "chromeos-ash-s38"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s1",
+ "chromeos-ash-s36",
+ "chromeos-components-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-compose-s1",
+ "components-metrics-s6",
+ "components-prefs-s1",
+ "components-prefs-s2",
+ "components-user-manager-s1",
+ "components-viz-s3",
+ "dbus-s1",
+ "dbus-s2",
+ "ui-base-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "chromeos-ash-s39"
+version = "0.1.0"
+dependencies = [
+ "chromeos-ash-s30",
+ "chromeos-ash-s38",
+ "chromium-base",
+ "chromium-mojom",
+ "components-prefs-s2",
+ "components-reporting-s1",
+ "device-bluetooth-s1",
+ "device-bluetooth-s4",
+ "device-bluetooth-s5",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s8",
+ "net-url-request-s2",
+ "printing-backend-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "chromeos-ash-s4"
 version = "0.1.0"
 dependencies = [
@@ -1321,6 +1682,28 @@ dependencies = [
  "chromeos-ash-s3",
  "chromium-base",
  "chromium-proto",
+]
+
+[[package]]
+name = "chromeos-ash-s40"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "chromeos-ash-s1",
+ "chromeos-ash-s36",
+ "chromeos-ash-s37",
+ "chromeos-ash-s39",
+ "chromeos-ash-s4",
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-lens-s1",
+ "components-prefs-s2",
+ "crypto-s1",
+ "device-bluetooth-s1",
+ "device-bluetooth-s10",
+ "device-bluetooth-s4",
+ "net-log-s1",
 ]
 
 [[package]]
@@ -1420,6 +1803,21 @@ dependencies = [
  "components-lens-s1",
  "components-viz-s1",
  "third-party-api",
+]
+
+[[package]]
+name = "chromeos-components-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-viz-s1",
+ "media-base-s11",
+ "media-base-s3",
+ "ui-base-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-s2",
 ]
 
 [[package]]
@@ -2020,6 +2418,64 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-critical-actions-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-optimization-guide-s16",
+ "components-page-content-annotations-s1",
+ "components-update-client-s1",
+ "printing-backend-s1",
+ "ui-base-s2",
+ "url-s2",
+]
+
+[[package]]
+name = "components-dbus-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-prefs-s2",
+ "components-safe-browsing-s3",
+ "content-public-s3",
+ "dbus-s1",
+ "dbus-s2",
+ "ui-base-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-device-event-log-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-feature-engagement-s1",
+ "components-lens-s1",
+ "components-sync-device-info-s1",
+ "google-apis-common-s1",
+ "printing-backend-s1",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-discardable-memory-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-segmentation-platform-s2",
+ "net-base-s2",
+ "net-cert-s2",
+ "net-ssl-s1",
+ "ui-base-s2",
+ "url-s2",
+]
+
+[[package]]
 name = "components-domain-reliability-s1"
 version = "0.1.0"
 dependencies = [
@@ -2052,6 +2508,23 @@ dependencies = [
  "net-base-s1",
  "url-parse-s1",
  "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-download-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "google-apis-gaia-s1",
+ "net-base-s4",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s1",
+ "url-parse-s1",
  "url-s2",
  "url-s3",
 ]
@@ -2108,6 +2581,21 @@ dependencies = [
  "url-4",
  "url-s1",
  "url-s3",
+]
+
+[[package]]
+name = "components-enterprise-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-enterprise-s1",
+ "components-regional-capabilities-s1",
+ "net-base-s2",
+ "net-dns-s1",
+ "net-http-s1",
+ "url-parse-s1",
+ "url-s2",
 ]
 
 [[package]]
@@ -2443,6 +2931,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-mirroring-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-compose-s1",
+ "components-services-s1",
+ "crypto-obsolete-s1",
+ "crypto-s1",
+ "media-base-s4",
+ "media-base-s7",
+ "ui-base-s3",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "components-offline-pages-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-prefs-s2",
+ "components-sync-base-2",
+ "components-sync-s1",
+ "content-public-s3",
+ "ui-gfx-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-omnibox-s1"
 version = "0.1.0"
 dependencies = [
@@ -2504,6 +3025,21 @@ dependencies = [
  "sql-s2",
  "url-parse-s1",
  "url-s1",
+ "url-s2",
+]
+
+[[package]]
+name = "components-on-device-translation-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "components-compose-s1",
+ "components-user-manager-s1",
+ "components-viz-s1",
+ "components-viz-s2",
+ "net-base-s2",
+ "net-proxy-resolution-s1",
  "url-s2",
 ]
 
@@ -3560,6 +4096,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-performance-manager-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-optimization-guide-s1",
+ "components-prefs-s1",
+ "components-regional-capabilities-s1",
+ "components-signin-s1",
+ "components-signin-s6",
+ "components-sync-device-info-s1",
+ "content-public-s3",
+ "google-apis-gaia-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s6",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "components-policy-s1"
 version = "0.1.0"
 dependencies = [
@@ -3672,6 +4231,22 @@ dependencies = [
  "url-4",
  "url-parse-s1",
  "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "components-reporting-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "content-public-s2",
+ "net-base-s1",
+ "net-base-s4",
+ "printing-backend-s1",
+ "url-4",
+ "url-parse-s1",
  "url-s2",
  "url-s3",
 ]
@@ -4354,6 +4929,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-send-tab-to-self-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-autofill-s4",
+ "components-autofill-s8",
+ "components-device-event-log-s1",
+ "components-reporting-s1",
+ "google-apis-youtube-music-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-services-s1"
 version = "0.1.0"
 dependencies = [
@@ -4369,6 +4960,28 @@ dependencies = [
  "chromium-proto",
  "ui-gfx-s2",
  "url-4",
+ "url-s2",
+]
+
+[[package]]
+name = "components-services-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-download-s1",
+ "components-services-s1",
+ "components-services-s2",
+ "components-user-manager-s1",
+ "content-public-s7",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-http-s4",
+ "net-log-s1",
+ "third-party-blink-s3",
+ "ui-gfx-s1",
+ "url-parse-s1",
  "url-s2",
 ]
 
@@ -5418,6 +6031,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-user-education-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-autofill-s13",
+ "components-bookmarks-s2",
+ "components-feature-engagement-s1",
+ "components-history-s1",
+ "components-history-s2",
+ "components-page-content-annotations-s1",
+ "net-log-s1",
+ "services-metrics-s1",
+ "services-network-s8",
+ "services-on-device-model-s4",
+ "services-tracing-s4",
+ "ui-base-s3",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-user-manager-s1"
 version = "0.1.0"
 dependencies = [
@@ -5548,6 +6184,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "components-visited-url-ranking-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-domain-reliability-s2",
+ "components-history-s1",
+ "components-history-s2",
+ "components-language-detection-s1",
+ "components-segmentation-platform-s1",
+ "components-sync-device-info-s1",
+ "services-metrics-s1",
+ "url-parse-s1",
+ "url-s2",
+]
+
+[[package]]
 name = "components-viz-s1"
 version = "0.1.0"
 dependencies = [
@@ -5567,6 +6220,23 @@ dependencies = [
  "printing-backend-s1",
  "services-metrics-s1",
  "url-s2",
+]
+
+[[package]]
+name = "components-viz-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "components-prefs-s1",
+ "components-viz-s2",
+ "gpu-command-buffer-client-s1",
+ "gpu-command-buffer-s1",
+ "media-base-s4",
+ "ui-gfx-codec-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
 ]
 
 [[package]]
@@ -5644,6 +6314,94 @@ dependencies = [
  "url-parse-s1",
  "url-s2",
  "url-s3",
+]
+
+[[package]]
+name = "content-browser-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "content-browser-s1",
+ "content-public-s1",
+ "content-public-s2",
+ "content-public-s4",
+ "content-public-s5",
+ "content-public-s6",
+ "content-public-s7",
+ "net-base-s1",
+ "net-base-s4",
+ "net-base-s6",
+ "printing-backend-s1",
+ "third-party-api",
+ "third-party-blink-s3",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "content-browser-s3"
+version = "0.1.0"
+dependencies = [
+ "chromeos-components-s2",
+ "chromium-base",
+ "chromium-mojom",
+ "components-autofill-s13",
+ "components-prefs-s1",
+ "components-safe-browsing-s3",
+ "components-services-s1",
+ "content-browser-s2",
+ "content-public-s1",
+ "content-public-s4",
+ "crypto-s1",
+ "net-base-s1",
+ "net-base-s6",
+ "net-disk-cache-s1",
+ "net-disk-cache-s5",
+ "net-http-s1",
+ "services-network-s3",
+ "services-network-s6",
+ "sql-s1",
+ "third-party-blink-s1",
+ "third-party-blink-s3",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "content-browser-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-device-event-log-s1",
+ "content-browser-s3",
+ "content-public-s4",
+ "crypto-s1",
+ "printing-backend-s1",
+ "third-party-api",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "content-common-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s4",
+ "content-public-s6",
+ "net-base-s2",
+ "services-network-s1",
+ "services-network-s4",
+ "services-network-s6",
+ "ui-gfx-s2",
+ "url-s2",
 ]
 
 [[package]]
@@ -5742,6 +6500,59 @@ dependencies = [
  "content-browser-s1",
  "content-public-s4",
  "crypto-s1",
+]
+
+[[package]]
+name = "content-public-s7"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-content-settings-s1",
+ "content-public-s1",
+ "content-public-s2",
+ "content-public-s4",
+ "media-base-s1",
+ "net-base-s2",
+ "net-base-s4",
+ "net-base-s6",
+ "net-http-s1",
+ "net-log-s1",
+ "services-network-s1",
+ "storage-browser-s1",
+ "third-party-api",
+ "third-party-blink-s1",
+ "ui-base-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "content-public-s8"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s1",
+ "content-public-s2",
+ "content-public-s3",
+ "content-public-s4",
+ "content-public-s6",
+ "content-public-s7",
+ "http-util",
+ "net-base-s1",
+ "net-base-s3",
+ "net-base-s7",
+ "net-device-bound-sessions-s1",
+ "net-http-s1",
+ "sandbox-linux-s3",
+ "third-party-blink-s1",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -6322,6 +7133,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "extensions-browser-s2"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-proto",
+ "net-base-s3",
+ "net-http-s1",
+]
+
+[[package]]
 name = "extensions-common-s1"
 version = "0.1.0"
 dependencies = [
@@ -6337,6 +7158,25 @@ dependencies = [
  "chromium-base",
  "content-public-s1",
  "extensions-browser-s1",
+]
+
+[[package]]
+name = "extensions-common-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-feature-engagement-s1",
+ "components-variations-s2",
+ "content-public-s3",
+ "extensions-common-s1",
+ "net-base-s1",
+ "third-party-api",
+ "url-4",
+ "url-parse-s1",
+ "url-s1",
+ "url-s2",
+ "url-s3",
 ]
 
 [[package]]
@@ -6829,6 +7669,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "media-base-s12"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-viz-s1",
+ "media-base-s1",
+ "media-base-s11",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s6",
+ "media-base-s7",
+ "media-base-s8",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+]
+
+[[package]]
+name = "media-base-s13"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s8",
+ "media-base-s9",
+ "ui-gfx-s3",
+]
+
+[[package]]
 name = "media-base-s2"
 version = "0.1.0"
 dependencies = [
@@ -6950,6 +7822,20 @@ version = "0.1.0"
 dependencies = [
  "chromium-base",
  "ui-gfx-s3",
+]
+
+[[package]]
+name = "media-capture-s1"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "chromeos-ash-s10",
+ "chromium-base",
+ "chromium-mojom",
+ "components-lens-s1",
+ "media-base-s10",
+ "media-base-s9",
+ "ui-gfx-s1",
 ]
 
 [[package]]
@@ -7272,6 +8158,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "media-gpu-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s6",
+ "media-base-s7",
+ "media-base-s8",
+ "media-base-s9",
+ "media-gpu-s3",
+ "net-url-request-s2",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+]
+
+[[package]]
+name = "media-mojo-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "chromium-proto",
+ "media-base-s1",
+ "media-base-s2",
+ "media-base-s3",
+ "media-base-s4",
+ "media-base-s5",
+ "media-base-s6",
+ "net-url-request-s2",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s5",
+ "ui-gfx-s6",
+]
+
+[[package]]
 name = "media-muxers-1"
 version = "0.1.0"
 dependencies = [
@@ -7411,6 +8335,24 @@ dependencies = [
  "url-4",
  "url-parse-s1",
  "url-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "net-base-s7"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-http-s1",
+ "net-log-s1",
+ "net-proxy-resolution-s1",
+ "sandbox-linux-s3",
+ "third-party-api",
+ "url-parse-s1",
  "url-s2",
  "url-s3",
 ]
@@ -9391,6 +10333,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sandbox-linux-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "gpu-command-buffer-s1",
+ "gpu-command-buffer-s14",
+ "sandbox-linux-s1",
+]
+
+[[package]]
 name = "services-data-decoder-s1"
 version = "0.1.0"
 dependencies = [
@@ -10603,7 +11556,10 @@ dependencies = [
  "chromium-mojom",
  "net-base-s1",
  "net-base-s2",
+ "net-cookies-s2",
  "net-extras-s1",
+ "net-http-s1",
+ "net-log-s1",
  "services-network-s1",
  "services-network-s5",
  "services-network-s6",
@@ -10631,6 +11587,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "third-party-blink-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "net-base-s1",
+ "net-base-s2",
+ "net-base-s3",
+ "net-base-s4",
+ "net-cookies-s2",
+ "services-network-s1",
+ "services-network-s15",
+ "third-party-blink-s1",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
+name = "third-party-blink-s4"
+version = "0.1.0"
+dependencies = [
+ "chrome-installer-s1",
+ "chromium-base",
+ "chromium-mojom",
+ "crypto-s1",
+ "device-fido-s1",
+ "device-fido-s4",
+ "device-fido-s5",
+ "net-http-s1",
+ "third-party-api",
+ "url-parse-s1",
+]
+
+[[package]]
+name = "third-party-blink-s5"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-password-manager-s7",
+ "net-http-s10",
+ "third-party-blink-s2",
+ "ui-gfx-s1",
+]
+
+[[package]]
 name = "ui-accessibility-s1"
 version = "0.1.0"
 dependencies = [
@@ -10640,6 +11643,19 @@ dependencies = [
  "ui-gfx-s1",
  "ui-gl-s1",
  "ui-gl-s4",
+]
+
+[[package]]
+name = "ui-accessibility-s2"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s3",
+ "chromium-base",
+ "ui-accessibility-s1",
+ "ui-color-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-s2",
 ]
 
 [[package]]
@@ -10681,6 +11697,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "ui-base-s4"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "extensions-common-s3",
+ "gpu-command-buffer-s14",
+ "ui-base-s3",
+ "ui-display-s1",
+ "ui-events-s1",
+ "ui-gfx-s3",
+ "ui-gfx-s7",
+ "url-4",
+ "url-parse-s1",
+ "url-s2",
+ "url-s3",
+]
+
+[[package]]
 name = "ui-color-s1"
 version = "0.1.0"
 dependencies = [
@@ -10713,6 +11748,16 @@ dependencies = [
  "ash-constants-s1",
  "chromium-base",
  "ui-events-s1",
+]
+
+[[package]]
+name = "ui-events-s3"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "components-crash-s1",
+ "ui-events-s1",
+ "ui-gfx-s1",
 ]
 
 [[package]]
@@ -10796,6 +11841,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ui-gfx-s7"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "content-public-s4",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "ui-gfx-s3",
+]
+
+[[package]]
 name = "ui-gl-s1"
 version = "0.1.0"
 dependencies = [
@@ -10836,6 +11893,40 @@ version = "0.1.0"
 dependencies = [
  "chromium-base",
  "ui-gl-s1",
+]
+
+[[package]]
+name = "ui-gl-s5"
+version = "0.1.0"
+dependencies = [
+ "ash-constants-s1",
+ "chromium-base",
+ "chromium-mojom",
+ "ui-gfx-s1",
+ "ui-gfx-s3",
+ "ui-gl-s1",
+ "ui-gl-s2",
+ "ui-gl-s3",
+ "ui-gl-s4",
+]
+
+[[package]]
+name = "ui-webui-s1"
+version = "0.1.0"
+dependencies = [
+ "chromium-base",
+ "chromium-mojom",
+ "components-services-s2",
+ "components-services-s3",
+ "components-viz-s2",
+ "components-viz-s3",
+ "content-public-s8",
+ "gpu-command-buffer-s1",
+ "net-http-s1",
+ "ui-gfx-s1",
+ "ui-gfx-s2",
+ "url-parse-s1",
+ "url-s2",
 ]
 
 [[package]]

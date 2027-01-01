@@ -1,0 +1,92 @@
+# C++ file	lines	function	in Rust
+components/send_tab_to_self/page_context.h	89	(file)	types TextFragmentData, ScrollPosition, PageContext, FormField, FormFieldInfo, FormFieldAutofillSignature
+components/send_tab_to_self/page_context.cc	94	(file)	builtin Default, Clone, PartialEq for every type of page_context.rs
+components/send_tab_to_self/page_context.cc	94	IsSensitiveFieldType	is_sensitive_field_type
+components/send_tab_to_self/page_context.cc	94	TextFragmentData::TextFragmentData	from_text_fragment
+components/send_tab_to_self/page_context.cc	94	TextFragmentData::TextFragmentData	new
+components/send_tab_to_self/page_context.cc	94	TextFragmentData::ToSharedHighlightingTextFragment	to_shared_highlighting_text_fragment
+components/send_tab_to_self/page_context.cc	94	TextFragmentData::IsEmpty	is_empty
+components/send_tab_to_self/page_context.cc	94	ScrollPosition::IsEmpty	is_empty
+components/send_tab_to_self/proto_conversions.h	16	(file)	page_context_to_proto, page_context_from_proto
+components/send_tab_to_self/proto_conversions.cc	427	(file)	none
+components/send_tab_to_self/proto_conversions.cc	427	AutofillFieldTypeToProto	autofill_field_type_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	FormFieldToProto	form_field_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	FormFieldFromProto	form_field_from_proto
+components/send_tab_to_self/proto_conversions.cc	427	FormFieldInfoToProto	form_field_info_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	FormFieldInfoFromProto	form_field_info_from_proto
+components/send_tab_to_self/proto_conversions.cc	427	TextFragmentDataToProto	text_fragment_data_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	TextFragmentDataFromProto	text_fragment_data_from_proto
+components/send_tab_to_self/proto_conversions.cc	427	ScrollPositionToProto	scroll_position_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	ScrollPositionFromProto	scroll_position_from_proto
+components/send_tab_to_self/proto_conversions.cc	427	PageContextToProto	page_context_to_proto
+components/send_tab_to_self/proto_conversions.cc	427	PageContextFromProto	page_context_from_proto
+components/webrtc_logging/browser/text_log_list.h	36	(file)	types ApiType, LogListReadResult, TextLogList; constant MAX_LOG_LIST_FILE_SIZE_BYTES
+components/webrtc_logging/browser/text_log_list.cc	108	(file)	constants WEBRTC_EXTENSION_API_LOG_DIRECTORY, WEBRTC_WEB_API_LOG_DIRECTORY, WEBRTC_LOG_LIST_FILENAME; O_NOFOLLOW, O_NONBLOCK
+components/webrtc_logging/browser/text_log_list.cc	108	TextLogList::GetWebRtcLogDirectoryForBrowserContextPath	TextLogList::get_webrtc_log_directory_for_browser_context_path
+components/webrtc_logging/browser/text_log_list.cc	108	TextLogList::GetWebRtcLogDirectoriesForBrowserContextPath	TextLogList::get_webrtc_log_directories_for_browser_context_path
+components/webrtc_logging/browser/text_log_list.cc	108	TextLogList::GetWebRtcLogListFileForDirectory	TextLogList::get_webrtc_log_list_file_for_directory
+components/webrtc_logging/browser/text_log_list.cc	108	TextLogList::ReadLogListFile	TextLogList::read_log_list_file
+components/webrtc_logging/browser/text_log_list.cc	108	TextLogList::WriteLogListFile	TextLogList::write_log_list_file
+components/gcm_driver/common/gcm_message.h	32	(file)	types MessageData, OutgoingMessage, IncomingMessage
+components/gcm_driver/common/gcm_message.cc	14	(file)	constant OutgoingMessage::MAXIMUM_TTL; builtin Default, Clone, PartialEq for the message types
+components/gcm_driver/gcm_client.h	126	(file)	types StartMode, GcmResult, SendErrorDetails, GcmStatistics, GcmClientObserver, GcmClient
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnSendFinished	on_send_finished
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnMessageReceived	on_message_received
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnMessagesDeleted	on_messages_deleted
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnMessageSendError	on_message_send_error
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnGCMReady	on_gcm_ready
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnActivityRecorded	on_activity_recorded
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnStoreReset	on_store_reset
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnStoreLoaded	on_store_loaded
+components/gcm_driver/gcm_client.h	126	GCMClient::Observer::OnClientStopped	on_client_stopped
+components/gcm_driver/gcm_client.h	126	GCMClient::Initialize	GcmClient::initialize
+components/gcm_driver/gcm_client.h	126	GCMClient::AddObserver	GcmClient::add_observer
+components/gcm_driver/gcm_client.h	126	GCMClient::RemoveObserver	GcmClient::remove_observer
+components/gcm_driver/gcm_client.h	126	GCMClient::Start	GcmClient::start
+components/gcm_driver/gcm_client.h	126	GCMClient::Stop	GcmClient::stop
+components/gcm_driver/gcm_client.h	126	GCMClient::Send	GcmClient::send
+components/gcm_driver/gcm_client.h	126	GCMClient::RecordDecryptionFailure	GcmClient::record_decryption_failure
+components/gcm_driver/gcm_client.h	126	GCMClient::SetRecording	GcmClient::set_recording
+components/gcm_driver/gcm_client.h	126	GCMClient::ClearActivityLogs	GcmClient::clear_activity_logs
+components/gcm_driver/gcm_client.h	126	GCMClient::GetStatistics	GcmClient::get_statistics
+components/gcm_driver/gcm_client.h	126	GCMClient::WaitForInitialConnectionReady	GcmClient::wait_for_initial_connection_ready
+components/gcm_driver/gcm_client.h	126	GCMClient::GetDeviceCheckinInfo	GcmClient::get_device_checkin_info
+components/gcm_driver/gcm_client.h	126	GCMClient::GetGServicesSettings	GcmClient::get_gservices_settings
+components/gcm_driver/gcm_client.h	126	GCMClient::GetGCMStore	GcmClient::get_gcm_store
+components/gcm_driver/gcm_client.h	126	GCMClient::GetStatsRecorder	GcmClient::get_stats_recorder
+components/gcm_driver/gcm_client.cc	19	(file)	builtin Default for SendErrorDetails and GcmStatistics; the interface's constructors and destructor are trait defaults
+components/gcm_driver/gcm_client.cc	19	GCMClient::SendErrorDetails::SendErrorDetails	builtin Default
+components/gcm_driver/gcm_client.cc	19	GCMClient::GCMStatistics::GCMStatistics	builtin Default
+components/feature_engagement/public/configuration.h	194	(file)	types ComparatorType, StorageType, Comparator, EventConfig, SessionRateImpact, SessionRateImpactType, BlockedBy, BlockedByType, Blocking, BlockingType, SnoozeParams, FeatureConfig, GroupConfig, ConfigMap, GroupConfigMap, EventPrefixSet, Configuration, ChromeOsConfiguration, ConfigurationProvider; constants MAX_STORAGE_PERIOD, MAX_WINDOW_PERIOD, ALWAYS_TRUE, ALWAYS_TRUE_RELAXED, ALWAYS_AVAILABLE, NO_RESTRICTIONS
+components/feature_engagement/public/configuration.h	194	Comparator::Comparator	builtin Default
+components/feature_engagement/public/configuration.h	194	Comparator::Comparator	new
+components/feature_engagement/public/configuration.h	194	Configuration::HasFeatureConfig	has_feature_config
+components/feature_engagement/public/configuration.h	194	Configuration::GetFeatureConfig	get_feature_config
+components/feature_engagement/public/configuration.h	194	Configuration::GetFeatureConfigByName	get_feature_config_by_name
+components/feature_engagement/public/configuration.h	194	Configuration::GetRegisteredFeatureConfigs	get_registered_feature_configs
+components/feature_engagement/public/configuration.h	194	Configuration::GetRegisteredFeatures	get_registered_features
+components/feature_engagement/public/configuration.h	194	Configuration::GetGroupConfig	get_group_config
+components/feature_engagement/public/configuration.h	194	Configuration::GetGroupConfigByName	get_group_config_by_name
+components/feature_engagement/public/configuration.h	194	Configuration::GetRegisteredGroupConfigs	get_registered_group_configs
+components/feature_engagement/public/configuration.h	194	Configuration::GetRegisteredGroups	get_registered_groups
+components/feature_engagement/public/configuration.h	194	Configuration::UpdateConfig	ChromeOsConfiguration::update_config
+components/feature_engagement/public/configuration.h	194	Configuration::GetRegisteredAllowedEventPrefixes	ChromeOsConfiguration::get_registered_allowed_event_prefixes
+components/feature_engagement/public/configuration.cc	219	(file)	Display for SessionRateImpactType, BlockedByType, BlockingType, StorageType, Comparator, EventConfig, SessionRateImpact, BlockedBy, Blocking, SnoozeParams, FeatureConfig, GroupConfig; Comparator::meets_criteria; builtins for the constructors and destructors
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for SessionRateImpact (type name)
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for BlockedBy (type name)
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for Blocking (type name)
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for StorageType
+components/feature_engagement/public/configuration.cc	219	Comparator::MeetsCriteria	Comparator::meets_criteria
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for Comparator
+components/feature_engagement/public/configuration.cc	219	EventConfig::EventConfig	builtin Default
+components/feature_engagement/public/configuration.cc	219	EventConfig::EventConfig	new
+components/feature_engagement/public/configuration.cc	219	EventConfig::EventConfig	with_storage_type
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for EventConfig
+components/feature_engagement/public/configuration.cc	219	SessionRateImpact::SessionRateImpact	builtin Default
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for BlockedBy
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for Blocking
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for SnoozeParams
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for SessionRateImpact
+components/feature_engagement/public/configuration.cc	219	operator==	builtin PartialEq for FeatureConfig
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for FeatureConfig
+components/feature_engagement/public/configuration.cc	219	operator<<	builtin Display for GroupConfig

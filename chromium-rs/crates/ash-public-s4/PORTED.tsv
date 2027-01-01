@@ -1,0 +1,148 @@
+# C++ file	lines	function	in Rust
+ash/public/cpp/update_types.h	33	(file)	update_types: UpdateSeverity, DeferredUpdateState, RelaunchNotificationState
+ash/public/cpp/wallpaper/wallpaper_types.h	48	(file)	wallpaper_types: color, sizes, WallpaperLayout, WallpaperType, ColorProfileType
+ash/public/cpp/wallpaper/wallpaper_types.cc	84	(file)	wallpaper_types: the four functions, as below
+ash/public/cpp/wallpaper/wallpaper_types.cc	84	WallpaperTypeToString	wallpaper_type_to_string
+ash/public/cpp/wallpaper/wallpaper_types.cc	84	IsAllowedInPrefs	is_allowed_in_prefs
+ash/public/cpp/wallpaper/wallpaper_types.cc	84	IsWallpaperTypeSyncable	is_wallpaper_type_syncable
+ash/public/cpp/wallpaper/wallpaper_types.cc	84	IsOnlineWallpaper	is_online_wallpaper
+ash/public/cpp/wallpaper/google_photos_wallpaper_params.h	31	(file)	google_photos_wallpaper_params: GooglePhotosWallpaperParams
+ash/public/cpp/wallpaper/google_photos_wallpaper_params.cc	42	(file)	google_photos_wallpaper_params: constructor and Display, as below
+ash/public/cpp/wallpaper/google_photos_wallpaper_params.cc	42	GooglePhotosWallpaperParams::GooglePhotosWallpaperParams	GooglePhotosWallpaperParams::new
+ash/public/cpp/wallpaper/google_photos_wallpaper_params.cc	42	operator<<	builtin Display (fmt)
+ash/public/cpp/wallpaper/online_wallpaper_variant.h	24	(file)	online_wallpaper_variant: OnlineWallpaperVariant
+ash/public/cpp/wallpaper/online_wallpaper_variant.cc	22	(file)	online_wallpaper_variant: constructor, as below; copies and == are derived
+ash/public/cpp/wallpaper/online_wallpaper_variant.cc	22	OnlineWallpaperVariant::OnlineWallpaperVariant	OnlineWallpaperVariant::new
+ash/public/cpp/wallpaper/online_wallpaper_params.h	34	(file)	online_wallpaper_params: OnlineWallpaperParams
+ash/public/cpp/wallpaper/online_wallpaper_params.cc	47	(file)	online_wallpaper_params: constructor and Display, as below
+ash/public/cpp/wallpaper/online_wallpaper_params.cc	47	OnlineWallpaperParams::OnlineWallpaperParams	OnlineWallpaperParams::new
+ash/public/cpp/wallpaper/online_wallpaper_params.cc	47	operator<<	builtin Display (fmt)
+ash/public/cpp/wallpaper/sea_pen_image.h	21	(file)	sea_pen_image: SeaPenImage
+ash/public/cpp/wallpaper/sea_pen_image.cc	15	(file)	sea_pen_image: constructor, as below; move is the Rust move
+ash/public/cpp/wallpaper/sea_pen_image.cc	15	SeaPenImage::SeaPenImage	SeaPenImage::new
+ash/public/cpp/wallpaper/wallpaper_info.h	66	(file)	wallpaper_info: WallpaperInfo and its constants
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	(file)	wallpaper_info: the functions below
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	PopulateOnlineWallpaperInfo	populate_online_wallpaper_info
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::WallpaperInfo	builtin Default
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::WallpaperInfo	WallpaperInfo::from_online
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::WallpaperInfo	WallpaperInfo::from_google_photos
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::WallpaperInfo	WallpaperInfo::new
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::MatchesSelection	WallpaperInfo::matches_selection
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::MatchesAsset	WallpaperInfo::matches_asset
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::FromDict	WallpaperInfo::from_dict
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	WallpaperInfo::ToDict	WallpaperInfo::to_dict
+ash/public/cpp/wallpaper/wallpaper_info.cc	260	operator<<	builtin Display (fmt)
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	(file)	wallpaper_controller: trait WallpaperController, observer and DriveFS delegate traits
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetClient	WallpaperController::set_client
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDriveFsDelegate	WallpaperController::set_drive_fs_delegate
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::CanSetUserWallpaper	WallpaperController::can_set_user_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetCustomWallpaper	WallpaperController::set_custom_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDecodedCustomWallpaper	WallpaperController::set_decoded_custom_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetOnlineWallpaper	WallpaperController::set_online_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowOobeWallpaper	WallpaperController::show_oobe_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetGooglePhotosWallpaper	WallpaperController::set_google_photos_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetGooglePhotosDailyRefreshAlbumId	WallpaperController::set_google_photos_daily_refresh_album_id
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetGooglePhotosDailyRefreshAlbumId	WallpaperController::get_google_photos_daily_refresh_album_id
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDailyGooglePhotosWallpaperIdCache	WallpaperController::set_daily_google_photos_wallpaper_id_cache
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetDailyGooglePhotosWallpaperIdCache	WallpaperController::get_daily_google_photos_wallpaper_id_cache
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetTimeOfDayWallpaper	WallpaperController::set_time_of_day_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDefaultWallpaper	WallpaperController::set_default_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetDefaultWallpaperPath	WallpaperController::get_default_wallpaper_path
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetCustomizedDefaultWallpaperPaths	WallpaperController::set_customized_default_wallpaper_paths
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetPolicyWallpaper	WallpaperController::set_policy_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDevicePolicyWallpaperPath	WallpaperController::set_device_policy_wallpaper_path
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetThirdPartyWallpaper	WallpaperController::set_third_party_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetSeaPenWallpaper	WallpaperController::set_sea_pen_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ConfirmPreviewWallpaper	WallpaperController::confirm_preview_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::CancelPreviewWallpaper	WallpaperController::cancel_preview_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::UpdateCurrentWallpaperLayout	WallpaperController::update_current_wallpaper_layout
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowUserWallpaper	WallpaperController::show_user_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowUserWallpaper	WallpaperController::show_user_wallpaper_for_type
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowSigninWallpaper	WallpaperController::show_signin_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowOneShotWallpaper	WallpaperController::show_one_shot_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::ShowOverrideWallpaper	WallpaperController::show_override_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::RemoveOverrideWallpaper	WallpaperController::remove_override_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::RemoveUserWallpaper	WallpaperController::remove_user_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::RemovePolicyWallpaper	WallpaperController::remove_policy_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetAnimationDuration	WallpaperController::set_animation_duration
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::OpenWallpaperPickerIfAllowed	WallpaperController::open_wallpaper_picker_if_allowed
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::MinimizeInactiveWindows	WallpaperController::minimize_inactive_windows
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::RestoreMinimizedWindows	WallpaperController::restore_minimized_windows
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::AddObserver	WallpaperController::add_observer
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::RemoveObserver	WallpaperController::remove_observer
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetWallpaperImage	WallpaperController::get_wallpaper_image
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::LoadPreviewImage	WallpaperController::load_preview_image
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::IsWallpaperBlurredForLockState	WallpaperController::is_wallpaper_blurred_for_lock_state
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::IsActiveUserWallpaperControlledByPolicy	WallpaperController::is_active_user_wallpaper_controlled_by_policy
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::IsWallpaperControlledByPolicy	WallpaperController::is_wallpaper_controlled_by_policy
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetActiveUserWallpaperInfo	WallpaperController::get_active_user_wallpaper_info
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetWallpaperInfoForAccountId	WallpaperController::get_wallpaper_info_for_account_id
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SetDailyRefreshCollectionId	WallpaperController::set_daily_refresh_collection_id
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::GetDailyRefreshCollectionId	WallpaperController::get_daily_refresh_collection_id
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::UpdateDailyRefreshWallpaper	WallpaperController::update_daily_refresh_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::SyncLocalAndRemotePrefs	WallpaperController::sync_local_and_remote_prefs
+ash/public/cpp/wallpaper/wallpaper_controller.h	137	WallpaperController::CurrentAccountId	WallpaperController::current_account_id
+ash/public/cpp/wallpaper/wallpaper_controller.cc	18	(file)	wallpaper_controller: singleton, as below
+ash/public/cpp/wallpaper/wallpaper_controller.cc	18	WallpaperController::WallpaperController	register_wallpaper_controller
+ash/public/cpp/wallpaper/wallpaper_controller.cc	18	WallpaperController::~WallpaperController	unregister_wallpaper_controller
+ash/public/cpp/wallpaper/wallpaper_controller.cc	18	WallpaperController::Get	get_wallpaper_controller
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	(file)	wallpaper_controller_client: trait WallpaperControllerClient, GooglePhotosPhoto
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::OpenWallpaperPicker	WallpaperControllerClient::open_wallpaper_picker
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::FetchDailyRefreshWallpaper	WallpaperControllerClient::fetch_daily_refresh_wallpaper
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::GetFilesId	WallpaperControllerClient::get_files_id
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::FetchImagesForCollection	WallpaperControllerClient::fetch_images_for_collection
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::FetchGooglePhotosPhoto	WallpaperControllerClient::fetch_google_photos_photo
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::FetchDailyGooglePhotosPhoto	WallpaperControllerClient::fetch_daily_google_photos_photo
+ash/public/cpp/wallpaper/wallpaper_controller_client.h	49	WallpaperControllerClient::FetchGooglePhotosAccessToken	WallpaperControllerClient::fetch_google_photos_access_token
+ash/glanceables/classroom/glanceables_classroom_types.h	59	(file)	glanceables_classroom_types: the three types
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	(file)	glanceables_classroom_types: constructors and Display, as below
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomCourse::GlanceablesClassroomCourse	GlanceablesClassroomCourse::new
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomCourse::ToString	GlanceablesClassroomCourse::fmt
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomAggregatedSubmissionsState:: GlanceablesClassroomAggregatedSubmissionsState	GlanceablesClassroomAggregatedSubmissionsState::new
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomAggregatedSubmissionsState::Reset	GlanceablesClassroomAggregatedSubmissionsState::reset
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomAssignment::GlanceablesClassroomAssignment	GlanceablesClassroomAssignment::new
+ash/glanceables/classroom/glanceables_classroom_types.cc	58	GlanceablesClassroomAssignment::ToString	GlanceablesClassroomAssignment::fmt
+ash/constants/ash_constants.h	98	(file)	ash_constants: constants and ChromeVoxPunctuationEcho
+ash/constants/generative_ai_country_restrictions.h	12	(file)	generative_ai_country_restrictions: declarations
+ash/constants/generative_ai_country_restrictions.cc	31	(file)	generative_ai_country_restrictions: the allowlist and the two functions
+ash/constants/generative_ai_country_restrictions.cc	31	IsGenerativeAiAllowedForCountry	is_generative_ai_allowed_for_country
+ash/constants/generative_ai_country_restrictions.cc	31	GetGenerativeAiCountryAllowlist	get_generative_ai_country_allowlist
+ash/constants/quick_settings_catalogs.h	58	(file)	quick_settings_catalogs: three catalog enums
+ash/utility/persistent_proto.h	199	(file)	persistent_proto: PersistentProto, ReadStatus, WriteStatus, Read
+ash/utility/persistent_proto.h	199	Read	internal::read
+ash/utility/persistent_proto.h	199	PersistentProto::PersistentProto	PersistentProto::new
+ash/utility/persistent_proto.h	199	PersistentProto::PersistentProto	builtin move (Rust moves)
+ash/utility/persistent_proto.h	199	PersistentProto::Init	PersistentProto::init
+ash/utility/persistent_proto.h	199	PersistentProto::RegisterOnInit	PersistentProto::register_on_init
+ash/utility/persistent_proto.h	199	PersistentProto::RegisterOnInitUnsafe	PersistentProto::register_on_init
+ash/utility/persistent_proto.h	199	PersistentProto::RegisterOnWriteUnsafe	PersistentProto::register_on_write
+ash/utility/persistent_proto.h	199	PersistentProto::get	PersistentProto::with_value
+ash/utility/persistent_proto.h	199	PersistentProto::operator->	PersistentProto::with_mut
+ash/utility/persistent_proto.h	199	PersistentProto::operator->	PersistentProto::with
+ash/utility/persistent_proto.h	199	PersistentProto::operator*	PersistentProto::with
+ash/utility/persistent_proto.h	199	PersistentProto::initialized	PersistentProto::initialized
+ash/utility/persistent_proto.h	199	PersistentProto::has_value	PersistentProto::has_value
+ash/utility/persistent_proto.h	199	PersistentProto::QueueWrite	PersistentProto::queue_write
+ash/utility/persistent_proto.h	199	PersistentProto::StartWrite	PersistentProto::start_write
+ash/utility/persistent_proto.h	199	PersistentProto::Purge	PersistentProto::purge
+ash/utility/persistent_proto.h	199	PersistentProto::OnReadComplete	on_read_complete
+ash/utility/persistent_proto.h	199	PersistentProto::OnWriteComplete	on_write_complete
+ash/utility/persistent_proto.h	199	PersistentProto::OnQueueWrite	on_queue_write
+ash/utility/persistent_proto.cc	16	(file)	persistent_proto::internal: Write
+ash/utility/persistent_proto.cc	16	Write	internal::write
+ash/hud_display/cpu_stats.h	28	(file)	cpu_stats: CpuStats and the two functions
+ash/hud_display/cpu_stats.cc	52	(file)	cpu_stats: the functions below
+ash/hud_display/cpu_stats.cc	52	ReadProcFile	read_proc_file
+ash/hud_display/cpu_stats.cc	52	ParseProcStatCPU	parse_proc_stat_cpu
+ash/hud_display/cpu_stats.cc	52	ReadProcStatCPU	read_proc_stat_cpu
+ash/hud_display/cpu_stats.cc	52	GetProcStatCPU	get_proc_stat_cpu
+ash/hud_display/data_source.h	46	(file)	data_source: DataSource and Snapshot
+ash/hud_display/data_source.cc	109	(file)	data_source: the functions below
+ash/hud_display/data_source.cc	109	EstimatePhysicalRAMSize	estimate_physical_ram_size
+ash/hud_display/data_source.cc	109	Delta	delta
+ash/hud_display/data_source.cc	109	Sum	sum
+ash/hud_display/data_source.cc	109	DataSource::DataSource	DataSource::new
+ash/hud_display/data_source.cc	109	DataSource::GetSnapshotAndReset	DataSource::get_snapshot_and_reset
+ash/hud_display/data_source.cc	109	DataSource::GetSnapshot	DataSource::get_snapshot
+ash/hud_display/data_source.cc	109	DataSource::ResetCounters	DataSource::reset_counters
+ash/hud_display/data_source.cc	109	DataSource::Refresh	DataSource::refresh

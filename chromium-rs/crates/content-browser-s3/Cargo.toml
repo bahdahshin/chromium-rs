@@ -1,0 +1,38 @@
+[package]
+name = "content-browser-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's content/browser/download"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+components-autofill-s13 = { path = "../components-autofill-s13" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-safe-browsing-s3 = { path = "../components-safe-browsing-s3" }
+components-services-s1 = { path = "../components-services-s1" }
+content-browser-s2 = { path = "../content-browser-s2" }
+content-public-s1 = { path = "../content-public-s1" }
+content-public-s4 = { path = "../content-public-s4" }
+crypto-s1 = { path = "../crypto-s1" }
+net-base-s1 = { path = "../net-base-s1" }
+net-base-s6 = { path = "../net-base-s6" }
+net-disk-cache-s1 = { path = "../net-disk-cache-s1" }
+net-disk-cache-s5 = { path = "../net-disk-cache-s5" }
+net-http-s1 = { path = "../net-http-s1" }
+services-network-s3 = { path = "../services-network-s3" }
+services-network-s6 = { path = "../services-network-s6" }
+sql-s1 = { path = "../sql-s1" }
+third-party-blink-s1 = { path = "../third-party-blink-s1" }
+third-party-blink-s3 = { path = "../third-party-blink-s3" }
+url-s2 = { path = "../url-s2" }
+url-s3 = { path = "../url-s3" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

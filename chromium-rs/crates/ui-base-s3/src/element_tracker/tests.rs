@@ -1240,3 +1240,46 @@ fn element_identifier_add_listener_registers_identifier() {
         ElementIdentifier::from_name(ELEMENT_IDENTIFIER1_NAME)
     );
 }
+
+/// An element that does not hide itself when it is dropped.
+struct ForgetfulElement;
+
+crate::safe_castable_class!(ForgetfulElement);
+
+impl TrackedElement for ForgetfulElement {
+    fn identifier(&self) -> ElementIdentifier {
+        ELEMENT_IDENTIFIER1
+    }
+
+    fn context(&self) -> ElementContext {
+        ELEMENT_CONTEXT1
+    }
+
+    fn get_secondary_identifier(&self) -> String {
+        format!("address:{:#x}", address_of(self))
+    }
+}
+
+/// Not in the C++ test, whose elements can't be dropped while they are shown.
+#[test]
+fn lookups_ignore_elements_dropped_without_being_hidden() {
+    let tracker = ElementTracker::new();
+    let first: Rc<dyn TrackedElement> = Rc::new(ForgetfulElement);
+    tracker.notify_shown(&first);
+    drop(first);
+    assert!(!tracker.is_element_visible(ELEMENT_IDENTIFIER1, ELEMENT_CONTEXT1));
+    assert!(tracker
+        .get_unique_element(ELEMENT_IDENTIFIER1, ELEMENT_CONTEXT1)
+        .is_none());
+
+    let second: Rc<dyn TrackedElement> = Rc::new(ForgetfulElement);
+    tracker.notify_shown(&second);
+    assert!(tracker.is_element_visible(ELEMENT_IDENTIFIER1, ELEMENT_CONTEXT1));
+    for found in [
+        tracker.get_unique_element(ELEMENT_IDENTIFIER1, ELEMENT_CONTEXT1),
+        tracker.get_first_matching_element(ELEMENT_IDENTIFIER1, ELEMENT_CONTEXT1),
+        tracker.get_element_in_any_context(ELEMENT_IDENTIFIER1),
+    ] {
+        assert!(found.is_some_and(|element| Rc::ptr_eq(&element, &second)));
+    }
+}

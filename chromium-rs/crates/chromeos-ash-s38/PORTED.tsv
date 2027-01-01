@@ -1,0 +1,144 @@
+# C++ file	lines	function	in Rust
+chromeos/ash/components/audio/cros_audio_config.h	39	(file)	CrosAudioConfig struct; AudioStateSource trait with the protected virtual methods
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetOutputVolumePercent	AudioStateSource::get_output_volume_percent
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetInputGainPercent	AudioStateSource::get_input_gain_percent
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetOutputMuteState	AudioStateSource::get_output_mute_state
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetAudioDevices	AudioStateSource::get_audio_devices
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetInputMuteState	AudioStateSource::get_input_mute_state
+chromeos/ash/components/audio/cros_audio_config.h	39	CrosAudioConfig::GetVoiceIsolationUIAppearance	AudioStateSource::get_voice_isolation_ui_appearance
+chromeos/ash/components/audio/cros_audio_config.cc	30	(file)	CrosAudioConfig
+chromeos/ash/components/audio/cros_audio_config.cc	30	CrosAudioConfig::ObserveAudioSystemProperties	CrosAudioConfig::observe_audio_system_properties
+chromeos/ash/components/audio/cros_audio_config.cc	30	CrosAudioConfig::GetAudioSystemProperties	CrosAudioConfig::get_audio_system_properties
+chromeos/ash/components/audio/cros_audio_config.cc	30	CrosAudioConfig::BindPendingReceiver	CrosAudioConfig::bind_pending_receiver
+chromeos/ash/components/audio/cros_audio_config.cc	30	CrosAudioConfig::NotifyObserversAudioSystemPropertiesChanged	CrosAudioConfig::notify_observers_audio_system_properties_changed
+chromeos/ash/components/dbus/services/cros_dbus_service.h	45	(file)	CrosDBusService; ServiceProviderInterface trait; ServiceProviderList; CrosBus trait for the bus
+chromeos/ash/components/dbus/services/cros_dbus_service.h	45	CrosDBusService::ServiceProviderInterface::Start	ServiceProviderInterface::start
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	(file)	CrosDBusServiceImpl; on_ownership; CrosBus impl for dbus_s2 Bus
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusServiceImpl::CrosDBusServiceImpl	CrosDBusServiceImpl::new
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusServiceImpl::Start	CrosDBusServiceImpl::start
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusServiceImpl::OnOriginThread	CrosDBusServiceImpl::on_origin_thread
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusServiceImpl::OnOwnership	on_ownership
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusService::Create	create
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusService::CreateServiceProviderList	create_service_provider_list
+chromeos/ash/components/dbus/services/cros_dbus_service.cc	97	CrosDBusService::CreateRealImpl	create_real_impl
+chromeos/ash/components/drivefs/drivefs_bootstrap.h	44	(file)	DriveFsBootstrapListener, DriveFsConnection, PendingConnectionManager trait, OpenCallback and DisconnectCallback types
+chromeos/ash/components/drivefs/drivefs_bootstrap.h	44	DriveFsBootstrapListener::pending_token	DriveFsBootstrapListener::pending_token
+chromeos/ash/components/drivefs/drivefs_bootstrap.h	44	DriveFsBootstrapListener::is_connected	DriveFsBootstrapListener::is_connected
+chromeos/ash/components/drivefs/drivefs_bootstrap.h	44	DriveFsConnection::Connect	DriveFsConnection::connect
+chromeos/ash/components/drivefs/drivefs_bootstrap.h	44	DriveFsConnection::GetDriveFs	DriveFsConnection::get_drive_fs
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	(file)	DriveFsBootstrapListener, DriveFsConnection (the one implementation), accept_mojo_connection, disconnect_handler
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsBootstrapListener::DriveFsBootstrapListener	DriveFsBootstrapListener::new
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsBootstrapListener::~DriveFsBootstrapListener	DriveFsBootstrapListener::drop
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsBootstrapListener::bootstrap	DriveFsBootstrapListener::bootstrap
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsBootstrapListener::AcceptMojoConnection	accept_mojo_connection
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsBootstrapListener::SendInvitationOverPipe	OutgoingInvitation::send
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsConnectionImpl::DriveFsConnectionImpl	DriveFsConnection::create
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsConnectionImpl::Connect	DriveFsConnection::connect
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsConnectionImpl::GetDriveFs	DriveFsConnection::get_drive_fs
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsConnectionImpl::OnMojoConnectionError	disconnect_handler
+chromeos/ash/components/drivefs/drivefs_bootstrap.cc	95	DriveFsConnection::Create	DriveFsConnection::create
+chromeos/ash/components/drivefs/drivefs_mojom_traits.h	15	(file)	to_mojom and from_mojom: the EnumTraits specialization as two functions
+chromeos/ash/components/drivefs/drivefs_mojom_traits.cc	99	(file)	to_mojom, from_mojom
+chromeos/ash/components/drivefs/drivefs_mojom_traits.cc	99	EnumTraits::ToMojom	to_mojom
+chromeos/ash/components/drivefs/drivefs_mojom_traits.cc	99	EnumTraits::FromMojom	from_mojom
+chromeos/ash/components/settings/user_login_permission_tracker.h	31	(file)	UserLoginPermissionTracker
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	(file)	UserLoginPermissionTracker; INSTANCE thread-local for get
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	UserLoginPermissionTracker::Get	UserLoginPermissionTracker::get
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	UserLoginPermissionTracker::UserLoginPermissionTracker	UserLoginPermissionTracker::new
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	UserLoginPermissionTracker::~UserLoginPermissionTracker	UserLoginPermissionTracker::drop
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	UserLoginPermissionTracker::IsUserAllowlisted	UserLoginPermissionTracker::is_user_allowlisted
+chromeos/ash/components/settings/user_login_permission_tracker.cc	41	UserLoginPermissionTracker::SetDemoUser	UserLoginPermissionTracker::set_demo_user
+chromeos/ash/experiences/arc/session/arc_management_transition.h	14	(file)	ArcManagementTransition enum
+chromeos/ash/experiences/arc/session/arc_management_transition.cc	19	(file)	Display for ArcManagementTransition
+chromeos/ash/experiences/arc/session/arc_management_transition.cc	19	operator<<	ArcManagementTransition::fmt
+chromeos/ash/experiences/arc/session/arc_vm_data_migration_status.h	30	(file)	ARC_VM_DATA_MIGRATION_*_HISTOGRAM_NAME constants; ArcVmDataMigrationStatus, ArcVmDataMigrationFinishReason, ArcVmDataMigrationStrategy enums
+chromeos/ash/experiences/arc/session/arc_vm_data_migration_status.cc	17	(file)	Display for ArcVmDataMigrationStatus
+chromeos/ash/experiences/arc/session/arc_vm_data_migration_status.cc	17	operator<<	ArcVmDataMigrationStatus::fmt
+chromeos/ash/experiences/arc/arc_prefs.h	90	(file)	ARC pref names as SCREAMING_CASE constants, without the k prefix
+chromeos/ash/experiences/arc/arc_prefs.cc	68	(file)	register_local_state_prefs, register_profile_prefs, register_daily_metrics_prefs
+chromeos/ash/experiences/arc/arc_prefs.cc	68	RegisterDailyMetricsPrefs	register_daily_metrics_prefs
+chromeos/ash/experiences/arc/arc_prefs.cc	68	RegisterLocalStatePrefs	register_local_state_prefs
+chromeos/ash/experiences/arc/arc_prefs.cc	68	RegisterProfilePrefs	register_profile_prefs
+chromeos/ash/experiences/arc/compat_mode/metrics.h	21	(file)	ResizeLockActionType and ResizeLockStateHistogramType enums
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	(file)	action and histogram names; record functions in compat_mode_metrics.rs
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	GetActionName	get_action_name
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	GetStateHistogramName	get_state_histogram_name
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	RecordResizeLockAction	record_resize_lock_action
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	RecordResizeLockStateHistogram	record_resize_lock_state_histogram
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	GetResizeLockActionNameForTesting	get_resize_lock_action_name_for_testing
+chromeos/ash/experiences/arc/compat_mode/metrics.cc	40	GetResizeLockStateHistogramNameForTesting	get_resize_lock_state_histogram_name_for_testing
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.h	28	(file)	CertStoreBridge; CertStoreInstance trait for keymaster/mojom (not in chromium-mojom)
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	(file)	CertStoreBridge
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	CertStoreBridge::CertStoreBridge	CertStoreBridge::new
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	CertStoreBridge::~CertStoreBridge	builtin Drop: the proxy is released with the bridge; the C++ only logs
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	CertStoreBridge::UpdatePlaceholderKeysInKeymaster	CertStoreBridge::update_placeholder_keys_in_keymaster
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	CertStoreBridge::IsProxyBound	CertStoreBridge::is_proxy_bound
+chromeos/ash/experiences/arc/keymaster/cert_store_bridge.cc	50	CertStoreBridge::BindToInvitation	CertStoreBridge::bind_to_invitation
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.h	29	(file)	CertStoreBridgeKeyMint; CertStoreInstance trait for keymint/mojom (not in chromium-mojom)
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	(file)	CertStoreBridgeKeyMint
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	CertStoreBridgeKeyMint::CertStoreBridgeKeyMint	CertStoreBridgeKeyMint::new
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	CertStoreBridgeKeyMint::UpdatePlaceholderKeysInKeyMint	CertStoreBridgeKeyMint::update_placeholder_keys_in_key_mint
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	CertStoreBridgeKeyMint::SetSerialNumber	CertStoreBridgeKeyMint::set_serial_number
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	CertStoreBridgeKeyMint::IsProxyBound	CertStoreBridgeKeyMint::is_proxy_bound
+chromeos/ash/experiences/arc/keymint/cert_store_bridge_keymint.cc	50	CertStoreBridgeKeyMint::BindToInvitation	CertStoreBridgeKeyMint::bind_to_invitation
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	(file)	NotificationSurfaceObserver and ArcNotificationSurfaceManager traits; NotificationSurfaceObservers list
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::Observer::OnNotificationSurfaceAdded	NotificationSurfaceObserver::on_notification_surface_added
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::Observer::OnNotificationSurfaceRemoved	NotificationSurfaceObserver::on_notification_surface_removed
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::Observer::OnNotificationSurfaceAXTreeIdChanged	NotificationSurfaceObserver::on_notification_surface_ax_tree_id_changed
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::GetArcSurface	ArcNotificationSurfaceManager::get_arc_surface
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::AddObserver	ArcNotificationSurfaceManager::add_observer
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::RemoveObserver	ArcNotificationSurfaceManager::remove_observer
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.h	37	ArcNotificationSurfaceManager::OnNotificationSurfaceAXTreeIdChanged	ArcNotificationSurfaceManager::on_notification_surface_ax_tree_id_changed
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.cc	17	(file)	NotificationSurfaceObservers; the instance is kept by `singleton`
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.cc	17	ArcNotificationSurfaceManager::ArcNotificationSurfaceManager	register_instance
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.cc	17	ArcNotificationSurfaceManager::~ArcNotificationSurfaceManager	builtin Drop: the Weak instance stops upgrading when its last owner is dropped
+chromeos/ash/experiences/arc/message_center/arc_notification_surface_manager.cc	17	ArcNotificationSurfaceManager::Get	get_instance
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.h	56	(file)	ArcDailyMetrics; VmType, VmEntry and ListVmsResponse (concierge types as plain values)
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.h	56	ArcDailyMetrics::get_daily_event_for_testing	ArcDailyMetrics::get_daily_event_for_testing
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	(file)	KillCounts, DailyObserver, SystemClock, DAILY_EVENT_HISTOGRAM_NAME, KILL_COUNT_TYPE_VM
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	DailyObserver::DailyObserver	builtin struct literal of DailyObserver, holding a Weak
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	DailyObserver::OnDailyEvent	DailyObserver::on_daily_event
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	KillCounts::KillCounts	KillCounts::new
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	KillCounts::Load	KillCounts::load
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	KillCounts::Save	KillCounts::save
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	KillCounts::Increment	KillCounts::increment
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	KillCounts::UpdateUmaDaily	KillCounts::update_uma_daily
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	ArcDailyMetrics::ArcDailyMetrics	ArcDailyMetrics::new
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	ArcDailyMetrics::OnLowMemoryKillCounts	ArcDailyMetrics::on_low_memory_kill_counts
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	ArcDailyMetrics::OnDailyEvent	ArcDailyMetrics::on_daily_event
+chromeos/ash/experiences/arc/metrics/arc_daily_metrics.cc	190	ArcDailyMetrics::SetDailyEventForTesting	ArcDailyMetrics::set_daily_event_for_testing
+chromeos/ash/experiences/arc/metrics/arc_metrics_constants.h	42	(file)	VM_MEMORY_PSI_PERIOD, NativeBridgeType and UserInteractionType
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.h	57	(file)	internal::find_middle_string, MEM_PRESSURE_* constants, ParsePsiMemStatus, PsiMemoryParser
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	(file)	PsiMemoryParser, string_to_double, PARSE_PSI_MEMORY_HISTOGRAM_NAME and the periods
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	PSIMemoryParser::PSIMemoryParser	PsiMemoryParser::new
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	PSIMemoryParser::GetPeriod	PsiMemoryParser::get_period
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	PSIMemoryParser::GetMetricValue	PsiMemoryParser::get_metric_value
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	PSIMemoryParser::LogParseStatus	PsiMemoryParser::log_parse_status
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	PSIMemoryParser::ParseMetrics	PsiMemoryParser::parse_metrics
+chromeos/ash/experiences/arc/metrics/psi_memory_parser.cc	120	FindMiddleString	internal::find_middle_string
+chromeos/ash/experiences/arc/session/file_system_status.h	50	(file)	FileSystemStatus struct
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::GetFileSystemStatusBlocking	get_file_system_status_blocking
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::is_host_rootfs_writable	FileSystemStatus::is_host_rootfs_writable
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::is_system_image_ext_format	FileSystemStatus::is_system_image_ext_format
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::has_adbd_json	FileSystemStatus::has_adbd_json
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::vendor_image_path	FileSystemStatus::vendor_image_path
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::block_apex_path	FileSystemStatus::block_apex_path
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::set_host_rootfs_writable_for_testing	FileSystemStatus::set_host_rootfs_writable_for_testing
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::set_system_image_ext_format_for_testing	FileSystemStatus::set_system_image_ext_format_for_testing
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::set_vendor_image_path_for_testing	FileSystemStatus::set_vendor_image_path_for_testing
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::set_block_apex_path_for_testing	FileSystemStatus::set_block_apex_path_for_testing
+chromeos/ash/experiences/arc/session/file_system_status.h	50	FileSystemStatus::IsSystemImageExtFormatForTesting	FileSystemStatus::is_system_image_ext_format_for_testing
+chromeos/ash/experiences/arc/session/file_system_status.cc	64	(file)	FileSystemStatus; path constants
+chromeos/ash/experiences/arc/session/file_system_status.cc	64	FileSystemStatus::FileSystemStatus	FileSystemStatus::new
+chromeos/ash/experiences/arc/session/file_system_status.cc	64	FileSystemStatus::IsHostRootfsWritable	is_host_rootfs_writable
+chromeos/ash/experiences/arc/session/file_system_status.cc	64	FileSystemStatus::IsSystemImageExtFormat	is_system_image_ext_format
+chromeos/ash/experiences/settings_ui/settings_app_manager.h	50	(file)	EntryPoint enum, OpenParams struct, SettingsAppManager trait (setting type as S)
+chromeos/ash/experiences/settings_ui/settings_app_manager.h	50	SettingsAppManager::Open	SettingsAppManager::open
+chromeos/ash/experiences/settings_ui/settings_app_manager.cc	26	(file)	APP_DETAILS_SUBPAGE_PATH; the instance is kept by `singleton`
+chromeos/ash/experiences/settings_ui/settings_app_manager.cc	26	SettingsAppManager::CreateAppManagementPagePath	create_app_management_page_path
+chromeos/ash/experiences/settings_ui/settings_app_manager.cc	26	SettingsAppManager::Get	get_instance
+chromeos/ash/experiences/settings_ui/settings_app_manager.cc	26	SettingsAppManager::SettingsAppManager	register_instance
+chromeos/ash/experiences/settings_ui/settings_app_manager.cc	26	SettingsAppManager::~SettingsAppManager	builtin Drop: the Weak instance stops upgrading when its last owner is dropped
+chromeos/ash/experiences/system_web_apps/types/system_web_app_background_task_info.h	19	(file)	SystemWebAppBackgroundTaskInfo struct
+chromeos/ash/experiences/system_web_apps/types/system_web_app_background_task_info.cc	12	(file)	SystemWebAppBackgroundTaskInfo
+chromeos/ash/experiences/system_web_apps/types/system_web_app_background_task_info.cc	12	SystemWebAppBackgroundTaskInfo::SystemWebAppBackgroundTaskInfo	SystemWebAppBackgroundTaskInfo::new

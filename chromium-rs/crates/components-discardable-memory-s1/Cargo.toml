@@ -1,0 +1,20 @@
+[package]
+name = "components-discardable-memory-s1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/discardable_memory/common"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-segmentation-platform-s2 = { path = "../components-segmentation-platform-s2" }
+net-base-s2 = { path = "../net-base-s2" }
+net-cert-s2 = { path = "../net-cert-s2" }
+net-ssl-s1 = { path = "../net-ssl-s1" }
+ui-base-s2 = { path = "../ui-base-s2" }
+url-s2 = { path = "../url-s2" }

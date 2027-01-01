@@ -166,7 +166,9 @@ impl UploadList {
 
     /// `Load`: starts loading the upload list. `callback` runs on the owner's
     /// queue when loading is complete. If this is called twice, the second
-    /// callback replaces the first, and the first is not run.
+    /// callback replaces the first, and the first is not run. As in the C++, two
+    /// loads at the same time are not ordered: the list is the one of the load
+    /// that is complete last.
     pub fn load(&self, callback: Option<Callback>) {
         let previous = std::mem::replace(&mut lock(&self.shared).load_callback, callback);
         // Dropped after the lock is released, since dropping a callback can run

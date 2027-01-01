@@ -1,0 +1,139 @@
+# C++ file	lines	function	in Rust
+extensions/browser/activity.h	29	(file)	ActivityType and the constants of Activity in activity
+extensions/browser/activity.cc	43	(file)	constants of Activity in activity
+extensions/browser/activity.cc	43	Activity::ToString	ActivityType::as_str
+extensions/browser/api/declarative_net_request/rule_counts.h	19	(file)	RuleCounts struct in rule_counts
+extensions/browser/api/declarative_net_request/rule_counts.cc	23	(file)	operators in rule_counts: Add and AddAssign
+extensions/browser/api/declarative_net_request/rule_counts.cc	23	RuleCounts::RuleCounts	RuleCounts::new
+extensions/browser/api/declarative_net_request/rule_counts.cc	23	RuleCounts::operator+=	RuleCounts::add_assign
+extensions/browser/api/declarative_net_request/rule_counts.cc	23	operator+	RuleCounts::add
+extensions/browser/api/management/management_api_constants.h	79	(file)	constants in management_api_constants
+extensions/browser/api/networking_private/network_config_dbus_constants_linux.h	25	(file)	constants in network_config_dbus_constants_linux
+extensions/browser/api/networking_private/network_config_dbus_constants_linux.cc	28	(file)	constants in network_config_dbus_constants_linux
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.h	27	(file)	OffscreenDocumentLifetimeEnforcer trait and OffscreenDocumentLifetimeEnforcerBase in offscreen_document_lifetime_enforcer
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.h	27	OffscreenDocumentLifetimeEnforcer::offscreen_document	OffscreenDocumentLifetimeEnforcerBase::offscreen_document
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.h	27	OffscreenDocumentLifetimeEnforcer::IsActive	OffscreenDocumentLifetimeEnforcer::is_active
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.cc	19	(file)	methods of OffscreenDocumentLifetimeEnforcerBase in offscreen_document_lifetime_enforcer
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.cc	19	OffscreenDocumentLifetimeEnforcer::OffscreenDocumentLifetimeEnforcer	OffscreenDocumentLifetimeEnforcerBase::new
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.cc	19	OffscreenDocumentLifetimeEnforcer::TerminateDocument	OffscreenDocumentLifetimeEnforcerBase::terminate_document
+extensions/browser/api/offscreen/offscreen_document_lifetime_enforcer.cc	19	OffscreenDocumentLifetimeEnforcer::NotifyInactive	OffscreenDocumentLifetimeEnforcerBase::notify_inactive
+extensions/browser/api/storage/settings_namespace.h	15	(file)	Namespace enum in settings_namespace
+extensions/browser/api/storage/settings_namespace.cc	24	(file)	constants in settings_namespace
+extensions/browser/api/storage/settings_namespace.cc	24	ToString	settings_namespace::to_string
+extensions/browser/api/storage/storage_area_namespace.h	19	(file)	StorageAreaNamespace enum in storage_area_namespace
+extensions/browser/api/storage/storage_area_namespace.cc	51	(file)	string constants in storage_area_namespace
+extensions/browser/api/storage/storage_area_namespace.cc	51	StorageAreaToString	storage_area_to_string
+extensions/browser/api/storage/storage_area_namespace.cc	51	StorageAreaToSettingsNamespace	storage_area_to_settings_namespace
+extensions/browser/api/storage/storage_area_namespace.cc	51	StorageAreaFromString	storage_area_from_string
+extensions/browser/api/web_request/form_data_parser.h	45	(file)	FormDataParser trait, FormDataResult and FormDataValue in form_data_parser
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::Result::name	FormDataResult::name
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::Result::take_value	FormDataResult::take_value
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::Result::set_name	FormDataResult::set_name
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::AllDataReadOK	FormDataParser::all_data_read_ok
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::GetNextNameValue	FormDataParser::get_next_name_value
+extensions/browser/api/web_request/form_data_parser.h	45	FormDataParser::SetSource	FormDataParser::set_source
+extensions/browser/api/web_request/form_data_parser.cc	400	(file)	matchers in place of RE2, and the parsers of form_data_parser
+extensions/browser/api/web_request/form_data_parser.cc	400	Patterns::Patterns	builtin the RE2 patterns are the match_*_pattern functions
+extensions/browser/api/web_request/form_data_parser.cc	400	GetPatterns	get_patterns
+extensions/browser/api/web_request/form_data_parser.cc	400	ConsumePrefix	Input::consume_prefix
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserUrlEncoded::pattern	match_url_encoded
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::transfer_padding_pattern	match_transfer_padding_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::closing_pattern	match_closing_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::epilogue_pattern	match_epilogue_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::crlf_free_pattern	match_crlf_free_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::preamble_pattern	match_preamble_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::header_pattern	match_header_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::content_disposition_pattern	match_content_disposition_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::name_pattern	find_quoted_group
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::value_pattern	find_quoted_group
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParser::Result::SetBinaryValue	FormDataResult::set_binary_value
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParser::Result::SetStringValue	FormDataResult::set_string_value
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParser::Create	create
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParser::CreateFromContentTypeHeader	create_from_content_type_header
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserUrlEncoded::FormDataParserUrlEncoded	FormDataParserUrlEncoded::new
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserUrlEncoded::AllDataReadOK	FormDataParserUrlEncoded::all_data_read_ok
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserUrlEncoded::GetNextNameValue	FormDataParserUrlEncoded::get_next_name_value
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserUrlEncoded::SetSource	FormDataParserUrlEncoded::set_source
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::StartsWithPattern	starts_with_pattern
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::FormDataParserMultipart	FormDataParserMultipart::new
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::AllDataReadOK	FormDataParserMultipart::all_data_read_ok
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::FinishReadingPart	FormDataParserMultipart::finish_reading_part
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::GetNextNameValue	FormDataParserMultipart::get_next_name_value
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::SetSource	FormDataParserMultipart::set_source
+extensions/browser/api/web_request/form_data_parser.cc	400	FormDataParserMultipart::TryReadHeader	FormDataParserMultipart::try_read_header
+extensions/browser/api/web_request/web_request_time_tracker.h	48	(file)	ExtensionWebRequestTimeTracker struct in web_request_time_tracker
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	(file)	histogram names in web_request_time_tracker
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::LogRequestStartTime	ExtensionWebRequestTimeTracker::log_request_start_time
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::LogBeforeRequestDNRStartTime	ExtensionWebRequestTimeTracker::log_before_request_dnr_start_time
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::LogBeforeRequestDNRCompletionTime	ExtensionWebRequestTimeTracker::log_before_request_dnr_completion_time
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::LogRequestEndTime	ExtensionWebRequestTimeTracker::log_request_end_time
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::AnalyzeLogRequest	ExtensionWebRequestTimeTracker::analyze_log_request
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::IncrementTotalBlockTime	ExtensionWebRequestTimeTracker::increment_total_block_time
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::SetRequestCanceled	ExtensionWebRequestTimeTracker::set_request_canceled
+extensions/browser/api/web_request/web_request_time_tracker.cc	100	ExtensionWebRequestTimeTracker::SetRequestRedirected	ExtensionWebRequestTimeTracker::set_request_redirected
+extensions/browser/extension_dialog_auto_confirm.h	26	(file)	ScopedTestDialogAutoConfirm and its AutoConfirm enum in extension_dialog_auto_confirm
+extensions/browser/extension_dialog_auto_confirm.cc	33	(file)	thread-local globals of extension_dialog_auto_confirm
+extensions/browser/extension_dialog_auto_confirm.cc	33	ScopedTestDialogAutoConfirm::ScopedTestDialogAutoConfirm	ScopedTestDialogAutoConfirm::new
+extensions/browser/extension_dialog_auto_confirm.cc	33	ScopedTestDialogAutoConfirm::~ScopedTestDialogAutoConfirm	ScopedTestDialogAutoConfirm::drop
+extensions/browser/extension_dialog_auto_confirm.cc	33	ScopedTestDialogAutoConfirm::GetAutoConfirmValue	ScopedTestDialogAutoConfirm::get_auto_confirm_value
+extensions/browser/extension_dialog_auto_confirm.cc	33	ScopedTestDialogAutoConfirm::GetJustification	ScopedTestDialogAutoConfirm::get_justification
+extensions/browser/extension_dialog_auto_confirm.cc	33	ScopedTestDialogAutoConfirm::set_justification	ScopedTestDialogAutoConfirm::set_justification
+extensions/browser/extension_install_prompt_client.h	62	(file)	ExtensionInstallPromptClient trait, PromptResult, DoneCallbackPayload and Observer in extension_install_prompt_client
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::DoneCallbackPayload::DoneCallbackPayload	DoneCallbackPayload::new
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::DoneCallbackPayload::DoneCallbackPayload	DoneCallbackPayload::with_justification
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::Observer::OnDialogOpened	Observer::on_dialog_opened
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::Observer::OnDialogAccepted	Observer::on_dialog_accepted
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::Observer::OnDialogCanceled	Observer::on_dialog_canceled
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::OnInstallSuccess	ExtensionInstallPromptClient::on_install_success
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::OnInstallFailure	ExtensionInstallPromptClient::on_install_failure
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::SetUseAppInstalledBubble	ExtensionInstallPromptClient::set_use_app_installed_bubble
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::SetSkipPostInstallUI	ExtensionInstallPromptClient::set_skip_post_install_ui
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::ConfirmInstall	ExtensionInstallPromptClient::confirm_install
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::ConfirmReEnable	ExtensionInstallPromptClient::confirm_re_enable
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::ConfirmPermissions	ExtensionInstallPromptClient::confirm_permissions
+extensions/browser/extension_install_prompt_client.h	62	ExtensionInstallPromptClient::ShowInstallDialog	ExtensionInstallPromptClient::show_install_dialog
+extensions/browser/file_highlighter.h	43	(file)	FileHighlighter, ManifestHighlighter and SourceHighlighter in file_highlighter
+extensions/browser/file_highlighter.cc	186	(file)	helper functions of file_highlighter
+extensions/browser/file_highlighter.cc	186	QuoteIncrement	quote_increment
+extensions/browser/file_highlighter.cc	186	CommentSafeIncrement	comment_safe_increment
+extensions/browser/file_highlighter.cc	186	ChunkIncrement	chunk_increment
+extensions/browser/file_highlighter.cc	186	FileHighlighter::FileHighlighter	FileHighlighter::new
+extensions/browser/file_highlighter.cc	186	FileHighlighter::~FileHighlighter	builtin Drop, the fields drop themselves
+extensions/browser/file_highlighter.cc	186	FileHighlighter::GetBeforeFeature	FileHighlighter::get_before_feature
+extensions/browser/file_highlighter.cc	186	FileHighlighter::GetFeature	FileHighlighter::get_feature
+extensions/browser/file_highlighter.cc	186	FileHighlighter::GetAfterFeature	FileHighlighter::get_after_feature
+extensions/browser/file_highlighter.cc	186	ManifestHighlighter::ManifestHighlighter	ManifestHighlighter::new
+extensions/browser/file_highlighter.cc	186	ManifestHighlighter::~ManifestHighlighter	builtin Drop, the fields drop themselves
+extensions/browser/file_highlighter.cc	186	ManifestHighlighter::Parse	ManifestHighlighter::parse
+extensions/browser/file_highlighter.cc	186	ManifestHighlighter::FindBounds	ManifestHighlighter::find_bounds
+extensions/browser/file_highlighter.cc	186	ManifestHighlighter::FindBoundsEnd	find_bounds_end
+extensions/browser/file_highlighter.cc	186	SourceHighlighter::SourceHighlighter	SourceHighlighter::new
+extensions/browser/file_highlighter.cc	186	SourceHighlighter::~SourceHighlighter	builtin Drop, the fields drop themselves
+extensions/browser/file_highlighter.cc	186	SourceHighlighter::Parse	SourceHighlighter::parse
+extensions/browser/pref_types.h	24	(file)	PrefType, PrefScope and PrefMap in pref_types
+extensions/browser/pref_types.cc	14	(file)	constants in pref_types
+extensions/browser/uninstall_reason.h	39	(file)	UninstallReason, UninstallSource and NUM_UNINSTALL_SOURCES in uninstall_reason
+extensions/browser/webstore_data_fetcher_delegate.h	31	(file)	WebstoreDataFetcherDelegate trait and WebstoreDataFetcherDelegateKeys in webstore_data_fetcher_delegate
+extensions/browser/webstore_data_fetcher_delegate.h	31	WebstoreDataFetcherDelegate::OnWebstoreRequestFailure	WebstoreDataFetcherDelegate::on_webstore_request_failure
+extensions/browser/webstore_data_fetcher_delegate.h	31	WebstoreDataFetcherDelegate::OnFetchItemSnippetParseSuccess	WebstoreDataFetcherDelegate::on_fetch_item_snippet_parse_success
+extensions/browser/webstore_data_fetcher_delegate.h	31	WebstoreDataFetcherDelegate::OnWebstoreResponseParseFailure	WebstoreDataFetcherDelegate::on_webstore_response_parse_failure
+extensions/browser/webstore_data_fetcher_delegate.cc	17	(file)	constants in WebstoreDataFetcherDelegateKeys
+extensions/renderer/extension_throttle_entry.h	57	(file)	ExtensionThrottleEntry struct and its constants in extension_throttle_entry
+extensions/renderer/extension_throttle_entry.h	57	ExtensionThrottleEntry::sliding_window_release_time	ExtensionThrottleEntry::sliding_window_release_time
+extensions/renderer/extension_throttle_entry.h	57	ExtensionThrottleEntry::set_sliding_window_release_time	ExtensionThrottleEntry::set_sliding_window_release_time
+extensions/renderer/extension_throttle_entry.cc	119	(file)	constants in extension_throttle_entry
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ExtensionThrottleEntry	ExtensionThrottleEntry::new
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ExtensionThrottleEntry	ExtensionThrottleEntry::with_backoff_policy
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::IsEntryOutdated	ExtensionThrottleEntry::is_entry_outdated
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::DisableBackoffThrottling	ExtensionThrottleEntry::disable_backoff_throttling
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ShouldRejectRequest	ExtensionThrottleEntry::should_reject_request
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ReserveSendingTimeForNextRequest	ExtensionThrottleEntry::reserve_sending_time_for_next_request
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::GetExponentialBackoffReleaseTime	ExtensionThrottleEntry::get_exponential_backoff_release_time
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::UpdateWithResponse	ExtensionThrottleEntry::update_with_response
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ReceivedContentWasMalformed	ExtensionThrottleEntry::received_content_was_malformed
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::GetURLIdForDebugging	ExtensionThrottleEntry::get_url_id_for_debugging
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::Initialize	ExtensionThrottleEntry::make
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::IsConsideredSuccess	ExtensionThrottleEntry::is_considered_success
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::ImplGetTimeNow	ExtensionThrottleEntry::impl_get_time_now
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::GetBackoffEntry	ExtensionThrottleEntry::get_backoff_entry
+extensions/renderer/extension_throttle_entry.cc	119	ExtensionThrottleEntry::GetBackoffEntry	ExtensionThrottleEntry::get_backoff_entry_mut

@@ -1,0 +1,91 @@
+# C++ file	lines	function	in Rust
+chrome/browser/ash/arc/file_system_watcher/arc_file_system_watcher_util.h	15	(file)	CROS_REMOVABLE_MEDIA_DIR, REMOVABLE_MEDIA_LABEL_PREFIX
+chrome/browser/ash/arc/file_system_watcher/arc_file_system_watcher_util.cc	343	(file)	ANDROID_SUPPORTED_MEDIA_EXTENSIONS, extension
+chrome/browser/ash/arc/file_system_watcher/arc_file_system_watcher_util.cc	343	AppendRelativePathForRemovableMedia	append_relative_path_for_removable_media
+chrome/browser/ash/arc/file_system_watcher/arc_file_system_watcher_util.cc	343	GetAndroidPath	get_android_path
+chrome/browser/ash/arc/file_system_watcher/arc_file_system_watcher_util.cc	343	HasAndroidSupportedMediaExtension	has_android_supported_media_extension
+chrome/browser/ash/arc/tracing/arc_tracing_model.h	42	(file)	ArcTracingModel, TracingEvents, TracingEventPtrs
+chrome/browser/ash/arc/tracing/arc_tracing_model.h	42	ArcTracingModel::system_model	ArcTracingModel::system_model
+chrome/browser/ash/arc/tracing/arc_tracing_model.h	42	ArcTracingModel::system_model	ArcTracingModel::system_model_mut
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	(file)	TRACE_EVENT_PHASE_* and category constants, SchedWakeUpFormats, GraphicsEventsContext, Scanner, scan_cpu_idle, scan_sched_wakeup_three, scan_sched_wakeup_four, scan_sched_switch, scan_gpu_freq, byte_at, starts_at, find_byte, find_subslice, bytes_to_string, is_c_space, PID_POSITION, NPOS
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ParseUint32	parse_uint32
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	BuildSelector	build_selector
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	SelectRecursively	select_recursively
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	HandleGraphicsEvent	handle_graphics_event
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	HandleCpuIdle	handle_cpu_idle
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	HandleSchedWakeUp	handle_sched_wakeup
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	HandleSchedSwitch	handle_sched_switch
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	HandleGpuFreq	handle_gpu_freq
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	SortByTimestampPred	sort_by_timestamp
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::SetMinMaxTime	ArcTracingModel::set_min_max_time
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::Build	ArcTracingModel::build
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::GetRoots	ArcTracingModel::get_roots
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::Select	ArcTracingModel::select
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::Select	ArcTracingModel::select_from
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::GetGroupEvents	ArcTracingModel::get_group_events
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::ProcessEvent	ArcTracingModel::process_event
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::ConvertSysTraces	ArcTracingModel::convert_sys_traces
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::AddToThread	ArcTracingModel::add_to_thread
+chrome/browser/ash/arc/tracing/arc_tracing_model.cc	614	ArcTracingModel::Dump	ArcTracingModel::dump
+chrome/browser/ash/child_accounts/time_limit_override.h	43	(file)	OVERRIDES_DICT_KEY, TimeLimitOverride::Action (enum Action)
+chrome/browser/ash/child_accounts/time_limit_override.h	43	TimeLimitOverride::action	TimeLimitOverride::action
+chrome/browser/ash/child_accounts/time_limit_override.h	43	TimeLimitOverride::created_at	TimeLimitOverride::created_at
+chrome/browser/ash/child_accounts/time_limit_override.h	43	TimeLimitOverride::duration	TimeLimitOverride::duration
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	(file)	OVERRIDE_ACTION constants, TimeLimitOverride struct, saturated_i32
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	PolicyTimestamp	policy_timestamp
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::ActionToString	action_to_string
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::FromDictionary	TimeLimitOverride::from_dictionary
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::MostRecentFromList	TimeLimitOverride::most_recent_from_list
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::TimeLimitOverride	TimeLimitOverride::new
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::IsLock	TimeLimitOverride::is_lock
+chrome/browser/ash/child_accounts/time_limit_override.cc	109	TimeLimitOverride::ToDictionary	TimeLimitOverride::to_dictionary
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	(file)	PersistedAppInfo struct
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	PersistedAppInfo::app_id	PersistedAppInfo::app_id
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	PersistedAppInfo::app_state	PersistedAppInfo::app_state
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	PersistedAppInfo::active_running_time	PersistedAppInfo::active_running_time
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.h	46	PersistedAppInfo::active_times	PersistedAppInfo::active_times
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	(file)	APP_* key constants, app_state_from_int
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	AppActivityFromDict	app_activity_from_dict
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	AppActivityToDict	app_activity_to_dict
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	AppActiveTimesFromList	app_active_times_from_list
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfoFromDict	PersistedAppInfo::persisted_app_info_from_dict
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfosFromList	PersistedAppInfo::persisted_app_infos_from_list
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::GetAppStateFromDict	get_app_state_from_dict
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	PersistedAppInfo::new
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	builtin Clone
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::PersistedAppInfo	builtin move
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::operator=	builtin Clone
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::operator=	builtin move
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::UpdateAppActivityPreference	PersistedAppInfo::update_app_activity_preference
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::RemoveActiveTimeEarlierThan	PersistedAppInfo::remove_active_time_earlier_than
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::ShouldRestoreApp	PersistedAppInfo::should_restore_app
+chrome/browser/ash/child_accounts/time_limits/persisted_app_info.cc	230	PersistedAppInfo::ShouldRemoveApp	PersistedAppInfo::should_remove_app
+chrome/browser/ash/chromebox_for_meetings/artemis/artemis_features.h	22	(file)	ARTEMIS_DYNAMIC_CLOUD_LOGGING, SUPPLEMENTARY_LOGS, TelemetryVerbosity, TELEMETRY_VERBOSITY, ARTEMIS_CONFIG, FETCH_FREQUENCY, LOG_POLL_FREQUENCY, LOG_BATCH_SIZE, PAYLOAD_MAX_SIZE_BYTES, PAYLOAD_QUEUE_MAX_SIZE
+chrome/browser/ash/chromebox_for_meetings/artemis/artemis_features.cc	29	(file)	TELEMETRY_VERBOSITY_OPTIONS
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.h	30	(file)	LogFile struct
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	(file)	Stream struct
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::LogFile	LogFile::new
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::~LogFile	LogFile::drop
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::GetFilePath	LogFile::get_file_path
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::OpenAtOffset	LogFile::open_at_offset
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::CloseStream	LogFile::close_stream
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::IsInFailState	LogFile::is_in_fail_state
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::IsAtEOF	LogFile::is_at_eof
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::IsOpen	LogFile::is_open
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::GetCurrentOffset	LogFile::get_current_offset
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::Refresh	LogFile::refresh
+chrome/browser/ash/chromebox_for_meetings/artemis/log_file.cc	99	LogFile::RetrieveNextLogs	LogFile::retrieve_next_logs
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.h	26	(file)	PersistentDbOps trait, PersistentDb struct
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	(file)	PERSISTENT_DB thread_local
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::Initialize	initialize
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::InitializeForTesting	initialize_for_testing
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::Shutdown	shutdown
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::ShutdownForTesting	shutdown_for_testing
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::Get	with_db
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::IsInitialized	is_initialized
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::PersistentDb	PersistentDb::new
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::GetValueFromKey	PersistentDbOps::get_value_from_key
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::SaveValueToKey	PersistentDbOps::save_value_to_key
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::DeleteKeyIfExists	PersistentDbOps::delete_key_if_exists
+chrome/browser/ash/chromebox_for_meetings/artemis/persistent_db.cc	53	PersistentDb::GetSize	PersistentDbOps::get_size
+chrome/browser/ash/input_method/editor_consent_enums.h	37	(file)	PromoCardAction, ConsentAction, EditorOpportunityMode, EditorBlockedReason

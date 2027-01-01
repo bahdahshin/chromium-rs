@@ -1,0 +1,28 @@
+[package]
+name = "chromeos-ash-s38"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's chromeos/ash/components/audio"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromeos-ash-s1 = { path = "../chromeos-ash-s1" }
+chromeos-ash-s36 = { path = "../chromeos-ash-s36" }
+chromeos-components-s2 = { path = "../chromeos-components-s2" }
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+chromium-proto = { path = "../chromium-proto" }
+components-compose-s1 = { path = "../components-compose-s1" }
+components-metrics-s6 = { path = "../components-metrics-s6" }
+components-prefs-s1 = { path = "../components-prefs-s1" }
+components-prefs-s2 = { path = "../components-prefs-s2" }
+components-user-manager-s1 = { path = "../components-user-manager-s1" }
+components-viz-s3 = { path = "../components-viz-s3" }
+dbus-s1 = { path = "../dbus-s1" }
+dbus-s2 = { path = "../dbus-s2" }
+ui-base-s1 = { path = "../ui-base-s1" }
+url-s2 = { path = "../url-s2" }

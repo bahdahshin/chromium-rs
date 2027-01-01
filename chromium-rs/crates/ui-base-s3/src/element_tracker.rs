@@ -178,9 +178,18 @@ impl ElementData {
         self.context
     }
 
-    /// `ElementData::num_elements`.
+    /// `ElementData::num_elements`. An element that was dropped without being
+    /// hidden does not count.
     fn num_elements(&self) -> usize {
-        self.elements.len()
+        self.elements
+            .iter()
+            .filter(|e| e.element.strong_count() > 0)
+            .count()
+    }
+
+    /// The first element that was not dropped.
+    fn first_element(&self) -> Option<Rc<dyn TrackedElement>> {
+        self.elements.iter().find_map(|e| e.element.upgrade())
     }
 
     fn is_empty(&self) -> bool {
@@ -289,11 +298,8 @@ impl ElementTracker {
     ) -> Option<Rc<dyn TrackedElement>> {
         let data = self.element_data.borrow();
         let entry = data.get(&(id.identifier(), context))?;
-        if entry.elements.is_empty() {
-            return None;
-        }
-        debug_assert_eq!(1, entry.num_elements());
-        entry.elements.first().and_then(|e| e.element.upgrade())
+        debug_assert!(entry.num_elements() <= 1);
+        entry.first_element()
     }
 
     /// `GetFirstMatchingElement`: the first element for the key, or none.
@@ -303,8 +309,7 @@ impl ElementTracker {
         context: ElementContext,
     ) -> Option<Rc<dyn TrackedElement>> {
         let data = self.element_data.borrow();
-        let entry = data.get(&(id.identifier(), context))?;
-        entry.elements.first().and_then(|e| e.element.upgrade())
+        data.get(&(id.identifier(), context))?.first_element()
     }
 
     /// `GetElementInAnyContext`: the first element with the identifier, in any
@@ -316,7 +321,7 @@ impl ElementTracker {
         let data = self.element_data.borrow();
         data.iter()
             .filter(|(key, _)| key.0 == id.identifier())
-            .find_map(|(_, entry)| entry.elements.first().and_then(|e| e.element.upgrade()))
+            .find_map(|(_, entry)| entry.first_element())
     }
 
     /// `GetAllMatchingElements`: the elements for the key, in the order in which

@@ -31,7 +31,6 @@ third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURL
 third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ClientReceiverDelegate::OnReceiveResponse	on_receive_response
 third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ClientReceiverDelegate::OnComplete	on_complete
 third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ClientReceiverDelegate::CancelWithStatus	cancel_with_status
-third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::DidRestartForCriticalClientHint	missing the class ThrottlingURLLoader (throttling_url_loader.cc, 1,019 lines) is not ported: it needs a mojo Receiver that can be unbound, paused and reset with a reason, and chromium-mojom has none of these, and its redirect path needs a mojom-to-net SiteForCookies conversion that no crate provides
 third_party/blink/public/common/manifest/manifest_invariants.h	45	(file)	ManifestInvariantError
 third_party/blink/public/common/safe_url_pattern.h	36	(file)	SafeUrlPattern
 third_party/blink/public/common/manifest/manifest.h	515	(file)	Manifest
@@ -203,3 +202,95 @@ third_party/blink/common/messaging/message_port_descriptor.cc	282	MessagePortDes
 third_party/blink/common/messaging/message_port_descriptor.cc	282	MessagePortDescriptor::EnsureNotSerialized	ensure_not_serialized
 third_party/blink/common/messaging/message_port_descriptor.cc	282	MessagePortDescriptor::EnsureValidSerializationState	ensure_valid_serialization_state
 third_party/blink/common/messaging/message_port_descriptor.cc	282	MessagePortDescriptorPair::MessagePortDescriptorPair	MessagePortDescriptorPair::new_channel
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::CreateLoaderAndStart	create_loader_and_start
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::CreateLoader	create_loader
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::Start	start
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::~ThrottlingURLLoader	builtin Drop for ThrottlingURLLoader
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ThrottlingURLLoader	builtin copy constructor deleted, so not Clone
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::FollowRedirectForcingRestart	follow_redirect_forcing_restart
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ResetForFollowRedirect	reset_for_follow_redirect
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::FollowRedirect	follow_redirect
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::SetPriority	set_priority
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::Unbind	unbind
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::CancelWithError	cancel_with_error
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::CancelWithExtendedError	cancel_with_extended_error
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::DidRestartForCriticalClientHint	did_restart_for_critical_client_hint
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::StartNow	start_now
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::RestartWithURLResetNow	restart_with_url_reset_now
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::HandleThrottleResult	handle_throttle_result
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::StopDeferringForThrottle	stop_deferring_for_throttle
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnReceiveEarlyHints	on_receive_early_hints
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnReceiveResponse	on_receive_response
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnReceiveRedirect	on_receive_redirect
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnUploadProgress	on_upload_progress
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnTransferSizeUpdated	on_transfer_size_updated
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnComplete	on_complete
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::OnClientConnectionError	on_client_connection_error
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::Resume	resume
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::MergeRequestHeaders	merge_request_headers
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::UpdateRequestHeaders	update_start_request_headers
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::UpdateDeferredResponseHead	update_deferred_response_head
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::InterceptResponse	intercept_response
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::DisconnectClient	disconnect_client
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ForwardResponseToClient	forward_response_to_client
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::GetStageNameForHistogram	stage_name
+third_party/blink/public/common/loader/throttling_url_loader.h	216	ThrottlingURLLoader::ThrottlingURLLoader	create_loader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	(file)	FOLLOW_REDIRECT_REASON; HTTP_TEMPORARY_REDIRECT; OK; the structs and ClientMessage
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::kFollowRedirectReason	FOLLOW_REDIRECT_REASON
+third_party/blink/common/loader/throttling_url_loader.cc	1019	(anonymous)::CheckThrottleWillNotCauseCorsPreflight	missing DCHECK_IS_ON() check of cors-exempt headers, which is not ported: it is debug-only code, and the list it reads is kept in StartArgs
+third_party/blink/common/loader/throttling_url_loader.cc	1019	(anonymous)::RecordHistogram	record_histogram
+third_party/blink/common/loader/throttling_url_loader.cc	1019	(anonymous)::RecordDeferTimeHistogram	record_defer_time
+third_party/blink/common/loader/throttling_url_loader.cc	1019	(anonymous)::RecordExecutionTimeHistogram	record_execution_time
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::ForwardingThrottleDelegate	builtin struct literal in create_loader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::CancelWithError	cancel_with_error
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::CancelWithExtendedError	cancel_with_extended_error
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::Resume	resume
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::UpdateDeferredResponseHead	update_deferred_response_head
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::InterceptResponse	intercept_response
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::Detach	detach
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::DidRestartForCriticalClientHint	did_restart_for_critical_client_hint
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::ScopedDelegateCall::ScopedDelegateCall	builtin Rc: the loader state stays alive during a delegate call
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ForwardingThrottleDelegate::ScopedDelegateCall::~ScopedDelegateCall	builtin Drop
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::StartInfo::StartInfo	builtin struct literal in Inner::start
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::StartInfo::~StartInfo	builtin Drop
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ResponseInfo::ResponseInfo	builtin struct literal
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ResponseInfo::~ResponseInfo	builtin Drop
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::RedirectInfo::RedirectInfo	builtin struct literal
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::RedirectInfo::~RedirectInfo	builtin Drop
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::PriorityInfo::PriorityInfo	builtin struct literal
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::CreateLoader	create_loader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::CreateLoaderAndStart	create_loader_and_start
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::~ThrottlingURLLoader	builtin Drop for ThrottlingURLLoader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::FollowRedirectForcingRestart	follow_redirect_forcing_restart
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ResetForFollowRedirect	reset_for_follow_redirect
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::FollowRedirect	follow_redirect
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::SetPriority	set_priority
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::Unbind	unbind
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ThrottlingURLLoader	create_loader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::Start	start
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::StartNow	start_now
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::RestartWithURLResetNow	restart_with_url_reset_now
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::HandleThrottleResult	handle_throttle_result
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::StopDeferringForThrottle	stop_deferring_for_throttle
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnReceiveEarlyHints	on_receive_early_hints
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnReceiveResponse	on_receive_response
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnReceiveRedirect	on_receive_redirect
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnUploadProgress	on_upload_progress
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnTransferSizeUpdated	on_transfer_size_updated
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnComplete	on_complete
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::OnClientConnectionError	on_client_connection_error
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::CancelWithError	cancel_with_error
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::CancelWithExtendedError	cancel_with_extended_error
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::Resume	resume
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::SetPriority(priority)	set_priority_with_default_intra_value
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::MergeRequestHeaders	merge_request_headers
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::UpdateRequestHeaders	update_start_request_headers
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::UpdateDeferredResponseHead	update_deferred_response_head
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::InterceptResponse	intercept_response
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::DisconnectClient	disconnect_client
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ForwardResponseToClient	forward_response_to_client
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::GetStageNameForHistogram	stage_name
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ThrottleEntry::ThrottleEntry	builtin struct literal in create_loader
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ThrottleEntry::ThrottleEntry	builtin move of the fields
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ThrottleEntry::operator=	builtin move
+third_party/blink/common/loader/throttling_url_loader.cc	1019	ThrottlingURLLoader::ThrottleEntry::~ThrottleEntry	builtin Drop for ThrottleEntry, which clears the throttle's delegate

@@ -1,0 +1,23 @@
+[package]
+name = "components-enterprise-s2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's components/enterprise/client_certificates/core"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-proto = { path = "../chromium-proto" }
+components-enterprise-s1 = { path = "../components-enterprise-s1" }
+components-regional-capabilities-s1 = { path = "../components-regional-capabilities-s1" }
+net-base-s2 = { path = "../net-base-s2" }
+net-dns-s1 = { path = "../net-dns-s1" }
+net-http-s1 = { path = "../net-http-s1" }
+url-s2 = { path = "../url-s2" }
+
+[dev-dependencies]
+url-parse-s1 = { path = "../url-parse-s1" }

@@ -1,0 +1,24 @@
+[package]
+name = "third-party-blink-s4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's third_party/blink/public/common/messaging"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+net-http-s1 = { path = "../net-http-s1" }
+third-party-api = { path = "../third-party-api" }
+url-parse-s1 = { path = "../url-parse-s1" }
+chromium-mojom = { path = "../chromium-mojom" }
+chrome-installer-s1 = { path = "../chrome-installer-s1" }
+device-fido-s1 = { path = "../device-fido-s1" }
+device-fido-s4 = { path = "../device-fido-s4" }
+device-fido-s5 = { path = "../device-fido-s5" }
+
+[dev-dependencies]
+crypto-s1 = { path = "../crypto-s1", features = ["reference"] }

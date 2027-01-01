@@ -1,0 +1,19 @@
+[package]
+name = "media-base-s13"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Rust port of files from Chromium's media/base"
+
+[lints]
+workspace = true
+
+[dependencies]
+chromium-base = { path = "../chromium-base" }
+chromium-mojom = { path = "../chromium-mojom" }
+media-base-s3 = { path = "../media-base-s3" }
+media-base-s4 = { path = "../media-base-s4" }
+media-base-s8 = { path = "../media-base-s8" }
+media-base-s9 = { path = "../media-base-s9" }
+ui-gfx-s3 = { path = "../ui-gfx-s3" }
